@@ -1,0 +1,62 @@
+{
+  "id": "ukeSJTU/agents@ac5f7269c796d0fee765f47771ab681b4c1d6ae5:skills/paper-read/SKILL.md",
+  "repository": "ukeSJTU/agents",
+  "source_url": "https://github.com/ukeSJTU/agents/blob/ac5f7269c796d0fee765f47771ab681b4c1d6ae5/skills/paper-read/SKILL.md",
+  "source_path": "skills/paper-read/SKILL.md",
+  "source_commit": "ac5f7269c796d0fee765f47771ab681b4c1d6ae5",
+  "retrieved_at": "2026-11-04T15:52:16.666486+00:00",
+  "source_git_blob_sha": "195b25daeb7e994397bb7304ba3332df897766b3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-read",
+  "description": "Create a structured, evidence-traceable three-pass reading record from an academic paper PDF. Use when the user provides or names a research article PDF and asks for a paper reading, research notes, deep understanding, or an assessment of its methods, evidence, claims, or limitations. Require the user to state one reading depth—理解, 精读, or 审读—before reading; produce Chinese Markdown unless the user requests another language.",
+  "sha256": "dc058601eec20d8313531f9a5f65b18bc4afb7a1fe5f367bfc95e59f4c3cfc6c",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ukeSJTU/agents/ac5f7269c796/skills/paper-read/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-read/agents/openai.yaml",
+      "sha256": "a9be015f63a4596496ebdae90b66fdb20a7774106437d8c7a9cf5d8e118486b0",
+      "source_git_blob_sha": "7bd7827483362475ae1352fcaf9738abb62621a8",
+      "source_git_mode": "100644",
+      "bytes": 283
+    },
+    {
+      "source_path": "skills/paper-read/references/evidence-policy.md",
+      "sha256": "56fdd2115e8e2be87af8b529dd4b7b2cb8cae11c2e2320ce8ebb7cafa9ddb8dd",
+      "source_git_blob_sha": "a00331f53d133799b8ce6002adf6158d18e21ed8",
+      "source_git_mode": "100644",
+      "bytes": 2984
+    },
+    {
+      "source_path": "skills/paper-read/references/note-schema.md",
+      "sha256": "5cf75799227989ad9f3283305c9ef7821d32b828c462c786025f2f1dc5a6e621",
+      "source_git_blob_sha": "1945938e54707f7d2f1bb2933cd4af475a3afdaa",
+      "source_git_mode": "100644",
+      "bytes": 4155
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

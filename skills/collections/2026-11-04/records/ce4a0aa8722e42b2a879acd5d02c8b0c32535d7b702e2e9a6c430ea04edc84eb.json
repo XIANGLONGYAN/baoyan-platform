@@ -1,0 +1,108 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:wispr-analytics/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/wispr-analytics/SKILL.md",
+  "source_path": "wispr-analytics/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:32:13.412754+00:00",
+  "source_git_blob_sha": "e04b03a197d09ac0ae555dd900ba6d9247f0e9fc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "wispr-analytics",
+  "description": "This skill should be used when analyzing Wispr Flow voice dictation history for self-reflection, work patterns, mental health insights, or productivity analytics AND when managing the Wispr Flow dictionary (adding terms, fixing mishears, exporting/importing, suggesting improvements). Triggered by requests like \"/wispr-analytics\", \"analyze my dictations\", \"what did I dictate today\", \"wispr reflection\", \"add to wispr dictionary\", \"improve dictation\", \"wispr suggest\", \"export wispr dictionary\", or any request to review voice dictation patterns or manage dictation quality. Also use for live Wispr Flow meeting transcription or completed-dictation capture into separate Obsidian talk folders, with a default 30-second capture target.",
+  "sha256": "9163a4a0c10b88a5ff969e14bfe430fcf8590d07adcc9ecf3a05373e655503e2",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/wispr-analytics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "wispr-analytics/.claude-plugin/plugin.json",
+      "sha256": "5a7b02ed175c443c9d3c20e7b2a6f1941aaa8dd60a1a5309dbef42eb793c4f59",
+      "source_git_blob_sha": "8f425d73a87a44d4bf7455eef37ae6ed6a5ddae0",
+      "source_git_mode": "100644",
+      "bytes": 297
+    },
+    {
+      "source_path": "wispr-analytics/references/analysis-prompts.md",
+      "sha256": "2a07da931bc0508dd1f46cccafd205c19387336cba2de35a6db08b4ba88e5eec",
+      "source_git_blob_sha": "a7e9a10df80b51d0e2612dce3627daf18275f7dc",
+      "source_git_mode": "100644",
+      "bytes": 6579
+    },
+    {
+      "source_path": "wispr-analytics/references/live-transcription.md",
+      "sha256": "9731bd998f721e641b218d070e15d00028d402ca5c9b090dd43aee265fc240fa",
+      "source_git_blob_sha": "1e64cc4492596b685b7bf9ed455a3c57945d23c6",
+      "source_git_mode": "100644",
+      "bytes": 8163
+    },
+    {
+      "source_path": "wispr-analytics/scripts/analyze_voice.py",
+      "sha256": "193e93c77f97ff56575c7c7177dfcc16930900eb5b8337f7c7f9f544276ea819",
+      "source_git_blob_sha": "3d07a331904d1f8aefdb4cd7c6e77ba64fcb1bf1",
+      "source_git_mode": "100644",
+      "bytes": 4420
+    },
+    {
+      "source_path": "wispr-analytics/scripts/extract_prosody.py",
+      "sha256": "7c98c3a827f54a16c5840c442e049021d07fbbb4047899c29bdb39325c94e529",
+      "source_git_blob_sha": "cc4de78ec46e845fdf9ca5b348faefbac4a24b20",
+      "source_git_mode": "100644",
+      "bytes": 20188
+    },
+    {
+      "source_path": "wispr-analytics/scripts/extract_wispr.py",
+      "sha256": "4e30aaa65fa0724f2dd089dbf871bc9b1df3c5ba11bfe40f318157b3bb1d2600",
+      "source_git_blob_sha": "b7d681b5828aef4c49b3ef03caf909de0e0cc2fd",
+      "source_git_mode": "100644",
+      "bytes": 12143
+    },
+    {
+      "source_path": "wispr-analytics/scripts/live_wispr.py",
+      "sha256": "a850892d29b15c56cf6d570bce41602900123309fc0de1e4d6fe4f6f8f7ab954",
+      "source_git_blob_sha": "99a0ce2fd5637674e441491788a19001825ce5f6",
+      "source_git_mode": "100644",
+      "bytes": 11949
+    },
+    {
+      "source_path": "wispr-analytics/scripts/test_live_wispr.py",
+      "sha256": "e885b6206b0895bcc179cd73129cee5416336ab84c609568db925900b69d05b1",
+      "source_git_blob_sha": "f93dc330b1cb246cb82d3177a4586085a0378b24",
+      "source_git_mode": "100644",
+      "bytes": 3855
+    },
+    {
+      "source_path": "wispr-analytics/scripts/voice_commands.py",
+      "sha256": "8de529a8e6c298b3db34c8dc3728534170e9bea678a5ff8af3f8207440df5202",
+      "source_git_blob_sha": "f43712309d750b4e15504e0e685d92a72cbcb897",
+      "source_git_mode": "100644",
+      "bytes": 2432
+    },
+    {
+      "source_path": "wispr-analytics/scripts/wispr_dictionary.py",
+      "sha256": "c8c81f1fc1cbfcff3ddca2da7bb8b40180d52bdb19f6ba52023e14d462c7a308",
+      "source_git_blob_sha": "b84857b55d3a0ecfe73ac2b6d27b38c0b06a586c",
+      "source_git_mode": "100644",
+      "bytes": 22147
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

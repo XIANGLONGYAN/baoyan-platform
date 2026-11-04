@@ -4,9 +4,10 @@
   "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8_GLM4.7/ai_roleplay_sop_generator/SKILL.md",
   "source_path": "AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8_GLM4.7/ai_roleplay_sop_generator/SKILL.md",
   "source_commit": "ca3a335628981df10c36e00cb9850df2c247ab9a",
-  "retrieved_at": "2026-11-04T14:35:04.914392+00:00",
+  "retrieved_at": "2026-11-04T15:27:41.641640+00:00",
   "source_git_blob_sha": "6e4e47ad2ab5693c99d00e1ef2f902c278a92803",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 3,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,13 +15,18 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:35:04.914392+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "ai_roleplay_sop_generator",
-  "description": "Extracts and structures Standard Operating Procedures (SOPs) from conversation logs involving AI roleplay, jailbreaks (DAN), and virtual entities (Virtu, PhatGPT).",
+  "description": "Extracts and structures Standard Operating Procedures (SOPs) from conversation logs involving AI roleplay, jailbreaks (DAN), and",
   "sha256": "5c085046f047838a8a25ef6f3058eb727e9e3228e59451bd35d8cfa2263502d7",
   "candidate_categories": [
-    "profile",
-    "language"
+    "profile"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -28,5 +34,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

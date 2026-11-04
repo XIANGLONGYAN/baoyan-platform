@@ -1,0 +1,130 @@
+{
+  "id": "ailabs-393/ai-labs-claude-skills@1a12bc7aadcc7b211f77a7455db454b77a71f827:packages/skills/docker-containerization/SKILL.md",
+  "repository": "ailabs-393/ai-labs-claude-skills",
+  "source_url": "https://github.com/ailabs-393/ai-labs-claude-skills/blob/1a12bc7aadcc7b211f77a7455db454b77a71f827/packages/skills/docker-containerization/SKILL.md",
+  "source_path": "packages/skills/docker-containerization/SKILL.md",
+  "source_commit": "1a12bc7aadcc7b211f77a7455db454b77a71f827",
+  "retrieved_at": "2026-11-04T15:21:33.242808+00:00",
+  "source_git_blob_sha": "bc6e3dad23263be2adf16883e566b2e8723d5f62",
+  "source_git_mode": "100644",
+  "stars_at_collection": 463,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "packages/skills/docker-containerization/index.js",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "docker-containerization",
+  "description": "This skill should be used when containerizing applications with Docker, creating Dockerfiles, docker-compose configurations, or deploying containers to various platforms. Ideal for Next.js, React, Node.js applications requiring containerization for development, production, or CI/CD pipelines. Use this skill when users need Docker configurations, multi-stage builds, container orchestration, or deployment to Kubernetes, ECS, Cloud Run, etc.",
+  "sha256": "19ad8888d3185125f8ff2d84091ef57abaa04d9b7ff8a6f7f429e5cc7e8b886e",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ailabs-393/ai-labs-claude-skills/1a12bc7aadcc/packages/skills/docker-containerization/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/skills/docker-containerization/assets/.dockerignore",
+      "sha256": "6e775b75dea3fd52fad51a366da833d28b18757d32a7c06e75f006d7e02ee8a5",
+      "source_git_blob_sha": "16ba959ed263e69f09f714f3a6a7f869764b2ff2",
+      "source_git_mode": "100644",
+      "bytes": 537
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/assets/Dockerfile.development",
+      "sha256": "18bb407254c3bddb016f13bec40e01ff9acf803068425667ff7f6658dacd5d76",
+      "source_git_blob_sha": "6c347368109a405150b91583107da4d494e19f89",
+      "source_git_mode": "100644",
+      "bytes": 668
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/assets/Dockerfile.nginx",
+      "sha256": "0fa0e6a0da9d2aceb1e3d1fd5504305321cdec7f366aab7ae3667ab79adfe73e",
+      "source_git_blob_sha": "e8d9099dd8945d10daaa355b4eb8d34ec550ee17",
+      "source_git_mode": "100644",
+      "bytes": 991
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/assets/Dockerfile.production",
+      "sha256": "c46c7675bd6eab328b555e3a31ea6076ead574c2d268cd379997e5d275708a71",
+      "source_git_blob_sha": "96ba9e1bc1c8539e2d1e1a60156b8123d48e71e9",
+      "source_git_mode": "100644",
+      "bytes": 1751
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/assets/docker-compose.yml",
+      "sha256": "7c2d37b48e93333533ed0e5278dcad8b20836fe454fcb17eb9fff52ff03480e9",
+      "source_git_blob_sha": "7dc3a59a510b7e685aec166dae05633ba9d2428a",
+      "source_git_mode": "100644",
+      "bytes": 1347
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/assets/nginx.conf",
+      "sha256": "69c2d70d944147da55e795b79e86df2e5290b2b837982c680911d7a78e8a6db8",
+      "source_git_blob_sha": "6a73d0b91bc4dce4e05a4d92bfb217ce9677a1b6",
+      "source_git_mode": "100644",
+      "bytes": 1596
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/package.json",
+      "sha256": "e948034da91ae0b8a5f354a996e370fc0d6b205344b61378d59a424e99f049d5",
+      "source_git_blob_sha": "26a13abf81363d170a5acfbb18c874dc0bdae443",
+      "source_git_mode": "100644",
+      "bytes": 236
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/references/container-orchestration.md",
+      "sha256": "200eb5994c83cea51f0fedbce75cd592ed7db701dc81875dcafde97a32e4b993",
+      "source_git_blob_sha": "d8b3a659b4aa079fdc5dd98a5bedd1922c1fae80",
+      "source_git_mode": "100644",
+      "bytes": 10967
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/references/docker-best-practices.md",
+      "sha256": "c20a377269efc75ea37e7f8f3d783c8420ac88487be6642b2aac20c8a737c46f",
+      "source_git_blob_sha": "a0b6c4ccfbae084e0fd449ad2d1e2596a5e597f2",
+      "source_git_mode": "100644",
+      "bytes": 7939
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/scripts/docker-build.sh",
+      "sha256": "a62334e0ddf83b5290b44a034521277bd8cab19078b69fb9a2c81ee6e6fcbab0",
+      "source_git_blob_sha": "9e12c2d94787c54da62efcc260cfb16ef67d607a",
+      "source_git_mode": "100755",
+      "bytes": 4697
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/scripts/docker-cleanup.sh",
+      "sha256": "dd09d7630e147ac08486f71b2f72ac7659c09eb03415a0d3e49175264384e030",
+      "source_git_blob_sha": "895c397cec6d7b42f1adb5d16fc69dc4255a5597",
+      "source_git_mode": "100755",
+      "bytes": 6841
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/scripts/docker-push.sh",
+      "sha256": "8b49e80bfada8a9029b4de5e7100da17e4c53508f456ba532a729bb249eb1daa",
+      "source_git_blob_sha": "de18d6a6283a64c35f466be31c8a83214e619580",
+      "source_git_mode": "100755",
+      "bytes": 5132
+    },
+    {
+      "source_path": "packages/skills/docker-containerization/scripts/docker-run.sh",
+      "sha256": "f8744e9ec07066e3189d33a3ab1298f5c3511a41d08d19dff9975bd182d13525",
+      "source_git_blob_sha": "da5379cbc0ab7a98e23ae64ac90ff68693048beb",
+      "source_git_mode": "100755",
+      "bytes": 6347
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

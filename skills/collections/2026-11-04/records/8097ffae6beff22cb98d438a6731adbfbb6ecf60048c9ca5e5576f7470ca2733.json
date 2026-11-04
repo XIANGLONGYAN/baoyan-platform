@@ -1,0 +1,63 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/research-lookup/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/research-lookup/SKILL.md",
+  "source_path": "skills/research-lookup/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:39:14.221360+00:00",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv",
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-lookup",
+  "description": "Compiles current scholarly evidence for a scientific manuscript or research brief when the user explicitly asks to gather literature, references, background evidence, competing findings, or a manuscript research packet. Uses Parallel Search by default, Parallel Extract for source retrieval, Parallel Research for explicitly deep/exhaustive work, optional explicit Parallel Chat, and optional Perplexity only when requested or allowed as a failure fallback.",
+  "sha256": "8da1618350bf3434e4569a180a15b7241a50118ee9b79bccc514fa1bf3b4a102",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/research-lookup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-lookup/README.md",
+      "sha256": "279299d1307e84d126f90c055d2635780ceef1478af6b3668122b14e41cf53af"
+    },
+    {
+      "source_path": "skills/research-lookup/references/api-contracts.md",
+      "sha256": "4df0e547770fbccabb7a31d8c68a3a81343ce4f355eb6bb2c517ec3dd6d02b6f"
+    },
+    {
+      "source_path": "skills/research-lookup/scripts/manuscript_packet.py",
+      "sha256": "604ab0e92b6ba62de10f7a4c3bc52247a5e86e28d9e26c07fb49d215302f91cf"
+    },
+    {
+      "source_path": "skills/research-lookup/scripts/research_lookup.py",
+      "sha256": "626cdcd4a89f4c96ed4c117381612872fa5d65f2e1b8a5b6cbef69d5c36b9015"
+    }
+  ],
+  "source_git_blob_sha": "a337950e3425001a2edc93a531fc420d62b65db7",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

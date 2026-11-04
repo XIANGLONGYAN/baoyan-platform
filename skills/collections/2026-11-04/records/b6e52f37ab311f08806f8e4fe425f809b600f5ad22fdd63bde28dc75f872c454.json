@@ -1,0 +1,161 @@
+{
+  "id": "EvoScientist/EvoSkills@4889c2270af5f9a7658bb6a6709bf37040902006:skills/paper-graph/SKILL.md",
+  "repository": "EvoScientist/EvoSkills",
+  "source_url": "https://github.com/EvoScientist/EvoSkills/blob/4889c2270af5f9a7658bb6a6709bf37040902006/skills/paper-graph/SKILL.md",
+  "source_path": "skills/paper-graph/SKILL.md",
+  "source_commit": "4889c2270af5f9a7658bb6a6709bf37040902006",
+  "retrieved_at": "2026-11-04T16:09:17.015596+00:00",
+  "source_git_blob_sha": "d57a3acd6b3df287595e5582d96395d4d17ec7f5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 483,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:planning:task planning"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-graph",
+  "description": "Map the genealogical lineage and historical progression of a research field. Visualize how earlier technical challenges led to later approaches and improvements, producing a Markdown report with embedded Mermaid diagrams. Trigger when the user asks for a topic's developmental trajectory, a model's family tree, significant predecessors or follow-ups to a seed paper, or how a research line matured over time. Do not trigger for inventories of datasets, benchmarks, libraries, or other artifacts; finding one latest paper; simple keyword search; one-paper summaries; or head-to-head comparisons. Use this skill for chronological synthesis across multiple works, not for bibliography cataloging or one-off retrieval.",
+  "sha256": "5048c4abe179975a47d31d3044f9b33364068b528d145110f82064f5dc547d28",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EvoScientist/EvoSkills/4889c2270af5/skills/paper-graph/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-graph/references/audit_edge.md",
+      "sha256": "67229a75da1ce3563c087163857579d5b032e6f625bede19e078f0398f922e4c",
+      "source_git_blob_sha": "be7b69ab57559fb8b082a2942950a45eb523dfda",
+      "source_git_mode": "100644",
+      "bytes": 2853
+    },
+    {
+      "source_path": "skills/paper-graph/references/classify.md",
+      "sha256": "4a10590c91781e34041f8d2d7b3c561cf363a383dba9387e270b533b5842555b",
+      "source_git_blob_sha": "8aa90b9206967b49ccc5ada4540f7b605bb11d33",
+      "source_git_mode": "100644",
+      "bytes": 1791
+    },
+    {
+      "source_path": "skills/paper-graph/references/detail.md",
+      "sha256": "e295f35d83bf391ad4baff9e2f5d2ace90016e22651258193dfc4d41517f7fe3",
+      "source_git_blob_sha": "11163068d2115b46237595fd20519a8f7e4a5e43",
+      "source_git_mode": "100644",
+      "bytes": 5398
+    },
+    {
+      "source_path": "skills/paper-graph/references/outline.md",
+      "sha256": "5e31e4b21c352f69a3a8051482ce1f67f69fff4c1b6e72af048172cbb4b87df8",
+      "source_git_blob_sha": "a0edba06c22c0cdc8c0dc2f99957cb9a5d12267e",
+      "source_git_mode": "100644",
+      "bytes": 2837
+    },
+    {
+      "source_path": "skills/paper-graph/references/parse_query.md",
+      "sha256": "99acbbd18756c0fcc47df397e0f5ae4a2c18440ce280a042488817ead5279c03",
+      "source_git_blob_sha": "388ed8d0cebbb89c8673bb80018321c5c8e9ecf4",
+      "source_git_mode": "100644",
+      "bytes": 1974
+    },
+    {
+      "source_path": "skills/paper-graph/references/seed_paper_block.md",
+      "sha256": "dbaf8d06204306956e10e5144062c5a0ca321cf3848fcdf99a068f7a3304db5b",
+      "source_git_blob_sha": "ea13a4e2223d09bcf57905f6c14c6e55d8d13c4a",
+      "source_git_mode": "100644",
+      "bytes": 87
+    },
+    {
+      "source_path": "skills/paper-graph/requirements.txt",
+      "sha256": "7336a663d7f48cfdbf13528b28858ded9b2438ad9fd9d5ea3335527d68199dc4",
+      "source_git_blob_sha": "1476fdd80fad7d5b850a47599cc1f41e5bc67f70",
+      "source_git_mode": "100644",
+      "bytes": 47
+    },
+    {
+      "source_path": "skills/paper-graph/scripts/audit.py",
+      "sha256": "c5a3e3248f1ad2f4f56e39d005ce4ec262f81bb92ac4027c67ab9d8a77b0c8ea",
+      "source_git_blob_sha": "d67eff99c7ee38f873d58279c644b4ad356fb355",
+      "source_git_mode": "100644",
+      "bytes": 8154
+    },
+    {
+      "source_path": "skills/paper-graph/scripts/cli.py",
+      "sha256": "73b8b944a71326f5601d925af4802134dbec92f128453a6aa859ab3a3cab1233",
+      "source_git_blob_sha": "627db4da9d36e96c7d7565770e354f0382ed2a77",
+      "source_git_mode": "100644",
+      "bytes": 54374
+    },
+    {
+      "source_path": "skills/paper-graph/scripts/config.py",
+      "sha256": "dd66efab0e1c3b4d204c4f112a86d5e245ecc8f0a4fc52337611e7d8a662f87f",
+      "source_git_blob_sha": "db1f72da097c495beb6663e4de8fa44542aa3cfa",
+      "source_git_mode": "100644",
+      "bytes": 2629
+    },
+    {
+      "source_path": "skills/paper-graph/scripts/deepxiv_client.py",
+      "sha256": "c41433ac1c0f101c3102857fc924705071462e9cfc0c61e4d8d2715c00e12ecb",
+      "source_git_blob_sha": "ce86adae3ef62253d198e66cb6e581909d9286c6",
+      "source_git_mode": "100644",
+      "bytes": 5024
+    },
+    {
+      "source_path": "skills/paper-graph/scripts/logger.py",
+      "sha256": "c11b71f2f63e8e58f71eb1dba734eca666d55632a9a38ffc22a942415ccef85f",
+      "source_git_blob_sha": "006bb653a97b94eccda25610de0735414e6d346c",
+      "source_git_mode": "100644",
+      "bytes": 5566
+    },
+    {
+      "source_path": "skills/paper-graph/scripts/mermaid.py",
+      "sha256": "9b3bd310a66b59b23d02b396b87862d4ac13e6cff4de7ae8637f69f2a464afbd",
+      "source_git_blob_sha": "8da189e711f82cc642d918dfdd449947a58f4745",
+      "source_git_mode": "100644",
+      "bytes": 31852
+    },
+    {
+      "source_path": "skills/paper-graph/scripts/paper_md.py",
+      "sha256": "5e4204a02c905047a35c5ceba0014491a3727a84e92e88f39a09a20b56138d66",
+      "source_git_blob_sha": "bc97b00c59ba23302c3cef462eecf82e93fadac5",
+      "source_git_mode": "100644",
+      "bytes": 6957
+    },
+    {
+      "source_path": "skills/paper-graph/scripts/pipeline.py",
+      "sha256": "431660897c62244b5a1508efae2647e54eb8facfb9bc038d26465ea0229cef37",
+      "source_git_blob_sha": "92a2ec04a703b8c9ea322ca82cbfccc54bf25321",
+      "source_git_mode": "100644",
+      "bytes": 23182
+    },
+    {
+      "source_path": "skills/paper-graph/scripts/prompts.py",
+      "sha256": "6c9b15eaf342a69594892238f406bc4c5dd418aa7a194c747ccbb62153650092",
+      "source_git_blob_sha": "9550f94779bad5af40a57fb80599419e0cf092a2",
+      "source_git_mode": "100644",
+      "bytes": 950
+    },
+    {
+      "source_path": "skills/paper-graph/scripts/web_api.py",
+      "sha256": "55764f953bd11fd659164310b749009ffc048800aa8fff3282ebf057464111f0",
+      "source_git_blob_sha": "8318d444d55cccb7d5a36ea4e5ad858620c5d247",
+      "source_git_mode": "100644",
+      "bytes": 9175
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

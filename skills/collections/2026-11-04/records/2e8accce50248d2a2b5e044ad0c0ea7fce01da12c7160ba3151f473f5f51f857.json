@@ -1,0 +1,76 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Evidence Insight/reference-retrieval-skill/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Evidence Insight/reference-retrieval-skill/SKILL.md",
+  "source_path": "scientific-skills/Evidence Insight/reference-retrieval-skill/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:30:29.335824+00:00",
+  "source_git_blob_sha": "9dbece4df7e527b41eb4e3ddbafcc693702b8456",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "reference-retrieval-skill",
+  "description": "Based on user input, directly find relevant literature or automatically construct PubMed Boolean search queries to retrieve and filter references suitable for citation. Applicable for quickly finding high-quality evidence on specific topics and completing reference lists.",
+  "sha256": "b44ac6b480ef3c220c5da90b1ad6c49ce9b089126780788d6d18f7c4836c3911",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Evidence Insight/reference-retrieval-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Evidence Insight/reference-retrieval-skill/POLISH_CHANGELOG.md",
+      "sha256": "a052f18c64eabca2a2cea29930ca5a8d17a613c0c20fff0225cdf004f85c8eaa",
+      "source_git_blob_sha": "266624d2ed7bacec30623d67656c092d26968c09",
+      "source_git_mode": "100644",
+      "bytes": 613
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/reference-retrieval-skill/eval_report_reference-retrieval-skill_result.json",
+      "sha256": "2cec4437908443e067ec78f6d701be8cfa3ca6b65b16675d0fa52ce593e745fd",
+      "source_git_blob_sha": "2538113af17811aecfd4c29aceb562174fed603c",
+      "source_git_mode": "100644",
+      "bytes": 8782
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/reference-retrieval-skill/scripts/litsense_search.py",
+      "sha256": "de02aa9c112b44537ebc81a169483d9137ed00aabad0809d55426b1a40841fb5",
+      "source_git_blob_sha": "c30d909c96f2682a49bb12d3d7b59cad714bda64",
+      "source_git_mode": "100644",
+      "bytes": 2247
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/reference-retrieval-skill/scripts/pubmed_search.py",
+      "sha256": "a66bd23ebbc884cc4675a44471066aa9a2903fd0b939ec04a70ddf016ed285c2",
+      "source_git_blob_sha": "239f4d73284312fdecd360005685a30c1ff3fec1",
+      "source_git_mode": "100644",
+      "bytes": 1827
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/reference-retrieval-skill/scripts/utils.py",
+      "sha256": "e61dab5f61bc95803bf1a659aaf8d83d83eb8a724b119eae66031625b666ca0d",
+      "source_git_blob_sha": "1d401953f40f90f00c3cc54cab04e2af8411e047",
+      "source_git_mode": "100644",
+      "bytes": 5707
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "guia-matthieu/clawfu-skills@4108f5c010ccaa8b5707fa05ca1d888ae167e548:skills/automation/content-repurposer/SKILL.md",
+  "repository": "guia-matthieu/clawfu-skills",
+  "source_url": "https://github.com/guia-matthieu/clawfu-skills/blob/4108f5c010ccaa8b5707fa05ca1d888ae167e548/skills/automation/content-repurposer/SKILL.md",
+  "source_path": "skills/automation/content-repurposer/SKILL.md",
+  "source_commit": "4108f5c010ccaa8b5707fa05ca1d888ae167e548",
+  "retrieved_at": "2026-11-04T17:56:20.329368+00:00",
+  "source_git_blob_sha": "ab28634a6671659fb3fe9b7ba50e8bdf3c15c2c2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 150,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/content/copywriting-schwartz",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "content-repurposer",
+  "description": "Transform long-form content into multiple short-form pieces. Use when: converting podcast to social posts; extracting Twitter threads from blog posts; pulling quotes from transcripts; creating content variants from single source",
+  "sha256": "cd4b20eacc6529857e219e33358faf5a83563fdf41681671ed29730c9413018f",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/guia-matthieu/clawfu-skills/4108f5c010cc/skills/automation/content-repurposer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/automation/content-repurposer/scripts/main.py",
+      "sha256": "cd4ed4cd5c3b5a53d7432a8a5bb8caa751390b633b2e27e1877af374c5be9632",
+      "source_git_blob_sha": "adcb74f37f304d20fd81b785523c32b282162571",
+      "source_git_mode": "100644",
+      "bytes": 11129
+    },
+    {
+      "source_path": "skills/automation/content-repurposer/scripts/requirements.txt",
+      "sha256": "27a826ccfb203992725797e58466246b6e479d864bfe2c92552d5870ce06a861",
+      "source_git_blob_sha": "aaed082a98e58396386dc135164ea4a3cb2f7275",
+      "source_git_mode": "100644",
+      "bytes": 59
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

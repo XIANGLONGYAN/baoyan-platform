@@ -1,0 +1,50 @@
+{
+  "id": "ellmos-ai/skills@65b7592fdaaef5eaec42e71e893f5259778f730f:skills/dev/compare-race/SKILL.md",
+  "repository": "ellmos-ai/skills",
+  "source_url": "https://github.com/ellmos-ai/skills/blob/65b7592fdaaef5eaec42e71e893f5259778f730f/skills/dev/compare-race/SKILL.md",
+  "source_path": "skills/dev/compare-race/SKILL.md",
+  "source_commit": "65b7592fdaaef5eaec42e71e893f5259778f730f",
+  "retrieved_at": "2026-11-04T15:52:56.910629+00:00",
+  "source_git_blob_sha": "092a965c98e88d4758592d5b2249910bc47117ba",
+  "source_git_mode": "100644",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-1:decision:weighted decision matrix"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "compare-race",
+  "description": "Use when the user wants to send the same prompt to several LLMs and compare the answers - sequentially (stopwatch, clean per-lane timing) or in parallel (true race), with optional repetitions per model, judged by the starting model across quality, correctness, completeness, instruction fidelity and latency (time is only one dimension). Triggers on /compare-race, 'model race', 'vergleiche modelle', 'gleicher prompt an mehrere modelle'.",
+  "sha256": "eef2d1e681ca3ed6c7fe63a8a36535632cf48a7b990fd8d944c8ef42ea046750",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ellmos-ai/skills/65b7592fdaae/skills/dev/compare-race/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/dev/compare-race/SKILL.en.md",
+      "sha256": "b0e1ed96ef2876500e21d910b6bcc1c5348764ee1c0f64f9f94d402c7e2e638c",
+      "source_git_blob_sha": "10a8a4610f07976d6aa05aa95b8a1101f1c9392d",
+      "source_git_mode": "100644",
+      "bytes": 3143
+    },
+    {
+      "source_path": "skills/dev/compare-race/banner.png",
+      "sha256": "e56167f62b60e48040f50c082d4cd2e80e6c303e117ef1e138c221725fd5d005",
+      "source_git_blob_sha": "a64e7752e90ae97068d9dd1df115f35042a7447a",
+      "source_git_mode": "100644",
+      "bytes": 453938
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

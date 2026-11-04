@@ -1,0 +1,149 @@
+{
+  "id": "joshua-zyy/academic-paper-writer@6fceefd7fd9e62db530499dad4c7ca732e0c60c1:skills/academic-figure/SKILL.md",
+  "repository": "joshua-zyy/academic-paper-writer",
+  "source_url": "https://github.com/joshua-zyy/academic-paper-writer/blob/6fceefd7fd9e62db530499dad4c7ca732e0c60c1/skills/academic-figure/SKILL.md",
+  "source_path": "skills/academic-figure/SKILL.md",
+  "source_commit": "6fceefd7fd9e62db530499dad4c7ca732e0c60c1",
+  "retrieved_at": "2026-11-04T15:37:18.046611+00:00",
+  "source_git_blob_sha": "2c618ccbbe864f57122f906390967dbb47918d63",
+  "source_git_mode": "100644",
+  "stars_at_collection": 116,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-figure",
+  "description": "Create, revise, or audit academic data/result figures for CS/AI/ML papers. Data/result plots default to Python-generated editable SVG with CS/AI/ML-specific design rules for benchmarks, ablations, training dynamics, robustness, diagnostics, distributions, confusion matrices, and efficiency tradeoffs. Use when: generating plots from experiment results or numeric data, auditing publication figures, suggesting data-driven figure types, revising chart colors/layouts/labels, or preparing figure QA reports. Model framework diagrams, architecture diagrams, overview diagrams, and complex mechanism schematics are outside this skill's automatic drawing scope; provide only manual figure requirements or caption/blueprint notes when needed. Triggers on: 绘图, figure, chart, 画图, 实验图, 训练曲线, 消融实验, 对比图, 混淆矩阵, 结果图, 性能图, 鲁棒性图, 效率图, plot, publication figure, 数据可视化, generate plot, figure blueprint, 建议图表类型, figure audit, 审查图表, figure revision, 修改图表.",
+  "sha256": "c27d4257fbcac3c6fe4a6a80c56b410e02e9e33410821df70e687f4480ce6933",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/joshua-zyy/academic-paper-writer/6fceefd7fd9e/skills/academic-figure/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/academic-figure/agents/figure_agent.md",
+      "sha256": "d4032f56bda3df8d3a50b5c61e5388e5c052e009b52428c743281024975825ca",
+      "source_git_blob_sha": "514f1be55b55e680bc1b654986a55cb06c3e7535",
+      "source_git_mode": "100644",
+      "bytes": 7713
+    },
+    {
+      "source_path": "skills/academic-figure/manifest.yaml",
+      "sha256": "700717dd6732b9a8a4e793479e85282426958d78c86804f1666024fdc31546ca",
+      "source_git_blob_sha": "9b61a6f4282f815bb7fa2d14a9f2df598eeb937c",
+      "source_git_mode": "100644",
+      "bytes": 2222
+    },
+    {
+      "source_path": "skills/academic-figure/references/api.md",
+      "sha256": "38a07521a9d417fe7fcbb1f0b46b355f250d664c3aaf6153d9f2143bf89aaad0",
+      "source_git_blob_sha": "09c041cd43a69c1a093c759dc1e37f7922720a2e",
+      "source_git_mode": "100644",
+      "bytes": 10426
+    },
+    {
+      "source_path": "skills/academic-figure/references/chart-types.md",
+      "sha256": "a29ecb8cef8832d7bfae4472149e6e6c1cb9051b44775df5abe2a59b45f05f26",
+      "source_git_blob_sha": "26c3a12ff832697af6f7ee8064c7f0441b63b634",
+      "source_git_mode": "100644",
+      "bytes": 4775
+    },
+    {
+      "source_path": "skills/academic-figure/references/cs-ai-chart-design-patterns.md",
+      "sha256": "042b9b4045d7ee6050353f942684147e3fe889b1a0d9ae43ca4647d1d46e5906",
+      "source_git_blob_sha": "ec72b370136f53beb46d0d302899ed69f479be81",
+      "source_git_mode": "100644",
+      "bytes": 4799
+    },
+    {
+      "source_path": "skills/academic-figure/references/design-theory.md",
+      "sha256": "8dd066054a2946cbcbc7fc91af3a81d8c7e5de93428d6c756ab36518a55bc53d",
+      "source_git_blob_sha": "b98cdbfa9bcfd725fcbc70e9930c9d376667dd3f",
+      "source_git_mode": "100644",
+      "bytes": 4698
+    },
+    {
+      "source_path": "skills/academic-figure/references/figure-contract.md",
+      "sha256": "7a24f97a756faccf7d57f2aa912707d2ee220d8311e7123e558ff097aa56f3f3",
+      "source_git_blob_sha": "a25e278de9bca786fffbacee5429d65dce834985",
+      "source_git_mode": "100644",
+      "bytes": 2137
+    },
+    {
+      "source_path": "skills/academic-figure/references/qa-contract.md",
+      "sha256": "fd2ce2048b97361d19cb4d6075eda6afa97dba5dca008f531a5e9e3ef79eb277",
+      "source_git_blob_sha": "6e0d47952edd58698a01945bc1be302f1aa71e89",
+      "source_git_mode": "100644",
+      "bytes": 1754
+    },
+    {
+      "source_path": "skills/academic-figure/references/tutorials.md",
+      "sha256": "c002356ea9e6759b591135334dcaf587268993c12a14725e723fd6d082cb8005",
+      "source_git_blob_sha": "0a355365f892ec23e52a5b219a10483c74018a9f",
+      "source_git_mode": "100644",
+      "bytes": 4757
+    },
+    {
+      "source_path": "skills/academic-figure/references/workflow-chart-from-data.md",
+      "sha256": "d7778c123560fd82c7613c1d547b0427b10628496a528a2b99f871473db82855",
+      "source_git_blob_sha": "05880d23d9e7f1c3c6679c9d09344a05ec12145f",
+      "source_git_mode": "100644",
+      "bytes": 5784
+    },
+    {
+      "source_path": "skills/academic-figure/scripts/chart_template.py",
+      "sha256": "6fae949ffc5c4023a7dc0ebe3c64b519b1049ab00c2e7c03bafa8f72b7e591e0",
+      "source_git_blob_sha": "fae853586a76c945383cfea6209e3c1b4a0b07c9",
+      "source_git_mode": "100644",
+      "bytes": 9013
+    },
+    {
+      "source_path": "skills/academic-figure/scripts/qa_figure.py",
+      "sha256": "98a44214499a3db56218baa01eecc05f800e0483db720df926ab0b452a4eae73",
+      "source_git_blob_sha": "3f991edb2597ec5e0c456e2b75c03c08deb701a6",
+      "source_git_mode": "100644",
+      "bytes": 5982
+    },
+    {
+      "source_path": "skills/academic-figure/static/core/anti-patterns.md",
+      "sha256": "f073ca54bff86e4cf456bb7759357fd71941e561cfbbece926b99c1bf8b5c20a",
+      "source_git_blob_sha": "94e72f408195753b226a179b34ca0c575ebb51b0",
+      "source_git_mode": "100644",
+      "bytes": 897
+    },
+    {
+      "source_path": "skills/academic-figure/static/core/output-contract.md",
+      "sha256": "6ddc3ffad2dfd1086426ee2fef437702bbdc13ae26bb88bd9b306bae29f8edc7",
+      "source_git_blob_sha": "553f770fd8f13beeab91821b75f523419b1f8a59",
+      "source_git_mode": "100644",
+      "bytes": 854
+    },
+    {
+      "source_path": "skills/academic-figure/static/core/red-lines.md",
+      "sha256": "ee6cb23a23d1d19884edec807b0fc41274d0530c0ca37420505c802a94740124",
+      "source_git_blob_sha": "6b59a3fdb5341522a5cb83963c58c51f90e1180c",
+      "source_git_mode": "100644",
+      "bytes": 941
+    },
+    {
+      "source_path": "skills/academic-figure/static/core/stance.md",
+      "sha256": "09078db6e72ee3b690715233e74e9118c65ca291f5868e54d5c8d97bc8f21852",
+      "source_git_blob_sha": "905fc6cd6a93348feb6758d361476e2ec7dcbf5d",
+      "source_git_mode": "100644",
+      "bytes": 3753
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

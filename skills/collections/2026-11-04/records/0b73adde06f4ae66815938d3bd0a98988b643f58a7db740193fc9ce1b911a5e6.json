@@ -1,0 +1,66 @@
+{
+  "id": "sgl-project/sglang@fd19cfb660f42bd3ceb6df7598bd343572e30d2c:python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md",
+  "repository": "sgl-project/sglang",
+  "source_url": "https://github.com/sgl-project/sglang/blob/fd19cfb660f42bd3ceb6df7598bd343572e30d2c/python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md",
+  "source_path": "python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md",
+  "source_commit": "fd19cfb660f42bd3ceb6df7598bd343572e30d2c",
+  "retrieved_at": "2026-11-04T16:41:04.153359+00:00",
+  "source_git_blob_sha": "e908e7cd092478ac3f5dce473a4d6d866633f6e0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 38453,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:outreach:professor outreach"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sglang-diffusion-benchmark-profile",
+  "description": "Use when benchmarking denoise latency or profiling a diffusion bottleneck in SGLang.",
+  "sha256": "b2a840a8ac8b2507ab4bab3f6404b255028c615af9d9654b0858e506607ab4fe",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/sgl-project/sglang/fd19cfb660f4/python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md",
+      "sha256": "d2e60ce7770c0cad512b22672420a18a407429e61e456dab2fd194a70575cbde",
+      "source_git_blob_sha": "f672349cc86053141ddcdabe31b68c9182548b7f",
+      "source_git_mode": "100644",
+      "bytes": 47507
+    },
+    {
+      "source_path": "python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md",
+      "sha256": "1e7578c4f0d91bd0531c29052c77076220952b7502a0dbe53b2be5a8e5d6e3fe",
+      "source_git_blob_sha": "67157853b7a9b4e9ebe8ae816ba9668f85816754",
+      "source_git_mode": "100644",
+      "bytes": 48021
+    },
+    {
+      "source_path": "python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/scripts/bench_diffusion_denoise.py",
+      "sha256": "58e369bb64e70cd1c1e2697ad6c42e8ea20499335d585657a7e5cc23078b2073",
+      "source_git_blob_sha": "4ed6217de53ea8a517d1437a0d4a91d7a8c89914",
+      "source_git_mode": "100755",
+      "bytes": 86487
+    },
+    {
+      "source_path": "python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/scripts/diffusion_skill_env.py",
+      "sha256": "954edd99aee9c75fb844ccd4e97b126ff4d4bd5c524b51fdc0577093ab72699f",
+      "source_git_blob_sha": "1bf8e5c550ab02d56a4106a22733ce62755dd7a3",
+      "source_git_mode": "100644",
+      "bytes": 5521
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

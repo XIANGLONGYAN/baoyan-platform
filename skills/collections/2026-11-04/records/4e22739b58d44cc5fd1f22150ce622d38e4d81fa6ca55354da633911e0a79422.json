@@ -4,7 +4,9 @@
   "source_url": "https://github.com/affaan-m/ECC/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/taste-application/SKILL.md",
   "source_path": "skills/taste-application/SKILL.md",
   "source_commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
-  "retrieved_at": "2026-11-04T14:12:38.509014+00:00",
+  "retrieved_at": "2026-11-04T15:16:01.352806+00:00",
+  "source_git_blob_sha": "2e080c2fb7bba8d592c1c915bb1f5c4fea3a83ab",
+  "source_git_mode": "100644",
   "stars_at_collection": 296914,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -14,23 +16,42 @@
     "skills.sh:initial:language:translation",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction",
-    "skills.sh:initial:resume:resume"
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:application_writing:research proposal",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:website monitor",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:academic cv"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "skills/taste-application/scripts/tasteforge/cli.py",
-      "reason": "source_curl_exit_35"
+      "retrieved_at": "2026-11-04T14:12:38.509014+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "taste-application",
   "description": "Generate new video against a distilled style pack and cut it into a finished piece - plan takes from the reference's cut rhythm, generate on fal, grade with the pack's measured LUT, cut at the measured cadence, weave in existing footage, composite overlay plates, mint 3D props, and verify the result numerically. Use when the user wants to make a video in a captured style, supplement existing footage, or assemble generated clips into a real edit.",
   "sha256": "422a07f05e0dfc16a1bcc14895ff6f34891473ddec28981c4fa7986591165d2e",
-  "candidate_categories": [
-    "application_writing"
-  ],
+  "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
@@ -41,319 +62,566 @@
   "resource_files": [
     {
       "source_path": "skills/taste-application/SOURCE.md",
-      "sha256": "9fff1b35e4e191973af3b606929e2e10cd2b21d88ffd433b88d6d52726217608"
+      "sha256": "9fff1b35e4e191973af3b606929e2e10cd2b21d88ffd433b88d6d52726217608",
+      "source_git_blob_sha": "8ba82ddd04fbf7288ccdcefae7f04fe32073e9a4",
+      "source_git_mode": "100644",
+      "bytes": 2169
     },
     {
       "source_path": "skills/taste-application/scripts/.gitignore",
-      "sha256": "12f2522494d1cf04cae13ba51336f3fa772264dba97a559a5a2695942cdb96cf"
+      "sha256": "12f2522494d1cf04cae13ba51336f3fa772264dba97a559a5a2695942cdb96cf",
+      "source_git_blob_sha": "25aacffde02bf79ff2c502176078c9fcbe09870c",
+      "source_git_mode": "100644",
+      "bytes": 25
     },
     {
       "source_path": "skills/taste-application/scripts/HANDOFF-TEMPLATE.md",
-      "sha256": "dd3eb86bd8d05ff93e0fef1610f1ce9befd127036aa0283ba8413e0dba95a281"
+      "sha256": "dd3eb86bd8d05ff93e0fef1610f1ce9befd127036aa0283ba8413e0dba95a281",
+      "source_git_blob_sha": "999773a915148265a97be8ce9fcc2460f4808da6",
+      "source_git_mode": "100644",
+      "bytes": 8665
     },
     {
       "source_path": "skills/taste-application/scripts/LICENSE",
-      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "source_git_blob_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "source_git_mode": "100644",
+      "bytes": 1071
     },
     {
       "source_path": "skills/taste-application/scripts/apply.py",
-      "sha256": "dbafc01568e2a57a8f4467a3aa0a8d2d8b041745ced82467774dcd989942bc14"
+      "sha256": "dbafc01568e2a57a8f4467a3aa0a8d2d8b041745ced82467774dcd989942bc14",
+      "source_git_blob_sha": "6c112d2d9bff820de0464903b6641eba013beb4a",
+      "source_git_mode": "100644",
+      "bytes": 27117
     },
     {
       "source_path": "skills/taste-application/scripts/blender_prop.py",
-      "sha256": "8e1c4c56ac5c6046683a95d668a32b66b5568ca705b21634151c60c2e650b120"
+      "sha256": "8e1c4c56ac5c6046683a95d668a32b66b5568ca705b21634151c60c2e650b120",
+      "source_git_blob_sha": "58b77f9ba2c451cb16d8947c3d6596d5e6b64635",
+      "source_git_mode": "100644",
+      "bytes": 15779
     },
     {
       "source_path": "skills/taste-application/scripts/distill.py",
-      "sha256": "a8e7f5b9077814b750719e4f98198f708d1c3eeddaf8ce6b73045467815400ea"
+      "sha256": "a8e7f5b9077814b750719e4f98198f708d1c3eeddaf8ce6b73045467815400ea",
+      "source_git_blob_sha": "58aae2def1e4befb880ae5d31a84e27266b1cef1",
+      "source_git_mode": "100644",
+      "bytes": 20283
     },
     {
       "source_path": "skills/taste-application/scripts/falapi.py",
-      "sha256": "d52ae50059dc94b1b7d96a6c538c06a4db9509fb0281d770444e38ba1b63d78a"
+      "sha256": "d52ae50059dc94b1b7d96a6c538c06a4db9509fb0281d770444e38ba1b63d78a",
+      "source_git_blob_sha": "77ddeb4025fadb25bcf5ebaf32529ce54207aff1",
+      "source_git_mode": "100644",
+      "bytes": 31178
     },
     {
       "source_path": "skills/taste-application/scripts/forge.py",
-      "sha256": "39487ebfc0dd172946199969864711c5b50bd3ee64ebeaa0cb181d4091245179"
+      "sha256": "39487ebfc0dd172946199969864711c5b50bd3ee64ebeaa0cb181d4091245179",
+      "source_git_blob_sha": "718664d21d619d4016e06cf8a6d8442a3871f818",
+      "source_git_mode": "100644",
+      "bytes": 16845
     },
     {
       "source_path": "skills/taste-application/scripts/mint.py",
-      "sha256": "90dc757f11462ee4b6628a0811a78753de81a7df744fe1adb678bce533b3efaf"
+      "sha256": "90dc757f11462ee4b6628a0811a78753de81a7df744fe1adb678bce533b3efaf",
+      "source_git_blob_sha": "843ef57a1fb3711d298aea612ff4244dca001d02",
+      "source_git_mode": "100644",
+      "bytes": 7979
     },
     {
       "source_path": "skills/taste-application/scripts/mint3d.py",
-      "sha256": "db443c810b0e590dae660b3be3e7244a73ab26a588f705b18a09399a0b93fa42"
+      "sha256": "db443c810b0e590dae660b3be3e7244a73ab26a588f705b18a09399a0b93fa42",
+      "source_git_blob_sha": "4dec5bb1ef7846413d8a2de28624fd12c10925d0",
+      "source_git_mode": "100644",
+      "bytes": 11922
     },
     {
       "source_path": "skills/taste-application/scripts/pipeline.py",
-      "sha256": "1528bde87c5f1193ebda8cb59a63baa2cfaea0e3543cb68d0de0e41c0c0ec2aa"
+      "sha256": "1528bde87c5f1193ebda8cb59a63baa2cfaea0e3543cb68d0de0e41c0c0ec2aa",
+      "source_git_blob_sha": "ea4a2c9b25d0abd09ac5b363c9fe0f0ddab97d45",
+      "source_git_mode": "100644",
+      "bytes": 7342
     },
     {
       "source_path": "skills/taste-application/scripts/pyproject.toml",
-      "sha256": "23c07587d9b7939eee97d44dc4e9ca4648f68e2b597516ed76cd7e01a9a31430"
+      "sha256": "23c07587d9b7939eee97d44dc4e9ca4648f68e2b597516ed76cd7e01a9a31430",
+      "source_git_blob_sha": "51bdb2870e7a5b7dd580a557163358eef223881d",
+      "source_git_mode": "100644",
+      "bytes": 617
     },
     {
       "source_path": "skills/taste-application/scripts/requirements-live.txt",
-      "sha256": "0b799301bdada3bb7f55f486d7d64dc2aad70af45d4eb2051d2db95608d6e216"
+      "sha256": "0b799301bdada3bb7f55f486d7d64dc2aad70af45d4eb2051d2db95608d6e216",
+      "source_git_blob_sha": "6bd430a0d3b0aad064545b8cd34273f780b36555",
+      "source_git_mode": "100644",
+      "bytes": 242
     },
     {
       "source_path": "skills/taste-application/scripts/requirements.txt",
-      "sha256": "d7176637dc3e9469019016f05df36e4c8cebf3a452b0ef2f74a377f707a31c11"
+      "sha256": "d7176637dc3e9469019016f05df36e4c8cebf3a452b0ef2f74a377f707a31c11",
+      "source_git_blob_sha": "35697e829870d7e65820792cec6b6a5040f0a4dc",
+      "source_git_mode": "100644",
+      "bytes": 66
     },
     {
       "source_path": "skills/taste-application/scripts/resolve_ingest.py",
-      "sha256": "744fa2390ce2552c7ebf1ab92a3a122ef69633418ef74fd598d8aa776ad9c19c"
+      "sha256": "744fa2390ce2552c7ebf1ab92a3a122ef69633418ef74fd598d8aa776ad9c19c",
+      "source_git_blob_sha": "6e774da3301b07ed36c41f50e3b1860e8a2a0bb6",
+      "source_git_mode": "100644",
+      "bytes": 19743
     },
     {
       "source_path": "skills/taste-application/scripts/taste/__init__.py",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
     },
     {
       "source_path": "skills/taste-application/scripts/taste/assemble.py",
-      "sha256": "05dbbbc794b83028bc3c3eb1e72165fe156ce5674041b9a2b26c0893a21bdbee"
+      "sha256": "05dbbbc794b83028bc3c3eb1e72165fe156ce5674041b9a2b26c0893a21bdbee",
+      "source_git_blob_sha": "b08a27fa7b17b99e47008b4fd359071c6e768625",
+      "source_git_mode": "100644",
+      "bytes": 11847
     },
     {
       "source_path": "skills/taste-application/scripts/taste/cadence.py",
-      "sha256": "0cbbf74701943b9be8aaed7e026b1a616dbd752f397785b5ed6f67911518fa16"
+      "sha256": "0cbbf74701943b9be8aaed7e026b1a616dbd752f397785b5ed6f67911518fa16",
+      "source_git_blob_sha": "4c3477d87a118d5d1a1f5f9c60289ef3312f79da",
+      "source_git_mode": "100644",
+      "bytes": 11414
     },
     {
       "source_path": "skills/taste-application/scripts/taste/falapi.py",
-      "sha256": "d52ae50059dc94b1b7d96a6c538c06a4db9509fb0281d770444e38ba1b63d78a"
+      "sha256": "d52ae50059dc94b1b7d96a6c538c06a4db9509fb0281d770444e38ba1b63d78a",
+      "source_git_blob_sha": "77ddeb4025fadb25bcf5ebaf32529ce54207aff1",
+      "source_git_mode": "100644",
+      "bytes": 31178
     },
     {
       "source_path": "skills/taste-application/scripts/taste/frames.py",
-      "sha256": "d9bc5f1df87592a9b9b2eae9f286c40048b1208708e36a0ab9841027829fc76b"
+      "sha256": "d9bc5f1df87592a9b9b2eae9f286c40048b1208708e36a0ab9841027829fc76b",
+      "source_git_blob_sha": "3eecf7f29c3afc22a70695881ac81f7b2fe2940d",
+      "source_git_mode": "100644",
+      "bytes": 11985
     },
     {
       "source_path": "skills/taste-application/scripts/taste/grade.py",
-      "sha256": "2e4cfaa6e932dbf6d17875a5fdfc9722ad71c512d75d1e96a3fe8801eb60c906"
+      "sha256": "2e4cfaa6e932dbf6d17875a5fdfc9722ad71c512d75d1e96a3fe8801eb60c906",
+      "source_git_blob_sha": "cd5b3bdb1032f5608d7ff7f96653593b93926c1b",
+      "source_git_mode": "100644",
+      "bytes": 33442
     },
     {
       "source_path": "skills/taste-application/scripts/taste/pack.py",
-      "sha256": "db67cb8459e1335e765070fbf9459c94d72173a49e9dc4a6ddcad98e7dac8813"
+      "sha256": "db67cb8459e1335e765070fbf9459c94d72173a49e9dc4a6ddcad98e7dac8813",
+      "source_git_blob_sha": "f798d6f0fa4e5239db4800fc994a5d5e6133dd2a",
+      "source_git_mode": "100644",
+      "bytes": 5422
     },
     {
       "source_path": "skills/taste-application/scripts/taste/plates.py",
-      "sha256": "2b93a78f9fb17f8558835df3c1e52806097b92dc29918283d667076d95ce3e2b"
+      "sha256": "2b93a78f9fb17f8558835df3c1e52806097b92dc29918283d667076d95ce3e2b",
+      "source_git_blob_sha": "96b73a9874572bf1086eac57126b8f5181672121",
+      "source_git_mode": "100644",
+      "bytes": 9983
     },
     {
       "source_path": "skills/taste-application/scripts/taste/render3d.py",
-      "sha256": "3902b8973c651d80a433730bf54928c4dae9b469c771c9c8f7cc01530cef322a"
+      "sha256": "3902b8973c651d80a433730bf54928c4dae9b469c771c9c8f7cc01530cef322a",
+      "source_git_blob_sha": "0ecb5aad487ecc4f293abfaa2cc9d2ec96fa1894",
+      "source_git_mode": "100644",
+      "bytes": 10461
     },
     {
       "source_path": "skills/taste-application/scripts/taste/resolve.py",
-      "sha256": "bd8adae90b494a7b16f8e27fb0f5c580fee8f44ec87c736243ac1d47f555d3bd"
+      "sha256": "bd8adae90b494a7b16f8e27fb0f5c580fee8f44ec87c736243ac1d47f555d3bd",
+      "source_git_blob_sha": "27e85218eca4ac8a626093130d75c414ae71df2a",
+      "source_git_mode": "100644",
+      "bytes": 297
     },
     {
       "source_path": "skills/taste-application/scripts/taste/timeline.py",
-      "sha256": "bbd8c53139dea08edecfd9fdf2c028b197097488fc1f57a7acef74536f0b2623"
+      "sha256": "bbd8c53139dea08edecfd9fdf2c028b197097488fc1f57a7acef74536f0b2623",
+      "source_git_blob_sha": "ff5e717d8b8ff65635e987940cb7bc3e8c3af891",
+      "source_git_mode": "100644",
+      "bytes": 20837
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/README.md",
-      "sha256": "6e6d74188157f5d565715bbd7d839fb7540e2da7984b83f56878f45bbf71006e"
+      "sha256": "6e6d74188157f5d565715bbd7d839fb7540e2da7984b83f56878f45bbf71006e",
+      "source_git_blob_sha": "218549cc783155156e75d12abe505d4af979656e",
+      "source_git_mode": "100644",
+      "bytes": 15666
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/__init__.py",
-      "sha256": "6e9bf2a7ebd76586f5abeb9acee90c7af7f909d754b4cee6617b6fb5e7353f98"
+      "sha256": "6e9bf2a7ebd76586f5abeb9acee90c7af7f909d754b4cee6617b6fb5e7353f98",
+      "source_git_blob_sha": "6fb744c049130c73b13b79c7affea26c04bcc9ee",
+      "source_git_mode": "100644",
+      "bytes": 926
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/__main__.py",
-      "sha256": "fb1388074da70d3b11f17ff06ff26a44c5059bd9203dac4409cb324c75ba4032"
+      "sha256": "fb1388074da70d3b11f17ff06ff26a44c5059bd9203dac4409cb324c75ba4032",
+      "source_git_blob_sha": "0bf8cd1f9753ad02c9910a448a4c1f92bf20aaa6",
+      "source_git_mode": "100644",
+      "bytes": 172
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/apply.py",
-      "sha256": "cd94c79fcab09e4928a22bd4d7e9b3c72d4e07349c94ae6e9c189d6b2c14928a"
+      "sha256": "cd94c79fcab09e4928a22bd4d7e9b3c72d4e07349c94ae6e9c189d6b2c14928a",
+      "source_git_blob_sha": "53d611a7208610109086465f0ac350d6df9a26f8",
+      "source_git_mode": "100644",
+      "bytes": 9679
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/assets.py",
-      "sha256": "aae8c7dca359b13fb40c2c0524f0d181595f7676fdb3940deb376db9687de5bd"
+      "sha256": "aae8c7dca359b13fb40c2c0524f0d181595f7676fdb3940deb376db9687de5bd",
+      "source_git_blob_sha": "f7a231e5a856eb9f886ee95435ed45aecfe779c0",
+      "source_git_mode": "100644",
+      "bytes": 10970
+    },
+    {
+      "source_path": "skills/taste-application/scripts/tasteforge/cli.py",
+      "sha256": "96a58e24f7befead4e215de26efd7604c95f18b926856b2a4eab79f4efad9878",
+      "source_git_blob_sha": "a76047ebf5d7dcfaa55d88f7c081e0a620c100f3",
+      "source_git_mode": "100644",
+      "bytes": 8794
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/contract.py",
-      "sha256": "a3152b3a9113c8f095fb8f2c0e59bdb40028655b8e1dd45db09c66d8b8612bf9"
+      "sha256": "a3152b3a9113c8f095fb8f2c0e59bdb40028655b8e1dd45db09c66d8b8612bf9",
+      "source_git_blob_sha": "a2b67837e0b38f6de076e5f983687ead6df93473",
+      "source_git_mode": "100644",
+      "bytes": 25760
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/distill.py",
-      "sha256": "5382354638d550af80a0e69d86386e77935053d9e1a6375e6f6f9a573958f800"
+      "sha256": "5382354638d550af80a0e69d86386e77935053d9e1a6375e6f6f9a573958f800",
+      "source_git_blob_sha": "782d9d5ee54463a66fe3bfbd74860436ee6760f2",
+      "source_git_mode": "100644",
+      "bytes": 5811
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/export.py",
-      "sha256": "406827086ef4d5fbdbcde67ea8555b662031b862580a5f1dd37e13ac37f2284a"
+      "sha256": "406827086ef4d5fbdbcde67ea8555b662031b862580a5f1dd37e13ac37f2284a",
+      "source_git_blob_sha": "dd66819f0acf5b6fb282494e4490c4b108bd1b22",
+      "source_git_mode": "100644",
+      "bytes": 10073
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/fixtures/flashethereal/cadence.json",
-      "sha256": "91cf9f25a2ce925f4cd02652ae7be33d35c5c7044e5b8ac5e91e07dfc1bb53cf"
+      "sha256": "91cf9f25a2ce925f4cd02652ae7be33d35c5c7044e5b8ac5e91e07dfc1bb53cf",
+      "source_git_blob_sha": "56124d1dd12fd5785cc7f3ae0b04c847e0b9ed0e",
+      "source_git_mode": "100644",
+      "bytes": 8019
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/fixtures/flashethereal/flashethereal-cut.edl",
-      "sha256": "bbcb8611f44b2c08491e2049a514ad010cda102d53cf517f8e43036b78afd97e"
+      "sha256": "bbcb8611f44b2c08491e2049a514ad010cda102d53cf517f8e43036b78afd97e",
+      "source_git_blob_sha": "225d9fecd46527f349cb991c3a9dad05907dea25",
+      "source_git_mode": "100644",
+      "bytes": 8674
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/fixtures/flashethereal/grade.json",
-      "sha256": "3b2910582819336d07064ed731bce9a5b084ca31ea4fee9455b19c9e7adcdded"
+      "sha256": "3b2910582819336d07064ed731bce9a5b084ca31ea4fee9455b19c9e7adcdded",
+      "source_git_blob_sha": "4b883c10545c3f0b527ab6d9c5185e8f0782d852",
+      "source_git_mode": "100644",
+      "bytes": 7324
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/fixtures/flashethereal/grounding.txt",
-      "sha256": "f9ebb71974b3aab439441d0b7e5efc945a60fec0377de215a5239f5835f1955d"
+      "sha256": "f9ebb71974b3aab439441d0b7e5efc945a60fec0377de215a5239f5835f1955d",
+      "source_git_blob_sha": "2ae57e5a2be2a96c2e244af118c5d10e838b3d23",
+      "source_git_mode": "100644",
+      "bytes": 970
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/fixtures/flashethereal/pack.json",
-      "sha256": "4e1fddb4d89905e03ae6722901625a5b1fbe220d0906ae9dfd67f84ce2a27b8f"
+      "sha256": "4e1fddb4d89905e03ae6722901625a5b1fbe220d0906ae9dfd67f84ce2a27b8f",
+      "source_git_blob_sha": "91d425125d81bac44d101c489c3a0538345d271d",
+      "source_git_mode": "100644",
+      "bytes": 1377
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/fixtures/flashethereal/spec.json",
-      "sha256": "0cfbc0236d400675f154d784642a3a66c919a994cedbb74feca995e65cf2b293"
+      "sha256": "0cfbc0236d400675f154d784642a3a66c919a994cedbb74feca995e65cf2b293",
+      "source_git_blob_sha": "41628fae7ce1473375215ffb0972dfe4140cd8c8",
+      "source_git_mode": "100644",
+      "bytes": 1303
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/integration.py",
-      "sha256": "273c7f25dbd27154f70958bceb1c7ae097cb893920d524a83fbe15de532c7e2a"
+      "sha256": "273c7f25dbd27154f70958bceb1c7ae097cb893920d524a83fbe15de532c7e2a",
+      "source_git_blob_sha": "0c52c19698a3eeca5a269b28a6257d0aa7b1d18d",
+      "source_git_mode": "100644",
+      "bytes": 19371
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/interview.py",
-      "sha256": "cd08edf92b30f0d2f29ff45487ea1569e0b06e3af33f08cca327fa49a2974640"
+      "sha256": "cd08edf92b30f0d2f29ff45487ea1569e0b06e3af33f08cca327fa49a2974640",
+      "source_git_blob_sha": "8e38f01d896c9144981fe33cf634de46dee2dfa9",
+      "source_git_mode": "100644",
+      "bytes": 3316
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/media/__init__.py",
-      "sha256": "61f72ed847e3ecb3c80d41199d6685be47cc6350626ae3e59b4e661c952b9dd2"
+      "sha256": "61f72ed847e3ecb3c80d41199d6685be47cc6350626ae3e59b4e661c952b9dd2",
+      "source_git_blob_sha": "0f8304081f8a8f22e94ac13223f9244879158623",
+      "source_git_mode": "100644",
+      "bytes": 85
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/media/capcut.py",
-      "sha256": "b7688e3a8808a4ddd9cae50141292541e33c0c4844bcc7b797c2a246c7565ff4"
+      "sha256": "b7688e3a8808a4ddd9cae50141292541e33c0c4844bcc7b797c2a246c7565ff4",
+      "source_git_blob_sha": "33e58177f96f009989eba80a76a00768ac2989e7",
+      "source_git_mode": "100644",
+      "bytes": 2873
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/media/common.py",
-      "sha256": "2975dfb274daff37fbe37fcfc14aad3ffa991604a130f41787c0f0ec025cbedf"
+      "sha256": "2975dfb274daff37fbe37fcfc14aad3ffa991604a130f41787c0f0ec025cbedf",
+      "source_git_blob_sha": "a8b42dc6a6b69c196a9b3c18eaa9d73176a66d62",
+      "source_git_mode": "100644",
+      "bytes": 1330
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/media/glitch.py",
-      "sha256": "54752934845119cf0b0de409993d0a5440291e58a4173a853d4a9d8d776e0537"
+      "sha256": "54752934845119cf0b0de409993d0a5440291e58a4173a853d4a9d8d776e0537",
+      "source_git_blob_sha": "4b65adac5996cf58245349f7be35e2ffefeada33",
+      "source_git_mode": "100644",
+      "bytes": 7177
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/media/manim_geo.py",
-      "sha256": "3a005a7c39213c1465f95059ecfe2f2874f282c96de0be1beb2069a1eeac8ede"
+      "sha256": "3a005a7c39213c1465f95059ecfe2f2874f282c96de0be1beb2069a1eeac8ede",
+      "source_git_blob_sha": "16b3b4b0ea2a6a85b4dae5c4f44c5bf875aff973",
+      "source_git_mode": "100644",
+      "bytes": 5167
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/media/stills.py",
-      "sha256": "14ce28cde03fc8b7996df8765c081715dfefe2b46665cd2ab4240e81639d4b12"
+      "sha256": "14ce28cde03fc8b7996df8765c081715dfefe2b46665cd2ab4240e81639d4b12",
+      "source_git_blob_sha": "4dcba270dd418ce928f4834c66abbb7d69c15b5c",
+      "source_git_mode": "100644",
+      "bytes": 3196
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/pack.py",
-      "sha256": "43d1c594709346119939d298096cce751924f2e0d9bfec0e292f5d9aef0e3f13"
+      "sha256": "43d1c594709346119939d298096cce751924f2e0d9bfec0e292f5d9aef0e3f13",
+      "source_git_blob_sha": "e4577b2be261f17df1894ce3e3874c21896ec374",
+      "source_git_mode": "100644",
+      "bytes": 6775
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/provenance.py",
-      "sha256": "e092fca5774c9453b6f2b58902c586dbc73c75e35483159d39c14b974483d68f"
+      "sha256": "e092fca5774c9453b6f2b58902c586dbc73c75e35483159d39c14b974483d68f",
+      "source_git_blob_sha": "91baee176202dc9b72fed8a68e2be56826776526",
+      "source_git_mode": "100644",
+      "bytes": 5827
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/providers.py",
-      "sha256": "3d5b7c604e53774f01fb0a5e51eb366fbf79915acc66b74f40860b96f089e915"
+      "sha256": "3d5b7c604e53774f01fb0a5e51eb366fbf79915acc66b74f40860b96f089e915",
+      "source_git_blob_sha": "1f53b79932efaa3402e21f144523aa602ed7115c",
+      "source_git_mode": "100644",
+      "bytes": 2892
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/resolve.py",
-      "sha256": "e58b91e196fcc82cfcbb9d497ccf1bdc5fb2b0fac067233c684ac403a01755b6"
+      "sha256": "e58b91e196fcc82cfcbb9d497ccf1bdc5fb2b0fac067233c684ac403a01755b6",
+      "source_git_blob_sha": "4f9997836ed4f3100c9594e56be0fb8bc9e88d44",
+      "source_git_mode": "100644",
+      "bytes": 12576
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/schema.py",
-      "sha256": "0834a1f067d7247b2b7e79ce2d82e23d2a219e51e8c560aa2cf4d49485c1792d"
+      "sha256": "0834a1f067d7247b2b7e79ce2d82e23d2a219e51e8c560aa2cf4d49485c1792d",
+      "source_git_blob_sha": "4430162b0897684d09b7f631651933d3b6f4baad",
+      "source_git_mode": "100644",
+      "bytes": 15315
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/timeline.py",
-      "sha256": "1f70626d1ae48db001eab74e107441921488d707a6157e63e6c71ad982d10404"
+      "sha256": "1f70626d1ae48db001eab74e107441921488d707a6157e63e6c71ad982d10404",
+      "source_git_blob_sha": "2a6262b4267a0c641e07b9fb6e2746613d9c40be",
+      "source_git_mode": "100644",
+      "bytes": 3579
     },
     {
       "source_path": "skills/taste-application/scripts/tasteforge/workflow.py",
-      "sha256": "91e2acd3f031953bc4061aaa13e1a9e312c922e1d70c279310805c35c3c25bde"
+      "sha256": "91e2acd3f031953bc4061aaa13e1a9e312c922e1d70c279310805c35c3c25bde",
+      "source_git_blob_sha": "3b1f3aacc0bde1cbc1ed5c0e5ef0e6f63076c857",
+      "source_git_mode": "100644",
+      "bytes": 34614
     },
     {
       "source_path": "skills/taste-application/scripts/verify.py",
-      "sha256": "50f5195af73167cc63a766f8208101ef098c0445a1aa0bbd5b48af1211d11a95"
+      "sha256": "50f5195af73167cc63a766f8208101ef098c0445a1aa0bbd5b48af1211d11a95",
+      "source_git_blob_sha": "c9f274fadeb511ea4449c9a36240c2aae04a2030",
+      "source_git_mode": "100644",
+      "bytes": 10054
     },
     {
       "source_path": "skills/taste-application/scripts/workflow_graphs.py",
-      "sha256": "dbf2c85e7360388a8bd038f43f47162879c8a5cf259751fcfc8af8affecbe563"
+      "sha256": "dbf2c85e7360388a8bd038f43f47162879c8a5cf259751fcfc8af8affecbe563",
+      "source_git_blob_sha": "0f07619c0cd672ef38fe2437adad57a9f127e338",
+      "source_git_mode": "100644",
+      "bytes": 6735
     },
     {
       "source_path": "skills/taste-application/tests/test_apply.py",
-      "sha256": "7107f3f02f9e94e513d9bbfeca6b71b2e4110da7539401e1dec9f9cfcc1267dc"
+      "sha256": "7107f3f02f9e94e513d9bbfeca6b71b2e4110da7539401e1dec9f9cfcc1267dc",
+      "source_git_blob_sha": "2ab1960106baa4f1dd4983c1e041b5a4c1691837",
+      "source_git_mode": "100644",
+      "bytes": 10584
     },
     {
       "source_path": "skills/taste-application/tests/test_assets.py",
-      "sha256": "41e58206c2197b10e33ddee8dd578f7a36f176322f79ac3edcfa9a27f230a3e3"
+      "sha256": "41e58206c2197b10e33ddee8dd578f7a36f176322f79ac3edcfa9a27f230a3e3",
+      "source_git_blob_sha": "aeb6e7b86e3ecce49d478caa4a4a2b900f227854",
+      "source_git_mode": "100644",
+      "bytes": 8375
     },
     {
       "source_path": "skills/taste-application/tests/test_cli.py",
-      "sha256": "9325927a0232c11988c785a866df60bec40bd1e8ff69edc8f564e2521baccbf6"
+      "sha256": "9325927a0232c11988c785a866df60bec40bd1e8ff69edc8f564e2521baccbf6",
+      "source_git_blob_sha": "32a51214ef02f98a2a41e54c8d83cf0575733fcf",
+      "source_git_mode": "100644",
+      "bytes": 16127
     },
     {
       "source_path": "skills/taste-application/tests/test_distill.py",
-      "sha256": "70a51b84d0a629f7c7a10dca4a42691619d68de68d0dbabb0de263bf4869c8e1"
+      "sha256": "70a51b84d0a629f7c7a10dca4a42691619d68de68d0dbabb0de263bf4869c8e1",
+      "source_git_blob_sha": "3591d5527ff9bc0ad4bdd065108daaf626ae4588",
+      "source_git_mode": "100644",
+      "bytes": 3286
     },
     {
       "source_path": "skills/taste-application/tests/test_integration.py",
-      "sha256": "3f3a54302c7470efe84b74b7404352e6771ca1d2c996eba91b03c177914733f9"
+      "sha256": "3f3a54302c7470efe84b74b7404352e6771ca1d2c996eba91b03c177914733f9",
+      "source_git_blob_sha": "996b4e32c138b4bf2560d98997179116d6adf88e",
+      "source_git_mode": "100644",
+      "bytes": 30206
     },
     {
       "source_path": "skills/taste-application/tests/test_interview.py",
-      "sha256": "ea9be4c613366a2d3d34f4be3d260eddb6dd931437eaabac2f4fada379647342"
+      "sha256": "ea9be4c613366a2d3d34f4be3d260eddb6dd931437eaabac2f4fada379647342",
+      "source_git_blob_sha": "0c49a4b39238ae22db4ae006514b3ba75eda89cb",
+      "source_git_mode": "100644",
+      "bytes": 3119
     },
     {
       "source_path": "skills/taste-application/tests/test_media_utilities.py",
-      "sha256": "87a7de6d38b1ab2e455ecc5517fa8e4bff5c2d0c0cf71687b0274d0f3f169308"
+      "sha256": "87a7de6d38b1ab2e455ecc5517fa8e4bff5c2d0c0cf71687b0274d0f3f169308",
+      "source_git_blob_sha": "5e17821b0db1719de9a22a6fc6441602cae72248",
+      "source_git_mode": "100644",
+      "bytes": 16706
     },
     {
       "source_path": "skills/taste-application/tests/test_multimodal_contract.py",
-      "sha256": "581e73a1ad9be860cdfef62a055507fe17979f39a2a0af8e890c2a163fb1a43a"
+      "sha256": "581e73a1ad9be860cdfef62a055507fe17979f39a2a0af8e890c2a163fb1a43a",
+      "source_git_blob_sha": "8419fa4b34a89e3b6b050d3ef25d491ee1d626ed",
+      "source_git_mode": "100644",
+      "bytes": 21158
     },
     {
       "source_path": "skills/taste-application/tests/test_multimodal_workflow.py",
-      "sha256": "3a5d19007ef7dae077f87e71391db53d9a50643c8b9710972c7eaf6bbbb2048b"
+      "sha256": "3a5d19007ef7dae077f87e71391db53d9a50643c8b9710972c7eaf6bbbb2048b",
+      "source_git_blob_sha": "ad099da65d3a4ce6300a2c74eb52a3afbccd9c02",
+      "source_git_mode": "100644",
+      "bytes": 18035
     },
     {
       "source_path": "skills/taste-application/tests/test_offline_fixture.py",
-      "sha256": "760ca26ae1e08f7221cf8f3c6642e80b2bc6042f07577a72a1033ef409d01ef4"
+      "sha256": "760ca26ae1e08f7221cf8f3c6642e80b2bc6042f07577a72a1033ef409d01ef4",
+      "source_git_blob_sha": "22c33425bedfb363d18211b3cfdf6c6f0c36e074",
+      "source_git_mode": "100644",
+      "bytes": 2688
     },
     {
       "source_path": "skills/taste-application/tests/test_pack.py",
-      "sha256": "98779024825599ea4fea7776b5d4d269ce9a2023a158784377d3207398d32450"
+      "sha256": "98779024825599ea4fea7776b5d4d269ce9a2023a158784377d3207398d32450",
+      "source_git_blob_sha": "f004bda03f0ef1a205f316b44ee24108af2bd6c1",
+      "source_git_mode": "100644",
+      "bytes": 3481
     },
     {
       "source_path": "skills/taste-application/tests/test_provenance.py",
-      "sha256": "c2e6105d44c8fe12d4ab9386714d2afbef99202f905a62c7956415e277da79a8"
+      "sha256": "c2e6105d44c8fe12d4ab9386714d2afbef99202f905a62c7956415e277da79a8",
+      "source_git_blob_sha": "992d9b68feb7acbb66da5a3216a857c86ea66b39",
+      "source_git_mode": "100644",
+      "bytes": 3194
     },
     {
       "source_path": "skills/taste-application/tests/test_providers.py",
-      "sha256": "b2d1c6dc358b0aeef4d9e09c69f8560fc2084f922f71e95fe9d1883484576b94"
+      "sha256": "b2d1c6dc358b0aeef4d9e09c69f8560fc2084f922f71e95fe9d1883484576b94",
+      "source_git_blob_sha": "81601637920b096627dd772820e2c679b4ec608f",
+      "source_git_mode": "100644",
+      "bytes": 1773
     },
     {
       "source_path": "skills/taste-application/tests/test_resolve.py",
-      "sha256": "6ef7be2771028cd679630c1184e908bbb23ca5dae5522aa046e17bfd29c6d5e6"
+      "sha256": "6ef7be2771028cd679630c1184e908bbb23ca5dae5522aa046e17bfd29c6d5e6",
+      "source_git_blob_sha": "6da08dff405507604d2d0738925f8dc25a9b5494",
+      "source_git_mode": "100644",
+      "bytes": 10281
     },
     {
       "source_path": "skills/taste-application/tests/test_schema.py",
-      "sha256": "1675ac74acfa431cb9443ced4a501f3c6389d408f4d383259192e899d3958dcb"
+      "sha256": "1675ac74acfa431cb9443ced4a501f3c6389d408f4d383259192e899d3958dcb",
+      "source_git_blob_sha": "e92f13e3a6c5a8e42cc38283fa8d057b0193fe55",
+      "source_git_mode": "100644",
+      "bytes": 3982
     },
     {
       "source_path": "skills/taste-application/tests/test_timeline_export.py",
-      "sha256": "c38d73c9427612d183f3eb492c377b1795c0adbcfe90e883619aafd320ae4e90"
+      "sha256": "c38d73c9427612d183f3eb492c377b1795c0adbcfe90e883619aafd320ae4e90",
+      "source_git_blob_sha": "6666e8e7ea3ba65c68f7e8b894d0a44b89ca3f03",
+      "source_git_mode": "100644",
+      "bytes": 4623
     },
     {
       "source_path": "skills/taste-application/workflows/README.md",
-      "sha256": "1c1c7d4fb67c224695ab6d4c88a4defaaf419cb96bee72e3a3b645a348189d8a"
+      "sha256": "1c1c7d4fb67c224695ab6d4c88a4defaaf419cb96bee72e3a3b645a348189d8a",
+      "source_git_blob_sha": "2c4e58293ce47edeaf8f973aaaf5f63573003b62",
+      "source_git_mode": "100644",
+      "bytes": 4553
     },
     {
       "source_path": "skills/taste-application/workflows/taste-apply-motion.json",
-      "sha256": "577e2005e651ce02c8f3839605a8d9460241beff6bc7996e070e3e9d6f1c4a45"
+      "sha256": "577e2005e651ce02c8f3839605a8d9460241beff6bc7996e070e3e9d6f1c4a45",
+      "source_git_blob_sha": "5b0cce21b670b535ba196cefb1f7071fde01a886",
+      "source_git_mode": "100644",
+      "bytes": 5504
     },
     {
       "source_path": "skills/taste-application/workflows/taste-apply.json",
-      "sha256": "a471a621bc456effae8f31fd567720620280536fcf42dffe49e493a221177847"
+      "sha256": "a471a621bc456effae8f31fd567720620280536fcf42dffe49e493a221177847",
+      "source_git_blob_sha": "16e69e6378a4fbecf464ac729dc6adae09f5f23f",
+      "source_git_mode": "100644",
+      "bytes": 5271
     },
     {
       "source_path": "skills/taste-application/workflows/taste-distill.json",
-      "sha256": "58c3abb1839211f70f454ad7b0df6100bfaf5208e21d850240c7156715562db9"
+      "sha256": "58c3abb1839211f70f454ad7b0df6100bfaf5208e21d850240c7156715562db9",
+      "source_git_blob_sha": "bdbfa4b336aea566b27b84a58467c4a391dc0016",
+      "source_git_mode": "100644",
+      "bytes": 4690
     },
     {
       "source_path": "skills/taste-application/workflows/taste-prop3d.json",
-      "sha256": "ef16a86801696a9212ce2208d73d574712c3dda7ac64a574f56184f126930cd0"
+      "sha256": "ef16a86801696a9212ce2208d73d574712c3dda7ac64a574f56184f126930cd0",
+      "source_git_blob_sha": "f911379a69e5d413e2547aba91c73d8192dc47f4",
+      "source_git_mode": "100644",
+      "bytes": 2302
     }
-  ]
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

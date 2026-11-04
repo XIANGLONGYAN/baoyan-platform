@@ -1,0 +1,61 @@
+{
+  "id": "dalepike-VT/pai-packs@487880e0105cc2c678f18d84d8c2e3c56e817673:Packs/pai-paper-processor/src/skills/PaperProcessor/SKILL.md",
+  "repository": "dalepike-VT/pai-packs",
+  "source_url": "https://github.com/dalepike-VT/pai-packs/blob/487880e0105cc2c678f18d84d8c2e3c56e817673/Packs/pai-paper-processor/src/skills/PaperProcessor/SKILL.md",
+  "source_path": "Packs/pai-paper-processor/src/skills/PaperProcessor/SKILL.md",
+  "source_commit": "487880e0105cc2c678f18d84d8c2e3c56e817673",
+  "retrieved_at": "2026-11-04T16:12:29.861463+00:00",
+  "source_git_blob_sha": "ee574f922047ed1ab0f76ef03b1506f441b9cf22",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:planning:deadline tracker"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "PaperProcessor",
+  "description": "Analyze academic papers and produce summaries focused on higher education implications, faculty digital fluency, and academic AI governance. USE WHEN user says \"analyze this paper\", \"process this paper\", \"paper summary\", \"what does this paper say\", \"summarize this research\", or provides a file path ending in .pdf for analysis.",
+  "sha256": "718c5e8843e5a106540beb950cb4d3ea3dc8ba1a5340b50cfb01b2b557502cfd",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/dalepike-VT/pai-packs/487880e0105c/Packs/pai-paper-processor/src/skills/PaperProcessor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Packs/pai-paper-processor/src/skills/PaperProcessor/HigherEdLens.md",
+      "sha256": "a83edbdc64586d58df4117ca1283f9977e573862f05c78806f286fd578784164",
+      "source_git_blob_sha": "b4228e9bb3feee2b4c26c8f3a9a7f6f3cfe132ef",
+      "source_git_mode": "100644",
+      "bytes": 3779
+    },
+    {
+      "source_path": "Packs/pai-paper-processor/src/skills/PaperProcessor/Workflows/ProcessPaper.md",
+      "sha256": "d526daf40859202dc1bed874d9221b23883b603f7fd336030e8e4e00894e20b3",
+      "source_git_blob_sha": "311118279a79e9a2de4ff4fae8c0f076d44c51dc",
+      "source_git_mode": "100644",
+      "bytes": 5567
+    },
+    {
+      "source_path": "Packs/pai-paper-processor/src/skills/PaperProcessor/Workflows/QuickAnalysis.md",
+      "sha256": "01b2e8197f3859e0d0497636a6267dca3a44e41625fc386a4edf3e6fec52b29a",
+      "source_git_blob_sha": "8e8bd52d43af05181eb966a63cd20b29970b5771",
+      "source_git_mode": "100644",
+      "bytes": 1479
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

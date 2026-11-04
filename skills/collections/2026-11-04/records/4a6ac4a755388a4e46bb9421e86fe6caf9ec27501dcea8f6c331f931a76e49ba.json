@@ -1,0 +1,59 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:zoom/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/zoom/SKILL.md",
+  "source_path": "zoom/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:32:29.504731+00:00",
+  "source_git_blob_sha": "1cd9c741d8469362e58851041ba558e928b8f1c9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "zoom",
+  "description": "Create and manage Zoom meetings and access cloud recordings via the Zoom API. Use for queries like \"create a Zoom meeting\", \"list my Zoom meetings\", \"show my Zoom recordings\", or \"schedule a meeting for tomorrow\".",
+  "sha256": "1df7621e5f3c916dc6a3db5c64ab5883a046b0906fa02c1a23b2a3b1e2a38b35",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/zoom/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "zoom/.claude-plugin/plugin.json",
+      "sha256": "0d7e234579c57d46c1c142ea70cb1d2e3a3b5fcd84a373f79d7bac4857da5fbc",
+      "source_git_blob_sha": "20b5b03f6ee091c27d534ab55cad67bc6984ac7a",
+      "source_git_mode": "100644",
+      "bytes": 287
+    },
+    {
+      "source_path": "zoom/README.md",
+      "sha256": "40d53a44b8b4a18f633562e09f940cd4055e7b3f501491fc98511971f8e1002f",
+      "source_git_blob_sha": "05ca67e4e46aa3a60be3370f1d8703d93a43f545",
+      "source_git_mode": "100644",
+      "bytes": 954
+    },
+    {
+      "source_path": "zoom/scripts/zoom_meetings.py",
+      "sha256": "3567c9b085aaf28053f75f1f8467cb0c96788d58c7947b40ec973caa92efc50d",
+      "source_git_blob_sha": "6d4e8040d1ff75a4e306e5ed3314c54d203bc163",
+      "source_git_mode": "100755",
+      "bytes": 23823
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

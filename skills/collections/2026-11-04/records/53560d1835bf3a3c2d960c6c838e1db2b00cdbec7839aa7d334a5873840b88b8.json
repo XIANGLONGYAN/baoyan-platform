@@ -4,7 +4,10 @@
   "source_url": "https://github.com/sickn33/agentic-awesome-skills/blob/48de968b4615c294de601f72268aa7be88dde863/plugins/agentic-awesome-skills/skills/algolia-search/SKILL.md",
   "source_path": "plugins/agentic-awesome-skills/skills/algolia-search/SKILL.md",
   "source_commit": "48de968b4615c294de601f72268aa7be88dde863",
-  "retrieved_at": "2026-11-04T14:25:37.357607+00:00",
+  "retrieved_at": "2026-11-04T15:27:58.177071+00:00",
+  "source_git_blob_sha": "c3b25ed76c3e8e2dfc1ea470b6f3e4becba6c609",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 49132,
   "discovery_origins": [
     "skills.sh:initial:decision:decision making",
@@ -18,14 +21,15 @@
     "skills.sh:initial:profile:personal knowledge"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "plugins/agentic-awesome-skills/skills/algolia-search/references/detailed-guide.md",
-      "reason": "source_curl_exit_35"
+      "retrieved_at": "2026-11-04T14:25:37.357607+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "algolia-search",
   "description": "Expert patterns for Algolia search implementation, indexing",
   "sha256": "dbefff0044082690165903b82ebf3b7ec6a00ac54db2c993308346f725a9c23c",
@@ -39,5 +43,16 @@
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
   "path": "skills/collections/2026-11-04/sources/sickn33/agentic-awesome-skills/48de968b4615/plugins/agentic-awesome-skills/skills/algolia-search/SKILL.md",
-  "resource_files": []
+  "resource_files": [
+    {
+      "source_path": "plugins/agentic-awesome-skills/skills/algolia-search/references/detailed-guide.md",
+      "sha256": "25e9d4353731cde11327bad407981ec94ffce22d797228dd5b7e60e45bfe7d5a",
+      "source_git_blob_sha": "e03ffc4bdf01ff4eafe2915ffd4f1319b2d0f92e",
+      "source_git_mode": "100644",
+      "bytes": 27817
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

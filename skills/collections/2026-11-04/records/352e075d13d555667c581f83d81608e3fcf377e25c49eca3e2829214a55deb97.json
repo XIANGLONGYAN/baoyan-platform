@@ -1,0 +1,156 @@
+{
+  "id": "ZLHad/agent-skills@d1af98cecf6ed14a69e402e0ede6fa93681206bb:claude-code-skills/literature-search/SKILL.md",
+  "repository": "ZLHad/agent-skills",
+  "source_url": "https://github.com/ZLHad/agent-skills/blob/d1af98cecf6ed14a69e402e0ede6fa93681206bb/claude-code-skills/literature-search/SKILL.md",
+  "source_path": "claude-code-skills/literature-search/SKILL.md",
+  "source_commit": "d1af98cecf6ed14a69e402e0ede6fa93681206bb",
+  "retrieved_at": "2026-11-04T16:11:26.125825+00:00",
+  "source_git_blob_sha": "99336aeffa3a51c4942d20eac83f03d3777812ac",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-search",
+  "description": "学术文献检索助手，专为撰写 Related Work / 文献综述设计。 从 IEEE Xplore、Semantic Scholar、arXiv 检索论文，默认聚焦 IEEE 顶刊/顶会。 支持交互式需求确认、多轮多关键词搜索、BibTeX 导出、摘要收集。 触发词：查文献、搜论文、literature search、related work、文献综述、 找参考文献、搜相关工作、survey papers、search papers",
+  "sha256": "d534ebf76575ac5647cc1a50c5a9d445141804126667b51eb375abd69ba54531",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ZLHad/agent-skills/d1af98cecf6e/claude-code-skills/literature-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "claude-code-skills/literature-search/README.md",
+      "sha256": "cf1b519e947f9d567e89d720f3bbf172418ed662d91d5091e65b1b706dcdc5d9",
+      "source_git_blob_sha": "219784c41fc2b35546b0b5f8f83f4439e04dd01d",
+      "source_git_mode": "100644",
+      "bytes": 3965
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/references/ieee-venues.md",
+      "sha256": "3cc3ba2b67ce8bab29c50506486327d2d7e042e790e6dcc0793181331355ff5c",
+      "source_git_blob_sha": "25b28c7e2bc735dc8660a6e84b7bc5eb150121b6",
+      "source_git_mode": "100644",
+      "bytes": 1023
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/references/report-templates.md",
+      "sha256": "ee55f146b4302ff3c21e972ca2051627fe880279044c9f312b90ca9e3d356128",
+      "source_git_blob_sha": "6353c5a79008617db3d81ca01546b9600cbb8d69",
+      "source_git_mode": "100644",
+      "bytes": 2057
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/references/search-params.md",
+      "sha256": "d42466327284dc68a237cbab9ffdca82ce3bf53067320f3c6f00bab74150ec14",
+      "source_git_blob_sha": "342f3243b62ee653be3f635132822f31304ff122",
+      "source_git_mode": "100644",
+      "bytes": 794
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/references/usage-examples.md",
+      "sha256": "dbb118f5519280e3aaace65bdac490f9b8c60f2d8f29df833a15881a290f7868",
+      "source_git_blob_sha": "9071e580cbb07612214098d27d9bc5d426e5c638",
+      "source_git_mode": "100644",
+      "bytes": 1347
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/requirements.txt",
+      "sha256": "1008e012237ca90bfa46cbe3918a8d2e6a66840270243d5c7df3d72ab00812fa",
+      "source_git_blob_sha": "c57afb705e448135da9860f74147f7f631391378",
+      "source_git_mode": "100644",
+      "bytes": 35
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/aggregator.py",
+      "sha256": "9a725ca7a3ec285b662f886dbcc6c05c7261282238a8f300d31ef2987c1a7d9c",
+      "source_git_blob_sha": "016f6f5de59c4acd5239684554e58c431aaf6530",
+      "source_git_mode": "100644",
+      "bytes": 5174
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/reporter.py",
+      "sha256": "282bd4962ba45bc41a60bd816b994b0fc780090fc8c953c7117fcd5113259eed",
+      "source_git_blob_sha": "e46da30810068f5378d757b5dad85f8653e4e820",
+      "source_git_mode": "100644",
+      "bytes": 13783
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/search.py",
+      "sha256": "73d870533be5139b261313df3a96eadb16244c0e3075e119a671016670a72045",
+      "source_git_blob_sha": "d49c84086943723da9b8eb5069248f5caa76506d",
+      "source_git_mode": "100644",
+      "bytes": 11782
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/sources/__init__.py",
+      "sha256": "e6fada1b415ce851cb51698e525b460c312fab7515f218d366be362c818dd02e",
+      "source_git_blob_sha": "b9213496ce5e6515fd40541c4afc6324c82579d4",
+      "source_git_mode": "100644",
+      "bytes": 769
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/sources/arxiv_source.py",
+      "sha256": "186d217ce97758eeafb2c591638c62fc861bb081b63500db5f8d661ec998fb94",
+      "source_git_blob_sha": "feadce28f28525b41fbfda5d96bc1f1b578c85d7",
+      "source_git_mode": "100644",
+      "bytes": 5507
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/sources/base.py",
+      "sha256": "d488d1e11425c5d7a3de9e5b72fda73e5ee3880ecfce38f7f9f34d35500db644",
+      "source_git_blob_sha": "b4237d474106bc5a5264bfd4e757c2a241a65e88",
+      "source_git_mode": "100644",
+      "bytes": 4395
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/sources/crossref_source.py",
+      "sha256": "7473fe71c0d32d342198bb937d3cb4e3d4d8f4ef80c0a397df0b129ea18515a3",
+      "source_git_blob_sha": "b8543c1818103bd865a0e12eb43cd49d1527a290",
+      "source_git_mode": "100644",
+      "bytes": 5213
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/sources/ieee_xplore.py",
+      "sha256": "b6bbee05416e6ff34f27b889c1953bafe174d0bafcc5ab5f98aee038dd2edd7a",
+      "source_git_blob_sha": "82898adc71cdcf1fe395526abb72e4c0e59ed9cf",
+      "source_git_mode": "100644",
+      "bytes": 10274
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/sources/semantic_scholar.py",
+      "sha256": "98ace67672aa907c4ad42f9d2174566cf4a187152939016a398e4d389493784b",
+      "source_git_blob_sha": "41208f20a1262fd1cca560a5975ab477c6726cf7",
+      "source_git_mode": "100644",
+      "bytes": 5765
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "claude-code-skills/literature-search/scripts/utils/http_client.py",
+      "sha256": "9408bb693d0247487261f2eedd43dbeff2c0f2d1ddb0977f283dcd2aa36c0643",
+      "source_git_blob_sha": "f8ed926f7eb6a6052ea819ded264d14d6be00b32",
+      "source_git_mode": "100644",
+      "bytes": 2184
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

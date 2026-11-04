@@ -1,0 +1,64 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/insurance-agent/activity-planner/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/insurance-agent/activity-planner/SKILL.md",
+  "source_path": "DianJin-SKILLS/insurance-agent/activity-planner/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:36:07.022113+00:00",
+  "source_git_blob_sha": "d30b5500a68cd1d98914d9307b694f16eb34c244",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "insurance-agent-activity-planner",
+  "description": "为保险代理人提供每日/每周/每月展业活动计划制定的专业技能，帮助代理人科学管理拜访量、跟进节点和业绩目标。当代理人需要制定展业计划、管理客户拜访节奏、追踪业绩达成进度、分解月度目标时触发。适用于月初目标分解、周计划制定、每日行程安排、业绩落后时的追赶计划等场景。 触发词：今日复盘、明日计划、拜访安排。",
+  "sha256": "45b3ee0f6734ef597c0fff274bcdbbe9d25236cd26cdf9be78d1e956a22d3e18",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/insurance-agent/activity-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/activity-planner/.env.example",
+      "sha256": "12ef91f7ef028238e2b19d75cdaf3a261ca774fab57527c3078be0868a99bda3",
+      "source_git_blob_sha": "e795f4cd6a1b9dca9ad2f14909e86b829add6e53",
+      "source_git_mode": "100644",
+      "bytes": 116
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/activity-planner/config.json",
+      "sha256": "ca827afa6ee5fff384894c24ea6856f408548b7224ef51b50e53bd400ccb013c",
+      "source_git_blob_sha": "1c9cdae85b97c6988d6eaf2e21c744e348c6bcd4",
+      "source_git_mode": "100644",
+      "bytes": 420
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/activity-planner/requirements.txt",
+      "sha256": "812dc93886d8b2ed3c3150d212333d99ab9a8165a7d794bbf1c76b44f8638045",
+      "source_git_blob_sha": "0b9e59a1dc8859d6f287c1c7ed28aea3fef406b9",
+      "source_git_mode": "100644",
+      "bytes": 136
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/activity-planner/scripts/validate_input.py",
+      "sha256": "2d20ae751aa9e91cff22c39bf88fcb71d562b9b3e0d1701833cc0d9acb89ce8e",
+      "source_git_blob_sha": "4fb6906b95a9a2f645e680bb09c39b21ceb00557",
+      "source_git_mode": "100644",
+      "bytes": 1863
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

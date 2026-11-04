@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-publishing/peer-review-writer/SKILL.md",
   "source_path": "skills/research-publishing/peer-review-writer/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:11.994191+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.210453+00:00",
+  "source_git_blob_sha": "41fbd34feb3fe3023ac5699d3632bf7b0ce2c861",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:11.994191+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "peer-review-writer",
-  "description": "Write a peer review of someone else's paper for a conference or journal — structured summary, evidenced strengths and weaknesses, calibrated scores, and constructive questions. Use whenever the user is the REVIEWER: \"I have to review this paper\", \"help me write a review for NeurIPS/ICML/ACL/a journal\", \"is this weakness worth rejecting over\", \"how do I phrase this criticism\", \"draft my review from these notes\", \"what score should I give\", or they share a manuscript they were assigned. Also use for meta-reviews, emergency reviews, and for serving on a program committee or as area chair — \"I'm on the PC for X\", \"how does bidding/COI work\", \"how do I manage subreviewers\", \"I'm an area chair, how do I run the discussion\". Do NOT use when the user is the AUTHOR: responding to reviews of their own paper is reviewer-response-strategist, pre-submission self-auditing is submission-readiness-audit, and mining a paper for research openings for their own work is gap-finder.",
+  "description": "Write a peer review of someone else's paper for a conference or journal — structured summary, evidenced",
   "sha256": "5904a0feb5f0b416f5eb73e6c678bd4500d57f8951d0933737237864cd425b42",
   "candidate_categories": [
     "information",
@@ -32,5 +41,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

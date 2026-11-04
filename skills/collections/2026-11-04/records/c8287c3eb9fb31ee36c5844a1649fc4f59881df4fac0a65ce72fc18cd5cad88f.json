@@ -1,0 +1,97 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/literature-review-2/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/literature-review-2/SKILL.md",
+  "source_path": "skills/literature-review-2/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:15:10.516966+00:00",
+  "source_git_blob_sha": "44d50ee3951194c42cc48a0103f1dbc61ec2eef3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-review",
+  "description": "Conduct comprehensive, systematic literature reviews using multiple academic databases (PubMed, arXiv, bioRxiv, Semantic Scholar, etc.). This skill should be used when conducting systematic literature reviews, meta-analyses, research synthesis, or comprehensive literature searches across biomedical, scientific, and technical domains. Creates professionally formatted markdown documents and PDFs with verified citations in multiple citation styles (APA, Nature, Vancouver, etc.).",
+  "sha256": "37d7b6d217c022583e02e0b2528eea90926d5e457b4c6e0859773239ea635436",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/literature-review-2/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/literature-review-2/_meta.json",
+      "sha256": "fcd1322baa10850c59cf875ddc2de2f3f181e351e7e3ba37725f20f976d6ff38",
+      "source_git_blob_sha": "23481b0074133e654180bc115489429d43fe8510",
+      "source_git_mode": "100644",
+      "bytes": 291
+    },
+    {
+      "source_path": "skills/literature-review-2/assets/review_template.md",
+      "sha256": "e9db0f8e00f894fc55c474ca0355a86fd72eb9bb5456e1253e740d3c06e74208",
+      "source_git_blob_sha": "601325b109b6aeda989dcdb6a1b4c4f7d1c71f7a",
+      "source_git_mode": "100644",
+      "bytes": 12982
+    },
+    {
+      "source_path": "skills/literature-review-2/references/citation_styles.md",
+      "sha256": "a62f97c9f1c50da0627033187da5632f9fec00679fc5e8c0e97b217210c0c79b",
+      "source_git_blob_sha": "0a72cab86256bdda3c61f3ad13b02e58e877f6ff",
+      "source_git_mode": "100644",
+      "bytes": 6112
+    },
+    {
+      "source_path": "skills/literature-review-2/references/database_strategies.md",
+      "sha256": "199c3b8e08c4df550ef71bf30667cfd70ca76f32e8c7121d35082b622494b660",
+      "source_git_blob_sha": "45025a6d9c9faf1a5ae86d4fd100f123b446ef2a",
+      "source_git_mode": "100644",
+      "bytes": 15491
+    },
+    {
+      "source_path": "skills/literature-review-2/scripts/generate_pdf.py",
+      "sha256": "dd561948e30101cda0955762a38f463b4ac588b13082b5717b938c3c1d772da3",
+      "source_git_blob_sha": "b9cc7dd3814a67bff0cbe6a6021fb0782696c909",
+      "source_git_mode": "100644",
+      "bytes": 5410
+    },
+    {
+      "source_path": "skills/literature-review-2/scripts/search_databases.py",
+      "sha256": "4b572895633b765a0f0214ec455149dd6282c657f5659793213687003f3fa630",
+      "source_git_blob_sha": "19081cdca02a02cffc7dae48b11b3fd70e9b6a21",
+      "source_git_mode": "100644",
+      "bytes": 9036
+    },
+    {
+      "source_path": "skills/literature-review-2/scripts/verify_citations.py",
+      "sha256": "ab492d2670865cd3a632024121c7449bb7138dc1ca565fbd0c0e697635104d55",
+      "source_git_blob_sha": "ee6e4d5c07421783d27de70d7413b6a94635fcfb",
+      "source_git_mode": "100644",
+      "bytes": 7050
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

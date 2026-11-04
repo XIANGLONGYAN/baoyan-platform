@@ -1,0 +1,52 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/git/git-context-controller/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/git/git-context-controller/SKILL.md",
+  "source_path": "cli-tool/components/skills/git/git-context-controller/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T17:22:33.798812+00:00",
+  "source_git_blob_sha": "ea26db2fd3694b4026419b38192b9165834efa8a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "git-context-controller",
+  "description": "Git Context Controller (GCC) - Manages agent memory as a versioned file system under .GCC/. This skill should be used when working on multi-step projects that benefit from structured memory persistence, milestone tracking, branching for alternative approaches, and cross-session context recovery. Triggers on /gcc commands or natural language like 'commit this progress', 'branch to try an alternative', 'merge results', 'recover context'.",
+  "sha256": "dd66b335ad404811d51d3347478c3873cf7779039e939e1b1d75f21f4a24c626",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/git/git-context-controller/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/git/git-context-controller/references/file_formats.md",
+      "sha256": "fab472a76837f6832d80a17193bdb007edaeddd81e6e1d973e7c5133ef5caec8",
+      "source_git_blob_sha": "274f996e19053613b1cc4da456ac0132d1d58296",
+      "source_git_mode": "100644",
+      "bytes": 3212
+    },
+    {
+      "source_path": "cli-tool/components/skills/git/git-context-controller/scripts/gcc_init.sh",
+      "sha256": "fafd47b6e14a9c9e7cf87776ea29deab047539fbd351f71abbf1f84b6ded8c5c",
+      "source_git_blob_sha": "229e0054af97d584dd2c0d9a26a99bad550daf0f",
+      "source_git_mode": "100755",
+      "bytes": 1524
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

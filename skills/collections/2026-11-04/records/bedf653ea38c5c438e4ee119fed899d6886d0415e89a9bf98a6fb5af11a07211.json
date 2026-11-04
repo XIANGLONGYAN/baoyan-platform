@@ -1,0 +1,64 @@
+{
+  "id": "odoochain/legal-skills@8613d9fb510cb40438fdfa5cef63630917456e5f:skills/mineru-ocr/SKILL.md",
+  "repository": "odoochain/legal-skills",
+  "source_url": "https://github.com/odoochain/legal-skills/blob/8613d9fb510cb40438fdfa5cef63630917456e5f/skills/mineru-ocr/SKILL.md",
+  "source_path": "skills/mineru-ocr/SKILL.md",
+  "source_commit": "8613d9fb510cb40438fdfa5cef63630917456e5f",
+  "retrieved_at": "2026-11-04T16:38:22.622068+00:00",
+  "source_git_blob_sha": "d483c41fd32e7b4946c9dc51ca92c40f5ef033bf",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mineru-ocr",
+  "description": "将本地文档、远程文档 URL 或网页 URL 转换为 Markdown。默认使用免登录轻量接口开箱即用；若已配置 MinerU Token，则自动切换到标准 API。保留 archive 回溯能力，并支持 Token 自检与私有部署连接说明。本技能应在用户需要 PDF 转 Markdown、OCR、远程文档转换、网页内容提取、表格识别、公式识别、文档转换、图片转文字、扫描件转换时使用。",
+  "sha256": "9e0aba4b3b284349cd78174774fd5a5feecb2cdb2447da1ddd7aafaffe0b074c",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/mineru-ocr/LICENSE.txt",
+  "declared_skill_license": "Complete terms in LICENSE.txt",
+  "path": "skills/collections/2026-11-04/sources/odoochain/legal-skills/8613d9fb510c/skills/mineru-ocr/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/mineru-ocr/CHANGELOG.md",
+      "sha256": "3f8b4fea525abe4728c0a35b1811d59e721f3aa6dd65bd106cb7669dabc393ff",
+      "source_git_blob_sha": "3c4aae614aa6f593ebbaf5196e91e3d24c309de2",
+      "source_git_mode": "100644",
+      "bytes": 3313
+    },
+    {
+      "source_path": "skills/mineru-ocr/LICENSE.txt",
+      "sha256": "f3bda11553fd738258b1627e8b2bc4390b3d82cb1e8adbef50b070469bd1b3aa",
+      "source_git_blob_sha": "b3562608dd55327208f5067608d66d3089b938fd",
+      "source_git_mode": "100644",
+      "bytes": 1459
+    },
+    {
+      "source_path": "skills/mineru-ocr/config/.env.example",
+      "sha256": "4ebaaf710646066dbda919ba1c40fd7616550e90d6f0e1ca64acd08f804a8ac2",
+      "source_git_blob_sha": "7636de8fab0abdfbab5440f2e8bccad3b06b7461",
+      "source_git_mode": "100644",
+      "bytes": 532
+    },
+    {
+      "source_path": "skills/mineru-ocr/scripts/convert.js",
+      "sha256": "8fd813ba9532c05ad8268552810f99ded73eeaf5c41da84732bcb77c5106e512",
+      "source_git_blob_sha": "21181d76c0b4724b0ae8c60ba7cb71cbd50c6468",
+      "source_git_mode": "100644",
+      "bytes": 41538
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,68 @@
+{
+  "id": "houjallen/agent-skills@87c8a02a789bf6e1acb04406f69b960e16366bbc:skills/tools/eas-knowledge-using/SKILL.md",
+  "repository": "houjallen/agent-skills",
+  "source_url": "https://github.com/houjallen/agent-skills/blob/87c8a02a789bf6e1acb04406f69b960e16366bbc/skills/tools/eas-knowledge-using/SKILL.md",
+  "source_path": "skills/tools/eas-knowledge-using/SKILL.md",
+  "source_commit": "87c8a02a789bf6e1acb04406f69b960e16366bbc",
+  "retrieved_at": "2026-11-04T15:30:07.426733+00:00",
+  "source_git_blob_sha": "ceab57f3f30301c1d555ce6f74b2b6cd685647e6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:profile:简历解析",
+    "skills.sh:initial:research:文献综述",
+    "skills.sh:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "eas-knowledge-using",
+  "description": "该技能应在 Agent 需要执行知识库 CLI 操作（init / doctor / status / sync / watch 等）时使用。触发短语：跑 codebase status / 跑 note doctor / 跑 memory sync / 知识库健康诊断 / 重建索引 / 初始化知识库 / 文件监听。不适用：纯业务代码编写 / 不涉及 CLI 的知识库概念问答。",
+  "sha256": "04db6196bbbf3fd31dd197a2e7611c0bb7a227eff2c3d08bfc8159198347aa0f",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/houjallen/agent-skills/87c8a02a789b/skills/tools/eas-knowledge-using/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tools/eas-knowledge-using/references/codebase-standalone-only.md",
+      "sha256": "7f34172cec8e6d6b5e9c81511ae63d7f2b7264f7bfbe5b536c8515f81330ca01",
+      "source_git_blob_sha": "89f5f4b0f4d492beaef3dfc19df3392c2b4796ec",
+      "source_git_mode": "100644",
+      "bytes": 14121
+    },
+    {
+      "source_path": "skills/tools/eas-knowledge-using/references/codebase.md",
+      "sha256": "1df9361a858e0b76da4fcb0a73e83872dd1923fe084f399239c492ece79c7b23",
+      "source_git_blob_sha": "6a8303cea78eb1c955497827ddba7e1c3150a3e8",
+      "source_git_mode": "100644",
+      "bytes": 28868
+    },
+    {
+      "source_path": "skills/tools/eas-knowledge-using/references/memory.md",
+      "sha256": "9b60e9ad5ca476369666b085495c6fafe992a6c00f22e4e1b0dcbe1b8e969837",
+      "source_git_blob_sha": "6ed59f5886baeb99ddf1193fb5689c33e6730aaf",
+      "source_git_mode": "100644",
+      "bytes": 31689
+    },
+    {
+      "source_path": "skills/tools/eas-knowledge-using/references/note.md",
+      "sha256": "7a4016e146a572cd13beb24c6a7a0dd92f7ca7391628af85b57b3a51143c609e",
+      "source_git_blob_sha": "d5bf1f75d4cf72d3b48beef059f74e78f697ae9e",
+      "source_git_mode": "100644",
+      "bytes": 33860
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

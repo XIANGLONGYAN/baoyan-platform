@@ -1,0 +1,46 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/system/browser-open/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/system/browser-open/SKILL.md",
+  "source_path": "skills/system/browser-open/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:34:06.797735+00:00",
+  "source_git_blob_sha": "0f564eb5d094f096fcdd4bb5f0bef194e2a1ae0c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browser-open",
+  "description": "Launch browser or check its status. Returns current state (is_open, url, title, tab_count). If already running, returns status without restarting. Auto-handles everything - no need to call browser_status first.",
+  "sha256": "f718929f5707c340c1de0463cd6a9bbd2be8b3cb705f5c17a341e7935aabb2b3",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/system/browser-open/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/system/browser-open/agents/openai.yaml",
+      "sha256": "484c18ccc328d77cc47962d112548225d1626b3c5bfed55af1743d88a318ae21",
+      "source_git_blob_sha": "ebe544e17dfa420e37be7dcea50b92c6361f0670",
+      "source_git_mode": "100644",
+      "bytes": 297
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

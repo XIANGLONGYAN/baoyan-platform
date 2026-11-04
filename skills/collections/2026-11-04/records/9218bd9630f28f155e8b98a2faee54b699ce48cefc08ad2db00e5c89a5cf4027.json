@@ -1,0 +1,51 @@
+{
+  "id": "OpenSenseNova/SenseNova-Skills@004a2426fa092097d65ac9233ca0bcb2be793f57:skills/sn-da-non-spreadsheet-analysis/SKILL.md",
+  "repository": "OpenSenseNova/SenseNova-Skills",
+  "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills/blob/004a2426fa092097d65ac9233ca0bcb2be793f57/skills/sn-da-non-spreadsheet-analysis/SKILL.md",
+  "source_path": "skills/sn-da-non-spreadsheet-analysis/SKILL.md",
+  "source_commit": "004a2426fa092097d65ac9233ca0bcb2be793f57",
+  "retrieved_at": "2026-11-04T15:23:02.563843+00:00",
+  "source_git_blob_sha": "ceb754d128443eeb494bda9eaadd8f5c59c30c75",
+  "source_git_mode": "100644",
+  "stars_at_collection": 6017,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:profile:简历解析",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sn-da-non-spreadsheet-analysis",
+  "description": "Word / PDF / PPT 文档解析与数据分析引擎。覆盖三类文件格式的全量提取、表格数值化、图表理解与跨文档汇总分析。**遇到以下任一情况就主动使用本 skill**：①用户上传或指定了 .docx / .doc / .pdf / .pptx / .ppt 文件并要求分析、提取或统计其中内容；②用户出现触发词：Word分析 / PDF解析 / PPT提取 / 文档分析 / 报告解析 / 幻灯片分析 / 发票提取 / 合同分析 / 文档统计 / 错别字 / 语病 / 字号检查 / 简历分析 / 多文档对比；③任务涉及从文档中提取表格、数值、图表、格式（颜色/高亮/字号）、组织架构、时间线等结构化信息。仅不用于：Excel/CSV 数据分析（使用 sn-da-excel-workflow）、纯图片分析（使用 sn-da-image-caption）。",
+  "sha256": "d472d8bd386131f929afe9cd51aacb1ee0a778021505a9453743e02b34d44b6e",
+  "candidate_categories": [
+    "resume",
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/sn-da-non-spreadsheet-analysis/capability/pdf-analysis/SKILL.md",
+    "skills/sn-da-non-spreadsheet-analysis/capability/ppt-analysis/SKILL.md",
+    "skills/sn-da-non-spreadsheet-analysis/capability/word-analysis/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/OpenSenseNova/SenseNova-Skills/004a2426fa09/skills/sn-da-non-spreadsheet-analysis/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

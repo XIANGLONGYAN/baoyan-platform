@@ -1,0 +1,53 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:.agents/skills/auditing-warehouse-source-coverage/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/auditing-warehouse-source-coverage/SKILL.md",
+  "source_path": ".agents/skills/auditing-warehouse-source-coverage/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:26:39.799008+00:00",
+  "source_git_blob_sha": "69d28fad4f41c53bfe80c079a6da16e4453533db",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "auditing-warehouse-source-coverage",
+  "description": "Audit already-implemented Data warehouse import sources for endpoints, schemas, and tables the vendor's API offers but we never wired up. Use when asked whether a source is missing endpoints, to find new endpoints a vendor has added since a source was built, to refresh COVERAGE_GAPS.md, to prioritize which source to deepen next, or to check coverage before an integration review. Covers dumping our real endpoint inventory credential-free, ranking sources by production adoption, diffing against vendor OpenAPI/GraphQL specs, and recording findings. Not for implementing a source (use implementing-warehouse-sources), adding a vendor API version (warehouse-source-new-version), or writing source docs (documenting-warehouse-sources).",
+  "sha256": "629e6876ffe002a65eb1a4c0d475f861998f62979718e1a5f7c5802cabd163ce",
+  "candidate_categories": [
+    "application_writing",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/.agents/skills/auditing-warehouse-source-coverage/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/auditing-warehouse-source-coverage/scripts/dump_source_inventory.py",
+      "sha256": "edc9a42d17eb0558999cb305646b6e95f8050d6d46cecea44727289dbac1d52f",
+      "source_git_blob_sha": "839229adf64e85c9d60fcdcd15059114e88a85c5",
+      "source_git_mode": "100644",
+      "bytes": 2924
+    },
+    {
+      "source_path": "products/warehouse_sources/backend/temporal/data_imports/sources/COVERAGE_GAPS.md",
+      "sha256": "8a76896a4372b39a885b00f41b620d77e8fe3f53857a388ee3ea15ec3836f500",
+      "source_git_blob_sha": "761b12fbc7729ecdaffd2338cb6e75af0465e788",
+      "source_git_mode": "100644",
+      "bytes": 59332
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

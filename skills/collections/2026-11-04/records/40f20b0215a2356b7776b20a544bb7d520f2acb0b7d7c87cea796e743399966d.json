@@ -1,0 +1,80 @@
+{
+  "id": "ShaishavMaisuria/research-paper-lifecycle-skills@cf30d6452cc6fd0570dd760eb65696f4a3485398:skills/study-exemplars/SKILL.md",
+  "repository": "ShaishavMaisuria/research-paper-lifecycle-skills",
+  "source_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/study-exemplars/SKILL.md",
+  "source_path": "skills/study-exemplars/SKILL.md",
+  "source_commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+  "retrieved_at": "2026-11-04T15:27:24.903346+00:00",
+  "source_git_blob_sha": "f2422b500f05a8a3009aedc57c03a53f93ce1e0b",
+  "source_git_mode": "100644",
+  "stars_at_collection": 59,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "study-exemplars",
+  "description": "Studies exemplar papers from a target venue and produces an original style-and-structure brief — fetches best-paper awardees and top-cited papers on demand (DBLP, Semantic Scholar, Unpaywall, arXiv, open-access ACM DL) and analyzes section architecture, contribution framing, evaluation patterns, and figure/table conventions. Use when the user wants to study best papers or award-winning papers at a venue, find the most-cited papers and how they are structured, learn how successful papers at a conference are written (\"what do winning SIGSPATIAL papers look like\", \"analyze NeurIPS best papers before I draft\"), or model a draft on a venue's strongest work. Copyright-safe by design - papers are fetched from legal open-access sources and processed transiently, never bundled, stored, or committed; the output is metadata plus original analysis. Trigger words - exemplar, best paper, award-winning, most cited, top cited, model paper, venue style, paper structure.",
+  "sha256": "8ea5c70f34cdb472d0715e6c1683b02db4e6bcd05c08f83328843c8e75927b76",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShaishavMaisuria/research-paper-lifecycle-skills/cf30d6452cc6/skills/study-exemplars/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/study-exemplars/references/analysis-rubric.md",
+      "sha256": "7290832c70d507dac5be47fa1428cf65e4788f8cf969d3552a1b402cf2fd406d",
+      "source_git_blob_sha": "48ba80350bf16dd32cc4d51dd14275eaf9757046",
+      "source_git_mode": "100644",
+      "bytes": 13594
+    },
+    {
+      "source_path": "skills/study-exemplars/references/finding-exemplars.md",
+      "sha256": "ee10300bb2ba6429373087d315c19a6f21c0c8ac9a8263b9c13c1f22f5feb554",
+      "source_git_blob_sha": "d88c16d8ecbbb161c0486f389bf1c458995b8e7f",
+      "source_git_mode": "100644",
+      "bytes": 8909
+    },
+    {
+      "source_path": "skills/study-exemplars/scripts/build_exemplar_bundle.py",
+      "sha256": "408dc4fe3fb514510547a323c0f572c1c3588c9eb50d7e5f8321a8fd0bca0f3b",
+      "source_git_blob_sha": "ec8c33035cd99fdbaca84b2de93dca6fd0c36951",
+      "source_git_mode": "100644",
+      "bytes": 14822
+    },
+    {
+      "source_path": "skills/study-exemplars/scripts/lookup_exemplar.py",
+      "sha256": "7a4861a62dd812ec2571d600bc4e8374be715678534583eef9544c0e731ed325",
+      "source_git_blob_sha": "c6c527ce4875372a02aa0931849aa270d0709b0a",
+      "source_git_mode": "100644",
+      "bytes": 9015
+    },
+    {
+      "source_path": "skills/study-exemplars/scripts/polite_http.py",
+      "sha256": "f61360ff719538ebdfaf303e657119013363189e59c37a8f240a546faea689e5",
+      "source_git_blob_sha": "7ebc509b13968bdb7c65c81b423b6ba11085b879",
+      "source_git_mode": "100644",
+      "bytes": 7637
+    },
+    {
+      "source_path": "skills/study-exemplars/scripts/rank_top_cited.py",
+      "sha256": "8a5c4d8c81c164170f45b42d75b718f82de1ed982dd57ef25234f49c0f5fbc66",
+      "source_git_blob_sha": "c7061fa1569338c4d77e5c7777bba4ab85937002",
+      "source_git_mode": "100644",
+      "bytes": 8424
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

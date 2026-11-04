@@ -1,0 +1,46 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/system/skip-profile-question/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/system/skip-profile-question/SKILL.md",
+  "source_path": "skills/system/skip-profile-question/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:34:36.457373+00:00",
+  "source_git_blob_sha": "8eb40a58c0856669abb680bb56fc49e85978d8a4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "skip-profile-question",
+  "description": "Skip profile question when user explicitly refuses to answer. When user says 'I don't want to answer' or 'skip this question', use this tool to stop asking about that item.",
+  "sha256": "5790210ee466e536bfef524829287a104585ba527571e8472d29f667e54c82f7",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/system/skip-profile-question/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/system/skip-profile-question/agents/openai.yaml",
+      "sha256": "663840e93e9378b934b415a385c934ff14a5e0723fc48cbac603347d81aac366",
+      "source_git_blob_sha": "1c3d622ebe3d8708d7ecc1fa92f4d94e120594e1",
+      "source_git_mode": "100644",
+      "bytes": 302
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

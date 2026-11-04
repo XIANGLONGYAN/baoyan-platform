@@ -1,0 +1,21 @@
+# config.example.yaml —— 复制为 config.yaml 后按需修改（config.yaml 不进仓库）
+# =============================================================
+schema_version: 2
+
+# 数据层与项目目录（相对仓库根）
+data_dir: ./my-data
+applications_dir: ./applications
+
+# 填写口径
+language_default: zh                 # 默认中文；英文表单自动取 *_en 字段
+address_preference: 学校             # 多个通讯地址时优先用哪个 label（家乡/学校/…）
+internship_period_rule: auto         # auto=要交证明用证明版，否则常用版
+
+# 执行层适配器：claude-in-chrome / playwright / extension
+runtime: claude-in-chrome
+
+# 安全红线（请勿改 auto_submit）
+auto_submit: never                   # 永不替用户点提交
+store_passwords: false               # 账号密码永不入库
+upload_local_files_to_cloud: false   # 本地敏感文件不传任何第三方云
+confirm_generated_content: true      # 新生成内容必先用户确认

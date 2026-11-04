@@ -1,0 +1,307 @@
+{
+  "id": "alibaba-quark-scanking/alibaba-quark-scanking-skills@2855bebe4da7457feb8f403b60eb0ded20c9d5f5:skills/alibaba-quark-ocr/SKILL.md",
+  "repository": "alibaba-quark-scanking/alibaba-quark-scanking-skills",
+  "source_url": "https://github.com/alibaba-quark-scanking/alibaba-quark-scanking-skills/blob/2855bebe4da7457feb8f403b60eb0ded20c9d5f5/skills/alibaba-quark-ocr/SKILL.md",
+  "source_path": "skills/alibaba-quark-ocr/SKILL.md",
+  "source_commit": "2855bebe4da7457feb8f403b60eb0ded20c9d5f5",
+  "retrieved_at": "2026-11-04T18:31:06.848590+00:00",
+  "source_git_blob_sha": "b27d805fded2084995428b7c249770a620c07e80",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alibaba-quark-ocr",
+  "description": "由夸克扫描王提供的高准取率 OCR 文字识别工具。当用户需要从图片、截图、照片或扫描文档中提取、识别或结构化文本，就使用此技能——包括手写体、表格、数学公式、商品图、各类证件（身份证、社保卡、驾照、行驶证、港澳台通行证、学位证等）、票据（增值税发票、火车票、英文发票等）、医疗报告、药检报告、营业执照、习题以及图片翻译。本技能由夸克扫描王提供支持。即使用户没有明确提到\"OCR\"或\"文字识别\"，只要用户的需求涉及从图片中获取文字或关键信息，也应触发此技能。不适用于图像生成、图像编辑或无需从图片中提取文本的任务",
+  "sha256": "5ba5fab2b7081c6c6ee083101bbcef40322402fd24ccbdc6e771afc2558c083c",
+  "candidate_categories": [
+    "language",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/alibaba-quark-ocr/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "skills/alibaba-quark-ocr/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alibaba-quark-scanking/alibaba-quark-scanking-skills/2855bebe4da7/skills/alibaba-quark-ocr/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/alibaba-quark-ocr/LICENSE",
+      "sha256": "6152730a43195434e74091698d39373df18fade2b8f59673123a26e1c9962806",
+      "source_git_blob_sha": "f9afd6f51e40c3e608ed3e72669ce7194d32ced8",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/README.md",
+      "sha256": "d1e18773415249710c49269f6376ec8f4630b3c4cd910ffe808aa030f822abe4",
+      "source_git_blob_sha": "3307ccde991967316cba5ea52539262823fcf209",
+      "source_git_mode": "100644",
+      "bytes": 5152
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/README.zh-CN.md",
+      "sha256": "ee896b6afd6354928d3e6db969f1a8356f625890753fb1794aaf914307ce33a6",
+      "source_git_blob_sha": "0175657e2f2187c9761272a7f51cdfe1972c6ab9",
+      "source_git_mode": "100644",
+      "bytes": 5297
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/SECURITY.md",
+      "sha256": "27acd5a3296f3d56fbc62dd04b7cb61dfa2b11e8cc3ce9be8cdbd079db82e4d4",
+      "source_git_blob_sha": "85f88923efea5a8e33cace4385fc9d588fbfe3df",
+      "source_git_mode": "100644",
+      "bytes": 2363
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/assets/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/business-license-ocr-example.md",
+      "sha256": "596e440e723f75a4a5145d6e5f3f67a6791ef4685587510aa256077a80df3bc0",
+      "source_git_blob_sha": "f9e90353413ffef5ff62ee264fa377758ee1a037",
+      "source_git_mode": "100644",
+      "bytes": 1386
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/commercial-invoice-ocr-example.md",
+      "sha256": "5daaf87e65e211f258d92d4dc694190558933d1129e0855f5be34868b0ada786",
+      "source_git_blob_sha": "307b2ffa79c5475f3cff305ddb7bea2f068fd09b",
+      "source_git_mode": "100644",
+      "bytes": 1406
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/degree-certificate-ocr-example.md",
+      "sha256": "03bab4330325b0f11ffe4a3cbaa64f6fafcda7f107511aaeede82eb0fa0bb7d8",
+      "source_git_blob_sha": "3995ce2c4c2053de545b1b8d8e6e5b3b42a048c4",
+      "source_git_mode": "100644",
+      "bytes": 1320
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/driver-license-ocr-example.md",
+      "sha256": "611f8bb691dc256628a060ae4dfbea5d92484848fa230662510f90c94002fa78",
+      "source_git_blob_sha": "86dc508efc2eb8674fcb8baa02766c631aa7ef7c",
+      "source_git_mode": "100644",
+      "bytes": 1289
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/formula-ocr-example.md",
+      "sha256": "f44268630058353f78838b026eccf225e3868c944ddf18aaafea77aa6e7e6ded",
+      "source_git_blob_sha": "ee0ecfdde13e158521b958df4e2ec68a9e1164f1",
+      "source_git_mode": "100644",
+      "bytes": 1146
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/general-ocr-example.md",
+      "sha256": "2cc235c33b638200e65971378a8aeebea4e41b0df54f6ee9b88194de0dddfdb8",
+      "source_git_blob_sha": "595969b42a2698facc20fb244fbdef1536c32957",
+      "source_git_mode": "100644",
+      "bytes": 1342
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/handwritten-ocr-example.md",
+      "sha256": "0c8e97193ce1e3dca2c19147a0edd882caa21f7e7bd23acb968f88c91604c28a",
+      "source_git_blob_sha": "0aeb8dde45404031fc30f0b02ec4a846be4a20c3",
+      "source_git_mode": "100644",
+      "bytes": 1275
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/idcard-ocr-example.md",
+      "sha256": "4634d1386a4c2e34bd4ce2a8c70f716dee79eefab6b2251a73cda4a580378784",
+      "source_git_blob_sha": "f3923e9249d707efa2b283fc015c206aa1ecdc7f",
+      "source_git_mode": "100644",
+      "bytes": 1291
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/medical-report-ocr-example.md",
+      "sha256": "07b0fb56a95cbd84ede96d7ecbc1f00b1db0564df660a527c7297fa510cde169",
+      "source_git_blob_sha": "9a75ddc763e3a9e29f7a2808891fc95fedc0474e",
+      "source_git_mode": "100644",
+      "bytes": 1389
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/pharmaceutical-inspection-report-example.md",
+      "sha256": "a8265e42365718c351e63d0f42ec70f3f8104c7e90d2324e8560a1989651ad15",
+      "source_git_blob_sha": "7bcd5411b52205197a19ed29ef4b7c76038275bb",
+      "source_git_mode": "100644",
+      "bytes": 1675
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/pic-translate-example.md",
+      "sha256": "8e2e55402628c2e6b47a328122de34c415d002e6eb617613aa6540b355e57263",
+      "source_git_blob_sha": "8a5bc70fe33cf6ecdfb5685c6ba6d819acd6bd6f",
+      "source_git_mode": "100644",
+      "bytes": 1305
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/product-image-ocr-example.md",
+      "sha256": "8d1665d324714254ccdb1295fe0f1ffe563b4b27664b3a8f0b9b5757b198c3a3",
+      "source_git_blob_sha": "a2ceab3426c485e73345b9927d2bcb05917d4869",
+      "source_git_mode": "100644",
+      "bytes": 1232
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/question-ocr-example.md",
+      "sha256": "b1c251b36e827dca84b8ee3b44494e63412ccfd93618225f66401cbeb4cb11c0",
+      "source_git_blob_sha": "5f0596c958e606909ce6c924b0733d1ee2ed1202",
+      "source_git_mode": "100644",
+      "bytes": 1237
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/social-security-card-ocr-example.md",
+      "sha256": "6307ce34e40b0a1e0b0ff5711e4f6d946b453a398fcddf964736df9bfdf0df13",
+      "source_git_blob_sha": "be87416277df4438ec9528f03aa483aa165b95af",
+      "source_git_mode": "100644",
+      "bytes": 1276
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/table-ocr-example.md",
+      "sha256": "366c526c837177823f8f366ba9d53d23fb56e5073e3fc9025990043c4ba20b30",
+      "source_git_blob_sha": "00db1d9c2388efae4c869335dad92b425458da6f",
+      "source_git_mode": "100644",
+      "bytes": 1399
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/train-ticket-ocr-example.md",
+      "sha256": "424c1bf4d901eca32791ef3f8f01b0b3cc0e0ef35daac7602ed50834abae3692",
+      "source_git_blob_sha": "250109c1c4276ea0e43830e3c18472dbcc11dadd",
+      "source_git_mode": "100644",
+      "bytes": 1283
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/travel-permit-ocr-example.md",
+      "sha256": "ddfa92bdb9c3b5024e6533e730ef9b54136f491f8fc39c374fc643639b4b11e8",
+      "source_git_blob_sha": "4613d4b343e99231ed65adb35bbb7a9adac64c57",
+      "source_git_mode": "100644",
+      "bytes": 1234
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/vat-invoice-ocr-example.md",
+      "sha256": "fbddcb6aaee83e988e4e11069eed37899f89289522dc4e807838d7ae7c9c2208",
+      "source_git_blob_sha": "6ecbae66c5b276b3c5658cc1cc3294407077e69a",
+      "source_git_mode": "100644",
+      "bytes": 1370
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/examples/vehicle-license-ocr-example.md",
+      "sha256": "84f4ae778eaa7f56f369f8ce91ccbe74e3c0eb3ff7f3857d033c23f034956225",
+      "source_git_blob_sha": "481f9a3ed4f53344b0ffe1f2a3151311995da78c",
+      "source_git_mode": "100644",
+      "bytes": 1274
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/references/implementation.md",
+      "sha256": "675e07160edd33b7b343f1a1b055ca3cfa539ad73253f1131d14576c16d4b69b",
+      "source_git_blob_sha": "4946c6f73d635bc3fdabb932363bd0ad1eeb6a3b",
+      "source_git_mode": "100644",
+      "bytes": 1704
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/references/privacy.md",
+      "sha256": "06499465c7b5e67f8000d9bcb8062e71ee10a79c33c645a6494ee6693f34ce32",
+      "source_git_blob_sha": "858cd8db0fd6d53b300301892e9adc4f79b8fde1",
+      "source_git_mode": "100644",
+      "bytes": 2801
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/references/troubleshooting.md",
+      "sha256": "786e14143e81ceb2da24a83534962c6268c1c7becbb0f7a56834bec6441b5cf6",
+      "source_git_blob_sha": "e9c6876d404e93ccf67eb3d42ae509e9af4c8f24",
+      "source_git_mode": "100644",
+      "bytes": 1597
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/common/__init__.py",
+      "sha256": "0abca0115f9514102dee0ed4e41bf76fbdf3c118c350e892af396d03d4a7a02e",
+      "source_git_blob_sha": "bf0673c3fba9c15c49f7faff4df5300827eb141a",
+      "source_git_mode": "100644",
+      "bytes": 2348
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/common/constants.py",
+      "sha256": "2c557e1adafc1473a2236f854523d7177fdf37a1a72fa651971a9276f3257923",
+      "source_git_blob_sha": "3fc109d12fe864ff7eeeeccb525f1f76b3756349",
+      "source_git_mode": "100644",
+      "bytes": 447
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/common/file_saver.py",
+      "sha256": "398345236d981704f3baf6d1fa85ae2e1375f5d8a52fd25c598dd15e11fe3261",
+      "source_git_blob_sha": "d4bc380cec5b0984f2593cf76d38adbb4a3b1622",
+      "source_git_mode": "100644",
+      "bytes": 9628
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/common/messages.py",
+      "sha256": "354c4268ee9f16337847228a5912bf8c2414eb1c3250a0ed26da90d6594ec0f8",
+      "source_git_blob_sha": "5b4348a4b75e87bf5b6e110df332c08a6fb05d57",
+      "source_git_mode": "100644",
+      "bytes": 977
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/common/ocr_client.py",
+      "sha256": "9c44c20f6dfca2ab539fe5b380ed27dabe4ddc70b93f2b45865aabe519c761f2",
+      "source_git_blob_sha": "654679c256d9fba2f0b904cf03d986497b0a732c",
+      "source_git_mode": "100644",
+      "bytes": 8836
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/common/result_handlers.py",
+      "sha256": "5648bd2718394b0c296248181db83e5965504b43e0611fae817d9740cb9c3f2d",
+      "source_git_blob_sha": "ad06cbbe4d64dd46ed61ced8dc7be78e72dc0753",
+      "source_git_mode": "100644",
+      "bytes": 4683
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/common/runner.py",
+      "sha256": "fa4e9b11bd1b9c33a9d456aa47d8ac529fc3cba5738fad807821a37551d69c2a",
+      "source_git_blob_sha": "a3354875a65ece841128dac9d2d39728ad25a411",
+      "source_git_mode": "100644",
+      "bytes": 3745
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/common/scene_configs.py",
+      "sha256": "717562ac2d7c7392e41f98738058fc513de22d3fbd771d2f5122c5e26c5d313d",
+      "source_git_blob_sha": "ce807d6a6d937dff112dd3aaf29cc704ac70e929",
+      "source_git_mode": "100644",
+      "bytes": 3553
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/common/settings.py",
+      "sha256": "6bf22bcabfa324915984ed51ab46bca7affb363f6ecbbb1d9311bca1d0fbe520",
+      "source_git_blob_sha": "0f137e3e5cb255d2a5f286f9b65471abfe3acaa3",
+      "source_git_mode": "100644",
+      "bytes": 854
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/common/validators.py",
+      "sha256": "a900058cfa32953310923474f9b5b8b61e82416400bbb8d1243527f296c59f70",
+      "source_git_blob_sha": "38fbc03c618a9f0751031e1a48deaa203dd6b447",
+      "source_git_mode": "100644",
+      "bytes": 1943
+    },
+    {
+      "source_path": "skills/alibaba-quark-ocr/scripts/scan.py",
+      "sha256": "0e38a682dfb97c361a20e6001d2839f581e9174b09b5b8e29ab67ac0dc1d11a0",
+      "source_git_blob_sha": "76320596e32ce359a4b4fb487edd5b979688bb39",
+      "source_git_mode": "100644",
+      "bytes": 333
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

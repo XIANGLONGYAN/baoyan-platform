@@ -1,0 +1,60 @@
+{
+  "id": "Kingslayer-bot/paper-reading-skill@aec9608ba7ec421d05f880a742167ada3ad720e9:SKILL.md",
+  "repository": "Kingslayer-bot/paper-reading-skill",
+  "source_url": "https://github.com/Kingslayer-bot/paper-reading-skill/blob/aec9608ba7ec421d05f880a742167ada3ad720e9/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "aec9608ba7ec421d05f880a742167ada3ad720e9",
+  "retrieved_at": "2026-11-04T15:46:04.326088+00:00",
+  "source_git_blob_sha": "69324cb017c0d8e6e03e0569dad30685fa4291a9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 32,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-reading",
+  "description": "面向 AI agent 的学术论文阅读 skill。阅读和解释实验、理论、方法与系统、综述、基准评估及观点文章，根据目标进行快速判断、主线理解或深入重建，生成可下载的 Markdown 笔记并在对话中完整展示正文；支持段落、公式和图表精读。",
+  "sha256": "c7d1d859d5128378ef573128f1a82cf61b1e48e39c6570106e888645590a8216",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Kingslayer-bot/paper-reading-skill/aec9608ba7ec/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+      "source_git_blob_sha": "14fac913ccf80234b1848540089a3bbcb6e5283d",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": "scripts/paper_analyze.py",
+      "sha256": "4706f84d521b994acdd609ca595a302e04238ad1cd03ba87051641a6ded90dc8",
+      "source_git_blob_sha": "1aa4318ce811f2e6a258a7f99450b43dfd8ecf53",
+      "source_git_mode": "100644",
+      "bytes": 9060
+    },
+    {
+      "source_path": "scripts/reading_note_quality.py",
+      "sha256": "baa0531443cbba7bd19bdfec6985c24791550aabccff8fd25a875e210149a3a6",
+      "source_git_blob_sha": "15f2bb21d9cd661865aff3514436fd416e8a127c",
+      "source_git_mode": "100644",
+      "bytes": 3131
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

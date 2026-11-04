@@ -1,0 +1,257 @@
+/* ============================================================
+   W3 ·「手记」The Annotated Dossier — 设计系统 / 皮肤（theme）
+   蒸馏自已验证 sampler（sampler_w3_dossier.html / 复用测试 w3.css），
+   清洗为干净可复用类，去掉一次性内容。
+
+   物件隐喻：被研究者翻阅·批注·归档过的「当代」学术工作手册。
+   现代 · 非复古 · 非黑底。
+
+   分层：本文件 = chrome + 排印角色 + signature + 深度/形状法 + 各组件皮肤。
+   token 单一真源在 tokens-w3.css（颜色/字号/字体/间距全部从那里取）。
+   ⚠ 继承 science_invariants.md 全部冻结条款；本文件只承载 L1-craft。
+   ============================================================ */
+@import "tokens-w3.css";
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--canvas)}
+body{
+  font-family:var(--font-sans);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ════════════════════════════════════════════════════════════
+   深度法（唯一）+ 形状法（唯一）——全世界服从一套物理（science 要求各 recipe 一套）
+   · 深度法 = 「净纸平面 + 发丝边 + 极轻暖灰投影」三级：
+       L1 舞台 .slide   → 0 14px 50px rgba(40,34,30,.16)（卷宗页浮于画布灰）
+       L2 图版/标签     → 0 2–3px 10–14px rgba(40,34,30,.05–.06)（贴在纸上的一张卡）
+       L3 纯发丝/底色   → 无投影，靠 1px 线 + ox-tint 底分层
+     绝不用：彩色阴影、内阴影、玻璃拟态、渐变立体。
+   · 形状法 = 直角档案：一切矩形 + 1px 发丝线；border-radius 恒为 0；
+     唯一允许的"曲线"是酒红波浪批注下划线（.ann，=笔注语义）。
+   ════════════════════════════════════════════════════════════ */
+
+/* ──────────────── 舞台 ──────────────── */
+.slide{
+  position:relative;width:var(--stage-w);height:var(--stage-h);
+  background:var(--paper);overflow:hidden;
+  box-shadow:0 14px 50px rgba(40,34,30,.16);
+}
+/* 单页/采样容器：居中一张舞台，方便截图（多页 deck 可用自己的 .deck 流式布局覆盖） */
+.stage-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+
+/* ──────────────── CHROME · 固定档案框（deck 内复用 · 随世界观替换）────────────────
+   左装订线 + 章节索引标签 ＋ 顶/底档案页眉(folio) ＋ 主区/页边批注双区。
+   坐标固定，逐页只换槽内文字。 */
+
+/* 左侧装订线 + 章节索引标签 + 档案分隔刻痕 */
+.bind{position:absolute;left:0;top:0;width:var(--bind-w);height:var(--stage-h);z-index:5}
+.bind::before{content:'';position:absolute;right:0;top:0;height:var(--stage-h);border-right:1px solid var(--arc)}
+.bind::after{content:'';position:absolute;right:6px;top:0;height:var(--stage-h);border-right:1px solid var(--arc);opacity:.45}
+.tab{
+  position:absolute;left:0;bottom:42px;width:var(--bind-w);text-align:center;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:var(--font-mono);font-size:var(--ts-tab);font-weight:500;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3);
+}
+.tab .on{color:var(--ox)}
+.dividers{position:absolute;left:14px;top:60px;display:flex;flex-direction:column;gap:9px}
+.dividers i{display:block;width:18px;height:2px;background:var(--arc)}
+.dividers i.act{background:var(--ox);width:26px;margin-left:-8px}
+
+/* 顶 / 底 档案页眉(folio) */
+.folio,.folio-b{
+  position:absolute;left:var(--bind-w);right:0;
+  display:flex;align-items:center;justify-content:space-between;padding:0 30px;
+  font-family:var(--font-mono);font-size:var(--ts-folio);font-weight:400;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+}
+.folio{top:0;height:var(--folio-h);border-bottom:1px solid var(--arc)}
+.folio-b{bottom:0;height:var(--folio-b-h);border-top:1px solid var(--arc)}
+.folio .mid{color:var(--ink-2);font-weight:500;letter-spacing:.16em}
+.folio b,.folio-b b{color:var(--ink-2);font-weight:500}
+
+/* 内容容器：主区 + 页边批注区（核心张力 = 不对称双区） */
+.canvas{
+  position:absolute;left:var(--bind-w);right:0;top:var(--folio-h);bottom:var(--folio-b-h);
+  display:grid;grid-template-columns:1fr var(--margin-w);column-gap:32px;
+  padding:30px 32px 22px 36px;
+}
+/* 单列变体：嗓音页（封面/分割/收尾）可不要 margin 列 → 用 .canvas.solo */
+.canvas.solo{grid-template-columns:1fr}
+.main{min-width:0;display:flex;flex-direction:column}
+.margin{border-left:1px solid var(--line);padding-left:24px;position:relative;min-width:0}
+
+/* ──────────────── 排印角色 ──────────────── */
+.kick{
+  font-family:var(--font-mono);font-size:var(--ts-eyebrow);font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);
+}
+.kick .n{color:var(--ox)}
+.hed{font-family:var(--font-display);font-size:var(--ts-h2);font-weight:500;color:var(--ink);line-height:1.08;letter-spacing:-.005em}
+.hed.display{font-size:var(--ts-display)}   /* 封面论文标题 */
+.hed.tight{font-size:var(--ts-h2-tight)}    /* 内容密页章标题 */
+.serif{font-family:var(--font-serif)}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+em{font-style:italic}
+.num,.stat,.ledger{font-variant-numeric:tabular-nums}
+
+/* 统计排版（science A3 冻结：拉丁单字母统计量斜体 仅 <em>；数字正体 tabular）
+   .stat 承载行内统计量、随正文流尺寸（不强制字号，避免块/内联不一致）；
+   其内 <em> 即拉丁单字母符号（F/r/p/N/M/SD…），尺寸参考 --ts-stat-symbol-italic。 */
+.stat em{font-style:italic}
+
+/* 酒红波浪批注下划线（笔注 · 形状法唯一允许的曲线） */
+.ann{
+  text-decoration:underline wavy var(--ox);
+  text-decoration-thickness:1.5px;text-underline-offset:4px;
+  text-decoration-skip-ink:none;color:var(--ink);
+}
+.title-rule{border:0;border-top:1px solid var(--ink);height:0;opacity:.85}
+
+/* ──────────────── SIGNATURE DEVICES（在此命名 · craft · 嗓音页发力最重）────────────────
+   ① 装订线 + 章节索引标签（上方 .bind / .tab，固定 chrome）
+   ② 页边刻度尺 .ruler（天然编码连续变量，如年龄轴 4–25）
+   ③ 批注式 marginalia .note（酒红边/波浪/便签：承载结论·学术警示·演讲者增量点）
+   ④ 档案折页标签 .flabel（封面/收尾的"文件"折角标签） */
+
+/* 页边批注 marginalia */
+.note{border-left:2px solid var(--ox);padding:2px 0 2px 14px;margin-bottom:18px}
+.note .lab{display:block;font-family:var(--font-mono);font-size:var(--ts-micro);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ox);margin-bottom:6px}
+.note p{font-family:var(--font-serif);font-style:italic;font-size:var(--ts-body-serif);line-height:1.5;color:var(--ink);font-weight:400}
+.note .src{display:block;margin-top:7px;font-family:var(--font-mono);font-size:var(--ts-micro);font-style:normal;letter-spacing:.04em;color:var(--ink-3)}
+/* 警示批注：酒红 tint 实底（学术警示 · 整页至多一两处） */
+.note.warn{background:var(--ox-tint);border-left-width:3px;padding:11px 14px 12px}
+.note.warn p{font-style:normal;font-family:var(--font-sans);font-size:var(--ts-body);color:var(--ink);line-height:1.55}
+
+/* mono 元数据戳（样本/年龄/地点等关键档案元数据） */
+.stamp{font-family:var(--font-mono);font-size:var(--ts-folio);letter-spacing:.08em;color:var(--ink-3);line-height:1.95;text-transform:uppercase}
+.stamp b{color:var(--ink);font-weight:500}
+
+/* 页边刻度尺（连续变量轴 · 默认年龄 4–25 · tick 用百分比定位） */
+.ruler{position:relative;margin-top:6px}
+.ruler .rlab{font-family:var(--font-mono);font-size:var(--ts-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
+.rbar{position:relative;height:284px;margin-left:3px;border-left:1.5px solid var(--ink-2)}
+.rbar .tick{position:absolute;left:0;display:flex;align-items:center;transform:translateY(-50%)}
+.rbar .tick::before{content:'';width:11px;height:1px;background:var(--ink-2);display:block}
+.rbar .tick.maj::before{width:18px;background:var(--ink)}
+.rbar .tick span{font-family:var(--font-mono);font-size:var(--ts-tab);font-variant-numeric:tabular-nums;color:var(--ink-2);margin-left:8px}
+.rbar .tick.maj span{color:var(--ink);font-weight:500}
+.rbar .span{position:absolute;left:-1.5px;width:3px;background:var(--ox);opacity:.9}
+
+/* 档案折页标签 flabel（封面/收尾的"文件"折角；引文+归因落处） */
+.flabel{position:relative;background:var(--card);border:1px solid var(--line);padding:18px 22px;box-shadow:0 3px 14px rgba(40,34,30,.06);max-width:560px}
+.flabel .ftab{position:absolute;left:-1px;top:-13px;background:var(--ox);color:#fff;font-family:var(--font-mono);font-size:var(--ts-micro);font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px}
+.flabel .cite{font-family:var(--font-serif);font-size:var(--ts-cite);line-height:1.5;color:var(--ink)}
+.flabel .cite em{font-style:italic}
+.flabel .meta{margin-top:11px;padding-top:11px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:baseline}
+.flabel .meta .who{font-family:var(--font-sans);font-size:var(--ts-compact);color:var(--ink-2)}
+.flabel .meta .who b{color:var(--ink);font-weight:600}
+.flabel .meta .doi{font-family:var(--font-mono);font-size:var(--ts-folio);letter-spacing:.04em;color:var(--ink-3)}
+
+/* ──────────────── 组件皮肤 ──────────────── */
+
+/* Ledger 表格（被试漏斗值/统计表/任何"标签—数值"对；发丝行线 + tabular 右对齐数值） */
+.ledger{width:100%;border-collapse:collapse}
+.ledger th{font-family:var(--font-mono);font-size:var(--ts-micro);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:0 0 7px;border-bottom:1px solid var(--ink)}
+.ledger th.r,.ledger td.r{text-align:right}
+.ledger td{padding:9px 0;border-bottom:1px solid var(--line);font-size:var(--ts-body);color:var(--ink-2);vertical-align:baseline}
+.ledger td.lab{color:var(--ink);font-weight:500}
+.ledger td.val{font-family:var(--font-mono);font-size:var(--ts-table-cell-num);font-variant-numeric:tabular-nums;color:var(--ink)}
+.ledger tr.key td{border-bottom-color:var(--ink)}
+.ledger tr.key td.lab{color:var(--ox)}
+
+/* 档案图版 plate（真图衬底 · 现代白 plate，非古版 · science A1：图必来自论文） */
+.plate{background:var(--card);border:1px solid var(--line);padding:13px 13px 11px;box-shadow:0 2px 10px rgba(40,34,30,.05)}
+.plate .pcap-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.plate .fno{font-family:var(--font-mono);font-size:var(--ts-folio);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ox)}
+.plate .ptitle{font-family:var(--font-mono);font-size:var(--ts-fig-caption);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.plate img{display:block;width:100%;height:auto}
+.plate .pcap-b{margin-top:9px;padding-top:8px;border-top:1px solid var(--line-2);font-family:var(--font-mono);font-size:var(--ts-source-line);letter-spacing:.03em;color:var(--ink-3);line-height:1.5}
+/* 真图占位（component store 用 · 实片必换成论文真图 <img>；绝不自绘数据图） */
+.plate .img-slot{display:flex;align-items:center;justify-content:center;min-height:260px;background:var(--card-2);border:1px dashed var(--arc);font-family:var(--font-mono);font-size:var(--ts-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:center;padding:24px;line-height:1.7}
+
+/* 概念 ≠ 对照装置（两卡 + 中缝运算符；this 卡酒红描边为"本文所测") */
+.neq{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch;gap:0;margin-top:4px}
+.neq-card{background:var(--card-2);border:1px solid var(--line);padding:20px 20px;min-height:190px;display:flex;flex-direction:column}
+.neq-card.this{border-color:var(--ox);background:var(--ox-tint-2)}
+.neq-card .ct{font-family:var(--font-serif);font-size:var(--ts-def);font-weight:600;color:var(--ink);margin-bottom:3px}
+.neq-card .csub{font-family:var(--font-mono);font-size:var(--ts-folio);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:11px}
+.neq-card p{font-size:var(--ts-body-serif);line-height:1.5;color:var(--ink-2)}
+.neq-card .this-tag{display:inline-block;margin-top:13px;font-family:var(--font-mono);font-size:var(--ts-micro);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ox)}
+.neq-card .ref{display:block;margin-top:auto;padding-top:13px;font-family:var(--font-mono);font-size:var(--ts-folio);letter-spacing:.02em;color:var(--ink-3)}
+.neq-op{display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:40px;font-weight:300;color:var(--ox);line-height:1}
+
+/* 操作化 footnote band（底锚：把"概念"接到"怎么测"） */
+.opnote{margin-top:auto;border-top:1px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:baseline}
+.opnote .oplab{font-family:var(--font-mono);font-size:var(--ts-folio);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.opnote p{font-size:var(--ts-body-serif);line-height:1.55;color:var(--ink-2)}
+
+/* definition box（概念定义先行 · science B9） */
+.defbox{border-top:2px solid var(--ink);padding-top:13px;margin-bottom:22px}
+.defbox .lab{font-family:var(--font-mono);font-size:var(--ts-folio);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.defbox p{font-family:var(--font-serif);font-size:var(--ts-def);line-height:1.45;color:var(--ink);font-weight:400}
+
+/* intake 漏斗（被试：招募→剔除→分析三行不可省 · science B7） */
+.intake{margin-bottom:20px}
+.intake .row{display:grid;grid-template-columns:160px 1fr auto;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.intake .row:first-child{border-top:1px solid var(--ink)}
+.intake .step{font-family:var(--font-mono);font-size:var(--ts-folio);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.intake .desc{font-size:var(--ts-compact);color:var(--ink-2)}
+.intake .qty{font-family:var(--font-mono);font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+.intake .row.final .step{color:var(--ox)}
+.intake .row.final .qty{color:var(--ox);font-size:var(--ts-stat-figure)}
+
+/* conclusion 沉底 band（结果页三段式的"结论"沉底 · science B5） */
+.conclude{background:var(--ox-tint);border-left:3px solid var(--ox);padding:13px 18px;margin-top:auto}
+.conclude .lab{font-family:var(--font-mono);font-size:var(--ts-folio);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ox);margin-bottom:6px}
+.conclude p{font-family:var(--font-serif);font-size:var(--ts-lead);line-height:1.42;color:var(--ink);font-weight:500}
+
+/* 三段式 stat 块（方法→数据→结论 · 结果页骨架 · science B5） */
+.stage{margin-bottom:13px}
+.stage .sh{font-family:var(--font-mono);font-size:var(--ts-folio);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.stage .sh .ix{color:var(--ox)}
+.stage p{font-size:var(--ts-body-s);line-height:1.55;color:var(--ink-2)}
+.stage p .stat{color:var(--ink)}
+
+/* ──────────────── 嗓音页专属（封面/分割/收尾 · craft【重】）──────────────── */
+
+/* 封面/收尾导读 */
+.lead-read{font-family:var(--font-serif);font-size:var(--ts-read);color:var(--ink-2);line-height:1.5}
+
+/* 收尾大字 */
+.closing .big{font-family:var(--font-display);font-size:var(--ts-hero);font-weight:500;color:var(--ink);line-height:1;letter-spacing:-.01em}
+.closing .sub{font-family:var(--font-serif);font-style:italic;font-size:22px;color:var(--ink-2);margin-top:10px;font-weight:400}
+.endstamp{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ox);color:var(--ox);font-family:var(--font-mono);font-size:var(--ts-tab);font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:7px 14px}
+.endstamp::before{content:'';width:7px;height:7px;background:var(--ox);border-radius:50%}
+
+/* 分割页（罗马数字 + 章名 · 嗓音页·世界观重度发力 · 不在 sampler，按 W3 语法生成） */
+.divider{justify-content:center}
+.divider .dnum{font-family:var(--font-display);font-size:130px;font-weight:300;line-height:.9;color:var(--ink);letter-spacing:.01em}
+.divider .dnum .slash{color:var(--ox);font-weight:300}
+.divider .dname{font-family:var(--font-display);font-size:40px;font-weight:500;color:var(--ink);margin-top:6px;line-height:1.1}
+.divider .dkick{font-family:var(--font-mono);font-size:var(--ts-eyebrow);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px}
+.divider .dkick .n{color:var(--ox)}
+.divider .dline{border:0;border-top:1px solid var(--ink);width:64px;margin:22px 0 0;opacity:.85}
+
+/* 目录 agenda（章节编号列 · A 填槽） */
+.agenda{display:flex;flex-direction:column;margin-top:6px}
+.agenda .arow{display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.agenda .arow:first-child{border-top:1px solid var(--ink)}
+.agenda .an{font-family:var(--font-mono);font-size:var(--ts-tab);font-weight:500;letter-spacing:.12em;color:var(--ink-3)}
+.agenda .at{font-family:var(--font-serif);font-size:var(--ts-def);color:var(--ink)}
+.agenda .as{font-family:var(--font-mono);font-size:var(--ts-folio);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.agenda .arow.on .an,.agenda .arow.on .as{color:var(--ox)}
+.agenda .arow.on .at{color:var(--ink);font-weight:600}
+
+/* 元数据 metadata（机构/刊+分区/发表/规范/取向 · A 填槽 · ledger 同族但成对网格） */
+.metagrid{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:0;margin-top:6px}
+.metagrid .mrow{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.metagrid .mk{font-family:var(--font-mono);font-size:var(--ts-folio);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.metagrid .mv{font-size:var(--ts-body);color:var(--ink);text-align:right}
+.metagrid .mv b{font-weight:600}
+.metagrid .mv em{font-style:italic}
+
+/* ──────────────── nav（页码指示 · 放映 UI，可选）──────────────── */
+.nav{position:fixed;right:18px;bottom:16px;z-index:50;font-family:var(--font-mono);font-size:var(--ts-eyebrow);letter-spacing:.1em;color:#6b665f;background:rgba(250,249,246,.9);border:1px solid var(--arc);padding:6px 11px}

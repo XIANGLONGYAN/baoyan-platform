@@ -1,0 +1,74 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/amazon-sorftime-research-reviews-skill/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/amazon-sorftime-research-reviews-skill/SKILL.md",
+  "source_path": "skills/amazon-sorftime-research-reviews-skill/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:24:52.937706+00:00",
+  "source_git_blob_sha": "c3885567280bf68d46a62124b5a86e3eafa1bdd0",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "review-analysis",
+  "description": "对亚马逊商品评论进行深度分析，自动识别产品痛点、分析退货原因，生成改进建议和客服回复模板。Invoke when user uses /review-analysis command with a product ASIN.",
+  "sha256": "5bef92066755b9d3d37f854eace1c06e54ccf5033353303b05260b5c37360b70",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/amazon-sorftime-research-reviews-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/amazon-sorftime-research-reviews-skill/_meta.json",
+      "sha256": "6407e95a4f077b876177871aed4e8b971f4c3e9470e48aa1750ed3de96b6623d",
+      "source_git_blob_sha": "3035225827b54d2520b31f27f34ca9fbc405d81f",
+      "source_git_mode": "100644",
+      "bytes": 333
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-reviews-skill/assets/email_templates/quality_issue.md",
+      "sha256": "4a93e5627e2f40e02b09464fd2fe8ae8f91a1e2ce616d8110b1bc0dad3d88e5d",
+      "source_git_blob_sha": "e6b34f97726b7cf15b7645d3bcd8575535941040",
+      "source_git_mode": "100644",
+      "bytes": 10468
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-reviews-skill/references/painpoint_taxonomy.md",
+      "sha256": "317c145c93f220de854574331b70627e89933fce9a08d74802a24d8897add4b1",
+      "source_git_blob_sha": "79a00c48b3922d40bfe2bad9f2282014c7c83365",
+      "source_git_mode": "100644",
+      "bytes": 5630
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-reviews-skill/设计文档.md",
+      "sha256": "7ce7dd160c5de83560986faa3f5555ea65f4e53cdbdc1fcd5b9a03e1f4f140d2",
+      "source_git_blob_sha": "a07c4a63c5bd24604cf5c3a201d009081a394e29",
+      "source_git_mode": "100644",
+      "bytes": 14999
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

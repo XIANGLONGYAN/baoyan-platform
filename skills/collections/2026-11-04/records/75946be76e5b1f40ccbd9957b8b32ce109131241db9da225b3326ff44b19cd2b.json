@@ -1,0 +1,85 @@
+{
+  "id": "Traveler03/ccf-skills@519444bc0375796cb645c3127d0bcd3a58b1b423:ccf-paper-reader/SKILL.md",
+  "repository": "Traveler03/ccf-skills",
+  "source_url": "https://github.com/Traveler03/ccf-skills/blob/519444bc0375796cb645c3127d0bcd3a58b1b423/ccf-paper-reader/SKILL.md",
+  "source_path": "ccf-paper-reader/SKILL.md",
+  "source_commit": "519444bc0375796cb645c3127d0bcd3a58b1b423",
+  "retrieved_at": "2026-11-04T15:53:35.180974+00:00",
+  "source_git_blob_sha": "afc8cf68bd57a8b8ee2f943ae32c1732ed8bc252",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ccf-paper-reader",
+  "description": "Read and digest one research paper or PDF into a Chinese-first structured note for CCF research workflows. Use when the user asks to read a paper, 整理论文, 精读论文, 总结 introduction, 翻译 introduction, summarize experiments, extract problem/gap/insight/method/evidence, explain methodology figures, or produce a paper-reading document. Do not use as the main skill for broad literature search, strict paper review/scoring, or writing exemplar extraction.",
+  "sha256": "585218cd8a7942bae499abab69f98c38ae613170e5642b13438229a515add69e",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "application_writing",
+    "language",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Traveler03/ccf-skills/519444bc0375/ccf-paper-reader/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ccf-common/references/handoff-modes.md",
+      "sha256": "b3a884186756db140aebf81b6c29b7a6caec2e89d8d39dc7dc2f15d3d5226bc3",
+      "source_git_blob_sha": "93e113045a66f1ab993bdde2f08d4f05ac9d5ba2",
+      "source_git_mode": "100644",
+      "bytes": 5462
+    },
+    {
+      "source_path": "ccf-common/references/privacy-and-evidence.md",
+      "sha256": "4f53a93b96b972e5099f6bef201fd36cf9eaad401b3b83c71eb773f701898275",
+      "source_git_blob_sha": "f809540e29c9a289dfed455d24274a2ddd1513c6",
+      "source_git_mode": "100644",
+      "bytes": 4168
+    },
+    {
+      "source_path": "ccf-paper-reader/agents/openai.yaml",
+      "sha256": "fcc7416791835dee9ccb50d83f793f4df1cc94f6378ed82e4eefad2d70ef5c0f",
+      "source_git_blob_sha": "c23724379c5fc1ba9d3bce4aab96a8843545c452",
+      "source_git_mode": "100644",
+      "bytes": 237
+    },
+    {
+      "source_path": "ccf-paper-reader/references/figure-policy.md",
+      "sha256": "de251ca72dff5963e68c1668ccafd899c58f57af1b87ecf067a068f65284f494",
+      "source_git_blob_sha": "38b54e29394026905f27d8ad9884b7649d047e69",
+      "source_git_mode": "100644",
+      "bytes": 2024
+    },
+    {
+      "source_path": "ccf-paper-reader/references/output-template.md",
+      "sha256": "5e1e4955f455660f034c51331d537cd658e461ede6914098eca994c91d12722e",
+      "source_git_blob_sha": "81f7235817cf197ac3904e47de5e6fa87f92f4d1",
+      "source_git_mode": "100644",
+      "bytes": 5977
+    },
+    {
+      "source_path": "ccf-paper-reader/references/reading-checklist.md",
+      "sha256": "0e91cd37fb89a6217d9d1431e2fc6728ba254e414e6c25c2b3ce3c2350cb79b9",
+      "source_git_blob_sha": "345cb8e5084a6c96f5134b5982dd4b248f3a0ce0",
+      "source_git_mode": "100644",
+      "bytes": 4160
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

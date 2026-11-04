@@ -1,0 +1,185 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/scholargraph/literature-search/skill.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/scholargraph/literature-search/skill.md",
+  "source_path": "skills/scholargraph/literature-search/skill.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:39:19.895172+00:00",
+  "source_git_blob_sha": "f88cb02b9e249b069ea3d5c8d9b476f4640b0823",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/QUERY_EXPANSION.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "literature-search",
+  "description": "",
+  "sha256": "9551d1353d256605eb38bc677713fdd4c85e7d14fa57eb3e30b7349d73c3306a",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/scholargraph/literature-search/skill.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/arxiv-adapter.ts",
+      "sha256": "805379ca2f22a63be5ea41b76395b18013f7eb3e6abcf19adfad96888d10dc8c",
+      "source_git_blob_sha": "e2566f1337e73c82cbd871127596b05e37283fc5",
+      "source_git_mode": "100644",
+      "bytes": 1702
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/base.ts",
+      "sha256": "596475270e53c32dca8157dc20ccee5aaa503617877f623d9807f3f8db7ca87d",
+      "source_git_blob_sha": "fcca9788c77776f1f959e46baa0e4f18ae1136c0",
+      "source_git_mode": "100644",
+      "bytes": 2221
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/core-adapter.ts",
+      "sha256": "b40e32d0e73bcb55d10197213e378bc920fefff84eb14acf531a83171ba926b0",
+      "source_git_blob_sha": "415f42a819c262146e2e68bb95a73665e0244a49",
+      "source_git_mode": "100644",
+      "bytes": 2684
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/crossref-adapter.ts",
+      "sha256": "8e86f8daf16557c2bf88d5de23c9ea8f53b3607363fab550145b2e7ea600f1ea",
+      "source_git_blob_sha": "15b304edda4b00b7144b37f179a4956a6c362fd9",
+      "source_git_mode": "100644",
+      "bytes": 2772
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/dblp-adapter.ts",
+      "sha256": "035dae8d19e7ef97d8e59613b238e80bc5ecdbf57870d55a6a2fdb26e6fa4f1e",
+      "source_git_blob_sha": "a0ebf008a083ca058edefcbe5492bd662331d1a5",
+      "source_git_mode": "100644",
+      "bytes": 2046
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/google-scholar-adapter.ts",
+      "sha256": "dae7d0b46a063be03f63e1bc5da8636c465d478480ca250af7ac3437f68916bd",
+      "source_git_blob_sha": "319c0f62a1c66a4d5cf4f1a97bf596c19c71aa13",
+      "source_git_mode": "100644",
+      "bytes": 2877
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/ieee-adapter.ts",
+      "sha256": "f448030c13eea0e13abeb669aaf51cfd0ae1ab718ed65fdc8ee3700b34bc8ec5",
+      "source_git_blob_sha": "a7965d649b43e1504c6b61e185553069e939173d",
+      "source_git_mode": "100644",
+      "bytes": 2566
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/index.ts",
+      "sha256": "73e58e70de53d8adb3fa41b97f7fc7e63d7322bc064b46c81670321a55abbb5b",
+      "source_git_blob_sha": "6b236108bbc6c994763adc94f180cbbdb6f0407c",
+      "source_git_mode": "100644",
+      "bytes": 833
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/openalex-adapter.ts",
+      "sha256": "1a5f2752b3166267a031bd716247a8bf5fc060117936f857576e942dd28970b7",
+      "source_git_blob_sha": "8b77729cd66151752449d4222f7ac6578749fbb2",
+      "source_git_mode": "100644",
+      "bytes": 2655
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/pubmed-adapter.ts",
+      "sha256": "35f496090d1b13e9b5676bae8d3cdf0477bce6ccc0437e3019462f4f8d03b406",
+      "source_git_blob_sha": "8aea1efd22faab833a554b9ef89fc2a4c4c0faaa",
+      "source_git_mode": "100644",
+      "bytes": 2718
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/registry.ts",
+      "sha256": "1435d840f7db827e7cc07f5d76857f5717ab16a41a6021c320b1026002f259a6",
+      "source_git_blob_sha": "9b797a7ee9565c5e21b548323f6b7b016faa6995",
+      "source_git_mode": "100644",
+      "bytes": 2098
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/semantic-scholar-adapter.ts",
+      "sha256": "7be632608274b00ee2c5f4b01283b14e1df26f3335b9fd978502aba02d7e225b",
+      "source_git_blob_sha": "0454eb845ae1ab09a787b058db13d393d0dc500a",
+      "source_git_mode": "100644",
+      "bytes": 1918
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/unpaywall-adapter.ts",
+      "sha256": "6907547a8bc78479579a9d7e9c02931dedaf81e070756a3e2991474cbe2755e7",
+      "source_git_blob_sha": "573fef52303e8c717de50e7bb69e7ad63c17f591",
+      "source_git_mode": "100644",
+      "bytes": 2409
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/adapters/web-adapter.ts",
+      "sha256": "add1ad974718f299b9f666a49b546a474a92fd77d48547ffb9968a5bdab7c78f",
+      "source_git_blob_sha": "3084f30380b634afbb13b775c6a7e5b81e2c3b18",
+      "source_git_mode": "100644",
+      "bytes": 1665
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/pdf-downloader.ts",
+      "sha256": "6256f94de676cca7aaf6543e123aaafa047f3d546fd71ba3a783c62b4fa1ce15",
+      "source_git_blob_sha": "c9e6185994a2fe791ad371c51dd9c85c8b93ff1e",
+      "source_git_mode": "100644",
+      "bytes": 7620
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/query-expander.ts",
+      "sha256": "d2381537df35335498e1df1bfda54b1c6043dbe160ddd6dc6ec233ef249b9a86",
+      "source_git_blob_sha": "85002def7f637fecfcbd0cac65bd4fa26e6d05de",
+      "source_git_mode": "100644",
+      "bytes": 6938
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/search-strategy.ts",
+      "sha256": "2ae24bbbcba1db091f778f642a3f974a72752b406daed1961cdedeab2055e2fd",
+      "source_git_blob_sha": "666c42ca00b09ece807c235615956901b39f32d6",
+      "source_git_mode": "100644",
+      "bytes": 5671
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/search.ts",
+      "sha256": "d69c5af12e81463c149d022dd254d334c7a75d66fe33017c4ea36cf7affe9630",
+      "source_git_blob_sha": "6816ee635fb202a48aa9715b467a4eec7c42b098",
+      "source_git_mode": "100644",
+      "bytes": 8363
+    },
+    {
+      "source_path": "skills/scholargraph/literature-search/scripts/types.ts",
+      "sha256": "94eb8dc9fdf500a50d8ee14db692e147ccaafa9efce860d67e5e7d641387abb4",
+      "source_git_blob_sha": "331a9cebf942fc6027bbb8d3af761dfc360689b7",
+      "source_git_mode": "100644",
+      "bytes": 3812
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

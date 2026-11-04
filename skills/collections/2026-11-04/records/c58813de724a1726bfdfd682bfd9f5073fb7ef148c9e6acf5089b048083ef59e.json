@@ -1,0 +1,50 @@
+{
+  "id": "Hylouis233/workbuddy-skills@477988705e392f08eb9356efaf021744bac7384e:catalog/cn-literature/SKILL.md",
+  "repository": "Hylouis233/workbuddy-skills",
+  "source_url": "https://github.com/Hylouis233/workbuddy-skills/blob/477988705e392f08eb9356efaf021744bac7384e/catalog/cn-literature/SKILL.md",
+  "source_path": "catalog/cn-literature/SKILL.md",
+  "source_commit": "477988705e392f08eb9356efaf021744bac7384e",
+  "retrieved_at": "2026-11-04T14:53:26.389795+00:00",
+  "source_git_blob_sha": "a0d4d9cc4f52fd55afe8a44103961d6d2db2af16",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cn-literature",
+  "description": "当用户需要检索或整理中文文献（CNKI 知网、万方、维普、超星）、把中文数据库 导出的题录文件解析成统一 PaperDocument、或把中文文献与英文检索结果合并去重 时使用。同义场景：中文文献检索、知网导出题录解析、万方检索、Refworks/EndNote 格式转换、\"帮我把这份 CNKI 导出的 txt 整理成文献表\"\"中文核心期刊上关于 X 有哪些研究\"。",
+  "sha256": "8f603740a32bed989411cebe35efa5e731b2cf92131e0016cef88db274eb4a68",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Hylouis233/workbuddy-skills/477988705e39/catalog/cn-literature/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "catalog/cn-literature/scripts/parse_refworks.py",
+      "sha256": "877ff2aba391e91e2a40b055a078ad03be90a2e75069e7a65894660db881b3fb",
+      "source_git_blob_sha": "8989ccb4de4a598b440dada8ca9330eb344a29db",
+      "source_git_mode": "100644",
+      "bytes": 5562
+    },
+    {
+      "source_path": "catalog/cn-literature/scripts/wanfang_search.py",
+      "sha256": "4fecde6293d956ffff4e3fa784bf5111bf438c890a526e07077c37f1c6bf6d68",
+      "source_git_blob_sha": "ed04f989a3c2cf9f8b27a54abf8edbf132db137e",
+      "source_git_mode": "100644",
+      "bytes": 7228
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

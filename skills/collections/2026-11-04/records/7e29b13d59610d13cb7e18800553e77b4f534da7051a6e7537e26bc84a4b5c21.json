@@ -1,0 +1,69 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/onekgpd/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/onekgpd/SKILL.md",
+  "source_path": "skills/onekgpd/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:40:05.067248+00:00",
+  "source_git_blob_sha": "2045502f2be029cf9da32efbb284acde3a117925",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "onekgpd",
+  "description": "Queries the 1000 Genomes Project dataset (3,202 whole-genome-sequenced individuals, GRCh38) at the level of individual participants. Use when a question is about individuals or variants in the 1000 Genomes Project cohort: which individuals carry variants matching specific criteria in a gene or region, which individuals are homozygous-reference at a position, which variants exist in the dataset or carried by specified individuals in a gene or region, the relatedness between two specified individuals. Variants are returned with 1000 Genomes allele frequencies (AF), gnomAD v4.1 exome and genome AF, AlphaMissense score, and HGVSp annotations.",
+  "sha256": "6a7c0a90c42e899e818de866e843cf60d5434422fa69b910a7db9a06f25240e9",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/onekgpd/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/onekgpd/assets/kgpe.json",
+      "sha256": "51bce468b9c339e658305376ae338eac7912ac4b8ab31982f9ca640502b49e26",
+      "source_git_blob_sha": "70edf8ad63c89abe0d9b7b81aa5108ea6160dc5d",
+      "source_git_mode": "100644",
+      "bytes": 1037258
+    },
+    {
+      "source_path": "skills/onekgpd/references/annotation_vocabularies.md",
+      "sha256": "be522e766f3be9c43edb3b1ab7f5a95898655278b3cb2acd93ac51d51756140e",
+      "source_git_blob_sha": "1d2c2415d914e2d46f1f239dea210383a1aece2d",
+      "source_git_mode": "100644",
+      "bytes": 4777
+    },
+    {
+      "source_path": "skills/onekgpd/references/onekgpd_commands.md",
+      "sha256": "d366798dca52a588fc990b2ab256024c1ce1a174f99f499474c538524fac26b8",
+      "source_git_blob_sha": "1bef290be0db519d486bf6b63379eea83503f29a",
+      "source_git_mode": "100644",
+      "bytes": 18164
+    },
+    {
+      "source_path": "skills/onekgpd/scripts/onekgpd_api.py",
+      "sha256": "0f64544eed720953dbce6fb4c391d81aa4c16a62b8a360a639848717361119ff",
+      "source_git_blob_sha": "189947a977af2379e710f02ba0d8ea151c5d76a2",
+      "source_git_mode": "100644",
+      "bytes": 32584
+    },
+    {
+      "source_path": "skills/onekgpd/scripts/onekgpd_meta.py",
+      "sha256": "177360630b7e8238da40a6c94ad56ca049aec1fe804780a577c3f1ae6ff98cb9",
+      "source_git_blob_sha": "0ead66d1f94537aedbb13d86158475665f31864a",
+      "source_git_mode": "100644",
+      "bytes": 19389
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

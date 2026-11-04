@@ -1,0 +1,151 @@
+{
+  "id": "forcedotcom/sf-skills@a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e:skills/service-email-to-case-configure/SKILL.md",
+  "repository": "forcedotcom/sf-skills",
+  "source_url": "https://github.com/forcedotcom/sf-skills/blob/a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e/skills/service-email-to-case-configure/SKILL.md",
+  "source_path": "skills/service-email-to-case-configure/SKILL.md",
+  "source_commit": "a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e",
+  "retrieved_at": "2026-11-04T16:15:27.166478+00:00",
+  "source_git_blob_sha": "f8314a9b9f54dca1876b67d557bf2716eb8affe0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1141,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "service-email-to-case-configure",
+  "description": "Use to configure Salesforce Email-to-Case headlessly via the Metadata API. Reads CaseSettings, applies the emailToCase config with updateMetadata, and verifies by re-reading. Also the entry point for attaching an Agentforce agent to Email-to-Case: configures the E2C base, then delegates agent creation and channel wiring. TRIGGER on set up/configure Email-to-Case, enable E2C routing addresses, add a routing address, or E2C with an Agentforce agent. DO NOT TRIGGER for the interactive Easy Setup wizard, On-Demand E2C only, general Case/web-to-case setup, or an agent with no E2C involved.",
+  "sha256": "b327509f771ecd073608f8354a923257e1e68d4bb1410c418d3677431e911b5b",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/forcedotcom/sf-skills/a8a18ce1e4ba/skills/service-email-to-case-configure/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/service-email-to-case-configure/assets/CaseSettings.settings-meta.xml",
+      "sha256": "504eccb3c07d19633641a650d158af41f747fcb81d3bf647fe23b903276d0aa8",
+      "source_git_blob_sha": "06c54f582a7ff835e4d59e3701e19a486ec0a63f",
+      "source_git_mode": "100644",
+      "bytes": 2597
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/examples/CaseSettings-two-addresses.settings-meta.xml",
+      "sha256": "f87f7461b0e4f432c2356ff88872bacc30eb657330684a7617099d91f9bb23f9",
+      "source_git_blob_sha": "1a51f55bc003c8e2cd700602067faa1dc83cb3a6",
+      "source_git_mode": "100644",
+      "bytes": 1882
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/references/apply-mechanics.md",
+      "sha256": "b56d324b823b8d01a8797620451860d0e9beb46ae07b7cea3f4a43b489c0d382",
+      "source_git_blob_sha": "247c0b82c9daf342a830d2a63957bbc49abf5600",
+      "source_git_mode": "100644",
+      "bytes": 4869
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/references/routing_address_reference.md",
+      "sha256": "5d5e5f33d96c854239926f0977d1afd6c6e3df0da52c2e3706d66d51c8f8949f",
+      "source_git_blob_sha": "e1364c8625fc83e1fdb1fdf538abf371df9505ce",
+      "source_git_mode": "100644",
+      "bytes": 7539
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/references/troubleshooting.md",
+      "sha256": "44fb6dd010c87bf1bbb91a252705308235b2aae08f22083542013b408a0b7933",
+      "source_git_blob_sha": "01950bc031fb707750399da8e70d5bc9c6a6a6f2",
+      "source_git_mode": "100644",
+      "bytes": 5246
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/apply-casesettings.py",
+      "sha256": "3b72fb9d67764e9346065cbcc9fcdb45d3d8b630041cfb391d1a505229b47f0c",
+      "source_git_blob_sha": "7ee404e6290284de718c9d6690287268994bea2a",
+      "source_git_mode": "100644",
+      "bytes": 66625
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/check-agent-email-capability.sh",
+      "sha256": "4190b107df009ad7ca2dd812f491467782284540c6667b0b99ffa2a6e9ecd171",
+      "source_git_blob_sha": "f15c081c13e6fc17ba392761aa341ae9fed124d6",
+      "source_git_mode": "100755",
+      "bytes": 1848
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/tests/_bootstrap.py",
+      "sha256": "3c961b20132b3f7ed8ff81f6c308ba951ee1f7f681325ee36ac2adf92031e63f",
+      "source_git_blob_sha": "5b3d371fc365affe9b2c5fe16d8909c23cfde6bc",
+      "source_git_mode": "100644",
+      "bytes": 1496
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/tests/_fakeorg.py",
+      "sha256": "615ff63f50ef78fed64cf1240b0488e8129839a68eddf0930f7a1ed7ed5f4aa6",
+      "source_git_blob_sha": "d9e1a20497e06c62067b3fae6eafea145643bbbc",
+      "source_git_mode": "100644",
+      "bytes": 15588
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/tests/_run.py",
+      "sha256": "93c9db94e0b06ad34f4458cee1d7ebc0fdc06ce6a5ec978942caacef834630ac",
+      "source_git_blob_sha": "4a5bdd40797916cb53637a1be0e5b496b761b4d6",
+      "source_git_mode": "100644",
+      "bytes": 2778
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/tests/test_apply_org_scenarios.py",
+      "sha256": "c44b7b2d74c6a6762888058ca84e73b2516df939e2d42ae4d757130dc961e955",
+      "source_git_blob_sha": "8e188e039ee2a49da476b35e3c54d1fc4fdd6b88",
+      "source_git_mode": "100644",
+      "bytes": 34442
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/tests/test_get_session.py",
+      "sha256": "e0d890119cedd123421e9652c206ff759e74cd68c71c559a0b170731ad21b695",
+      "source_git_blob_sha": "799ca9105ffde48e01220933fd247804ff74f7e5",
+      "source_git_mode": "100644",
+      "bytes": 5209
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/tests/test_new_capabilities.py",
+      "sha256": "ba22d386d30229989a83af9be5c59c6469c7def1a54a032ae04f889bd8f25b18",
+      "source_git_blob_sha": "49c5df731dca5b91d2e83838eb67b16dbd43315b",
+      "source_git_mode": "100644",
+      "bytes": 8147
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/tests/test_validate_casesettings.py",
+      "sha256": "c568c5beaa116af5a655d340007dd2c6bfc9a8cec23e5864dbe890aa6e799850",
+      "source_git_blob_sha": "87fa417604e25ea90a3fc0fc36f163256bb9a189",
+      "source_git_mode": "100644",
+      "bytes": 7457
+    },
+    {
+      "source_path": "skills/service-email-to-case-configure/scripts/validate-casesettings.py",
+      "sha256": "d85e36f2b23d090fb30b18f577498254e10367871f801e46e053089667716a93",
+      "source_git_blob_sha": "7acc15760fa59d933f21ff233c97632544ebb890",
+      "source_git_mode": "100644",
+      "bytes": 10863
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

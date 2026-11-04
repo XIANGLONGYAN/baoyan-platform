@@ -1,0 +1,68 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/c-level-advisor/board-meeting/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/c-level-advisor/board-meeting/SKILL.md",
+  "source_path": "skills/c-level-advisor/board-meeting/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:37:53.471429+00:00",
+  "source_git_blob_sha": "1b1702c321563fe1d3179038c8019e9cde545931",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "board-meeting",
+  "description": "Multi-agent board meeting protocol for strategic decisions. Runs a structured 6-phase deliberation: context loading, independent C-suite contributions (isolated, no cross-pollination), critic analysis, synthesis, founder review, and decision extraction. Use when the user invokes /cs:board, calls a board meeting, or wants structured multi-perspective executive deliberation on a strategic question.",
+  "sha256": "23d2c7b2e54472d7a13d71b679c09a337f4adb17d41e5b85cee757c8aecc0a8d",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/c-level-advisor/board-meeting/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/c-level-advisor/board-meeting/references/meeting-facilitation.md",
+      "sha256": "bc1ad354d645121c297b430ad659fcd7a1a72299d98c10a1260710da4236bbdb",
+      "source_git_blob_sha": "60437d8ab0fe869d0b2bc3e7de4b141340498772",
+      "source_git_mode": "100644",
+      "bytes": 8212
+    },
+    {
+      "source_path": "skills/c-level-advisor/board-meeting/templates/meeting-agenda.md",
+      "sha256": "9eeb3befc4abf6328445bb4dbdfea97f07523ec090097a08753dac7f815a2b91",
+      "source_git_blob_sha": "b491937f63974f5c858f02edc7a0509e242e5a7a",
+      "source_git_mode": "100644",
+      "bytes": 1976
+    },
+    {
+      "source_path": "skills/c-level-advisor/board-meeting/templates/meeting-minutes.md",
+      "sha256": "94d2e0160f2252d3419a585207b8ba0eb681aea269d237a8e8f73305b25f4b43",
+      "source_git_blob_sha": "bd165e6bd26cc5e641a86e10f5cf6ade052b6667",
+      "source_git_mode": "100644",
+      "bytes": 2465
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

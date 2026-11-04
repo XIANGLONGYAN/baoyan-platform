@@ -1,0 +1,2878 @@
+{
+  "id": "pengliangtian06-commits/math-model-agent-plus@0cad427e5ede6f3a6ca6e4c024ccc8167710c367:skills/math-model-agent-plus/SKILL.md",
+  "repository": "pengliangtian06-commits/math-model-agent-plus",
+  "source_url": "https://github.com/pengliangtian06-commits/math-model-agent-plus/blob/0cad427e5ede6f3a6ca6e4c024ccc8167710c367/skills/math-model-agent-plus/SKILL.md",
+  "source_path": "skills/math-model-agent-plus/SKILL.md",
+  "source_commit": "0cad427e5ede6f3a6ca6e4c024ccc8167710c367",
+  "retrieved_at": "2026-11-04T15:39:55.334090+00:00",
+  "source_git_blob_sha": "ca7929a2a6345665c725de1b2521d4b6609eb4da",
+  "source_git_mode": "100644",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm-latex/sections/A_code.tex",
+      "reason": "source_curl_exit_35"
+    },
+    {
+      "path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/sections/1_restatement.tex",
+      "reason": "source_curl_exit_35"
+    },
+    {
+      "path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/sections/3_assumptions.tex",
+      "reason": "source_curl_exit_35"
+    },
+    {
+      "path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/sections/8_evaluation.typ",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "math-model-agent-plus",
+  "description": "自包含的数学建模竞赛全流程代理，用于从题面与附件完成赛题分析、建模设计、可复现编程、统计与稳健性验证、数据图和按需概念图、文献检索与引用核验、Typst/LaTeX 论文写作以及独立提交验收。适用于新建竞赛项目、根据 run-manifest.json 断点续跑，或对已有数学建模项目执行独立审查；仅在用户显式调用 $math-model-agent-plus 时使用。",
+  "sha256": "7fca5081c885ade9253c9ea1b5428fc76727e66e97ac8e98a903b582a9e8b33f",
+  "candidate_categories": [
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/math-model-agent-plus/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "skills/math-model-agent-plus/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pengliangtian06-commits/math-model-agent-plus/0cad427e5ede/skills/math-model-agent-plus/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/math-model-agent-plus/LICENSE",
+      "sha256": "708d8e0b8145e63bc0f8881d2475b1bf48f24475a6184920647e8bd579714b12",
+      "source_git_blob_sha": "3f3f3a7b00f009eccca509f770165435a5e61677",
+      "source_git_mode": "100644",
+      "bytes": 1072
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/LICENSE-SCOPE.md",
+      "sha256": "8271a6e24f109b9461978595d10f4c72acead9b433fbd30f1c21261e11922059",
+      "source_git_blob_sha": "6f2704ca02d44c8f085e6ffb06a0df6ea7cf00be",
+      "source_git_mode": "100644",
+      "bytes": 446
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/THIRD_PARTY_NOTICES.md",
+      "sha256": "906aa76bf3c8c7a01c9baa6678c8a49f44621e013cb0acab8d6aa26fa3f9ec34",
+      "source_git_blob_sha": "97f4a7f309522eff14810024fd226eb7c55f873c",
+      "source_git_mode": "100644",
+      "bytes": 1534
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/agents/openai.yaml",
+      "sha256": "17fe11182f8de32a3c9349783a1d10cf4e3b062813a2dbcf59d03c338f03f82f",
+      "source_git_blob_sha": "c821a30e8e7d0a028fa3a6d3dc59156fb6382fb2",
+      "source_git_mode": "100644",
+      "bytes": 331
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/catalog.json",
+      "sha256": "8346057799d493b15b9ae634b21ffc5f4e831615b7248c8879eafacf3a77a6dc",
+      "source_git_blob_sha": "70274f154177b173cedf1416f083a3fb2d4587d0",
+      "source_git_mode": "100644",
+      "bytes": 12485
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm-latex/main.tex",
+      "sha256": "01c5de1a410b498436f041a2174bee422ab66d6147a716628049d20108b4fa8d",
+      "source_git_blob_sha": "dc243f720dbbc04813fa05670bdc66a61fe71f4d",
+      "source_git_mode": "100644",
+      "bytes": 5882
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm-latex/sections/1_introduction.tex",
+      "sha256": "89dbae1151e82980a880250fd52a2d79464333ac70c28371bf25b39f9ff66782",
+      "source_git_blob_sha": "3ba40d7da3ee895b791c0e2fd84b75b08da062e5",
+      "source_git_mode": "100644",
+      "bytes": 635
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm-latex/sections/2_assumptions.tex",
+      "sha256": "2c86373a1e27a97f5cb64ef8ddbdab01c9784733440d46ec753bb6c7f2a2569a",
+      "source_git_blob_sha": "24eed194c162450abe3170a7d5a5dbbbeb500a86",
+      "source_git_mode": "100644",
+      "bytes": 524
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm-latex/sections/3_model_design.tex",
+      "sha256": "46d9c4bd4e1072c187ebdd28d56faa1bf716ea61ce153e0984840e4d1a2aad7d",
+      "source_git_blob_sha": "d26ffb62e8ea2f1d59d9d0ba16d6287f5ff4dd79",
+      "source_git_mode": "100644",
+      "bytes": 398
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm-latex/sections/4_solution.tex",
+      "sha256": "5001b8696ff79afb9a3d6fd3c7309cf5c0f921e5fbb510b969c0c64171f2523d",
+      "source_git_blob_sha": "e39128f9373e1c5441ffcf5bb08c53e31238f039",
+      "source_git_mode": "100644",
+      "bytes": 826
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm-latex/sections/5_sensitivity.tex",
+      "sha256": "626e29e6c578f8d8f8da88fbe23ef5a47a34b9d60d759c27798e10d2e4e28196",
+      "source_git_blob_sha": "ca21a70312f94b2c0f7db1de005866c1596c436a",
+      "source_git_mode": "100644",
+      "bytes": 535
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm-latex/sections/6_strengths_weaknesses.tex",
+      "sha256": "ad2f920e2b12f8f1b7943c924b5d8e9cb3a5576a052727640dca585ed71d644a",
+      "source_git_blob_sha": "64521d36993f71a00d6c46f9e3e635c3f802564d",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm-latex/sections/7_conclusions.tex",
+      "sha256": "923b240a67fd31a920134b07ec1d72a13c4ca32d39b8ca1785fdf320f77f9cf4",
+      "source_git_blob_sha": "67eb28e00296a2fe4773585ce2dff704cf94390a",
+      "source_git_mode": "100644",
+      "bytes": 535
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm/main.typ",
+      "sha256": "1a15aa9768909614c3b6795c5c4c10b94f03ad984fd73135cca6d960b6143b2b",
+      "source_git_blob_sha": "7cd89c84d3bdfd1372b891b082dc5b26e22198bc",
+      "source_git_mode": "100644",
+      "bytes": 8347
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm/sections/1_introduction.typ",
+      "sha256": "170d7138c715734846395bbf63bc971b7fb27bfac3200d8f6461cd2bccf3e9bf",
+      "source_git_blob_sha": "be875becc0d8331b82b4c78fe948810b5f5eecbb",
+      "source_git_mode": "100644",
+      "bytes": 601
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm/sections/2_assumptions.typ",
+      "sha256": "f939e6b41b30c418865cec0dd821cb4648380fea731b04fdc71fa928b747bbed",
+      "source_git_blob_sha": "53d838a72b0b7d8172186ca5fb5f7d05978cfdda",
+      "source_git_mode": "100644",
+      "bytes": 427
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm/sections/3_model_design.typ",
+      "sha256": "b82ecd222f24e4788ca2207c053fb9afa1cf21128ee9d71256d46476ede5f5c4",
+      "source_git_blob_sha": "876b0eb20f446450f1cfc29acbfb2c64f2c1322a",
+      "source_git_mode": "100644",
+      "bytes": 335
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm/sections/4_solution.typ",
+      "sha256": "d761fc220f1c4912b701203fc8ce5f7ff88beda211d70b1f81081c6221e5e3c0",
+      "source_git_blob_sha": "d66e453e6aaed68ce5827e60f37b0f3722910433",
+      "source_git_mode": "100644",
+      "bytes": 859
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm/sections/5_sensitivity.typ",
+      "sha256": "a188bc8125265bb008becc1138c60822bd09594f3eeaac5c36f7cd7b7e0924f1",
+      "source_git_blob_sha": "a703f503549b30c9be43bf16fb98ae638ae92e86",
+      "source_git_mode": "100644",
+      "bytes": 608
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm/sections/6_strengths_weaknesses.typ",
+      "sha256": "85c6ea1661ccdff75f334a7111cb30966584454dacad964b57d0eb0da4a8ecca",
+      "source_git_blob_sha": "8b40a5df4689070b8db24241a742e61eff09574d",
+      "source_git_mode": "100644",
+      "bytes": 415
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm/sections/7_conclusions.typ",
+      "sha256": "ee8269db5d24c74f947968f05b8709f156b4a2a6871cc931622af5a81d0af9f2",
+      "source_git_blob_sha": "fda51e9df80001c591c87b11575092bda84015e8",
+      "source_git_mode": "100644",
+      "bytes": 443
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/apmcm/sections/A_code.typ",
+      "sha256": "eef82c344c82b37cc90c7eac08ae4102df3a948bea38074ce93f70a874fdaa90",
+      "source_git_blob_sha": "0849c8790b97446b8b9c5c0660751f2e9fc276ca",
+      "source_git_mode": "100644",
+      "bytes": 528
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/main.tex",
+      "sha256": "6d9d9d7ac2025f2c9f2c54ddac333c5a728adf564b55f6abed986a2b471908a6",
+      "source_git_blob_sha": "8e761171e017a066f9a2103fa44e1564b20bb2a8",
+      "source_git_mode": "100644",
+      "bytes": 3602
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/sections/1_introduction.tex",
+      "sha256": "89dbae1151e82980a880250fd52a2d79464333ac70c28371bf25b39f9ff66782",
+      "source_git_blob_sha": "3ba40d7da3ee895b791c0e2fd84b75b08da062e5",
+      "source_git_mode": "100644",
+      "bytes": 635
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/sections/2_assumptions.tex",
+      "sha256": "63806e27ae94f113c860ab08122f39e0bba31f5c3c04baf7dde7297af8adbe8a",
+      "source_git_blob_sha": "844e4cf98948f623c463690fdfc8022d06274023",
+      "source_git_mode": "100644",
+      "bytes": 523
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/sections/3_notations.tex",
+      "sha256": "3faafd520f7ae9aa9d7accaec77980925353d5b02a39a52da378adb0861e5186",
+      "source_git_blob_sha": "68a241744de618392a1aeb139f64e9fda4eae1cd",
+      "source_git_mode": "100644",
+      "bytes": 560
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/sections/4_model.tex",
+      "sha256": "5001b8696ff79afb9a3d6fd3c7309cf5c0f921e5fbb510b969c0c64171f2523d",
+      "source_git_blob_sha": "e39128f9373e1c5441ffcf5bb08c53e31238f039",
+      "source_git_mode": "100644",
+      "bytes": 826
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/sections/5_results.tex",
+      "sha256": "a64b254ae50fa194bb2984a5e627a80e559627e3cf36834847f29b6f6bcaac5f",
+      "source_git_blob_sha": "246024b5ce3873254206f0c31eda94b86cca6394",
+      "source_git_mode": "100644",
+      "bytes": 813
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/sections/6_sensitivity.tex",
+      "sha256": "626e29e6c578f8d8f8da88fbe23ef5a47a34b9d60d759c27798e10d2e4e28196",
+      "source_git_blob_sha": "ca21a70312f94b2c0f7db1de005866c1596c436a",
+      "source_git_mode": "100644",
+      "bytes": 535
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/sections/7_evaluation.tex",
+      "sha256": "244be5bdbaa8f1411cc545f8b41e2e6fb3815240610e291f88d2e1370c7370b0",
+      "source_git_blob_sha": "2dbbc5e7892f46a42ca5d1cfd52fc70ea54eb4c8",
+      "source_git_mode": "100644",
+      "bytes": 598
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/sections/8_conclusions.tex",
+      "sha256": "bd50dc22e7df8c9e731d80d07401943a1bab14168680654d1da3016c19609bbb",
+      "source_git_blob_sha": "29125e789e2db77fca00c5f424a41ee823dd913d",
+      "source_git_mode": "100644",
+      "bytes": 534
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default-latex/sections/A_code.tex",
+      "sha256": "8fc81c7aa24ea2d24265772321b45b13e188cdc4ceae818901baffb97e96d94c",
+      "source_git_blob_sha": "13290dd7bdfd58bfb1af31ce75af1b43a421f3a0",
+      "source_git_mode": "100644",
+      "bytes": 774
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/main.typ",
+      "sha256": "2a4cf89dff58659a9f3a71599f4fd17d8e42093c6f277a3b5c24490db5168eaa",
+      "source_git_blob_sha": "f44786aff1d2b7aa4f50c29d557a33db79192e3a",
+      "source_git_mode": "100644",
+      "bytes": 5664
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/sections/1_introduction.typ",
+      "sha256": "703a3d26ebadef326ee0a0aab880038aa3494324a807eb2759ced8c6be7d71d4",
+      "source_git_blob_sha": "05bc4e78282aa9093268438e76092bc620779594",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/sections/2_assumptions.typ",
+      "sha256": "2273325585c8fe5cf3e2ff4fab2812df09e59b714c2d7c86f72ae598b1e7a86c",
+      "source_git_blob_sha": "36da610c470f2e0c62ab4d541d768ea7ffebb2d0",
+      "source_git_mode": "100644",
+      "bytes": 421
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/sections/3_notations.typ",
+      "sha256": "8c08f3e9a471bf28db513e8e69e78f7d18acb128d57369e9e60a1ad6584b9ac7",
+      "source_git_blob_sha": "4109525695e2ebb849a585150f0c68a82486d76c",
+      "source_git_mode": "100644",
+      "bytes": 738
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/sections/4_model.typ",
+      "sha256": "95b836b463c6f00769c84f69dd01c542c407464cc6fa98c5c2513eef77dfa9f7",
+      "source_git_blob_sha": "af542593c6b2aaade5b6579244bd354cf8af9716",
+      "source_git_mode": "100644",
+      "bytes": 975
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/sections/5_results.typ",
+      "sha256": "6f09cfb2671c36ef692d3c096ee4f99dd6af3a7af3657210ee1fac30d24b6ea7",
+      "source_git_blob_sha": "e31d21308bcfb59d1a501879e9b84fdbe2c8fe6a",
+      "source_git_mode": "100644",
+      "bytes": 917
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/sections/6_sensitivity.typ",
+      "sha256": "dfd1dd9ecbccb9c9f3819b6835c833d434e806e8c47f3f2d463d1806c3b13509",
+      "source_git_blob_sha": "cbd5bae99e568eae1a26b0923355bff26586d0af",
+      "source_git_mode": "100644",
+      "bytes": 712
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/sections/7_evaluation.typ",
+      "sha256": "918dbbf9c323db6bbf249c65e5c03b10dbf6583df78f72fc378068bb9cbc2d5c",
+      "source_git_blob_sha": "0f4c0f2fad576825d40b60fbcde33b959ff20cdb",
+      "source_git_mode": "100644",
+      "bytes": 408
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/sections/8_conclusions.typ",
+      "sha256": "36dc3330708e7c71d1307210402c0f79a1e6223a5c156bf178c975214fb028db",
+      "source_git_blob_sha": "9c139a512625b870d40758a0f1cbf4e18a76ab36",
+      "source_git_mode": "100644",
+      "bytes": 438
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/default/sections/A_code.typ",
+      "sha256": "825a9550e8bebb78f4df72732d3503a54e68d3362caa7ab1d6e1ef2136e75222",
+      "source_git_blob_sha": "21e89375b291251d16b40392090a4f071dcf79c7",
+      "source_git_mode": "100644",
+      "bytes": 527
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm-latex/main.tex",
+      "sha256": "063c3fad820c0ff21d482770787bc653dd2cc62362ef5ee6bd7698414ff8f0cb",
+      "source_git_blob_sha": "13ee64876782e1f4fb842d85d39a8a2fb43e7561",
+      "source_git_mode": "100644",
+      "bytes": 4506
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm-latex/sections/1_introduction.tex",
+      "sha256": "89dbae1151e82980a880250fd52a2d79464333ac70c28371bf25b39f9ff66782",
+      "source_git_blob_sha": "3ba40d7da3ee895b791c0e2fd84b75b08da062e5",
+      "source_git_mode": "100644",
+      "bytes": 635
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm-latex/sections/2_assumptions.tex",
+      "sha256": "63806e27ae94f113c860ab08122f39e0bba31f5c3c04baf7dde7297af8adbe8a",
+      "source_git_blob_sha": "844e4cf98948f623c463690fdfc8022d06274023",
+      "source_git_mode": "100644",
+      "bytes": 523
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm-latex/sections/3_model_design.tex",
+      "sha256": "46d9c4bd4e1072c187ebdd28d56faa1bf716ea61ce153e0984840e4d1a2aad7d",
+      "source_git_blob_sha": "d26ffb62e8ea2f1d59d9d0ba16d6287f5ff4dd79",
+      "source_git_mode": "100644",
+      "bytes": 398
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm-latex/sections/4_solution.tex",
+      "sha256": "5001b8696ff79afb9a3d6fd3c7309cf5c0f921e5fbb510b969c0c64171f2523d",
+      "source_git_blob_sha": "e39128f9373e1c5441ffcf5bb08c53e31238f039",
+      "source_git_mode": "100644",
+      "bytes": 826
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm-latex/sections/5_sensitivity.tex",
+      "sha256": "44e80ce11445357bf1fd9aa1cf75bf273d233d955bbc8d2910ff7228df6af43e",
+      "source_git_blob_sha": "b4b0fe90f7564797aacad1ddc2d2a96dad9ac9be",
+      "source_git_mode": "100644",
+      "bytes": 441
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm-latex/sections/6_strengths_weaknesses.tex",
+      "sha256": "cb66e8feba956f7fa507bada2c4979555b8a1389f21f7754f6492ddf55f8231d",
+      "source_git_blob_sha": "fd95fca4c3299688d2a145c15f52894cc6e53e5a",
+      "source_git_mode": "100644",
+      "bytes": 640
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm-latex/sections/7_conclusions.tex",
+      "sha256": "3a25906e39f24ca1732eb04719e6efd0c1e8a2825923ce27d7c6fdb2cc7955f0",
+      "source_git_blob_sha": "ccb5f07374ded3fd38b93841a6b5353ce0683bac",
+      "source_git_mode": "100644",
+      "bytes": 613
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm-latex/sections/A_code.tex",
+      "sha256": "8fc81c7aa24ea2d24265772321b45b13e188cdc4ceae818901baffb97e96d94c",
+      "source_git_blob_sha": "13290dd7bdfd58bfb1af31ce75af1b43a421f3a0",
+      "source_git_mode": "100644",
+      "bytes": 774
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm/main.typ",
+      "sha256": "425691dcfc48cbe33562eb93795f79a5b0c8a42c7b5d1121314fe86e2c88748e",
+      "source_git_blob_sha": "9c06f175393bcb5bba52a1b20e17433506491cd9",
+      "source_git_mode": "100644",
+      "bytes": 7377
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm/sections/1_introduction.typ",
+      "sha256": "703a3d26ebadef326ee0a0aab880038aa3494324a807eb2759ced8c6be7d71d4",
+      "source_git_blob_sha": "05bc4e78282aa9093268438e76092bc620779594",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm/sections/2_assumptions.typ",
+      "sha256": "2273325585c8fe5cf3e2ff4fab2812df09e59b714c2d7c86f72ae598b1e7a86c",
+      "source_git_blob_sha": "36da610c470f2e0c62ab4d541d768ea7ffebb2d0",
+      "source_git_mode": "100644",
+      "bytes": 421
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm/sections/3_model_design.typ",
+      "sha256": "6d977c816706c76a82da3c1793b158bd8ebd7aa040eadd0f10c3e408ec25adaf",
+      "source_git_blob_sha": "324a66f16b445713e2e5a379f4310e3e6d6ada3a",
+      "source_git_mode": "100644",
+      "bytes": 332
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm/sections/4_solution.typ",
+      "sha256": "900826ae41e9d87742d2e4858fd2692990279b26f929717ce5a8d4452f138e04",
+      "source_git_blob_sha": "fb04305ee76cb082e1b36d23fafdab57c99e8b6f",
+      "source_git_mode": "100644",
+      "bytes": 962
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm/sections/5_sensitivity.typ",
+      "sha256": "8583888fd8aa8ec0f03dafeeef9d555f654121369ce3e02fa9340143073a3f33",
+      "source_git_blob_sha": "d40f7d3c2967ab6c9ee11f821cc5bc0ffc460432",
+      "source_git_mode": "100644",
+      "bytes": 714
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm/sections/6_strengths_weaknesses.typ",
+      "sha256": "918dbbf9c323db6bbf249c65e5c03b10dbf6583df78f72fc378068bb9cbc2d5c",
+      "source_git_blob_sha": "0f4c0f2fad576825d40b60fbcde33b959ff20cdb",
+      "source_git_mode": "100644",
+      "bytes": 408
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm/sections/7_conclusions.typ",
+      "sha256": "36dc3330708e7c71d1307210402c0f79a1e6223a5c156bf178c975214fb028db",
+      "source_git_blob_sha": "9c139a512625b870d40758a0f1cbf4e18a76ab36",
+      "source_git_mode": "100644",
+      "bytes": 438
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/en/mcm/sections/A_code.typ",
+      "sha256": "825a9550e8bebb78f4df72732d3503a54e68d3362caa7ab1d6e1ef2136e75222",
+      "source_git_blob_sha": "21e89375b291251d16b40392090a4f071dcf79c7",
+      "source_git_mode": "100644",
+      "bytes": 527
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm-latex/main.tex",
+      "sha256": "6a27d2aa5e2733a9ef9331ba840b90e1c13658449368684e490a67b8d705bf8b",
+      "source_git_blob_sha": "70be1c107677dbc4e887c6a78c2b342d64540cee",
+      "source_git_mode": "100644",
+      "bytes": 6727
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm-latex/sections/1_introduction.tex",
+      "sha256": "85d3f80adac8cf0f7389c6796f7786e39a7ae8962511e6abc52144adf8d1a8a5",
+      "source_git_blob_sha": "36fc086518f3691a02f989fc1c293e629bd69e61",
+      "source_git_mode": "100644",
+      "bytes": 517
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm-latex/sections/2_assumptions.tex",
+      "sha256": "1d984aece5b4bc2a4c1f8a457df0ff65dc8651dcc3aef1890d37c4324ff5f18a",
+      "source_git_blob_sha": "5f8fcd2b5fdfaf6f641b8ea94b95368ec8b8026c",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm-latex/sections/3_model_design.tex",
+      "sha256": "e677c2368eeebeb1d4133608742336a9175b5af24916f41bac2af1bb1d7d1e64",
+      "source_git_blob_sha": "9408f8184e25b45504a5d40415f02a8bbfddc259",
+      "source_git_mode": "100644",
+      "bytes": 426
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm-latex/sections/4_solution.tex",
+      "sha256": "6d0e1a93a8ba8e47c31a16c842097ea21e2ba9739c857af4f5b922b589d0c77f",
+      "source_git_blob_sha": "3b03bbc026ec00dcc5d4d863eb3a18602ea511be",
+      "source_git_mode": "100644",
+      "bytes": 1312
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm-latex/sections/5_sensitivity.tex",
+      "sha256": "8676d0e5a20b01d4e9c59b8174add491f5574ae398e86261dce0b6124bf8f96d",
+      "source_git_blob_sha": "9274fe14f314f6792954dcf34f8eb9212b6b1de6",
+      "source_git_mode": "100644",
+      "bytes": 229
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm-latex/sections/6_strengths_weaknesses.tex",
+      "sha256": "286ce84cb742761ccd62fed0144aab927e14bf224ae14baee0a4ac7a2c69f78b",
+      "source_git_blob_sha": "aa2acbb7285994c7c859533ee40e8eb20b537e2b",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm-latex/sections/7_conclusions.tex",
+      "sha256": "36503ca3951b3e0c0eb4dd3fd83074a627b27ef901453a076c3b9bf2a2e69ee0",
+      "source_git_blob_sha": "ba8b1736c84593309ece3593559f281b96ce993f",
+      "source_git_mode": "100644",
+      "bytes": 296
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm-latex/sections/A_code.tex",
+      "sha256": "b276cd8c20d7c1eefb5fcad32751d86a370190fd95297f369b7dac120a61d6c1",
+      "source_git_blob_sha": "8e12b7850525c5bf3022adffa5c035733affd578",
+      "source_git_mode": "100644",
+      "bytes": 655
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm/main.typ",
+      "sha256": "d80092672c6a260eaf5c5f6a378514cd11f5f7e759c7587b20de63f9a99a6b9e",
+      "source_git_blob_sha": "45066594b1c5dd595a87bf1df3621fa2a846f19c",
+      "source_git_mode": "100644",
+      "bytes": 7947
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm/sections/1_introduction.typ",
+      "sha256": "b72163b91a1dcd05a6558febb4d651aab9b33b97ef2685fba5f25efdb2c052cc",
+      "source_git_blob_sha": "352add5c46c317e459b17d2cd4e0cd4196254832",
+      "source_git_mode": "100644",
+      "bytes": 513
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm/sections/2_assumptions.typ",
+      "sha256": "035a437648a8c403a9eb4aeadc6fb06d7fbe9229366c12a50d32b59b15685905",
+      "source_git_blob_sha": "560a8acc03eaf35b943cfbfd2f6a97a51425f007",
+      "source_git_mode": "100644",
+      "bytes": 376
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm/sections/3_model_design.typ",
+      "sha256": "23aabf1f05b88c48ec66a2654deff5690cdd3e797f0bc34485c3eeee8787c6ca",
+      "source_git_blob_sha": "b20edd7a0920143bad97aeb21a4c228bd6cc1767",
+      "source_git_mode": "100644",
+      "bytes": 381
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm/sections/4_solution.typ",
+      "sha256": "70bbf920ba659562a24eb04687f927f90f46d06b9fc3382f076b5bc1e629cfe7",
+      "source_git_blob_sha": "d7b1469d295a066b99722f596a6eb9cee6a84c41",
+      "source_git_mode": "100644",
+      "bytes": 1180
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm/sections/5_sensitivity.typ",
+      "sha256": "f1b96a8a64f25da89d78770d077f9c3d66bfaca88b11f5d949e7077ca6f98e98",
+      "source_git_blob_sha": "675356a55e8c9d776689aca4b751fed6e59d140b",
+      "source_git_mode": "100644",
+      "bytes": 230
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm/sections/6_strengths_weaknesses.typ",
+      "sha256": "82b16aac703d7bc16421c0c614ac5d196e912b97fe4f2631fa451d5e5c759ee2",
+      "source_git_blob_sha": "90e63b6807ea3f3bc931a727a5bf974356924b56",
+      "source_git_mode": "100644",
+      "bytes": 353
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm/sections/7_conclusions.typ",
+      "sha256": "be2e63b5b715951153d20711487194a1becf698ddb3555066490adddfb0009bb",
+      "source_git_blob_sha": "7000d1e962064ee3c1d6444fa886e9151d87b4aa",
+      "source_git_mode": "100644",
+      "bytes": 302
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/apmcm/sections/A_code.typ",
+      "sha256": "7d88b5d1c25b302b415b9a021a3f17dbec571c84a150e4ac03ae0e1e271a9d2b",
+      "source_git_blob_sha": "65da6e58ff5f46d09a9cefc144a649ba51a88490",
+      "source_git_mode": "100644",
+      "bytes": 540
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/main.tex",
+      "sha256": "80834a2a5b377f4ad723d1f330822b558716bff5f7bf3dc88dfef007336a2d57",
+      "source_git_blob_sha": "2f63b19b26429439ac15feeae7052738a3a547c5",
+      "source_git_mode": "100644",
+      "bytes": 6208
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/sections/1_restatement.tex",
+      "sha256": "394730381fe5e5fe6036d667cf9590501c4faf2e162e7b506469966c7e61cf1a",
+      "source_git_blob_sha": "6fce5a3f9b53457de72d33fa23f94b3fdb4bebea",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/sections/2_analysis.tex",
+      "sha256": "8721073966549163f85359c631b249375fa9e072762f0e0e76b9cc5573794008",
+      "source_git_blob_sha": "f1eb304cfdaaa9ec9a16da4b0d844d314728be9f",
+      "source_git_mode": "100644",
+      "bytes": 392
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/sections/3_assumptions.tex",
+      "sha256": "1d984aece5b4bc2a4c1f8a457df0ff65dc8651dcc3aef1890d37c4324ff5f18a",
+      "source_git_blob_sha": "5f8fcd2b5fdfaf6f641b8ea94b95368ec8b8026c",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/sections/4_symbols.tex",
+      "sha256": "a343e3a425570db22ef4ecf856db60ec26cdb0a57a2fa3859b82d1c6c8a04a99",
+      "source_git_blob_sha": "5fd4f9e899b027624e3c68207d5359162dc8e61d",
+      "source_git_mode": "100644",
+      "bytes": 445
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/sections/5_problem1.tex",
+      "sha256": "fa02583719dba7d2a4e4b53610eb8a1edb2a44b54bad53a6d857f1195e557ab7",
+      "source_git_blob_sha": "fee3f61b756a25401f4c206ac36c07a42ef3ccd6",
+      "source_git_mode": "100644",
+      "bytes": 508
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/sections/6_problem2.tex",
+      "sha256": "a62c45001ef89cd6dd601efc79d361678d33d288997f99a3a0633ae97900d98a",
+      "source_git_blob_sha": "0c2fe824d9429fac2d00d368ce1cb89c6abdbba2",
+      "source_git_mode": "100644",
+      "bytes": 403
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/sections/7_problem3.tex",
+      "sha256": "d8ca17d83b9920a605f42997978679836482dac2754031faf899d2ebd44b70ce",
+      "source_git_blob_sha": "033cbcbe81fd107d4a75231c6a59d6b8dcd01dae",
+      "source_git_mode": "100644",
+      "bytes": 490
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/sections/8_evaluation.tex",
+      "sha256": "286ce84cb742761ccd62fed0144aab927e14bf224ae14baee0a4ac7a2c69f78b",
+      "source_git_blob_sha": "aa2acbb7285994c7c859533ee40e8eb20b537e2b",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao-latex/sections/A_code.tex",
+      "sha256": "b3fa6f8af08adfe85f4f701c8a4180d9058ee9d96e1f3fd78e1ebe4d1c7da08c",
+      "source_git_blob_sha": "ff2beda090ff24784ddcf4a47381b2250d7e4564",
+      "source_git_mode": "100644",
+      "bytes": 582
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/main.typ",
+      "sha256": "8d3e8d67f337b9c9b5fa2bbb80ad4928a1563d7a6a7381924379094e0dc0fdd6",
+      "source_git_blob_sha": "95d84cd906b6c18e76ae4836577a865e8c657046",
+      "source_git_mode": "100644",
+      "bytes": 6459
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/sections/1_restatement.typ",
+      "sha256": "f558bf3611376427b82d3625cdc8d58f6f43b4774403119adbbc5fc369bcd57d",
+      "source_git_blob_sha": "0cdadc6ae7ab9a72947b1c13a85c7ea2ae469797",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/sections/2_analysis.typ",
+      "sha256": "509814bb04e3bbc7af679a3247638048de6954bdd7f0728f0aef028b6ddc28ba",
+      "source_git_blob_sha": "08950d47eb0aaabcba0e4c29c353307c7774e015",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/sections/3_assumptions.typ",
+      "sha256": "337b57287e405e3616b38d3b8327b1aa71cf8979b9e70a8f54e1831625742983",
+      "source_git_blob_sha": "e484eb18a24209d3cac09263c63b6fe60565c54a",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/sections/4_symbols.typ",
+      "sha256": "ebe03248123c1a7975793ead44b604e4381bc9eb1b75566de394ac524fe4f564",
+      "source_git_blob_sha": "3d5d064b22358e41ee58790975583fdb3dd7a2d4",
+      "source_git_mode": "100644",
+      "bytes": 467
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/sections/5_problem1.typ",
+      "sha256": "eaeaba70a6b54a1f0bc344f7a59226786aeb4b9f99925da12626e84a2718b003",
+      "source_git_blob_sha": "480a4f64ae1f0069b5aa85b78e6414867d2440ef",
+      "source_git_mode": "100644",
+      "bytes": 461
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/sections/6_problem2.typ",
+      "sha256": "2e2f94dc14be225268d2169a962d1c4531f6dabe462535ac6f542cbb947dc894",
+      "source_git_blob_sha": "5717d88314f640c416484deccefc0ce641c44404",
+      "source_git_mode": "100644",
+      "bytes": 361
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/sections/7_problem3.typ",
+      "sha256": "40f9a3a9eb05add9a39ce4f3d28e2bdd983df23753e7a87e72d684ec4f5630e0",
+      "source_git_blob_sha": "b735206242e590266726dfcb3eadbecb263f69b2",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/sections/8_evaluation.typ",
+      "sha256": "15192714ba93c1d7338fbb7b71d50cfe24c928a53fb57f9287e887d22914f1ca",
+      "source_git_blob_sha": "a421142c23dc6f42e5b5bb0d1dd505784097b991",
+      "source_git_mode": "100644",
+      "bytes": 339
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/changsanjiao/sections/A_code.typ",
+      "sha256": "3c1b36a339db20732f10771018cd1cdaffbd26795d1a29199b146924f9610a93",
+      "source_git_blob_sha": "8b6d8c24efc12c6ca608484888af31cc05d00bee",
+      "source_git_mode": "100644",
+      "bytes": 527
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/main.tex",
+      "sha256": "414219303782b3a28fab291deff827336f4f7b2bfae6d927cb9ce536b631a6d0",
+      "source_git_blob_sha": "b49d54f7eb350c9265223b9506c71b4f268bd4f5",
+      "source_git_mode": "100644",
+      "bytes": 5987
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/sections/1_restatement.tex",
+      "sha256": "394730381fe5e5fe6036d667cf9590501c4faf2e162e7b506469966c7e61cf1a",
+      "source_git_blob_sha": "6fce5a3f9b53457de72d33fa23f94b3fdb4bebea",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/sections/2_analysis.tex",
+      "sha256": "8721073966549163f85359c631b249375fa9e072762f0e0e76b9cc5573794008",
+      "source_git_blob_sha": "f1eb304cfdaaa9ec9a16da4b0d844d314728be9f",
+      "source_git_mode": "100644",
+      "bytes": 392
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/sections/3_assumptions.tex",
+      "sha256": "1d984aece5b4bc2a4c1f8a457df0ff65dc8651dcc3aef1890d37c4324ff5f18a",
+      "source_git_blob_sha": "5f8fcd2b5fdfaf6f641b8ea94b95368ec8b8026c",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/sections/4_symbols.tex",
+      "sha256": "8e46f2ac2720836edd8a4b92a6d8ddfa1e2d18c320439373461442497440ffe0",
+      "source_git_blob_sha": "0917e3f1df1ae7f9a0a26a5f731c60a493150065",
+      "source_git_mode": "100644",
+      "bytes": 444
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/sections/5_problem1.tex",
+      "sha256": "df14b9fff7896b44bf51afe1e19b33e36e7680e7960536f6992c28513e05560a",
+      "source_git_blob_sha": "deaba887bdffaf369cd46c881203391b4a345cbe",
+      "source_git_mode": "100644",
+      "bytes": 513
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/sections/6_problem2.tex",
+      "sha256": "a62c45001ef89cd6dd601efc79d361678d33d288997f99a3a0633ae97900d98a",
+      "source_git_blob_sha": "0c2fe824d9429fac2d00d368ce1cb89c6abdbba2",
+      "source_git_mode": "100644",
+      "bytes": 403
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/sections/7_problem3.tex",
+      "sha256": "d8ca17d83b9920a605f42997978679836482dac2754031faf899d2ebd44b70ce",
+      "source_git_blob_sha": "033cbcbe81fd107d4a75231c6a59d6b8dcd01dae",
+      "source_git_mode": "100644",
+      "bytes": 490
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/sections/8_sensitivity.tex",
+      "sha256": "8676d0e5a20b01d4e9c59b8174add491f5574ae398e86261dce0b6124bf8f96d",
+      "source_git_blob_sha": "9274fe14f314f6792954dcf34f8eb9212b6b1de6",
+      "source_git_mode": "100644",
+      "bytes": 229
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/sections/9_evaluation.tex",
+      "sha256": "286ce84cb742761ccd62fed0144aab927e14bf224ae14baee0a4ac7a2c69f78b",
+      "source_git_blob_sha": "aa2acbb7285994c7c859533ee40e8eb20b537e2b",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm-latex/sections/A_code.tex",
+      "sha256": "b3fa6f8af08adfe85f4f701c8a4180d9058ee9d96e1f3fd78e1ebe4d1c7da08c",
+      "source_git_blob_sha": "ff2beda090ff24784ddcf4a47381b2250d7e4564",
+      "source_git_mode": "100644",
+      "bytes": 582
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/main.typ",
+      "sha256": "b2b7bf10a90b770ef02b7bc21a94e4c9de355fad1a181820cf7ef8d54cae1eec",
+      "source_git_blob_sha": "424304b71b3db14f9d8621863ca912fba37d2212",
+      "source_git_mode": "100644",
+      "bytes": 4551
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/sections/1_restatement.typ",
+      "sha256": "f558bf3611376427b82d3625cdc8d58f6f43b4774403119adbbc5fc369bcd57d",
+      "source_git_blob_sha": "0cdadc6ae7ab9a72947b1c13a85c7ea2ae469797",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/sections/2_analysis.typ",
+      "sha256": "509814bb04e3bbc7af679a3247638048de6954bdd7f0728f0aef028b6ddc28ba",
+      "source_git_blob_sha": "08950d47eb0aaabcba0e4c29c353307c7774e015",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/sections/3_assumptions.typ",
+      "sha256": "a65e564b7c9368270067cfa31e134a729078048537dddffd27c2487a7337a7bd",
+      "source_git_blob_sha": "1b580fb2a993814928900b0ce5ffb0a4c97642e1",
+      "source_git_mode": "100644",
+      "bytes": 357
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/sections/4_symbols.typ",
+      "sha256": "d3a22f2aa6e5c7ee9ed2feec22e676ecb6acf3333b60a97b65194bf281a8a288",
+      "source_git_blob_sha": "3283824b545519b4f639097dcd013562aad143c6",
+      "source_git_mode": "100644",
+      "bytes": 624
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/sections/5_problem1.typ",
+      "sha256": "2ff63c8f5b9d7218932f18c15ad9db7fae3d8a338d3fbed8dc66106e71ab73b9",
+      "source_git_blob_sha": "97edf36e2fddff132c48a585d7627a7ecb4b02e8",
+      "source_git_mode": "100644",
+      "bytes": 464
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/sections/6_problem2.typ",
+      "sha256": "73d64ba21b965d99bca99bb6e02f6e3f7988a8dc4163fbb418e2e183f8e3183d",
+      "source_git_blob_sha": "ba54831c89de1ec47720190a78e1ea58c0647544",
+      "source_git_mode": "100644",
+      "bytes": 358
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/sections/7_problem3.typ",
+      "sha256": "40f9a3a9eb05add9a39ce4f3d28e2bdd983df23753e7a87e72d684ec4f5630e0",
+      "source_git_blob_sha": "b735206242e590266726dfcb3eadbecb263f69b2",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/sections/8_sensitivity.typ",
+      "sha256": "ae4afbb6284b62f3998f187b88433f2cbafbdc529e298d8baf9c1ccbf0a34c63",
+      "source_git_blob_sha": "d1f607fd6cf8c32fb5801e103b1907c6df973e15",
+      "source_git_mode": "100644",
+      "bytes": 216
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/sections/9_evaluation.typ",
+      "sha256": "7895cfaddc9a103cddf20c67383f00a9998e9b7fe3e7a5b4cf81fb377d347b76",
+      "source_git_blob_sha": "bf813884aa784226ea6f77057e2136a42119d1f4",
+      "source_git_mode": "100644",
+      "bytes": 334
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/cumcm/sections/A_code.typ",
+      "sha256": "a4c367b1fb2fcdf33a1a35792da31391907c5a2d5340d95b49c837314ea46b16",
+      "source_git_blob_sha": "0c57b440d9005691cb0f3a580fd86216ff6d3f5e",
+      "source_git_mode": "100644",
+      "bytes": 538
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/main.tex",
+      "sha256": "8d108361caf010317210e5b8c2cc0600ae119ac33b98d3a3bec0d786020bbdc0",
+      "source_git_blob_sha": "9a9e3e5d1daec4341142d16d505ac1bcdfcb105b",
+      "source_git_mode": "100644",
+      "bytes": 6123
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/sections/1_restatement.tex",
+      "sha256": "394730381fe5e5fe6036d667cf9590501c4faf2e162e7b506469966c7e61cf1a",
+      "source_git_blob_sha": "6fce5a3f9b53457de72d33fa23f94b3fdb4bebea",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/sections/2_assumptions.tex",
+      "sha256": "1d984aece5b4bc2a4c1f8a457df0ff65dc8651dcc3aef1890d37c4324ff5f18a",
+      "source_git_blob_sha": "5f8fcd2b5fdfaf6f641b8ea94b95368ec8b8026c",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/sections/3_symbols.tex",
+      "sha256": "d3616f9b0c1a13fde655949041f11ac0da605c5eca77703ea7c8430236282f6e",
+      "source_git_blob_sha": "a5f1f53d05f68d789e893c2e38b952fd3fca6cb6",
+      "source_git_mode": "100644",
+      "bytes": 200
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/sections/4_problem1.tex",
+      "sha256": "fa02583719dba7d2a4e4b53610eb8a1edb2a44b54bad53a6d857f1195e557ab7",
+      "source_git_blob_sha": "fee3f61b756a25401f4c206ac36c07a42ef3ccd6",
+      "source_git_mode": "100644",
+      "bytes": 508
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/sections/5_problem2.tex",
+      "sha256": "a62c45001ef89cd6dd601efc79d361678d33d288997f99a3a0633ae97900d98a",
+      "source_git_blob_sha": "0c2fe824d9429fac2d00d368ce1cb89c6abdbba2",
+      "source_git_mode": "100644",
+      "bytes": 403
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/sections/6_problem3.tex",
+      "sha256": "d8ca17d83b9920a605f42997978679836482dac2754031faf899d2ebd44b70ce",
+      "source_git_blob_sha": "033cbcbe81fd107d4a75231c6a59d6b8dcd01dae",
+      "source_git_mode": "100644",
+      "bytes": 490
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/sections/7_sensitivity.tex",
+      "sha256": "8676d0e5a20b01d4e9c59b8174add491f5574ae398e86261dce0b6124bf8f96d",
+      "source_git_blob_sha": "9274fe14f314f6792954dcf34f8eb9212b6b1de6",
+      "source_git_mode": "100644",
+      "bytes": 229
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/sections/8_evaluation.tex",
+      "sha256": "286ce84cb742761ccd62fed0144aab927e14bf224ae14baee0a4ac7a2c69f78b",
+      "source_git_blob_sha": "aa2acbb7285994c7c859533ee40e8eb20b537e2b",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default-latex/sections/A_code.tex",
+      "sha256": "b3fa6f8af08adfe85f4f701c8a4180d9058ee9d96e1f3fd78e1ebe4d1c7da08c",
+      "source_git_blob_sha": "ff2beda090ff24784ddcf4a47381b2250d7e4564",
+      "source_git_mode": "100644",
+      "bytes": 582
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/main.typ",
+      "sha256": "480573613a6587ffd7382fee526a8e3d3fedfaada68cf02e87b2526492445364",
+      "source_git_blob_sha": "ac93e25a13e98a9ef0938a8ec88e58bb5607b7f6",
+      "source_git_mode": "100644",
+      "bytes": 3846
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/sections/1_restatement.typ",
+      "sha256": "f558bf3611376427b82d3625cdc8d58f6f43b4774403119adbbc5fc369bcd57d",
+      "source_git_blob_sha": "0cdadc6ae7ab9a72947b1c13a85c7ea2ae469797",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/sections/2_assumptions.typ",
+      "sha256": "337b57287e405e3616b38d3b8327b1aa71cf8979b9e70a8f54e1831625742983",
+      "source_git_blob_sha": "e484eb18a24209d3cac09263c63b6fe60565c54a",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/sections/3_symbols.typ",
+      "sha256": "cda6c759e81f132281396137657d41f9105390bda153cef54a41f99ec92e522f",
+      "source_git_blob_sha": "a3dec7b911103e0f18fbcbbd4f7c6079525142c2",
+      "source_git_mode": "100644",
+      "bytes": 191
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/sections/4_problem1.typ",
+      "sha256": "eaeaba70a6b54a1f0bc344f7a59226786aeb4b9f99925da12626e84a2718b003",
+      "source_git_blob_sha": "480a4f64ae1f0069b5aa85b78e6414867d2440ef",
+      "source_git_mode": "100644",
+      "bytes": 461
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/sections/5_problem2.typ",
+      "sha256": "2e2f94dc14be225268d2169a962d1c4531f6dabe462535ac6f542cbb947dc894",
+      "source_git_blob_sha": "5717d88314f640c416484deccefc0ce641c44404",
+      "source_git_mode": "100644",
+      "bytes": 361
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/sections/6_problem3.typ",
+      "sha256": "40f9a3a9eb05add9a39ce4f3d28e2bdd983df23753e7a87e72d684ec4f5630e0",
+      "source_git_blob_sha": "b735206242e590266726dfcb3eadbecb263f69b2",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/sections/7_sensitivity.typ",
+      "sha256": "ae4afbb6284b62f3998f187b88433f2cbafbdc529e298d8baf9c1ccbf0a34c63",
+      "source_git_blob_sha": "d1f607fd6cf8c32fb5801e103b1907c6df973e15",
+      "source_git_mode": "100644",
+      "bytes": 216
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/sections/8_evaluation.typ",
+      "sha256": "15192714ba93c1d7338fbb7b71d50cfe24c928a53fb57f9287e887d22914f1ca",
+      "source_git_blob_sha": "a421142c23dc6f42e5b5bb0d1dd505784097b991",
+      "source_git_mode": "100644",
+      "bytes": 339
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/default/sections/A_code.typ",
+      "sha256": "3c1b36a339db20732f10771018cd1cdaffbd26795d1a29199b146924f9610a93",
+      "source_git_blob_sha": "8b6d8c24efc12c6ca608484888af31cc05d00bee",
+      "source_git_mode": "100644",
+      "bytes": 527
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/main.tex",
+      "sha256": "dd608e08472e6e6f8ea86be163f56d856ca35ea40d9073475b86482e002c7ecb",
+      "source_git_blob_sha": "16437159448a4c11bb399234c4af8b63fa01c426",
+      "source_git_mode": "100644",
+      "bytes": 5828
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/sections/1_restatement.tex",
+      "sha256": "394730381fe5e5fe6036d667cf9590501c4faf2e162e7b506469966c7e61cf1a",
+      "source_git_blob_sha": "6fce5a3f9b53457de72d33fa23f94b3fdb4bebea",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/sections/2_analysis.tex",
+      "sha256": "8721073966549163f85359c631b249375fa9e072762f0e0e76b9cc5573794008",
+      "source_git_blob_sha": "f1eb304cfdaaa9ec9a16da4b0d844d314728be9f",
+      "source_git_mode": "100644",
+      "bytes": 392
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/sections/3_assumptions.tex",
+      "sha256": "1d984aece5b4bc2a4c1f8a457df0ff65dc8651dcc3aef1890d37c4324ff5f18a",
+      "source_git_blob_sha": "5f8fcd2b5fdfaf6f641b8ea94b95368ec8b8026c",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/sections/4_symbols.tex",
+      "sha256": "176459a801dadfc13624c13ec398ddc94f1c12c620205f8971202f3681e198c7",
+      "source_git_blob_sha": "b7182d5113dab44bce73d0325eb11fbef31bdd93",
+      "source_git_mode": "100644",
+      "bytes": 398
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/sections/5_problem1.tex",
+      "sha256": "fa02583719dba7d2a4e4b53610eb8a1edb2a44b54bad53a6d857f1195e557ab7",
+      "source_git_blob_sha": "fee3f61b756a25401f4c206ac36c07a42ef3ccd6",
+      "source_git_mode": "100644",
+      "bytes": 508
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/sections/6_problem2.tex",
+      "sha256": "58a496ca34c5fd48c56de6f3d701e276c18f54032210a586a6612c028ff9e1ff",
+      "source_git_blob_sha": "fa5709c7ce59fea9824b72e5ee1b03ec37530c54",
+      "source_git_mode": "100644",
+      "bytes": 404
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/sections/7_problem3.tex",
+      "sha256": "d8ca17d83b9920a605f42997978679836482dac2754031faf899d2ebd44b70ce",
+      "source_git_blob_sha": "033cbcbe81fd107d4a75231c6a59d6b8dcd01dae",
+      "source_git_mode": "100644",
+      "bytes": 490
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/sections/8_evaluation.tex",
+      "sha256": "286ce84cb742761ccd62fed0144aab927e14bf224ae14baee0a4ac7a2c69f78b",
+      "source_git_blob_sha": "aa2acbb7285994c7c859533ee40e8eb20b537e2b",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei-latex/sections/A_code.tex",
+      "sha256": "c007d44db0172edfe439a6ddf08917400e5a9e833e423fb2b20610d74c5fe6f4",
+      "source_git_blob_sha": "726433082603fd18eda87bf8a1cf821e0cd69dbf",
+      "source_git_mode": "100644",
+      "bytes": 566
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/main.typ",
+      "sha256": "c99e5cea163fa1ea25a5b396eca5fe5d3d4fa22eab83c82f94f94c8abaeb1ec1",
+      "source_git_blob_sha": "c1f9560beb68fb6d59218f19b3bd521f2010f221",
+      "source_git_mode": "100644",
+      "bytes": 4383
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/sections/1_restatement.typ",
+      "sha256": "f558bf3611376427b82d3625cdc8d58f6f43b4774403119adbbc5fc369bcd57d",
+      "source_git_blob_sha": "0cdadc6ae7ab9a72947b1c13a85c7ea2ae469797",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/sections/2_analysis.typ",
+      "sha256": "509814bb04e3bbc7af679a3247638048de6954bdd7f0728f0aef028b6ddc28ba",
+      "source_git_blob_sha": "08950d47eb0aaabcba0e4c29c353307c7774e015",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/sections/3_assumptions.typ",
+      "sha256": "337b57287e405e3616b38d3b8327b1aa71cf8979b9e70a8f54e1831625742983",
+      "source_git_blob_sha": "e484eb18a24209d3cac09263c63b6fe60565c54a",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/sections/4_symbols.typ",
+      "sha256": "ebe03248123c1a7975793ead44b604e4381bc9eb1b75566de394ac524fe4f564",
+      "source_git_blob_sha": "3d5d064b22358e41ee58790975583fdb3dd7a2d4",
+      "source_git_mode": "100644",
+      "bytes": 467
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/sections/5_problem1.typ",
+      "sha256": "eaeaba70a6b54a1f0bc344f7a59226786aeb4b9f99925da12626e84a2718b003",
+      "source_git_blob_sha": "480a4f64ae1f0069b5aa85b78e6414867d2440ef",
+      "source_git_mode": "100644",
+      "bytes": 461
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/sections/6_problem2.typ",
+      "sha256": "2e2f94dc14be225268d2169a962d1c4531f6dabe462535ac6f542cbb947dc894",
+      "source_git_blob_sha": "5717d88314f640c416484deccefc0ce641c44404",
+      "source_git_mode": "100644",
+      "bytes": 361
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/sections/7_problem3.typ",
+      "sha256": "40f9a3a9eb05add9a39ce4f3d28e2bdd983df23753e7a87e72d684ec4f5630e0",
+      "source_git_blob_sha": "b735206242e590266726dfcb3eadbecb263f69b2",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/sections/8_evaluation.typ",
+      "sha256": "15192714ba93c1d7338fbb7b71d50cfe24c928a53fb57f9287e887d22914f1ca",
+      "source_git_blob_sha": "a421142c23dc6f42e5b5bb0d1dd505784097b991",
+      "source_git_mode": "100644",
+      "bytes": 339
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/diangongbei/sections/A_code.typ",
+      "sha256": "3c1b36a339db20732f10771018cd1cdaffbd26795d1a29199b146924f9610a93",
+      "source_git_blob_sha": "8b6d8c24efc12c6ca608484888af31cc05d00bee",
+      "source_git_mode": "100644",
+      "bytes": 527
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/main.tex",
+      "sha256": "71c1e01ac9033ff65c04d53a53ffa9eb1648fb61bfd770a7b3cdcd23d8c180a2",
+      "source_git_blob_sha": "4cf9c9d2d44a22f4a7871a20c86169018532ee30",
+      "source_git_mode": "100644",
+      "bytes": 5380
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/sections/1_restatement.tex",
+      "sha256": "394730381fe5e5fe6036d667cf9590501c4faf2e162e7b506469966c7e61cf1a",
+      "source_git_blob_sha": "6fce5a3f9b53457de72d33fa23f94b3fdb4bebea",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/sections/2_analysis.tex",
+      "sha256": "8721073966549163f85359c631b249375fa9e072762f0e0e76b9cc5573794008",
+      "source_git_blob_sha": "f1eb304cfdaaa9ec9a16da4b0d844d314728be9f",
+      "source_git_mode": "100644",
+      "bytes": 392
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/sections/3_assumptions.tex",
+      "sha256": "1d984aece5b4bc2a4c1f8a457df0ff65dc8651dcc3aef1890d37c4324ff5f18a",
+      "source_git_blob_sha": "5f8fcd2b5fdfaf6f641b8ea94b95368ec8b8026c",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/sections/4_symbols.tex",
+      "sha256": "6df0949f3ae02cb06541f7ba42e9d09bea54bfab963540151eba961d3c8d7ebf",
+      "source_git_blob_sha": "0bb006f604cab0dd3bfe17d582d277972a29e342",
+      "source_git_mode": "100644",
+      "bytes": 418
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/sections/5_problem1.tex",
+      "sha256": "fa02583719dba7d2a4e4b53610eb8a1edb2a44b54bad53a6d857f1195e557ab7",
+      "source_git_blob_sha": "fee3f61b756a25401f4c206ac36c07a42ef3ccd6",
+      "source_git_mode": "100644",
+      "bytes": 508
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/sections/6_problem2.tex",
+      "sha256": "58a496ca34c5fd48c56de6f3d701e276c18f54032210a586a6612c028ff9e1ff",
+      "source_git_blob_sha": "fa5709c7ce59fea9824b72e5ee1b03ec37530c54",
+      "source_git_mode": "100644",
+      "bytes": 404
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/sections/7_problem3.tex",
+      "sha256": "d8ca17d83b9920a605f42997978679836482dac2754031faf899d2ebd44b70ce",
+      "source_git_blob_sha": "033cbcbe81fd107d4a75231c6a59d6b8dcd01dae",
+      "source_git_mode": "100644",
+      "bytes": 490
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/sections/8_evaluation.tex",
+      "sha256": "286ce84cb742761ccd62fed0144aab927e14bf224ae14baee0a4ac7a2c69f78b",
+      "source_git_blob_sha": "aa2acbb7285994c7c859533ee40e8eb20b537e2b",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/sections/A_code.tex",
+      "sha256": "607049a39fa8478ed894718bdf0f8c9493b11733c05ac26c96c3e27195d16156",
+      "source_git_blob_sha": "95e5f1e0befb6249974359da0614c25e15902465",
+      "source_git_mode": "100644",
+      "bytes": 590
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng-latex/sections/abstract.tex",
+      "sha256": "5acf8075dabd9fe41458b14770ace69c5ed8f65c27045a63fd8eeeffd38f5871",
+      "source_git_blob_sha": "94d9bed8c3baff7facf42ca42632fadf5bb8f4fb",
+      "source_git_mode": "100644",
+      "bytes": 702
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/main.typ",
+      "sha256": "1d74d811f409f2d3b3f1c926eaa536492a0955b698b9191a64f71a8c7fe0ce35",
+      "source_git_blob_sha": "3b13e98d9fde8e46e11305d29e0c81c4fea486fb",
+      "source_git_mode": "100644",
+      "bytes": 4436
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/sections/1_restatement.typ",
+      "sha256": "f558bf3611376427b82d3625cdc8d58f6f43b4774403119adbbc5fc369bcd57d",
+      "source_git_blob_sha": "0cdadc6ae7ab9a72947b1c13a85c7ea2ae469797",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/sections/2_analysis.typ",
+      "sha256": "509814bb04e3bbc7af679a3247638048de6954bdd7f0728f0aef028b6ddc28ba",
+      "source_git_blob_sha": "08950d47eb0aaabcba0e4c29c353307c7774e015",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/sections/3_assumptions.typ",
+      "sha256": "337b57287e405e3616b38d3b8327b1aa71cf8979b9e70a8f54e1831625742983",
+      "source_git_blob_sha": "e484eb18a24209d3cac09263c63b6fe60565c54a",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/sections/4_symbols.typ",
+      "sha256": "faf15783773ec8265814771ba07573824ddf785a6ec2c69877d129047b6a3512",
+      "source_git_blob_sha": "0dcc1ca5891b9a4689e7f3e82bc8cbff1c33678c",
+      "source_git_mode": "100644",
+      "bytes": 449
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/sections/5_problem1.typ",
+      "sha256": "eaeaba70a6b54a1f0bc344f7a59226786aeb4b9f99925da12626e84a2718b003",
+      "source_git_blob_sha": "480a4f64ae1f0069b5aa85b78e6414867d2440ef",
+      "source_git_mode": "100644",
+      "bytes": 461
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/sections/6_problem2.typ",
+      "sha256": "2e2f94dc14be225268d2169a962d1c4531f6dabe462535ac6f542cbb947dc894",
+      "source_git_blob_sha": "5717d88314f640c416484deccefc0ce641c44404",
+      "source_git_mode": "100644",
+      "bytes": 361
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/sections/7_problem3.typ",
+      "sha256": "40f9a3a9eb05add9a39ce4f3d28e2bdd983df23753e7a87e72d684ec4f5630e0",
+      "source_git_blob_sha": "b735206242e590266726dfcb3eadbecb263f69b2",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/sections/8_evaluation.typ",
+      "sha256": "15192714ba93c1d7338fbb7b71d50cfe24c928a53fb57f9287e887d22914f1ca",
+      "source_git_blob_sha": "a421142c23dc6f42e5b5bb0d1dd505784097b991",
+      "source_git_mode": "100644",
+      "bytes": 339
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/sections/A_code.typ",
+      "sha256": "4a47a086f000922a3b0f4f1454c95ea7afc30bdc0b18073f5f2145948dc41d7f",
+      "source_git_blob_sha": "81087da075d4558c035edf75db6009d7f309ae7e",
+      "source_git_mode": "100644",
+      "bytes": 543
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/dongsansheng/sections/abstract.typ",
+      "sha256": "0fb91f3d3a3f4b28d1b9e5b9dd617d73b5963047c89f861222a9a3ab05668381",
+      "source_git_blob_sha": "010c3ae74f8042bb6857617ae19cb59032a3d74e",
+      "source_git_mode": "100644",
+      "bytes": 778
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/main.tex",
+      "sha256": "2a9c15091fa4a43cec92cbcdc8739122742d659f1b938fb09962d61732b3d88c",
+      "source_git_blob_sha": "650c16f54de2144ad6183dbe8190eee60d458880",
+      "source_git_mode": "100644",
+      "bytes": 4861
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/sections/1_restatement.tex",
+      "sha256": "394730381fe5e5fe6036d667cf9590501c4faf2e162e7b506469966c7e61cf1a",
+      "source_git_blob_sha": "6fce5a3f9b53457de72d33fa23f94b3fdb4bebea",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/sections/2_analysis.tex",
+      "sha256": "8721073966549163f85359c631b249375fa9e072762f0e0e76b9cc5573794008",
+      "source_git_blob_sha": "f1eb304cfdaaa9ec9a16da4b0d844d314728be9f",
+      "source_git_mode": "100644",
+      "bytes": 392
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/sections/3_assumptions.tex",
+      "sha256": "1d984aece5b4bc2a4c1f8a457df0ff65dc8651dcc3aef1890d37c4324ff5f18a",
+      "source_git_blob_sha": "5f8fcd2b5fdfaf6f641b8ea94b95368ec8b8026c",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/sections/4_symbols.tex",
+      "sha256": "d44d60b4a708cb16e55a6b6a371f4df98ba0204c06835c95302ec29eaa6a66d3",
+      "source_git_blob_sha": "f4e58eb6312669ce24fe2aa7fc13ebdeb01972db",
+      "source_git_mode": "100644",
+      "bytes": 446
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/sections/5_problem1.tex",
+      "sha256": "8e8f75508d2f14b3095309e2e0e920e5fb339434b4efd9900a249e026001814e",
+      "source_git_blob_sha": "6432a85b6e48ecf848cfdcb4f519f33ce092054f",
+      "source_git_mode": "100644",
+      "bytes": 512
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/sections/6_problem2.tex",
+      "sha256": "65ef786fd0fcf38cd9be2892ce2ef88b4b8cd59b5832d245a9c4a822126e8abb",
+      "source_git_blob_sha": "f39643a37c1e265283a4a4991b40a9c508894500",
+      "source_git_mode": "100644",
+      "bytes": 401
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/sections/7_problem3.tex",
+      "sha256": "d8ca17d83b9920a605f42997978679836482dac2754031faf899d2ebd44b70ce",
+      "source_git_blob_sha": "033cbcbe81fd107d4a75231c6a59d6b8dcd01dae",
+      "source_git_mode": "100644",
+      "bytes": 490
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/sections/8_evaluation.tex",
+      "sha256": "286ce84cb742761ccd62fed0144aab927e14bf224ae14baee0a4ac7a2c69f78b",
+      "source_git_blob_sha": "aa2acbb7285994c7c859533ee40e8eb20b537e2b",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei-latex/sections/A_code.tex",
+      "sha256": "b3fa6f8af08adfe85f4f701c8a4180d9058ee9d96e1f3fd78e1ebe4d1c7da08c",
+      "source_git_blob_sha": "ff2beda090ff24784ddcf4a47381b2250d7e4564",
+      "source_git_mode": "100644",
+      "bytes": 582
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/main.typ",
+      "sha256": "f6280a0b145bdb190a59654cb291719ef16d21f0f526c32f714c87f369de0773",
+      "source_git_blob_sha": "63f2cc57fcffe534a093d2870b2c382d0d3f9f66",
+      "source_git_mode": "100644",
+      "bytes": 4387
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/sections/1_restatement.typ",
+      "sha256": "f558bf3611376427b82d3625cdc8d58f6f43b4774403119adbbc5fc369bcd57d",
+      "source_git_blob_sha": "0cdadc6ae7ab9a72947b1c13a85c7ea2ae469797",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/sections/2_analysis.typ",
+      "sha256": "509814bb04e3bbc7af679a3247638048de6954bdd7f0728f0aef028b6ddc28ba",
+      "source_git_blob_sha": "08950d47eb0aaabcba0e4c29c353307c7774e015",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/sections/3_assumptions.typ",
+      "sha256": "a65e564b7c9368270067cfa31e134a729078048537dddffd27c2487a7337a7bd",
+      "source_git_blob_sha": "1b580fb2a993814928900b0ce5ffb0a4c97642e1",
+      "source_git_mode": "100644",
+      "bytes": 357
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/sections/4_symbols.typ",
+      "sha256": "0b48bad5acf3a3980cf8b82f7b6b02d35ddc4663d929c2f8d59daa4255924608",
+      "source_git_blob_sha": "03648ce8378399eb239faf3be2ba77b068db7a0f",
+      "source_git_mode": "100644",
+      "bytes": 278
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/sections/5_problem1.typ",
+      "sha256": "e30f75b7147b5c7fef801cd1e93487aab6aeb8c9958df8d669752e5473e02b26",
+      "source_git_blob_sha": "1aac9e5c8f427028f018b5b70e1d0adfc3dbc664",
+      "source_git_mode": "100644",
+      "bytes": 480
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/sections/6_problem2.typ",
+      "sha256": "064ee97c4969a29f1e2abc440f542e1091a38931db51c4648c4d5f8d6d85387c",
+      "source_git_blob_sha": "3c89f843172571b1cb6d62fce15ecab801ef75c4",
+      "source_git_mode": "100644",
+      "bytes": 369
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/sections/7_problem3.typ",
+      "sha256": "9f5d2e9d2b2c53bf31b0d2292a4386a0b890ca50c46ebf2ff4beaee0a06e8364",
+      "source_git_blob_sha": "5b76cd1382b7a6799072364bd3069945bc880d1c",
+      "source_git_mode": "100644",
+      "bytes": 456
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/sections/8_evaluation.typ",
+      "sha256": "7895cfaddc9a103cddf20c67383f00a9998e9b7fe3e7a5b4cf81fb377d347b76",
+      "source_git_blob_sha": "bf813884aa784226ea6f77057e2136a42119d1f4",
+      "source_git_mode": "100644",
+      "bytes": 334
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huashubei/sections/A_code.typ",
+      "sha256": "3c1b36a339db20732f10771018cd1cdaffbd26795d1a29199b146924f9610a93",
+      "source_git_blob_sha": "8b6d8c24efc12c6ca608484888af31cc05d00bee",
+      "source_git_mode": "100644",
+      "bytes": 527
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/logo.pdf",
+      "sha256": "f3bfff8559b5fa64d15bf9b760a8bad6b756ec4ac00ffae94fe87b61fc711b8f",
+      "source_git_blob_sha": "076013984d3a36ca4150dcff975b8d56e64f0a06",
+      "source_git_mode": "100644",
+      "bytes": 407489
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/main.tex",
+      "sha256": "e35c293e0de41c446993cff5695ec42e9c33dcfc7a17c66aade44325a1789950",
+      "source_git_blob_sha": "b3ba670b92661930eb16d08c2abf732d8e94923d",
+      "source_git_mode": "100644",
+      "bytes": 6981
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/sections/2_analysis.tex",
+      "sha256": "8721073966549163f85359c631b249375fa9e072762f0e0e76b9cc5573794008",
+      "source_git_blob_sha": "f1eb304cfdaaa9ec9a16da4b0d844d314728be9f",
+      "source_git_mode": "100644",
+      "bytes": 392
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/sections/3_assumptions.tex",
+      "sha256": "1d984aece5b4bc2a4c1f8a457df0ff65dc8651dcc3aef1890d37c4324ff5f18a",
+      "source_git_blob_sha": "5f8fcd2b5fdfaf6f641b8ea94b95368ec8b8026c",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/sections/4_symbols.tex",
+      "sha256": "986a14a1c093f4353ccda447794f182c1cc665b3c3bc298a02e1f34507a0fdd4",
+      "source_git_blob_sha": "cc8c3a4837cbf68f4f3cd2cddd4beb5c4ba6a271",
+      "source_git_mode": "100644",
+      "bytes": 455
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/sections/5_problem1.tex",
+      "sha256": "df14b9fff7896b44bf51afe1e19b33e36e7680e7960536f6992c28513e05560a",
+      "source_git_blob_sha": "deaba887bdffaf369cd46c881203391b4a345cbe",
+      "source_git_mode": "100644",
+      "bytes": 513
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/sections/6_problem2.tex",
+      "sha256": "a62c45001ef89cd6dd601efc79d361678d33d288997f99a3a0633ae97900d98a",
+      "source_git_blob_sha": "0c2fe824d9429fac2d00d368ce1cb89c6abdbba2",
+      "source_git_mode": "100644",
+      "bytes": 403
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/sections/7_problem3.tex",
+      "sha256": "d8ca17d83b9920a605f42997978679836482dac2754031faf899d2ebd44b70ce",
+      "source_git_blob_sha": "033cbcbe81fd107d4a75231c6a59d6b8dcd01dae",
+      "source_git_mode": "100644",
+      "bytes": 490
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/sections/8_sensitivity.tex",
+      "sha256": "8676d0e5a20b01d4e9c59b8174add491f5574ae398e86261dce0b6124bf8f96d",
+      "source_git_blob_sha": "9274fe14f314f6792954dcf34f8eb9212b6b1de6",
+      "source_git_mode": "100644",
+      "bytes": 229
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/sections/9_evaluation.tex",
+      "sha256": "286ce84cb742761ccd62fed0144aab927e14bf224ae14baee0a4ac7a2c69f78b",
+      "source_git_blob_sha": "aa2acbb7285994c7c859533ee40e8eb20b537e2b",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/sections/A_code.tex",
+      "sha256": "b3fa6f8af08adfe85f4f701c8a4180d9058ee9d96e1f3fd78e1ebe4d1c7da08c",
+      "source_git_blob_sha": "ff2beda090ff24784ddcf4a47381b2250d7e4564",
+      "source_git_mode": "100644",
+      "bytes": 582
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/title-img-01.png",
+      "sha256": "0ad645f3b0acb46ff594b4c0b48f144fbf441ae608768fb4393c799378c59e89",
+      "source_git_blob_sha": "1338b54308e6a87873a0254ecc0f9e3405ebeb81",
+      "source_git_mode": "100644",
+      "bytes": 17237
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei-latex/title.pdf",
+      "sha256": "06f3ce44c0a5842e4492ff67181c041f9941a1091a33fa9b03eb3fffc75c1f6d",
+      "source_git_blob_sha": "188f4c83602b0f950577a34465d5888692e9130e",
+      "source_git_mode": "100644",
+      "bytes": 209056
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/logo.pdf",
+      "sha256": "f3bfff8559b5fa64d15bf9b760a8bad6b756ec4ac00ffae94fe87b61fc711b8f",
+      "source_git_blob_sha": "076013984d3a36ca4150dcff975b8d56e64f0a06",
+      "source_git_mode": "100644",
+      "bytes": 407489
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/main.typ",
+      "sha256": "c682b8119da5890542163534bd609b9572e8b9fddbfd76c8f3745d651f1289d0",
+      "source_git_blob_sha": "7877031960e9a7cb00a33c019eaebe3b1d678139",
+      "source_git_mode": "100644",
+      "bytes": 7765
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/sections/1_restatement.typ",
+      "sha256": "f558bf3611376427b82d3625cdc8d58f6f43b4774403119adbbc5fc369bcd57d",
+      "source_git_blob_sha": "0cdadc6ae7ab9a72947b1c13a85c7ea2ae469797",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/sections/2_analysis.typ",
+      "sha256": "509814bb04e3bbc7af679a3247638048de6954bdd7f0728f0aef028b6ddc28ba",
+      "source_git_blob_sha": "08950d47eb0aaabcba0e4c29c353307c7774e015",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/sections/3_assumptions.typ",
+      "sha256": "a65e564b7c9368270067cfa31e134a729078048537dddffd27c2487a7337a7bd",
+      "source_git_blob_sha": "1b580fb2a993814928900b0ce5ffb0a4c97642e1",
+      "source_git_mode": "100644",
+      "bytes": 357
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/sections/4_symbols.typ",
+      "sha256": "8565d5b70987d42874f11d840440422e2708b38aa97eb42dab0ae8e5d823eefc",
+      "source_git_blob_sha": "05c8d734771ab10b6b3f48470b70e9353e162cd6",
+      "source_git_mode": "100644",
+      "bytes": 632
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/sections/5_problem1.typ",
+      "sha256": "2ff63c8f5b9d7218932f18c15ad9db7fae3d8a338d3fbed8dc66106e71ab73b9",
+      "source_git_blob_sha": "97edf36e2fddff132c48a585d7627a7ecb4b02e8",
+      "source_git_mode": "100644",
+      "bytes": 464
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/sections/6_problem2.typ",
+      "sha256": "73d64ba21b965d99bca99bb6e02f6e3f7988a8dc4163fbb418e2e183f8e3183d",
+      "source_git_blob_sha": "ba54831c89de1ec47720190a78e1ea58c0647544",
+      "source_git_mode": "100644",
+      "bytes": 358
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/sections/7_problem3.typ",
+      "sha256": "40f9a3a9eb05add9a39ce4f3d28e2bdd983df23753e7a87e72d684ec4f5630e0",
+      "source_git_blob_sha": "b735206242e590266726dfcb3eadbecb263f69b2",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/sections/8_sensitivity.typ",
+      "sha256": "ae4afbb6284b62f3998f187b88433f2cbafbdc529e298d8baf9c1ccbf0a34c63",
+      "source_git_blob_sha": "d1f607fd6cf8c32fb5801e103b1907c6df973e15",
+      "source_git_mode": "100644",
+      "bytes": 216
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/sections/9_evaluation.typ",
+      "sha256": "7895cfaddc9a103cddf20c67383f00a9998e9b7fe3e7a5b4cf81fb377d347b76",
+      "source_git_blob_sha": "bf813884aa784226ea6f77057e2136a42119d1f4",
+      "source_git_mode": "100644",
+      "bytes": 334
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/sections/A_code.typ",
+      "sha256": "a4c367b1fb2fcdf33a1a35792da31391907c5a2d5340d95b49c837314ea46b16",
+      "source_git_blob_sha": "0c57b440d9005691cb0f3a580fd86216ff6d3f5e",
+      "source_git_mode": "100644",
+      "bytes": 538
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/title-img-01.png",
+      "sha256": "0ad645f3b0acb46ff594b4c0b48f144fbf441ae608768fb4393c799378c59e89",
+      "source_git_blob_sha": "1338b54308e6a87873a0254ecc0f9e3405ebeb81",
+      "source_git_mode": "100644",
+      "bytes": 17237
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huaweibei/title.pdf",
+      "sha256": "06f3ce44c0a5842e4492ff67181c041f9941a1091a33fa9b03eb3fffc75c1f6d",
+      "source_git_blob_sha": "188f4c83602b0f950577a34465d5888692e9130e",
+      "source_git_mode": "100644",
+      "bytes": 209056
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/main.tex",
+      "sha256": "174e4707fbdec849f96558c5788938374c1338b5cfe3cf64e27491ac7f443af4",
+      "source_git_blob_sha": "1a66db554bf7ca7d76ef8067860adb1ea527f433",
+      "source_git_mode": "100644",
+      "bytes": 5588
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/sections/1_restatement.tex",
+      "sha256": "394730381fe5e5fe6036d667cf9590501c4faf2e162e7b506469966c7e61cf1a",
+      "source_git_blob_sha": "6fce5a3f9b53457de72d33fa23f94b3fdb4bebea",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/sections/2_analysis.tex",
+      "sha256": "8721073966549163f85359c631b249375fa9e072762f0e0e76b9cc5573794008",
+      "source_git_blob_sha": "f1eb304cfdaaa9ec9a16da4b0d844d314728be9f",
+      "source_git_mode": "100644",
+      "bytes": 392
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/sections/4_symbols.tex",
+      "sha256": "8e46f2ac2720836edd8a4b92a6d8ddfa1e2d18c320439373461442497440ffe0",
+      "source_git_blob_sha": "0917e3f1df1ae7f9a0a26a5f731c60a493150065",
+      "source_git_mode": "100644",
+      "bytes": 444
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/sections/5_problem1.tex",
+      "sha256": "df14b9fff7896b44bf51afe1e19b33e36e7680e7960536f6992c28513e05560a",
+      "source_git_blob_sha": "deaba887bdffaf369cd46c881203391b4a345cbe",
+      "source_git_mode": "100644",
+      "bytes": 513
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/sections/6_problem2.tex",
+      "sha256": "a62c45001ef89cd6dd601efc79d361678d33d288997f99a3a0633ae97900d98a",
+      "source_git_blob_sha": "0c2fe824d9429fac2d00d368ce1cb89c6abdbba2",
+      "source_git_mode": "100644",
+      "bytes": 403
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/sections/7_problem3.tex",
+      "sha256": "d8ca17d83b9920a605f42997978679836482dac2754031faf899d2ebd44b70ce",
+      "source_git_blob_sha": "033cbcbe81fd107d4a75231c6a59d6b8dcd01dae",
+      "source_git_mode": "100644",
+      "bytes": 490
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/sections/8_sensitivity.tex",
+      "sha256": "8676d0e5a20b01d4e9c59b8174add491f5574ae398e86261dce0b6124bf8f96d",
+      "source_git_blob_sha": "9274fe14f314f6792954dcf34f8eb9212b6b1de6",
+      "source_git_mode": "100644",
+      "bytes": 229
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/sections/9_evaluation.tex",
+      "sha256": "286ce84cb742761ccd62fed0144aab927e14bf224ae14baee0a4ac7a2c69f78b",
+      "source_git_blob_sha": "aa2acbb7285994c7c859533ee40e8eb20b537e2b",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei-latex/sections/A_code.tex",
+      "sha256": "b3fa6f8af08adfe85f4f701c8a4180d9058ee9d96e1f3fd78e1ebe4d1c7da08c",
+      "source_git_blob_sha": "ff2beda090ff24784ddcf4a47381b2250d7e4564",
+      "source_git_mode": "100644",
+      "bytes": 582
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/main.typ",
+      "sha256": "4c30525ea8ee40b8a18e2521c48fdbc309e77c3a848d93ab8f3262df83247b1a",
+      "source_git_blob_sha": "3fae5f23eed050cb60a3e2d56a76b8deeb403e9b",
+      "source_git_mode": "100644",
+      "bytes": 5391
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/sections/1_restatement.typ",
+      "sha256": "f558bf3611376427b82d3625cdc8d58f6f43b4774403119adbbc5fc369bcd57d",
+      "source_git_blob_sha": "0cdadc6ae7ab9a72947b1c13a85c7ea2ae469797",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/sections/2_analysis.typ",
+      "sha256": "509814bb04e3bbc7af679a3247638048de6954bdd7f0728f0aef028b6ddc28ba",
+      "source_git_blob_sha": "08950d47eb0aaabcba0e4c29c353307c7774e015",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/sections/3_assumptions.typ",
+      "sha256": "a65e564b7c9368270067cfa31e134a729078048537dddffd27c2487a7337a7bd",
+      "source_git_blob_sha": "1b580fb2a993814928900b0ce5ffb0a4c97642e1",
+      "source_git_mode": "100644",
+      "bytes": 357
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/sections/4_symbols.typ",
+      "sha256": "6aa61c81bad198b62e06faaccc67b13c7933ca93b510ccbf865fab663c413370",
+      "source_git_blob_sha": "b057baf9d13825e58bb9eb39bf161d798783bb0d",
+      "source_git_mode": "100644",
+      "bytes": 617
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/sections/5_problem1.typ",
+      "sha256": "2ff63c8f5b9d7218932f18c15ad9db7fae3d8a338d3fbed8dc66106e71ab73b9",
+      "source_git_blob_sha": "97edf36e2fddff132c48a585d7627a7ecb4b02e8",
+      "source_git_mode": "100644",
+      "bytes": 464
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/sections/6_problem2.typ",
+      "sha256": "73d64ba21b965d99bca99bb6e02f6e3f7988a8dc4163fbb418e2e183f8e3183d",
+      "source_git_blob_sha": "ba54831c89de1ec47720190a78e1ea58c0647544",
+      "source_git_mode": "100644",
+      "bytes": 358
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/sections/7_problem3.typ",
+      "sha256": "40f9a3a9eb05add9a39ce4f3d28e2bdd983df23753e7a87e72d684ec4f5630e0",
+      "source_git_blob_sha": "b735206242e590266726dfcb3eadbecb263f69b2",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/sections/8_sensitivity.typ",
+      "sha256": "ae4afbb6284b62f3998f187b88433f2cbafbdc529e298d8baf9c1ccbf0a34c63",
+      "source_git_blob_sha": "d1f607fd6cf8c32fb5801e103b1907c6df973e15",
+      "source_git_mode": "100644",
+      "bytes": 216
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/sections/9_evaluation.typ",
+      "sha256": "7895cfaddc9a103cddf20c67383f00a9998e9b7fe3e7a5b4cf81fb377d347b76",
+      "source_git_blob_sha": "bf813884aa784226ea6f77057e2136a42119d1f4",
+      "source_git_mode": "100644",
+      "bytes": 334
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/huazhongbei/sections/A_code.typ",
+      "sha256": "a4c367b1fb2fcdf33a1a35792da31391907c5a2d5340d95b49c837314ea46b16",
+      "source_git_blob_sha": "0c57b440d9005691cb0f3a580fd86216ff6d3f5e",
+      "source_git_mode": "100644",
+      "bytes": 538
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/main.tex",
+      "sha256": "5b8d31d05adecb586f3bfd7ee5be48738d587e27cfd5e7d93beca7351c975f67",
+      "source_git_blob_sha": "d832fcc4f642d2acaee07297f8cac7d9643b8660",
+      "source_git_mode": "100644",
+      "bytes": 6397
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/sections/1_restatement.tex",
+      "sha256": "394730381fe5e5fe6036d667cf9590501c4faf2e162e7b506469966c7e61cf1a",
+      "source_git_blob_sha": "6fce5a3f9b53457de72d33fa23f94b3fdb4bebea",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/sections/2_analysis.tex",
+      "sha256": "8721073966549163f85359c631b249375fa9e072762f0e0e76b9cc5573794008",
+      "source_git_blob_sha": "f1eb304cfdaaa9ec9a16da4b0d844d314728be9f",
+      "source_git_mode": "100644",
+      "bytes": 392
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/sections/3_assumptions.tex",
+      "sha256": "1d984aece5b4bc2a4c1f8a457df0ff65dc8651dcc3aef1890d37c4324ff5f18a",
+      "source_git_blob_sha": "5f8fcd2b5fdfaf6f641b8ea94b95368ec8b8026c",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/sections/4_symbols.tex",
+      "sha256": "903358f71bf1df7cdce566dd4572740c5b7ebb224c8d07aa51158f73b5ecfc0e",
+      "source_git_blob_sha": "a0bddd9d28a8a295e5b033fa896e0465b569a9ff",
+      "source_git_mode": "100644",
+      "bytes": 446
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/sections/5_problem1.tex",
+      "sha256": "df14b9fff7896b44bf51afe1e19b33e36e7680e7960536f6992c28513e05560a",
+      "source_git_blob_sha": "deaba887bdffaf369cd46c881203391b4a345cbe",
+      "source_git_mode": "100644",
+      "bytes": 513
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/sections/6_problem2.tex",
+      "sha256": "a62c45001ef89cd6dd601efc79d361678d33d288997f99a3a0633ae97900d98a",
+      "source_git_blob_sha": "0c2fe824d9429fac2d00d368ce1cb89c6abdbba2",
+      "source_git_mode": "100644",
+      "bytes": 403
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/sections/7_problem3.tex",
+      "sha256": "d8ca17d83b9920a605f42997978679836482dac2754031faf899d2ebd44b70ce",
+      "source_git_blob_sha": "033cbcbe81fd107d4a75231c6a59d6b8dcd01dae",
+      "source_git_mode": "100644",
+      "bytes": 490
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/sections/8_evaluation.tex",
+      "sha256": "286ce84cb742761ccd62fed0144aab927e14bf224ae14baee0a4ac7a2c69f78b",
+      "source_git_blob_sha": "aa2acbb7285994c7c859533ee40e8eb20b537e2b",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup-latex/sections/A_code.tex",
+      "sha256": "b3fa6f8af08adfe85f4f701c8a4180d9058ee9d96e1f3fd78e1ebe4d1c7da08c",
+      "source_git_blob_sha": "ff2beda090ff24784ddcf4a47381b2250d7e4564",
+      "source_git_mode": "100644",
+      "bytes": 582
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/main.typ",
+      "sha256": "d0d8c539020e593cdc1e0611c2c02e48df3b4f1dbf37993c23664005ec133f68",
+      "source_git_blob_sha": "4d4e0fc154e385117b023dddf8f0805b3a43df46",
+      "source_git_mode": "100644",
+      "bytes": 5579
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/sections/1_restatement.typ",
+      "sha256": "f558bf3611376427b82d3625cdc8d58f6f43b4774403119adbbc5fc369bcd57d",
+      "source_git_blob_sha": "0cdadc6ae7ab9a72947b1c13a85c7ea2ae469797",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/sections/2_analysis.typ",
+      "sha256": "509814bb04e3bbc7af679a3247638048de6954bdd7f0728f0aef028b6ddc28ba",
+      "source_git_blob_sha": "08950d47eb0aaabcba0e4c29c353307c7774e015",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/sections/3_assumptions.typ",
+      "sha256": "a65e564b7c9368270067cfa31e134a729078048537dddffd27c2487a7337a7bd",
+      "source_git_blob_sha": "1b580fb2a993814928900b0ce5ffb0a4c97642e1",
+      "source_git_mode": "100644",
+      "bytes": 357
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/sections/4_symbols.typ",
+      "sha256": "9521861935e7d4d42a5f1e965fad88a8d0b01b08336a81272e44807488ae7837",
+      "source_git_blob_sha": "8eee8dbd05e011428a3c2d5b1c791f377c2b8956",
+      "source_git_mode": "100644",
+      "bytes": 630
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/sections/5_problem1.typ",
+      "sha256": "2ff63c8f5b9d7218932f18c15ad9db7fae3d8a338d3fbed8dc66106e71ab73b9",
+      "source_git_blob_sha": "97edf36e2fddff132c48a585d7627a7ecb4b02e8",
+      "source_git_mode": "100644",
+      "bytes": 464
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/sections/6_problem2.typ",
+      "sha256": "dfd149dba61def9c5893953dab2587eae31916894f5daeffbad756c438ebd258",
+      "source_git_blob_sha": "5c9b8eb676060623658bdbce43cfd17fc19af131",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/sections/7_problem3.typ",
+      "sha256": "40f9a3a9eb05add9a39ce4f3d28e2bdd983df23753e7a87e72d684ec4f5630e0",
+      "source_git_blob_sha": "b735206242e590266726dfcb3eadbecb263f69b2",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/sections/8_evaluation.typ",
+      "sha256": "7895cfaddc9a103cddf20c67383f00a9998e9b7fe3e7a5b4cf81fb377d347b76",
+      "source_git_blob_sha": "bf813884aa784226ea6f77057e2136a42119d1f4",
+      "source_git_mode": "100644",
+      "bytes": 334
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mathorcup/sections/A_code.typ",
+      "sha256": "07df60cc0947c97b76b784f5759f672a524f8bcb58c8966f04fd33999c0798e4",
+      "source_git_blob_sha": "26361df89250f897bad8321fffcf51002e5e22f0",
+      "source_git_mode": "100644",
+      "bytes": 699
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm-latex/main.tex",
+      "sha256": "e5567d702af3c5dcb8ec7e1e616a6cf25019a233f7b154632caa2108e8012fd7",
+      "source_git_blob_sha": "84a65c09ee3a32b5259054a9b252f4bd69776d22",
+      "source_git_mode": "100644",
+      "bytes": 5316
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm-latex/sections/1_introduction.tex",
+      "sha256": "3defd2cde00570f80e27fc3a85ddaadd9e486110b940e3f814eeb3e8e247bde7",
+      "source_git_blob_sha": "3492eea1b44b3d7acab5773cd83bf45f1176eb0e",
+      "source_git_mode": "100644",
+      "bytes": 638
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm-latex/sections/2_assumptions.tex",
+      "sha256": "98f2fc5d89b074558c3657d7d8a66ed8f9981c38b6f48031d69a15cf94a65600",
+      "source_git_blob_sha": "f5edf343267a5d7ab8eab69c581b8629d2c92191",
+      "source_git_mode": "100644",
+      "bytes": 493
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm-latex/sections/3_model_design.tex",
+      "sha256": "3b5fa261f048759210587cd81dba89dcebcc7cb4c65a03688ad08f0451ab6850",
+      "source_git_blob_sha": "451d78c8560fda894b495e86694cb6b3e186920e",
+      "source_git_mode": "100644",
+      "bytes": 405
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm-latex/sections/4_solution.tex",
+      "sha256": "f671581701a54172221db46d3261730b2a39219b51bc09a02e8fbbca7f7e3368",
+      "source_git_blob_sha": "c5d3aa038d86a33948df1caeec3590c2443c666e",
+      "source_git_mode": "100644",
+      "bytes": 679
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm-latex/sections/5_sensitivity.tex",
+      "sha256": "3bb0a0cfcfe1115e848f43a216593645d8798ea552847f3af0f0d6ff1d5124be",
+      "source_git_blob_sha": "870bf6935c8e55bfd878a0345c865345d98aa42d",
+      "source_git_mode": "100644",
+      "bytes": 391
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm-latex/sections/6_strengths_weaknesses.tex",
+      "sha256": "51868e7b8b68669df7c57103f1beafcae4bff23ed197764e776ed3f7a5235904",
+      "source_git_blob_sha": "859c9804efe7009609ea52ee0f1bdffd81193f0f",
+      "source_git_mode": "100644",
+      "bytes": 540
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm-latex/sections/7_conclusions.tex",
+      "sha256": "13c8d76c92971dc56d1450cb54832b60627575958ac93b1d49bb4a628070e1bc",
+      "source_git_blob_sha": "01b98799e059ff9fdf7983a8c78c60528c26d914",
+      "source_git_mode": "100644",
+      "bytes": 504
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm-latex/sections/A_code.tex",
+      "sha256": "716019fc26b2be1d2b50735606e6485d5cb6141fb0cd9440212e5acd118bc8e4",
+      "source_git_blob_sha": "a544c6f88161f3a2f08c2543808e578ff3d1cb4e",
+      "source_git_mode": "100644",
+      "bytes": 663
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm/main.typ",
+      "sha256": "d4685b727c0cad798737eec3e062f5cf892c991c9f3e98e0bdb7a65fb96898dd",
+      "source_git_blob_sha": "d2c8a97f40587062f4380a38c052771a27c6d5c5",
+      "source_git_mode": "100644",
+      "bytes": 5960
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm/sections/1_introduction.typ",
+      "sha256": "703a3d26ebadef326ee0a0aab880038aa3494324a807eb2759ced8c6be7d71d4",
+      "source_git_blob_sha": "05bc4e78282aa9093268438e76092bc620779594",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm/sections/2_assumptions.typ",
+      "sha256": "2273325585c8fe5cf3e2ff4fab2812df09e59b714c2d7c86f72ae598b1e7a86c",
+      "source_git_blob_sha": "36da610c470f2e0c62ab4d541d768ea7ffebb2d0",
+      "source_git_mode": "100644",
+      "bytes": 421
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm/sections/3_model_design.typ",
+      "sha256": "6d977c816706c76a82da3c1793b158bd8ebd7aa040eadd0f10c3e408ec25adaf",
+      "source_git_blob_sha": "324a66f16b445713e2e5a379f4310e3e6d6ada3a",
+      "source_git_mode": "100644",
+      "bytes": 332
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm/sections/4_solution.typ",
+      "sha256": "e987647f61946a305bbb41f813b75613e65a6d2a46e7ddbaaaaee9df71b2b514",
+      "source_git_blob_sha": "a033eba4594099a0d5e500a40143596ffd1cceef",
+      "source_git_mode": "100644",
+      "bytes": 930
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm/sections/5_sensitivity.typ",
+      "sha256": "211e28ff9de562419e5c6b8ff70b0619cef6c93c53a0b0a38b46449d41ff8394",
+      "source_git_blob_sha": "8a7164cbacbf3068be78a5f3525815aab4e30a7a",
+      "source_git_mode": "100644",
+      "bytes": 679
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm/sections/6_strengths_weaknesses.typ",
+      "sha256": "918dbbf9c323db6bbf249c65e5c03b10dbf6583df78f72fc378068bb9cbc2d5c",
+      "source_git_blob_sha": "0f4c0f2fad576825d40b60fbcde33b959ff20cdb",
+      "source_git_mode": "100644",
+      "bytes": 408
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm/sections/7_conclusions.typ",
+      "sha256": "36dc3330708e7c71d1307210402c0f79a1e6223a5c156bf178c975214fb028db",
+      "source_git_blob_sha": "9c139a512625b870d40758a0f1cbf4e18a76ab36",
+      "source_git_mode": "100644",
+      "bytes": 438
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/mcm/sections/A_code.typ",
+      "sha256": "825a9550e8bebb78f4df72732d3503a54e68d3362caa7ab1d6e1ef2136e75222",
+      "source_git_blob_sha": "21e89375b291251d16b40392090a4f071dcf79c7",
+      "source_git_mode": "100644",
+      "bytes": 527
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/main.tex",
+      "sha256": "3925dd200b70ee12de837a1da637454f516c0d946b2dfc8a8e5b4161c0697506",
+      "source_git_blob_sha": "27ec290f8362eebf3bd9419f5cccd04cec147be4",
+      "source_git_mode": "100644",
+      "bytes": 5346
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/2_analysis.tex",
+      "sha256": "54be45e38fe67264688d63b06d664d1d97940614030a975461b82858ee1c5f4e",
+      "source_git_blob_sha": "805651830058cdb353a074fbc2aa4dd8c26dd46e",
+      "source_git_mode": "100644",
+      "bytes": 182
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/3_assumptions.tex",
+      "sha256": "7f9960ca6ebc92721cee884557bd74369808a8067853acb0c25c50d6c65c387e",
+      "source_git_blob_sha": "61d6904d769ba2e495d8b2883215b24a0ed22828",
+      "source_git_mode": "100644",
+      "bytes": 441
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/4_symbols.tex",
+      "sha256": "33417d6108e23a1f5d67c536790da4f6abc6654dc04926175821a74726b18ce8",
+      "source_git_blob_sha": "b7f9e7ddf0e443bda75e9a7469ea55b27707ca7e",
+      "source_git_mode": "100644",
+      "bytes": 555
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/5_problem1.tex",
+      "sha256": "136595d4c55cc9443e7ceb095afc8a079b2dae20547c73a973d9b1af24f30c90",
+      "source_git_blob_sha": "f33a86368e02ac8739ef93fa7febc23bcdba7421",
+      "source_git_mode": "100644",
+      "bytes": 383
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/6_problem2.tex",
+      "sha256": "2e3601afb9294b2e8832838ef760182d3067faa31a98ed470e7eb7a0fbb47104",
+      "source_git_blob_sha": "42d0c06742a185b7bbdc2bf23dcd5ba054c2c822",
+      "source_git_mode": "100644",
+      "bytes": 340
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/7_problem3.tex",
+      "sha256": "259a0105002ec2fbbc3c291c05c4ec14e386402268ab68cf1f8f9ea0236d41ba",
+      "source_git_blob_sha": "a238c0764e7aebadef5c75f80101254398358e73",
+      "source_git_mode": "100644",
+      "bytes": 340
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/8_evaluation.tex",
+      "sha256": "871f4b8d409e99fef472de988e377901cfbe40efc8573d95cd44277d2eb93b1e",
+      "source_git_blob_sha": "76f52239061b9394a80a1bfda8e041c1c7b4e031",
+      "source_git_mode": "100644",
+      "bytes": 175
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/A_code.tex",
+      "sha256": "8803c6664da440ff08db200de96dafa500c383f1288cbafc8b6dbb35314bbee3",
+      "source_git_blob_sha": "8b89189086f0daed9f9a27a963b7baeb625afb38",
+      "source_git_mode": "100644",
+      "bytes": 654
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/Abstract.tex",
+      "sha256": "6659739d31199074be086ba956eeb7ee53084e5a7e6eb6e0534d35cb0a9f4a07",
+      "source_git_blob_sha": "2d6ecfe2da4ce460cd38f586642f79028ec5454d",
+      "source_git_mode": "100644",
+      "bytes": 387
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/Appendices1.tex",
+      "sha256": "9a234e28424290b8816fe56536450d4131dfda1213430c148b5a4e465e7811e2",
+      "source_git_blob_sha": "69d10de0c3f9c2244d8a534811de8a3c9c533918",
+      "source_git_mode": "100644",
+      "bytes": 255
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei-latex/sections/Introduction.tex",
+      "sha256": "0800335320ba086a66df7f9af58b64769bdac131a664f047f6e5a973439c0dda",
+      "source_git_blob_sha": "1af6db687d24199800dbcfe0205eb991a3f92195",
+      "source_git_mode": "100644",
+      "bytes": 399
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/main.typ",
+      "sha256": "79458af6923fa35d77c9d7e4f2fee1ec39bd2a40bb5985543f0ba520ac0b11ff",
+      "source_git_blob_sha": "5e0e9dbee4587b777c956ef1ae7df86e7bf206fc",
+      "source_git_mode": "100644",
+      "bytes": 4344
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/2_analysis.typ",
+      "sha256": "bdb30f171bbfc4b7f686be1a25aa4d46e49b2e7a4941f414d4ec66cc9bf3d403",
+      "source_git_blob_sha": "75f6c1690fd154de2cc637897631a2400dda84d7",
+      "source_git_mode": "100644",
+      "bytes": 196
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/3_assumptions.typ",
+      "sha256": "881823e182aaf62ff02ac04eda3f0cc7fcecbac604089fb7856a3b6b924c3801",
+      "source_git_blob_sha": "9a23bf4abd42b754847f9b0135d6ce5f0f563d78",
+      "source_git_mode": "100644",
+      "bytes": 183
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/4_symbols.typ",
+      "sha256": "24fc7501eb92b434e8d65f6d8a35fe0acb57b01d224eb5eee09197cf31a4b4c6",
+      "source_git_blob_sha": "56638575f27260e71baf662b9b665236142addc5",
+      "source_git_mode": "100644",
+      "bytes": 168
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/5_problem1.typ",
+      "sha256": "f75175e39b26e08478cb6e5036bd9ec4c5588468644c8d41269428e28fa44084",
+      "source_git_blob_sha": "d4e338312089d94717f6694d72910ac9dc391223",
+      "source_git_mode": "100644",
+      "bytes": 394
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/6_problem2.typ",
+      "sha256": "db182176b4d8cdb829d74337cd8aead61df3b6e34f060a51f5b1dc81eb3b8806",
+      "source_git_blob_sha": "5661200716688a320c0bad540869beeadcdafd37",
+      "source_git_mode": "100644",
+      "bytes": 351
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/7_problem3.typ",
+      "sha256": "24db0e2623ffecd6e028f2596b860776f6619f437bb009b62f36db719df07fcf",
+      "source_git_blob_sha": "88cbd3d9af9ff6af8828a472f1b40cb0945fbd82",
+      "source_git_mode": "100644",
+      "bytes": 351
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/8_evaluation.typ",
+      "sha256": "af900306fff0480c72048c59fb86b2352afe38dc02a62c7d3adddd63417ba938",
+      "source_git_blob_sha": "c946c374acdefa17f76b14211370116019789117",
+      "source_git_mode": "100644",
+      "bytes": 198
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/A_code.typ",
+      "sha256": "035fd7fae7a5c143d6c0c1c63269104afc0a34d5f716b82f9ec5dbeabe95c8f3",
+      "source_git_blob_sha": "d68cdaf1f3ffc6ea8b18b70633d99b2417f46bf9",
+      "source_git_mode": "100644",
+      "bytes": 209
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/Abstract.typ",
+      "sha256": "1c1f1a850146558f6c6c420e877f8df23cf8f05fd2a56288f291577e63b640a1",
+      "source_git_blob_sha": "07e6dbf58ce3c3b057d587fba5a40b85b34904d8",
+      "source_git_mode": "100644",
+      "bytes": 160
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/Appendices1.typ",
+      "sha256": "0bbfa2dd7abc27a472bf54aca88fdf131de0397fa235b03e13075a8cbc8a7eae",
+      "source_git_blob_sha": "18de28ff71160fff7f8ff31463574151ddf7b2c3",
+      "source_git_mode": "100644",
+      "bytes": 203
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/shuweibei/sections/Introduction.typ",
+      "sha256": "f51023375a24784f3b183f69f378196fdca31356fc4dc4c9def4c943a4a61bfc",
+      "source_git_blob_sha": "f56a1da210035510c19f0c2d3801d3b796c778ce",
+      "source_git_mode": "100644",
+      "bytes": 212
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats-latex/main.tex",
+      "sha256": "3c99df28c4c7822fbe190435c2caaa36a2292945dc8ba7570564b81bd531f75c",
+      "source_git_blob_sha": "42413215ce33d4d7a6c2c10b84afcdc56e0c41c1",
+      "source_git_mode": "100644",
+      "bytes": 6483
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats-latex/sections/1_introduction.tex",
+      "sha256": "21407df9183bb70b8c10b9974e7711c4a962128b906016f3ea79addd8d2557ff",
+      "source_git_blob_sha": "20a249b5c620224d062fcb4e32b5f26aeb5810b5",
+      "source_git_mode": "100644",
+      "bytes": 497
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats-latex/sections/2_method.tex",
+      "sha256": "50717c1925b300cddfdb187dfd9efe9d6a67db7208f0d9e5e496de10d923caa9",
+      "source_git_blob_sha": "c0815a9089c0b5e093886b32fda651686b42409b",
+      "source_git_mode": "100644",
+      "bytes": 423
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats-latex/sections/3_data.tex",
+      "sha256": "b668aea7d039aca25082c489974426899b9b8c51b63ca1c960362d9e71526510",
+      "source_git_blob_sha": "21de88b7ea040e036a7526470dfe10024f25ef96",
+      "source_git_mode": "100644",
+      "bytes": 365
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats-latex/sections/4_analysis.tex",
+      "sha256": "933c1ee51b2f02b707e08319479034f2833bfabf1e255edf3dbf4248830dcfea",
+      "source_git_blob_sha": "c13380bcdb925199fdcf88390dbe23279ce4d1b1",
+      "source_git_mode": "100644",
+      "bytes": 339
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats-latex/sections/5_results.tex",
+      "sha256": "1aaab59b3bc901f0765a850e851075d9168566591241a535a31b22df433e3804",
+      "source_git_blob_sha": "b5a556aa7daf9371e8d965f47b0ba68da3911b3a",
+      "source_git_mode": "100644",
+      "bytes": 267
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats-latex/sections/6_conclusion.tex",
+      "sha256": "81a294db03572688094a92c99f8018d0a1fb218261f75e321ff7ceed05dc2d85",
+      "source_git_blob_sha": "21bb9b29c13b4029ab6bfc4bc9af9c90598a726d",
+      "source_git_mode": "100644",
+      "bytes": 404
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats-latex/sections/A_code.tex",
+      "sha256": "724d33e552458240eee16088896bc8c09728dc6d2c3c9c66297a56b7f1bf9b3f",
+      "source_git_blob_sha": "c2519d6046c6e589c206c437f44aef33d4b8e82b",
+      "source_git_mode": "100644",
+      "bytes": 692
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats/main.typ",
+      "sha256": "6a3872cf4b367fb4a5244d5d24ab7e70717b5023b0145144dba8bed2c53d9c2f",
+      "source_git_blob_sha": "2c8ae5fecbd5e17ef6b48e0d210bf81d2da13bb8",
+      "source_git_mode": "100644",
+      "bytes": 6829
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats/sections/1_introduction.typ",
+      "sha256": "e6dc6672a18798000e8017f0eaf618af1d03b43ac29219ca0b74391a7f0555a4",
+      "source_git_blob_sha": "ca60c7cf4f72f53c0e16e0692452006896e30af4",
+      "source_git_mode": "100644",
+      "bytes": 469
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats/sections/2_method.typ",
+      "sha256": "90b4d262a9770279be14ca206da993669936af5be9cde0336de2b37ef264d695",
+      "source_git_blob_sha": "3d1c5639b5a033201647c4a45d260c9ba9ab47de",
+      "source_git_mode": "100644",
+      "bytes": 374
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats/sections/3_data.typ",
+      "sha256": "6b329b2028244d208dfed0b2097b0c11a4fa7cd3d9bf98752a28915d591e02a7",
+      "source_git_blob_sha": "bdced815bec1b7bf31a8ddcb5665c95ca30f92be",
+      "source_git_mode": "100644",
+      "bytes": 288
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats/sections/4_analysis.typ",
+      "sha256": "6d77058ba3d8f973627abf2b886441cc6ac14d5ebc7c537a9d2bcc01e5baaf50",
+      "source_git_blob_sha": "6d07c4353822465b67b77f043527df84dda3ebba",
+      "source_git_mode": "100644",
+      "bytes": 301
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats/sections/5_results.typ",
+      "sha256": "dd2d8fdd8d9afc736fe3f15c35173b74b57803cbe515707bd9721fad353b92d7",
+      "source_git_blob_sha": "37864a77be28525d2c686659a0003ea1af953061",
+      "source_git_mode": "100644",
+      "bytes": 486
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats/sections/6_conclusion.typ",
+      "sha256": "b46a0efb6b4b8625be28a9e8a36fcdfd3d3ff765e3eb805d26f82e568629a736",
+      "source_git_blob_sha": "982c07650660b165b3579f7aa720cb238f2ca173",
+      "source_git_mode": "100644",
+      "bytes": 347
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/stats/sections/A_code.typ",
+      "sha256": "19242477802cbf827329ef55c61b880028ff8d94cab443a411849ac09cabadde",
+      "source_git_blob_sha": "44be2f621d239ca69b1ea4519b9c85296572ab29",
+      "source_git_mode": "100644",
+      "bytes": 289
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/image2.png",
+      "sha256": "61e5a2e97dee9b6b93e125fbf9843dcce36a9b93a9bbbea152608975e58078b0",
+      "source_git_blob_sha": "86727bf19e14685a28b9d5640d6f4a400e7a1977",
+      "source_git_mode": "100644",
+      "bytes": 11121
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/main.tex",
+      "sha256": "017d890915060676a3e191f3d51ad66fbee0e252edecca4ad10acb56bffe6729",
+      "source_git_blob_sha": "a2269878602821cd17884ced5499b46c269783a6",
+      "source_git_mode": "100644",
+      "bytes": 8417
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/references.tex",
+      "sha256": "ca91fc200ca86c56f98c3ed3844b4088db589590ebdb6e17a4f900ad3a5705b7",
+      "source_git_blob_sha": "09163a52eb7c55951052df1a5090160aab125d89",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/sections/1_restatement.tex",
+      "sha256": "9064b20debd0acf40f5ab5d143ef973469bab1de9dfe8b4bb9789fdffa621078",
+      "source_git_blob_sha": "a9b80c9227fe2a0ea8c1f08a823cc21fdc6492eb",
+      "source_git_mode": "100644",
+      "bytes": 195
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/sections/2_analysis.tex",
+      "sha256": "b4a9a292ad99cde29c3e1313e6651db7d53694bdc5e25df34d1625d7e6e78e1f",
+      "source_git_blob_sha": "1b236deed91025f4d5017116e84d3fcdba6f239a",
+      "source_git_mode": "100644",
+      "bytes": 184
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/sections/3_assumptions.tex",
+      "sha256": "51cb65b36d6786643db1d3f1b6f305cee8189cb78a2304b1cb9a4ffd81c7c22b",
+      "source_git_blob_sha": "3573cfd6c77b3e2fc760a7a42f0f8572c896a378",
+      "source_git_mode": "100644",
+      "bytes": 171
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/sections/4_symbols.tex",
+      "sha256": "919fc1832ea6f3b9935087e5ccfc40c94edb6f4f69f62696ca6f7e8db4e17e7b",
+      "source_git_blob_sha": "4bf8010076480cc48280d4f3a39470e0f62553c8",
+      "source_git_mode": "100644",
+      "bytes": 156
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/sections/5_problem1.tex",
+      "sha256": "2482d913b834f6513abdc239e9b5de64d57b2c852c0a734eca95970a0778eee9",
+      "source_git_blob_sha": "7ceb411ab7d3dbb5ba51dc6201bd1d80d78ba8a6",
+      "source_git_mode": "100644",
+      "bytes": 391
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/sections/6_problem2.tex",
+      "sha256": "c2d38f3b818ac7a31f2b1830302654545641767325b1b7bea7c0ea9192c3ae25",
+      "source_git_blob_sha": "ac8079bda473841472868a715e032a1159fb09f2",
+      "source_git_mode": "100644",
+      "bytes": 348
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/sections/7_problem3.tex",
+      "sha256": "636116997d95a33dca95008491aa83aa72a854fda37d9d0412f6c22ed863dcf4",
+      "source_git_blob_sha": "c61b7e0d1d6a2ec0cd0c7ece6f8319cc87d08a21",
+      "source_git_mode": "100644",
+      "bytes": 348
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/sections/8_evaluation.tex",
+      "sha256": "7caaa292bbf67aa74704ec1c23a64a9bce0b9c0a7ba4351cbfa7afef6c14671a",
+      "source_git_blob_sha": "266e103ac47c8a9880086a507f742e37d3c48262",
+      "source_git_mode": "100644",
+      "bytes": 177
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei-latex/sections/A_code.tex",
+      "sha256": "8c5e46e53bdfd9e6f2c4bbfd0727b278388a6bc1135764ea90c46fb0f78bfdcb",
+      "source_git_blob_sha": "e1fa7446c796e65f0d9e8ce77fb78f77d73e103f",
+      "source_git_mode": "100644",
+      "bytes": 157
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/image2.png",
+      "sha256": "61e5a2e97dee9b6b93e125fbf9843dcce36a9b93a9bbbea152608975e58078b0",
+      "source_git_blob_sha": "86727bf19e14685a28b9d5640d6f4a400e7a1977",
+      "source_git_mode": "100644",
+      "bytes": 11121
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/main.typ",
+      "sha256": "377086f76ad91fb08a2d92d53d4650ff6b5c3fd3070717d11d61927f8f917ad5",
+      "source_git_blob_sha": "ee83d08acd43fefe91ea2136b3db3a589ca53706",
+      "source_git_mode": "100644",
+      "bytes": 6018
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/references.typ",
+      "sha256": "ffa2edf553300ea810568ec53de878944ac52ac96fc7875e60f577d9282f0669",
+      "source_git_blob_sha": "16d089f71b99ddda18a68386199e84c17f1b6272",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/sections/1_restatement.typ",
+      "sha256": "11d072f55131d634c556e7b69c932c27318674671f0d62372c77b296ee8c80ac",
+      "source_git_blob_sha": "b091e3388cd6150212f83610c48b33629e389157",
+      "source_git_mode": "100644",
+      "bytes": 207
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/sections/2_analysis.typ",
+      "sha256": "bdb30f171bbfc4b7f686be1a25aa4d46e49b2e7a4941f414d4ec66cc9bf3d403",
+      "source_git_blob_sha": "75f6c1690fd154de2cc637897631a2400dda84d7",
+      "source_git_mode": "100644",
+      "bytes": 196
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/sections/3_assumptions.typ",
+      "sha256": "881823e182aaf62ff02ac04eda3f0cc7fcecbac604089fb7856a3b6b924c3801",
+      "source_git_blob_sha": "9a23bf4abd42b754847f9b0135d6ce5f0f563d78",
+      "source_git_mode": "100644",
+      "bytes": 183
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/sections/4_symbols.typ",
+      "sha256": "24fc7501eb92b434e8d65f6d8a35fe0acb57b01d224eb5eee09197cf31a4b4c6",
+      "source_git_blob_sha": "56638575f27260e71baf662b9b665236142addc5",
+      "source_git_mode": "100644",
+      "bytes": 168
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/sections/5_problem1.typ",
+      "sha256": "f75175e39b26e08478cb6e5036bd9ec4c5588468644c8d41269428e28fa44084",
+      "source_git_blob_sha": "d4e338312089d94717f6694d72910ac9dc391223",
+      "source_git_mode": "100644",
+      "bytes": 394
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/sections/6_problem2.typ",
+      "sha256": "db182176b4d8cdb829d74337cd8aead61df3b6e34f060a51f5b1dc81eb3b8806",
+      "source_git_blob_sha": "5661200716688a320c0bad540869beeadcdafd37",
+      "source_git_mode": "100644",
+      "bytes": 351
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/sections/7_problem3.typ",
+      "sha256": "24db0e2623ffecd6e028f2596b860776f6619f437bb009b62f36db719df07fcf",
+      "source_git_blob_sha": "88cbd3d9af9ff6af8828a472f1b40cb0945fbd82",
+      "source_git_mode": "100644",
+      "bytes": 351
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/paper-templates/zh/wuyibei/sections/A_code.typ",
+      "sha256": "028bed7ef2cf473fb16d63b658fa910c940d3ec2653c8f253e7148f400d57370",
+      "source_git_blob_sha": "741691b3b0d931c1ccf5fbd8c436cf31b64ec8d2",
+      "source_git_mode": "100644",
+      "bytes": 239
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/assets/plot-recipes/contest_plots.py",
+      "sha256": "fcaf88ea79f47e2c64dbfcaca33f6a87543ca4f0d558cdd9ceae6757dd5a6b94",
+      "source_git_blob_sha": "3bb0facf4233b19dfc96b1cb0243232ae0b2fcb0",
+      "source_git_mode": "100644",
+      "bytes": 22700
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/licenses/MathModelAgent.txt",
+      "sha256": "138ed0a8abfa574b8c8b19fd53b18bb3c2854015f54cc24ce8f1952b82eab39d",
+      "source_git_blob_sha": "756b0138f66897d34af884d4f84a11bcecb47b84",
+      "source_git_mode": "100644",
+      "bytes": 134
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/licenses/nature-skills-Apache-2.0.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source_git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "source_git_mode": "100644",
+      "bytes": 11357
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/references/analysis-modeling.md",
+      "sha256": "b33b0d67a2ba80035ab4fef2d5c9a9da4728993f330e28fc0542d25c73a0036c",
+      "source_git_blob_sha": "36d334c0712fae5e20e3db4844ac8e7f7838277c",
+      "source_git_mode": "100644",
+      "bytes": 3881
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/references/coding-validation.md",
+      "sha256": "36885ecfa40c675d4e5f8e16faf72ae6d27bf235421be4b060e0dac8f2b4bf74",
+      "source_git_blob_sha": "607f39db3221283f83a912c8fc4aa773b217c1bc",
+      "source_git_mode": "100644",
+      "bytes": 4005
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/references/figures-diagrams.md",
+      "sha256": "7c8b04688cd3628f6aeca1ca7ef7548d383e3cad027fc074fe92ed7f33c31929",
+      "source_git_blob_sha": "efeabafd03c3df0ba3616fc06c482c4bed5f7518",
+      "source_git_mode": "100644",
+      "bytes": 4112
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/references/final-review.md",
+      "sha256": "b3a4d04fb933ad5c5a85f8aabfa6b202d8535b2a78d5610ef2fc8cbd5c06f3a1",
+      "source_git_blob_sha": "ab90e47c6d625f2727dc27aa55616845f01f064f",
+      "source_git_mode": "100644",
+      "bytes": 5104
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/references/literature-citations.md",
+      "sha256": "ad1694fdba6ffcadbaa9c9a51784d0fab7e7fc3320339394452594e6cb71a2de",
+      "source_git_blob_sha": "4e769bfdb42ba6d6c454bb6d309df74f7aa06248",
+      "source_git_mode": "100644",
+      "bytes": 3142
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/references/modeling-playbook.md",
+      "sha256": "cc814517315743abe8a60e90052c12cbfb222c46c3ec20699fa7c9135405a3e8",
+      "source_git_blob_sha": "03458b93bebe8a1585605fede7d3d8452e170460",
+      "source_git_mode": "100644",
+      "bytes": 4200
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/references/paper-writing.md",
+      "sha256": "1b95cfee6d557df96fe97a2b35375eec30a74d5a5b1d9922738da994e3f62159",
+      "source_git_blob_sha": "085c439eeb4099170b64fcc9bc32d9e4acb315fa",
+      "source_git_mode": "100644",
+      "bytes": 3742
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/references/workflow-contract.md",
+      "sha256": "0cf1348039dc3cdc927e5762bd19a62db65b13c5bf1fa2ba0743663fb71e986d",
+      "source_git_blob_sha": "665d39ae1e6a84bab950655ac2f24e7bc60b2817",
+      "source_git_mode": "100644",
+      "bytes": 6702
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/scripts/_common.py",
+      "sha256": "863746edfbc72aa3be394253765c23e7b265532056c4bd7696f3e92ef82340b3",
+      "source_git_blob_sha": "ebf8671f5dd599a717511695b22bd17b3cd2d9db",
+      "source_git_mode": "100644",
+      "bytes": 7243
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/scripts/compile_paper.py",
+      "sha256": "5a95910684daaa6e378f4951809097613216504b8c2d427052ab44752aefa9c8",
+      "source_git_blob_sha": "695e541f5519c3ca45b0d863b5b01646f4590882",
+      "source_git_mode": "100644",
+      "bytes": 25426
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/scripts/doctor.py",
+      "sha256": "1b0b750fd26320c61dc8d42568dd743e2c2a4071ea03a369487bfd804424cb85",
+      "source_git_blob_sha": "e87fc2c8de435761a6950fe0555939c65b1ee901",
+      "source_git_mode": "100644",
+      "bytes": 3419
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/scripts/literature.py",
+      "sha256": "2f10613ea830ee5c934a7de52a594a13738854e24e8d15239015f12923528a92",
+      "source_git_blob_sha": "9979740b0b82747a04267c64312797e426687253",
+      "source_git_mode": "100644",
+      "bytes": 27248
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/scripts/prepare_paper.py",
+      "sha256": "2d83ca44d99716fa2a0ddb518b7f4b46130951c94217cf73ba2b42f87221d202",
+      "source_git_blob_sha": "96b15f6df3bb688728cd5292987c1ff12023709b",
+      "source_git_mode": "100644",
+      "bytes": 28945
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/scripts/project.py",
+      "sha256": "a5358c77a033bd31453521f478eeff05ecc66a6aba3e42ac66e90b49b3f54aaf",
+      "source_git_blob_sha": "67b2f5d98b0282ab5fae125a9327096f5cef882e",
+      "source_git_mode": "100644",
+      "bytes": 35119
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/scripts/results_ledger.py",
+      "sha256": "f0681e5b576f941956eff347f96c59b2e074d16f51a704c440c1fe0c1cd42904",
+      "source_git_blob_sha": "d6c235982669280652fcd5957a462800d2147960",
+      "source_git_mode": "100644",
+      "bytes": 17059
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/scripts/validate_figure.py",
+      "sha256": "23d992382b53e723016d2969b40d295a46d100f992279c74438d748d20222c11",
+      "source_git_blob_sha": "82ed338a6c9b6ad2ae2d377052c85e3803adb284",
+      "source_git_mode": "100644",
+      "bytes": 31156
+    },
+    {
+      "source_path": "skills/math-model-agent-plus/scripts/verify_project.py",
+      "sha256": "204a5c52745a31e1c4605bec4c37b5b236a718116a0fb349ed55ebec9324e5d9",
+      "source_git_blob_sha": "2951df40bfeb05e0e37584058f23fac5ee3a043d",
+      "source_git_mode": "100644",
+      "bytes": 44844
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

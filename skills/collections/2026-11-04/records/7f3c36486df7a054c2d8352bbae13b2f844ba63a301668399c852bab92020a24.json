@@ -1,0 +1,125 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/productivity-tools/skills/gdrive-access/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/productivity-tools/skills/gdrive-access/SKILL.md",
+  "source_path": "plugins/productivity-tools/skills/gdrive-access/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:33:53.344958+00:00",
+  "source_git_blob_sha": "4a5f3dd42e3dd6b289c21da4187757b6de136630",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "gdrive-access",
+  "description": "Access Google Drive via CLI with 1Password OAuth: list files, download, and sync folders. TRIGGERS - google drive, gdrive, drive folder, download drive, sync drive.",
+  "sha256": "aae515738717c2ea1ec31286775564d0087449659ea923f515c8d61983322698",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/productivity-tools/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/productivity-tools/skills/gdrive-access/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/references/evolution-log.md",
+      "sha256": "18dd352153de790cd2e6e50e7f779e30964f4d0fefadcfab5acd00ffed62af2a",
+      "source_git_blob_sha": "f8ede9bb02703329e78d87758010adc09c232f80",
+      "source_git_mode": "100644",
+      "bytes": 2933
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/references/gdrive-api-setup.md",
+      "sha256": "705b900ace908a662959643b9ac5cbd04b27d7b9dcca4eeb1250227637981ffd",
+      "source_git_blob_sha": "b8a60406b1d77e668876fb77fc257cd92b45e1ca",
+      "source_git_mode": "100644",
+      "bytes": 3873
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/references/oauth-clients.md",
+      "sha256": "e6f7a8811523586af0bb5e4a822a2cefdf928213e79da1419616a1bfa26782e0",
+      "source_git_blob_sha": "027e4c6ad4be324ed7ae767978dee4a570ff05c7",
+      "source_git_mode": "100644",
+      "bytes": 2057
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/scripts/.gitignore",
+      "sha256": "a80956fca600f6626a634936e35dcdc65056ff5c1691cf0ff8cdef82e105fa0e",
+      "source_git_blob_sha": "8e68f885df3dbcb37801933bac36179ca40d4dc5",
+      "source_git_mode": "100644",
+      "bytes": 33
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/scripts/bun.lock",
+      "sha256": "34df7c22b8ed58d195a6062126c5a83c167f5a0bbf5d3b3f35dfc7f3ffa95331",
+      "source_git_blob_sha": "8d845fe0e2e0c22ce9f0956b8cb3a0b7f5363944",
+      "source_git_mode": "100644",
+      "bytes": 16225
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/scripts/cli.ts",
+      "sha256": "7583c7c25f2ebffbc44a04f92051169b76bf85acd12bc20cb35cc90ecc3069c0",
+      "source_git_blob_sha": "8942f84eb3711b9dbf4a9bb17848e341f0e83760",
+      "source_git_mode": "100644",
+      "bytes": 8308
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/scripts/lib/auth.ts",
+      "sha256": "d5344e44ca8a09164166d8acb17c792dd07774e61da1e9d1d8dceff392114565",
+      "source_git_blob_sha": "bc87232eaa9cd9ac64a3df0ddde77dbd0f23d047",
+      "source_git_mode": "100644",
+      "bytes": 5542
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/scripts/lib/config.ts",
+      "sha256": "fcf7f6f36494d031ff19f5b28c1f5f3c37e5f3de932f554e58549acdb4ae4999",
+      "source_git_blob_sha": "25bf96152956e800b6c5c0646f7561669adb4b1e",
+      "source_git_mode": "100644",
+      "bytes": 3574
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/scripts/lib/drive.ts",
+      "sha256": "8f497fd29e5633728357f4194e2fa4fec04765982aeb415440afa0592acf33e7",
+      "source_git_blob_sha": "da0cdac818a216c50a8005e9ee858ecd0f078548",
+      "source_git_mode": "100644",
+      "bytes": 11634
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/scripts/lib/index.ts",
+      "sha256": "ef9cecf9ffba43236eed03390de488db35f72fd5ee4e56d28a59e5e97c33e854",
+      "source_git_blob_sha": "e067766a8f76a7b6577bf42020cda5d41e23f032",
+      "source_git_mode": "100644",
+      "bytes": 173
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/scripts/lib/types.ts",
+      "sha256": "61a615a9413bc9983083e123c58282e6b0479686f74e4a683a3bcec87a71619f",
+      "source_git_blob_sha": "5db2e368e36a6306b44c0639102a061057071be7",
+      "source_git_mode": "100644",
+      "bytes": 980
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/scripts/package.json",
+      "sha256": "3cb676c416c9dd4a5830702d2fda88e01ab79a3fe99bc8e96da75d2d724a0fa9",
+      "source_git_blob_sha": "47893513567eb81adb4ad1ee67081968bc9a998a",
+      "source_git_mode": "100644",
+      "bytes": 531
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/gdrive-access/scripts/tsconfig.json",
+      "sha256": "6189fbf970bfeef2ad9d39dcbbf4e7759fbf9c3c6bcc18340690b9aa8324e0f3",
+      "source_git_blob_sha": "273698f996aa504aa6c26d84b0da78fe446d7f36",
+      "source_git_mode": "100644",
+      "bytes": 261
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

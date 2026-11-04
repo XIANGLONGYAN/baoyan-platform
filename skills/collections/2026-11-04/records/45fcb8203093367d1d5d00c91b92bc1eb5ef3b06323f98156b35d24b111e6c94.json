@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/test-prep/ielts-learning-planner/SKILL.md",
   "source_path": "skills/test-prep/ielts-learning-planner/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:37.368789+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.227216+00:00",
+  "source_git_blob_sha": "36cf9494388952ea556e8a716f3bc021cb950073",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:37.368789+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "ielts-learning-planner",
-  "description": "Build a personalised IELTS study plan with weekly schedules, skill-specific drills, and progress milestones. Use this skill when the user wants a study plan, asks how to prepare for IELTS, wants to know how to allocate study time across the four skills, or asks how to improve from their current band to their target band. Also use when the user asks how to use academic paper reading to improve IELTS Reading, wants to integrate reading research papers into their IELTS prep, or asks for a paper-reading routine. Integrates with ielts-reading-strategies, ielts-writing-task1, ielts-writing-task2, ielts-speaking-coach, and ielts-vocabulary-builder.",
+  "description": "Build a personalised IELTS study plan with weekly schedules, skill-specific drills, and progress milestones. Use this",
   "sha256": "8eb74b9e07f389f8db2029f469d7f09e1b7750e3129954b2849b0e8b3c85bbbc",
   "candidate_categories": [
     "information",
@@ -34,5 +43,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

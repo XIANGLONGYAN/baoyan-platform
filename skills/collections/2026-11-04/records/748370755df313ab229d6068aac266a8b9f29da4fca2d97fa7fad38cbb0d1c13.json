@@ -1,0 +1,291 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/tdoc-docx/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/tdoc-docx/SKILL.md",
+  "source_path": "skills/tdoc-docx/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T17:22:59.648256+00:00",
+  "source_git_blob_sha": "37aad41c1c3e592f54dfff3c69959b7b2b9c42f1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tdoc-docx",
+  "description": "Word 文档全能处理技能 | Complete Word Document Processing Skill. 支持创建、读取、编辑、转换 Word 文档 | Create, read, edit, convert Word documents. 支持 .docx/.doc 格式、中文公文格式、表格、图片、tracked changes、评论 | Supports .docx/.doc, Chinese gov format, tables, images, tracked changes, comments. 触发词：Word、文档、docx、doc、公文、报告、转PDF.",
+  "sha256": "826a4d15ac718f16a99278be604a52724de924fddfc41f0ea9e332f933f62862",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/tdoc-docx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tdoc-docx/_meta.json",
+      "sha256": "436b5111eff9506023cc23602099f5ab03ddc48140301f9e63325baa9feddf32",
+      "source_git_blob_sha": "9b2b5a46cec72dab2378611cd1c4d2f560e3aede",
+      "source_git_mode": "100644",
+      "bytes": 274
+    },
+    {
+      "source_path": "skills/tdoc-docx/install.sh",
+      "sha256": "f4720940df5b9e02d53af592b7642ff0de14043948cedad72d65fca17b4c1bff",
+      "source_git_blob_sha": "3a541363cc622a13eebb8ed5851358b96cfbdb96",
+      "source_git_mode": "100755",
+      "bytes": 4291
+    },
+    {
+      "source_path": "skills/tdoc-docx/pyproject.toml",
+      "sha256": "a52d56145d89c1796895c9e533a1c2073acb0db73d9887a81b2ff91643c3d549",
+      "source_git_blob_sha": "58fbaeb87e2688df073dc6a9a29d0f4e78864b36",
+      "source_git_mode": "100644",
+      "bytes": 423
+    },
+    {
+      "source_path": "skills/tdoc-docx/requirements.txt",
+      "sha256": "cce3c207ead621092ebd1e55a536a0cf0c08bcdac714e36abaa7549b7194507d",
+      "source_git_blob_sha": "72726ecc971f98090095ae6429c0e8a98bb7e1f8",
+      "source_git_mode": "100644",
+      "bytes": 580
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/__init__.py",
+      "sha256": "579e0480c2d91c2de6dd256d46033b3d019b75b772b3e654fd89a423ceb95a08",
+      "source_git_blob_sha": "57fdf9f23438dc37a8979f9d0b9ac9b4356473af",
+      "source_git_mode": "100644",
+      "bytes": 28
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/accept_changes.py",
+      "sha256": "0c991d2bc7304a1248e9f3bf9b1498f0b6e76641fc457e7cbd73c99b4eef3a74",
+      "source_git_blob_sha": "8e363161915d3720409bb8b6ef9bc4ade33b64e4",
+      "source_git_mode": "100644",
+      "bytes": 4051
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/comment.py",
+      "sha256": "e86e4e17ec5805780325206d20d3ed5a8f7024f1e4641ac8f46ef5df0b564f63",
+      "source_git_blob_sha": "36e1c935f2aac390ed468d0637e83cea18decd64",
+      "source_git_mode": "100644",
+      "bytes": 10694
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/convert_docx.py",
+      "sha256": "16352a9054b1776290121141fa97ba2fae87a0c60eafc673289c02e447d080e2",
+      "source_git_blob_sha": "e516b131ec624b717a66049b1bdc9d5283b1c8d0",
+      "source_git_mode": "100644",
+      "bytes": 12338
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/create_docx.py",
+      "sha256": "f83c357631f841b3ea54c40062380a830fffa27713ef2215620737f104d2864f",
+      "source_git_blob_sha": "94a60e4c79f188374bb0b91c3ba4b5f5190d098b",
+      "source_git_mode": "100644",
+      "bytes": 17960
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/diff_docx.py",
+      "sha256": "7525ddfc60a483c01d05bc2fd755c3dfbe543a0943a9cec7335d8572837705fb",
+      "source_git_blob_sha": "53c7d80ad61337f0e063b4c4e899538d65625e9c",
+      "source_git_mode": "100644",
+      "bytes": 4894
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/edit_docx.py",
+      "sha256": "6843e7a7f6772203787bc9bb610d0b6522eeb02fe9a705f9c8e3bbf50271d253",
+      "source_git_blob_sha": "56f8810e70abce81381987c90d8090a3842a5150",
+      "source_git_mode": "100644",
+      "bytes": 6385
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/fetch_file.sh",
+      "sha256": "98bf8d3e553a259bafe65e3c0e29b86e2c0c46d115627ae26bb999a1423c93df",
+      "source_git_blob_sha": "ec10dcc45f28f08ed1b1850b317f5b00f9340674",
+      "source_git_mode": "100644",
+      "bytes": 3730
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/__init__.py",
+      "sha256": "9d12d26f8da42d66d25ab858a69c44cdcabd83ab2d3f51971166182cb5194053",
+      "source_git_blob_sha": "d664aa38c63bcc08ceebd39e1adffb46e34e5f12",
+      "source_git_mode": "100644",
+      "bytes": 28
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/helpers/__init__.py",
+      "sha256": "900696ff4738c05773ad760f42aaeec790b8ffe274a81955a4d9083f914883e3",
+      "source_git_blob_sha": "63ded70ba1fedc033411c698aebd2a9d2e137cd8",
+      "source_git_mode": "100644",
+      "bytes": 14
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/helpers/merge_runs.py",
+      "sha256": "7c40ed838b88639c51f9ffdcfd564b568f26832b78fe44008c0e01b742669ca7",
+      "source_git_blob_sha": "ad7c25eec0d064fbd9f5624b17b60e5dd49b5903",
+      "source_git_mode": "100644",
+      "bytes": 5567
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/helpers/simplify_redlines.py",
+      "sha256": "560cb55978a834c505406eb18e2c61f62f998fc7a2d8e9721b9c563b42597896",
+      "source_git_blob_sha": "db963bb998d7d5a8517d8252ce82ec9ab28665bc",
+      "source_git_mode": "100644",
+      "bytes": 5754
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/pack.py",
+      "sha256": "b1800987e568261a31f462df8e1303d386e9e6ccc11a75ef46e60cc528c20683",
+      "source_git_blob_sha": "db29ed8b1c3676a4980b2d67e9dfe432556d2e58",
+      "source_git_mode": "100644",
+      "bytes": 4991
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/soffice.py",
+      "sha256": "a3e21840e29e32f947d5286028931b96eaf2dee63f75d883b8eb19c943c80aa0",
+      "source_git_blob_sha": "c7f7e3289fdff196399fd6f3d6668b9aa68eec87",
+      "source_git_mode": "100644",
+      "bytes": 5301
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/unpack.py",
+      "sha256": "83f69cecc87910183654c06345837244402e8a99edbf3bdddc1cf72f11304b62",
+      "source_git_blob_sha": "00152533ac0fa95109f74253ac6a475401fa6afe",
+      "source_git_mode": "100644",
+      "bytes": 4052
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/validate.py",
+      "sha256": "1aef24f8e316965a0584c30859776bd2c82a9fb69f72d79cfed041119cf95514",
+      "source_git_blob_sha": "03b01f6e3ba40e1408d0bd16d587154fa9798a87",
+      "source_git_mode": "100644",
+      "bytes": 3668
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/validators/__init__.py",
+      "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987",
+      "source_git_blob_sha": "db092ece7e21de98f87bd81471578259a1bc642f",
+      "source_git_mode": "100644",
+      "bytes": 336
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/validators/base.py",
+      "sha256": "53b593e7634e9d3a27a63acb2e2a669134e9b19aea1ef6031bf421ce82e25a1d",
+      "source_git_blob_sha": "0dbfdc88d798478d00e455825f5d9614f4e25bbe",
+      "source_git_mode": "100644",
+      "bytes": 32796
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/validators/docx.py",
+      "sha256": "0ef04ce86b2e6b6a1cb088c0276fd0bd5b770d96fdfe7a6cc73d005feb3f0345",
+      "source_git_blob_sha": "fec405e694790259824feebb95061f56a705621c",
+      "source_git_mode": "100644",
+      "bytes": 16376
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/validators/pptx.py",
+      "sha256": "f937961e62a5fa0d002b8dc51a4c4e2cd8fcd59fe65853fa54edaca3fe99eccc",
+      "source_git_blob_sha": "09842aa99866fe270ecfeec6f7993495e1865f2b",
+      "source_git_mode": "100644",
+      "bytes": 9824
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/office/validators/redlining.py",
+      "sha256": "f4c33fdb9da0651d1d9aa76f0d5294cc9955869339ae131b2f75f3b2e366cb40",
+      "source_git_blob_sha": "71c81b6bf4cacda322db32c87df7b2301c469933",
+      "source_git_mode": "100644",
+      "bytes": 8918
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/read_docx.py",
+      "sha256": "9b3373f04cd25f202ac8ef5fbc40a31b3b9433fc711956a1c10de3ab6e90f2d5",
+      "source_git_blob_sha": "00a4b4f16cae3017f96d43c550b189b2e5fe3954",
+      "source_git_mode": "100644",
+      "bytes": 14511
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/templates/comments.xml",
+      "sha256": "a08ba83ee8790ac9e3dc61921f4988f19edd7e06ac09d6f1897a877c1581818d",
+      "source_git_blob_sha": "cd01a7d7155f9a78cf3d11470e2ce2b5ccdac640",
+      "source_git_mode": "100644",
+      "bytes": 2603
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/templates/commentsExtended.xml",
+      "sha256": "544eeecfeceed4b468fff163cd9c366d33641c8b8ab691ce002576197846afe8",
+      "source_git_blob_sha": "411003cc485356c560e29687ca359d64cd89d4b4",
+      "source_git_mode": "100644",
+      "bytes": 2611
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/templates/commentsExtensible.xml",
+      "sha256": "bad10b3283e6ad6e7ef6d1ca5169683721ed690ee331282c65df04017e080631",
+      "source_git_blob_sha": "f5572d710826dd7a1f455af7487e2157ef01ada0",
+      "source_git_mode": "100644",
+      "bytes": 2707
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/templates/commentsIds.xml",
+      "sha256": "db20f9616e004ec42ef736e80c2384e45db0f8d1194d31dc8b37c7d6ecdd6420",
+      "source_git_blob_sha": "32f1629f2a8bb9aafebb0699349d0d799edce9f3",
+      "source_git_mode": "100644",
+      "bytes": 2619
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/templates/people.xml",
+      "sha256": "056f63aa1197fd8c9dda980c9f1b9ff016fd5fa4a462df8aec5f384f39d23e37",
+      "source_git_blob_sha": "3803d2de0faa635687a48947b52ab98b9655f631",
+      "source_git_mode": "100644",
+      "bytes": 115
+    },
+    {
+      "source_path": "skills/tdoc-docx/scripts/word_count.py",
+      "sha256": "091c0fcff159bab1f7598ed964d5a07163b74e0a33fe2220d886e9783928cc61",
+      "source_git_blob_sha": "971efd46e09e76058a55133bbf74825e7cc08c4d",
+      "source_git_mode": "100644",
+      "bytes": 5812
+    },
+    {
+      "source_path": "skills/tdoc-docx/templates/official_document/rules.md",
+      "sha256": "c0943dfd9839e50abdaeea2b28b8d4d9e258db54bf1454e2f850e75ff41d69e9",
+      "source_git_blob_sha": "a3d07248507ca8e0c5a6805d8a92828fb0099509",
+      "source_git_mode": "100644",
+      "bytes": 20509
+    },
+    {
+      "source_path": "skills/tdoc-docx/templates/red_head/rules.md",
+      "sha256": "73f3d635b619656e2f85dde526499d03f7e08e2af9cc8dfea8c805abe97246b3",
+      "source_git_blob_sha": "03aeec4b69ef79a9316a22bc0c3a6a5960ae354b",
+      "source_git_mode": "100644",
+      "bytes": 6730
+    },
+    {
+      "source_path": "skills/tdoc-docx/templates/red_head/src/red_head_document.py",
+      "sha256": "8dc355cc607fc495f0fbd5af74c306cfcddcb6cd615474af8750d7c6e16a2648",
+      "source_git_blob_sha": "5db75165f54368b31ca71d89c40471a99fbc16cb",
+      "source_git_mode": "100644",
+      "bytes": 9094
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

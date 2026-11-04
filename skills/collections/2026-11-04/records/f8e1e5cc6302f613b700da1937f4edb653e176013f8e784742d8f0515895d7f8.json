@@ -1,0 +1,214 @@
+{
+  "id": "lovstudio/skills@4abe08f86068d13b3c7af7159565d6defaaf1fa5:skills/human-writing/SKILL.md",
+  "repository": "lovstudio/skills",
+  "source_url": "https://github.com/lovstudio/skills/blob/4abe08f86068d13b3c7af7159565d6defaaf1fa5/skills/human-writing/SKILL.md",
+  "source_path": "skills/human-writing/SKILL.md",
+  "source_commit": "4abe08f86068d13b3c7af7159565d6defaaf1fa5",
+  "retrieved_at": "2026-11-04T16:29:29.168487+00:00",
+  "source_git_blob_sha": "8a6af97030740d8542deeb480f0922fb2c72d7b6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 72,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lov-human-writing",
+  "description": "用作者性账本、篇章审计和 30 项中文表层度量改进稿件，保留真实判断并定位过度解释、 单线因果和强行收束。Use when users say“去 AI 味”“保留我的判断”或 \"humanize this Chinese draft\".",
+  "sha256": "9d94375599b0dee389ccb04851f670961af02a9cfd88a4c4119ef98c906b7f7f",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/human-writing/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/lovstudio/skills/4abe08f86068/skills/human-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/human-writing/.gitignore",
+      "sha256": "0ee39de8cd941bdd57ed5d06c882ab7f5db378a762718ccd4e3fc023751d4df4",
+      "source_git_blob_sha": "0d389cebca99d1c76fae3cf172976ee3efee1747",
+      "source_git_mode": "100644",
+      "bytes": 84
+    },
+    {
+      "source_path": "skills/human-writing/CHANGELOG.md",
+      "sha256": "7ac700e753a76ad0ee378470523d71e6f87a0ff2794b365ae43d89a9d0fec6a5",
+      "source_git_blob_sha": "94e4f9227573582883e83ce73700ba4086cf14b3",
+      "source_git_mode": "100644",
+      "bytes": 5699
+    },
+    {
+      "source_path": "skills/human-writing/LICENSE",
+      "sha256": "3577ef5e65c0dc01bb54c3059f1e76f99c121cdec08bfc95d18bb7715ec9a64d",
+      "source_git_blob_sha": "96fe3d14f5094ba07cbfc83bd09921a70668477f",
+      "source_git_mode": "100644",
+      "bytes": 1072
+    },
+    {
+      "source_path": "skills/human-writing/README.md",
+      "sha256": "c8cd88e72b956f981d7e223617ff6e3f01dcf23d812806d6de8073b004351d8f",
+      "source_git_blob_sha": "3460c457d235cceb3d612971d978a5cf57dec1a5",
+      "source_git_mode": "100644",
+      "bytes": 7821
+    },
+    {
+      "source_path": "skills/human-writing/cases/case-01-input-ai-draft.md",
+      "sha256": "acf2b4c2d341991e49bb0bc46122a86c5e2fa4fc2fbf6920e74794871ff99ac9",
+      "source_git_blob_sha": "7ed242d217f9ad05a5a17616a4dd5b06c7ed3f41",
+      "source_git_mode": "100644",
+      "bytes": 2668
+    },
+    {
+      "source_path": "skills/human-writing/cases/case-01-output-humanized.md",
+      "sha256": "5ceae842ea5b11865668ae863c9a517dce7f531c12d9421aaee67b83876112a0",
+      "source_git_blob_sha": "e1cac78e31b655a367fe45c252ad6564aa1c8845",
+      "source_git_mode": "100644",
+      "bytes": 3747
+    },
+    {
+      "source_path": "skills/human-writing/cases/cases.json",
+      "sha256": "4e4bd7398ab04aef6c3bcee34f3972fceff03cc78513d09acf2f95aeec0af5e7",
+      "source_git_blob_sha": "ea75acdf22243d471623670ad428c39c25c1692d",
+      "source_git_mode": "100644",
+      "bytes": 7203
+    },
+    {
+      "source_path": "skills/human-writing/pricing-card.yaml",
+      "sha256": "f5a38bad828ee16e4ebe9cc0ee583f421fff2d771c4df6f59c51c81763de6fbe",
+      "source_git_blob_sha": "ed53236fe87f1a1f14b88f24eeea21c0a64f73bf",
+      "source_git_mode": "100644",
+      "bytes": 1726
+    },
+    {
+      "source_path": "skills/human-writing/references/authorship-integrity.md",
+      "sha256": "261830e130f4773c52872effc4b78e709e9725a8bc1d908a328f06497b5fdebf",
+      "source_git_blob_sha": "5d3495337505691cb15f4812192717f1588af5b8",
+      "source_git_mode": "100644",
+      "bytes": 3553
+    },
+    {
+      "source_path": "skills/human-writing/references/benchmark.md",
+      "sha256": "874a8d8c27e4e2ae9912fd34dcf2da0383f8c3e87718fa381adcd6c19ea4a4a8",
+      "source_git_blob_sha": "f5629d68a17f565c70abd5d6d635a5a5c9447896",
+      "source_git_mode": "100644",
+      "bytes": 6010
+    },
+    {
+      "source_path": "skills/human-writing/references/skill-card-standard.md",
+      "sha256": "bf07e7e49921707b89c8e9b562d49669b710839fcba99be1729767a2daba9a26",
+      "source_git_blob_sha": "668e30a8f5cefb779651ff75d23bd75c122dee7c",
+      "source_git_mode": "100644",
+      "bytes": 660
+    },
+    {
+      "source_path": "skills/human-writing/references/skill-composition.md",
+      "sha256": "8793a7c160bfd3bd328c7568e496b0c4acd00987d8882820fffabac46a83691a",
+      "source_git_blob_sha": "20c43ce5c3dc1a0a8a0150d44d8c8233d2a07d9f",
+      "source_git_mode": "100644",
+      "bytes": 5917
+    },
+    {
+      "source_path": "skills/human-writing/references/user-profile.md",
+      "sha256": "763b6558feae12fd90cc59917938b8e9c57a8aa161173e7249da82209362904c",
+      "source_git_blob_sha": "5d4d9d282f4f90cf1fdb350a9d5c7ff99656b771",
+      "source_git_mode": "100644",
+      "bytes": 2779
+    },
+    {
+      "source_path": "skills/human-writing/references/workflows/authorship-ledger.md",
+      "sha256": "7e1f124cc404617dbfd5cc37e2a9f4325865d74ede385f094bb3f5c6fa503f61",
+      "source_git_blob_sha": "d6412e7049f4358e4a255aaea5efdac6ac8a440c",
+      "source_git_mode": "100644",
+      "bytes": 944
+    },
+    {
+      "source_path": "skills/human-writing/references/workflows/discourse-audit.md",
+      "sha256": "5af4a7008c7e80065e0783bc9d310ad2fd7ace46bb70e6217ab1fbf788895855",
+      "source_git_blob_sha": "6eeaa0507e7a91ebeaacddb19264fd928388ccc7",
+      "source_git_mode": "100644",
+      "bytes": 2941
+    },
+    {
+      "source_path": "skills/human-writing/references/workflows/editorial-rewrite.md",
+      "sha256": "48e47fc1dd51f5c8ec3aac0cbc805a47c7ba855d1d665b2f5ebb9351b2bf90c1",
+      "source_git_blob_sha": "0bb5945462ad7be393687d848a5711f97582ea5b",
+      "source_git_mode": "100644",
+      "bytes": 852
+    },
+    {
+      "source_path": "skills/human-writing/references/workflows/surface-audit.md",
+      "sha256": "ec070bf99332d69515ab0969c20abfbd96e20dd4f7af92493f9b0ee5ef45db21",
+      "source_git_blob_sha": "e2ac4e46a25b25044cb5cbb25cac6e0dcba5ad0e",
+      "source_git_mode": "100644",
+      "bytes": 526
+    },
+    {
+      "source_path": "skills/human-writing/scripts/discourse_gate.py",
+      "sha256": "9f4e969423eede6c7f6bb69c852f7082232c2340a5bcd6460bdf18f2acadb943",
+      "source_git_blob_sha": "fda76b1f0942ea179d863dd10087a9512f19f644",
+      "source_git_mode": "100644",
+      "bytes": 6641
+    },
+    {
+      "source_path": "skills/human-writing/scripts/measure.py",
+      "sha256": "e399adcdbcd4d2b1bc9bc44d2606069ad2a095af707653a8d80a121a7d5ca2c8",
+      "source_git_blob_sha": "d3b5a8bcc9052e53edf1627038c1de97805f8867",
+      "source_git_mode": "100644",
+      "bytes": 39005
+    },
+    {
+      "source_path": "skills/human-writing/scripts/profile_store.py",
+      "sha256": "f1184f9ac4630691b5d8f6af90ed3c4171d1a2bb14769642249e8ea73658fb0e",
+      "source_git_blob_sha": "a8aede299fc4a4fbeed75f723f198cb21371e410",
+      "source_git_mode": "100644",
+      "bytes": 8521
+    },
+    {
+      "source_path": "skills/human-writing/scripts/validate_skill.py",
+      "sha256": "254f51a0fd8a3c497d5723383d9812af038308a245d05cc688a28c32874afb11",
+      "source_git_blob_sha": "fe01132f7893aec2d4350e541ee0553ba06d9c93",
+      "source_git_mode": "100755",
+      "bytes": 25243
+    },
+    {
+      "source_path": "skills/human-writing/skill-card.md",
+      "sha256": "d0927db64266daba117d18a625fe5d1585e387bc85d4520d6adb0f1cec2f7b8b",
+      "source_git_blob_sha": "0f339b4f6b34f2b6949cc1393b7b659e9bf63172",
+      "source_git_mode": "100644",
+      "bytes": 7370
+    },
+    {
+      "source_path": "skills/human-writing/skill-card.yaml",
+      "sha256": "325f310cc6d6c96af5e4699cadaa04be74b62d11a93c4ca7fe43d118e4ccc833",
+      "source_git_blob_sha": "579fb0dbb5e475ebe9f7f92c424b2774df05dcb2",
+      "source_git_mode": "100644",
+      "bytes": 10603
+    },
+    {
+      "source_path": "skills/human-writing/skill.yaml",
+      "sha256": "9851195de95d5212dc403cecb8dea371c80c8d88aa31cea6185ed33b029d38d3",
+      "source_git_blob_sha": "06e4e3c6d65128808fb18e53050b2bf6914a2fe1",
+      "source_git_mode": "100644",
+      "bytes": 2081
+    },
+    {
+      "source_path": "skills/human-writing/tests/test_discourse_gate.py",
+      "sha256": "acf6250f8ba3ee968c22aabefe0308398eeee41f5ed26d0a849fd00e7dd50e21",
+      "source_git_blob_sha": "c72e9a261e24a6d5f0dcba86636dbc7f5c651afd",
+      "source_git_mode": "100644",
+      "bytes": 3668
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

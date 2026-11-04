@@ -1,0 +1,104 @@
+{
+  "id": "asgeirtj/system_prompts_leaks@79447393f49792cf0b77ccd9ec03af302d0c8eb2:Anthropic/claude-code/skills/google-workspace/SKILL.md",
+  "repository": "asgeirtj/system_prompts_leaks",
+  "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/Anthropic/claude-code/skills/google-workspace/SKILL.md",
+  "source_path": "Anthropic/claude-code/skills/google-workspace/SKILL.md",
+  "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
+  "retrieved_at": "2026-11-04T15:30:17.964218+00:00",
+  "source_git_blob_sha": "0448c341109d68e9805b663e576727c72f5ae035",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 70752,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "Anthropic/claude-code/skills/google-workspace/its",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "google-workspace",
+  "description": "Read this before the first Google Drive, Docs, Sheets or Slides connector call whenever the task creates or changes a Google file. Use this skill whenever the user wants to create or change a Google Doc, Sheet or Slides file in their Google Drive. Triggers include: a request that names Google Docs, Sheets, Slides or Drive and asks to make, edit, format, copy or rename a file; a docs.google.com link with a request to change that file, even a one-line fix or suggested edits; and any follow-up change to a Google file from earlier in the chat, even \\\"change it\\\" or \\\"add a tab\\\". Includes helper scripts for document positions, cell ranges and slide layout. However, if the user asks for a doc, deck or spreadsheet without naming Google, or gives a Google file only as source material for something new, use Claude's own output type instead. Do NOT use for read-only questions about a Google file, or for Word, Excel, PowerPoint or PDF files.",
+  "sha256": "acb38598bade217183e665b37100f2f8cb93ebad4acdbb3cf6b3cfc61784c2d8",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "CC0-1.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/Anthropic/claude-code/skills/google-workspace/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Anthropic/claude-code/skills/google-workspace/references/charts.md",
+      "sha256": "60af1c2fb7d673aec45664ce9bbced7c7e1bf7121ec91dc3b640f34d77167c34",
+      "source_git_blob_sha": "38e148712859fd708434a46cd1646517a575eb64",
+      "source_git_mode": "100644",
+      "bytes": 15586
+    },
+    {
+      "source_path": "Anthropic/claude-code/skills/google-workspace/references/docs.md",
+      "sha256": "ec20af64e4e94565325e345a8f1703a8d490450465d4b69bedb62fba07e27cd2",
+      "source_git_blob_sha": "4678a0f10ae5c97e1e79625db87e29e5fe1df802",
+      "source_git_mode": "100644",
+      "bytes": 40889
+    },
+    {
+      "source_path": "Anthropic/claude-code/skills/google-workspace/references/sheets.md",
+      "sha256": "d29f5223f3cf5e1aed270df55d4ba750d92c587e56b5f10f6755e9afdc536de8",
+      "source_git_blob_sha": "7b436961f3a9cbda3734577b7a6e791b351d7e7f",
+      "source_git_mode": "100644",
+      "bytes": 38818
+    },
+    {
+      "source_path": "Anthropic/claude-code/skills/google-workspace/references/slides.md",
+      "sha256": "00ffa114f4e06815509e613a748f8f393481e0057a20b23114a646ffd6f2be59",
+      "source_git_blob_sha": "e8666770f3673d46afd14662c1b09a12a034797c",
+      "source_git_mode": "100644",
+      "bytes": 47213
+    },
+    {
+      "source_path": "Anthropic/claude-code/skills/google-workspace/scripts/docs_index.py",
+      "sha256": "735b8ed4e9c292d0e0cc0af46e7b5f054fbf0bd51148a6b3318de774a4299b96",
+      "source_git_blob_sha": "c20d882af28d30d49ff40436424f9f7787062a98",
+      "source_git_mode": "100755",
+      "bytes": 17951
+    },
+    {
+      "source_path": "Anthropic/claude-code/skills/google-workspace/scripts/render_export.py",
+      "sha256": "a27468ad1d016cd58bcb33a2b619fd31cdeea59f214948ee937232fe4b6435ba",
+      "source_git_blob_sha": "d1e7bf42b02b464f18c37b3daff2dc540d9322f4",
+      "source_git_mode": "100755",
+      "bytes": 6308
+    },
+    {
+      "source_path": "Anthropic/claude-code/skills/google-workspace/scripts/sheets_helper.py",
+      "sha256": "c6d92a87fae349b235becf6f7fad110e641b9de100a597fd26e023c3d2dacbf4",
+      "source_git_blob_sha": "fced6180b12bf8e24f53de77580495ab34d21761",
+      "source_git_mode": "100755",
+      "bytes": 16118
+    },
+    {
+      "source_path": "Anthropic/claude-code/skills/google-workspace/scripts/slides_helper.py",
+      "sha256": "40ed9169a005513347aacea800b2fda4860d7b9477e0db50dc9c46705eec1fc8",
+      "source_git_blob_sha": "026b9494f6bd58df6ee5d9583a573f5510429ef7",
+      "source_git_mode": "100755",
+      "bytes": 22731
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

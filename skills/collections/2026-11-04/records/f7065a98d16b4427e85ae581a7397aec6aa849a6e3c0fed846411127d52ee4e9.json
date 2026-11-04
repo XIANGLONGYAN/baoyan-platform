@@ -1,0 +1,308 @@
+{
+  "id": "Jesseovo/PaperCash@a78322674858a4507404e02064dc56a0fdf44836:SKILL.md",
+  "repository": "Jesseovo/PaperCash",
+  "source_url": "https://github.com/Jesseovo/PaperCash/blob/a78322674858a4507404e02064dc56a0fdf44836/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "a78322674858a4507404e02064dc56a0fdf44836",
+  "retrieved_at": "2026-11-04T15:30:38.816720+00:00",
+  "source_git_blob_sha": "a0619f927ef469f08aeba24d4f88238c51b089ff",
+  "source_git_mode": "100644",
+  "stars_at_collection": 159,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "scripts/lib/sources/cnki.py",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "papercash",
+  "description": "使用本地 Python CLI 辅助论文检索、摘要级文献整理、DOI 引用格式化、Word 格式检查、查重预检和写作修改。涉及“降AI率”时只提供表达建议；不把检索结果当成全文阅读或正式查重结果。",
+  "sha256": "5e6289363958f6f4b74687f2a534f85e6f67ba0d80c37804d6e10a81cf08f5d0",
+  "candidate_categories": [
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Jesseovo/PaperCash/a78322674858/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "634dde014b89843dfe7ac4928d5541cf3e5050cf45f5afbd5fd244884b042ff1",
+      "source_git_blob_sha": "a6ecc855032365ad66233049c8e0900fed39ccfc",
+      "source_git_mode": "100644",
+      "bytes": 1074
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "9485d2c9c2a6f333e3af034d04d1b5fa05cf19c62a12fc8d522168e938d4f470",
+      "source_git_blob_sha": "8829722b8f09096eb9922d9079734ca39402b94a",
+      "source_git_mode": "100644",
+      "bytes": 216
+    },
+    {
+      "source_path": "requirements.txt",
+      "sha256": "941f2b152ca600d3cbec8100b12539e626dbea5280419b9745eebfa204621569",
+      "source_git_blob_sha": "9f3fb53f42d9b8878be3ef3356c5e8eebed6ba49",
+      "source_git_mode": "100644",
+      "bytes": 73
+    },
+    {
+      "source_path": "scripts/build_discovery.py",
+      "sha256": "e3e05ad7490580abc889125205a12e9225eb14808ab518cfa6118c7aadffe4a7",
+      "source_git_blob_sha": "62652e7b066f4527295bb053f64edf0b994296e2",
+      "source_git_mode": "100644",
+      "bytes": 11705
+    },
+    {
+      "source_path": "scripts/lib/__init__.py",
+      "sha256": "9191f144cefafba5bfb8ddc92a899d025e56fe95c3e8d139afda11cddef3d07c",
+      "source_git_blob_sha": "6db802eeb41fd0037df9adab5577a1808d08736b",
+      "source_git_mode": "100644",
+      "bytes": 69
+    },
+    {
+      "source_path": "scripts/lib/cache.py",
+      "sha256": "d27ad55fbeb7bd6932381308290d6bc0767718bd07bd6346ccd4cf3349b330b5",
+      "source_git_blob_sha": "9c694141a5cf6324733907dc15931faf4a0a1419",
+      "source_git_mode": "100644",
+      "bytes": 1191
+    },
+    {
+      "source_path": "scripts/lib/dates.py",
+      "sha256": "bb9a5babfd2b0f994c356bbf530ab9dbd31de79244635eae9b5e7a13b24efc57",
+      "source_git_blob_sha": "c6a1510460ffbb9c2f8c6ab15fdccc41eae9e4ad",
+      "source_git_mode": "100644",
+      "bytes": 1060
+    },
+    {
+      "source_path": "scripts/lib/dedupe.py",
+      "sha256": "fe6c1a024b7f8f58a1ce1a6c738727bb8e18c9b2d21256b61116c4a9d5f679c0",
+      "source_git_blob_sha": "3c45d6d3cbe50f44d9a7008fdea99a03a295a231",
+      "source_git_mode": "100644",
+      "bytes": 2002
+    },
+    {
+      "source_path": "scripts/lib/env.py",
+      "sha256": "dcc38df1b368c000b2e0511ad39231b27f8fe9a2b26066457c11cb3829a6b2cc",
+      "source_git_blob_sha": "3b567f9c928d1ee0f4aca2df4d89feb6cfda75c2",
+      "source_git_mode": "100644",
+      "bytes": 2798
+    },
+    {
+      "source_path": "scripts/lib/features/__init__.py",
+      "sha256": "75b1ed386fa9f7f6a9c06ab0468916407a006bcba3a27e54028ca3bdaf2a111e",
+      "source_git_blob_sha": "ac502048c8604026eafc51c4025fcc47d0c3b5b5",
+      "source_git_mode": "100644",
+      "bytes": 29
+    },
+    {
+      "source_path": "scripts/lib/features/ai_humanize.py",
+      "sha256": "e94dd73fe3a48635bf89c05eebb7e63e766377378214114645a35e62554e1044",
+      "source_git_blob_sha": "16d4a90b8821c9e794d4920a8e6503252aeeec87",
+      "source_git_mode": "100644",
+      "bytes": 12541
+    },
+    {
+      "source_path": "scripts/lib/features/citation.py",
+      "sha256": "666a6a5a0ec0cb585810c9dc8c3d27c02b135c2d906ad54e4827d318de51fe6c",
+      "source_git_blob_sha": "9660b5853a9580586f2b41d3ec945a65444d17ab",
+      "source_git_mode": "100644",
+      "bytes": 8251
+    },
+    {
+      "source_path": "scripts/lib/features/docx_export.py",
+      "sha256": "1f7054d5d76561f6a36a32662e78d5efaeced2b57c8b7a60492e8e756774cd58",
+      "source_git_blob_sha": "5e1134fa7db8056ae585e225ef704dfaed6db324",
+      "source_git_mode": "100644",
+      "bytes": 4952
+    },
+    {
+      "source_path": "scripts/lib/features/format_helper.py",
+      "sha256": "ec6a4f7973e60a28d0c9cfc4a9dae40ff6eaf6632959c3ce6ef485be338c7ba2",
+      "source_git_blob_sha": "db39c173bbe64d70cabf710bab695d9f59c4d1e1",
+      "source_git_mode": "100644",
+      "bytes": 9951
+    },
+    {
+      "source_path": "scripts/lib/features/lit_review.py",
+      "sha256": "6ed0b2ac7c7d86c354f4cad3c70dd7a404bb708bf4a47fb310cff7c9df9eb2f9",
+      "source_git_blob_sha": "e6e5893e7c40f114258d18404f9b93aa84504097",
+      "source_git_mode": "100644",
+      "bytes": 6378
+    },
+    {
+      "source_path": "scripts/lib/features/plagiarism.py",
+      "sha256": "e11d0602405b27933925c26a69911ebf6cc54ce9ce20a2e83e836c1a7eded437",
+      "source_git_blob_sha": "f67881305674738d34a40dc393329c016266a57a",
+      "source_git_mode": "100644",
+      "bytes": 4268
+    },
+    {
+      "source_path": "scripts/lib/features/plagiarism_v2.py",
+      "sha256": "08926312c75b12ce14ec1998569230cd5724e75fed60b0780d6837e95da80ef3",
+      "source_git_blob_sha": "f407bfe5939dda3f42ed99e6fd400d24053b15d6",
+      "source_git_mode": "100644",
+      "bytes": 10860
+    },
+    {
+      "source_path": "scripts/lib/features/writing.py",
+      "sha256": "e8ab0e25628fc16886217605ab63c2a68e92f1849622dfaa93d1c0b230542727",
+      "source_git_blob_sha": "bc7b2da73a52622310176746c5caaaf449fe6ab6",
+      "source_git_mode": "100644",
+      "bytes": 10994
+    },
+    {
+      "source_path": "scripts/lib/http_client.py",
+      "sha256": "a48b51b9c243f07938b855e4a4387b942f5de6d2dcc71901004480977e49b06c",
+      "source_git_blob_sha": "52784ce296c46e460d5150ad08a3cdc13631364e",
+      "source_git_mode": "100644",
+      "bytes": 4086
+    },
+    {
+      "source_path": "scripts/lib/query.py",
+      "sha256": "ecbd48c439d866324b87b266f9ce3a38dff9173c206c0a67f4d5dd88f905a00b",
+      "source_git_blob_sha": "c141f96d00394e04eb9a10f35b2c31e60cb900f0",
+      "source_git_mode": "100644",
+      "bytes": 3999
+    },
+    {
+      "source_path": "scripts/lib/relevance.py",
+      "sha256": "d1667919a79b792afed41ce942b8fcd1ca7a66c2ca9709f12a7171512e2b130d",
+      "source_git_blob_sha": "9bce86f377e44d39c14dcf916b0bac30f7e57858",
+      "source_git_mode": "100644",
+      "bytes": 2296
+    },
+    {
+      "source_path": "scripts/lib/render.py",
+      "sha256": "4603553d505aa7394f9c2225d2f5c2f6e45318d61efed4a5c986fb360f8afb49",
+      "source_git_blob_sha": "aa77c8e0643440e2b95fd95bfe6a754d7a5bae1b",
+      "source_git_mode": "100644",
+      "bytes": 5965
+    },
+    {
+      "source_path": "scripts/lib/render_agent.py",
+      "sha256": "31964a14d24ce39790407d5245b0790045c369a33291148cc56eb34ace5e9f67",
+      "source_git_blob_sha": "31e6c597234f01a87f66ea407de0d148b267de25",
+      "source_git_mode": "100644",
+      "bytes": 10057
+    },
+    {
+      "source_path": "scripts/lib/safety.py",
+      "sha256": "312b01a17d7f515967a12620749ccb18745d383c61766c0f011d226e8a2cdf81",
+      "source_git_blob_sha": "42e156a7fa16a6914e1e3b798d280612e35c69c3",
+      "source_git_mode": "100644",
+      "bytes": 8179
+    },
+    {
+      "source_path": "scripts/lib/schema.py",
+      "sha256": "e101f0c0f7671179e8e7709983979d28d98a9788dfa33a82d5379043da44968f",
+      "source_git_blob_sha": "c97c0a2e35869d9df49fd2e66878b3ffadc798b6",
+      "source_git_mode": "100644",
+      "bytes": 2929
+    },
+    {
+      "source_path": "scripts/lib/score.py",
+      "sha256": "046e45a0ba35962711996011391b2db1d9b39091949e1ef2b474e85416cbb5c5",
+      "source_git_blob_sha": "8492ab8f482ef5e9fd352226899b995c089b24c4",
+      "source_git_mode": "100644",
+      "bytes": 1564
+    },
+    {
+      "source_path": "scripts/lib/setup_wizard.py",
+      "sha256": "3d90c1f52de777ce9a6aa3d0f12ee94f5d8234f075c8a3610c678fec0e615a17",
+      "source_git_blob_sha": "25ea09cd02bd81c132f58e55eec7d5d31ddb17c2",
+      "source_git_mode": "100644",
+      "bytes": 2349
+    },
+    {
+      "source_path": "scripts/lib/similarity_engine.py",
+      "sha256": "b31a373ff6147c64b1510097cadb0b44191971b2d28efbb1c0f79ff7a31454de",
+      "source_git_blob_sha": "2196eebf656a901ee6bdf73679191ffd35ed1740",
+      "source_git_mode": "100644",
+      "bytes": 10939
+    },
+    {
+      "source_path": "scripts/lib/sources/__init__.py",
+      "sha256": "d71a4eeafd4f0582125b1d648965b097b190cb52799771947e6a450bc4107f0c",
+      "source_git_blob_sha": "6c745d4b0500a4e5cdbf84d12120a9fe29103764",
+      "source_git_mode": "100644",
+      "bytes": 32
+    },
+    {
+      "source_path": "scripts/lib/sources/arxiv.py",
+      "sha256": "24d1ae9bc2128714a7a239aca5e7545c5b1a395fc192e823c53186a43adf6591",
+      "source_git_blob_sha": "41e438e18705c65b83a9f4fb9a5f4f7665da6efa",
+      "source_git_mode": "100644",
+      "bytes": 3031
+    },
+    {
+      "source_path": "scripts/lib/sources/baidu_xueshu.py",
+      "sha256": "8ced187178291c1d5ead73986c5d1bf72f909488939e3a24ba085cfe190b5000",
+      "source_git_blob_sha": "51a385572890f4f4c52695e5dd6df5598119a745",
+      "source_git_mode": "100644",
+      "bytes": 3404
+    },
+    {
+      "source_path": "scripts/lib/sources/crossref.py",
+      "sha256": "d079d73bdcf9b8d8baaef627e5c5c9bdd220e5031414835775c7e8e83462502e",
+      "source_git_blob_sha": "dd98b0bc450e6a1313733ff126869eff21f08a3c",
+      "source_git_mode": "100644",
+      "bytes": 4169
+    },
+    {
+      "source_path": "scripts/lib/sources/google_scholar.py",
+      "sha256": "f0b08920c693cd45d62589970bfd09435e4febd2fd068d8cbb99e5f8a80a08e8",
+      "source_git_blob_sha": "d5ec1f8727ae8af107ff03bf83869604f0a47b4f",
+      "source_git_mode": "100644",
+      "bytes": 3074
+    },
+    {
+      "source_path": "scripts/lib/sources/pubmed.py",
+      "sha256": "29ebd0f05e4fdbdb0c310fb80f5ee0cd7389c17d66c771d755f1d2d05799bfad",
+      "source_git_blob_sha": "4bb78d12d2eb1570a7b6206bb982518ee0d01725",
+      "source_git_mode": "100644",
+      "bytes": 2294
+    },
+    {
+      "source_path": "scripts/lib/sources/semantic_scholar.py",
+      "sha256": "3a4abcf43a4726c3adb5fcdb66f37561d1270d4ce32689682c8ced77789c3c67",
+      "source_git_blob_sha": "e27b2d2500375d76a329d3e9c73ff51a740859fc",
+      "source_git_mode": "100644",
+      "bytes": 3583
+    },
+    {
+      "source_path": "scripts/lib/sources/wanfang.py",
+      "sha256": "2a5a2b8f8efb17ab39b0adaf36ce4b9b650cc3a2146a4938ff4a524e01e5348a",
+      "source_git_blob_sha": "884233eeddecdfc3c15bfdd8f5be41640951119c",
+      "source_git_mode": "100644",
+      "bytes": 3052
+    },
+    {
+      "source_path": "scripts/lib/ui.py",
+      "sha256": "36998000771857dc3a21cf22c5c52b4c807648484108e11ca8dc39e361923016",
+      "source_git_blob_sha": "bece5bdbc664e0f4b908329b9fe9e476329be6e9",
+      "source_git_mode": "100644",
+      "bytes": 2311
+    },
+    {
+      "source_path": "scripts/papercash.py",
+      "sha256": "fcd018776d7dc05ce0e818cc7a8b0b7920c5d2f77ab3ece54080f088eea91e48",
+      "source_git_blob_sha": "707953175c0bcab0b59006962fdfce78065c5efa",
+      "source_git_mode": "100644",
+      "bytes": 17628
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

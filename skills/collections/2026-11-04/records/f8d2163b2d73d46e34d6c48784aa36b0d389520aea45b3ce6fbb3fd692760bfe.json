@@ -1,0 +1,67 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:c-level-advisor/skills/ciso-advisor/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/c-level-advisor/skills/ciso-advisor/SKILL.md",
+  "source_path": "c-level-advisor/skills/ciso-advisor/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T14:53:21.424133+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ciso-advisor",
+  "description": "Use for security leadership decisions: a security program, budget justification in dollars, SOC 2 vs ISO 27001 vs HIPAA roadmap, or board security reporting. Quantifies risk with risk_quantifier.py and tracks compliance with compliance_tracker.py.",
+  "sha256": "f77100133fef73f6f8eb7f01ae31701054064e70536b45d3f7ed676d8bde1cab",
+  "candidate_categories": [
+    "mentor",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "c-level-advisor/skills/agent-protocol/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/c-level-advisor/skills/ciso-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "c-level-advisor/skills/ciso-advisor/references/compliance_roadmap.md",
+      "sha256": "6e5848f48b79393a130232373b48562e9388885b455810c26f38b1316f365a1d"
+    },
+    {
+      "source_path": "c-level-advisor/skills/ciso-advisor/references/incident_response.md",
+      "sha256": "6b6455a27db10986a7f7b9ce6a0191182566361bf6f8b80c978e86b0de034a59"
+    },
+    {
+      "source_path": "c-level-advisor/skills/ciso-advisor/references/security_strategy.md",
+      "sha256": "3f1cfb66fbeef8e583fa73ace07c74ff25f25626ff3638ae193b6a2af83deba5"
+    },
+    {
+      "source_path": "c-level-advisor/skills/ciso-advisor/scripts/compliance_tracker.py",
+      "sha256": "75e860b49f43912d4ed54e36daf3482d612ffd7d0afd3d766209f0c3875eaf9f"
+    },
+    {
+      "source_path": "c-level-advisor/skills/ciso-advisor/scripts/risk_quantifier.py",
+      "sha256": "325692069ac0ad7e81f37db4496de0c0218fe11b6d60608b318e444fbb7c09fc"
+    }
+  ],
+  "source_git_blob_sha": "80d2377ba8bb882003dabf2cc7877d849cc9cdcd",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

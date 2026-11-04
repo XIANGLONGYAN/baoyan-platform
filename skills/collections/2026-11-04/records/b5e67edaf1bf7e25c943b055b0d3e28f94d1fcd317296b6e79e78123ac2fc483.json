@@ -1,0 +1,59 @@
+{
+  "id": "Alicifia/find-grad-advisor@7b4839ebe68d2d8d5e8a4a12f15bde9cefe511b6:SKILL.md",
+  "repository": "Alicifia/find-grad-advisor",
+  "source_url": "https://github.com/Alicifia/find-grad-advisor/blob/7b4839ebe68d2d8d5e8a4a12f15bde9cefe511b6/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "7b4839ebe68d2d8d5e8a4a12f15bde9cefe511b6",
+  "retrieved_at": "2026-11-04T14:50:24.065046+00:00",
+  "source_git_blob_sha": "a74daeb6477614fb6714911fbadc1364f8dc5fa2",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "find-grad-advisor",
+  "description": "保研/考研选导师全流程技能。当用户想查找意向院校的研究生导师、整理导师信息表、调研导师网络口碑并产出推荐排名表时使用。流程：阶段0收集用户背景（本科院校/专业/年级、意向院校、研究方向等）→ 阶段1从意向院校官网采集导师并整理成可筛选的表格供用户手动剔除 → 阶段2在多平台检索导师评价，按综合维度选出Top-N（默认10）推荐导师并生成排序后的 Excel 表（含评价摘要、亮点、注意事项、备选池与免责声明）。",
+  "sha256": "c0636a06491f17b580d1a841bad79c8a7a1d1656ba3e0865ab1f0e1a1b7b799e",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/Alicifia/find-grad-advisor/7b4839ebe68d/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "8a55ba5c50e01fb305bce47fa77ced68a01195888608668687c8e6a76568367f",
+      "source_git_blob_sha": "47fa9b0104867864b8e549b69ab51dcc8afc9aab",
+      "source_git_mode": "100644",
+      "bytes": 1065
+    },
+    {
+      "source_path": "references/platforms.md",
+      "sha256": "19be3f5128020f0d541b8250e0c6d0dc16f6e4a332cd1e5e1652e9d8ef0fa06c",
+      "source_git_blob_sha": "40d8e1df52fac450129dfaac81f24aa2dfe0e1ec",
+      "source_git_mode": "100644",
+      "bytes": 3781
+    },
+    {
+      "source_path": "scripts/build_advisor_ranking.py",
+      "sha256": "78fb084aeece356f61c99a513d155a9e9874e81b4a772813311711cc2be96f55",
+      "source_git_blob_sha": "e400db73eda0fdecb23a83e79ad2c0d6fb50428b",
+      "source_git_mode": "100644",
+      "bytes": 5127
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

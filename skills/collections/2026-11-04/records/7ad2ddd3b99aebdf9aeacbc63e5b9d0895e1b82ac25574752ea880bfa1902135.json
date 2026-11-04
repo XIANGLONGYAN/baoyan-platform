@@ -1,0 +1,163 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-academic-researcher/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-academic-researcher/SKILL.md",
+  "source_path": "skills/doubao-academic-researcher/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:32:05.042459+00:00",
+  "source_git_blob_sha": "a60d72a5571f8c8e9a21030b3bd73ae4f25446df",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:09:38.813596+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "doubao-academic-researcher",
+  "description": "通用学术文献调研Skill，面向研究者、学生和论文写作者在未锁定具体论文题目前摸清某学术方向、概念、机制、热点前沿、学术史或选题依据。执行系统检索、引用真实性核验、证据分级、主题聚类、交叉综合、争议与空白识别，产出结论先行、引用可追溯的结构化调研结果。触发于用户要求调研某方向、梳理研究现状或related work、查看最新进展、梳理热点前沿或学术史、找文献支撑、做选题依据、解释某概念或机制。只做文献调研与证据支撑，不产出摘要引言方法结果讨论结论式成品论文，不代写用户论文段落或文献综述章节；写作润色转doubao-academic-writing，想法评估转doubao-academic-evaluator。",
+  "sha256": "25e3daf9555043c296d331100ce04fb02280ec51e81a6946a688c3e324d60abb",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/doubao-academic-researcher/sub-skills/document-delivery/SKILL.md",
+    "skills/doubao-academic-researcher/sub-skills/literature-scout/SKILL.md",
+    "skills/doubao-academic-researcher/sub-skills/research-synthesis/SKILL.md",
+    "skills/doubao-academic-researcher/sub-skills/review-writing/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-academic-researcher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-academic-researcher/references/evidence-hierarchy.md",
+      "sha256": "c5404134c4897b3a789d4cd1c3a69325101c80abf21f1e15c2db780b46861c33",
+      "source_git_blob_sha": "bfa33b81793a92119addd5c55b276b3fad3b6e2e",
+      "source_git_mode": "100644",
+      "bytes": 4534
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/references/hedge-calibration.md",
+      "sha256": "0acacfc0f2c9e8429b9b147f6deb2885b796b9b10a2d0663e4c76e94eebbf897",
+      "source_git_blob_sha": "c59fef3a55493b5368f36ae420d31baf578a37f5",
+      "source_git_mode": "100644",
+      "bytes": 3571
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/references/output-structure.md",
+      "sha256": "656ef0e05f4b5c3f0608b4e6cea556e029cfdd9f49c079620c6a2880b241c049",
+      "source_git_blob_sha": "c8b5baf64523a0713a3a2a9bbd04144ea6b9d32d",
+      "source_git_mode": "100644",
+      "bytes": 23372
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/scripts/check_lark_doc.py",
+      "sha256": "c24f8dbb086caa89000b24391a572c679427e3fb227888c641039f93d0d4da50",
+      "source_git_blob_sha": "e3e82af085f97d6f34c9187dee03c88dde03749c",
+      "source_git_mode": "100644",
+      "bytes": 25832
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/scripts/check_review_draft.py",
+      "sha256": "9910b8eb485019760926a1f1323a2251141091db6912f294046a71e0d9ac74bc",
+      "source_git_blob_sha": "a7e9a62dc7c26ca74fbec2f9428e65de772a5995",
+      "source_git_mode": "100644",
+      "bytes": 7136
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/scripts/research_visuals.py",
+      "sha256": "9d7c212ca3122519488f47a8623f7e7b277109e3af80af5af7206ac87beaefc7",
+      "source_git_blob_sha": "04125a898d1b1a2f416c243b6a6f348edc60e11c",
+      "source_git_mode": "100644",
+      "bytes": 8002
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/scripts/validate_run.py",
+      "sha256": "79f1765a36a6bacb6b02608a54e1931d89545e9d41f15c13a25b77984398eb6d",
+      "source_git_blob_sha": "764e52dc5d2b8056c50391cdf0411a4c0e0439a2",
+      "source_git_mode": "100644",
+      "bytes": 15869
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/scripts/workflow.py",
+      "sha256": "ec024eea3ef587ac30ccea21e95dcebaee6df8503ae2d46e0e8345679391268c",
+      "source_git_blob_sha": "f752de98f0d872bc37058c30289aeede22079517",
+      "source_git_mode": "100644",
+      "bytes": 21679
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/sub-skills/literature-scout/references/citation-protocol.md",
+      "sha256": "79a8718fbf735819a687502c11dd6a935c5d04a6e3a6f46ed97808e7331c2d12",
+      "source_git_blob_sha": "fced395d6fa227859754c8ad6402bf982c9c267d",
+      "source_git_mode": "100644",
+      "bytes": 9987
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/sub-skills/literature-scout/references/search-strategy.md",
+      "sha256": "2e2e06268869ff8f27ca47235c46a2b745f6aac8f157eca30f92096d57de0aee",
+      "source_git_blob_sha": "bd6ef73ffac8665989a7d81bf810da586f379a7c",
+      "source_git_mode": "100644",
+      "bytes": 9533
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/sub-skills/research-synthesis/references/gaps-and-directions.md",
+      "sha256": "ce2195aaac16292c8db937479eb85cf19ef93937607dd99d53b5394ac7de4177",
+      "source_git_blob_sha": "56f7e1eb90af58b253eeca3cbf1c88ab9ba108ef",
+      "source_git_mode": "100644",
+      "bytes": 8163
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/sub-skills/research-synthesis/references/quality-gates.md",
+      "sha256": "8d29a064ea2c259809762779c400909ec0c851d506c71a3202a55c15ec8716ac",
+      "source_git_blob_sha": "18b1161df49ebc3cfe0277d6361fa3e2722828ab",
+      "source_git_mode": "100644",
+      "bytes": 3273
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/sub-skills/research-synthesis/references/self-adversarial.md",
+      "sha256": "f26c228af09e9c3577c7ba62df46473abdf04b023aa137afac39d6b8a9e8e952",
+      "source_git_blob_sha": "45a2c9eda1bee1aa6ef8689641c0ecbf391b81e9",
+      "source_git_mode": "100644",
+      "bytes": 2698
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/sub-skills/research-synthesis/references/synthesis-framework.md",
+      "sha256": "aeb724f33bdb90532959437697f94f72b9e2840b8ac34b4ae2e3872c30dbefdf",
+      "source_git_blob_sha": "aaa1bdeefa2960e4d4e79836f1d41b1f70e920ca",
+      "source_git_mode": "100644",
+      "bytes": 8972
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/sub-skills/review-writing/references/draft-composition.md",
+      "sha256": "55271d8d79deecd303755c2880d97ff65bfec22e7736000e71bc989147d610d3",
+      "source_git_blob_sha": "2356c7765fb28d36b5a55efb0056ee2bda1e2a05",
+      "source_git_mode": "100644",
+      "bytes": 11421
+    },
+    {
+      "source_path": "skills/doubao-academic-researcher/sub-skills/review-writing/references/two-layer-consistency.md",
+      "sha256": "1d1dea2ef114670c9b4c8fe8d9036a42bab5172beddb68e53232c0af3b31e522",
+      "source_git_blob_sha": "cf7adf3dd674c03489147ab0179fa6a369c51b5e",
+      "source_git_mode": "100644",
+      "bytes": 6234
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,110 @@
+{
+  "id": "Immortalqx/my_codex_skills@81379ff5858a328e0333b01f9f3c2be965fac9cc:research-survey-loop/SKILL.md",
+  "repository": "Immortalqx/my_codex_skills",
+  "source_url": "https://github.com/Immortalqx/my_codex_skills/blob/81379ff5858a328e0333b01f9f3c2be965fac9cc/research-survey-loop/SKILL.md",
+  "source_path": "research-survey-loop/SKILL.md",
+  "source_commit": "81379ff5858a328e0333b01f9f3c2be965fac9cc",
+  "retrieved_at": "2026-11-04T16:14:17.403532+00:00",
+  "source_git_blob_sha": "c6d41739a51ff9c61162ea410a01e3f66e96ccfd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 56,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-survey-loop",
+  "description": "Long-running survey workflow for robotics, embodied AI, computer vision, world models, navigation, manipulation, 3D scene understanding, and adjacent research. Use when Codex needs to create or continue a multi-round literature review task, maintain stable task documents (`task.md`, `round_log.md`, `current_task.md`, `survey.md`), search Nature/Science plus top CV and robotics venues before arXiv, migrate relevant local PDFs from `papers/` into task-local `sources/`, read PDFs in chunks of at most 10 pages, and incrementally write a Chinese Markdown survey with relative local citations or web links.",
+  "sha256": "5c911a145bc680576d336b11478f1b9e04823b63702eac1d4772ce6e433555ad",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Immortalqx/my_codex_skills/81379ff5858a/research-survey-loop/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "research-survey-loop/agents/openai.yaml",
+      "sha256": "57979138dc833e709437b6668e2dc1ee3dc98b963223e8158ed7f4839b9251c9",
+      "source_git_blob_sha": "015e9b25ba587179e898e6a9bdaaefad2ad7a79c",
+      "source_git_mode": "100644",
+      "bytes": 266
+    },
+    {
+      "source_path": "research-survey-loop/assets/current-task-template.md",
+      "sha256": "6401137f9ec2f14eb0489ae004d8035123f836c47e9584dcac2ce96ea04a3284",
+      "source_git_blob_sha": "f11bda805f151bf8f0ab2650b2b4b7a1be389266",
+      "source_git_mode": "100644",
+      "bytes": 1290
+    },
+    {
+      "source_path": "research-survey-loop/assets/round-log-template.md",
+      "sha256": "b08bb4fb2e1c24922440c4bd9b73652ba91d0288a17d35d27852798a90162d14",
+      "source_git_blob_sha": "9cc8311d94d6f084a0a78bc462763a327996cf59",
+      "source_git_mode": "100644",
+      "bytes": 921
+    },
+    {
+      "source_path": "research-survey-loop/assets/survey-template.md",
+      "sha256": "de6e977c830dee9174565b92399d24cbadb87818e601ef0ea4737dfee2992ecf",
+      "source_git_blob_sha": "64184dc0ffb08521f461ec0d65dc20fcea89bd07",
+      "source_git_mode": "100644",
+      "bytes": 880
+    },
+    {
+      "source_path": "research-survey-loop/assets/task-template.md",
+      "sha256": "ca3138c474e9084e4e0722759758e6a6dae19ce34c40639c8fc2049a758db526",
+      "source_git_blob_sha": "304ed23c5037e92defb7b02bfc68cf7bf8cbc01b",
+      "source_git_mode": "100644",
+      "bytes": 2533
+    },
+    {
+      "source_path": "research-survey-loop/references/source-priority.md",
+      "sha256": "b60d41bd4f1f8cf9736c170a3e326d3de85934ff33376a53f382688ecea4c06d",
+      "source_git_blob_sha": "4d4886186e6f31e348af376b7c9cdab03474d0d6",
+      "source_git_mode": "100644",
+      "bytes": 2312
+    },
+    {
+      "source_path": "research-survey-loop/references/writing-rules.md",
+      "sha256": "f226d439c4a8e8567b3fe6f6831eb5dcac45023acc005ebdc63cd6959dcebc97",
+      "source_git_blob_sha": "da02404e58977d1dce31fe005d233b65f1b93056",
+      "source_git_mode": "100644",
+      "bytes": 2726
+    },
+    {
+      "source_path": "research-survey-loop/scripts/extract_pdf_chunk.py",
+      "sha256": "54b2d6e3eb59a7ae25dc404b2e429c480a6c4487fad12dfac002d63732605f77",
+      "source_git_blob_sha": "9c6761124f0ab21b592921ae5313246a728c2b76",
+      "source_git_mode": "100644",
+      "bytes": 4180
+    },
+    {
+      "source_path": "research-survey-loop/scripts/fetch_sources.py",
+      "sha256": "12ab2204bff573d4850906fd40dc8f1d272520faa4b6ba825b63d6c163b59169",
+      "source_git_blob_sha": "a812b3d4027bea69d3017b706f43fc01fb7ca67f",
+      "source_git_mode": "100644",
+      "bytes": 18979
+    },
+    {
+      "source_path": "research-survey-loop/scripts/init_task.py",
+      "sha256": "dc6cf408588963bbafe478bed9a85ec97ef0f4062783de0c354fad603fc55b10",
+      "source_git_blob_sha": "5cc16bae9f4148e5a0b2a8d32f8c341136a8422e",
+      "source_git_mode": "100644",
+      "bytes": 4546
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

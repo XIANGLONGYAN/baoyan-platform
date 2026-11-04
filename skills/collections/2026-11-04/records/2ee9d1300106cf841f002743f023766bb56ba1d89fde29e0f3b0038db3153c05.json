@@ -1,0 +1,71 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/underwriting-expert/recording-inspection/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/underwriting-expert/recording-inspection/SKILL.md",
+  "source_path": "DianJin-SKILLS/underwriting-expert/recording-inspection/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:37:40.709491+00:00",
+  "source_git_blob_sha": "4a9ce547e56b76eeac1cd457ab0d0dc10794a44b",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "insurance-underwriting-recording-inspection",
+  "description": "对销售双录音视频进行全量转写、话术合规比对、说话人分离与情绪异常标记。当需要质检双录音视频、检查销售话术是否合规、识别双录中的情绪异常时触发。适用于保险销售双录质检、话术合规审核、监管合规管理场景。 触发词：双录质检、双录问题、话术合规。",
+  "sha256": "0d47c8866eb178a22a45098cbc335ed82a0faff007de61dd5b8e4b4164189a8f",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/underwriting-expert/recording-inspection/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/recording-inspection/.env.example",
+      "sha256": "9e8cd7de60c19c28fe7036e1712959b741d00a54bca1240c3492d71a4e1e1e02",
+      "source_git_blob_sha": "4cf2b43033443bcde5ce07f87167608042c44248",
+      "source_git_mode": "100644",
+      "bytes": 123
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/recording-inspection/TEST.md",
+      "sha256": "db479ed9c77a93c5a9303b53d977e3f69030d4ccbc4cb226c8ae11d918b9424a",
+      "source_git_blob_sha": "8d6779c1346f47b19bfd951f5efb276ba2d92b94",
+      "source_git_mode": "100644",
+      "bytes": 1554
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/recording-inspection/config.json",
+      "sha256": "127f4eef4e7706dccc48efaa0e56112607a919429bd9aa30c384ef483dd2f48c",
+      "source_git_blob_sha": "681ce30a82715b3c5730457938b57b75928202b2",
+      "source_git_mode": "100644",
+      "bytes": 514
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/recording-inspection/requirements.txt",
+      "sha256": "af56efa57834327e3bd5f1dc5dd1e8b18db3c76a935bdd12294b44c665430de2",
+      "source_git_blob_sha": "d621de89ef56cafcefe839fa269706e43fa5a5ab",
+      "source_git_mode": "100644",
+      "bytes": 147
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/recording-inspection/scripts/validate_input.py",
+      "sha256": "2a48dd8fbff6969beb2dfdba7801834c52d5752443c437b5939f4edacb418844",
+      "source_git_blob_sha": "6bfaee29a9eae3a740af45dc37662aab0c093091",
+      "source_git_mode": "100644",
+      "bytes": 1766
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

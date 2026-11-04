@@ -1,0 +1,57 @@
+{
+  "id": "vesviet/agent-skills@8fba4e19bacaa59f365d66e33afd4ad84c56ec2b:core/skills/document/pptx/SKILL.md",
+  "repository": "vesviet/agent-skills",
+  "source_url": "https://github.com/vesviet/agent-skills/blob/8fba4e19bacaa59f365d66e33afd4ad84c56ec2b/core/skills/document/pptx/SKILL.md",
+  "source_path": "core/skills/document/pptx/SKILL.md",
+  "source_commit": "8fba4e19bacaa59f365d66e33afd4ad84c56ec2b",
+  "retrieved_at": "2026-11-04T15:54:49.680565+00:00",
+  "source_git_blob_sha": "6667f52ad275063408913bddc3199129ccf5326c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 5,
+  "discovery_origins": [
+    "skills.sh:expansion-1:planning:exam preparation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx",
+  "description": "Use when creating, editing, or inspecting PowerPoint (.pptx/.potx) presentations, authoring decks via pptxgenjs, generating visual slide thumbnail grids via thumbnail.py, duplicating layouts via add_slide.py, or pruning dead relationships via clean.py.",
+  "sha256": "dc15e79ca28ac569f317209b77d37ab306b954a6a00edf340b54d34c41a223e5",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/vesviet/agent-skills/8fba4e19baca/core/skills/document/pptx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "core/skills/document/pptx/scripts/add_slide.py",
+      "sha256": "d216afb87f3ecc99121e5cefe20d1e79f076f299a4d04c465c54f333465568e0",
+      "source_git_blob_sha": "eadbdef5d3b3afaab56d9bdd1230d089a6d4e1e7",
+      "source_git_mode": "100755",
+      "bytes": 3593
+    },
+    {
+      "source_path": "core/skills/document/pptx/scripts/clean.py",
+      "sha256": "2a6d927bb542fc286c60bc144c1b29e174b193cd3cc53fc5ba28cc787bdccd78",
+      "source_git_blob_sha": "c5adbb53d30a4e9ecd34e15a9ff1bf34a2936af2",
+      "source_git_mode": "100755",
+      "bytes": 2869
+    },
+    {
+      "source_path": "core/skills/document/pptx/scripts/thumbnail.py",
+      "sha256": "5336d909d9fe38df2e64bf92b6582f8c543fae4ca7d26fb13937d0f4eeb134ea",
+      "source_git_blob_sha": "7ba01e0b2cc5fecc0eaccd41a1bea5cb72b26fd1",
+      "source_git_mode": "100755",
+      "bytes": 3622
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

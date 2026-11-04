@@ -1,0 +1,102 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/cheminformatics/alterlab-rdkit/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/cheminformatics/alterlab-rdkit/SKILL.md",
+  "source_path": "skills/cheminformatics/alterlab-rdkit/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:33:32.830501+00:00",
+  "source_git_blob_sha": "957a343b6d195105ef6d21cd4232d263ee282578",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-rdkit",
+  "description": "Provides the RDKit cheminformatics toolkit for low-level, fine-grained molecular primitives — SMILES/SDF parsing, descriptors (MW, LogP, TPSA), fingerprints, substructure/SMARTS search, 2D/3D coordinate generation, similarity, and reaction handling. Use when custom sanitization, specialized fingerprint or descriptor algorithms, reaction enumeration, or conformer generation demand direct API control; for a high-level pandas-friendly wrapper over RDKit prefer alterlab-datamol, and for turning molecules into ML feature vectors prefer alterlab-molfeat. Part of the AlterLab Academic Skills suite.",
+  "sha256": "77661110653f39db43bc7a2c9b18369e21d2e5e974cfdf7d481b0c0824a6ec1a",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/cheminformatics/alterlab-rdkit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cheminformatics/alterlab-rdkit/evals/evals.json",
+      "sha256": "112da5ad56e7012459ad9971430106d564be7dba48e00d30dd910218f605ab9b",
+      "source_git_blob_sha": "9191a1ccf203a827f60433e498631f5ddba25ada",
+      "source_git_mode": "100644",
+      "bytes": 4294
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-rdkit/evals/fixtures/molecules.smi",
+      "sha256": "818d8a5278e66d61b3f3ef7a847dc8a7ce6ba20f5fc771430a839befa715fe4c",
+      "source_git_blob_sha": "554c1ca8b673768fecdbbfd0816aad275b47978a",
+      "source_git_mode": "100644",
+      "bytes": 298
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-rdkit/references/api_reference.md",
+      "sha256": "6e5e7f7eefd0f63a5b1329562f090e9c8e6f39e459a61af6ec390beab3687120",
+      "source_git_blob_sha": "68454728682be0ded6b321be089aefff7f008118",
+      "source_git_mode": "100644",
+      "bytes": 17386
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-rdkit/references/code_recipes.md",
+      "sha256": "c5f5af367f7c1a190ead4f01f5774026b2ff174182f6ce75522afa3a3f2fa46c",
+      "source_git_blob_sha": "48c0f8cc042df089ad97203e02f20d4b0bb5130c",
+      "source_git_mode": "100644",
+      "bytes": 15297
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-rdkit/references/descriptors_reference.md",
+      "sha256": "9b5b8f0a9f86d97549bbed5df11364d097e204dbfc76f112c8dba6e9298110c6",
+      "source_git_blob_sha": "e78136cfc60d46f1bf9279fdbb97b7439dfedf8f",
+      "source_git_mode": "100644",
+      "bytes": 12109
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-rdkit/references/smarts_patterns.md",
+      "sha256": "03760a7b75817ad49c97730cd89e535558b8c6a0a897142c873a3f1f94a45028",
+      "source_git_blob_sha": "7b7caff9f41b436ac1283a7e5331411454c5f05f",
+      "source_git_mode": "100644",
+      "bytes": 8143
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-rdkit/scripts/molecular_properties.py",
+      "sha256": "e99de78857127b88111efd945186f129a3b92d46ab8781c5ea43ed24c4016fee",
+      "source_git_blob_sha": "a89e7b1de7e95e243e638de455c849f417c9163a",
+      "source_git_mode": "100644",
+      "bytes": 7367
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-rdkit/scripts/similarity_search.py",
+      "sha256": "c49d28b9977e40d4b28eedd15ab740739423c84c8e7c55455d803aadb73782f0",
+      "source_git_blob_sha": "c350f411b1b7be5b33cb47a8009a54d1744e128f",
+      "source_git_mode": "100644",
+      "bytes": 9547
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-rdkit/scripts/substructure_filter.py",
+      "sha256": "9b0341dda31c731742f9ef707df66e6331a7179abd9c0985d6bc07d5ee4a7eb7",
+      "source_git_blob_sha": "54591fc8bb76fbf98c0533d009c38a88585160eb",
+      "source_git_mode": "100644",
+      "bytes": 12366
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

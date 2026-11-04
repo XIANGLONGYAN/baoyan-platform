@@ -1,0 +1,74 @@
+{
+  "id": "YujxZJCN/teaching-skills@fd0c486e61cb1f065b88133b599e8806dfaeac12:teaching-pipeline/SKILL.md",
+  "repository": "YujxZJCN/teaching-skills",
+  "source_url": "https://github.com/YujxZJCN/teaching-skills/blob/fd0c486e61cb1f065b88133b599e8806dfaeac12/teaching-pipeline/SKILL.md",
+  "source_path": "teaching-pipeline/SKILL.md",
+  "source_commit": "fd0c486e61cb1f065b88133b599e8806dfaeac12",
+  "retrieved_at": "2026-11-04T17:22:24.985664+00:00",
+  "source_git_blob_sha": "cb2e21b62fb88e62b7adfb5823712e326454da1a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 45,
+  "discovery_origins": [
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "teaching-pipeline",
+  "description": "Full teaching-lifecycle orchestrator for university professors. 4-agent team driving the six sibling skills through staged gates over the Course Passport: design → alignment gate → build → assess → quality gate → semester delivery loop → reflection → next-term improvement. Resumable from the passport at any week of the term; mid-entry at any stage. Triggers on: teach a course, prepare my course, semester, full course pipeline, course lifecycle, new semester, what's next for my course, course status, 开课, 备一门课, 新学期, 整门课, 课程全流程, 教学流程, 下一步.",
+  "sha256": "8196c97c77b1d1f1410bd8c8480c741c9f218d2ea3832d41b5c85b06432123e9",
+  "candidate_categories": [
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/YujxZJCN/teaching-skills/fd0c486e61cb/teaching-pipeline/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "teaching-pipeline/agents/gate_runner_agent.md",
+      "sha256": "57015b191784b998265285ff78acd54547fe9e33ee6d7cb06046b7454b00635c",
+      "source_git_blob_sha": "b6b44c2181af207d645f3353821060e75306ac00",
+      "source_git_mode": "100644",
+      "bytes": 5026
+    },
+    {
+      "source_path": "teaching-pipeline/agents/iteration_coach_agent.md",
+      "sha256": "44d8334d092344957fde555e14aac67ad5b2cbaf27d13e08ce09dfd47ba5bd1a",
+      "source_git_blob_sha": "344635928bc7738fd1ddf6fced422e88546a6815",
+      "source_git_mode": "100644",
+      "bytes": 3713
+    },
+    {
+      "source_path": "teaching-pipeline/agents/passport_keeper_agent.md",
+      "sha256": "33ecab3b90b07438fb49a1c4958db00da5d3cd379954d163e4d0bb767e9d3aeb",
+      "source_git_blob_sha": "2bdb9174cf9e59d44febd6c510bb07ed6bff6452",
+      "source_git_mode": "100644",
+      "bytes": 3824
+    },
+    {
+      "source_path": "teaching-pipeline/agents/pipeline_orchestrator_agent.md",
+      "sha256": "4ac26c5c2621a8a3b3a90ef0ca1aa2a53bda6cb9d9336ce7801dc428409416f6",
+      "source_git_blob_sha": "370d065f54dc0cec215b814846382c2ca07037ca",
+      "source_git_mode": "100644",
+      "bytes": 4039
+    },
+    {
+      "source_path": "teaching-pipeline/references/pipeline_state_machine.md",
+      "sha256": "1b1091a5164500ca567a0bfc9b74ccea78d6b7d09002d5dd103b0aecb228f473",
+      "source_git_blob_sha": "dff640beff328c7edb350ef3ac0a3ebf86e0719f",
+      "source_git_mode": "100644",
+      "bytes": 9991
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

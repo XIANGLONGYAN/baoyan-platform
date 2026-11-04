@@ -1,0 +1,92 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-qiime2-amplicon/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-qiime2-amplicon/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-qiime2-amplicon/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:23:21.672165+00:00",
+  "source_git_blob_sha": "d04fc23282fbb4e74897a8b0c1f96e46dbdb3237",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-qiime2-amplicon",
+  "description": "Runs 16S/ITS amplicon (microbiome) analysis with the QIIME 2 distribution (2026.7; the \"amplicon\" distribution was renamed \"qiime2\" in 2026.4) in the correct order: manifest import, cutadapt trim-paired primer removal BEFORE dada2 denoise-paired (trunc-len chosen from the demux quality .qzv), feature-classifier classify-sklearn against a version-matched SILVA 138 or Greengenes2 classifier, and diversity core-metrics-phylogenetic — teaching the .qza/.qzv artifact-and-provenance model and the 2026.1 feature-table summarize change (the former summarize_plus). Use when the request mentions QIIME2, QIIME 2, qiime, 16S, 18S, ITS, amplicon, microbiome, ASV, DADA2 denoising, feature table, taxonomic classification, or core-metrics diversity. For downstream alpha/beta diversity, PCoA, and PERMANOVA on the exported feature table prefer alterlab-scikit-bio; this is conda-only (no pip install). Part of the AlterLab Academic Skills suite.",
+  "sha256": "425b079b2f139b217547de90db6254d4852a8401c39691835b1b46cb90aa838c",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-qiime2-amplicon/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-qiime2-amplicon/evals/evals.json",
+      "sha256": "188cdb46aa70b88d20610c710451e369b5d6f32e53b2fdee3fa63f5d401645b8",
+      "source_git_blob_sha": "4bd7b55614dbdb9e8b148c7940a3f443e08b80ef",
+      "source_git_mode": "100644",
+      "bytes": 5417
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-qiime2-amplicon/references/classifiers.md",
+      "sha256": "d9d03daed43e16e0684d1615e69769f1168eb4184745163ab8c4b82c049fc128",
+      "source_git_blob_sha": "056fec5edc7440a6268dd18dd770758534722701",
+      "source_git_mode": "100644",
+      "bytes": 3343
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-qiime2-amplicon/references/import_and_manifest.md",
+      "sha256": "03e4d13628bbd65e8948310481d717b77d83201807bb574519dfcbb5bf64b930",
+      "source_git_blob_sha": "0a5ae8875c9c8fc3024b460ad361ea362a372fc6",
+      "source_git_mode": "100644",
+      "bytes": 2490
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-qiime2-amplicon/references/installation.md",
+      "sha256": "deba61294220430f6ac9a0f01286e818255d781e2dc665a6ee8fcff5399ba1cd",
+      "source_git_blob_sha": "fc3e01b64f8dbf9a82a0b4ccefff197e6b30fa0b",
+      "source_git_mode": "100644",
+      "bytes": 3161
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-qiime2-amplicon/references/pipeline_steps.md",
+      "sha256": "14a7729de4c63aa2776e3a8d53d65e7a2b44ae3489d52a83141d54ff3750a60a",
+      "source_git_blob_sha": "e345ea62796ff6307abfd3704f72cbc117e4ba31",
+      "source_git_mode": "100644",
+      "bytes": 4576
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-qiime2-amplicon/references/version_notes.md",
+      "sha256": "73fcbe7dfffaf16ddf347ef429d6c46f3afdedc8d8ada295008e2a92beb0848e",
+      "source_git_blob_sha": "1661ee5fc408fc52f5faf390e189af7147a6a6ec",
+      "source_git_mode": "100644",
+      "bytes": 3589
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-qiime2-amplicon/scripts/check_artifact.py",
+      "sha256": "7a34cffecbd6909670a80b0f925eb837b819215423d209f51ecd30cc8542cfb7",
+      "source_git_blob_sha": "d1aee7a1283a9337bbf7bd218438f826a2fb1805",
+      "source_git_mode": "100644",
+      "bytes": 4610
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-qiime2-amplicon/scripts/make_manifest.py",
+      "sha256": "549ae613155ddb58e63b756cfcfc9736dd48f8416c3a6b894b0ccb545f3d1ff8",
+      "source_git_blob_sha": "1d6bca60dfd0109e5ec86fd1ae73b1d49aa702c0",
+      "source_git_mode": "100644",
+      "bytes": 5204
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

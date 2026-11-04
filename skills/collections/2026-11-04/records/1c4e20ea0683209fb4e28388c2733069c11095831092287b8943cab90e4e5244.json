@@ -1,0 +1,81 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/job-advisor/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/job-advisor/SKILL.md",
+  "source_path": "skills/job-advisor/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T15:17:13.006017+00:00",
+  "source_git_blob_sha": "cab02aab282782d5b989547f871f3332431fbc6d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "job-advisor",
+  "description": "从招聘平台(闲鱼兼职、Boss直聘、智联、拉勾、58同城、豆瓣兼职等)抓取招聘信息,根据用户输入的个人特征(技能、地点、时间、薪资期望、工作形式偏好)匹配适合的长期雇佣或临时工机会,按性价比(加权时薪)排序,输出 markdown 推荐报告到当前项目的 markdown 目录。当用户提出\"找工作\"、\"匹配岗位\"、\"接私活\"、\"找兼职\"、\"招聘推荐\"、\"什么活适合我\"等需求时触发。",
+  "sha256": "6ed00a4d1fbca8b1b1bbefdcbda7e88ea363702889ed716e4793c1a56ee259e7",
+  "candidate_categories": [
+    "mentor",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/job-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/job-advisor/agents/openai.yaml",
+      "sha256": "b5c119c6e3e27cadaeebb76f56c11f2c75cc8a8be576e844f50ca0b2db153fd0",
+      "source_git_blob_sha": "687677ec871ab0a46bd810de47ed1d92d47b2eea",
+      "source_git_mode": "100644",
+      "bytes": 415
+    },
+    {
+      "source_path": "skills/job-advisor/references/output_template.md",
+      "sha256": "54e876576d0ed6ce51cd4911a2d095b651b2c62dab072ba91596abd219216132",
+      "source_git_blob_sha": "8321513302a389a99f96a9a80bf3812bb05c2477",
+      "source_git_mode": "100644",
+      "bytes": 4552
+    },
+    {
+      "source_path": "skills/job-advisor/references/platforms.md",
+      "sha256": "b17add633f8cd6d1f225fd141ea9fb78a2de7b83d8ca5e9ab1ff8bd5cc05f88c",
+      "source_git_blob_sha": "769d76504f61e990d73ba3d6eb3408001b21aabb",
+      "source_git_mode": "100644",
+      "bytes": 4166
+    },
+    {
+      "source_path": "skills/job-advisor/references/profile_schema.md",
+      "sha256": "27464f0898909b951b1ccb28e4e4d92314ef7d39d386dfd08c33a5803cbf7873",
+      "source_git_blob_sha": "7c787bcd394619eb7072d5326ad9d768ffd283b6",
+      "source_git_mode": "100644",
+      "bytes": 2067
+    },
+    {
+      "source_path": "skills/job-advisor/scripts/match_jobs.py",
+      "sha256": "2aa5205689df2d87f530dac595dfe17c85324f0a6caac40e08a883180d96eb41",
+      "source_git_blob_sha": "99cb513d38808511830f803958f4468ff36784bc",
+      "source_git_mode": "100755",
+      "bytes": 12186
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

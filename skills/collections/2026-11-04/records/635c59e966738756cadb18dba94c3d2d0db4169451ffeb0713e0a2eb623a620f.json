@@ -1,0 +1,71 @@
+{
+  "id": "affaan-m/ECC@b38be6a7f6350964d59328b52f0624e1d1d552d1:.agents/skills/docs-governance/SKILL.md",
+  "repository": "affaan-m/ECC",
+  "source_url": "https://github.com/affaan-m/ECC/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/.agents/skills/docs-governance/SKILL.md",
+  "source_path": ".agents/skills/docs-governance/SKILL.md",
+  "source_commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+  "retrieved_at": "2026-11-04T15:18:19.388382+00:00",
+  "source_git_blob_sha": "384764872f9c4f32ad4f441567feee3ec80218c0",
+  "source_git_mode": "100644",
+  "stars_at_collection": 296914,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "docs-governance",
+  "description": "Route broad documentation-governance requests to existing ECC skills and run an opt-in, read-only audit of mapped documentation roles, links, ADR indexes, and evidence references. Use when a user asks for documentation governance, project-knowledge organization, documentation integrity, or a deterministic docs audit without naming a narrower skill.",
+  "sha256": "46f1a9fb999db9dfb8eb952b495b1a83723afaadb0ee8e43b98f813bc5ba5ab0",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/affaan-m/ECC/b38be6a7f635/.agents/skills/docs-governance/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/docs-governance/agents/openai.yaml",
+      "sha256": "d8de4057269826ade4a261615bd0e8420a2abea35b15ac99ae9ff9ce01155911",
+      "source_git_blob_sha": "9976c710c722dd0a8fb3e38adfd6ff4f03a97fdd",
+      "source_git_mode": "100644",
+      "bytes": 286
+    },
+    {
+      "source_path": ".agents/skills/docs-governance/references/artifact-role-contract.md",
+      "sha256": "ea861b28882416f6028382f663a98bf4e9faa3588080eaf50a94f95c3198ae43",
+      "source_git_blob_sha": "907e25f9329208a067633ce9530bf36cb1cd9e5a",
+      "source_git_mode": "100644",
+      "bytes": 4567
+    },
+    {
+      "source_path": ".agents/skills/docs-governance/scripts/audit-docs.py",
+      "sha256": "d2b61d11d2576f377e79defaf41dce4cde43b816d78f1e36bed8ae5c57026375",
+      "source_git_blob_sha": "2caec25e78bd5858e8bba5654b57c2d91e55b828",
+      "source_git_mode": "100644",
+      "bytes": 27677
+    },
+    {
+      "source_path": ".agents/skills/docs-governance/scripts/markdown_links.py",
+      "sha256": "148cc371d8143bd5070a9a5c5a1a7cc3e142acfad53c7dae4c4c5f9896ec0b20",
+      "source_git_blob_sha": "bb461246998f9caa67eeb9d35174fb8fbcbff70f",
+      "source_git_mode": "100644",
+      "bytes": 6527
+    },
+    {
+      "source_path": ".agents/skills/docs-governance/scripts/module_audit.py",
+      "sha256": "9404f0740bb1d320626d03cc06bec0a8e9ada96f659c239ba87204e5dcb3ee47",
+      "source_git_blob_sha": "dd34d388ab6a57a468d90331ae9ca9f8c62fcc6e",
+      "source_git_mode": "100644",
+      "bytes": 3719
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

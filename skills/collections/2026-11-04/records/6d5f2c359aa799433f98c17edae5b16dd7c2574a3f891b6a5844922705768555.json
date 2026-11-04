@@ -1,0 +1,52 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/skills_for_claude_web/paper-interpreter/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_for_claude_web/paper-interpreter/SKILL.md",
+  "source_path": "skills/skills_for_claude_web/paper-interpreter/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T15:18:08.886433+00:00",
+  "source_git_blob_sha": "e3d045068537999a3ac737aa1a60d8376fc41827",
+  "source_git_mode": "100644",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-interpreter",
+  "description": "深度解读学术论文，将论文 PDF（文件或 URL）转化为通俗易懂、图文并茂的 Markdown 解读文档，保存到项目的 markdown/ 目录。触发条件：用户上传或提供论文 PDF、提到\"解读论文\"/\"读论文\"/\"分析这篇论文\"/\"帮我看这篇 paper\"，或任何需要深入理解一篇学术论文的场景。即使用户只说\"帮我看这个 PDF\"但内容是论文，也应使用本 skill。输出文件包含：论文定位、知识地图、5W1H精读、术语词典、批判性评估五大板块，并在关键位置插入 mermaid/svg/text 图表辅助理解。",
+  "sha256": "44c6150ca166b68ceceba3cdc7a0b66078ef844179805ab0e1d128b24118b2e3",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_for_claude_web/paper-interpreter/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills_for_claude_web/paper-interpreter/paper-interpreter.skill",
+      "sha256": "91279403341fbafeac1bcaa54b4cc1096943ae52811b8f765219a39040b00328",
+      "source_git_blob_sha": "ec538806e7ecf3adff9116489c428ba05667fc9a",
+      "source_git_mode": "100644",
+      "bytes": 4231
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

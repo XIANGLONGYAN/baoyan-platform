@@ -1,0 +1,214 @@
+{
+  "id": "davepoon/buildwithclaude@82ce2112b080810c6b72939201d6a53876116e12:plugins/all-skills/skills/browser-extension-launch/SKILL.md",
+  "repository": "davepoon/buildwithclaude",
+  "source_url": "https://github.com/davepoon/buildwithclaude/blob/82ce2112b080810c6b72939201d6a53876116e12/plugins/all-skills/skills/browser-extension-launch/SKILL.md",
+  "source_path": "plugins/all-skills/skills/browser-extension-launch/SKILL.md",
+  "source_commit": "82ce2112b080810c6b72939201d6a53876116e12",
+  "retrieved_at": "2026-11-04T15:58:05.456637+00:00",
+  "source_git_blob_sha": "546001db6d99828ad93dcbd090e0eef3286d5c2b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3720,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browser-extension-launch",
+  "description": "面向没有编程经验的用户，把想法做成可试用的浏览器插件，并完成检查、商店材料、审核提交和上线验证；也用于继续已有插件、排错和发布新版。用户说“帮我做个插件”“把插件上架”“继续我的插件”时使用。普通网站开发、仅查询插件知识不触发。",
+  "sha256": "4e54c8280b030fe2adf7f7216c8ef8315b555f310b02f66813a06a434358f4cb",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/all-skills/skills/browser-extension-launch/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davepoon/buildwithclaude/82ce2112b080/plugins/all-skills/skills/browser-extension-launch/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/LICENSE",
+      "sha256": "bff9311249e8017eca1453cdca0cd1cfda1523ac8bdce5178e8fd3853fb42ab7",
+      "source_git_blob_sha": "74c9ecbbd0e17fd3bf29bbf724003a3457876b8f",
+      "source_git_mode": "100644",
+      "bytes": 1067
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/README.md",
+      "sha256": "13a1cf21c4bffa22368df1b20468c4d890a49214eaefbdbe6a693037df38adac",
+      "source_git_blob_sha": "292bb025a7f6ddd25a028265172e15269f99c39c",
+      "source_git_mode": "100644",
+      "bytes": 900
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/agents/openai.yaml",
+      "sha256": "509cc46756a22e3464c5dceaecaf97266c0dd6268dca56f07e9c6b53aacc0bdd",
+      "source_git_blob_sha": "f92c71ca786b46b72f80586552b02a064ea9d405",
+      "source_git_mode": "100644",
+      "bytes": 313
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/assets/starter/chrome-mv3/icons/icon-128.png",
+      "sha256": "0cdf8c4edd93388847473fb7f3ea59781093e9b9ca37cb4f252f56ae28d0006b",
+      "source_git_blob_sha": "81ea9f0f0e016cd741718c7da248261bee34cace",
+      "source_git_mode": "100644",
+      "bytes": 558
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/assets/starter/chrome-mv3/icons/icon-16.png",
+      "sha256": "211842c6fd1d85757759c6fac76eb04e0b7b55d1fa10ec0b0d831255ea1751d3",
+      "source_git_blob_sha": "3649c8a3d1c84c61ba4401aad88905791d8bb699",
+      "source_git_mode": "100644",
+      "bytes": 143
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/assets/starter/chrome-mv3/icons/icon-32.png",
+      "sha256": "a3205063a8667142b94aabb40effe6b35f8ffb47e67a0ce877a46679049d2864",
+      "source_git_blob_sha": "3f5acc09e0c5a27251f0a969c3f26e05f7d6e1bc",
+      "source_git_mode": "100644",
+      "bytes": 202
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/assets/starter/chrome-mv3/icons/icon-48.png",
+      "sha256": "0875fce613b8bd0b9604a5104c8dcf729dec164993f211fa06ca8034a05c74cb",
+      "source_git_blob_sha": "9ce84c35269a13168b9e201be7e8d5282a598faa",
+      "source_git_mode": "100644",
+      "bytes": 267
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/assets/starter/chrome-mv3/manifest.json",
+      "sha256": "d16ee6933a2c79077599e19c87f9903b2ac1c9fb12fa99084a3fdaa806a5d5d3",
+      "source_git_blob_sha": "143970fd259272f9d678299c388c2f571c476b09",
+      "source_git_mode": "100644",
+      "bytes": 597
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/assets/starter/chrome-mv3/popup.css",
+      "sha256": "5f6c77840564785267b32661913d6cfae25062752de99009b1500f39e4225693",
+      "source_git_blob_sha": "479bb84e056d9ffbc3fe936eb0dc60eab424fa43",
+      "source_git_mode": "100644",
+      "bytes": 2894
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/assets/starter/chrome-mv3/popup.html",
+      "sha256": "ca33bd5f04371bd41ecc6b70bb57cda4922fa4054dde12908f707ea5a4fa9566",
+      "source_git_blob_sha": "e05eb5d8287f759cf5d5f17f531deac64f93a410",
+      "source_git_mode": "100644",
+      "bytes": 1836
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/assets/starter/chrome-mv3/popup.js",
+      "sha256": "72e9d09c3d1679168836b1c2f60106523a050346a5bf8d584cfa59d2947270d0",
+      "source_git_blob_sha": "77835bceb8b2fa39cbf5988971293dd8b5d610a4",
+      "source_git_mode": "100644",
+      "bytes": 4401
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/acceptance.md",
+      "sha256": "0cb8b4de61e76685c00c6bb2f989377d36e640df4536474afcbb7f69eef2e1ba",
+      "source_git_blob_sha": "b1e8b9a2e7645de1ad5b50091f8a555f74f38ed2",
+      "source_git_mode": "100644",
+      "bytes": 11901
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/complex-workflow.md",
+      "sha256": "fa563b52eb1a965b78823d96de612801550fe680a9e080648aa308ae0a423268",
+      "source_git_blob_sha": "910b4f0f56032de235368e6b0548eed3bbb1ce2d",
+      "source_git_mode": "100644",
+      "bytes": 6747
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/dependencies.md",
+      "sha256": "7d37a1fda2a4bfd6be0d3ae3b22ed264dbf33b5dce1417cb1d29b2f781ffa55f",
+      "source_git_blob_sha": "dea96eb83cdc2e875f11d62d4d94fe538f8d8311",
+      "source_git_mode": "100644",
+      "bytes": 10016
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/development.md",
+      "sha256": "c34c3b00c47ac5956107c0f9b8cda3dd549cf3bed32dd50c13dea4f55c7d6b70",
+      "source_git_blob_sha": "a5d82813f9bb5a2abed8b56294816285c4e521ed",
+      "source_git_mode": "100644",
+      "bytes": 6752
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/efficient-delivery.md",
+      "sha256": "e813dd7fd13085c9dc2e6e1363a677b7b16a38428c82e1bc1b719a6077be4b5c",
+      "source_git_blob_sha": "75350c48e084ae6dd2ceedf3eec42b3fe3680f41",
+      "source_git_mode": "100644",
+      "bytes": 6715
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/host-compatibility.md",
+      "sha256": "a7a056d5582daa3b2937bff32de34461aceeb4a4f14f9fea438e8e27f4f795e5",
+      "source_git_blob_sha": "2cffe313e16e1132baa83b1708b94ee7b9e868c8",
+      "source_git_mode": "100644",
+      "bytes": 3962
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/playwright-mcp.md",
+      "sha256": "f92816dcea06f60f82ec5ad633546f65f697d98a58800e865569df63e73366c2",
+      "source_git_blob_sha": "23f658724a59057eca52fac4a0bc1f9bbb47e415",
+      "source_git_mode": "100644",
+      "bytes": 8723
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/product-loop.md",
+      "sha256": "0896df1017e5d0a4e0a08e83e8b4ece058659b116c00aa1aa0d7cb6ea03eee82",
+      "source_git_blob_sha": "2e834c3c2c1f0d117af164e09644bce47b06531c",
+      "source_git_mode": "100644",
+      "bytes": 4396
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/publishing.md",
+      "sha256": "b5be68a47e5957fe5d2ad35f09507f52317adb1c10b37db87c6a2e6cf0b042c7",
+      "source_git_blob_sha": "cf1bad2955b2fe0a5e472912923166dc6c6a88cd",
+      "source_git_mode": "100644",
+      "bytes": 12634
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/required-skills.json",
+      "sha256": "a6a70c0fb8caeb0fb04c18e370b6bdab1bd98019461d198c98f5ecc6ad7a0360",
+      "source_git_blob_sha": "26315dc0ff295bea428096020c3318086629a51b",
+      "source_git_mode": "100644",
+      "bytes": 6502
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/references/workflow.md",
+      "sha256": "866a9964025318176e5edc86012d05ef63cfe0a5ac0cd99a70c58f63d194bb40",
+      "source_git_blob_sha": "d7888ea720790172ea2a7c73033a48b625271b01",
+      "source_git_mode": "100644",
+      "bytes": 9099
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/scripts/acceptance_gate.py",
+      "sha256": "ae7027f950ad6ae5cc09573729359ce6a70536f3fe8691fbbf24170196d3d03a",
+      "source_git_blob_sha": "1c1ecd1f5a43d1d58d3666ab26a6a803bd66e024",
+      "source_git_mode": "100644",
+      "bytes": 16539
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/scripts/project.py",
+      "sha256": "360ae6404e07c065c20e9121accd5a545c956394b2867196940d5f6403815116",
+      "source_git_blob_sha": "8a06bb783751dc4f4de0cecd246dfdf41eb1f519",
+      "source_git_mode": "100644",
+      "bytes": 38068
+    },
+    {
+      "source_path": "plugins/all-skills/skills/browser-extension-launch/scripts/release_bundle.py",
+      "sha256": "31a56b968b6621aadcb2466aa821a1b1cb01ec1287343df85e40bf820937af28",
+      "source_git_blob_sha": "af8d016b728de39e7aad865e164d59d3c3f3bc35",
+      "source_git_mode": "100644",
+      "bytes": 30789
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

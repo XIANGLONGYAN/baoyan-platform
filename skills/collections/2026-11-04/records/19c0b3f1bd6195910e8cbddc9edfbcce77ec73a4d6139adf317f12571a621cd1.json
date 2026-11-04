@@ -1,0 +1,151 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/telegram-file-browser/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/telegram-file-browser/SKILL.md",
+  "source_path": "skills/telegram-file-browser/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T17:23:57.064754+00:00",
+  "source_git_blob_sha": "c50186dbd700627963a6e69ab26716e0dbd3c73e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "telegram-file-browser",
+  "description": "Build or improve Telegram inline-button file browsers and menu-style navigators. Use when creating Telegram chat UIs for browsing directories, paging lists, previewing files, returning to parent views, closing menus, or exposing copyable file paths. Especially useful when the interaction should stay inside one message via button state updates instead of spamming new messages.",
+  "sha256": "75fe29cb8e1305e2ef78b4f8854061282602d728dd9ae37845cd62074e0b459e",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/telegram-file-browser/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/telegram-file-browser/_meta.json",
+      "sha256": "d27f00e6ff625689eba12b15fedf64e065c43eaaca555e49d4cbdc6c0809e29c",
+      "source_git_blob_sha": "c03c8861232afda34ad29a2b097e5c14fea00539",
+      "source_git_mode": "100644",
+      "bytes": 295
+    },
+    {
+      "source_path": "skills/telegram-file-browser/config.json",
+      "sha256": "e81da39fc60a2313b9c6fe0932a86912eb45f9b312240b5273eab8950de84763",
+      "source_git_blob_sha": "af229539b06f0d7af117acf87288b79ded73aaf8",
+      "source_git_mode": "100644",
+      "bytes": 35
+    },
+    {
+      "source_path": "skills/telegram-file-browser/references/interaction-patterns.md",
+      "sha256": "44056696a3538a1a3da59f93f7631367172e94022065695e72a0fc04b017a158",
+      "source_git_blob_sha": "a89e285cb955dc343f3432c6c8c44eb5a23c6d79",
+      "source_git_mode": "100644",
+      "bytes": 4486
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/browser_config.py",
+      "sha256": "66fe8352ea933bafaa2756150e76bdad0a267b78ea7878a3623c00a9ae80c518",
+      "source_git_blob_sha": "fcbd752655e8d1ca1bd895cd5772d87b3853db5e",
+      "source_git_mode": "100644",
+      "bytes": 1489
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/browser_controller.py",
+      "sha256": "37ab00e6ab1158bc1145a694d33de6c6c5e41a5586fa065501f036eceffd51bb",
+      "source_git_blob_sha": "a8d67de69c22fb213134e3baf48be087e72ddcbb",
+      "source_git_mode": "100644",
+      "bytes": 6961
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/browser_dispatcher.py",
+      "sha256": "782f55b6cd7932493d44f627ded5b5636a574276a10a45350b9ec6029d7cf067",
+      "source_git_blob_sha": "644118c37df5f1e83871d7afa50f77621c91a8dd",
+      "source_git_mode": "100644",
+      "bytes": 5205
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/build_view.py",
+      "sha256": "e04339de6e0a79c583e2bb405faf7499f3651c31c88c9be08862c54872ce157d",
+      "source_git_blob_sha": "253e9bb72f3c7758574f11796c8e590a05ebdcd0",
+      "source_git_mode": "100644",
+      "bytes": 2410
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/file_browser_state.py",
+      "sha256": "f82d81ac7779da8908440dee0d88f147b2b61004f1d794032eba3d1927082f52",
+      "source_git_blob_sha": "cfeec4de8cfd8e42a9a76368bb8a24568a7b5d0c",
+      "source_git_mode": "100644",
+      "bytes": 2583
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/preview_file.py",
+      "sha256": "39a37bbc04f99ca24867287bcb286c72cd77f17c0f3336e9a20b00cc2df5d025",
+      "source_git_blob_sha": "7038027e1b87464f6b024692d19bc3c5b0a73655",
+      "source_git_mode": "100644",
+      "bytes": 2093
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/render_buttons.py",
+      "sha256": "c36f7fc4e612b46dc4f379526731769079de536475eb56d5f0f15f9abdc5a629",
+      "source_git_blob_sha": "24d5bedd64c1e2164d6aea33a8a80b58031c121f",
+      "source_git_mode": "100644",
+      "bytes": 2817
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/resolve_callback.py",
+      "sha256": "e97a8656cf6fa892563021444482c2f8f971878f663ee6bfee2fdbe0d15445e2",
+      "source_git_blob_sha": "81049ce59a80c8e1edcdcee9eb7c548336124d3e",
+      "source_git_mode": "100644",
+      "bytes": 3708
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/run_browser_action.py",
+      "sha256": "f6c39b8f29471a5b35ff970f89cb620a3588877d214028a830afdc74f943bfb9",
+      "source_git_blob_sha": "bce70881f34a8032ccf539292c0617c6b84a63f9",
+      "source_git_mode": "100644",
+      "bytes": 8461
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/send_plan.py",
+      "sha256": "d445ce4f1d832eebfac31beb5ab3ec8120fe1bf3c2e05e6ba333870b03b77c2f",
+      "source_git_blob_sha": "48a5475c47e960c05d7830e69dc28b870206273b",
+      "source_git_mode": "100644",
+      "bytes": 3570
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/test_buttons_integrity.py",
+      "sha256": "7b575e6f3981e9bce315ef7ca662aaf299e625b88f9367162d35854408ded34e",
+      "source_git_blob_sha": "8614a51486316e5f52167c09220afb0a3cb0efe1",
+      "source_git_mode": "100644",
+      "bytes": 3655
+    },
+    {
+      "source_path": "skills/telegram-file-browser/scripts/validate_buttons.py",
+      "sha256": "b5b909db9530ad3754c58b63f3088fd7beab5dfdcd5a265974f125614c6e8cb6",
+      "source_git_blob_sha": "64a5445200f379b05361b3b3a9eeb0f1c98bfa42",
+      "source_git_mode": "100644",
+      "bytes": 648
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

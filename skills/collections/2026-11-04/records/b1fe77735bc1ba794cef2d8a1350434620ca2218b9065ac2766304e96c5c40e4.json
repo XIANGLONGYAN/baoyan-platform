@@ -1,0 +1,667 @@
+{
+  "id": "GoogleCloudPlatform/generative-ai@4edc633ea97a5a2c33fb731d18fca2386a22a425:search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/SKILL.md",
+  "repository": "GoogleCloudPlatform/generative-ai",
+  "source_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/4edc633ea97a5a2c33fb731d18fca2386a22a425/search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/SKILL.md",
+  "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/SKILL.md",
+  "source_commit": "4edc633ea97a5a2c33fb731d18fca2386a22a425",
+  "retrieved_at": "2026-11-04T18:31:44.685057+00:00",
+  "source_git_blob_sha": "a3cdd027e0b98288edce16637b75228e718568ef",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 17841,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ge-demo-generator",
+  "description": "Synthesizes and deploys complete, domain-specific Gemini Enterprise demo environments directly to Google Cloud. Use when the user asks to create an AI agent demo for any customer domain (e.g. 'example.com', 'example.co.jp', 'example.de', 'example.fr' - any company, any industry, any region) or business goal, generate realistic BigQuery/Firestore sample datasets, create external demo files (PDF, Excel, scanned images), stage them in Cloud Storage and upload them to the deploying account's Google Drive, scaffold ADK multi-agent architectures with MCP tools and A2UI cards, deploy to Cloud Run, publish to Gemini Enterprise, and generate 7 structured demo prompts in any language. Confirms the requirements interactively and presents a demo architecture & data model plan (Mermaid ER diagram, external file lineage, target project) for approval before anything is deployed. Also triggered by /ge-demo-generator.",
+  "sha256": "2021c87939569878816ae2df0d814e033dd8a5019c152cb19181fd714e0100ee",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/GoogleCloudPlatform/generative-ai/4edc633ea97a/search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/references/a2ui_catalog.md",
+      "sha256": "f6b3bede5b24b8fc2b841b7268bc99e7436c6e14511bcfc5f9cf771831167e54",
+      "source_git_blob_sha": "a798e2ae2d1415173878beae859b1a5cf2be8540",
+      "source_git_mode": "100644",
+      "bytes": 13351
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/references/data_generation.md",
+      "sha256": "6dcfd7715d6466ca9855a31411526d7be973dbb91f421936ec90ebb0731fea22",
+      "source_git_blob_sha": "46998ba9c1e592a388cff54c663dbf05de356765",
+      "source_git_mode": "100644",
+      "bytes": 10299
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/references/datastore_connectors.md",
+      "sha256": "b04b915bb5c051ea64a9904a220146e7c8491f97841151254db0182ff7aedd91",
+      "source_git_blob_sha": "08b79f6c478233822721003190a02805df95b856",
+      "source_git_mode": "100644",
+      "bytes": 13849
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/references/demo_prompts_guide.md",
+      "sha256": "51cc1101e31ff28a8a59e293c00af8bfd49ec566337dec898a62062543cc947d",
+      "source_git_blob_sha": "bf27d3daeda8d51dc91e9a97702b7a412003d375",
+      "source_git_mode": "100644",
+      "bytes": 18136
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/references/deployment_and_iam.md",
+      "sha256": "ba9d022a8c4152fd5e8732d8960f9193ea15fcfb7d7a6836b2cffab31ef30c7e",
+      "source_git_blob_sha": "bdd714d84f6b15019039357b5aeef61a4b94f807",
+      "source_git_mode": "100644",
+      "bytes": 28572
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/references/external_files_and_drive.md",
+      "sha256": "279785762394fbb59263f5d722713af1df7dbd3489231ae039b5609b63c2994d",
+      "source_git_blob_sha": "045076729aab6c0e3ad539979055b17422a78452",
+      "source_git_mode": "100644",
+      "bytes": 14597
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/references/mcp_catalog.md",
+      "sha256": "aaefa14ac73cc6eb6ce195f4c204fa667e50f7fc98072433bc3a5ccc93260dc8",
+      "source_git_blob_sha": "75734a8280a6eee0b9ee14a8a8a619ffb41d72a3",
+      "source_git_mode": "100644",
+      "bytes": 6143
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/references/multi_agent_architecture.md",
+      "sha256": "5c46c945cefac129c1ba6911e346fca6673330ed8195e40308a33cf0d3249ab6",
+      "source_git_blob_sha": "8a81d1e596e3a8ab1e4529a4ed29d1e617df277b",
+      "source_git_mode": "100644",
+      "bytes": 11938
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/Dockerfile",
+      "sha256": "f9a12f45074c9361458749d276667c2e20611152283c1e54d34f935f653a2b0c",
+      "source_git_blob_sha": "115f0e734fe126469d87caf412392b26a44d3e97",
+      "source_git_mode": "100644",
+      "bytes": 2234
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/agent.py",
+      "sha256": "920db742105f0374176d71b8e0d0937679721b7af640fe7010e4643af8a16fe7",
+      "source_git_blob_sha": "f32f695fa04d5ffbe912393ca12d11192fee1380",
+      "source_git_mode": "100644",
+      "bytes": 245766
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/demo_skills/README.md",
+      "sha256": "7faf099cdd7571cb608bc388bf631a151378c527365c05dd1bcd72a5fc660f79",
+      "source_git_blob_sha": "2adb254c05a5500ca4713e561d6ad5428c8fd366",
+      "source_git_mode": "100644",
+      "bytes": 842
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/demo_skills/professional-presentation/scripts/build_deck.py",
+      "sha256": "d28ebbaaac79e39de3da7f24c785ed493b32929115d5dabc680354c0f84a5db5",
+      "source_git_blob_sha": "ae74a3a4b7511436676b99f55b2da5ba7113d80b",
+      "source_git_mode": "100644",
+      "bytes": 4211
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/README.md",
+      "sha256": "bafb453289515756db4b9204da7c3d0b77fc6c3d2e184e9908ec4a69bd28547f",
+      "source_git_blob_sha": "631638832d7c2058f4fce5641bca2cab5e9b3e1d",
+      "source_git_mode": "100644",
+      "bytes": 2380
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/action_plan.json",
+      "sha256": "b4d5e260123c1ac2c1a1d238a5410a656394b2730c7ad923a2bd10501bfe3687",
+      "source_git_blob_sha": "e4eccfa335b6faf07e3601857fcd74a3f6c26791",
+      "source_git_mode": "100644",
+      "bytes": 3582
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/analysis_summary_card.json",
+      "sha256": "9328043f7ce4cebb38c8857f4f3ec57069b756258463f17bd4ef9e6c2187c99f",
+      "source_git_blob_sha": "2dab6ae94fb280434aec29db77f01f252cac1950",
+      "source_git_mode": "100644",
+      "bytes": 3574
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/batch_editor.json",
+      "sha256": "90e6d5cd956ec04da335d98736d117cf6ddbcd20631fb2cf418ee5f9dbe94a10",
+      "source_git_blob_sha": "bbda886cd3644837ffcc98df418bfae18e0ba047",
+      "source_git_mode": "100644",
+      "bytes": 7248
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/before_after_comparison.json",
+      "sha256": "19032530744aad3e4096570ef35494926be0c983b974f151e3a18549c6a7de7b",
+      "source_git_blob_sha": "b0341f70ca39f572b4ebf8664299c3752ddf4672",
+      "source_git_mode": "100644",
+      "bytes": 4650
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/calendar_event_compose.json",
+      "sha256": "40c6bd76bcafd042d6e6e7857dca61c9f60a811f53166f04b4d2f8b8db207198",
+      "source_git_blob_sha": "b8edeee713464d501ec0e1645ba1bddd33ca0a79",
+      "source_git_mode": "100644",
+      "bytes": 4368
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/canvas_report.json",
+      "sha256": "d449cdd8126ac710bad4a3a4564e9c6b406f00c1a109f1ed08df78e1d950d441",
+      "source_git_blob_sha": "110cbc3450e0f2dae1a818bef4147d729c738064",
+      "source_git_mode": "100644",
+      "bytes": 3561
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/chat_compose.json",
+      "sha256": "dbf86bc9eb096bc8135cb539343d347578d249460d339d177b504175c7832a3e",
+      "source_git_blob_sha": "0b60b8852d095261aa1048b5a794ac117dccdd13",
+      "source_git_mode": "100644",
+      "bytes": 3372
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/chat_conversation_list.json",
+      "sha256": "d75cca0e19530e475b7002fb69ff9d4b2efa582447bdf1bec308bea2f4082a44",
+      "source_git_blob_sha": "cd36d4f8245985dde8bb0c79420cad08523d5e35",
+      "source_git_mode": "100644",
+      "bytes": 3225
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/comparison_matrix.json",
+      "sha256": "99df241951a57767505e96b864a726edf2e5313c208d0d176bdca5593da37c28",
+      "source_git_blob_sha": "d79ea5f79103603c0fbe922b54af6b12b9c3d813",
+      "source_git_mode": "100644",
+      "bytes": 4988
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/complex_confirmation_card.json",
+      "sha256": "1ef389ae710b3281862e13a7a4864f2ea0e6e79fa18ff65a14b5a3a90ac93380",
+      "source_git_blob_sha": "ecd04c731689935c217e9d2b92d0544336ebccb4",
+      "source_git_mode": "100644",
+      "bytes": 2355
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/contact_list.json",
+      "sha256": "e295e9955ff852c4ef7bd901040d88d7589135eb00bbafc7c39fc89f42e7a385",
+      "source_git_blob_sha": "d9bed8197113aa2dd3e8ebdd13a434821c30d6f0",
+      "source_git_mode": "100644",
+      "bytes": 1879
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/delete_surface_example.json",
+      "sha256": "8af9b0e8f613c13a1395d546910ce8cf768d719dfa13a29aafa9f9e687766f97",
+      "source_git_blob_sha": "6c0b5ce8165327d4dace31f7f3549d510ab93256",
+      "source_git_mode": "100644",
+      "bytes": 106
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/detail_modal.json",
+      "sha256": "c5cf6aa80dcbbe2654ab39324577e26b059c30d7b81e57c74df63fde19a298d5",
+      "source_git_blob_sha": "f90d17fa47f925dedad9093eff4eb92a4ba66eea",
+      "source_git_mode": "100644",
+      "bytes": 5669
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/drive_file_compose.json",
+      "sha256": "37ef2af846845741b88da6fac7087722db1d7b6d64ba8ce246f977b43fda1db6",
+      "source_git_blob_sha": "908951b03aee80d67fc646e52a3f7c22d5087f75",
+      "source_git_mode": "100644",
+      "bytes": 3666
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/drive_file_list.json",
+      "sha256": "3aad57240e9fdec913ce0cf666a26e797ccfd1058cf0085e6dfb244cfe83300f",
+      "source_git_blob_sha": "d96e94c9576513f1132e64c75d060bc3fea108a7",
+      "source_git_mode": "100644",
+      "bytes": 1902
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/email_compose.json",
+      "sha256": "a02ee94add76da16d07bb58295c393dc26c27fce5ca07b449ffc2badd53a3b7b",
+      "source_git_blob_sha": "99517df024c3ed5f58e0f41732f605fdbfe4a354",
+      "source_git_mode": "100644",
+      "bytes": 3381
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/event_list.json",
+      "sha256": "cba992ba60d203dfd1abdb82fb7f1cd219b254bce1cd2d83a6dbb660f334cdd3",
+      "source_git_blob_sha": "c9eb5aac90522362e4e68422d2ac896d334e5b82",
+      "source_git_mode": "100644",
+      "bytes": 5286
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/iframe_dashboard.json",
+      "sha256": "c90780c3ab28001a42ada9249309b3fcd1632f92995ed18c7c57af3e41c96025",
+      "source_git_blob_sha": "25b718d51d8da0894772f50789c9c448f500f654",
+      "source_git_mode": "100644",
+      "bytes": 5322
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/image_report.json",
+      "sha256": "d7cd5f1c1d27376afef989bdcfbbfb4e8293431afc97a6978cc8ed69fe15688e",
+      "source_git_blob_sha": "01f30c30e8da7aec2f111493de27068213940196",
+      "source_git_mode": "100644",
+      "bytes": 2921
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/interactive_form.json",
+      "sha256": "24300df9570ce9f879fd2827904054506618657e5b72e8848f354cd83bb260bc",
+      "source_git_blob_sha": "83d24ccdb4b0c96fc58a33c9240cf14d8da49ab3",
+      "source_git_mode": "100644",
+      "bytes": 5507
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/maps_place_card.json",
+      "sha256": "1bdf75e93525696a60a53a58986067d2811e77b825a9f0600a3428f2f5f87f7a",
+      "source_git_blob_sha": "04f6701b149b7255fd4a009e055a8ed0206a7302",
+      "source_git_mode": "100644",
+      "bytes": 3983
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/profile_analysis_dashboard.json",
+      "sha256": "13c2c3845991a3232e544cd092bdb5c4ff5b1b9b20b7498c88dfddf708ea5f0f",
+      "source_git_blob_sha": "1618030386bae1c0708d2a95b1bd2505b2454068",
+      "source_git_mode": "100644",
+      "bytes": 6159
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/ranking_table.json",
+      "sha256": "e6eb94d69bb5dffa72fce477cdef55a06df5dfb5ac8c8dbd0b09c36e18495aa7",
+      "source_git_blob_sha": "5e7e3b365e2b51ff48642f4c358d24d279199692",
+      "source_git_mode": "100644",
+      "bytes": 4207
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/status_dashboard.json",
+      "sha256": "a06bc8653230793da8f0676a1940661d66673326bee69d1463e835b2e49adf64",
+      "source_git_blob_sha": "7ec13bc20e6f7f0a9f35c1d26da81a4ce9a1753d",
+      "source_git_mode": "100644",
+      "bytes": 3246
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/suggestion_chips.json",
+      "sha256": "e73718e11ad369c24273cc707037cbe583602d402cb11ec1794908f1fb71a147",
+      "source_git_blob_sha": "77da7a5f637a849464e0276eabd46f59b1b571e6",
+      "source_git_mode": "100644",
+      "bytes": 1814
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/examples/0.9/tabbed_comparison.json",
+      "sha256": "a8980f090f78353ca8c6e33b3aab6be8522ad4f524b396e6648f7278d141d6e6",
+      "source_git_blob_sha": "ae59b2ff23e399661638edfb89d502ebdf3077ed",
+      "source_git_mode": "100644",
+      "bytes": 3987
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/fast_api_app.py",
+      "sha256": "9b8b84402517a0d657d4c61dc5ae0d278133d46c91eb8abe687b7d083bf91dea",
+      "source_git_blob_sha": "feada1f0a1e144fb670c65b63b85c30edb796191",
+      "source_git_mode": "100644",
+      "bytes": 368038
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/part_converters.py",
+      "sha256": "6b6deac64fd220f8c2c26bf44a74e0cf0b8da20c1bbb14052c92bb1d805bc0ee",
+      "source_git_blob_sha": "ed2173d833be14d443c963d9ae3c809f33358999",
+      "source_git_mode": "100644",
+      "bytes": 15456
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/pyproject.toml",
+      "sha256": "98843dfd380125377ff48c3c64bf2b7b11b23d0f13ec2b3724a8d4a86ff7bd9f",
+      "source_git_blob_sha": "6766e9ce2c9abea1038e150314aa537d998a13d4",
+      "source_git_mode": "100644",
+      "bytes": 224
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/requirements.txt",
+      "sha256": "c8bce0fbf1d833fd17e8d00e1f77f0c9f45df80cff675569d6b40190ada2324f",
+      "source_git_blob_sha": "093a5389506683067c7a3ad7556ab1fc85d51120",
+      "source_git_mode": "100644",
+      "bytes": 1499
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/amplify_data.py",
+      "sha256": "cd9970d03916bb56e1094784317e544ed453ef8ae44bd0c9bf5d947c6834756e",
+      "source_git_blob_sha": "9e62bc54ebbfa9e024187d6506e671477964c5ef",
+      "source_git_mode": "100644",
+      "bytes": 21126
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/build_data_catalog.py",
+      "sha256": "38967f6b60389fffcd04d4202b671dcc88729fa11d55a262b156cabfbea112d1",
+      "source_git_blob_sha": "e2b0cf440097fcade5a7f28d9dfb3030c442e02a",
+      "source_git_mode": "100644",
+      "bytes": 9970
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/cleanup.sh",
+      "sha256": "a65b53e8d9781c93719e0ec1317b35d71a18aa4a153881c94dbdcb4e01634787",
+      "source_git_blob_sha": "18394e840e5218ce597d1a7acf73fc3b0cf24947",
+      "source_git_mode": "100644",
+      "bytes": 29758
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/create_managed_agent.py",
+      "sha256": "e201c9fa0aec26d202cb00e4bb159cc9b8d68e5fef7577bae2ba487c46984d5f",
+      "source_git_blob_sha": "5fe3e71a805cee715881850b8087bdfc3bb85f96",
+      "source_git_mode": "100644",
+      "bytes": 6762
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/dep_smoke_test.py",
+      "sha256": "1fbb74bd37b323d576e2d29b41d2f782355eda0d72cda19647d8677bc3b306e2",
+      "source_git_blob_sha": "8ca55fc18742ccd3c13acaaeb8f7ea12e7a89324",
+      "source_git_mode": "100644",
+      "bytes": 4718
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/generate_and_upload_external_files.py",
+      "sha256": "ea6947a4aafb9dfa2509613576f4bbebf81343474e823a68257cffadac656a70",
+      "source_git_blob_sha": "bc70ebbf2e6e5a5c6d20dc8f9a305e4715f81b27",
+      "source_git_mode": "100644",
+      "bytes": 49997
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/managed_agent_instruction.txt",
+      "sha256": "6a9b1b4f4349c1030981d1a7109ad4a582cdfaea15b5af3df3af5e40b9cc4b7f",
+      "source_git_blob_sha": "fb3424450f10d9500d782c377c4ad0c314d2231b",
+      "source_git_mode": "100644",
+      "bytes": 7888
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/preflight_check.py",
+      "sha256": "42257adfe899e3f56d68cd93f4ff5459176a0d7895d3c3008c0c4a6ffde457fe",
+      "source_git_blob_sha": "41bbb7b017a839a05d9dd1bbc842e2ceb644b3d2",
+      "source_git_mode": "100644",
+      "bytes": 9721
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/register_agent.py",
+      "sha256": "02947a49415596d63557413940f9a3d0ead13bb99b29bd7f8edc2728d0fbee8f",
+      "source_git_blob_sha": "eae4a3b314ea9ae1b4f9bc74788a3fc115f9dbb4",
+      "source_git_mode": "100644",
+      "bytes": 7547
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/setup_datastores.py",
+      "sha256": "fbc1505ad70efe7953eb567863ebfb31211c5faddc0f274b287af2adf5afc4b1",
+      "source_git_blob_sha": "dd7cb18d58dea22dc3e508d69551e88a5f8eaff0",
+      "source_git_mode": "100644",
+      "bytes": 13167
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/setup_fs.py",
+      "sha256": "d0fbedfe9ea351240a9ed3d62ce343ac2475235f3d4768b8e8bda4099e5cb6ed",
+      "source_git_blob_sha": "3c7f48360890ec6db8a2ae94d567b8687c80f443",
+      "source_git_mode": "100644",
+      "bytes": 4309
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/validate_csv.py",
+      "sha256": "fd8bf65fbe6257497014d760680e47e1b72bb54b0c6b63fc98edcd5968c67838",
+      "source_git_blob_sha": "1f5cdebd3d8042f22c99accb77fecd0f8feea8fa",
+      "source_git_mode": "100644",
+      "bytes": 3116
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/verify_and_heal.py",
+      "sha256": "0331ed46000bbcd11e9b9e900a2addea9dadf772ebe90feeb42a414531c5e74e",
+      "source_git_blob_sha": "addf2e8f511e4f6706d941c473684b441057e3a8",
+      "source_git_mode": "100755",
+      "bytes": 62727
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/scripts/warmup_managed_agent.py",
+      "sha256": "71594cf123a20800037f6c793694650327730f5d9b8cba03e0bbe3e64adcb63d",
+      "source_git_blob_sha": "f27d408375deec8f9b010647c208920f807af757",
+      "source_git_mode": "100644",
+      "bytes": 5217
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/setup_and_deploy.sh",
+      "sha256": "d46bbd1e498ab2f572d831c46ab5cf1731d3d2fddb9697a7a23e19293f734899",
+      "source_git_blob_sha": "439e74ed2388d0e06294022fe7a14ed6be7cc52e",
+      "source_git_mode": "100644",
+      "bytes": 117595
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/tools.py",
+      "sha256": "555d2a2a00cf22259a5e4a029e75d71346e7bd113cbd26f8bcb10e4ed6166d40",
+      "source_git_blob_sha": "7ded1083d402a7b6891af2f7651f6233e89c1529",
+      "source_git_mode": "100644",
+      "bytes": 241714
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/.gitignore",
+      "sha256": "5a8f8f2ac10b8052f4cf3d77a7de1831907daf71a83ab346e175878698132ab7",
+      "source_git_blob_sha": "df1ba037f1964a6439a03366b1d8816a64e9d2dd",
+      "source_git_mode": "100644",
+      "bytes": 44
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/assets/bgm/bgm_ambient.mp3",
+      "sha256": "a2c1f625a4f84c8adfba7c5d7e3ec531d1b69d127e453b1b32ed9b1da9f307df",
+      "source_git_blob_sha": "a2521b2184e40661f2f16c015aa51d518467c466",
+      "source_git_mode": "100644",
+      "bytes": 120599
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/assets/sfx/sfx_click.mp3",
+      "sha256": "f9c645b9d866f3f27574bd35d8887fb6aed3477cbb8efcb1354b38a91e2fbe5f",
+      "source_git_blob_sha": "da69483e4a2cdbde9d2dfdc1026d270d0409d999",
+      "source_git_mode": "100644",
+      "bytes": 1271
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/package-lock.json",
+      "sha256": "ec62261663704117aaf55e3f48c968db409e9f47b7350afab141315a6cd0f3ae",
+      "source_git_blob_sha": "b0817b7139cd8351f2d383022920c2c54a612eec",
+      "source_git_mode": "100644",
+      "bytes": 140979
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/package.json",
+      "sha256": "4ec6bb0af4925e13d3dd00f23a6d79770c30d89cd57e113ffaaa10e2b2a6d251",
+      "source_git_blob_sha": "65acecdd9f5694aff861819655aa54b9c7d90637",
+      "source_git_mode": "100644",
+      "bytes": 525
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/remotion.config.ts",
+      "sha256": "07250d27d28bb11323d21ffb29c8ac098871be4879b9c823cb3e4bd70248d9e2",
+      "source_git_blob_sha": "c298677ed072b6e12006ef2133e8dcf74e326b05",
+      "source_git_mode": "100644",
+      "bytes": 852
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/scripts/build_video_manifest.py",
+      "sha256": "593c4e8631df8f187270cf224017773af9fc469e474d31436ac1151cdb404f39",
+      "source_git_blob_sha": "3cdaeb220ac52d7e59133692c444bc1371c2fec9",
+      "source_git_mode": "100644",
+      "bytes": 18285
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/scripts/ensure_fonts.py",
+      "sha256": "df5bff698d4356bf9ed31d347d73879967ea05c5e99e69ccf347d9c89b14db4f",
+      "source_git_blob_sha": "8be46605ed8d45e0485e06f5b379494b8a455da8",
+      "source_git_mode": "100644",
+      "bytes": 10379
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/scripts/generate_bgm.py",
+      "sha256": "1896571236d818a1e15872fe8406ff5c609b3cc94b3bc7a9fba475d74c227bd7",
+      "source_git_blob_sha": "0d7d0434f55c1acc8db33a6fa19a7ec27d4ab1a5",
+      "source_git_mode": "100644",
+      "bytes": 15776
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/scripts/record_ge_web.py",
+      "sha256": "0f6737f98dbf1b56975bbce82b111fb2e6f1320136fcb4b041bf397a02e927a6",
+      "source_git_blob_sha": "649f215d6d4db5ee4c8d54d2dd3181660c42583f",
+      "source_git_mode": "100644",
+      "bytes": 83228
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/scripts/synthesize_tts.py",
+      "sha256": "c849d93409a92bb0782aed5e5a92d2a06125ab74c86b0594f3a33407ef651135",
+      "source_git_blob_sha": "4fbf39673bfaf62da937c33d86d77b39bdeb2605",
+      "source_git_mode": "100644",
+      "bytes": 73346
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/scripts/upload_to_drive.py",
+      "sha256": "55a891b5c23376ca2ddac4647e4840d42fb74e22f4f01930c59a42d60b1f7be9",
+      "source_git_blob_sha": "87804980554681e5b74b1f6d85f03e0289d91cf6",
+      "source_git_mode": "100644",
+      "bytes": 51809
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/DemoHighlightReel.tsx",
+      "sha256": "f3a9782b5883fd675211d35a969fa637a7d54239831c02f3329af445a888397c",
+      "source_git_blob_sha": "d665e9e6e336669ad0887cd2ab7295a70a0bdf4a",
+      "source_git_mode": "100644",
+      "bytes": 9590
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/Root.tsx",
+      "sha256": "92b3ca099c9de24b63673910106799912d99267ad87435ea46ce2ffd9ef7a6cd",
+      "source_git_blob_sha": "221659964eb7e2535519470a063e09cd9509ef9d",
+      "source_git_mode": "100644",
+      "bytes": 4271
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/components/ActiveScenarioBadge.tsx",
+      "sha256": "b853d0e52bffdf486de2dd322ed8f881df68779de8d8c23d143455380dc2d8b6",
+      "source_git_blob_sha": "7298416f4d8fa4e36960fd20847834efb14c49f1",
+      "source_git_mode": "100644",
+      "bytes": 2492
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/components/AudioMixer.tsx",
+      "sha256": "c77de64d3e1f9f74a78d034636ef82481068cd274081e842a6bf7c36eacbd443",
+      "source_git_blob_sha": "85e65aa5807bd38f4a3fa19739434f8a74850e4c",
+      "source_git_mode": "100644",
+      "bytes": 2770
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/components/BrowserMockup.tsx",
+      "sha256": "fcf1d4482bd048510fb622a3c01e2525dda4093c0c6e8dacd8a4dab899e01093",
+      "source_git_blob_sha": "a88b3f8a20489eb33f4e9d3d4a05708aab1e27ab",
+      "source_git_mode": "100644",
+      "bytes": 3297
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/components/DynamicCamera.tsx",
+      "sha256": "50a47d085948eed252751faf39ab1f966e1d5461773426d04ca914eeee15dab7",
+      "source_git_blob_sha": "b92a9b72c80c42fe367e414978350a26aa38f774",
+      "source_git_mode": "100644",
+      "bytes": 2925
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/components/FastForwardIndicator.tsx",
+      "sha256": "eb1ca6916a64e66ef906aa435f5d003eeab9d9edf0a7e5ad603bdd5f589faef2",
+      "source_git_blob_sha": "a0f9009364d3b6c328d015f36f9b8b4610660be1",
+      "source_git_mode": "100644",
+      "bytes": 1561
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/components/Subtitles.tsx",
+      "sha256": "36abe9af1f90bcfb7a9b535b4e23cfa33f6fd010b5f4c455bdaceed2d88bdba1",
+      "source_git_blob_sha": "478e12417ea7b4f19188e18c540ea319a1b03f6d",
+      "source_git_mode": "100644",
+      "bytes": 2434
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/components/TitleCard.tsx",
+      "sha256": "29ffde14968e0e50c00174f1feb31a6721f9085b47045a0c0bacc88cd374a502",
+      "source_git_blob_sha": "5aa31efbc303f5eca833015cfe9bd3e9ea5f26a8",
+      "source_git_mode": "100644",
+      "bytes": 14802
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/index.ts",
+      "sha256": "f37d17385f823458c1df2d8c787d1fd50e576cad2e82889b17d66b04e1c681fb",
+      "source_git_blob_sha": "0f21f7b647241dada9836bc00f6fbd9835b17cfa",
+      "source_git_mode": "100644",
+      "bytes": 698
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/manifest.json",
+      "sha256": "b673e1dff18daa21712da2a6277b578a0668603cc5a9db37e29c21ab3df26c9c",
+      "source_git_blob_sha": "f8e48f5004b8da25b744ae8277ce8e4264e9672f",
+      "source_git_mode": "100644",
+      "bytes": 19875
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/styles/theme.ts",
+      "sha256": "80889569a0fdc13efa3374a2d6b144d821d9da14030996c0a6a5054cee7934b3",
+      "source_git_blob_sha": "3ddf53e5f9c7b07db18064c3a394083fc0d84956",
+      "source_git_mode": "100644",
+      "bytes": 2496
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/src/types.ts",
+      "sha256": "d3fc427d0b0fabc5892bdeca50eb1427a03a9592806d903d48d89305f31cb749",
+      "source_git_blob_sha": "dc9cff01178c26f24c27344d717ea06d026ff63f",
+      "source_git_mode": "100644",
+      "bytes": 2135
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/video/tsconfig.json",
+      "sha256": "a29cf3bac3443773db7b4e2b5c83872261b9c432208a80e18930cd546e2e8817",
+      "source_git_blob_sha": "487a220a1f790c420467f001e331fd09a30053ee",
+      "source_git_mode": "100644",
+      "bytes": 468
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/viewer_app/Dockerfile",
+      "sha256": "ffd37759509195b130d00df2cb7975c06a8362073a2cf3729925abd01ca77e89",
+      "source_git_blob_sha": "487edb78e8875bffc0cdf5595e6e70ab5520d054",
+      "source_git_mode": "100644",
+      "bytes": 331
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/viewer_app/main.py",
+      "sha256": "16710fecec394b308bed7b7a1463a63f31d82a3106b9ba5bf0e72d516853200d",
+      "source_git_blob_sha": "ebc874b745574ff91140cf2ea168d6fcfcb14c34",
+      "source_git_mode": "100644",
+      "bytes": 12893
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/viewer_app/requirements.txt",
+      "sha256": "440ddc7b6b905f109bc283fe6197d77261badb617d923ae549d765f2fed9c174",
+      "source_git_blob_sha": "af59153d9a9dafc356995df2ce180b142b377ceb",
+      "source_git_mode": "100644",
+      "bytes": 124
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/viewer_app/templates/browser_view.html",
+      "sha256": "a662573fe6e8a044e0b9bbf9d60bfd30019507f0e34a06dd0bbd5f067318f1de",
+      "source_git_blob_sha": "b37b2be59546fdfa0039a41bd3796a2a52802da3",
+      "source_git_mode": "100644",
+      "bytes": 5318
+    },
+    {
+      "source_path": "search/gemini-enterprise/ge-demo-generator/skills/ge-demo-generator/templates/viewer_app/templates/viewer.html",
+      "sha256": "6345ba875b628ccfd6150df0a3530e5a240cec847d4f994bae7802b9c8f9d3fa",
+      "source_git_blob_sha": "57f26b0c97d131ca11a9cc95115d623eaa31888d",
+      "source_git_mode": "100644",
+      "bytes": 73220
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

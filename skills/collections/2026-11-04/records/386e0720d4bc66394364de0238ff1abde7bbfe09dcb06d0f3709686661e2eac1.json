@@ -1,0 +1,78 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-nf-core-sarek/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-nf-core-sarek/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-nf-core-sarek/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:22:16.757112+00:00",
+  "source_git_blob_sha": "f6b1752d984ea0884f643a68315d55e337ff5c33",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-nf-core-sarek",
+  "description": "Runs FASTQ-to-VCF germline and somatic variant calling via the Nextflow nf-core/sarek pipeline pinned to -r 3.10.0 — builds the samplesheet.csv (patient, sex, status, sample, lane, fastq_1, fastq_2), runs bwa-mem/bwa-mem2/dragmap alignment plus GATK4 MarkDuplicates and BQSR against the GATK GRCh38 resource bundle (dbSNP, Mills/1000G indels), and selects callers — explicitly correcting that sarek defaults to Strelka when --tools is unset (pass haplotypecaller for GATK best practice or deepvariant for CNN accuracy), with a non-Nextflow manual GATK4 fallback. Use when the user wants a variant-calling pipeline, FASTQ to VCF, germline or somatic SNV/indel calling, nf-core/sarek, GATK best-practices alignment-to-VCF, or BQSR/HaplotypeCaller/Mutect2/DeepVariant; annotate hits with alterlab-clinvar/alterlab-gnomad/alterlab-cosmic, parse VCFs with alterlab-pysam, store at scale with alterlab-tiledbvcf. Part of the AlterLab Academic Skills suite.",
+  "sha256": "2b01a269380430006a32991d7690ce09de24d0b2a0648f9446e6d69a9aecb85c",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-nf-core-sarek/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-nf-core-sarek/evals/evals.json",
+      "sha256": "264241d6c7f46fd5dad75ab7ca0b6e0c4d303c78d362717e07f5bd97dd28715b",
+      "source_git_blob_sha": "3f10c606d4d9a41ef040809b4630726867500f3f",
+      "source_git_mode": "100644",
+      "bytes": 6665
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-nf-core-sarek/references/caller_accuracy.md",
+      "sha256": "592bf2b980837c002e96265f27fdb47df33828960c6c6e01b9be69fb0a245e7d",
+      "source_git_blob_sha": "8d4ba86aabbd0a4823ebb88e92a34686eb0c2c0c",
+      "source_git_mode": "100644",
+      "bytes": 2362
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-nf-core-sarek/references/manual_gatk4.md",
+      "sha256": "cbc0ab790fef63747384bc9a1e5c7a18c113daf541b09c6003893f3be40a8fa7",
+      "source_git_blob_sha": "64bc374a6e25a788f8ddade2d3781c6e0d8203b8",
+      "source_git_mode": "100644",
+      "bytes": 3120
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-nf-core-sarek/references/samplesheet_schema.md",
+      "sha256": "43139bd5f70ee6a82a0b4c97a78cb48a48b345e460f8afa7c69fbaf5c7ca5949",
+      "source_git_blob_sha": "4e30bc0f0a7ac7ab13002668c8df57ad58821afb",
+      "source_git_mode": "100644",
+      "bytes": 2879
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-nf-core-sarek/references/usage_3.10.0.md",
+      "sha256": "a98867e1e28ac1bde5976525762d0bf4760665aa01757cceef87fce89e5f8784",
+      "source_git_blob_sha": "62a516927575e4323827ef68a15c73e497ba6496",
+      "source_git_mode": "100644",
+      "bytes": 4859
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-nf-core-sarek/scripts/make_samplesheet.py",
+      "sha256": "62ce399252e19e3904b7af0434ef8c0202224c3a60bf3d54a42d9db247bab9e6",
+      "source_git_blob_sha": "7fba1db7a28653c41a88f82f7c0d8c843bb0958a",
+      "source_git_mode": "100644",
+      "bytes": 7196
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

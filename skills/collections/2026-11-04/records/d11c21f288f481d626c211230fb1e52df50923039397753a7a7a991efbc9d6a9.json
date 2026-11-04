@@ -1,0 +1,88 @@
+{
+  "id": "OpenSenseNova/SenseNova-Skills@004a2426fa092097d65ac9233ca0bcb2be793f57:skills/sn-search-code/SKILL.md",
+  "repository": "OpenSenseNova/SenseNova-Skills",
+  "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills/blob/004a2426fa092097d65ac9233ca0bcb2be793f57/skills/sn-search-code/SKILL.md",
+  "source_path": "skills/sn-search-code/SKILL.md",
+  "source_commit": "004a2426fa092097d65ac9233ca0bcb2be793f57",
+  "retrieved_at": "2026-11-04T15:27:47.499829+00:00",
+  "source_git_blob_sha": "ba68592d2ec999c866e0bab4bcd97116b16989dd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6017,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:profile:简历解析",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sn-search-code",
+  "description": "用于查找代码示例、开源项目、GitHub Issue、技术问答、开发者讨论、HuggingFace 模型/数据集/Space。",
+  "sha256": "4ec94c50222c00c3bf026b430c50dcb1c23af469f7080f5a14c880a13e0d3d39",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/OpenSenseNova/SenseNova-Skills/004a2426fa09/skills/sn-search-code/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/sn-search-code/requirements.txt",
+      "sha256": "5e001466b9dac8aea97b90a9fe6a13d696c875ceca9aae7a5722c2f9665e2404",
+      "source_git_blob_sha": "6ecf62066b006f055be7a3f80862a9a2a6e0b8fe",
+      "source_git_mode": "100644",
+      "bytes": 12
+    },
+    {
+      "source_path": "skills/sn-search-code/scripts/github_search.py",
+      "sha256": "4900b6fb52c087f0a1e156d5ee7ff2cd575f88efee9a52c23a988bc3c0e8b13d",
+      "source_git_blob_sha": "5854161820c0f4afbb8be39115634aca27a425a6",
+      "source_git_mode": "100644",
+      "bytes": 3206
+    },
+    {
+      "source_path": "skills/sn-search-code/scripts/hackernews_search.py",
+      "sha256": "041239765f5df1adb639b5eb9084f92112f55455a0212e43f4077bc35d44f683",
+      "source_git_blob_sha": "2dc5ba7176688b337a4cfdd0c8d4946bbde1a7b9",
+      "source_git_mode": "100644",
+      "bytes": 2908
+    },
+    {
+      "source_path": "skills/sn-search-code/scripts/huggingface_search.py",
+      "sha256": "d0af43c6a42285a34d5e64339b1ef6af8542f8219e481048ab117ede94eaca66",
+      "source_git_blob_sha": "8681cd45e6cd6b4f01b08abcc612308d6e3f34bd",
+      "source_git_mode": "100644",
+      "bytes": 4365
+    },
+    {
+      "source_path": "skills/sn-search-code/scripts/search_utils.py",
+      "sha256": "84a27a314942e3204a8f917cb554413f1ccb9b9bda84ea74ea6f5e58a12cdcc4",
+      "source_git_blob_sha": "6a9499265964a8f19332072851ddab6703f565e4",
+      "source_git_mode": "100644",
+      "bytes": 4407
+    },
+    {
+      "source_path": "skills/sn-search-code/scripts/stackoverflow_search.py",
+      "sha256": "681ef958df3ae2efa65a52a3b710bf6c95287f39c168e3919cdc5f842d6929d0",
+      "source_git_blob_sha": "91588633310ed1b97c4c7e5a5c9af9e12c973882",
+      "source_git_mode": "100644",
+      "bytes": 2756
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

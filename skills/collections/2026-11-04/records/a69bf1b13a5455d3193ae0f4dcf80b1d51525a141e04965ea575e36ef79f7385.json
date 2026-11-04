@@ -1,0 +1,64 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/change-pdf-permissions/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/change-pdf-permissions/SKILL.md",
+  "source_path": "data/change-pdf-permissions/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T18:31:40.814612+00:00",
+  "source_git_blob_sha": "ba39b859369ca7f953ab6814d0c5e83945c73a98",
+  "source_git_mode": "100755",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "change-pdf-permissions",
+  "description": "Change a PDF’s permission flags (edit, print, copy, forms, annotations, etc.) by uploading it to the Solutions API, polling until completion, then returning a download URL for the updated PDF.",
+  "sha256": "411834aa725380d1a767b8dce56296ddec09028d8f6ec9c0ffaff48e0fdc6b02",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/change-pdf-permissions/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/change-pdf-permissions/README.md",
+      "sha256": "8bef31ece3f033e5c2400deacf807ca6211842a5c1fcd9a9edbeebc3fabf8708",
+      "source_git_blob_sha": "72c5ac543c3b4e619610278c57b3497838f5fc4a",
+      "source_git_mode": "100755",
+      "bytes": 1693
+    },
+    {
+      "source_path": "data/change-pdf-permissions/examples/request.json",
+      "sha256": "35b1d9177df6fd83971a786a3eef18fa1ff28fad227263de13bb23b471c0d126",
+      "source_git_blob_sha": "480a2977f8797238122ec6a75f73ae21b4ce4539",
+      "source_git_mode": "100755",
+      "bytes": 322
+    },
+    {
+      "source_path": "data/change-pdf-permissions/requirements.txt",
+      "sha256": "4c5456882e017966e3809763ca5610cb59dfc925f55ad65fd4ff84e1a9fa9f63",
+      "source_git_blob_sha": "6f89372d227fe89810339cb0e477b456a6c61c7d",
+      "source_git_mode": "100755",
+      "bytes": 16
+    },
+    {
+      "source_path": "data/change-pdf-permissions/scripts/change-pdf-permissions.py",
+      "sha256": "7eed7f4fb41413f9d26337b32a55d99eb3738726c21ade821dfd7338de6d719b",
+      "source_git_blob_sha": "75eae0241461d9d5aaaa4140790da33c41b986b7",
+      "source_git_mode": "100755",
+      "bytes": 10059
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,117 @@
+{
+  "id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:scripts/claude-scientific-writer/literature-review/SKILL.md",
+  "repository": "weewrr/Academic-Research-Suite",
+  "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/scripts/claude-scientific-writer/literature-review/SKILL.md",
+  "source_path": "scripts/claude-scientific-writer/literature-review/SKILL.md",
+  "source_commit": "4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66",
+  "retrieved_at": "2026-11-04T16:36:08.086387+00:00",
+  "source_git_blob_sha": "6f7bb8c5efa20d821ecffff10560eb04081cfaf7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-review",
+  "description": "Conduct comprehensive, systematic literature reviews using multiple academic databases (PubMed, arXiv, bioRxiv, Semantic Scholar, etc.). This skill should be used when conducting systematic literature reviews, meta-analyses, research synthesis, or comprehensive literature searches across biomedical, scientific, and technical domains. Creates professionally formatted markdown documents and PDFs with verified citations in multiple citation styles (APA, Nature, Vancouver, etc.).",
+  "sha256": "89c07a723f1be54371d11e0e6d81db2867cfbb97a54ce0b5fc24b1c1468f40da",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT license",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/weewrr/Academic-Research-Suite/4a82a3ba011c/scripts/claude-scientific-writer/literature-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/assets/review_template.md",
+      "sha256": "e9db0f8e00f894fc55c474ca0355a86fd72eb9bb5456e1253e740d3c06e74208",
+      "source_git_blob_sha": "601325b109b6aeda989dcdb6a1b4c4f7d1c71f7a",
+      "source_git_mode": "100644",
+      "bytes": 12982
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/references/citation_styles.md",
+      "sha256": "a62f97c9f1c50da0627033187da5632f9fec00679fc5e8c0e97b217210c0c79b",
+      "source_git_blob_sha": "0a72cab86256bdda3c61f3ad13b02e58e877f6ff",
+      "source_git_mode": "100644",
+      "bytes": 6112
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/references/core_workflow.md",
+      "sha256": "3e21d3a014a156e709550a5a79fccaa222a5db23e6309dce869619d8cba6c007",
+      "source_git_blob_sha": "e3f229e209fcd5ef2a6fb1de975d43ce39f7a96d",
+      "source_git_mode": "100644",
+      "bytes": 9923
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/references/database_strategies.md",
+      "sha256": "199c3b8e08c4df550ef71bf30667cfd70ca76f32e8c7121d35082b622494b660",
+      "source_git_blob_sha": "45025a6d9c9faf1a5ae86d4fd100f123b446ef2a",
+      "source_git_mode": "100644",
+      "bytes": 15491
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/references/example_workflow.md",
+      "sha256": "56d9c06599269cc24648762a0390b4762ea1c1a2386c3c8b28daa62360ea0b6c",
+      "source_git_blob_sha": "3414d5d804081b8858513044f47f5d4b1fc2713f",
+      "source_git_mode": "100644",
+      "bytes": 2332
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/references/search_and_citation.md",
+      "sha256": "b2c5628b14cd531931d25264d428c75a252ce0961d6e74e927fd72e13bc20bed",
+      "source_git_blob_sha": "52a9ba5ce757d52f10557fad1dcb366f2e256fe6",
+      "source_git_mode": "100644",
+      "bytes": 5698
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/scripts/generate_pdf.py",
+      "sha256": "dd561948e30101cda0955762a38f463b4ac588b13082b5717b938c3c1d772da3",
+      "source_git_blob_sha": "b9cc7dd3814a67bff0cbe6a6021fb0782696c909",
+      "source_git_mode": "100644",
+      "bytes": 5410
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/scripts/generate_schematic.py",
+      "sha256": "7bdeb854d659c9a981c26af67132222643d65ee1535882dbfb5f00711d26dc81",
+      "source_git_blob_sha": "642465594e3ee8bd1587e8778e26235def7a00ae",
+      "source_git_mode": "100644",
+      "bytes": 7459
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/scripts/generate_schematic_ai.py",
+      "sha256": "62f72a19a526c9df7843cbdd32936e5252975af6af8725a0c1ac365f6c345913",
+      "source_git_blob_sha": "3e3e475ffa4d035ba6e1cb0aaf9b13ade699f7c6",
+      "source_git_mode": "100644",
+      "bytes": 33517
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/scripts/search_databases.py",
+      "sha256": "4b572895633b765a0f0214ec455149dd6282c657f5659793213687003f3fa630",
+      "source_git_blob_sha": "19081cdca02a02cffc7dae48b11b3fd70e9b6a21",
+      "source_git_mode": "100644",
+      "bytes": 9036
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/literature-review/scripts/verify_citations.py",
+      "sha256": "ab492d2670865cd3a632024121c7449bb7138dc1ca565fbd0c0e697635104d55",
+      "source_git_blob_sha": "ee6e4d5c07421783d27de70d7413b6a94635fcfb",
+      "source_git_mode": "100644",
+      "bytes": 7050
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,91 @@
+{
+  "id": "oaustegard/claude-skills@4884ed18fd6fdea32a1805c42ef7b0619d133634:plugins/knowledge-and-memory/skills/creating-kb/SKILL.md",
+  "repository": "oaustegard/claude-skills",
+  "source_url": "https://github.com/oaustegard/claude-skills/blob/4884ed18fd6fdea32a1805c42ef7b0619d133634/plugins/knowledge-and-memory/skills/creating-kb/SKILL.md",
+  "source_path": "plugins/knowledge-and-memory/skills/creating-kb/SKILL.md",
+  "source_commit": "4884ed18fd6fdea32a1805c42ef7b0619d133634",
+  "retrieved_at": "2026-11-04T16:22:48.300567+00:00",
+  "source_git_blob_sha": "853672f199552c59f9bc442418c427d9094efc32",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 158,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "creating-kb",
+  "description": "Builds a portable, embedding-free knowledgebase from a set of files and delivers it as a self-contained `.skill` bundle (BM25 index + bundled searcher + query protocol). Use when a user wants to turn uploaded files, a folder, or a corpus into a searchable knowledgebase they can hand to any agent — phrased as \"make a knowledgebase\", \"build a KB skill\", \"package these docs for retrieval\", \"create a searchable bundle\", or references to a `.skill` KB. The output runs anywhere with Node or Python — no model, no install, no network. Distinct from `bm25` (ephemeral in-session search) and `building-github-index` (markdown project-knowledge index).",
+  "sha256": "9feb5d6b72bef1ab2319f7500e87cc3c0f713b882b9f61cfed0144c8f0024b92",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/knowledge-and-memory/skills/creating-kb/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/oaustegard/claude-skills/4884ed18fd6f/plugins/knowledge-and-memory/skills/creating-kb/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/creating-kb/CHANGELOG.md",
+      "sha256": "b8ff5276542ca5baafceeb3f461276baa3302d875cee771ad86d616f5c18475d",
+      "source_git_blob_sha": "b9741a3c8753a83f1a22490d4cd92285594bba4c",
+      "source_git_mode": "100644",
+      "bytes": 387
+    },
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/creating-kb/scripts/build_lexkb.js",
+      "sha256": "66e70a8a90d3727c4b52373c593b9b4dbee4df0222669bd3f3e6531e73d325f1",
+      "source_git_blob_sha": "8a74aadb70d708d5699c89eeaa781745a23cbdb3",
+      "source_git_mode": "100644",
+      "bytes": 8348
+    },
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/creating-kb/scripts/bundle_SKILL.md",
+      "sha256": "da6bbe950665b3c1f736a98f9c2cecffb4452dd809668e6c16b38fe35eec4139",
+      "source_git_blob_sha": "7b087c4d0f9c8931696fcfc975aed0d5f1e27229",
+      "source_git_mode": "100644",
+      "bytes": 5936
+    },
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/creating-kb/scripts/search.js",
+      "sha256": "c9c1a5e6f0edfadc53a37a170262d0ffd70e67545d09c6813aad1324904be21d",
+      "source_git_blob_sha": "a24ea18d5cee86ac7f3c203648f0d54f0e9cf1ed",
+      "source_git_mode": "100644",
+      "bytes": 13838
+    },
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/creating-kb/scripts/search.py",
+      "sha256": "6716cc7c7634006148f19772bd017768988226293c9f0b94cac861f054085175",
+      "source_git_blob_sha": "7c593a22b1297b13fa22f76d13632b84ea6e39b2",
+      "source_git_mode": "100644",
+      "bytes": 16518
+    },
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/creating-kb/scripts/zipstore.js",
+      "sha256": "a111212d5fdea681f955fbb9638555055aae6acd250cbedbfe26875abf096887",
+      "source_git_blob_sha": "cf3c3aaa49ff3f2bf0681b3749f1bd3d005ebc9b",
+      "source_git_mode": "100644",
+      "bytes": 3964
+    },
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/creating-kb/test_parity.py",
+      "sha256": "7e3b78c4bf6d3202bd5088252bba252087c5f511b89428afdaad4f91c4dcb339",
+      "source_git_blob_sha": "95053a0322571bb53ced6a54ae0b34986eca1300",
+      "source_git_mode": "100644",
+      "bytes": 4479
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

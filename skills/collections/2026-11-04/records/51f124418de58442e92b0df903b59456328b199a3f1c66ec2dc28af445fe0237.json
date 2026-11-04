@@ -1,0 +1,81 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/methodology/alterlab-test-selection-guard/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/methodology/alterlab-test-selection-guard/SKILL.md",
+  "source_path": "skills/methodology/alterlab-test-selection-guard/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:54:59.289395+00:00",
+  "source_git_blob_sha": "db07f641a2839e91ea74be927a9a7b16286ebcfd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-test-selection-guard",
+  "description": "Enforces statistical-test selection as a discipline, holding the Iron Law NO TEST CHOSEN AFTER SEEING THE P-VALUE: routes the choice through a fixed decision tree (outcome type -> groups -> paired? -> normality) terminating in named tests (t-test, Mann-Whitney U, ANOVA, Kruskal-Wallis, Wilcoxon, Friedman, chi-square, Pearson/Spearman, regression), gates interpretation behind a mandatory Shapiro-Wilk/Levene/linearity assumption check, blocks test-shopping with an Excuse-vs-Reality table and Red-Flags-STOP list, and applies a 3+-tests escalation gate forcing Bonferroni/FDR correction or an exploratory label. Use when choosing or switching a statistical test, asking which test to run, dropping a test after a non-significant result, or running many tests hunting for significance. For executing the chosen test prefer alterlab-statistical-analysis or alterlab-statsmodels; for the broader frozen-plan discipline see alterlab-preregistration-discipline. Part of the AlterLab Academic Skills suite.",
+  "sha256": "ffcb95c1ce4b9114a0e601fdc78fb3cd9969ddf8389e20e5f23b7e3a35927eda",
+  "candidate_categories": [
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/methodology/alterlab-test-selection-guard/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/methodology/alterlab-test-selection-guard/evals/evals.json",
+      "sha256": "6f54f56d053e5a11984d129177607a3b796977486f650cc21d6d6eaebf5aa00d",
+      "source_git_blob_sha": "8c68b385f1f5d0ad12107c1a18f8e521f8598c9e",
+      "source_git_mode": "100644",
+      "bytes": 8211
+    },
+    {
+      "source_path": "skills/methodology/alterlab-test-selection-guard/references/assumption_gate.md",
+      "sha256": "2dd95c783451b5cd0ee2ed8c1aa42820ea59e76475e40b97edbbd02920e623dd",
+      "source_git_blob_sha": "021ac5fd4d7b92e32950ffaa319f33394e8a2884",
+      "source_git_mode": "100644",
+      "bytes": 2259
+    },
+    {
+      "source_path": "skills/methodology/alterlab-test-selection-guard/references/decision_tree.md",
+      "sha256": "0be1143a4c425015667dbeba0dc8e992f6c998f08b411192391a771464445087",
+      "source_git_blob_sha": "cad21a0bc05e6b57dbe670f3d84074835ceee0d4",
+      "source_git_mode": "100644",
+      "bytes": 4435
+    },
+    {
+      "source_path": "skills/methodology/alterlab-test-selection-guard/references/multiplicity.md",
+      "sha256": "7a51906f05e6cda06796ce54ef4d63216608d7a634e8bb6fd5d3a3844f3a4d3d",
+      "source_git_blob_sha": "98eb35ba9140a395d27217794d7f2efdc998f081",
+      "source_git_mode": "100644",
+      "bytes": 2247
+    },
+    {
+      "source_path": "skills/methodology/alterlab-test-selection-guard/references/rationalizations.md",
+      "sha256": "24f8be0ea571e48acd831bd110fc19b99eeb056fe9ae4afd5bdebf2ca4f0e2f3",
+      "source_git_blob_sha": "2708c36d413def684587042b279015766bd6c5a8",
+      "source_git_mode": "100644",
+      "bytes": 2844
+    },
+    {
+      "source_path": "skills/methodology/alterlab-test-selection-guard/scripts/test_picker.py",
+      "sha256": "540cd0a05f81a4a979d887a3118a3382891d5cfed4429109e8311fef0b2ac4ae",
+      "source_git_blob_sha": "00fa066dc3eb4ff1a834fc81759f39d58c94926a",
+      "source_git_mode": "100644",
+      "bytes": 8105
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

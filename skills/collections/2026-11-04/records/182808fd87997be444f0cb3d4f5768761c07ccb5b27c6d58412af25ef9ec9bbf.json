@@ -1,0 +1,69 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/grant-proposal/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/grant-proposal/SKILL.md",
+  "source_path": ".claude/skills/grant-proposal/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:34:54.626294+00:00",
+  "source_git_blob_sha": "6ec592e109ae6164ab4a8b0c3dfe765864682c46",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "grant-proposal",
+  "description": "Scaffold a research grant proposal (NSF, NIH, ERC, or foundation) by composing existing primitives — pulls identification strategy from an `/interview-me` spec, delegates the data-management plan to `/data-management-plan` and the facilities statement to `/capture-environment`, and emits a funder-requirements checklist. Use when user says \"draft a grant\", \"write a proposal\", \"NSF proposal\", \"NIH aims\", \"ERC application\", \"foundation grant\", \"specific aims\", or \"scaffold a grant proposal\". NOT a submission tool — produces a draft the user uploads to the sponsor's portal themselves.",
+  "sha256": "d6a837d27e06039089f4cae8e550d5beb2c20ccd3aed08ecf4d7c4cfe6b5f8e3",
+  "candidate_categories": [
+    "information",
+    "interview",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/capture-environment/SKILL.md",
+    ".claude/skills/data-management-plan/SKILL.md",
+    ".claude/skills/grant-proposal/SKILL.md",
+    ".claude/skills/interview-me/SKILL.md",
+    ".claude/skills/lit-review/SKILL.md",
+    ".claude/skills/preregister/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/grant-proposal/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/rules/confidential-data.md",
+      "sha256": "5d00b7ffe675557feb3ebd33c4b40264329d3ed4ae26a4e0f633ff13148502d1",
+      "source_git_blob_sha": "8f310f824586e2129e99638b528b6037e6105b55",
+      "source_git_mode": "100644",
+      "bytes": 6976
+    },
+    {
+      "source_path": ".claude/rules/post-flight-verification.md",
+      "sha256": "486fc81ca1412e9979df63df7bb811338298b205e9e0bea9840745af3dbeda96",
+      "source_git_blob_sha": "e5ec080a83439369faf25846cb989cd1407623dc",
+      "source_git_mode": "100644",
+      "bytes": 7328
+    },
+    {
+      "source_path": "templates/requirements-spec.md",
+      "sha256": "fce068a7d5c1a0804042bd60a5e21e05669a6a8fdff673467e3b091d82ad78e3",
+      "source_git_blob_sha": "51a5e543b20b981481866b1209dbcc9210630869",
+      "source_git_mode": "100644",
+      "bytes": 1094
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

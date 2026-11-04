@@ -1,0 +1,65 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/underwriting-expert/conclusion-interpretation/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/underwriting-expert/conclusion-interpretation/SKILL.md",
+  "source_path": "DianJin-SKILLS/underwriting-expert/conclusion-interpretation/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:37:16.649991+00:00",
+  "source_git_blob_sha": "3e79332d14e7ba168812203a0f449974e8c58cbb",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "insurance-underwriting-conclusion-interpretation",
+  "description": "将专业核保结论转化为客户可理解的通俗话术，并生成标准化的核保结果通知书。内置合规过滤与易混淆点预警，确保客户准确理解核保结论。覆盖通俗话术生成、易混淆点预警、标准体承保通知、加费/除外承保通知、延期核保通知、拒保通知等全流程。当核保评估完成需要向客户解释结论、出具正式核保结论、生成加费/除外条款说明书、通知被保险人补充材料或告知拒保原因时触发。适用于核保结论通俗解读、核保结案通知生成、拒保函件起草、加费/除外承保条件确认书制作场景。 触发词：核保结论、结论解释、结论解读、除外说明、通俗话术。",
+  "sha256": "1301e40b9dbf44d3c27b56c324def2bfa5a551d83eae42f1ca433f320e550b71",
+  "candidate_categories": [
+    "information",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/underwriting-expert/conclusion-interpretation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/conclusion-interpretation/.env.example",
+      "sha256": "208d8e8d46c32a7ea8fc619196718b70a48071c7c157bea7b775694681e08952",
+      "source_git_blob_sha": "c02c74cd2585ffce5067dbc83f9aaa06abfccc78",
+      "source_git_mode": "100644",
+      "bytes": 257
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/conclusion-interpretation/config.json",
+      "sha256": "9fa4f60045b40c29954ff64ad9fe79df66b48ca97262f677461dfb6e261305db",
+      "source_git_blob_sha": "4748c8b58f33e7363618746603623185f36a0f6b",
+      "source_git_mode": "100644",
+      "bytes": 1019
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/conclusion-interpretation/requirements.txt",
+      "sha256": "39009245dd71ced028236c623bb11481426b5ad801af5988e89bc69197cfca81",
+      "source_git_blob_sha": "c1bb5b5f2fe51a35678eb95c2c85b1b74a37d3f4",
+      "source_git_mode": "100644",
+      "bytes": 173
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/conclusion-interpretation/scripts/validate_input.py",
+      "sha256": "f2204b5ee22dbbeb486646c288718df5c7907adfb4692a5993c4892c1ab5e92e",
+      "source_git_blob_sha": "c578439094cd17dac9ea6a5114765da95d1f2bfd",
+      "source_git_mode": "100644",
+      "bytes": 1971
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

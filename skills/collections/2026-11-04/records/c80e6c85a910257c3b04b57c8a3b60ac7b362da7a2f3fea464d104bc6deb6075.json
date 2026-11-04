@@ -1,0 +1,45 @@
+{
+  "id": "affaan-m/ECC@b38be6a7f6350964d59328b52f0624e1d1d552d1:skills/delivery-gate/SKILL.md",
+  "repository": "affaan-m/ECC",
+  "source_url": "https://github.com/affaan-m/ECC/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/delivery-gate/SKILL.md",
+  "source_path": "skills/delivery-gate/SKILL.md",
+  "source_commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+  "retrieved_at": "2026-11-04T15:41:23.792152+00:00",
+  "source_git_blob_sha": "bfd4e254257bc39d486b36d0efd051fb2cc407e0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 296914,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "delivery-gate",
+  "description": "Stop hook that blocks Claude from finishing until quality checks pass. Detects rationalization patterns (surface text heuristics), stale learning logs (filesystem mtime), and low disk space. Complements self-audit by mechanically enforcing learning capture habits. Use when Claude should be mechanically blocked from declaring work finished before quality checks and learning capture actually pass.",
+  "sha256": "0d97c5b171392756d72a48ddd689953cd01ed7b84dbf9a4ac409dc35caa09f40",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/affaan-m/ECC/b38be6a7f635/skills/delivery-gate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/delivery-gate/hooks/quality-gate.py",
+      "sha256": "574f762eedfb6f3d02b10978818066a16eb877a5ac6e205bea3cf5f99d37f126",
+      "source_git_blob_sha": "90d3b96b679950df55453a4f8d7573187b989118",
+      "source_git_mode": "100644",
+      "bytes": 8110
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

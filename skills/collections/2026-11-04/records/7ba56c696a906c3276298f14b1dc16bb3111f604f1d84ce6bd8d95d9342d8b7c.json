@@ -1,0 +1,132 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/protocolsio-integration/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/protocolsio-integration/SKILL.md",
+  "source_path": "skills/protocolsio-integration/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:44:37.110285+00:00",
+  "source_git_blob_sha": "3e1ed368f3ce734e5b48ea045a7b365a9e3917c1",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "protocolsio-integration",
+  "description": "Reads, validates, and safely exports protocols.io data with current official REST/MCP contracts, or creates non-executing mutation plans. The bundled client makes bounded official-host GET requests only with explicit --execute. Use only for tasks explicitly targeting protocols.io or an exact protocols.io protocol version.",
+  "sha256": "4439249ba8cd35a8507463f8be84db511abc23daa00be3f892c47d847d2aeda5",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/protocolsio-integration/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/protocolsio-integration/assets/protocol-snapshot.schema.json",
+      "sha256": "ce4b4a13bbbab7e96f2e8048afd2d55fef916b6ed70156d4f3b9962f01b360c4",
+      "source_git_blob_sha": "b643dfc1070bae369fed86a31ea580ba7bc8e27f",
+      "source_git_mode": "100644",
+      "bytes": 4295
+    },
+    {
+      "source_path": "skills/protocolsio-integration/references/additional_features.md",
+      "sha256": "0555eadb168f027af951c23149f3e7f478172438f5ca0fc12b1fe968161177e4",
+      "source_git_blob_sha": "2ccc86e386d4e44bf3f3baebc03488bfd4eec5bb",
+      "source_git_mode": "100644",
+      "bytes": 10015
+    },
+    {
+      "source_path": "skills/protocolsio-integration/references/authentication.md",
+      "sha256": "266835e7ed8453500b25e10bf1a174234babf4be3b47a3f856b0809d2caba46f",
+      "source_git_blob_sha": "213d8bf93b250a71e0a0598ee41357b0e24a151b",
+      "source_git_mode": "100644",
+      "bytes": 6564
+    },
+    {
+      "source_path": "skills/protocolsio-integration/references/discussions.md",
+      "sha256": "0d56b48fa7a537680ffbfe23658cbc7cf92594ceb9a61b747d425736d0985a3e",
+      "source_git_blob_sha": "fdafc9ff1184b9b1547b1bb837194001d4a12c9e",
+      "source_git_mode": "100644",
+      "bytes": 6562
+    },
+    {
+      "source_path": "skills/protocolsio-integration/references/file_manager.md",
+      "sha256": "d35a37ee35f1ba62a76c34d0cef100556f3ef70ab91a21ff9a7f1ffc7f2c0231",
+      "source_git_blob_sha": "6ef1c1f73bfd8a356a75a0eaacac79a2cf9c99d6",
+      "source_git_mode": "100644",
+      "bytes": 10457
+    },
+    {
+      "source_path": "skills/protocolsio-integration/references/protocols_api.md",
+      "sha256": "e354f4cf23b2d933b9bd211d233c5cab6d084fe8af176e4f8e5c1d8ec1268792",
+      "source_git_blob_sha": "82136c7772994a298ee326e9187d395330ab7ad0",
+      "source_git_mode": "100644",
+      "bytes": 11571
+    },
+    {
+      "source_path": "skills/protocolsio-integration/references/workspaces.md",
+      "sha256": "b0667735e5e389f918281727f9c52f89dd8be89a753c0ecbdb01997d5521c2bc",
+      "source_git_blob_sha": "14991d177bb76e5195749ffce67bff78115f9982",
+      "source_git_mode": "100644",
+      "bytes": 8266
+    },
+    {
+      "source_path": "skills/protocolsio-integration/scripts/__init__.py",
+      "sha256": "9a90481692132a90b81854de4e6380dee81e7769b5adb57ffde2cd9cb36abcf2",
+      "source_git_blob_sha": "3b54bfafd8b6e92b7557f8d7f718367cb7215a6b",
+      "source_git_mode": "100644",
+      "bytes": 76
+    },
+    {
+      "source_path": "skills/protocolsio-integration/scripts/_common.py",
+      "sha256": "16198664bfec4862e1044e5c9132084ceb7703e3f8b5236ac6942451fb80b9c9",
+      "source_git_blob_sha": "3385939d035ddc06a4aee85c5650ae93a8c540b2",
+      "source_git_mode": "100644",
+      "bytes": 20285
+    },
+    {
+      "source_path": "skills/protocolsio-integration/scripts/pagination_helper.py",
+      "sha256": "90bb406939f562223c91306738a1abf57c06a2d3933272a77a881f53ec696d41",
+      "source_git_blob_sha": "1e33eb3bcb65933a5c48b14ae108aaa274bee404",
+      "source_git_mode": "100644",
+      "bytes": 7665
+    },
+    {
+      "source_path": "skills/protocolsio-integration/scripts/plan_write_request.py",
+      "sha256": "d95cbfd6aff26da5337f0d4a3b10e6a7293dce87f164269e5c5127e927659601",
+      "source_git_blob_sha": "a4f8e5fe5fd7c8e81892c1094ab0e1e51bef0730",
+      "source_git_mode": "100644",
+      "bytes": 23559
+    },
+    {
+      "source_path": "skills/protocolsio-integration/scripts/protocols_read.py",
+      "sha256": "f31f6531e9974bdcd35886f76d0996bad109f123d520a59100072cc4ac57fb25",
+      "source_git_blob_sha": "f7bfe9a8cf0067683220b6886607cb958c37f364",
+      "source_git_mode": "100644",
+      "bytes": 15937
+    },
+    {
+      "source_path": "skills/protocolsio-integration/scripts/validate_auth_config.py",
+      "sha256": "fb3e49f7bda0f38889f79fc198232e19d3dda8bea3ea843670d508d1202eef95",
+      "source_git_blob_sha": "9831d575d5f14c49b6bb8f32cbd8f240baa36d7e",
+      "source_git_mode": "100644",
+      "bytes": 3529
+    },
+    {
+      "source_path": "skills/protocolsio-integration/scripts/validate_protocol_json.py",
+      "sha256": "817837d3c3a55013487e5fdee84dc49cc8fbf8486e15cfa08010e39133e63ca6",
+      "source_git_blob_sha": "e1c2ee634fa13311e999427c1fb7aa1e452f1e5e",
+      "source_git_mode": "100644",
+      "bytes": 12380
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

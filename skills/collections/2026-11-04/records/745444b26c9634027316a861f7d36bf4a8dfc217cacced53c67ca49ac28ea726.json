@@ -1,0 +1,93 @@
+{
+  "id": "livehc/ppt-generate@aa70fa840111b226cc61a23032bc1d04b9f66077:SKILL.md",
+  "repository": "livehc/ppt-generate",
+  "source_url": "https://github.com/livehc/ppt-generate/blob/aa70fa840111b226cc61a23032bc1d04b9f66077/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "aa70fa840111b226cc61a23032bc1d04b9f66077",
+  "retrieved_at": "2026-11-04T16:09:42.353596+00:00",
+  "source_git_blob_sha": "c844dc723f767076fa1752474167919cd6a96cb0",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ppt-generate",
+  "description": "Create variable-length, 16:9 Chinese-English academic presentations from literature, source decks, data, and visual references. Default to a fast workflow with four style previews that each show only four representative slides, then build a hybrid editable PPTX using native text/charts and image generation only for complex visuals. Preserve an optional high-fidelity workflow that generates a full image-based deck before editable reconstruction. Use when the user says ppt-generate, 三步法PPT, 学术PPT, 组会汇报, 文献做PPT, 四套风格预览, 图片版PPT, 可编辑还原, or asks to reuse this method for any slide count.",
+  "sha256": "5d507932c9b7634a8530a2bdad85028aa80ba73ef412afe1a81c950a0ac370ed",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/livehc/ppt-generate/aa70fa840111/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "9dc7b8809a0200a30a89309e8637800904bda2b927da6b910657f07503ff3ad3",
+      "source_git_blob_sha": "6a8ee331c5a5a1a97c5f55457b518dbff7a519dd",
+      "source_git_mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "bdb7a1b10f6d3908e2041a5a8381c9b7c5b2caa9fb37188abf026d4fa2530aa0",
+      "source_git_blob_sha": "0e9fdad2b1acd3395b3ca6bf4cdc5154a5f3eddf",
+      "source_git_mode": "100644",
+      "bytes": 340
+    },
+    {
+      "source_path": "references/academic-slide-structure.md",
+      "sha256": "c76b6e84926aaa807c88f448d61ffc991f38fd2fe4e1695e10a4d651c814c106",
+      "source_git_blob_sha": "4fda861851d0e121c3e4a0522ff83ac067293ba4",
+      "source_git_mode": "100644",
+      "bytes": 7494
+    },
+    {
+      "source_path": "references/hybrid-reconstruction-and-qa.md",
+      "sha256": "ec667d2894b3376ba7b0f339c695c6009fa761a5d2dcc103585cd09107701468",
+      "source_git_blob_sha": "7f3c6c695d0dc65adc0ca6d4cb72104afa84b7a9",
+      "source_git_mode": "100644",
+      "bytes": 8072
+    },
+    {
+      "source_path": "references/image-generation-contract.md",
+      "sha256": "c30929245419ffac75d853d064e383e6ea7c9e96e7ff230b45ba64ef07a9f944",
+      "source_git_blob_sha": "c4304e7fb10f6b422cb712e73bb87c28b1c9891f",
+      "source_git_mode": "100644",
+      "bytes": 6645
+    },
+    {
+      "source_path": "scripts/image_job_manifest.py",
+      "sha256": "72efa92efe987d976b5cf081e579d4c6c42d53990ec47269faf9015cd01149c5",
+      "source_git_blob_sha": "c2e8963b0cb289436601d9748dbdddfa05de75b3",
+      "source_git_mode": "100644",
+      "bytes": 6567
+    },
+    {
+      "source_path": "scripts/plan_contact_sheets.py",
+      "sha256": "bcbea923954055b3fd0bf14425062d385af750e8f5019b57bb76785f274b835c",
+      "source_git_blob_sha": "7667486e8c96d1f27e4666df095dbdf2437b948c",
+      "source_git_mode": "100644",
+      "bytes": 6582
+    },
+    {
+      "source_path": "scripts/pptx_audit.py",
+      "sha256": "30bb237e052b9669ba5990b9a82ece047986ca97ac0ab4ccb234960bf0fb67bc",
+      "source_git_blob_sha": "4f2984e8e38d97d4de85296febf8de1e21963fad",
+      "source_git_mode": "100755",
+      "bytes": 14330
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

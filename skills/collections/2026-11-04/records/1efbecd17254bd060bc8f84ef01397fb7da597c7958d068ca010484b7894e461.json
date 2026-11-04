@@ -1,0 +1,132 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/pymatgen/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/pymatgen/SKILL.md",
+  "source_path": "skills/pymatgen/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:46:34.860938+00:00",
+  "source_git_blob_sha": "1d08398cef5cab8950679deef6ea14783a36e317",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pymatgen",
+  "description": "Analyzes, validates, converts, and transforms materials structures and computed materials data with pymatgen. Use for local phase diagrams, symmetry sensitivity, electronic-structure I/O, and bounded Materials Project queries.",
+  "sha256": "4a106d7682cd9881765700d534cb419458ba407935a59168547da1ae6ea4b6b1",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/pymatgen/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pymatgen/references/analysis_modules.md",
+      "sha256": "80f2b10954eb382326f29b42e2c0ba36ecffcb7b7f7aa7baac41787417e98619",
+      "source_git_blob_sha": "3f255318d6836792d479ba0322a2ce32f9df1e2f",
+      "source_git_mode": "100644",
+      "bytes": 11688
+    },
+    {
+      "source_path": "skills/pymatgen/references/core_classes.md",
+      "sha256": "855b72c5860def49bda192d93b114a411493d639772bf7b4b75965ed9c6d994a",
+      "source_git_blob_sha": "e4b402952348fadb875fa422d2c2a668a768b1c2",
+      "source_git_mode": "100644",
+      "bytes": 9717
+    },
+    {
+      "source_path": "skills/pymatgen/references/io_formats.md",
+      "sha256": "86a02f2c65b2bd9007b9b51a67694610cb468517a0e213b42e51c3e6ed2a310f",
+      "source_git_blob_sha": "853775f7e43463076da8cff9fab45c5f28b06d3e",
+      "source_git_mode": "100644",
+      "bytes": 12033
+    },
+    {
+      "source_path": "skills/pymatgen/references/materials_project_api.md",
+      "sha256": "dd1940b0ffb25d59f49aa2c7ff2167be5542c46025b6af599425b9ff5a7300d7",
+      "source_git_blob_sha": "ef0bc0fdf91bc5ff00d64e0740b170767c8ad70a",
+      "source_git_mode": "100644",
+      "bytes": 17959
+    },
+    {
+      "source_path": "skills/pymatgen/references/transformations_workflows.md",
+      "sha256": "2ba11b7b1f61de4af89ca216abf12b8c28ee7fa4659623914730bb9733991628",
+      "source_git_blob_sha": "724634fc53ba7307bcbf7f0a8e5583bc3fb38a77",
+      "source_git_mode": "100644",
+      "bytes": 13175
+    },
+    {
+      "source_path": "skills/pymatgen/scripts/_common.py",
+      "sha256": "8eaa46482ecd54861730808aa628b515eae633eb5414835e600917505fc98772",
+      "source_git_blob_sha": "ef475a8b7cd7bdc7e0459f0c9fc5930dfffb47fc",
+      "source_git_mode": "100644",
+      "bytes": 13462
+    },
+    {
+      "source_path": "skills/pymatgen/scripts/artifact_manifest.py",
+      "sha256": "20e64dcd2e65996312bd17a487e0eebfb8e87fc814f938cc030a972f64d6118c",
+      "source_git_blob_sha": "61fb6afe9fa92b0269d0b569f75d454502dfadad",
+      "source_git_mode": "100644",
+      "bytes": 5659
+    },
+    {
+      "source_path": "skills/pymatgen/scripts/composition_structure_validator.py",
+      "sha256": "cc008c188a2e864a4498df0b90acab4c02f2270e58cc5659dd2129c21f5766c9",
+      "source_git_blob_sha": "f11f3a6eaf5b43451cba4df72d4c33e6a719cb38",
+      "source_git_mode": "100644",
+      "bytes": 11577
+    },
+    {
+      "source_path": "skills/pymatgen/scripts/io_conversion_plan.py",
+      "sha256": "bbaa88773984f1cc2ae170720ff18142e7d4a5114a98c83b1da905e9803605f1",
+      "source_git_blob_sha": "e165d17ce7593a3df32e221f476a3863550f49c0",
+      "source_git_mode": "100644",
+      "bytes": 6970
+    },
+    {
+      "source_path": "skills/pymatgen/scripts/mp_query.py",
+      "sha256": "7b9fc0e0ec04d63b2349d6c336bb5e390f5ab481ea669a2f43efc7f0d6d1f704",
+      "source_git_blob_sha": "4dd7432cbe33ab9c891fe106e379e71c673540a4",
+      "source_git_mode": "100644",
+      "bytes": 15165
+    },
+    {
+      "source_path": "skills/pymatgen/scripts/phase_diagram_generator.py",
+      "sha256": "2deeae612bae443c643078ddecea37000aeb88b6982a39522985d93436c38208",
+      "source_git_blob_sha": "8926daad825a323a964ced9b561889dd0bd36915",
+      "source_git_mode": "100644",
+      "bytes": 14758
+    },
+    {
+      "source_path": "skills/pymatgen/scripts/structure_analyzer.py",
+      "sha256": "1f1bccf254b80edb28f9b2925dccc72327e948d41c1fb3adef6a5e72288413b9",
+      "source_git_blob_sha": "54039dd162ac62a0d277763bcdad63d7af88ab32",
+      "source_git_mode": "100644",
+      "bytes": 11107
+    },
+    {
+      "source_path": "skills/pymatgen/scripts/structure_converter.py",
+      "sha256": "eead5fd4e7c18a050c226f9ecdcc8ae97fa570d9e0269421f1142013deaf92d8",
+      "source_git_blob_sha": "30237872931433d755161e923d2c9bf4209ee5c6",
+      "source_git_mode": "100644",
+      "bytes": 7990
+    },
+    {
+      "source_path": "skills/pymatgen/scripts/symmetry_sensitivity_report.py",
+      "sha256": "21a384d299e20b7e98281c8623da02a4a8e82604275c8c83454f87163652da15",
+      "source_git_blob_sha": "5f6d017ce3c53b849b9b7fe68b7ce94839ba56ed",
+      "source_git_mode": "100644",
+      "bytes": 7659
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

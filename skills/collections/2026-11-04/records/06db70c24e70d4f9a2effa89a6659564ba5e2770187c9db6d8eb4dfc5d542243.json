@@ -1,0 +1,123 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Academic Writing/arxiv-preflight/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Academic Writing/arxiv-preflight/SKILL.md",
+  "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T14:47:09.676419+00:00",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "arxiv-preflight",
+  "description": "Run a submission-readiness preflight on a manuscript before arXiv upload. Use when the user is preparing an arXiv submission, asks to check a paper before uploading, mentions hallucinated or fake references, leftover LLM meta-comments / prompts in text, placeholder data (TODO, TBD, XX%), AI-use disclosure, scholarly integrity, research integrity, or arXiv moderation risk — even if they don't say \\\"preflight\\\". Also trigger on phrases like \\\"check my paper before arXiv\\\", \\\"verify my references\\\", \\\"scan for AI artifacts\\\", \\\"scan for LLM residue\\\", \\\"is my submission ready\\\", or \\\"review .tex/.bib before submit\\\".",
+  "sha256": "c5b8ad463b854bd260df07cdb87d5e1f9b68c5e8e62431102eead0dcf2fbb443",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Academic Writing/arxiv-preflight/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/eval_report_arxiv-preflight_result.json",
+      "sha256": "150ebe332159e955b87e0074e3dc538c49f568151900d2c0f7f848be047a990d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/evals.json",
+      "sha256": "8936598b8264af33d246dd02b0819e26488dffa9021d2ccefb82e9d69c16dd05"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/clean/main.tex",
+      "sha256": "d1f7946dcbfadb08850108aea818f18e14c44ad0efca5dd68e7d38efe3db6ed0"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/clean/refs.bib",
+      "sha256": "8281131a0fc84963f0b5219618895df6fbbcbc52844a93a53f2ba0ad33aaecba"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/hallucinated_ref/main.tex",
+      "sha256": "0c4bb922b938c8f694eb259ff1142a98cf33a93fa3c698ef3f9627b54a1b6d9d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/hallucinated_ref/refs.bib",
+      "sha256": "5337d0e53e7931a9be405a5a24e98e52b5810110d4f09986f6f9e92f714201e6"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/llm_meta/main.tex",
+      "sha256": "93aae033d738835ad51aa5c39c869757aa3cd3ffc657e73f076295e82658ad91"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/llm_meta/refs.bib",
+      "sha256": "37622f3b999d8a74c701d953e0abcbde96bb0a0c87376bdf3caccd33325c9ca5"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/multifile/intro.tex",
+      "sha256": "c3c6369bbf26ddad08a0097258fc8ca3007e6f0ad5cb55ebf7aeac9221f72e1e"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/multifile/main.tex",
+      "sha256": "28df939f43573210ad885dc67d5e9b95b322f4d2ead8ff8ab4d40823f3ae49b0"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/multifile/method.tex",
+      "sha256": "3e6b0ac86611e1946f6053bd2bbe66d540a95491210fbe84b482b86e38fda4cc"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/multifile/refs.bib",
+      "sha256": "6bd7d190f455e69a482492d876088332969d85b81d64ed52a6827176e46bc7a2"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/evals/fixtures/multifile/results.tex",
+      "sha256": "e3aa927a5bb066eb7c8b91e83204adb6df9445eb9b9d8914e6749367539a6e00"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/references/ai_artifact_patterns.md",
+      "sha256": "0ef389d9bb23345633bccbfdda06415563c2095913478d3d80c9004a9746ee2c"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/references/arxiv_policy_notes.md",
+      "sha256": "26749a1f25b034a200b62062a0fda696a035ab17e8997e39e750345d011a14e6"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/references/reference_verification.md",
+      "sha256": "59f40d2d193935daa90406de47428d7a124364a641b5a781192f21908833dadb"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/references/report_template.md",
+      "sha256": "dc8a7d4b05ae1470870edfc6a6962d90c7f11b1d782095679c60656e2356f794"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/scripts/extract_manuscript_text.py",
+      "sha256": "6fd854c09d658422f8b5e942340261670cf733c4eab7faf31f738a29ae3effc9"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/scripts/generate_preflight_report.py",
+      "sha256": "8df1ed4debde5b99a2539dc5e02c67566266456254d54a9e318b8b47b862d5c6"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/scripts/scan_ai_artifacts.py",
+      "sha256": "03d6af0e2eba4cc17e1a624ac4287f1490825f58c93b6d8c8052b77500626137"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Academic Writing/arxiv-preflight/scripts/verify_references.py",
+      "sha256": "56b349a85822878dd90b21eee42f007cea6434b65707bb298f6ce3f06149c7d5"
+    }
+  ],
+  "source_git_blob_sha": "9a09aa7ab89332d391baa9cc32be0c0deb6f80a5",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

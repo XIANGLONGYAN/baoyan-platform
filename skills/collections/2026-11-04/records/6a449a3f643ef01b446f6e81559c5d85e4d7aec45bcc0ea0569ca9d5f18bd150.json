@@ -1,0 +1,101 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/kubernetes-operator/skills/kubernetes-operator/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/kubernetes-operator/skills/kubernetes-operator/SKILL.md",
+  "source_path": "engineering/kubernetes-operator/skills/kubernetes-operator/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:43:18.386608+00:00",
+  "source_git_blob_sha": "49f6d372b4e6c5604a3925ba7399fdc49ca37924",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "kubernetes-operator",
+  "description": "Use when building a Kubernetes operator or CRD (controller-runtime, kubebuilder, operator-sdk, KOPF), before writing the controller. Validates CRDs with crd_validator.py, lints reconcile loops with reconcile_lint.py and scores OperatorHub capability level.",
+  "sha256": "54163e92eb4cb1ecfb91829ba50e3e273e21deaf99eb763c0b34dc67e40fd707",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/kubernetes-operator/skills/kubernetes-operator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/kubernetes-operator/skills/kubernetes-operator/assets/crd_template.yaml",
+      "sha256": "3afaafc885780b30210032d537629f01b0f7aeebdd734912895a52fcd6aede19",
+      "source_git_blob_sha": "170fca0ad6e0fe284f50aa4b85c4a55f8bd19351",
+      "source_git_mode": "100644",
+      "bytes": 2620
+    },
+    {
+      "source_path": "engineering/kubernetes-operator/skills/kubernetes-operator/assets/reconcile_skeleton.go",
+      "sha256": "ff5f3d75b77d7f4053be74182acf0fe2482f5c42c4c726d28754b2e719733ea2",
+      "source_git_blob_sha": "ea9fdb5340c0e5941f3c97a71dee8a0aa5f449a5",
+      "source_git_mode": "100644",
+      "bytes": 4052
+    },
+    {
+      "source_path": "engineering/kubernetes-operator/skills/kubernetes-operator/references/crd_design.md",
+      "sha256": "970db86bfe5c27f71f673d1acb5ac973534c44c99944a8721b0a95645fb99a31",
+      "source_git_blob_sha": "c20d70e0c2cbd601d8f7985bda6dee82e7076ed8",
+      "source_git_mode": "100644",
+      "bytes": 6998
+    },
+    {
+      "source_path": "engineering/kubernetes-operator/skills/kubernetes-operator/references/operator_pattern.md",
+      "sha256": "28ad0d8c1e165f5b0a2d095ad5890dcc122885dab88da666072714b8d2cb257d",
+      "source_git_blob_sha": "1f73e2cb321033622491b6a805d90c8be0eecb8a",
+      "source_git_mode": "100644",
+      "bytes": 7157
+    },
+    {
+      "source_path": "engineering/kubernetes-operator/skills/kubernetes-operator/references/reconcile_loop.md",
+      "sha256": "3ece01fa9b29c88429255e6920885ded737b2d761b2b68791641682b0595e619",
+      "source_git_blob_sha": "ae8f7afa3bd59438525f345337e85e58ae76fee4",
+      "source_git_mode": "100644",
+      "bytes": 7275
+    },
+    {
+      "source_path": "engineering/kubernetes-operator/skills/kubernetes-operator/references/tooling_landscape.md",
+      "sha256": "8d561136192786f37bee2560fac0ab4dbc3594dc607da853ffd545dde721e8bc",
+      "source_git_blob_sha": "dee1a0c3dbc9d358e4a96b233029f94ae70628ab",
+      "source_git_mode": "100644",
+      "bytes": 7642
+    },
+    {
+      "source_path": "engineering/kubernetes-operator/skills/kubernetes-operator/scripts/crd_validator.py",
+      "sha256": "e9151a593c13602108d79ca629099e0865849a49c9c5f5cbad09bfd65466d8b9",
+      "source_git_blob_sha": "9a66bb8a3f7cd5a580b0ab37707cbf89fe326301",
+      "source_git_mode": "100755",
+      "bytes": 5939
+    },
+    {
+      "source_path": "engineering/kubernetes-operator/skills/kubernetes-operator/scripts/operator_capability_audit.py",
+      "sha256": "7ce49cb8d0347f5a8c121c9370361007019a71787141316900136a145b092221",
+      "source_git_blob_sha": "07e890fb2f6cbc2ad6536c8914a97938b0dd1fea",
+      "source_git_mode": "100755",
+      "bytes": 5916
+    },
+    {
+      "source_path": "engineering/kubernetes-operator/skills/kubernetes-operator/scripts/reconcile_lint.py",
+      "sha256": "8f599a530d471080d160d82f48e828e27936319728e255192d19b075af761b3e",
+      "source_git_blob_sha": "e204083f5af0a611a72ad1e643a2cff18c26b2f8",
+      "source_git_mode": "100755",
+      "bytes": 6495
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

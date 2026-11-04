@@ -1,0 +1,68 @@
+{
+  "id": "nexaforgelab/english-skill@2ac77d16b3449dd8f6ec814b93063b4f0926c6d8:ielts-speaking/SKILL.md",
+  "repository": "nexaforgelab/english-skill",
+  "source_url": "https://github.com/nexaforgelab/english-skill/blob/2ac77d16b3449dd8f6ec814b93063b4f0926c6d8/ielts-speaking/SKILL.md",
+  "source_path": "ielts-speaking/SKILL.md",
+  "source_commit": "2ac77d16b3449dd8f6ec814b93063b4f0926c6d8",
+  "retrieved_at": "2026-11-04T16:29:32.373942+00:00",
+  "source_git_blob_sha": "9136b6ef681c70dcc214fb28b57e9cd030cfc4d5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:language:english speaking",
+    "skills.sh:initial:language:英语口语",
+    "skills.sh:initial:planning:学习计划"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ielts-speaking",
+  "description": "雅思口语Agent，专门针对雅思口语考试进行训练，包含Part 1/2/3各部分技巧，适合备考雅思口语",
+  "sha256": "64b9a41def8e05efa2f5088927bc70c0f8cfc2e47d2f97c362b00497e62aeb3c",
+  "candidate_categories": [
+    "language",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexaforgelab/english-skill/2ac77d16b344/ielts-speaking/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ielts-speaking/agents/openai.yaml",
+      "sha256": "83149065033574d89e6e3b5b54bca18d98f363c8a5380a5fd1d2e4b61b88df34",
+      "source_git_blob_sha": "70189ca3a21b7560f6510d62a87420c5768cabd6",
+      "source_git_mode": "100644",
+      "bytes": 301
+    },
+    {
+      "source_path": "ielts-speaking/references/skill_profile.json",
+      "sha256": "9f8cd67c7577bd9b0af0c50cefea06d1fe8e0b3391cb180cd4ce91c17425787b",
+      "source_git_blob_sha": "05beb8c59cd3e4b136f9df7e7a9cbfc60b23e40e",
+      "source_git_mode": "100644",
+      "bytes": 1076
+    },
+    {
+      "source_path": "ielts-speaking/scripts/run_skill.py",
+      "sha256": "58861fef70a1d9305cdff55caca61ba7752677a8728228a070658ff48a2067a4",
+      "source_git_blob_sha": "6ebb43761e29281204ed561b4fa057cf10d0dd5f",
+      "source_git_mode": "100755",
+      "bytes": 583
+    },
+    {
+      "source_path": "ielts-speaking/scripts/validate_skill.py",
+      "sha256": "4ade550bec17214b34f0a6a12dcef46cef7585625a9c65a50646e5de1871c440",
+      "source_git_blob_sha": "794ed2217a4989a856a499fc49182339f3c0450e",
+      "source_git_mode": "100755",
+      "bytes": 601
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

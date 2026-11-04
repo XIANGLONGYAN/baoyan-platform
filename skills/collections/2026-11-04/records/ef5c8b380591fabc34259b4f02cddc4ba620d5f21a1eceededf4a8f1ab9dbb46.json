@@ -1,0 +1,105 @@
+{
+  "id": "Traveler03/ccf-skills@519444bc0375796cb645c3127d0bcd3a58b1b423:ccf-paper-translator/SKILL.md",
+  "repository": "Traveler03/ccf-skills",
+  "source_url": "https://github.com/Traveler03/ccf-skills/blob/519444bc0375796cb645c3127d0bcd3a58b1b423/ccf-paper-translator/SKILL.md",
+  "source_path": "ccf-paper-translator/SKILL.md",
+  "source_commit": "519444bc0375796cb645c3127d0bcd3a58b1b423",
+  "retrieved_at": "2026-11-04T15:54:21.221464+00:00",
+  "source_git_blob_sha": "62e4e6f26020524b43a56ac3ad5345d53a40b63b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ccf-paper-translator",
+  "description": "Translate one complete research paper or PDF faithfully into another language while preserving section order, correctly rendered Markdown mathematics, citations, tables, and all source-paper figures. Use when the user asks for 论文全文翻译, 完整翻译原文, 逐段翻译, faithful full-paper translation, or a translated paper document with the original figures. Do not use for summaries, selective section explanation, scientific review, or manuscript rewriting.",
+  "sha256": "68870cd1c954c621b198ca6e14b0be31837d7517094f9fdf4a9c547461467487",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "language",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Traveler03/ccf-skills/519444bc0375/ccf-paper-translator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ccf-common/references/handoff-modes.md",
+      "sha256": "b3a884186756db140aebf81b6c29b7a6caec2e89d8d39dc7dc2f15d3d5226bc3",
+      "source_git_blob_sha": "93e113045a66f1ab993bdde2f08d4f05ac9d5ba2",
+      "source_git_mode": "100644",
+      "bytes": 5462
+    },
+    {
+      "source_path": "ccf-common/references/privacy-and-evidence.md",
+      "sha256": "4f53a93b96b972e5099f6bef201fd36cf9eaad401b3b83c71eb773f701898275",
+      "source_git_blob_sha": "f809540e29c9a289dfed455d24274a2ddd1513c6",
+      "source_git_mode": "100644",
+      "bytes": 4168
+    },
+    {
+      "source_path": "ccf-paper-translator/agents/openai.yaml",
+      "sha256": "8972ed3d6e11d640a8c3411f3c0ea601321fc485459a9c5086147686ead7d1ba",
+      "source_git_blob_sha": "c950f5d80379ef88da3a505f5e0c764bfaf61dcf",
+      "source_git_mode": "100644",
+      "bytes": 261
+    },
+    {
+      "source_path": "ccf-paper-translator/references/figure-policy.md",
+      "sha256": "efcf55776fff3d498268130edff343a55b36d2053e4f628fcf5ff96080ee1d81",
+      "source_git_blob_sha": "e52ef05f1a712208cd49a4e858823ae728208e4f",
+      "source_git_mode": "100644",
+      "bytes": 1869
+    },
+    {
+      "source_path": "ccf-paper-translator/references/markdown-math-compatibility.md",
+      "sha256": "ee7db252a04e4a89f9617dd125c107be0a1390063343266510abe424b2480f25",
+      "source_git_blob_sha": "bf55c9ad645f8b335a0cbecb188fc6cc79749b8e",
+      "source_git_mode": "100644",
+      "bytes": 4175
+    },
+    {
+      "source_path": "ccf-paper-translator/references/output-template.md",
+      "sha256": "f24b7b5e69d6cfe58a8f275f84a4da6ce775c3d1cfeff080c20b8642bfa7389e",
+      "source_git_blob_sha": "3e25c710d25abe081b09bb59160bacb8a8052536",
+      "source_git_mode": "100644",
+      "bytes": 1483
+    },
+    {
+      "source_path": "ccf-paper-translator/references/translation-contract.md",
+      "sha256": "fe15eb6766db6c55100f7dfb755ae90acae4887bcf042878ebf5fc47dafb319b",
+      "source_git_blob_sha": "9f4126c34ebb274637187dac0d9405d5ca219f3b",
+      "source_git_mode": "100644",
+      "bytes": 7308
+    },
+    {
+      "source_path": "ccf-paper-translator/scripts/check_markdown_math.py",
+      "sha256": "ce83cbb5c4526173f16528184888a9b42f6a5427c2d03233c942b046a9196629",
+      "source_git_blob_sha": "5873b0a7993f9f9ddd626554eb4590f3d4c4053f",
+      "source_git_mode": "100644",
+      "bytes": 10220
+    },
+    {
+      "source_path": "ccf-paper-translator/scripts/test_check_markdown_math.py",
+      "sha256": "692aca33e44d25217a0d946ee6c7f769953e888a2b47fd9207982c4d467da070",
+      "source_git_blob_sha": "503883d1589cfd441d448f5af63208a6193fee29",
+      "source_git_mode": "100644",
+      "bytes": 3437
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

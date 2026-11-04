@@ -1,0 +1,72 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/gmail-commander/skills/email-triage/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/gmail-commander/skills/email-triage/SKILL.md",
+  "source_path": "plugins/gmail-commander/skills/email-triage/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:33:07.584974+00:00",
+  "source_git_blob_sha": "86efd7b7e14b4c623b153c30526a18a056922172",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "email-triage",
+  "description": "Gmail Commander email triage - the three-category Haiku prompt and parser in lib/triage.ts, run on demand by the bot's /digest command. The scheduled digest runs in a private deployment with its own implementation. TRIGGERS - email digest, triage emails, digest categories",
+  "sha256": "53615d034c2ec4e33742963ed4811f99ddb066ff769d47ba27ade1c2cf373831",
+  "candidate_categories": [
+    "outreach",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/gmail-commander/skills/email-triage/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/gmail-commander/scripts/lib/commands.ts",
+      "sha256": "64dc870a9fa14241127fd783cd69b5e7945cae7b08a25c82479231ca66732c8d",
+      "source_git_blob_sha": "841828969657bc1f15581dd86079a0a4d95a4003",
+      "source_git_mode": "100644",
+      "bytes": 19017
+    },
+    {
+      "source_path": "plugins/gmail-commander/scripts/lib/gmail-client.ts",
+      "sha256": "539ae2c5f4c18c6c9f26aac38dccefa3d1f6c00620894f445f1da72c75bc7007",
+      "source_git_blob_sha": "f6174cb4e3795dec724209d90524301f20f85961",
+      "source_git_mode": "100644",
+      "bytes": 6046
+    },
+    {
+      "source_path": "plugins/gmail-commander/scripts/lib/telegram-format.ts",
+      "sha256": "712260950a4f01be4396f63548aafff4921c4db1fd2b1ee8081d5daee968bbb6",
+      "source_git_blob_sha": "48e25fe068ba8fb8c4a48b4c99b14798c6d29809",
+      "source_git_mode": "100644",
+      "bytes": 8860
+    },
+    {
+      "source_path": "plugins/gmail-commander/scripts/lib/triage.ts",
+      "sha256": "1096d4238110840d10d9ed58dc45a6ac0c06322b5c8407f54ec06fe8b5f207e2",
+      "source_git_blob_sha": "80f208275237139b9a20675954ca2c0d69d3c58d",
+      "source_git_mode": "100644",
+      "bytes": 5192
+    },
+    {
+      "source_path": "plugins/gmail-commander/skills/email-triage/references/evolution-log.md",
+      "sha256": "29995cdab93ec75c32f7dce311c0650c328da420e1bc571d0bfacea2a69dd623",
+      "source_git_blob_sha": "64d50e6b452dc9f3b16bc661d02a7e0db778f92a",
+      "source_git_mode": "100644",
+      "bytes": 1470
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

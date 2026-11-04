@@ -1,0 +1,72 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:markdown-html/skills/design-system/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/markdown-html/skills/design-system/SKILL.md",
+  "source_path": "markdown-html/skills/design-system/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:10:06.115707+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "design-system",
+  "description": "Use when setting up brand settings before the first markdown-to-HTML conversion, or changing them. Runs a 10-question onboarding with onboard.py (colors, fonts, style, TOC) and refuses palettes that fail WCAG AA via brand_palette_validator.py.",
+  "sha256": "2f30c98ffc1240ff794c4eb02c1e3c6cd99d40de666acabbed749dc770789550",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/markdown-html/skills/design-system/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "markdown-html/skills/design-system/assets/design_system_schema.json",
+      "sha256": "d83aed55e9cf4ca137845bd045f7e8006bdf71077334f94a2d85defe5ccd8cf9"
+    },
+    {
+      "source_path": "markdown-html/skills/design-system/references/design_token_canon.md",
+      "sha256": "9dad86298f22ad23659e72afb0da4a1ad474d09ae9c24790cd44973ed871edb3"
+    },
+    {
+      "source_path": "markdown-html/skills/design-system/references/typography_pairing.md",
+      "sha256": "5ce049f44e2f6fc53b779ac64aba82569b320124b3a47c9140696bc1e57bcdfa"
+    },
+    {
+      "source_path": "markdown-html/skills/design-system/references/wcag_accessibility.md",
+      "sha256": "a49f0faf0404db5d55b2a91631b22c5e53608bd7f8b81ee7a1f8aec015e0ece9"
+    },
+    {
+      "source_path": "markdown-html/skills/design-system/scripts/brand_palette_validator.py",
+      "sha256": "877bcc4af9496abe8dba48f1fe43614504475eab1b8dab8201d03c3809accc8d"
+    },
+    {
+      "source_path": "markdown-html/skills/design-system/scripts/config_loader.py",
+      "sha256": "f4188621b5572effccb1d3f040e19540303629ec36bdb19adebe811bee743eab"
+    },
+    {
+      "source_path": "markdown-html/skills/design-system/scripts/onboard.py",
+      "sha256": "74551ca30e90fedd3e78d3d3ccdc37d042574d3a9ac65d67a17748a2222414ed"
+    }
+  ],
+  "source_git_blob_sha": "4b429ee21525b315b45558170fce5f588eaffceb",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

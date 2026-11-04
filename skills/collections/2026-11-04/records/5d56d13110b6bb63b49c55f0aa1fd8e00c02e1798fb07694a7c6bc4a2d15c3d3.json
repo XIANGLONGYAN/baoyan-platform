@@ -1,0 +1,74 @@
+{
+  "id": "asgeirtj/system_prompts_leaks@79447393f49792cf0b77ccd9ec03af302d0c8eb2:Meta/muse-agent/skills/google-calendar/SKILL.md",
+  "repository": "asgeirtj/system_prompts_leaks",
+  "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/Meta/muse-agent/skills/google-calendar/SKILL.md",
+  "source_path": "Meta/muse-agent/skills/google-calendar/SKILL.md",
+  "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
+  "retrieved_at": "2026-11-04T15:31:20.894638+00:00",
+  "source_git_blob_sha": "fc5ed3945b34b061c8b1f285f3cd167d75f18a61",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 70752,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "Meta/muse-agent/skills/google-calendar/connect_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "Meta/muse-agent/skills/google-calendar/disconnect_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "Meta/muse-agent/skills/google-calendar/add_account_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "Meta/muse-agent/skills/google-calendar/scope_add_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "google_calendar",
+  "description": "Work with the user's Google Calendar: agenda views, event details, and scheduling changes.",
+  "sha256": "d0eb07dfbe2845c803f4880f6e880cef6aab1e3ab971f9b393ba69b1cec8abb8",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "CC0-1.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/Meta/muse-agent/skills/google-calendar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Meta/muse-agent/skills/google-calendar/eval/scenarios.yaml",
+      "sha256": "d27536855240da51d8e88a869a184a948481d5fbdab303f8d1dd55f0008d40a8",
+      "source_git_blob_sha": "985b72eab0b8cd464ef9ec496ca6723a44bab120",
+      "source_git_mode": "100644",
+      "bytes": 17927
+    },
+    {
+      "source_path": "Meta/muse-agent/skills/google-calendar/manifest.yaml",
+      "sha256": "95b938514df489a3c099b3a34a59272d6065c01d0b5bc3c2da13934b21310662",
+      "source_git_blob_sha": "e2312152e09f82934b6f1f7bd75bcb088890b5c4",
+      "source_git_mode": "100644",
+      "bytes": 5012
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

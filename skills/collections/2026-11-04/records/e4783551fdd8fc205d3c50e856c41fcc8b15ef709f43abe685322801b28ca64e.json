@@ -1,0 +1,117 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/paper-summarize-pdf-to-feishu/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/paper-summarize-pdf-to-feishu/SKILL.md",
+  "source_path": "skills/paper-summarize-pdf-to-feishu/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:30:43.208163+00:00",
+  "source_git_blob_sha": "3dec8491303146d7099eeb5118642799b9e644c1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-summarize-pdf-to-feishu",
+  "description": "总结论文 PDF 为飞书文档（含图表）。当用户发送 PDF 文件并要求总结、阅读、提取内容， 或要求将 PDF 内容写入飞书文档时激活。支持学术论文、技术报告、一般 PDF 文档。 自动检测扫描版 PDF 并回退 OCR，支持提取并上传论文图片到飞书文档。 含多模型自审核机制：生成 → 配图 → 审核 → 人工确认 → 完善。 **支持去重系统**：自动识别重复 PDF、同文章不同版本、补充材料，智能合并处理。 触发场景：发送 PDF 附件、\"总结这个 PDF\"、\"帮我读一下这个论文\"、\"把 PDF 写成飞书文档\"、 \"论文总结\"、\"PDF 摘要\"、\"阅读 PDF 并输出到飞书\"。",
+  "sha256": "698f87125587753437bb6d4b6b6dcb06db69f58a1d375b60a942e9cd7ccb6f4c",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/paper-summarize-pdf-to-feishu/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-summarize-pdf-to-feishu/_meta.json",
+      "sha256": "46270d4914c4be01d08032a503bf782c16d511797b01ff58391f344f6b0f1c41",
+      "source_git_blob_sha": "e424b16f1c4f3bddbc2b4e10865f94e3e5f5c1da",
+      "source_git_mode": "100644",
+      "bytes": 310
+    },
+    {
+      "source_path": "skills/paper-summarize-pdf-to-feishu/references/feishu_doc_methods.md",
+      "sha256": "6b46ea9bfa0a610760029d744f1c10ffcdf325ad18084544babf65ca6b484bf3",
+      "source_git_blob_sha": "557ed55cf451fd99db3e645c9f78d67a28107457",
+      "source_git_mode": "100644",
+      "bytes": 3367
+    },
+    {
+      "source_path": "skills/paper-summarize-pdf-to-feishu/references/summary_template.md",
+      "sha256": "a63059e7ad9478d4849aff7bb63966910214ddf5ec07b686e59dfaf0043eac58",
+      "source_git_blob_sha": "2c4dcc788ba36239aa61ae6ca9fb445248951426",
+      "source_git_mode": "100644",
+      "bytes": 3370
+    },
+    {
+      "source_path": "skills/paper-summarize-pdf-to-feishu/scripts/check_duplicate.sh",
+      "sha256": "9f4d8de02be6be08a09d6fe1611b185d03b866b7be3b2c90ac43fa277563f88b",
+      "source_git_blob_sha": "4c9141ebf742744f24eb3265cba359807c47e0e8",
+      "source_git_mode": "100644",
+      "bytes": 3421
+    },
+    {
+      "source_path": "skills/paper-summarize-pdf-to-feishu/scripts/extract_metadata.sh",
+      "sha256": "b27e1f64672e06d3604b59209b55aab6345d9bbb0c64ef94cd227f6a6fc62b88",
+      "source_git_blob_sha": "7deaba7f62b0577c4e5be4eafaf41c9f9fe783de",
+      "source_git_mode": "100644",
+      "bytes": 2828
+    },
+    {
+      "source_path": "skills/paper-summarize-pdf-to-feishu/scripts/extract_pdf_images.sh",
+      "sha256": "26723a2a62a31e5d23a2e9931f7ebeed2df1e3f3c0b38e4e178feb04eb2530ca",
+      "source_git_blob_sha": "03d2865e989650cd14220b70e605fe74269b41f2",
+      "source_git_mode": "100644",
+      "bytes": 1332
+    },
+    {
+      "source_path": "skills/paper-summarize-pdf-to-feishu/scripts/extract_pdf_text.sh",
+      "sha256": "55d587c8ff5366090f442f32f427fca2bef89ad591c4f0fab5f614d8740de846",
+      "source_git_blob_sha": "1dcce034440b7702e1559e5a7ffa4bcf6f3772a3",
+      "source_git_mode": "100644",
+      "bytes": 2089
+    },
+    {
+      "source_path": "skills/paper-summarize-pdf-to-feishu/scripts/locate_figures.sh",
+      "sha256": "360b241cb41b3e984375d7630f9577457536c09e1607ac28bbfc760a0bb73238",
+      "source_git_blob_sha": "2122bfd96793ca284e599a31876d23c64249d2d4",
+      "source_git_mode": "100644",
+      "bytes": 2326
+    },
+    {
+      "source_path": "skills/paper-summarize-pdf-to-feishu/scripts/merge_supplement.sh",
+      "sha256": "7b9156b14b74adf57141eb4d7c10bcc8da4cd4bf72e2021f11b191e5fcb38fc5",
+      "source_git_blob_sha": "3ba58baf6f36ba86f3cedc744ff456903e02a923",
+      "source_git_mode": "100644",
+      "bytes": 1648
+    },
+    {
+      "source_path": "skills/paper-summarize-pdf-to-feishu/scripts/review_document.sh",
+      "sha256": "f2ad77045951db53f056ee6109317f45286cecaae9f54f490797e8526869da57",
+      "source_git_blob_sha": "0c2a8d992499fdb021809bfdd44cacde1402cb3c",
+      "source_git_mode": "100644",
+      "bytes": 3090
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

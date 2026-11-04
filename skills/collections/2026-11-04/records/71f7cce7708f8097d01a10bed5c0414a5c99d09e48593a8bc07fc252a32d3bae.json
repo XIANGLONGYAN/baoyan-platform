@@ -1,0 +1,156 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:30:32.992915+00:00",
+  "source_git_blob_sha": "769de6adc55faa85d2e107a9ef04decf566a1ac5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/tests/data/expression_matrix.csv",
+      "reason": "large_resource_not_downloaded"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:17:17.245729+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "ssgsea-immune-infiltration-analysis",
+  "description": "Use when estimating immune infiltration from bulk RNA-seq expression matrices with ssGSEA/GSVA, comparing case versus control groups, and generating downstream immune-score visualizations. NOT for single-cell RNA-seq, absolute cell proportion estimation, or clinical decision making.",
+  "sha256": "c3db6dbc2bf6e1a004f3ca8a59f661a4a726fabe75aa94ee723b0d4fe0f52185",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/eval_report_ssgsea-immune-infiltration-analysis_result.json",
+      "sha256": "4a3968a8b22095cd82f8cad18928521dfdb538f62a378532d203c28df56abe44",
+      "source_git_blob_sha": "7cf446b23accef443741eca733acf06c2f58f868",
+      "source_git_mode": "100644",
+      "bytes": 13639
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/references/algorithm.md",
+      "sha256": "b29353735be01a4a55cfb41782140947dbb22e1064dc88f039c3855dea573eb5",
+      "source_git_blob_sha": "f8ea087e56175acc770fc6e3f280df68885848dc",
+      "source_git_mode": "100644",
+      "bytes": 1426
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/references/cli-guide.md",
+      "sha256": "612cc747a383be9ee8aca362f565d375db7a5c5d1ad557effd80195d6a6baeb8",
+      "source_git_blob_sha": "0e8c150652377724fd04d91a653207066f23ff0d",
+      "source_git_mode": "100644",
+      "bytes": 7477
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/references/troubleshooting.md",
+      "sha256": "cedb7d301698e35a9043477e7ee4820899191d09630ca2955d4f21d4363b5957",
+      "source_git_blob_sha": "6569a82c3d0eb4c5ed53f7f7a96ffa8310872bc3",
+      "source_git_mode": "100644",
+      "bytes": 2210
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/scripts/cli_options.R",
+      "sha256": "a91b7b7c543409c8dfb18340966347252e74a2e234bf94a82a17cf93c9104bc7",
+      "source_git_blob_sha": "11b406feb1797cb746a9329eeeaceee143109b6a",
+      "source_git_mode": "100644",
+      "bytes": 3793
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/scripts/functions.R",
+      "sha256": "a8feec016c2aac0fb5464772666a9eb21ca7cbe6847ef6316dff2479f1f19553",
+      "source_git_blob_sha": "203c5bed14ae26fd3cd777ba4ec38b256a337517",
+      "source_git_mode": "100644",
+      "bytes": 3720
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/scripts/io.R",
+      "sha256": "dc77b1213fa282d02dc2360d2c7b4cd421a69d9f84002e627641f3c5025eb774",
+      "source_git_blob_sha": "89fb7efa0c831405ee264815cfae4857eb27adda",
+      "source_git_mode": "100644",
+      "bytes": 5311
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/scripts/main.R",
+      "sha256": "4cedbb4d69b6c8e303b8a9f851b8a3b05115b7f34bd22e6f7ade10e43f015557",
+      "source_git_blob_sha": "8a0f6b2d1207de5c82a2a77ed53fc80965c155e6",
+      "source_git_mode": "100644",
+      "bytes": 1580
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/scripts/recording.R",
+      "sha256": "04f3176d2a4a8819b0f52d671df3553bbe4901b29b02a236e7b13557b2565011",
+      "source_git_blob_sha": "afb0948042735d8f5bbdd7d8ef6aab41e6e10605",
+      "source_git_mode": "100644",
+      "bytes": 1023
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/scripts/run_analysis.R",
+      "sha256": "66782e0f85f52f1baeefa6ff5aa0f6ab8cd9afcebfcaece21667b51b117e047d",
+      "source_git_blob_sha": "90bbd950eb6f3567d16292077f22df47362cc56e",
+      "source_git_mode": "100644",
+      "bytes": 7726
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/scripts/utils.R",
+      "sha256": "d48e81525c1e45445cc1440721658cc06ed896bf863f72222cbce810e55f5e1a",
+      "source_git_blob_sha": "491dffcff282bcbdc2f3dfb98f347caa39fc49da",
+      "source_git_mode": "100644",
+      "bytes": 2872
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/scripts/visualization.R",
+      "sha256": "255e63f6214be457ef2c5f24c2f951dfb1339067b958fbfa9a080e59888f66d8",
+      "source_git_blob_sha": "54614e80c2bcb580a3d36b1b851f22ee886c27cd",
+      "source_git_mode": "100644",
+      "bytes": 4242
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/tests/data/group_info.csv",
+      "sha256": "78df4f9629606218cb42a5e3c2f14a3390a4b5ce72d148c8a20e7f869e137c9f",
+      "source_git_blob_sha": "33eff54b17e10bc251d8d88ed6ea6bf261837bd8",
+      "source_git_mode": "100644",
+      "bytes": 2778
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/tests/data/immune_gene_sets.csv",
+      "sha256": "9c8a6d6905726d871518c25bf037f9fdead5d03e2c67ab3d21aa9db0ef2f66f1",
+      "source_git_blob_sha": "4c4580eec0dc6506a544d7e3a0d949eaaf79db91",
+      "source_git_mode": "100644",
+      "bytes": 28226
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/ssgsea-immune-infiltration-analysis/tests/run_tests.R",
+      "sha256": "725a75b37cddff4c76f1f0a90354a0eb0c89a9eab69f0358e8e5dfac136e4d7d",
+      "source_git_blob_sha": "f837155ff7ac36c4df90cfc8f638910e253fb10b",
+      "source_git_mode": "100644",
+      "bytes": 3890
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

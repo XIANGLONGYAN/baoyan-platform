@@ -1,0 +1,232 @@
+{
+  "id": "AI-4-Phi/PhilLit@4176d2db4dae5181aeb4d315805f6d2c35a739a8:skills/philosophy-research/SKILL.md",
+  "repository": "AI-4-Phi/PhilLit",
+  "source_url": "https://github.com/AI-4-Phi/PhilLit/blob/4176d2db4dae5181aeb4d315805f6d2c35a739a8/skills/philosophy-research/SKILL.md",
+  "source_path": "skills/philosophy-research/SKILL.md",
+  "source_commit": "4176d2db4dae5181aeb4d315805f6d2c35a739a8",
+  "retrieved_at": "2026-11-04T16:21:53.771728+00:00",
+  "source_git_blob_sha": "de734fef297a927a890fc319043c6e043d2a7cd3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 45,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page8"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "philosophy-research",
+  "description": "Search philosophy literature across SEP, IEP, PhilPapers, Semantic Scholar, OpenAlex, CORE, arXiv, and NDPR. Supports paper discovery, citation traversal, content enrichment, and recommendations. Verifies citations via CrossRef. Use when searching for philosophy papers or encyclopedia entries, verifying that a citation exists, or collecting literature for a review.",
+  "sha256": "94f747fe4dc0d511bf70a80ee1173e468340fd553d15ed14616ca384975f0f9e",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AI-4-Phi/PhilLit/4176d2db4dae/skills/philosophy-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/philosophy-research/scripts/__init__.py",
+      "sha256": "defefab1c28c04a00d0912eb107e49deba21304b82094d8149d620d54d766e6e",
+      "source_git_blob_sha": "7ddb5d1f0ef150ca4b234e94dc0eb068832bae23",
+      "source_git_mode": "100644",
+      "bytes": 843
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/brave_search.py",
+      "sha256": "d02768c887e44ab944e8c9d5a58175b63bdf2ee10f0464a5259a3a1dc1d7cb0a",
+      "source_git_blob_sha": "8333cdc79137756aac3492a1b834a296fe253eb0",
+      "source_git_mode": "100644",
+      "bytes": 8292
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/check_setup.py",
+      "sha256": "8bc8325da7f05a8289ee8e51d738df7a5e10d141333febb57a7ee10ea1d1c5b4",
+      "source_git_blob_sha": "c937842a84c5bfcf859af7d7d92caff72b36843e",
+      "source_git_mode": "100644",
+      "bytes": 19391
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/citation_context.py",
+      "sha256": "27989c2dadd2b0bbba5f8f12bbd8646e6ab39f448a182aec608114749b4d6d8a",
+      "source_git_blob_sha": "8e38bd4d98a8d2fc0acd77aa4970adcaa75ae23a",
+      "source_git_mode": "100644",
+      "bytes": 6299
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/fetch_iep.py",
+      "sha256": "af4e7067de7b7422d16fcf726d8330c76c2b07c196017b285a20bc7b0aa03d43",
+      "source_git_blob_sha": "ecf09901f1a9eb64a82c145eb18ec98b00c5a2da",
+      "source_git_mode": "100644",
+      "bytes": 12649
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/fetch_ndpr.py",
+      "sha256": "0d42ff36641a649d56ccfc4ed9d35a5f69e145f29de6eab4e24827292d6412c0",
+      "source_git_blob_sha": "2c010b8665297219fbf6c149049553e7792a0d76",
+      "source_git_mode": "100644",
+      "bytes": 12385
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/fetch_sep.py",
+      "sha256": "32890c7448c6a6ebe4aa31a25d22ca0f6ae708deed363869f1b508ec2bae626e",
+      "source_git_blob_sha": "b286d2c2d29cf1db04ac5ed3767caff13c8940f9",
+      "source_git_mode": "100644",
+      "bytes": 18052
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/fetch_web.py",
+      "sha256": "6e600894ea4b02478bb15aff7b2022128203bc495fce7d6a8217c4eb569ed1e1",
+      "source_git_blob_sha": "4f921eadc514a0559594237c0c2000cee7e49b8c",
+      "source_git_mode": "100644",
+      "bytes": 13253
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/get_abstract.py",
+      "sha256": "cc3e11097794cd66971ce598b364e0f05fc2bea36254060a4b559e967b6e968b",
+      "source_git_blob_sha": "f4efa59fd95fcfb4a937621cf0ea3f0a869211d2",
+      "source_git_mode": "100644",
+      "bytes": 23706
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/get_iep_context.py",
+      "sha256": "ea37af64b0a4e840b8ddb74b119666d8638e789a2ee5e9c8cbcd81a8bfbcbf34",
+      "source_git_blob_sha": "9edb96c6b3de801f97ff7b167666d83ffd238fd8",
+      "source_git_mode": "100644",
+      "bytes": 4619
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/get_sep_context.py",
+      "sha256": "8f9fafbcdd411b882fcd1d7aadf681b5b1753a93da0d4e13f3f729cb1784bc9e",
+      "source_git_blob_sha": "90911108d9e60d75450e83c85e111c472762e8e5",
+      "source_git_mode": "100644",
+      "bytes": 4665
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/output.py",
+      "sha256": "02e5c17f715aa82b6dd10793123d9650fcdad949106b3984657812b44dd8fcef",
+      "source_git_blob_sha": "0ca90511a6f693eacf4875a3ebd50d70a4c1f645",
+      "source_git_mode": "100644",
+      "bytes": 8108
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/rate_limiter.py",
+      "sha256": "9fe1af09f9514441633509482d68c1f36f290285d98cb1b3160994bff3b37293",
+      "source_git_blob_sha": "d4c9c2d8f3be5a86c3397be6946a2af7d95b5fb4",
+      "source_git_mode": "100644",
+      "bytes": 18956
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/s2_batch.py",
+      "sha256": "e028afd3df621a172bc27315e896434b17ef988db7fddbd07b6bfd7601b2915b",
+      "source_git_blob_sha": "af5572932c605df439ce610930c8d1f5019217e7",
+      "source_git_mode": "100644",
+      "bytes": 10515
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/s2_citations.py",
+      "sha256": "7391d678b7d9c22271e2cd20871a06ad6cdeb955eb2f0e2bfde780048652abdb",
+      "source_git_blob_sha": "4bad710f814e7b070a650f5c9c2170c2dfe65e62",
+      "source_git_mode": "100644",
+      "bytes": 12843
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/s2_formatters.py",
+      "sha256": "0ae5ff399e97cc1ba006c183fc10a448dd3c7b2fa3ec10112fdada7fd1a8cf2f",
+      "source_git_blob_sha": "ea85800ef9c9459a140c3df198c44fa951144dd6",
+      "source_git_mode": "100644",
+      "bytes": 3459
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/s2_recommend.py",
+      "sha256": "64f717571f4e540f8b89e5a6f53d9375faeaf8d1cef13d66d9d83c806766caa4",
+      "source_git_blob_sha": "7ba9651196ce39ab83ca9570650fe4144e683b20",
+      "source_git_mode": "100644",
+      "bytes": 13658
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/s2_search.py",
+      "sha256": "71cea4efde497389a4cbbf21ea1433306a66c9856bd6eaedbeb511b37f50237f",
+      "source_git_blob_sha": "e4f912f30904178e4024036df302ac4384ce8c94",
+      "source_git_mode": "100644",
+      "bytes": 16009
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/search_arxiv.py",
+      "sha256": "536dd7482adffb75bc4ffedb9856369ab6d2aa2c2a7dc5ae9ccf3128f2eb98fc",
+      "source_git_blob_sha": "df18177c1d27e4d982c131396cdc70bf2d2d6e53",
+      "source_git_mode": "100644",
+      "bytes": 7339
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/search_cache.py",
+      "sha256": "8f71cf5226881c30249b6bdba92216d9e107610cf11da53d1a5f1798be0a6b63",
+      "source_git_blob_sha": "f8f520251075bb00aa72870babb32217932cc71e",
+      "source_git_mode": "100644",
+      "bytes": 6252
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/search_core.py",
+      "sha256": "9a87f564055cd45403215da631ce833a6506eec6cbce41cca83ad7ef704334c8",
+      "source_git_blob_sha": "f59af6791237ab8930c012f919bb9cb0a992bee0",
+      "source_git_mode": "100644",
+      "bytes": 15025
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/search_iep.py",
+      "sha256": "476a72e1ce5a31ba98bff43c1921b62676bc7151903c1ac7b444655034b80a12",
+      "source_git_blob_sha": "5d19a3a7a95a3be21161649ee57c2cf51c0ecbfb",
+      "source_git_mode": "100644",
+      "bytes": 3688
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/search_ndpr.py",
+      "sha256": "b811ce37f82b9790694720215c7dcf99b475c073ae17399347a0619b27c73bf3",
+      "source_git_blob_sha": "2d35969008ff6add9545a83f87266d88a6887ab2",
+      "source_git_mode": "100644",
+      "bytes": 14026
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/search_openalex.py",
+      "sha256": "a398b68c27e60e2dc76a63b8b81b27353211330ad38cc0fef6e2a379255e3994",
+      "source_git_blob_sha": "9f96e01eb2588512d9165966d617f86a9144ed96",
+      "source_git_mode": "100644",
+      "bytes": 20764
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/search_philpapers.py",
+      "sha256": "d88fd137dbd6bacff38eaf5ef8f69eaf4520b39b382c23a871a2be3a778afe28",
+      "source_git_blob_sha": "1034cb01b4e9f7df3b951425313ca2f2ca5e4a19",
+      "source_git_mode": "100644",
+      "bytes": 3926
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/search_sep.py",
+      "sha256": "11a71d77363029576ca443bcefb01ff86e5f8db719fa5ab27545317b099cb3d8",
+      "source_git_blob_sha": "b58ceafcf4c3a2d913c5af555613f26987a6f151",
+      "source_git_mode": "100644",
+      "bytes": 3688
+    },
+    {
+      "source_path": "skills/philosophy-research/scripts/verify_paper.py",
+      "sha256": "dda18a198ec72e5ad4e0ce6c2e71fad38481fefba1ae5f2cd9977dcbe039be3a",
+      "source_git_blob_sha": "a984e7bc6dd03a8fa388c04e0c1c1aa2a7893ab6",
+      "source_git_mode": "100644",
+      "bytes": 36595
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,65 @@
+{
+  "id": "iflytek/iFly-Skills@b8f5d7d0bad672c7b12d161ab11cf1de53461e08:skills/iflytek-pdf-image-ocr/SKILL.md",
+  "repository": "iflytek/iFly-Skills",
+  "source_url": "https://github.com/iflytek/iFly-Skills/blob/b8f5d7d0bad672c7b12d161ab11cf1de53461e08/skills/iflytek-pdf-image-ocr/SKILL.md",
+  "source_path": "skills/iflytek-pdf-image-ocr/SKILL.md",
+  "source_commit": "b8f5d7d0bad672c7b12d161ab11cf1de53461e08",
+  "retrieved_at": "2026-11-04T15:45:11.947527+00:00",
+  "source_git_blob_sha": "08dac310917996e9fe5ef83a296a96ff27bf07a8",
+  "source_git_mode": "100644",
+  "stars_at_collection": 213,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:document understanding"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "iflytek-pdf-image-ocr",
+  "description": "ifly-pdf-image-ocr skill supporting both image OCR (AI-powered LLM OCR) and PDF document recognition. Use when user asks to OCR images, extract text from images/PDFs, convert PDF to Word/Markdown, or perform any OCR tasks on images or PDFs. Supports multi-language text extraction, document layout understanding, and various output formats.",
+  "sha256": "005463900075e09b3cdee1c8d71f6669a65637fd23e4d578adeca707cf656d1b",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/iflytek/iFly-Skills/b8f5d7d0bad6/skills/iflytek-pdf-image-ocr/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/iflytek-pdf-image-ocr/README.md",
+      "sha256": "9b99bd87e14b409d018ad1ed8e02f3d5c49de9d7668516a6a4098afecbc7746c",
+      "source_git_blob_sha": "9ee927f1db91ac8b0ae15632e218bc26519e8395",
+      "source_git_mode": "100644",
+      "bytes": 2516
+    },
+    {
+      "source_path": "skills/iflytek-pdf-image-ocr/_meta.json",
+      "sha256": "83bd31e280597ea536509eaaa92f928902d6f18d77a6d32bd34c8e6ad8f3429f",
+      "source_git_blob_sha": "7faf8829952c1ecb51f55ecd39b894c0b0fd9d65",
+      "source_git_mode": "100644",
+      "bytes": 141
+    },
+    {
+      "source_path": "skills/iflytek-pdf-image-ocr/scripts/image_ocr.py",
+      "sha256": "87ecf7d7419917c5b166e6e24a865f839489303b883dbe8a7bb2855e531ce559",
+      "source_git_blob_sha": "dd382ff0203f8b17119cc2da9d5786ab64a091ac",
+      "source_git_mode": "100644",
+      "bytes": 8102
+    },
+    {
+      "source_path": "skills/iflytek-pdf-image-ocr/scripts/pdf_ocr.py",
+      "sha256": "de5a421fb22c99fbbfabdedd267625107ba094444133febbffbaaabc03bab07b",
+      "source_git_blob_sha": "7f01a83e3470dd538eccc23a79f4f16b17630a93",
+      "source_git_mode": "100644",
+      "bytes": 10215
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

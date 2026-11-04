@@ -1,0 +1,55 @@
+{
+  "id": "Agents365-ai/365-skills@0a1679d1c9188656b104eddea9ae8d677920f13c:plugins/paper-fetch/skills/paper-fetch/SKILL.md",
+  "repository": "Agents365-ai/365-skills",
+  "source_url": "https://github.com/Agents365-ai/365-skills/blob/0a1679d1c9188656b104eddea9ae8d677920f13c/plugins/paper-fetch/skills/paper-fetch/SKILL.md",
+  "source_path": "plugins/paper-fetch/skills/paper-fetch/SKILL.md",
+  "source_commit": "0a1679d1c9188656b104eddea9ae8d677920f13c",
+  "retrieved_at": "2026-11-04T15:34:20.158776+00:00",
+  "source_git_blob_sha": "280c581e98aa6e7fa31479f0f5fecfec62ce6e7d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 100,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:research:文献综述"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-fetch",
+  "description": "Use whenever the user wants to obtain, download, or fetch a paper's PDF — given a DOI, an arXiv id, a paper title, a citation, or a list of DOIs. Trigger on phrases like \"download this paper\", \"find the PDF for [DOI]\", \"grab me the [Nature/bioRxiv/arXiv] paper on X\", \"get the open-access version\", \"I need this article\", or any bulk/batch paper download request, even when the user doesn't explicitly say \"PDF\" or \"DOI\". Resolves via Unpaywall → Semantic Scholar → arXiv → PubMed Central → bioRxiv/medRxiv → publisher direct (institutional opt-in) → Sci-Hub mirrors as last-resort fallback.",
+  "sha256": "ec62a4f420d32fa2c124f5236b8148c5025726cc2a34e105d427ce2756a80b73",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/paper-fetch/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Agents365-ai/365-skills/0a1679d1c918/plugins/paper-fetch/skills/paper-fetch/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/paper-fetch/skills/paper-fetch/scripts/cloak_pdf.py",
+      "sha256": "c504b59b2268b6028e314c99b4fef44fdc7b780b7c0cade9a72b6ee390bc6bab",
+      "source_git_blob_sha": "020d8dcc24483c4f37f74131ea90198cc768e158",
+      "source_git_mode": "100755",
+      "bytes": 8239
+    },
+    {
+      "source_path": "plugins/paper-fetch/skills/paper-fetch/scripts/fetch.py",
+      "sha256": "7014d69d9595c828d75fca99ba800a3f5671b48213194ff5d5b51d3241369cc6",
+      "source_git_blob_sha": "8d0e3927fe9b1a521b1d2b4ceabf500beac31d3b",
+      "source_git_mode": "100755",
+      "bytes": 99854
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

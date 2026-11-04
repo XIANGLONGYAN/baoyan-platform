@@ -1,0 +1,78 @@
+{
+  "id": "wangyendt/wayne-skills@072d00f36c1216c1151b753bde19481e93a631f1:send-email/SKILL.md",
+  "repository": "wangyendt/wayne-skills",
+  "source_url": "https://github.com/wangyendt/wayne-skills/blob/072d00f36c1216c1151b753bde19481e93a631f1/send-email/SKILL.md",
+  "source_path": "send-email/SKILL.md",
+  "source_commit": "072d00f36c1216c1151b753bde19481e93a631f1",
+  "retrieved_at": "2026-11-04T15:53:51.636321+00:00",
+  "source_git_blob_sha": "b60f622c69fe371d5a41ef74c3b7d268411c1d06",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "send-email/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "send-email",
+  "description": "Send emails via SMTP with support for HTML formatting, file attachments, and email templates. Use when users ask to: (1) Send an email, (2) Email someone, (3) Send a notification, (4) Use email templates, or (5) Send files via email.",
+  "sha256": "d5530e2d944c936bf38306b1cf331270fe58390fa47c50dd166c4122e9699135",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wangyendt/wayne-skills/072d00f36c12/send-email/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "send-email/assets/report-summary.html",
+      "sha256": "5a89f4bc63ab2f65bb86abc8a46b5bbecb7aa9c5a8b23a1ccd5f3727c5409d21",
+      "source_git_blob_sha": "5d1834f24d50088056404bf4dd72baebdb992afe",
+      "source_git_mode": "100644",
+      "bytes": 2617
+    },
+    {
+      "source_path": "send-email/assets/simple-notification.html",
+      "sha256": "a4e4411665852aa0e6acfd42003808b6f6a2c2576cbb2d0d1694ebe143c52cca",
+      "source_git_blob_sha": "bfc159ef82a4fd47580ba9381406c6c22743f2b9",
+      "source_git_mode": "100644",
+      "bytes": 789
+    },
+    {
+      "source_path": "send-email/references/smtp-servers.md",
+      "sha256": "2d4f058cbd5f18d4e1d2e0cb77afa1f492547828acfa67b25931c1397afc4584",
+      "source_git_blob_sha": "8ba7a169f9a3b4f20a4074f1b2ac0be6236b9cb8",
+      "source_git_mode": "100644",
+      "bytes": 1143
+    },
+    {
+      "source_path": "send-email/requirements.txt",
+      "sha256": "77d25dc57eec29102c9216ca6ad74ec3aa1dbe64478e3d240a2c1f29131dd612",
+      "source_git_blob_sha": "ab44549c264fa8c61a3865ff8ab860b12373a209",
+      "source_git_mode": "100644",
+      "bytes": 45
+    },
+    {
+      "source_path": "send-email/scripts/send_email.py",
+      "sha256": "a229568325416e470dd9150d6d550cb10e3825a35e062acd38a28abef4c3fbd4",
+      "source_git_blob_sha": "36a3ca60734dc3af77c7ad983b07ebc7fc287a7e",
+      "source_git_mode": "100755",
+      "bytes": 11037
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

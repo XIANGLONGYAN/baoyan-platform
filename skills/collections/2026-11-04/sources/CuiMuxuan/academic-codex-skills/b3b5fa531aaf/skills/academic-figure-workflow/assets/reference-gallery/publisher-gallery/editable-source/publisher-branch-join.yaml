@@ -1,0 +1,86 @@
+schema_version: "2"
+profile: journal_double
+backend: drawio
+figure:
+  id: fig_publisher_branch_join
+  kind: workflow
+  claim_anchor_id: GALLERY_BRANCH_JOIN
+  caption: "Independent clinical and imaging paths converge before model fitting."
+diagram:
+  page_name: Independent paths
+  node_budget: 10
+  layout:
+    topology: branch_join
+    direction: horizontal
+    mode: auto
+    engine: builtin
+    padding_mm: 4
+    node_gap_mm: 6
+    rank_gap_mm: 5
+  groups:
+    - id: preparation
+      label: Preparation
+      role: note
+    - id: integration
+      label: Integration
+      role: core
+  nodes:
+    - id: input
+      label: Cohort
+      role: external
+      shape: document
+      emphasis: terminal
+      group: preparation
+    - id: clinical
+      label: Clinical QC
+      role: core
+      shape: process
+      group: preparation
+    - id: imaging
+      label: Features
+      role: data
+      shape: data
+      group: preparation
+    - id: harmonize
+      label: Harmonize
+      role: core
+      shape: process
+      emphasis: primary
+      group: integration
+    - id: model
+      label: Model fit
+      role: model
+      shape: process
+      group: integration
+    - id: result
+      label: Held-out
+      role: external
+      shape: document
+      emphasis: terminal
+      group: integration
+  edges:
+    - source: input
+      target: clinical
+      kind: data
+    - source: input
+      target: imaging
+      kind: data
+    - source: clinical
+      target: harmonize
+      kind: control
+    - source: imaging
+      target: harmonize
+      kind: data
+    - source: harmonize
+      target: model
+      kind: success
+    - source: model
+      target: result
+      kind: success
+visual_review:
+  status: approved
+  reviewer: publisher-gallery-review
+  passes: 2
+  evidence: exports/fig_publisher_branch_join-preview.png
+  checks: [hierarchy, branch-spacing, merge-clarity, label-breathing-room, accessibility]
+  remaining_defects: []

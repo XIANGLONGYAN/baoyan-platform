@@ -1,0 +1,57 @@
+{
+  "id": "MarkTripoli/skills@67b24c47a3ca31cd59cbe890d472d4f75a77527b:skills/delivery/extract-figma-visuals/SKILL.md",
+  "repository": "MarkTripoli/skills",
+  "source_url": "https://github.com/MarkTripoli/skills/blob/67b24c47a3ca31cd59cbe890d472d4f75a77527b/skills/delivery/extract-figma-visuals/SKILL.md",
+  "source_path": "skills/delivery/extract-figma-visuals/SKILL.md",
+  "source_commit": "67b24c47a3ca31cd59cbe890d472d4f75a77527b",
+  "retrieved_at": "2026-11-04T17:22:24.780479+00:00",
+  "source_git_blob_sha": "468f2b0c01ad97b1228a5720957a4b40f8313121",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "extract-figma-visuals",
+  "description": "Exports one Figma root frame and selected meaningful descendants through the Figma MCP connector into a read-only local image bundle with a metadata.json node mapping. Use when a ticket names a Figma frame that implementers or reviewers must see as images, or when orchestration needs a design bundle; not for judging implementation fidelity or editing Figma.",
+  "sha256": "0498298f282560708b1d44e0ff71d18cdd3e725fab2b892937416aae8ef83e03",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/MarkTripoli/skills/67b24c47a3ca/skills/delivery/extract-figma-visuals/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/delivery/extract-figma-visuals/references/metadata-schema.md",
+      "sha256": "1d9576e20a5e91b97eeae40187172998fdabc37124b440d7bc5f186a5112b331",
+      "source_git_blob_sha": "5c81d0a0fe4a50767835b57873392dcc619f6af2",
+      "source_git_mode": "100644",
+      "bytes": 3542
+    },
+    {
+      "source_path": "skills/delivery/extract-figma-visuals/scripts/finalize-bundle.mjs",
+      "sha256": "5c2643c23f2d0e2eb97e2d9cb0015b831decdf5fce1d3689b514da37dff5fed2",
+      "source_git_blob_sha": "8fd36fb4ab7adf31013f84ee70038688e3233e40",
+      "source_git_mode": "100755",
+      "bytes": 4016
+    },
+    {
+      "source_path": "skills/delivery/extract-figma-visuals/scripts/metadata.mjs",
+      "sha256": "575721db9b4186a60a9210d3ec2b4a1a4cc1cabfe37c0b57505a37faccd72485",
+      "source_git_blob_sha": "54e9b64c1123a3961aeced8542ad77faa7ab3c79",
+      "source_git_mode": "100755",
+      "bytes": 8387
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

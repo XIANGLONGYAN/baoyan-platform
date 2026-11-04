@@ -1,0 +1,130 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/mechanism-skills/feature-dictionary-learning/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/mechanism-skills/feature-dictionary-learning/SKILL.md",
+  "source_path": "skills/mechanism-skills/feature-dictionary-learning/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:17:20.203790+00:00",
+  "source_git_blob_sha": "0989c4a9a63fe9f61803c5baa53f162b7705fde4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Feature Dictionary Learning",
+  "description": "Feature Dictionary Learning methods address the polysemanticity of neuron-level units by decomposing a dense internal activation (e.g. a residual-stream state or MLP output) into a sparse weighted sum of directions drawn from a large over-complete dictionary. The dictionary contains far more directions than the activation''s original dimensionality, and the decomposition is constrained to use only a small number of them at once. Each direction in the dictionary plays the role of an interpretable \"feature\": its weight measures how strongly that feature is present, turning a black-box vector into a small set of human-readable components.",
+  "sha256": "278602d3eee608847f91b677845abe09e9785a7fcdbe8a9b080efcdcb9767daa",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/mechanism-skills/feature-dictionary-learning/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/SAE/article_references.md",
+      "sha256": "14cfeddc698ab36f70e45ef79202a25ffa8239833881f8f63bd428b9b042c344",
+      "source_git_blob_sha": "8b14357404ad9a2a9aaede75228cc35b1e31c83e",
+      "source_git_mode": "100644",
+      "bytes": 150
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/article_references.md",
+      "sha256": "c05ecd842e09f17405160eb72b8af5f33e8017643d4dd3ba9ec178307790e1d7",
+      "source_git_blob_sha": "e2827863d0f8b843b36e455ddd98a2187393ec5e",
+      "source_git_mode": "100644",
+      "bytes": 636
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/crosscoder/article_references.md",
+      "sha256": "2e7225029cdd32b2c05bc0a8fbfe23959a8dd9a39de2d957513fcef73a0a3129",
+      "source_git_blob_sha": "298550247a2648a492aa8a45049fa2ddd15eeae9",
+      "source_git_mode": "100644",
+      "bytes": 164
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/crosscoder/scripts/train_and_evaluate_sae.py",
+      "sha256": "73e381b8a4e3241418b6ecacbe1fa9c30ffb73619c9ff04159bd36230aaba8e9",
+      "source_git_blob_sha": "d7bca6e1beea83d9d3a4a6862b1f50d11d3202a9",
+      "source_git_mode": "100644",
+      "bytes": 10275
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/crosscoder/scripts/train_sae_demo.py",
+      "sha256": "2b52013cf7d1a2dd1c7c229136171a57948f14f66958077067faaee87f6ab3d2",
+      "source_git_blob_sha": "a82b0a7a458c86d9eee29e06787d9b848e3514ae",
+      "source_git_mode": "100644",
+      "bytes": 9914
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/ica-lens/article_references.md",
+      "sha256": "365f136440a2c382b8d8840df8aff1bd603de8ba7000eb04d10dfc7db3e7205e",
+      "source_git_blob_sha": "5c870c868bfef9b76d1cfa730b21b06487ec2d56",
+      "source_git_mode": "100644",
+      "bytes": 154
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/ica-lens/references/api_reference.md",
+      "sha256": "16dbcb13124f6150e5c826eb9507f275da7a7bc11e23302a28aa1d89581bdb75",
+      "source_git_blob_sha": "cc00962fa8b327821633328ad9a6cc0a5aafddfd",
+      "source_git_mode": "100644",
+      "bytes": 9156
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/ica-lens/scripts/artifact_variant_example.py",
+      "sha256": "6732457dfcdc8732250ce22623a8fa537dc10297ddd03322c68185607d613b7e",
+      "source_git_blob_sha": "bd3452c6a4b35ae8215dee83bb11371bf0b3f553",
+      "source_git_mode": "100644",
+      "bytes": 3615
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/ica-lens/scripts/explorer_app_usage.py",
+      "sha256": "8cb1bee98a06f1504e9f0a9c1920cf4c6a4342d22beb990c9a566bb5683b5b70",
+      "source_git_blob_sha": "a7a698a0e29aa9846403963b3160a205f4ae6738",
+      "source_git_mode": "100644",
+      "bytes": 4342
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/transcoder/article_references.md",
+      "sha256": "0781b27727e4276f1aba9c5b1e39db4b46bb42be970f713061b07d7c83f66893",
+      "source_git_blob_sha": "4dc9afab8e540a084769785e16225c54a51d5313",
+      "source_git_mode": "100644",
+      "bytes": 130
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/transcoder/references/api_reference.md",
+      "sha256": "8a5c389ccfbf54e40bdba569d4f9b1422dc49db83d0d2469ec3f31a6a61bb9e2",
+      "source_git_blob_sha": "b3ed377076dd365baa82d78df5d4a5530bd0ac06",
+      "source_git_mode": "100644",
+      "bytes": 12359
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/transcoder/scripts/train_transcoder_example.py",
+      "sha256": "9289ddbaf0c531c47021c5f42232473b087fefed57883d4c9b94010cb8378f2a",
+      "source_git_blob_sha": "eb0c3e2926fe831c62350a93252253ca705ff227",
+      "source_git_mode": "100644",
+      "bytes": 5914
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/transcoder/scripts/transcoder_usage_example.py",
+      "sha256": "676dbf74059c25bdca6c25fb14e9c82baddaf5de83935f09e637a6a5bcaab9d0",
+      "source_git_blob_sha": "c88c3fb3477ee891a1f2edddb6bbc6f4047f6841",
+      "source_git_mode": "100644",
+      "bytes": 9226
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

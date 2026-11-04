@@ -1,0 +1,73 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:confide/skills/annotate/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/confide/skills/annotate/SKILL.md",
+  "source_path": "confide/skills/annotate/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:22:28.035281+00:00",
+  "source_git_blob_sha": "acb6075e51c480f5a3c7b17feb253c601b98114b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "annotate",
+  "description": "Build and verify a PII gold set with HUMAN annotators (first-class). Launch the browser annotator, label spans per the codebook, export per-annotator label files, then compute inter-annotator agreement (Cohen's/Fleiss' kappa) and draft an adjudicated gold. Use when the user says \"annotate PII\", \"label this transcript\", \"build a gold set\", \"inter-annotator agreement\", \"review annotations\", \"adjudicate labels\", or wants to measure/defend a de-identification gold standard. Local-only: synthetic or consented data only; annotators' names and transcript text stay on the machine — only labels/stats are collected, nothing PII is re-shared.",
+  "sha256": "66b985478e3259e5cefd0c6594a90727319a221653eeafd0b5ee40fa30992bf9",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/confide/skills/annotate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "confide/skills/annotate/assets/annotator.html",
+      "sha256": "f6a5088337e7a0205571234b977f3ba4a4675a6a13962b2d0726dd886656c86e",
+      "source_git_blob_sha": "d81721390a4d52c8113ed4a00b6e0774be12236f",
+      "source_git_mode": "100644",
+      "bytes": 49193
+    },
+    {
+      "source_path": "confide/skills/annotate/references/codebook.md",
+      "sha256": "a080ab0af526579c822c9a7e0180b08603d3d7b5e1019106205a889f2f854b1f",
+      "source_git_blob_sha": "9d9fb80dc57893e56f92e434924e9b6e4bfd6f75",
+      "source_git_mode": "100644",
+      "bytes": 9224
+    },
+    {
+      "source_path": "confide/skills/annotate/references/tool-guide.md",
+      "sha256": "a56bca147004e63fc47e5f72308d9481dd3bc45a43ddfd039097042ccbb7a67b",
+      "source_git_blob_sha": "e58febc98294b8ffb2e44b6d96dd13edc84652f4",
+      "source_git_mode": "100644",
+      "bytes": 5672
+    },
+    {
+      "source_path": "confide/skills/annotate/scripts/gold_to_labels.py",
+      "sha256": "0877384ceeaac398c178cfb5a5305821d3001413e30cb25f0c176bc4805fd19f",
+      "source_git_blob_sha": "f9d32bd6aa5d2e486d1cd898738d2ac585562f7c",
+      "source_git_mode": "100644",
+      "bytes": 3169
+    },
+    {
+      "source_path": "confide/skills/annotate/scripts/score_iaa.py",
+      "sha256": "386434101ffe8375541d21495aa2eb5f6b23f443b67a48258fee99d9cc6490e0",
+      "source_git_blob_sha": "0db2514496368d2d7f3872c7700bd1c4f038134d",
+      "source_git_mode": "100644",
+      "bytes": 9718
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

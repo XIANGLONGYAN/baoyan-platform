@@ -1,0 +1,64 @@
+{
+  "id": "ZJU-REAL/Easel@5c12e42e9019d276368130b52385b770749ffa6f:skills/builtin/skill-event-calendar/SKILL.md",
+  "repository": "ZJU-REAL/Easel",
+  "source_url": "https://github.com/ZJU-REAL/Easel/blob/5c12e42e9019d276368130b52385b770749ffa6f/skills/builtin/skill-event-calendar/SKILL.md",
+  "source_path": "skills/builtin/skill-event-calendar/SKILL.md",
+  "source_commit": "5c12e42e9019d276368130b52385b770749ffa6f",
+  "retrieved_at": "2026-11-04T15:31:15.877770+00:00",
+  "source_git_blob_sha": "d533160d5e76835e43acffb14265bdcac1dec313",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 4406,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "skill-event-calendar",
+  "description": "查询未来 N 天的节日、纪念日、电商节点、行业事件，为创作者提供内容蹭点。 覆盖中国节假日、国际节日、电商大促、行业展会、考试节点、体育赛事等。 当用户说\"未来有什么节日\"、\"下个月有什么可以蹭\"、\"节点日历\"、\"营销日历\"、 \"有什么热点可以提前准备\"、\"内容日历节点\"、\"最近有什么节日\"、 \"什么时候有大促\"、\"节日营销\"时触发。 和 skill-content-calendar 的区别：content-calendar 排内容发布日程， event-calendar 提供节日和事件的数据查询，是选题灵感的上游数据源。",
+  "sha256": "b7f1167388803bcc443e8766d96b757cbfc6f29fe004dcf3481520431ca92d1a",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/Easel/5c12e42e9019/skills/builtin/skill-event-calendar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/builtin/skill-event-calendar/EASEL-META.md",
+      "sha256": "171fe55b6025c781696ad646ca0ba64e5d72514a978ce4d1558ce1daae498c9c",
+      "source_git_blob_sha": "d4cf1a03231a83cc87c3c77fc1375609ae742ea7",
+      "source_git_mode": "100644",
+      "bytes": 2751
+    },
+    {
+      "source_path": "skills/builtin/skill-event-calendar/references/events-china.md",
+      "sha256": "f18e4310417e5e05e0fe51ee107b80a3b033fb1c4b8fd6bad6e3536e3bf29b3b",
+      "source_git_blob_sha": "2ce6e398e9ac6c40daa2aef7851cea6c7f369954",
+      "source_git_mode": "100644",
+      "bytes": 12344
+    },
+    {
+      "source_path": "skills/builtin/skill-event-calendar/scripts/lunar.py",
+      "sha256": "d4e2b059b4eb735b20b6a2f88656c4b3657632f8a20e6fd4a77b9c5a7267cff1",
+      "source_git_blob_sha": "86fcd65e7f79e77d637e1d9d9e61b8ad58c4cb9b",
+      "source_git_mode": "100755",
+      "bytes": 11384
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

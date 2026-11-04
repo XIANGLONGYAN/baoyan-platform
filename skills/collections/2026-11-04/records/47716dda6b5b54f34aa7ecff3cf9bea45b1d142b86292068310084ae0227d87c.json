@@ -1,0 +1,57 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/claude-science/pdf-explore/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/claude-science/pdf-explore/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/claude-science/pdf-explore/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:41:55.013618+00:00",
+  "source_git_blob_sha": "a4b2ac061149d152e3ba5a3a007a6017bbdee4f4",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-explore",
+  "description": "Use this skill when the user has attached a PDF, paper, report, or other document and the answer needs content from more than one place in it: summarize the methods or any other section, compare sections, find where a topic is discussed, read a value or label off a figure or chart, or find/list/extract every instance of something across the whole document (datasets, benchmarks, citations, figures, table rows, accession numbers — including appendices). Parses the PDF once with a deterministic Python kernel: `pdf_pages` (pages as persistent text, or high-res images), `pdf_outline` (embedded TOC), `pdf_scan` (a lexical pre-filter that narrows a long doc to candidate pages), `pdf_grep` (regex sweep for exhaustive pattern extraction). You read the shortlist and do the relevance / summary / extraction judgment yourself. For PDF creation/manipulation, use reportlab/pypdf directly.",
+  "sha256": "bcc0556586acd2402e2f67b54fd5b5c2118d739ffcab7f0368d2275f31e000f8",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/claude-science/pdf-explore/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/claude-science/pdf-explore/.catalog_stamp",
+      "sha256": "6b4f4a453e289bdd74fadc95afa2dfbb031cf6a976459b71501b55eed519814d",
+      "source_git_blob_sha": "267b449ac7af5326abcb1f5a532eb50b0e31d377",
+      "source_git_mode": "100755",
+      "bytes": 13
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/claude-science/pdf-explore/kernel.py",
+      "sha256": "39e81194b983c43d6e3be63587b476ff76acc8bf99ba0fbbb1835c94c516a2b6",
+      "source_git_blob_sha": "010ea101ffef96587f0625456a1f33b191395db9",
+      "source_git_mode": "100755",
+      "bytes": 19642
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

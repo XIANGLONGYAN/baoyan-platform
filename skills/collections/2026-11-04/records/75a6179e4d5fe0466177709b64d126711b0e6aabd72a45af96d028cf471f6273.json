@@ -1,0 +1,113 @@
+{
+  "id": "joshua-zyy/academic-paper-writer@6fceefd7fd9e62db530499dad4c7ca732e0c60c1:skills/academic-experiments/SKILL.md",
+  "repository": "joshua-zyy/academic-paper-writer",
+  "source_url": "https://github.com/joshua-zyy/academic-paper-writer/blob/6fceefd7fd9e62db530499dad4c7ca732e0c60c1/skills/academic-experiments/SKILL.md",
+  "source_path": "skills/academic-experiments/SKILL.md",
+  "source_commit": "6fceefd7fd9e62db530499dad4c7ca732e0c60c1",
+  "retrieved_at": "2026-11-04T15:37:05.549511+00:00",
+  "source_git_blob_sha": "451431ba64cde9be3b9a97effb4aa832cb100101",
+  "source_git_mode": "100644",
+  "stars_at_collection": 116,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-experiments",
+  "description": "Audit, run, or verify experimental evidence for CS/AI/ML papers. Produces Evidence Inventory with evidence_type annotations (newly_run/preexisting_artifact/user_claim) and Protocol Risk assessments. Use when: checking if experiment results are reproducible, auditing existing experiment artifacts, running minimal reproducible commands, evaluating checkpoints without full retraining, documenting protocol risks like data leakage or missing baselines. Triggers on: 复核实验, run experiments, 实验结果, experiment evidence, verify results, 实验验证, evidence inventory, protocol risk, 跑实验, check results, reproduce experiments, 实验审计.",
+  "sha256": "17f51062d9edc622d7eda7280670ea067c136a9997fdcb8ecbbe4ab05078eeb7",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/joshua-zyy/academic-paper-writer/6fceefd7fd9e/skills/academic-experiments/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/academic-experiments/agents/experiment_agent.md",
+      "sha256": "e943239645f3e9b1ad8c8332274304035f35928a3f3a87495db1e7b1f3af1fbe",
+      "source_git_blob_sha": "2e4ccfe381211516101aa2b1e199bc1e6a69073c",
+      "source_git_mode": "100644",
+      "bytes": 6048
+    },
+    {
+      "source_path": "skills/academic-experiments/manifest.yaml",
+      "sha256": "7aa06cd4f37eb8d4e1ffee6dff5cf23b6458e7d500fa37580e10293727249e3b",
+      "source_git_blob_sha": "d456105b19b92d27159a0ab34aac37aea33cc0ce",
+      "source_git_mode": "100644",
+      "bytes": 1248
+    },
+    {
+      "source_path": "skills/academic-experiments/references/evidence-inventory.md",
+      "sha256": "f749c5fd48ff6a1f41e80cac9a186d62981246ebc0fb3d9c540cf23fb4721ed9",
+      "source_git_blob_sha": "5fc835dbb3ac9608635b9dab84eae4be76256572",
+      "source_git_mode": "100644",
+      "bytes": 1771
+    },
+    {
+      "source_path": "skills/academic-experiments/references/protocol-risks.md",
+      "sha256": "8e3f92d06ebdb4284742b443c96dd7d105d08076f58abc72c5ceab813afb310f",
+      "source_git_blob_sha": "13af176c67e82afb4ff87ee11c20bfa69b322511",
+      "source_git_mode": "100644",
+      "bytes": 1794
+    },
+    {
+      "source_path": "skills/academic-experiments/references/run-strategy.md",
+      "sha256": "3d98a5576063f8f8c953fd8bec8dbdd249ef7203bdb1490a1ca9aa231ce944d8",
+      "source_git_blob_sha": "9a7fe7f534590e136626d309eaaba03a223b12ba",
+      "source_git_mode": "100644",
+      "bytes": 1415
+    },
+    {
+      "source_path": "skills/academic-experiments/scripts/evidence_scanner.py",
+      "sha256": "8f75d8a804d8a5c721e78046f578392b1a8cc14541c850042c0ef096cfa14ea2",
+      "source_git_blob_sha": "3f79171bbf2d25dc2f83527aed6b80b490a065b7",
+      "source_git_mode": "100644",
+      "bytes": 4328
+    },
+    {
+      "source_path": "skills/academic-experiments/static/core/anti-patterns.md",
+      "sha256": "b7063e3e9371c5792f1959a13d41d40cfc01f6d4f7bcee349b562772e630cedf",
+      "source_git_blob_sha": "738aa2c1a5f2894cc0339143279e11cc7a62fb6f",
+      "source_git_mode": "100644",
+      "bytes": 571
+    },
+    {
+      "source_path": "skills/academic-experiments/static/core/output-contract.md",
+      "sha256": "6b9d005a9a777ce573b12ff0f90a05c8ca3cc6cb7a74c4979bd3ae3929eb5103",
+      "source_git_blob_sha": "695ec8d3d6d661f9e7060e79fd210c69d65c0822",
+      "source_git_mode": "100644",
+      "bytes": 906
+    },
+    {
+      "source_path": "skills/academic-experiments/static/core/red-lines.md",
+      "sha256": "60f4701b886036fe49926cdcc75747d3a35652de0d3358cca815a6960389fabc",
+      "source_git_blob_sha": "37a6351ddaff65d58c2c38110f9501fe7926b985",
+      "source_git_mode": "100644",
+      "bytes": 477
+    },
+    {
+      "source_path": "skills/academic-experiments/static/core/stance.md",
+      "sha256": "847d34a8d4818720d59f3e93debe8e658a2488198cd728f038d9ba60f2e3bb51",
+      "source_git_blob_sha": "880bbd8290cc30da2f200cb51674d2b32a1c935d",
+      "source_git_mode": "100644",
+      "bytes": 2513
+    },
+    {
+      "source_path": "skills/shared/core/evidence-policy.md",
+      "sha256": "634393e7a301b2b419f0149b8c82cf84a9cf8b1f8f5743174ce7ed7a54b451f8",
+      "source_git_blob_sha": "b9f2c6d97f8ff55891db17c9f975e8002062dd9f",
+      "source_git_mode": "100644",
+      "bytes": 1636
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

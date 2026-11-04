@@ -1,0 +1,178 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:finance/skills/passive-deal-screener/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/finance/skills/passive-deal-screener/SKILL.md",
+  "source_path": "finance/skills/passive-deal-screener/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:49:56.735904+00:00",
+  "source_git_blob_sha": "ae1fb73374f5f684f730582145d2f532415c1aef",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "passive-deal-screener",
+  "description": "Use when a passive investor shares a private deal (syndication, preferred equity, bridge fund, private credit) to screen as an LP. Stress-tests it, computes fee drag with fee_drag_calculator.py and compares terms with benchmark_comparator.py.",
+  "sha256": "9929a1585f261ad965192260f3d7d1698c2c6308af05a833f60a5c3d49317427",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/finance/skills/passive-deal-screener/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "finance/skills/passive-deal-screener/evals/evals.json",
+      "sha256": "f29c832e68109c48dfeec84238cda7122b22feb40caa1678384e3e0989db8b3a",
+      "source_git_blob_sha": "891ae514080b02d37409f53a62ddf0bf13a837b7",
+      "source_git_mode": "100644",
+      "bytes": 13544
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/examples/README.md",
+      "sha256": "6266edd9b96e39d1877f8a186915ab6d2e0ca9d253ed3bec7c5a73168934d2a1",
+      "source_git_blob_sha": "c14dc8726ff77dcf61f3000a477a8966745d145c",
+      "source_git_mode": "100644",
+      "bytes": 1253
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/examples/equity-syndication/input.md",
+      "sha256": "8123b6d225de371a699d23e37e1bf3181c8a87604a75c36c5d8ead567060d2ec",
+      "source_git_blob_sha": "aaa34eae0c17a3bfc17f4f931142b795e0fc07b0",
+      "source_git_mode": "100644",
+      "bytes": 734
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/examples/equity-syndication/output.md",
+      "sha256": "2d880c99189dcd2edec0575fbb6bba0bd50a47b8622cbc1e0fb6141971c8fe6b",
+      "source_git_blob_sha": "b1ab52d1fda4f380d6e8d1b71d928e5303ec4378",
+      "source_git_mode": "100644",
+      "bytes": 20402
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/examples/hard-money-fund/input.md",
+      "sha256": "8e672bf8e9cd0a53ed67cea9bbc02256c20cab9a77d1116175f4a3b8eb69b62b",
+      "source_git_blob_sha": "1e147803c50cf37086d6880ef3fc5130c1e7b0d4",
+      "source_git_mode": "100644",
+      "bytes": 608
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/examples/hard-money-fund/output.md",
+      "sha256": "3bbd61189d5a1674b7e7e90b09ad873cc0fc1d9e9f19dbf95a0614795abd31ae",
+      "source_git_blob_sha": "30284995ae1b92068f1e1b96c2f34530067fa98d",
+      "source_git_mode": "100644",
+      "bytes": 16316
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/examples/private-credit-fund/input.md",
+      "sha256": "9e81a1adef3028042cd731ba54b2d3301c1a06267cafef50a2e1909710bc654e",
+      "source_git_blob_sha": "0c54a1dc277b120016666e24cee8afc9d0f3c00b",
+      "source_git_mode": "100644",
+      "bytes": 676
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/examples/private-credit-fund/output.md",
+      "sha256": "d4122495ab500a970788fcb8f1e12b387d4e3f94cb0d360ecf903e248ebcac06",
+      "source_git_blob_sha": "fe68a24ed9b5bafb9e07581e08363c5e3183431c",
+      "source_git_mode": "100644",
+      "bytes": 17365
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/references/01-asset-class-norms.md",
+      "sha256": "54b07f366fe73d4f5ac68626e156b84c397fcec45111438cf4332d467c678eb0",
+      "source_git_blob_sha": "ca34d30edce9f247c86425944017b577599354cc",
+      "source_git_mode": "100644",
+      "bytes": 13070
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/references/02-fee-stack-library.md",
+      "sha256": "9a8fb78578b333d24bac15f5e62a38400e5178b9ecb1f7f9ab6181eb18e83e22",
+      "source_git_blob_sha": "d903cc22e7086668004bc023babe0ffcf9bb6367",
+      "source_git_mode": "100644",
+      "bytes": 17331
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/references/03-red-flag-library.md",
+      "sha256": "3d498f43465afa3dde7a796e27647f2d9f60e107e36c7f65fed63b64d496a87d",
+      "source_git_blob_sha": "16470e1c75dbde86d81fab07109cf3e11c1d32b4",
+      "source_git_mode": "100644",
+      "bytes": 18666
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/references/04-question-bank.md",
+      "sha256": "3e44d8ed7a6b3f4c4eb0630db98b721e00527d43d43a5d0b6bf85ee4567fdd13",
+      "source_git_blob_sha": "8f7f8fe090ede6bc76829f8f4a99badd2db29b07",
+      "source_git_mode": "100644",
+      "bytes": 16861
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/references/05-benchmark-returns.md",
+      "sha256": "99727d41398b483f1bf578ee71ecf4d20ac8f4247cf1fa4b9d75c87e43d471bd",
+      "source_git_blob_sha": "40899b9d351528734ae486de7f48c032469bdf7a",
+      "source_git_mode": "100644",
+      "bytes": 15812
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/references/data/README.md",
+      "sha256": "d3029f680cca4951252117cc559efa744382b4cea01c7a32c6570e7409c9cfb2",
+      "source_git_blob_sha": "4eb98897e3eb0aa85c1e160038667d0c38838e3d",
+      "source_git_mode": "100644",
+      "bytes": 3289
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/references/data/etf-comparators-snapshot.md",
+      "sha256": "780b91d6773b8a14bd1a1ccd1f0da5242e38293de8e8e868be634d12201218e9",
+      "source_git_blob_sha": "4a9e8544fa0b6f400fabff815d099f686da653a8",
+      "source_git_mode": "100644",
+      "bytes": 7440
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/references/data/fred-10yr-snapshot.md",
+      "sha256": "e69f3a95d33222678c0dbb282e5573eaf026732b391a7f89f7e41e7eb07323ab",
+      "source_git_blob_sha": "cc9c2d4d3a99f479b8754863fa11bac2df75cbdc",
+      "source_git_mode": "100644",
+      "bytes": 2660
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/references/data/ncreif-npi-snapshot.md",
+      "sha256": "d8a209201507729e2ac59663d8c8f9deebc2aa27fa898b124c4e1697f3e1b3a4",
+      "source_git_blob_sha": "7c1f710c88f5e44bb1d1a8f8453d1d616ac9c5ed",
+      "source_git_mode": "100644",
+      "bytes": 3187
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/references/data/preqin-vintage-note.md",
+      "sha256": "bf89595444af08368c5f1cfdb083bb46ea4f6e235b59f264dce72bad18ce51a8",
+      "source_git_blob_sha": "30ecfe581634e44c9b13826318f561332c6897ee",
+      "source_git_mode": "100644",
+      "bytes": 3459
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/scripts/benchmark_comparator.py",
+      "sha256": "4e6930683e76361fca4eb8319549b925edd17c61c1f44a4f64a90ca500969527",
+      "source_git_blob_sha": "1df30a6a98554fcc8bda5679627f88341ddbd416",
+      "source_git_mode": "100644",
+      "bytes": 20477
+    },
+    {
+      "source_path": "finance/skills/passive-deal-screener/scripts/fee_drag_calculator.py",
+      "sha256": "3ad3ce569f7aba53f0ade1c9e845e524d1cc3596e62b05b2fa1616617fcff689",
+      "source_git_blob_sha": "631112db38b0f7da2c571580dc19f31440ed66ec",
+      "source_git_mode": "100644",
+      "bytes": 18935
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

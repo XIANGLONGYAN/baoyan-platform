@@ -1,0 +1,102 @@
+{
+  "id": "Anchorite-no/dsh-zju-assistant@d816107ae37c97d7289229994c59a9c0e340e4ec:core/skills/course-selection/SKILL.md",
+  "repository": "Anchorite-no/dsh-zju-assistant",
+  "source_url": "https://github.com/Anchorite-no/dsh-zju-assistant/blob/d816107ae37c97d7289229994c59a9c0e340e4ec/core/skills/course-selection/SKILL.md",
+  "source_path": "core/skills/course-selection/SKILL.md",
+  "source_commit": "d816107ae37c97d7289229994c59a9c0e340e4ec",
+  "retrieved_at": "2026-11-04T14:50:32.112579+00:00",
+  "source_git_blob_sha": "295a60fa1c7a2b96680c65db1f7f25cffeaff982",
+  "source_git_mode": "100644",
+  "stars_at_collection": 71,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "course-selection",
+  "description": "从培养方案的缺口一路办到选上课：算出这学期还差哪些学分、该选哪些课，找教学班、比较老师，出一份带首选和备选的选课方案，用户同意后提交志愿并回查，每轮结果出来后接着低定、补选或退课。用户说「帮我选课」「下学期该选什么」「这门课选哪个老师」「第一轮没选上怎么办」「低定还能选吗」时用；只查某位老师的评分、一门课的余量或已选的课时直接用工具。",
+  "sha256": "935af8006cb28e9fe0c358f31454739c3ded98cae5d9b177c8a07d26f4705878",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "core/skills/exam-prep/SKILL.md",
+    "core/skills/my-week/SKILL.md"
+  ],
+  "license": "GPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Anchorite-no/dsh-zju-assistant/d816107ae37c/core/skills/course-selection/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "core/skills/course-selection/references/compare-teachers.md",
+      "sha256": "c1b6bcfa08f31998e02b7097daaa687bac7431cb01a3245e55826943a0964ece",
+      "source_git_blob_sha": "74b7b30cdbd3c7c82194a6aa1d303e86a977adb3",
+      "source_git_mode": "100644",
+      "bytes": 7229
+    },
+    {
+      "source_path": "core/skills/course-selection/references/plan-audit.md",
+      "sha256": "5a89414b74153e902ed3b9d4285c391f56099fb60014065ffb215e720457bee3",
+      "source_git_blob_sha": "9809e1a1a337c95fe38c2baab79ff420b72042dd",
+      "source_git_mode": "100644",
+      "bytes": 6978
+    },
+    {
+      "source_path": "core/skills/course-selection/references/rounds.md",
+      "sha256": "116b66b6f8ad49b173f21e3e0ba51d3f8b897f6de12cd8819a6801e7f172615e",
+      "source_git_blob_sha": "21dac68d2fd340e1c80e7f7e4140093832391f37",
+      "source_git_mode": "100644",
+      "bytes": 8599
+    },
+    {
+      "source_path": "core/skills/course-selection/templates/round-result.md",
+      "sha256": "c616d22a90846b4b3078e3d2aea45c87f83f787db640bf1ab13f7a9a646c7ea1",
+      "source_git_blob_sha": "ec2dc6514191e7be43db4efbb4e5d446c8ce1fd7",
+      "source_git_mode": "100644",
+      "bytes": 1841
+    },
+    {
+      "source_path": "core/skills/course-selection/templates/selection-plan.md",
+      "sha256": "219351950752275f6a136071d958d2abdf0a39905724ec9a48b1bfdc81e09a3d",
+      "source_git_blob_sha": "d0231615360efc72937bbc3ed3986aac66bdabfa",
+      "source_git_mode": "100644",
+      "bytes": 3462
+    },
+    {
+      "source_path": "core/zju/references/lab.md",
+      "sha256": "1803413ed3f1a47810af7593e02633a28585a76109021af832014b222e03cc27",
+      "source_git_blob_sha": "6f582658420bb7e5b5753843043aba54386c8602",
+      "source_git_mode": "100644",
+      "bytes": 2689
+    },
+    {
+      "source_path": "core/zju/references/schedule.md",
+      "sha256": "342d95f29a0846f7cc76b206124aa339181166ad432c4c0e1161f60efbf2a6e5",
+      "source_git_blob_sha": "f6a87d3600976eb7e6849797034b00637c724d23",
+      "source_git_mode": "100644",
+      "bytes": 6229
+    },
+    {
+      "source_path": "core/zju/references/zdbk-selection.md",
+      "sha256": "b11eb3cf72e679263b366368d0ae1099bfa2f0ceecb185b6f80ce6626637801c",
+      "source_git_blob_sha": "df28512b2af87f8b092cbc827020faab8d19b75f",
+      "source_git_mode": "100644",
+      "bytes": 10072
+    },
+    {
+      "source_path": "core/zju/references/zdbk.md",
+      "sha256": "f931c5ae954b56c5dc5a09b913f16c1fc6743230e4e1e2a42c551cae69befe17",
+      "source_git_blob_sha": "4f52bc9f05c0aed6bec358fc130e9b9ada8e1742",
+      "source_git_mode": "100644",
+      "bytes": 4624
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,92 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/skills_archive/multi-expert-analyzer_20260706/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_archive/multi-expert-analyzer_20260706/SKILL.md",
+  "source_path": "skills/skills_archive/multi-expert-analyzer_20260706/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:38:09.233556+00:00",
+  "source_git_blob_sha": "797affabc4011416f6c8bda8ed01f8cb6a2dae64",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/skills_archive/multi-expert-analyzer_20260706/figure.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "multi-expert-analyzer",
+  "description": "针对通用问题进行多领域专家联合分析, 综合稿产生前必经 fact-checker 与 red-team 两道独立校验。适用场景: 用户提出跨领域或不确定领域的复杂问题, 需要从多个专家角度分别搜证并相互校验后综合成文, 例如该不该买房、该不该跳槽、是否进入某个赛道等。触发关键词: 多角度分析、专家分析、综合分析、多视角、跨领域分析、从不同角度看、深度分析。问题只属于单一明确领域时, 优先使用该领域的专门 skill, 例如纯财务用 finance-core-analysis、纯技术用 software-architect。输出 (全部 markdown 保存到当前项目 markdown/ 目录): (1) 每位专家的中间分析稿; (2) 事实核查报告 (跨专家矛盾 / 未经证实的主张 / 重叠区); (3) 红队反驳报告 (逐条反驳承重墙级主张, 给出 SURVIVES / WEAKENS / REFUTED 裁定); (4) 第一人称、通俗易懂的最终综合长文, 同时报告哪些主张通过验证、多少被弱化、多少被剔除。",
+  "sha256": "da5a1b75ddba7029a87b88e97cceea51d140b1105fc0ccafcaa161410de0c7ab",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_archive/multi-expert-analyzer_20260706/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260706/agents/openai.yaml",
+      "sha256": "1d671df8d11cc09b97ae1f18e634e2cc41c23f28ce633dbd956b96d0be7d2e05",
+      "source_git_blob_sha": "e4ad85c0133876ab2d95f8c35daf69d5f2a815f3",
+      "source_git_mode": "100644",
+      "bytes": 421
+    },
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260706/assets/article-template.md",
+      "sha256": "c3b7630294ad864407e85261025278a4e2e9aa0515909b67d71676185f57db62",
+      "source_git_blob_sha": "973fe16994fff41649076dc52c6980fd54888d06",
+      "source_git_mode": "100644",
+      "bytes": 3183
+    },
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260706/assets/expert-analysis-template.md",
+      "sha256": "2a455e085b9688b073a4d98dac8a46e5522ee26b1e30d671dfd9977551f7ff5f",
+      "source_git_blob_sha": "b16a8bd62ffc99e22eae5d9e22c84cc85ba6b721",
+      "source_git_mode": "100644",
+      "bytes": 5162
+    },
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260706/references/diagram-patterns.md",
+      "sha256": "129a19d2b4261e0501e819cc923bcd0a07ea1e9508be29612b5fb3ae67998fa7",
+      "source_git_blob_sha": "e75e8322bec784b4e9b346d3eeec57ba6be68f4e",
+      "source_git_mode": "100644",
+      "bytes": 4784
+    },
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260706/references/expert-roles.md",
+      "sha256": "24794559821dd5fa8ad7f82171039bafa2769cdaee578f28e424e6f7418327e2",
+      "source_git_blob_sha": "864d8307e31f08e85da8cdd103836cc77dc511e7",
+      "source_git_mode": "100644",
+      "bytes": 4712
+    },
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260706/references/first-principles-framework.md",
+      "sha256": "88c478fa8dab57ca81f0e0ec7337e0e6e89dcb27978f384f56eb470a88102937",
+      "source_git_blob_sha": "50a763ad52746a942f49aaa419a193c03a453886",
+      "source_git_mode": "100644",
+      "bytes": 4486
+    },
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260706/references/synthesis-guide.md",
+      "sha256": "cfeafe35aa50940d58510648c52df78de6a65541124a85668f8473854a62ad11",
+      "source_git_blob_sha": "0a64c4b3e657455f056237711c1b38adae43e246",
+      "source_git_mode": "100644",
+      "bytes": 6468
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

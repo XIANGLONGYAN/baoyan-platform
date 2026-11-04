@@ -1,0 +1,2730 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:plugins/aws-startup-advisor/skills/knowledge-base-for-startups/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/plugins/aws-startup-advisor/skills/knowledge-base-for-startups/SKILL.md",
+  "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T15:47:51.024721+00:00",
+  "source_git_blob_sha": "bb0b0610b6136466b2ff31944ea30d42747259ce",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge-base-for-startups",
+  "description": "AWS Startups reference content — Activate FAQ, credits guide, programs, partner offers, sample architectures, and hundreds of learn articles spanning generative AI, cloud architecture, cost optimization, security, fundraising, go-to-market, and real-world startup case studies. Use when the user asks factual questions about AWS Activate (eligibility, credits, programs, providers), wants a sample architecture or solution guide, or needs an AWS-curated learn article on a specific startup topic. For copy-paste AI prompts (RAG chatbot, MVP scaffold, security baseline, GPU quota, etc.), see the prompt-library-for-startups skill. Do not use for: account-specific lookups (credits balance, Activate membership status, application status), real-time event listings beyond the events stub, or content not present in the bundled `references/` tree.",
+  "sha256": "8514afb0e2bca63230cc0f914d2588a0de2341ca7d9db2f56fb3bcec476d4be3",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/aws-startup-advisor/skills/contextual-offers-for-startups/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/plugins/aws-startup-advisor/skills/knowledge-base-for-startups/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/build.md",
+      "sha256": "9d9823e7fe3e17bf50d53d2f7592a9fad022b16a60f574a078b42590149d2d9f",
+      "source_git_blob_sha": "a45be16c921355e7fc8d940276dbdb64e8d1b24e",
+      "source_git_mode": "100644",
+      "bytes": 10368
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/contact-us.md",
+      "sha256": "0df4ce2faf7288ffbfc34b0226305d38a755d12f5c28c5300590eaec0242efb5",
+      "source_git_blob_sha": "d2cbd07290206c64eac3d4a6882d07c351caf452",
+      "source_git_mode": "100644",
+      "bytes": 328
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/credits.md",
+      "sha256": "1c6ad9d58876f26039bb42e5417e99ad87705f89942f504361f1216477737513",
+      "source_git_blob_sha": "bfe2dd3057c84f2fdd1d08bafabc028a65fec545",
+      "source_git_mode": "100644",
+      "bytes": 6200
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/events.md",
+      "sha256": "faacb3b8d04da39202b1a22a020f5a6768a3de91ade940c138a7eb8e5c71fe0b",
+      "source_git_blob_sha": "f48e50a36fe8a24cbb7543240344bdcced94d30a",
+      "source_git_mode": "100644",
+      "bytes": 233
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/faq.md",
+      "sha256": "6ec8e5c900c8f59ad5a5a644ab0755aa0aa2ac0bbedb9c8a6287e95bff27101f",
+      "source_git_blob_sha": "946ae8ccd0eca0dc8526141f92f8a8acdbb3988a",
+      "source_git_mode": "100644",
+      "bytes": 66070
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/home.md",
+      "sha256": "ce5f571eaa651301e046173e35f2ee43702230fce28c68edb20e5ead18245348",
+      "source_git_blob_sha": "0965bc7d099867f9f3b560594a40345410e3d597",
+      "source_git_mode": "100644",
+      "bytes": 4019
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn.md",
+      "sha256": "cfa4112487f1f3ce975b15ef883ca15f7bfab2ef94358c5bde27c1cab78b2000",
+      "source_git_blob_sha": "b197a2198bd324ef2d4faad01744c23933961744",
+      "source_git_mode": "100644",
+      "bytes": 128558
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/achieving-operational-excellence-with-aws-resources.md",
+      "sha256": "e009c90e418502aca8a44c67499aed63427bbe98981ed7604e9b8c7d10a29467",
+      "source_git_blob_sha": "04a9936bdc1073f7ca78c1e13c9124cfb095c4c5",
+      "source_git_mode": "100644",
+      "bytes": 575
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/building-a-serverless-dynamic-dns-system-with-aws.md",
+      "sha256": "7a0381463f3148854fff872f90c0b951362c27f61766d7bb012063b0f3460058",
+      "source_git_blob_sha": "c97ef43a58ae1dc663fad7ed93df8c4c7422b2de",
+      "source_git_mode": "100644",
+      "bytes": 13097
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/building-serverless-on-aws-to-scale-ramps-fast-growing-finance-automation-platform.md",
+      "sha256": "f3a627d5598c5bef32cf62cc2aa1bef565a2e9471dc092c2c0a28fd00a3fb9ca",
+      "source_git_blob_sha": "1d549edb857f8651cfdcedd2afd653a84fcd2fa3",
+      "source_git_mode": "100644",
+      "bytes": 12271
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/choosing-the-right-architecture.md",
+      "sha256": "f74b8bb856ab5150af7664b5f15afac720cb24b0aeebd63e36ff155bccecf83b",
+      "source_git_blob_sha": "8ba8696eed46ed0b9d4a947e5cbf16a30c72ec1f",
+      "source_git_mode": "100644",
+      "bytes": 683
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/evolutionary-architectures-series-part-1.md",
+      "sha256": "47f37c3e9add77b3bdbf3f5dec7f8f4edf2a13d48f2f7bca532496834088955b",
+      "source_git_blob_sha": "b2cdf901d4494a155692835dc271b1a6f77140b2",
+      "source_git_mode": "100644",
+      "bytes": 10619
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/evolutionary-architectures-series-part-2.md",
+      "sha256": "8b4b45db76362eea8a0d723daba4b327e4e51b44b8a21673ff6ed01bf4097b01",
+      "source_git_blob_sha": "50ddceacc147b8ad26faea3b7bed3a67e2e3bab9",
+      "source_git_mode": "100644",
+      "bytes": 11043
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/evolutionary-architectures-series-part-3.md",
+      "sha256": "c77d1c54de1609b4f814d3660298764a6388b276a0bb64422fcb8634d5f341b8",
+      "source_git_blob_sha": "f4da44347165bf056cb85342023f5bed00c010f0",
+      "source_git_mode": "100644",
+      "bytes": 12352
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/evolutionary-architectures-series-part-4.md",
+      "sha256": "d9b3653dd07b2a65ffd7cb6bbeaf26f814a3813bf1b72fa4161c968cdfbf2c14",
+      "source_git_blob_sha": "ffed212dce37c8fb03658ed01e49ada9497dccf9",
+      "source_git_mode": "100644",
+      "bytes": 14895
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/maximizing-cost-efficiency-with-aws-containers.md",
+      "sha256": "9ab775e9968b510c6b4eb707b2ffa667a4863faa48e626c5f3ceb15a49beda4e",
+      "source_git_blob_sha": "cdb70da549bcc416a3ec9b2242d2b3189915e2d5",
+      "source_git_mode": "100644",
+      "bytes": 666
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/maximizing-performance-with-aws-databases.md",
+      "sha256": "a961392af944510d58c0eb3d5d31446ac978cce75c1e8c76674a1bae9aa79142",
+      "source_git_blob_sha": "65bb9c3872e4cfcd6ad051945b97863826db048a",
+      "source_git_mode": "100644",
+      "bytes": 834
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/qbiq-using-aws-lambda-container-images-distributed-ml-to-optimize-construction.md",
+      "sha256": "c121b8dcc37daa758ef805f14b5b8fa9abcc58af513848c361d56238f99e58ee",
+      "source_git_blob_sha": "d56f8b0df1d578a7c6ec6b319541658dd1b03348",
+      "source_git_mode": "100644",
+      "bytes": 12379
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/scaling-ai-ml-and-accelerating-ai-development-with-anyscale-and-aws.md",
+      "sha256": "11f52f031cee2b39437dd0dc815f986c7c88ff0626831ce17283d20a070c85b6",
+      "source_git_blob_sha": "39b810060e7268cdb05a3a1567fe0a8776f6dd23",
+      "source_git_mode": "100644",
+      "bytes": 9860
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/scaling-rapidly-with-aws-how-seon-achieved-3x-growth-for-3-years-running.md",
+      "sha256": "a9a6574ffe7d41c522ecc8aadc27ef9ee2ae5045475f39fa2ddff09c23b62e85",
+      "source_git_blob_sha": "f9ca17389502baaa60f1bc393b59269faba0af01",
+      "source_git_mode": "100644",
+      "bytes": 7303
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/scaling-smarter-the-power-of-application-monitoring-for-startups.md",
+      "sha256": "0a330746ffb1bcb586333f56f96182481a32bdcc9ce946cec26cd0226f944507",
+      "source_git_blob_sha": "117e8c5430a29692686150ae6be917041473a783",
+      "source_git_mode": "100644",
+      "bytes": 576
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/scaling-your-startup-in-the-ai-era-introducing-aws-business-support-plus.md",
+      "sha256": "2897e47a6e6f83489e5f9e6171d4e4407eac99590a14bd491144706e802f693e",
+      "source_git_blob_sha": "73e5e4a9316bbd036f3b26f8a5c5d2d036f52984",
+      "source_git_mode": "100644",
+      "bytes": 5356
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/scaling-your-startup-through-cloud-app-modernization.md",
+      "sha256": "2543c0444ff3386710a2ef705ebce6c1c04bcca942817df631976e7b1a832774",
+      "source_git_blob_sha": "11598dca2ea81a34f0e9c885bdbd3aebd044f0fd",
+      "source_git_mode": "100644",
+      "bytes": 22255
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/simplify-data-processing-to-enhance-innovation-with-serverless-tools.md",
+      "sha256": "b20ef3cdaf541adf5e06ff8faa0a62763b98d589c385cb5f6ac708535b8ef6e4",
+      "source_git_blob_sha": "5771da76163ca73c6480dc753720d620b9c20e34",
+      "source_git_mode": "100644",
+      "bytes": 566
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/the-case-for-purpose-built-databases.md",
+      "sha256": "cbedf5cd7f91f062796f96cb08e818b41084f89a74df3982f3dba2f772ac7e56",
+      "source_git_blob_sha": "796b810ad5216da6186f5c146796f44d02ea15d5",
+      "source_git_mode": "100644",
+      "bytes": 12298
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/transforming-payments-how-startups-are-pioneering-stablecoin-infrastructure-on-aws.md",
+      "sha256": "6fccc4b8551cf36d9db0593bc081749ee0bb9d4aadd55b34918025ab2b6db500",
+      "source_git_blob_sha": "9da5e9eb3ea78526d5e858c3610a691cd9162503",
+      "source_git_mode": "100644",
+      "bytes": 14875
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/unleashing-startup-growth-through-event-driven-architecture.md",
+      "sha256": "071af9dfb89e09b531b2ba53b104aada79bb0ee1e64bc499dd89b0390e28f8e9",
+      "source_git_blob_sha": "78325d9edaa74855e3f9fe912794a5523d543661",
+      "source_git_mode": "100644",
+      "bytes": 564
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/unlocking-growth-scaling-strategies-for-b2b-startups.md",
+      "sha256": "95c4f779de2f61a5a992e004dd3683073210c989053adfdce4036fd4911ce07e",
+      "source_git_blob_sha": "a67b72375bd44e4365701c4b73a750f13442de0f",
+      "source_git_mode": "100644",
+      "bytes": 637
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/architecture/using-gitops-with-amazon-elastic-kubernetes-service-with-landbay.md",
+      "sha256": "a457d4bcb11ab6ef8e45ed1ac2f893ce23716719c1afacd0949f0bebb8be2c72",
+      "source_git_blob_sha": "53aa97c1a1f5e0d7b67a76192149d030183ace4c",
+      "source_git_mode": "100644",
+      "bytes": 17721
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/7-best-practice-tips-for-co-marketing-and-co-selling-with-aws.md",
+      "sha256": "ef280296d2ab36b100810d65fb0daf0a332c8bca1e1998f1028ad84270a9d12b",
+      "source_git_blob_sha": "c6d063a081c7a8f45d3ab36b3c6797f59a889110",
+      "source_git_mode": "100644",
+      "bytes": 11662
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/aws-cost-management-insights-for-startup-growth.md",
+      "sha256": "45bc42999707f9b507f881385cb260123ed9343e8c4dc0931abd787e78e2dd3e",
+      "source_git_blob_sha": "4f082cb342607f8482345eaa4834d89fb9e5faa3",
+      "source_git_mode": "100644",
+      "bytes": 1038
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/building-an-effective-aws-marketplace-strategy.md",
+      "sha256": "62ae6b822fc55da2314bd21be0f8ad547fea73d200a0fcc5afc35dd38612fab2",
+      "source_git_blob_sha": "e02a06713828f45a317dab368d28182068ded538",
+      "source_git_mode": "100644",
+      "bytes": 10543
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/explurger-scales-real-world-adventure-with-aws.md",
+      "sha256": "c54ee258d5b203e486e6b8441699470bfaf1d1c757bd4a49adcefbefaae5c36f",
+      "source_git_blob_sha": "befb8fec5e246e2902161d519995462523193748",
+      "source_git_mode": "100644",
+      "bytes": 5572
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/fundraising-by-the-numbers-with-carta.md",
+      "sha256": "f924f799c5dfccd3b2fa218b1cd8fcc58956bfc8ecc6b324cbc669fdfe137103",
+      "source_git_blob_sha": "69f3bd20e0c9f4aff5da2ad3ffef0a62e351901d",
+      "source_git_mode": "100644",
+      "bytes": 848
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/guide-to-co-marketing-with-aws-as-a-startup-partner.md",
+      "sha256": "c81aee8b3a1ad948abeb5cc1184059bdda36bdcf47e18a2f9e4c8c0ef402a977",
+      "source_git_blob_sha": "674c83441722fe8086101e1a509ae1d507257996",
+      "source_git_mode": "100644",
+      "bytes": 10662
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/how-rox-is-transforming-revenue-teams-with-ai-driven-integration-powered-by-aws.md",
+      "sha256": "f39d19d677136ff3a1ed46b04719c3d52a9e8626ea2b65470a28b9dd56e205f2",
+      "source_git_blob_sha": "1fb611900b4cbabe2ac455b6921f525cf2b6812c",
+      "source_git_mode": "100644",
+      "bytes": 11083
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/how-to-conquer-bias-and-master-the-fundraising-pitch.md",
+      "sha256": "2e17f0262ec4d3570c2911889c49d127d45465001f586685139e413ba0f2b87c",
+      "source_git_blob_sha": "851393effcc3deb8edd69a663fb29756c1b224b8",
+      "source_git_mode": "100644",
+      "bytes": 2087
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/how-to-partner-with-aws.md",
+      "sha256": "726df92953368bdfcc88320c7a0f671213f0c6db7b00a9f34ba2fdd557b18b01",
+      "source_git_blob_sha": "ee27e9aae828b526b820fd38f103fc91399af67f",
+      "source_git_mode": "100644",
+      "bytes": 1269
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/legal-and-fundraising.md",
+      "sha256": "29f17ed9e4e51ee7719c68a453db8804fe723a1633c657ed7587e403c9e6e3c9",
+      "source_git_blob_sha": "633676211a79166c738805360734cbeb2f801d58",
+      "source_git_mode": "100644",
+      "bytes": 1354
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/lokavant-a-paradigm-shift-in-clinical-trial-intelligence-through-aws-partnership.md",
+      "sha256": "bedeb320f97303cd76a365432a4eb1222a7349a1f92279033485e54a12410f6b",
+      "source_git_blob_sha": "208e44f7520db96bf69c5a7fe83df18d3993b2b7",
+      "source_git_mode": "100644",
+      "bytes": 11954
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/maximizing-your-b2b-success-on-aws-marketplace.md",
+      "sha256": "58cdd2714f8a816a4c9d0961457bc90ef68d0e978d4d637f1cc20383a6d0efa0",
+      "source_git_blob_sha": "5956523c500969622ae6ed4351a2805ff0cb0745",
+      "source_git_mode": "100644",
+      "bytes": 7480
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/prove-whats-possible-make-your-idea-success-solid-go-to-market-strategy.md",
+      "sha256": "f4ad96351a026e7b60dd4e65a531918e96a6b58b81fc1fabf8bf74cca21e40ef",
+      "source_git_blob_sha": "e7df9e246fbac75c94a9c332fb9c6d9824202ed5",
+      "source_git_mode": "100644",
+      "bytes": 6251
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/strategic-growth-navigating-stages-for-success.md",
+      "sha256": "e65ca6273761231db69d1dc6b68201064821deb489dc5b3db6325a72ca2f0c72",
+      "source_git_blob_sha": "2c8ad95363a7e6a48dd082d639d78fc6389a9c16",
+      "source_git_mode": "100644",
+      "bytes": 937
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/tailoring-your-pitch-connecting-with-investors-outside-your-market.md",
+      "sha256": "f42debfca33a71fa41979bf185d7f446525077b81086cb9ce58a252ea9b57b53",
+      "source_git_blob_sha": "827527d718c07798603907f6ce492957b14d6f9f",
+      "source_git_mode": "100644",
+      "bytes": 749
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/turning-headwinds-into-tailwinds-breeze-airways-achieves-600-percent-yoy-growth-after-migrating-to-aws.md",
+      "sha256": "8df9f32d1a0711c41fa86dc224ab404cd0ba8ca70cba2d0b874cb9fabfa021a4",
+      "source_git_blob_sha": "873ea7e3fd8ea81ce7e66a0b7769010d152576c7",
+      "source_git_mode": "100644",
+      "bytes": 15887
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/twelvelabs-unlocks-the-full-potential-of-video-for-the-world.md",
+      "sha256": "85ff52a4aaa9d73cc080342c59960e508d68e4018fbce2fb7d4c8d7c7c565b7b",
+      "source_git_blob_sha": "c945af6e3bb84ab8452b56ea96c635de5938e332",
+      "source_git_mode": "100644",
+      "bytes": 2812
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/unlocking-the-value-of-unstructured-data-how-coactive-built-a-visual-analytics-platform-on-aws.md",
+      "sha256": "f4c5b23cb771e65ad0ac484e34e87001fa75a5e133ea94d81ad6c785266113fd",
+      "source_git_blob_sha": "cd81d700745b75741b8ef3a61d121c2cbcf9c118",
+      "source_git_mode": "100644",
+      "bytes": 14287
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/what-funding-is-best-for-my-startup-bootstrap-or-venture-capital.md",
+      "sha256": "be9995d6380c37ee6bed5e513c732c4d21db39ec7ba662d15df310e07243da09",
+      "source_git_blob_sha": "0b6172a967a0e0ab305286598b4446c30995da64",
+      "source_git_mode": "100644",
+      "bytes": 6968
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/whats-next-for-startups-aileen-lee-of-cowboy-ventures.md",
+      "sha256": "a4810f267d8127643abc477d830aa4b527a32ba427246d1211da1fc922305877",
+      "source_git_blob_sha": "5c300896a9726f0375c874e843854e51a474194a",
+      "source_git_mode": "100644",
+      "bytes": 822
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/whats-next-for-startups-charles-hudson-of-precursor-ventures.md",
+      "sha256": "981995376274574d9252f31e54ada8334a13b3092628b5309ad60a0d756685f4",
+      "source_git_blob_sha": "157f628fdf99c80ceb5608334fe915d6291f2b36",
+      "source_git_mode": "100644",
+      "bytes": 785
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/business-growth/why-culture-is-critical-to-startup-organizational-growth.md",
+      "sha256": "7208ca011b311fd9561a02bc00692105f5a5062d5d263062d96f30fd9f5cf14b",
+      "source_git_blob_sha": "e50daf0352611a274bbe31aa114fbb82374edf70",
+      "source_git_mode": "100644",
+      "bytes": 4869
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/aarogyaai-uses-aiml-on-aws-to-precisely-diagnose-antimicrobial-resistance.md",
+      "sha256": "266ca500cf1a3c3145d31d2c0811073d98392f9ea1aa38264edbb8bc02159669",
+      "source_git_blob_sha": "d23ecca56a9262943097655d27261b50f305aed6",
+      "source_git_mode": "100644",
+      "bytes": 10172
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/aible-empowers-business-users-to-build-ai-with-aws-and-nvidia.md",
+      "sha256": "09dedba848059525fdba355e0315cc9acf71ddc05cb788ee983dd119afdd4dba",
+      "source_git_blob_sha": "51f5834e1b3c1d75d1628d09d6ae052e1bc0119d",
+      "source_git_mode": "100644",
+      "bytes": 2610
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/alloys-global-identity-decisioning-platform-built-on-aws.md",
+      "sha256": "2662b557266d04a55ad8f9205b7532822a9af227149936c677ca9279ede5bf4c",
+      "source_git_blob_sha": "4d66fea0fa5514945e095ac9252ce0b070b82fed",
+      "source_git_mode": "100644",
+      "bytes": 9811
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/arcadia-accelerates-climate-tech-innovation-while-building-on-aws.md",
+      "sha256": "af5d1a8aa5dfcac16b4a82af42eb04b627e3baea460ff63989e2814165a6e117",
+      "source_git_blob_sha": "dfd0d0291113aa66d2bc35eea83419cc02879a06",
+      "source_git_mode": "100644",
+      "bytes": 11020
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/arcee-ai-accelerates-innovation-with-aws-and-nvidia.md",
+      "sha256": "535f9ec89c4da2b95b3467861f8c6eb81a5d277beaffd1200efd4cd761974d1c",
+      "source_git_blob_sha": "08a48ac8ed5fbdda57352a89098416336bcb1b27",
+      "source_git_mode": "100644",
+      "bytes": 2238
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/arcee-ai-powers-small-languages-models-and-enables-big-ai-ambitions.md",
+      "sha256": "6fe9df570e56c193c33e5bf598eb55743bfe6ef4562c0d5f9c52228b857698fd",
+      "source_git_blob_sha": "c3d1f3b3733a3ccb87144e8efc1f8df750bdef26",
+      "source_git_mode": "100644",
+      "bytes": 2388
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/audiostack-accelerates-production-workflows-with-help-from-aws.md",
+      "sha256": "b6f9d4765d6236868262b47736911ebbf37afc4d3f01b76e3d0d750c32c715cd",
+      "source_git_blob_sha": "6d2532b0ac3980d905869399166358751fc74b6c",
+      "source_git_mode": "100644",
+      "bytes": 10390
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/graas-powers-real-time-retail-intelligence-with-aws.md",
+      "sha256": "a8c8ebb445a1e86d261c722081656f76ef52d3e30390c29fbc96b27d838d4a69",
+      "source_git_blob_sha": "d31f36ff18cd8b5c0c794327f741259f5dcd08ae",
+      "source_git_mode": "100644",
+      "bytes": 5907
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/how-agility-robotics-scales-ai-model-training-for-next-generation-humanoid-robots-using-aws.md",
+      "sha256": "0e30a2666ac9294ee8c4b8cd90d370a49762119453fdec109760ddce547204f4",
+      "source_git_blob_sha": "436c555cf64f9dc2e88e2470ea9e24d209c0ebf2",
+      "source_git_mode": "100644",
+      "bytes": 2203
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/how-aily-labs-built-the-first-enterprise-decision-intelligence-mobile-app-using-aws.md",
+      "sha256": "f6a045ad49956c2a6df5526763099cd3a6464bd89ae6fc7a20a470227cd26b41",
+      "source_git_blob_sha": "8189135d870178bf2ce2245f54ced6377d8a4c8f",
+      "source_git_mode": "100644",
+      "bytes": 2775
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/how-clarity-ai-uses-ai-and-ml-on-aws-to-quantify-sustainability.md",
+      "sha256": "7d7eb9c48f121a23d0d4c1272c49cf8862a62736c569ececfa384cdc4e9a43b5",
+      "source_git_blob_sha": "8c04303deae908d767491f58c6723afab162d158",
+      "source_git_mode": "100644",
+      "bytes": 11286
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/how-cloudzero-powers-smarter-cloud-and-ai-decisions-with-aws.md",
+      "sha256": "3c67aa357bdd660483589427834474347a9e9147cb084e07193c6076b9c7eb58",
+      "source_git_blob_sha": "86749b61752692dcc0f7b2a601d21b21e3054b3e",
+      "source_git_mode": "100644",
+      "bytes": 10407
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/how-foam-helps-teams-know-whats-happening-across-their-software-agents-and-business-on-aws.md",
+      "sha256": "0b811c9b5186f83787c633c42b1e37902a9f0bd0f364f91734984eb6c242d3dd",
+      "source_git_blob_sha": "9b92d37130a8f456b1ad47b0a716416803839803",
+      "source_git_mode": "100644",
+      "bytes": 9790
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/how-futurefit-ai-helps-map-out-career.md",
+      "sha256": "eff637ddcbbbbd21f46e90a855da9ba969d30dca4862bf1b9c69cba27fa09ab2",
+      "source_git_blob_sha": "72776b18cf549573c50a5f5d5eef14448fb51ad9",
+      "source_git_mode": "100644",
+      "bytes": 5779
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/how-gradial-built-the-first-agentic-ai-platform-for-end-to-end-content-supply-chain-using-aws.md",
+      "sha256": "50d83ab07af14ba3735437eb23a8d71f3f0c78cefed3d8f40ecda796159ba0ff",
+      "source_git_blob_sha": "1ef8ba5afd023d1d0e45c91d216376a68344920a",
+      "source_git_mode": "100644",
+      "bytes": 2198
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/how-parsyl-is-helping-build-more-resilient-supply-chains-with-ai-on-aws.md",
+      "sha256": "34a4c667f4ea830fd1f72369b6d748c30599c2b0caa12cf3e17fb4d53f56712f",
+      "source_git_blob_sha": "b00727c75875019d45f59729b2d2476f37894eca",
+      "source_git_mode": "100644",
+      "bytes": 10104
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/how-the-4x-performance-of-aws-graviton-enables-ai-powered-startup-paradimeio-to-transform-the-effectiveness-of-data-analytics-teams.md",
+      "sha256": "4696e882dbb81d2d835561a0bd07f09fe4a5f83480907a7a10404c717f1aab70",
+      "source_git_blob_sha": "c1894b509c210eb9010fcca48f423067340b83e3",
+      "source_git_mode": "100644",
+      "bytes": 13152
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/illuvium-offers-players-a-aaa-gaming-experience-complete-ownership-of-in-game-assets-and-a-cryptocurrency-primer.md",
+      "sha256": "a5f8d57879679c35afc906d1980c1d3cf23ce1609dd0bdfc31b2816725ce6eb6",
+      "source_git_blob_sha": "80d25c79054cacb0a91da5df5e8b0dcfce5a1768",
+      "source_git_mode": "100644",
+      "bytes": 5682
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/locobuzz-delivers-80-percent-faster-engagement-with-ai-powered-cx.md",
+      "sha256": "f1e98a8481e64039c5796cbd840ef527f8192ede0528dce836e995aea825b42f",
+      "source_git_blob_sha": "dd495baebc6455c724c29b33ac2cce12d0ec6d8b",
+      "source_git_mode": "100644",
+      "bytes": 5758
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/made-in-boston-home-grown-talent-inspires-world-changing-innovations.md",
+      "sha256": "146c20bb218f111d2d0075d6e80f8433e561e40f0b0d57a486170f4012ce5979",
+      "source_git_blob_sha": "1493896f9641b04e8529039f6b797044851eb980",
+      "source_git_mode": "100644",
+      "bytes": 11650
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/meet-astro-astronomers-managed-apache-airflow-service-built-and-hosted-on-aws.md",
+      "sha256": "33074ba90e7eeaaa079f0c287fabf41c6615bf0c13d42ec9cc6119b3cfe3d9f4",
+      "source_git_blob_sha": "da421b1b65e5578c18bb7f3759e8918b4edfa7ba",
+      "source_git_mode": "100644",
+      "bytes": 11274
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/next-generation-data-management-for-clinical-trials-research-built-on-aws.md",
+      "sha256": "0da2f0c065a12dadb8fd9f06ded00d0f2e66f747f551a6f9de209ab3629b0ce7",
+      "source_git_blob_sha": "a2d8f50446c9815c4b8d03fbe3ec6294b64d4a18",
+      "source_git_mode": "100644",
+      "bytes": 9291
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/pronto-scales-home-services-platform-for-25000-daily-bookings.md",
+      "sha256": "0986e9f83eeae6db4c547f3e1c027a125fe44b3df2740c878702e81684bcab4a",
+      "source_git_blob_sha": "5e47f1c384c335de88247b40982758b2f5655346",
+      "source_git_mode": "100644",
+      "bytes": 2032
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/qodo-helps-developers-banish-bad-code-with-ai-tools.md",
+      "sha256": "fcff75b38a284381a08a0ca6238e76d3e12e2641ff135061867f20f0b68a291d",
+      "source_git_blob_sha": "55fb51ecb47c656dd4f7de3b822c4066bd830def",
+      "source_git_mode": "100644",
+      "bytes": 10061
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/thousands-of-devices-one-unified-platform-kiwicloud-scales-with-aws.md",
+      "sha256": "fcee33557d3fd7125a7729fd4bd8d324659f8ed90ff595d1437066f243f6627b",
+      "source_git_blob_sha": "b26caf5ed971da3506e524e15dca62f23d05b7ef",
+      "source_git_mode": "100644",
+      "bytes": 7306
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/case-studies/videocxio-transforms-video-banking-with-ai-on-aws.md",
+      "sha256": "ac411167770f2d25a4e1f7c3367fcaa3a53b1735966c10601930fadf97231dcb",
+      "source_git_blob_sha": "ddd619d7ca0a7a2b990c8dd7b37aa4bfb5999fed",
+      "source_git_mode": "100644",
+      "bytes": 2001
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/cost-optimization/everything-you-need-to-know-about-aws-activate-credits.md",
+      "sha256": "7399d1045c7f61a4069099b9058dde49c154405d032a6c2ef64051238865f556",
+      "source_git_blob_sha": "ddbd3c75b7cc6fa4c58f0b463125451bae23ba7a",
+      "source_git_mode": "100644",
+      "bytes": 13459
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/cost-optimization/fast-reliable-and-cost-efficient-builds-tests-at-scale-with-engflow-remote-execution-on-aws.md",
+      "sha256": "f6a8f4c9164f07e88c9721a57d1a92c42e2410cf792085884261a71ecbc35ff6",
+      "source_git_blob_sha": "70f5be989c1becd561885a0815c509fe02961d39",
+      "source_git_mode": "100644",
+      "bytes": 10805
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/cost-optimization/how-startups-lower-ai-ml-costs-and-innovate-with-aws-inferentia.md",
+      "sha256": "f4172239dcbd70410bcc213ff3649843a60582db5332eb87b75509fc4f58b6bb",
+      "source_git_blob_sha": "837e6f312c714265fa9fc08fb6dbcf3f3dfd467d",
+      "source_git_mode": "100644",
+      "bytes": 8614
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/cost-optimization/how-to-prevent-unexpected-costs-for-startups-while-building-with-aws.md",
+      "sha256": "02efebb132b03dc51a0081d525d120d74e03f306949f56872b9b8759d08302c6",
+      "source_git_blob_sha": "b0281b6b34c720be5d67e635abb559825a4f66fd",
+      "source_git_mode": "100644",
+      "bytes": 7165
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/cost-optimization/maximizing-aws-cost-optimization-tools-and-strategies.md",
+      "sha256": "667bb9bef0e2bed3cbf85f1bfb8e9245844746c973db4bbd8fe12a44a9e2684b",
+      "source_git_blob_sha": "14b07613362f1d8f52ef35a258ab832828dc7405",
+      "source_git_mode": "100644",
+      "bytes": 935
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/cost-optimization/overview-aws-support-plans-and-activate-credits.md",
+      "sha256": "e5f6624c6e79af6991bc9df2db485a49b5efe1b0226613405520b7a9e796bc52",
+      "source_git_blob_sha": "3f1a03f85b329d2d8af6c0082f9c415bfa23228b",
+      "source_git_mode": "100644",
+      "bytes": 13648
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/cost-optimization/quick-cloud-cost-optimization-strategies-for-early-stage-startups.md",
+      "sha256": "5580122b6c98ee3b47b817826f34c4fea7bcf7b4995505b68f8710b330062c6c",
+      "source_git_blob_sha": "3c1d990f24b5ba6bc49f74afe3964e33f2a360f3",
+      "source_git_mode": "100644",
+      "bytes": 11544
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/cost-optimization/quick-cost-optimization-strategies-for-early-stage-startups.md",
+      "sha256": "09b73f9777208a26d209b50f99107a493ea273427453026423716f3475bf287a",
+      "source_git_blob_sha": "6889505ad4d8af0184cd2b4bddb231c8ffdd7874",
+      "source_git_mode": "100644",
+      "bytes": 8722
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/cost-optimization/rapidly-building-and-delivering-your-application-with-aws-tools.md",
+      "sha256": "316000802e7d04d5735cd5fadcc770b72ca3369d0b9dd589a56ff511f8763c91",
+      "source_git_blob_sha": "5436bfb4baea161b1af96ef8f7ceda85610f02c0",
+      "source_git_mode": "100644",
+      "bytes": 981
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/6-questions-startup-founders-ask-about-generative-ai.md",
+      "sha256": "69d5f7fb51ad22e64b15ecf055d308f38ae6e329869b88b19df40a9a97ab55bb",
+      "source_git_blob_sha": "d69bfce494c609c356f5ca56f1e967cb9f56cbb0",
+      "source_git_mode": "100644",
+      "bytes": 3028
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/a-guide-on-using-ai-powered-analytics-to-maximize-startup-growth.md",
+      "sha256": "12c8836c477d4fbd8187168aa2b72dcf87c61663cea7a02ceac98e1193dbcb50",
+      "source_git_blob_sha": "122ebdc67af2d6105666a46034df7be6bfbbb529",
+      "source_git_mode": "100644",
+      "bytes": 20627
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/a-new-chapter-in-experiential-content-how-generative-ai-empowers-creators.md",
+      "sha256": "7900256f3564a1837899cb7a5eaa863bf154a241456faa933aaa4d838f10ec86",
+      "source_git_blob_sha": "a1b690edb9b9154a660b1d1ecea7110263952a23",
+      "source_git_mode": "100644",
+      "bytes": 1107
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/a-seven-step-checklist-to-get-your-generative-ai-application-security-ready.md",
+      "sha256": "e5979449ed1352c1605b0b4a662525c4a0e695040a5aa9daf835c049ec6bf198",
+      "source_git_blob_sha": "ebb1d895b3c0a2559f2efab156e9cdaabd01dde8",
+      "source_git_mode": "100644",
+      "bytes": 12461
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/anthropic-claude-3-next-gen-models-on-amazon-bedrock.md",
+      "sha256": "7ddf6c94a77502cb91f425f44896c43b184f6c9002ec8f0396dac1c77397d065",
+      "source_git_blob_sha": "d59df2bd95105d3f7eb278bec41659ee0f0d42a2",
+      "source_git_mode": "100644",
+      "bytes": 5842
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/automating-unstructured-data-processing-with-amazon-sagemaker.md",
+      "sha256": "0bcd0e39df4b749f4ac7442b726cc6e221d7adfd48f8d0d232a3480a2062b1e8",
+      "source_git_blob_sha": "e9ed5e5e9abb1626dea0cc1265ef699cebc3a73e",
+      "source_git_mode": "100644",
+      "bytes": 10000
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/aws-generative-ai-accelerator-seeks-the-next-generation-of-global-ai-leaders.md",
+      "sha256": "f609e4cc1be728d9a6f186fc790af162ee6cbad6344ec13b0350ca5186c24e03",
+      "source_git_blob_sha": "2c2fe91ea4e8d55df7ead3adfa90f9ac80320b15",
+      "source_git_mode": "100644",
+      "bytes": 5333
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/aws-launches-global-generative-ai-accelerator-for-startups.md",
+      "sha256": "812c63c8096774b48bea1461d1b8fbf82779700c9a90640704b9947bf745697c",
+      "source_git_blob_sha": "79ba09f9a4b2104e31ae38f3680677923f3d83f0",
+      "source_git_mode": "100644",
+      "bytes": 6326
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/blockchain-and-generative-ai-fueling-innovation-within-the-digital-economy.md",
+      "sha256": "8e05f4ec72b4d8d47c72f2238e619e6368a4658a718a7d174f80f02ca854832d",
+      "source_git_blob_sha": "728919e0e6898e6c24e334ca3c334208f1d30767",
+      "source_git_mode": "100644",
+      "bytes": 16764
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/boosted-ais-generative-ai-portfolio-manager-surfaces-near-instant-finance-insights-with-aws.md",
+      "sha256": "bfd844358a07696f9fdcd2bc5d9ec453e434a3b44270731a7055e8768e0f324b",
+      "source_git_blob_sha": "bce7ff9f96a829496c1aeeb9917d97cf6ef5a913",
+      "source_git_mode": "100644",
+      "bytes": 14411
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/build-ai-agents-that-scale-how-startups-should-choose-between-bedrock-claude-platform-and-direct-api.md",
+      "sha256": "f27d1a9522d4c209357da4a59e762d403d7e5c8531931289318e57c84ad8b756",
+      "source_git_blob_sha": "bf9b17cbcbc8005a0cd229e0d212594e2a23bb4c",
+      "source_git_mode": "100644",
+      "bytes": 15218
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/build-ai-agents-that-scale-serverless-architecture-on-aws.md",
+      "sha256": "47dfcf986a39e814527beea42ccd66ddbb4ebc25993327cdb494ddc9bd50f521",
+      "source_git_blob_sha": "91260f28f4db0883fb6f98b67a261ee42ba0d928",
+      "source_git_mode": "100644",
+      "bytes": 9827
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/build-and-deploy-a-cutting-edge-generative-ai-application-with-langchain-and-amazon-bedrock.md",
+      "sha256": "9781953fcbc2c59c5f7954524beb8351c919627ec9f4a6876dd039eee2e5e7b7",
+      "source_git_blob_sha": "e4f47f49cc6d4d655ed2ae6e08091cc8fe67512c",
+      "source_git_mode": "100644",
+      "bytes": 1871
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/building-generative-ai-applications-for-your-startup.md",
+      "sha256": "8e36eea19138754f5a4ccdc931d58548bad264b6222bb13e77822b68d721c534",
+      "source_git_blob_sha": "b0d270393157d4ba930c932c98ab2365f1e873ca",
+      "source_git_mode": "100644",
+      "bytes": 22220
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/choosing-the-right-generative-ai-learning-path.md",
+      "sha256": "dafebf9f01b1136268e8829d9a71b3e8e5f4acc80c8164e0f5243bbe96e8fae8",
+      "source_git_blob_sha": "41df75ae0061a7bce6e10620a079a2e11d409e84",
+      "source_git_mode": "100644",
+      "bytes": 11675
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/conquering-large-scale-inference.md",
+      "sha256": "3c09a84e2ee35bc08045de173c61cc9d9539819f72c6f384fa430e378bdcf787",
+      "source_git_blob_sha": "6ec2ca380aecd5e218925215295c6cf38cdf99a3",
+      "source_git_mode": "100644",
+      "bytes": 1212
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/crate-builds-with-generative-ai-on-aws-to-reimagine-online-spaces.md",
+      "sha256": "c92aa5ac2540469838252f5c568b22c54118a3f22459c410c63a6c9e00c17992",
+      "source_git_blob_sha": "809725b92e864a1b823f8f98d4ddef334ee730b8",
+      "source_git_mode": "100644",
+      "bytes": 9392
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/data-centric-ai-development-in-the-fm-llm-era.md",
+      "sha256": "d38806f32f6f77fd16dda5930eb8800e5a38e0a14a53c4c00789ffd870582770",
+      "source_git_blob_sha": "556eef1d3e31382cb72e772f5bb03dd7e298ab04",
+      "source_git_mode": "100644",
+      "bytes": 1064
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/fireworks-ai-build-and-run-ai-agents-and-applications-blazing-fast.md",
+      "sha256": "75beb2361d12fb1fecd5244889b28027caed89005c8403b731624858e549e449",
+      "source_git_blob_sha": "4f5a26430625cfc31d5ca87561a63e858fd89987",
+      "source_git_mode": "100644",
+      "bytes": 2580
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/generative-ai-the-next-productivity-frontier.md",
+      "sha256": "97e02e0068e95698d2d91fe68330e925eac953bd0cdd730ece50ad5a2b8e6268",
+      "source_git_blob_sha": "61a34734145fcd7fa72a718870dd93cf49b2bd15",
+      "source_git_mode": "100644",
+      "bytes": 992
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/generative-ai.md",
+      "sha256": "a36d504d534f6017f93cee43a377390850caad54a9bf4b9cab389163f55726da",
+      "source_git_blob_sha": "000b5226c1a20d496b409e30c7849ef545992607",
+      "source_git_mode": "100644",
+      "bytes": 12219
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-amazon-sagemaker-helps-widebot-provide-arabic-sentiment-analysis.md",
+      "sha256": "b20d6be4afcec17857d903888ee14cd06685d5ff03f1df7866517115c42a2c85",
+      "source_git_blob_sha": "d6d3967f382b4dd0d40e7d492e981a4a5d07914e",
+      "source_git_mode": "100644",
+      "bytes": 13962
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-climate-tech-startups-use-generative-ai-to-address-the-climate-crisis.md",
+      "sha256": "59e966fdd5199c4c5af19db25f1f7619a5143fd71209fcf26ffe0850be658cc3",
+      "source_git_blob_sha": "da7f027818fc1e76be075e36a9ad60e3dda96f8c",
+      "source_git_mode": "100644",
+      "bytes": 15420
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-generative-ai-is-changing-the-startup-landscape.md",
+      "sha256": "a12f364f5d703af87816e46ecc2a51a155692305124860f293a60dc402e3cb90",
+      "source_git_blob_sha": "5ed12e90a5485a7b9c1e4588c10cbef39135d7c5",
+      "source_git_mode": "100644",
+      "bytes": 20605
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-machine-learning-helps-fraud-net-to-build-a-modern-app-on-aws-to-combat-financial-fraud.md",
+      "sha256": "c053252389ae26eb05efff8b017aa9ae1691cc59abc395a45e7ce955f5f808e1",
+      "source_git_blob_sha": "8bd9e9be613fedb4e1ddaf09e7ba8bb6775ed575",
+      "source_git_mode": "100644",
+      "bytes": 11512
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-patronus-ai-helps-enterprises-boost-their-confidence-in-generative-ai.md",
+      "sha256": "964af42f8b29be6ce6a8a70ad169f11a12c8c614cfbaa140ac1ae611cc1c340c",
+      "source_git_blob_sha": "77ccde3cc732854a72468898163fd2341261f447",
+      "source_git_mode": "100644",
+      "bytes": 11159
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-phagos-is-using-generative-ai-to-change-the-way-infectious-diseases-are-treated.md",
+      "sha256": "9b317093225f012a1bde0525e4e8b4ba3bb4cb6c05acb2a71e9401e85f68de14",
+      "source_git_blob_sha": "8338ba58138518e26749c0d436a91129cea06e89",
+      "source_git_mode": "100644",
+      "bytes": 2543
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-pieces-technologies-leverages-aws-services-to-predict-patient-outcomes.md",
+      "sha256": "34875cc79542715be24f976935745e769bb3f8e20c7039c334f589e002bdf9ea",
+      "source_git_blob_sha": "2091ba1b965c19f2393566b92fc9bbbc1e2c13e1",
+      "source_git_mode": "100644",
+      "bytes": 8481
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-proto-is-bringing-cutting-edge-avatars-to-life-with-amazon-bedrock.md",
+      "sha256": "5b3b3c13059d1782736e572e6a7fceb77b96ea2def6598193606f061665e91b5",
+      "source_git_blob_sha": "360bc83ad3d15b9a80ff27ac8656e0896c368bb0",
+      "source_git_mode": "100644",
+      "bytes": 14620
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-snoonu-revolutionized-its-business-using-amazon-bedrock-and-amazon-personalize.md",
+      "sha256": "ac62bd9785d055f857fb350b4ad806943f2bf148091fbd273117fe8553fa7f5a",
+      "source_git_blob_sha": "e621a5f85301fb6f7881e85adab8a19c9d75baa1",
+      "source_git_mode": "100644",
+      "bytes": 8869
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-snorkel-ai-achieved-over-40-percent-cost-savings-by-scaling-machine-learning-workloads-using-amazon-eks.md",
+      "sha256": "d4b412bdbe6dbaa135f8a354a6fe5a56f705ef15324f8af4f9ad334d01c26858",
+      "source_git_blob_sha": "df3b516390b5f5dab097e5e22925458b65b451d8",
+      "source_git_mode": "100644",
+      "bytes": 19474
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/how-to-take-a-gen-ai-proof-of-concept-to-production.md",
+      "sha256": "74ace7d886d5013e7149a1dc0bf1aba7ef45a495adda63b750b5d0926be7b9db",
+      "source_git_blob_sha": "8e3d2cb92d27f907fa5a974ad24155943f12da77",
+      "source_git_mode": "100644",
+      "bytes": 1744
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/leonardo-ai-drives-tech-evolution-using-generative-ai-on-aws.md",
+      "sha256": "a1cf100d60196cc2090e2cb0ebb86c84c2b3c08eb0cb22d9b94a58bb3d7fd242",
+      "source_git_blob_sha": "bb0fb7799e5365673a7751486aa03689677b9adb",
+      "source_git_mode": "100644",
+      "bytes": 4119
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/leveraging-vendors-to-move-faster.md",
+      "sha256": "ad22f5d835908d3cee8f923055310173a572aca97ccda519dea5c79615831a50",
+      "source_git_blob_sha": "64a5a02a5e0d4dfeeb38795763e33fcaa5ba4030",
+      "source_git_mode": "100644",
+      "bytes": 1389
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/mapping-the-trajectory-of-generative-ai-from-learning-to-impact.md",
+      "sha256": "382c0c6d773f6b8c9a5ccc2196cb06cefe333c68ec580cab6a018acb3fbd7b37",
+      "source_git_blob_sha": "e48faa4c04418ceec1af51733855ed1a03cce4ce",
+      "source_git_mode": "100644",
+      "bytes": 1932
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/meet-your-aws-startup-generative-ai-support-team.md",
+      "sha256": "1453e626d331f71ca475f90929c85109d0f01657ebd73712c0c87c54e833e9a9",
+      "source_git_blob_sha": "c478fbe56706b4f1d0daff93a4c2d4fe0b8b7a71",
+      "source_git_mode": "100644",
+      "bytes": 7609
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/meetingai-automates-time-consuming-meeting-tasks-with-amazon-bedrock.md",
+      "sha256": "a465b3ecc982901f6dad9aadadba984a4fd046dbe10464999cedd04fb5134e16",
+      "source_git_blob_sha": "c8bd5457253853974cdb760e9564d647a01f2051",
+      "source_git_mode": "100644",
+      "bytes": 11686
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/noetik-powers-precision-cancer-therapies-with-machine-learning.md",
+      "sha256": "9daf1965d55d95fc9ad155a50089cffcc98c634628fb6998b8f2f7c4df405e63",
+      "source_git_blob_sha": "b03142eaf6419b7c96c96ece36fae7b139a5f259",
+      "source_git_mode": "100644",
+      "bytes": 9007
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/optimize-the-cost-of-generative-ai-for-your-startup.md",
+      "sha256": "da85a6406aa558d406d0465d8dd5dfcbf3b6a732a00968cf1a9b14764d346403",
+      "source_git_blob_sha": "3bf332d7c36935e811afc61ce6719bda4a8b1773",
+      "source_git_mode": "100644",
+      "bytes": 2297
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/physicsx-accelerating-engineering-innovation-with-generative-ai.md",
+      "sha256": "eac377ffe2085721455880b7f5545216a8391a3665a8240d6af479cadd9b5894",
+      "source_git_blob_sha": "27ba156ca935df36382b11e078099634fdf35667",
+      "source_git_mode": "100644",
+      "bytes": 2621
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/reimagining-search-perplexity-drives-productivity-with-generative-ai-powered-answer-engine.md",
+      "sha256": "be9b3ee35078f16b7e66292926874c17503ec3f6c2b9258e6fec3adf1b8e1cee",
+      "source_git_blob_sha": "292ad52cbec6a353615eb1d12227317d6d4cccb0",
+      "source_git_mode": "100644",
+      "bytes": 13205
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/relative-insight-is-uncovering-the-why-behind-customer-feedback-with-generative-ai.md",
+      "sha256": "21998a03c48c9ac902fe2016a77385dfd9f51b64b48fa53b39302941dafcc390",
+      "source_git_blob_sha": "dee44e4fcb2ead75337b339c5eec19c9e72c9968",
+      "source_git_mode": "100644",
+      "bytes": 10555
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/rogo-delivers-secure-ai-with-amazon-bedrock-driving-innovation-in-finance.md",
+      "sha256": "e94c922a2de183cb74d8e49d43ba812edd5f3f730dc68632cf65dcea7522586d",
+      "source_git_blob_sha": "8be12f11ee53d2eeff2f3bae9d4733079c6519d7",
+      "source_git_mode": "100644",
+      "bytes": 10873
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/scale-your-startup-smarter-essential-generative-ai-use-cases.md",
+      "sha256": "0698178bd835d306d9f452693dd3b678aeebebd7878868425e3d4877a6d8a14e",
+      "source_git_blob_sha": "bb3e0acf805015da7273844a5666e68ce02a1b33",
+      "source_git_mode": "100644",
+      "bytes": 15046
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/scaling-smarter-how-relevance-ai-is-transforming-work-with-ai-agents.md",
+      "sha256": "be0beb6e6713e3f08d039aebeb9bd081361a12d47bdb79119d72c17166eb7581",
+      "source_git_blob_sha": "53876b957ca62cc3181c35eb735da553a899b8e4",
+      "source_git_mode": "100644",
+      "bytes": 2211
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/selecting-the-right-foundation-model-for-your-startup.md",
+      "sha256": "1ae9c9ed698a15d06fd59f305812d91ae6f23500beabf244e96a454770c184b5",
+      "source_git_blob_sha": "02217010d0f1c5c840b68b55c87d44755d479488",
+      "source_git_mode": "100644",
+      "bytes": 9428
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/serverless-retrieval-augmented-generation-on-aws.md",
+      "sha256": "17f9da1ce374b904e2f0faeb5a5cf6e5369e1cf7e99b63ee1009edc72f562bae",
+      "source_git_blob_sha": "d5688228d36a19875fc4279ea614715098f40e69",
+      "source_git_mode": "100644",
+      "bytes": 11566
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/startups-guide-to-genaiops-on-aws-part-1-future-proof-your-ai-stack-from-day-one.md",
+      "sha256": "09c5967fc1c7b26d302bcb3f1b1407ca309a3e6f0c551ed22a0af139688ac10e",
+      "source_git_blob_sha": "6657115cb84b5417d78b53afe9fce94122c0faa3",
+      "source_git_mode": "100644",
+      "bytes": 13830
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/startups-guide-to-genaiops-on-aws-part-2-essentials.md",
+      "sha256": "04849b4950b7c9cf5b57758961749fa56c53b8480deafbb0d3da5fd8a495a858",
+      "source_git_blob_sha": "4824e8d73d7928015e92099196b71b2430ec7dcf",
+      "source_git_mode": "100644",
+      "bytes": 23445
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/startups-guide-to-genaiops-on-aws-part-three-towards-production-excellence.md",
+      "sha256": "4a984480c409c628fc2cf2c507f5d88edb7864ded40d5a90a60c8ae072d57241",
+      "source_git_blob_sha": "038c9e4d254967d8887db3d689a847214efc718a",
+      "source_git_mode": "100644",
+      "bytes": 22836
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/supportlogic-and-aws-redefining-customer-support-with-generative-ai.md",
+      "sha256": "4059651e1fdac96d03993c797861c90d3b4f6f062b9c1e888cda580f1960c0cf",
+      "source_git_blob_sha": "34ce31c258639bb087628f8b7b433e3e3c1df9ab",
+      "source_git_mode": "100644",
+      "bytes": 2620
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/teaching-a-generation-to-read-generative-ai-impact-on-education.md",
+      "sha256": "3901e58ca9a86298753a0e524ae10a77414f7dd91c7bfcf1e09a5976d1d2e22d",
+      "source_git_blob_sha": "415d99e5de509dc8b21cd5bcf819212354e91948",
+      "source_git_mode": "100644",
+      "bytes": 962
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/the-2025-aws-generative-ai-accelerator-40-startups-shooting-for-the-stars.md",
+      "sha256": "608de7accaf43e6d1c7840cbea27dc3ea076cfb8ded160f2905e570d9998989b",
+      "source_git_blob_sha": "d1b21d23555fda497f6e71f3c357c374dfa0d04d",
+      "source_git_mode": "100644",
+      "bytes": 14245
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/through-aws-impact-accelerator-eyegage-formed-crucial-connection-to-prepare-machine-learning-demo.md",
+      "sha256": "66db0c24651d6f37dabd5751dc4c6ee09f322bcc6daa1936eaae380f1f0ad559",
+      "source_git_blob_sha": "49da0fe3b4bb5322780990c1ee797864dc63497d",
+      "source_git_mode": "100644",
+      "bytes": 6757
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/vc-perspectives-on-generative-ai-for-latino-startups.md",
+      "sha256": "8ab68d6ec1701a27f0cf9f320632dd0fdde94effa6486cea1b47910282e0b5a5",
+      "source_git_blob_sha": "e293cc91587d9e29797fe47710db39c625d2adad",
+      "source_git_mode": "100644",
+      "bytes": 11552
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/what-startups-can-learn-from-how-large-companies-use-generative-ai.md",
+      "sha256": "34e80010e5f5db987dd71f6b69e084b5617548b09c01759df7747338a09174f9",
+      "source_git_blob_sha": "63095d87cb3650a70cc92e579dfaa38db5580d92",
+      "source_git_mode": "100644",
+      "bytes": 12657
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/genai/what-to-do-before-you-launch-your-generative-ai-solution.md",
+      "sha256": "45984a817befa58ffcb1f51e53e6eab2b388123699ded8d1bc5160f8c6aadb2a",
+      "source_git_blob_sha": "ec73b5c8ad9d9d958d95c501d5e706d61f496005",
+      "source_git_mode": "100644",
+      "bytes": 1750
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/14-reasons-to-fall-in-love-with-aws-activate.md",
+      "sha256": "f195668691a808eb17e9de764746feeaf5131a4357029aa7f5113b77ed47de60",
+      "source_git_blob_sha": "dfb73322782cca61b9e533913c00ddbf021e03ef",
+      "source_git_mode": "100644",
+      "bytes": 7304
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/1wrk-built-a-superapp-to-replace-spreadsheets-vendors-and-guesswork.md",
+      "sha256": "c51ee3bd608576928752142d1e3ed37941ee8d4a523594ab3286b94b68c5a282",
+      "source_git_blob_sha": "1a23e00ff40751a2d95ba5f997e35fb67617f449",
+      "source_git_mode": "100644",
+      "bytes": 5115
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/accelerate-startup-development-with-aws-services.md",
+      "sha256": "867a5bbc94ee8dacfb1070218829a162a4899d60c47781c2fa2d574c36ea76e6",
+      "source_git_blob_sha": "926b2d7b953f1ad13c7d631dac1589e1160ed7d0",
+      "source_git_mode": "100644",
+      "bytes": 748
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/ai-analytics-integration-startups-scale-and-maturity.md",
+      "sha256": "00f576a510e9ea4ac2434dceda82f66f6c52595861047616116fe954e001476b",
+      "source_git_blob_sha": "3cfd6a63d8934967ee963811bc10d322363a3b60",
+      "source_git_mode": "100644",
+      "bytes": 663
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/ai-has-found-its-voice-and-startups-are-listening.md",
+      "sha256": "0b1fb9f9d0c2539127ba05356177d9f0f7dc471897f2b972016c57b0a3b94e65",
+      "source_git_blob_sha": "d3985c5e94e5178b0dbd87f72029d19a5ef4df3c",
+      "source_git_mode": "100644",
+      "bytes": 9955
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/atomicwork-puts-service-in-the-fast-lane-delivering-ai-3x-faster-on-aws.md",
+      "sha256": "3294e4eb34cc47450890b2d928d7d3b0c4a76a9acf1416edc6853c7a6c4273fb",
+      "source_git_blob_sha": "2777b59b046d8afc9e8bda349d16f2d0f2f0098d",
+      "source_git_mode": "100644",
+      "bytes": 4274
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/autonomous-driving-startup-tier-iv-uses-aws-to-change-the-future-of-mobility.md",
+      "sha256": "bfff41ea21bf9dcfa17903d964ea6deab0c6223c6dca43b6e6315f5c46164d15",
+      "source_git_blob_sha": "63392bed506308c882a85752cd417df6fd084eb9",
+      "source_git_mode": "100644",
+      "bytes": 8158
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/aws-impact-bootcamps-celebrating-progress-and-looking-ahead.md",
+      "sha256": "c14c8c3e5ebf25a752d5e481b36336fe8c1ce6fc3b40e4897b660288180156d6",
+      "source_git_blob_sha": "1f56be31847741658f83c0d8913144be7501b95f",
+      "source_git_mode": "100644",
+      "bytes": 9554
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/aws-startup-stories-lila-sciences.md",
+      "sha256": "668660fa8eeaf6fd321e36687a178200c77d4c09dac6103d092a55944ac7b640",
+      "source_git_blob_sha": "f369c0dc7c33eed2a46eb01b189848f572b6d920",
+      "source_git_mode": "100644",
+      "bytes": 1920
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/bright-money-uses-ai-to-close-the-credit-gap.md",
+      "sha256": "524a4b036b3d30147136b86f5fd25b50f64b66c99a0fc6a1fdc2780fe7ad032c",
+      "source_git_blob_sha": "bfbbc60725b8ad05fd8dc1566bd11ad0865d769b",
+      "source_git_mode": "100644",
+      "bytes": 4380
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/building-application-specific-blockchains-with-aws-on-avalanche.md",
+      "sha256": "bb3480afe091f2c719b63e6ec0a98face7b76994104274b1cb8a995344afa38f",
+      "source_git_blob_sha": "106b44b37aaa7776be7ea51b7a58098e7bbb434f",
+      "source_git_mode": "100644",
+      "bytes": 13436
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/building-the-foundation-for-your-cloud-environment.md",
+      "sha256": "ad13bd4a37acdc35980ebd732638e2844c56a679fa3c05e505ee5402c64144f6",
+      "source_git_blob_sha": "8ebfa5dd82af0f8d576d831e698ce8b8165dc37e",
+      "source_git_mode": "100644",
+      "bytes": 656
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/business-guidance.md",
+      "sha256": "85e5d8cf5f2effee682e27a32cdba672b297c4d9e01f5dc270625dd496ecd772",
+      "source_git_blob_sha": "1178c216e1479a577565f2725aeb7a6332cd47d8",
+      "source_git_mode": "100644",
+      "bytes": 14477
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/camino-financial-is-using-ai-technology-to-loan-with-empathy.md",
+      "sha256": "0e716374c74e27b703a8c051076da4ef168a6c877f2031e1bb2a69ad6408a98d",
+      "source_git_blob_sha": "492fb382a90a2223a5e2e6d3faa6d03bc8f559c3",
+      "source_git_mode": "100644",
+      "bytes": 4771
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/cautio-reimagines-fleet-safety-at-scale-with-aws.md",
+      "sha256": "e287a76b3bf16f7d41aa67d858f6f5739488cfc68a0f249871f27ac134757376",
+      "source_git_blob_sha": "681f331d30bdaa34bd61320e55b03af14b47425d",
+      "source_git_mode": "100644",
+      "bytes": 4437
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/celebrating-startups-innovation-and-connection-at-reinvent-2025.md",
+      "sha256": "4d1b7e9592ee6a31d1b4662ac8b165a8a1965e00f0b344bf5209eab3264966c9",
+      "source_git_blob_sha": "65503e0bea241c3390f9577171aa97b1e9a994c9",
+      "source_git_mode": "100644",
+      "bytes": 8561
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/celebrating-women-in-tech-with-panzura-ceo-jill-stelfox.md",
+      "sha256": "01811f1b88d1adba523f2f580ca66bc09cdf74a6fb84208e467897906a904389",
+      "source_git_blob_sha": "4599b4327b062987e955bf3317dbc054cc273797",
+      "source_git_mode": "100644",
+      "bytes": 10051
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/celeristx-drug-discovery-for-incurable-diseases-with-ml-on-aws.md",
+      "sha256": "12bc9ac59439bb678be80d336bce780cd269c3e49764c695acb20a646efd4adf",
+      "source_git_blob_sha": "211d56707902cb42e7204813a7f440e664ecd7fb",
+      "source_git_mode": "100644",
+      "bytes": 12743
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/clinical-trials-get-the-miracle-treatment.md",
+      "sha256": "b98237e30d98eded347e935ee95dc12f82f465ed33086ba0b6c1864d8caa5208",
+      "source_git_blob_sha": "dd171078ba8cf66ea4b4e9993b7da772262dfe53",
+      "source_git_mode": "100644",
+      "bytes": 10673
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/cred-achieves-a-high-level-of-network-inspection-with-vpc-traffic-mirroring.md",
+      "sha256": "67c7811ec5e543b4472ae03f0910dd569fd0eb74774eadcd5e944ed5b746b0db",
+      "source_git_blob_sha": "e1a98048f027468907dd73a97e161431b0cedb3e",
+      "source_git_mode": "100644",
+      "bytes": 8381
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/customer-focus-turned-1password-into-a-2-billion-business-with-aws.md",
+      "sha256": "638bf58c9eb2418fe3750e6a50051ba90c892eaeb652f8b35854893cb1e266ed",
+      "source_git_blob_sha": "f2cc37226a8f28cc64208b29d39b4d285abcecc0",
+      "source_git_mode": "100644",
+      "bytes": 5360
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/customer-spotlight-datagen-high-fidelity-synthetic-data-to-address-human-centric-real-world-problems.md",
+      "sha256": "49081cbfd13523788059bd7adc8031dffe74f31958af5c03a32022b143bec28d",
+      "source_git_blob_sha": "89ea131c2bbd6e6ac413e2d7e964a8fe30109b28",
+      "source_git_mode": "100644",
+      "bytes": 5460
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/datology-ensures-quality-over-quantity-for-better-ai.md",
+      "sha256": "5e29b5e9aa7a76e9d2bc8f2bbb7081066ed91f108177b042f21e18bc02f2c27c",
+      "source_git_blob_sha": "b573c7f00379f59d99249e4d8a58ef1fde5323de",
+      "source_git_mode": "100644",
+      "bytes": 2128
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/debugging-software-development-how-antithesis-is-empowering-people-to-build-braver.md",
+      "sha256": "8f46810bc6a95de5594e0c9a3dc641a26e5576551fba5a7fb572e5d393516e66",
+      "source_git_blob_sha": "2ad8f23581184ca1d5a5925d8b39655cc23eb84e",
+      "source_git_mode": "100644",
+      "bytes": 10192
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/deckmatch-pioneers-richer-insights-for-private-market-intelligence.md",
+      "sha256": "d663bf8c6b3a1b7e3b6b19202ea0759a572534f3c831f70e5f4591d988774ace",
+      "source_git_blob_sha": "5b5a0132a5f5f5dd0401527c1cd96ad1e58d8394",
+      "source_git_mode": "100644",
+      "bytes": 9537
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/defining-your-startups-target-audience.md",
+      "sha256": "8cdc70343a1845ff019f6766ab9ab6452ec92b72712455c81a70e684872e30a4",
+      "source_git_blob_sha": "54f97f41b5366125ea83971408f1566eabf001f0",
+      "source_git_mode": "100644",
+      "bytes": 880
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/discover-four-pakistani-startups-at-the-forefront-of-ai-ml.md",
+      "sha256": "cb2219e32a884673891e67be0ff0c17ccc7817574c20c151836861968286815c",
+      "source_git_blob_sha": "4c96cc0e334b3d9ec20b889031fb438e5d3cc5f5",
+      "source_git_mode": "100644",
+      "bytes": 9063
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/dune-builds-on-aws-to-amplify-the-impact-of-blockchain-data.md",
+      "sha256": "3324c108358b08ad5945cf3641800996b02c981d4a1dd16338eafe2626f85e26",
+      "source_git_blob_sha": "93d6f7694a1e2f63fbacac361463bc3a682458b7",
+      "source_git_mode": "100644",
+      "bytes": 11093
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/featured-customers.md",
+      "sha256": "6829049ebcb25cf412fccec8526a97d4a772ce298b4c06bab9201ba1908e0ad8",
+      "source_git_blob_sha": "f5d23bc105884a99e7fcc24cd152a793253f96dd",
+      "source_git_mode": "100644",
+      "bytes": 8977
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/fighting-funding-disparity-with-amazon-catalytic-capital.md",
+      "sha256": "e2f728f31617b269c1ec506b74579a6f3218bb47a34025ade77e795822483655",
+      "source_git_blob_sha": "f48bb07fd3dea4e6a0a310ee203d62d4b4a5ffa6",
+      "source_git_mode": "100644",
+      "bytes": 8148
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/fileai-turning-data-bottlenecks-into-business-advantage.md",
+      "sha256": "5326d885d1b6473cb98eefc96b46cd233ea9aebf493d85de61c7d90eb2bb0d49",
+      "source_git_blob_sha": "4d433907553b101b49bc499af95d2088722d4b45",
+      "source_git_mode": "100644",
+      "bytes": 4675
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/firsthive-fuses-data-and-ai-to-power-real-time-marketing-at-scale.md",
+      "sha256": "9cffeba23faa2d2872ff32931ea17e83d569f88d13f62b2eb56be1b1283c8d6b",
+      "source_git_blob_sha": "fcc45303c7809752f75fde2f38774cf7431f5008",
+      "source_git_mode": "100644",
+      "bytes": 6165
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/four-simple-steps-to-classify-your-data-and-secure-your-startup.md",
+      "sha256": "a42eab54a5bdf1b512b0f1c4ce0f5e205d4dbd4a074ac972db1a44574e1ea0be",
+      "source_git_blob_sha": "53d64b0a66df658fb0b984f5f0de9523347d41eb",
+      "source_git_mode": "100644",
+      "bytes": 10498
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/greylocks-jerry-chen-on-the-evolving-role-of-the-startup-cfo.md",
+      "sha256": "3ad34d21e0902c56cd385981db03b782a5d437e056dc12b2a047667fa126542b",
+      "source_git_blob_sha": "7d7ee7274e3b459785a1d165fb633407a1c5f202",
+      "source_git_mode": "100644",
+      "bytes": 7231
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/grow-your-startup-faster-with-automated-decision-making.md",
+      "sha256": "f28734cf4e6e7646ca6bad21b9680c3732f0096c48571d8e07706553a196e654",
+      "source_git_blob_sha": "5bfc2d14c6006f3113f95750c8916847002c9680",
+      "source_git_mode": "100644",
+      "bytes": 10627
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-audioshake-is-teaching-machines-to-hear-like-humans.md",
+      "sha256": "2fe851d676a2b1b204db57afbb6096839444b2d451b70358398231e21f8a93b0",
+      "source_git_blob_sha": "fead575bf7645e81c35e43f7f4e16482f25b6224",
+      "source_git_mode": "100644",
+      "bytes": 2283
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-aws-supported-wombos-wildly-popular-ai-powered-app.md",
+      "sha256": "60d19968f354c2df4ad79fbcea6d07faaf01e11f8f27a5012cfacd505feba7d2",
+      "source_git_blob_sha": "c75eb62aaa73d1e99dd6c85533fdcd9425c662b3",
+      "source_git_mode": "100644",
+      "bytes": 5135
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-building-on-aws-made-a-big-pivot-possible-for-syniotec.md",
+      "sha256": "1625ed42408c65f2eb1115492d635e58ae92255a10cca7a19e4cdfe136014eba",
+      "source_git_blob_sha": "1070f76d75a52b1fb341e9f953937149e2e49e19",
+      "source_git_mode": "100644",
+      "bytes": 10483
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-c2i-genomics-builds-on-aws-to-transform-cancer-care.md",
+      "sha256": "871c14abbec922c5e806fe1a09f34af3f2002a43afdcfaadb7ce1da259f2c9ba",
+      "source_git_blob_sha": "9db8e1fb95514c742a47a0d706b5c6eae208fe7e",
+      "source_git_mode": "100644",
+      "bytes": 12106
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-cattleeye-is-improving-the-lives-of-farmers-and-their-livestock-through-pioneering-ai.md",
+      "sha256": "b15c40e2a4bf401341db714b5fda6643220c4d1b45034f04efe2732aeafa3912",
+      "source_git_blob_sha": "d59e600abd361f38fbf6856d6ebb4a2a2e43df33",
+      "source_git_mode": "100644",
+      "bytes": 13119
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-citus-health-uses-aws-to-provide-secure-and-real-time-virtual-patient-care.md",
+      "sha256": "74dfdb4ec953e26ea15e39adc228b2a51364cdc51ed3691b84c105a733df933a",
+      "source_git_blob_sha": "85b964b07c1531be357cf92d2c1caee2537de96c",
+      "source_git_mode": "100644",
+      "bytes": 12349
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-emerald-cloud-lab-is-revolutionizing-the-laboratory-using-aws.md",
+      "sha256": "1e27e66dfb2c332af89d1fd1c3a7bfeb5c54d98e31f15be552259eea406f85dd",
+      "source_git_blob_sha": "a62831a853a29d8a8cf1046900deb912098aa0fa",
+      "source_git_mode": "100644",
+      "bytes": 11007
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-insightfinder-uses-aws-solutions-to-build-an-ai-driven-predictive-observability-platform.md",
+      "sha256": "37674073a76d1d027667325610184fa6d5567f7149983068981f86fb973a383d",
+      "source_git_blob_sha": "c06f182c0f31d3b3ab80f08a86112e9515be8b06",
+      "source_git_mode": "100644",
+      "bytes": 6696
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-labvoice-aws-are-expanding-accessibility-in-research-labs-2.md",
+      "sha256": "bb0d0f74679438871c38239261f12f991b93e767259a1a457750af3e9fd14d92",
+      "source_git_blob_sha": "594cc0767cc7bb78e946dc570ee9b2262419c874",
+      "source_git_mode": "100644",
+      "bytes": 8311
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-lazarus-is-solving-the-worlds-toughest-problems-with-laser-targeted-models.md",
+      "sha256": "37488866039d3d0f343505857442a5401fecf357a2582a81033b57a10bb914a5",
+      "source_git_blob_sha": "95f22c5d624723494ad14bbf3e57ba814eab96c3",
+      "source_git_mode": "100644",
+      "bytes": 9834
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-resilia-is-helping-nonprofits-to-build-capacity-through-saas.md",
+      "sha256": "22e6a8b4cf919d878c4952c0378cc6932557aabe842a0b639f700db66e1e7dbb",
+      "source_git_blob_sha": "e225c3716e330f1e26339e946e802c31387ace54",
+      "source_git_mode": "100644",
+      "bytes": 8980
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-smore-is-building-an-inclusive-dating-app.md",
+      "sha256": "8867cec16b2caa093159f8c653dc22c4e9bbb81bf7f2994c75974b471eb12f60",
+      "source_git_blob_sha": "b57d7ddd7c8ff55392cddc57594fa2f06a06f576",
+      "source_git_mode": "100644",
+      "bytes": 958
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-startup-companies-scale-with-data-analytics.md",
+      "sha256": "c8af2c51bc902a72266f9be9f6081515e4c7ed74449b44daf84c96ed231dca04",
+      "source_git_blob_sha": "07b2a3f144e7fe7eaed5f6fb8682000509f28bab",
+      "source_git_mode": "100644",
+      "bytes": 20040
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-startups-thrive-challenging-market.md",
+      "sha256": "3fe10fa860ee7f81ff57bb8d6d327ad1c1a68f9ca2793c0220934d7760e6ef03",
+      "source_git_blob_sha": "c8ee922e4bb155ba353196366b3516a87af19e2c",
+      "source_git_mode": "100644",
+      "bytes": 8317
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-stigma-scaled-their-hope-delivery-app-with-the-aws-impact-accelerator.md",
+      "sha256": "360e452534ed9e08ce99ab467062c34f83ca6fa24c9ff68379c04be6fd0490ab",
+      "source_git_blob_sha": "4922b30aa1d19afabb66450df9b8b3740fe7e440",
+      "source_git_mode": "100644",
+      "bytes": 10562
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-swoop-aero-reinvented-commercial-cargo-aviation-saves-lives.md",
+      "sha256": "a1875b609d96fcfc18ab0b84d192b0f3b64668b07e37e2099fa517083b02a0d8",
+      "source_git_blob_sha": "7fd7258e8392706ec09eab8e1d9e2f81a5907f71",
+      "source_git_mode": "100644",
+      "bytes": 6510
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-timehop-developed-the-world-class-ad-platform-nimbus-with-support-from-aws.md",
+      "sha256": "df96925ad89d8a6380439bc1581f1e3acc6bcebdb2ffd7c7ca5af833c7e2ea1d",
+      "source_git_blob_sha": "283b9b8ec9b5bccfb7753ff07f7a2915814f9982",
+      "source_git_mode": "100644",
+      "bytes": 5521
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-to-build-a-mobile-app-using-aws.md",
+      "sha256": "ce995db28dae03d7052755c4581466d0ca747610b29bd449107e26fb7ac998c1",
+      "source_git_blob_sha": "b77cee240ebd5e46704e08d3ad7ce2be8c0dfc9c",
+      "source_git_mode": "100644",
+      "bytes": 680
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-to-build-a-simple-web-app-using-aws.md",
+      "sha256": "830d789bc8b54fdcee50f95a4d095c4287ae017fd2f976e71f02d40f657523b2",
+      "source_git_blob_sha": "942b6544edcf6552a201ba35906277c5dd7c51e1",
+      "source_git_mode": "100644",
+      "bytes": 1503
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-to-choose-between-compute-options-on-aws.md",
+      "sha256": "620122195830963666f9911c4bfcf6e4530860f9802188ddd50975deaf97cfc2",
+      "source_git_blob_sha": "1dd124e3cdcf9624a012ec9196d3a334591daa8c",
+      "source_git_mode": "100644",
+      "bytes": 967
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-to-find-and-listen-to-customers.md",
+      "sha256": "9afd9f92f548473d5f0da8b7ed8a2342920d39c7603ff89dec2da0ac6e175c49",
+      "source_git_blob_sha": "90fa48730beaee0b357e6a34c4e51a5039c8daf2",
+      "source_git_mode": "100644",
+      "bytes": 830
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-turbopuffer-is-refactoring-the-economics-of-search.md",
+      "sha256": "dd700df47b1121a9801c9e9dbabb82aec83f3eda9d509ca556c461794324d67e",
+      "source_git_blob_sha": "fa54ff939cc111f7661613e71210d841dc99373e",
+      "source_git_mode": "100644",
+      "bytes": 9862
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/how-xelix-is-breaking-boundaries-in-fintech.md",
+      "sha256": "b1214ffb6f704b7d5baeb4b00eacb557bf601211aeee54c692005b4ca7ec3909",
+      "source_git_blob_sha": "922ab6719ed3432ff28469b98d9de50a3b9d3d6a",
+      "source_git_mode": "100644",
+      "bytes": 10264
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/hpoolside-pioneers-ai-assisted-software-development-on-awsow.md",
+      "sha256": "0f4e072ed2a5ca4ca52881dd833124ba7e6d1efa5ab49cb463a311d31ab1b316",
+      "source_git_blob_sha": "f97d7e43675b8d504b5c7745a7372c462e06b69e",
+      "source_git_mode": "100644",
+      "bytes": 10290
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/hubbleiq-transforming-global-tech-support.md",
+      "sha256": "08de3c2e50f5db7573e9bf3600c721c89a6ac3358f4885f3854c90b23fbe02ff",
+      "source_git_blob_sha": "405c1c7e37f5a2545efb7401e2747f315c0b58ef",
+      "source_git_mode": "100644",
+      "bytes": 1916
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/insights.md",
+      "sha256": "57a2e35e1af7d9ba8833bef94389d5aa86e9b85dc2d4aaf27a98001cfaf919e2",
+      "source_git_blob_sha": "582e2394cc65d13f44c768e9fe65f267bace2957",
+      "source_git_mode": "100644",
+      "bytes": 4486
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/krikey-ai-is-empowering-storytellers-with-accessible-ai-driven-3d-animation.md",
+      "sha256": "64e854d3761232c2f900286e13c9cc4dd8864f72ca50799793a70e65f864ec1b",
+      "source_git_blob_sha": "0a833a21d0db264310f43ffcb95e7268b4df1c04",
+      "source_git_mode": "100644",
+      "bytes": 14162
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/kuona-reimagines-visual-branding-with-ai.md",
+      "sha256": "0a822beec08af075d28095e7b2a4f55bab71f7ce89d4b36af4c01228ef4c6c2b",
+      "source_git_blob_sha": "c7ab5a6eb77288dfffc82a9c2e4d93f881d8e1c8",
+      "source_git_mode": "100644",
+      "bytes": 2776
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/latent-labs-engineers-the-future-of-biology.md",
+      "sha256": "1c01018af4e4e093190c7d40ae11058346d014c6846cecffe86ef85a0a3365d3",
+      "source_git_blob_sha": "fd2ee52220bf11b0c477c1ad956c864bd405a938",
+      "source_git_mode": "100644",
+      "bytes": 9354
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/law-on-earth-delivering-affordable-legal-services-from-the-cloud.md",
+      "sha256": "2949382bf47470628009caeb89823915db66853aad5f0214aa55bf966c6815c0",
+      "source_git_blob_sha": "278bc857626914caeadbf55ad89536fa54586fd4",
+      "source_git_mode": "100644",
+      "bytes": 6106
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/letting-nature-lead-how-sakana-ai-is-transforming-model-building.md",
+      "sha256": "e6af640b2109b0041275c774b6b0c434d477cb8c7b28f9df2a2e1f7c50ef35e4",
+      "source_git_blob_sha": "b33e9de3cbcdf053cc29072bdef05e554c5b170f",
+      "source_git_mode": "100644",
+      "bytes": 14530
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/manual-processes-to-mobile-first-ablecredit-is-reinventing-lending-with-aws.md",
+      "sha256": "ccb45b4729e099abfc6e991e6d1fc704ffa109701954e947abd5025725088edd",
+      "source_git_blob_sha": "9a0a283aaf56208709d30279846bc592cd2365bc",
+      "source_git_mode": "100644",
+      "bytes": 6832
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/meet-the-tech-alums-leading-the-next-generation-of-startups.md",
+      "sha256": "06baa8f25701ac6d3eda3e8eb8f7917f729bde3bcd9a5c6d39ba8f70fa407b15",
+      "source_git_blob_sha": "358247bdff77c6c25100a0b9fb88632ba8710eb8",
+      "source_git_mode": "100644",
+      "bytes": 8721
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/meet-three-women-who-make-startup-journeys-smoother.md",
+      "sha256": "f8f7d2154fe75daf785e92c811a43b389cedede251fb7d136e73952089165a3b",
+      "source_git_blob_sha": "58613e488e4b641b8c85f693611e745705a85bfb",
+      "source_git_mode": "100644",
+      "bytes": 8936
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/meet-your-aws-account-team.md",
+      "sha256": "45240ee7b6fc07012f4f7af607d69e36043e0d40296db6eaf79dadf8feea9599",
+      "source_git_blob_sha": "4ad497db3b743fd7ec079908039ba14ff0f7da11",
+      "source_git_mode": "100644",
+      "bytes": 11043
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/mendel-reimagines-how-healthcare-workers-interface-with-patient-data-on-aws.md",
+      "sha256": "29f267ecb2d9fe8cc93ea564a58b5574b9846c1767d55b62ebed5a93582e2005",
+      "source_git_blob_sha": "26c6a42237a81df5103ef56bd298b3e630148d84",
+      "source_git_mode": "100644",
+      "bytes": 14387
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/new-aws-activate-benefits-you-might-not-know-about.md",
+      "sha256": "215713467d6e49d6958716c4be50fbe61a7c77636960de77f543be869dd69608",
+      "source_git_blob_sha": "25f8c7d42dbba6858eea0b39abd9feaf551c99e3",
+      "source_git_mode": "100644",
+      "bytes": 8565
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/powering-the-future-of-ai-evaluation-with-arize-ai.md",
+      "sha256": "4603ad60e1d7b6d6a9f46547d4463eb9306fc0da74061bec6008117d4e6255d5",
+      "source_git_blob_sha": "55581fe2f238bba78c5d6511afe853e71f37287b",
+      "source_git_mode": "100644",
+      "bytes": 2229
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/powering-your-startup-with-aws.md",
+      "sha256": "c4b270077df8455ec386bc2bfae33dad36cd38e713ff449456a0bb254ae5e4a7",
+      "source_git_blob_sha": "42da07584373188fc24cad2643b61fea4f7e1228",
+      "source_git_mode": "100644",
+      "bytes": 608
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/prove-whats-possible-brighte.md",
+      "sha256": "b94fa3894eca3c2cbf91b89206cdfb8854b1c18c1621ee193c37b810f6968aa8",
+      "source_git_blob_sha": "aefe72fb4f3be22d5f3ab7bd54ee5f2b4edeb3c8",
+      "source_git_mode": "100644",
+      "bytes": 5893
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/prove-whats-possible-data-startups-greatest-asset.md",
+      "sha256": "fee418ad50c54ca796339d618abe6b67d2f9f677291401b930c4c75bf43c746f",
+      "source_git_blob_sha": "db4620f2ee9bb8bdc82cabad78171b2f71403c81",
+      "source_git_mode": "100644",
+      "bytes": 8547
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/prove-whats-possible-o8t.md",
+      "sha256": "0d4b4749e7152722bf9ac1ec354edb35fd0d422e99b84ce66d9c091b8e14107d",
+      "source_git_blob_sha": "4c0ee1b4771c8613d5167befbc5d59f82094df2c",
+      "source_git_mode": "100644",
+      "bytes": 6049
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/prove-whats-possible-pattr.md",
+      "sha256": "ef0c5f0d6d2eb74989cc557de0c7a2b47451bab0b61caf3093b9f67c4a7fb539",
+      "source_git_blob_sha": "eacebeb67e27ef45fd21b9a06d904bbf6d22158d",
+      "source_git_mode": "100644",
+      "bytes": 5727
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/prove-whats-possible-reejig.md",
+      "sha256": "109227e1f470a3a28db4cac314f5fe6fe2614a544a6c74654b101502131fe014",
+      "source_git_blob_sha": "0c2ea3ff102eb3ed02428afd96a373516de641a5",
+      "source_git_mode": "100644",
+      "bytes": 7079
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/prove-whats-possible-swyftx.md",
+      "sha256": "4875287237a4532e011f95066d9a71c62bdaa45f09f2d9af7eea52cd2c98711f",
+      "source_git_blob_sha": "88fd27ee479f087acff6bc5cdacfb51dca9affec",
+      "source_git_mode": "100644",
+      "bytes": 6664
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/prove-whats-possible-why-focusing-on-customers-critical-startup-success.md",
+      "sha256": "4b5c9ebcb24d60be4ebafea4c3dcb8900bed9855b03041f6c28a46a6a72c76f0",
+      "source_git_blob_sha": "9f0082253f37b8ce7fecb32356e3f6dd38078e53",
+      "source_git_mode": "100644",
+      "bytes": 5869
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/pulpoar-on-ml-for-shopping.md",
+      "sha256": "c0934b08cd669cc1536d89538d0a5e0da3218586b4d804e1249d2923fb6fef81",
+      "source_git_blob_sha": "de8e1c61cf01e3379fac68b2abbad7fd5e3f4742",
+      "source_git_mode": "100644",
+      "bytes": 6280
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/purple-ant-on-using-aws-to-transform-the-insurance-industry.md",
+      "sha256": "66bbdb6e672e294e097285bc5864bf589b0c5bd828e72e2f532d356cede04d9c",
+      "source_git_blob_sha": "7e853325ebe72fdcb2133f862e82156e64950995",
+      "source_git_mode": "100644",
+      "bytes": 7363
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/ramp-ups-the-pace-of-ai-innovation-for-finance-teams.md",
+      "sha256": "9a450c2228f9fa375f4a427c21aa64658536ba937c9176c57ccbe1f38f9a2c6b",
+      "source_git_blob_sha": "8aa51c6f3dbd5eb9e5517492e777188a0e3194d8",
+      "source_git_mode": "100644",
+      "bytes": 7477
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/revolutionizing-music-production-jim-jones-launched-quarantine-studios-with-aws.md",
+      "sha256": "83965bbe94411304adf512f1f45901b3ce56d9e2b4a742b7421bda0283327f84",
+      "source_git_blob_sha": "11b9fa1380cbafcd515fb61ea66f543de45b279d",
+      "source_git_mode": "100644",
+      "bytes": 974
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/rewriting-the-relationship-code-tempo-labs-aws-and-the-power-of-three.md",
+      "sha256": "ce5a33ed8023670dea1f5848bf6cafce19a3454bbf1e5af59c9a6d8b27415cab",
+      "source_git_blob_sha": "f245a31978ca8a6f595350c3f3bb7254b6d29d10",
+      "source_git_mode": "100644",
+      "bytes": 11713
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/securing-justice-in-the-cloud-predictice-and-aws-transform-legal-work.md",
+      "sha256": "15e507c196212a77830c876d76aa55719d861e72d40a2162a5ab4c96b4655cd4",
+      "source_git_blob_sha": "674b9a27e5cec312be1c4af837ec64068f0b6436",
+      "source_git_mode": "100644",
+      "bytes": 11300
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/seeing-is-believing-using-ai-to-validate-media-authenticity.md",
+      "sha256": "fc6b31c114b0deb9c27e13c2aeef8cdea1fe5d6502b06cb50d88b83883bcee8d",
+      "source_git_blob_sha": "1ffa099e793a466e4a7629c0471abc01243852ad",
+      "source_git_mode": "100644",
+      "bytes": 1033
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/seeing-is-understanding-twelve-labs-pioneers-ai-video-intelligence-on-aws.md",
+      "sha256": "60d40fd0f5605a79993709c1f460a1efce6ea33a6fac6b6fe686f2f0f38b5a27",
+      "source_git_blob_sha": "ea3aaa186b0fa308aaa29c033084d63c12251006",
+      "source_git_mode": "100644",
+      "bytes": 8224
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/sign-speak-builds-with-ai-on-aws-to-create-accessible-experiences.md",
+      "sha256": "22288f039b0b4385af811ce6e99ddb6e34202efd2374bff99522ca9811f437c4",
+      "source_git_blob_sha": "2833be221a734154b399d032d0a4da5e13504a4a",
+      "source_git_mode": "100644",
+      "bytes": 11135
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/surveysparrow-turns-talk-into-traction-for-customer-experience.md",
+      "sha256": "63af402d1cbefdea24821f53d49b2251d48d3f72eb84f2016d798dc6b5d6a950",
+      "source_git_blob_sha": "16dea64e78221b11667dedf3d2e8d7be13056e0f",
+      "source_git_mode": "100644",
+      "bytes": 5559
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/tamarind-bio-is-driving-ai-assisted-drug-discovery-with-aws.md",
+      "sha256": "5ba856fce660c48c1b7eb25e64336e32b99f71c4ce276f37bdd7d5e6d283d0d0",
+      "source_git_blob_sha": "49b1933ee31eee5dd77b85c1ab80e7aa98667ada",
+      "source_git_mode": "100644",
+      "bytes": 10169
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/technology-that-teaches-empathy-how-mpathic-uses-ai-to-help-us-listen-to-each-other.md",
+      "sha256": "24f4897bfdb9918e261ef29ada6781c422a194fc27b7cff66936caf1ebf7e81a",
+      "source_git_blob_sha": "bdd78ca34519f140239c3b12f97f9f92678661e3",
+      "source_git_mode": "100644",
+      "bytes": 9980
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/turning-back-the-data-clock-with-rewind.md",
+      "sha256": "6318433a9bd45b5ed65836f7ba4ddf6f4b352acd7d958f7bd532e11a7fd51ed0",
+      "source_git_blob_sha": "8651ca17c983c2036e34b781c3f18143d79e02f5",
+      "source_git_mode": "100644",
+      "bytes": 10539
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/video-daytwo-is-using-data-analytics-from-the-gut-microbiome-to-further-healthcare.md",
+      "sha256": "bed017c50c24c6ca9b4120e6a18a64e42289e0f3f16709e270f34d10cbf3b503",
+      "source_git_blob_sha": "187e58af316074486ea60b7c3243d26d15b9848b",
+      "source_git_mode": "100644",
+      "bytes": 2283
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/weights-and-biases-is-helping-developers-productionize-ai-solutions-and-realize-ai-innovation.md",
+      "sha256": "0b11194cd18d37fb171e6037550407c13b10c447a6bdbf970fc0f9dd0b60d54e",
+      "source_git_blob_sha": "ce3aa12b46cf555b95d246cddb455f2f2ba5c218",
+      "source_git_mode": "100644",
+      "bytes": 2497
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/what-amazon-cto-werner-vogels-predictions-for-2022-mean-for-startups.md",
+      "sha256": "26984a42797cec99855da5b9fb86b901cb93768c8da5f88748ced3a70e97c246",
+      "source_git_blob_sha": "318d68d23bf97dfea2e352454a434f0a8228a64c",
+      "source_git_mode": "100644",
+      "bytes": 10446
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/what-amazon-cto-werner-vogels-predictions-for-2023-mean-for-startups.md",
+      "sha256": "ff6897815a25f20ce3d10fa02351c72889ee8e911a5f52725dba2536a57724fd",
+      "source_git_blob_sha": "7e57acf442112363e97f6acf91c42bd234e4ff86",
+      "source_git_mode": "100644",
+      "bytes": 9999
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/what-amazon-cto-werner-vogels-predictions-for-2024-mean-for-startups.md",
+      "sha256": "8cc04b0b288f42bc7269c7e55ee536ca9c909f1b926098f637ba3c01c82d3a1d",
+      "source_git_blob_sha": "89840ee79f3d2583072c859d0d0af6b4a2a2bf5f",
+      "source_git_mode": "100644",
+      "bytes": 11839
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/what-does-it-mean-to-be-an-aws-admin-at-a-startup.md",
+      "sha256": "45070928d8ef0f2c1a9130b269840ee70158c0629b0cc6b37126f7e0ef7d2120",
+      "source_git_blob_sha": "01e8f8c94be008996382e453e8de6b7f0e94690e",
+      "source_git_mode": "100644",
+      "bytes": 10548
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/why-every-startup-should-set-up-a-budget-and-how-aws-budgets-makes-it-easy.md",
+      "sha256": "482715c8d1fda2a850f90828be4654be1e703423d172ec67e9121142bc956c7a",
+      "source_git_blob_sha": "3ebf32d43b7a99f16a4f9940f9c49d792a193fc6",
+      "source_git_mode": "100644",
+      "bytes": 12488
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/why-guild-cfo-chris-garber-believes-lifelong-learning-is-the-key-to-startup-success.md",
+      "sha256": "20afb69bfe5eba5872090981ab0a2056446862bf0f6067e8110695acbdd13bd4",
+      "source_git_blob_sha": "7c5da0d733a2268dd2bd7aff09d70b67bdb1b474",
+      "source_git_mode": "100644",
+      "bytes": 6699
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/writers-bold-script-for-an-ai-native-enterprise-future.md",
+      "sha256": "46662650eeef5b48cacd3b466e2c293a7078b9b3c728b2bc9d20cc2529f77d6e",
+      "source_git_blob_sha": "d35e2a5a63df2ed8db70b7e4826537906674d2b0",
+      "source_git_mode": "100644",
+      "bytes": 7303
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/general/yulu-is-electrifying-indias-streets-with-aws.md",
+      "sha256": "ff418ab0147b33217651cf15e3c3029d263d891f45b834c319daa51f2b8cfa80",
+      "source_git_blob_sha": "4b0c2db059c21295a523371f81da398192cddec5",
+      "source_git_mode": "100644",
+      "bytes": 6317
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/andreessen-horowitz-cofounder-ben-horowitz-on-the-cloud-weathering-economic-turmoil-and-building-lasting-relationships.md",
+      "sha256": "70d831f9e6da84f33277ad129db21e96ef0078a50293b32f6f96e345a65147b7",
+      "source_git_blob_sha": "dc7b473b160d993a543f18be2f875e1789bf058c",
+      "source_git_mode": "100644",
+      "bytes": 7628
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/applying-for-aws-activate-credits-a-step-by-step-guide.md",
+      "sha256": "6234b4b7f0dc20febab97f23a767179abd8b29663dfbba83ee44a37166e17b93",
+      "source_git_blob_sha": "cf07233f703cd26a48237be8fabef43aa8b5e975",
+      "source_git_mode": "100644",
+      "bytes": 13723
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/auth-management.md",
+      "sha256": "f552a887c482ab2db7a38782c7d26f1e5f0b465761a020ac04e2dd5acf194c97",
+      "source_git_blob_sha": "624605b0a7d01b888f7ed99544db2783f7ea6770",
+      "source_git_mode": "100644",
+      "bytes": 1525
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/aws-marketplace-listing-a-step-by-step-guide-for-startups.md",
+      "sha256": "ad0b06724580aa4a71712e76118d73755e017b74d5a188d6d152847f7e03a30c",
+      "source_git_blob_sha": "0a1eb87101a18db0b663659784af0199abd0951f",
+      "source_git_mode": "100644",
+      "bytes": 18405
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/building-a-successful-business-importance-of-customer-validation.md",
+      "sha256": "697994a26aebe1282f4d86b72568d9e5766faf6fba47dc23489f9a60b6f43e02",
+      "source_git_blob_sha": "223b8cc0b6b890ec6cc69bf4aafe7c50b1e17e99",
+      "source_git_mode": "100644",
+      "bytes": 649
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/building-a-technical-foundation-as-a-non-technical-founder.md",
+      "sha256": "a57a000ec0fd80e47760fe381c50e244383613be6aa7a21772f4a53134776c89",
+      "source_git_blob_sha": "8939c38da3a2f53d7572aa227b60993ff2115f46",
+      "source_git_mode": "100644",
+      "bytes": 5131
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/building-scalable-distributed-architecture.md",
+      "sha256": "4f54a5addd77cb81acabc69cdb9bd944a0ba67874876365d50b856f66d3d5a50",
+      "source_git_blob_sha": "346f78a5e4e0ce0a9e2368531a731732a6a03317",
+      "source_git_mode": "100644",
+      "bytes": 1776
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/building-your-backend.md",
+      "sha256": "918e3641f09433a331328a4a23cbe3644a597fd41450079db60e58cf2da7137a",
+      "source_git_blob_sha": "235943ae3ab808d24e8de5f6ee8f047332146076",
+      "source_git_mode": "100644",
+      "bytes": 1984
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/building-your-frontend.md",
+      "sha256": "ae8888e915a3e1b7a318cae1eebc669adce0e4c8ee8909533781d67d68ae9649",
+      "source_git_blob_sha": "e2761c306257545f35afe586b67af28398671289",
+      "source_git_mode": "100644",
+      "bytes": 1621
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/carecopilot-founder-alyse-dunn-wins-big-after-aws-impact-accelerator.md",
+      "sha256": "e94c26c905b777bd4db76a9f6dbaa11ad5ff9ead19fa689cf77b46913ab54580",
+      "source_git_blob_sha": "4a417f060c4a3479d1a79b98f53ddadbb6f56156",
+      "source_git_mode": "100644",
+      "bytes": 5989
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/celebrating-hispanic-heritage-month-with-hispanic-startup-founders-on-aws-part-1.md",
+      "sha256": "69cffc6b5b8bd11442695c678a81ee0940deeb2b461ad549b01b66edc2c30890",
+      "source_git_blob_sha": "2c6a7a2555062f3392073adf6b66e0dfbe2c0e6c",
+      "source_git_mode": "100644",
+      "bytes": 9365
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/celebrating-hispanic-heritage-month-with-hispanic-startup-founders-on-aws-part-2.md",
+      "sha256": "091cfef723539de7e97b92b8b1eb505f4f557723239c6848a4dd131cef01280c",
+      "source_git_blob_sha": "e46017dc28f5c655b86381b3a4c2b95a2442dff6",
+      "source_git_mode": "100644",
+      "bytes": 9172
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/choosing-the-right-database.md",
+      "sha256": "696140c2e446070d4896c545f6382a9f250b6f7095c591c63e86c6168d2dc00d",
+      "source_git_blob_sha": "b108941dedc97e0eedaa24849844bd6db7f22b97",
+      "source_git_mode": "100644",
+      "bytes": 1575
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/creating-a-successful-product-roadmap.md",
+      "sha256": "729e8c16ae72bf1511c490c061fbf0db3548f08942c03df512c19e61a51d75f6",
+      "source_git_blob_sha": "c7fc52a2f4409ddac484e2c358aadc33240d78fc",
+      "source_git_mode": "100644",
+      "bytes": 624
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/demystifying-startup-jargon.md",
+      "sha256": "f61cc3a94159e7dc1f27389f6452862eb688ea4e0778116b5d5ea0eb42a05eb4",
+      "source_git_blob_sha": "8703447f66f2baab6d3cb0b22b4e16f0c8a0f9d2",
+      "source_git_mode": "100644",
+      "bytes": 24439
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/founder-fundamentals.md",
+      "sha256": "cd8063df18b7fcccd77d28f2cd48b7da85c8b9ffad6a8523b2e83bf3b8a5b629",
+      "source_git_blob_sha": "0bbecdb106e983a39a3f6e8fd1ce0f781cf9d19d",
+      "source_git_mode": "100644",
+      "bytes": 2374
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/fresh-ideas-and-new-connections-at-the-aws-founders-retreat.md",
+      "sha256": "0de96b02801b422e238e5bbd2055bb9edbe0345245984020ad051aac151fa0ed",
+      "source_git_blob_sha": "36a72ecad05ef254a75b239b90eb74fd6bc81498",
+      "source_git_mode": "100644",
+      "bytes": 2832
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/from-figma-design-to-full-stack-react-app-ship-your-mvp-in-hours-with-aws-amplify-studio.md",
+      "sha256": "5506ca98741d322b026fe10d05ce63337b1a8434c90e95a8f976a84b62deb523",
+      "source_git_blob_sha": "d410eecb07b96948747be299074656edb799e5d9",
+      "source_git_mode": "100644",
+      "bytes": 7824
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/from-mvp-to-success-strategies-for-effective-product-development.md",
+      "sha256": "e6c2b88c84096d42597faca9e1f31cf747dea8b0fcbfb3dc7d53191ed5da3586",
+      "source_git_blob_sha": "263b8df352c6bde57c10ed0cbf177306b31e24e6",
+      "source_git_mode": "100644",
+      "bytes": 2174
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/getting-started-with-gen-ai.md",
+      "sha256": "5dfc07000d73c671cb001043cac416e39f9cd45dde30a3c96f25a4073fc11dd3",
+      "source_git_blob_sha": "93de9aade944c5778c10fa3633c776c4e6d28bed",
+      "source_git_mode": "100644",
+      "bytes": 1434
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/how-to-get-started-with-aws.md",
+      "sha256": "8b5d50713415d294632906923b85f0c6f3a090fee336295fd9d395fa513f9856",
+      "source_git_blob_sha": "b45de4a3a457639b6ad6cfe6c1a3ca71332ebe6e",
+      "source_git_mode": "100644",
+      "bytes": 10756
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/innovating-iteravely-post-launch.md",
+      "sha256": "1c4db6501ed0d3a982d7323a60bf73954154b08066576ef5c75695b87d104c33",
+      "source_git_blob_sha": "8b5d5ee6bedf7fc7e9c0157d491f306080da45fa",
+      "source_git_mode": "100644",
+      "bytes": 1577
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/innovation-in-motion-week-one-of-gaia-2025.md",
+      "sha256": "d91e91b0238503dc6cf42b54293cd1529d6c60cc1c3e17c895bf2e7a6c9150c7",
+      "source_git_blob_sha": "2d0d4c9918967eb6f3b6f2b6a34f774fa06674b1",
+      "source_git_mode": "100644",
+      "bytes": 8883
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/join-the-aws-partner-network-a-step-by-step-guide-for-startups.md",
+      "sha256": "f44a16dd540768ebc1a8bcc37d649fb53dce8c947e59e48ca227a6f532388f79",
+      "source_git_blob_sha": "e935203774348d3f3586845de73e3c1766e16e71",
+      "source_git_mode": "100644",
+      "bytes": 10035
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/letter-to-a-future-founder-build-community-boost-business-and-dream-big-with-the-aws-impact-accelerator-program.md",
+      "sha256": "dea8f9f4b0f1a922bb3fa0066c887b695fdffacb360e51505cc9d14608e66741",
+      "source_git_blob_sha": "4a24249b6006345d71f3706e2510b0af0a714815",
+      "source_git_mode": "100644",
+      "bytes": 9631
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/managing-customer-interactions.md",
+      "sha256": "b5003115c8a84398dac9637fca45e39b2eb33221a8e58d16b49553abace0af5d",
+      "source_git_blob_sha": "214affe4ad4e984f608d37980fa6efac927e2733",
+      "source_git_mode": "100644",
+      "bytes": 1618
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/paths.md",
+      "sha256": "ef67f85832d3fee267726d38c3d7712ad03b0ff8b4ba351ec6e6aedada2ff062",
+      "source_git_blob_sha": "bb3bffd02eeabc12cdf145fff14afa0bbfbe30f1",
+      "source_git_mode": "100644",
+      "bytes": 5818
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/prepare-to-build.md",
+      "sha256": "46ae953cbf0cb600b283a65bdbee6deb258ac61c4b52b14e9681f3db747fa78e",
+      "source_git_blob_sha": "9e7928bc2031ccc45f6a4da48f9add633dec6497",
+      "source_git_mode": "100644",
+      "bytes": 1786
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/prove-whats-possible-remote-work-helps-founders-recruit-talent.md",
+      "sha256": "6e37d8a46517a1abb25a37ee5d270c8ad28c26ecae6fff7541219d6ec0ec6e45",
+      "source_git_blob_sha": "fa67e7aba854d590cbcd302368a0eb1ee3aa3040",
+      "source_git_mode": "100644",
+      "bytes": 5176
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/prove-whats-possible-startup-mvp-offers-max-value-potential.md",
+      "sha256": "1cadc455853369b8b1721d06c734df4cdf482f46f6617a3bfa08adcf5af83f24",
+      "source_git_blob_sha": "83f26b1c60269a2403a07c8c71b55be8d6b15429",
+      "source_git_mode": "100644",
+      "bytes": 5765
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/putting-your-mvp-on-the-path-to-success-webinar.md",
+      "sha256": "2e0b467d192b7fcdfde0e8421134ccdd50ff120b3b0c5e251b5d8daa006beee6",
+      "source_git_blob_sha": "6edb16a364299e69d550407b33ccc282292f388a",
+      "source_git_mode": "100644",
+      "bytes": 5228
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/saas-founder-series-dremios-journey-to-unicorn-status.md",
+      "sha256": "f3cff4dd9763c031715a8df15a85d7e7fe0e90f8dd14d4ab28dff3efcee0ce30",
+      "source_git_blob_sha": "00dc9a3e5ba4d7d49d53b8525aca764d287e65b4",
+      "source_git_mode": "100644",
+      "bytes": 13036
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/saas-founder-series-epistemix-on-how-software-simulations-can-create-more-empathetic-decision-making.md",
+      "sha256": "cad602c63ec1f460728093ab6da9c4574c74eeb6a4a5f374e05ba541a7cab771",
+      "source_git_blob_sha": "623e39b2b33f80e449e3254094508f116111a27f",
+      "source_git_mode": "100644",
+      "bytes": 7568
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/shining-a-light-on-black-excellence-three-founders-share-their-stories.md",
+      "sha256": "5d554bb0a17bbd00906a3016b57f8bcf5740ed6c5466b5dfca90bd9a144f9831",
+      "source_git_blob_sha": "063667c84a64547c329d365a9d62b908084d7b30",
+      "source_git_mode": "100644",
+      "bytes": 13525
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/should-i-learn-aws-lambda-as-a-startup-founder.md",
+      "sha256": "d78bc47eab65d291b0e73444cfd913df5f53b45045519eb6d4ae00c8bb48620b",
+      "source_git_blob_sha": "c018f6590a07a4facb0f6a3f9a8c91316619d74a",
+      "source_git_mode": "100644",
+      "bytes": 15724
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/software-engineering.md",
+      "sha256": "348dd98bf5e5b342a4bddffd1d090bcf4e2a282dbd56f62e894a5e7d6ce422d7",
+      "source_git_blob_sha": "ad5adbad02deb06f05cc0c1a3c89a024875d7739",
+      "source_git_mode": "100644",
+      "bytes": 1455
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/technical-resources.md",
+      "sha256": "059551fa883698860272c8cd725d88ca974e4dbc9ae5dae490543d954935d176",
+      "source_git_blob_sha": "33f5e9d6c780071316f6b907aed89e65b8bad3cf",
+      "source_git_mode": "100644",
+      "bytes": 9601
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/ten-mistakes-founders-make-on-aws-and-how-to-avoid-them.md",
+      "sha256": "afbb90b4572fdad6a93eab280333515a65352e860bb835c51e1211e7001cb17a",
+      "source_git_blob_sha": "a142f569af0d4e1f11f764f01c2be0dd1d0dd1b5",
+      "source_git_mode": "100644",
+      "bytes": 7970
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/this-is-not-that-mvp-session.md",
+      "sha256": "e016039f77727ef13fed95666097130c93dc3a5aa02095abf6d743804e744836",
+      "source_git_blob_sha": "4e67b29e0748d16744459fad1502278724aede24",
+      "source_git_mode": "100644",
+      "bytes": 658
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/getting-started/understanding-your-customers.md",
+      "sha256": "228e3d446b536d6c6887d103ab9369b319f9bf9be3507d95cd8f3f09fb463de0",
+      "source_git_blob_sha": "00d3de6585a07088110509859e74284d35a087d9",
+      "source_git_mode": "100644",
+      "bytes": 1707
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/security/building-a-strong-security-foundation.md",
+      "sha256": "39558c1a9a6171357df6fbf5b246acb991562db717e8aa835ab6d578a7e67709",
+      "source_git_blob_sha": "a8245522a276419e1089d4419504216d9d91b409",
+      "source_git_mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/security/culminate-combines-human-and-artificial-intelligence-for-real-cybersecurity-value.md",
+      "sha256": "8d9ca32a2efb4205aedda1677d1ce0cbb27c1307e4d193281e97647eb3708764",
+      "source_git_blob_sha": "cf15969508f135e62b8fad39af73736e0ae0661e",
+      "source_git_mode": "100644",
+      "bytes": 9975
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/security/putting-responsible-ai-into-practice.md",
+      "sha256": "eb91cabb012b3c69f2155e66887cc96dc414e750dd02c23c81d4184a7258bd41",
+      "source_git_blob_sha": "4be17643b9c3f8d80d8c10a3de4acbf0362d0ebc",
+      "source_git_mode": "100644",
+      "bytes": 1794
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/security/startup-security-baseline-account-controls.md",
+      "sha256": "c097d5b4effb18b234d29704aa9920e79008a31c9d2756c6e154cbfee6790f71",
+      "source_git_blob_sha": "16a4a2462ff5d69473979e71cdc3355c974f82f1",
+      "source_git_mode": "100644",
+      "bytes": 1385
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/learn/security/why-early-stage-startups-need-to-use-multi-factor-authentication.md",
+      "sha256": "32c61eace34bfe8cb07df770a2cb5efee4e41319d5974cbf723954d7d35ae456",
+      "source_git_blob_sha": "07fa64caa1b2a7a179fb5113e050b798ee3cc9b2",
+      "source_git_mode": "100644",
+      "bytes": 7328
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers.md",
+      "sha256": "fde5e08addf7b6fad9b47ab73dd0b5a83c29f146874e17eacf042fb860a9621d",
+      "source_git_blob_sha": "a1247d5edf38b834ae340d8da15da081afe45402",
+      "source_git_mode": "100644",
+      "bytes": 33124
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/4mindsai.md",
+      "sha256": "b7fd4f2f36a938cbdb529d15b6f09e09667d96088a3988908f21caf029729c49",
+      "source_git_blob_sha": "0710a39b89a8c4293119d557f2745095bfa910f4",
+      "source_git_mode": "100644",
+      "bytes": 1445
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/ada-aeo.md",
+      "sha256": "36688b101e19cb9407ae6ae1fe26fc1d4b1d0215e038bbf02ca42053e6c8672d",
+      "source_git_blob_sha": "d06b92ec63dfb33f54480db902fefc3515638b90",
+      "source_git_mode": "100644",
+      "bytes": 583
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/aikido-security.md",
+      "sha256": "0ea781ebb9e032929b5472a6d31badb6933e6d39a16adc11cc3c923d3b60425a",
+      "source_git_blob_sha": "1c0e53a7ae2d0d8d28fb2ad11e06e79afe4e339c",
+      "source_git_mode": "100644",
+      "bytes": 1134
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/alchemy.md",
+      "sha256": "442d36f887b34a24a97a32a2612412c1e1acf38713349bcae9e06dc33e47226b",
+      "source_git_blob_sha": "e018da40f04e1db60c7ca9e7265a64138ccb01f5",
+      "source_git_mode": "100644",
+      "bytes": 1193
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/amazon-device.md",
+      "sha256": "7e6bc95986bd7acdded4bf097c6df8521c764380ca30cbf32f4ee9a4fe14e29b",
+      "source_git_blob_sha": "b80536f595a0f22c6a53625d61a21457cad9d7fb",
+      "source_git_mode": "100644",
+      "bytes": 870
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/amazon-one-medical.md",
+      "sha256": "a0692c1dd5b93ae2c20f5a4575d9595600112689d2fc26e767a77680413f9c7b",
+      "source_git_blob_sha": "716c186af8432b0ce28af923922aa2c8d2ec309d",
+      "source_git_mode": "100644",
+      "bytes": 2035
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/amazonbusiness.md",
+      "sha256": "5006b2f2459e94b78a69faf12cef75b4f5b343e54bc5e07e97e8319032ad9c80",
+      "source_git_blob_sha": "f3a84d21dd32f5ec2434a67f9f00fc43f0844134",
+      "source_git_mode": "100644",
+      "bytes": 625
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/amnic.md",
+      "sha256": "bcdf376c2d9a1dd960f1a459e84fe637289edbdefb53baebff0b556de3ae8283",
+      "source_git_blob_sha": "66748c2fd233b460bafbeeac7ec46b4b136d0034",
+      "source_git_mode": "100644",
+      "bytes": 1289
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/amplitude.md",
+      "sha256": "1e0698c8dd2766b10132e74a6bed83deed3195798e09b85874b2260d093d74a5",
+      "source_git_blob_sha": "44771fcddd6ef4bcab7f5594d94aaadd2c365f07",
+      "source_git_mode": "100644",
+      "bytes": 904
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/antithesis.md",
+      "sha256": "54928593dede254cf2f2365a6dc145fbcb44cc954102daa9200c6e8354268643",
+      "source_git_blob_sha": "3b4b2f1ee5eb19f067f093e3ceb154201f9e7681",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/apono.md",
+      "sha256": "4ff8607880a9721cedd39cbbe7835099d1c656eaa10f4329e8da6c33e7a00e58",
+      "source_git_blob_sha": "e77de59d1e188afee5377725c11d7d71a9e98a0c",
+      "source_git_mode": "100644",
+      "bytes": 923
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/arpio-inc.md",
+      "sha256": "ee562527dee24fcaea884be70801ebe0b8905430cad71a544a6b47c4af123cea",
+      "source_git_blob_sha": "4351b795f38a9d0afe2f7fa96e7c81831db168e5",
+      "source_git_mode": "100644",
+      "bytes": 697
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/asana.md",
+      "sha256": "80e4fbf2d58a2994f9cdf176749246b557d0592ed5644448d9f148202bb80976",
+      "source_git_blob_sha": "158f13741cfc02c11e2922b5937f72abeccb770c",
+      "source_git_mode": "100644",
+      "bytes": 2933
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/atlas.md",
+      "sha256": "5abb1afeebecbbc574a72b2a9d026f1fa39a627d9182419e556aa24bf836b14d",
+      "source_git_blob_sha": "9e3f3e323d8868e6b796eb5e2a4c37f4784232e4",
+      "source_git_mode": "100644",
+      "bytes": 629
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/atlassian.md",
+      "sha256": "e199c10227406f74a11f0b7441aedb144163f2748d7cb7dee8724bac6b40bc46",
+      "source_git_blob_sha": "500d1ab9cb11e3bb6651d5c2178c8beb20a55ba4",
+      "source_git_mode": "100644",
+      "bytes": 1083
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/auth0.md",
+      "sha256": "0eda65d6ab6656f4d92b9a064f014041a89592ee093ec20d75ad0b681e062600",
+      "source_git_blob_sha": "bb7972bfe5f01187fc03e7f006d946d6fc9c3bd0",
+      "source_git_mode": "100644",
+      "bytes": 1786
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/authsignal.md",
+      "sha256": "59b124d83511731c6e64858c16313d9f360075781f81e25dd8c3a7ffa5594da4",
+      "source_git_blob_sha": "3fc43f46e67a7e08ad78403bb2fd68031d59250f",
+      "source_git_mode": "100644",
+      "bytes": 570
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/boltnew.md",
+      "sha256": "ae4c1a8cbc62489a06b628075f814ac35d3f8825762695339176709b58aef31e",
+      "source_git_blob_sha": "b0eeded14c03099bbcd897cb82a2628808c537c4",
+      "source_git_mode": "100644",
+      "bytes": 645
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/boomi.md",
+      "sha256": "689267f0863a0438380f2f23362692865040d90cbbd3408ef2ee4acde8ee0f4a",
+      "source_git_blob_sha": "a1a84774a38507e8a6b0aa409296234bcc3559e6",
+      "source_git_mode": "100644",
+      "bytes": 1551
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/bright-data.md",
+      "sha256": "13788c0a5b559815801f5cfa92b07df16ba8f134cf6852ebb1b8c336e933c699",
+      "source_git_blob_sha": "85ef577edd80dfb5b4d0fb13df9e5017d76d2a5c",
+      "source_git_mode": "100644",
+      "bytes": 830
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/bubble.md",
+      "sha256": "eeb66a24b32df0ddf380a9113b3f53f86b10ef510006b739a925490ce652c007",
+      "source_git_blob_sha": "5d3e9fce2d027f401442fdfe9435b5abe630dc6b",
+      "source_git_mode": "100644",
+      "bytes": 734
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/circleci.md",
+      "sha256": "230b37b5cd09d2013b4c578b2e0eb4b5c6137b51e3ea2d465b096d94d9b16ef3",
+      "source_git_blob_sha": "e77386236fc836c70cb56c0d104b7298636dd5dd",
+      "source_git_mode": "100644",
+      "bytes": 1867
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/clickhouse.md",
+      "sha256": "2210b6552b781f15713e8b5e3c614345e1a8749d40122071eaba2d5d267b5c19",
+      "source_git_blob_sha": "9870d81fca850c57e22ccb4c75a290274e21b7e8",
+      "source_git_mode": "100644",
+      "bytes": 529
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/cloudgov-inc.md",
+      "sha256": "4c163909dfbf381a649decb9a91d6f4302061cc84211979341cd93b865c60c9b",
+      "source_git_blob_sha": "67a9e2791a04e88b6eb8061474b7d3c309d199ac",
+      "source_git_mode": "100644",
+      "bytes": 3428
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/cloudzero.md",
+      "sha256": "18bfba146891d7433bb725cbdcf5ffe5ddb9a911bf37f96f109f31bccac22125",
+      "source_git_blob_sha": "0acc17af83f52432d47f857a564680df2a4413fc",
+      "source_git_mode": "100644",
+      "bytes": 469
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/coda.md",
+      "sha256": "db27a1e6fca5c6c67b9a167dc6ca97ddcffa3b5b8d3d25a0f98d657da07dd453",
+      "source_git_blob_sha": "5cc776a0eb7afc1c2664e8dd02cfed42524e9edb",
+      "source_git_mode": "100644",
+      "bytes": 1375
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/confluent.md",
+      "sha256": "caf79fe67055e323cea5452610ce4a70a6ce9f72ce6d6cf60d9e1bae77c6a0d9",
+      "source_git_blob_sha": "d65139570d64748e5e96f827e2bd56e6d0bef0ab",
+      "source_git_mode": "100644",
+      "bytes": 1461
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/corent-aeo.md",
+      "sha256": "95e24ed09400f07582c9a7eee01037c7e9fa8dbf41b5eb2710c857b04e84216f",
+      "source_git_blob_sha": "bf82c8d7a374afa03f3dea3752d77650f233332f",
+      "source_git_mode": "100644",
+      "bytes": 799
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/crowdstrike-cs.md",
+      "sha256": "6c0d2b00b19a72e611a2aed2b828036a28b356a3d07e1fe5accb23f07401a3fd",
+      "source_git_blob_sha": "437a182465141510adc05d8211b37b83f3fd1b8a",
+      "source_git_mode": "100644",
+      "bytes": 566
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/crowdstrike-epp.md",
+      "sha256": "d9171cd13d53911079e5caeba936a32ab803aec9da468ba2394c2202c0fa863d",
+      "source_git_blob_sha": "f838263e9fd05f8513ce4273838337a7fd358384",
+      "source_git_mode": "100644",
+      "bytes": 699
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/cyber-security-cloud.md",
+      "sha256": "1210ee0af73219d238e21cbfa2f8d1c9a4cd5a0f1e8ce055fc4453f07bfded8d",
+      "source_git_blob_sha": "2a7a6a092652f6b5d19cf4721dd8b5196ce80f5c",
+      "source_git_mode": "100644",
+      "bytes": 770
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/databricks.md",
+      "sha256": "cf9491d45aa4771fc5ccf23cdf09242628b4afce6443613588487350b17bfa04",
+      "source_git_blob_sha": "89c8c45559e7eabf712662f642f63ac48de637c0",
+      "source_git_mode": "100644",
+      "bytes": 609
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/datadog-for-startups.md",
+      "sha256": "93fd06eb335a44c6059bca827c707aaf29c1f05571e442cb21b66ac081fd757e",
+      "source_git_blob_sha": "eb00a2a9035fc9d94faeadf09298b516b2a91ac9",
+      "source_git_mode": "100644",
+      "bytes": 1060
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/datamasque.md",
+      "sha256": "b4173c52354ecc0c3c9ae71e8c4212e0f67dcba7c6f5a0a2a76c0ff4784b7e15",
+      "source_git_blob_sha": "dfe21f487c9521c4c403a424ffa43b8a94508817",
+      "source_git_mode": "100644",
+      "bytes": 910
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/deel.md",
+      "sha256": "26070268c80f87e1bbf5cc5e88ddc5956ce04e9d133eab302a3e4c8c95eea313",
+      "source_git_blob_sha": "3cee6c353734bbe05bd84f27a3df597b2081b5a8",
+      "source_git_mode": "100644",
+      "bytes": 1958
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/deepgram.md",
+      "sha256": "059ea61a7e3828db7ba078e0db5f583fb1e53284f495041a1470896473a5b0d5",
+      "source_git_blob_sha": "cb5ed90e922012d26334a67fddebb9d705ca1fd2",
+      "source_git_mode": "100644",
+      "bytes": 537
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/depot.md",
+      "sha256": "d3e59f999eac3e2f8dcc8295b5dc26eed9c86e47f75f7153317afdea101899c6",
+      "source_git_blob_sha": "bbc3412a01ddd644e39968b16f5bc1230a36115d",
+      "source_git_mode": "100644",
+      "bytes": 693
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/descope-agentic.md",
+      "sha256": "35303f3a32c3f0665c1477806cfe5d00b0f4aadae9fc44dbe168f579f5908733",
+      "source_git_blob_sha": "93a07e994947e4840f5de04b49084550ee0cb53a",
+      "source_git_mode": "100644",
+      "bytes": 1555
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/descope-customer.md",
+      "sha256": "11f6ef8367a3717f211028dcedfe31376284e5ae32c859da8e5a5658ba8104b7",
+      "source_git_blob_sha": "9dd6b57cf349ba52f206331bb81146eb7a7c00e7",
+      "source_git_mode": "100644",
+      "bytes": 1273
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/devrev.md",
+      "sha256": "0f26ad5155c2a7dcf16d9ac9932f0a9e3b116fb3a5396d2c9218dfba06947cf1",
+      "source_git_blob_sha": "2b8284119a28005841d0c71836b31e3ea64c3714",
+      "source_git_mode": "100644",
+      "bytes": 1172
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/echo.md",
+      "sha256": "ec609b9cec59ee081cef8ff5e4be780330fc59b6b0bfa918dc3903f602792f32",
+      "source_git_blob_sha": "c774f873d48127488641587f697030709660d8fc",
+      "source_git_mode": "100644",
+      "bytes": 512
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/elastic-1k.md",
+      "sha256": "849dfdfe9cb60fa794f10cf8413ce5195ba49ef271d41e5683ae207bfa94aad6",
+      "source_git_blob_sha": "f67270b95e9c289dbb06b14adac42f99c4d4f7d5",
+      "source_git_mode": "100644",
+      "bytes": 783
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/elastic-5k.md",
+      "sha256": "c36da46eb57dfe8450a4a6ce49de4773552d736e4af0aae9d3f02711e2103bc1",
+      "source_git_blob_sha": "7c37e14e1d82b1147f5abfa02c8edb6f7c009052",
+      "source_git_mode": "100644",
+      "bytes": 947
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/felt-maps-inc.md",
+      "sha256": "8bf4f475cecde2d07a0276c2234a4ecda13c8a41b09998c437ea370839fbbb63",
+      "source_git_blob_sha": "c21aab022c619780bb3ef02730b3db6ee3e5d360",
+      "source_git_mode": "100644",
+      "bytes": 841
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/firetail.md",
+      "sha256": "fc92d28460e62f25664d890f9d36429dfec8c81d55494567774e14482468bf60",
+      "source_git_blob_sha": "680bc08970caf4e3902fa73c22d5ac4952d2761b",
+      "source_git_mode": "100644",
+      "bytes": 727
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/fireworks.md",
+      "sha256": "e35ef8df810a559f2ce626131015644f99bce3388f6902ed870907aa3dfd6668",
+      "source_git_blob_sha": "3a8fe68b08f5cc9eb71dd779a7eb4b35d0d5bc61",
+      "source_git_mode": "100644",
+      "bytes": 780
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/framer.md",
+      "sha256": "645fc824063b352a1e9670b5bd4c064113352211db2cab0bb7146a377feab4cd",
+      "source_git_blob_sha": "184725f1cce19f9e71a623dec3dc252dcee70e1d",
+      "source_git_mode": "100644",
+      "bytes": 541
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/gitlab.md",
+      "sha256": "a608ed5c149b3e2d6a26d19cf9f8ae892502ca261fe1e38216d5da5185c42a17",
+      "source_git_blob_sha": "c6247874dd6c4704fa7ff01b71087dfa5a2a0c60",
+      "source_git_mode": "100644",
+      "bytes": 702
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/groundcover-inc.md",
+      "sha256": "cc08c5a57d94381fd9d13d24bd5e122bd94bdb50baf3991682eceedcf49fa20c",
+      "source_git_blob_sha": "cef55ebf649c22ca9de75328a2617b1bf17d4233",
+      "source_git_mode": "100644",
+      "bytes": 1002
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/harmony.md",
+      "sha256": "f1b014ec9b955421794782e83a503c3da419222a458bf8dc0e656c71e92e223b",
+      "source_git_blob_sha": "b5d985c6018e81c3cd19c082d0badd80b7c862a9",
+      "source_git_mode": "100644",
+      "bytes": 747
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/hubspot.md",
+      "sha256": "3c724f1b85da30fea06eedb2cb3028617c6afba80852783f8fdde28b0ea4ef27",
+      "source_git_blob_sha": "6813b6cbd0aaa9a6b485009913c479979b08f041",
+      "source_git_mode": "100644",
+      "bytes": 736
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/intercom.md",
+      "sha256": "50d992a8222e243f887d782683302ade40e2f86006ef963f87ebda6033991839",
+      "source_git_blob_sha": "b5eac6a192a70d0a5544fbec37a628457f6f900e",
+      "source_git_mode": "100644",
+      "bytes": 978
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/jumpcloud.md",
+      "sha256": "c459e6bd775c40a7caa645e773a47e21bee539843d8eb5234f388aec908c1b87",
+      "source_git_blob_sha": "7428ec9720b9239e51d12792c2a9abab7dbf3c06",
+      "source_git_mode": "100644",
+      "bytes": 807
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/langchain.md",
+      "sha256": "5d5638a7ea7f69a48cf5a4d6c73be9cf435e23e6407e4b00056470d924dfb162",
+      "source_git_blob_sha": "32c548eb8b148703f0fa6a0e44217a58c7dc0ced",
+      "source_git_mode": "100644",
+      "bytes": 1287
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/laravel-10k.md",
+      "sha256": "7acd3973a9faecc38c0e2b99ab9fc4a1c1477f24aaeaaafc1a27f6e8cec00416",
+      "source_git_blob_sha": "952eebb40042f5bd153121cc99b3fb398d9a23c0",
+      "source_git_mode": "100644",
+      "bytes": 769
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/laravel-300.md",
+      "sha256": "b3a0359e1d97614ae109abc9d649df8601a8f9ba91cd9a6ed64264b2d639b95e",
+      "source_git_blob_sha": "801ce48b8a8f364e4ac28af50777493b99c1193b",
+      "source_git_mode": "100644",
+      "bytes": 679
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/maze-ai.md",
+      "sha256": "5c803395c1d98e33a87c42c50fe40bab6986e32da0623dea08648194e84fbd70",
+      "source_git_blob_sha": "613036ad07f3b831f39d36970ab650240830fcb6",
+      "source_git_mode": "100644",
+      "bytes": 913
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/mercury.md",
+      "sha256": "c9961514068e0869689b7539ba0bd481f556b8bac7077a48cd99de1c8966d3bd",
+      "source_git_blob_sha": "9ce92ede4ae967fe85702224f0175cd153f80d8b",
+      "source_git_mode": "100644",
+      "bytes": 529
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/merge.md",
+      "sha256": "c85eb66d6998eeb82146775eb10ea8679d61166021ab10a614028cb8d1c7f842",
+      "source_git_blob_sha": "67ec0f7b6ceaa57dca3ce12bb23f548b093f90f4",
+      "source_git_mode": "100644",
+      "bytes": 1174
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/miro.md",
+      "sha256": "e4349246b740960565f5a592177575ad7aa78a1f12a15de6197daa6674b11b52",
+      "source_git_blob_sha": "9dead24dd5b4ecc15665b580064720c67b8f73b3",
+      "source_git_mode": "100644",
+      "bytes": 838
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/multiverse-computing2.md",
+      "sha256": "f5bca1f48f8a687c49883ef25561443857ac23d0c4b35682bde497cdfb624609",
+      "source_git_blob_sha": "c19dff6af7863a640b0ad0b33b63903ced7b9c96",
+      "source_git_mode": "100644",
+      "bytes": 829
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/notion.md",
+      "sha256": "11294ab16f56e9e647abb42def197a30672c2d3ae2262a287184e94b05be53e2",
+      "source_git_blob_sha": "d8cb483e6905bfdf6d611d97e15a9dca3e08f163",
+      "source_git_mode": "100644",
+      "bytes": 948
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/orca.md",
+      "sha256": "626e6bbcc8169e676078c60e9492cd2d81497e2ecb32178d60d6450cdda590ef",
+      "source_git_blob_sha": "7efbc35146b40f325edfcb36484fcc2b37f2cdc5",
+      "source_git_mode": "100644",
+      "bytes": 726
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/pega-100k.md",
+      "sha256": "2747535908f384054a74d35d5651c0aa37a46e4270e92b3d2f6f1bc507c421cd",
+      "source_git_blob_sha": "c0d461c35f403bb49b2af05ddccdd6101ba48980",
+      "source_git_mode": "100644",
+      "bytes": 700
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/pega-10k.md",
+      "sha256": "cba080d22c29cefd74af41852f9aa788d2f453d84ec56756f76d4b71a5534386",
+      "source_git_blob_sha": "2ae2e5b14c2c93cb7e4d4ad46413187e6f0e5944",
+      "source_git_mode": "100644",
+      "bytes": 693
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/pega-25k.md",
+      "sha256": "f205bdd7f21d064a3d2ac86d461be9a265447c8645dd200662ede4da71abc61d",
+      "source_git_blob_sha": "afac5fc7854c12bde9ffa131f4bafd11827dfb86",
+      "source_git_mode": "100644",
+      "bytes": 693
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/pega-5k.md",
+      "sha256": "8e168b5b3ff2e29a99725fab149bfb6b29b4582ab65d0207ff5195dab4388539",
+      "source_git_blob_sha": "63cbb25d9a3e9c52e40e1a1e61dccbc2c9d9cdbe",
+      "source_git_mode": "100644",
+      "bytes": 686
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/pingcap.md",
+      "sha256": "9913888fcfc9824a4324b182edffe29ccd6d5e7ae560c4e7c4a5fb70d8fb433c",
+      "source_git_blob_sha": "4d6330d54ba40a8597bbcf9ba0371aecf95eb8c3",
+      "source_git_mode": "100644",
+      "bytes": 1339
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/platformr.md",
+      "sha256": "6172465ff22e2d7a0598bc06f8977c9313dc543d6f823074a721d5b01810adfa",
+      "source_git_blob_sha": "f7121c42069dc63a8c0b25ec9f122b7a00309dd4",
+      "source_git_mode": "100644",
+      "bytes": 668
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/porter.md",
+      "sha256": "a78c3fc923a323aee538854a1fcfb7c8744755b71831fc7038de0ad33f7363e2",
+      "source_git_blob_sha": "e2b1e1f2f8146819c211be35b40d9ee242b6d7eb",
+      "source_git_mode": "100644",
+      "bytes": 1381
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/ptc.md",
+      "sha256": "4168e2c99c6d16d229dd55858e4c1377d369d2bf09ada6b63530c8616876e895",
+      "source_git_blob_sha": "4fe89ba2d8841085f20136824d2a921326daf59c",
+      "source_git_mode": "100644",
+      "bytes": 1146
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/pulumi.md",
+      "sha256": "1e2aaf85b0fdc75fef4bf26c5d63f77d9a506cef34a1fce66506d6b049a2d4c1",
+      "source_git_blob_sha": "f7e10611791f9bad3122329ab27b3c95ab851dcd",
+      "source_git_mode": "100644",
+      "bytes": 985
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/qdrant.md",
+      "sha256": "2bfb9e3d9787852ab0953c9db2b6d21453ea09652423b1849d566919e9fe47a9",
+      "source_git_blob_sha": "70e3f7de4b8d888d1314df848e45edbbbc031995",
+      "source_git_mode": "100644",
+      "bytes": 775
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/scrut-automation.md",
+      "sha256": "6df0d24a2e63868621993aa39c824dcd3ad88cbe3947abd3748f807dc9588b93",
+      "source_git_blob_sha": "d14620fe665ca597bb13ff55e3a099652fbd1f99",
+      "source_git_mode": "100644",
+      "bytes": 1101
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/scytale.md",
+      "sha256": "a1cd09e2d9a8d2b7e67e161a43827acd8c90db65fc68fb8cb9fb03409c42d8f8",
+      "source_git_blob_sha": "9af06a4bd95c9c70a15d092b98947fc440f66276",
+      "source_git_mode": "100644",
+      "bytes": 688
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/secure-code-warrior.md",
+      "sha256": "203c2a9da861e8366977e1a8a544fcad32b28ec01711b5f96c73345a6c891926",
+      "source_git_blob_sha": "35652d506ee57d5753873cfec6aa1707ec6c3b98",
+      "source_git_mode": "100644",
+      "bytes": 564
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/slack.md",
+      "sha256": "887da36a0b163bd73db6d6068fdce656ad55cbf37ebfa786b78ab543b70448fa",
+      "source_git_blob_sha": "accad03c823023e3cd9ee56fa161b5d12761364c",
+      "source_git_mode": "100644",
+      "bytes": 670
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/sonatype.md",
+      "sha256": "aafa4a80a4a4f7d6645153421000b899fdef0531a827101346f83d35070f5631",
+      "source_git_blob_sha": "c80bc08c1092ab997761da22e72aa492c5502369",
+      "source_git_mode": "100644",
+      "bytes": 908
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/stackgen.md",
+      "sha256": "873eb7005b09541f04027d48ec39956b44cd9415f13a2cb07aea9a7a52ff4b8c",
+      "source_git_blob_sha": "c6d9b99daea061d7fc7632d57382250e1f9893e6",
+      "source_git_mode": "100644",
+      "bytes": 706
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/stripe.md",
+      "sha256": "526d55b3f9db0c5d5d2095e2c2ac1719082cd93d4bd2802178dc04c42f91e815",
+      "source_git_blob_sha": "3cf2cda567e60a745412a6b947655b12472d1744",
+      "source_git_mode": "100644",
+      "bytes": 951
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/supabase.md",
+      "sha256": "2535c775638751cccbe0da5f074a712e69e32ee482f7dde38d6b464d04236cc1",
+      "source_git_blob_sha": "e7b9b080cf9e9d1ac1a6d2c1c93ef2ce5c0a1d00",
+      "source_git_mode": "100644",
+      "bytes": 941
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/superblocks.md",
+      "sha256": "e7f7f640c254e1b581a8f5f8ce870acc6806d56df42912e75189d9c5818072ee",
+      "source_git_blob_sha": "20f3841152cf7746484f5fbcdfec3ff5445f1cab",
+      "source_git_mode": "100644",
+      "bytes": 533
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/tailscale-inc.md",
+      "sha256": "331639cd0235e8d7cdab7ed21d16f0ad072ad52f149f59987891c85b6c0d6ca0",
+      "source_git_blob_sha": "2541d55ff8de1ca62f6011535de958fd9a87ccb9",
+      "source_git_mode": "100644",
+      "bytes": 902
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/tavily.md",
+      "sha256": "847c72b0958d836ad5170c62a9b1f443dd6ef7fd66f59e7bfef2ec1a01121bfb",
+      "source_git_blob_sha": "8e0db61c0ae01be541277a00d8cd0843f3c596a4",
+      "source_git_mode": "100644",
+      "bytes": 501
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/temporal.md",
+      "sha256": "7935598f0d204d969d04251a4eed5f48fb9a4d90fdf9653a6992a8537c13e0dc",
+      "source_git_blob_sha": "1ca2764aab5a1a9a362eb5edbb8d66f8389786c2",
+      "source_git_mode": "100644",
+      "bytes": 643
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/tracebit.md",
+      "sha256": "e120ef3690f7c7fb751f50e668ab18715eb14ea5ed38ed75a7b4c59b148f6533",
+      "source_git_blob_sha": "eaa1391d9593a98c012d4419e2417f66843cc124",
+      "source_git_mode": "100644",
+      "bytes": 1142
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/upwind.md",
+      "sha256": "aabd5e1cf9b090ad7473f3a483a407e86fa23c54a867f26fef7c3a34bed7a704",
+      "source_git_blob_sha": "c3a03220c694dadd62dbd821e1a966eb72039990",
+      "source_git_mode": "100644",
+      "bytes": 727
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers/zendesk.md",
+      "sha256": "66378e5472c1d546f3ca27f1cdcad89c1fda1a0153392371f27f339623a84a63",
+      "source_git_blob_sha": "baeee537b9f52fed40515a7b0890c0e0a4eea0c2",
+      "source_git_mode": "100644",
+      "bytes": 745
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/programs.md",
+      "sha256": "4814bb11cdcd51309a0320ef02d095958a8d2653424aa2d704c04b080eeba33b",
+      "source_git_blob_sha": "648ad7c28945029613cd0ce6d02f10306a068612",
+      "source_git_mode": "100644",
+      "bytes": 1928
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/providers.md",
+      "sha256": "2dbc219853d1710cc32215511ce7a46fd66e1ab526eb838da0ef73e2daa49018",
+      "source_git_blob_sha": "87a60a848b36382d68cd34953fd8ed0ae1de04ee",
+      "source_git_mode": "100644",
+      "bytes": 6464
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/showcase.md",
+      "sha256": "66fd7f74e9c8a0b1674dbe7c82e35eef076ecf83250e0832fd6f7e78452a92cc",
+      "source_git_blob_sha": "56894c87ecbcfdea494977d5ac955a3d46f33144",
+      "source_git_mode": "100644",
+      "bytes": 290
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

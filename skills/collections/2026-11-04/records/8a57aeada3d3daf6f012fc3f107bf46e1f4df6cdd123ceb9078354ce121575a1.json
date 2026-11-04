@@ -1,0 +1,101 @@
+{
+  "id": "yemugua/agent-skills@9a117981e3103a31f2c68c8748092c491fc7739a:skills/life-service/ielts-writing-check-tianbao/SKILL.md",
+  "repository": "yemugua/agent-skills",
+  "source_url": "https://github.com/yemugua/agent-skills/blob/9a117981e3103a31f2c68c8748092c491fc7739a/skills/life-service/ielts-writing-check-tianbao/SKILL.md",
+  "source_path": "skills/life-service/ielts-writing-check-tianbao/SKILL.md",
+  "source_commit": "9a117981e3103a31f2c68c8748092c491fc7739a",
+  "retrieved_at": "2026-11-04T17:03:08.711583+00:00",
+  "source_git_blob_sha": "695cd1984aca7c4b2d7b2d241ddb2f1b3d398c71",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"personal statement\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:information:推免 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:language:英语口语 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:outreach:套磁 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page9",
+    "github-code:initial:mentor:保研:page1",
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ielts-writing-check",
+  "description": "准备雅思写作、写完一篇想自评、分数卡在 5.5 或 6.5 上不去时使用。当用户说\"雅思作文怎么评分\"\"我这篇大概几分\"\"Task2 写多少字够\"\"TR 和 CC 有什么区别\"\"先练 Task1 还是 Task2\"\"写作时间不够用怎么办\"\"6.5 怎么上 7\"时使用。内置四项评分标准分档描述（5.0/6.0/7.0/8.0）、Task1 与 Task2 字数与时间硬指标、分数权重与总分折算、12 条错误写法与正确写法对照，配 scripts/ielts_writing_check.py 做字数与目标分数自检。适用于雅思学术类/培训类考生、写作教师与留学申请者。本技能只做评分标准对照与提分规划，不代替官方阅卷评分。",
+  "sha256": "f4f506a23ea45b91eb5f3791037fefa71dcf68c9153377e690f6fd88e673755b",
+  "candidate_categories": [
+    "application_writing",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/yemugua/agent-skills/9a117981e310/skills/life-service/ielts-writing-check-tianbao/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/life-service/ielts-writing-check-tianbao/icon.svg",
+      "sha256": "c06e67764fcc26bbbe5644c9e0bce857ed3180fcb8893aeee0b387d3bf2a4bf7",
+      "source_git_blob_sha": "5cd9681edeb36aa466ea7cf8a9ea5ed512dfd2ce",
+      "source_git_mode": "100644",
+      "bytes": 650
+    },
+    {
+      "source_path": "skills/life-service/ielts-writing-check-tianbao/overview.md",
+      "sha256": "87ad72d5ffc8f8320b2c33ac96aa0c77357b87f0f4f7a713afdbcd53556b9fb0",
+      "source_git_blob_sha": "5b1c4c90159a54c063d69f9b54dedf064cf591b6",
+      "source_git_mode": "100644",
+      "bytes": 2385
+    },
+    {
+      "source_path": "skills/life-service/ielts-writing-check-tianbao/rules/band_descriptors.md",
+      "sha256": "db30437e890afbd24f21a8a05e2c60f5ca71cd6c3a6fe3bf6302a3b84239de4d",
+      "source_git_blob_sha": "f86d164c01d69a3adddf9743a249d3f878f28ff3",
+      "source_git_mode": "100644",
+      "bytes": 5813
+    },
+    {
+      "source_path": "skills/life-service/ielts-writing-check-tianbao/rules/common_errors.md",
+      "sha256": "5b544751b9cd3f3b4ba7fa08e8b0b2cc33508a69ae2aa21ef413283526f5b6d6",
+      "source_git_blob_sha": "edc6c4bf61f9eb92b85a1f6c49c38b0afd548987",
+      "source_git_mode": "100644",
+      "bytes": 5505
+    },
+    {
+      "source_path": "skills/life-service/ielts-writing-check-tianbao/scripts/_selftest_result.txt",
+      "sha256": "0db7bc1fec2f7b8e47c01582f1d8098c77c2357fae6ac0b2cbcce6a3a2ec8dd7",
+      "source_git_blob_sha": "ee8b0611b5efe506adbf66b3baf2091c4622f97f",
+      "source_git_mode": "100644",
+      "bytes": 165
+    },
+    {
+      "source_path": "skills/life-service/ielts-writing-check-tianbao/scripts/ielts_writing_check.py",
+      "sha256": "f0819ac628edad9204538d4e5d31ec83a2553f38f94d9641a7cbb8b063f30615",
+      "source_git_blob_sha": "ddf098527e658fed284905e4e75ba150dfb5528e",
+      "source_git_mode": "100644",
+      "bytes": 20322
+    },
+    {
+      "source_path": "skills/life-service/ielts-writing-check-tianbao/templates/selfcheck_form.md",
+      "sha256": "61308bbbadd5b0b60bbce62dacf4bcdc310ed5d509e71045b6c5b89163617d01",
+      "source_git_blob_sha": "80bc3617160ca12b7d5eb69d642cbe634967fbf0",
+      "source_git_mode": "100644",
+      "bytes": 1964
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

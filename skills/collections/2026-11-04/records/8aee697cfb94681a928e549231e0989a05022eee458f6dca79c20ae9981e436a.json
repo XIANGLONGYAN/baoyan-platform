@@ -1,0 +1,52 @@
+{
+  "id": "haomingz/kimi-skills@0ed44c8b4ae17e2967436e7fa82e77f5a97505f3:skills/weighted-scoring/SKILL.md",
+  "repository": "haomingz/kimi-skills",
+  "source_url": "https://github.com/haomingz/kimi-skills/blob/0ed44c8b4ae17e2967436e7fa82e77f5a97505f3/skills/weighted-scoring/SKILL.md",
+  "source_path": "skills/weighted-scoring/SKILL.md",
+  "source_commit": "0ed44c8b4ae17e2967436e7fa82e77f5a97505f3",
+  "retrieved_at": "2026-11-04T18:33:11.174324+00:00",
+  "source_git_blob_sha": "c7272348b8fc503093f70602f0e7e96f85e286e7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "weighted-scoring",
+  "description": "加权评分决策矩阵框架，用于技术选型、供应商选择、方案对比等多准则决策场景。引导用户系统化地明确评估维度、分配权重、逐项评分，并通过敏感性分析验证结论的稳健性。当用户提到决策矩阵、加权评分、技术选型、方案对比、供应商评估、build vs buy、多维度打分、权重分配、评分表、选型对比，或询问“选哪个方案好”、“帮我比较几个选项”时触发。",
+  "sha256": "ba8a52c85d0940e28409a1e981395d22ec58700fa3f6eddea14f2c82526e1a08",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/weighted-scoring/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/haomingz/kimi-skills/0ed44c8b4ae1/skills/weighted-scoring/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/weighted-scoring/LICENSE",
+      "sha256": "3605b3eaca7ee6c0643d8055a4f8c6c2318a982b597e793ef0c4fffaa8d30db5",
+      "source_git_blob_sha": "d4bc359119a3cf3f7a73c0c0a0727f56bb967fcd",
+      "source_git_mode": "100644",
+      "bytes": 1085
+    },
+    {
+      "source_path": "skills/weighted-scoring/scripts/decision_matrix.py",
+      "sha256": "24ff4e24686db8476d896b7c4531e23ad957315e8f9adaa29c6dffc4af4e8baa",
+      "source_git_blob_sha": "3ece56973095da9b14d15611def621d7c44343b9",
+      "source_git_mode": "100644",
+      "bytes": 9751
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

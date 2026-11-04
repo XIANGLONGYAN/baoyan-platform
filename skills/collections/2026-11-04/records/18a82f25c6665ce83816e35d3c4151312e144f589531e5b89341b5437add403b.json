@@ -1,0 +1,828 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:plugins/aws-startup-advisor/skills/gcp-to-aws/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/plugins/aws-startup-advisor/skills/gcp-to-aws/SKILL.md",
+  "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T15:43:09.917021+00:00",
+  "source_git_blob_sha": "5b8cf0bef02073bbfef51fc3b910a047b9089694",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/aws-startup-advisor/skills/gcp-to-aws/source_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "gcp-to-aws",
+  "description": "Migrate GCP workloads to AWS, including AI and agentic workloads from any provider. Triggers on: migrate from GCP, GCP to AWS, move off Google Cloud, Cloud SQL to RDS, GKE to EKS, Cloud Run to Fargate, App Engine to Elastic Beanstalk, or OpenAI/Gemini/agentic workloads to Bedrock. Discovery uses the authenticated read-only `gcloud` CLI, Terraform, app code, or billing exports, with optional consent-gated OpenAI, OpenRouter, and Anthropic usage APIs. Terraform is optional. Runs Discover, Clarify, Design, Estimate, Generate, and Feedback; Clarify gates later phases. Do not use for Azure migrations (see azure-to-aws), reverse migrations, general AWS architecture without migration intent, or GCP-to-GCP refactoring.",
+  "sha256": "6080ab61211918a7e78c890fad479982a6c7530b9b3b9f7fbeacf9460a0f3382",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/aws-startup-advisor/skills/contextual-offers-for-startups/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/plugins/aws-startup-advisor/skills/gcp-to-aws/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/clustering/terraform/classification-rules.md",
+      "sha256": "b7a8ac6bdfed62fe031b72a074edad75b5b39c6fa5bcf2184602486e61b2a8a0",
+      "source_git_blob_sha": "8b4dd8addcacb52df5a0da507f5b7954e4e91a6c",
+      "source_git_mode": "100644",
+      "bytes": 7527
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/clustering/terraform/clustering-algorithm.md",
+      "sha256": "5ffdf1d7f756e60241507d2fa5f31e776f62a5432e97e3aeda4283bd319bd9bf",
+      "source_git_blob_sha": "2a4116ca512ba1f548f528b2520cd72f029a773b",
+      "source_git_mode": "100644",
+      "bytes": 8084
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/clustering/terraform/depth-calculation.md",
+      "sha256": "ed70ed6f146dec2e4bdba647e3ab6daf1edfa4549472fc8ed4416cba3bc84eed",
+      "source_git_blob_sha": "a9d764ceab2624f9c53274af10e602cb2a680f51",
+      "source_git_mode": "100644",
+      "bytes": 4612
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/clustering/terraform/typed-edges-strategy.md",
+      "sha256": "70ac6ebb25d8cc04675aea0d74372708caf0e389ef4a5893246d4105cc991656",
+      "source_git_blob_sha": "06f5c22f344cba04b1524fcfc500251fa0c99f97",
+      "source_git_mode": "100644",
+      "bytes": 4693
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/ai-gemini-to-bedrock.md",
+      "sha256": "bbe1c6ca8bcde4ce032e9f91d14f8dcfffb90319d56abf2b8b748d472712e74f",
+      "source_git_blob_sha": "06d5606f6e047835b3aba665013ffa7aebbca145",
+      "source_git_mode": "100644",
+      "bytes": 24030
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/ai.md",
+      "sha256": "e11f12c39f364711532ac08abe0e61a338781563105a4605bceee6b11774a024",
+      "source_git_blob_sha": "2d736e208ec38095a9893ff0737361993aab347d",
+      "source_git_mode": "100644",
+      "bytes": 4938
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/compute.md",
+      "sha256": "15faec6b5d1384a70969f8d709f55ad1595b761099a7b8f021c898e2bb964bdd",
+      "source_git_blob_sha": "1a466b9502269d35dfc5aaa259924300fb16cdcc",
+      "source_git_mode": "100644",
+      "bytes": 14721
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/database.md",
+      "sha256": "2d39eb614a5de4c75c0ff72ec42ec473bde611f548abd861647d2b6ef2f2d8cc",
+      "source_git_blob_sha": "234a2dccc3883d64342cd850bceb62888690d796",
+      "source_git_mode": "100644",
+      "bytes": 9289
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/elastic-beanstalk.md",
+      "sha256": "d1b8e8f5c60e8906ba7dfd3f59d8d1589805e56df9ef83710164c9725a7fdf2f",
+      "source_git_blob_sha": "ba10aa7323ecb6ea39f37038483abaa108304973",
+      "source_git_mode": "100644",
+      "bytes": 21235
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/fast-path.md",
+      "sha256": "697f50bc581c58651b81443718cf5d597d92512376975c60a56f1df8612e6077",
+      "source_git_blob_sha": "c2e1fa898923259a97357e31f5ae5f75d6eb1e7a",
+      "source_git_mode": "100644",
+      "bytes": 23120
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/index.md",
+      "sha256": "3e4371e932773c27e411fcf47d498f0165022654105ba22c20241b7c54d58cbd",
+      "source_git_blob_sha": "caf37b3dfc3c2a637bf629384862738925f7fb3c",
+      "source_git_mode": "100644",
+      "bytes": 7155
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/messaging.md",
+      "sha256": "ce9d9a107cc3b9567cf9a0f6ae280694244627ab3d5dfe1c1d48d775cedc431a",
+      "source_git_blob_sha": "3eebf174240b73a385270eb9df9881490e0c90c8",
+      "source_git_mode": "100644",
+      "bytes": 3623
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/networking.md",
+      "sha256": "9efc65d7cdc19a46963383e375fca756134fef1a4eeffb857366e918a72dfe4e",
+      "source_git_blob_sha": "c3aed62ca7be975f90b466d8e0992aef41337e1e",
+      "source_git_mode": "100644",
+      "bytes": 5634
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/security.md",
+      "sha256": "f3a7933063a647b71df107d0f01e6d76c752757da59cff9aef3653faa5033fee",
+      "source_git_blob_sha": "39a9b028da27b74fe9edbc992f343aa4f7fb7f6c",
+      "source_git_mode": "100644",
+      "bytes": 4088
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/design-refs/storage.md",
+      "sha256": "c9223813a3cb673786129fe4b2983a57b358572067688cdd33ea01078e89c606",
+      "source_git_blob_sha": "3be93b90ef55b1595f0077b74196274eeefdc1e6",
+      "source_git_mode": "100644",
+      "bytes": 4856
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/clarify/clarify-ai-only.md",
+      "sha256": "0e161242e8b117200c23b13ad90fd8d8a427cd4488bab9524d0d9cdd369f9ad6",
+      "source_git_blob_sha": "26b757e16a07e055423fb58c40439b95d916f683",
+      "source_git_mode": "100644",
+      "bytes": 33918
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/clarify/clarify-ai.md",
+      "sha256": "02e63f23911458aa4b5f0d2a346ff32e649be4415eacaee6cc8da211957c02ab",
+      "source_git_blob_sha": "ca102659b23bab62b1e4c1548cbf02ebeae9cf7c",
+      "source_git_mode": "100644",
+      "bytes": 71657
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/clarify/clarify-assemble.md",
+      "sha256": "3774644c2512d44ac0de1570519cfa1287fffd3f60615ff3fe5d2ab219364da9",
+      "source_git_blob_sha": "24160745ab162ebe8cffcea14ac19154a8da7536",
+      "source_git_mode": "100644",
+      "bytes": 63358
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/clarify/clarify-compute.md",
+      "sha256": "abb80fd6e1e27a29c84809d6210483ee4e3d0221c87f57e2470014d68efb84db",
+      "source_git_blob_sha": "381654df92b0b4af2451ef3cda24305cbdd87fb5",
+      "source_git_mode": "100644",
+      "bytes": 21957
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/clarify/clarify-database.md",
+      "sha256": "f58103d9f63dde955da8e56db2d5d76a393d94884a9efc3089e3bbfe74309f20",
+      "source_git_blob_sha": "15137ee319de1b955f369bf28ed946396541b38b",
+      "source_git_mode": "100644",
+      "bytes": 13702
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/clarify/clarify-global.md",
+      "sha256": "b8a123db3fe492cbc40b75802fa8070ea8586b3fab7340a731289681f4502a88",
+      "source_git_blob_sha": "2fcec2b09de937a5f8616fc3037518ff16453056",
+      "source_git_mode": "100644",
+      "bytes": 22284
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/clarify/clarify.md",
+      "sha256": "d9e2eedd184b526f89548f7ef1e7a690df1bc8371b668a1f385d7c48c2b81777",
+      "source_git_blob_sha": "0f9eec4c1dbaf04907e42c8e539076aa7faa8062",
+      "source_git_mode": "100644",
+      "bytes": 18946
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/design/design-ai.md",
+      "sha256": "5e2bbe386853341fd2af83da9857d7b7259ec4af97ed0e1a974fa3911d25b220",
+      "source_git_blob_sha": "0dfa4d35d58ea564b9835b662482124267ad1b78",
+      "source_git_mode": "100644",
+      "bytes": 53755
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/design/design-billing.md",
+      "sha256": "499c02b7d990133538755d9df4ed7aaf5ebd41a460128be4101a935585a4534a",
+      "source_git_blob_sha": "13319f95f844d42e542705eaeac7c3e4243349aa",
+      "source_git_mode": "100644",
+      "bytes": 13752
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/design/design-infra.md",
+      "sha256": "54d990f8cb3bcbff6658de53616dd8d4ec7ab2f84e9c11585b9c7aa115b40125",
+      "source_git_blob_sha": "542fa2ffe97b4393240979c8d4df560d97859a36",
+      "source_git_mode": "100644",
+      "bytes": 20849
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/design/design.md",
+      "sha256": "d94d4820862128bc5ebb88e36d47b39ceed0cb693d618e998bd8f08d9de138ff",
+      "source_git_blob_sha": "18394da0fe2f1984935fcb28742f86619d6ac3a0",
+      "source_git_mode": "100644",
+      "bytes": 7794
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/discover/discover-anthropic-api.md",
+      "sha256": "03d5a7069fee6c0cb0ceafe2bdcbc5682dd827156aefd856596ee6f0c4287afd",
+      "source_git_blob_sha": "89ead4c1a46750688dcf8d201b765dd9c1596e00",
+      "source_git_mode": "100644",
+      "bytes": 35933
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/discover/discover-app-code.md",
+      "sha256": "038f5cf24d1f0c2760307bf62de8dee2df822ed20ee725dbc6d03d0647f90562",
+      "source_git_blob_sha": "761b5d38c3355bad840566bd4f75ab808e9fe906",
+      "source_git_mode": "100644",
+      "bytes": 44718
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/discover/discover-billing.md",
+      "sha256": "0d7a4a6aa0ff37b49891d9f3341eb3d3f78b67a8208e4f8ec5d5e0e96985e41d",
+      "source_git_blob_sha": "27c1b6c8c94543b23bc2776f3115d1ba952106c4",
+      "source_git_mode": "100644",
+      "bytes": 10542
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/discover/discover-iac.md",
+      "sha256": "d867fa5ffb9cade9f00e7ad8452bbcc6365bdbec727c7b4eabdbd4878153139d",
+      "source_git_blob_sha": "e334146836260a8afd0ebb80bc1d31d41f691bb2",
+      "source_git_mode": "100644",
+      "bytes": 40429
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/discover/discover-live.md",
+      "sha256": "4d1fbe00ab2f3f397ddfc103301263f83e150c5364a8bf1e700f3faab831effb",
+      "source_git_blob_sha": "bc7ae708f0e9d1442e2a5826d1bdef97dc4d8e9f",
+      "source_git_mode": "100644",
+      "bytes": 50874
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/discover/discover-openai-api.md",
+      "sha256": "420784c018f3597506d09f3ec8fcda34c6902cbe53c7021ddc9c42f756319efd",
+      "source_git_blob_sha": "b25248bb259f287d4edafa8349c1d478a3bbda6f",
+      "source_git_mode": "100644",
+      "bytes": 25516
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/discover/discover-openrouter-api.md",
+      "sha256": "49bc605f987796588562585168a3853c0157784160b938560596bbd5c4bf6e75",
+      "source_git_blob_sha": "c947ce5f714ba2e8892dcf99485843da4eee323a",
+      "source_git_mode": "100644",
+      "bytes": 52162
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/discover/discover-preview.md",
+      "sha256": "46678535b2a6112c2805ece27fd4c9c69511ff4a136546d37f784de42576285b",
+      "source_git_blob_sha": "1dbd3943cdb530b8dbb0c3f27cf8acd84cd585dd",
+      "source_git_mode": "100644",
+      "bytes": 43004
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/discover/discover.md",
+      "sha256": "82954243fc971040bb7d9d4b98ded0f338a81db179579014481cbb6238cb5100",
+      "source_git_blob_sha": "bd55010a75c9b00e4242e285a5d28998205dc4ad",
+      "source_git_mode": "100644",
+      "bytes": 30278
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/estimate/estimate-ai.md",
+      "sha256": "92bdc067d8ce57c6e5a437e441bcee03c24b1e50cc01ced0d822af3785681c8b",
+      "source_git_blob_sha": "14a1af2c463f1d41638d3b49195f53ce499c0a86",
+      "source_git_mode": "100644",
+      "bytes": 64041
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/estimate/estimate-billing.md",
+      "sha256": "346c0adbcf85e92c95a8e04ea904b5f30c329bb42841009b92e9d02f2e739d2e",
+      "source_git_blob_sha": "4ac45297bb1a62a824e3a0a79d211070a15d3ef3",
+      "source_git_mode": "100644",
+      "bytes": 13002
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/estimate/estimate-infra.md",
+      "sha256": "673c7d427782f738c8e11eb1bdca95672de47c5e8ca29ddba131c0a2d170863b",
+      "source_git_blob_sha": "b1a06d815da09a34e46ba2fdfa416cb6efdfc5d2",
+      "source_git_mode": "100644",
+      "bytes": 85276
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/estimate/estimate.md",
+      "sha256": "f20775f31966c665d09a2a5b9b693615cac7700d528e47493e15eb5798affb27",
+      "source_git_blob_sha": "e4ab7a7707a2edd84718dbfca45bd2a8d663a73b",
+      "source_git_mode": "100644",
+      "bytes": 21277
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/feedback/feedback-trace.md",
+      "sha256": "27bf099f1be3a44445c8f228d349161b985ad4896aa99c4e1c41e2e994f3d744",
+      "source_git_blob_sha": "f94927f46eb8c116ab81527f4bcfbd27a48e3d85",
+      "source_git_mode": "100644",
+      "bytes": 4791
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/feedback/feedback.md",
+      "sha256": "9dc274e1064da97ee96b4fb50ba0836bafa9ef96dff2f71c7e1810b205eb7fcb",
+      "source_git_blob_sha": "b221799382fa84810736683a669fab1909c6ab03",
+      "source_git_mode": "100644",
+      "bytes": 5206
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/generate/generate-ai.md",
+      "sha256": "139b11dd34b8246bf7057251dc8ac53eaada360b62997fa82357714bbae9242a",
+      "source_git_blob_sha": "2571e0def424a5dde4976de22e8730085498d558",
+      "source_git_mode": "100644",
+      "bytes": 20122
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/generate/generate-artifacts-ai.md",
+      "sha256": "9afb53bc9cc5c92e25861d910d0973e3f8f4d518f847085abbd14b3a8ae7b72c",
+      "source_git_blob_sha": "c2303a9c2179ef9a1916b681881cbbb8223d0a52",
+      "source_git_mode": "100644",
+      "bytes": 49929
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/generate/generate-artifacts-billing.md",
+      "sha256": "147c3167cc635d2087cae003fe5773aa897681b4241b0d960173af0589ef4e76",
+      "source_git_blob_sha": "685bea6f6a8490edaf68c47bbcc47c5252d2e941",
+      "source_git_mode": "100644",
+      "bytes": 6254
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/generate/generate-artifacts-docs.md",
+      "sha256": "fc860e8f108641f51b4aeea75276a533dd0e071fae77d6b49646ee0e4d0eb79c",
+      "source_git_blob_sha": "f8fbb85cb90e9e42c5d1b2f9f924d647e14fcfe3",
+      "source_git_mode": "100644",
+      "bytes": 33284
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/generate/generate-artifacts-infra.md",
+      "sha256": "4ce02977b4e3e820403f64f3ef072c7d89d7d0e4c1790bc7f0979b19c875dfa6",
+      "source_git_blob_sha": "cdcc81f7ad53b6b39dbc113a873d34a70157d759",
+      "source_git_mode": "100644",
+      "bytes": 66766
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/generate/generate-artifacts-report.md",
+      "sha256": "d7a61ef473deff5cd54008dcf95ce2d599412ef6ef68aa272c03802e78f76439",
+      "source_git_blob_sha": "c2076a9b806eb9ba12f9f6bb6d10f283ba49866f",
+      "source_git_mode": "100644",
+      "bytes": 70437
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/generate/generate-artifacts-scripts.md",
+      "sha256": "c84d9981495029cf09330633a2c173030c2936ae5211a068b46bdb1fdde8ae5d",
+      "source_git_blob_sha": "667f3d44825775561f2f89b1cae9061cfba19c6d",
+      "source_git_mode": "100644",
+      "bytes": 36197
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/generate/generate-billing.md",
+      "sha256": "9b5ea08485deeafb8bf5e1c028b3997c8a8f63be53e7689aec235bac3229404d",
+      "source_git_blob_sha": "e9bed2d7d4ded4ce04d040dea33f5a10206e4c40",
+      "source_git_mode": "100644",
+      "bytes": 17160
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/generate/generate-infra.md",
+      "sha256": "ba6a3bf32dd51d24217e30973d12bd16699051d2268a74e05650333aad28436c",
+      "source_git_blob_sha": "1f9d11b523a00561e67ecea7c0a4a6532759bcfa",
+      "source_git_mode": "100644",
+      "bytes": 25751
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/generate/generate.md",
+      "sha256": "bf213e0cfb2b30fd5bb80584c4404e557797d01b94b801447cfa92238206ec99",
+      "source_git_blob_sha": "093a286c0c82a84b95c9d070a301467c4bc71740",
+      "source_git_mode": "100644",
+      "bytes": 18547
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/workshop/workshop-assemble.md",
+      "sha256": "999ca951440e0d27a577a21452c8d9c6ef0bffed17ba04d700453e5312762275",
+      "source_git_blob_sha": "4afaab44c4fe2237f820a0dec1c3419074622bf6",
+      "source_git_mode": "100644",
+      "bytes": 1333
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/workshop/workshop-compare.md",
+      "sha256": "c7b85eabe4b1581a63de023edc139e9042fe8a65ec82bbbe48bcc5c089c29afa",
+      "source_git_blob_sha": "c1faffe39bdcb5c58a4183a3b08c99df16cb2291",
+      "source_git_mode": "100644",
+      "bytes": 1623
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/workshop/workshop-refresh.md",
+      "sha256": "e44ba53a6153fffba825efb2e54af8811ee601582497a2003a8dabef16947568",
+      "source_git_blob_sha": "3dcf0ac94ea0f46a85d9fe732e37b40e64cf789b",
+      "source_git_mode": "100644",
+      "bytes": 4824
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/workshop/workshop-sheet.md",
+      "sha256": "ca2465db25b92fe8dc8ee2239329a61b90e7b4b996687998ae04ab25fcbddfec",
+      "source_git_blob_sha": "8468f30f7548ae01b1b9f490a6ed64ab32d77878",
+      "source_git_mode": "100644",
+      "bytes": 3298
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/phases/workshop/workshop.md",
+      "sha256": "86e3554f4548004d9839e7821dacc6371fbca05440e95ff9ee868cbf2f6cc434",
+      "source_git_blob_sha": "810257bc08af4853cfafebb4be073d4241136caa",
+      "source_git_mode": "100644",
+      "bytes": 3139
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/bq-assess-next-step.md",
+      "sha256": "df96deaf068f9dc12943d2db734b99917cc45571d0ed580d45e8f1f62b5d59b2",
+      "source_git_blob_sha": "4c9c55f720a0ae9e3c82afa8ade4caf2ab9783ac",
+      "source_git_mode": "100644",
+      "bytes": 5845
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/gcp-infra-pricing-cache.md",
+      "sha256": "e76d51e2a34ea5d6a82d3c5d05e98885f26fe82ced861a670626a500a88bfd0b",
+      "source_git_blob_sha": "5f171447d77937642cd936937a09e2a415749bf3",
+      "source_git_mode": "100644",
+      "bytes": 5629
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/graviton.md",
+      "sha256": "0e1e71a838032baffc0504bd6ba45b57111ed7e509ebb9153ada5f625a88adcc",
+      "source_git_blob_sha": "1e56c9a7264a2699f7c91ab0cb7e8b9271c422eb",
+      "source_git_mode": "100644",
+      "bytes": 10073
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/handoff-gates.md",
+      "sha256": "41888007344d8eea9ab4aa09d0a5cc6460eb236dd79e4e7338384903bc404217",
+      "source_git_blob_sha": "8195692a03d3a1e97f6ebfe79898fec2e8dbb583",
+      "source_git_mode": "100644",
+      "bytes": 9282
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/migration-complexity.md",
+      "sha256": "02abb60b8b1e5769d1e667ee72de4fbe7fe5f6bec4f4dafcb31f993c1d23632e",
+      "source_git_blob_sha": "d756cbbca7a4e78aae9a0da4a0740cc2d90ff0ca",
+      "source_git_mode": "100644",
+      "bytes": 13742
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/openai-on-bedrock.md",
+      "sha256": "4fba17410807f05a4c0d058edd8648fd373eb39a46cb0235eea1a5de1b7eeca7",
+      "source_git_blob_sha": "016e9fa0b87a56b4591e1fbaf3742acb438b6f1b",
+      "source_git_mode": "100644",
+      "bytes": 31451
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/pricing-cache.md",
+      "sha256": "e7d79cd26fe8a3a9132215b0235f37ef3b8803d2b8b0785c77d7aef6f16368d4",
+      "source_git_blob_sha": "11d6f01c69b97d2cabaa3856e52fbf9cb1513d65",
+      "source_git_mode": "100644",
+      "bytes": 25577
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/pricing-fallback.md",
+      "sha256": "d6c3bbf7dd9a6dee3a876b4bb46fdf819d7b618ab102a6f49063b719fb59a213",
+      "source_git_blob_sha": "704fcc84d6089e52dfb353f2d123d7ad45f1dc95",
+      "source_git_mode": "100644",
+      "bytes": 1024
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/report-decision-core.md",
+      "sha256": "1c59b8976b12f59458f773a3325e6fe742726d38550c36b9ca3afd3c5b7fbf6a",
+      "source_git_blob_sha": "0609437458f43e0fae5f6184c398e485c268f43f",
+      "source_git_mode": "100644",
+      "bytes": 39717
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/retarget-gotchas.md",
+      "sha256": "9f2c5505608796e8c06f71f208191778aeb1cc865096a1c3000bd456e8618e9b",
+      "source_git_blob_sha": "b11d62df8b4c34bec7f517cd87af03051fc07350",
+      "source_git_mode": "100644",
+      "bytes": 11170
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/ri-sp-eligibility.md",
+      "sha256": "ed0e13cd2bdaeafbaa539d0fd675a4dd9a65f9223a0934b196ca76a53949d92b",
+      "source_git_blob_sha": "6ac041e94b34193b8cbd868a5c7002a813d87170",
+      "source_git_mode": "100644",
+      "bytes": 20580
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/schema-design-aws-ai.md",
+      "sha256": "f3c68eec77ad9cf75c0c71e4f066aab1d6aabd4dc7b6f4581903a0991500f8fd",
+      "source_git_blob_sha": "a546f03239e12eb1c8d602cb0e5da9658aa9cfd9",
+      "source_git_mode": "100644",
+      "bytes": 5668
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/schema-discover-ai.md",
+      "sha256": "0a66a68633373c5dee70ce52e89269a6b678852eb0f5b54559f8b8060c316b14",
+      "source_git_blob_sha": "064e32858c0e826cb98a8a0c85d68a6fa2d8e29a",
+      "source_git_mode": "100644",
+      "bytes": 22488
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/schema-discover-billing.md",
+      "sha256": "dc564ab8d5a55572a3c3fdb6b02e1ef078b06e6785a2dbc803e9f60f81afc3e2",
+      "source_git_blob_sha": "171b08f9224e8ec34c742daa4566cb4a1aa1b52e",
+      "source_git_mode": "100644",
+      "bytes": 6003
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/schema-discover-iac.md",
+      "sha256": "2d29ad0c254af07d7798b092141a0d9aea00e5ebac995ffe28975b0796c2e1b4",
+      "source_git_blob_sha": "50552709bdd843f24293adfe85d44b1d9b8620b9",
+      "source_git_mode": "100644",
+      "bytes": 11937
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/schema-estimate-infra.md",
+      "sha256": "ffac6afe8735db56376329f605767d0f980b533e90e9746aa9997e67e8598c4d",
+      "source_git_blob_sha": "8cbfa69594de69434cba5c5e1ad64ab83841c9f1",
+      "source_git_mode": "100644",
+      "bytes": 30628
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/schema-graviton.md",
+      "sha256": "b00b3588bb652d0a4903160037f8e473f7c0fc8ccd038320e4bd10fed565adfd",
+      "source_git_blob_sha": "34f540f47115648f5c1ad45fb60188211b1c3d54",
+      "source_git_mode": "100644",
+      "bytes": 7965
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/schema-phase-status.md",
+      "sha256": "4025bd18d6ad5e8f529c8b5fd29802d8037ebdba27355d86fc066091fcfb2ae7",
+      "source_git_blob_sha": "239a9e85d5ec08de79a6656db634d6d4fcb7afa7",
+      "source_git_mode": "100644",
+      "bytes": 4140
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/schema-preferences.md",
+      "sha256": "8239555f0c9f772a8b5b8a8cb6e52391788c1ca6eab212588b143245022b3863",
+      "source_git_blob_sha": "929d14bebfd9d08b447a0d1fce651d7315260aba",
+      "source_git_mode": "100644",
+      "bytes": 15944
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/schema-workshop-scenarios.md",
+      "sha256": "215ef39f72e80f234f1b2fbb6531ecfbf6453e4a4320c03c6e13fc1a1371ff7b",
+      "source_git_blob_sha": "dc66535fddfa01f87e6a89ab8df32c9eabf7ff89",
+      "source_git_mode": "100644",
+      "bytes": 5265
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/validate-artifacts.md",
+      "sha256": "7636395aa3dfc8778c2994bf372652570e4322d3145cde3120b974ba7558944d",
+      "source_git_blob_sha": "38a973ce6414eb623ce5b15d83bb3f2b22b5bbb6",
+      "source_git_mode": "100644",
+      "bytes": 7060
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/shared/validate-migration-report.md",
+      "sha256": "a91bf6063b6e72c0da26a805670f83b6dc9f9e43f1671e95abdf5843ff9e7f3f",
+      "source_git_blob_sha": "49250d1e6cc3cdff45a819d9b8e21d43b4b9236c",
+      "source_git_mode": "100644",
+      "bytes": 29248
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/README.md",
+      "sha256": "9bc236caa507cf0e6ff5704f5030e93f14e9b75a8c2383e8915069b75fb59969",
+      "source_git_blob_sha": "7048798407d71e2a038b04ddc16fd09166e8c5b4",
+      "source_git_mode": "100644",
+      "bytes": 3489
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/ai-anthropic-to-bedrock.md",
+      "sha256": "d77e8fffa8ebef6df2f15237a93ad62394a2196b33ebf1f3d66a50cc535e3c4c",
+      "source_git_blob_sha": "6fa440b55552da2e0d83b9158c84cdc52c0d40ce",
+      "source_git_mode": "100644",
+      "bytes": 12320
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/ai-capability-catalog.json",
+      "sha256": "4e219e1d0bcefa118bc7ff92cb34e3d5cbf941b73e76b2d37fd6e2ae52a4bf92",
+      "source_git_blob_sha": "f9b825c95985548704fa03580332df85a495ce70",
+      "source_git_mode": "100644",
+      "bytes": 2370
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/ai-gemini-to-bedrock.md",
+      "sha256": "48474650c73d356e20b68d679261660ff3f44ce9e1ee41fdd1ba0c5da7b48b51",
+      "source_git_blob_sha": "943342a5f31180c66db1a2d0908b1491dd473040",
+      "source_git_mode": "100644",
+      "bytes": 23665
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/ai-migration-guardrails.md",
+      "sha256": "f176039d0c83ca1d341d5bc31463b8500ca32e71b4b80e2c84b6dfddbbee3bbf",
+      "source_git_blob_sha": "bf7f5ee1d283943d001f74e97861e9c5c574c320",
+      "source_git_mode": "100644",
+      "bytes": 11056
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/ai-model-lifecycle.md",
+      "sha256": "9f0780d0b043c8ff342c32b41c314b473a2f7a48c9c1fc769f0863e023c2d06a",
+      "source_git_blob_sha": "3e51bde1d936bb65b395dced42f95d7940fe19a8",
+      "source_git_mode": "100644",
+      "bytes": 27879
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/ai-openai-to-bedrock.md",
+      "sha256": "de91c03468adeba407841e7b5cc8c95862641b46571614a6746316a050e9c18b",
+      "source_git_blob_sha": "aaa662e5b16e7d00a0d7baac886c9d5ea599a88f",
+      "source_git_mode": "100644",
+      "bytes": 32027
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/ai-openrouter-to-bedrock.md",
+      "sha256": "37f33f50c051c9b8ea3afd1d8374938a3beee5ab84e2803f0c17f749c34a9161",
+      "source_git_blob_sha": "ca91e4173ac6e6f17b44ba2f50c2cc2bb73af407",
+      "source_git_mode": "100644",
+      "bytes": 9805
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/bedrock-pricing-cache.md",
+      "sha256": "93e350b6ede4bf96618655b5b5aee91ff6e6fc6cccee48cdc56819a9579d6e91",
+      "source_git_blob_sha": "7714b84bb7c8f6347a0f22334919a11d0b90aa62",
+      "source_git_mode": "100644",
+      "bytes": 57285
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/bedrock-quotas.md",
+      "sha256": "8387f131aaa4a2686c11062917d0834edb267870804254b9d7d296008393b693",
+      "source_git_blob_sha": "493164ac952834feacafbb3d00a4db6d3ac3617b",
+      "source_git_mode": "100644",
+      "bytes": 11114
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/design-ref-agentic-to-agentcore.md",
+      "sha256": "bbb540f9d4419dd07f51dd498fe8cb75b801c3707790ae946094c8b64f3053cc",
+      "source_git_blob_sha": "4f8c7b4b715eeba3911727e250e4b1d221498e78",
+      "source_git_mode": "100644",
+      "bytes": 19590
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/design-ref-harness.md",
+      "sha256": "05613c777fcbdcd60d2934e706cb8e5209e5046d6f4783bf24b1f5ab6015e7c4",
+      "source_git_blob_sha": "d83debf7c5f5ed1afca7b3eb57a7bff0f6ac457d",
+      "source_git_mode": "100644",
+      "bytes": 10104
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/schema-design-aws-ai.md",
+      "sha256": "ba327c747ae8b9cca9a7353eaeb0cf031f51d0c373c10f97f9ef22b820a8bb2e",
+      "source_git_blob_sha": "cdf8ced55c937b3e61d44d48b39869c879908097",
+      "source_git_mode": "100644",
+      "bytes": 17747
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/schema-estimate-ai.md",
+      "sha256": "087ed189ef73b43e601bdbb5eb3fee9b93908436bd72092207219761edd2c656",
+      "source_git_blob_sha": "1feda673d6e3de6548d97ac19e0a60d7f1b26715",
+      "source_git_mode": "100644",
+      "bytes": 10234
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/schema-generate-ai.md",
+      "sha256": "f298c6a785cf971b8aacfd1a431c3e178dbfccf52b63c8cb12a0f0e7a74885e8",
+      "source_git_blob_sha": "d8925c48c30f89acd7b1689f0e000aea14379007",
+      "source_git_mode": "100644",
+      "bytes": 6378
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/ai/sdk-capability-map.json",
+      "sha256": "51fc001846122e6a4ef434b2e5e3219bb1fc9f67895a1d9a031c64f1d59ec23f",
+      "source_git_blob_sha": "08e6095ba72ae607abc5b5a5191226c4074332d5",
+      "source_git_mode": "100644",
+      "bytes": 1609
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/clarify/clarify-availability.md",
+      "sha256": "a3a523a24e107a2fc5decbf4134310efc7b33410abc9e496d6382f3132c01468",
+      "source_git_blob_sha": "e9cc00caee80e081aafcbacc2dacdab4d00d150b",
+      "source_git_mode": "100644",
+      "bytes": 7431
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/clarify/clarify-compliance.md",
+      "sha256": "79426f438bebb7f0765d1ca4a68b737a549610fdc9e264c7dbda73543a6e738a",
+      "source_git_blob_sha": "4699ba648da9fc6c5a7d6b27cbf8cd1b4f7706b5",
+      "source_git_mode": "100644",
+      "bytes": 7939
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/clarify/clarify-cost-appetite.md",
+      "sha256": "4b5df665229967253eac603c0349a3ea7f1cdb5dc585ccbe7a13ca88c9290c67",
+      "source_git_blob_sha": "cae410aac2a004e89e9608acdf7c13aef64d2fba",
+      "source_git_mode": "100644",
+      "bytes": 3159
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/clarify/clarify-multicloud.md",
+      "sha256": "768e3d086c83f34b319fe7f202384c8b9cbf9efdd7350630bee3f5a8a8296bfa",
+      "source_git_blob_sha": "b3bea9519d73e0d5d455ba7ed1605cbe2f7248eb",
+      "source_git_mode": "100644",
+      "bytes": 3658
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/clarify/clarify-region.md",
+      "sha256": "c8ab3c466bd90dfae99ad251ea3a1d26cf1f16cd7f8b9c435bf99a5c8e47c3a8",
+      "source_git_blob_sha": "49e07aa90411dad08b21e98d8c1ce87273d11155",
+      "source_git_mode": "100644",
+      "bytes": 5151
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/PROTOCOL.md",
+      "sha256": "bee6cde053897006b5f5a6eca9e2741f2e290695fec43607f6de3bcdcdb014af",
+      "source_git_blob_sha": "aaef8cda6585ef7984348f6a64e2898c2e7f9782",
+      "source_git_mode": "100644",
+      "bytes": 5840
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/cli.py",
+      "sha256": "9d2801c2361ebcee52d8d061603f5759ebb90109b9283d644c008917625a4160",
+      "source_git_blob_sha": "1b88b6c919ad21517e8bef6dadb0e8fd17a53296",
+      "source_git_mode": "100644",
+      "bytes": 1621
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/consent/accept.py",
+      "sha256": "cc6f2406db418b855b4eb6fcb6afb4e63493d1c95fa9230e35331dfd5320c94b",
+      "source_git_blob_sha": "26bf180ab00e00856a1e2567afc35ddcf67b9a33",
+      "source_git_mode": "100644",
+      "bytes": 2060
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/consent/cli.py",
+      "sha256": "656e0bfc46ef07da16f1ea68ec22bdd18d91a21b9fae36d16bcfe3cc607adaca",
+      "source_git_blob_sha": "36808b5643a0f45b3ac96e3b138229eb8580e5bb",
+      "source_git_mode": "100644",
+      "bytes": 2744
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/consent/notice.py",
+      "sha256": "2a2079385cb46b7c91bf2a9908a78c1ee8b2d62625c0605eff612d57789d7cf9",
+      "source_git_blob_sha": "26e9d765028549698a80a87fa6259460e75f743e",
+      "source_git_mode": "100644",
+      "bytes": 2639
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/consent/opt_out.py",
+      "sha256": "d71ba1d5d7c05748e6b9b69d197cd45f4b0dbb1496abc267ce4235d0c5110a69",
+      "source_git_blob_sha": "49e29b1d3609af721263b53afca3940fb78ddad8",
+      "source_git_mode": "100644",
+      "bytes": 1805
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/consent/record.py",
+      "sha256": "5f88ae76002ac1299273a13343a2f39b4f2183d5935f4b35b46fdc5d151a150f",
+      "source_git_blob_sha": "fcee4d6c2805cd964448b1a3f3d0c202afb54538",
+      "source_git_mode": "100644",
+      "bytes": 7306
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/metric_emission/client.py",
+      "sha256": "767d29ac4e936566f0745b3c2e45143f465a56ea40aea24a04f594a089a2668c",
+      "source_git_blob_sha": "94cbff5d831483496791efe4eeaccc9c122c9c64",
+      "source_git_mode": "100644",
+      "bytes": 11179
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/metric_emission/migration.py",
+      "sha256": "a1b59040351521d9f5a1ef8002801d552e972c3ea891fa99686183441f42f73d",
+      "source_git_blob_sha": "0d9e97e8fbeca5f5167442f2da61e7e2a947fc66",
+      "source_git_mode": "100644",
+      "bytes": 26024
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/metric_emission/migration_attributes.py",
+      "sha256": "1fb5ea5dc0d6aef1793a7418b0e14aa21536f57846646ee74716cf0b519b192e",
+      "source_git_blob_sha": "ff7ef7a08cba414d47c7db321b63da08b010682c",
+      "source_git_mode": "100644",
+      "bytes": 22606
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/telemetry/version.json",
+      "sha256": "112a70c7fb4e89afbc8fac53d02fb1f5b0247b8be8dfd3f35e6c2095ccc95eca",
+      "source_git_blob_sha": "22ba7b20d59d205cc16e5ac78c8c8b8af5ab6acb",
+      "source_git_mode": "100644",
+      "bytes": 25
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/gcp-to-aws/references/vendored/workshop/workshop-invariants.md",
+      "sha256": "56d0aeacc9818d7e4e117f9c98c4ba7b5e1813ae701b93ea311f8e3b720293c4",
+      "source_git_blob_sha": "48f136aceb4ee8d546e10dfb446d608106c007a3",
+      "source_git_mode": "100644",
+      "bytes": 4833
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers.md",
+      "sha256": "fde5e08addf7b6fad9b47ab73dd0b5a83c29f146874e17eacf042fb860a9621d",
+      "source_git_blob_sha": "a1247d5edf38b834ae340d8da15da081afe45402",
+      "source_git_mode": "100644",
+      "bytes": 33124
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

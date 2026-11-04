@@ -1,0 +1,37 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/skills_for_claude_web/article-fact-checker/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_for_claude_web/article-fact-checker/SKILL.md",
+  "source_path": "skills/skills_for_claude_web/article-fact-checker/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:38:28.360987+00:00",
+  "source_git_blob_sha": "d5efb09f1f336811baa0cdae6dbb00d3889e58eb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "article-fact-checker",
+  "description": "逐段逐句鉴定一篇文章内容的真伪，拆解论证结构，对每个事实/推断节点做六维核查（逻辑正确性、结论可量化性、证据链完整性、证据是否捏造、证据可考证性、来源可信度），最后输出带原文定位的问题清单和置信度打分表。触发条件：用户提到\"鉴别真伪\"、\"这篇文章可信吗\"、\"内容审查\"、\"事实核查\"、\"fact check\"、\"这段话是真的假的\"、\"帮我查一下这篇文章的漏洞\"、\"证据链完不完整\"、\"这个结论站得住脚吗\"、\"逐句检查\"、\"这篇报道靠谱吗\"，或者给出一篇文章/一段内容并希望知道\"能不能信\"、\"哪里有问题\"、\"论证严不严密\"。即使用户只说\"帮我看看这篇文章有没有问题\"或\"这篇文章说的是真的吗\"，也应使用本 skill。输出为 Markdown 报告，保存到当前项目 markdown/ 目录。",
+  "sha256": "e4e03257b1ab9ef06ac573534ab3b930f2b5dd4049f920b716558af3c605cf7b",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_for_claude_web/article-fact-checker/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

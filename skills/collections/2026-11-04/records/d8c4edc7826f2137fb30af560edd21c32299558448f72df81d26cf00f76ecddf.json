@@ -1,0 +1,107 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/knowledge-ops/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/knowledge-ops/SKILL.md",
+  "source_path": "skills/knowledge-ops/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:13:15.134534+00:00",
+  "source_git_blob_sha": "41a38dc05b0ff692a72c0014504d571b21bcb220",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/knowledge-ops/path",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "knowledge-ops",
+  "description": "Use when a Head of Ops, Knowledge Manager, or TPM-Internal needs to author, validate, or clean up company SOPs and internal runbooks (procurement intake, vendor offboarding, incident-comms cascade, employee onboarding) — including 5W2H completeness checks (Who-What-When-Where-Why-How-HowMuch), cross-link and orphan-page validation across a sprawling Notion/Confluence/Obsidian wiki, KB ingestion + hygiene reporting, and runbook step verification (named owner, expected duration, observable success signal, rollback path, escalation contact). Pairs Ishikawa's 5W2H method, Gawande's *The Checklist Manifesto*, ISO 9001, ITIL v4, and Google SRE Workbook runbook discipline with deterministic stdlib-only Python tools that score completeness, detect anti-patterns, and emit prioritized cleanup lists (e.g., \"validate this runbook before it goes into rotation\", \"audit our Confluence wiki for stale and orphaned SOPs\").",
+  "sha256": "30b8adda1797f9b39c554982374abb36b86a317a7e4839a27299cc2c554221ef",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/knowledge-ops/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/knowledge-ops/assets/runbook_template.md",
+      "sha256": "98badbe8ed0a609e0cdda2a0247c2baa14898e0ab7d03432851ef185d45d4049",
+      "source_git_blob_sha": "dd402a2ca5c8757a339addfaac85e1f032c9c443",
+      "source_git_mode": "100644",
+      "bytes": 5778
+    },
+    {
+      "source_path": "skills/knowledge-ops/assets/sop_template.md",
+      "sha256": "8011cb9cdb174c534c6ab7ab7e2735de2056d94641aa7b762b2535903c90eb4f",
+      "source_git_blob_sha": "0bce03a97508238012db98110403a8b90829635c",
+      "source_git_mode": "100644",
+      "bytes": 4661
+    },
+    {
+      "source_path": "skills/knowledge-ops/references/5w2h_sop_canon.md",
+      "sha256": "89038df69c0d591f91df5f17faf99c3b3953e673feba0c5acb1caa43a6916059",
+      "source_git_blob_sha": "27054ec17ac61b4817cd928fcf09b2d85884e6f5",
+      "source_git_mode": "100644",
+      "bytes": 5999
+    },
+    {
+      "source_path": "skills/knowledge-ops/references/kb_hygiene_anti_patterns.md",
+      "sha256": "172ec9c146b2eb734a01f649a824671ada463b0ef0d976d885351350d76c69f4",
+      "source_git_blob_sha": "5e6fe980f35777170823735f4533a449f68e6a06",
+      "source_git_mode": "100644",
+      "bytes": 9744
+    },
+    {
+      "source_path": "skills/knowledge-ops/references/runbook_canon.md",
+      "sha256": "90599a3aed933751bc94d7e29febf7681520fe2d97459e7904dd57d555ebf7a3",
+      "source_git_blob_sha": "37222d05bc183fd88313c481ec4b1b3bbf0e38c3",
+      "source_git_mode": "100644",
+      "bytes": 6739
+    },
+    {
+      "source_path": "skills/knowledge-ops/scripts/kb_ingester.py",
+      "sha256": "0d62d690533294937bdda72c06d5e24d9cb157eed53924a1cb265d72934f7ff5",
+      "source_git_blob_sha": "4dbadb203e5326a1f2acc99d19e4299f878070bf",
+      "source_git_mode": "100644",
+      "bytes": 19352
+    },
+    {
+      "source_path": "skills/knowledge-ops/scripts/runbook_validator.py",
+      "sha256": "385fa0a7bb6d4fe3535411f4c6f4a4cf9c375baceba179f6e1dde60d0f055128",
+      "source_git_blob_sha": "6227fe3effea1fa0f801a5309a2c7d36dc84384a",
+      "source_git_mode": "100644",
+      "bytes": 16522
+    },
+    {
+      "source_path": "skills/knowledge-ops/scripts/sop_generator.py",
+      "sha256": "0065d5f7c3ec358442a25e5ef13e796b6f51ddac73c28f796671ad90abe9961b",
+      "source_git_blob_sha": "ea46de374a5b580dd963960de3d9a10abe80af61",
+      "source_git_mode": "100644",
+      "bytes": 17100
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

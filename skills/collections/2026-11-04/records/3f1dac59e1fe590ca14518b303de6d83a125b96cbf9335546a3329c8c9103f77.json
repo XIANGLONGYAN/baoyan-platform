@@ -1,0 +1,137 @@
+{
+  "id": "paperclipai/paperclip@86814c6550f52e99ede150a883bdc773cbb540e3:.agents/skills/verify-paperclip/SKILL.md",
+  "repository": "paperclipai/paperclip",
+  "source_url": "https://github.com/paperclipai/paperclip/blob/86814c6550f52e99ede150a883bdc773cbb540e3/.agents/skills/verify-paperclip/SKILL.md",
+  "source_path": ".agents/skills/verify-paperclip/SKILL.md",
+  "source_commit": "86814c6550f52e99ede150a883bdc773cbb540e3",
+  "retrieved_at": "2026-11-04T15:36:21.620659+00:00",
+  "source_git_blob_sha": "292fcf67c2a3b73fc4d5eebe1d2facb7fde53a4f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 111022,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:research proposal",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:profile:resume extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "verify-paperclip",
+  "description": "Verify Paperclip from a source checkout, published npm install, or existing staging or production stack. Select the environment, data state, version, and platform; drive real UI or CLI journeys and capture evidence. Route deployment to the private Cloud skills.",
+  "sha256": "056d79e272b9fb7bcc6973842a8d945311177d5aba16cee585495fe5ecf36111",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/maintain-verification-skill/SKILL.md",
+    ".agents/skills/paperclip-dev-workspace-run-verify-fix/SKILL.md",
+    ".agents/skills/release/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/paperclipai/paperclip/86814c6550f5/.agents/skills/verify-paperclip/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/verify-paperclip/references/hosted-qa-accounts.md",
+      "sha256": "fadc78ae5a521f988f3cd959d3ae8337c77a34d5bcac5be8c15ae32b95a5fb1a",
+      "source_git_blob_sha": "0e5426686edcccad30a311f7d125a52bc2a6ed61",
+      "source_git_mode": "100644",
+      "bytes": 8225
+    },
+    {
+      "source_path": ".agents/skills/verify-paperclip/references/npm-install.md",
+      "sha256": "d85d50faf1eb42702fd9ecfaef2713b273b484ac358e9f98050b75345c0aab88",
+      "source_git_blob_sha": "fe4491948d7678acbf006b8f8b6221406b0b9865",
+      "source_git_mode": "100644",
+      "bytes": 4274
+    },
+    {
+      "source_path": ".agents/skills/verify-paperclip/references/verification-targets.md",
+      "sha256": "32a6e737ac0ca891a1b12452c6294ce88462a53c7f7772c1441d782ae68e4a71",
+      "source_git_blob_sha": "837f3803a115b731f837d112127e4245740971e4",
+      "source_git_mode": "100644",
+      "bytes": 5396
+    },
+    {
+      "source_path": ".agents/skills/verify-paperclip/scripts/doctor.py",
+      "sha256": "7c38db03204eceab78a977e8088d9beeabba6d5f5d75970b23f7376b8b183854",
+      "source_git_blob_sha": "35a7a8a366aeb611f2657949368fe131bbb9f02e",
+      "source_git_mode": "100755",
+      "bytes": 3759
+    },
+    {
+      "source_path": ".agents/skills/verify-paperclip/scripts/launch.py",
+      "sha256": "eef7942354ea3b6ba9ee8559ec6bf73511224a27be66f71405573896996e3639",
+      "source_git_blob_sha": "a7c0e5751655813fde7df3c2e78fdbaef4546e5d",
+      "source_git_mode": "100755",
+      "bytes": 2654
+    },
+    {
+      "source_path": ".agents/skills/verify-paperclip/scripts/onboarding-smoke.mjs",
+      "sha256": "2773f35f162b6cb05fefa34d21f605c7970ccce887f17fc059f03e408af7dc48",
+      "source_git_blob_sha": "8ab6a47126226b9ea5b5e2f6afe53124b43bf936",
+      "source_git_mode": "100755",
+      "bytes": 4815
+    },
+    {
+      "source_path": ".agents/skills/verify-paperclip/scripts/stop.py",
+      "sha256": "e1d8ff9e5d8b7c202c5221498013bd16f5df304814866ea0f245f696d9f2dacd",
+      "source_git_blob_sha": "cafc20f5a40560ee941e53397b73bc515c4415e1",
+      "source_git_mode": "100755",
+      "bytes": 3147
+    },
+    {
+      "source_path": ".agents/skills/verify-paperclip/tests/test_ownership.py",
+      "sha256": "94875f5a1540863c34e3889b6f654b65d36c6314815c21d266da264031e15b5e",
+      "source_git_blob_sha": "2091bd31f6f864c191920bc6d227ebb01650d9f5",
+      "source_git_mode": "100644",
+      "bytes": 6027
+    },
+    {
+      "source_path": "doc/AGENT-ARTIFACTS.md",
+      "sha256": "481519f14b83dd64ac3da4aa7204ee4c1e2c2653f15f9f197f3f3309d59c347e",
+      "source_git_blob_sha": "e380f34c3c58effd8dbe3ba865b014ea4967cac8",
+      "source_git_mode": "100644",
+      "bytes": 12207
+    },
+    {
+      "source_path": "doc/DEVELOPING.md",
+      "sha256": "809accad9116f79c2d31db8a3394ee96f5c91597f4d8fe0c2f206728d83a8922",
+      "source_git_blob_sha": "071b75ae8957396f926174cc8c369d3c2eecf12f",
+      "source_git_mode": "100644",
+      "bytes": 297090
+    },
+    {
+      "source_path": "maps/README.md",
+      "sha256": "cfadead74139e563e167fbb84b4bed5fe983dc424a00abd57a9f7171a925be74",
+      "source_git_blob_sha": "89e147279e7c4375e819cf043ba1da4b262bde36",
+      "source_git_mode": "100644",
+      "bytes": 11328
+    },
+    {
+      "source_path": "maps/agent-access-map/README.md",
+      "sha256": "6d01aab685b1cbe38663020373fd20b9a4925b5ed3ae71dab215a081504922b7",
+      "source_git_blob_sha": "e5d633077ff18b04ecccf0427e7674a3c14be7a2",
+      "source_git_mode": "100644",
+      "bytes": 5942
+    },
+    {
+      "source_path": "maps/feature-map/README.md",
+      "sha256": "2e205d0362d45a51b76aa85c8a01cec9372ddd11aec59c05ed4e9896745c417b",
+      "source_git_blob_sha": "a8797144772993f7b3c40b60ebf7ce0936c5d5ba",
+      "source_git_mode": "100644",
+      "bytes": 17653
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

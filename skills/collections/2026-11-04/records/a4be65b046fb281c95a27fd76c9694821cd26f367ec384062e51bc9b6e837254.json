@@ -1,0 +1,76 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/doc-tools/skills/academic-pdf-to-gfm/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/doc-tools/skills/academic-pdf-to-gfm/SKILL.md",
+  "source_path": "plugins/doc-tools/skills/academic-pdf-to-gfm/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:31:49.041788+00:00",
+  "source_git_blob_sha": "708ef60c6b3e9f0e9a02a1a5f04af14e7a17326f",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/doc-tools/skills/academic-pdf-to-gfm/media/fig-p12-01.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "academic-pdf-to-gfm",
+  "description": "Convert academic PDF papers to GitHub-renderable GFM markdown with math equations. TRIGGERS - PDF, GitHub markdown, math",
+  "sha256": "02aa17212436631ed0a0e1273cc8f7e20bbc1364f022bf783350499745b9c47f",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/doc-tools/skills/documentation-standards/SKILL.md",
+    "plugins/doc-tools/skills/pandoc-pdf-generation/SKILL.md",
+    "plugins/quant-research/skills/opendeviation-eval-metrics/SKILL.md",
+    "plugins/unlimited-ocr/skills/unlimited-ocr-parse-document/SKILL.md",
+    "plugins/unlimited-ocr/skills/unlimited-ocr-segment-figure/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "plugins/doc-tools/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/doc-tools/skills/academic-pdf-to-gfm/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/doc-tools/skills/academic-pdf-to-gfm/evals/evals.json",
+      "sha256": "2a1840204005a09789d866d573cb063a27d5b6706bdba7fc969f3603e0d4e567",
+      "source_git_blob_sha": "90d02bab57aac3d3db4497de850a93b9333c9c93",
+      "source_git_mode": "100644",
+      "bytes": 2430
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/academic-pdf-to-gfm/references/github-math-support-table.md",
+      "sha256": "74c9ab81f6d40c9ef85837ac86bcd7bdc87dd04c1b9652002f204eaa1e8a3bcf",
+      "source_git_blob_sha": "3e75d65e9e40b9505d541faa9e28a50fe1e49ce3",
+      "source_git_mode": "100644",
+      "bytes": 10648
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/academic-pdf-to-gfm/references/pdf-type-detection.md",
+      "sha256": "f6b2bc8e7d8f143ed899bb5ea1d2575768952744bd048f5094e90ab28e5cd113",
+      "source_git_blob_sha": "a50862c9c2be1aaa9d6b03629b40c1748b693a8a",
+      "source_git_mode": "100644",
+      "bytes": 6430
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/academic-pdf-to-gfm/references/validate-math.mjs",
+      "sha256": "58f5ca7974d250d514900fc004d5d55be6725cbbf3ed732767a9d921a8de0a4e",
+      "source_git_blob_sha": "ecfdbc6b79bf68096206b707eb7f961b3527493f",
+      "source_git_mode": "100644",
+      "bytes": 14455
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

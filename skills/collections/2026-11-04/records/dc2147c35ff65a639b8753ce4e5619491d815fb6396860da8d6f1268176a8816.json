@@ -1,0 +1,98 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:09:06.369574+00:00",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "estimate-immune-score-analysis",
+  "description": "Use this skill to compute ESTIMATE immune-related microenvironment scores from a bulk expression matrix, generate an ESTIMATE score heatmap, and optionally generate group-wise ESTIMATE score boxplots plus significance tables when a sample group file is supplied. Trigger keywords: ESTIMATE, immune score, stromal score, tumor microenvironment score. NOT for: immune cell deconvolution, single-cell analysis, differential expression, clinical diagnosis.",
+  "sha256": "3eb2761d3966ec8125231be8684101ab05348f46bdb70694ce5f986ae3623f8b",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/eval_report_estimate-immune-score-analysis_result.json",
+      "sha256": "6d65bc8d8337835b879642b45b95855910ed8876514cf9a7aeecd2f05123e0cc"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/references/algorithm.md",
+      "sha256": "97db71511dca685b17b917849447e7f18b3d2a4d3def99618f97c8c4ae79c4c0"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/references/cli-guide.md",
+      "sha256": "31cd261a5fdd0a44a9b1306742aae6edcf26703b107dcc6dd2c1161df573eeea"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/references/troubleshooting.md",
+      "sha256": "af7b48b403dbc66ef14dd181144097b2c1447ff453ec5e5e9d7051febb56f6e9"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/scripts/cli_options.R",
+      "sha256": "e8ba4d86a0957eadcc64f563b51407105b85a79eb94196de46b70354a989ecee"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/scripts/functions.R",
+      "sha256": "2eb5e958e73ba6994f1b23253d6926076c3b3dbccecfdd3362a3791a1204ecbc"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/scripts/io.R",
+      "sha256": "a2f1204da557d8358ec032ada6454d72c1dee0e7d2993e56cab75883e6b0988a"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/scripts/main.R",
+      "sha256": "305e77ee7a811f48ec68d5c7dea53a3cc54ef78227048522e76dcd214470d8df"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/scripts/recording.R",
+      "sha256": "d3ee8c63549c6974c0055ae08722fbb88ba9c217a245344c7b604dcec944ff06"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/scripts/run_analysis.R",
+      "sha256": "d66fa35a7ed22361de5772d000387bf5eee5701cdabe4bbf6776fcbba3a1b175"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/scripts/utils.R",
+      "sha256": "ddaf260ba8bc9bca32631432d74ad93ea461f46eb1c837cf5d33671411887a08"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/scripts/visualization.R",
+      "sha256": "d0bfb90de6a1ac679f901446c9dd00cc9842ef6992f827227b660c853f2dd05c"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/tests/data/expression_matrix.csv",
+      "sha256": "00b8a8daa7c18331a3e1ba3a67e559fe264c207e7e29970b7a959f81009d95d6"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/tests/data/group_info.csv",
+      "sha256": "6e1c2c1cbf8ce18da04d70d14d40502eb39f14ad506cfaebb73ca280d33824bf"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/estimate-immune-score-analysis/tests/run_tests.R",
+      "sha256": "506b0a0459cfe1b6e789e7a489eebc4823ad566dc166d2bdbfa5948bb5758f42"
+    }
+  ],
+  "source_git_blob_sha": "38477f80c869247368d1c1fe2cf9dc745d046805",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

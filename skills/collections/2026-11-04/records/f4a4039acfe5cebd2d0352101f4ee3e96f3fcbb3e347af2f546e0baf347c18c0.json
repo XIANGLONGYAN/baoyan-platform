@@ -1,0 +1,295 @@
+{
+  "id": "zhubowen-bot/Guncat-Work-for-pc@5636bca5e05d8ab94a66bf5f8e9894a01437c54a:resources/skills/academic-publishing/SKILL.md",
+  "repository": "zhubowen-bot/Guncat-Work-for-pc",
+  "source_url": "https://github.com/zhubowen-bot/Guncat-Work-for-pc/blob/5636bca5e05d8ab94a66bf5f8e9894a01437c54a/resources/skills/academic-publishing/SKILL.md",
+  "source_path": "resources/skills/academic-publishing/SKILL.md",
+  "source_commit": "5636bca5e05d8ab94a66bf5f8e9894a01437c54a",
+  "retrieved_at": "2026-11-04T18:30:48.829883+00:00",
+  "source_git_blob_sha": "93856b72c8eb3fc2b3bf128b332d035af2789a56",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-publishing",
+  "description": "【新增】主 Skill（路由入口）。用户请求属于学术论文全生命周期——论文改写、精读、审稿、rebuttal、基金/立项书、参考文献审计、论文 DOCX 排版——时，先加载本技能做意图判别与分支分流，再 load_skill 对应分支 Skill（paper/paper-close-reading/paper-reviewer/paper-rebuttal/research-proposal/reference-audit/journal-format）。涉及开放主题深度调研的任务，先转 research-intelligence。",
+  "sha256": "ea1c8c4836f46a0690d7728700b87da976aeaa920c3dd94622eb914ac89bd41b",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "resources/skills/academic-publishing/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zhubowen-bot/Guncat-Work-for-pc/5636bca5e05d/resources/skills/academic-publishing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "resources/skills/academic-publishing/ROUTING.md",
+      "sha256": "ff80422fd048482e66124c22ac1827fa2085108c61fd6a5a6b8db777326d6677",
+      "source_git_blob_sha": "8e9bdc6bfd86ae7639ce2f81f849c079229eed6f",
+      "source_git_mode": "100644",
+      "bytes": 2875
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/SKILL-2.md",
+      "sha256": "19b4054654640dd610e1b02845141bf09e975f020b2d7eb38024c231450fe8e8",
+      "source_git_blob_sha": "2189ebc46135b278debc40f9ebaf6950958e9cdc",
+      "source_git_mode": "100644",
+      "bytes": 12062
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/SKILL-3.md",
+      "sha256": "aed6fc10e01ef23e230340f18fec43b24f7192f5540e46bb3146cf65fd4acd1a",
+      "source_git_blob_sha": "0aa389f735c75ef524e8e371a10575ec0dfddb28",
+      "source_git_mode": "100644",
+      "bytes": 11856
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/SKILL-4.md",
+      "sha256": "d3a178b521c1d3a0eb0087894c4b147e747ce7d2abed4d23d056649c081c76fa",
+      "source_git_blob_sha": "7b8e2b942e6ed7e2a6b1a6feb187225467f2b07b",
+      "source_git_mode": "100644",
+      "bytes": 11908
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/SKILL-5.md",
+      "sha256": "74e5bdd39b5ea5987f62734498fd2ff983e75be1b56826d6dbbca1c9a92f60d5",
+      "source_git_blob_sha": "4333f2003a85f477e3a573466634f3ba55f6ff03",
+      "source_git_mode": "100644",
+      "bytes": 1919
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/equations-tables-sections-2.md",
+      "sha256": "b8c43c767291a6525cc710ec0fb02a9754b3d7b51b179e1f0315f3093a9a2fbd",
+      "source_git_blob_sha": "c0b884f6538b81bee277e1ad66880af5c7843190",
+      "source_git_mode": "100644",
+      "bytes": 11775
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/equations-tables-sections-3.md",
+      "sha256": "00be67fc30a446be3a3d45a2fe22740e21e2f1359cbcfb0311dcd892e6e13fa6",
+      "source_git_blob_sha": "00a236a7d3b24ec2dc714e52fd5db35c4be08218",
+      "source_git_mode": "100644",
+      "bytes": 6709
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/equations-tables-sections.md",
+      "sha256": "79c49a21ad1dc7325ae2ac0071af053b9116764f0ca1c7660d34c6921ded3de8",
+      "source_git_blob_sha": "133c68f1163e70c368efb323b5163e5a8295784d",
+      "source_git_mode": "100644",
+      "bytes": 11772
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/explicit-postprocess.md",
+      "sha256": "b4072887a13d39c5ae520c4527417de0bf0d4f9ff06d854bafd92dc75fee4e50",
+      "source_git_blob_sha": "c336c96a0d60d4d418dd2cb52965e64c31451a63",
+      "source_git_mode": "100644",
+      "bytes": 8464
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/preservation-rules-2.md",
+      "sha256": "fa19ddae064bc67a595362d87c2a3e6ff50562dc8e7f431778d326411a029af6",
+      "source_git_blob_sha": "8745fef9a3df09b99a581d2bca6cbac27406d581",
+      "source_git_mode": "100644",
+      "bytes": 11642
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/preservation-rules-3.md",
+      "sha256": "7e1a3c0f8cc59888a0b7e3674faf8af57d1d1c3d3d6ad2885025ad7ab4c3b96d",
+      "source_git_blob_sha": "6b80e0b0d0dad29c05cdeeec409b7b2b42cc7b76",
+      "source_git_mode": "100644",
+      "bytes": 11578
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/preservation-rules.md",
+      "sha256": "4b139d558f654486de5f65ae5e86db3b5be99606b2f63eede7a298c8c2d6a1e0",
+      "source_git_blob_sha": "a3320c8e4709452c9a1445dc5fad345640793388",
+      "source_git_mode": "100644",
+      "bytes": 11992
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/references-numbering-superscript-2.md",
+      "sha256": "50f66d339898c8712438418cf663f87806fb4daa817d4066f622627a01c5e0f0",
+      "source_git_blob_sha": "350bbbca49a4d1d8732873ed7f8f5554e5ce3d5a",
+      "source_git_mode": "100644",
+      "bytes": 1318
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/references-numbering-superscript.md",
+      "sha256": "2b3b6411b7dc522bc4e4c9c3fa8ac4ecc02fb7b7f8a10f8b0888e8a1e9975d97",
+      "source_git_blob_sha": "eb14ba00e31757e2cbabd63ed0431312a17ff72c",
+      "source_git_mode": "100644",
+      "bytes": 11853
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/style-routing-2.md",
+      "sha256": "31c77b2df3067879e8088a7dc8ef665e567e0f4851a61ce473db5b6874a1d98f",
+      "source_git_blob_sha": "8c39a24a20ef158319b4b21cd8c1bdb71edfa947",
+      "source_git_mode": "100644",
+      "bytes": 11691
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/style-routing-3.md",
+      "sha256": "b5e041e82444c6a6f7f5924beb52d188fb66e3ec79d71a95021df76d3497bedc",
+      "source_git_blob_sha": "b9676736561d4a8c78ad671b96334707107c1550",
+      "source_git_mode": "100644",
+      "bytes": 12166
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/style-routing-4.md",
+      "sha256": "67068d092d84692430a822f8a9ecea128d4c5a205973a50c91016e0c6bd17436",
+      "source_git_blob_sha": "574cca14c1595f777d2c3722708c86e7cf223746",
+      "source_git_mode": "100644",
+      "bytes": 11976
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/style-routing-5.md",
+      "sha256": "a4a747a3ce77ea6f8f6876e9f8397da6a03cffe3ccd068a940e2d930dd659f1c",
+      "source_git_blob_sha": "08d1057df7b83d33af638137ba1bf613a4cde1d7",
+      "source_git_mode": "100644",
+      "bytes": 2510
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/style-routing.md",
+      "sha256": "c4502618fc81259c2f6256d967ae1a4c51970a1a06e794ff5a58f2957e1a1ddc",
+      "source_git_blob_sha": "dd179db7d5d0869674dd56ec2d879e76c98d30ed",
+      "source_git_mode": "100644",
+      "bytes": 11766
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/template-distill-render-qa-2.md",
+      "sha256": "5c3bf98b1ff336f327f60dd895be730bc61aedce1a16aa2c803809dd9627ce38",
+      "source_git_blob_sha": "91563e09ca7bea696e745c7d4729f3124ea8f163",
+      "source_git_mode": "100644",
+      "bytes": 11962
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/template-distill-render-qa-3.md",
+      "sha256": "c61186d34d67a2f8580f1c2fadad2c7eb01b3cc1a843f76c6fe8ff914c3f6464",
+      "source_git_blob_sha": "20fa33a9f2b1c03b9512d5389de88af14b687126",
+      "source_git_mode": "100644",
+      "bytes": 5574
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/journal-format/references/template-distill-render-qa.md",
+      "sha256": "7a244a4b6bd01a0bbbb0592dc97939be2128b65341a2f253224906f61850b6ba",
+      "source_git_blob_sha": "ce2fc746943335b85fbc3884a0d7cdb0713a2fea",
+      "source_git_mode": "100644",
+      "bytes": 12161
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/paper-close-reading/assets/report-template.md",
+      "sha256": "58d7e565ee8c2d58280284a2b68f76016e51c45fb4b2ff938268384c1e88b090",
+      "source_git_blob_sha": "ed0df386757ece8f3568766462e9b615af600d8e",
+      "source_git_mode": "100644",
+      "bytes": 6371
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/paper-rebuttal/references/comment-taxonomy.md",
+      "sha256": "7197c8c55bc771377f571c7ff93c058909081c5e3e929dd409dd4816f516f520",
+      "source_git_blob_sha": "e7bb88fbd0b5ceaf4ea2644312137b9b720c5096",
+      "source_git_mode": "100644",
+      "bytes": 4392
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/paper-rebuttal/references/rebuttal-writing-guide.md",
+      "sha256": "8149d2d7ed1e4ab7c692d17aad47d954ddf04832d3e13f90360481f06bae8852",
+      "source_git_blob_sha": "7fe594f0fc9e607d9dca443e775c9bc0cb269cb2",
+      "source_git_mode": "100644",
+      "bytes": 3855
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/paper-rebuttal/references/response-template.md",
+      "sha256": "e41fd71320e98b42222e54ffc800def06be57ae695e79342105c23807e7302d8",
+      "source_git_blob_sha": "40f44e8732d95858e00aa7abd0973cbe5da8a2a6",
+      "source_git_mode": "100644",
+      "bytes": 2560
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/paper-reviewer/references/review-criteria.md",
+      "sha256": "9ccdb658b93f06374697cd63c6e1ee0ad5cf0d94185b1ea46ccac4fd95cab378",
+      "source_git_blob_sha": "c88887cb467ddd8879e8802e5f7102f496552ed2",
+      "source_git_mode": "100644",
+      "bytes": 8256
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/paper-reviewer/references/review-template.md",
+      "sha256": "8f0503f156480791126eb539034e32f526112d8e4ab6594c79884259592f9070",
+      "source_git_blob_sha": "e36be72025cf22cae81ba7084bd65980d9bd4bee",
+      "source_git_mode": "100644",
+      "bytes": 5139
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/reference-audit/assets/report-template.md",
+      "sha256": "f01a8f6b21fcc8a020ec793249abc10991ac6601ce879fcd8c999a2a19c978aa",
+      "source_git_blob_sha": "06d2d939c6ee9ec9f0e012d6adebe6e284dbaf0b",
+      "source_git_mode": "100644",
+      "bytes": 4611
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/research-proposal/references/academic-grant-guide.md",
+      "sha256": "ec0cd9ace86f775e2d84f8a60e0b3f323807a069815bbd61f66e9188b76b6e32",
+      "source_git_blob_sha": "0f5aea1f8940d61b2e4598768d9d11cd857c6fb1",
+      "source_git_mode": "100644",
+      "bytes": 5811
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/research-proposal/references/academic-scenarios-guide.md",
+      "sha256": "5c412f2706b67ebfd5793e007a4b5b0f8a7f5833040bb6a3d47db49593dec4b2",
+      "source_git_blob_sha": "85108b536f81c7ef4b9f2ebe568fd3d631083546",
+      "source_git_mode": "100644",
+      "bytes": 4664
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/research-proposal/references/anti-fabrication-rules.md",
+      "sha256": "30bcb92a0103d239aa65ce67fec2e4e4cc6bc71beff5e441de3cdb446463aaa4",
+      "source_git_blob_sha": "e692d41d173ee028f376be36929fdc308b36f087",
+      "source_git_mode": "100644",
+      "bytes": 5243
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/research-proposal/references/literature-review-guide.md",
+      "sha256": "e89e0f125856f86c1c31fd9faa71fefb9b7c4aab1cb7c0383f48430873c4f601",
+      "source_git_blob_sha": "d02341f9e69db0ac5ca50b60e283e3d3e485afc5",
+      "source_git_mode": "100644",
+      "bytes": 3246
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/research-proposal/references/output-and-validation.md",
+      "sha256": "66f16d03929398ad5d988d59a24a4ecc84ff9f30a4947f09a1a10077cbba5304",
+      "source_git_blob_sha": "ce4da4dc370850aeb60a837d2c36738d9343b6b6",
+      "source_git_mode": "100644",
+      "bytes": 5166
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/research-proposal/references/research-logic-design.md",
+      "sha256": "b14db26312b0a605496e26a7a45bb2946b4684ff48614537b0e96e9915566172",
+      "source_git_blob_sha": "58262f9c101b8e73bd4bd0f33b49bc1b4bd99325",
+      "source_git_mode": "100644",
+      "bytes": 3570
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/research-proposal/references/workflow-checkpoints.md",
+      "sha256": "60316931fb392a0ebb26132027632827c060e38a59dfcd75e6ddce191f8b5ab8",
+      "source_git_blob_sha": "b490008b3c5a09ff9af0481c508c68381ffbe46c",
+      "source_git_mode": "100644",
+      "bytes": 5494
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

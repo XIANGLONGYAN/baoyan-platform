@@ -1,0 +1,132 @@
+# ScholarSkill configuration template
+
+# ===== Obsidian =====
+obsidian:
+  # Required: path to your Obsidian vault
+  # The setup script can populate this automatically
+  vault_path: <YOUR_OBSIDIAN_VAULT_PATH>
+
+  # Note folders
+  inbox_folder: 0-Inbox
+  paper_notes_folder: 1-Papers
+  paper_by_topic_folder: 1-Papers/By-Topic
+  paper_by_year_folder: 1-Papers/By-Year
+  paper_queue_folder: 1-Papers/To-Process
+  knowledge_folder: 2-Knowledge
+  concepts_folder: 2-Knowledge/Concepts
+  insights_folder: 2-Knowledge/Insights
+  methods_folder: 2-Knowledge/Methods
+  questions_folder: 2-Knowledge/Questions
+  people_folder: 2-Knowledge/People
+  moc_folder: 3-MOCs
+  applications_folder: 4-Applications
+  surveys_folder: 4-Surveys
+  outputs_folder: 4-Outputs
+  reflections_folder: 4-Outputs/Reflections
+  confirmation_records_folder: 4-Outputs/Confirmation-Records
+  templates_folder: 9-Templates/en
+
+  # Memory folders
+  memory:
+    semantic_folder: memory/semantic
+    episodic_folder: memory/episodic
+    procedural_file: memory/procedural.md
+    inbox_folder: memory/inbox
+
+# ===== Reading =====
+reading:
+  # Default reading depth: L1 / L2 / L3
+  default_level: L2
+  enable_memory_extraction: true
+  enable_knowledge_consolidation: true
+
+  memory_counts:
+    l2_semantic: 3-5
+    l2_episodic: 1-2
+    l2_procedural: 1
+    l3_semantic: 5-8
+    l3_episodic: 2-3
+    l3_procedural: 2-3
+
+  # Adjust these keywords to match your research focus
+  priority:
+    p0_keywords:
+      - "CAD Generation"
+      - "Physical AI"
+      - "World Model"
+    p1_keywords:
+      - "LLM Agent"
+      - "Reasoning"
+      - "3D Generation"
+    p2_keywords:
+      - "Other topics"
+
+# ===== Notifications =====
+notification:
+  feishu_enabled: false
+  feishu_user_id: ""
+  push_on:
+    l1_complete: false
+    l2_complete: true
+    l3_complete: true
+    l3_milestone: true
+
+# ===== Consolidation =====
+consolidation:
+  schedule: weekly
+  auto_merge: true
+  conflict_resolution: manual
+  output_report: true
+  report_day: Sunday
+
+# ===== Templates =====
+templates:
+  paper_note_l1: ""
+  paper_note_l2: ""
+  paper_note_l3: ""
+  reflection_l1: 9-Templates/en/Template-Reflection-L1.md
+  reflection_l2: 9-Templates/en/Template-Reflection-L2.md
+  reflection_l3: 9-Templates/en/Template-Reflection-L3.md
+  confirmation_request: 9-Templates/en/Template-Confirmation-Request.md
+  concept: 9-Templates/en/Template-Concept.md
+  insight: 9-Templates/en/Template-Insight.md
+  method: 9-Templates/en/Template-Method.md
+  question: 9-Templates/en/Template-Question.md
+  person: 9-Templates/en/Template-Person.md
+  moc: 9-Templates/en/Template-MOC.md
+  semantic_memory: ""
+  episodic_memory: ""
+  procedural_memory: ""
+
+# ===== Reflection =====
+reflection:
+  enable_reflection: true
+  l1_after_each_paper: true
+  l2_schedule: weekly
+  l2_report_day: Sunday
+  l3_schedule: monthly
+  l3_requires_confirmation: true
+
+# ===== Human confirmation =====
+confirmation:
+  enable_human_confirmation: true
+  high_priority_timeout_hours: 48
+  trigger_on_new_moc: true
+  trigger_on_core_paper: true
+  trigger_on_many_new_concepts: true
+  trigger_on_cognitive_conflict: true
+  trigger_on_direction_shift: true
+
+# ===== Logging =====
+logging:
+  level: info
+  file: ~/.openclaw/workspace/logs/scholar.log
+  verbose: false
+
+# ===== Advanced =====
+advanced:
+  batch_size: 3
+  max_reading_time: 180
+  api_retry_count: 3
+  use_cache: true
+  cache_dir: ~/.openclaw/workspace/cache/scholar

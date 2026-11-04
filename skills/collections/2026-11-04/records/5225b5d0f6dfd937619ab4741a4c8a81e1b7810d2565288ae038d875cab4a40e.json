@@ -1,0 +1,128 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/claim-expert/claim-document-processing/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/claim-expert/claim-document-processing/SKILL.md",
+  "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:33:10.005449+00:00",
+  "source_git_blob_sha": "d951e33fa30afc1df1f2bfba279dedc4b503bf59",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "insurance-claim-document-processing",
+  "description": "保险理赔材料智能分析工具。整合材料分类、OCR提取、完整性检查、单证审核、一致性校验、发票交叉验证、病程时间线梳理能力。采用前置解析+按需复用架构，基于多模态大模型对理赔图片文档进行全链路分析，输出标准化目录结构、病程摘要和审计报告。当用户需要对理赔材料、保险单证、医疗票据进行分类整理，或提及理赔材料分类、保险文档归档、医疗发票识别、材料审核、病程时间线时使用。触发词：\"理赔材料分类\"、\"材料完整性检查\"、\"材料一致性校验\"、\"理赔交叉验证\"、\"材料全量审核\"、\"病程时间线\"。 触发词：理赔材料、材料齐不齐、病程时间线。",
+  "sha256": "8cebc89d10ec3e45e0701a837fe0e7e5f9c3ef580a12ecda2577cbdbc400f50d",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/claim-expert/claim-document-processing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/.env.example",
+      "sha256": "9875cbb7a310cfdd962bfe1bb324187297487546fdc679d0a5f261ea9f1bfa68",
+      "source_git_blob_sha": "aa52a5a711d3dc38f304363d845ac482fb4de6e4",
+      "source_git_mode": "100644",
+      "bytes": 120
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/assets/analysis_output_schema.json",
+      "sha256": "e25c8637735db676a86b1027d2c99d3a3c651b6009d51a6da7fa18b8db8f7633",
+      "source_git_blob_sha": "b028c6787ded4d4e4701d84172744f6e8670b362",
+      "source_git_mode": "100644",
+      "bytes": 9642
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/config.json",
+      "sha256": "c68870f82c613b53c1c839fe598b696336122aef1c2d5be6f583087c6c4d7c1e",
+      "source_git_blob_sha": "1367d94f32326d8d98bb2d9688d31cb1650f7486",
+      "source_git_mode": "100644",
+      "bytes": 307
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/references/compliance_rules.md",
+      "sha256": "ea3b6983b542722bfcc3805e93ac14f4c5ee3cebe1046c9a10aa8dead07c4d47",
+      "source_git_blob_sha": "52f885cae6e281afc3934367ed45962f411ab4c9",
+      "source_git_mode": "100644",
+      "bytes": 7124
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/references/reference.md",
+      "sha256": "6b25f3223d49371d345a23cdaa60f45fd6ebfcde3acd7e44fae4228fcb564755",
+      "source_git_blob_sha": "77080366670c37bfc4738951d7b6d4ff50617b69",
+      "source_git_mode": "100644",
+      "bytes": 23919
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/requirements.txt",
+      "sha256": "783335589a10a8720a94b64eca96fc6627547a003f6ef8fac82111408d94cb7f",
+      "source_git_blob_sha": "9e280fe6d4fb6fb2378951a720fc18bdd5fd4ef5",
+      "source_git_mode": "100644",
+      "bytes": 161
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/scripts/analyze_materials.py",
+      "sha256": "f245e64b9b6a1aa66bc575d30ab3896cbe275000d982d9b85cc269905cf3db86",
+      "source_git_blob_sha": "0ffd7bd0a90cf7371dd98568375f14dc25f8fe2c",
+      "source_git_mode": "100644",
+      "bytes": 16473
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/scripts/check_completeness.py",
+      "sha256": "c689d5b40207017a0a8d897be10b9b12700ef427bd1ad8d8715e8e93e5113604",
+      "source_git_blob_sha": "6c0606625c54131deb1d0af57eb68c8837b5cfda",
+      "source_git_mode": "100644",
+      "bytes": 14221
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/scripts/check_consistency.py",
+      "sha256": "46f9ef85cc78aef30f24902c0e02569323c75a0c381cdb5df3c14b21763adf15",
+      "source_git_blob_sha": "dc326b546f01a7535be02777687235e51acc194d",
+      "source_git_mode": "100644",
+      "bytes": 16672
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/scripts/classify_claims.py",
+      "sha256": "064b7962f33fb0fb6e03090696408baa112fa77cefa62080ca3ed6c74a47435c",
+      "source_git_blob_sha": "00c8c92b815e9cfd62ed67d6828cf1df33172a9b",
+      "source_git_mode": "100644",
+      "bytes": 26587
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/scripts/cross_validate.py",
+      "sha256": "32d1e772f65241e80a23db1c7fc68040f301466c399524b4142f6676ff013f9c",
+      "source_git_blob_sha": "3295cae0e4125a90c57fe1cbbb56e217dd03c4a7",
+      "source_git_mode": "100644",
+      "bytes": 19102
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/scripts/utils.py",
+      "sha256": "409be0b41a4a2fcd39cc4ba487e98405e81d2c4786f1e776edc6865558febcb9",
+      "source_git_blob_sha": "7b810eba2606c9f3d7e49ea9713222c48e6750d5",
+      "source_git_mode": "100644",
+      "bytes": 17113
+    },
+    {
+      "source_path": "DianJin-SKILLS/claim-expert/claim-document-processing/scripts/validate_input.py",
+      "sha256": "2bbf02d664373d6a6b9051d3204e0bdac89c8214d87c56947de0a4369847518a",
+      "source_git_blob_sha": "b536cb87b17eb9807c4390d75bd20a7b14dd5940",
+      "source_git_mode": "100644",
+      "bytes": 1953
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

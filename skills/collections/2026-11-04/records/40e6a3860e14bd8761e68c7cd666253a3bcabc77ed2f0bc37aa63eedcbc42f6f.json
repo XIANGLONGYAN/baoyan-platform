@@ -1,0 +1,67 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/seven-pass-review/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/seven-pass-review/SKILL.md",
+  "source_path": ".claude/skills/seven-pass-review/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:35:56.553468+00:00",
+  "source_git_blob_sha": "5e77df2c3b18cf9859c5e6149ed7c7785d67f2b2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "seven-pass-review",
+  "description": "Mechanize Pattern 15 — the seven-pass adversarial review protocol for academic manuscripts. Spawns 7 fresh-context subagents in parallel (abstract, intro, methods, results, robustness, prose, citations), then synthesizes a prioritized revision checklist. Use for submission-ready or R&R-stage papers where single-pass review isn't enough.",
+  "sha256": "3e38278b020e1d905e21b308e1d1a90a8c9d9cc56803e45ddd261f7188ec8dd7",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/seven-pass-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/references/agent-fleet.md",
+      "sha256": "6b62d3ab669c4ad79177af08e184cc2903385e833a723a764613c1466fb43be3",
+      "source_git_blob_sha": "500bc8ae864a29ab169793af44ab919c78770397",
+      "source_git_mode": "100644",
+      "bytes": 5213
+    },
+    {
+      "source_path": ".claude/references/finding-schema.json",
+      "sha256": "4d542a4a0ffa58104dd45fb77492c2c059e79599bae26c6331e5d0621c0d7479",
+      "source_git_blob_sha": "8ed7f4f18e84d81eb278ad6a12fb9e39f354be31",
+      "source_git_mode": "100644",
+      "bytes": 3647
+    },
+    {
+      "source_path": ".claude/references/orchestration-schemas.md",
+      "sha256": "93640756384e8c0a86f45bafe74ec1a89c52e8d4e3d936c22660977824308dcb",
+      "source_git_blob_sha": "fe34c7ec664b1cc2b752077abfe9d6862bb35594",
+      "source_git_mode": "100644",
+      "bytes": 16865
+    },
+    {
+      "source_path": ".claude/rules/orchestrator-protocol.md",
+      "sha256": "981121f9691d65239ad175d4eb29c0b8dde276a2dc2d95acff193c230d51cdf7",
+      "source_git_blob_sha": "951cc5a359bd092994aa35d9deba814ee3990a4c",
+      "source_git_mode": "100644",
+      "bytes": 15261
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

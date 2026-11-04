@@ -1,0 +1,213 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:tdd/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/tdd/SKILL.md",
+  "source_path": "tdd/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:30:31.840290+00:00",
+  "source_git_blob_sha": "fbc4bd69cb932984244717a1733940a73441e421",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tdd",
+  "description": "This skill should be used when the user wants to implement features or fix bugs using test-driven development. Enforces the RED-GREEN-REFACTOR cycle with vertical slicing, context isolation between test writing and implementation, human checkpoints, and auto-test feedback loops. Uses multi-agent orchestration with the Task tool for architecturally enforced context isolation. Supports Jest, Vitest, pytest, Go test, cargo test, PHPUnit, and RSpec.",
+  "sha256": "8ff431a11ab2a14d3f6a34a9de396012aa901dc27606904e5d9f6765828132da",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/tdd/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "tdd/.claude-plugin/plugin.json",
+      "sha256": "5cc99b1094bcf3e8bfdd52dbcac95badcb065f09b01bfc3ee687559d4178f79a",
+      "source_git_blob_sha": "943f8cab2a415b831abd8521af5c6e59da21af53",
+      "source_git_mode": "100644",
+      "bytes": 285
+    },
+    {
+      "source_path": "tdd/README.md",
+      "sha256": "4ab2777c44362fb8efc141d8b9c9da76baac3fe32757ce953769e8836649c2e9",
+      "source_git_blob_sha": "1ab3e1c728c91d667109201c18bc1535c9da23a6",
+      "source_git_mode": "100644",
+      "bytes": 6293
+    },
+    {
+      "source_path": "tdd/references/agent_prompts.md",
+      "sha256": "830030ad2b0cd12af560f287f0636a1fc9825185c9eb072b35c2e4ba7f6a8715",
+      "source_git_blob_sha": "72ab7e0ff2b5e6cead1d89fe2c4d6bf8deaeefbf",
+      "source_git_mode": "100644",
+      "bytes": 15544
+    },
+    {
+      "source_path": "tdd/references/anti_patterns.md",
+      "sha256": "29dba73b06e0731fc5f3693b8b3a0afd48ab056553fbc4789b50fa539402b572",
+      "source_git_blob_sha": "abc337f038af728ad52dad54d3b95619d5e33355",
+      "source_git_mode": "100644",
+      "bytes": 11502
+    },
+    {
+      "source_path": "tdd/references/framework_configs.md",
+      "sha256": "3e99d4927d5d6ce9c76838d09634942c5aa4f5f737a6fcc063f06c13f036c88c",
+      "source_git_blob_sha": "489eaa7dbbb5feb27cf1da99e1be21e25314a3a5",
+      "source_git_mode": "100644",
+      "bytes": 8144
+    },
+    {
+      "source_path": "tdd/references/layer_guide.md",
+      "sha256": "688830b5de59bf2218968fbd9e2b72379e4fb3fc076ec87ce567230eb6a72096",
+      "source_git_blob_sha": "bce72eba6f3f768e088d203981c4d19f061fef23",
+      "source_git_mode": "100644",
+      "bytes": 4137
+    },
+    {
+      "source_path": "tdd/scripts/discover_docs.sh",
+      "sha256": "0c64edbd76172fea2230f2a0c611e5c566bfd91c90778e203c1fc8de552b59c0",
+      "source_git_blob_sha": "54a0648b156b1c567e90c068ab4f5e0464248b6b",
+      "source_git_mode": "100755",
+      "bytes": 10301
+    },
+    {
+      "source_path": "tdd/scripts/extract_api.sh",
+      "sha256": "4818ec870932b36b3c01ec3d44076f38feb5107d8bf094b04ef1e8d676b8c153",
+      "source_git_blob_sha": "80fa908c28f7eebdbc1a202e162fa74d0419f6cf",
+      "source_git_mode": "100755",
+      "bytes": 7726
+    },
+    {
+      "source_path": "tdd/scripts/run_tests.sh",
+      "sha256": "082ded072db72e3acd384f5bdfc1f6e5601a659eba687ffa09ced4cd19dcb7ee",
+      "source_git_blob_sha": "a6b7f6c534fed84a978004767065fad8be800d4e",
+      "source_git_mode": "100755",
+      "bytes": 11000
+    },
+    {
+      "source_path": "tdd/tests/conftest.py",
+      "sha256": "cfecb743af2b641acf49bf42f75e41cfec0d640ee11c3e103fc1a5fb2ec0d718",
+      "source_git_blob_sha": "b2659d3702e136a4e643d08fc666c58e825422d3",
+      "source_git_mode": "100644",
+      "bytes": 741
+    },
+    {
+      "source_path": "tdd/tests/fixtures/go_project/calculator.go",
+      "sha256": "bc634ccf050396b6822c06dd4aef28b0080a38acb71a699a1d38272ac338210c",
+      "source_git_blob_sha": "5f0ec7ebcbdc71ad3c05e8e8ce417e6fd20b6dee",
+      "source_git_mode": "100644",
+      "bytes": 416
+    },
+    {
+      "source_path": "tdd/tests/fixtures/python_project/README.md",
+      "sha256": "13b54ef4e21278cbb646ea170fc35f416bb99e036b2b9ff6c7953c0c6c038e5c",
+      "source_git_blob_sha": "cabe5fe2f14a8319883b55b37473a16a08f153bf",
+      "source_git_mode": "100644",
+      "bytes": 331
+    },
+    {
+      "source_path": "tdd/tests/fixtures/python_project/docs/API.md",
+      "sha256": "df181178812d9ae9fc9ff04564645da13327a8efa26a2891214ba8bd246b815e",
+      "source_git_blob_sha": "5fb170bc47bb506759b66a58845ba1b366d3229c",
+      "source_git_mode": "100644",
+      "bytes": 294
+    },
+    {
+      "source_path": "tdd/tests/fixtures/python_project/docs/openapi.yaml",
+      "sha256": "cf06da3856e16d20a5c7b89a946f73c2be2999d664db6f9cbd85b5d37c9933f1",
+      "source_git_blob_sha": "02df08e31877a414bc1c706090b2ed065afabe87",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "tdd/tests/fixtures/python_project/src/calculator.py",
+      "sha256": "cc861e01f8550ce886f37f9955cd1e3ae31607508246cd813f97399d64c60d5b",
+      "source_git_blob_sha": "032b8281973c657de461a70c2fd5817608722daa",
+      "source_git_mode": "100644",
+      "bytes": 1074
+    },
+    {
+      "source_path": "tdd/tests/fixtures/python_project/src/models.py",
+      "sha256": "21e8ae91454c71817f5b26e6d08ed42f3eedbea8244a23a222fd0cf74e1cff25",
+      "source_git_blob_sha": "c26daef149ec5e0e3b3d6c7073541ff75341aa1a",
+      "source_git_mode": "100644",
+      "bytes": 252
+    },
+    {
+      "source_path": "tdd/tests/fixtures/ts_project/README.md",
+      "sha256": "c411f61d3270d033d4d64f1fb3f4cd2586ad52ed02845ae9b7440fbb6e7ac776",
+      "source_git_blob_sha": "90ccc01a47f99fbaecf51dfb077885dd2197657e",
+      "source_git_mode": "100644",
+      "bytes": 61
+    },
+    {
+      "source_path": "tdd/tests/fixtures/ts_project/src/calculator.ts",
+      "sha256": "e7ce9a8db25c562223d4df7373e363f37f1cba4b90593832f1fef4fa920ae2b5",
+      "source_git_blob_sha": "57e052fd4af58b1196a90d2b67d9042cbd84e0fd",
+      "source_git_mode": "100644",
+      "bytes": 723
+    },
+    {
+      "source_path": "tdd/tests/snapshots/implementer.txt",
+      "sha256": "d5eef8ab33678553c14b73a30a76acc7a102b14fa846b352633e45a63317c5f8",
+      "source_git_blob_sha": "ee829d423104b9f76b112ac973c36c7606d1c817",
+      "source_git_mode": "100644",
+      "bytes": 1755
+    },
+    {
+      "source_path": "tdd/tests/snapshots/refactorer.txt",
+      "sha256": "832cce92847aef0d3808d1680e9d52ad76d24c77daeb18dce7199bf44e084329",
+      "source_git_blob_sha": "f0a7347675a130d5824f8e5c29af2237ab70c969",
+      "source_git_mode": "100644",
+      "bytes": 2768
+    },
+    {
+      "source_path": "tdd/tests/snapshots/test_writer.txt",
+      "sha256": "2ccae95ee6544cc6070a3767856df96157d953594e6009bca736da9180ede829",
+      "source_git_blob_sha": "ec2fd37efe4cc7a6045e601ab73e177d3c8930d1",
+      "source_git_mode": "100644",
+      "bytes": 2603
+    },
+    {
+      "source_path": "tdd/tests/test_discover_docs.py",
+      "sha256": "21ac626562e985b9c351dcb1252bb644a6978792036d71d1bd05d22eef9bc9e6",
+      "source_git_blob_sha": "3be82f113998f4c4f72dff4e6210a5f269c0ec8b",
+      "source_git_mode": "100644",
+      "bytes": 4140
+    },
+    {
+      "source_path": "tdd/tests/test_extract_api.py",
+      "sha256": "b046d9b28c842bbd974f4ed722de2a0c4ac61189057166b7c80c0ecb3353c811",
+      "source_git_blob_sha": "1da8824bbe9ce6604344a2c7c562ca4495c4f485",
+      "source_git_mode": "100644",
+      "bytes": 4843
+    },
+    {
+      "source_path": "tdd/tests/test_prompts.py",
+      "sha256": "b8bec79e50bef3096866083b8f41cb6561a63aadc6c10d64fbc5477bd91ac683",
+      "source_git_blob_sha": "5b84b3595a05627ee5a61e269797c223f18ee42f",
+      "source_git_mode": "100644",
+      "bytes": 11997
+    },
+    {
+      "source_path": "tdd/tests/test_run_tests.py",
+      "sha256": "02411a8f25ff4cca5117eaea1b0880d2b9bd135eb4e56336bac1faf093f425d7",
+      "source_git_blob_sha": "4f09ba6b47000020d9fd9488adac62696efad190",
+      "source_git_mode": "100644",
+      "bytes": 7311
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,178 @@
+{
+  "id": "aniketkrs/research-paper@71103a6844384eb5df743ee416c961ec520d806b:skills/get-research-paper/SKILL.md",
+  "repository": "aniketkrs/research-paper",
+  "source_url": "https://github.com/aniketkrs/research-paper/blob/71103a6844384eb5df743ee416c961ec520d806b/skills/get-research-paper/SKILL.md",
+  "source_path": "skills/get-research-paper/SKILL.md",
+  "source_commit": "71103a6844384eb5df743ee416c961ec520d806b",
+  "retrieved_at": "2026-11-04T15:25:53.517288+00:00",
+  "source_git_blob_sha": "abe138bf70cc0d6bfb042ca22a68005e48c8256c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "get-research-paper",
+  "description": "Discovers, retrieves, ranks, and summarizes real existing research papers on any topic. Searches arXiv, Google Scholar, PubMed, Semantic Scholar, and reputable open repositories; returns a curated reading list with verified DOIs, key findings, and citation-ready metadata. Activates on slash commands (`/get-research-paper`, `/find-paper`, `/fetch-paper`, `/papers-on`, `/scholar`) and natural-language requests like \"get research paper on …\", \"find papers about …\", \"what are the top papers on …\". Hands off cleanly to the `research-paper` skill for paper writing. Runtime-neutral — works with Claude Code, OpenCode, Cursor, Cline, Codex, Aider, Amp, and 50+ agents.",
+  "sha256": "1b090c03be27a0a87350d665432b997c1cca37b7d448e1f5b67ccd9d79e63950",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aniketkrs/research-paper/71103a684438/skills/get-research-paper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/get-research-paper/examples/sample-results.md",
+      "sha256": "8a662991657e80b9cc42bdbf2aeffe45e89944ab4555818f5154f6607249f98d",
+      "source_git_blob_sha": "860fd9a9285bc65301ff8e56400b30becaaf1250",
+      "source_git_mode": "100644",
+      "bytes": 10195
+    },
+    {
+      "source_path": "skills/get-research-paper/instructions/core.md",
+      "sha256": "a8dbc48a2269041cc929e84a65bc37c4236ebf43ffc095a7026842a70d40739c",
+      "source_git_blob_sha": "edf8a1b23e28cae551cf4b2059a92a476f97148b",
+      "source_git_mode": "100644",
+      "bytes": 8392
+    },
+    {
+      "source_path": "skills/get-research-paper/instructions/freshness.md",
+      "sha256": "62357f0ed94e81c3be6717bdeab945bc0322f338ca05581548482b08f7583934",
+      "source_git_blob_sha": "f91ffe1c5208fac9de908620ef6080eb40da3a51",
+      "source_git_mode": "100644",
+      "bytes": 8875
+    },
+    {
+      "source_path": "skills/get-research-paper/manifest.json",
+      "sha256": "71b14332b1ce43b9efdc0cded39428ad9dd2bd707eec40fed2bd4822ffbe5346",
+      "source_git_blob_sha": "9820d224830a46ce1f52516340538605902a4ff0",
+      "source_git_mode": "100644",
+      "bytes": 4701
+    },
+    {
+      "source_path": "skills/get-research-paper/prompts/ranking.md",
+      "sha256": "cb70b338e52a5d8a0b5f8908c1995aac2a3a42ca8f9343b8df2e224e65b33297",
+      "source_git_blob_sha": "6de9b816abfc2aa922c1acb119ffe278bdb4bdbb",
+      "source_git_mode": "100644",
+      "bytes": 6077
+    },
+    {
+      "source_path": "skills/get-research-paper/prompts/search-strategy.md",
+      "sha256": "d8b5a9ee6abbf39bb84224c05d1b780412b58a137266e285650319c9e68fd22f",
+      "source_git_blob_sha": "08630a6b9dd297428de39a06bb1ffe5add436e3b",
+      "source_git_mode": "100644",
+      "bytes": 6450
+    },
+    {
+      "source_path": "skills/get-research-paper/prompts/summarization.md",
+      "sha256": "971157a23f5de278579dd8e67c90f29bd6a0327b0779032a05bf7d38ee30d8d8",
+      "source_git_blob_sha": "dc1fc297fb18ed36e1489c822f8cc0209f0e4533",
+      "source_git_mode": "100644",
+      "bytes": 5922
+    },
+    {
+      "source_path": "skills/get-research-paper/schemas/paper-result.json",
+      "sha256": "81313d4e0e02a346f9fb3d885cafb37b778b41443c812e7d822f2ee51a535d04",
+      "source_git_blob_sha": "2df612642e500f5d836d403eaa8d19f9ade52040",
+      "source_git_mode": "100644",
+      "bytes": 4808
+    },
+    {
+      "source_path": "skills/get-research-paper/sources/arxiv.md",
+      "sha256": "17e0d4527f5980dc9adad74fa97ea1b6b25cce5d9f640c3a1b0df3767f4d5a46",
+      "source_git_blob_sha": "056918d2e416d06537f4a29257792d312f312a77",
+      "source_git_mode": "100644",
+      "bytes": 5536
+    },
+    {
+      "source_path": "skills/get-research-paper/sources/google-scholar.md",
+      "sha256": "717ffbb83affdbf3b6489290a9fe5d5d4384e8bd938fc94c166833a78c772d24",
+      "source_git_blob_sha": "eee5c810d085e154b8ac9092d65be2e1b639cd5e",
+      "source_git_mode": "100644",
+      "bytes": 4678
+    },
+    {
+      "source_path": "skills/get-research-paper/sources/pubmed.md",
+      "sha256": "72bf374376886f3b4b1dc967b27670a8437a3bddd7df167f289f4dfda45357b1",
+      "source_git_blob_sha": "0a30109aeb809c62482655acf745c0a085656870",
+      "source_git_mode": "100644",
+      "bytes": 4869
+    },
+    {
+      "source_path": "skills/get-research-paper/sources/semantic-scholar.md",
+      "sha256": "5a42a759c054fb0aa670c9fd38be8925f1d8925920d3e461f65757da05520dba",
+      "source_git_blob_sha": "7d8703410f91bf1ad929173a441727f20df3d53d",
+      "source_git_mode": "100644",
+      "bytes": 5959
+    },
+    {
+      "source_path": "skills/get-research-paper/sources/source-priority.md",
+      "sha256": "0af52d71677b60693b44a23261f5f7bd51ef6b00aa027802401610f436f93a5b",
+      "source_git_blob_sha": "24b2d2a73d0fbf3fc56c139010f5ed1c131ac3b7",
+      "source_git_mode": "100644",
+      "bytes": 6432
+    },
+    {
+      "source_path": "skills/get-research-paper/templates/briefing.md",
+      "sha256": "4dec2337834a78e6d979ca4b66a402bf05e1de14bd99ba455c513774db69f79b",
+      "source_git_blob_sha": "7225596d7615d9cf9ebfed827fcbc6b1305fa28e",
+      "source_git_mode": "100644",
+      "bytes": 4805
+    },
+    {
+      "source_path": "skills/get-research-paper/templates/paper-summary.md",
+      "sha256": "28d993741a0bb19a61ae5ab9bbb64d35a1b130aef631d018a027fd123b092abc",
+      "source_git_blob_sha": "4118c6666975629cba64bae218d50dda6d27ee6d",
+      "source_git_mode": "100644",
+      "bytes": 3841
+    },
+    {
+      "source_path": "skills/get-research-paper/templates/reading-list.md",
+      "sha256": "225136a77a1ff00224ef732fbb7f8ce77b1cc47f3e2fe8a6cf052f43f12a919b",
+      "source_git_blob_sha": "3874427b3075317a17674560a10699074761e40a",
+      "source_git_mode": "100644",
+      "bytes": 3980
+    },
+    {
+      "source_path": "skills/get-research-paper/toolchains/arxiv_search.py",
+      "sha256": "44b75ed082224189b374b7dbc08b83cdd1361d92a1a66478eef3ff9adeabd284",
+      "source_git_blob_sha": "365804e68e8026f453d5d63e23094744f51640c4",
+      "source_git_mode": "100644",
+      "bytes": 13286
+    },
+    {
+      "source_path": "skills/get-research-paper/workflows/handoff-to-writer.md",
+      "sha256": "d87060d40f94d8b467bd7df6595009a69c48b0948ae60dee6bef5bab000c7cc2",
+      "source_git_blob_sha": "ec41acae4435bcb4946d23ce29f73e885ec34790",
+      "source_git_mode": "100644",
+      "bytes": 5922
+    },
+    {
+      "source_path": "skills/get-research-paper/workflows/search.md",
+      "sha256": "31ac1484a85a6d54820ea6024cac50ceb8fb736965c3d9ce55c5c536ac6b9af4",
+      "source_git_blob_sha": "1e5e9efe9f1a7edc72f50904dc49f94de79514f8",
+      "source_git_mode": "100644",
+      "bytes": 8526
+    },
+    {
+      "source_path": "skills/get-research-paper/workflows/synthesis.md",
+      "sha256": "10361d91de42a7e36e2c629bb38ed646cd4abb8bb3c04d8d965ae45108cb98de",
+      "source_git_blob_sha": "14c021c7e827fa673a6534693c04d9013413a352",
+      "source_git_mode": "100644",
+      "bytes": 4711
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

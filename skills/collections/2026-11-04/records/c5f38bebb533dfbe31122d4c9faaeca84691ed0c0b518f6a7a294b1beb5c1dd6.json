@@ -1,0 +1,88 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/memory-engineering/skills/memory-engineering/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/memory-engineering/skills/memory-engineering/SKILL.md",
+  "source_path": "engineering/memory-engineering/skills/memory-engineering/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:08:55.134096+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory-engineering",
+  "description": "Use before adding memory to an agent or when a memory store keeps growing (long context vs RAG vs graph vs agentic memory, what to expire). Prices the design with memory_cost_profiler.py and refuses one without a forgetting policy via forgetting_policy_linter.py.",
+  "sha256": "34f6f9fde928dc95f5071f905e0444d208b04a5b4e571059090ecadbdf921691",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/memory-engineering/skills/memory-engineering/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/assets/forgetting_policy_template.md",
+      "sha256": "f1e2c4f5611ace2d1d16d232e3ff289d72a9389dba0b10ce00235492dfead8d2"
+    },
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/assets/memory_design_spec.example.json",
+      "sha256": "931e1a867d5c771c9cf1722835180e1ad21c3e8b00d9b161da5687f1c57c0924"
+    },
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/assets/memory_engineer_worksheet.md",
+      "sha256": "ff652fb1a5f5773dda7c7a97d94021ca6794a184a0b6ba0b0e7a71d6a6cf58df"
+    },
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/references/forgetting_policy_design.md",
+      "sha256": "d5b7f11bf4b584ccf76468efa6f7dadd5477e85447e13220896b3983391b03b6"
+    },
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/references/memory_control_and_governance.md",
+      "sha256": "da6089f2bb8493f9c592edae22a90990357747649f4d39b31fbcf1d2f9b1344d"
+    },
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/references/memory_cost_canon.md",
+      "sha256": "993977211862b57b3469ad339a09cccbae572434b3c4c1830b9185a7526f7937"
+    },
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/references/what_to_keep.md",
+      "sha256": "f5f32f71cb27c612b636428033202951b5dea25b542fe0949794d8391bf4eb6a"
+    },
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/scripts/forgetting_policy_linter.py",
+      "sha256": "ecacbdbd651150cc55ec94a89198d8c19d60cf9085e935750a781298eede5694"
+    },
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/scripts/memory_architecture_picker.py",
+      "sha256": "2754b3c90567bd3153a9bfe0cf6eb94f5300ad5173a4862bdd61908e29c921b3"
+    },
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/scripts/memory_cost_profiler.py",
+      "sha256": "dc206e0376f522f2b71a78c650680dbcd36c8089f2641d6a360121b3dd29575c"
+    },
+    {
+      "source_path": "engineering/memory-engineering/skills/memory-engineering/scripts/memory_density_auditor.py",
+      "sha256": "26655b0ec0ebbf975f9d8e2000a2ad48e1e6a7d54c5b816445e0b5c812eb8f69"
+    }
+  ],
+  "source_git_blob_sha": "cf1e00c085679658e98f605c16664447764c06ec",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

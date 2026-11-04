@@ -1,0 +1,55 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/claude-science/paper-narrative/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/claude-science/paper-narrative/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/claude-science/paper-narrative/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:41:52.222374+00:00",
+  "source_git_blob_sha": "fc26d2492ab1302c82a19fd1101be212e0cdfa3f",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-narrative",
+  "description": "Judge and reshape the STORY a paper's figures tell. Input is the work itself — manuscript (or abstract) + figure deck — no hand-written brief. `paper_brief_prompt(abstract, captions)` hands you the prompt to write the brief yourself (pitch/vision/per-figure-claims); then you play a handling editor over the full deck and return hook_verdict (would Fig 1 make me send this for review?), arc (hook→mechanism→evidence→application), figure_moves (panels in the wrong figure), missing_panels (concrete analyses to RUN), kill_list, and boldest_defensible_fig1. Hands per-figure claims to `figure-composer`. Load when writing or revising a paper.",
+  "sha256": "16beb4b1ea92a052b49fba0af60860d0491bf1452ef53d72c3dbcbb74caa1289",
+  "candidate_categories": [
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/claude-science/paper-narrative/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/claude-science/paper-narrative/.catalog_stamp",
+      "sha256": "6b4f4a453e289bdd74fadc95afa2dfbb031cf6a976459b71501b55eed519814d",
+      "source_git_blob_sha": "267b449ac7af5326abcb1f5a532eb50b0e31d377",
+      "source_git_mode": "100755",
+      "bytes": 13
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/claude-science/paper-narrative/kernel.py",
+      "sha256": "be4610a40414e2a7266d8c8493219d5305fced04d7bcc3a0cfa8af5909b1e88f",
+      "source_git_blob_sha": "c9d117783f6ba8f8ac86d1890b2b8df7254cc612",
+      "source_git_mode": "100755",
+      "bytes": 6213
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

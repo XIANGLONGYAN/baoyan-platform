@@ -1,0 +1,41 @@
+{
+  "id": "EverMind-AI/Raven@05b7f9b14e0bfa33ed9f7e92e7c3b2a5f0281e0c:raven/memory_engine/skills/subagent-dag-orchestration/SKILL.md",
+  "repository": "EverMind-AI/Raven",
+  "source_url": "https://github.com/EverMind-AI/Raven/blob/05b7f9b14e0bfa33ed9f7e92e7c3b2a5f0281e0c/raven/memory_engine/skills/subagent-dag-orchestration/SKILL.md",
+  "source_path": "raven/memory_engine/skills/subagent-dag-orchestration/SKILL.md",
+  "source_commit": "05b7f9b14e0bfa33ed9f7e92e7c3b2a5f0281e0c",
+  "retrieved_at": "2026-11-04T15:38:01.993434+00:00",
+  "source_git_blob_sha": "7332326d978864c2de4fb51205097b23e20f8398",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6020,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "subagent-dag-orchestration",
+  "description": "Use when delegated work breaks into several tasks that agents on the roster can carry out. The host's role decides what to delegate; this skill decides how to group that work. A DAG node dispatches to a roster agent, including the generic agent, and cannot call the host's tools. Choose from the tool's `subagent` parameter enum -- agent names on ordinary turns, worker labels when a Worker Table is bound. The roster describes underlying capabilities. Reading a brief or checking task status is host coordination, not a reason to create graph nodes. Before dispatching tasks one at a time, test three things: are two or more tasks independent (they can run at once), does a task hand its result to the next (a graph wires that handoff with no turn of yours in between), do the tasks want different specialists (the roster closes the tool list). If any of the three holds, orchestrate the whole task as one run_subagent_dag call. A step whose result decides what runs next is a decision node: give it routes, and guard what follows with when, all in one graph. Iteration is graphs in series, one graph per round, driven by you.",
+  "sha256": "9a43443c052f27f6bf21f238fb423d7790478f8abbfeb564159b65a5def3be0f",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EverMind-AI/Raven/05b7f9b14e0b/raven/memory_engine/skills/subagent-dag-orchestration/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

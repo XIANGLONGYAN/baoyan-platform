@@ -1,0 +1,91 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:.agents/skills/writing-ui-components/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/writing-ui-components/SKILL.md",
+  "source_path": ".agents/skills/writing-ui-components/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:27:54.929984+00:00",
+  "source_git_blob_sha": "e9de94386dd6519417e2418c714df37657fe3c76",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "writing-ui-components",
+  "description": "Structure and abstraction rules for PostHog UI code — any React component or frontend file under `frontend/src/` or `products/*/frontend/`. Use ALWAYS before creating, moving, splitting, or restructuring a component or frontend file, extracting a shared/generic component, promoting a component to `lib/`, renaming a frontend symbol or feature, or reviewing a diff that does any of these. Covers file and folder organization (one component per file, one home per symbol, no re-export shims or barrels), when duplication becomes a component and when a generic is premature, rename sweeps and the frozen-strings contract (event names, properties, flag keys, `data-attr` values are API), UI resolution states (loading, empty, and error are three different screens), and visual discipline (design tokens, on-brand custom components with no AI slop, real interactive elements, reduced motion, Storybook). Component choice (Lemon vs quill) lives in `frontend/src/AGENTS.md` Rule 1; state management in `/writing-kea-logics`.",
+  "sha256": "987704b2189487beca86f6c90f768d50573380798a7a202ba91385d94e3ffbcc",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/building-product-empty-states/SKILL.md",
+    ".agents/skills/scene-menu-bar/SKILL.md",
+    ".agents/skills/using-kea-disposables/SKILL.md",
+    ".agents/skills/working-with-storybook/SKILL.md",
+    ".agents/skills/writing-code-comments/SKILL.md",
+    ".agents/skills/writing-kea-logics/SKILL.md",
+    ".agents/skills/writing-tests/SKILL.md",
+    ".agents/skills/writing-user-facing-copy/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/.agents/skills/writing-ui-components/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/state-decision.md",
+      "sha256": "ef6a367e19b2b39f8ad624106212a940fee5d74726e2ba4db527d980a9355cb8",
+      "source_git_blob_sha": "4ac3930209dfc9ef0f0a456746d6e5dc07673b19",
+      "source_git_mode": "100644",
+      "bytes": 4887
+    },
+    {
+      "source_path": ".agents/skills/writing-ui-components/references/anti-patterns.md",
+      "sha256": "8877b133fd31960eac17f7527b0e8933941dbba0c9100820130868e2981dbd11",
+      "source_git_blob_sha": "53b4941b61b4a3ae7930bc6f30fedad5b835a357",
+      "source_git_mode": "100644",
+      "bytes": 10211
+    },
+    {
+      "source_path": "common/storybook/docs/snapshots.md",
+      "sha256": "9bd325659cb429b8d8931df5928837e23cf4c558b18ccf6186a6d599aec2a4a0",
+      "source_git_blob_sha": "7605aa7391739583b6405bad62316ea4dbf3925c",
+      "source_git_mode": "100644",
+      "bytes": 9812
+    },
+    {
+      "source_path": "common/storybook/docs/writing-stories.md",
+      "sha256": "79f162c311077b0130b42d7b827b7d506093422d15ccffccd1234877df4b3b7e",
+      "source_git_blob_sha": "196ae5913d335aa406f24814e4bd30a6c06dc0d5",
+      "source_git_mode": "100644",
+      "bytes": 13287
+    },
+    {
+      "source_path": "docs/published/handbook/engineering/conventions/frontend-coding.md",
+      "sha256": "04aa0d4836c3dd2a05055d0bdedb2684792d7aaa3f718133be7dfa9b90858c23",
+      "source_git_blob_sha": "5029716177323633c1c14df2eb7f7fc20bec7938",
+      "source_git_mode": "100644",
+      "bytes": 16102
+    },
+    {
+      "source_path": "frontend/src/AGENTS.md",
+      "sha256": "e414b0113606f5146cbd2b04c69525bda5582fe0c7087eeb132c7f2f42b6f3c0",
+      "source_git_blob_sha": "48b340c8d6aa4a90aa823d7c028db40ae795b502",
+      "source_git_mode": "100644",
+      "bytes": 16391
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

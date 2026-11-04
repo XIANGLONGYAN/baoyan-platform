@@ -1,0 +1,73 @@
+{
+  "id": "Pitkil/MySkills@9b42b4bc5d8df224eee816cbf08f0a606df85bab:collections/video-paper-workflow/aris/skills/skills-codex/lean-formalize/SKILL.md",
+  "repository": "Pitkil/MySkills",
+  "source_url": "https://github.com/Pitkil/MySkills/blob/9b42b4bc5d8df224eee816cbf08f0a606df85bab/collections/video-paper-workflow/aris/skills/skills-codex/lean-formalize/SKILL.md",
+  "source_path": "collections/video-paper-workflow/aris/skills/skills-codex/lean-formalize/SKILL.md",
+  "source_commit": "9b42b4bc5d8df224eee816cbf08f0a606df85bab",
+  "retrieved_at": "2026-11-04T18:32:39.309822+00:00",
+  "source_git_blob_sha": "e0765a48f149ab20de4e213d80dfb64549f0bb20",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "collections/video-paper-workflow/aris/skills/skills-codex/shared-references/reviewer-routing.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "collections/video-paper-workflow/aris/skills/skills-codex/shared-references/fan-out-pattern.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "lean-formalize",
+  "description": "Develop and verify a mathematical proof in Lean, continue an incomplete Lean project, or audit whether it proves the original statement. Connect actual inputs to intermediate lemmas, assemble the target theorem, check its transitive axioms, and provide a reproducible handoff. Use when Lean is requested or a specific proof obligation benefits from formal verification; use proof-writer for ordinary mathematical drafting.",
+  "sha256": "a667d21b838405b2dcddb070f8fba7810f2bef5619e26fa714ed9fdc4aec0280",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "collections/video-paper-workflow/aris/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Pitkil/MySkills/9b42b4bc5d8d/collections/video-paper-workflow/aris/skills/skills-codex/lean-formalize/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "collections/video-paper-workflow/aris/skills/skills-codex/lean-formalize/agents/openai.yaml",
+      "sha256": "39ced7d021fe62266c01ff3a6120bfdbd70ff4dca62d41b313ac1d7355671098",
+      "source_git_blob_sha": "107dcbf888e84085af1e07a466b519f6913a49a1",
+      "source_git_mode": "100644",
+      "bytes": 261
+    },
+    {
+      "source_path": "collections/video-paper-workflow/aris/skills/skills-codex/lean-formalize/references/adversarial-review.md",
+      "sha256": "258e718bb63b96a8d169ef6914f637d53e59949481f3d95932c652793a1636ce",
+      "source_git_blob_sha": "02648da010a97306c833582c74ac1203f7cac8ed",
+      "source_git_mode": "100644",
+      "bytes": 14165
+    },
+    {
+      "source_path": "collections/video-paper-workflow/aris/skills/skills-codex/lean-formalize/references/lean-working-loop.md",
+      "sha256": "33368e31eb1dc748deffa51e9ecde2040f885a87503f4569baf7c518f543ba0a",
+      "source_git_blob_sha": "26031a9a236c8ed166a7d3337f8c3918bea521c5",
+      "source_git_mode": "100644",
+      "bytes": 10625
+    },
+    {
+      "source_path": "collections/video-paper-workflow/aris/skills/skills-codex/lean-formalize/references/verification-and-handoff.md",
+      "sha256": "13c498361096ebeacfbf80e9bb51b8324599ac415e699f40befb948f97492a48",
+      "source_git_blob_sha": "8f7454f8a84dfef64002400212a476443f4b3ed1",
+      "source_git_mode": "100644",
+      "bytes": 6332
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

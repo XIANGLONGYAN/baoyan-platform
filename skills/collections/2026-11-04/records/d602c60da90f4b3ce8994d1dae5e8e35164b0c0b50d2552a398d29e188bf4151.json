@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-engineering/jax-training-recipe/SKILL.md",
   "source_path": "skills/research-engineering/jax-training-recipe/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:53.628549+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.197861+00:00",
+  "source_git_blob_sha": "dbbe620cbd163ff15470b4ba3fb3434a5a792589",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:53.628549+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "jax-training-recipe",
-  "description": "Produce an implementable JAX, Flax, and Optax training recipe with explicit PRNG management, pure functions, jit/vmap/pmap usage, gradient computation, Flax state handling, checkpointing, and debugging checks. Use when implementing a model in JAX/Flax, porting from PyTorch, debugging tracing/shape/NaN issues, or designing research code that uses JAX transformations.",
+  "description": "Produce an implementable JAX, Flax, and Optax training recipe with explicit PRNG management, pure functions, jit",
   "sha256": "d90493c4b984505f89e0563a2a6ff364c9b3242f835d9e1c5c262b137894f291",
   "candidate_categories": [
     "information",
@@ -31,5 +40,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

@@ -1,0 +1,87 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:nano-banana/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/nano-banana/SKILL.md",
+  "source_path": "nano-banana/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:24:01.828505+00:00",
+  "source_git_blob_sha": "1e7e46f82117c8081b2efd94b3d69dd3f64184ca",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "nano-banana",
+  "description": "Generate and edit images using Google's Gemini image generation models (Nano Banana family). Supports style presets, platform-specific sizing (YouTube/slides/blog), variants, image editing via inlineData, reference images for style transfer, and organized output with metadata. Default model is Nano Banana 2 (gemini-3.1-flash-image-preview). Key is auto-decrypted via SOPS.",
+  "sha256": "aca8c6b99668c4748b5f1911779760b80329e64cd2be3e97ae7084edbe875baf",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/nano-banana/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "nano-banana/.claude-plugin/plugin.json",
+      "sha256": "b2154ed0359de16f1ce96f6cdcbe080e918958c62b35949c9793bd52308b373f",
+      "source_git_blob_sha": "1fa4e27dfb940545048029b490300e0f05ad83fa",
+      "source_git_mode": "100644",
+      "bytes": 293
+    },
+    {
+      "source_path": "nano-banana/platforms.yaml",
+      "sha256": "49e9671ab28ac520a9d1f7d6720f4503f50511bfb5e2be4d7896365a046b73bc",
+      "source_git_blob_sha": "cbdf4136ac3ce39913068ac7f2e0d680d1189687",
+      "source_git_mode": "100644",
+      "bytes": 946
+    },
+    {
+      "source_path": "nano-banana/presets.yaml",
+      "sha256": "def7b572256320d7c16aa4d0f5e60cccb2bcada88516ec0121d7a503ca89a876",
+      "source_git_blob_sha": "86d56aa79198d352788b6a00d61b393e0f5693c1",
+      "source_git_mode": "100644",
+      "bytes": 2745
+    },
+    {
+      "source_path": "nano-banana/references/api_reference.md",
+      "sha256": "6867d1e76a74c66f75426cf9ef70f13f61bb8fd9d152d2802f193ce6147fea28",
+      "source_git_blob_sha": "bc7633a709c08af3e62395cbc1e94371f01c3e7e",
+      "source_git_mode": "100644",
+      "bytes": 3048
+    },
+    {
+      "source_path": "nano-banana/scripts/generate_image.sh",
+      "sha256": "1c84506d23eb7d6bb57579dca89936b7a6b3a6e8b8b6559a9f047b061a0aaa97",
+      "source_git_blob_sha": "cbd073c19366f57c1a2306f3fe3072c0a5bec196",
+      "source_git_mode": "100755",
+      "bytes": 1526
+    },
+    {
+      "source_path": "nano-banana/scripts/nano_banana.py",
+      "sha256": "6579e6549932bb384d137b3fa38301f0e46f19204b8671c69809e0691b96b81f",
+      "source_git_blob_sha": "7b25353d0e1874bb2b07445526dd75f54287871b",
+      "source_git_mode": "100755",
+      "bytes": 22347
+    },
+    {
+      "source_path": "nano-banana/secrets.enc.yaml",
+      "sha256": "9b127827301a279d4e7f6a1ecb35eeb8ed618c383414340e61cdac4d9b6adcd3",
+      "source_git_blob_sha": "beb01d019e8d32a252dd76d129a8b4db2ab92cd6",
+      "source_git_mode": "100644",
+      "bytes": 1148
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,80 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/skills/spec-driven-workflow/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/skills/spec-driven-workflow/SKILL.md",
+  "source_path": "engineering/skills/spec-driven-workflow/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:48:13.615695+00:00",
+  "source_git_blob_sha": "527913dd17a6b9e53a004e1589b8cee5be667652",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "spec-driven-workflow",
+  "description": "Use when a feature should be specified before coding (acceptance criteria, spec-first, tests from specs). Writes the spec with spec_generator.py, checks it with spec_validator.py and extracts tests with test_extractor.py.",
+  "sha256": "06fa81984398d6a6d408a85bfb740b52e47558942ec88783b7bb4f11b72cf5fe",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/skills/spec-driven-workflow/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/skills/spec-driven-workflow/references/acceptance_criteria_patterns.md",
+      "sha256": "63c7f023c2138558b2b135bbd2c3a454bff0ac0347cee31de10b631cc110660e",
+      "source_git_blob_sha": "96e2b25e9bdcd06786ed610cc2482d928b6fcf49",
+      "source_git_mode": "100644",
+      "bytes": 15278
+    },
+    {
+      "source_path": "engineering/skills/spec-driven-workflow/references/bounded_autonomy_rules.md",
+      "sha256": "f590fd8d685ef9dace4dd1a72808815b4cca25163b0cbf340e42f923f2f001c0",
+      "source_git_blob_sha": "43216a4267ce6505193e30b3f778f01b1ccb871f",
+      "source_git_mode": "100644",
+      "bytes": 11607
+    },
+    {
+      "source_path": "engineering/skills/spec-driven-workflow/references/spec_format_guide.md",
+      "sha256": "6625e272fe216dbf7e673c0da925c77bf6a55bb366321126a0829dfc0f52ed19",
+      "source_git_blob_sha": "4cc88c63c469a8774ee330550bf4863279d3e710",
+      "source_git_mode": "100644",
+      "bytes": 19127
+    },
+    {
+      "source_path": "engineering/skills/spec-driven-workflow/scripts/spec_generator.py",
+      "sha256": "28ef547c2c88c4449654e3ea1920b68c802ee79ec8fb5c3c3e0261dbc24c68c1",
+      "source_git_blob_sha": "24d4e1ce8032b18585cb8f3cc2ed01397dae58ee",
+      "source_git_mode": "100644",
+      "bytes": 10423
+    },
+    {
+      "source_path": "engineering/skills/spec-driven-workflow/scripts/spec_validator.py",
+      "sha256": "b468c0417a4f3285a12e4cd502daf5eaa4430c64796255f31de4c621f8c576a4",
+      "source_git_blob_sha": "7a83535ab336448be68df9626f77f69b8a6587d8",
+      "source_git_mode": "100644",
+      "bytes": 17483
+    },
+    {
+      "source_path": "engineering/skills/spec-driven-workflow/scripts/test_extractor.py",
+      "sha256": "df459a7528dd4787f8b3111fce789620331aa42c690c6de9258667f4b7ca4fc7",
+      "source_git_blob_sha": "86aafb198930acfc015698fec27dedc8fd86d704",
+      "source_git_mode": "100644",
+      "bytes": 14890
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

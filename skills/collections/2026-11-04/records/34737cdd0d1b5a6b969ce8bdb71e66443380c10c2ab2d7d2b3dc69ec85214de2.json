@@ -1,0 +1,67 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-bindingdb/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-bindingdb/SKILL.md",
+  "source_path": "skills/databases/alterlab-bindingdb/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:40:53.133192+00:00",
+  "source_git_blob_sha": "b211e2d016f6473b36695e7e686ab01eb4299efb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-bindingdb",
+  "description": "Query BindingDB for measured protein-ligand binding affinities (Ki, Kd, IC50, EC50) via its keyless REST API or the full TSV download, searching by target (UniProt ID), compound (SMILES), or pathogen. Use when looking up experimental binding constants, profiling inhibitors of a protein target, doing lead optimization, polypharmacology analysis, or structure-activity relationship (SAR) studies; for curated bioactivity mining or drug-like compound library screening at scale prefer alterlab-chembl instead. Part of the AlterLab Academic Skills suite.",
+  "sha256": "b3f677e776554ddc34fa98f702ca64ddc0155a574065980c210849fecab8eb53",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "CC-BY-3.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-bindingdb/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-bindingdb/evals/evals.json",
+      "sha256": "8baa57dd107a0cfb77259e3b09cf9087949792916a476aee731ccec9e2b1593b",
+      "source_git_blob_sha": "4fc3045fc9d24524eaa264ef5de6321e4e8cae47",
+      "source_git_mode": "100644",
+      "bytes": 4664
+    },
+    {
+      "source_path": "skills/databases/alterlab-bindingdb/evals/fixtures/kinase_inhibitor.smi",
+      "sha256": "198bc73224f92a8c8bbbbf74cc91a1714d9f09aa0286f13885cb0f966dd694bf",
+      "source_git_blob_sha": "c9d6c560dc5f744ac820ca9e27263ad8b0717d89",
+      "source_git_mode": "100644",
+      "bytes": 122
+    },
+    {
+      "source_path": "skills/databases/alterlab-bindingdb/references/affinity_queries.md",
+      "sha256": "e5d36612d3081ce06e6b7a7cd586d118fa59f614136912c464b9c839269981b4",
+      "source_git_blob_sha": "a17fbe3a591d212a6a6481b237ac85468d97aa09",
+      "source_git_mode": "100644",
+      "bytes": 7692
+    },
+    {
+      "source_path": "skills/databases/alterlab-bindingdb/scripts/query_bindingdb.py",
+      "sha256": "58280bdd7344c934e7b4138b429ba90a6874f2c76300c6b3bb3c67352e4d7f59",
+      "source_git_blob_sha": "e83a48a39b864006c1ce52ceaff7fb809cb10d0c",
+      "source_git_mode": "100644",
+      "bytes": 2737
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,70 @@
+schema_version: "2"
+profile: journal_double
+backend: drawio
+figure:
+  id: fig_publisher_linear
+  kind: workflow
+  claim_anchor_id: GALLERY_LINEAR
+  caption: "A linear evidence-to-model workflow with explicit data and validation stages."
+diagram:
+  page_name: Evidence to model
+  node_budget: 8
+  layout:
+    topology: linear
+    direction: vertical
+    mode: auto
+    engine: builtin
+    padding_mm: 4
+    node_gap_mm: 6
+    rank_gap_mm: 5
+  nodes:
+    - id: records
+      label: Source records
+      role: external
+      shape: document
+      emphasis: terminal
+    - id: curate
+      label: Curate
+      role: core
+      shape: process
+    - id: validate
+      label: Validate
+      role: risk
+      shape: decision
+    - id: encode
+      label: Encode features
+      role: data
+      shape: data
+    - id: fit
+      label: Fit model
+      role: model
+      shape: process
+      emphasis: primary
+    - id: report
+      label: Reproducible report
+      role: external
+      shape: document
+      emphasis: terminal
+  edges:
+    - source: records
+      target: curate
+      kind: data
+    - source: curate
+      target: validate
+      kind: control
+    - source: validate
+      target: encode
+      kind: success
+    - source: encode
+      target: fit
+      kind: data
+    - source: fit
+      target: report
+      kind: success
+visual_review:
+  status: approved
+  reviewer: publisher-gallery-review
+  passes: 2
+  evidence: exports/fig_publisher_linear-preview.png
+  checks: [hierarchy, shape-semantics, alignment, final-size-readability, accessibility]
+  remaining_defects: []

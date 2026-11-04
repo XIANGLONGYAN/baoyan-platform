@@ -1,0 +1,88 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/core/alterlab-workflow-orchestration/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/core/alterlab-workflow-orchestration/SKILL.md",
+  "source_path": "skills/core/alterlab-workflow-orchestration/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:35:00.023049+00:00",
+  "source_git_blob_sha": "0c185a0fe51a07baf7e31291e87f9b44c1c49b26",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-workflow-orchestration",
+  "description": "Composes existing AlterLab skills into multi-agent agentic workflows using current Claude Code orchestration primitives — subagents (including nested subagents), dynamic workflow scripts, agent teams, forks, and the Claude Agent SDK: parallel fan-out, sequential pipelines, judge panels, adversarial verification, and loop-until-clean review cycles. Maps each pattern onto real skills (alterlab-research-pipeline, alterlab-deep-research, alterlab-citation-verifier, alterlab-paper-reviewer, alterlab-peer-review) with copyable delegation prompts, agent-definition frontmatter, workflow-script skeletons, and SDK query() snippets. Use when the request mentions multi-agent, subagents, agent team, dynamic workflow, workflow script, parallel agents, orchestration, pipeline of skills, judge panel, adversarial verification, devil's advocate, loop until clean, chaining skills, or composing skills into a custom workflow. Part of the AlterLab Academic Skills suite.",
+  "sha256": "b7e1dd69b33c64c55329e949ef01b9a44339c316bd17bfe1fa6edf5df230340a",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/core/alterlab-workflow-orchestration/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/core/alterlab-workflow-orchestration/evals/evals.json",
+      "sha256": "ff97ff91edad28b3335bbaafcefccfbe7c861dd8565d91d5823828be9906115a",
+      "source_git_blob_sha": "ab85310af3131458141e3bb6e912f25b516aeffe",
+      "source_git_mode": "100644",
+      "bytes": 7416
+    },
+    {
+      "source_path": "skills/core/alterlab-workflow-orchestration/evals/fixtures/chapter1.bib",
+      "sha256": "96595fb51bf9e63f4118b6a72ddb56c164e9d91ab9452966d9d0e80a01b8ae37",
+      "source_git_blob_sha": "043ea852f3085430a4cdce21b7833940e6d7a221",
+      "source_git_mode": "100644",
+      "bytes": 488
+    },
+    {
+      "source_path": "skills/core/alterlab-workflow-orchestration/evals/fixtures/chapter2.bib",
+      "sha256": "2e494d45c24c6edd722793e9f5ff8d92f72708779cad5a8c991700bbf4396737",
+      "source_git_blob_sha": "18af678725c434b8eb101efaf10b79e5a131b563",
+      "source_git_mode": "100644",
+      "bytes": 532
+    },
+    {
+      "source_path": "skills/core/alterlab-workflow-orchestration/evals/fixtures/chapter3.bib",
+      "sha256": "52e5e0a7461fa7c809bc859ff4fdbb1cccbe7aea5602a85fca34b56bfe9a80a5",
+      "source_git_blob_sha": "8eb28c522d231d4dd5459e7ab9debfb92dd8bbce",
+      "source_git_mode": "100644",
+      "bytes": 275
+    },
+    {
+      "source_path": "skills/core/alterlab-workflow-orchestration/evals/fixtures/chapter4.bib",
+      "sha256": "f07d2952c5402fb695ab0a6d3df00290dc299df7c9f4156b90d04a3d4c4877ba",
+      "source_git_blob_sha": "177b28c4c239cc025bd2b882e2dd8acdebae32b2",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "skills/core/alterlab-workflow-orchestration/references/claude-orchestration-primitives.md",
+      "sha256": "ff46df3efb221c08ffdfa79eea6ef121361e61c32dd03150210e1467d840491a",
+      "source_git_blob_sha": "1d3fb8c72149b0fd282ff20eecc7f77ce9bb4cee",
+      "source_git_mode": "100644",
+      "bytes": 12017
+    },
+    {
+      "source_path": "skills/core/alterlab-workflow-orchestration/references/composition-recipes.md",
+      "sha256": "99cd893aaece4e0e48579875f7813d7c8c7105a12335fb80c582e81402709757",
+      "source_git_blob_sha": "7280d31a0d3e81821913d501b2df7a04de54dd1c",
+      "source_git_mode": "100644",
+      "bytes": 11648
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

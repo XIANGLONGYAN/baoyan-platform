@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Civic Slate Resume Template</title>
+  <style>
+    :root { --ink:#1f2933; --muted:#5d6872; --slate:#334b5d; --gold:#9a7540; --soft:#f3f5f6; --rule:#c8d0d6; }
+    @page { size:A4; margin:0; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; padding:0; background:#eceff1; color:var(--ink); font-family:"Noto Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","Segoe UI",STHeiti,Arial,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body { font-size:9.65pt; line-height:1.42; }
+    .resume-page { width:210mm; height:297mm; margin:10mm auto; padding:0 14mm 10mm; overflow:hidden; background:#fff; box-shadow:0 8px 28px #22303a24; }
+    header { margin:0 -14mm; padding:9.5mm 14mm 4.3mm; background:var(--soft); border-bottom:1.4px solid var(--slate); }
+    .top { display:grid; grid-template-columns:minmax(0,1fr) auto 25mm; gap:5mm; align-items:center; }
+    h1 { margin:0; color:#243c4e; font-size:21pt; line-height:1.05; }
+    .target { margin-top:1.1mm; color:var(--slate); font-size:10.6pt; font-weight:800; }
+    .contact { color:var(--muted); font-size:8.65pt; line-height:1.5; text-align:right; }
+    .photo-slot { width:25mm; height:33mm; display:flex; align-items:center; justify-content:center; border:1px solid #9baab5; background:#fff; color:#7a8791; font-size:8pt; letter-spacing:.12em; }
+    .qualifications { display:grid; grid-template-columns:repeat(3,1fr); gap:2.5mm; margin-top:3mm; }
+    .qualification { padding:1.35mm 2mm; border-left:2px solid var(--gold); background:#fff; }
+    .qualification strong { display:block; color:var(--slate); font-size:9.05pt; }
+    .qualification span { color:var(--muted); font-size:8.2pt; }
+    .profile { margin-top:2.4mm; color:#425563; font-size:8.85pt; line-height:1.45; }
+    section { margin-top:3.6mm; }
+    h2 { margin:0 0 1.7mm; padding:1.1mm 2mm; color:#fff; background:var(--slate); font-size:10.7pt; line-height:1; letter-spacing:.06em; }
+    .item { margin-bottom:2.45mm; break-inside:avoid; }
+    .head { display:grid; grid-template-columns:1fr auto; gap:5mm; align-items:baseline; }
+    .title { font-size:10.15pt; font-weight:800; }
+    .date,.meta { color:var(--muted); font-size:8.6pt; }
+    ul { margin:.8mm 0 0; padding-left:4.6mm; }
+    li { margin:.9mm 0; padding-left:.5mm; }
+    li::marker { color:var(--gold); }
+    .closing { display:grid; grid-template-columns:18mm 1fr; gap:1mm 3mm; }
+    .label { color:var(--slate); font-weight:800; }
+    @media print { html,body { width:210mm; height:297mm; background:#fff; } .resume-page { margin:0; box-shadow:none; } }
+  </style>
+</head>
+<body>
+  <article class="resume-page" data-template-id="civic-slate" data-fictional="true" data-page-size="A4" data-density="compact" data-photo="optional" data-preview-locale="zh-CN">
+    <header><div class="top"><div><h1>[Candidate Name]</h1><div class="target">[Information Technology / AI Application / Data Role]</div></div><div class="contact">candidate@example.invalid · +00 000 000 0000<br>[Preferred Region] · Expected Graduation 20XX.XX<br>portfolio.example.invalid</div><div class="photo-slot">PHOTO</div></div><div class="qualifications"><div class="qualification"><strong>[Education]</strong><span>[Degree and Major]</span></div><div class="qualification"><strong>[Technical Direction]</strong><span>[AI / Software / Data]</span></div><div class="qualification"><strong>[Strength]</strong><span>[Reliable Delivery / Collaboration]</span></div></div><div class="profile">[Two evidence-based lines describing regional fit, technical direction, delivery experience, and the type of public-service or enterprise problem the candidate can solve.]</div></header>
+    <section><h2>教育背景</h2><div class="item"><div class="head"><div class="title">University Name｜Graduate Degree in Major</div><div class="date">20XX - 20XX</div></div><div class="meta">[GPA / Rank / Research or Qualification]</div></div><div class="item"><div class="head"><div class="title">University Name｜Bachelor Degree in Major</div><div class="date">20XX - 20XX</div></div><div class="meta">[Selected coursework / Scholarship / Distinction]</div></div></section>
+    <section><h2>实习与工作经历</h2><div class="item"><div class="head"><div class="title">Organization Alpha｜Role Title</div><div class="date">20XX.XX - Present</div></div><ul><li>参与[业务或信息化系统]建设，负责[个人模块]的需求拆解、实现、联调与交付。</li><li>围绕[权限、数据、可靠性或流程]建立[机制]，通过[测试、审计或运营数据]验证。</li></ul></div><div class="item"><div class="head"><div class="title">Organization Beta｜Technology or Operations Role</div><div class="date">20XX.XX - 20XX.XX</div></div><ul><li>协同[业务、技术或管理角色]推进[项目]，完成[个人交付物]并形成可复用文档与流程。</li><li>处理[异常、兼容或数据问题]，提升[系统质量、服务效率或用户体验]。</li></ul></div></section>
+    <section><h2>代表项目</h2><div class="item"><div class="head"><div class="title">Project Atlas｜[Information System]</div><div class="date">20XX</div></div><div class="meta">[Backend] / [Frontend] / [Database] / [Deployment]</div><ul><li>构建覆盖[组织、用户、任务、数据或报表]的完整流程，支持[真实使用场景]。</li><li>完成[接口、权限、异常、数据质量]验证，提升系统可维护性与稳定交付能力。</li></ul></div><div class="item"><div class="head"><div class="title">Project Vector｜[AI or Research Project]</div><div class="date">20XX</div></div><ul><li>将[AI能力]用于[业务或研究问题]，设计[方法或系统]并形成[可验证阶段性结果]。</li><li>建立[评测、数据或风险控制]流程，明确[适用边界]并支持复盘。</li></ul></div><div class="item"><div class="head"><div class="title">Project Meridian｜[Data / Security / Automation]</div><div class="date">20XX</div></div><ul><li>实现[数据治理、自动化或安全能力]，覆盖[规模]并通过[验收方式]验证。</li></ul></div></section>
+    <section><h2>实践与服务</h2><div class="item"><div class="head"><div class="title">[Teaching / Coordination / Volunteer / Community Activity]</div><div class="date">20XX - 20XX</div></div><ul><li>承担[组织、教学或服务职责]，面向[对象]完成[活动、培训或公共服务成果]。</li><li>协调[多方角色]推进[事项]，通过[记录、反馈或验收]保证执行质量与连续性。</li></ul></div></section>
+    <section><h2>技术能力与综合素质</h2><div class="closing"><div class="label">技术能力</div><div>[Programming] · [Frameworks] · [Database] · [AI Tools] · [Linux / Git]</div><div class="label">资格证书</div><div>[Language / Professional Certificate / Qualification]</div><div class="label">代表荣誉</div><div>[National Award] · [Scholarship] · [Outstanding Graduate]</div><div class="label">校园经历</div><div>[Teaching Assistant / Student Organization / Volunteer Experience]</div><div class="label">职业素养</div><div>[Communication] · [Documentation] · [Compliance Awareness] · [Long-term Development]</div></div></section>
+  </article>
+</body>
+</html>

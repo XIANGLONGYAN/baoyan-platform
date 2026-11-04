@@ -1,0 +1,202 @@
+{
+  "id": "JuneYaooo/social-account-doctor@2438d5ae7c8e7d876ac89b5e621980fa50a5e0dd:SKILL.md",
+  "repository": "JuneYaooo/social-account-doctor",
+  "source_url": "https://github.com/JuneYaooo/social-account-doctor/blob/2438d5ae7c8e7d876ac89b5e621980fa50a5e0dd/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "2438d5ae7c8e7d876ac89b5e621980fa50a5e0dd",
+  "retrieved_at": "2026-11-04T16:32:25.483265+00:00",
+  "source_git_blob_sha": "f349d47eaf0412507fa9ef6a1dce6c159c0c74a8",
+  "source_git_mode": "100644",
+  "stars_at_collection": 340,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "path",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "social-account-doctor",
+  "description": "小红书 / 抖音 / 快手 / 视频号 自媒体「(compose 素材打底 →) 找对标 → 拆爆款 → 套自己」四命令闭环，另支持带货账号诊断、带货视频链接拆解和证据驱动的脚本生成（commerce）。给账号 / 平台视频链接 / 本地视频 / 商品详情、SKU 与资质材料，输出账号与对标差距、内容拆解、商品事实卡、口播和分镜。当用户说\"找对标\"、\"拆这条爆款\"、\"对着这条仿写\"、\"下一条该写什么\"、\"我这个号缺爆款选题\"、\"帮我写一条对标 XX 的笔记\"、\"我有素材帮我写一条能爆的\"、\"这份文档/这组图/这段视频能出一条爆款吗\"时调用。诊断模式（\"为什么不爆\"）走 references/diagnostic-mode.md。带货触发词：带货账号诊断、带货视频链接、带货素材、商品详情截图、SKU 表、商品资质、带货脚本、口播、分镜、商品卡一致性 — 走 commerce 路由。商品链接不等于视频链接；本 Skill 不解析在线商品页，不提供选品、趋势监控或 GMV/佣金推断。",
+  "sha256": "7cf0125f52982635dab292a47c0f038b29b77e80c865ad10b4700d58e1eb0488",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/JuneYaooo/social-account-doctor/2438d5ae7c8e/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "7482e9034d97709d176384dedc51c1a0652c1fed74a929a9b3a1918de9e367cd",
+      "source_git_blob_sha": "5d61984851188b93ec46f0165de09a205f848040",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "mediacrawler/README.md",
+      "sha256": "9d5350a49d6e29a67e137c98f1b4af549b4f1669d578461ee5ac0001293a1bfa",
+      "source_git_blob_sha": "ec544930a0b46138042fd3ab4cf0ccfc96c2e09d",
+      "source_git_mode": "100644",
+      "bytes": 10850
+    },
+    {
+      "source_path": "references/commerce-analysis-template.md",
+      "sha256": "605cd8417fd48b10a9e50ded71f9451e4d4771835869678396604baad68af52a",
+      "source_git_blob_sha": "0d4b4ba1ac2b4c5493f37e2193a56f5017b927a8",
+      "source_git_mode": "100644",
+      "bytes": 9194
+    },
+    {
+      "source_path": "references/commerce-metrics.md",
+      "sha256": "df3a4bf8af5b5ec0f5b7a8697ba51843929de0eb4e5a93f1c40c95a0840e0bb3",
+      "source_git_blob_sha": "6b9bc308a07771512964e21a29037794c1e0b0d1",
+      "source_git_mode": "100644",
+      "bytes": 8701
+    },
+    {
+      "source_path": "references/commerce-workflow.md",
+      "sha256": "18dddac990088170726f85824155c4405f26f8507f81f6e06c742c863359c76e",
+      "source_git_blob_sha": "59fd739416271185af9305d6385fc4932914e606",
+      "source_git_mode": "100644",
+      "bytes": 6279
+    },
+    {
+      "source_path": "references/diagnostic-mode.md",
+      "sha256": "eb533ec9ad8d231053a306e691eb0c3c58e04e75738dd8c052e0c32f6a20f5fe",
+      "source_git_blob_sha": "578d268f1606d7224403a972b07de5ac356b8d8e",
+      "source_git_mode": "100644",
+      "bytes": 39201
+    },
+    {
+      "source_path": "references/platforms/bilibili.md",
+      "sha256": "3f845586770f60f80a169f2ce9d92c47f68fcec5524810a0c11675b1bd9dc8e7",
+      "source_git_blob_sha": "d62838a2f7633f0b7f70dc853dbb180c75e4565e",
+      "source_git_mode": "100644",
+      "bytes": 13294
+    },
+    {
+      "source_path": "references/platforms/douyin-commerce.md",
+      "sha256": "9bb5f3d7f854fc1baf2e96dbb98cdad97cc10a917292abdbd1730d2c589d196f",
+      "source_git_blob_sha": "1c4e6d080de87ddaaeaa8e3695e882739dc3e6fc",
+      "source_git_mode": "100644",
+      "bytes": 7956
+    },
+    {
+      "source_path": "references/platforms/douyin.md",
+      "sha256": "b7da0e02677d138200fea6799a3b2dcaf9f544292ae7dbc01964a8e855cae9d9",
+      "source_git_blob_sha": "4071eea51692454875f982d9450fc13cf21edf6a",
+      "source_git_mode": "100644",
+      "bytes": 16371
+    },
+    {
+      "source_path": "references/platforms/kuaishou.md",
+      "sha256": "079702558543c2928ded62fc77d98e24f23dd1224b6e7a19217365a3cb79fda4",
+      "source_git_blob_sha": "66c9ed425021c67f604f68f3a3c2a1985ab63b58",
+      "source_git_mode": "100644",
+      "bytes": 13203
+    },
+    {
+      "source_path": "references/platforms/wechat-channels.md",
+      "sha256": "0c83f26563bca75a3eda41d835fc328cfad510d7808fdc8bd2c4400f545d7b81",
+      "source_git_blob_sha": "f82af1b2304e1401248a8aab6794c0cbceaec09f",
+      "source_git_mode": "100644",
+      "bytes": 16241
+    },
+    {
+      "source_path": "references/platforms/xiaohongshu.md",
+      "sha256": "80f80ff43b05f23b97c702529c35eeaf86070316a7ad6c9a7d37aee9a7e5e7da",
+      "source_git_blob_sha": "0d49ef56006d27aa76d893091f5f19756c91f043",
+      "source_git_mode": "100644",
+      "bytes": 16521
+    },
+    {
+      "source_path": "references/product-video-framework.md",
+      "sha256": "83e04fcec9caf7573bbb2b5a662a405d159419a7d128d1cd3a5b728accde74be",
+      "source_git_blob_sha": "e5d0bb32741b1cb88862a1cd75c0e7bcbecf1bdf",
+      "source_git_mode": "100644",
+      "bytes": 9255
+    },
+    {
+      "source_path": "references/scoring-vocab.md",
+      "sha256": "e532b3dd575b783c72d7d42f9b8a928d02077f7f9e44aed466323ea766f578b2",
+      "source_git_blob_sha": "99ef2f884e620082e51add9da29c7e02a71fa8ac",
+      "source_git_mode": "100644",
+      "bytes": 4488
+    },
+    {
+      "source_path": "scripts/analyze_document.py",
+      "sha256": "448c8f8b50a3de2dec2199a5e3250ef337d00ef011a52c2626a7af7fad0f5f39",
+      "source_git_blob_sha": "bdaa57a54fb1cead810914703d464e93444e29bb",
+      "source_git_mode": "100755",
+      "bytes": 5859
+    },
+    {
+      "source_path": "scripts/analyze_image.py",
+      "sha256": "814461848ec13ea42f98d9bac9fc53954bc5ab26bb460a23e89699769ae695d4",
+      "source_git_blob_sha": "1ca857a407ab6de39f9da761bb05d4e2e5fde379",
+      "source_git_mode": "100644",
+      "bytes": 11475
+    },
+    {
+      "source_path": "scripts/analyze_video.py",
+      "sha256": "09a1ffdfa529f7da5339a0f2c66cb835032d7e6a4db214c259524f53ee97e093",
+      "source_git_blob_sha": "79d66a78349d040b880d1a99229c43c266837abc",
+      "source_git_mode": "100644",
+      "bytes": 37969
+    },
+    {
+      "source_path": "scripts/build_commerce_package.py",
+      "sha256": "88bdc19b13984e10917c18fadb1b9d345cdf846b047f6ee4a83326d688dfda2b",
+      "source_git_blob_sha": "5753c61357b84c6eae6593c1a8e94b27af9154a3",
+      "source_git_mode": "100644",
+      "bytes": 14227
+    },
+    {
+      "source_path": "scripts/dispatch_account.py",
+      "sha256": "eac1d0d75beda9925e1719b095ce5d91e9d9780bb5f72753650a9ba8c4107bbe",
+      "source_git_blob_sha": "7fd217a89dde085873c1a3788bf0731d8ef21f1d",
+      "source_git_mode": "100644",
+      "bytes": 8947
+    },
+    {
+      "source_path": "scripts/normalize_metrics.py",
+      "sha256": "21a51704db15101262bc0c33f5829a1292471e5cda8e792c45ec14b49e88fdaf",
+      "source_git_blob_sha": "7d9026b9cd528e527af36362ae5e5990ae856d3c",
+      "source_git_mode": "100644",
+      "bytes": 10072
+    },
+    {
+      "source_path": "scripts/ocr_screenshot.py",
+      "sha256": "cfdf808bc9a733cfdd3686ac6ed0e9abc5ba3911d675b6dc52aac58dabfc4768",
+      "source_git_blob_sha": "42d769c426a26a4eb3d5069ceccb1af8bbca693e",
+      "source_git_mode": "100644",
+      "bytes": 9950
+    },
+    {
+      "source_path": "scripts/render_report_pdf.py",
+      "sha256": "c59d974394789c2a7f090c6623e58a3759851c19e67185feda358ba04a2c563c",
+      "source_git_blob_sha": "80a76ff54399b176d4f702e8ad51930960f9d503",
+      "source_git_mode": "100755",
+      "bytes": 30566
+    },
+    {
+      "source_path": "tikhub/README.md",
+      "sha256": "d83b0766da3fcb790477ee4a590226155a76603088dc3915fc66a585d0fcd045",
+      "source_git_blob_sha": "a8f00dda2678b60ae77ce2a787ebd858ab2893f2",
+      "source_git_mode": "100644",
+      "bytes": 2258
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,73 @@
+{
+  "id": "TencentCloud/Octop@a40f54a8099b1faebc89c680ec1e1ece8b97a4e6:src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/insurance-policy-learning/SKILL.md",
+  "repository": "TencentCloud/Octop",
+  "source_url": "https://github.com/TencentCloud/Octop/blob/a40f54a8099b1faebc89c680ec1e1ece8b97a4e6/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/insurance-policy-learning/SKILL.md",
+  "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/insurance-policy-learning/SKILL.md",
+  "source_commit": "a40f54a8099b1faebc89c680ec1e1ece8b97a4e6",
+  "retrieved_at": "2026-11-04T15:40:46.034950+00:00",
+  "source_git_blob_sha": "6369636443f4fbd7135b9becda2663a855c8c430",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 11628,
+  "discovery_origins": [
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/insurance-policy-learning/{URL}",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "insurance-policy-learning",
+  "description": "为基层医生学习小助手生成地区医保政策学习内容。支持每周二、周五或按需的最新变化摘要，也支持近一年／指定区间的重点政策回顾学习。只输出政策原文摘要、待本地确认事项和权威信源，不输出报销结论、支付比例、HIS提醒、病历要求或医院执行承诺。",
+  "sha256": "2a6d6ab86f4b10376c1afcb7224e11081654b22d995e0c424173393c428c6e21",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "src/octop/infra/agents/experts/library/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TencentCloud/Octop/a40f54a8099b/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/insurance-policy-learning/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/USER.md",
+      "sha256": "019a57373912a65deb592fe3068dc6911d294b74eb08c4f996bee23b637a0495",
+      "source_git_blob_sha": "17d9e25c5c590ab8ef4bd731add4c22a13d3d0ec",
+      "source_git_mode": "100644",
+      "bytes": 987
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/compliance-boundary.md",
+      "sha256": "1c5dea64dba5b83f6cb0a5cb70397c2fea93b5e4444c37064124d1f139f0f458",
+      "source_git_blob_sha": "4e764be994335084bdbb7e24417446cb995e5788",
+      "source_git_mode": "100644",
+      "bytes": 5453
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/output-templates.md",
+      "sha256": "24a0de7369fea1de8d61206d37698023fa7f972dcc15f8f2c25994a93aed07b9",
+      "source_git_blob_sha": "b4bd16d42db311880b6cc211ad4a144d946c929d",
+      "source_git_mode": "100644",
+      "bytes": 10609
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/source-policy.yaml",
+      "sha256": "380ae4f93a026977777a058fff988b410a6092327ff477cd21ef265fd1e925a4",
+      "source_git_blob_sha": "65582534b3d4ba8b668b66971293fd4e97a63995",
+      "source_git_mode": "100644",
+      "bytes": 14252
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

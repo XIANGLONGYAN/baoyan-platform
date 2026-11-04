@@ -1,0 +1,117 @@
+{
+  "id": "Immortalqx/my_codex_skills@81379ff5858a328e0333b01f9f3c2be965fac9cc:pdf/SKILL.md",
+  "repository": "Immortalqx/my_codex_skills",
+  "source_url": "https://github.com/Immortalqx/my_codex_skills/blob/81379ff5858a328e0333b01f9f3c2be965fac9cc/pdf/SKILL.md",
+  "source_path": "pdf/SKILL.md",
+  "source_commit": "81379ff5858a328e0333b01f9f3c2be965fac9cc",
+  "retrieved_at": "2026-11-04T16:12:03.764510+00:00",
+  "source_git_blob_sha": "c911ff96e89c35adacc94d360001c55cb8aac6dc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 56,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf",
+  "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",
+  "sha256": "00ced8485da07828385f51414d1be0385b3d8c748445bf5cc7cedb616bc8cecb",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Immortalqx/my_codex_skills/81379ff5858a/pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "pdf/agents/openai.yaml",
+      "sha256": "4b2f841fff816fb6d6e4e04c0f0febe2c3c073d2f12e9e8ceeb24ed82286efc7",
+      "source_git_blob_sha": "e094e0e964e31c0557f08d55784dccde48d18c50",
+      "source_git_mode": "100644",
+      "bytes": 240
+    },
+    {
+      "source_path": "pdf/forms.md",
+      "sha256": "e94317e554e35a8ad3b652ad61a7ea14b7466b7c7dfeabe99c877991fa8d3a19",
+      "source_git_blob_sha": "ca77af4ce53ccb81be241d1d4d7319341db10a8a",
+      "source_git_mode": "100644",
+      "bytes": 11435
+    },
+    {
+      "source_path": "pdf/reference.md",
+      "sha256": "a6b8df6ed21710b25649f2c2328042e394f7cb5c5ff86f19e150704e97775ae7",
+      "source_git_blob_sha": "70d7aa7b9617b99226bd07bbfe6e2aeb2e65a748",
+      "source_git_mode": "100644",
+      "bytes": 15971
+    },
+    {
+      "source_path": "pdf/scripts/check_bounding_boxes.py",
+      "sha256": "0ced522402dd7b3c82a0be9518cf4e485fa9cc0467d7beab6ddb04cb36fcc3e1",
+      "source_git_blob_sha": "2cc5e348f359b7aa7179e6a26772dacfdbbeba53",
+      "source_git_mode": "100644",
+      "bytes": 2774
+    },
+    {
+      "source_path": "pdf/scripts/check_fillable_fields.py",
+      "sha256": "1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8",
+      "source_git_blob_sha": "36dfb9513e2f54e051820b58c3cdd1f09bc6ff37",
+      "source_git_mode": "100644",
+      "bytes": 268
+    },
+    {
+      "source_path": "pdf/scripts/convert_pdf_to_images.py",
+      "sha256": "7f58e292a67e18a8ff000d30bad2469389546731f7e8a698cc1d0aed001ea15d",
+      "source_git_blob_sha": "7939cef56c1220dd9dd0d04ec9594b2fe089ee74",
+      "source_git_mode": "100644",
+      "bytes": 1008
+    },
+    {
+      "source_path": "pdf/scripts/create_validation_image.py",
+      "sha256": "8fa9fd7962c9f940045b81cf6b991e7c1057c1838e3f9cc6d305007a222ffebf",
+      "source_git_blob_sha": "10eadd8124b1f94f9b1a78708c2d947a3f6773e7",
+      "source_git_mode": "100644",
+      "bytes": 1258
+    },
+    {
+      "source_path": "pdf/scripts/extract_form_field_info.py",
+      "sha256": "bb235b36f497bbb1c7c6821cecf527bbba7213520de11219da99f7b13a38c109",
+      "source_git_blob_sha": "64cd4703a4af80bf6abe16f4c3065d8abd55d173",
+      "source_git_mode": "100644",
+      "bytes": 4300
+    },
+    {
+      "source_path": "pdf/scripts/extract_form_structure.py",
+      "sha256": "6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5",
+      "source_git_blob_sha": "f219e7d5b5e30616b2259abb924253afd0240aee",
+      "source_git_mode": "100644",
+      "bytes": 3945
+    },
+    {
+      "source_path": "pdf/scripts/fill_fillable_fields.py",
+      "sha256": "d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5",
+      "source_git_blob_sha": "51c2600f3895723cac15ec3ffcd8a482e42f95d7",
+      "source_git_mode": "100644",
+      "bytes": 3819
+    },
+    {
+      "source_path": "pdf/scripts/fill_pdf_form_with_annotations.py",
+      "sha256": "8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd",
+      "source_git_blob_sha": "b430069fd016cff11560d0f2b95c63074736e5e4",
+      "source_git_mode": "100644",
+      "bytes": 3235
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

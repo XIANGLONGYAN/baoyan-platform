@@ -1,0 +1,68 @@
+{
+  "id": "nexaforgelab/english-skill@2ac77d16b3449dd8f6ec814b93063b4f0926c6d8:writing-logic-agent/SKILL.md",
+  "repository": "nexaforgelab/english-skill",
+  "source_url": "https://github.com/nexaforgelab/english-skill/blob/2ac77d16b3449dd8f6ec814b93063b4f0926c6d8/writing-logic-agent/SKILL.md",
+  "source_path": "writing-logic-agent/SKILL.md",
+  "source_commit": "2ac77d16b3449dd8f6ec814b93063b4f0926c6d8",
+  "retrieved_at": "2026-11-04T16:32:10.768559+00:00",
+  "source_git_blob_sha": "981519e8b24fb3e1ad2f9ee2f1df84983561fc6c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:language:english speaking",
+    "skills.sh:initial:language:英语口语",
+    "skills.sh:initial:planning:学习计划"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "writing-logic-agent",
+  "description": "写作逻辑分析助手，帮助学习者理清英文写作思路，优化文章结构，提升论证的逻辑性和说服力",
+  "sha256": "cabfb42917ac75826207874280e4c0af9bca0b26e2afb1958f4c18040b522bc6",
+  "candidate_categories": [
+    "application_writing",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexaforgelab/english-skill/2ac77d16b344/writing-logic-agent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "writing-logic-agent/agents/openai.yaml",
+      "sha256": "de61b228b19cb481ce002f2d9b37306d2045eff69f960d74fea953e4694bc9d9",
+      "source_git_blob_sha": "f674953a58d4d33f4be61d0c8aeec92c83bd7db9",
+      "source_git_mode": "100644",
+      "bytes": 314
+    },
+    {
+      "source_path": "writing-logic-agent/references/skill_profile.json",
+      "sha256": "10e5bb162ca1dc05b82c02f2bd126a1fe2d1f85725bde8bc3c44e31907591ac5",
+      "source_git_blob_sha": "0344620bb41bc7412c44b47adf2c2ed14d729401",
+      "source_git_mode": "100644",
+      "bytes": 1103
+    },
+    {
+      "source_path": "writing-logic-agent/scripts/run_skill.py",
+      "sha256": "58861fef70a1d9305cdff55caca61ba7752677a8728228a070658ff48a2067a4",
+      "source_git_blob_sha": "6ebb43761e29281204ed561b4fa057cf10d0dd5f",
+      "source_git_mode": "100755",
+      "bytes": 583
+    },
+    {
+      "source_path": "writing-logic-agent/scripts/validate_skill.py",
+      "sha256": "4ade550bec17214b34f0a6a12dcef46cef7585625a9c65a50646e5de1871c440",
+      "source_git_blob_sha": "794ed2217a4989a856a499fc49182339f3c0450e",
+      "source_git_mode": "100755",
+      "bytes": 601
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

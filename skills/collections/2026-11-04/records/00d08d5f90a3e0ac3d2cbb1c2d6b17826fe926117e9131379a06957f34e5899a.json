@@ -1,0 +1,76 @@
+{
+  "id": "iwanhe/pandawa@8d80feaf0cd9b77aea0719296df6be6c1800cd2f:skills/product-team/research-summarizer/SKILL.md",
+  "repository": "iwanhe/pandawa",
+  "source_url": "https://github.com/iwanhe/pandawa/blob/8d80feaf0cd9b77aea0719296df6be6c1800cd2f/skills/product-team/research-summarizer/SKILL.md",
+  "source_path": "skills/product-team/research-summarizer/SKILL.md",
+  "source_commit": "8d80feaf0cd9b77aea0719296df6be6c1800cd2f",
+  "retrieved_at": "2026-11-04T16:34:07.019218+00:00",
+  "source_git_blob_sha": "158fa53ebb2a657d18433dd7990a314ae62363dc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-summarizer",
+  "description": "Structured research summarization agent skill for non-dev users. Handles academic papers, web articles, reports, and documentation. Extracts key findings, generates comparative analyses, and produces properly formatted citations. Use when: user wants to summarize a research paper, compare multiple sources, extract citations from documents, or create structured research briefs. Plugin for Claude Code, Codex, Gemini CLI, and OpenClaw.",
+  "sha256": "e8acedc76fe60958f4ad1f7421dba754d4c1829e06ec21427b787beca9878915",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/iwanhe/pandawa/8d80feaf0cd9/skills/product-team/research-summarizer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/product-team/research-summarizer/.claude-plugin/plugin.json",
+      "sha256": "92d343328086a27ffb98348629520655c3b985eb9f4e45be578d1bb20b5320b0",
+      "source_git_blob_sha": "fd14be788d4275de8790b7834b8d9508334ca771",
+      "source_git_mode": "100644",
+      "bytes": 585
+    },
+    {
+      "source_path": "skills/product-team/research-summarizer/references/citation-formats.md",
+      "sha256": "8cd7a5d83bd3fabc3c96c4c09ed98fa256b2c9386b696e7f959c92d0565f100d",
+      "source_git_blob_sha": "2f07b7733bf4e347a7fdafcd949b1f724a821d33",
+      "source_git_mode": "100644",
+      "bytes": 3284
+    },
+    {
+      "source_path": "skills/product-team/research-summarizer/references/summary-templates.md",
+      "sha256": "fb33626a2352325c4b03ef41f103952cb2c5ebc9802a8e4f543f56bac2bb927d",
+      "source_git_blob_sha": "e2205dba891dce3f786467cf996846772f4a937d",
+      "source_git_mode": "100644",
+      "bytes": 4129
+    },
+    {
+      "source_path": "skills/product-team/research-summarizer/scripts/extract_citations.py",
+      "sha256": "4a6c28af504ac8ceaf9b21acf58836d152c199057bc94645caa1f5911a51cf20",
+      "source_git_blob_sha": "ee4de0dd9883099db933e32689aa060093414e15",
+      "source_git_mode": "100644",
+      "bytes": 9704
+    },
+    {
+      "source_path": "skills/product-team/research-summarizer/scripts/format_summary.py",
+      "sha256": "a50533a8adbf8732eb8f5c98f05e6b49a3fab9448692d43445fcc4adc4622144",
+      "source_git_blob_sha": "8640a93c9ef2b8bf932550e5188b972494f7641e",
+      "source_git_mode": "100644",
+      "bytes": 10834
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

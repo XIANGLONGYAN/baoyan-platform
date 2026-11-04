@@ -1,0 +1,76 @@
+{
+  "id": "EvoScientist/EvoSkills@4889c2270af5f9a7658bb6a6709bf37040902006:skills/experiment-pipeline/SKILL.md",
+  "repository": "EvoScientist/EvoSkills",
+  "source_url": "https://github.com/EvoScientist/EvoSkills/blob/4889c2270af5f9a7658bb6a6709bf37040902006/skills/experiment-pipeline/SKILL.md",
+  "source_path": "skills/experiment-pipeline/SKILL.md",
+  "source_commit": "4889c2270af5f9a7658bb6a6709bf37040902006",
+  "retrieved_at": "2026-11-04T16:08:59.775155+00:00",
+  "source_git_blob_sha": "53baae69a2797354a2c7027b0c8072035d9d11f4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 483,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:planning:task planning"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experiment-pipeline",
+  "description": "Guides structured 4-stage experiment execution with attempt budgets and gate conditions: Stage 1 initial implementation (reproduce baseline), Stage 2 hyperparameter tuning, Stage 3 proposed method validation, Stage 4 ablation study. Integrates with evo-memory (load prior strategies, trigger IVE/ESE) and experiment-craft (5-step diagnostic on failure). Use when: user has a planned experiment, needs to reproduce baselines, organize experiment workflow, or systematically validate a method. Do NOT use for debugging a specific experiment failure (use experiment-craft) or designing which experiments to run (use paper-planning).",
+  "sha256": "88e68f4c1334ad05b7d42b957ba30bc82d899c2327799ad55660300bce89b125",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EvoScientist/EvoSkills/4889c2270af5/skills/experiment-pipeline/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experiment-pipeline/assets/pipeline-tracker-template.md",
+      "sha256": "56361fc5cb1b7cb0433c444c9740ec12f6a12eb087ab371b3bc2f5d16e6a8c1f",
+      "source_git_blob_sha": "78bf4a34869a685994e0a1e446b337bd8e034eca",
+      "source_git_mode": "100644",
+      "bytes": 2891
+    },
+    {
+      "source_path": "skills/experiment-pipeline/assets/stage-log-template.md",
+      "sha256": "7e3dc19b65a5e5e2bf0e1597ded7c126303df21781ff7381cda94599d9ee694d",
+      "source_git_blob_sha": "1ec07f432edbf85eafe18c0654a622c37d026988",
+      "source_git_mode": "100644",
+      "bytes": 1794
+    },
+    {
+      "source_path": "skills/experiment-pipeline/references/attempt-budget-guide.md",
+      "sha256": "79e3d29646b3f55243918e2898be0c8762f85f0e7900697935dd99fcf94c2050",
+      "source_git_blob_sha": "1f130d98126aa2893cd4f06907dec57c42ba49cf",
+      "source_git_mode": "100644",
+      "bytes": 6411
+    },
+    {
+      "source_path": "skills/experiment-pipeline/references/code-trajectory-logging.md",
+      "sha256": "6b274077e8d7ebfe02ce567b07d70fe8bf5d4ec3bd924da02b6f7e933c2c8de4",
+      "source_git_blob_sha": "42c64227280bd134a0c74156f34cab262cc210c8",
+      "source_git_mode": "100644",
+      "bytes": 6074
+    },
+    {
+      "source_path": "skills/experiment-pipeline/references/stage-protocols.md",
+      "sha256": "b3f2d41d7ed8fb94c1cc5c4be1a559f226d39b5a146ab9d7b147a9f2e4154bec",
+      "source_git_blob_sha": "48fae5e4b7d7e40e2b9ccce62c4495f253f720f0",
+      "source_git_mode": "100644",
+      "bytes": 7945
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

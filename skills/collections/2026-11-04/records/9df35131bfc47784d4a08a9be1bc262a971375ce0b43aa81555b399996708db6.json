@@ -1,0 +1,263 @@
+{
+  "id": "microsoft/hve-core@55352bb8e9f0622ff40f5c6afa80363adaf6b07f:.github/skills/project-planning/adr-author/SKILL.md",
+  "repository": "microsoft/hve-core",
+  "source_url": "https://github.com/microsoft/hve-core/blob/55352bb8e9f0622ff40f5c6afa80363adaf6b07f/.github/skills/project-planning/adr-author/SKILL.md",
+  "source_path": ".github/skills/project-planning/adr-author/SKILL.md",
+  "source_commit": "55352bb8e9f0622ff40f5c6afa80363adaf6b07f",
+  "retrieved_at": "2026-11-04T15:51:00.077404+00:00",
+  "source_git_blob_sha": "b2d0d9a7069ec5574bace2bccfbe8704b9aa17c0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1603,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "adr-author",
+  "description": "Authoring skill for Architecture Decision Records (ADRs) supporting capture, from-planner-handoff, and adopt-template entry modes with selectable Y-Statement or MADR v4.0.0 output templates, supersession lineage, and ASR trigger evaluation.",
+  "sha256": "b40180d23baeadbeb6b2e17211f682adbeda178aa2b955824af7f81bd9fe5345",
+  "candidate_categories": [
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/microsoft/hve-core/55352bb8e9f0/.github/skills/project-planning/adr-author/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".github/skills/project-planning/adr-author/pyproject.toml",
+      "sha256": "f768dcd1e1e4526f27f2d2d3cbc194163354caf87c4b3e70bb2f406364c59755",
+      "source_git_blob_sha": "6f7da9afd7c6d41ae7b4ca68e3e4616f86d4a930",
+      "source_git_mode": "100644",
+      "bytes": 756
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/references/asr-trigger-taxonomy.md",
+      "sha256": "61abb2c25d6536cd97c0010b01bd1c271d407b5f575c981a12f7d9e13e571a56",
+      "source_git_blob_sha": "b889b929214efffe4f5a6f86a89614d2f1bacdc1",
+      "source_git_mode": "100644",
+      "bytes": 5229
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/references/authoring-rubric.md",
+      "sha256": "e0e909a69ac741b3ddd26fa295b646aa28d84807d4bb4853991469b945e6c1fc",
+      "source_git_blob_sha": "903ef16172fef6c80a2104d33ae7cd8e98c33d9d",
+      "source_git_mode": "100644",
+      "bytes": 4341
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/references/lineage-rules.md",
+      "sha256": "42f426284c6541efa8a9184cafabb87079bab66e2447a00b1ae9b245666c7590",
+      "source_git_blob_sha": "3c20d37b0cc9957b824abff8e99aef545a75b958",
+      "source_git_mode": "100644",
+      "bytes": 7211
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/references/standards-excerpts.md",
+      "sha256": "2547c6d7f6320659a20ada9d1e001a7cc20c43e8dbd3de43be8ef1c943c81ab3",
+      "source_git_blob_sha": "10f501982da1e899acc3260a0f5f53be61218244",
+      "source_git_mode": "100644",
+      "bytes": 4237
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/scripts/__init__.py",
+      "sha256": "ea5299b42ae48062e01f05c8488b92574e9baf7c107a85a0606bd75209ece35c",
+      "source_git_blob_sha": "95f41a283acd2b172d9926224fb15f5db348641b",
+      "source_git_mode": "100644",
+      "bytes": 136
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/scripts/_utils.py",
+      "sha256": "0a70b3bcc72d3929e90380f22d28a326cdae4289bba2232483c9f6d0a20d423b",
+      "source_git_blob_sha": "15b780186cdec21395fde5159755023951f69ebc",
+      "source_git_mode": "100644",
+      "bytes": 2065
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/scripts/normalize_template.py",
+      "sha256": "2f16002c1805efe03ac26f5c6230f11d9b28cc9c8dad9262d9e2de73240bf1b6",
+      "source_git_blob_sha": "829ddcd2e71342386f19992c43ffcd245d87f920",
+      "source_git_mode": "100644",
+      "bytes": 7020
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/scripts/render_template.py",
+      "sha256": "3ff39c4ae3068d7cc9ecea0284e669d6174f6225f701047afdde5715514036a6",
+      "source_git_blob_sha": "fc7d34e9fc10fd0ec3492bf90c78dc9e5ad9f594",
+      "source_git_mode": "100644",
+      "bytes": 5286
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/scripts/scan_sensitive_content.py",
+      "sha256": "dec1cec795b2f18b666b0c63e136c1ebd54a1d32813b9dda3572b55661f14d98",
+      "source_git_blob_sha": "25841f090d3aace1db5224cc96f1213dea898366",
+      "source_git_mode": "100644",
+      "bytes": 27103
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/scripts/update_lineage.py",
+      "sha256": "42eb08b413e9bb194c689a8548ab3441e96bd83a66f0af00a74129de494f5eb2",
+      "source_git_blob_sha": "0959ca60081efd4c3a740c1064497bf7136fc89c",
+      "source_git_mode": "100644",
+      "bytes": 10591
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/scripts/validate_config.py",
+      "sha256": "3bddb74208bf3b10e7405cd87be7c1bc600a89ae4cbe110224eb02ab7acfa76d",
+      "source_git_blob_sha": "6f00001068b2e3b0107c208766b125502bc585e8",
+      "source_git_mode": "100644",
+      "bytes": 2840
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/scripts/validate_frontmatter.py",
+      "sha256": "b70450b300b6683ff4bb847101620b5947957aafbd252df805ff0dac4dfb6b4b",
+      "source_git_blob_sha": "7ac6d350938b1fa24834a94c042a003d4e116ef2",
+      "source_git_mode": "100644",
+      "bytes": 15028
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/templates/diagram-ascii.md",
+      "sha256": "e82cd8cb5564c16806fa84cd3b0535059393a61c00e1e5d8a279892fde9d50df",
+      "source_git_blob_sha": "37eac3778fbdf95f8dde2f9fc8eccadc88ced495",
+      "source_git_mode": "100644",
+      "bytes": 1005
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/templates/diagram-mermaid.md",
+      "sha256": "16740dd5d1dee8d1ef30048c3a6cc35607fe068a534b54b4f0c931a807b592ee",
+      "source_git_blob_sha": "7b33da4525748dfe3afe2d99dec8570d27c7f675",
+      "source_git_mode": "100644",
+      "bytes": 628
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/templates/madr-v4-frontmatter-overlay.md",
+      "sha256": "2adb7423571e2d38635ff84f206a8fcfab26b37e13a832b8134b8efe8f8a240e",
+      "source_git_blob_sha": "8da8406bc8300558c51e87816a9f2cce2c73cca7",
+      "source_git_mode": "100644",
+      "bytes": 1707
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/templates/madr-v4.md",
+      "sha256": "4903614bbae9aeb2aa811caeb9e156677ef1a993872af6ff8dcfb67b2266cae1",
+      "source_git_blob_sha": "08dac30ed895cf728fc7da95f9702ca4dd5ab900",
+      "source_git_mode": "100644",
+      "bytes": 3316
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/templates/y-statement.md",
+      "sha256": "31632af06923905e61f0519b836c0d8e132e5b486e564ea18cd4d4e41c0d8bb2",
+      "source_git_blob_sha": "a8aa6d50496df88c5f050d4ba4c3a96155ac9827",
+      "source_git_mode": "100644",
+      "bytes": 660
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/__init__.py",
+      "sha256": "0488df83cf2121b623fc61edc0db8c5803aaee28b4876d6d0259fd21ff781ccb",
+      "source_git_blob_sha": "6c5bb59396178542b2de848ec88185754f2bc824",
+      "source_git_mode": "100644",
+      "bytes": 148
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/conftest.py",
+      "sha256": "0a522195647c842b873ddfaddc08102d4a155c780f03d145b587c47ad40cc897",
+      "source_git_blob_sha": "c351d8a4f60eeccffde664fb6eba8d716587a8b3",
+      "source_git_mode": "100644",
+      "bytes": 3670
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/corpus/0_frontmatter_minimal",
+      "sha256": "6a75b10cb43bd33dbb3caeaf2ca667fe385cbc7a5885f3a520bc26a4a1f22b15",
+      "source_git_blob_sha": "43268425fc0e896bb36971d620b2a4ae29f0bb56",
+      "source_git_mode": "100644",
+      "bytes": 46
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/corpus/1_markdown_anchors",
+      "sha256": "2f38de81872585d3d174ceee5b5cc6fa23cf8a49407b444856bd8191ced1c557",
+      "source_git_blob_sha": "cc72a9c4f1b0826ae85893f8cbcd329452b148b1",
+      "source_git_mode": "100644",
+      "bytes": 64
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/corpus/2_slug_valid",
+      "sha256": "ecc59f18f7395d567c2e7890d45a04d7c0ab7a25089b2bfd327119431daea952",
+      "source_git_blob_sha": "8ca092298ae750e3112463321feda770a7575126",
+      "source_git_mode": "100644",
+      "bytes": 31
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/corpus/README.md",
+      "sha256": "ff2f8cb5771a72bbfd7029d5e61e738b3da127761fc64a34bb1723658e2eb3e5",
+      "source_git_blob_sha": "e0f3dd9d98e65d38e06f3640c9a43969d945c802",
+      "source_git_mode": "100644",
+      "bytes": 1071
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/fuzz_harness.py",
+      "sha256": "e0be598c76cc1d94d0935c2a122c0f8f11a85b1bfd2bd368026949d0eba0549d",
+      "source_git_blob_sha": "e2813d479fabe0d5e23560e6504e3c3d94772892",
+      "source_git_mode": "100644",
+      "bytes": 4287
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/test_normalize_template.py",
+      "sha256": "e1e9483f459f54fc987c23ad5f483a47c1186f81773a5696876971f08fc140ff",
+      "source_git_blob_sha": "b583dd0523424c9ee90b7bcc1628d6384cee2b8a",
+      "source_git_mode": "100644",
+      "bytes": 5645
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/test_render_template.py",
+      "sha256": "9973e29bedd0a236f79d4468b0246ea9c6c7f6a566434be6924f8d0a6fb90c1e",
+      "source_git_blob_sha": "8f35a2053ddbd42610e2e931a3d27bd93951dc1a",
+      "source_git_mode": "100644",
+      "bytes": 5438
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/test_scan_sensitive_content.py",
+      "sha256": "0796681aa9e448cf3a87373d258949e4174d61dd4bdef12d81f72cc20c836d3e",
+      "source_git_blob_sha": "7aacab2f90b82cfec332d43f774eb959dbf5725e",
+      "source_git_mode": "100644",
+      "bytes": 32269
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/test_update_lineage.py",
+      "sha256": "533a69a89919586b180d277d6630e407452b04c488de871e9a3180aeafd2b18c",
+      "source_git_blob_sha": "a9be386e1be90a7b7379e3da164b9274dd566aed",
+      "source_git_mode": "100644",
+      "bytes": 10634
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/test_utils.py",
+      "sha256": "7d0e0920c106cdfda8b738128884314d72e499255d362c8160e1d368f523a449",
+      "source_git_blob_sha": "5b66658cd224431614237c538728f5a5649a08a7",
+      "source_git_mode": "100644",
+      "bytes": 3357
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/tests/test_validate_frontmatter.py",
+      "sha256": "b3d4eb0f0f1477f6d889d5420863425071d61c8b3140eea89c886c3c628fafc6",
+      "source_git_blob_sha": "a6145f82e56f938b763d783fe16d1a0251857167",
+      "source_git_mode": "100644",
+      "bytes": 15524
+    },
+    {
+      "source_path": ".github/skills/project-planning/adr-author/uv.lock",
+      "sha256": "a543532dff7d58fa40257607963655ade6d0f4d7868300452f6158d155862dfc",
+      "source_git_blob_sha": "ae9a5002075cebcc12a44448e2d9f55251af3cc8",
+      "source_git_mode": "100644",
+      "bytes": 110420
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情绪/行为选择任务 · 被试程序（faithful 模板）</title>
+<!-- ============================================================================
+     FAITHFUL 模板 —— 行为选择范式（paired-image / forced-choice）的被试程序还原。
+     这是「行为选择」这一类范式的 faithful 模板：复制改名即用，纯数据驱动。
+
+     根本视角（务必先读 references/interactive_components.md §0「根本视角」）：
+       这台交互 = 被试当年真正在用的程序本身，不是"给观众解释实验"。还原被试当年屏上
+       所见所做（指导语 → 练习 → 正式选图 → 结束语），**纯第一人称、零结果、零旁白**。
+       一切说明 / 方法学 / 第三方旁白（被试身份、室内设置、试次总数 / 条件设计、效价定义、
+       版权声明、剔除统计）被试都看不到——不进程序，归到设计页 / slide 小注 / 讲者备注。
+       如无必要勿增实体：删到不能再删。动画只留"红框=选中"，无悬浮上浮 / 阴影 / 花哨过渡。
+
+     复制使用：
+       1. 复制本文件进 deck 的 interactive/，按交互改唯一名（如 interactive/exp_choice.html）。
+       2. 把下面 _stimuli_REPLACE.js 改成匹配本交互的唯一名（如 _stimuli_choice.js），
+          用 scripts/extract_stimuli.py --out 指向同名文件产出数据（见 _stimuli.example.js）。
+       3. 填数据：instructions / practiceTrials / trials(a,b:{armKey,src}) / endText / timing。
+          **无 norms / curve**——那是已废弃的"揭示结果"数据，结果只活在 deck 的结果页。
+
+     - @import "../tokens.css": 颜色/字体单一真源。
+     - 真实刺激外置 _stimuli_REPLACE.js（I-4）。受版权（IAPS）→ CC 代表性照片；诚实声明在观众层。
+     - speaker_sync.js + iframe_nav.js: 演讲者双屏同步 + 边界翻页。
+     ============================================================================ -->
+
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<script src="_stimuli_REPLACE.js"></script>  <!-- 占位名：复制后改名匹配本交互（如 _stimuli_choice.js）；extract_stimuli.py --out 指向同名。定义 window.DECK_STIMULI (mode:"faithful") -->
+
+<style>
+  @import "../tokens.css";
+
+  :root{
+    --fs-hero:24px; --fs-title:20px; --fs-body:18px; --fs-label:13px; --fs-note:12px;
+    --s1:8px; --s2:16px; --s3:24px;
+    --d-pos:#C8A24B; --d-neut:#5B7FA6; --d-neg:#3E7C5A;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; }
+  body{ background:var(--bg); color:var(--ink); font-family:var(--font-text); font-size:16px;
+    letter-spacing:.005em; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    height:100%; overflow:hidden; }
+  i,em{ font-style:italic; }
+
+  .stage{ height:100%; display:flex; flex-direction:column; padding:22px 52px 18px; gap:18px; }
+
+  /* ── top step bar ── */
+  .topbar{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; padding-bottom:14px; border-bottom:1px solid var(--line); }
+  .steps{ display:flex; align-items:center; }
+  .steps .stp{ display:flex; align-items:center; gap:9px; font-family:var(--font-cn); font-size:var(--fs-label); color:var(--ink-3); white-space:nowrap; transition:color .2s ease; }
+  .steps .stp .num{ width:21px; height:21px; flex:0 0 auto; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid var(--line-2); background:var(--bg); font-family:var(--font-latin); font-size:11.5px; font-weight:600; color:var(--ink-3); line-height:1; transition:background .2s ease, border-color .2s ease, color .2s ease; }
+  .steps .stp.on{ color:var(--ink); } .steps .stp.on .num{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .steps .stp.done .num{ background:var(--ink); border-color:var(--ink); color:#fff; }
+  .steps .sep{ width:16px; height:1px; background:var(--line-2); margin:0 9px; flex:0 0 auto; transition:background .2s ease; }
+  .steps .sep.done{ background:var(--ink-3); }
+
+  /* ── body: stacked scenes (clean opacity fade only — no transform) ── */
+  .body{ flex:1 1 auto; min-height:0; position:relative; }
+  .scene{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; opacity:0; pointer-events:none; transition:opacity .18s ease; }
+  .scene.on{ opacity:1; pointer-events:auto; }
+
+  /* ── 指导语（被试屏上所读） ── */
+  .instructions{ gap:20px; }
+  .insline{ font-family:var(--font-cn); font-size:var(--fs-hero); line-height:1.7; color:var(--ink); text-align:center; max-width:38em; }
+  .insline b{ color:var(--accent-deep); font-weight:600; }
+
+  /* ── trial: two images, choose one ── */
+  .pair{ display:flex; gap:40px; align-items:center; justify-content:center; }
+  .choice{ position:relative; cursor:pointer; border:2px solid var(--line-2); border-radius:12px; overflow:hidden; background:var(--surface); transition:border-color .15s ease; }
+  .choice:hover, .choice:focus-visible{ border-color:var(--accent); outline:none; }
+  .choice.sel{ border-color:var(--accent); }
+  .choice img{ display:block; width:312px; height:208px; object-fit:cover; }
+  .choice .key{ position:absolute; top:10px; left:10px; font-family:var(--font-latin); font-size:12px; font-weight:700; color:#fff; background:rgba(26,26,26,.5); border-radius:6px; padding:3px 9px; }
+  .ph{ width:312px; height:208px; display:flex; align-items:center; justify-content:center; text-align:center; padding:22px; font-family:var(--font-cn); font-size:var(--fs-note); color:var(--ink-3); line-height:1.6; white-space:pre-line; }
+
+  /* viewing (enlarged chosen image) */
+  .viewing{ display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .viewing img{ max-width:560px; max-height:380px; border-radius:12px; border:1px solid var(--line); }
+  .viewing .ph{ width:auto; min-width:420px; }
+  .vcue{ font-family:var(--font-cn); font-size:var(--fs-label); color:var(--ink-3); }
+  .vcue .s{ font-family:var(--font-latin); font-variant-numeric:tabular-nums; color:var(--ink-2); }
+
+  /* inter-trial blank */
+  .iti{ font-family:var(--font-cn); font-size:var(--fs-label); color:var(--ink-3); letter-spacing:.1em; }
+
+  /* end screen */
+  .endline{ font-family:var(--font-display); font-size:30px; color:var(--ink); letter-spacing:.005em; }
+
+  /* progress (minimal, participant-plausible) */
+  .progress{ font-family:var(--font-latin); font-size:var(--fs-note); color:var(--ink-3); font-variant-numeric:tabular-nums; letter-spacing:.06em; }
+
+  /* ── bottom nav ── */
+  .foot{ flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:18px; padding-top:2px; }
+  .nav{ appearance:none; cursor:pointer; background:var(--bg); border:1px solid var(--line-2); border-radius:999px; font-family:var(--font-cn); font-size:14.5px; color:var(--ink-2); padding:11px 24px; display:inline-flex; align-items:center; gap:.5em; line-height:1; transition:border-color .15s ease, color .15s ease; }
+  .nav:hover:not([disabled]){ border-color:var(--accent); color:var(--accent-deep); }
+  .nav[disabled]{ opacity:.34; cursor:default; }
+  .nav .ar{ font-family:var(--font-latin); font-size:16px; }
+  .nav.next{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .nav.next:hover:not([disabled]){ background:var(--accent-deep); color:#fff; }
+  .nav.next[disabled]{ background:var(--bg); border-color:var(--line-2); color:var(--ink-3); }
+  .midhint{ flex:1 1 auto; display:flex; align-items:center; justify-content:center; gap:18px; }
+  .hint{ font-family:var(--font-cn); font-size:var(--fs-note); color:var(--ink-3); text-align:center; }
+  .hint b{ color:var(--accent); font-weight:600; }
+  .skip{ appearance:none; cursor:pointer; background:transparent; border:none; font-family:var(--font-cn); font-size:var(--fs-note); color:var(--ink-3); text-decoration:underline; text-underline-offset:3px; padding:4px 6px; }
+  .skip:hover{ color:var(--accent-deep); }
+
+  .nav:focus-visible, .skip:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{ transition-duration:.001ms!important; } }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="topbar"><div class="steps" id="steps" aria-label="实验流程步骤"></div></div>
+    <div class="body" id="host"></div>
+    <div class="foot">
+      <button class="nav prev" id="btnPrev"><span class="ar">←</span>上一步</button>
+      <div class="midhint"><div class="hint" id="hint"></div><button class="skip" id="btnSkip" hidden>跳过练习 →</button></div>
+      <button class="nav next" id="btnNext">下一步<span class="ar">→</span></button>
+    </div>
+  </div>
+
+<script src="../assets/interactive_template/speaker_sync.js"></script>
+<script src="../assets/interactive_template/iframe_nav.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* ============================================================================
+     FAITHFUL driver — four steps, the participant's actual program:
+       0 指导语   on-screen instructions, exactly as read (first-person, operational only)
+       1 练习     a practice trial (just two images, choose one); skippable
+       2 正式任务  representative trials (clean images, choose → view ≤10s → next), "n / 60"
+       3 结束语   the real end screen the participant saw
+     No labels, no captions, no meta, no results. Selection = a red border, nothing fancy.
+     ============================================================================ */
+  var DATA  = window.DECK_STIMULI || {};
+  var META  = DATA.meta || {};
+  var INSTR = DATA.instructions || [];
+  var PRACT = DATA.practiceTrials || [];
+  var TRIALS= DATA.trials || [];
+  var END   = DATA.endText || "任务结束，谢谢你的参与。";
+  var VIEW_MAX = (DATA.timing && DATA.timing.viewMaxMs) || 10000;
+  var REAL_TOTAL = DATA.realTotal || TRIALS.length;
+  var DECK_ID = META.deck || "deck";
+  var MODE    = META.mode || "faithful";
+  var SYNC_ID = META.syncId || "faithful";
+  var CHANNEL = META.channel || (DECK_ID + "-sync");
+
+  /* CONTRACT for render_qa.mjs: mode "faithful" → "never show results" guard; syncChannel names BC. */
+  document.body.dataset.mode = MODE;
+  document.body.dataset.syncChannel = CHANNEL;
+
+  /* ---- state ---- */
+  var STEPS = ["指导语","练习","正式任务","结束语"];
+  var step = 0;
+  var pPick = null;          // practice choice "a"|"b"
+  var pPhase = "do";         // practice: "do" | "view"
+  var trialIdx = 0;
+  var mPhase = "do";         // main: "do" | "view" | "iti"
+  var picks = [];            // [{side}] which image enlarged (drives viewing only; never a result)
+
+  var elSteps=document.getElementById("steps"), elHost=document.getElementById("host");
+  var elPrev=document.getElementById("btnPrev"), elNext=document.getElementById("btnNext");
+  var elHint=document.getElementById("hint"), elSkip=document.getElementById("btnSkip");
+  function el(t,c){ var e=document.createElement(t); if(c) e.className=c; return e; }
+
+  function buildSteps(){ elSteps.innerHTML="";
+    STEPS.forEach(function(name,i){ if(i>0) elSteps.appendChild(el("span","sep"));
+      var st=el("span","stp"); var num=el("span","num"); num.textContent=i+1; var lb=el("span"); lb.textContent=name; st.appendChild(num); st.appendChild(lb); elSteps.appendChild(st); });
+  }
+  function paintSteps(){ var stps=elSteps.querySelectorAll(".stp"), seps=elSteps.querySelectorAll(".sep");
+    stps.forEach(function(s,i){ s.classList.toggle("on", i===step); s.classList.toggle("done", i<step); });
+    seps.forEach(function(s,i){ s.classList.toggle("done", i<step); });
+  }
+
+  /* ---- clean image (no labels, no captions — just the photo the participant saw) ---- */
+  function imgEl(opt, big){
+    if(opt && opt.src){ var img=document.createElement("img"); img.src=opt.src; img.alt=""; return img; }
+    var ph=el("div","ph"); ph.textContent=(opt&&opt.placeholder)||"（原图受版权限制，以代表条件示意）"; return ph;
+  }
+
+  /* ---- trial pair (shared by practice + main "do") ---- */
+  function buildPair(trial, progressHtml){
+    var s=el("div","scene on");
+    var pair=el("div","pair");
+    [["a","A"],["b","L"]].forEach(function(side){
+      var opt=trial[side[0]]||{};
+      var c=el("div","choice"); c.tabIndex=0; c.setAttribute("role","button"); c.setAttribute("aria-label","选择 "+side[1]);
+      c.appendChild(imgEl(opt,false));
+      var k=el("div","key"); k.textContent=side[1]; c.appendChild(k);
+      c.addEventListener("click", function(){ choose(side[0]); });
+      pair.appendChild(c);
+    });
+    s.appendChild(pair);
+    if(progressHtml){ var pr=el("div","progress"); pr.innerHTML=progressHtml; s.appendChild(pr); }
+    return s;
+  }
+  /* ---- viewing (enlarged chosen image, ≤10s) ---- */
+  function buildViewing(trial, side, onDone){
+    var s=el("div","scene on"); var v=el("div","viewing");
+    v.appendChild(imgEl((side && trial[side]) || {}, true));
+    // 倒计时：第一帧即填入文字，列高从一开始就稳定 → 消除"先偏下再上移"的回流抽搐。只显示数字。
+    var cue=el("div","vcue"); cue.innerHTML='<span class="s">'+(VIEW_MAX/1000).toFixed(0)+'</span> s'; v.appendChild(cue);
+    s.appendChild(v);
+    var t0=Date.now();
+    var timer=setInterval(function(){ var left=Math.max(0, VIEW_MAX-(Date.now()-t0));
+      cue.innerHTML='<span class="s">'+(left/1000).toFixed(0)+'</span> s';
+      if(left<=0){ clearInterval(timer); onDone(); } }, 100);
+    s.__cleanup=function(){ clearInterval(timer); };
+    return s;
+  }
+
+  /* ---- scene dispatch ---- */
+  function render(){
+    var old=elHost.firstChild; if(old && old.__cleanup) old.__cleanup();
+    elHost.innerHTML="";
+    var scene;
+    if(step===0)      scene=sceneInstructions();
+    else if(step===1) scene=scenePractice();
+    else if(step===2) scene=sceneMain();
+    else              scene=sceneEnd();
+    elHost.appendChild(scene);
+    paintSteps(); refreshNav(); paintHint();
+  }
+  function sceneInstructions(){
+    var s=el("div","scene instructions on");
+    INSTR.forEach(function(line){ var p=el("div","insline"); p.innerHTML=line; s.appendChild(p); });
+    return s;
+  }
+  function scenePractice(){
+    var t=PRACT[0]||{};
+    if(pPhase==="do")  return buildPair(t, null);   // 步骤条 + 底部提示已表明是练习，图下不再标"练习"
+    return buildViewing(t, pPick, function(){ goStep(2); });   // practice view done → main
+  }
+  function sceneMain(){
+    var t=TRIALS[trialIdx]||{};
+    if(mPhase==="do")  return buildPair(t, (trialIdx+1)+" / "+REAL_TOTAL);
+    if(mPhase==="view") return buildViewing(t, picks[trialIdx] && picks[trialIdx].side, afterView);
+    var s=el("div","scene on"); s.appendChild(el("div","iti")).textContent="· · ·";
+    var timer=setTimeout(function(){ trialIdx++; mPhase="do"; render(); sync.broadcast(); }, 700);
+    s.__cleanup=function(){ clearTimeout(timer); };
+    return s;
+  }
+  function sceneEnd(){
+    var s=el("div","scene on"); var e=el("div","endline"); e.textContent=END; s.appendChild(e); return s;
+  }
+
+  /* ---- choosing ---- */
+  function choose(side){
+    if(step===1 && pPhase==="do"){ pPick=side; pPhase="view"; render(); sync.broadcast(); return; }
+    if(step===2 && mPhase==="do"){ picks[trialIdx]={ side:side }; mPhase="view"; render(); sync.broadcast(); return; }
+  }
+  function afterView(){
+    if(trialIdx < TRIALS.length-1){ mPhase="iti"; render(); sync.broadcast(); }
+    else { goStep(3); }
+  }
+
+  /* ---- unified forward / back ---- */
+  function inDo(){ return (step===1&&pPhase==="do")||(step===2&&mPhase==="do"); }
+  function inView(){ return (step===1&&pPhase==="view")||(step===2&&mPhase==="view"); }
+  function advance(){
+    if(step===0){ goStep(1); return; }
+    if(step===1){ if(pPhase==="do") return; goStep(2); return; }     // view → main (afterView calls goStep too)
+    if(step===2){ if(mPhase==="do") return; if(mPhase==="view"){ afterView(); } return; }
+    // step 3 boundary handled by caller
+  }
+  function back(){
+    if(step===1){ if(pPhase==="view"){ pPhase="do"; render(); sync.broadcast(); } else { goStep(0); } return; }
+    if(step===2){
+      if(mPhase==="view"||mPhase==="iti"){ mPhase="do"; render(); sync.broadcast(); return; }
+      if(mPhase==="do"){ if(trialIdx>0){ trialIdx--; mPhase="do"; render(); sync.broadcast(); } else { step=1; pPhase="view"; render(); sync.broadcast(); } return; }
+    }
+    if(step===3){ goStep(2); return; }
+    // step 0 boundary handled by caller
+  }
+  function goStep(s){ if(s<0||s>3) return; step=s; render(); sync.broadcast(); }
+  function enterMainFresh(){ step=2; trialIdx=0; mPhase="do"; render(); sync.broadcast(); }
+
+  /* ---- nav state ---- */
+  function refreshNav(){
+    elPrev.disabled=false;
+    elNext.disabled = inDo();                                   // must choose first
+    elNext.innerHTML = (step===3) ? '完成<span class="ar">→</span>' : '下一步<span class="ar">→</span>';
+    elSkip.hidden = (step!==1);
+  }
+  function paintHint(){
+    var h="";
+    if(step===0) h='读完点「下一步」开始练习';
+    else if(step===1){ h = (pPhase==="do") ? '练习：<b>选一张</b>（点击 / A 左 / L 右）' : '看完按<b>空格</b>继续'; }
+    else if(step===2){ h = (mPhase==="do") ? '<b>选一张</b>你想放大看的图（A 左 / L 右）'
+      : (mPhase==="view") ? '看完按<b>空格</b>继续' : ''; }
+    else h='';
+    elHint.innerHTML=h;
+  }
+
+  /* ---- dual-screen sync ---- */
+  var sync = initDeckSync({
+    id:SYNC_ID, channel:CHANNEL,
+    serialize:function(){ return { step:step, pPick:pPick, pPhase:pPhase, trialIdx:trialIdx, mPhase:mPhase, picks:picks }; },
+    apply:function(s){ if(!s) return;
+      step=(typeof s.step==="number")?s.step:0; pPick=(s.pPick!=null?s.pPick:null); pPhase=s.pPhase||"do";
+      trialIdx=s.trialIdx||0; mPhase=s.mPhase||"do"; picks=s.picks||[]; render();
+    }
+  });
+
+  /* ---- boundary nav + buttons + keys ---- */
+  initBoundaryNav({
+    atStart:function(){ return step===0; },
+    atEnd:  function(){ return step===3; },
+    stepNext:function(){ advance(); },
+    stepPrev:function(){ back(); }
+  });
+  elNext.addEventListener("click", function(){ if(step===3) parent.postMessage({revealNav:'next'},'*'); else advance(); });
+  elPrev.addEventListener("click", function(){ if(step===0) parent.postMessage({revealNav:'prev'},'*'); else back(); });
+  elSkip.addEventListener("click", function(){ enterMainFresh(); });
+  window.addEventListener("keydown", function(ev){
+    if(inDo() && (ev.key==="a"||ev.key==="A")){ choose("a"); ev.preventDefault(); return; }
+    if(inDo() && (ev.key==="l"||ev.key==="L")){ choose("b"); ev.preventDefault(); return; }
+    if(inView() && (ev.key===" "||ev.key==="Spacebar")){ advance(); ev.preventDefault(); return; }
+  }, false);
+
+  buildSteps(); render();
+})();
+</script>
+</body>
+</html>

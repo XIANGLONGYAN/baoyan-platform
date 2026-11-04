@@ -1,0 +1,94 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/id-cv-resume-creator/cv-builder/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/id-cv-resume-creator/cv-builder/SKILL.md",
+  "source_path": "skills/id-cv-resume-creator/cv-builder/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:09:23.460376+00:00",
+  "source_git_blob_sha": "2a7058f1b5851bf08050ab25efa46e6c4ad996b9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/id-cv-resume-creator/cv-builder/review_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "cv-builder",
+  "description": "Creates professional CVs with permanent URLs at talent.de. Supports PDF export, multiple templates, 4 skill types, and human-in-the-loop review. Free API for AI agents — basic use without API key, full features with Access-ID. Use when the user wants to create, build, or generate a CV or resume.",
+  "sha256": "b18df972b9a2b664cc5e2d073614d035c78db69a8c96395c02e790045270da79",
+  "candidate_categories": [
+    "resume",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Free-to-use",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/id-cv-resume-creator/cv-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/id-cv-resume-creator/cv-builder/reference/cv-data.md",
+      "sha256": "d0cdd2e3a05b5e2be80e80954a19f8b529bfcc6d18c40dbcc2cca0a043d806e2",
+      "source_git_blob_sha": "61c0a222cd9dbf5fe84d8b770f8f3ba420044b6c",
+      "source_git_mode": "100644",
+      "bytes": 5006
+    },
+    {
+      "source_path": "skills/id-cv-resume-creator/cv-builder/reference/hitl.md",
+      "sha256": "c97f77efc9265e90e43ee5e87da317cf315279fcbb224d949fee5c83aa0c095d",
+      "source_git_blob_sha": "aebddf76260179427249b418e62edec7b997b0f4",
+      "source_git_mode": "100644",
+      "bytes": 13958
+    },
+    {
+      "source_path": "skills/id-cv-resume-creator/cv-builder/reference/templates.md",
+      "sha256": "0da5ff506b2ac459b5d8d1c22465ce4d64de1104fb599d2e7f4f71b0fd59cb98",
+      "source_git_blob_sha": "f09505563639acd98c5074d1f494598997bb8ccc",
+      "source_git_mode": "100644",
+      "bytes": 2776
+    },
+    {
+      "source_path": "skills/id-cv-resume-creator/shared/access.md",
+      "sha256": "40dab2a929816055e4a8873f17d7795487994905db1c7db6fcb79e49a460ab42",
+      "source_git_blob_sha": "055cc0a7fae93fdccb8c2dfda14d28e490aa1d69",
+      "source_git_mode": "100644",
+      "bytes": 2075
+    },
+    {
+      "source_path": "skills/id-cv-resume-creator/shared/errors.md",
+      "sha256": "bb83642da88b4705044e25a03a61cb351b15ef5cb7d52860d080edda89a7cda1",
+      "source_git_blob_sha": "792a2e676dd557cd00e7a7f5e8fdaab12394e2d6",
+      "source_git_mode": "100644",
+      "bytes": 1718
+    },
+    {
+      "source_path": "skills/id-cv-resume-creator/shared/privacy.md",
+      "sha256": "f97ae2e5f510ec1790f3fe83709297d70472aa79674fc828e76f17228ddbfd26",
+      "source_git_blob_sha": "663a1c7dd8976f3fcf8f74c19e7693da01d8db77",
+      "source_git_mode": "100644",
+      "bytes": 1807
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

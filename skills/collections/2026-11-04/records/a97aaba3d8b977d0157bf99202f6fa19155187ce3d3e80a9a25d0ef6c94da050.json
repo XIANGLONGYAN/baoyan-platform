@@ -1,0 +1,79 @@
+{
+  "id": "zsx-1215/scientific-agent-skills@390f5146bf3c1877cf15636a3dd7b775e4f0f185:skills/experimental-design/SKILL.md",
+  "repository": "zsx-1215/scientific-agent-skills",
+  "source_url": "https://github.com/zsx-1215/scientific-agent-skills/blob/390f5146bf3c1877cf15636a3dd7b775e4f0f185/skills/experimental-design/SKILL.md",
+  "source_path": "skills/experimental-design/SKILL.md",
+  "source_commit": "390f5146bf3c1877cf15636a3dd7b775e4f0f185",
+  "retrieved_at": "2026-11-04T18:33:08.678622+00:00",
+  "source_git_blob_sha": "44c17b75391bc27e4fe575e61d175bb49c8485e4",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:citation management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experimental-design",
+  "description": "Design experiments and studies BEFORE data is collected — choosing a design, randomizing, blocking, and laying out treatment combinations so results are interpretable. Use whenever someone is planning a study, asks how to assign subjects/samples to groups, mentions randomization, blocking, stratification, controls, factorial or fractional-factorial designs, design of experiments (DOE), screening many factors, response-surface optimization, crossover or repeated-measures or split-plot designs, cluster/group randomization, Latin squares, plate layouts, batch/run-order effects, replication vs. pseudoreplication, or sequential/adaptive/group-sequential designs. Trigger even for informal phrasings like \"how should I set up this experiment\", \"how do I avoid confounding\", \"what's the best way to test these 6 factors\", or \"assign these mice to conditions\". For computing the sample size or power once the design is chosen, use statistical-power; for analyzing data already collected, use statistical-analysis.",
+  "sha256": "0a314eed103a4c7505bd1fbe80c527896d80b31d5a0fd47b26ccfd1eefb8963b",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/zsx-1215/scientific-agent-skills/390f5146bf3c/skills/experimental-design/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experimental-design/references/design_types.md",
+      "sha256": "8c00ac63142f91db9e010082d491b0af25019aba0f161c72497a5df2c6ff8c55",
+      "source_git_blob_sha": "f52ebc832b1a87e9bcbebfe5e06ab3ac0f3e4eef",
+      "source_git_mode": "100644",
+      "bytes": 7323
+    },
+    {
+      "source_path": "skills/experimental-design/references/factorial_and_doe.md",
+      "sha256": "2db506065a0fd36b699ad70063ce6a099055b9e676efc36790e098ed43319e0e",
+      "source_git_blob_sha": "5f0574bb11385c349eee77395904754246cd5265",
+      "source_git_mode": "100644",
+      "bytes": 7073
+    },
+    {
+      "source_path": "skills/experimental-design/references/randomization_and_blocking.md",
+      "sha256": "b4298ef74a5c744fa986507e158fa48044f0c762c3b404c0a0b063a0dbac3dca",
+      "source_git_blob_sha": "9c9e15e06fe30b9a7f1e9c7c761df6eb86d54d23",
+      "source_git_mode": "100644",
+      "bytes": 6360
+    },
+    {
+      "source_path": "skills/experimental-design/references/sequential_and_adaptive.md",
+      "sha256": "bfffc806da8d84116535c4fd2f3b50f94e16e7addd38cca0b502c19df368b475",
+      "source_git_blob_sha": "7574996c69bbd761fa8fe27148a84eea8cff76ba",
+      "source_git_mode": "100644",
+      "bytes": 5488
+    },
+    {
+      "source_path": "skills/experimental-design/scripts/doe_designs.py",
+      "sha256": "50d9078c06c3609713ec48546f39685716757ab30a84fefe35b20883f7bf49c6",
+      "source_git_blob_sha": "036fa4315dc2ce740ededd0df110ed8763ca5a33",
+      "source_git_mode": "100644",
+      "bytes": 7812
+    },
+    {
+      "source_path": "skills/experimental-design/scripts/randomization.py",
+      "sha256": "f0cf8bf7ba27a3381366b9cf03e30506d34a70670537d046e851c340187060f8",
+      "source_git_blob_sha": "8f340eeb2080eeef94af85d2fe0265df3303f3f3",
+      "source_git_mode": "100644",
+      "bytes": 7046
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

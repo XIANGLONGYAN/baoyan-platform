@@ -1,0 +1,39 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:.agents/skills/writing-code-comments/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/writing-code-comments/SKILL.md",
+  "source_path": ".agents/skills/writing-code-comments/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:27:06.769837+00:00",
+  "source_git_blob_sha": "90129f12afa9686f204a36d27a36b330265f9c97",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "writing-code-comments",
+  "description": "Gates whether a code comment should exist and forces the ones that stay to explain why, not what. Use ALWAYS before writing or editing a comment in any language (Python, TypeScript, Go, Rust, SQL), and when reviewing a diff that adds comments. Removes the comment types that clutter the codebase: narration that restates the code, change-history and chat-context notes (\"previously did X\", \"per PR #123\", \"AI:\"), perishable measurements and current-state stamps (\"~20 min build\", \"currently\", \"today\"), commented-out code, and redundant docstrings. Keeps the ones that earn their place: a non-obvious why, a warning about a non-local consequence, a pointer to context a future reader can't reconstruct. Not for user-facing copy (see `/writing-user-facing-copy`) or commit messages.",
+  "sha256": "48472e1a84327aa53e2c510028b1bfaf22c411c70567536194e9186a371d3648",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/.agents/skills/writing-code-comments/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

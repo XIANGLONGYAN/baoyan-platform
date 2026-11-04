@@ -1,0 +1,61 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:cms-migration-checklist/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/cms-migration-checklist/SKILL.md",
+  "source_path": "cms-migration-checklist/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:22:20.199465+00:00",
+  "source_git_blob_sha": "e4c3f5e8af23a4c449deb9689212939708e7f040",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cms-migration-checklist",
+  "description": "Gated checklist and working method for migrating a WordPress site to Next.js with a Payload CMS admin — audit, owner decisions, HTML→Lexical conversion, idempotent import and reconciliation, URL/SEO parity, editorial admin, security probes, self-hosted deploy, DNS cutover, rollback and the first week after. Use this whenever someone is planning, building, reviewing or launching a WordPress → Payload (or WordPress → headless Next.js) migration, even if they only ask one slice of it. Includes a setup mode that interviews the user about the old site and goals and writes a migration brief — \"set up a migration for example.com\", \"are we ready to cut over?\", \"how do I know the import didn't lose anything?\", \"what should I audit in the WP database first?\", \"replace wp-admin with Payload\", \"move off WordPress\", \"migration plan for our blog\", \"will old URLs still work?\".",
+  "sha256": "4c717ed964fcc2e4f6cc7706c71019d3c0ba3789b307f6940575505b2f124059",
+  "candidate_categories": [
+    "interview",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/cms-migration-checklist/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cms-migration-checklist/references/cutover-runbook.md",
+      "sha256": "d4fa00c25a5962495b7725554354e99ba68ef801200e323a73605e4e1f811e5c",
+      "source_git_blob_sha": "29f3dfd1c7a34c67f9750462ddc742156daf75d8",
+      "source_git_mode": "100644",
+      "bytes": 2355
+    },
+    {
+      "source_path": "cms-migration-checklist/references/pitfalls.md",
+      "sha256": "d72d10697802d6f7bda05e06a5caf21ef38e89256080a928f4b968871a7f1852",
+      "source_git_blob_sha": "cf16278fdc939eb978c46c778317574a3d19f5d7",
+      "source_git_mode": "100644",
+      "bytes": 6268
+    },
+    {
+      "source_path": "cms-migration-checklist/references/setup.md",
+      "sha256": "c8d44b74f7faf3b90082d19dcd41f42c13f604ec0efe1ce1cb6ba256bbc6afc1",
+      "source_git_blob_sha": "1525d2d3264b75a93040e08f6870cb03963592f7",
+      "source_git_mode": "100644",
+      "bytes": 6949
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

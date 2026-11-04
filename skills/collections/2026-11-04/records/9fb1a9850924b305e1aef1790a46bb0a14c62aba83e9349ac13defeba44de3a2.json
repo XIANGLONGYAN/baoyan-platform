@@ -1,0 +1,95 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:synthetic-session-generator/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/synthetic-session-generator/SKILL.md",
+  "source_path": "synthetic-session-generator/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T15:24:19.653108+00:00",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "synthetic-session-generator",
+  "description": "This skill should be used to generate realistic, persona-consistent synthetic coaching and therapy session transcripts for evals, demos, and training data. It produces fictional but believable coach/client (or therapist/client) dialogue grounded in a chosen modality (ICF/GROW coaching, CBT, IFS parts work, ACT/motivational interviewing) and exports to Fathom/Granola transcript style, plain dialogue, structured JSON, or Obsidian markdown. Triggers on requests like \"generate a synthetic coaching session\", \"make fake therapy transcripts for evals\", \"create demo session transcripts\", \"synthetic CBT dialogue\", \"persona-consistent coaching transcript\", \"test data for my session summarizer\", or \"mock coaching call\".",
+  "sha256": "0aa52aab8360afa2afa19feb0a4948f6d33f276f68c32d5b1f09a3cf4aef1631",
+  "candidate_categories": [
+    "interview",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/synthetic-session-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "synthetic-session-generator/README.md",
+      "sha256": "54fb315b45bd6eb608a6ed815c08d10078f1b7782f8c593ad14ba95e52005ddd"
+    },
+    {
+      "source_path": "synthetic-session-generator/assets/templates/example_fathom.txt",
+      "sha256": "4f7ef425fa1f50c262cd7add1d7aa0762d54b50f4d2f78123dfeee52915b06b7"
+    },
+    {
+      "source_path": "synthetic-session-generator/assets/templates/example_markdown.md",
+      "sha256": "afe66cdd0a3b581fec19166a32342fb22c84ec03fe10bf143731c7cce89f9405"
+    },
+    {
+      "source_path": "synthetic-session-generator/assets/templates/example_plain.md",
+      "sha256": "2261f4538115df5e3c8da79ede6f8379a34c473087846956ea2d60554ac770bc"
+    },
+    {
+      "source_path": "synthetic-session-generator/assets/templates/example_session.json",
+      "sha256": "2a5aa1b9b72528c7a29b2d8ed9bd259e1885caab0b8d3166fd1037d0465ef56f"
+    },
+    {
+      "source_path": "synthetic-session-generator/references/modalities.md",
+      "sha256": "b39476512e15d8d5a66fe03885849d8a79829383cd264074ada7befb2a336fb3"
+    },
+    {
+      "source_path": "synthetic-session-generator/references/personas.md",
+      "sha256": "4e82fe75d641e77d3348c78bd7fd7c12106302680abf5796a7dee9ccca5f6854"
+    },
+    {
+      "source_path": "synthetic-session-generator/references/realism_guide.md",
+      "sha256": "4ec80dd0ecd860ec107898deeba405704e4ed89569d9149b15729c2759f43038"
+    },
+    {
+      "source_path": "synthetic-session-generator/screenshot.png",
+      "sha256": "c56bdd1bc1c14dd61c7582e8f170184c88e2cf66edaab510cfe17a0838d94e02"
+    },
+    {
+      "source_path": "synthetic-session-generator/scripts/_common.py",
+      "sha256": "9754c13bd9aa4b23787f9188388415a2d67085c708113da986908e97ad5aaaf9"
+    },
+    {
+      "source_path": "synthetic-session-generator/scripts/convert_format.py",
+      "sha256": "c920f284a7e133cc9fc2814eb1ce5c34480fbbfe09be0b118352317d8a03b2d1"
+    },
+    {
+      "source_path": "synthetic-session-generator/scripts/make_card.py",
+      "sha256": "21ad1bc9d4655eff6cbc85b8aad8f45a773bab36061c33fdacf0379be21b1d20"
+    },
+    {
+      "source_path": "synthetic-session-generator/scripts/scaffold_session.py",
+      "sha256": "ad8facf77c5ee1d30cfb3461a451fb8bb55d8ddd597e611285236970d4d65b6b"
+    },
+    {
+      "source_path": "synthetic-session-generator/scripts/setup_config.py",
+      "sha256": "75f348d58214272da2c5d92ad983a6db6ff7c88f63b0c571ba23d94ff22b2bce"
+    }
+  ],
+  "source_git_blob_sha": "13735959ac1a3daf60952d2355971186d1ddc9a6",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,99 @@
+{
+  "id": "rka-project/rka-core@6aba3a35822352b6435663d772c1d8917a17aa71:rka/skills/brain/SKILL.md",
+  "repository": "rka-project/rka-core",
+  "source_url": "https://github.com/rka-project/rka-core/blob/6aba3a35822352b6435663d772c1d8917a17aa71/rka/skills/brain/SKILL.md",
+  "source_path": "rka/skills/brain/SKILL.md",
+  "source_commit": "6aba3a35822352b6435663d772c1d8917a17aa71",
+  "retrieved_at": "2026-11-04T16:13:45.496725+00:00",
+  "source_git_blob_sha": "798f205eec5306edfbacbacd6b689144d8ffc014",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 21,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "rka-brain",
+  "description": "Strategic AI for RKA-managed research projects. Interprets evidence, maintains the research graph, makes decisions, and directs the Executor. Load on session start, before presenting decisions to the PI, or when reasoning about provenance.",
+  "sha256": "6cd2b16af292c28114a7eb08b32409066dd9e138a452fcfbf4bfc08bb748e896",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "rka/skills/executor/SKILL.md",
+    "rka/skills/pi/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/rka-project/rka-core/6aba3a358223/rka/skills/brain/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "rka/skills/brain/architecture.md",
+      "sha256": "ad2d86f632f6952640e4bddb7055deeb17691bc82bef5cfa5fb168bf5c275109",
+      "source_git_blob_sha": "7a43e281cdd16f8452598e061a9d6bd5aff404ac",
+      "source_git_mode": "100644",
+      "bytes": 11358
+    },
+    {
+      "source_path": "rka/skills/brain/decision_ux.md",
+      "sha256": "736225d0e61b702770e5f17fff3024be52df921d97444d5ace596856b836a031",
+      "source_git_blob_sha": "d94403fba0a201d717c2e2ca804343e5b9cc35b8",
+      "source_git_mode": "100644",
+      "bytes": 14315
+    },
+    {
+      "source_path": "rka/skills/brain/examples.md",
+      "sha256": "fb80d6d32e9ba452c144e643e1401a67cf760778df4d3e0773713a2c57d66696",
+      "source_git_blob_sha": "ec77ee78f5aaa2d8982cd1e274c23d09d4b269c4",
+      "source_git_mode": "100644",
+      "bytes": 9598
+    },
+    {
+      "source_path": "rka/skills/brain/templates/README.md",
+      "sha256": "71bee7f69e7dfc223567e0ea54e94fdc454e41f90acdc0fcaa696168c6e3df55",
+      "source_git_blob_sha": "648ef6bd80d12fb4ae1ee02bb2576e7610d8ff7a",
+      "source_git_mode": "100644",
+      "bytes": 6277
+    },
+    {
+      "source_path": "rka/skills/brain/templates/gap-note.md",
+      "sha256": "907812c0177c316533e904cf1c8c9b7692e29a4b07666a480b389f218972c725",
+      "source_git_blob_sha": "d211d0edaeccec8597ba6690b282d9d065b4ffa9",
+      "source_git_mode": "100644",
+      "bytes": 7203
+    },
+    {
+      "source_path": "rka/skills/brain/templates/hypothesis-test.md",
+      "sha256": "e10ee4b4f8b5f4af47fbdcfc975564c101a3fe0c2d37de5ce80d8d5e268d9e3c",
+      "source_git_blob_sha": "88d00d8458ab41bef8fd4a69b8e211dfd4b47d14",
+      "source_git_mode": "100644",
+      "bytes": 7152
+    },
+    {
+      "source_path": "rka/skills/brain/templates/stop-pivot-note.md",
+      "sha256": "2c938ed35092d638d7741c3a8864e138857789acabcfb619be93e421885991f9",
+      "source_git_blob_sha": "139a61403a70c9b54447825df98592aadf7e8c97",
+      "source_git_mode": "100644",
+      "bytes": 8953
+    },
+    {
+      "source_path": "rka/skills/brain/workflows.md",
+      "sha256": "a9670ae2f2dbdd7a54ecbfc457bfa9323618e44cb1e6a4d31ca4e6c6590e6c7d",
+      "source_git_blob_sha": "d4b27a934d8efe4dc037336c4984004821cc9b78",
+      "source_git_mode": "100644",
+      "bytes": 33839
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

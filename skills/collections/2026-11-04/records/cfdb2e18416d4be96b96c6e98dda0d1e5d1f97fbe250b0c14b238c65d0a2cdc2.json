@@ -1,0 +1,90 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/ai-news-pusher/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/ai-news-pusher/SKILL.md",
+  "source_path": "data/ai-news-pusher/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T16:36:27.917098+00:00",
+  "source_git_blob_sha": "ba922dc9e5c05a84ebc9929693accd86af755efd",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page1",
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ai-news-pusher-v2",
+  "description": "AI新闻自动获取与推送Skill v2.1。支持Tavily、Brave、RSS多新闻源聚合，无需API Key即可使用RSS源。修复了v2.0的所有实现问题，支持真正的Feishu webhook推送。当用户需要获取AI行业最新动态、自动化新闻推送、多源新闻聚合时触发此Skill。",
+  "sha256": "72e38f4a315592c27dc586039aa1ab22621ec51bddf2605df7677378d0224518",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/ai-news-pusher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/ai-news-pusher/scripts/fetch_ai_news.py",
+      "sha256": "3178afa8d2ce3b9604c9a0a753b6453510fb6ed090a95c5919964ca62ad90024",
+      "source_git_blob_sha": "46617c043b1088d397e81fc5068a2ddd52e28e02",
+      "source_git_mode": "100755",
+      "bytes": 10483
+    },
+    {
+      "source_path": "data/ai-news-pusher/scripts/news_sources.py",
+      "sha256": "7507c8ce184fe429ac423ef9bbf3ba6092b0c1ab47fe5d75f5334eace6c3f321",
+      "source_git_blob_sha": "e13dc2ae38c3ea6d92dc2a3c6e3ac9e1ad3c2037",
+      "source_git_mode": "100755",
+      "bytes": 10979
+    },
+    {
+      "source_path": "data/ai-news-pusher/scripts/push_to_feishu.py",
+      "sha256": "fe27dcb0a7107159658025f6174da81eee4cea3f57d54bd17e636ca0b052e822",
+      "source_git_blob_sha": "4008faa56cb43987781f2c48fdb49ab9270e769e",
+      "source_git_mode": "100755",
+      "bytes": 9181
+    },
+    {
+      "source_path": "data/ai-news-pusher/scripts/schedule_push.py",
+      "sha256": "dc661539c13f93bd195fb56c3b1735b9ecf49da7e94b2874ebf531c683f553c1",
+      "source_git_blob_sha": "19c65f988bb1755d2d82b95983081b88084edeeb",
+      "source_git_mode": "100755",
+      "bytes": 4764
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

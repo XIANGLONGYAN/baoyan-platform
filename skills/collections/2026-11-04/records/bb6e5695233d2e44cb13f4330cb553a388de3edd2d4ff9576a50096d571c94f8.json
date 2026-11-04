@@ -1,0 +1,63 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/convert-word-to-md/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/convert-word-to-md/SKILL.md",
+  "source_path": "skills/convert-word-to-md/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T17:23:22.947955+00:00",
+  "source_git_blob_sha": "482778eaa29eb9aa228268b478b566bee9661884",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "convert-word-to-md",
+  "description": "Converts Word (.docx) documents into Markdown so their contents can be accurately analyzed, summarized, searched, or extracted from. Use this skill whenever the user shares, references, or asks about a .docx file — even if they don''t say \"convert\" or \"markdown\" explicitly. This includes requests to \"read\", \"summarize\", \"review\", \"extract data from\", \"compare\", or \"analyze\" a Word document, resume, report, contract, or proposal. Always run the bundled conversion script to produce Markdown first; do not attempt to parse .docx content directly or write ad-hoc conversion code. Also use this skill for batch requests involving a whole folder of Word documents. IMPORTANT: When the user references a folder or set of documents containing multiple file types (.pdf, .docx, .xlsx), invoke ALL three sibling skills — convert-pdf-to-md, convert-word-to-md, and convert-excel-to-md — so no file type is silently skipped.",
+  "sha256": "dde993754e47ebccf30b540b98f9555936d44a5e40c9c70d83d296e03e60785e",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "resume",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/convert-word-to-md/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/convert-word-to-md/references/setup.md",
+      "sha256": "9c7d8ed7aba7f5244dfa64b8c651cf6c2f5ef27761dff5d908fc3069a0915f8e",
+      "source_git_blob_sha": "c8fac5ea9fb4c075fa96ab6ab247041790bf205e",
+      "source_git_mode": "100644",
+      "bytes": 2291
+    },
+    {
+      "source_path": "skills/convert-word-to-md/scripts/convert_word_to_md.py",
+      "sha256": "b2478a03e2939f9d826143856f2595d57392d6b1d624ac8612e417f95b34ff72",
+      "source_git_blob_sha": "4723fa630d28505d73f3c7c1bf1d797082f57ebd",
+      "source_git_mode": "100644",
+      "bytes": 10953
+    },
+    {
+      "source_path": "skills/convert-word-to-md/scripts/requirements.txt",
+      "sha256": "8d43ce25284c8a786d24f8c873ea1cbc9ccd638b83b259b334081994037ea145",
+      "source_git_blob_sha": "47a07c70273fadbcecd8ba46bfcc3941cfa93b45",
+      "source_git_mode": "100644",
+      "bytes": 24
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

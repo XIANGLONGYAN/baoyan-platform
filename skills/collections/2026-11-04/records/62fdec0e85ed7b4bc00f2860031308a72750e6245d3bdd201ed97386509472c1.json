@@ -1,0 +1,88 @@
+{
+  "id": "Varnan-Tech/opendirectory@caac7cda5621e289591e4e74b400e66ac72ad25b:skills/yc-intent-radar-skill/yc-jobs-scraper/SKILL.md",
+  "repository": "Varnan-Tech/opendirectory",
+  "source_url": "https://github.com/Varnan-Tech/opendirectory/blob/caac7cda5621e289591e4e74b400e66ac72ad25b/skills/yc-intent-radar-skill/yc-jobs-scraper/SKILL.md",
+  "source_path": "skills/yc-intent-radar-skill/yc-jobs-scraper/SKILL.md",
+  "source_commit": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+  "retrieved_at": "2026-11-04T18:31:28.389570+00:00",
+  "source_git_blob_sha": "e0f2d2e49931cb6082985a3dcaeb0f54dac7d1ed",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 691,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "yc-jobs-scraper",
+  "description": "Scrape daily job listings from YCombinator's Workatastartup platform without duplicates. Use this skill when asked to scrape YC jobs, update the YC companies list, or retrieve the latest startup jobs. It handles authentication, extracts company slugs via Inertia.js JSON payloads, falls back to public YC job pages when necessary, and maintains a local SQLite database to track historical jobs and prevent duplicates.",
+  "sha256": "af8bd65e68b5639bb42583e06bfa107389cb7062dbce80e46aee8c3882613134",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Varnan-Tech/opendirectory/caac7cda5621/skills/yc-intent-radar-skill/yc-jobs-scraper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/yc-intent-radar-skill/yc-jobs-scraper/.gitignore",
+      "sha256": "b4408d23dba5bed71afa77dd0831824e1590595b9b1881f94176bbb72c2109eb",
+      "source_git_blob_sha": "7227336ebbcd8abc31c551404f79bf768b285f35",
+      "source_git_mode": "100644",
+      "bytes": 321
+    },
+    {
+      "source_path": "skills/yc-intent-radar-skill/yc-jobs-scraper/scripts/auth.js",
+      "sha256": "9987bddc80abacfee93068f6239cde920145f0ea11d8ead60beab840bc12070d",
+      "source_git_blob_sha": "f594291291474c325a33737d536248f97222b471",
+      "source_git_mode": "100644",
+      "bytes": 1114
+    },
+    {
+      "source_path": "skills/yc-intent-radar-skill/yc-jobs-scraper/scripts/db.js",
+      "sha256": "8eed2221f82dc9def7d457a09ffefe62f7392f954902a3ad81eb61115bb0ae39",
+      "source_git_blob_sha": "332c702fbdfbc77c860dc4717efac2fc50188813",
+      "source_git_mode": "100644",
+      "bytes": 1636
+    },
+    {
+      "source_path": "skills/yc-intent-radar-skill/yc-jobs-scraper/scripts/export_radar_candidates.js",
+      "sha256": "b5c17c8b615f3572ac8d5ddc256f3449ed2b68c8f5877416922beb40493092d4",
+      "source_git_blob_sha": "5fcfd1597b4bcd13e3032dbff8c85a414f47b5af",
+      "source_git_mode": "100644",
+      "bytes": 1146
+    },
+    {
+      "source_path": "skills/yc-intent-radar-skill/yc-jobs-scraper/scripts/package-lock.json",
+      "sha256": "828894424960008dc3f97393030121ab71cb8ad9be1d556d38c4cf574dfb7eba",
+      "source_git_blob_sha": "2a83d59259569c9fb30048317a607e01844e787d",
+      "source_git_mode": "100644",
+      "bytes": 55074
+    },
+    {
+      "source_path": "skills/yc-intent-radar-skill/yc-jobs-scraper/scripts/package.json",
+      "sha256": "32cb8ad4822f9bb434b0de14701ce8e103589b61650f66ccff6e1cc9759c1a7f",
+      "source_git_blob_sha": "ac15d43c8948e820216ee9531b9cb01869417a53",
+      "source_git_mode": "100644",
+      "bytes": 287
+    },
+    {
+      "source_path": "skills/yc-intent-radar-skill/yc-jobs-scraper/scripts/scraper.js",
+      "sha256": "bf0617148d154e8a1d6b1c841bb9f8af89949c76f231b0af4ee719fa1c341bb9",
+      "source_git_blob_sha": "7b16e835fa78c266d9675ec3d08529b31caec134",
+      "source_git_mode": "100644",
+      "bytes": 8451
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

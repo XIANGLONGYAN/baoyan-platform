@@ -1,0 +1,69 @@
+{
+  "id": "alchaincyf/huashu-skills@7de517aa12f61ff31c46f1591fbeaf865160d69f:huashu-md-to-pdf/SKILL.md",
+  "repository": "alchaincyf/huashu-skills",
+  "source_url": "https://github.com/alchaincyf/huashu-skills/blob/7de517aa12f61ff31c46f1591fbeaf865160d69f/huashu-md-to-pdf/SKILL.md",
+  "source_path": "huashu-md-to-pdf/SKILL.md",
+  "source_commit": "7de517aa12f61ff31c46f1591fbeaf865160d69f",
+  "retrieved_at": "2026-11-04T16:08:39.958085+00:00",
+  "source_git_blob_sha": "2b366c1c09418d0912a09784c907d90c1c4f1307",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2201,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "huashu-md-to-pdf/图片/架构图.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "huashu-md-to-pdf/assets/arch.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "huashu-md-to-pdf",
+  "description": "将 Markdown 文档转换为专业的 PDF 白皮书，采用苹果设计风格。 支持完整的 Markdown 语法（代码块、表格、引用、列表等）。 自动生成封面、目录、页眉页脚。 使用场景：技术文档、白皮书、教程、报告等需要专业排版的 Markdown 文档。",
+  "sha256": "6accb3d469acb25df481e7bf0b44f4dd64b8cba8220f7f640f9f3c790cf1a43d",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/alchaincyf/huashu-skills/7de517aa12f6/huashu-md-to-pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "huashu-md-to-pdf/EXAMPLES.md",
+      "sha256": "2adb96acbcf17f0ec89bac69b725cd7efef2395393b000c4c025285c68e094ab",
+      "source_git_blob_sha": "acc4a1ec4f9fdd597ba761c23bceec75a6427ed1",
+      "source_git_mode": "100644",
+      "bytes": 3803
+    },
+    {
+      "source_path": "huashu-md-to-pdf/README.md",
+      "sha256": "e3ea879e63c8ff1f381816fd990da9005c4890ea1d8908413936c2d9aa7ce3af",
+      "source_git_blob_sha": "f3a4db42d245eec973a1ba22fe5dfb7906159085",
+      "source_git_mode": "100644",
+      "bytes": 2197
+    },
+    {
+      "source_path": "huashu-md-to-pdf/scripts/convert.py",
+      "sha256": "5caffc3122df3ab92561c0cc68e9a2025ef16b0ff033a361347365635c468d66",
+      "source_git_blob_sha": "419d41670edfb8e1722dc35f63fd93a4b4641f21",
+      "source_git_mode": "100755",
+      "bytes": 19021
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,89 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/earnings-calendar/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/earnings-calendar/SKILL.md",
+  "source_path": "skills/earnings-calendar/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:51:24.818689+00:00",
+  "source_git_blob_sha": "4b3fac027d0308aecf999e11235d5341d7d7c1b8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "earnings-calendar",
+  "description": "This skill retrieves upcoming earnings announcements for US stocks using the Financial Modeling Prep (FMP) API. Use this when the user requests earnings calendar data, wants to know which companies are reporting earnings in the upcoming week, or needs a weekly earnings review. The skill focuses on mid-cap and above companies (over $2B market cap) that have significant market impact, organizing the data by date and timing in a clean markdown table format. Supports multiple environments (CLI, Desktop, Web) with flexible API key management.",
+  "sha256": "29873fb5a68c7c1fe60447b1555a028eed2162a0afda6451b972a895edc75c6e",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/earnings-calendar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/earnings-calendar/_meta.json",
+      "sha256": "3bb4da2c664a352de2171097168a838500f2dd7f2815d17a78689e80578e293f",
+      "source_git_blob_sha": "afca0512f61f022521782b8590432d5dfccdc2cb",
+      "source_git_mode": "100644",
+      "bytes": 298
+    },
+    {
+      "source_path": "skills/earnings-calendar/assets/earnings_report_template.md",
+      "sha256": "e810618ebe0c3443a968e30fcddc3d22ddc8547a76b55067a8e08dff892f1506",
+      "source_git_blob_sha": "488deae91c3a1bb42d56110b4e9903fcacd24ebf",
+      "source_git_mode": "100644",
+      "bytes": 3617
+    },
+    {
+      "source_path": "skills/earnings-calendar/earnings_calendar_2025-11-02.md",
+      "sha256": "3865d06f03293a3a070503e775af9aab9d5874e31fe21515b5d25f32ec450346",
+      "source_git_blob_sha": "3665ba631633117f2e5f952d3a9d5f6468d6a4fc",
+      "source_git_mode": "100644",
+      "bytes": 24570
+    },
+    {
+      "source_path": "skills/earnings-calendar/references/fmp_api_guide.md",
+      "sha256": "26950e10284614c88f1fa3e4575797ffd732a4a336aa91137c7d39daa5b5b262",
+      "source_git_blob_sha": "9629b766d1154fae63f76f1de5e86cda481fdf22",
+      "source_git_mode": "100644",
+      "bytes": 16701
+    },
+    {
+      "source_path": "skills/earnings-calendar/scripts/fetch_earnings_fmp.py",
+      "sha256": "5af417c99dbab0a9a06a5925c50032768f95106d873a699e2c28b746fe46b403",
+      "source_git_blob_sha": "858981f9aef56f3eb30f7f4c46df8a53978b2c1e",
+      "source_git_mode": "100644",
+      "bytes": 14699
+    },
+    {
+      "source_path": "skills/earnings-calendar/scripts/generate_report.py",
+      "sha256": "8fb6784d5207cdc9bb13537a44ac0684b545751cd7e7e191aa8339272469ffc4",
+      "source_git_blob_sha": "2d4bc3b4912ecc1b917f601499403d4971f6ce10",
+      "source_git_mode": "100644",
+      "bytes": 11489
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

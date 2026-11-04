@@ -1,0 +1,244 @@
+{
+  "id": "EvoScientist/EvoSkills@4889c2270af5f9a7658bb6a6709bf37040902006:skills/paper-navigator/SKILL.md",
+  "repository": "EvoScientist/EvoSkills",
+  "source_url": "https://github.com/EvoScientist/EvoSkills/blob/4889c2270af5f9a7658bb6a6709bf37040902006/skills/paper-navigator/SKILL.md",
+  "source_path": "skills/paper-navigator/SKILL.md",
+  "source_commit": "4889c2270af5f9a7658bb6a6709bf37040902006",
+  "retrieved_at": "2026-11-04T16:09:36.370282+00:00",
+  "source_git_blob_sha": "a7dcd164150ba294d01b38f3e49f75e7c55574f2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 483,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:planning:task planning"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-navigator",
+  "description": "Find and read academic papers (S2 + arXiv). Disambiguate ambiguous queries, search by keyword + citation graph + recommendations + snippets, judge relevance against an authored rubric, and read with L1/L2/L3 strategy. Trigger phrases: find papers, search papers, related work, citation analysis, recent advances, read this paper, baseline with code. Do NOT use for: survey reports (research-survey), idea generation (research-ideation), Related Work sections (paper-writing).",
+  "sha256": "d260fc42c68e41aafd38b93e8765a289b72564bcbf1223204b470218d16061bb",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EvoScientist/EvoSkills/4889c2270af5/skills/paper-navigator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-navigator/assets/paper-summary-template.md",
+      "sha256": "29b59f5c8f4009113fe3ff6383111734d3df512986374b3b61836c7e4a0fb5f7",
+      "source_git_blob_sha": "ea42124c4a379273dd3db697a16db1a838f38b3a",
+      "source_git_mode": "100644",
+      "bytes": 992
+    },
+    {
+      "source_path": "skills/paper-navigator/references/api-reference.md",
+      "sha256": "44158bd6522ded4b74c1a3af8033ce8b9217b85acbd51da259b1c2b14d157b45",
+      "source_git_blob_sha": "c607b77a233356ef3b06bfedd206a165b4a67b96",
+      "source_git_mode": "100644",
+      "bytes": 4400
+    },
+    {
+      "source_path": "skills/paper-navigator/references/arxiv-categories.md",
+      "sha256": "b7b3094b69f961baa71fb2c2ae8e53285022c4d1e36df063b8f593ccc1ee1148",
+      "source_git_blob_sha": "aa7fc5bf5b645b626f6de50e10288449d4805041",
+      "source_git_mode": "100644",
+      "bytes": 1911
+    },
+    {
+      "source_path": "skills/paper-navigator/references/disambiguation.md",
+      "sha256": "e8a5cf6d21b1a7017626dcadcac724e9e8bd3c36844ab81799f4ffe6d2532456",
+      "source_git_blob_sha": "988627ef56b05f3b9eb6e15551698dcfe0b02217",
+      "source_git_mode": "100644",
+      "bytes": 2178
+    },
+    {
+      "source_path": "skills/paper-navigator/references/env-vars.md",
+      "sha256": "69e331d70d4de7de3b5ddfc967825ec9ad0d6baa03a7f3db25a6ea7a039bd1ca",
+      "source_git_blob_sha": "e2d3967571afdb2776f6bbd5bd106d0f3d249bb5",
+      "source_git_mode": "100644",
+      "bytes": 3319
+    },
+    {
+      "source_path": "skills/paper-navigator/references/iterative-collection.md",
+      "sha256": "9d012166273fff12a3adce13708a6e13c6fed4576f965d89ca7f3152b99b53f8",
+      "source_git_blob_sha": "069b211ff107ea3fbf1c4600c7be9595f8ee6061",
+      "source_git_mode": "100644",
+      "bytes": 11430
+    },
+    {
+      "source_path": "skills/paper-navigator/references/output-formats.md",
+      "sha256": "c672d178140ce2b97078f9fc2051a544f4bbc1c5b8ab1a062204f0d67eeeb2c4",
+      "source_git_blob_sha": "71a3da491489ac71d74485334159f1e517d9a928",
+      "source_git_mode": "100644",
+      "bytes": 2608
+    },
+    {
+      "source_path": "skills/paper-navigator/references/reading-strategy.md",
+      "sha256": "6d064d75f11fc527e3600b3a7e8bb8bc7ed372dcdd8d84e98df552bc102451dc",
+      "source_git_blob_sha": "a496fc407b6541a7d6a91f96cb6ad13b6e3a388a",
+      "source_git_mode": "100644",
+      "bytes": 4135
+    },
+    {
+      "source_path": "skills/paper-navigator/references/search-principles.md",
+      "sha256": "223a916b2caeca220a0fb2d2ed6a469e92cc8836b97d343f63aaa3b2130afea8",
+      "source_git_blob_sha": "8c4103b8ca9e66c26f67a03de45177a05a83d7b9",
+      "source_git_mode": "100644",
+      "bytes": 13920
+    },
+    {
+      "source_path": "skills/paper-navigator/requirements.txt",
+      "sha256": "1392608de0bb1b053505e162246258df7c0216f25c7bee361018bbb0066c1a82",
+      "source_git_blob_sha": "8c1b49d606b09020958641ad464d5e846a15693a",
+      "source_git_mode": "100644",
+      "bytes": 26
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/arxiv_monitor.py",
+      "sha256": "66bc846afc4c5a06aa8239e4b184adad44b29d2c879d81d6bc634123f4ac535d",
+      "source_git_blob_sha": "3bea4b8ce0477440ffc639528fdedc47264080c7",
+      "source_git_mode": "100644",
+      "bytes": 5242
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/author_search.py",
+      "sha256": "0b6a8921ecdff0a8389ef7d788112ee98aad2ea8110b7417d012aa8100d649ce",
+      "source_git_blob_sha": "45c0480ccdd9583afe701d18d696e650fc5a9b4c",
+      "source_git_mode": "100644",
+      "bytes": 3987
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/citation_traverse.py",
+      "sha256": "8e6e7256dd88b2758eea68b4ac1311cb9f3d2229997a804282143e7b349ea47e",
+      "source_git_blob_sha": "02952f59c7bdb3701f48065fe87994ec2929b382",
+      "source_git_mode": "100644",
+      "bytes": 20543
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/dataset_search.py",
+      "sha256": "902e9c25395bd666601ed0bc852a7f1bb7e7a975415c3789d8af9b4cf3ee25ba",
+      "source_git_blob_sha": "169510815420da549cc72fb8813225eec0e53a45",
+      "source_git_mode": "100644",
+      "bytes": 3138
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/deepxiv_client.py",
+      "sha256": "5d60b4946173adb28d8ff07356ea2cf761949ab92217acdedbc6596c0e8e15e5",
+      "source_git_blob_sha": "88ff31daf370294c7dd0db5129c4cf3518e55940",
+      "source_git_mode": "100644",
+      "bytes": 5028
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/download_paper.py",
+      "sha256": "40a9f7f0db6ac5767e5448c5ff0db0e04661afb8f4de081f134062115977b7bc",
+      "source_git_blob_sha": "521153a7744c841e8dd65136d3b20e1a8563693c",
+      "source_git_mode": "100644",
+      "bytes": 9081
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/fetch_paper.py",
+      "sha256": "f01ebdc99825d8a21666c20b6a52bf0e79a501ddb0546140aef574c97c400f47",
+      "source_git_blob_sha": "59305c0aa88b739570c865967a14c2c5d27019aa",
+      "source_git_mode": "100644",
+      "bytes": 11256
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/find_code.py",
+      "sha256": "90001df3a2e61875785583273a55233d66b69f57a0e22be28620450827055fc2",
+      "source_git_blob_sha": "2f1e45a7ee051a31da61bd3efbf37c180b0f1df8",
+      "source_git_mode": "100644",
+      "bytes": 5620
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/github_search.py",
+      "sha256": "1ffce607060454716bee2a1ce72f049f7df1aec29d01f75f34b2a2590e9051ac",
+      "source_git_blob_sha": "5a2b89f477534bae158c0a81494de4e42221c43d",
+      "source_git_mode": "100644",
+      "bytes": 2963
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/library_search.py",
+      "sha256": "2fcafbeeaccd3cbdb504c04fd56f3375dc5d9d2cc588d844d6213b1b5e7ff1b9",
+      "source_git_blob_sha": "5e3e0d88015f5126ab0816e52d61f6e8ee374661",
+      "source_git_mode": "100644",
+      "bytes": 4867
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/literature_report.py",
+      "sha256": "160257427759d61ab8929a5ce9041b1a3bfc02765b8cee614060333d22f0031e",
+      "source_git_blob_sha": "bdd83c01a17e0bb84e4e930529e93c8b3bfdfd3b",
+      "source_git_mode": "100644",
+      "bytes": 16549
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/match_paper_by_title.py",
+      "sha256": "d2fab5d6d6e9606a0d6f1d68eb5cbc6bf91e32bd956e0b9a3000d2a10b3dd140",
+      "source_git_blob_sha": "ea46336194f2d4578b8b6cf2915a56e6781eda18",
+      "source_git_mode": "100644",
+      "bytes": 11001
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/recommend.py",
+      "sha256": "cee7fb992f2e9322b02ee489a5e50fecd39b0d6047ce77e22a6b8377d1dbf22f",
+      "source_git_blob_sha": "392ca6cb2b5811f35c5234f106b7dd18114eb854",
+      "source_git_mode": "100644",
+      "bytes": 5521
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/saturation.py",
+      "sha256": "ca5bf49121e5fbcd8329fc48873eca8f2ae2888b226bfb7940aa46eb30611f8c",
+      "source_git_blob_sha": "e2e5bbd1f9314776d5b312ff4d5ca55220e66944",
+      "source_git_mode": "100644",
+      "bytes": 14615
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/scholar_search.py",
+      "sha256": "e16b5a292c82dc9fe7ba67140eee1d434ab9a7f880f638f85a4391cb1ecf7523",
+      "source_git_blob_sha": "559bdeb329d5fba9835a7609cc9ca4d23192ed3c",
+      "source_git_mode": "100644",
+      "bytes": 8015
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/snippet_search.py",
+      "sha256": "3a8ff5c01be01d74a983f96941ccbb182bb88b85c97299fc620b8dd95557719e",
+      "source_git_blob_sha": "d8a6e2967af52080f84a6556b587e82d518b8d9c",
+      "source_git_mode": "100644",
+      "bytes": 6722
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/sota.py",
+      "sha256": "aaa0ec319509f1f3023cd624fee2bce6fe29fc7edddbab505b024f6e74e93eae",
+      "source_git_blob_sha": "f9190c666a096e14652bab70b0b9235f7e425dc5",
+      "source_git_mode": "100644",
+      "bytes": 5326
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/trending.py",
+      "sha256": "d3d07b8005fa0fd810e8c25d1755e715b0f8ed9324f192408c12b187dbf96d96",
+      "source_git_blob_sha": "fe97cfc91ffa9d53d40e51ec93a43a5a52a84b0d",
+      "source_git_mode": "100644",
+      "bytes": 4024
+    },
+    {
+      "source_path": "skills/paper-navigator/scripts/utils.py",
+      "sha256": "44c24c7adda82e2a3334ba7fcaede9e1693324ec08fbaaaad40b25879dd4b29c",
+      "source_git_blob_sha": "2e16180695668cbe55452b34f5ba73ccd3dbdb0b",
+      "source_git_mode": "100644",
+      "bytes": 43337
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

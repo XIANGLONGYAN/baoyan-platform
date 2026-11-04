@@ -1,0 +1,70 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:.agents/skills/writing-pr-descriptions/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/writing-pr-descriptions/SKILL.md",
+  "source_path": ".agents/skills/writing-pr-descriptions/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T17:21:47.984782+00:00",
+  "source_git_blob_sha": "baccba4ae47c635d9c23a098dce44a38cf17eb83",
+  "source_git_mode": "100644",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".agents/skills/writing-pr-descriptions/file.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:27:42.314729+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "writing-pr-descriptions",
+  "description": "Shapes a PR body so a reviewer can understand the problem and change quickly. Use ALWAYS before writing or editing a PR description, before `gh pr create` or `gh pr edit --body`, or when asked to improve a description. States who is affected and what is wrong for them in Problem, taken from a source and never invented, then the visible effect and mechanism in Changes. Selects bullets, tables, diagrams, screenshots, or collapsed blocks for each fact. Removes unnecessary detail and checks one fact per bullet, sentences under 25 words, active voice, and no idioms. Keeps the body complete without the diff, aims for 150 words and suggests a stack when the PR needs more, and links evidence or marks claims as unchecked. Checks the title and first lines of Problem and Changes. Not for commit messages (see AGENTS.md, \"Commit types\") or product copy (see `/writing-user-facing-copy`).",
+  "sha256": "8777be79dfb88f8d5e1177a2ae9cfb97eb6766b119641e733681a68a874d6b61",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/.agents/skills/writing-pr-descriptions/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/writing-pr-descriptions/references/examples.md",
+      "sha256": "2a26270456ca642b3ef65cf066c84cebed1e8508c5b69b0c18b6dac4f836033f",
+      "source_git_blob_sha": "2e1ab82d565e1b70b4fbbe6cdc31d09cbd8b1e93",
+      "source_git_mode": "100644",
+      "bytes": 13851
+    },
+    {
+      "source_path": ".agents/skills/writing-pr-descriptions/references/screenshots-and-reels.md",
+      "sha256": "18e5872cb190015c023c86b0686728648bc2995a02094d8b4a1b3e427fa8680a",
+      "source_git_blob_sha": "da6c04aee4749d474446694fbd51942867306f61",
+      "source_git_mode": "100644",
+      "bytes": 3522
+    },
+    {
+      "source_path": ".agents/skills/writing-pr-descriptions/scripts/count_words.py",
+      "sha256": "eea075097090e6dc966c25284f0acd5e9f9dfd2605c6bb43447db0ad4d262fda",
+      "source_git_blob_sha": "0f2c1a6edfe1fbd41adefd1b3d5e59b8f7f6a33a",
+      "source_git_mode": "100644",
+      "bytes": 3088
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,70 @@
+{
+  "id": "yaohao159123/literature-reviewer-skill@a7382098a47e0c4b2cdddb463c7499a6758ab5fb:SKILL.md",
+  "repository": "yaohao159123/literature-reviewer-skill",
+  "source_url": "https://github.com/yaohao159123/literature-reviewer-skill/blob/a7382098a47e0c4b2cdddb463c7499a6758ab5fb/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "a7382098a47e0c4b2cdddb463c7499a6758ab5fb",
+  "retrieved_at": "2026-11-04T16:10:55.436656+00:00",
+  "source_git_blob_sha": "b1f2be2f4b37b8d74379e7a8d07d71f8e873caf6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-reviewer",
+  "description": "Three-tier academic literature review system: Zotero local search → OpenAlex global search → CrossRef citation verification. Includes Obsidian knowledge graph integration for backlink-based literature discovery.",
+  "sha256": "2c4fd5df5f877c009fd0f03dfeb6c9fca626af8cf229d643170f0a5b721bae1f",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/yaohao159123/literature-reviewer-skill/a7382098a47e/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "d6183db23f7b423969dc4f96aa4d3317e968daf90588805c4c87748d95f4bfab",
+      "source_git_blob_sha": "479e73e8a9695bd62f47595344c1931a52e7324c",
+      "source_git_mode": "100644",
+      "bytes": 1065
+    },
+    {
+      "source_path": "search_papers.py",
+      "sha256": "36774ab9004696998ddffc02ed5209ddf1cbb6a52c52bcf82c57bf4ee8f0663b",
+      "source_git_blob_sha": "c53f79c34aa7377bc7ce6d797ad939b0b03ce018",
+      "source_git_mode": "100644",
+      "bytes": 4057
+    },
+    {
+      "source_path": "verify_references.py",
+      "sha256": "0cbd76550ed0285cfdbd3233e22562b616ec83dbb6c42f6a8f5ddd5f487cf561",
+      "source_git_blob_sha": "6827c8d094d5f1c4312251c1c673bdff65c030d0",
+      "source_git_mode": "100644",
+      "bytes": 5673
+    },
+    {
+      "source_path": "zotero_search.py",
+      "sha256": "22347cdf675a824714312312c99dd12d766faa91fdeb7b33ea9f4f049998b593",
+      "source_git_blob_sha": "3ce5ed45561e702cb4335f732100ab4ff4f3f5e7",
+      "source_git_mode": "100644",
+      "bytes": 4191
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

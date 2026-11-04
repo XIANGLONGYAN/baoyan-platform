@@ -1,0 +1,77 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:productivity/meetings/skills/meetings/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/productivity/meetings/skills/meetings/SKILL.md",
+  "source_path": "productivity/meetings/skills/meetings/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:13:26.128320+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "meetings",
+  "description": "Use when someone wants to decide whether a meeting is worth calling, price a meeting in dollars, build a timeboxed agenda with desired outcomes, or turn messy meeting notes into owned action items — or says \"should this be a meeting\", \"/cs-meeting-prep\", or \"/cs-meeting-actions\". Runs a cost gate (ASYNC / NOT-READY / MEET), builds a decision-first agenda, and extracts an owner + due-date checklist that flags every orphan.",
+  "sha256": "02a63b91ad7363f5c2f02bf2639c6cf7b80ea1a8d10361531d1bc29d1404a296",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/productivity/meetings/skills/meetings/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "productivity/meetings/skills/meetings/assets/example_agenda.md",
+      "sha256": "9da73554d7eae3c0391578be73c41cacfc659222f357efb992c3560bab5f4413"
+    },
+    {
+      "source_path": "productivity/meetings/skills/meetings/assets/meeting_gate_worksheet.md",
+      "sha256": "d5752a5d44b8a1dccd7926d8d935a8e69c4365c293c8c119b6a1536eab564eb9"
+    },
+    {
+      "source_path": "productivity/meetings/skills/meetings/references/action_item_discipline.md",
+      "sha256": "8f2b7b1b9fd9395de930e71a78e77efba5094c33cea1cd5a0959ac762b5476a8"
+    },
+    {
+      "source_path": "productivity/meetings/skills/meetings/references/agenda_discipline.md",
+      "sha256": "777b34f49d40cfc6c57bae88cbf4627e765d83ac26b3dd2d8f40aab11be7ff98"
+    },
+    {
+      "source_path": "productivity/meetings/skills/meetings/references/meeting_cost_canon.md",
+      "sha256": "a2b60e785da23fdf6421b3d94a56141081455dcabad0dee103a9c674fe9447ac"
+    },
+    {
+      "source_path": "productivity/meetings/skills/meetings/scripts/action_item_extractor.py",
+      "sha256": "ba4cbec7171c4c628905765e4ebb8cca0627bc9b6b0caf0c07e3e5c01b60bf51"
+    },
+    {
+      "source_path": "productivity/meetings/skills/meetings/scripts/agenda_builder.py",
+      "sha256": "92ed7fea32de0eb919abea12474fd888fdd81af3b222bab5acd4562c5e8f2b26"
+    },
+    {
+      "source_path": "productivity/meetings/skills/meetings/scripts/meeting_cost_calculator.py",
+      "sha256": "12372c4c8e55b5c8731457c988e426dfb2b9fcbc9ecb5a0311d8c4f17a8ee83f"
+    }
+  ],
+  "source_git_blob_sha": "09d58f50a9af97231fca1c93a7ddb3c2084fdabf",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

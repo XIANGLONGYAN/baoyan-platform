@@ -1,0 +1,190 @@
+{
+  "id": "ShirlyTaylor73/personal-skills@cbfcdb92555484655c7d03d4c8502944ed3474d0:plugins/personal-skills/skills/paper-survey/SKILL.md",
+  "repository": "ShirlyTaylor73/personal-skills",
+  "source_url": "https://github.com/ShirlyTaylor73/personal-skills/blob/cbfcdb92555484655c7d03d4c8502944ed3474d0/plugins/personal-skills/skills/paper-survey/SKILL.md",
+  "source_path": "plugins/personal-skills/skills/paper-survey/SKILL.md",
+  "source_commit": "cbfcdb92555484655c7d03d4c8502944ed3474d0",
+  "retrieved_at": "2026-11-04T15:36:10.055736+00:00",
+  "source_git_blob_sha": "d9805d6e5350e2a9ea0031a36c629d5d99563661",
+  "source_git_mode": "100644",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/personal-skills/skills/paper-survey/references/markdown_formula_convention.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "paper-survey",
+  "description": "中文学术综述报告自动生成 — 系统化完成多论文文献调研并产出 11 章 markdown 综述报告（含 LaTeX 公式可渲染）。集成 paper-search 自动检索下载、K 路并行 subagent 解析、reviewer 双层质量审查、跨 session 自动恢复。",
+  "sha256": "7efaada43ce2577b5052588b336da19d88a9545aed3aca346bf47f6419975573",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/personal-skills/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShirlyTaylor73/personal-skills/cbfcdb925554/plugins/personal-skills/skills/paper-survey/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/assemble_md.py",
+      "sha256": "65b93b2278a35c90ed0bfd351e523685d28a0f8b7d532c2781e18cf7812474fa",
+      "source_git_blob_sha": "ee6678244ac5befe92ae9b7feddcc2fa5038627b",
+      "source_git_mode": "100644",
+      "bytes": 13620
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/naming_convention.md",
+      "sha256": "b5b48ceec8181ff6e0e276317b370c99133b319c9b72444416e75914e094f30d",
+      "source_git_blob_sha": "6a375c579077bca7e25d2983904b394da7e85566",
+      "source_git_mode": "100644",
+      "bytes": 4101
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/pdf_extraction.py",
+      "sha256": "935fd092ec00d68e5eeb48a7601fceea148405f4455476077d22822689d7176e",
+      "source_git_blob_sha": "c333119aef804bdc242d3989f9c84fd7922ebf1d",
+      "source_git_mode": "100644",
+      "bytes": 6701
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/spec_template.md",
+      "sha256": "e63b86b85cce22a9fbd3bea747a8f4c372c6441327a9068c677d7e80632a4361",
+      "source_git_blob_sha": "ca4eefe198e05d722732423af7cd39c876fa1e6e",
+      "source_git_mode": "100644",
+      "bytes": 3719
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/subagent_prompts/extract_reviewer.md",
+      "sha256": "d9445dd53f24ad3e43708472034616dd4b1ad1a3170f9c69d829e3d1a1976846",
+      "source_git_blob_sha": "d1a95a66adc76c235650c41c1cdf3fb0a39efbd1",
+      "source_git_mode": "100644",
+      "bytes": 1911
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/subagent_prompts/outline_reviewer.md",
+      "sha256": "47e806226755cc1a5f9543201fc1d7ff4e38faac67eb160bb905ecf8e3917acd",
+      "source_git_blob_sha": "447bf0cbe095a72a9f995ce82e6f887886a3851c",
+      "source_git_mode": "100644",
+      "bytes": 2382
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/subagent_prompts/outline_writer.md",
+      "sha256": "fbcac85e245c7ed98c26a8c2ef58973a7c1971a5301e20d3f7e8f41e8c2224af",
+      "source_git_blob_sha": "2bc95e3c0c64db059b0d1822b25eadd23b7bfbf3",
+      "source_git_mode": "100644",
+      "bytes": 6631
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/subagent_prompts/paper_extractor.md",
+      "sha256": "996b46371dcb61c47ba036553cf7be602d7580805b49febf3f04e7a6ec54db8b",
+      "source_git_blob_sha": "523718debe5186916f5f0abc43cdd8925d82cfe8",
+      "source_git_mode": "100644",
+      "bytes": 2578
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/subagent_prompts/paper_search_reviewer.md",
+      "sha256": "510eb0776c267a3a45c2049453f8f7584a8c11b8fc7a2b1876d7425c12f7af16",
+      "source_git_blob_sha": "fdf2cc5657c7702248b5802a748252d7269cd0e8",
+      "source_git_mode": "100644",
+      "bytes": 2478
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/subagent_prompts/pre_survey_extractor.md",
+      "sha256": "ddc166c7ec9d57a96ce8620ec5d72dfc21c4e203cee2e7f9110cbb9c0fca52cc",
+      "source_git_blob_sha": "cc760fe78cd9decaced6efe87c20ab516f5129fa",
+      "source_git_mode": "100644",
+      "bytes": 2338
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/subagent_prompts/spec_reviewer.md",
+      "sha256": "ddc58d90344575cb7fd8d1f9008fa3ff6cba059b3851005d9cab76c0e099f783",
+      "source_git_blob_sha": "4baf53433d3116e3a9dbfcc8549693e634a73873",
+      "source_git_mode": "100644",
+      "bytes": 2570
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/subagent_prompts/spec_writer.md",
+      "sha256": "f330a6536a92db7bb263d7659d541ea489d52803f39e8472eb387669cddae150",
+      "source_git_blob_sha": "539fb7896124d8382b7b95e288f49307012f3def",
+      "source_git_mode": "100644",
+      "bytes": 2644
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/subagent_prompts/validation_reviewer.md",
+      "sha256": "9bcc1f4d90cff90881e1794623efe0272695b450616e0af87fe13250d5eeb4e7",
+      "source_git_blob_sha": "93f2503bd1fd8bd75c99e6871ece6c7cc1c223fd",
+      "source_git_mode": "100644",
+      "bytes": 3654
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/test_assemble_md.py",
+      "sha256": "b719fc7bbf610395b22241185c503caee42b3183e6ead2c4d5b82fa8f656ff63",
+      "source_git_blob_sha": "e4aaff3eb3ea2e2a82580ca273087c6fe1f53585",
+      "source_git_mode": "100644",
+      "bytes": 9310
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/test_validation.py",
+      "sha256": "9467a34c7a2c68c2b795dcbbc9f49978282c3c60bd680acc2ff1f486ee72a119",
+      "source_git_blob_sha": "96d4b896d78bc70f7edc40c9f26428c0e20130ff",
+      "source_git_mode": "100644",
+      "bytes": 6593
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/assets/validation.py",
+      "sha256": "c95dccb8b2a8fc3afd59103828ac2f1d41f93612a81320cdc921cf932820d3ce",
+      "source_git_blob_sha": "6434b1a003c3372655765bd89feba2ae7828b8e0",
+      "source_git_mode": "100644",
+      "bytes": 16624
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/references/field_extraction_schema.md",
+      "sha256": "3968847997d672dab3041bdb69ffec7cf421ac2809e3e42a5c6381d8a9849064",
+      "source_git_blob_sha": "b6622db66d2967d7488569a3dd1220db2bdbbbc2",
+      "source_git_mode": "100644",
+      "bytes": 5310
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/references/gb_t_7714_format.md",
+      "sha256": "ff031e50c5c4f500913feb92c4571ac4c9c36a9b5f4435fbd8236f623416c210",
+      "source_git_blob_sha": "a4773f96916026d2338a835237f7fea57b5df601",
+      "source_git_mode": "100644",
+      "bytes": 3510
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/references/paper_search_cheatsheet.md",
+      "sha256": "d026b45e004508379050719c8ad2b87d4ca57553eba780bf1f093691178b4273",
+      "source_git_blob_sha": "21baefbd9c938162b6f1971433ba2fff41d6b09b",
+      "source_git_mode": "100644",
+      "bytes": 3257
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/references/report_structure_11chapters.md",
+      "sha256": "58dd861114b3899411041ebba02eb8b9844c9ee0d109fc3edc437d57d3603fba",
+      "source_git_blob_sha": "cb351ce27ec5266599ad452de1ac3e8bfe4905a7",
+      "source_git_mode": "100644",
+      "bytes": 5777
+    },
+    {
+      "source_path": "plugins/personal-skills/skills/paper-survey/references/troubleshooting.md",
+      "sha256": "cdfdd455176b7a70caa3db14880286348718be2ca6beda292036241fbac143b0",
+      "source_git_blob_sha": "54ad36187d036841efdbdc508a52264346dd8466",
+      "source_git_mode": "100644",
+      "bytes": 4563
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

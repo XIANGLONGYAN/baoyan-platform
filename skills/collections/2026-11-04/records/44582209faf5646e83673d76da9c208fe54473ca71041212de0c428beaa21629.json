@@ -1,0 +1,250 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:plugins/aws-startup-advisor/skills/prompt-library-for-startups/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/plugins/aws-startup-advisor/skills/prompt-library-for-startups/SKILL.md",
+  "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T15:59:00.851537+00:00",
+  "source_git_blob_sha": "f9cd5fcb31982416b5669dea742b6d6efe30b485",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "prompt-library-for-startups",
+  "description": "AWS-curated copy-paste prompts for AI coding agents (MVP scaffolding, RAG chatbot with Claude on Bedrock, security baseline evaluation, cost anomaly detection, GPU quota requests, EKS deployment, Well-Architected review, etc.) plus downloadable installable agents (Multi-Account Transition Advisor, Bill Shock Preventer, Service Quota Agent, Bedrock Model Availability Agent, AWS DB Advisor). Use when the user asks for a prompt to do X on AWS, wants an installable agent for multi-account / cost monitoring / quota management / Bedrock model availability / database selection, or asks how to use AWS prompts. For migration intent (GCP to AWS, Azure to AWS, OpenAI/Gemini to Bedrock), route to the migration skills in this plugin (`gcp-to-aws`, `azure-to-aws`, `heroku-to-aws`, `llm-to-bedrock`). Do not use for: factual AWS Activate / programs / credits questions, learn articles, sample architectures, or for prompts that are not in the bundled `references/prompt-library/` tree.",
+  "sha256": "7c008403d9655fabb8785840b9e483cd327ff4431db3a5791669261a33fee06b",
+  "candidate_categories": [
+    "information",
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/plugins/aws-startup-advisor/skills/prompt-library-for-startups/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library.md",
+      "sha256": "858e038c26342c7c563c6ee2e4f8dd007a3ac08e5015c6ffa7df841be4cdf317",
+      "source_git_blob_sha": "6bece3140a69608f2d878a050e2b854b47d84281",
+      "source_git_mode": "100644",
+      "bytes": 27867
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/ai-support-ticket-triage-and-routing-assistant.md",
+      "sha256": "ac68f071f9d857d9fa7ff7d559e2ed232675e63bf65f41389386d5d41f113e6c",
+      "source_git_blob_sha": "470fec7046af3adc2e34e5fb81eeeb8b494bde18",
+      "source_git_mode": "100644",
+      "bytes": 5421
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/aws-architecture-assessment-with-mcp-integration.md",
+      "sha256": "5dbd69e57aa86684a83f2a73083f4a8162eebaf26662d8c945bb033ac8f8d605",
+      "source_git_blob_sha": "012eac1262903d5d012fd871826f6a9c90e393f9",
+      "source_git_mode": "100644",
+      "bytes": 23233
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/aws-cdk-typescript-pipeline-generator.md",
+      "sha256": "998864bf06ed51c849cfecfc301691ba6779460b2faf886d2c458381295bb7cb",
+      "source_git_blob_sha": "08d51354432328fc8d8a7faa920f9d3fbac43475",
+      "source_git_mode": "100644",
+      "bytes": 3223
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/aws-ecs-express-deployment-assistant.md",
+      "sha256": "4acc57c2d56a6de4397e74958ece6aeab6fd33a82dd15e0d0c202df06d345f9b",
+      "source_git_blob_sha": "757ed4a48bc7f0b09d630ccadb2e277bb56685c1",
+      "source_git_mode": "100644",
+      "bytes": 4620
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/aws-guardduty.md",
+      "sha256": "c7783b566f81dc03f20fbe1ff93ab3d2b17da6c04d626ad62e7b882e22fa7d53",
+      "source_git_blob_sha": "e8b0d38f4c657d1991bdb3219ae935a1fc9092cf",
+      "source_git_mode": "100644",
+      "bytes": 4246
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/aws-security-baseline-terraform-deployment-kit.md",
+      "sha256": "7ecdd0f308becc5e68086c3625e7be5f6278377b50f577bbda82c27c24624791",
+      "source_git_blob_sha": "8b6678a32231b30562a4063954eadccaf3ba7549",
+      "source_git_mode": "100644",
+      "bytes": 3900
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/awsome-mvp-builder.md",
+      "sha256": "f2bf89b0213d8803065e8e10e0aa8a13d5ccc7d39345913a8afa8f8847caf221",
+      "source_git_blob_sha": "5aab9f2a547859befc6226f93ad4082504034aa2",
+      "source_git_mode": "100644",
+      "bytes": 5464
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/bedrock-quota-manager.md",
+      "sha256": "e4b74120f71a940cb662c9733f1fca7ad7093597400ebe3dc17db376a0beff92",
+      "source_git_blob_sha": "ad58ad0cc6b5ef2ab49b94ac5169ea39491305b8",
+      "source_git_mode": "100644",
+      "bytes": 24783
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/container-orchestration.md",
+      "sha256": "01eb2df49cab624dd80e91cceb7e8d0e00d15ed69e8c4331d2f210525e0f0bdc",
+      "source_git_blob_sha": "550b5ec1993d9e688f2cd36df3f86afcc47bbcfd",
+      "source_git_mode": "100644",
+      "bytes": 3839
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/cost-anomaly-detection.md",
+      "sha256": "734aa95a6d5f388fed186e536c27621e0853355f2438607e8effb50d2671b470",
+      "source_git_blob_sha": "af3be3b9a7c9fe95dc5c45431b85b0ef0fa2f241",
+      "source_git_mode": "100644",
+      "bytes": 21800
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/cost-optimized-eks-with-spot-instances.md",
+      "sha256": "de4b5184809894a74225e65f257932e339521fd1d2e39356afca298b72466bc6",
+      "source_git_blob_sha": "d3cd5facff3de3a07c4d714b3623246832a2e717",
+      "source_git_mode": "100644",
+      "bytes": 2477
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/day-one-aws-foundation-setup.md",
+      "sha256": "5d361f6cac24891afd3a50c46acafd68ec6037a51e3991de045eadd354a317c8",
+      "source_git_blob_sha": "9f00707331a081093a1f1aa9cb3002da6c4c5619",
+      "source_git_mode": "100644",
+      "bytes": 5516
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/deploy-github-repo.md",
+      "sha256": "57877b4a79811b11f4e350760d4731961d315e35012ee0c2a4772e9fac7835fd",
+      "source_git_blob_sha": "c13b9b3adfc4d8b9e2810c78ff4a6dc11b6260b9",
+      "source_git_mode": "100644",
+      "bytes": 3844
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/elasticsearch-to-opensearch-migration.md",
+      "sha256": "255a99f0a4ec50ab7178024c06f6b126b874902bcda6e5a1df97edb7dadb3235",
+      "source_git_blob_sha": "e8bea1213d16089ba5f91864d3f06a3a2f0ac556",
+      "source_git_mode": "100644",
+      "bytes": 13686
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/full-aws-deployment-agent.md",
+      "sha256": "8fa53ea1cea5160bad5ac142d9b5dba790f4991e39f9d64841e9d59bd13d743a",
+      "source_git_blob_sha": "186399287dd1c26a41dd8965851990eb2f4b4d58",
+      "source_git_mode": "100644",
+      "bytes": 4761
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/gpu-instance-quota-assistant.md",
+      "sha256": "e4319153a7c7924043f297e41e71515bed7503d9912f9721c282765731a5e9fb",
+      "source_git_blob_sha": "1c38e6a913a48d93f937bd94a99907d9d2ec6189",
+      "source_git_mode": "100644",
+      "bytes": 16941
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/kiro-project-init.md",
+      "sha256": "70f6a4c60129c4b052f075e2ed6af53e3a348402fac270f36b3a6556f8787d1c",
+      "source_git_blob_sha": "b3d77ebf7bb481ea7b196d7f5a92e1a1f80c9c51",
+      "source_git_mode": "100644",
+      "bytes": 23604
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/local-code-to-cloud.md",
+      "sha256": "1cf81fbeb0be51952ee8ba23a9cd4903399411d867982224b6739eed0a7c7eea",
+      "source_git_blob_sha": "19952289aa324478a415c88a44851c5c0b257b9b",
+      "source_git_mode": "100644",
+      "bytes": 3452
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/multi-region-assessment.md",
+      "sha256": "0b44da45adc1700e42ec35e301f10c0060fc4ced35b5da283bbec45c84384a77",
+      "source_git_blob_sha": "2fe028c74396be81208acd93aad978fa6bb3c218",
+      "source_git_mode": "100644",
+      "bytes": 50496
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/mvsp.md",
+      "sha256": "e7bbd70099934910e0b06dc8273e32246b904bbe9f1604b5ddf935622b50e2af",
+      "source_git_blob_sha": "e2f45af4ba9a3335c9ea8e302dec186d1a6377f6",
+      "source_git_mode": "100644",
+      "bytes": 13196
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/open-source-llm-inference.md",
+      "sha256": "2c7e27ebc56a4ea57ce6da9038f5c1388b383328cb1f122aee9c830657cc0809",
+      "source_git_blob_sha": "623bbc447ba103b928bce31d71c032fa3d1c72ae",
+      "source_git_mode": "100644",
+      "bytes": 10951
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/openapi-to-agentcore-gateway-deployment.md",
+      "sha256": "0227e59e21cd8013bb7c870623a3c3f355a9113828a2f8bfe2b6d247a013aa36",
+      "source_git_blob_sha": "c4d3ad5a0ed944e0c7dcbe8781db24978ebe33dc",
+      "source_git_mode": "100644",
+      "bytes": 10976
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/opensearch-cluster-operational-review.md",
+      "sha256": "1cf7be805eee6f88b770ca06f0c2638d34e3fd17e2c88a575caa85541f8351ce",
+      "source_git_blob_sha": "d600aafeda6731b557ca0f1b113c334f814aa8c5",
+      "source_git_mode": "100644",
+      "bytes": 3169
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/rag-chatbot-with-claude.md",
+      "sha256": "d3155e796821a85603b1b8e3283bb4363072ddf464852fa47f441ec899b3f971",
+      "source_git_blob_sha": "c7c4c830a47844bf8dbc6963ca4e3c0db3236d15",
+      "source_git_mode": "100644",
+      "bytes": 2924
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/resiliency-baseline-evaluation.md",
+      "sha256": "a11446ffae1419231631ae38fae2164b157ac1cf267f569989120c408b1305ab",
+      "source_git_blob_sha": "8fab08ece33587778b385f055818e535637bedb1",
+      "source_git_mode": "100644",
+      "bytes": 29633
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/security-baseline-evaluation.md",
+      "sha256": "3565520cb22d5f543b1483e0b4e75c3aefdbec205274a0c491d8820c114450ba",
+      "source_git_blob_sha": "718e2f966c694b8c33479b12b703dc259182df76",
+      "source_git_mode": "100644",
+      "bytes": 30095
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/startup-landing-page-deployment.md",
+      "sha256": "5b5c84386e760e3130c6abf1f0e70471f5875fa3b99c795ee977a7533c3a46b5",
+      "source_git_blob_sha": "4f6f5bb368ff29129400bf54c2177f79397fe359",
+      "source_git_mode": "100644",
+      "bytes": 4052
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/startup-pitch.md",
+      "sha256": "89f22cba243e5d34b9e545efff5bf8f5368974dafe14ee2a923293a0ae2e134e",
+      "source_git_blob_sha": "e44ac653b910f315d2406c314d2feab61b17129e",
+      "source_git_mode": "100644",
+      "bytes": 2698
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/prompt-library-for-startups/references/prompt-library/well-architecture-review.md",
+      "sha256": "c5df0ddc5ac232f007cf1d6c5d19ca3572f14f138f4f6158e814f4bfaf5363bc",
+      "source_git_blob_sha": "bc44c36ff08abe5d44130442ca7e1b872fb58f31",
+      "source_git_mode": "100644",
+      "bytes": 4797
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,84 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/exa-search/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/exa-search/SKILL.md",
+  "source_path": "skills/exa-search/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:53:10.903121+00:00",
+  "source_git_blob_sha": "3f9ba4d45b1281832e89236416be1c4da367d911",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/exa-search/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "exa-search",
+  "description": "Searches scientific and technical web content with Exa and extracts page or PDF text from URLs in batches. Supports scholarly discovery with the publication category and academic domain filters. Applies to requests to search the web, look up current research, fetch a page, or extract an article using Exa.",
+  "sha256": "8cdedf5648783a209593ff91024f43bd8d8e066b03f0a72a6cf36d90e1650204",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/exa-search/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/exa-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/exa-search/references/web-extract.md",
+      "sha256": "76a640173685c54e59390de78d3201ec8004868e883ffe38ca919b38f6ab73e1",
+      "source_git_blob_sha": "3bbf9ce9921092c5478e3f2b0132b41270796634",
+      "source_git_mode": "100644",
+      "bytes": 3441
+    },
+    {
+      "source_path": "skills/exa-search/references/web-search.md",
+      "sha256": "bec3632bb485083223a9868bcb4b04a6374fca3627c9c8e642d9de3356036acb",
+      "source_git_blob_sha": "f035540776c1fe57d7e645c83ef962fda42ee9e7",
+      "source_git_mode": "100644",
+      "bytes": 6646
+    },
+    {
+      "source_path": "skills/exa-search/scripts/exa_extract.py",
+      "sha256": "1fad25a9a501944c07ed95a8df06bbf6c0e71819522738362a2337ee5ac0611b",
+      "source_git_blob_sha": "37d7eb48df2fd2e1e66fe196778cfd4504f578c6",
+      "source_git_mode": "100644",
+      "bytes": 4524
+    },
+    {
+      "source_path": "skills/exa-search/scripts/exa_search.py",
+      "sha256": "0775f747cedd26abf165e008482523dc8edde652ac6d2e27410c05c244e8789e",
+      "source_git_blob_sha": "c87ee5c431279870917509803e10e205a9a97dc4",
+      "source_git_mode": "100644",
+      "bytes": 6577
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

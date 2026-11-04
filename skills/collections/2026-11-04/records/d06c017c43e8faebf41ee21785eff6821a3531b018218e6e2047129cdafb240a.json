@@ -1,0 +1,150 @@
+{
+  "id": "volcengine/ai-app-lab@88c983d70a098110fc839f8cd05e29fa7715e6ce:demohouse/chemistry-research-skills/skills/review-routes/SKILL.md",
+  "repository": "volcengine/ai-app-lab",
+  "source_url": "https://github.com/volcengine/ai-app-lab/blob/88c983d70a098110fc839f8cd05e29fa7715e6ce/demohouse/chemistry-research-skills/skills/review-routes/SKILL.md",
+  "source_path": "demohouse/chemistry-research-skills/skills/review-routes/SKILL.md",
+  "source_commit": "88c983d70a098110fc839f8cd05e29fa7715e6ce",
+  "retrieved_at": "2026-11-04T17:21:07.272785+00:00",
+  "source_git_blob_sha": "fbd59a31d0d4d8e2312197090e05b844eabbc889",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2454,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "review-routes",
+  "description": "评审已有合成路线的拓扑、逐步反应先例、库存声明和证据缺口。用于比较 AiZynthFinder、PaRoutes 或结构化多步路线并生成专家复核队列。",
+  "sha256": "aa53ed13e0cf95cccc47648fd3e558a58ff11153bd325446b874984230cea0fd",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "demohouse/chemistry-research-skills/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/volcengine/ai-app-lab/88c983d70a09/demohouse/chemistry-research-skills/skills/review-routes/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/agents/openai.yaml",
+      "sha256": "ae037b612a4c2512f8544b0f1cabf646bdf5d19054a4ada68ea1cd4136de1b78",
+      "source_git_blob_sha": "2df97fb73675fe3a180aad8d94b61ad2aad190ad",
+      "source_git_mode": "100644",
+      "bytes": 406
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/references/CurateArtifact消费合同.md",
+      "sha256": "1eaacd17ea9dbb2a0fc92ed258d40af5e7385b19c97f063ebe98f587f1e23561",
+      "source_git_blob_sha": "8c48cabf0ce8886addb315dc44dc1c6a1d64f068",
+      "source_git_mode": "100644",
+      "bytes": 3225
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/references/SearchArtifact消费合同.md",
+      "sha256": "64da77b3f0a0b320b1cbe79d26ba367b2650f095ce4b779314d51bd1db1d82ee",
+      "source_git_blob_sha": "334ef46c2b57b511ae76ee16d6f4668d110c2720",
+      "source_git_mode": "100644",
+      "bytes": 2981
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/references/输入输出与科学边界.md",
+      "sha256": "ba41c5034a3daac9908eb0648c1d9c655865956706330bf8daa4df6b01d344b2",
+      "source_git_blob_sha": "171bd4747c48adc8182f472078c9cc017fa5cc89",
+      "source_git_mode": "100644",
+      "bytes": 7335
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/curated_artifact_contract.py",
+      "sha256": "c3d5e54f20eea20df831999bdadebf7b2bb3f1946709ce37155d038c9ab4e113",
+      "source_git_blob_sha": "ed923698dc7b6675679f15a6a9d29285a5f11c05",
+      "source_git_mode": "100644",
+      "bytes": 8132
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/curation_step_binding.py",
+      "sha256": "779cbc982cd16505a9ae2328acd604737495a6c6720494e05fcb83cd05784f8d",
+      "source_git_blob_sha": "8a47c4d7547ef4f1f3c066b1609910c16a4fba7e",
+      "source_git_mode": "100644",
+      "bytes": 6147
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/precedent_output_contract.py",
+      "sha256": "0f11ec42db72919d0f33c7adf0afece57b0bc611e8b5d07f1099b1ebc1cfc556",
+      "source_git_blob_sha": "7addc3101158bbf407d75da843ea7ec8c64a5dcd",
+      "source_git_mode": "100644",
+      "bytes": 9691
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/precedent_query_match.py",
+      "sha256": "dd0baaa9ad73c54eda64552e9d4159735af99a5864a7f68de8956ff6d740454e",
+      "source_git_blob_sha": "a787a7e804f0047e3845a49c1c3ad6c5b8f19ee2",
+      "source_git_mode": "100644",
+      "bytes": 7567
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/precedent_step_binding.py",
+      "sha256": "8b8da0e7ef58929185a8166610d29c88e3e1d0830664286125b0f53ca47b4349",
+      "source_git_blob_sha": "77db62cc90770848ef246a9e892a96a27dc5b63a",
+      "source_git_mode": "100644",
+      "bytes": 10992
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/requirements.txt",
+      "sha256": "e7ab7ee61777087367e4efb1573adca0440cf4a3b07793186913426d083df5ac",
+      "source_git_blob_sha": "69d3ed01bc98038b14681d3c2c72a94865555422",
+      "source_git_mode": "100644",
+      "bytes": 16
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/review_output_contract.py",
+      "sha256": "8d07a3fb52c3444037832963f95977a39311e40268166572c5b760540d2a0e75",
+      "source_git_blob_sha": "84e7509a41ea9cf46bcb2770a852eb9c902e182e",
+      "source_git_mode": "100644",
+      "bytes": 8403
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/review_request_sections.py",
+      "sha256": "38c47ac0c6864a63f5039a92f759713340cf87b686cdda8697e229f7bdbfc3bb",
+      "source_git_blob_sha": "67f23823c3af281cbf736093f2fca56dfa6b97b1",
+      "source_git_mode": "100644",
+      "bytes": 5091
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/review_routes.py",
+      "sha256": "368979d4de26756cbdddc97b48ae6d6dababa2a57786620c031ce60b91e5b91f",
+      "source_git_blob_sha": "97eea81941ed2e888908736750c95e4bed756ba4",
+      "source_git_mode": "100644",
+      "bytes": 50729
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/searched_artifact_contract.py",
+      "sha256": "bf77079d6b9a7b8c11425713a62af1978027a79de049b8c3382481974eec7fdd",
+      "source_git_blob_sha": "536ac8aed13c77a506d0fc239abdd07c689d4273",
+      "source_git_mode": "100644",
+      "bytes": 14393
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/searched_result_contract.py",
+      "sha256": "7a7ebb3bc3ef66f6498a942ad79a188cf43f5d697c274b820966919596ec6a14",
+      "source_git_blob_sha": "7bc60abbf34b3c7fb5623aa5234ab3c7e733d273",
+      "source_git_mode": "100644",
+      "bytes": 7910
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/review-routes/scripts/validate_output.py",
+      "sha256": "cf371f741ab3684e383700d45ce20c904ecb9594b2206e2cab6c5d2fd170f906",
+      "source_git_blob_sha": "631667efcf2b46bc394f93260889c3da837b190e",
+      "source_git_mode": "100644",
+      "bytes": 15218
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

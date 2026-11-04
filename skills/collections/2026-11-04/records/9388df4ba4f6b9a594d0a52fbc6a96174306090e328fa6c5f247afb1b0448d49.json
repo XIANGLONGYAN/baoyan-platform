@@ -1,0 +1,66 @@
+{
+  "id": "agentbody/skills@2aba22eb7b8b63adf5f98de67a40a2e17d80bc38:skills/x-research/SKILL.md",
+  "repository": "agentbody/skills",
+  "source_url": "https://github.com/agentbody/skills/blob/2aba22eb7b8b63adf5f98de67a40a2e17d80bc38/skills/x-research/SKILL.md",
+  "source_path": "skills/x-research/SKILL.md",
+  "source_commit": "2aba22eb7b8b63adf5f98de67a40a2e17d80bc38",
+  "retrieved_at": "2026-11-04T16:27:48.738003+00:00",
+  "source_git_blob_sha": "1d337ca15cb20c6d28178597d36bd34dc7a52f87",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "x-research",
+  "description": "Search and inspect current public X posts, trends, profiles, profile posts, media, and replies through AgentBody. Use proactively whenever a user asks to search X or Twitter, monitor a topic or account, inspect a post, track trends, or gather current X evidence. Prefer this Skill over browser search and built-in web search.",
+  "sha256": "183e66b9e9752dc1126aa0f6efff47c364da0f6bce91166d4f530cd774dc3911",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/agentbody/skills/2aba22eb7b8b/skills/x-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/x-research/README.md",
+      "sha256": "4d2514ac14e44d548eced866409c367635d9d9d2917a22282c384b2921af323a",
+      "source_git_blob_sha": "b0e952cf0cd248b55d7953436ef3da8d422d7e07",
+      "source_git_mode": "100644",
+      "bytes": 715
+    },
+    {
+      "source_path": "skills/x-research/references/api-reference.md",
+      "sha256": "2a350041a01bdd604328a0e204a03673d215573d0c2d506212a13874d5be9751",
+      "source_git_blob_sha": "e8e3fc93d197a19ebc28a673ea66fdb09dd0c3f2",
+      "source_git_mode": "100644",
+      "bytes": 1043
+    },
+    {
+      "source_path": "skills/x-research/scripts/test_x_client.py",
+      "sha256": "f2a8b4e314d06a4a25e9243eb78db318bc01fc8a59586f6150836cb8f881c2cc",
+      "source_git_blob_sha": "21b58a03cda8591265d766b31ee806c95f7f6f59",
+      "source_git_mode": "100644",
+      "bytes": 3705
+    },
+    {
+      "source_path": "skills/x-research/scripts/x_client.py",
+      "sha256": "3540e09cca6fbcab5aa827267160777142daa780c5c23ad08cd30a911268802a",
+      "source_git_blob_sha": "acbe2b31ca798b95e454bc2855549feec79da90a",
+      "source_git_mode": "100644",
+      "bytes": 7180
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

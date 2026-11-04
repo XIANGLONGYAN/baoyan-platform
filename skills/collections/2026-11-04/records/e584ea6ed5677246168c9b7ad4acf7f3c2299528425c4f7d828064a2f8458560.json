@@ -1,0 +1,47 @@
+{
+  "id": "affaan-m/ECC@b38be6a7f6350964d59328b52f0624e1d1d552d1:skills/council-multi-model/SKILL.md",
+  "repository": "affaan-m/ECC",
+  "source_url": "https://github.com/affaan-m/ECC/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/council-multi-model/SKILL.md",
+  "source_path": "skills/council-multi-model/SKILL.md",
+  "source_commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+  "retrieved_at": "2026-11-04T15:41:05.985321+00:00",
+  "source_git_blob_sha": "7227afecf2ccead7e3790db71e4f044f6768590b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 296914,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "council-multi-model",
+  "description": "Add one optional external Codex critique after the existing council has produced a decision draft. Use when an ambiguous, high-consequence decision would benefit from a separate model invocation's attempt to break the synthesis. Requires explicit consent before sending the compact draft and disagreement to OpenAI, labels same-provider reviews honestly, and marks the review absent when the adapter is unavailable.",
+  "sha256": "3c67816efdab97c89f8433b8a88d720ca736871467f7d6d1ff344fee59f18ce5",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/council-multi-model/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/affaan-m/ECC/b38be6a7f635/skills/council-multi-model/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/council-multi-model/scripts/review-with-codex.js",
+      "sha256": "af1af9e76f89a321a7148077c5cae6ca62fc0d912329195c49c264359d3becdf",
+      "source_git_blob_sha": "5fa6c41870943664dd0f274865dc712b70fc8426",
+      "source_git_mode": "100644",
+      "bytes": 9479
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

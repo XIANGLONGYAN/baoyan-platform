@@ -1,0 +1,110 @@
+{
+  "id": "JantonioFC/skillsbank@512bb7e8cc67c53699d7697edf4376d0f4d64007:plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/SKILL.md",
+  "repository": "JantonioFC/skillsbank",
+  "source_url": "https://github.com/JantonioFC/skillsbank/blob/512bb7e8cc67c53699d7697edf4376d0f4d64007/plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/SKILL.md",
+  "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/SKILL.md",
+  "source_commit": "512bb7e8cc67c53699d7697edf4376d0f4d64007",
+  "retrieved_at": "2026-11-04T16:36:27.303682+00:00",
+  "source_git_blob_sha": "508e644f187e17663d440c366cfcb6ebff8a4922",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "2slides-ppt-generator",
+  "description": "AI-powered presentation generation via the 2slides API — create slides from text, match a reference image style, summarize documents into decks, add AI voice narration, and export pages/audio. Use for any \\\"make slides\\\", \\\"create a deck\\\", or \\\"slides from this document\\\" request.",
+  "sha256": "185a47bba240473b7624a644dd16357c5ac06884accda07b2b3fe778c97dad62",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/JantonioFC/skillsbank/512bb7e8cc67/plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/references/api-reference.md",
+      "sha256": "7a7ecfbc307cec317c89a4c9c58132ebbb38564ef9ab1b8e6970d279a2b44320",
+      "source_git_blob_sha": "2f3a2ed22791f7c64c85d0ec63007a0b55840cdd",
+      "source_git_mode": "100644",
+      "bytes": 12883
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/references/mcp-integration.md",
+      "sha256": "81948c33ec05bd934793aa00f17d5b9e7574c5c25bd01d4ee61d58a01c66ce62",
+      "source_git_blob_sha": "b9c6febbf9a1f4dd6c7af1d32aa2fe83fd6bfc70",
+      "source_git_mode": "100644",
+      "bytes": 8107
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/references/pricing.md",
+      "sha256": "98aff01ddbbc251338c8c7afd82c5ce731031e388117bd7ae1927f16642feb55",
+      "source_git_blob_sha": "5d333d54be264cba2cc60a7632a78e0b237af2f1",
+      "source_git_mode": "100644",
+      "bytes": 6373
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/scripts/api_constants.py",
+      "sha256": "bd733afacaad4ff25ba5051df6cc422cb97aa977ccc127f49d0e9594e37792f1",
+      "source_git_blob_sha": "76ae19ffa800f27826876dc557725574a6f3d387",
+      "source_git_mode": "100644",
+      "bytes": 1524
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/scripts/create_pdf_slides.py",
+      "sha256": "e89030dbf4df6b7a85972cffc51bcfdb2f54ad01fa1ff7f34c0046dac9743c42",
+      "source_git_blob_sha": "a1243f44bc3bf23f1678dae18dda0d7691a5271f",
+      "source_git_mode": "100755",
+      "bytes": 5585
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/scripts/download_slides_pages_voices.py",
+      "sha256": "2586a62b6ac7308f1702f3745ef711a716c13cd669820f0a32d3490df45ea725",
+      "source_git_blob_sha": "79b1b49bab4a3d1e604cfc243d2ee5115bc0d740",
+      "source_git_mode": "100755",
+      "bytes": 4360
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/scripts/generate_narration.py",
+      "sha256": "95c31261397bb3a148f0d5435edd980d87cd56ebf8357f347b949fda442713fb",
+      "source_git_blob_sha": "7c8ace90cdf0d3699913d427c1d2bbb0293d9806",
+      "source_git_mode": "100755",
+      "bytes": 6454
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/scripts/generate_slides.py",
+      "sha256": "6e0b533d4c870876c8d75aeb7be61e771aa0eb293c2a781ead3948403d5ea49b",
+      "source_git_blob_sha": "0d74a5e6885149e2435c6c073429864ce6385b4e",
+      "source_git_mode": "100755",
+      "bytes": 8734
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/scripts/get_job_status.py",
+      "sha256": "f332a86bbdfd41f54dba3cd74a15a0d62e0fa12b4e3148a7bffe8b10ef819b87",
+      "source_git_blob_sha": "f989f72578f7c7e8a5c0a12a21ddc918400eb044",
+      "source_git_mode": "100755",
+      "bytes": 2643
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/2slides-ppt-generator/scripts/search_themes.py",
+      "sha256": "01817d23b6bbc7e0d9c1b92d569545d53006bd47fb304a582aa31c5223e8fa28",
+      "source_git_blob_sha": "16cbdc9ee7f7f096475c402c1274fa467e9e33ce",
+      "source_git_mode": "100755",
+      "bytes": 3475
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

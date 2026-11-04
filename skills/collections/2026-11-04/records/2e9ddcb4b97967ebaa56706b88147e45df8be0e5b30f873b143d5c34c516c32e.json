@@ -1,0 +1,112 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/arxiv-paper-processor/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/arxiv-paper-processor/SKILL.md",
+  "source_path": "data/arxiv-paper-processor/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T17:03:13.626430+00:00",
+  "source_git_blob_sha": "08a6d7c644f5cee8c743b9bc17db44e7d2964eac",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page1",
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "arxiv-paper-processor",
+  "description": "Tool-only paper processing skill with a manual language parameter: supports batch artifact download for many papers or single-paper download, then the model manually reads source/PDF and writes summary.md in the selected language. Use when per-paper comprehension should be model-driven instead of script-generated.",
+  "sha256": "afcf65db71c1a4175ad3cef4fd04c1d339e85eb4eaa50e74d3b6ef5bf226ea01",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/arxiv-paper-processor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/arxiv-paper-processor/agents/openai.yaml",
+      "sha256": "faf02c60978b5932ce8fd23d6df0cf79e822f03528f5d686e090bcf9732583a6",
+      "source_git_blob_sha": "83d560d9617bfba91efd445ab6800c1fa5ef3115",
+      "source_git_mode": "100755",
+      "bytes": 281
+    },
+    {
+      "source_path": "data/arxiv-paper-processor/references/summary-example-en.md",
+      "sha256": "f0022034e420a9e222711fce80fef4a19fce4e85f6bf723335068fdb0014f62c",
+      "source_git_blob_sha": "5796f2f2bb753f8f45191843055f5929493a8fda",
+      "source_git_mode": "100755",
+      "bytes": 7456
+    },
+    {
+      "source_path": "data/arxiv-paper-processor/references/summary-example-zh.md",
+      "sha256": "5a30a95a1c41130dcff7e947243db70bd08cb2a46d76c3fc5f26aaba2caf4b07",
+      "source_git_blob_sha": "e1d235bc48b5aacf0f02f1ee707268cbc532f855",
+      "source_git_mode": "100755",
+      "bytes": 6244
+    },
+    {
+      "source_path": "data/arxiv-paper-processor/references/summary-format.md",
+      "sha256": "ee8c3779f552c4d77be070d78d4781874e0ddd15a769d2346ff2874214d9cd8c",
+      "source_git_blob_sha": "ae8fda6be37a73ff9b37033aa5ca463028302efd",
+      "source_git_mode": "100755",
+      "bytes": 1939
+    },
+    {
+      "source_path": "data/arxiv-paper-processor/scripts/download_arxiv_pdf.py",
+      "sha256": "af61e1b94ba23e2e6c0145502bb37a4066024966bdef3cb06f86d0bd1aebef0a",
+      "source_git_blob_sha": "e595cd543094275107b2a704b27650dcd0d5e67b",
+      "source_git_mode": "100755",
+      "bytes": 12271
+    },
+    {
+      "source_path": "data/arxiv-paper-processor/scripts/download_arxiv_source.py",
+      "sha256": "0afcbd76c33e1a8941cfae6b2c1c3999cd7e5fe7268d89068565032cb839d386",
+      "source_git_blob_sha": "3e5b001b97afe26a97fb0e1509cf6cace40fe4e1",
+      "source_git_mode": "100755",
+      "bytes": 14062
+    },
+    {
+      "source_path": "data/arxiv-paper-processor/scripts/download_papers_batch.py",
+      "sha256": "e9423cbb5fd8726bd4703c1cf30d75731c2b23c650721de3e2a244ffc6e3504b",
+      "source_git_blob_sha": "18a2071cb2ea2d4297e2b4fd86c09a3ced4bb38b",
+      "source_git_mode": "100755",
+      "bytes": 15945
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

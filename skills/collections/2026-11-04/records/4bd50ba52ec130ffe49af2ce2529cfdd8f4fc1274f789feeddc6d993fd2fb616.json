@@ -1,0 +1,87 @@
+{
+  "id": "Mathews-Tom/armory@f49c9eafde166af2feda3bec044c111f1003379d:skills/md-to-pdf/SKILL.md",
+  "repository": "Mathews-Tom/armory",
+  "source_url": "https://github.com/Mathews-Tom/armory/blob/f49c9eafde166af2feda3bec044c111f1003379d/skills/md-to-pdf/SKILL.md",
+  "source_path": "skills/md-to-pdf/SKILL.md",
+  "source_commit": "f49c9eafde166af2feda3bec044c111f1003379d",
+  "retrieved_at": "2026-11-04T16:07:58.210612+00:00",
+  "source_git_blob_sha": "b6d14a64d46eadc94fb83ec547818d632c7e43cd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 340,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "md-to-pdf",
+  "description": "Convert Markdown to styled PDFs with Mermaid diagrams, LaTeX/KaTeX math, tables, and code highlighting. Triggers on: \"convert markdown to pdf\", \"make a pdf from this md\", \"export markdown as pdf\", \"pdf from markdown with equations\".",
+  "sha256": "c52beb1323d14ae082bba55e207e9ae613ce9ff2fd1adfc33c27c246bd96d7e3",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/md-to-pdf/LICENSE.txt",
+  "declared_skill_license": "MIT. See LICENSE.txt for complete terms.",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Mathews-Tom/armory/f49c9eafde16/skills/md-to-pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/md-to-pdf/LICENSE.txt",
+      "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",
+      "source_git_blob_sha": "b77bf2ab726c6e7cb5a81a9d3b7dc38266ebfd3d",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": "skills/md-to-pdf/README.md",
+      "sha256": "c837367f8f88b3c8b0bade152a912ea2c13503e724643b680cfc66f102ac07c5",
+      "source_git_blob_sha": "9cfb69a689f7269098298ffd4ed6cac2ffd33c35",
+      "source_git_mode": "100644",
+      "bytes": 3114
+    },
+    {
+      "source_path": "skills/md-to-pdf/evals/cases.yaml",
+      "sha256": "bb049450692df172069a5cbf32a8709ef822b2d051b5bfc42318de6ea0a3eaba",
+      "source_git_blob_sha": "5581d72726f290e2664837f646d7c0b4d94ec409",
+      "source_git_mode": "100644",
+      "bytes": 3382
+    },
+    {
+      "source_path": "skills/md-to-pdf/scripts/katex_render.js",
+      "sha256": "36c2c9affaa74d2b664c28bc9fdd77e8a4838e84900600e2ad7ad8b050218999",
+      "source_git_blob_sha": "fe99a08492ac99db3a06cd208e54e2ab162a2e80",
+      "source_git_mode": "100755",
+      "bytes": 3001
+    },
+    {
+      "source_path": "skills/md-to-pdf/scripts/md_to_pdf.py",
+      "sha256": "6e1d90a7e8913e36d814ef48796f812f5a40c64abc9d6b1ac6825b064651ec53",
+      "source_git_blob_sha": "9670e64d58ad958183b99622af1025c26a55087c",
+      "source_git_mode": "100755",
+      "bytes": 19525
+    },
+    {
+      "source_path": "skills/md-to-pdf/scripts/setup.sh",
+      "sha256": "bd05026f8b11afd27d861f4ac20a47055873b0bae3b4776ed3b7e8989b457c19",
+      "source_git_blob_sha": "ac39e10f72c9572cc47aaa995244a1b2f1ad7063",
+      "source_git_mode": "100644",
+      "bytes": 4111
+    },
+    {
+      "source_path": "skills/md-to-pdf/tests/test_document.md",
+      "sha256": "beac68652ded189f1f97540e15129b8c128ec825f8e5814b36aac1dcd904ac5f",
+      "source_git_blob_sha": "96df6b3a832896a772ac250675708e8142a96c66",
+      "source_git_mode": "100644",
+      "bytes": 5277
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,71 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-squidpy-spatial/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-squidpy-spatial/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-squidpy-spatial/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:24:34.771663+00:00",
+  "source_git_blob_sha": "c974a730bb4b1c45a15074db87608068a3a1dacc",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-squidpy-spatial",
+  "description": "Analyzes spatial transcriptomics with squidpy (1.8.x) on AnnData and SpatialData objects, routing platforms correctly: Visium spots use spatial_neighbors(coord_type='grid') and pair with deconvolution, while Xenium/MERFISH single-cell data use coord_type='generic'/Delaunay neighbors and spatialdata-io readers (xenium, visium_hd, merscope). Runs sq.gr.spatial_neighbors, nhood_enrichment, co_occurrence, spatial_autocorr (Moran's I for spatially variable genes), ripley, and ligrec. Use when the user wants spatial transcriptomics, squidpy, Visium/Xenium/MERFISH analysis, neighborhood enrichment, co-occurrence, or spatially variable genes; QC/clustering uses alterlab-scanpy and spot deconvolution (destVI/Tangram) uses alterlab-scvi-tools. Part of the AlterLab Academic Skills suite.",
+  "sha256": "19d106f7228dfa040277b8a2fad706944d9632792e30707b9b2eae05bdd98283",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-squidpy-spatial/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-squidpy-spatial/evals/evals.json",
+      "sha256": "7f2d8246b4bfd8a348490ee7454f274ad1e7d5be3886111477ae42319f4af786",
+      "source_git_blob_sha": "b3ea2f19cf5b7c10fdd5e24e653bfcdb3d581ae4",
+      "source_git_mode": "100644",
+      "bytes": 5768
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-squidpy-spatial/references/analysis_recipes.md",
+      "sha256": "d64b6b5f21edc6baaf83d0e41f31c250e072f74868e53f17c09e4ea0ba4e7fd9",
+      "source_git_blob_sha": "29e7f6d13a56cf2d6d8673b6680a21ca2dfa14b6",
+      "source_git_mode": "100644",
+      "bytes": 3929
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-squidpy-spatial/references/platform_routing.md",
+      "sha256": "710e8f4755ebe75be1dc5677a9f17af894445020150cb4f11681d34c5c038ba2",
+      "source_git_blob_sha": "ea3db0199dac6cbc83a52527063cdcecbe746575",
+      "source_git_mode": "100644",
+      "bytes": 3665
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-squidpy-spatial/references/spatialdata_io.md",
+      "sha256": "0fc408c8d634dc6d68bf98ba0b25ad1161d2ab1aec4cca5e042353b70cd5ca01",
+      "source_git_blob_sha": "34a3dc63ca0f1965ad35e2a45e6390d3c98718ab",
+      "source_git_mode": "100644",
+      "bytes": 2829
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-squidpy-spatial/scripts/spatial_neighborhood.py",
+      "sha256": "2eb79f3cf221ec10564e648bf7cd69b66987d14311015e6761eba51f86ddf90f",
+      "source_git_blob_sha": "ecdb2963bf971ec07cf9c68b62cd3a94a58c9185",
+      "source_git_mode": "100644",
+      "bytes": 6558
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

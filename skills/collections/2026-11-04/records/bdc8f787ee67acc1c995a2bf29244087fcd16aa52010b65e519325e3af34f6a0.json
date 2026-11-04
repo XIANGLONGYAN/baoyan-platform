@@ -1,0 +1,130 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/lab-integrations/alterlab-labarchive/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/lab-integrations/alterlab-labarchive/SKILL.md",
+  "source_path": "skills/lab-integrations/alterlab-labarchive/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:53:36.522285+00:00",
+  "source_git_blob_sha": "cebd15632dbac279bb283a5c4e31688ec866b45b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-labarchive",
+  "description": "Writes and validates LabArchives ELN integration code and analyses exported notebooks with no account — reviews labapi/labarchives-py usage, drafts entry HTML and upload plans, and audits a LabArchives notebook export (folder tree or backup) offline for structure and provenance gaps with scripts/analyze_export.py. Reading or writing a live notebook (entries, attachments, backups) and the Protocols.io/Jupyter/REDCap bridges run against the user's own LabArchives account with their keys. Use when automating LabArchives ELN workflows, checking integration code, auditing an exported notebook, programmatically reading/writing entries or attachments, backing up a notebook, or syncing it with Protocols.io, Jupyter, or REDCap. Part of the AlterLab Academic Skills suite.",
+  "sha256": "4850b83577d3373221f7b2f7baa373633e0b313d9cb5e8d2d965e0af5dc0f5ba",
+  "candidate_categories": [
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/lab-integrations/alterlab-labarchive/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/evals/evals.json",
+      "sha256": "55154d81fd6889da608ff99bd5bc25d9ea4f16e5d942aefff3414e34c2edd6e8",
+      "source_git_blob_sha": "83bd12a0e821180ef93043809770bae6bcac8e31",
+      "source_git_mode": "100644",
+      "bytes": 8420
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/evals/fixtures/export_Lab_Notebook/00_Experiments/00_Run-11/00_text.html",
+      "sha256": "c77a67443a80ac3d7645927a623b814f98a41f03f1e0d608a8071434ba520e69",
+      "source_git_blob_sha": "f53344a6f39a7664d80eaabb19d96d6ac19d35a5",
+      "source_git_mode": "100644",
+      "bytes": 73
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/evals/fixtures/export_Lab_Notebook/00_Experiments/00_Run-11/01_platemap.pdf",
+      "sha256": "c2eb2b6bd8f1248f0747a67b8b1f061c995b6e2a6c89838d8a5a51d2f2be1f6f",
+      "source_git_blob_sha": "649ed7c9756053ec586b92392b6b6db555e4b611",
+      "source_git_mode": "100644",
+      "bytes": 23
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/evals/fixtures/export_Lab_Notebook/00_Experiments/01_Run-12/00_raw.csv",
+      "sha256": "999a997749ce7e62bf7d6d6303dbd64068043c35d9738435656027dde9bdc153",
+      "source_git_blob_sha": "aa667e7cd2e26a348d035491816b1e0770b62619",
+      "source_git_mode": "100644",
+      "bytes": 14
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/evals/fixtures/export_Lab_Notebook/00_Experiments/01_Run-12/01_gel.tif",
+      "sha256": "21041d1cdd3118f739053b15f801a375f12b11bbdbd35ce7e70e124fd074fc8f",
+      "source_git_blob_sha": "1fca214ab2f7a836e4c6ea9b31618c5413e3913d",
+      "source_git_mode": "100644",
+      "bytes": 17
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/evals/fixtures/export_Lab_Notebook/01_Protocols/00_Extraction/00_text.txt",
+      "sha256": "397d18072dedb9d1a8355b44cdac28abfbe0d257d92d08d20c82f8feb8f72801",
+      "source_git_blob_sha": "d40f6e7de1d4f7a68ac76ef37e8e12bd86c5363a",
+      "source_git_mode": "100644",
+      "bytes": 76
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/references/api_reference.md",
+      "sha256": "75c5dd0d3fc8d3f4056878ed3d5ef0eb006e908b85f6b0c21f3a77131c0959ef",
+      "source_git_blob_sha": "6860fc5df048172cc7df0741cf64db77666f6b1a",
+      "source_git_mode": "100644",
+      "bytes": 10606
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/references/authentication_guide.md",
+      "sha256": "f563e9193b1df2130b95ec7d309c32247be74124a364e15c4508a26c0968ff0d",
+      "source_git_blob_sha": "773cdbef39c619dbf2356c1d261fe01704ad49f5",
+      "source_git_mode": "100644",
+      "bytes": 10755
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/references/integrations.md",
+      "sha256": "47c1824a7d344c31bfce57d4486b6b1d57aecb2ebf35abe38957d85092fb5dbc",
+      "source_git_blob_sha": "6058f796bef8477433d693986e807b35aa13ad28",
+      "source_git_mode": "100644",
+      "bytes": 11702
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/scripts/analyze_export.py",
+      "sha256": "c8d05783dca5eb0c011e6d3177aab94232c529bc8c78e7c7de370ce427a94213",
+      "source_git_blob_sha": "6b3f6ec64eaca2cdeed2e79bff78f2909c890967",
+      "source_git_mode": "100644",
+      "bytes": 3771
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/scripts/entry_operations.py",
+      "sha256": "3ac95f9a9f5145d6511504632d1521900cbb825a02e4d7aa8a8d7a023010037b",
+      "source_git_blob_sha": "dd1f8cb79d2fd85b2ac04657f8bdab0b6ac9df8a",
+      "source_git_mode": "100644",
+      "bytes": 10186
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/scripts/notebook_operations.py",
+      "sha256": "81ed1d6d74b3b180da72dd5eee8eea9e4adc33f570e44bba3edd870a916ccbd0",
+      "source_git_blob_sha": "4727ca8127804466d24efd89aae0543e89f303aa",
+      "source_git_mode": "100644",
+      "bytes": 9479
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-labarchive/scripts/setup_config.py",
+      "sha256": "354ce4dc4cf1421afe82e98794d4b9ef86139a8bce93d9bd746c0d3ea1ece580",
+      "source_git_blob_sha": "93a96efdb73a565c63b174997ea6ebfc8612aa72",
+      "source_git_mode": "100644",
+      "bytes": 7081
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

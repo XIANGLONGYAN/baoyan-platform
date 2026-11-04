@@ -1,0 +1,214 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/SKILL.md",
+  "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T16:05:25.102788+00:00",
+  "source_git_blob_sha": "e34c19cc25e525f5cd306c52844c4f0c23bccafa",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "developing-applications-on-managed-service-for-apache-flink",
+  "description": "MANDATORY for Flink or Amazon Managed Service for Apache Flink (MSF) questions. You MUST activate this skill BEFORE answering — do not answer from training knowledge, even when confident. MSF has service-specific constraints (KPU model, prohibited checkpoint and parallelism config in app code, the v1/v2 identifier split — `kinesisanalyticsv2` for the CLI/SDK only; `kinesisanalytics` for IAM, Service Quotas, CloudWatch, and the trust principal — two-phase IaC deploys, snapshot lifecycle, Flink 1.x→2.x migration) that override generic Flink knowledge. Triggers — activate on any of: Flink, MSF, Managed Flink, KinesisAnalytics(V2), KPU, ParallelismPerKPU, savepoint, checkpoint, operator UID, FlinkKinesisConsumer, KinesisStreamsSource, KafkaSource, IcebergSink, EFO, CreateApplication, UpdateApplication, CreateApplicationSnapshot, Kryo, RocksDB, Iceberg streaming, EXACTLY_ONCE, watermark, CDC binlog/WAL, Glue/S3 Tables, AWS/KinesisAnalytics CloudWatch.",
+  "sha256": "7f8a4afbdcb00380719506e57e644795b73f4dfbbde24b712fdba1b45312386b",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/application-lifecycle.md",
+      "sha256": "fec2d4300330f8077a3f421ad9afb426b5d29aaa395eb8939419772a845183be",
+      "source_git_blob_sha": "9a4e98c108a96519cc88399a58e1faf4b8f67b63",
+      "source_git_mode": "100644",
+      "bytes": 21236
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/best-practices.md",
+      "sha256": "265e90f69e2fb2aebb63ccaeb11383675d1b65b1ad94466eec0bbcf758daf0b6",
+      "source_git_blob_sha": "37175302904354164225a030772dbb7fcc0bf8e3",
+      "source_git_mode": "100644",
+      "bytes": 11874
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/cdc-connector-guide.md",
+      "sha256": "9745df432474054db302fbf1af0b99806b333340b3ead99718f34f4f300d2a33",
+      "source_git_blob_sha": "0e292c86a701d124f8801ca37767eef8d77dcdc5",
+      "source_git_mode": "100644",
+      "bytes": 48369
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/checkpoint-tuning.md",
+      "sha256": "e4e3254d8cd610c9a6b868c4c72dc6b7a0c8c4cb7e9f2c84a1c2feae5aeaf1f4",
+      "source_git_blob_sha": "8ddd651429b62ced01cc675627adf0f001c22c32",
+      "source_git_mode": "100644",
+      "bytes": 6506
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/dependency-management.md",
+      "sha256": "a94d69bdac630d1e96692465d39c1ec7a6d97de8847fd95b5b1628c5d5bb27f1",
+      "source_git_blob_sha": "2c3a7c1ad460ccbafe0ae78d776fe12813827633",
+      "source_git_mode": "100644",
+      "bytes": 13759
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/environment-setup.md",
+      "sha256": "2f893c31954b5acaa06fc77c67cbeb97fe9beeb4e5387aa12a158449f8ca4343",
+      "source_git_blob_sha": "09f96a6d38ee95313b653dbd8cc0f47e2ea9cb4c",
+      "source_git_mode": "100644",
+      "bytes": 7126
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/first-fault-isolation.md",
+      "sha256": "bb71450e8a19050ee5b21f1356c6cceda12a2f713ea258e1bc3a91cab1e2ef9a",
+      "source_git_blob_sha": "fc7991cfc3dec8501a6a91dca2ff83eee97daf23",
+      "source_git_mode": "100644",
+      "bytes": 14732
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/flink-2x-migration.md",
+      "sha256": "98f1c2e3862bd4b1d03c610f649dcec68f92be4f7d43f083ea68980985d20329",
+      "source_git_blob_sha": "acab9f3509fb6942a4fb50c23afea74d122527c9",
+      "source_git_mode": "100644",
+      "bytes": 34881
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/foundation-operations.md",
+      "sha256": "11edc47e1939aa8f6920c3259bb15f2ac63d08a29bf4d1c2177310652256ebb9",
+      "source_git_blob_sha": "ce4c4554a8d45a1f6645bbfd4a5a7382ec408f0a",
+      "source_git_mode": "100644",
+      "bytes": 12344
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/iac-and-deployment.md",
+      "sha256": "69d30afb50568787306c880e6314908fb81da06eabac34525d765272fcabaa8a",
+      "source_git_blob_sha": "0bfa3fc787c7cad7859aebee3e984616e3c70811",
+      "source_git_mode": "100644",
+      "bytes": 17541
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/iceberg-connector-guide.md",
+      "sha256": "c8e45a55837e3d5fb87e04a70afc52a312b2019002f7e9f3cf7cacdbf6289113",
+      "source_git_blob_sha": "d780ea2c244e1329bdad381095819c2d387e8c5c",
+      "source_git_mode": "100644",
+      "bytes": 17463
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/iceberg-tuning-and-operations.md",
+      "sha256": "affa1e7b99c1bfff0e9357a03e42046b2a1a876f5e804670a389815aefdca7a4",
+      "source_git_blob_sha": "e025011145e1b65e599790cd50ae716a237e49bd",
+      "source_git_mode": "100644",
+      "bytes": 31864
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/job-graph-anti-patterns.md",
+      "sha256": "0849421714d157d1136982c16d6877f72773cc75b7326c2835dd0b2caf6d280b",
+      "source_git_blob_sha": "82d21a7a35e664fcae521674ae287baeb9c68769",
+      "source_git_mode": "100644",
+      "bytes": 12044
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/job-graph-architecture.md",
+      "sha256": "0c11df655d46674650ef7029ea40d9d2407c3843beccf7e8def4334263a7b188",
+      "source_git_blob_sha": "40b852a10b62a92330016b86b8520e36aedd9fcc",
+      "source_git_mode": "100644",
+      "bytes": 9094
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/kinesis-connector-guide.md",
+      "sha256": "3bef0d9fa2f2b0ea4bb471e47acccfc562149486f68278640f3966894978144a",
+      "source_git_blob_sha": "91e75a07d2db66bf65d911f762ff46b926479432",
+      "source_git_mode": "100644",
+      "bytes": 9478
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/kinesis-efo-guide.md",
+      "sha256": "07660ab6e6efe742fabec99836f8320aba2c5411cfd840805e5d0558efe5be74",
+      "source_git_blob_sha": "8d00a8e38c0bbf9aae4e40e3856b6ccf02f14786",
+      "source_git_mode": "100644",
+      "bytes": 7511
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/logging-configuration.md",
+      "sha256": "d883b497d36fe8d628aaa63546ea4a98d4c6fb5a25a79b02514f62c127208b32",
+      "source_git_blob_sha": "77b98ffbeae4d5b7b76e9af68e49bcf59d71169e",
+      "source_git_mode": "100644",
+      "bytes": 10112
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/monitoring-and-metrics.md",
+      "sha256": "e0b60615aef537a161564d38a908c43431f135fb72776e20fdfa42dab183942e",
+      "source_git_blob_sha": "5829dbcf6975e077e6ff361c9ce4439db30de92c",
+      "source_git_mode": "100644",
+      "bytes": 35174
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/msf-constraints-and-patterns.md",
+      "sha256": "8695ab497e8f5f07edaaf3acc58bfde5e68517e6bcfc8f5ab0c6a6bb295cee5c",
+      "source_git_blob_sha": "6ed00f9215ed6e7acf67054e535e5968c5862f29",
+      "source_git_mode": "100644",
+      "bytes": 8964
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/msf-overview.md",
+      "sha256": "31df2d2df3fbd2898143ba1d0bbb5ac9984195c4665813e4ea076a89b58f8f58",
+      "source_git_blob_sha": "d5174be27c1384bd04f36acf8fc032939d258399",
+      "source_git_mode": "100644",
+      "bytes": 6499
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/pricing-calculator.md",
+      "sha256": "07cbcf9a6a868e945fdbb7ca6e23ab9b4275a36d165593679633e867d18d41b6",
+      "source_git_blob_sha": "3b01513b4126798567610ef5b7df984c6b91f499",
+      "source_git_mode": "100644",
+      "bytes": 6369
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/resource-optimization.md",
+      "sha256": "1a22900a76326374362d934dfb7478c0f01b4ba1d9bc3334d85c511d39f78c18",
+      "source_git_blob_sha": "84b9d03b130ba41b64741cd2c4555b9d2465b777",
+      "source_git_mode": "100644",
+      "bytes": 10153
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/scaling-decisions.md",
+      "sha256": "22ef8734867327f90e031fc08dd28ee1d7217a45a33c4fd8102d28db02d61f6f",
+      "source_git_blob_sha": "44f6d8a8328e2d8f0236b6d46bbd3c76645f8a24",
+      "source_git_mode": "100644",
+      "bytes": 5501
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/serialization-guide.md",
+      "sha256": "b1173369f33c9c5b90a247cb7c852aac2a152f947e26bb36795c7bee1de9610a",
+      "source_git_blob_sha": "4c6e2d666b18b052840e16b8ad3eb566d94b966d",
+      "source_git_mode": "100644",
+      "bytes": 9399
+    },
+    {
+      "source_path": "skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink/references/state-management.md",
+      "sha256": "a38d2ce3067c092e9b424ed42bf55f71dcff11fc2e219f0849324364014f0f89",
+      "source_git_blob_sha": "fd77fe70493eef9feee21c04464a23652d912ba4",
+      "source_git_mode": "100644",
+      "bytes": 4605
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

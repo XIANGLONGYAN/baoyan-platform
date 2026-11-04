@@ -1,0 +1,88 @@
+{
+  "id": "forcedotcom/sf-skills@a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e:skills/experience-ui-bundle-site-generate/SKILL.md",
+  "repository": "forcedotcom/sf-skills",
+  "source_url": "https://github.com/forcedotcom/sf-skills/blob/a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e/skills/experience-ui-bundle-site-generate/SKILL.md",
+  "source_path": "skills/experience-ui-bundle-site-generate/SKILL.md",
+  "source_commit": "a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e",
+  "retrieved_at": "2026-11-04T16:15:13.734058+00:00",
+  "source_git_blob_sha": "adc890f7ccc649907be92da3ce59854d9474e54d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1141,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experience-ui-bundle-site-generate",
+  "description": "MUST activate when the project contains a uiBundles/*/src/ directory and the task involves creating or configuring site infrastructure. Use this skill when creating or configuring a Salesforce Digital Experience Site for hosting a UI bundle. Activate when files matching digitalExperiences/, networks/, customSite/, or DigitalExperienceBundle exist and need modification, or when the user wants to publish, host, or configure guest access for their app. Also use this skill to add multi-language, multi-locale, internationalization, or translation support to such a site by declaring a default locale and additional supported languages via the sfdc_cms__languageSettings content type. DO NOT TRIGGER for LWR (non-React) sites; use experience-lwr-site-generate instead.",
+  "sha256": "6be68e27ab02db62c523bf16bc69408c0a426dc1ae1c7af4a06210a64541123a",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/forcedotcom/sf-skills/a8a18ce1e4ba/skills/experience-ui-bundle-site-generate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experience-ui-bundle-site-generate/references/configure-metadata-custom-site.md",
+      "sha256": "2ced7d29776068a570a10765280c0ba043f80409fb4af67d9b8fba84baba1300",
+      "source_git_blob_sha": "f2bb4006528d0e86e9fc1594cebec6a452b18ed9",
+      "source_git_mode": "100644",
+      "bytes": 1953
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-site-generate/references/configure-metadata-digital-experience-bundle.md",
+      "sha256": "e437144f2a9cfbeef5d249a9fa0e2dde06d4944b205fda33229af8273d90f9da",
+      "source_git_blob_sha": "58b5f20160f61b184ed5bdfbe843acdf403c7f76",
+      "source_git_mode": "100644",
+      "bytes": 644
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-site-generate/references/configure-metadata-digital-experience-config.md",
+      "sha256": "dda05b0bfc8df03358642071275f3774caf6cfb024418fc24a2f528121db6a26",
+      "source_git_blob_sha": "1822c7704719546072a5c542e9c72c2c3fae03c0",
+      "source_git_mode": "100644",
+      "bytes": 756
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-site-generate/references/configure-metadata-digital-experience.md",
+      "sha256": "471433c9036ab30c4e661c58f8b62e58aef4b9dd2b7d0f3db4f9df0eac410dde",
+      "source_git_blob_sha": "9e19000b8e7e70a15d45f09edb4c38da3b774b70",
+      "source_git_mode": "100644",
+      "bytes": 2738
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-site-generate/references/configure-metadata-language-settings.md",
+      "sha256": "0da6fbad46cba545b207e763cd136fd6c095c34aaa8eff994b0e52b955c8692e",
+      "source_git_blob_sha": "5b32e405fa841cc3b95e9746553387eb45d35b18",
+      "source_git_mode": "100644",
+      "bytes": 6780
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-site-generate/references/configure-metadata-network.md",
+      "sha256": "d0bfa7b260e7c053bf2a796e9624b545d40afb1c6616058d027eeae22d478aac",
+      "source_git_blob_sha": "f37a18486dd9132099dd9de5eb782f50a5b97bad",
+      "source_git_mode": "100644",
+      "bytes": 3858
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-site-generate/references/update-site-urls.md",
+      "sha256": "31afcf1e277e07e787955e1aeeebccf84973f2b778460f75ef1d388a1b30b748",
+      "source_git_blob_sha": "3f841e52052fe935c4362360f75e0a92df65c512",
+      "source_git_mode": "100644",
+      "bytes": 3630
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

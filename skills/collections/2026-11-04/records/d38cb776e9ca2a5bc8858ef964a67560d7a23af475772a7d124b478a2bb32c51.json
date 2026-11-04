@@ -1,0 +1,60 @@
+{
+  "id": "asgeirtj/system_prompts_leaks@79447393f49792cf0b77ccd9ec03af302d0c8eb2:Anthropic/claude-code/skills/anthropic-skills/deep-research/SKILL.md",
+  "repository": "asgeirtj/system_prompts_leaks",
+  "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/Anthropic/claude-code/skills/anthropic-skills/deep-research/SKILL.md",
+  "source_path": "Anthropic/claude-code/skills/anthropic-skills/deep-research/SKILL.md",
+  "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
+  "retrieved_at": "2026-11-04T15:30:02.334441+00:00",
+  "source_git_blob_sha": "3bd17ebbb24e5587569307962645edaec969da53",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 70752,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "deep-research",
+  "description": "Use this skill when the user's prompt requires (1) researching a topic across multiple sources, comparing options or alternatives, analyzing trends or history, understanding markets or industries, or reviewing literature or studies and (2) synthesizing that research into a comprehensive, narrative report. If you're planning to search the web or internal knowledge bases, consider using this skill. This skill coordinates research subagents, so use it only when you have a tool for spawning subagents (the Agent or Task tool); otherwise, research the question directly.",
+  "sha256": "1bdfc78c18d75c20ea9424b8a4c770dcc327eef738c207c45a8cf26a57445f3d",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "CC0-1.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/Anthropic/claude-code/skills/anthropic-skills/deep-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Anthropic/claude-code/skills/anthropic-skills/deep-research/references/report-writer.md",
+      "sha256": "879504f125e2cc41c46d8acc5d3da7726ed92b1e9745b226e5a0c24bc21d39b7",
+      "source_git_blob_sha": "a04b806d56a70b98a8d407cb25bdadea4deade43",
+      "source_git_mode": "100644",
+      "bytes": 6170
+    },
+    {
+      "source_path": "Anthropic/claude-code/skills/anthropic-skills/deep-research/references/researcher.md",
+      "sha256": "353ed8e971ead8b6c571636b22346427cd95729e89c27a766c39da4cc205d8ba",
+      "source_git_blob_sha": "8ded2250a907dc00afab04cdf071e153fa4c566b",
+      "source_git_mode": "100644",
+      "bytes": 4224
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

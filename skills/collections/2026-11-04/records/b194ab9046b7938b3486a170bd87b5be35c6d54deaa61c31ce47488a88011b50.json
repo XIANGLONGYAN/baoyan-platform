@@ -1,0 +1,96 @@
+{
+  "id": "digoal/skills@ea5e09f18df4842f9aaf42c9596ae26a70d0e81a:db-ai-github-paper-weekly-news/SKILL.md",
+  "repository": "digoal/skills",
+  "source_url": "https://github.com/digoal/skills/blob/ea5e09f18df4842f9aaf42c9596ae26a70d0e81a/db-ai-github-paper-weekly-news/SKILL.md",
+  "source_path": "db-ai-github-paper-weekly-news/SKILL.md",
+  "source_commit": "ea5e09f18df4842f9aaf42c9596ae26a70d0e81a",
+  "retrieved_at": "2026-11-04T15:49:24.171648+00:00",
+  "source_git_blob_sha": "42113258a8607230f984a374e983e674f5ca65b9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 41,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "db-ai-github-paper-weekly-news",
+  "description": "抓取并汇总\"数据库、AI、GitHub、AI 论文\"近 1 周新闻，输出图文并茂（含 mermaid 图）的 markdown 周报到当前项目的 markdown/ 目录。覆盖 10 个数据源：postgresweekly.com/issues（自动解析最新 issue 编号）、planet.postgresql.org、planet.postgis.net、postgresql.org/about/newsarchive/、git.postgresql.org shortlog、duckdb.org/news/、aibase.com/zh、ai-bot.cn/daily-ai-news、github.com/trending?since=weekly、huggingface.co/papers/trending。适用于：用户提出\"生成周报\"、\"本周数据库+AI+GitHub+论文快讯\"、\"跑一次 db-ai-weekly\"、\"weekly news\"等需求。",
+  "sha256": "fdf0b511e7ad4bad7bbea85a9b64673dd54f7929fda470e67e4196936a7ca6db",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/skills/ea5e09f18df4/db-ai-github-paper-weekly-news/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "db-ai-github-paper-weekly-news/.DS_Store",
+      "sha256": "ac95389471ba4079e9161635eda0d0c6850983c905a455dc7d9784dce7a9c8f1",
+      "source_git_blob_sha": "c78795a1013ecdf202b72720c9f47b0402fb3c54",
+      "source_git_mode": "100644",
+      "bytes": 6148
+    },
+    {
+      "source_path": "db-ai-github-paper-weekly-news/agents/openai.yaml",
+      "sha256": "3ec8aa4bbedadee28f39a9a8d2c8f669a0952bb402f19aa5735878f2ada445b8",
+      "source_git_blob_sha": "71d0367e18a9452067f1b576d7692282ed5e4829",
+      "source_git_mode": "100644",
+      "bytes": 329
+    },
+    {
+      "source_path": "db-ai-github-paper-weekly-news/references/human-verification.md",
+      "sha256": "5068be7c5f6a71aa2c533bdf481563d1c444b8e7b32bf69b4ddf0f54ed877ddf",
+      "source_git_blob_sha": "caabc922e9b38d33976070c1921564718618ef63",
+      "source_git_mode": "100644",
+      "bytes": 3757
+    },
+    {
+      "source_path": "db-ai-github-paper-weekly-news/references/output-template.md",
+      "sha256": "5a2cdb7c43124033a21940647015f67cda81ef0d65b34f9efd2cf2b12320bc9b",
+      "source_git_blob_sha": "eb30d5cbf7363a61299ae574a61b4b34f345ccf9",
+      "source_git_mode": "100644",
+      "bytes": 4394
+    },
+    {
+      "source_path": "db-ai-github-paper-weekly-news/scripts/crawl.py",
+      "sha256": "5f78e110e695062e9a174a6379eae61ab361a1748548b6abdfd72cdfa8ab125e",
+      "source_git_blob_sha": "80bd9bf2a036c48c1cdf3c58e9698138a81ad831",
+      "source_git_mode": "100755",
+      "bytes": 8283
+    },
+    {
+      "source_path": "db-ai-github-paper-weekly-news/scripts/parse_postgres_git.py",
+      "sha256": "11270f248af49e1479854e8b895a8b0f6ed480778813af2cde760b3de07bae74",
+      "source_git_blob_sha": "d99cfaa94d1e3b87c1275d1cb8b0f83a8378d2b8",
+      "source_git_mode": "100755",
+      "bytes": 3639
+    },
+    {
+      "source_path": "db-ai-github-paper-weekly-news/scripts/parse_postgresweekly.py",
+      "sha256": "eea3886d172953e5d3bd5e8b9a9d75e65c18069815020f55c82f0c051d68587a",
+      "source_git_blob_sha": "f9f355b039ce5ed74056aecada87df6384fe4364",
+      "source_git_mode": "100755",
+      "bytes": 2806
+    },
+    {
+      "source_path": "db-ai-github-paper-weekly-news/scripts/render_report.py",
+      "sha256": "9cc13d2f579e94995432c0c47d03dc186d96d9ebb58c2d9229bce0cfa687428d",
+      "source_git_blob_sha": "2d4ce5de9b1a9fedd7b82c39300f44f9063b3b40",
+      "source_git_mode": "100755",
+      "bytes": 5174
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

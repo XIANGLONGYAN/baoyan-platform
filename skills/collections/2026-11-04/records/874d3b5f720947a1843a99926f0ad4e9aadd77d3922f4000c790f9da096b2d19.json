@@ -1,0 +1,73 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:marketing/linkedin/skills/linkedin-profile/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/marketing/linkedin/skills/linkedin-profile/SKILL.md",
+  "source_path": "marketing/linkedin/skills/linkedin-profile/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:11:17.275448+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "linkedin-profile",
+  "description": "Use when auditing or rewriting a LinkedIn profile (headline, About, experience, Featured). Scores the headline with headline_scorer.py, audits completeness with profile_completeness_auditor.py and drafts About with about_section_builder.py.",
+  "sha256": "41e8f0574640c70efbdff78ef75d94fce6d97e6bd0a94e8f261adc28eba67293",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/marketing/linkedin/skills/linkedin-profile/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-profile/assets/example_profile.json",
+      "sha256": "b049fccba3146f81a8dca016f61bb9fb07bc66b541c86c718b9e51532b4b362b"
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-profile/assets/profile_worksheet.md",
+      "sha256": "37a21e67e9bd2085ad6a95fc9a502d360f5ef2f2a86b97d8ec565ba32183f837"
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-profile/references/headline_and_positioning.md",
+      "sha256": "1e973afbb1e11ca7ddd64f87a6b7bba93a4bcf998e60e41def37bf148cafe9b4"
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-profile/references/profile_architecture.md",
+      "sha256": "5b3d6b21602cbb264cee6dc2bdaefad12b16934c19201c0c8a86a370167e3c3d"
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-profile/scripts/about_section_builder.py",
+      "sha256": "5f268e92e731aefd08c282ca20c74a7d5c8d33f3c156d17234de65aaf7023928"
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-profile/scripts/headline_scorer.py",
+      "sha256": "76c7a1882df1fe23c3f682ffd63a137bd72ed69653163aef50a7e0d5232246ce"
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-profile/scripts/profile_completeness_auditor.py",
+      "sha256": "10c6267a464f8d20ff1ef9e23f6f050dbf845b20c3be1c10fc66e14809164d44"
+    }
+  ],
+  "source_git_blob_sha": "262ea67ef8561c972b156d9b3b5de9fa6c40e2ad",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

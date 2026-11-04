@@ -1,0 +1,782 @@
+{
+  "id": "aniketkrs/research-paper@71103a6844384eb5df743ee416c961ec520d806b:skills/research-paper/SKILL.md",
+  "repository": "aniketkrs/research-paper",
+  "source_url": "https://github.com/aniketkrs/research-paper/blob/71103a6844384eb5df743ee416c961ec520d806b/skills/research-paper/SKILL.md",
+  "source_path": "skills/research-paper/SKILL.md",
+  "source_commit": "71103a6844384eb5df743ee416c961ec520d806b",
+  "retrieved_at": "2026-11-04T15:27:23.281058+00:00",
+  "source_git_blob_sha": "6e95f3cc40e8fd5d04c7792c0ef3e493a0155255",
+  "source_git_mode": "100644",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/research-paper/academic_formats/nature.md",
+      "reason": "source_curl_exit_35"
+    },
+    {
+      "path": "skills/research-paper/instructions/core.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "research-paper",
+  "description": "Enterprise-grade autonomous research paper generation skill for AI coding agents — full papers, literature reviews, theses, whitepapers, surveys, policy briefs — with rigorous methodology, statistical validation, multi-style citations (Harvard / APA / IEEE / MLA / Chicago / Nature / arXiv-numeric), and rich visualizations. Activates on slash commands (`/research`, `/paper`, `/literature-review`, `/whitepaper`, `/thesis`, `/survey`, `/policy`) and on natural-language academic-writing requests. Runtime-neutral — works with Claude Code, OpenCode, Cursor, Cline, Codex, Aider, Amp, Antigravity, and 50+ agents via the `npx skills` installer.",
+  "sha256": "33ec77c9ee08f90e1b6d94c8f52c013944f94fe18f7d43a0e88cb5e5e5218aa1",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aniketkrs/research-paper/71103a684438/skills/research-paper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-paper/academic_formats/acm.md",
+      "sha256": "3d4f6fb59e3c9ea058b467f14908dea315e67a5b57a32617dd2443b0e7892e2a",
+      "source_git_blob_sha": "d3de8e78e9ba5f918b056b39dee38fdb50511f7d",
+      "source_git_mode": "100644",
+      "bytes": 2879
+    },
+    {
+      "source_path": "skills/research-paper/academic_formats/arxiv.md",
+      "sha256": "656b000158cf90e5f3fcaafceb917538bc9044c63c04a01d28494255a8fdfb8c",
+      "source_git_blob_sha": "3c2a2678b1adc8cc7c32fabf36dcc049eee94676",
+      "source_git_mode": "100644",
+      "bytes": 2859
+    },
+    {
+      "source_path": "skills/research-paper/academic_formats/harvard.md",
+      "sha256": "515f45bcb25c02ef4306c3e05660239bff4776ac004f19e995e1ef5ab7ad51d3",
+      "source_git_blob_sha": "bf23739153cbd22d5d2a0bf63ae5a4c49866a69f",
+      "source_git_mode": "100644",
+      "bytes": 3847
+    },
+    {
+      "source_path": "skills/research-paper/academic_formats/ieee.md",
+      "sha256": "bc5c07ba20ce081515ac38a82b5a69d1023f8c361492cbe8956a6335f8c84520",
+      "source_git_blob_sha": "ac1d185483d805ad676a9ba79b3746ae72e42893",
+      "source_git_mode": "100644",
+      "bytes": 3206
+    },
+    {
+      "source_path": "skills/research-paper/academic_formats/overview.md",
+      "sha256": "1b796e46dc1ed78b1e37be22099b46718239a5bd596edb05c29d046d977660d7",
+      "source_git_blob_sha": "0196ba7cb8ab7b3d630274d789ac964cfb9097d9",
+      "source_git_mode": "100644",
+      "bytes": 9573
+    },
+    {
+      "source_path": "skills/research-paper/assets/latex-templates/latex-preamble.tex",
+      "sha256": "356665ea241a7019214c9baf143f5800fa5d593e2f45e95f1e8ed26a2e9c48fb",
+      "source_git_blob_sha": "5b6d4ed0ac3d9c0d7c1fc363b8b2062dc27079e7",
+      "source_git_mode": "100644",
+      "bytes": 2127
+    },
+    {
+      "source_path": "skills/research-paper/citation_engine/bibliography-generation.md",
+      "sha256": "abad25c987ca8256e88c618d4b09a523216e238c8d4a6f4e45c70f24ea6bcc0a",
+      "source_git_blob_sha": "442122de5565a3ca09ddf6a6c9d95dc8bc6f402d",
+      "source_git_mode": "100644",
+      "bytes": 5166
+    },
+    {
+      "source_path": "skills/research-paper/citation_engine/citation-styles.md",
+      "sha256": "321f95b38ae6bf31c6b5b55358706e627efa66fa0606e18b4d8707bf7e00b142",
+      "source_git_blob_sha": "cabad2f4d571c08a637df630851a0b5ea65a4490",
+      "source_git_mode": "100644",
+      "bytes": 13602
+    },
+    {
+      "source_path": "skills/research-paper/citation_engine/credibility-scoring.md",
+      "sha256": "57fb920aea1e0ceb2b9078c6c6a6a8eb967e25d11cffee5ef0cf8a728e185e33",
+      "source_git_blob_sha": "fb334b7676b4b26fb5cc63c04d9f1d7d9f9ed6af",
+      "source_git_mode": "100644",
+      "bytes": 5907
+    },
+    {
+      "source_path": "skills/research-paper/citation_engine/deduplication.md",
+      "sha256": "89cf4fbfdff32d05c8f6ab0921cbb3231e073b655cddf3dbc7d7548a6e31ed04",
+      "source_git_blob_sha": "01bf9497c84a6e7bc581f7655113672d66f7f84e",
+      "source_git_mode": "100644",
+      "bytes": 3027
+    },
+    {
+      "source_path": "skills/research-paper/citation_engine/source-evaluation.md",
+      "sha256": "417c1978d7f6fb0b87f57a11b0741e0ca7c44bdbae4cab3e352be51c33ba921b",
+      "source_git_blob_sha": "0b57dc27b9f0518926a879e40a1af268ac1c80dc",
+      "source_git_mode": "100644",
+      "bytes": 9302
+    },
+    {
+      "source_path": "skills/research-paper/citation_engine/styles/apa.md",
+      "sha256": "aa99bf1d7c129b37a84c7e63077b6ed69df396e8690456950a7ba98ec05e32e0",
+      "source_git_blob_sha": "e284ebacf03d90b7dc79a82b0bdfa867bf1c4882",
+      "source_git_mode": "100644",
+      "bytes": 3280
+    },
+    {
+      "source_path": "skills/research-paper/citation_engine/styles/harvard.md",
+      "sha256": "2dc1093aacda53df509239cdd1e26a1a9de28d7ef2de0a88bfdc04aece9edd7e",
+      "source_git_blob_sha": "5789faff3e25602f6f2668b3c2d0105f7977740a",
+      "source_git_mode": "100644",
+      "bytes": 2343
+    },
+    {
+      "source_path": "skills/research-paper/citation_engine/styles/ieee.md",
+      "sha256": "87c9b50034f7548aa07999dc3604c5015529ad557019b2c27cd5b74fbac8d6ec",
+      "source_git_blob_sha": "0567430e4a39649db61d57ce8dadc06d547b002b",
+      "source_git_mode": "100644",
+      "bytes": 3134
+    },
+    {
+      "source_path": "skills/research-paper/citation_engine/styles/mla-chicago.md",
+      "sha256": "f51595ec4cf31304d3fef256d287aabbb854aa6b1beaf48c2cb7923bdea9b9e7",
+      "source_git_blob_sha": "c042062260d635c9d113fed05d43988e73191cb2",
+      "source_git_mode": "100644",
+      "bytes": 3925
+    },
+    {
+      "source_path": "skills/research-paper/datasets/sample-analysis-data.csv",
+      "sha256": "baec0703949f18c47332478480ed34d5f2730ec9cf2c09ce364ff83a06b53ea5",
+      "source_git_blob_sha": "26a11cf005a410965e57efccc7195b9cde7c9b8b",
+      "source_git_mode": "100644",
+      "bytes": 2546
+    },
+    {
+      "source_path": "skills/research-paper/examples/bibliography.example.yaml",
+      "sha256": "889713de41f47c50be11c7ec39c5ee5ee2d8cc67f56565c322e1e9ae5ce510a7",
+      "source_git_blob_sha": "1d4859dd0c4bb5d2a6fc4f0f19fcc95aa9dfbf4d",
+      "source_git_mode": "100644",
+      "bytes": 4367
+    },
+    {
+      "source_path": "skills/research-paper/examples/sample-data-analysis.md",
+      "sha256": "f2c09b99019d88f4414bf28c75a760439768070c612959cb927ea2814339fb10",
+      "source_git_blob_sha": "c7a4a8bf1efcca1f4fdd7803af10434985f3cba6",
+      "source_git_mode": "100644",
+      "bytes": 5295
+    },
+    {
+      "source_path": "skills/research-paper/examples/sample-literature-review.md",
+      "sha256": "d507b6ae0de561f57a508c0de817177163a3fdf3a75c0fea1049890c9b138cb5",
+      "source_git_blob_sha": "e78d230d18617a964329600ec5c0f7cb225cee4e",
+      "source_git_mode": "100644",
+      "bytes": 13017
+    },
+    {
+      "source_path": "skills/research-paper/examples/sample-paper-arxiv.md",
+      "sha256": "9b7a9a9ffc5a78daa48934a1d025a6a095766ab358158df9553b7c9601107a3c",
+      "source_git_blob_sha": "484b013f6663dfd801dacf92cd1fd4120bb8c321",
+      "source_git_mode": "100644",
+      "bytes": 18075
+    },
+    {
+      "source_path": "skills/research-paper/examples/sample-paper-excerpt.md",
+      "sha256": "424053d9f32bf0da54e88d833b7b2be5f71e949600204a8b855c04bd10418606",
+      "source_git_blob_sha": "d27019a2847970b5ef02307619bb08c73ad2d5ef",
+      "source_git_mode": "100644",
+      "bytes": 24379
+    },
+    {
+      "source_path": "skills/research-paper/examples/sample-visualizations/README.md",
+      "sha256": "2807c8cf1a4195408527f9477aa2f33d6e632cb2fef44cd422565d05a65db250",
+      "source_git_blob_sha": "ef65b3188c4787215c708762d013fc12279a5473",
+      "source_git_mode": "100644",
+      "bytes": 5621
+    },
+    {
+      "source_path": "skills/research-paper/instructions/activation.md",
+      "sha256": "db03b5227ea7949a218c2dc1f72dcd5b0ac5f3509dd029c3a90d40664ccdeb38",
+      "source_git_blob_sha": "4ac28037709ffe96352de4cd653dd2672d5fe200",
+      "source_git_mode": "100644",
+      "bytes": 7850
+    },
+    {
+      "source_path": "skills/research-paper/instructions/freshness.md",
+      "sha256": "62357f0ed94e81c3be6717bdeab945bc0322f338ca05581548482b08f7583934",
+      "source_git_blob_sha": "f91ffe1c5208fac9de908620ef6080eb40da3a51",
+      "source_git_mode": "100644",
+      "bytes": 8875
+    },
+    {
+      "source_path": "skills/research-paper/instructions/multi-agent.md",
+      "sha256": "53b5b02f8487c9feda5872d38d9af2e2f05d015693d737aa42f3c0c1e60a4ebd",
+      "source_git_blob_sha": "8d54f60970f54680447ce70defbce7366faa5909",
+      "source_git_mode": "100644",
+      "bytes": 12287
+    },
+    {
+      "source_path": "skills/research-paper/instructions/voice-and-tone.md",
+      "sha256": "95c8a08aa1688f7ab647abbfce664f489c8dd4416dc49b438d7376092a9fc412",
+      "source_git_blob_sha": "9bf9949526a4344150c6a5b271b91c91104c904e",
+      "source_git_mode": "100644",
+      "bytes": 8525
+    },
+    {
+      "source_path": "skills/research-paper/long_context/chunking.md",
+      "sha256": "694e1d4c5da09e4233b90684ae4a0591f55e4d37234b24dac9657eaaaf05fbda",
+      "source_git_blob_sha": "b5d8b104e89005004f47265c3f204459c5c3026d",
+      "source_git_mode": "100644",
+      "bytes": 4540
+    },
+    {
+      "source_path": "skills/research-paper/long_context/multi-file-output.md",
+      "sha256": "551004a0663b3c6392012928e4e7a34a23c7197d900906c76fa4c5e7d4c0095a",
+      "source_git_blob_sha": "9f1f743648a8c90e410e929ac3e1ffbf7c65e84c",
+      "source_git_mode": "100644",
+      "bytes": 6668
+    },
+    {
+      "source_path": "skills/research-paper/long_context/strategy.md",
+      "sha256": "423c262bfde2808757bc6154d0ea880ed1ce08fcc0691eaa182578590d5ee46c",
+      "source_git_blob_sha": "10b96800ec1e8764a3eda81b6c8aaacabaed4758",
+      "source_git_mode": "100644",
+      "bytes": 7544
+    },
+    {
+      "source_path": "skills/research-paper/manifest.json",
+      "sha256": "de1464ea1c56d5c921a0cc3044cc349b6a1a02f0f4f77aa86e06abd301968faf",
+      "source_git_blob_sha": "dbfa6e61b5570e1f3bef3d42bd52aadad9b534ad",
+      "source_git_mode": "100644",
+      "bytes": 9625
+    },
+    {
+      "source_path": "skills/research-paper/memory/citation-memory.md",
+      "sha256": "3214c82b7ed0fd133b455ea6af70ee6a26333e353bad8536042690dc3a586a88",
+      "source_git_blob_sha": "9da2c42be181228d2e6c8d0a8ae7e94f212c1dbe",
+      "source_git_mode": "100644",
+      "bytes": 6466
+    },
+    {
+      "source_path": "skills/research-paper/memory/methodology-memory.md",
+      "sha256": "6ebcb8f0364ee5167979a84c5e61f80d513e1225e793fece2a53fe43d767f7bd",
+      "source_git_blob_sha": "3b77cda6cd31a05daf3f457c7b1ff6b9a131aefc",
+      "source_git_mode": "100644",
+      "bytes": 6189
+    },
+    {
+      "source_path": "skills/research-paper/memory/session-state.md",
+      "sha256": "17a7e3ba5a46640ddf9f0815d3e97d41c81fec55be6ebf86813e4cb58e9bfc37",
+      "source_git_blob_sha": "e5a490419dd05815e8f5f3523c2940e298334dcc",
+      "source_git_mode": "100644",
+      "bytes": 6608
+    },
+    {
+      "source_path": "skills/research-paper/methodology_engine/frameworks.md",
+      "sha256": "0f0b80c53bd0eda3fbb0da98f8b5160846efdcc1df6b4d5c9ece4012fbaa7882",
+      "source_git_blob_sha": "649b5599cf43af1d0cd17ea86c2ab137b66f0b0b",
+      "source_git_mode": "100644",
+      "bytes": 11371
+    },
+    {
+      "source_path": "skills/research-paper/methodology_engine/methodology-guide.md",
+      "sha256": "85d01186ec150c92a6dff551548969e5c2b81de120d274901c4f91307d5b0f35",
+      "source_git_blob_sha": "327c74c4d0941cf882052b7d367d5ba47321d40d",
+      "source_git_mode": "100644",
+      "bytes": 13230
+    },
+    {
+      "source_path": "skills/research-paper/methodology_engine/sampling.md",
+      "sha256": "a9f9c9e7b09f58f4fd3cc2419bb460545ca8f8214448c7b1b2b268be730c167b",
+      "source_git_blob_sha": "28604868028970d95fde654715bf11e6770e5e72",
+      "source_git_mode": "100644",
+      "bytes": 7017
+    },
+    {
+      "source_path": "skills/research-paper/methodology_engine/statistical-methods.md",
+      "sha256": "0bafb9ff29ec59ea746571a17c4502aaa20d39ea93bee7985585d4dbff844dac",
+      "source_git_blob_sha": "5993bff1d427d7475d8aefcd1385e8cb4e7c18cd",
+      "source_git_mode": "100644",
+      "bytes": 14384
+    },
+    {
+      "source_path": "skills/research-paper/methodology_engine/statistical-tests.md",
+      "sha256": "1200fbb9ac7888d588ac05c54fe02f5703a252e9764cbde0f17adc88c9150898",
+      "source_git_blob_sha": "c74fb2aae9b86f415c3e0c80ee1b4ca02b7b144b",
+      "source_git_mode": "100644",
+      "bytes": 6264
+    },
+    {
+      "source_path": "skills/research-paper/orchestration/agents.md",
+      "sha256": "eaff9729fc176e596a9e7454d0aed4f6f059c5d5ed9c50f0c55e2e094d9b3e6f",
+      "source_git_blob_sha": "791935e74b2673e9aa97fc692cad39e60098d339",
+      "source_git_mode": "100644",
+      "bytes": 4479
+    },
+    {
+      "source_path": "skills/research-paper/orchestration/failure-handling.md",
+      "sha256": "cc143348944876d4fea7fceb66a176201be740db053f474befdeaf1ad3b4eae2",
+      "source_git_blob_sha": "7ba71e0eb35988bd74aef27ef403a80eda72d2b4",
+      "source_git_mode": "100644",
+      "bytes": 9715
+    },
+    {
+      "source_path": "skills/research-paper/orchestration/pipeline.md",
+      "sha256": "4b93d9eccbd0add40d401dcbd7278a97cfec27b1083f1ab2e5820724404b73fe",
+      "source_git_blob_sha": "3d9838cd52a000e5c11400cf9468a3d8f25ca4fe",
+      "source_git_mode": "100644",
+      "bytes": 14051
+    },
+    {
+      "source_path": "skills/research-paper/orchestration/routing.md",
+      "sha256": "5e1cb4255bd7a803a687cf56549347de389898f9657b57ffa6c361f942d15454",
+      "source_git_blob_sha": "72f7928252bbce43ce103f6a2e45d8db56c8abb8",
+      "source_git_mode": "100644",
+      "bytes": 7902
+    },
+    {
+      "source_path": "skills/research-paper/prompts/citation-prompts.md",
+      "sha256": "2641f65ee81bfcf792227659db260c3daf3c52c625961a53c43744108c97552c",
+      "source_git_blob_sha": "7598480a0e72de0907027db99e37643f802402d7",
+      "source_git_mode": "100644",
+      "bytes": 5679
+    },
+    {
+      "source_path": "skills/research-paper/prompts/data-analysis.md",
+      "sha256": "a386a0f5d81ddcd4fb137b0ecc2dcacae1cdf31216e93fd404962541e7a7cd01",
+      "source_git_blob_sha": "d9924ae67c7a6327e3d206a27b9ac7d76e086cf3",
+      "source_git_mode": "100644",
+      "bytes": 4408
+    },
+    {
+      "source_path": "skills/research-paper/prompts/literature-search.md",
+      "sha256": "f325a38a72c0cd57efe4440dd0d46e0d1dc8b47112ef4240691106936e9ec8a1",
+      "source_git_blob_sha": "471ede106a829d096e22d0b4dfc4d70666976869",
+      "source_git_mode": "100644",
+      "bytes": 4597
+    },
+    {
+      "source_path": "skills/research-paper/prompts/methodology-design.md",
+      "sha256": "d755276a2ff9b373e114f8f97cc24ebf60fa104a6186ad7819ef190e13cd4c34",
+      "source_git_blob_sha": "fc902e4ae5a5f3ccd84c06c36ff1c0665e9a4b10",
+      "source_git_mode": "100644",
+      "bytes": 6753
+    },
+    {
+      "source_path": "skills/research-paper/prompts/research-planning.md",
+      "sha256": "695430044609416e6e8eb7d6be6d2b81e79723ba5f344fd3cd73a2809be17dae",
+      "source_git_blob_sha": "5128f4e38a36562d3fbbefa1952978fc32773905",
+      "source_git_mode": "100644",
+      "bytes": 5181
+    },
+    {
+      "source_path": "skills/research-paper/prompts/review-prompts.md",
+      "sha256": "369f60952f22e5a40bea5baa2aa90b15a161f67d0d64282612ec6e8b07ce49aa",
+      "source_git_blob_sha": "ea8542784fb3bc9ac1ddeaf6b5350c3c3ebd1021",
+      "source_git_mode": "100644",
+      "bytes": 5799
+    },
+    {
+      "source_path": "skills/research-paper/prompts/simplification-prompts.md",
+      "sha256": "0fd81a2289401991f81b57dcd5e9f134d0f73fd5852dbc83e254b63f6c32060e",
+      "source_git_blob_sha": "f41b5a83de3f9e43eb131de8ba0c710b9ec15f63",
+      "source_git_mode": "100644",
+      "bytes": 5944
+    },
+    {
+      "source_path": "skills/research-paper/prompts/visualization-planning.md",
+      "sha256": "704c883e77a883969bd98d5a7fd835fd33e38a3ff80844cbe0247f82423e8752",
+      "source_git_blob_sha": "e335fc03651c45ec1e79fd349dc1981e005028e8",
+      "source_git_mode": "100644",
+      "bytes": 6309
+    },
+    {
+      "source_path": "skills/research-paper/prompts/writing-prompts.md",
+      "sha256": "f86053d6b061a7946ed4e203bbec4fbc129ef124da0ecab3f23dc551f24d6e01",
+      "source_git_blob_sha": "ca226cb21cc79282a7b7b0bcdef35201e71697d6",
+      "source_git_mode": "100644",
+      "bytes": 8713
+    },
+    {
+      "source_path": "skills/research-paper/publishing/install.md",
+      "sha256": "e9b47c5de04542ed7945e85628bebbb7958470b2834f4b9ed48406493f466f2a",
+      "source_git_blob_sha": "c48270d4b0c109188487851b474cccc84fed2e2c",
+      "source_git_mode": "100644",
+      "bytes": 9901
+    },
+    {
+      "source_path": "skills/research-paper/quality_control/final-gate.md",
+      "sha256": "033dbfc208258ffc2c0df8be61224b0ac85580db2991649bcf3f73babc4fe37a",
+      "source_git_blob_sha": "541ccc3e72f1bcc26a8a679ba1985ec32b131c3a",
+      "source_git_mode": "100644",
+      "bytes": 4926
+    },
+    {
+      "source_path": "skills/research-paper/quality_control/known-gaps-protocol.md",
+      "sha256": "87b7d881b53a27a7e067f2c7d8059ff8fa4df733da7c58b913ed50a5d077e391",
+      "source_git_blob_sha": "1f98461439a7530d12cd84cb3d707d7093669b5a",
+      "source_git_mode": "100644",
+      "bytes": 5992
+    },
+    {
+      "source_path": "skills/research-paper/quality_control/publication-checklist.md",
+      "sha256": "b38f000a829a7d533571208b9204b314b6f23d3fa4d71f6f4aab6c27457029b1",
+      "source_git_blob_sha": "87cc0d560f1b68f93102bace8aef7f3219d6fe3d",
+      "source_git_mode": "100644",
+      "bytes": 7019
+    },
+    {
+      "source_path": "skills/research-paper/review_pipeline/peer-review.md",
+      "sha256": "a8a7a664f388ac0608f554bf71d9c98d95bac642693df4dd5095bf1e6528e0b5",
+      "source_git_blob_sha": "53d17b24418c057de1000d1fd93283b5a7e8bfac",
+      "source_git_mode": "100644",
+      "bytes": 6382
+    },
+    {
+      "source_path": "skills/research-paper/review_pipeline/three-personas.md",
+      "sha256": "c575c2892dbceafa53a4f3fbf944743e1b8ab42403a3155341a1459fc09a9d21",
+      "source_git_blob_sha": "8627e78e60f4d926fd931ce9ddb4a29a175ddf1e",
+      "source_git_mode": "100644",
+      "bytes": 7112
+    },
+    {
+      "source_path": "skills/research-paper/rubrics/academic-quality.md",
+      "sha256": "a765c3cb1baa5cb12297931ca44b9e837b08fd7d812ed2e2aad928fdaaedaf6e",
+      "source_git_blob_sha": "a3e4106e17eb07643a06a4ee2c3a4a6a3d680969",
+      "source_git_mode": "100644",
+      "bytes": 8552
+    },
+    {
+      "source_path": "skills/research-paper/rubrics/citation-quality.md",
+      "sha256": "72c044d4088221e7ea32d142ca1345d888a21197152ebe7c091475fa68eccf9e",
+      "source_git_blob_sha": "660afb5547eb91bf56a66952bdb2640182468aad",
+      "source_git_mode": "100644",
+      "bytes": 7972
+    },
+    {
+      "source_path": "skills/research-paper/rubrics/methodology-rigor.md",
+      "sha256": "820c2addc5990b9b65373f3d9c37258a4036656a7d7bb854a802a9b16931f372",
+      "source_git_blob_sha": "8200394799cd9c1a54d02d590b05fff4fdd070fd",
+      "source_git_mode": "100644",
+      "bytes": 8120
+    },
+    {
+      "source_path": "skills/research-paper/rubrics/publication-readiness.md",
+      "sha256": "a29e70d3fa55bc88c94631a55565391b7d6a0002091f10abddaaa4fe9f963de7",
+      "source_git_blob_sha": "8bb3a77279a5e773793b204d6e2ede055194c067",
+      "source_git_mode": "100644",
+      "bytes": 6125
+    },
+    {
+      "source_path": "skills/research-paper/rubrics/visual-quality.md",
+      "sha256": "03214802dabe9a7b868e567a6f13ab23a014a8e904420619fa2db3f8d95563b6",
+      "source_git_blob_sha": "c72f24c17b9fdec7b586796c211d5481ef8d3016",
+      "source_git_mode": "100644",
+      "bytes": 7360
+    },
+    {
+      "source_path": "skills/research-paper/schemas/citation-database-schema.json",
+      "sha256": "feab0a4c54fc292f8c17f4e5527933b230a05fd2103ea1bb7eb4c4001711fe2f",
+      "source_git_blob_sha": "9e0c001848bf8375eac992ceefaf9c31928e3431",
+      "source_git_mode": "100644",
+      "bytes": 4814
+    },
+    {
+      "source_path": "skills/research-paper/schemas/citation-schema.json",
+      "sha256": "c00158614366e5ff2337be93025d32845f29e26e1fadc594fe8fcc9e4feadc3f",
+      "source_git_blob_sha": "440348f16c2801533e5bcf8720b78332cd70c253",
+      "source_git_mode": "100644",
+      "bytes": 3615
+    },
+    {
+      "source_path": "skills/research-paper/schemas/dataset-schema.json",
+      "sha256": "c2ec1b48ddf43245e9310a6bbedafffc6e69610a9c6d1860ace0a4820731486d",
+      "source_git_blob_sha": "d1aedf649d0a0673f2c4aabf321d3f6d5fb9cd23",
+      "source_git_mode": "100644",
+      "bytes": 2910
+    },
+    {
+      "source_path": "skills/research-paper/schemas/figure-schema.json",
+      "sha256": "50ab02a14cb8f2f69eff882a9b427ec591618d4c7f891e8ece2f893d2af4a089",
+      "source_git_blob_sha": "fb9622037ea2f2a3771d08db49c789e9ba9850d9",
+      "source_git_mode": "100644",
+      "bytes": 2228
+    },
+    {
+      "source_path": "skills/research-paper/schemas/paper-schema.json",
+      "sha256": "8de11caac08a27373fa1c66cc2d15785835fc9cf72c153fbd1a38956772d74a7",
+      "source_git_blob_sha": "3c33598c31870c6d447b05f2c2404c4dee8df078",
+      "source_git_mode": "100644",
+      "bytes": 6150
+    },
+    {
+      "source_path": "skills/research-paper/schemas/table-schema.json",
+      "sha256": "4550af7c5b90e538ff8b1b1356aa2e53b2a6aab14f39cda712a5cfa2de9bf81d",
+      "source_git_blob_sha": "302ecb74a146bc378b748bafecee7493ae503daf",
+      "source_git_mode": "100644",
+      "bytes": 1624
+    },
+    {
+      "source_path": "skills/research-paper/style_guides/academic-tone.md",
+      "sha256": "06f2eb4fe294925092f2886774ffc2c9c871ee28a2112b2f5c3b2ff011ae9f7c",
+      "source_git_blob_sha": "c9fbecb258a0818a897369c04b00cf976335c67c",
+      "source_git_mode": "100644",
+      "bytes": 6911
+    },
+    {
+      "source_path": "skills/research-paper/style_guides/writing-style-guide.md",
+      "sha256": "d9ce8e966e1260524db9dc16f0b96855e5e728e0f4fce8e1a19ce0a40baf2b64",
+      "source_git_blob_sha": "5ebc4d7fddd750c3a1d23503832019db02d8226b",
+      "source_git_mode": "100644",
+      "bytes": 12257
+    },
+    {
+      "source_path": "skills/research-paper/templates/acm-paper.md",
+      "sha256": "aca1b2eb17535469aa85899d9c683f7451000809f8b88897a02a547b040bef24",
+      "source_git_blob_sha": "98bb135ccbc77eeb33574a39b69e621bc1936588",
+      "source_git_mode": "100644",
+      "bytes": 4352
+    },
+    {
+      "source_path": "skills/research-paper/templates/arxiv-paper.md",
+      "sha256": "f8d3deea8d0924a49b35fe744308395b1495b0655494fef867718978a6578fa1",
+      "source_git_blob_sha": "60c0d0e5d6f5d74ca4fd3379be2aa327e3c31e2d",
+      "source_git_mode": "100644",
+      "bytes": 9270
+    },
+    {
+      "source_path": "skills/research-paper/templates/harvard-paper.md",
+      "sha256": "b24bc4b648dc4f552a8e775e76f18934c972531b18f1678c13a8376d4f0c043f",
+      "source_git_blob_sha": "370bc2bbf28a300344f946dec30f1780b25ee315",
+      "source_git_mode": "100644",
+      "bytes": 5925
+    },
+    {
+      "source_path": "skills/research-paper/templates/ieee-paper.md",
+      "sha256": "1b3877cb37d16a5052cb965cb1ed825e46c711ce99fbef8c5e85ae20afc9924b",
+      "source_git_blob_sha": "dc4bd21cde202bcfadaad352ecbbd9f4d5141253",
+      "source_git_mode": "100644",
+      "bytes": 5624
+    },
+    {
+      "source_path": "skills/research-paper/templates/literature-review.md",
+      "sha256": "b6c9e9f7f3309819f1612376368def8d1947e75770d7a05c4351af96c4c09c53",
+      "source_git_blob_sha": "0d2f09909f77ade20f9803f76badeb735e6d8a05",
+      "source_git_mode": "100644",
+      "bytes": 6631
+    },
+    {
+      "source_path": "skills/research-paper/templates/nature-paper.md",
+      "sha256": "44f28540dea475d5c06901e4374baa3744208a8d4802a3de9c3d500de7b2a51e",
+      "source_git_blob_sha": "4d3a737358470bbbfb3be1b19701c4392a17f7e8",
+      "source_git_mode": "100644",
+      "bytes": 4531
+    },
+    {
+      "source_path": "skills/research-paper/templates/policy-paper.md",
+      "sha256": "d2b4692dd617a039264b7f2a19935d5e3bc5dce76c791b11e9cfca9d7522ec0d",
+      "source_git_blob_sha": "45ced87ce3f81790c858dc5d1359b27863e56280",
+      "source_git_mode": "100644",
+      "bytes": 6022
+    },
+    {
+      "source_path": "skills/research-paper/templates/survey-paper.md",
+      "sha256": "dacffc30ef84f2524fb4afaaf6f93bc38553885575acd68955ac95bfb8196190",
+      "source_git_blob_sha": "9ee7de9af54d704161321eb2a3002af97d89d7bf",
+      "source_git_mode": "100644",
+      "bytes": 5240
+    },
+    {
+      "source_path": "skills/research-paper/templates/thesis-chapter.md",
+      "sha256": "501c2b6f0376d5d970a2a45a7af05a0351dd5bf3efa22f09573a82afe817dacf",
+      "source_git_blob_sha": "fdb58e9c557dd5227cdcc81bf915336fa5bfad41",
+      "source_git_mode": "100644",
+      "bytes": 3188
+    },
+    {
+      "source_path": "skills/research-paper/templates/whitepaper.md",
+      "sha256": "af5f9afc4e9c2eeb34651b3300878aedc370a00f5061b8537c32a412c9c82a01",
+      "source_git_blob_sha": "abdb3594236c43edd7996575c4f99820faecd913",
+      "source_git_mode": "100644",
+      "bytes": 5230
+    },
+    {
+      "source_path": "skills/research-paper/toolchains/analyze_data.py",
+      "sha256": "09d7084e530fae22900b037f2e43f075b990a1d72a8a0ed0f8ba91b8d8161153",
+      "source_git_blob_sha": "2f0b2fa00ebd7f940ba304b7c24ce7a89bd265c4",
+      "source_git_mode": "100644",
+      "bytes": 13280
+    },
+    {
+      "source_path": "skills/research-paper/toolchains/convert_output.py",
+      "sha256": "20d5f764052d5fb747fa904f63211bc4cac50dc997ceeb7c124f02c5fd33ec42",
+      "source_git_blob_sha": "071c32d54c609a17d0d3e091fb3e8d2f6ca68535",
+      "source_git_mode": "100644",
+      "bytes": 8995
+    },
+    {
+      "source_path": "skills/research-paper/toolchains/extract_references.py",
+      "sha256": "51ca7ebe73e2645a29176840b05d5a5dc63175c9f0373819fd6a598706e31389",
+      "source_git_blob_sha": "f2cbc81c6c0037f8b39d8abd42c60f4d7c58b4b4",
+      "source_git_mode": "100644",
+      "bytes": 3631
+    },
+    {
+      "source_path": "skills/research-paper/toolchains/format_bibliography.py",
+      "sha256": "fde8ea5a47be6ff6ff1189b1b3de94f453bf8ff159fd54a51dc20ebd79f7ee86",
+      "source_git_blob_sha": "b0008d38479b627f1e7c264d382e62495766adc5",
+      "source_git_mode": "100644",
+      "bytes": 29654
+    },
+    {
+      "source_path": "skills/research-paper/toolchains/generate_charts.py",
+      "sha256": "b41cf4adc9f1a8768172e56fcd8ffe0d61a32cdb49eb61dcee495da58306d724",
+      "source_git_blob_sha": "692eea57ca0dd9e63a58a0f2d2afbd11b251860b",
+      "source_git_mode": "100644",
+      "bytes": 17941
+    },
+    {
+      "source_path": "skills/research-paper/toolchains/generate_paper.py",
+      "sha256": "2fb5975cb67ef63fad7a3ab7a8ddd6c217d37e86c46af37630dcce017289a11f",
+      "source_git_blob_sha": "52432d6f8bbd60db680a441e7161f4b5581ca8cd",
+      "source_git_mode": "100644",
+      "bytes": 6265
+    },
+    {
+      "source_path": "skills/research-paper/toolchains/statistical_validation.py",
+      "sha256": "44b978b9552177becfb5bd01a43559e186aeeb0c90083dec66cb01fe32dbfb4e",
+      "source_git_blob_sha": "4c47726c1a2fc69b78ea1bebfa5bdbfec5fdafa2",
+      "source_git_mode": "100644",
+      "bytes": 6325
+    },
+    {
+      "source_path": "skills/research-paper/toolchains/validate_citations.py",
+      "sha256": "7b9f0e035c96c8789de6befa894d54295cdf91582f373e57fdc017118c568d19",
+      "source_git_blob_sha": "cff3c8a3a175873abef2b000c4cce675723f7df0",
+      "source_git_mode": "100644",
+      "bytes": 8321
+    },
+    {
+      "source_path": "skills/research-paper/validators/citation-validator.md",
+      "sha256": "c07005a19d7775ef6fe08163cc6a77f8b325b0da7dc32e696bfb6c1948833bfe",
+      "source_git_blob_sha": "763b478f8045a467aad1dd1d7686fe50c71af52e",
+      "source_git_mode": "100644",
+      "bytes": 5267
+    },
+    {
+      "source_path": "skills/research-paper/validators/methodology-validator.md",
+      "sha256": "efe8e54bd0707851c385ca6e0da6db630ba9f4436648d85872133be4c2f28aba",
+      "source_git_blob_sha": "c8fdd79552d852f0ab1acc96f617247bf76aa611",
+      "source_git_mode": "100644",
+      "bytes": 5589
+    },
+    {
+      "source_path": "skills/research-paper/validators/quality-rubric.md",
+      "sha256": "cfef450f369eb22668bb416eb9720fa1908fd71a6de38baa13590cea55db9585",
+      "source_git_blob_sha": "716fe107b7a543b4d4b769d4839e6cdc4a4decb9",
+      "source_git_mode": "100644",
+      "bytes": 7174
+    },
+    {
+      "source_path": "skills/research-paper/visualization_engine/caption-generator.md",
+      "sha256": "26248aa18289d614d6f42c0e8625989c5d1085379fab13e831af6bb88393c5da",
+      "source_git_blob_sha": "5c46e7216e662327ba1a3c33a3c8f75e0bfda9cf",
+      "source_git_mode": "100644",
+      "bytes": 4985
+    },
+    {
+      "source_path": "skills/research-paper/visualization_engine/chart-templates.md",
+      "sha256": "a40ec9b78b863658f067f7d41d30e01c53dae791ec02d6801c862352dac2ebbc",
+      "source_git_blob_sha": "53085fb3469df15db5891f1b56391bf30174626d",
+      "source_git_mode": "100644",
+      "bytes": 8161
+    },
+    {
+      "source_path": "skills/research-paper/visualization_engine/decision-engine.md",
+      "sha256": "65e99d826995dad32944d9733644ca5af90be037e6e4a18840257bcc84c2153f",
+      "source_git_blob_sha": "ac2aae6fcdd931e365e1348a74b727357be803f0",
+      "source_git_mode": "100644",
+      "bytes": 6842
+    },
+    {
+      "source_path": "skills/research-paper/visualization_engine/visualization-guide.md",
+      "sha256": "4cbf4afc08b6925c169114dd770deac678e8a930df24dc4cfb78a0798ea1244c",
+      "source_git_blob_sha": "ca6665abc7b5c03a5606082074d362fbfd4439c7",
+      "source_git_mode": "100644",
+      "bytes": 12574
+    },
+    {
+      "source_path": "skills/research-paper/workflows/citation-pipeline.md",
+      "sha256": "a7ba63a778acbb9243a3f1eeb85c73f2e09ea7d400a8f8689bf221d7932b0eab",
+      "source_git_blob_sha": "40e684492c80eee88d32225f35fb68f544d3786c",
+      "source_git_mode": "100644",
+      "bytes": 8087
+    },
+    {
+      "source_path": "skills/research-paper/workflows/data-analysis-pipeline.md",
+      "sha256": "efc172eaf20d54bed7818be441c6ed2049c6980e10651da5ac41d2a9129473ab",
+      "source_git_blob_sha": "4e67304bb34127173cd9dcef7bef25c8838d536f",
+      "source_git_mode": "100644",
+      "bytes": 8672
+    },
+    {
+      "source_path": "skills/research-paper/workflows/data-analysis-workflow.md",
+      "sha256": "33e678d71f855611c22837c21f0570718d489ceb69120ac4a07562047c8f7ece",
+      "source_git_blob_sha": "0821165dd8e23d88281cc540cf49f20a7dbb7053",
+      "source_git_mode": "100644",
+      "bytes": 6615
+    },
+    {
+      "source_path": "skills/research-paper/workflows/data-pipeline-spec.md",
+      "sha256": "91eb2938c1e67a89286938100724e1b76c30173b975ece84e1f020f093ab4a15",
+      "source_git_blob_sha": "acd387b386923db52bb121826dda68cf275d2fdd",
+      "source_git_mode": "100644",
+      "bytes": 10202
+    },
+    {
+      "source_path": "skills/research-paper/workflows/full-paper.md",
+      "sha256": "a276cb05d28470110f3bcf36c3f87615f52ff49a2ecca2deb09a2dc9c45202f8",
+      "source_git_blob_sha": "bd46bcee8f41ff8197fff6712fe4a2a48d6b4a79",
+      "source_git_mode": "100644",
+      "bytes": 6024
+    },
+    {
+      "source_path": "skills/research-paper/workflows/literature-review-guide.md",
+      "sha256": "0d83f33649d65a130bf5349ecd0df9926024094739cceedc2e7a4b397161c6e9",
+      "source_git_blob_sha": "450074cb57a2da2068a5ac921c736f303ed5ed21",
+      "source_git_mode": "100644",
+      "bytes": 11896
+    },
+    {
+      "source_path": "skills/research-paper/workflows/literature-review.md",
+      "sha256": "3e4712720c048efb79b8e220f12c95a810e3dfb39514334438c1f00908c9c0e6",
+      "source_git_blob_sha": "33527d71bf022138395b9603b908304deb4b53fd",
+      "source_git_mode": "100644",
+      "bytes": 4730
+    },
+    {
+      "source_path": "skills/research-paper/workflows/validation-pipeline.md",
+      "sha256": "57dd974d73ae51ea0e8a9fa54e0d959d0f72e7e75c73746d5f69a28da89f2221",
+      "source_git_blob_sha": "b27b389aaea988bfa0d756104c80cc4e12b1a628",
+      "source_git_mode": "100644",
+      "bytes": 9377
+    },
+    {
+      "source_path": "skills/research-paper/workflows/visual-generation-pipeline.md",
+      "sha256": "e026687bed47d1fdaa06b48a8d73ee9d6cb8264733298d290a1e2a21819e3f7f",
+      "source_git_blob_sha": "7fef4ce51d82067a3267e394e45b2b8bca67debf",
+      "source_git_mode": "100644",
+      "bytes": 8793
+    },
+    {
+      "source_path": "skills/research-paper/workflows/visual-planning.md",
+      "sha256": "38dbb3e1b63ba850cfebc3c016e1ad8f4eba9daa38228cfe0f57f5ea416c71aa",
+      "source_git_blob_sha": "8d80ab89e27e27c1105df7d078dc27677d39c5f2",
+      "source_git_mode": "100644",
+      "bytes": 7728
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/academic-career/apply-program-fit-mapper/SKILL.md",
   "source_path": "skills/academic-career/apply-program-fit-mapper/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:13.848152+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.170411+00:00",
+  "source_git_blob_sha": "7d2accc1d2db7a30e4eed92e976c1e439fa69af3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:13.848152+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "apply-program-fit-mapper",
-  "description": "Map an applicant's research interests to programmes, tracks, faculty, labs, and departments, and check whether their profile actually matches a programme's declared theme, specialisation, or application focus before writing target-specific materials. Covers PhD, research master's, and joint/consortium programmes such as Erasmus Mundus. Use whenever the user asks which professors or programmes fit their interests, how to shortlist targets, how to compare faculty fit, \"does my profile match this programme's focus\", \"is my background relevant to this specialisation/track/theme\", \"should I even apply to this one\", how to turn interests into searchable research themes, how to prepare target-specific fit notes for SOPs, or \"does this programme match my career goal\" (a goal-fit flag against the graduate the programme intends to produce, which never drops a target).",
+  "description": "Map an applicant's research interests to programmes, tracks, faculty, labs, and departments, and check whether their",
   "sha256": "bb911e9c4dc5fe18a15e5f33ff5410660fb27797c3c6043e580947260cda1ca3",
   "candidate_categories": [
     "information",
@@ -35,5 +44,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

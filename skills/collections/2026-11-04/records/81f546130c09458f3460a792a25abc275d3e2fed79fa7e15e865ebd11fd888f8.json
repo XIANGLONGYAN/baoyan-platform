@@ -1,0 +1,78 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-scanpy/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-scanpy/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-scanpy/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:23:53.144097+00:00",
+  "source_git_blob_sha": "4ee8362dd343f33794eaef137a02b022b52dc8f5",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-scanpy",
+  "description": "Run the standard single-cell RNA-seq analysis pipeline with Scanpy on AnnData — QC filtering, normalization, dimensionality reduction (PCA, UMAP, t-SNE), Leiden/Louvain clustering, marker/differential expression, PAGA trajectories, and plotting. Use when analyzing scRNA-seq data through clustering, cell-type annotation, DE, or pseudotime workflows; for building or reading the .h5ad data structure itself (layers, obs/var, concatenation, backed mode) prefer alterlab-anndata instead, and for RNA velocity from spliced/unspliced counts prefer alterlab-scvelo instead. Part of the AlterLab Academic Skills suite.",
+  "sha256": "f91d5158b3c58a6b3fec3b39c8eb5c26724512ecc7bc0c2be25fd86a59311211",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-scanpy/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-scanpy/assets/analysis_template.py",
+      "sha256": "88db369f94a2c21ef14973c11fb1733e4837d9e970a07b1d68924df5545d1254",
+      "source_git_blob_sha": "35371addd14df7079947df7595c981dc9e14f99e",
+      "source_git_mode": "100644",
+      "bytes": 9973
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-scanpy/evals/evals.json",
+      "sha256": "1a2119a8e1886e665ed14ef582fb6c2fee5244c093dbaf10f627a9f9c57cde75",
+      "source_git_blob_sha": "f6280da6d7f80d826f9978e9b9f7be65e3b26224",
+      "source_git_mode": "100644",
+      "bytes": 4684
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-scanpy/references/api_reference.md",
+      "sha256": "e6ac8fa618c6a6847580a0a80ccfca11d2f37a4138928730d33eb5c2a0fb6fa9",
+      "source_git_blob_sha": "c1d4cdb4c2689c9d81cca081d18ac6023d9b0295",
+      "source_git_mode": "100644",
+      "bytes": 7876
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-scanpy/references/plotting_guide.md",
+      "sha256": "fa8b35456bd9aef68a7ac37cb18f4b2b3fdd19ec941bcc0cbacd5f819028cda7",
+      "source_git_blob_sha": "aeeddad5145ce77ba92cfc1d621398711f7aecd7",
+      "source_git_mode": "100644",
+      "bytes": 10779
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-scanpy/references/standard_workflow.md",
+      "sha256": "e28ba74db01833154264205e2dc458e9a69b4616c2676bc7f737bc7e2c250d05",
+      "source_git_blob_sha": "41fe5369b87b88c26c9dde50114d310db18f47d2",
+      "source_git_mode": "100644",
+      "bytes": 5675
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-scanpy/scripts/qc_analysis.py",
+      "sha256": "141dec1ddf8c437f40530f7947e85c8a255b9111811d2d5b0f18a5653f198896",
+      "source_git_blob_sha": "594abf05a8e91631da63fe33121d162684676711",
+      "source_git_mode": "100644",
+      "bytes": 6936
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

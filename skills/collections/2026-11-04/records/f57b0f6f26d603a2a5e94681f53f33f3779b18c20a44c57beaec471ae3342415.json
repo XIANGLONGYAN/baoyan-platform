@@ -1,0 +1,53 @@
+{
+  "id": "rampstackco/claude-skills@9b90db257f7395fab76ff9bfcb808456709f6af3:skills/incident-response/SKILL.md",
+  "repository": "rampstackco/claude-skills",
+  "source_url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/skills/incident-response/SKILL.md",
+  "source_path": "skills/incident-response/SKILL.md",
+  "source_commit": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+  "retrieved_at": "2026-11-04T16:47:18.079039+00:00",
+  "source_git_blob_sha": "f9d704ae234ad7c82df75577f74aa945e5885d7c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1032,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "incident-response",
+  "description": "Manage active production incidents through detection, triage, mitigation, communication, and resolution with structured roles and decision-making. Use this skill whenever the user has an active incident, a production issue, a service outage, a security incident, or needs to plan incident response procedures. Triggers on incident response, production incident, outage, service down, site down, P0, P1, severity, downtime, on-call, incident commander, status page, postmortem prep. Also triggers when something is actively broken in production and the user is figuring out what to do.",
+  "sha256": "0a35b35d88f8c3c49a527528f82870b31ce4a593e6e5c2fcfe530441fb7b3e46",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/rampstackco/claude-skills/9b90db257f73/skills/incident-response/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/incident-response/README.md",
+      "sha256": "960e67e137863d0303d34444005e8b019637b0f64a7e1ae2a09743501ff58bdd",
+      "source_git_blob_sha": "5d2611af4655d1b1db3ba3282a719c68106bef23",
+      "source_git_mode": "100644",
+      "bytes": 358
+    },
+    {
+      "source_path": "skills/incident-response/references/incident-playbook.md",
+      "sha256": "52615b122a79dfdf3f57258048f726f1ebe4588b58b2aaad56b169b8ad339c1c",
+      "source_git_blob_sha": "b960f45a4b9f5e508a05ec8d3fe78be5981f45e9",
+      "source_git_mode": "100644",
+      "bytes": 9180
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

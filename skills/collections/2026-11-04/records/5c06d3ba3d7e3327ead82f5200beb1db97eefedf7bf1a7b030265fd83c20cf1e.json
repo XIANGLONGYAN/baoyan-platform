@@ -1,0 +1,1440 @@
+{
+  "id": "Anchorite-no/dsh-zju-assistant@d816107ae37c97d7289229994c59a9c0e340e4ec:core/zju/SKILL.md",
+  "repository": "Anchorite-no/dsh-zju-assistant",
+  "source_url": "https://github.com/Anchorite-no/dsh-zju-assistant/blob/d816107ae37c97d7289229994c59a9c0e340e4ec/core/zju/SKILL.md",
+  "source_path": "core/zju/SKILL.md",
+  "source_commit": "d816107ae37c97d7289229994c59a9c0e340e4ec",
+  "retrieved_at": "2026-11-04T15:49:44.529775+00:00",
+  "source_git_blob_sha": "2021c66c4a37d00d386af9f0d5fb704627b9b85a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 71,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "zju",
+  "description": "浙江大学校园任务工具，查询课表、成绩、作业、课件和课程信息，学校各部门和本人学院的通知公告（教务网、学工部、研工部、团委、综合服务网、各学院官网等）和新通知，二课、三课的活动与本人记点（素质拓展平台，文件里常叫素拓网），学校订购的电子图书在哪个平台有全文（图书馆电子图书导航、超星电子书），体艺场馆空场、预约须知与放号时间，CC98 论坛帖子与帖内图片视频下载（file.cc98.org 等校网链接经 WebVPN 获取），读取 PDF、Word、PPT、Excel 等文档的文字（本地文件或链接），PDF 找页、切页、取出其中的图片或把某页渲染成图，照片和 Word 转 PDF，超星学习通（泛雅）课程的课件与视频下载，在中国知网检索中文论文（期刊、学位论文、会议）并用学校 IP 下载全文 PDF，执行已授权的学在浙大签到、场馆预约与取消、选课、作业提交和二课活动报名。zju.edu.cn、cc98.org 的链接直接用 curl 或网页提取会超时或要求登录，一律先用本技能。",
+  "sha256": "89e723d7045e0185412160f5dd63e78018aeda404c78b9a2868bbb3cd7537e9f",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "core/skills/course-selection/SKILL.md",
+    "core/skills/course-study/SKILL.md",
+    "core/skills/exam-prep/SKILL.md",
+    "core/skills/homework-submit/SKILL.md",
+    "core/skills/my-week/SKILL.md"
+  ],
+  "license": "GPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Anchorite-no/dsh-zju-assistant/d816107ae37c/core/zju/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "core/zju/.gitattributes",
+      "sha256": "13d4b2c57d85131aa2c5a4b15c04c8554f319799bc33ab2a2f8d2f26b0733a97",
+      "source_git_blob_sha": "8905b9751607f908f5b134238563367b2d8fd324",
+      "source_git_mode": "100644",
+      "bytes": 121
+    },
+    {
+      "source_path": "core/zju/.gitignore",
+      "sha256": "205924cdfc6d47c236a05de424fd2a09e5b249faf913dc026c9a115022ed62bc",
+      "source_git_blob_sha": "5a1aad0fba9171516895ec8c84022a0591a2228e",
+      "source_git_mode": "100644",
+      "bytes": 252
+    },
+    {
+      "source_path": "core/zju/lib/cc98/api.ts",
+      "sha256": "66258f38e7324e4f294edea2564c1cc69f08edcffed813a1aa9bf11998eb42a5",
+      "source_git_blob_sha": "6cbb0ad9df54fa29588c5fc4b2db7024dee8ec45",
+      "source_git_mode": "100644",
+      "bytes": 38325
+    },
+    {
+      "source_path": "core/zju/lib/cc98/auth.ts",
+      "sha256": "a8253df82b0075ed4de8345cfd93cb4cffed7cf72d82d1a8da26aef58006ff45",
+      "source_git_blob_sha": "0f611246c9c849ef87062e9bbca554508289f58a",
+      "source_git_mode": "100644",
+      "bytes": 6575
+    },
+    {
+      "source_path": "core/zju/lib/cc98/cli.ts",
+      "sha256": "6a6809714fdba061ad905f0572c6c8f3831aa0bb01a5975007c412c6267bb489",
+      "source_git_blob_sha": "2d0c4c07f0d356a4829ddd2b0889bde792425227",
+      "source_git_mode": "100644",
+      "bytes": 21092
+    },
+    {
+      "source_path": "core/zju/lib/cc98/download.ts",
+      "sha256": "4b24c63da1a1ad1cd15fe22e3176c8ad14a0c2f7a4f43ca36e0abcd03b83ad04",
+      "source_git_blob_sha": "bc4dccd808049114f20a1fb21bf582e40556f507",
+      "source_git_mode": "100644",
+      "bytes": 7379
+    },
+    {
+      "source_path": "core/zju/lib/cc98/index.ts",
+      "sha256": "eb405aabd6b5bd260bcf760b06c3a72acd9327a010739e9339a1f3a8353683e3",
+      "source_git_blob_sha": "3a079a4ea3233353071169c35f656c66f5a9022f",
+      "source_git_mode": "100644",
+      "bytes": 32677
+    },
+    {
+      "source_path": "core/zju/lib/cc98/module.json",
+      "sha256": "c1e4f9e6c7a83af978ce8a743d1030d241608b40181850ec1a0396cbafc8a445",
+      "source_git_blob_sha": "256b7172b2e55115d9521c971a7c677533e90145",
+      "source_git_mode": "100644",
+      "bytes": 1133
+    },
+    {
+      "source_path": "core/zju/lib/cc98/query.ts",
+      "sha256": "b08ae23bff3e73758a2a1da53aa952784a4b0df9c3ac9a6482a2b5a3453f10c2",
+      "source_git_blob_sha": "e1555de46ba43b8aacb887b5f8d584d2bc8a79b0",
+      "source_git_mode": "100644",
+      "bytes": 4257
+    },
+    {
+      "source_path": "core/zju/lib/chalaoshi/cli.ts",
+      "sha256": "291deae357fac04ad9b9bb87b356e8b087f356c86232bd84041d42ece182bc57",
+      "source_git_blob_sha": "bb1a5a0d04969a73263a95c4938f7dbe1f4cd041",
+      "source_git_mode": "100644",
+      "bytes": 5456
+    },
+    {
+      "source_path": "core/zju/lib/chalaoshi/index.ts",
+      "sha256": "9e1966736b2c6d904cbca7aeaf55ddacb2975e4f921e0f2adc3a6799551b8bef",
+      "source_git_blob_sha": "ae956304a4744000fb464c2c3a29aff054fe8d38",
+      "source_git_mode": "100644",
+      "bytes": 17776
+    },
+    {
+      "source_path": "core/zju/lib/chalaoshi/module.json",
+      "sha256": "0a92f721ee7416ff8f17f4c10526ce1ca081f8a42923c244bc5de8c2377c56d9",
+      "source_git_blob_sha": "f83f58076c6b526c597d67a763801b1e7e972646",
+      "source_git_mode": "100644",
+      "bytes": 348
+    },
+    {
+      "source_path": "core/zju/lib/chaoxing/cli.ts",
+      "sha256": "7d72f27cd49dd1b34d116cebec9ead61eefb8c3f6c19eff3e6e238e50a3d9bc5",
+      "source_git_blob_sha": "dc0f8ef7c30bfbacedef5ffc6d172b3d35fd0440",
+      "source_git_mode": "100644",
+      "bytes": 16826
+    },
+    {
+      "source_path": "core/zju/lib/chaoxing/client.ts",
+      "sha256": "b70c878dcad9b82616a2517ca1d3e72c9aa16a579b86f2de186f85f79dd6aee5",
+      "source_git_blob_sha": "a04c0565be2f94b64a5a65e48da63c2c9e2ef6e2",
+      "source_git_mode": "100644",
+      "bytes": 9632
+    },
+    {
+      "source_path": "core/zju/lib/chaoxing/courses.ts",
+      "sha256": "18dafd6e0a580f6334c240c20bd598dffc983ea5b14aa74ef9a1ebf508a33245",
+      "source_git_blob_sha": "f14a41507740223170ea3ccb34c80fee5f00d19b",
+      "source_git_mode": "100644",
+      "bytes": 11480
+    },
+    {
+      "source_path": "core/zju/lib/chaoxing/download.ts",
+      "sha256": "3966fbd5eb69012c8787c99728b0bb8429c94c3240cdb297a5714f666e791aa7",
+      "source_git_blob_sha": "717853dd0ebad3afa9d1eb82944dfc5d89298404",
+      "source_git_mode": "100644",
+      "bytes": 8222
+    },
+    {
+      "source_path": "core/zju/lib/chaoxing/module.json",
+      "sha256": "89e1f2ceb613b3d5838ad332d16c4078d840491b2866aba3eae810fc4206fb50",
+      "source_git_blob_sha": "a7df03cfc7fb524652e3fe941173d20cc698511a",
+      "source_git_mode": "100644",
+      "bytes": 626
+    },
+    {
+      "source_path": "core/zju/lib/chaoxing/parse.ts",
+      "sha256": "6fff6128c3fac41a2aab43f2d8f9ee07fc48a4a704c1e9decede21330571bb25",
+      "source_git_blob_sha": "eaace35a10bbe5800369151863742d546b9ad5f8",
+      "source_git_mode": "100644",
+      "bytes": 7825
+    },
+    {
+      "source_path": "core/zju/lib/cli.ts",
+      "sha256": "f3a0dd3e63f6b52dacbbddb0e19824e9f131d7f3bd4a8ea6247d97282b42db91",
+      "source_git_blob_sha": "97cfccbd341d42cf934b508a9d207b9874a4a6d1",
+      "source_git_mode": "100644",
+      "bytes": 4179
+    },
+    {
+      "source_path": "core/zju/lib/cnki/cli.ts",
+      "sha256": "bc2e8f3b2c8a8c56ff7d793749f4ab51af1e525f92f5d29e09851f7abb2086ae",
+      "source_git_blob_sha": "099d95a6dce50aeb51b24fcffd8d29afae54cd75",
+      "source_git_mode": "100644",
+      "bytes": 9527
+    },
+    {
+      "source_path": "core/zju/lib/cnki/index.ts",
+      "sha256": "cd7c0b917ed673d111fcc9a6e11764015f7515b67287366cdb226febbd387962",
+      "source_git_blob_sha": "299072a80396ec65bd80a1f3d39dfb126ce7bebf",
+      "source_git_mode": "100644",
+      "bytes": 23934
+    },
+    {
+      "source_path": "core/zju/lib/cnki/module.json",
+      "sha256": "87451e3ffeeb8db54f6b1db4e4305d9984fbc884b279ade83e5d3c09a440299a",
+      "source_git_blob_sha": "1127cd39851380b616b0f43209ca0eb381184b27",
+      "source_git_mode": "100644",
+      "bytes": 455
+    },
+    {
+      "source_path": "core/zju/lib/cnki/slider.ts",
+      "sha256": "109c132289718431f41553a7d5722aad53c7ceb6faabfb5ef7f799852a657ea0",
+      "source_git_blob_sha": "1bd52fcb697cc3ce728923e44aca4c056ca9185c",
+      "source_git_mode": "100644",
+      "bytes": 9655
+    },
+    {
+      "source_path": "core/zju/lib/core/account-file.d.mts",
+      "sha256": "2ee33b2d0881388a06dbaa6c90de474424cc3d6be43349f489cc709acf9dceee",
+      "source_git_blob_sha": "65d86d0442323fb18798a1f9a0fb49f37d2cbf34",
+      "source_git_mode": "100644",
+      "bytes": 510
+    },
+    {
+      "source_path": "core/zju/lib/core/account-file.mjs",
+      "sha256": "5fddd2ba8388d9d6326dd3bd39cd882e51d4ccf9cb7c4046cedca4bf6f5fdf25",
+      "source_git_blob_sha": "aa8238aaa382e6ad0803f2ae30aa80c861565bb3",
+      "source_git_mode": "100644",
+      "bytes": 3451
+    },
+    {
+      "source_path": "core/zju/lib/core/atomic-rename.d.mts",
+      "sha256": "36a5457983daa81a88d8aa15c5bc5599c96c5fb7b59465df8e03ad233ad91def",
+      "source_git_blob_sha": "1544e0f69ad96695bdafcf96200ac337fb145f02",
+      "source_git_mode": "100644",
+      "bytes": 62
+    },
+    {
+      "source_path": "core/zju/lib/core/atomic-rename.mjs",
+      "sha256": "b0dc5a9dd508f438056aaf473e3c11d0ba9023924f0cd4fc720f74b7824e5ed4",
+      "source_git_blob_sha": "f94922aed81892efd5d2d3aa57edd621e71c3227",
+      "source_git_mode": "100644",
+      "bytes": 468
+    },
+    {
+      "source_path": "core/zju/lib/core/cli.ts",
+      "sha256": "f08b872809d437dd81c0dd9b4ee1d7abe58351df3fc76982ca72f8e2c5dd760c",
+      "source_git_blob_sha": "cf285c04bf4eb0e164abdf16f022fe3175542dc9",
+      "source_git_mode": "100644",
+      "bytes": 2381
+    },
+    {
+      "source_path": "core/zju/lib/core/command.ts",
+      "sha256": "ecff47136e2ded3ae33e090f54d0ebfa32097bf706934d028f9ad0abd01416a6",
+      "source_git_blob_sha": "37aacfba0bfa312902e5051fcd80f5c9b666d440",
+      "source_git_mode": "100644",
+      "bytes": 6185
+    },
+    {
+      "source_path": "core/zju/lib/core/credential-vault.mjs",
+      "sha256": "79b5501494e2a199643fa2dee150acb5312bb2f37b16858821bdfe083aee3aef",
+      "source_git_blob_sha": "d1d501f539004c121e491290413fb1ab86fe33cf",
+      "source_git_mode": "100644",
+      "bytes": 3587
+    },
+    {
+      "source_path": "core/zju/lib/core/env.ts",
+      "sha256": "f6864bf0d570eea5f5cabdb2850b88e291105db76f92faa579d3aa4fc9e560a5",
+      "source_git_blob_sha": "3fd695f89dc9201e48f34a18a8dc5889a962b2ae",
+      "source_git_mode": "100644",
+      "bytes": 2942
+    },
+    {
+      "source_path": "core/zju/lib/core/errors.ts",
+      "sha256": "7460f45c9072b5173524dcf5be23eb7bdf9cc8b99e9d1c0fd779fb1672991bde",
+      "source_git_blob_sha": "1b5833774e811e09b0ed9e47eeac2183f36eb9bc",
+      "source_git_mode": "100644",
+      "bytes": 2942
+    },
+    {
+      "source_path": "core/zju/lib/core/fsjson.ts",
+      "sha256": "65da44fada2fff38187b9bed48f88ebc897955dfd49e639ec627d62cba748711",
+      "source_git_blob_sha": "2d2bd7150c6c1f041b7df5f7a780a76e318df638",
+      "source_git_mode": "100644",
+      "bytes": 1536
+    },
+    {
+      "source_path": "core/zju/lib/core/html.ts",
+      "sha256": "ac697928e694810833631de670cb13d0d0987a5072a0c2c58509ad8ab350856d",
+      "source_git_blob_sha": "1e82daa73946a43534053d061a1ff8ef2a0b6e5a",
+      "source_git_mode": "100644",
+      "bytes": 2573
+    },
+    {
+      "source_path": "core/zju/lib/core/http.ts",
+      "sha256": "603f32ae1ea0dafd9562b3310b60227bfbbf0f103339c0bb1f9660194251c4e3",
+      "source_git_blob_sha": "56383881ab792ff7816ce65dd4504ba3c1c7fea7",
+      "source_git_mode": "100644",
+      "bytes": 16543
+    },
+    {
+      "source_path": "core/zju/lib/core/journal.ts",
+      "sha256": "f49b6d45b2123c596f5c4a28c5e1497f4c5d5c5e2bb191fdad7d69570c4b8981",
+      "source_git_blob_sha": "cf214529031c2b4241ec3d9c9b1077cb9485add2",
+      "source_git_mode": "100644",
+      "bytes": 694
+    },
+    {
+      "source_path": "core/zju/lib/core/match.ts",
+      "sha256": "521cc02259b1df24e35f1c1b4edb255f6dce83f8df608122fe6e76dacca8976a",
+      "source_git_blob_sha": "043b517f4bcd46608811a597aa9e5718b6345579",
+      "source_git_mode": "100644",
+      "bytes": 1761
+    },
+    {
+      "source_path": "core/zju/lib/core/module.ts",
+      "sha256": "e25841c809d2b9c015aef3c095530efcf0fc3c3a869beccf8f7ed112a676db6c",
+      "source_git_blob_sha": "83ee9297c9c16708db24eebe54e3f4ed2fd56d51",
+      "source_git_mode": "100644",
+      "bytes": 1586
+    },
+    {
+      "source_path": "core/zju/lib/core/moved.json",
+      "sha256": "f6dfcf226eaadea359da8ff4cc68143b50b2b29d62e6075ea9c01b0acbdb64c8",
+      "source_git_blob_sha": "213116aec5546767578dfe45a4fd352e28226f0f",
+      "source_git_mode": "100644",
+      "bytes": 755
+    },
+    {
+      "source_path": "core/zju/lib/core/moved.ts",
+      "sha256": "81037aa322a937ee86393965895c122521272e740ca27fcfd1f0289b1abe351d",
+      "source_git_blob_sha": "0be7da39ae8682935bc1dc558ecedc3f3bd24ee2",
+      "source_git_mode": "100644",
+      "bytes": 3424
+    },
+    {
+      "source_path": "core/zju/lib/core/output.ts",
+      "sha256": "0d3a7d110c1787f049236529489964d90c9e6b4c2e48fdbafdc9c7ba9c52518e",
+      "source_git_blob_sha": "5765bf942b59386bc6be8b5289b4a1759e119606",
+      "source_git_mode": "100644",
+      "bytes": 4289
+    },
+    {
+      "source_path": "core/zju/lib/core/paths.ts",
+      "sha256": "92c4fa8048be223d0ac99f01b0e4efb97d81732ed9eb48822bbb091eb25d6165",
+      "source_git_blob_sha": "528536673b00b729d6af8b8018cd04f9485d24db",
+      "source_git_mode": "100644",
+      "bytes": 2147
+    },
+    {
+      "source_path": "core/zju/lib/core/reach.ts",
+      "sha256": "ec021161a58a4702cad5b20a8a9bb283a33db55a470cb24fe60b782272b596dd",
+      "source_git_blob_sha": "76ab236cf8bcd06b23ca790fb2b39b3bff99f748",
+      "source_git_mode": "100644",
+      "bytes": 3627
+    },
+    {
+      "source_path": "core/zju/lib/core/redact.d.mts",
+      "sha256": "dc25e99b05169e41786d630bf0d6d0c34ab1cbd0938b8836af8561918eb9866e",
+      "source_git_blob_sha": "6d93a7b7abd7f8ebd799375940251bf0cae2622a",
+      "source_git_mode": "100644",
+      "bytes": 151
+    },
+    {
+      "source_path": "core/zju/lib/core/redact.mjs",
+      "sha256": "ca554e12ea0ab61b35be74d7c6bc7dde4705fe0d3064578fee4a1c5f85058190",
+      "source_git_blob_sha": "4985b4935d577c41cc3dd20d5a4646979613e8d9",
+      "source_git_mode": "100644",
+      "bytes": 1563
+    },
+    {
+      "source_path": "core/zju/lib/doc/cli.ts",
+      "sha256": "e52e9693bdb06e92c0b0323fea25d0fe355e6d570056c03edaef07023df1db8a",
+      "source_git_blob_sha": "08c3a3331c362d31f8d59299a5ec271aa3babe04",
+      "source_git_mode": "100644",
+      "bytes": 2415
+    },
+    {
+      "source_path": "core/zju/lib/doc/index.ts",
+      "sha256": "7433e2701b68331a0d461331c6af87374984d2655cb89314fe9fe99daf45afbf",
+      "source_git_blob_sha": "281910993ba255c435027c06ddb8724164fbf6a0",
+      "source_git_mode": "100644",
+      "bytes": 15069
+    },
+    {
+      "source_path": "core/zju/lib/doc/module.json",
+      "sha256": "0861b7b4dfbbc993de3383e58ac8a72a08ad6207207892ba959b6b5653d690ba",
+      "source_git_blob_sha": "95a346544e89b1a0e951662ea976f4d8526dc6ba",
+      "source_git_mode": "100644",
+      "bytes": 596
+    },
+    {
+      "source_path": "core/zju/lib/doc/office.ts",
+      "sha256": "a064dcb5e9543caef674901a83a55f2e7f6d817ae097765bb919bd7d30721bb4",
+      "source_git_blob_sha": "26513934935620db9c0a5b16ab7a510bdf8c9505",
+      "source_git_mode": "100644",
+      "bytes": 2328
+    },
+    {
+      "source_path": "core/zju/lib/doc/pdf.ts",
+      "sha256": "d0b5e65415365912ee717736ed9dabbdbdbbe0aa46521e9d5dd8e80836d3362b",
+      "source_git_blob_sha": "4a0cc4af56728edf97e3ebf85d19830778b747e3",
+      "source_git_mode": "100644",
+      "bytes": 9404
+    },
+    {
+      "source_path": "core/zju/lib/doc/sniff.ts",
+      "sha256": "856bdc4fd7488f21c627957665e007e257a4228a27e9755149f657c960bc7a69",
+      "source_git_blob_sha": "c4778cc90dbe9753c24e914dbdb8fa0d3f21a616",
+      "source_git_mode": "100644",
+      "bytes": 3834
+    },
+    {
+      "source_path": "core/zju/lib/ebook/cli.ts",
+      "sha256": "e83db33a346759afa5381d38879c80cde9fe4bcb18dd9a3bbbebf08a1f3fdebb",
+      "source_git_blob_sha": "345c42e70a7ba8632242e279d6bf848a339e5eb6",
+      "source_git_mode": "100644",
+      "bytes": 906
+    },
+    {
+      "source_path": "core/zju/lib/ebook/index.ts",
+      "sha256": "6791a9b1566689382313c5e6d0cbf1f32becc155135ce53c4512175c176bf5e3",
+      "source_git_blob_sha": "de49ed9ae0976921d72d5676bf8325def541607c",
+      "source_git_mode": "100644",
+      "bytes": 14758
+    },
+    {
+      "source_path": "core/zju/lib/ebook/module.json",
+      "sha256": "b024d2d833c0129798c46d97f29769b005391f57ad185273d3a3088965a7330e",
+      "source_git_blob_sha": "40f3af4e19d4d1d4c00b2077ebc408e13c19c031",
+      "source_git_mode": "100644",
+      "bytes": 394
+    },
+    {
+      "source_path": "core/zju/lib/lab/cli.ts",
+      "sha256": "ef2f8e2b3d5f77ac262f0ec7efe36fdae96200c9e16975edba623551c9702eff",
+      "source_git_blob_sha": "e3b9adf6bfa16de7cfc972aa4841a799518c6471",
+      "source_git_mode": "100644",
+      "bytes": 11397
+    },
+    {
+      "source_path": "core/zju/lib/lab/index.ts",
+      "sha256": "749ba4daaa9a0335c00092ac8e35dcba5e8461bad6bb880718948259b1f8e4fc",
+      "source_git_blob_sha": "07765b3bcb4978edd1d1181c355e340530006d1f",
+      "source_git_mode": "100644",
+      "bytes": 27123
+    },
+    {
+      "source_path": "core/zju/lib/lab/module.json",
+      "sha256": "1abca52bd41918c47e680a58026808a9c87bba86243abdb88a955a0391153f40",
+      "source_git_blob_sha": "8684284a51e773d2d6159387cf0f53380270ffaa",
+      "source_git_mode": "100644",
+      "bytes": 507
+    },
+    {
+      "source_path": "core/zju/lib/notice/adapters/kyjs.ts",
+      "sha256": "b963fc6e0221b119949e0899eddad52dc02d29376f59962cc2c3937dc5e4bdd1",
+      "source_git_blob_sha": "65a16fdc14a0096849d1df12144cc8bf903dfcbb",
+      "source_git_mode": "100644",
+      "bytes": 1978
+    },
+    {
+      "source_path": "core/zju/lib/notice/adapters/webplus.ts",
+      "sha256": "70096059c3235dd6e18317286f3873ad0b10b859f52bf0089fe6d835c0f1d5af",
+      "source_git_blob_sha": "02c00d3103a543a170534a4e6133de11b5da6ddb",
+      "source_git_mode": "100644",
+      "bytes": 10507
+    },
+    {
+      "source_path": "core/zju/lib/notice/adapters/zdbk.ts",
+      "sha256": "776f6682d5ee93bf5d81e59c5de9cb6f90e3b8419e9e52e78807e44096e83a4f",
+      "source_git_blob_sha": "f369fce61a96ff7a4e4f6d70f61fd6e21fc6f224",
+      "source_git_mode": "100644",
+      "bytes": 8651
+    },
+    {
+      "source_path": "core/zju/lib/notice/article.ts",
+      "sha256": "7ba5af1669dea185025c444fbfb382a6d801f1bf479d490430db21e74701d500",
+      "source_git_blob_sha": "a78c84e6b3014a9320c2ff15af5efe92fe00919e",
+      "source_git_mode": "100644",
+      "bytes": 5978
+    },
+    {
+      "source_path": "core/zju/lib/notice/cli.ts",
+      "sha256": "2d5f6b2123a334413f124b2b2886e22ea1cedb7ea1c47c4d430eb03b6bd7b9ba",
+      "source_git_blob_sha": "25a8b46e4928f5e780b3236010ac0d42d855d0b0",
+      "source_git_mode": "100644",
+      "bytes": 1724
+    },
+    {
+      "source_path": "core/zju/lib/notice/colleges.json",
+      "sha256": "709fc93e0210003e990d239afd43a0fe476086e21dfc275681141451ee150c24",
+      "source_git_blob_sha": "7e42a8390dfdcad2f64e2c5324d5727fe2e0a212",
+      "source_git_mode": "100644",
+      "bytes": 71692
+    },
+    {
+      "source_path": "core/zju/lib/notice/hosts.json",
+      "sha256": "dafed57e60a7cbd4aee118ae2a2b427d43cfa3b10680dfc24e367bdad90c23d6",
+      "source_git_blob_sha": "9e035a7f47a495a54b3fb0b5177b967a54fcdfc5",
+      "source_git_mode": "100644",
+      "bytes": 13334
+    },
+    {
+      "source_path": "core/zju/lib/notice/identity.ts",
+      "sha256": "e0d801ca57bfbed026283d8cb471a349021ca4a3b6534827ebf3b309b2bdc859",
+      "source_git_blob_sha": "7deb3e6857fe67c1a138eadccc42ff16e71b738a",
+      "source_git_mode": "100644",
+      "bytes": 5532
+    },
+    {
+      "source_path": "core/zju/lib/notice/index.ts",
+      "sha256": "3e9a034df30005745a4ad9e9f45153678cd57dfdd4d8344417d1b266cc90589a",
+      "source_git_blob_sha": "aac787170b11d4c20ce7d287b13604e56c8f2475",
+      "source_git_mode": "100644",
+      "bytes": 28508
+    },
+    {
+      "source_path": "core/zju/lib/notice/module.json",
+      "sha256": "54883d4de6ff8e87623d332654fe50e446c8dcd51c35af4dc643af4e8425b74f",
+      "source_git_blob_sha": "e6d8f1a21e4a3f2a9c01e70b4f49bf50e9810b38",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "core/zju/lib/notice/read.ts",
+      "sha256": "df65f54941086ba7250b17633ec1e9f090b00f283263ed15a3415bbd76be02c1",
+      "source_git_blob_sha": "a6d91c7d228ac220176949aeeadb87e33592e2fd",
+      "source_git_mode": "100644",
+      "bytes": 1184
+    },
+    {
+      "source_path": "core/zju/lib/notice/sources.ts",
+      "sha256": "8888d3b9642b38463e0892c30026e5e381ab7f2621961301ceb85efa95a39d82",
+      "source_git_blob_sha": "f6e3eb80cd9d7c7165affdbd3742096d11174dbc",
+      "source_git_mode": "100644",
+      "bytes": 5265
+    },
+    {
+      "source_path": "core/zju/lib/notice/types.ts",
+      "sha256": "b2dabf6334761392fd3440e8f6788fa3b74613931589a4c775c5fe330034abd9",
+      "source_git_blob_sha": "b869be21745e583bf257e9c0b921b6443a534348",
+      "source_git_mode": "100644",
+      "bytes": 2657
+    },
+    {
+      "source_path": "core/zju/lib/profile/cli.ts",
+      "sha256": "eef534a94e5eb68676f3ce5cd2276ba80dbc09e742b49222ec643440850baac5",
+      "source_git_blob_sha": "61910bf5767c34f4357fc172cdbbe47a8f367788",
+      "source_git_mode": "100644",
+      "bytes": 349
+    },
+    {
+      "source_path": "core/zju/lib/profile/profile.ts",
+      "sha256": "62508aafff03eafa95c40955dafa696a0d8176edc6f3d6b2116d11dde0b0aa22",
+      "source_git_blob_sha": "48490d869e589c994dc76549d81597ddae50fc7d",
+      "source_git_mode": "100644",
+      "bytes": 7237
+    },
+    {
+      "source_path": "core/zju/lib/pta/answers.ts",
+      "sha256": "74b599a4a74f4c0252ec9ef0e454ac80d53db79b5d118fde914183e64007d56a",
+      "source_git_blob_sha": "e8128caaade4fc88671a14345ddd559f239ed466",
+      "source_git_mode": "100644",
+      "bytes": 6706
+    },
+    {
+      "source_path": "core/zju/lib/pta/cli.ts",
+      "sha256": "ffd2a05ee58a7a057603ee4ad6f63c38f3fa7b904e534a02ed27cc3531097ea6",
+      "source_git_blob_sha": "37ac51ee71cbb412c8c3002b43e0a4979e8159e5",
+      "source_git_mode": "100644",
+      "bytes": 12881
+    },
+    {
+      "source_path": "core/zju/lib/pta/client.ts",
+      "sha256": "c18f650e25df0634feec500cdef5747adc87e96e65d9abe54a084279455f9079",
+      "source_git_blob_sha": "d2c03040399152ef7762ddd7f184e4d88d45f0d2",
+      "source_git_mode": "100644",
+      "bytes": 11992
+    },
+    {
+      "source_path": "core/zju/lib/pta/index.ts",
+      "sha256": "a448e18023c0974eac5dbb75a7968d957654fcf15922b1c077c973b38c0de65d",
+      "source_git_blob_sha": "23a9c0f02285cd793a6db61e2343064792d81f6f",
+      "source_git_mode": "100644",
+      "bytes": 445
+    },
+    {
+      "source_path": "core/zju/lib/pta/module.json",
+      "sha256": "ba1748980551f7c6c72654baa9fc6034235470c5fa39bc2bca0f0c5367dfef7f",
+      "source_git_blob_sha": "2e7ba3b1eb669b173a98d205963a0f1fd1ec4515",
+      "source_git_mode": "100644",
+      "bytes": 640
+    },
+    {
+      "source_path": "core/zju/lib/pta/query.ts",
+      "sha256": "811519d75cb7752e6b9af5b51171ed16e82869674617a430b8483fd64c2da663",
+      "source_git_blob_sha": "9e3c8ea10f55573c93d0bbc305b13b552ecef29b",
+      "source_git_mode": "100644",
+      "bytes": 7547
+    },
+    {
+      "source_path": "core/zju/lib/pta/types.ts",
+      "sha256": "1683ca7138191a2255a0088d70b8f0bdf8faae851f6354daa06ecdc9afadbda1",
+      "source_git_blob_sha": "b1591c495942346eb18756ed0cf1866f404b606d",
+      "source_git_mode": "100644",
+      "bytes": 2408
+    },
+    {
+      "source_path": "core/zju/lib/pta/verification.ts",
+      "sha256": "34649c3052ba81d2f97cf90f21cd597e531cb48a7646b9325e3c90c317fff256",
+      "source_git_blob_sha": "f27a7195b2f5338dc7f2a5fa329aeb25b362fe98",
+      "source_git_mode": "100644",
+      "bytes": 3215
+    },
+    {
+      "source_path": "core/zju/lib/pta/view.ts",
+      "sha256": "55b4bf72cff5480f55d81937fd72d7ede6ce5b6031e1195f1820c1336a0cded1",
+      "source_git_blob_sha": "c2a283dc46595009edeca2e9c2b4b06fd9790976",
+      "source_git_mode": "100644",
+      "bytes": 13319
+    },
+    {
+      "source_path": "core/zju/lib/pta/write.ts",
+      "sha256": "4e02a0df1407b506dd266871fa230a53cda2b29ca660b056ba335c661f961945",
+      "source_git_blob_sha": "1912526aff316905ef62e5d23de5339eda384732",
+      "source_git_mode": "100644",
+      "bytes": 15857
+    },
+    {
+      "source_path": "core/zju/lib/sztz/cli.ts",
+      "sha256": "4d8a9a7538a0362cb1bcc95e33ba8c6d2083748ded0b7ca96cceaa19721db304",
+      "source_git_blob_sha": "21bca09e9bf0fdb3c79aa610c7974909b113d909",
+      "source_git_mode": "100644",
+      "bytes": 3873
+    },
+    {
+      "source_path": "core/zju/lib/sztz/index.ts",
+      "sha256": "6a6fe6b630d4592758633caa28c7ccb7f74fca3466133ed2c3a2be6834a2bfe8",
+      "source_git_blob_sha": "4f2c258f81160306557ebaa14b06ab198002293a",
+      "source_git_mode": "100644",
+      "bytes": 29080
+    },
+    {
+      "source_path": "core/zju/lib/sztz/module.json",
+      "sha256": "f339919ccc4576f5d18a270713215c951d02ec0f6269d897bdbaa4340bc2002f",
+      "source_git_blob_sha": "ba1d72f9bbe89527081f71a81349fee2b1f0f9a8",
+      "source_git_mode": "100644",
+      "bytes": 530
+    },
+    {
+      "source_path": "core/zju/lib/tyys/booking.ts",
+      "sha256": "dfc3be0b931d7f98f4d163a2def40003b58f2a20d6bf078b3ab6404c5f675476",
+      "source_git_blob_sha": "ed42956011cbade157047aa5d47c2eee3a29a6a5",
+      "source_git_mode": "100644",
+      "bytes": 27114
+    },
+    {
+      "source_path": "core/zju/lib/tyys/captcha.ts",
+      "sha256": "2782ca000509328bdf45531eb50e5c4cfa7e5e9ae995d644c08de36d12fd07d4",
+      "source_git_blob_sha": "36e655baf10405598d1ecc37e076c6f6784b6f62",
+      "source_git_mode": "100644",
+      "bytes": 7452
+    },
+    {
+      "source_path": "core/zju/lib/tyys/cli.ts",
+      "sha256": "e52835c127c1e3e3e7f121c0d04b78112f6816aa26811220a965ad95868a0f0a",
+      "source_git_blob_sha": "55207e66b7f5072481157e178001f04e11353e83",
+      "source_git_mode": "100644",
+      "bytes": 7734
+    },
+    {
+      "source_path": "core/zju/lib/tyys/client.ts",
+      "sha256": "0c6a54b3dc5b8c6c4c7baf651702356225972e58271dfa0b7ce965298d80a437",
+      "source_git_blob_sha": "b0fd4f57024dc09068387f529a09773594923009",
+      "source_git_mode": "100644",
+      "bytes": 8158
+    },
+    {
+      "source_path": "core/zju/lib/tyys/index.ts",
+      "sha256": "09a5875353f87b071283a884ac2dcf4697f26aad6e688fe5089f91a72458c953",
+      "source_git_blob_sha": "46a7412452dc3d4ec11d65b1fb625152283f0df3",
+      "source_git_mode": "100644",
+      "bytes": 349
+    },
+    {
+      "source_path": "core/zju/lib/tyys/module.json",
+      "sha256": "cfca113f3422ab54e1138394a78bf9b6f3af2461a56cdb13648d487c7cf87b08",
+      "source_git_blob_sha": "f02f8c307d4307103820c9a5c71c8ecefe15c854",
+      "source_git_mode": "100644",
+      "bytes": 568
+    },
+    {
+      "source_path": "core/zju/lib/tyys/rollcall.ts",
+      "sha256": "1d071a1f8a502080c0fc069d241d514c4e82a110cad3b2e77fa118c07eb14397",
+      "source_git_blob_sha": "148c2ef30b472cd2bb3bf1cedf47caa05df9b99a",
+      "source_git_mode": "100644",
+      "bytes": 3636
+    },
+    {
+      "source_path": "core/zju/lib/tyys/sign.ts",
+      "sha256": "9ec53026478f3c78661d15fd53f90dee9ce1f1e627278a86c63b523deacbb7d8",
+      "source_git_blob_sha": "323f7488c18a3333a7851a4a6d1b73b32eeca48c",
+      "source_git_mode": "100644",
+      "bytes": 2127
+    },
+    {
+      "source_path": "core/zju/lib/tyys/venue.ts",
+      "sha256": "135628cb25b5d31ef22c4e74470f216af544349110e97af4f99190a991ee39cd",
+      "source_git_blob_sha": "aba1d3c02b1c0bd2d19b11587226ced43c19b4a3",
+      "source_git_mode": "100644",
+      "bytes": 20016
+    },
+    {
+      "source_path": "core/zju/lib/webvpn/cli.ts",
+      "sha256": "ea8f1e2186094f870bdbcfdd3a48ea5ebcb3b466adbe988fa1555dd3fa62ef4e",
+      "source_git_blob_sha": "e8aa26dd7458458f0987e05e47a5cd4afeb63509",
+      "source_git_mode": "100644",
+      "bytes": 3993
+    },
+    {
+      "source_path": "core/zju/lib/webvpn/client.ts",
+      "sha256": "e4f9ea54c1bd01c0aa297e876721f15a3c2e317aa11bcd157134d17939173f94",
+      "source_git_blob_sha": "d47c23a77f2adeaada3c60c5e9ffe8f64cd30945",
+      "source_git_mode": "100644",
+      "bytes": 9156
+    },
+    {
+      "source_path": "core/zju/lib/webvpn/doctor.ts",
+      "sha256": "cff83dfecf0ef3a595861af33f59ad5c2e8d0faeb06116b9b85057b4b6fa2558",
+      "source_git_blob_sha": "30fa0ed4a07de57b5344c9fc18272b9a506e47cb",
+      "source_git_mode": "100644",
+      "bytes": 3259
+    },
+    {
+      "source_path": "core/zju/lib/webvpn/module.json",
+      "sha256": "d436a90c4b6c13c5b199c1c9f47e1fc88147f83c1d652191e0de56fd124fdcee",
+      "source_git_blob_sha": "037cedd70c190989b3428981d4f7161c9553f811",
+      "source_git_mode": "100644",
+      "bytes": 493
+    },
+    {
+      "source_path": "core/zju/lib/webvpn/probe.ts",
+      "sha256": "65c3e5b641463c684f8538b355da14566e7eff7a2ddcc3fbee23d3fc6c03f3de",
+      "source_git_blob_sha": "e5aa5bd149acdde5f248c60622c8be6e6e7d3887",
+      "source_git_mode": "100644",
+      "bytes": 6831
+    },
+    {
+      "source_path": "core/zju/lib/webvpn/transport.ts",
+      "sha256": "7073c913729a68ae43aaad78042766f9a1c9e90dcd75e18bbc177d55676d7bf3",
+      "source_git_blob_sha": "c4bba59e818b0d65fee51fd8e0c45c92b499ba09",
+      "source_git_mode": "100644",
+      "bytes": 9046
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/cli-common.ts",
+      "sha256": "5586f345a8348f9c420f1fb7630a0ca63f805a8e6cf2f84b18c404fedb99c47a",
+      "source_git_blob_sha": "6a243736fc8b9bf44baf8a9b09aa74b7244ddfe8",
+      "source_git_mode": "100644",
+      "bytes": 1184
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/cli.ts",
+      "sha256": "cb6a44e2726af874c6b8f2336e8a8f6620a1ba284456dd8e503e2be4c99ae0d9",
+      "source_git_blob_sha": "0d7b78a3c469925263ba8bf7739db6ce03d3a530",
+      "source_git_mode": "100644",
+      "bytes": 12810
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/client.ts",
+      "sha256": "495e8ecbd7c844b98ee4eb37db62e979725630e6c2bebf868df3178fe80c4697",
+      "source_git_blob_sha": "354426ca9905daddc241134f174ceedef0b05def",
+      "source_git_mode": "100644",
+      "bytes": 10927
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/courses.ts",
+      "sha256": "ce2bb9810cd81fa9153dea3e1d609ade7399c520ef858a26cf74ab4aad49a800",
+      "source_git_blob_sha": "acc73e5eb2ac262f97555ddc7916452326218291",
+      "source_git_mode": "100644",
+      "bytes": 8618
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/homework.ts",
+      "sha256": "d934d9cbfffb24b91e53c12431205e73bb07ee501941a71e05be2f18c2dd7a7a",
+      "source_git_blob_sha": "c031903e3a6a171cc0ff8e9095cbccb0e0b40d9d",
+      "source_git_mode": "100644",
+      "bytes": 15882
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/index.ts",
+      "sha256": "b6cb2d7fc98aa17bc3239831ab266f149b2d6acb77b5b9bd216b83878cf77f41",
+      "source_git_blob_sha": "17cf1c468ec9229d181f957eae682c9b0dd5acea",
+      "source_git_mode": "100644",
+      "bytes": 789
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/materials.ts",
+      "sha256": "832ddb3770216d6d38ddb4f1f48319db7284f3244ed682a725caa085e92e5b4d",
+      "source_git_blob_sha": "d0b194807665ba61e4a5b7fd14fdb0a185dc6720",
+      "source_git_mode": "100644",
+      "bytes": 7197
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/module.json",
+      "sha256": "aa3e723612aa89d42c90398bb2756ee6a8af0e7cbb962a702cf55ebda34d9089",
+      "source_git_blob_sha": "ac7e03e734ba2d8fb87b98afa449d22bfc1a194a",
+      "source_git_mode": "100644",
+      "bytes": 802
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/rollcall-all.ts",
+      "sha256": "4c6ce5d62ae1597af6645280092e9429242aa1c9f01049f9bdbe6aceb10481f0",
+      "source_git_blob_sha": "9924f24853316ceae4d17576830fc2c79a852b7d",
+      "source_git_mode": "100644",
+      "bytes": 1828
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/rollcall-cli.ts",
+      "sha256": "d5c66616bfc2dd65ada14353e38d72309c9e2b7356f38fab40df2d168be8729f",
+      "source_git_blob_sha": "1a20c304ad0b251d4ac56a8d1e7d8a2d50b27210",
+      "source_git_mode": "100644",
+      "bytes": 4483
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/rollcall-number.ts",
+      "sha256": "63b61c18e98c41979641eed0e722b6fc99e3c188b899e7436e0dfd143e3284ab",
+      "source_git_blob_sha": "f54c93770b57a2ce56248a30960f4b946a302488",
+      "source_git_mode": "100644",
+      "bytes": 12404
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/rollcall.ts",
+      "sha256": "7fd20557953aa4c9ab2e4a7463c432f081f0ee205c088da393cc071ec6758d40",
+      "source_git_blob_sha": "3aa138d557311952493db2db5f61f3ec41713582",
+      "source_git_mode": "100644",
+      "bytes": 17748
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/todos.ts",
+      "sha256": "1ad63989158a31ae10222196234af9c8198a3e8857345cbf12815a91b70973e5",
+      "source_git_blob_sha": "7363fdccba4e65cf62cae5aa5c3fa8aa87826d66",
+      "source_git_mode": "100644",
+      "bytes": 4111
+    },
+    {
+      "source_path": "core/zju/lib/xuezai/types.ts",
+      "sha256": "474acddc38d8a4bc35737420418f611dc0f4fa24fd83ef07756f0022540662ca",
+      "source_git_blob_sha": "da6ddba80440dd0f1a2dc291f3898972dc0dd06c",
+      "source_git_mode": "100644",
+      "bytes": 1789
+    },
+    {
+      "source_path": "core/zju/lib/yjsy/cli.ts",
+      "sha256": "c2dce7e0990bb6412f69361126b6d877f406ad2081986fecc85c22a4c284087d",
+      "source_git_blob_sha": "cc0e45999ed21bd08604df1cc48505853a4af565",
+      "source_git_mode": "100644",
+      "bytes": 1028
+    },
+    {
+      "source_path": "core/zju/lib/yjsy/index.ts",
+      "sha256": "d891442592b990848b2a6e2aea10960d4caabf641d852fcff767b9c7885dcb12",
+      "source_git_blob_sha": "6751d8aaebca4afc833836a4e4d2bab5df356355",
+      "source_git_mode": "100644",
+      "bytes": 15622
+    },
+    {
+      "source_path": "core/zju/lib/yjsy/module.json",
+      "sha256": "29f0ccd4b041baa2ac7964d643f5bfb74b0d6fef76f34a7d5d325984480e3a6a",
+      "source_git_blob_sha": "e5a69b1bb7c12e07f42553c2ae7fdacfc0d91815",
+      "source_git_mode": "100644",
+      "bytes": 318
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/cjcx.ts",
+      "sha256": "6640ccdc6873594456c6ee429eb6c4038623cc8df1578a68fcc424bd001c8458",
+      "source_git_blob_sha": "b43c9f3fe8d1890d412f6740552bc07a533d4f01",
+      "source_git_mode": "100644",
+      "bytes": 5326
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/cli.ts",
+      "sha256": "e0e8cc884924d27219d22961f4eb8fd4e352d8e5e8ccbb85cbe57bd40f8e6462",
+      "source_git_blob_sha": "2445c328552faea00b405002d794e4f5f4187361",
+      "source_git_mode": "100644",
+      "bytes": 4593
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/client.ts",
+      "sha256": "f0d9aedd6f6f2c1f5006275b8a56cc67fb3963a2a8308019e4f1608727601c65",
+      "source_git_blob_sha": "88bd4a5a81568a6b95598c6540e6fa846267d62f",
+      "source_git_mode": "100644",
+      "bytes": 11491
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/index.ts",
+      "sha256": "092d73f0aeea1e85f1e6b0b72217a3d675312142a03c0667f36ab300a638b268",
+      "source_git_blob_sha": "8ddc9504bab1db453f79790cc227205668652127",
+      "source_git_mode": "100644",
+      "bytes": 1531
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/kbcx.ts",
+      "sha256": "9534741f9e454b4a6134c07b98453ed176674056140aa56c63dbaba582750841",
+      "source_git_blob_sha": "32decd50a17d2086ffecb4766d90082aee07ecdb",
+      "source_git_mode": "100644",
+      "bytes": 17158
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/kscx.ts",
+      "sha256": "9132a8ecb4b3dd80e0a1aa041ea26826e64ae218fe4a3f3091403ae77c2fd30f",
+      "source_git_blob_sha": "e0301b62919c570537555eae66fd82d701e55198",
+      "source_git_mode": "100644",
+      "bytes": 4075
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/module.json",
+      "sha256": "9e507df9b88d3292944e1497a8bf0b4f30e69dab4910e0905053a05e54d0803d",
+      "source_git_blob_sha": "173e0b0795a89b0e7a82a20653e7c1d1feadc593",
+      "source_git_mode": "100644",
+      "bytes": 781
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/pyfagl.ts",
+      "sha256": "9a89582b8abca86563cf283bbef78d99e00f8f36d6737ac08af474776462e971",
+      "source_git_blob_sha": "e32a3dd0166f415c3b320bbf594ad8db17509b1f",
+      "source_git_mode": "100644",
+      "bytes": 8577
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/selection-cli.ts",
+      "sha256": "f78bcb296c956a2482c2927514d4c03dbda335e6af09db03220b65263c6997d8",
+      "source_git_blob_sha": "a47f8add2906f3b5c33ac88cdf9c2e5f7b5f99da",
+      "source_git_mode": "100644",
+      "bytes": 7230
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/selection-task.ts",
+      "sha256": "2bb952eb1d2106c17cbf2caa86034e9598b2ce64b7026a10e8a9d8e0a0813d35",
+      "source_git_blob_sha": "cb88a06bf2797d8fe47a627fd8dafd1c6592de9e",
+      "source_git_mode": "100644",
+      "bytes": 6356
+    },
+    {
+      "source_path": "core/zju/lib/zdbk/xsxk.ts",
+      "sha256": "5215dd8b2d9717ff9ba12f9253cb0de204d4ec1ed76e77685e621d0fcb423a13",
+      "source_git_blob_sha": "8820e56a0f2eaf397b9cc2fa00c158b902158c15",
+      "source_git_mode": "100644",
+      "bytes": 18849
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/acquire.ts",
+      "sha256": "d4ec68e9b63f8ff0e86625041e611f254bd736c98f83bde1db7e7e6541a8f4a1",
+      "source_git_blob_sha": "0c8e63d99aaf8a7add1b45a1bce3a5a3c370b96a",
+      "source_git_mode": "100644",
+      "bytes": 11999
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/asr.ts",
+      "sha256": "cf499aceed0453e7a3c8c82662844d18cedc03614e83a01928646c1f85b19694",
+      "source_git_blob_sha": "6b7dc282fe54de7121fa770e9e4681b836870232",
+      "source_git_mode": "100644",
+      "bytes": 16710
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/cache.ts",
+      "sha256": "031aa19663b8e227e6a769fde85004d03c28ceb2a645f04734f9277b833dba55",
+      "source_git_blob_sha": "9c68959cc7ac5b015f99edf9a6b70f3e660709b8",
+      "source_git_mode": "100644",
+      "bytes": 952
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/cli.ts",
+      "sha256": "795b71928fa1685939e21b5f5b2e42f6058354a58fa01fb6c13acad12932719c",
+      "source_git_blob_sha": "b03034ab1726a774fd74b73ed707f00a2e465ed0",
+      "source_git_mode": "100644",
+      "bytes": 17297
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/client.ts",
+      "sha256": "748e1c2381881c5eb7079cc50c217dd927bb5774adbc5ac55b8623292d2feaf3",
+      "source_git_blob_sha": "21bc7181bc25f2bdd1504dcb25e55108c1153993",
+      "source_git_mode": "100644",
+      "bytes": 8043
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/courses.ts",
+      "sha256": "d02f6781446bb46d2052ec4fb27d259e701279a1457d8555a56e77696465ab26",
+      "source_git_blob_sha": "531758dc14e7980f49c2481a1d85730e8eefb767",
+      "source_git_mode": "100644",
+      "bytes": 14796
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/download.ts",
+      "sha256": "3c1af5f16def4653773f77449e26c0033c417b0def4f0e9f542520777d36af48",
+      "source_git_blob_sha": "4eca32ab82dd633770e61526d6c477a5874d22ad",
+      "source_git_mode": "100644",
+      "bytes": 14687
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/ffmpeg.ts",
+      "sha256": "b32f0a4867db8e6aa714c215584179cdda26696d986af9fe94ec2abaa6f4d83a",
+      "source_git_blob_sha": "52273dd241168a9d327b384f32ca90bd44c59f51",
+      "source_git_mode": "100644",
+      "bytes": 1849
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/hls.ts",
+      "sha256": "de0be2516e220e63e57e0a29f774d7eda313939c9386954e52162ac4a137be00",
+      "source_git_blob_sha": "07ffc5fdbc337abe96c28905a7bbae7bbf967fa0",
+      "source_git_mode": "100644",
+      "bytes": 8099
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/index.ts",
+      "sha256": "cbf83e958519ab77efbcf98c31181fdbe8b5bd2bfee61d9ff1aa3e71a2317ae9",
+      "source_git_blob_sha": "fdcb0b948ead23042192a32f0eec063a90290ecc",
+      "source_git_mode": "100644",
+      "bytes": 648
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/live-input.ts",
+      "sha256": "2bb725b63af2f407a862794552b851603a58cfb8d2f9a8ae6e5f775a3c360b05",
+      "source_git_blob_sha": "65852f992be6a129a50c179642eca3eccfcd35c7",
+      "source_git_mode": "100644",
+      "bytes": 1784
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/live-socket.ts",
+      "sha256": "6a28cd4a4c828304335a2c141f72b2101b047b5e9cbd01c2c9112018adf6b25b",
+      "source_git_blob_sha": "42e91baabf8326bdd7359930864e1e6745de077b",
+      "source_git_mode": "100644",
+      "bytes": 5388
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/live-task.ts",
+      "sha256": "f0f1da3f2cbafcf1ab9e5bf3c5f4e167ee317b5c628893e700150d95ae1e379c",
+      "source_git_blob_sha": "a948f930875cdca345dd834478494abb9f031bfe",
+      "source_git_mode": "100644",
+      "bytes": 17356
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/live.ts",
+      "sha256": "8041b35ca4a81f3b7b6e012487f09cb9c26f605b460dd37113e7de57ff9cd0ea",
+      "source_git_blob_sha": "4e20185bbf73d72fb4931179d36213a82883a801",
+      "source_git_mode": "100644",
+      "bytes": 16062
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/local-cli.ts",
+      "sha256": "b873118fa756b816475f7f8daeecd89f0291989b1328c3a88112c60eb5424159",
+      "source_git_blob_sha": "a79bb21b3e9a524d031636ab6084314b8c71ca9d",
+      "source_git_mode": "100644",
+      "bytes": 1944
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/local.ts",
+      "sha256": "b8c95926872d2acb76ed42101f45534975a811dd6f6d84e6f006e918bb762095",
+      "source_git_blob_sha": "7751011fe064715166205673ef9fd4bd3b72ae8a",
+      "source_git_mode": "100644",
+      "bytes": 4189
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/materials.ts",
+      "sha256": "12ccb13048b4d0e47eb3e584b91a44ad66a1f91ab5190016b3b674ae12d3a4bc",
+      "source_git_blob_sha": "d96801b0a8f490a271dfbfed8e2d31605cf98352",
+      "source_git_mode": "100644",
+      "bytes": 4618
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/media.ts",
+      "sha256": "7b34dbb55246faa613c00f4a14926963b08b6c8614cd7fe69394deeaa4572be5",
+      "source_git_blob_sha": "622e5ee25992ceb47bd3657561aae7de2f4b491e",
+      "source_git_mode": "100644",
+      "bytes": 5079
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/module.json",
+      "sha256": "199293e88ebc11974b6b4b3c771b66580ab7de0384a149fbb92f011610464552",
+      "source_git_blob_sha": "b6ed244e357e2bf17d0ee247f72c29a806a81536",
+      "source_git_mode": "100644",
+      "bytes": 1053
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/places.ts",
+      "sha256": "b9f663ab4fcb388ab0c40efcd5238279ca045b2282960baf018a9277abfc02b0",
+      "source_git_blob_sha": "1e3fa52d3287ce5f9e0c4c25b53aae78aee7cd5e",
+      "source_git_mode": "100644",
+      "bytes": 3231
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/quality.ts",
+      "sha256": "e9624e870b7e158b84a274b85565961c143feebd844dd5eecbb995ef534acf88",
+      "source_git_blob_sha": "a211fcd144bdced1b5c393b6924d85da3f82917f",
+      "source_git_mode": "100644",
+      "bytes": 1099
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/remote.ts",
+      "sha256": "9b32d40315e315f010a4ecd6419664cc7a63737e35246874c134f178518d2d98",
+      "source_git_blob_sha": "3aec2aff143ec2133eb98d3ea9d8928a6d5a7743",
+      "source_git_mode": "100644",
+      "bytes": 20221
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/selection.ts",
+      "sha256": "0495c65a0a4c6401c6b4622300e4b5a3967356d61bd3feb8cd94a5465430617d",
+      "source_git_blob_sha": "647e88d9b0ebcf83e242152af87b0f01ad499dfe",
+      "source_git_mode": "100644",
+      "bytes": 5721
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/setup.ts",
+      "sha256": "719679a4c3b5d0d6eb9455ea6bdc23585b720f7fdb396b1f9f601ea78f5bf757",
+      "source_git_blob_sha": "25a7fc3a7af53241781653273622ad529eb16f10",
+      "source_git_mode": "100644",
+      "bytes": 3181
+    },
+    {
+      "source_path": "core/zju/lib/zhiyun/types.ts",
+      "sha256": "af1b7eec80450c976b292ee6a4c6ce01ea5c72bf4a03d85aa74b62a6e7b95c9a",
+      "source_git_blob_sha": "205a3a909ad219f9d16a2594698255b84fbd9bff",
+      "source_git_mode": "100644",
+      "bytes": 691
+    },
+    {
+      "source_path": "core/zju/lib/zjuam/cli.ts",
+      "sha256": "07291742c2776a9da4a22c6ee597b57a048622a3eae76eea8af8a0ed65a5dfc8",
+      "source_git_blob_sha": "383dc7757de3207ddccab3d115911f5530871baa",
+      "source_git_mode": "100644",
+      "bytes": 1247
+    },
+    {
+      "source_path": "core/zju/lib/zjuam/login.ts",
+      "sha256": "7f59b719da185f95bb85b806c4118f13801e6c2758b42c18889f4881bc3d2e17",
+      "source_git_blob_sha": "f19777cc97e5941cd01d20878afa0290d807e186",
+      "source_git_mode": "100644",
+      "bytes": 8575
+    },
+    {
+      "source_path": "core/zju/lib/zjuam/module.json",
+      "sha256": "40de30f2e2926852a5c424acfc11b0266571a6c4c28765c9b13d7bbb41f3afee",
+      "source_git_blob_sha": "a3a5a43867dace03fdac68b1e07c19dbabe58e72",
+      "source_git_mode": "100644",
+      "bytes": 336
+    },
+    {
+      "source_path": "core/zju/lib/zjuam/rsa.ts",
+      "sha256": "a1a956c1710e015abdf9838388e9e4e11cc5f6def2267ca24439a7f92062bb87",
+      "source_git_blob_sha": "7fba023abe7d9c8fd37402f167ad336a3372dcc0",
+      "source_git_mode": "100644",
+      "bytes": 979
+    },
+    {
+      "source_path": "core/zju/lib/zjuam/session.ts",
+      "sha256": "8d5d05673fe9960885a575e37e97851bf7435833b9b30f51348442da3a56ad7a",
+      "source_git_blob_sha": "d1111b65b641472a8589b78a23c7e1121536d3f2",
+      "source_git_mode": "100644",
+      "bytes": 2113
+    },
+    {
+      "source_path": "core/zju/package-lock.json",
+      "sha256": "ea165846eea67e65fdbf2f7a7118f5f9e3839037f0b41ffdcc8d99af70b0e160",
+      "source_git_blob_sha": "63cc7e76adb53aaeebe164d682f9fcad6ee71497",
+      "source_git_mode": "100644",
+      "bytes": 21192
+    },
+    {
+      "source_path": "core/zju/package.json",
+      "sha256": "a9de7e2967e37c26cc51fe70ff5948144d17664053314da56b86ff1a57b13bb8",
+      "source_git_blob_sha": "2136ab2728f82c684b9ec55ffa15908b5e0426e5",
+      "source_git_mode": "100644",
+      "bytes": 654
+    },
+    {
+      "source_path": "core/zju/references/cc98.md",
+      "sha256": "b8d77c94dda7d6acb05135aee3fb0a380e8ba32fd1931761e5eaecb510b73a53",
+      "source_git_blob_sha": "0edc16a7b07643f96847c3f89230ddd5014cac30",
+      "source_git_mode": "100644",
+      "bytes": 12151
+    },
+    {
+      "source_path": "core/zju/references/chalaoshi.md",
+      "sha256": "043b2823c4bd35a44de4b0c2bc89f8f994869908bf7b714d909e0588392d7068",
+      "source_git_blob_sha": "f6f86b657216e4ea65c08747dd85d0288a38ba89",
+      "source_git_mode": "100644",
+      "bytes": 2049
+    },
+    {
+      "source_path": "core/zju/references/chaoxing.md",
+      "sha256": "fa431dc29957a3591ce317e6446d5705bbb1038321d070cc84c945c16b050a58",
+      "source_git_blob_sha": "71c734a269d60482b2a3bd5876aec45e19920657",
+      "source_git_mode": "100644",
+      "bytes": 6435
+    },
+    {
+      "source_path": "core/zju/references/cnki.md",
+      "sha256": "d58347df341397963e8891b8c72df1619570fce7261ead4d7772a56e189a3d2d",
+      "source_git_blob_sha": "174a712ed9a5e83f35fe7562ee77eed542325e3f",
+      "source_git_mode": "100644",
+      "bytes": 5898
+    },
+    {
+      "source_path": "core/zju/references/commands.md",
+      "sha256": "045c746605dbabac1932837c96cf604e11f4fc23893354adf31b7ae8151dc9bb",
+      "source_git_blob_sha": "28d85e34206775b495ad723244e62f600dcfeb18",
+      "source_git_mode": "100644",
+      "bytes": 48534
+    },
+    {
+      "source_path": "core/zju/references/ebook.md",
+      "sha256": "10f3e9c59063763335ce3a567990a06fd9e7118d822e78ca053c92f80ec5ad68",
+      "source_git_blob_sha": "161de7a5383785958eda77667ad6eeb2601d1808",
+      "source_git_mode": "100644",
+      "bytes": 2479
+    },
+    {
+      "source_path": "core/zju/references/lab.md",
+      "sha256": "1803413ed3f1a47810af7593e02633a28585a76109021af832014b222e03cc27",
+      "source_git_blob_sha": "6f582658420bb7e5b5753843043aba54386c8602",
+      "source_git_mode": "100644",
+      "bytes": 2689
+    },
+    {
+      "source_path": "core/zju/references/notice.md",
+      "sha256": "cb9c9b2e06622e04c7cd01d6459e8416b119903befdb52b0f64eacf57e1b8194",
+      "source_git_blob_sha": "28b3862787bc610335b492a625e626563fdc2bd3",
+      "source_git_mode": "100644",
+      "bytes": 7247
+    },
+    {
+      "source_path": "core/zju/references/pta.md",
+      "sha256": "93e47d5d15eb4b3aac4a746b27d6355825bcfc54168ce8504efcef34c4ea7abc",
+      "source_git_blob_sha": "8b7804a0481634d8082128901935e4ce5cade494",
+      "source_git_mode": "100644",
+      "bytes": 7456
+    },
+    {
+      "source_path": "core/zju/references/schedule.md",
+      "sha256": "342d95f29a0846f7cc76b206124aa339181166ad432c4c0e1161f60efbf2a6e5",
+      "source_git_blob_sha": "f6a87d3600976eb7e6849797034b00637c724d23",
+      "source_git_mode": "100644",
+      "bytes": 6229
+    },
+    {
+      "source_path": "core/zju/references/sztz.md",
+      "sha256": "30b1ad1c4d19f0b03841334c7903eccb303d21f41628fbeb920edee5709448b7",
+      "source_git_blob_sha": "d094630191fa58c99e1182955725240b35ab9224",
+      "source_git_mode": "100644",
+      "bytes": 6923
+    },
+    {
+      "source_path": "core/zju/references/tyys.md",
+      "sha256": "796ae9a61e85de0b3fba8353b198f6c457a9d40dffd728b8d43a635d2afd33e2",
+      "source_git_blob_sha": "4fe3dcf3d08059c0e35fc34ca96306208ea0a1b5",
+      "source_git_mode": "100644",
+      "bytes": 4441
+    },
+    {
+      "source_path": "core/zju/references/xuezai.md",
+      "sha256": "c14ede05be2a9f6975ea239a053f4a14a5f96b43ac191d17f14ca37901c18241",
+      "source_git_blob_sha": "06498b38d666ea9850bd3a82dedbbf55986ccc95",
+      "source_git_mode": "100644",
+      "bytes": 7109
+    },
+    {
+      "source_path": "core/zju/references/zdbk-selection.md",
+      "sha256": "b11eb3cf72e679263b366368d0ae1099bfa2f0ceecb185b6f80ce6626637801c",
+      "source_git_blob_sha": "df28512b2af87f8b092cbc827020faab8d19b75f",
+      "source_git_mode": "100644",
+      "bytes": 10072
+    },
+    {
+      "source_path": "core/zju/references/zdbk.md",
+      "sha256": "f931c5ae954b56c5dc5a09b913f16c1fc6743230e4e1e2a42c551cae69befe17",
+      "source_git_blob_sha": "4f52bc9f05c0aed6bec358fc130e9b9ada8e1742",
+      "source_git_mode": "100644",
+      "bytes": 4624
+    },
+    {
+      "source_path": "core/zju/references/zhiyun-notes-template.md",
+      "sha256": "845c24b2361015559a80b6ca197424d0908a0cd344978dfb7808cc6c70f04036",
+      "source_git_blob_sha": "7ce27176b643fd8977d568eb66fc01521494125d",
+      "source_git_mode": "100644",
+      "bytes": 2314
+    },
+    {
+      "source_path": "core/zju/references/zhiyun.md",
+      "sha256": "24222af101f7f74deeb1a322cc11ef41e86c520ddea0cbface15b9e332ab08a8",
+      "source_git_blob_sha": "e26ed70987fdd8cf8f0fbb166c63d537d4760e65",
+      "source_git_mode": "100644",
+      "bytes": 9099
+    },
+    {
+      "source_path": "core/zju/scripts/command-docs.ts",
+      "sha256": "be7985e6fb2b2d4fd1ba3f862a02c1a37584656900ecffa4d396e0044648c822",
+      "source_git_blob_sha": "2ca1c5f4f76db6982bbbf30d7afb05d1e34a29e0",
+      "source_git_mode": "100644",
+      "bytes": 4022
+    },
+    {
+      "source_path": "core/zju/scripts/notice/colleges.ts",
+      "sha256": "db8b3401383d3bea5a506e5310672fe98de7d2b599a327f8e922c581579860ec",
+      "source_git_blob_sha": "845846f72e3451d255949b3045636faaab4d7a61",
+      "source_git_mode": "100644",
+      "bytes": 17514
+    },
+    {
+      "source_path": "core/zju/scripts/notice/hosts.ts",
+      "sha256": "84b7f7bb26180bdad43aeb7e8206b169060edfb06c9770183c14aa772b5aa814",
+      "source_git_blob_sha": "7e2753502f7625b9827bb0c5cb0971a79641ca4c",
+      "source_git_mode": "100644",
+      "bytes": 8362
+    },
+    {
+      "source_path": "core/zju/scripts/zhiyun/live-input.ts",
+      "sha256": "e4698d0a85c3e0c95980d4d2e40061907e7d706f2d22a7dc255d3377b9fb438e",
+      "source_git_blob_sha": "5c0153dda8dce45756074963ff2fee3d015e8d4a",
+      "source_git_mode": "100644",
+      "bytes": 537
+    },
+    {
+      "source_path": "core/zju/scripts/zhiyun/live.ts",
+      "sha256": "b5f58016ef7ff18e90de914797c8c92dd1b9e9c65a117244573bba389b0ba6ec",
+      "source_git_blob_sha": "42b573cc792cec231aea0e4034fee0e54257963d",
+      "source_git_mode": "100644",
+      "bytes": 598
+    },
+    {
+      "source_path": "core/zju/scripts/zju.ts",
+      "sha256": "d9f04f13ee248fd28ca1eba5fff78686c7015399229c1334257e9c4d5864389c",
+      "source_git_blob_sha": "088831181fca52ba727b753827a30206703d19e6",
+      "source_git_mode": "100644",
+      "bytes": 3871
+    },
+    {
+      "source_path": "core/zju/tests/credential-storage.test.mjs",
+      "sha256": "fc755cabd5e08b4fc3db251a97608f39e597db7a7d74814b84c2ae37e3d6f106",
+      "source_git_blob_sha": "cd1a941c4978bb48cc5edb438dacf949adf4bb07",
+      "source_git_mode": "100644",
+      "bytes": 4016
+    },
+    {
+      "source_path": "core/zju/tests/doc.test.ts",
+      "sha256": "0ab3e16f887e83b0b934f827f515e7a0c9d03b1a73ec67566de406688306a431",
+      "source_git_blob_sha": "dc5d4aa6b08cc11925ab871ae46c88464299e005",
+      "source_git_mode": "100644",
+      "bytes": 10656
+    },
+    {
+      "source_path": "core/zju/tests/fixtures/vault.mjs",
+      "sha256": "719b8cb3cb7b2cc447467719e27088a8ae18ba9d8a9e01309e30a4d758e36ee3",
+      "source_git_blob_sha": "e2e7468d690b12efb2e9edf72a8e44ea62c90821",
+      "source_git_mode": "100644",
+      "bytes": 494
+    },
+    {
+      "source_path": "core/zju/tests/fsjson-atomic.test.mjs",
+      "sha256": "baa689fec5985e23696a30dbd03884bc35ad7d7e147b85873545a251d43a5ae1",
+      "source_git_blob_sha": "5323d654ab929633b8d7b8f11a4e7f5df24f587a",
+      "source_git_mode": "100644",
+      "bytes": 2060
+    },
+    {
+      "source_path": "core/zju/tests/moved.test.ts",
+      "sha256": "087be721b6017e1b5a2ec2f57e4a3b60988446b8fa551890c367b612045aa9f7",
+      "source_git_blob_sha": "deccbcb5ab009968c6911fbc9607f71d1bfa988e",
+      "source_git_mode": "100644",
+      "bytes": 2746
+    },
+    {
+      "source_path": "core/zju/tests/native-vault.test.mjs",
+      "sha256": "5346ee09f995ddbcd509c5479ec07518e1c17c6bcca3b0716fb55350a79c7e4c",
+      "source_git_blob_sha": "80386521c2a7fef3deda31c7e543660ce89254bc",
+      "source_git_mode": "100644",
+      "bytes": 1580
+    },
+    {
+      "source_path": "core/zju/tests/out-path.test.ts",
+      "sha256": "10acf4aa1a4364cb398b499790be155b93d2a0a622f785f67e9fcb57220ab42e",
+      "source_git_blob_sha": "165f53f906a3200e01d44602468cb7afcb972ba9",
+      "source_git_mode": "100644",
+      "bytes": 2343
+    },
+    {
+      "source_path": "core/zju/tests/pta-login.test.ts",
+      "sha256": "b5ba1491932440f48a105ee50799fdc46c9f9d38585fa9226ccede21f5a3c945",
+      "source_git_blob_sha": "4073f3a5a10691899f51475c4c346a97298d324d",
+      "source_git_mode": "100644",
+      "bytes": 11136
+    },
+    {
+      "source_path": "core/zju/tests/redact.test.mjs",
+      "sha256": "761a4a16b12841698071ed924fe36346805c85a1a96d5e003aea1de913407468",
+      "source_git_blob_sha": "e1a84887893d84372d2b884bee276c6232709650",
+      "source_git_mode": "100644",
+      "bytes": 2444
+    },
+    {
+      "source_path": "core/zju/tests/sztz-new.test.ts",
+      "sha256": "d5344c8f731c9c280368d0c0b8f5e3750d986f9176acaa5199fe6a3e7107d231",
+      "source_git_blob_sha": "d2c758a61d500dfdaac8264f87831825fe781761",
+      "source_git_mode": "100644",
+      "bytes": 4046
+    },
+    {
+      "source_path": "core/zju/tests/tyys-booking.test.ts",
+      "sha256": "d52fddd1ad2f6afb1fe663f01fda03aa8ca28f7242633d827988c14bc434f8cb",
+      "source_git_blob_sha": "f608f339c72cdf12c3d41f0fd371c62514f51e3b",
+      "source_git_mode": "100644",
+      "bytes": 5563
+    },
+    {
+      "source_path": "core/zju/tests/tyys-captcha.test.ts",
+      "sha256": "dbfff07cddc151db0caece43c426bfbc6b7e3cfe38597fde677ad30c87d97ce9",
+      "source_git_blob_sha": "eca4557c038720dfbe0f3569c40c57ae5ce80388",
+      "source_git_mode": "100644",
+      "bytes": 6286
+    },
+    {
+      "source_path": "core/zju/tests/xuezai-rollcall.test.ts",
+      "sha256": "54a5291c7b00538fb23bdda51f21b7b2fc15b010a2956fa27e98e5f8f094ae96",
+      "source_git_blob_sha": "8546a09866fcd1dc30ba44f86500e79e0721bf9f",
+      "source_git_mode": "100644",
+      "bytes": 10200
+    },
+    {
+      "source_path": "core/zju/tests/xuezai-todos.test.ts",
+      "sha256": "048bf7e55b2170874ef7bf87588d5556b78f139aee44a58e8ea80edad2b0aa4f",
+      "source_git_blob_sha": "cd57f8b77a070879a6e28113dda10f00dfe882b2",
+      "source_git_mode": "100644",
+      "bytes": 2405
+    },
+    {
+      "source_path": "core/zju/tests/zdbk-terms.test.ts",
+      "sha256": "66d2cd2d6494cb825e5c29bfa5f1322073fb70493db812f2ffefed80cec51b0c",
+      "source_git_blob_sha": "5dfe6c4147a31e180b01a37ba2f06be1053f1587",
+      "source_git_mode": "100644",
+      "bytes": 1805
+    },
+    {
+      "source_path": "core/zju/tsconfig.json",
+      "sha256": "2b469b5ba383b05ac96cd44b9c4c31aa1eb5eb170bed0c05180ff81b992059bd",
+      "source_git_blob_sha": "6426fcbf54f8ee3ca0c080ecc5c30662061c03c3",
+      "source_git_mode": "100644",
+      "bytes": 690
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

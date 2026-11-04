@@ -1,0 +1,108 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/cheminformatics/alterlab-diffdock/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/cheminformatics/alterlab-diffdock/SKILL.md",
+  "source_path": "skills/cheminformatics/alterlab-diffdock/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:32:13.231626+00:00",
+  "source_git_blob_sha": "3a0002cac127db7f30afd28e02495948acd8ef6c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-diffdock",
+  "description": "Predicts protein-ligand binding poses with DiffDock diffusion-based molecular docking from PDB structures and SMILES, producing pose confidence scores for virtual screening and structure-based drug design. Use when docking ligands into a protein, generating binding poses, or screening compounds against a target; not for binding affinity prediction. Part of the AlterLab Academic Skills suite.",
+  "sha256": "14b9e3879ead84e84a6eca55b901ddbafd3bdd4a77feb41256c65abe7fc12f8d",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/cheminformatics/alterlab-diffdock/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cheminformatics/alterlab-diffdock/assets/batch_template.csv",
+      "sha256": "fa759ceb9e93d6be7c972bb0150987230e1bab1cc7ca215c7f3411b9b9f5aa15",
+      "source_git_blob_sha": "fc1990e45d39711fce657495570878374302ac57",
+      "source_git_mode": "100644",
+      "bytes": 410
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-diffdock/assets/custom_inference_config.yaml",
+      "sha256": "0c27d34374312f56a76a5cbf372fa7e9823c568cfc0f898472c796ec8353128c",
+      "source_git_blob_sha": "de5f0a9e1247d28a6b6ca1a484275625aac6a95b",
+      "source_git_mode": "100644",
+      "bytes": 2846
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-diffdock/evals/evals.json",
+      "sha256": "fb2d4778f92afc2646bb5ac4800d7ff59981692590841dd2a096f4054f95e4dd",
+      "source_git_blob_sha": "00d550ba6ad8859b99f3e958eb7c838c247c4509",
+      "source_git_mode": "100644",
+      "bytes": 5341
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-diffdock/evals/fixtures/protein.pdb",
+      "sha256": "42199a30a0701864a2a5cc76cd7f35cc544cd0e65fbcf63e03c166543249b811",
+      "source_git_blob_sha": "dae09458322295f49f68462ff684503d28757a77",
+      "source_git_mode": "100644",
+      "bytes": 49491
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-diffdock/references/confidence_and_limitations.md",
+      "sha256": "2874c451ba1ab3bc0cdd97774dc96058cbd7a64f81d80906355501fa426da521",
+      "source_git_blob_sha": "ef76489bd0bb5f954d71e9baca818c0760538cb0",
+      "source_git_mode": "100644",
+      "bytes": 6986
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-diffdock/references/parameters_reference.md",
+      "sha256": "bae87239de2f97ad2655c3e874103d87359894698a4a71af5e29d4c3c993db9d",
+      "source_git_blob_sha": "33aeda4a3151950292afc0564132f313f7a680c7",
+      "source_git_mode": "100644",
+      "bytes": 5400
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-diffdock/references/workflows_examples.md",
+      "sha256": "62b468b5ef37399a68094990b2c9f7828179c22f7060f7ecd8ed101b4ce5c2db",
+      "source_git_blob_sha": "c0a3fe00f5ef70f4fa93694b9836732898b49cba",
+      "source_git_mode": "100644",
+      "bytes": 11198
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-diffdock/scripts/analyze_results.py",
+      "sha256": "7e15e134f2dff0e81a7a5c621549dc00cf771e4b2a6501aede2b137c63e0bc9c",
+      "source_git_blob_sha": "ebe903abb283e646a26de417f3426084202b521a",
+      "source_git_mode": "100644",
+      "bytes": 10444
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-diffdock/scripts/prepare_batch_csv.py",
+      "sha256": "2229b0348ef019fb17982d251cd6dc94f6de4df84f562a18d63156a33ddbf7f4",
+      "source_git_blob_sha": "24f4ef4efc1339d4cea79bb48782089fe59b071b",
+      "source_git_mode": "100644",
+      "bytes": 8730
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-diffdock/scripts/setup_check.py",
+      "sha256": "f74a56893b30b28a40e2cf3e79b496186caac06c2236a3c58df4060fea87cb58",
+      "source_git_blob_sha": "9e4d0bf9acd8aa98359cadd9d6c354525bb645d3",
+      "source_git_mode": "100644",
+      "bytes": 8016
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

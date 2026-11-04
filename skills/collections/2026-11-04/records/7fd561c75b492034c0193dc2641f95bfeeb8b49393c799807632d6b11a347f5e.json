@@ -1,0 +1,81 @@
+{
+  "id": "garrytan/gbrain@79dc93ee3311ade04c47866c54ab96e130ec7982:plugin/skills/citation-graph-ingest/SKILL.md",
+  "repository": "garrytan/gbrain",
+  "source_url": "https://github.com/garrytan/gbrain/blob/79dc93ee3311ade04c47866c54ab96e130ec7982/plugin/skills/citation-graph-ingest/SKILL.md",
+  "source_path": "plugin/skills/citation-graph-ingest/SKILL.md",
+  "source_commit": "79dc93ee3311ade04c47866c54ab96e130ec7982",
+  "retrieved_at": "2026-11-04T16:36:16.309203+00:00",
+  "source_git_blob_sha": "0bc5cb28b668e7a81d3979847c3894a2e1a28604",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 31519,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "citation-graph-ingest",
+  "description": "Build a TYPED citation/reference graph over an ingested corpus — not just embeddings. Flat similarity retrieval cannot tell you that document A *overrules* B, *distinguishes* C, or *relies_on* D. This skill extracts every inter-document reference, classifies the edge TYPE with LLM judgment, and writes first-class typed edges via `gbrain link`, so `gbrain graph-query --type` can walk the argument (\"everything this brief relies on, minus anything overruled since\"). Every cite-heavy corpus is the same shape: law, academic papers, patents, regulatory filings, a book's bibliography.",
+  "sha256": "c255d6a48ab4462b528c8b77458154c6fbc10e5984aeb50452a1d88c0cb168c7",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/garrytan/gbrain/79dc93ee3311/plugin/skills/citation-graph-ingest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugin/skills/citation-graph-ingest/routing-eval.jsonl",
+      "sha256": "a1ba605d35e736b741b9e8aac1e7d50b61a7cbcada893d67099b55bf5a0d2635",
+      "source_git_blob_sha": "a787e4d807e7a23a4eda23f9cd619c78e5899422",
+      "source_git_mode": "100644",
+      "bytes": 1442
+    },
+    {
+      "source_path": "plugin/skills/conventions/agent-operator-protocol.md",
+      "sha256": "1dc2a6a71469b1802cb2e9802c609a61a066a78afae9499e92ed0490221022a4",
+      "source_git_blob_sha": "c59a3df0a62742277a2082b708165f056729453d",
+      "source_git_mode": "100644",
+      "bytes": 65702
+    },
+    {
+      "source_path": "plugin/skills/conventions/brain-first.md",
+      "sha256": "e0e4d7c4b760213325dffd286baf934720816a0b6aac5338538a0463e8fe77d2",
+      "source_git_blob_sha": "c6348669cfc630ddb0326c421c91a08e55fffee6",
+      "source_git_mode": "100644",
+      "bytes": 9646
+    },
+    {
+      "source_path": "plugin/skills/conventions/regex-discipline.md",
+      "sha256": "d96a9baa6f27184e165889a9c655607366a739d851684d9f41cdec294f99edac",
+      "source_git_blob_sha": "e12f799e6e5bcb57efb3d332389e85f958979256",
+      "source_git_mode": "100644",
+      "bytes": 9007
+    },
+    {
+      "source_path": "plugin/skills/conventions/test-before-bulk.md",
+      "sha256": "6b2c52cda9e2cd5f04c15152b3d92aeb7187ab193a15082be0f8a3991a6a5725",
+      "source_git_blob_sha": "048def4946c7e20977ed017cbd95ecaa29b06ce5",
+      "source_git_mode": "100644",
+      "bytes": 6073
+    },
+    {
+      "source_path": "plugin/skills/conventions/untrusted-content.md",
+      "sha256": "259384d490892cd0e1e8e054decf752d7354f516c83aee57b332c1a96aac6a6e",
+      "source_git_blob_sha": "748ef56c843a18a1e4fcfd4727eeb13c13f521c5",
+      "source_git_mode": "100644",
+      "bytes": 2235
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

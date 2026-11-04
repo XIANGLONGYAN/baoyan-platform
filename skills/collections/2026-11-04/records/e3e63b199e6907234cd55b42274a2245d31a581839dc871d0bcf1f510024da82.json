@@ -1,0 +1,128 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:.agents/skills/writing-kea-logics/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/writing-kea-logics/SKILL.md",
+  "source_path": ".agents/skills/writing-kea-logics/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T17:21:47.867919+00:00",
+  "source_git_blob_sha": "06fe7ca4bd29cd94a76e999cd259f4c35a76a38c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "CLAUDE.md",
+      "reason": "source_symlink_not_followed"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:27:27.479158+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "writing-kea-logics",
+  "description": "Guide for writing or reviewing PostHog kea logic files (`*Logic.ts` / `*Logic.tsx`). Use when creating a new logic, adding actions/reducers/selectors/listeners/loaders/forms/router bindings, choosing between reducer vs selector vs cache, deciding between listeners and `kea-subscriptions`, wiring React with `useValues`/`useActions`/`BindLogic`, or onboarding to kea conventions. Read keajs.org for upstream API; this skill captures PostHog-specific conventions and idioms.",
+  "sha256": "1a392dad8412e307c1a99d78e9d68454dd1c243c7960f302015e2ca3148cbdc2",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/using-kea-disposables/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/.agents/skills/writing-kea-logics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/anti-patterns.md",
+      "sha256": "8dbcbc6b423dfae83ecd22ea23d422b4cc7fd683548fb6ed677b709da62c4a54",
+      "source_git_blob_sha": "63b702dfbc37c1497ad60898a41aef28a7398ac4",
+      "source_git_mode": "100644",
+      "bytes": 13940
+    },
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/connecting-logics.md",
+      "sha256": "18af25c3ccecb709a4da24dd3da9e6ec9048b9a4cfcfde5b02e80f12c9a15813",
+      "source_git_blob_sha": "8de81ab53c11044ef19456becb2ab97059826c19",
+      "source_git_mode": "100644",
+      "bytes": 4166
+    },
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/forms.md",
+      "sha256": "15cfd872bf7f6aba4aa7285d01e19cadc303cbcbcbc2c280bdb9f3289873322a",
+      "source_git_blob_sha": "ec2e8517d29ddcf1e91ccaa7c0c272dabdf74e17",
+      "source_git_mode": "100644",
+      "bytes": 3452
+    },
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/keyed-logics.md",
+      "sha256": "4c1890258dd5d8010c0e3acfab45e805a6923ae79ea6ae70f21091266ffe48dc",
+      "source_git_blob_sha": "dfebade88425e7e13e41bd9cc57f7be958b0e691",
+      "source_git_mode": "100644",
+      "bytes": 4144
+    },
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/loading-data.md",
+      "sha256": "38e088789722fcbb3734b4f5d60c34e8ccfa4fd504387be4f1f4d2fc99d6a942",
+      "source_git_blob_sha": "2d672e3da1aeebd822c25b4fdcdb53c73cfb44b3",
+      "source_git_mode": "100644",
+      "bytes": 3973
+    },
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/persisting-state.md",
+      "sha256": "235071e4a559e7d0e861af8c18f24ad05a09d289f75c13b5bf2bdb84b533eda8",
+      "source_git_blob_sha": "7684e7fc18d5813deb721c9f8b9ebafb37413a28",
+      "source_git_mode": "100644",
+      "bytes": 2824
+    },
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/polling.md",
+      "sha256": "cf0ca29ba5d4236e0cb5559099f6a146f04d1ee03ece69e3faa815ee63d6d537",
+      "source_git_blob_sha": "1e7567388cf0d585401db96d4eb87d99a8056b93",
+      "source_git_mode": "100644",
+      "bytes": 4142
+    },
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/reacting-to-changes.md",
+      "sha256": "632042a3384d6b7d5dac7d87dad42585171dc6d10857934ec8d46f719f912ded",
+      "source_git_blob_sha": "9e6d5e2c2e709dda192b075940011a43b808cec6",
+      "source_git_mode": "100644",
+      "bytes": 5414
+    },
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/routing.md",
+      "sha256": "c24610585e6eb9ec3b53ba3d110c630e60f5de85f0cf34925dca6470fd9c9ae1",
+      "source_git_blob_sha": "68aa9d822c698bbbb7eb2b021f29c1758effa361",
+      "source_git_mode": "100644",
+      "bytes": 3435
+    },
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/state-decision.md",
+      "sha256": "ef6a367e19b2b39f8ad624106212a940fee5d74726e2ba4db527d980a9355cb8",
+      "source_git_blob_sha": "4ac3930209dfc9ef0f0a456746d6e5dc07673b19",
+      "source_git_mode": "100644",
+      "bytes": 4887
+    },
+    {
+      "source_path": ".agents/skills/writing-kea-logics/references/testing.md",
+      "sha256": "e49146aaf8355a14cd901ffdf26e03a9593d1398aef4a4ebdecdfbe8aac4bb14",
+      "source_git_blob_sha": "f5d372783565cef48e13e7367cb45b87ed870e59",
+      "source_git_mode": "100644",
+      "bytes": 6459
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,102 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/scientific-visualization/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/scientific-visualization/SKILL.md",
+  "source_path": "skills/scientific-visualization/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:40:20.555805+00:00",
+  "source_git_blob_sha": "e0d4ddda76abac7647b76ccd445514e3a6039190",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scientific-visualization",
+  "description": "Meta-skill for publication-ready figures. Use when creating journal submission figures requiring multi-panel layouts, significance annotations, error bars, colorblind-safe palettes, and specific journal formatting (Nature, Science, Cell). Orchestrates matplotlib/seaborn/plotly with publication styles. For quick exploration use seaborn or plotly directly.",
+  "sha256": "36dffd2ebabc6a0e950d0d69d7f29464605ac676eb285a4907c9351363646aff",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/scientific-visualization/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scientific-visualization/_meta.json",
+      "sha256": "36f12a3591c8fcb3317832bc061828a257b67146442c803c4daf66de7ebf2448",
+      "source_git_blob_sha": "4ed81c12fbb8e477ef90231138f5261623e0feeb",
+      "source_git_mode": "100644",
+      "bytes": 303
+    },
+    {
+      "source_path": "skills/scientific-visualization/assets/color_palettes.py",
+      "sha256": "ffea28da930406ecb11bbeaebfc530dfac40b772827a7653f449cb3b0bb35309",
+      "source_git_blob_sha": "be4f0e984b5b8cc5a23609d9dde631e9964de2f2",
+      "source_git_mode": "100644",
+      "bytes": 5754
+    },
+    {
+      "source_path": "skills/scientific-visualization/references/color_palettes.md",
+      "sha256": "4d9ec64478dee9fc8de43fbde9983a413520c436099b0c560b21eadec572270b",
+      "source_git_blob_sha": "293270af74608a2cf06b68c64b4db98be9dd2c72",
+      "source_git_mode": "100644",
+      "bytes": 9861
+    },
+    {
+      "source_path": "skills/scientific-visualization/references/journal_requirements.md",
+      "sha256": "69157b820c78e9bca299ea6f7dcb49624ea778ec3ed619a98e82c3b60e6dc782",
+      "source_git_blob_sha": "2256fe14ed83dd1ae14c95039b966daddb3c0898",
+      "source_git_mode": "100644",
+      "bytes": 9533
+    },
+    {
+      "source_path": "skills/scientific-visualization/references/matplotlib_examples.md",
+      "sha256": "d9195bb8c1b80f235495ac8a63e86fef0462e99cc2cc7d5d244818bfe5ee08cf",
+      "source_git_blob_sha": "637cdd2373ac47d2662feeff3c12666a5d2a1a23",
+      "source_git_mode": "100644",
+      "bytes": 18103
+    },
+    {
+      "source_path": "skills/scientific-visualization/references/publication_guidelines.md",
+      "sha256": "c8430dfe7d374edc771c55a0d9c6e1f07ab803f16321d21941835e93944da2d1",
+      "source_git_blob_sha": "d61f59117cc45be700bb36dcbad464af5b9b7b43",
+      "source_git_mode": "100644",
+      "bytes": 8556
+    },
+    {
+      "source_path": "skills/scientific-visualization/scripts/figure_export.py",
+      "sha256": "542f604c2a4dc642c055b24ef26b9e9e808616a33fde0cd2154c975dc83318d0",
+      "source_git_blob_sha": "0a643ff2d221223397cd756cbad11a6da6a62dbb",
+      "source_git_mode": "100644",
+      "bytes": 10904
+    },
+    {
+      "source_path": "skills/scientific-visualization/scripts/style_presets.py",
+      "sha256": "3a4163c6aaaf6792665cf890ab497a2b5070c0ed0adfa524fcaee5262a3f1792",
+      "source_git_blob_sha": "f6b154657a7a868eb92d3caceadf10bbd3c9da23",
+      "source_git_mode": "100644",
+      "bytes": 12199
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

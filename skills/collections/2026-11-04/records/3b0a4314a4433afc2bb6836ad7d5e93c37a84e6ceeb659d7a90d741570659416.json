@@ -1,0 +1,109 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/budget-hotel-search/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/budget-hotel-search/SKILL.md",
+  "source_path": "skills/budget-hotel-search/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:35:20.320025+00:00",
+  "source_git_blob_sha": "ce4abd94b3e425ae1f27bf412089a408136523de",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fb-hotel-skill",
+  "description": "分贝通酒店预定助手，实时查询搜索酒店、展示酒店列表、查询酒店房型、展示房型产品和报价、预定酒店、查看订单、取消订单、查看酒店基础信息和酒店评论信息。",
+  "sha256": "724a5ad3197dc0d02b313c4ec8f489336438bc4a819694a2d5a4dbfc0ca70d42",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/budget-hotel-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/budget-hotel-search/_meta.json",
+      "sha256": "a922036d4c74126fd13835ff6a9b7d4ff198d0c3beb443c28ab9b060b34d3f3f",
+      "source_git_blob_sha": "ae4522a7b9b2e3c7b67bdf45e3f013c2a9ac522b",
+      "source_git_mode": "100644",
+      "bytes": 292
+    },
+    {
+      "source_path": "skills/budget-hotel-search/assets/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/budget-hotel-search/references/API_SPEC.md",
+      "sha256": "bc197584f3aa7487a8d64434acaf0e3ede66d3fa5b5e2d621d5d399e0ec2969a",
+      "source_git_blob_sha": "2ccce4abc76d2034395de973fcf6f97d40bbd1d7",
+      "source_git_mode": "100644",
+      "bytes": 14597
+    },
+    {
+      "source_path": "skills/budget-hotel-search/references/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/budget-hotel-search/requirements.txt",
+      "sha256": "960576baab876ed534f2bfbd8315944eba2532b52cafd0fb2db33c5dcd194858",
+      "source_git_blob_sha": "d0840e850466865b7af869140c606a3a70115b4c",
+      "source_git_mode": "100644",
+      "bytes": 51
+    },
+    {
+      "source_path": "skills/budget-hotel-search/scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/budget-hotel-search/scripts/fb_hotel_api.py",
+      "sha256": "e6df3f0ebbfa3604076023cec38cc079802fd059d4974194d1422ce5c0633c13",
+      "source_git_blob_sha": "d8ef9d3341486f5bcdfffdf283f8adfb740062e4",
+      "source_git_mode": "100644",
+      "bytes": 19574
+    },
+    {
+      "source_path": "skills/budget-hotel-search/scripts/formatter.py",
+      "sha256": "3d5c3fcd51cc0fe5028cbc7c1872c4f5bc73f8a5590ee84ca3d6642b628b7527",
+      "source_git_blob_sha": "6b9320e988227526196d9648ecabbfb4d01d0ff4",
+      "source_git_mode": "100644",
+      "bytes": 21399
+    },
+    {
+      "source_path": "skills/budget-hotel-search/scripts/openai_adapter.py",
+      "sha256": "8a3fd3507fd00aceafa4f721382228d65077e9c27d37815c505b44563ca801d9",
+      "source_git_blob_sha": "5f1cf1d410078143227d441ec55545fb851790b0",
+      "source_git_mode": "100644",
+      "bytes": 16716
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

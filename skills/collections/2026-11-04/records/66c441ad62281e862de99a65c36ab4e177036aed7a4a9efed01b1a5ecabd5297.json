@@ -1,0 +1,59 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/publish-to-pages/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/publish-to-pages/SKILL.md",
+  "source_path": "skills/publish-to-pages/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T18:32:28.090274+00:00",
+  "source_git_blob_sha": "5f279d0528d989dbb59d6fa5d81ce8e8a445ef00",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "publish-to-pages",
+  "description": "Publish presentations and web content to GitHub Pages. Converts PPTX, PDF, HTML, or Google Slides to a live GitHub Pages URL. Handles repo creation, file conversion, Pages enablement, and returns the live URL. Use when the user wants to publish, deploy, or share a presentation or HTML file via GitHub Pages.",
+  "sha256": "0f970c26b1c167f3d230258d6c32530fd5c32bfd2c9da439c1d9ad376f7f23cc",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/publish-to-pages/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/publish-to-pages/scripts/convert-pdf.py",
+      "sha256": "208f91eda417e0568a5b82116bed6350793450dc140438555adda6ff9d57b10a",
+      "source_git_blob_sha": "8eb93b67d5640e092905626241032a6d244a15f1",
+      "source_git_mode": "100755",
+      "bytes": 6761
+    },
+    {
+      "source_path": "skills/publish-to-pages/scripts/convert-pptx.py",
+      "sha256": "0596443bddd6bba1711cd320e5fa25ef24d8c4fa3d2a3252e55f7dabec67982b",
+      "source_git_blob_sha": "3188ec2aa0efc3423a8e1ecbb5497a74a5074670",
+      "source_git_mode": "100755",
+      "bytes": 13393
+    },
+    {
+      "source_path": "skills/publish-to-pages/scripts/publish.sh",
+      "sha256": "a1ccd4c250fa7225788b7ad7cdb070ed567686b4d27e7df0942205a9664697bf",
+      "source_git_blob_sha": "a1211af871bfa2672ec83793cf588a910dc241f9",
+      "source_git_mode": "100755",
+      "bytes": 1412
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

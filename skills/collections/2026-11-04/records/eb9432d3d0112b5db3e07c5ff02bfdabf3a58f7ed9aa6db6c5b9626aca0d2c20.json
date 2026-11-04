@@ -1,0 +1,52 @@
+{
+  "id": "haomingz/kimi-skills@0ed44c8b4ae17e2967436e7fa82e77f5a97505f3:skills/sql-tutor/SKILL.md",
+  "repository": "haomingz/kimi-skills",
+  "source_url": "https://github.com/haomingz/kimi-skills/blob/0ed44c8b4ae17e2967436e7fa82e77f5a97505f3/skills/sql-tutor/SKILL.md",
+  "source_path": "skills/sql-tutor/SKILL.md",
+  "source_commit": "0ed44c8b4ae17e2967436e7fa82e77f5a97505f3",
+  "retrieved_at": "2026-11-04T18:32:57.358596+00:00",
+  "source_git_blob_sha": "ac07ddff73b823336c9076595283e3243a8f289e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sql-tutor",
+  "description": "帮助用户编写和优化 SQL 查询，包括将自然语言转换为 SQL、提供查询优化建议以及解读 EXPLAIN 执行计划。当用户需要 SQL 相关帮助时触发，例如直接请求“自然语言转SQL”、“帮我优化这条SQL”、“解释一下这个执行计划”，或提及关键词如 NL2SQL、SQL优化、慢查询、索引建议、全表扫描、SQL调优，以及支持 SQLite 和 PostgreSQL 数据库时。",
+  "sha256": "f8a0d689c01b1755acebc2b4fd0cf66366a63b167f713d649883b75dd5b19234",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/sql-tutor/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/haomingz/kimi-skills/0ed44c8b4ae1/skills/sql-tutor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/sql-tutor/LICENSE",
+      "sha256": "4d8313da913171e7f3bf73bee63cff1f9d8a35e09b6f9260e6b4d59efcd9a104",
+      "source_git_blob_sha": "6afb38b1a2a01d4c3a985aeb741f28353411c598",
+      "source_git_mode": "100644",
+      "bytes": 1086
+    },
+    {
+      "source_path": "skills/sql-tutor/scripts/sql_query_helper.py",
+      "sha256": "6492ce141af64a918c2fcb58a82dd06d4d1b437860bae0c04e8ba9c4f48f7999",
+      "source_git_blob_sha": "3e03e0ed0002ee50b96e68675438c0df17c5d15f",
+      "source_git_mode": "100644",
+      "bytes": 34279
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

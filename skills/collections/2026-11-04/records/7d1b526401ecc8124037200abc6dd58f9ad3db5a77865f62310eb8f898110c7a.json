@@ -1,0 +1,71 @@
+{
+  "id": "skillmds/skillmd@1b0ba8642a56d8e14dc879c560158e6f3b4612df:plugins/docs-writing/skills/diagram-generator/SKILL.md",
+  "repository": "skillmds/skillmd",
+  "source_url": "https://github.com/skillmds/skillmd/blob/1b0ba8642a56d8e14dc879c560158e6f3b4612df/plugins/docs-writing/skills/diagram-generator/SKILL.md",
+  "source_path": "plugins/docs-writing/skills/diagram-generator/SKILL.md",
+  "source_commit": "1b0ba8642a56d8e14dc879c560158e6f3b4612df",
+  "retrieved_at": "2026-11-04T16:39:41.994098+00:00",
+  "source_git_blob_sha": "da7085ef666e5eb6f04583cd3350429fd4462b09",
+  "source_git_mode": "100644",
+  "stars_at_collection": 192,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "diagram-generator",
+  "description": "generate, refine, validate, and render diagrams from natural language, notes, code snippets, schemas, tables, or existing diagram source. use for flowcharts, swimlanes, sequence diagrams, state diagrams, er diagrams, class diagrams, architecture/c4-style diagrams, dependency graphs, gantt charts, mind maps, user journeys, sankey-style flows, org charts, network graphs, and other visual models. supports mermaid by default, graphviz dot for complex graph layout, plantuml for uml-heavy engineering diagrams, and svg output when direct markup is more reliable.",
+  "sha256": "422620a58d4cdb9a93c43946f26d1406ac6c1998f4bd3b0f7d787a1bb7529bc1",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/skillmds/skillmd/1b0ba8642a56/plugins/docs-writing/skills/diagram-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/docs-writing/skills/diagram-generator/README.md",
+      "sha256": "924b8e28ea766fae7a52ff0d7084e1188c545fd63d404663d2e47ba96782d19f",
+      "source_git_blob_sha": "25473802e234538c3d3d72789e711043d32844b0",
+      "source_git_mode": "100644",
+      "bytes": 173
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/diagram-generator/agents/openai.yaml",
+      "sha256": "1b519dce887d18aa8524ca568cbf64ae84c236ea568ae7c3e2cb353e6512ac7a",
+      "source_git_blob_sha": "047f430a295827974b4c08e15f52ea9538ebbb24",
+      "source_git_mode": "100644",
+      "bytes": 137
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/diagram-generator/references/diagram-patterns.md",
+      "sha256": "36b86ecd9fd3f95b5ec46465be6d99939902945cd8075b1cb1512897b75f9bb4",
+      "source_git_blob_sha": "8b7c3b4f5de079faa0287131c4b00277339b1c92",
+      "source_git_mode": "100644",
+      "bytes": 4603
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/diagram-generator/scripts/create_sample_diagrams.py",
+      "sha256": "22f2165f76e7da82e696ac645c563b06e84a8221b53507eadb1deef98faff37e",
+      "source_git_blob_sha": "f60041a5f08a7ca49ccb4a1eb7aefffa46190461",
+      "source_git_mode": "100644",
+      "bytes": 1172
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/diagram-generator/scripts/render_diagram.py",
+      "sha256": "f3a2eee8b9f0f811ba0ee1026449ea563333fdd006554271cb9c83338c15c730",
+      "source_git_blob_sha": "8cc9e8942935be5a059462e17ad325818cfc8e11",
+      "source_git_mode": "100644",
+      "bytes": 6273
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

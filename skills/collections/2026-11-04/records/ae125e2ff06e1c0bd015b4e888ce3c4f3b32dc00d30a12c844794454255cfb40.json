@@ -1,0 +1,72 @@
+{
+  "id": "f4de01/loo0ng-skills@49875f2a6a8584ab2baad80c20c25c7ee9ec1b64:skills/productivity/to-docx/SKILL.md",
+  "repository": "f4de01/loo0ng-skills",
+  "source_url": "https://github.com/f4de01/loo0ng-skills/blob/49875f2a6a8584ab2baad80c20c25c7ee9ec1b64/skills/productivity/to-docx/SKILL.md",
+  "source_path": "skills/productivity/to-docx/SKILL.md",
+  "source_commit": "49875f2a6a8584ab2baad80c20c25c7ee9ec1b64",
+  "retrieved_at": "2026-11-04T16:37:38.384825+00:00",
+  "source_git_blob_sha": "11a303aedb2f1c93fbbb76296cd54ad620d8673c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "to-docx",
+  "description": "出一版文书要照空白模板填时用：它把一件 DOCX 打成带编号的清单（槽、模板自带的高亮、说明段都标出来），模型只写差量，代码在 docx 原件上原地施加并落盘，没填的槽统一留黄，差量不合法整件拒改。律师在 Word 里填过黄色处之后说重出、或问「这份模板有哪些槽要填」，也用它。",
+  "sha256": "015d257dea1f37f19f2f9cc8f78a98f2354be75602601f0d096c455d1533f261",
+  "candidate_categories": [
+    "application_writing",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/f4de01/loo0ng-skills/49875f2a6a85/skills/productivity/to-docx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/productivity/to-docx/DIFF-FORMAT.md",
+      "sha256": "b7db7cf856cd9f066d3ae88ebfc116ba76ea948e427619de2721cf4bda39a4e7",
+      "source_git_blob_sha": "fd12e27c5189b5c576695dca4c49357d7216a462",
+      "source_git_mode": "100644",
+      "bytes": 4328
+    },
+    {
+      "source_path": "skills/productivity/to-docx/REVIEW-FORMAT.md",
+      "sha256": "5480c9774412fa4739a0d23210909beb66a762e0f38afb684314b81b91e5b26f",
+      "source_git_blob_sha": "32a23cdd7582fa591542a93d3a0b4f92f96e013c",
+      "source_git_mode": "100644",
+      "bytes": 4659
+    },
+    {
+      "source_path": "skills/productivity/to-docx/agents/openai.yaml",
+      "sha256": "95cd509d049196a9a5d2d9eaa23df5bc870d3c9a3c3c5179de48f540d3a15b7d",
+      "source_git_blob_sha": "7fd9909361052ebf6fa10993fc3a34ca76e912df",
+      "source_git_mode": "100644",
+      "bytes": 166
+    },
+    {
+      "source_path": "skills/productivity/to-docx/requirements.txt",
+      "sha256": "39932e266aae1c933347a13e0ada1c0a385fcd289ea9c8513a14e996b4c4e313",
+      "source_git_blob_sha": "ab8de4a46a791d0cdb40ae13727d90b33159751e",
+      "source_git_mode": "100644",
+      "bytes": 928
+    },
+    {
+      "source_path": "skills/productivity/to-docx/scripts/fill.py",
+      "sha256": "25316779acc7f5417e61ec5de5b2f7b90845427dfb32d3db7cfa4b0b040ed926",
+      "source_git_blob_sha": "4009be9f9e23db4022ad7e8267d64afbe02bd6ac",
+      "source_git_mode": "100644",
+      "bytes": 28283
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

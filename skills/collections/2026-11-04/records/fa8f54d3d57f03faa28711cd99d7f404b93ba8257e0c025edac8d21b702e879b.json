@@ -1,0 +1,66 @@
+{
+  "id": "elvisun/newsjack@47d0fb2f7fa6296aa6baa207c21ffce6defcf78e:plugins/newsjack/skills/coverage-reel/SKILL.md",
+  "repository": "elvisun/newsjack",
+  "source_url": "https://github.com/elvisun/newsjack/blob/47d0fb2f7fa6296aa6baa207c21ffce6defcf78e/plugins/newsjack/skills/coverage-reel/SKILL.md",
+  "source_path": "plugins/newsjack/skills/coverage-reel/SKILL.md",
+  "source_commit": "47d0fb2f7fa6296aa6baa207c21ffce6defcf78e",
+  "retrieved_at": "2026-11-04T17:55:58.432629+00:00",
+  "source_git_blob_sha": "0de71f5fc719065af0d9b48e5660697ff090b71f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1668,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "coverage-reel",
+  "description": "Turn a user-owned coverage CSV and reviewed press-clip captures into an honest, source-linked earned-media dashboard and a motion-designed highlight reel (MP4) that scrolls each real article to the client's sentence and highlights it. Use for coverage reports, earned-media dashboards, campaign recaps, or coverage videos; requires local files and composes press-clip instead of scraping articles itself.",
+  "sha256": "4ba9f980afb44921471f3438e7a7610faef241ca85f8399592a324247db10841",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/elvisun/newsjack/47d0fb2f7fa6/plugins/newsjack/skills/coverage-reel/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/newsjack/skills/coverage-reel/mp4mux.mjs",
+      "sha256": "85340c675a627ab858a9d301eefc41366a6a85477bbbfeaab49ec55fa05f4fd0",
+      "source_git_blob_sha": "6a5b056dc0dd7ba5cf4e42e4445febabf4572709",
+      "source_git_mode": "100644",
+      "bytes": 6621
+    },
+    {
+      "source_path": "plugins/newsjack/skills/coverage-reel/reel-player.js",
+      "sha256": "ca1e0d8c0908e0e463f32d4e90fea52b6e17ac0f63a20080406e2684f7eb6715",
+      "source_git_blob_sha": "bd74beb3d48e48ffa2c04bcc0aa9549923dd35b3",
+      "source_git_mode": "100644",
+      "bytes": 34617
+    },
+    {
+      "source_path": "plugins/newsjack/skills/coverage-reel/render.mjs",
+      "sha256": "4caa270551f1a7b1a13cd66e9d99dc63f6fcb634433f09de4fcb8ca576469eaa",
+      "source_git_blob_sha": "68eef1f8aba7efa6e39097c12afb2577ee65b102",
+      "source_git_mode": "100755",
+      "bytes": 72020
+    },
+    {
+      "source_path": "plugins/newsjack/skills/coverage-reel/timeline.mjs",
+      "sha256": "c6c7ddce0f7f30d926e80a9032cd8938219f674d42449ccae881d26eb2481705",
+      "source_git_blob_sha": "7674982b48544b3de36739c13fb3a43353b32b3a",
+      "source_git_mode": "100644",
+      "bytes": 43654
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

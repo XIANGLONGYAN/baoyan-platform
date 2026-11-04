@@ -1,0 +1,72 @@
+{
+  "id": "szeyu/open-ssyok-finance@997845ce828d3ab9018c499c2933632ab8451c5d:.agents/skills/baoyu-url-to-markdown/SKILL.md",
+  "repository": "szeyu/open-ssyok-finance",
+  "source_url": "https://github.com/szeyu/open-ssyok-finance/blob/997845ce828d3ab9018c499c2933632ab8451c5d/.agents/skills/baoyu-url-to-markdown/SKILL.md",
+  "source_path": ".agents/skills/baoyu-url-to-markdown/SKILL.md",
+  "source_commit": "997845ce828d3ab9018c499c2933632ab8451c5d",
+  "retrieved_at": "2026-11-04T15:58:59.522642+00:00",
+  "source_git_blob_sha": "1664d332cd0d602545036db299beb5e7da69451c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 5,
+  "discovery_origins": [
+    "skills.sh:expansion-1:planning:exam preparation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "baoyu-url-to-markdown",
+  "description": "Fetch any URL and convert to markdown using Chrome CDP. Supports two modes - auto-capture on page load, or wait for user signal (for pages requiring login). Use when user wants to save a webpage as markdown.",
+  "sha256": "fa0ff78f441499be76f8edbfc8bd8dacbf34572b02de86fe128f3b48a11ff5dd",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/szeyu/open-ssyok-finance/997845ce828d/.agents/skills/baoyu-url-to-markdown/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/baoyu-url-to-markdown/scripts/cdp.ts",
+      "sha256": "bb4eb6a3e28b317816a717dcdf8e1bcf71f32e4e889bb8587382f959bc8fd979",
+      "source_git_blob_sha": "fcb35e4a7ee538824af2c0dd9c3f1ccc1a2a6804",
+      "source_git_mode": "100644",
+      "bytes": 11034
+    },
+    {
+      "source_path": ".agents/skills/baoyu-url-to-markdown/scripts/constants.ts",
+      "sha256": "7746d7dc54ec94f658f9fd1c553eae57d304ede4e0d505707432c8340022d334",
+      "source_git_blob_sha": "d5ba8157805b21a014221763d61a8adeec81596f",
+      "source_git_mode": "100644",
+      "bytes": 544
+    },
+    {
+      "source_path": ".agents/skills/baoyu-url-to-markdown/scripts/html-to-markdown.ts",
+      "sha256": "10915cbe2c014ac4926368bb90bbcf4f20215dc09e93b0747ce37fbc87b5fa04",
+      "source_git_blob_sha": "8646aad20d8ccafef95f8353e6c0f9e42a711b25",
+      "source_git_mode": "100644",
+      "bytes": 9039
+    },
+    {
+      "source_path": ".agents/skills/baoyu-url-to-markdown/scripts/main.ts",
+      "sha256": "f495ab9d42f80c4276b1091e4c58462c5818f81b54e0beca5c17ae64e0f76fd1",
+      "source_git_blob_sha": "668fcc69f66659dab7395bef030b6899834a615b",
+      "source_git_mode": "100644",
+      "bytes": 6145
+    },
+    {
+      "source_path": ".agents/skills/baoyu-url-to-markdown/scripts/paths.ts",
+      "sha256": "5719271c534115fe7677536c7a71a325cd50cd4f70acdc7536c713ed22796773",
+      "source_git_blob_sha": "453af41af70c419189d896a5ebdd2c958682dc6f",
+      "source_git_mode": "100644",
+      "bytes": 1093
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

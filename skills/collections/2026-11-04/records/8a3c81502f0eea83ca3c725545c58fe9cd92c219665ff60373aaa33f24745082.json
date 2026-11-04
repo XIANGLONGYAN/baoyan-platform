@@ -1,0 +1,74 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/blog-cover-poster/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/blog-cover-poster/SKILL.md",
+  "source_path": "skills/blog-cover-poster/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:34:45.679154+00:00",
+  "source_git_blob_sha": "2c7c055cb11d54d1708276094325a4a2ca5b86b7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "blog-cover-poster",
+  "description": "Turn a blog post, article, notes, or any source material into a set of vertical poster images — one cover plus several coherent content slides that explain the core points. Renders HTML/CSS to exact-size PNGs via headless Chrome. Use whenever the user wants cover art, 讲解图/配图, carousel slides, 封面图, poster series, or \"content images\" from an article/文章/素材/文件, especially for blog, 公众号, 小红书, or social posts. Default output is 1080×1920 PNG named 1.png (cover), 2.png, 3.png … written to the current working directory (the project the user is in) — never the source file's directory.",
+  "sha256": "58b625b27b2d7e557f9e553245649064592703b8c22f8de61707d0d1f372767d",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/blog-cover-poster/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/blog-cover-poster/agents/openai.yaml",
+      "sha256": "f4eab28a582ba68fae56ec5c9a68080a1874cf2c5301b25a0c4ebd146e4ea9fc",
+      "source_git_blob_sha": "56ce6d0a9e90b5aaeaf58e635ec8f75a1074f59c",
+      "source_git_mode": "100644",
+      "bytes": 266
+    },
+    {
+      "source_path": "skills/blog-cover-poster/assets/poster.css",
+      "sha256": "cacaa038dd6cbf52517215f5ce4a356c7e310f81cd3704393cdab0642ad0989d",
+      "source_git_blob_sha": "680ae19731bdd5f7d3aa4388a0b7af260369da84",
+      "source_git_mode": "100644",
+      "bytes": 4724
+    },
+    {
+      "source_path": "skills/blog-cover-poster/assets/template-content.html",
+      "sha256": "b25f0f366305ccbdab01eddbb34d2f7a0b6b0cf68b45a98ed7c5b3594e4416f0",
+      "source_git_blob_sha": "30535b83fe84efef830bfb6aa91e500b8d1efa6f",
+      "source_git_mode": "100644",
+      "bytes": 1885
+    },
+    {
+      "source_path": "skills/blog-cover-poster/assets/template-cover.html",
+      "sha256": "d92df9776c848b027ec38c1e36af2c884e56498b483b667a372bdd252dd05438",
+      "source_git_blob_sha": "27effa8b48932228fdefb6ec5fb5399d0b8cb14f",
+      "source_git_mode": "100644",
+      "bytes": 884
+    },
+    {
+      "source_path": "skills/blog-cover-poster/scripts/render.py",
+      "sha256": "6d6c630a879d0b5ec9b9c7d71c0de6435516dfc4d2df48dcbd31782902a14045",
+      "source_git_blob_sha": "a86a116c1e79b8642e1ae15a01e2dfab89d081ad",
+      "source_git_mode": "100644",
+      "bytes": 3740
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

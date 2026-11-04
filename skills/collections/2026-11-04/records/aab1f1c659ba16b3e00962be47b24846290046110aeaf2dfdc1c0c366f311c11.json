@@ -1,0 +1,71 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/github-actions-hardening/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/github-actions-hardening/SKILL.md",
+  "source_path": "skills/github-actions-hardening/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T17:56:33.271165+00:00",
+  "source_git_blob_sha": "61fa956e0ca6a0958ff6713b7b94ed22ecdc2e7e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/github-actions-hardening/references/injection.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "github-actions-hardening",
+  "description": "Security hardening reviewer for GitHub Actions workflow files (.github/workflows/*.yml). Reasons about the Actions threat model that pattern matchers and general code linters miss — untrusted-input script injection, privileged triggers running fork code, mutable action references, and over-scoped tokens. Use this skill when asked to review, audit, harden, or secure a GitHub Actions workflow, when writing a new workflow, or for any request like \"is this workflow safe?\", \"review my CI for security issues\", \"why is pull_request_target dangerous here?\", \"pin my actions\", or \"lock down GITHUB_TOKEN permissions\". Covers script injection via ${{ }} interpolation, pull_request_target / workflow_run privilege escalation, SHA-pinning of third-party actions, least-privilege permissions, GITHUB_ENV/GITHUB_OUTPUT injection, secret exposure, OIDC over long-lived credentials, and self-hosted runner exposure on public repositories.",
+  "sha256": "31a8e7483d978e6267941edefebbe42aaa946bb3d43c9095aa3db343d4a8ff06",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/github-actions-hardening/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/github-actions-hardening/references/permissions-and-tokens.md",
+      "sha256": "7272d00b20cf99c6fcbf34346f76730907c00701aef44bb9cfb7ab3eecac336b",
+      "source_git_blob_sha": "784ea92ef100390b08f5d01607369d6fcad94554",
+      "source_git_mode": "100644",
+      "bytes": 2743
+    },
+    {
+      "source_path": "skills/github-actions-hardening/references/report-format.md",
+      "sha256": "3ecd2442e173bc001f858747873349be7c6c77050470b87ae516647908b1e86e",
+      "source_git_blob_sha": "20f9f064650da6237bbea03aa67d7f2c14c694f3",
+      "source_git_mode": "100644",
+      "bytes": 1920
+    },
+    {
+      "source_path": "skills/github-actions-hardening/references/supply-chain.md",
+      "sha256": "f66f613dbd732ce87c1e76b88208efde8feae3ffe5a3ab405cde4ce3df66f605",
+      "source_git_blob_sha": "6cb05474467ab11925d31a4d1ba9e74297ca1596",
+      "source_git_mode": "100644",
+      "bytes": 2938
+    },
+    {
+      "source_path": "skills/github-actions-hardening/references/triggers-and-privilege.md",
+      "sha256": "465f3f76517e9f5374a73e30f46cb47e1fe62ce9fd81f782808a3abbb2df2756",
+      "source_git_blob_sha": "3081d9145f6b6abaede423574725ef001b20a1e3",
+      "source_git_mode": "100644",
+      "bytes": 3397
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

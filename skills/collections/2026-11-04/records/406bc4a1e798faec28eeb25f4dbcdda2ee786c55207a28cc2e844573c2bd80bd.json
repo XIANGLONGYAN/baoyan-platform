@@ -1,0 +1,64 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Evidence Insight/clinical-study-info-extractor/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Evidence Insight/clinical-study-info-extractor/SKILL.md",
+  "source_path": "scientific-skills/Evidence Insight/clinical-study-info-extractor/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:15:48.126426+00:00",
+  "source_git_blob_sha": "27066e43dc7a36fc64de12307badc37381e115fa",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "clinical-study-info-extractor",
+  "description": "Batch extracts and verifies structured information (PMID, title, abstract, methodology, results, etc.) from clinical research literature using PMIDs. Use when the user wants to extract details from specific PMIDs.",
+  "sha256": "489a97ecf7d28290cfaa22a1cc4aac1426511f802ab3dc897e928697b23ad6ab",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Evidence Insight/clinical-study-info-extractor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-study-info-extractor/clinical-study-info-extractor_audit_result_v1.json",
+      "sha256": "af6bfacf34a31c67596e94e59fbcf5b9bcdc45d8e6e90c3c6d9aaee124eaa1db",
+      "source_git_blob_sha": "24db5d216359ead52fb0419aa19694de49f02227",
+      "source_git_mode": "100644",
+      "bytes": 12416
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-study-info-extractor/references/extraction_rules.md",
+      "sha256": "65b78186b53ce19b73c4334f5c4b16ff2f0803c8345efe440fa37fc9349e5769",
+      "source_git_blob_sha": "d6960ccbed3e55e231b97ef2d88041472dfec32a",
+      "source_git_mode": "100644",
+      "bytes": 1685
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-study-info-extractor/scripts/utils.py",
+      "sha256": "2713f14babc4a64bd16809f186f4da1965cb2aa93365034a0e450435d8863579",
+      "source_git_blob_sha": "370e3a7094ebe1b3e00d4ee3e0f43dd242cb9349",
+      "source_git_mode": "100644",
+      "bytes": 5924
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

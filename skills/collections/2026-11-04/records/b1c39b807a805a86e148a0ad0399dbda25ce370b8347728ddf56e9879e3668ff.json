@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-experimentation/experiment-design/SKILL.md",
   "source_path": "skills/research-experimentation/experiment-design/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:05.532701+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.206299+00:00",
+  "source_git_blob_sha": "903c919e39b91570018498c3107f765e30089bac",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:05.532701+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "experiment-design",
-  "description": "Design a minimal, decision-relevant experiment with fair baselines, explicit controls, and measurable success criteria — and diagnose a training run that has already gone wrong. Use before large-scale implementation or expensive training (benchmarking, hyperparameter sweeps, large-model training, or whenever a research claim requires rigorous empirical validation), and also when a run misbehaves — \"my loss diverged\", \"training collapsed\", \"the model won't overfit a tiny batch\", \"these gains look too good\", \"is this data leakage\", \"which hyperparameter should I try next\", \"how do I summarize these runs into a decision\", or \"is more data/compute still buying anything\" (fit that with the bundled scripts/fit_scaling_law.py rather than eyeballing a log-log plot).",
+  "description": "Design a minimal, decision-relevant experiment with fair baselines, explicit controls, and measurable success criteria — and diagnose",
   "sha256": "771751b38ca0100584d1f96eb33a7fb0cb4810d977383cc67d53dc4228250e3e",
   "candidate_categories": [
     "information",
@@ -32,5 +41,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

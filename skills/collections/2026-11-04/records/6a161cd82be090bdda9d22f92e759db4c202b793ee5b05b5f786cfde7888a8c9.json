@@ -1,0 +1,51 @@
+{
+  "id": "smartworldarafath/REA_Skill@6642a0c74e0a7c3c98c823e2746d29c9cedbc7d0:.agents/skills/anti-ai-slop-writing/SKILL.md",
+  "repository": "smartworldarafath/REA_Skill",
+  "source_url": "https://github.com/smartworldarafath/REA_Skill/blob/6642a0c74e0a7c3c98c823e2746d29c9cedbc7d0/.agents/skills/anti-ai-slop-writing/SKILL.md",
+  "source_path": ".agents/skills/anti-ai-slop-writing/SKILL.md",
+  "source_commit": "6642a0c74e0a7c3c98c823e2746d29c9cedbc7d0",
+  "retrieved_at": "2026-11-04T16:30:57.130342+00:00",
+  "source_git_blob_sha": "3e7ee575681b3faac38b2260aeab7cc60a269450",
+  "source_git_mode": "100644",
+  "stars_at_collection": 5,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "anti-ai-slop-writing",
+  "description": "Produces human-sounding text that avoids detectable AI writing patterns. Activates on any writing task — tweets, emails, articles, bios, captions, reports, copy, messages, LinkedIn posts, cover letters, README files, or any content where the output must not read as AI-generated. Enforces banned vocabulary, structural variety, punctuation discipline, accuracy rules, and voice calibration. Use when the user says \"write,\" \"draft,\" \"rewrite,\" \"make this sound human,\" \"anti-slop,\" \"not AI,\" or any variation of wanting authentic-sounding output.",
+  "sha256": "90d1ad351c51a033a079708a6ef2cfaea104c35806dd0dbfb46abe5836735211",
+  "candidate_categories": [
+    "outreach",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/smartworldarafath/REA_Skill/6642a0c74e0a/.agents/skills/anti-ai-slop-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/anti-ai-slop-writing/agents/openai.yaml",
+      "sha256": "dfb8cbb7b4f08c56250cd8400e0e1dd347bf69dd170810b84a59a63e4f1b8d26",
+      "source_git_blob_sha": "d0fe003f8728dc19b3cd03df2329de35ae58337c",
+      "source_git_mode": "100644",
+      "bytes": 225
+    },
+    {
+      "source_path": ".agents/skills/anti-ai-slop-writing/references/banned-words.md",
+      "sha256": "3499749300115e0b57e44419b0baabe5d54ba297c82db5f8b7f2fc9d3d4b0178",
+      "source_git_blob_sha": "10681c847a05070c9733c9f5a18885942cf6ba1a",
+      "source_git_mode": "100644",
+      "bytes": 3820
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,68 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:.agents/skills/writing-tests/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/writing-tests/SKILL.md",
+  "source_path": ".agents/skills/writing-tests/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:27:48.287296+00:00",
+  "source_git_blob_sha": "2823c8051bb24d0e0f1f6d73cb7c927dca3ff590",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "writing-tests",
+  "description": "Gates whether a new test should exist and forces it to be efficient, protecting CI from low-value test bloat. Use before any change to what a pytest, Jest, or Playwright test asserts or sets up, down to one fixture or one assertion added to an existing block. Front-loads the value bar (every test must catch a realistic regression no existing test already catches; extend the nearest existing test before writing a new standalone one; test behavior through the public interface, not implementation details; collapse near-duplicates into parameterized cases) and the efficiency bar (deterministic, isolated, fast; pick the cheapest test level; Django TestCase over TransactionTestCase; no sleeps, no real network; no time bombs from absolute dates left to age against the real clock; no database a test never uses). Includes a \"don't write it\" decision tree. For fixing an existing flaky test use `/fixing-flaky-tests`; after this gate says a Playwright test is warranted, use `/playwright-test` for mechanics.",
+  "sha256": "4abf2aa3227447dbf80e93a49b65a16fb9ce70357456b332e8e486429c8367f9",
+  "candidate_categories": [
+    "application_writing",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/.agents/skills/writing-tests/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/writing-tests/references/database-free-test-classes.md",
+      "sha256": "4aeab16358eb86663936710c1db70f832eea77f8a1aff50ff96919fa52bbfc5d",
+      "source_git_blob_sha": "407bd0eed83eabab07fc6534e6dbaac10613aeb1",
+      "source_git_mode": "100644",
+      "bytes": 3905
+    },
+    {
+      "source_path": ".agents/skills/writing-tests/references/mistakes-we-make.md",
+      "sha256": "c3eb0dd5e6defa87afe97e638d12f345f8371cfbd83fc3d93a4963ed3c823851",
+      "source_git_blob_sha": "70c22908f03f839a7fdbcaf9e4d3eea654ed5740",
+      "source_git_mode": "100644",
+      "bytes": 10500
+    },
+    {
+      "source_path": "posthog/clickhouse/kafka_engine.py",
+      "sha256": "88aa7c8d140903cff3d10bd2520acf0f57e79c2ac70d0cfcf8d435c45879b4d0",
+      "source_git_blob_sha": "71175da3498c59206b670e3574ea6b19ea6f253f",
+      "source_git_mode": "100644",
+      "bytes": 8386
+    },
+    {
+      "source_path": "posthog/test/AGENTS.md",
+      "sha256": "e88e7b3e0933a33eabfa3255bbedb556fdb846cb062c5b58c804870f9ad4bcbb",
+      "source_git_blob_sha": "df9b20397c3602d13b60ff1019a12b28971ef118",
+      "source_git_mode": "100644",
+      "bytes": 3771
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

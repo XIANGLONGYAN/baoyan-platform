@@ -1,0 +1,76 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/minimax/pptx-generator/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/minimax/pptx-generator/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/minimax/pptx-generator/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:47:50.145800+00:00",
+  "source_git_blob_sha": "4ccb35ed804a31279e0a419373fe816c7a16c60f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx-generator",
+  "description": "Generate, edit, and read PowerPoint presentations. Create from scratch with PptxGenJS (cover, TOC, content, section divider, summary slides), edit existing PPTX via XML workflows, or extract text with markitdown. Triggers: PPT, PPTX, PowerPoint, presentation, slide, deck, slides.",
+  "sha256": "5a9469f86bb22e86f064da90409a3ccb957c7139091216a6ab36518a14aefe97",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/minimax/pptx-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/minimax/pptx-generator/references/design-system.md",
+      "sha256": "e1eef2ced2bf22bec520be16bb016ef99944eb86afa365d84aa9ef18dd659f46",
+      "source_git_blob_sha": "2ecadc2b4332c48dcc1bcd084f3dc243420ad217",
+      "source_git_mode": "100644",
+      "bytes": 16551
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/minimax/pptx-generator/references/editing.md",
+      "sha256": "894726b1f90af4b6d52415d9668e34ae049503fa81c06e7b787e7a748812998d",
+      "source_git_blob_sha": "c2cf02dcb10bb21be12dc6944a5df57244ea1157",
+      "source_git_mode": "100644",
+      "bytes": 6739
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/minimax/pptx-generator/references/pitfalls.md",
+      "sha256": "17f9a17a36e763ab3f7a614ac310e3ea975a0a953af267b8665d026891399d3f",
+      "source_git_blob_sha": "57c4fa0ec1190d408fb9819b4ae79bd29ce3f8c8",
+      "source_git_mode": "100644",
+      "bytes": 3961
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/minimax/pptx-generator/references/pptxgenjs.md",
+      "sha256": "d76ffcf15c3e6e26c9deac46d53b971f0460561b6ba95cada6e4bb24fea8ebf8",
+      "source_git_blob_sha": "c1a08f69cee64e813317e9d6b06502cfacc8979c",
+      "source_git_mode": "100644",
+      "bytes": 13172
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/minimax/pptx-generator/references/slide-types.md",
+      "sha256": "f366dfcdae9330080119029131d0f862e764a9b3c49bec60765f61e00e6b0bb9",
+      "source_git_blob_sha": "20b20b22d1194f318b64bc5a7e21429cdc9dc36c",
+      "source_git_mode": "100644",
+      "bytes": 16203
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,58 @@
+{
+  "id": "smile-xyy/resume-tailor@cf9facd211e00e5c60a64959ad88b7454a28f0b3:skills/resume-tailor-ingest/SKILL.md",
+  "repository": "smile-xyy/resume-tailor",
+  "source_url": "https://github.com/smile-xyy/resume-tailor/blob/cf9facd211e00e5c60a64959ad88b7454a28f0b3/skills/resume-tailor-ingest/SKILL.md",
+  "source_path": "skills/resume-tailor-ingest/SKILL.md",
+  "source_commit": "cf9facd211e00e5c60a64959ad88b7454a28f0b3",
+  "retrieved_at": "2026-11-04T16:25:40.996055+00:00",
+  "source_git_blob_sha": "a4d5ad6f6f14e69ceaa9563fd36a2d1fd51d2c39",
+  "source_git_mode": "100644",
+  "stars_at_collection": 65,
+  "discovery_origins": [
+    "skills.sh:expansion-1:resume:简历优化"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "resume-tailor-ingest",
+  "description": "内部岗位导入与简历预处理 skill。处理岗位 JSON、JD 文本或截图；执行简历清洗、STAR 拆解和质量评估；构建带稳定证据 ID 的候选人画像并规范化岗位数据。",
+  "sha256": "aa0117cc2602b17aded116795787df34488a4779ae5ebefb8d7d27b818224a99",
+  "candidate_categories": [
+    "profile",
+    "resume"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/smile-xyy/resume-tailor/cf9facd211e0/skills/resume-tailor-ingest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/resume-tailor-ingest/agents/openai.yaml",
+      "sha256": "7d17d9a33c093ac7a7e84bc6daad09072651f20af0bdf9a01096045d8dff8b6f",
+      "source_git_blob_sha": "24281efd33cd8d5c73e5a68d63f4b5f3cd8e4747",
+      "source_git_mode": "100644",
+      "bytes": 285
+    },
+    {
+      "source_path": "skills/resume-tailor-ingest/references/screenshot-intake.md",
+      "sha256": "9f1f0c16b4b2d4a0cc3fe93913fa59260a738d99b9a5cfab11408890e278278b",
+      "source_git_blob_sha": "4f6a7edd856b545be6daf2dcc3e41acf4f24f0c0",
+      "source_git_mode": "100644",
+      "bytes": 2373
+    },
+    {
+      "source_path": "skills/resume-tailor/references/job-input-guide.md",
+      "sha256": "a414acccc079d83b8d04f9e2a4734649cf84cf9d5676e88ccd95ef4f187e51e9",
+      "source_git_blob_sha": "97afd01aa09385656faebd59e99f4eb09f5df7bd",
+      "source_git_mode": "100644",
+      "bytes": 5622
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

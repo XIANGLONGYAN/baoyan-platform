@@ -1,0 +1,55 @@
+{
+  "id": "deepseek-ai/deepseek-harness@fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159:.agents/skills/dsh-archive-agent-notes/SKILL.md",
+  "repository": "deepseek-ai/deepseek-harness",
+  "source_url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/skills/dsh-archive-agent-notes/SKILL.md",
+  "source_path": ".agents/skills/dsh-archive-agent-notes/SKILL.md",
+  "source_commit": "fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159",
+  "retrieved_at": "2026-11-04T16:34:30.240502+00:00",
+  "source_git_blob_sha": "6052cbf1fc51460533b0443eab9e282104cce6d9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 272191,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dsh-archive-agent-notes",
+  "description": "Use when adding, auditing, pruning, archiving, restoring, or reviewing Agent Notes in deepseek-harness; checks every new note for superseded active records, deletes small UI and purely mechanical records, classifies other implemented notes by future decision value, deletes rejected notes that no longer prevent a tempting fallacy, and applies the frozen archived/{kind} triplet and manifest rules.",
+  "sha256": "298e95629ade953ba5e0e4fd4c50e5205389ac6adc5d55dea1ef26617a323f84",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/dsh-pre-push-checks/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/deepseek-ai/deepseek-harness/fcc0ad462172/.agents/skills/dsh-archive-agent-notes/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/notes/README.md",
+      "sha256": "089a84df7751fa993630302cb0ea1bf3ac10bf3f4bcca70ee95e55208b071f37",
+      "source_git_blob_sha": "518851d6723f83866ac46375d5cd7e89c7efeef1",
+      "source_git_mode": "100644",
+      "bytes": 12818
+    },
+    {
+      "source_path": ".agents/notes/archived/AGENTS.md",
+      "sha256": "63d728ce615c3a8109f0467a32525ca00c4c553e76a532fe90f13642e6986b34",
+      "source_git_blob_sha": "d013ed068e651ad5462dd5608a4811f844ca7be0",
+      "source_git_mode": "100644",
+      "bytes": 1202
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

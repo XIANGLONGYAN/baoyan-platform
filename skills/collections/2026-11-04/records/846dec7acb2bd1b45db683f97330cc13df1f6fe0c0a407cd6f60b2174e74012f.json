@@ -1,0 +1,61 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/domain-specific/alterlab-remote-compute/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/domain-specific/alterlab-remote-compute/SKILL.md",
+  "source_path": "skills/domain-specific/alterlab-remote-compute/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:51:00.895078+00:00",
+  "source_git_blob_sha": "8e893ab966b30c74d2d673174cf1b14ec098f699",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-remote-compute",
+  "description": "Dispatch long-running GPU/CPU jobs to remote compute with a provider-agnostic submit → poll → harvest pattern across SLURM/HPC (sbatch, squeue, sacct) and managed APIs (Modal, RunPod, GCP Batch / Vertex AI). Use when submitting a batch job to a cluster, polling job status, retrieving result artifacts from a scheduler or cloud GPU provider, or writing a portable job-submission wrapper; the foundation-model skills (alterlab-alphafold, alterlab-boltz, alterlab-rfdiffusion, and siblings) dispatch their GPU work through this pattern. For Modal-specific serverless container deployment and autoscaling prefer alterlab-modal instead. Part of the AlterLab Academic Skills suite.",
+  "sha256": "1be55949007a47af3486771ae0b7ccae4d1e3093fb2b4e2394773b79ec68ac1e",
+  "candidate_categories": [
+    "application_writing",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/domain-specific/alterlab-remote-compute/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/domain-specific/alterlab-remote-compute/evals/evals.json",
+      "sha256": "39f9a0254d800b03e7475e3059fff6b79b9bcfb46500fc589d1650d232da9bfb",
+      "source_git_blob_sha": "aad75baff9178667de9310a411f67b6b24097e8e",
+      "source_git_mode": "100644",
+      "bytes": 4999
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-remote-compute/references/providers.md",
+      "sha256": "94266886e7aa4d868ce75b812baa422ec2e416c90aab093b057f4f303e252661",
+      "source_git_blob_sha": "3d71d48e1c83fbb12335bc28dba33b172a26b677",
+      "source_git_mode": "100644",
+      "bytes": 3762
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-remote-compute/scripts/dispatch.py",
+      "sha256": "745c7b072e3c5ae86d6eb6814db373f752c7cd851ee47bdc8d6c5ea8739299da",
+      "source_git_blob_sha": "07441c6a6721406edc686e94fb5cb0b512d33361",
+      "source_git_mode": "100644",
+      "bytes": 9118
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

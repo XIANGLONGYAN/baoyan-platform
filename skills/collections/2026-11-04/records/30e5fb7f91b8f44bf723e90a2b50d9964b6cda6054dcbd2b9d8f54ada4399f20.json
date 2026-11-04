@@ -1,0 +1,193 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/thu-thesis/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/thu-thesis/SKILL.md",
+  "source_path": "skills/thu-thesis/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T17:24:09.552239+00:00",
+  "source_git_blob_sha": "ffd06da192bdc145d1f08d1630733098ef4cb7c8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/thu-thesis/output/raw_2023211612-王亚玲-论文.json",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "thu-thesis",
+  "description": "清华大学毕业论文 Word → PDF 一键格式规范化工具。输入任意 Word (.docx) 格式的清华毕业论文，自动转换为符合清华 thuthesis 官方 LaTeX 模板规范的高质量 PDF。适用于所有清华学位论文（MBA/学硕/专硕），一条命令搞定。功能：自动提取章节结构、中英文摘要、参考文献（自动生成 BibTeX）、图片（含 caption）、表格（含表头和标题）、致谢、个人简历；自动生成符号和缩略语说明（含孤儿缩略语检测与正文首次出现处自动补写）；自动生成插图清单和附表清单；输出完整 thuthesis LaTeX 项目并编译为 PDF。运行时依赖：python-docx、jinja2、xelatex/bibtex（TeX Live）；setup.sh 会从 GitHub 克隆 thuthesis 到 /tmp/thuthesis-latest。Use when: 用户需要把 Word 格式的清华毕业论文转为规范 PDF，或需要对毕业论文做格式规范化处理。",
+  "sha256": "faea122a5fc53be2b7a708246eaaa391fc78eb4c8bea037eb0e686cc347864f5",
+  "candidate_categories": [
+    "resume",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/thu-thesis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/thu-thesis/_meta.json",
+      "sha256": "2943115f66940d1febb5ba224dfb09f2f31cada48ced7f6100cfcdc0704f81df",
+      "source_git_blob_sha": "c03f5d70fe27762c4efc6651795e63791ca946f4",
+      "source_git_mode": "100644",
+      "bytes": 1156
+    },
+    {
+      "source_path": "skills/thu-thesis/output/2023211612-王亚玲-论文-latex/evaluation_report.md",
+      "sha256": "1c84e75f23167f0dc60115e9c49bbf5044127f121aea3e941be8e7477cdae56f",
+      "source_git_blob_sha": "51de58c819eb2fb45d804d1adb02279005635044",
+      "source_git_mode": "100644",
+      "bytes": 9357
+    },
+    {
+      "source_path": "skills/thu-thesis/output/parsed_2023211588-黄杰-肖勇波.json",
+      "sha256": "d7a892de01bf0790907f42948cfdf3112a386faadcd8bfa3fdf6bdef8fbcaa89",
+      "source_git_blob_sha": "7f6cd0e3122131cdb5974c1d4799f83cdaef8d49",
+      "source_git_mode": "100644",
+      "bytes": 185957
+    },
+    {
+      "source_path": "skills/thu-thesis/output/parsed_2023211600-倪嘉宝-中期报告.json",
+      "sha256": "cbdc1fecc84adc2f8816a99f222d1a7fb9730f20392272e7c22e9cad935888d4",
+      "source_git_blob_sha": "1fd6933803d883131260ec4172a384ffd95feaaa",
+      "source_git_mode": "100644",
+      "bytes": 82659
+    },
+    {
+      "source_path": "skills/thu-thesis/output/parsed_2023211612-王亚玲-论文.json",
+      "sha256": "df8791f43955a6c702b2ca46a193c8bd25d1a6026710f35da29444a0b8fb2dc8",
+      "source_git_blob_sha": "24194689b2e5ac7eda0e7b39ec1819ee2dc51714",
+      "source_git_mode": "100644",
+      "bytes": 167631
+    },
+    {
+      "source_path": "skills/thu-thesis/output/parsed_fgb-毕业论文0319.json",
+      "sha256": "ee3084ed5c968d61c099a213aa02b3898b4f4b10664287e47dc4400826d373cc",
+      "source_git_blob_sha": "44f61cc46381949d49046bef6f66dd6c60c938ce",
+      "source_git_mode": "100644",
+      "bytes": 157360
+    },
+    {
+      "source_path": "skills/thu-thesis/output/parsed_test_thesis.json",
+      "sha256": "c0929ae2712d3655d1cca85cb085306c7924cd86fc47d3dc876adfaa080e1591",
+      "source_git_blob_sha": "1c6c426d59eb23774ff535214333bfe0f3fed157",
+      "source_git_mode": "100644",
+      "bytes": 6988
+    },
+    {
+      "source_path": "skills/thu-thesis/output/parsed_王智旸-毕业论文.json",
+      "sha256": "5c6f43e634925ab67d4de71716b694c480f1aab4bf44c613ece625467fa6342c",
+      "source_git_blob_sha": "b38094f12ed33c9684f5fe075a5d7e812e090338",
+      "source_git_mode": "100644",
+      "bytes": 154575
+    },
+    {
+      "source_path": "skills/thu-thesis/output/raw_2023211600-倪嘉宝-中期报告.json",
+      "sha256": "c072e7a9cc12d162d513a5460107771487bba7d2cfa8324ffc6285e81cb20431",
+      "source_git_blob_sha": "9de51995c1108b6cf0af577752920e1bf88a1af4",
+      "source_git_mode": "100644",
+      "bytes": 105464
+    },
+    {
+      "source_path": "skills/thu-thesis/output/raw_fgb-毕业论文0319.json",
+      "sha256": "b60163ecc0164f2d73f3457880a09faa974be8347d867b8817d2370aae8ffe76",
+      "source_git_blob_sha": "02725b4e70bf0a7388cc2751fc6d4109b8989fb1",
+      "source_git_mode": "100644",
+      "bytes": 273675
+    },
+    {
+      "source_path": "skills/thu-thesis/output/raw_王智旸-毕业论文.json",
+      "sha256": "ca27e7e06cec74acbecaab0847d38d5cae17224109fb509afa3ec596629d0258",
+      "source_git_blob_sha": "ae23c9b9bafffc9634b20a3e5d2dc7eb7618940e",
+      "source_git_mode": "100644",
+      "bytes": 211656
+    },
+    {
+      "source_path": "skills/thu-thesis/output/struct_2023211600-倪嘉宝-中期报告.json",
+      "sha256": "9cdbf9e390259d8aa1df4bd5ab48d376afd88c52f92d236005fd5082ac196e94",
+      "source_git_blob_sha": "1ecc2d7678feb2878e8511962e8d225761bfe91b",
+      "source_git_mode": "100644",
+      "bytes": 7249
+    },
+    {
+      "source_path": "skills/thu-thesis/output/struct_2023211612-王亚玲-论文.json",
+      "sha256": "1208c845d4bf92a2be263069ed0418d331dba94522b3458b70b548f3ee297f9e",
+      "source_git_blob_sha": "fb78ab2d4fe1f3b1224914bad7837d0ec0f60c5e",
+      "source_git_mode": "100644",
+      "bytes": 11573
+    },
+    {
+      "source_path": "skills/thu-thesis/output/struct_fgb-毕业论文0319.json",
+      "sha256": "de097cdb134827a577adc93351dc312af0af5c948b837da0e05bf7305efcb0c2",
+      "source_git_blob_sha": "7d5e666b10e0f6931bcaf847ccaa5e68c4f7dd2b",
+      "source_git_mode": "100644",
+      "bytes": 11991
+    },
+    {
+      "source_path": "skills/thu-thesis/output/struct_王智旸-毕业论文.json",
+      "sha256": "cc2566c4da62b8aa08647ec5e13bdd00c7ed1c0029930702e12dd697c1e33782",
+      "source_git_blob_sha": "1c90beba74389af19e7db2e6f736b0cb2da49abe",
+      "source_git_mode": "100644",
+      "bytes": 12267
+    },
+    {
+      "source_path": "skills/thu-thesis/scripts/build_parsed.py",
+      "sha256": "608e1b92358f4399c51761282b68bc1753ae7297455697abee1f0d46955616e9",
+      "source_git_blob_sha": "fe30e8effb1230698a26200ca01615b5a142e646",
+      "source_git_mode": "100644",
+      "bytes": 14024
+    },
+    {
+      "source_path": "skills/thu-thesis/scripts/convert.py",
+      "sha256": "4514268c42ffd29d6c248aad8e269300acf65f849694ef589912aff2eb3acf8f",
+      "source_git_blob_sha": "b923e039bbee0aba7d9d8f2d972efb0cf58ad793",
+      "source_git_mode": "100644",
+      "bytes": 16211
+    },
+    {
+      "source_path": "skills/thu-thesis/scripts/extract_raw.py",
+      "sha256": "7bf06c947252ea8bf04a8f131c63ba2a99157cd7a4e55852a6a1434b3cd4471b",
+      "source_git_blob_sha": "c5cb63f0191b0b1c45566ed34a0f454cfd16427c",
+      "source_git_mode": "100644",
+      "bytes": 10376
+    },
+    {
+      "source_path": "skills/thu-thesis/scripts/render.py",
+      "sha256": "e92ee181aa511363ad49ff02c502142b53e87149090eec752525df6570754475",
+      "source_git_blob_sha": "5f435990c90f958136d0cdb7192373089fef450f",
+      "source_git_mode": "100644",
+      "bytes": 61118
+    },
+    {
+      "source_path": "skills/thu-thesis/scripts/setup.sh",
+      "sha256": "cf9b6211d0628bdbdb6762d04b144a7159f355420f3fbdbba76d943e32ec8cb1",
+      "source_git_blob_sha": "cc38b4c6a736ba038bb6fba3eae0aa4e249e632a",
+      "source_git_mode": "100644",
+      "bytes": 3389
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

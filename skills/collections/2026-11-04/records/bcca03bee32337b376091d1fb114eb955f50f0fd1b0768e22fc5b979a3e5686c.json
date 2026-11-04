@@ -1,0 +1,284 @@
+{
+  "id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:scripts/claude-scientific-writer/clinical-reports/SKILL.md",
+  "repository": "weewrr/Academic-Research-Suite",
+  "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/scripts/claude-scientific-writer/clinical-reports/SKILL.md",
+  "source_path": "scripts/claude-scientific-writer/clinical-reports/SKILL.md",
+  "source_commit": "4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66",
+  "retrieved_at": "2026-11-04T16:36:00.830895+00:00",
+  "source_git_blob_sha": "71beb7f20683bbe54f7490b50fdab3126bea1fad",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "clinical-reports",
+  "description": "Create safety-bounded draft structures and run local deterministic checks for clinical case, diagnostic, trial, safety, and aggregate research reports. Use only with synthetic, de-identified, or aggregate inputs and verified source-fact manifests; every output requires qualified review.",
+  "sha256": "f1da8ce1a00f77c9205f0763bb2be8d9bdc7a0c09f819290811578a9b9472849",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/weewrr/Academic-Research-Suite/4a82a3ba011c/scripts/claude-scientific-writer/clinical-reports/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/adverse_event_aggregate_input_template.csv",
+      "sha256": "d28e793502d20756858b86304cd664ea932f922fc2ce15e73d3fd38eea5d05a8",
+      "source_git_blob_sha": "4a747f56fe526288ddab3a9577614ef1eba31be8",
+      "source_git_mode": "100644",
+      "bytes": 120
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/case_report_template.json",
+      "sha256": "b08c7084fb66a80033bd114fc7bd87e0853156f5e8a2eb02357c71654d26567c",
+      "source_git_blob_sha": "3bcf113ac7c7b2ecf72fef938d32ff1f0ced50b4",
+      "source_git_mode": "100644",
+      "bytes": 2178
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/clinical_trial_csr_template.json",
+      "sha256": "f025ada53650588f8cd66bb87b8b260805246ed66f599b64bcb262532d232be4",
+      "source_git_blob_sha": "d5ca3bd9292ce370659725410df87ec818bcf312",
+      "source_git_mode": "100644",
+      "bytes": 2713
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/clinical_trial_results_template.json",
+      "sha256": "2342c7e489124ba9c6110946d62903919b0120b1b0d677db920cb2dae324f0e2",
+      "source_git_blob_sha": "8044a7f495ec5fd4e347ecc51d2db8a38f4931b6",
+      "source_git_mode": "100644",
+      "bytes": 3873
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/clinical_trial_safety_aggregate_template.json",
+      "sha256": "6403eff51668ff4274b5c1e337fc0e64ba0488ac276efda51c4cd28b420b7726",
+      "source_git_blob_sha": "e13adc2a49b80e2708e8c2dc7d7e1235705c79a7",
+      "source_git_mode": "100644",
+      "bytes": 1481
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/consistency_manifest_template.json",
+      "sha256": "30bf445c794ee38d5a85d61f2290c7a546ceb504f151f15d58a273f2e33777c1",
+      "source_git_blob_sha": "66a46a56eb4b63d0c99b5724b5ae4e72c4dbfe3c",
+      "source_git_mode": "100644",
+      "bytes": 531
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/deidentification_process_checklist.json",
+      "sha256": "1d0223a18469528c6435665a91a4657dad2683fc78c4080d8d3ed99ced0a34cf",
+      "source_git_blob_sha": "df42bd272b3de694e692f8ab884cabdad32f8e1f",
+      "source_git_mode": "100644",
+      "bytes": 2130
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/lab_report_template.json",
+      "sha256": "824772a0aaa82b5121ea1831ef8d30363385ee58dbaae2d941acbfd69a09588d",
+      "source_git_blob_sha": "9150036ebca51bdf1a3671859276edebf681e6ec",
+      "source_git_mode": "100644",
+      "bytes": 1700
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/pathology_report_template.json",
+      "sha256": "d60cb27468ff92ae781ea43b32c15d0d9b6e827007a2809ac00d1c7a1bb30453",
+      "source_git_blob_sha": "0c85cf143cebca5bba98d9609e3f8ccc646fd83d",
+      "source_git_mode": "100644",
+      "bytes": 1751
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/provenance_manifest_template.json",
+      "sha256": "922c54f9537dc75f7a9135f50b3122c8d3ed04d1a040ca5ddcd5545992b99f85",
+      "source_git_blob_sha": "65594c48c0adac51e371fb99cb1e3eb44233a263",
+      "source_git_mode": "100644",
+      "bytes": 560
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/quality_review_checklist.json",
+      "sha256": "d62be830245346550ce10e7e4a4e5c12d7fcb0e3aa5a21d262ebcfa490340527",
+      "source_git_blob_sha": "0c3927629a27f0d61a473916d18547ab33b81ae1",
+      "source_git_mode": "100644",
+      "bytes": 1691
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/radiology_report_template.json",
+      "sha256": "34f018e29022fe5bf486a6b3bc1de71eadd04e6e7342e15fb6b76c7d7856cf0e",
+      "source_git_blob_sha": "4363940e53c028c0020ccdc1914e8759d5a297bb",
+      "source_git_mode": "100644",
+      "bytes": 1585
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/research_summary_template.json",
+      "sha256": "bc9bace965fb886bd7e2a4077b5aa0f5b0902adf9983404371c595a1dbbd0ec2",
+      "source_git_blob_sha": "a41f6dd4b9b6185b562ab78de9518afe27ed125f",
+      "source_git_mode": "100644",
+      "bytes": 1606
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/terminology_manifest_template.json",
+      "sha256": "d626a49f96216842516a9a41f94576a4dc77b7fcc350374904e298d01f2766e9",
+      "source_git_blob_sha": "195453189df9a7f89e7dc553ff21de2db57989a3",
+      "source_git_mode": "100644",
+      "bytes": 426
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/assets/trial_protocol_reporting_checklist.json",
+      "sha256": "01a43c4b5ef47b39f1ac669b0acfd0a4a440a689b9f8569c68247c0d2a4413d5",
+      "source_git_blob_sha": "84c6e610849a50a49f4dc0367be9eb74e2cc35db",
+      "source_git_mode": "100644",
+      "bytes": 4261
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/README.md",
+      "sha256": "56b433d1fa032614f9d82a43333473d308b1ad629119a8eab955c4a9b9a85657",
+      "source_git_blob_sha": "fa5f1f43c3aaecbbb68c7edf8e9a29d8f694719f",
+      "source_git_mode": "100644",
+      "bytes": 2179
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/case_report_guidelines.md",
+      "sha256": "dbd1c6fb510370fba97fe44f7fa59ce2f5ddb2aef0c43c374b4ac7a2ca4e6426",
+      "source_git_blob_sha": "c9a0ba30f720bed214d42a3aee7bac8442aeaa7f",
+      "source_git_mode": "100644",
+      "bytes": 3413
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/clinical_trial_reporting.md",
+      "sha256": "111c17c04874a62fd7bf2e9f859651d811229d5cf6cdfbbc1603b864e3501571",
+      "source_git_blob_sha": "ddd62c430670878b632076f543247a4d10daf382",
+      "source_git_mode": "100644",
+      "bytes": 5154
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/data_presentation.md",
+      "sha256": "798cec8530c5c3b38fe3c04417fe925259f336c3bb3ed4bc145006b8fde4657a",
+      "source_git_blob_sha": "1b9581aeef159a59828ba77d2c02383489f97ce2",
+      "source_git_mode": "100644",
+      "bytes": 3715
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/diagnostic_reports_standards.md",
+      "sha256": "f7dcbfb28b0cbf5c8b956f48fb2b72ddb976ef35d43d60854ed5554aeb6bb971",
+      "source_git_blob_sha": "3cabdaafcfe71ca5ee35b7d3c7d803274aeec552",
+      "source_git_mode": "100644",
+      "bytes": 4047
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/medical_terminology.md",
+      "sha256": "907cdc665e79364bfd29c853803e73a5411c3cf28a3f3ecaa4e29a082267ef27",
+      "source_git_blob_sha": "ed9dd95e744ddd151e828c2a5373b3038ed46faf",
+      "source_git_mode": "100644",
+      "bytes": 3589
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/privacy_and_deidentification.md",
+      "sha256": "c5e67d8b404c6fc0593180f53f9cf9b73525809d74435d3a07032e95c63a8557",
+      "source_git_blob_sha": "eaabd78cd1cf1f2f0f253e1e091cdadb1050334f",
+      "source_git_mode": "100644",
+      "bytes": 4635
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/professional_review.md",
+      "sha256": "0826f5e945eea72631c0324a4676b310783f903fdc4efdbc194947d38edda1aa",
+      "source_git_blob_sha": "49b7226c79966243961faa8145d13cc970e8841a",
+      "source_git_mode": "100644",
+      "bytes": 3970
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/report_type_routing.md",
+      "sha256": "e79553da8f3b7bb1b777892b9f11e2692a4dd4784a9cc5449cc7ea47b7c9e6d4",
+      "source_git_blob_sha": "65d180f034d605039871da869ba3007fdd6bc0bb",
+      "source_git_mode": "100644",
+      "bytes": 4304
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/safety_reporting.md",
+      "sha256": "f1d19ed253ab99ff52c43bffab817a5f2fac2f28beffd65ac32daea360586d2e",
+      "source_git_blob_sha": "f9a7c67c9b6adf1b7c36ab19854e56c2769df9da",
+      "source_git_mode": "100644",
+      "bytes": 6064
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/references/sources.md",
+      "sha256": "9152a1c898b94feb55f02006c53d820e85666063eb8b16e9fd4ab939e3313f23",
+      "source_git_blob_sha": "a27f63d4d9fcc7ce88fe9d35373a10f9c98f49ea",
+      "source_git_mode": "100644",
+      "bytes": 8618
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/scripts/_common.py",
+      "sha256": "d30e9e8461e81529bdb9ece9b9d34d87c59ec601bb164674d3fbf8721e5fdbbf",
+      "source_git_blob_sha": "d1417e74edbf29ce8c18b2ca2f7102491e0a51a7",
+      "source_git_mode": "100644",
+      "bytes": 9391
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/scripts/check_deidentification.py",
+      "sha256": "5545ffd1eb6f79681d8e4fa654c18d30bb01dc2dc7cd6f91366695ed53eaa5e8",
+      "source_git_blob_sha": "d601251da78dc6b3db3e6ad4e49b8ae2d710ccb7",
+      "source_git_mode": "100644",
+      "bytes": 10755
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/scripts/consistency_checker.py",
+      "sha256": "5b1269fe6490c1875f711755a1b581d3a5b34840df1b599c6e4222be924a2afe",
+      "source_git_blob_sha": "05c7a87a5e857aa9261af4b6a9caacdde3719b56",
+      "source_git_mode": "100644",
+      "bytes": 13562
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/scripts/format_adverse_events.py",
+      "sha256": "50580131de2a3a0777829b7aa983659bd09747b0cbe8ea2625266f90918a4691",
+      "source_git_blob_sha": "e09a4f81309b8caec244f9927980a558a0b0fb19",
+      "source_git_mode": "100644",
+      "bytes": 16080
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/scripts/generate_report_template.py",
+      "sha256": "38adad4eeddd8651629f0c25e384e6e159d81dc251dc88e62f6f89e565eac9e1",
+      "source_git_blob_sha": "341f33ad9acd036528da1f72cfde62c7d12d483e",
+      "source_git_mode": "100644",
+      "bytes": 4005
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/scripts/provenance_validator.py",
+      "sha256": "127ebf868afc25161ff8134b1a4173e7f8fd72150f0ce47018561a203d7c6896",
+      "source_git_blob_sha": "8a9438912a0b5dda2df9414d73bb20c70a68db78",
+      "source_git_mode": "100644",
+      "bytes": 9296
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/scripts/terminology_validator.py",
+      "sha256": "4496eace2c8b87bff8e6275c54c4e8601b6ce2d5f7c4f07c523f0486410b6ac5",
+      "source_git_blob_sha": "80fb396785c8a178a0bf185fe142b3718fd2c883",
+      "source_git_mode": "100644",
+      "bytes": 10255
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/scripts/validate_case_report.py",
+      "sha256": "7a3ad939da4d3407f51b23ce208f3639d8ba51bcf1cf4ab895587f4825cb09ba",
+      "source_git_blob_sha": "b0086d572456699f92d4433278eb35164bd4e075",
+      "source_git_mode": "100644",
+      "bytes": 9592
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/clinical-reports/scripts/validate_trial_report.py",
+      "sha256": "571d5e55619b6a52df7c9ff943f2c967edfa43da429f7cfe456784df7eaf83f8",
+      "source_git_blob_sha": "b4772ee81951abf8c4d24af3e3599ca0f18cf0a4",
+      "source_git_mode": "100644",
+      "bytes": 20250
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

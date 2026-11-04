@@ -1,0 +1,77 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/turkish-academia/alterlab-yok-akademik/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/turkish-academia/alterlab-yok-akademik/SKILL.md",
+  "source_path": "skills/turkish-academia/alterlab-yok-akademik/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:57:55.701070+00:00",
+  "source_git_blob_sha": "4894c1044a6fba801570503bb1e7a95be63a8d9f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-yok-akademik",
+  "description": "Looks up a Turkish academic's official YÖKSİS-backed profile, current affiliation, unvan (academic title), publications, research projects, and supervised theses on the YÖK Akademik portal (akademik.yok.gov.tr/AkademikArama/), a server-rendered JSP app with no public JSON API, by scraping its verified endpoints (AkademisyenArama POST search, viewAuthor.jsp profile, AkademisyenProjeBilgileri, AkademisyenYonTezBilgileri) keyed by an opaque authorId, with Turkish-character (Iı Şş Ğğ Çç Öö Üü) normalization for name matching. Use when the request is to verify a Turkish academic's current institution, find a researcher on YÖK Akademik, confirm affiliation for authorship or a recommendation letter, or list someone's supervised theses or projects. For admission statistics (kontenjan, taban puan) use alterlab-yokatlas; for the national thesis full-text archive use alterlab-yok-tez; for publication metadata enrichment use alterlab-research-lookup. Part of the AlterLab Academic Skills suite.",
+  "sha256": "5d312fa799c6f2c8b165aa942828edd308730b9a01fa4317009e7df181186ebd",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "mentor",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/turkish-academia/alterlab-yok-akademik/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-akademik/evals/evals.json",
+      "sha256": "fae8e778f249d0203ff6ac9ca765ca2fe1cf171c86e18f38a419419fbe19b1e1",
+      "source_git_blob_sha": "b495b6d64b98e823740ad4a5fcfa3d19ccda216a",
+      "source_git_mode": "100644",
+      "bytes": 5860
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-akademik/references/affiliation_verification.md",
+      "sha256": "eebdd09f823e5d95d776a539b06eb801332b7fe6b5e1461f20b564474c197836",
+      "source_git_blob_sha": "0331f180ddbd3370e9e142d284b1ae5936a3e1c3",
+      "source_git_mode": "100644",
+      "bytes": 3969
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-akademik/references/endpoints.md",
+      "sha256": "98ca07a435a39c63d8d1a6565b96b7acdce4f3f3ffeb45e771cbc8747e8c1a6d",
+      "source_git_blob_sha": "0b570efc807100a632a0aeaaa4859142677c3ff1",
+      "source_git_mode": "100644",
+      "bytes": 7086
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-akademik/references/turkish_names.md",
+      "sha256": "78179f1fc1b7fc0ec0577ffabc1c1d226aa8b0fbcb34c267b50480cf2188d8f2",
+      "source_git_blob_sha": "1ffa7886399b346706066fb89f049c8166be842b",
+      "source_git_mode": "100644",
+      "bytes": 2263
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-akademik/scripts/yok_akademik.py",
+      "sha256": "e4f9e41f13bc22d3011c1e80c38902cf4716ced7637bf04d08e35330584c8a3b",
+      "source_git_blob_sha": "176f8d5f665b4dd9bd651e6e393f5ac615d17023",
+      "source_git_mode": "100644",
+      "bytes": 30627
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

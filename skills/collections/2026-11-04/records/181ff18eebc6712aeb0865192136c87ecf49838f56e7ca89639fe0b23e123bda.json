@@ -1,0 +1,134 @@
+{
+  "id": "houjallen/agent-skills@87c8a02a789bf6e1acb04406f69b960e16366bbc:skills/builtin/eas-planning-writer/SKILL.md",
+  "repository": "houjallen/agent-skills",
+  "source_url": "https://github.com/houjallen/agent-skills/blob/87c8a02a789bf6e1acb04406f69b960e16366bbc/skills/builtin/eas-planning-writer/SKILL.md",
+  "source_path": "skills/builtin/eas-planning-writer/SKILL.md",
+  "source_commit": "87c8a02a789bf6e1acb04406f69b960e16366bbc",
+  "retrieved_at": "2026-11-04T15:29:05.784672+00:00",
+  "source_git_blob_sha": "684c556bc71eb014ad49e6c3cdbc114c28a8cb46",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:profile:简历解析",
+    "skills.sh:initial:research:文献综述",
+    "skills.sh:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "eas-planning-writer",
+  "description": "该技能应在 Agent 处理跨 session、需要持久化进度、需要事后 Review 或文档化的复杂长任务时使用。覆盖 task_plan / findings / progress 三件套落地到 .easbot/knowledge/tasks/、决策文档沉淀到 docs/decisions/、完成度检查。触发短语：长任务、跨 session、持久化进度、任务规划、事后 Review、多日任务、多阶段实施、决策追溯。不适用：单次工具调用可完成 / Agent 内部 todo 即可管理 / 已有 task / scheduler 工具更适合的场景。",
+  "sha256": "4f75d4a7ed84df04518d9915b7eea6d88ebb6e5bfd109849952c70f523e57116",
+  "candidate_categories": [
+    "profile",
+    "documents",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/houjallen/agent-skills/87c8a02a789b/skills/builtin/eas-planning-writer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/context-engineering.md",
+      "sha256": "e171c6a0c07a237c792bf5580ce5be4bc7764c1231e7cfe0970e35e34b9aae1c",
+      "source_git_blob_sha": "4ebeb34b8c3cf5d010ed5455c209bae42f1d5920",
+      "source_git_mode": "100644",
+      "bytes": 3667
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/examples.md",
+      "sha256": "a4b351750e4120b8a0e5f34c2bad3d1aadbaf57d5b0bfd5d3660dc2f31dde8c0",
+      "source_git_blob_sha": "1fdc420ebdcd4c913280335dd525d670adfb26b9",
+      "source_git_mode": "100644",
+      "bytes": 3294
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/requirement-decision-guide.md",
+      "sha256": "6fd7ca4bb4c977cf79cb79934626b3899e77c7f5107ca880320d7a8b15745e5b",
+      "source_git_blob_sha": "bb54f2f4f4dd646f27a7833148e5f9b40b05ce94",
+      "source_git_mode": "100644",
+      "bytes": 10776
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/requirements-gathering.md",
+      "sha256": "756445c9d48b87dfec81d52729f4194ff07c1f362f180922f22d10cb90b1ae29",
+      "source_git_blob_sha": "debe5faf06299b230185d1b9cfa79adc01c392d1",
+      "source_git_mode": "100644",
+      "bytes": 20443
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/scripts-specification.md",
+      "sha256": "588a6f6a04ad81e87e5a34e61340bd98c70fe61502befa43cde815a08a00858c",
+      "source_git_blob_sha": "276203b0fb74604808983582cf79299496de4832",
+      "source_git_mode": "100644",
+      "bytes": 10453
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/templates/decisions/00NN-architecture.md",
+      "sha256": "5eb8920da9b1f7da58eb26e03d69becb1e12028855ed60bd7720a87aa31f0ae9",
+      "source_git_blob_sha": "42ce47b367c42652e98161e181ce2f5dd687fa09",
+      "source_git_mode": "100644",
+      "bytes": 5674
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/templates/decisions/00NN-execution.md",
+      "sha256": "2be6130e3c52d5bca8414e8c3aac97cb967b8dea463cb04cad4391cf6e6a217e",
+      "source_git_blob_sha": "da8e5ca3f77c983175c28dedab75be14822613ee",
+      "source_git_mode": "100644",
+      "bytes": 4747
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/templates/decisions/00NN-requirement.md",
+      "sha256": "f4cacb5788c10ddaf947a039757f464cddeefb5e7377317ee2fc187a3ec1251b",
+      "source_git_blob_sha": "a3c033f1868d8824e6f81fa29f6d8f9d5d6cacb7",
+      "source_git_mode": "100644",
+      "bytes": 6540
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/templates/findings.md",
+      "sha256": "8e0f775fac872a66a363e4f9954a4dba4037afc21eb515ae45a10bcf1878bf61",
+      "source_git_blob_sha": "001a17f565c5dd761149d8c836ac6a0cde97d0cd",
+      "source_git_mode": "100644",
+      "bytes": 5464
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/templates/progress.md",
+      "sha256": "f10c49d245e643c4bfec648b29813fbb34d1df2b9965db4c4adc99b92d9e3cac",
+      "source_git_blob_sha": "c44865cb85546d8ea23b369a46d9c0b94ea6c9b1",
+      "source_git_mode": "100644",
+      "bytes": 5833
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/references/templates/task_plan.md",
+      "sha256": "cc99ca9fb9fe43c0c25c70b6cb30060cd9178e1848262f833bcd16f91aee440f",
+      "source_git_blob_sha": "1058b62e45cae27b6635b5166c61448f92df6019",
+      "source_git_mode": "100644",
+      "bytes": 7262
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/scripts/check-complete.ts",
+      "sha256": "6d8df79911d7f139b03f9a57af6e045c52a41034df28f061a784851bbf79d963",
+      "source_git_blob_sha": "ffedf8f4013c13ced1cae26663367ed532fc099d",
+      "source_git_mode": "100644",
+      "bytes": 4070
+    },
+    {
+      "source_path": "skills/builtin/eas-planning-writer/scripts/init-planning-session.ts",
+      "sha256": "8924f11383e7116b7259ed25f71ba3ccbf9285063032b2cd0426bc4852d41f41",
+      "source_git_blob_sha": "9799df5bcc03f463b4912b6a4ca6db67e2a6c2cf",
+      "source_git_mode": "100644",
+      "bytes": 4661
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

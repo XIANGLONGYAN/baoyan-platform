@@ -1,0 +1,129 @@
+{
+  "id": "crazymsn/academic-skills@f9595015b7f717502cc64bf03eb44f5f14b6cd68:academic-skills/optimize-for-gpu/SKILL.md",
+  "repository": "crazymsn/academic-skills",
+  "source_url": "https://github.com/crazymsn/academic-skills/blob/f9595015b7f717502cc64bf03eb44f5f14b6cd68/academic-skills/optimize-for-gpu/SKILL.md",
+  "source_path": "academic-skills/optimize-for-gpu/SKILL.md",
+  "source_commit": "f9595015b7f717502cc64bf03eb44f5f14b6cd68",
+  "retrieved_at": "2026-11-04T16:08:51.944303+00:00",
+  "source_git_blob_sha": "f3b1da2baf8fffb329bb80f188be172e3db7fa6c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 23,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "academic-skills/optimize-for-gpu/d_data,",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "optimize-for-gpu",
+  "description": "GPU-accelerate Python code using CuPy, Numba CUDA, Warp, cuDF, cuML, cuGraph, KvikIO, cuCIM, cuxfilter, cuVS, cuSpatial, and RAFT. Use whenever the user mentions GPU/CUDA/NVIDIA acceleration, or wants to speed up NumPy, pandas, scikit-learn, scikit-image, NetworkX, GeoPandas, or Faiss workloads. Covers physics simulation, differentiable rendering, mesh ray casting, particle systems (DEM/SPH/fluids), vector/similarity search, GPUDirect Storage file IO, interactive dashboards, geospatial analysis, medical imaging, and sparse eigensolvers. Also use when you see CPU-bound Python code (loops, large arrays, ML pipelines, graph analytics, image processing) that would benefit from GPU acceleration, even if not explicitly requested.",
+  "sha256": "60270cc24e18c6b366199a6dd297366314c17c603643985eb4ff728d5bc92626",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/crazymsn/academic-skills/f9595015b7f7/academic-skills/optimize-for-gpu/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/cucim.md",
+      "sha256": "e48a46e85a4f52f250aa88034abf681b564535e4605d66885bcc3c323947a270",
+      "source_git_blob_sha": "5863679f1f84a550a1c55b8253c5a576a52333b5",
+      "source_git_mode": "100644",
+      "bytes": 20275
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/cudf.md",
+      "sha256": "a9d7091a07c995b54a9461c554f4755f41a75614b60d7d0fbae7815d5d3424b9",
+      "source_git_blob_sha": "570acf20ef28527c5ba53934e3f440388cd8868a",
+      "source_git_mode": "100644",
+      "bytes": 20336
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/cugraph.md",
+      "sha256": "d0db8b3ca776d7c13ec8fba42c32a2b2926180b6a5f049ee8a9ae63c41083d17",
+      "source_git_blob_sha": "caa8859953f000dba2cbfcad5d06c963ef4e20ac",
+      "source_git_mode": "100644",
+      "bytes": 27592
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/cuml.md",
+      "sha256": "d30e601364b20ab2ec006790e0ddccfef18242a531d45c18f42be05e55f5787c",
+      "source_git_blob_sha": "63d34c6cb5e1ecb9fa9d2e188ca0ac386e362bc2",
+      "source_git_mode": "100644",
+      "bytes": 22765
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/cupy.md",
+      "sha256": "d3bf80d9ce29e331dee20b71b01b9f5a206c86bd56830c83c991b4c341cc9e94",
+      "source_git_blob_sha": "a52e6c26916629aaf9bb3f066f69feaf9c09a729",
+      "source_git_mode": "100644",
+      "bytes": 20941
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/cuspatial.md",
+      "sha256": "689983c53215ba8c91105f3c5f5aa1fce35afc9ec337f5298633d0a33422c9e6",
+      "source_git_blob_sha": "4344e8af85f5dcfcab5debcb23f5c08cbfc7eefc",
+      "source_git_mode": "100644",
+      "bytes": 13485
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/cuvs.md",
+      "sha256": "9c32b6a8c80a84da5270242fa32e61990de56807da723d91f15f61993e8d446f",
+      "source_git_blob_sha": "7e4e11553759a7214143edf1a9134c2a710f77ca",
+      "source_git_mode": "100644",
+      "bytes": 19844
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/cuxfilter.md",
+      "sha256": "ecfedef1d944010081c7303d807c257b7d99bfd8b2c58b1b415e03662c06466b",
+      "source_git_blob_sha": "65238c75cc757b3605dc05f480386813ca098499",
+      "source_git_mode": "100644",
+      "bytes": 17862
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/kvikio.md",
+      "sha256": "a02084a5fdfe1bc7ed3bdb0fe2646ef7266145a951b76f7b3df6c6d7f2036485",
+      "source_git_blob_sha": "8d12d8274c144bc1f98f006439adb3be8657a4fa",
+      "source_git_mode": "100644",
+      "bytes": 17174
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/numba.md",
+      "sha256": "7a368623d584619842a66808e32a31ecbfeff4d6258f97235f87eb6c0e219af2",
+      "source_git_blob_sha": "97febc7ef053da513c3d263053ebb432a75b56fd",
+      "source_git_mode": "100644",
+      "bytes": 24300
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/raft.md",
+      "sha256": "40f36f7bb9165b654f6f45ea78899a1698d910541d739ef30b36d7d38b32ad40",
+      "source_git_blob_sha": "cc823737340a93101b90d7406977ccfd2d7ac7d4",
+      "source_git_mode": "100644",
+      "bytes": 10973
+    },
+    {
+      "source_path": "academic-skills/optimize-for-gpu/references/warp.md",
+      "sha256": "a32a920a9694b2c94edbd7cde4d378467a290060c07ee3ca4b66bf7e32b68a2e",
+      "source_git_blob_sha": "ef74afc34723df7e63002910a470edbc006f6700",
+      "source_git_mode": "100644",
+      "bytes": 18791
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

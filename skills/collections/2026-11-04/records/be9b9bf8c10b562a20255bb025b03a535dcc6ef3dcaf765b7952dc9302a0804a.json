@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-workflows/flow-idea-to-proof/SKILL.md",
   "source_path": "skills/research-workflows/flow-idea-to-proof/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:27.424216+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.221436+00:00",
+  "source_git_blob_sha": "ee8a2bd6f40c162e7ca4779769df2fc2e56ee5a7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:27.424216+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "flow-idea-to-proof",
-  "description": "Orchestrate the path from a raw research idea to a formal claim with a defensible proof design — drawing the hypothesis out of the idea, stating it as a precise theorem/claim, and designing (and auditing) the proof strategy. Use whenever the user says \"help me turn this idea into a theorem\", \"I have a hunch, can we make it rigorous\", \"design a proof for this\", \"what would I need to prove this\", \"formalize this claim\", \"is this provable and how\", or hands over an informal conjecture they want to develop into a formal result. This is a ROUTER that sequences existing singleton skills; it does not write the proof itself. Use flow-learn-new-topic or flow-deep-understanding when the goal is to understand existing work rather than formalize the user's own idea. Use gap-finder when the starting point is an existing paper's weakness rather than a fresh idea.",
+  "description": "Orchestrate the path from a raw research idea to a formal claim with a defensible proof",
   "sha256": "a9b1af1d0ef3811812c5d4b701d69ff6e0dbf9586a43693075d4ac61c930fd64",
   "candidate_categories": [
     "information",
@@ -32,5 +41,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

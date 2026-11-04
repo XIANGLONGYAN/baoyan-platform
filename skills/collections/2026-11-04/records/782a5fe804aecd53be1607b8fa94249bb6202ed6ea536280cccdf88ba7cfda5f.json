@@ -1,0 +1,214 @@
+{
+  "id": "draco-agent/tech-news-digest@c3aeafb940221debd597ed2963dd783755757f4c:SKILL.md",
+  "repository": "draco-agent/tech-news-digest",
+  "source_url": "https://github.com/draco-agent/tech-news-digest/blob/c3aeafb940221debd597ed2963dd783755757f4c/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "c3aeafb940221debd597ed2963dd783755757f4c",
+  "retrieved_at": "2026-11-04T17:40:33.874973+00:00",
+  "source_git_blob_sha": "6113875246ae93c50cae5140a76877e8f7a9282c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 77,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "URL",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "URL",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/digest-prompt.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "tech-news-digest",
+  "description": "Generate tech news digests with unified source model, quality scoring, and multi-format output. Six-source data collection from RSS feeds, Twitter/X, GitHub releases, project discovery, Reddit, and web search. Pipeline-based scripts with retry mechanisms and deduplication. Supports Discord, email, and markdown templates.",
+  "sha256": "f84a8e03e560be72c13e6bbef480a2520463b542c385ade64453edd651b912fd",
+  "candidate_categories": [
+    "information",
+    "outreach",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/draco-agent/tech-news-digest/c3aeafb94022/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "8d4d133e1bf760c179990467e7eaaca208b8c0048165fed01658a9cf8c7446dc",
+      "source_git_blob_sha": "3b57a1bf7ea12f7d4161a776ee89d35ea73dbd68",
+      "source_git_mode": "100644",
+      "bytes": 1062
+    },
+    {
+      "source_path": "references/templates/discord.md",
+      "sha256": "3d3d03c7377c35553ae62377eb56af60dce57c6f3c60a77b51065e4c33142ed7",
+      "source_git_blob_sha": "6d1ebaa9b2efdc8ba61c861f02941787d55eee06",
+      "source_git_mode": "100644",
+      "bytes": 3482
+    },
+    {
+      "source_path": "references/templates/email.md",
+      "sha256": "fb9501a6f214b13d6edc6dc8c5eea8ba56213e5fd05af938bf95d651c38d2549",
+      "source_git_blob_sha": "21b163638033ad7fb8f02c908aefc97a5476694d",
+      "source_git_mode": "100644",
+      "bytes": 3914
+    },
+    {
+      "source_path": "references/templates/markdown.md",
+      "sha256": "0797c4a22035407a4de191cfaae32955cb7aab7dc33e2386b59a3f7bb9b685fe",
+      "source_git_blob_sha": "f175d4613458d6205b3d21db9f35137d8fd31632",
+      "source_git_mode": "100644",
+      "bytes": 6204
+    },
+    {
+      "source_path": "references/templates/pdf.md",
+      "sha256": "4483c8cb3e8f300fc11c6ef47f64b373c0994720ff06590ff95b1ddbad89c168",
+      "source_git_blob_sha": "95ee8e446119096d0077150ed4d023a6ef5487e0",
+      "source_git_mode": "100644",
+      "bytes": 3744
+    },
+    {
+      "source_path": "requirements.txt",
+      "sha256": "5555caee7a4784c6a850c55f8d650ea1bd1c31233e7c008b1c9df9afcde9de32",
+      "source_git_blob_sha": "299eaa774a29ccb65054d13675679ad5ce5a0e1b",
+      "source_git_mode": "100644",
+      "bytes": 606
+    },
+    {
+      "source_path": "scripts/config_loader.py",
+      "sha256": "4646ad34799450bc182b0fa81f9b9d94da146f001f59db18a78c5cfe9517fe4e",
+      "source_git_blob_sha": "3a9829941ec7944fde3503b12c526c216908688e",
+      "source_git_mode": "100644",
+      "bytes": 9777
+    },
+    {
+      "source_path": "scripts/enrich-articles.py",
+      "sha256": "0c20934dc92a1fcda8204360f787d098a4d359c1971cffc40a748d2d321a497f",
+      "source_git_blob_sha": "2a14f60d7da94826a260b0a8c3732de89df7e253",
+      "source_git_mode": "100755",
+      "bytes": 10818
+    },
+    {
+      "source_path": "scripts/fetch-github.py",
+      "sha256": "30dd63fed4b158535f8c62aa5431825c924a5d2be3bfb5cab207a256b71c57af",
+      "source_git_blob_sha": "5b3d8fe378021cd1371db71d5f26d90881de8236",
+      "source_git_mode": "100755",
+      "bytes": 32271
+    },
+    {
+      "source_path": "scripts/fetch-reddit.py",
+      "sha256": "db3c8d0074c542d7312e3c3038fd3909485d6c4ed50100086fff3dc12c2cc2d7",
+      "source_git_blob_sha": "cd32ffe375503302f95da10375c206986cc8ea2b",
+      "source_git_mode": "100644",
+      "bytes": 14536
+    },
+    {
+      "source_path": "scripts/fetch-rss.py",
+      "sha256": "658818ffb1d9f9d1c1509d85fdb76bf195254ad1384242e9b54c60fb2b2aaeab",
+      "source_git_blob_sha": "2dc3124218b46c91320c045315886f7314996b65",
+      "source_git_mode": "100755",
+      "bytes": 21723
+    },
+    {
+      "source_path": "scripts/fetch-twitter.py",
+      "sha256": "f74cc46899be41778164276240a86b5e503e44925a7e4a481a9e617ba478739f",
+      "source_git_blob_sha": "a94b24e1ae72cd77c5b455dbb285116c1ae497f6",
+      "source_git_mode": "100644",
+      "bytes": 36792
+    },
+    {
+      "source_path": "scripts/fetch-web.py",
+      "sha256": "7acb525edae984cf37656c1c1e1e48f58c9ac6899d22e208053a1a9df2ff9b6b",
+      "source_git_blob_sha": "1ca05a9665ec16bb1946f6b9482ac2dd57dc1bc6",
+      "source_git_mode": "100644",
+      "bytes": 28001
+    },
+    {
+      "source_path": "scripts/generate-pdf.py",
+      "sha256": "4255b18a3c6e040d739168e9513a2e6fd0ac7b9d16beb91e7c2b05c3dd19f32b",
+      "source_git_blob_sha": "2a2da0e1069a7b93ef5020f08dc0d2bc62942214",
+      "source_git_mode": "100755",
+      "bytes": 13426
+    },
+    {
+      "source_path": "scripts/merge-sources.py",
+      "sha256": "d4c81746a6504b874f3cfb018544838e893a0554e4835d8651033cb3f611b6d1",
+      "source_git_blob_sha": "c8dea778ea0e8ae5ef52a899d64728d604c6b32c",
+      "source_git_mode": "100644",
+      "bytes": 31406
+    },
+    {
+      "source_path": "scripts/run-pipeline.py",
+      "sha256": "28ca57915cfad4bdc77a1ecf584cfe1eb14564bcd1c3c197635af860aa44d44d",
+      "source_git_blob_sha": "bca420fc1fa294e16fc6d50fb4921ec9ee2dc64e",
+      "source_git_mode": "100755",
+      "bytes": 14534
+    },
+    {
+      "source_path": "scripts/sanitize-html.py",
+      "sha256": "dc11098870c03cc547938871fd891911dd04f347f1eeeb62ce1c34c93960ca23",
+      "source_git_blob_sha": "b70c9aee4ca523ec5bc0e57cec04c3d335bea940",
+      "source_git_mode": "100755",
+      "bytes": 7332
+    },
+    {
+      "source_path": "scripts/send-email.py",
+      "sha256": "9d499d522eadd3c6ddb6b97afb11a8c42176b0d38dd45b004850b9814d4f84e8",
+      "source_git_blob_sha": "69ec8ac866002cf86432dd4f9cc323995e414d63",
+      "source_git_mode": "100755",
+      "bytes": 5982
+    },
+    {
+      "source_path": "scripts/source-health.py",
+      "sha256": "0cdaf49bd3821760a35a307c73ecaa5c2bd2c164d32042733649e17b0669f085",
+      "source_git_blob_sha": "b9a66340cf744362296444e5ff6ccb5c13e53bab",
+      "source_git_mode": "100644",
+      "bytes": 6655
+    },
+    {
+      "source_path": "scripts/summarize-merged.py",
+      "sha256": "89a02358806efff340f5e5c6ced11cde75651450fda8d7ae1516f27bea6d962d",
+      "source_git_blob_sha": "a12cee5434fa88d28cbf27cda4637be981a0aace",
+      "source_git_mode": "100644",
+      "bytes": 3525
+    },
+    {
+      "source_path": "scripts/test-pipeline.sh",
+      "sha256": "3c155dde10b6ac033d39cc96cba20b46c1c49402d2a4160acff2bcd4ebb9c308",
+      "source_git_blob_sha": "01fb2ab4a991c537384074fa1740652193efcc68",
+      "source_git_mode": "100755",
+      "bytes": 10975
+    },
+    {
+      "source_path": "scripts/validate-config.py",
+      "sha256": "59359324cabe2bca0ac8192b537146b255e72ccf79aaf6e439525bfddc9a16ee",
+      "source_git_blob_sha": "a4349cb2d4647626a0da236951d25bb46fc6fc64",
+      "source_git_mode": "100644",
+      "bytes": 9622
+    },
+    {
+      "source_path": "scripts/validate-digest.py",
+      "sha256": "f5b7c09560527480416952e302443de556291ab3a84f9d98f2986ca8c93c5c51",
+      "source_git_blob_sha": "a07382b4207d9f3f21f0bac8a39b87220e85630a",
+      "source_git_mode": "100644",
+      "bytes": 16235
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

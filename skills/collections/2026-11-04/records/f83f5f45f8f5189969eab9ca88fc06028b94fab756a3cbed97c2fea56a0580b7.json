@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-communication/method-section-writer/SKILL.md",
   "source_path": "skills/research-communication/method-section-writer/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:37.912243+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.188942+00:00",
+  "source_git_blob_sha": "6cfed061543bd05afde73aabfcd5c171ccac4792",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:37.912243+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "method-section-writer",
-  "description": "Draft or revise the method (approach / model / framework) section of a research paper. Use whenever the user needs to write or improve this section — including phrasings like \"write my method section\", \"how do I describe my model\", \"my method section is too long / too vague / too dense\", \"how much detail do I need\", \"how do I present the algorithm\", \"write the approach section\", or \"explain my method clearly\". Also use when the notation is inconsistent, the section jumps between abstraction levels, or reviewers complained the method is hard to follow. If the paper's overall argument is not yet stable, use paper-argument-planner first. If the abstract and introduction are not yet written, use abstract-and-intro-writer first.",
+  "description": "Draft or revise the method (approach / model / framework) section of a research paper. Use whenever the",
   "sha256": "dacd554469408974e55d19ad974e01dde595d416404a414e8dc9dbf9bcc53d76",
   "candidate_categories": [
     "information",
@@ -32,5 +41,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

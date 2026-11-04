@@ -1,0 +1,80 @@
+{
+  "id": "ZCodium-project/ZCodium@0e88f6ec430a593f6ca8d3c99e9ac62af4a27e4a:.agents/skills/feature-boundary-planner/SKILL.md",
+  "repository": "ZCodium-project/ZCodium",
+  "source_url": "https://github.com/ZCodium-project/ZCodium/blob/0e88f6ec430a593f6ca8d3c99e9ac62af4a27e4a/.agents/skills/feature-boundary-planner/SKILL.md",
+  "source_path": ".agents/skills/feature-boundary-planner/SKILL.md",
+  "source_commit": "0e88f6ec430a593f6ca8d3c99e9ac62af4a27e4a",
+  "retrieved_at": "2026-11-04T16:31:24.723946+00:00",
+  "source_git_blob_sha": "3629542e1979ecb851ebc9d4e7ff94db37ad60de",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 249,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "feature-boundary-planner",
+  "description": "Use when the agent needs to discover the blast radius of a ZCode feature or behavior change, answer \"if I change X what other features or UI surfaces should I inspect?\", map shared UI components, option builders, state owners, protocol commands, persistence and tests with codegraph, clarify product boundaries, prune state combinations, and prepare specs, case catalogs, coverage matrices, or E2E handoffs before implementation.",
+  "sha256": "8eb0f7c5881aa2cbd3f77bdd3d07f6dc3c603e2a77b0d0946759ce60fbd68e7d",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ZCodium-project/ZCodium/0e88f6ec430a/.agents/skills/feature-boundary-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/feature-boundary-planner/agents/openai.yaml",
+      "sha256": "b24406ab0e9f6fac285b03eb6974acf907435c4871eed2edcf54a27d819a8d28",
+      "source_git_blob_sha": "b79d31501670d04c7877373485a1bd9afa8b90b1",
+      "source_git_mode": "100644",
+      "bytes": 280
+    },
+    {
+      "source_path": ".agents/skills/feature-boundary-planner/references/case-planning-template.md",
+      "sha256": "4b8f5c0cc7f8b060c8d43847918a2587d5dd7b87ef9973bf445a8ec4d3864ccf",
+      "source_git_blob_sha": "7f5d90851628a739378d8d5d37431135f00bb84f",
+      "source_git_mode": "100644",
+      "bytes": 3513
+    },
+    {
+      "source_path": ".agents/skills/feature-boundary-planner/references/impact-brief-template.md",
+      "sha256": "40d0195b0cb58eb80494167638752511a3d7b16a6aba7f07e3eb72c03adcba6c",
+      "source_git_blob_sha": "1e8132d2f4e88b30cce23cd5812044b7f09602c7",
+      "source_git_mode": "100644",
+      "bytes": 5786
+    },
+    {
+      "source_path": ".agents/skills/feature-boundary-planner/references/source-discovery.md",
+      "sha256": "c1985738bd3cf27a15de3a546dc8683388fb4f00871c3d3e9adddad317ea68f7",
+      "source_git_blob_sha": "8e66cec639e098dfbce213ca7a659c21481b8aa4",
+      "source_git_mode": "100644",
+      "bytes": 3653
+    },
+    {
+      "source_path": ".agents/skills/feature-boundary-planner/references/zcode-domain-cross-products.md",
+      "sha256": "c667e6907c6e98a166ac75b72f62848d97489fbd886f0c3b8c61e50c643ff6e3",
+      "source_git_blob_sha": "eb9a6942f28e930c8bc17c3c372b9810e83f6fff",
+      "source_git_mode": "100644",
+      "bytes": 24083
+    },
+    {
+      "source_path": ".agents/skills/feature-boundary-planner/references/zcode-feature-graph.yaml",
+      "sha256": "8dfdb422355b575446b442a2baf107c8f17fddc38e25ac81a607efc9eeaef0c0",
+      "source_git_blob_sha": "d26da21b23563e28368536e5ab0e039faa272d3a",
+      "source_git_mode": "100644",
+      "bytes": 455608
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

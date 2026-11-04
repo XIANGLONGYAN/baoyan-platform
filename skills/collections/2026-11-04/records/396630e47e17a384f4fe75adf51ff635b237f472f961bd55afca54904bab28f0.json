@@ -1,0 +1,75 @@
+{
+  "id": "lgili/skillex@522ee1027dd973f7a43821397a778ad7da7b5f42:skills/research-pubmed/SKILL.md",
+  "repository": "lgili/skillex",
+  "source_url": "https://github.com/lgili/skillex/blob/522ee1027dd973f7a43821397a778ad7da7b5f42/skills/research-pubmed/SKILL.md",
+  "source_path": "skills/research-pubmed/SKILL.md",
+  "source_commit": "522ee1027dd973f7a43821397a778ad7da7b5f42",
+  "retrieved_at": "2026-11-04T16:37:33.340393+00:00",
+  "source_git_blob_sha": "77526ff69509122b11c83ddf5b43e753c9e2cdc0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management",
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Research PubMed",
+  "description": "Search peer-reviewed biomedical and scientific literature from the NCBI PubMed database using the free E-utilities API — no API key required. Returns article titles, authors, journal, abstract, DOI, and PubMed IDs. Activates when you say 'search PubMed', 'find medical research on', 'look up clinical studies about', 'search biomedical literature', 'find scientific papers on', or 'get NCBI articles about'.",
+  "sha256": "5b576f24b6db90cd5b14f97b71256c3365b841befda07c027e2651002447c8ae",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lgili/skillex/522ee1027dd9/skills/research-pubmed/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-pubmed/references/pubmed-api.md",
+      "sha256": "08a379f56df3fe671aac4bc7b64487951bcaf9f8f39aae0ebf28a366ea98ccf0",
+      "source_git_blob_sha": "2f9f2cd9729fa1a4622d89c855a08fe9dc1e1c87",
+      "source_git_mode": "100644",
+      "bytes": 2822
+    },
+    {
+      "source_path": "skills/research-pubmed/references/pubmed-query-syntax.md",
+      "sha256": "722c5e67aaaf84ec0179f5e3701c7e0c055009640670f822bd9797b73f20a621",
+      "source_git_blob_sha": "b68edcd6b423cf08ac198bbeca62cb48ab483a9f",
+      "source_git_mode": "100644",
+      "bytes": 3221
+    },
+    {
+      "source_path": "skills/research-pubmed/scripts/pubmed_fetch_abstract.py",
+      "sha256": "36bf088a049388ceb273360c88e03eb7f40c26a555c4e742de4752ca221bfaa0",
+      "source_git_blob_sha": "e31c1577756edef2d8fbb92335db40a56bfa8588",
+      "source_git_mode": "100644",
+      "bytes": 5471
+    },
+    {
+      "source_path": "skills/research-pubmed/scripts/pubmed_search.py",
+      "sha256": "3d76064b05e5878a2fe1b622ae04f8e4b01767095280acaf37bb87031250f826",
+      "source_git_blob_sha": "409eb9616c7d6ba278d51c01e6b4992da2007891",
+      "source_git_mode": "100644",
+      "bytes": 5060
+    },
+    {
+      "source_path": "skills/research-pubmed/skill.json",
+      "sha256": "1ba218493a47d028d5f10279d70c8ea660bf8cc68ba41cd0d43b4883a3a0441b",
+      "source_git_blob_sha": "a045dfec1fbcb411ee57b03dff1d1bbdeeb0ecde",
+      "source_git_mode": "100644",
+      "bytes": 1092
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

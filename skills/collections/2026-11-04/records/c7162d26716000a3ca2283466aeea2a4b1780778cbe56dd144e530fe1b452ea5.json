@@ -1,0 +1,104 @@
+{
+  "id": "InfinityScopebio/citation-verify@1f906fa05a6c3f54a51580ecc979ef87ff342a68:SKILL.md",
+  "repository": "InfinityScopebio/citation-verify",
+  "source_url": "https://github.com/InfinityScopebio/citation-verify/blob/1f906fa05a6c3f54a51580ecc979ef87ff342a68/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "1f906fa05a6c3f54a51580ecc979ef87ff342a68",
+  "retrieved_at": "2026-11-04T17:22:32.106213+00:00",
+  "source_git_blob_sha": "03d4ed825c313fe600cceb8719cd3d821824a31e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "citation-verify",
+  "description": "Verify whether citations in an English academic document (Word/PDF) are real or AI-hallucinated, and — when a citation is fake — find a vetted real replacement through an atomized verify→find-alternative→re-verify loop. Use this skill whenever the user asks to check citations, references, or bibliographies, whenever they mention that an AI wrote citations they want to audit, whenever they upload a .docx or .pdf and ask about references, or whenever they say things like \"did ChatGPT/Claude make these up\", \"核查引用\", \"查参考文献\", \"check if these papers are real\". Even if the user only says \"this paper has fake sources\" or \"audit my refs\", use this skill. The skill runs verification against Crossref + OpenAlex + Semantic Scholar APIs AND uses `codex exec` for atomic LLM-driven verification, candidate search, and context-fit scoring. Every Codex call is one-shot and ephemeral — never use `codex resume`.",
+  "sha256": "e13a57319ce79275dbec687d53616f3ab882dbb5a3952f39114e39c7f8ccb917",
+  "candidate_categories": [
+    "information",
+    "resume",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/InfinityScopebio/citation-verify/1f906fa05a6c/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "86eeac4e27e4ef9c76ee29d153e05ade0e2604375192740dd9afe16a2de2f705",
+      "source_git_blob_sha": "4fd81a145e83cfd9ca63b280e9b77a7a9d4083c9",
+      "source_git_mode": "100644",
+      "bytes": 11391
+    },
+    {
+      "source_path": "NOTICE",
+      "sha256": "9032d934750f5a1d65822caa3a61646456a1932afcaf3dbd8cebf871e411a52a",
+      "source_git_blob_sha": "05c21e57d0568a311650af7f40a8ff8463eef076",
+      "source_git_mode": "100644",
+      "bytes": 1176
+    },
+    {
+      "source_path": "prompts/parse_references.md",
+      "sha256": "bcc48d316fde36b23c4e68c933989593751f5140a55060a85f775e78fa2624f7",
+      "source_git_blob_sha": "16775d8aa0276e7baaea0b75746409d07814c800",
+      "source_git_mode": "100644",
+      "bytes": 2293
+    },
+    {
+      "source_path": "schemas/citations.schema.json",
+      "sha256": "1609b08f966a25b573ed82824f1908d61cc9c1de6132348cd096d2cfaad7d774",
+      "source_git_blob_sha": "224b1b6cc185b0cb38afd3bb9679349857e47c44",
+      "source_git_mode": "100644",
+      "bytes": 1158
+    },
+    {
+      "source_path": "schemas/corrections.schema.json",
+      "sha256": "ed87ab9f59ec48c652066e2a007a0a7ac9c7413c2d6b27012ac3c99b336df902",
+      "source_git_blob_sha": "f4fcf102d97b041e445ea0ef5881daca214c7182",
+      "source_git_mode": "100644",
+      "bytes": 8103
+    },
+    {
+      "source_path": "src/citation_verify/api_verify.py",
+      "sha256": "86c2b4cd3ed41fad70a76b0c1cfd83c298faa11d833a30c6e585c85cc645bbe5",
+      "source_git_blob_sha": "12803aefa381b366e724c7339e4694e5bce5db6d",
+      "source_git_mode": "100644",
+      "bytes": 16562
+    },
+    {
+      "source_path": "src/citation_verify/codex_atom.sh",
+      "sha256": "eed7d2c62470fbc5385129d0ecc199fec31445087f07c3789fdcd5530a6d0459",
+      "source_git_blob_sha": "167111c1cc03fbb39e166625912c9b834bb4c610",
+      "source_git_mode": "100755",
+      "bytes": 5802
+    },
+    {
+      "source_path": "src/citation_verify/parse_doc.py",
+      "sha256": "f0884f31f695af9e09c7a55e630821343e90c4805a14b031c95edee58027e9ce",
+      "source_git_blob_sha": "a3aa64c667abe15b5a8fbb0e5065ee012581860d",
+      "source_git_mode": "100644",
+      "bytes": 5814
+    },
+    {
+      "source_path": "src/citation_verify/render_report.py",
+      "sha256": "a8b8d2412a2e546bf8bdfc672da9c3dd5b931f84aecebd4cd5573c199f344dbc",
+      "source_git_blob_sha": "15d681e819569bc0c054a813eead0eb1dd2b9fc7",
+      "source_git_mode": "100644",
+      "bytes": 7934
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

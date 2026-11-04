@@ -1,0 +1,138 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/auto-memory-pro/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/auto-memory-pro/SKILL.md",
+  "source_path": "skills/auto-memory-pro/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:28:22.969279+00:00",
+  "source_git_blob_sha": "0e2c8822f929b8723eb8e833abd5597b28ea5fba",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "auto-memory-pro",
+  "description": "Curate Claude Code's auto-memory into durable project knowledge. Analyze MEMORY.md for patterns, promote proven learnings to CLAUDE.md and .claude/rules/, extract recurring solutions into reusable skills. Use when: (1) reviewing what Claude has learned about your project, (2) graduating a pattern from notes to enforced rules, (3) turning a debugging solution into a skill, (4) checking memory health and capacity.",
+  "sha256": "40b312b54cd2a2ee3f0aa2d376a525c2bab2d4f3d717cecb101e0d2ee3ce028f",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/auto-memory-pro/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/auto-memory-pro/CLAUDE.md",
+      "sha256": "00fdc492ec69aee80ce6ca4b7d871f3489ba9ca561d3b684fd42849813b8e418",
+      "source_git_blob_sha": "cbd9993754195ae930882b03d6c9a70b1e918bb5",
+      "source_git_mode": "100644",
+      "bytes": 2560
+    },
+    {
+      "source_path": "skills/auto-memory-pro/README.md",
+      "sha256": "2a182ab88038932173a9a5ea12b7d861441da577d50783d9702a3053f00b9ac4",
+      "source_git_blob_sha": "414ed30557a0f524b03514c34e38e3c763758e6f",
+      "source_git_mode": "100644",
+      "bytes": 3368
+    },
+    {
+      "source_path": "skills/auto-memory-pro/_meta.json",
+      "sha256": "77fd4068ae94ffbed2d2c7fb8f786a11370d7e2b1cb436e4cb0ef8e123c0dc3f",
+      "source_git_blob_sha": "c9dd819c7109304f42062134fe9e927ae4af38da",
+      "source_git_mode": "100644",
+      "bytes": 290
+    },
+    {
+      "source_path": "skills/auto-memory-pro/agents/memory-analyst.md",
+      "sha256": "611ba28a1c4597a1f6f4dbc49b6fb8cb875350540f5bb21cd656ea469978ea91",
+      "source_git_blob_sha": "e3e04511dfd26ab4fa2892e69d4e2bf9a7169ce0",
+      "source_git_mode": "100644",
+      "bytes": 2649
+    },
+    {
+      "source_path": "skills/auto-memory-pro/agents/skill-extractor.md",
+      "sha256": "7e6f78e5d263bf114abdc499bcdc427dbe6214046a025d2c8cedd3f7c49963ef",
+      "source_git_blob_sha": "99e8578c4158247ebed3e8e79c9ef895fcc388cf",
+      "source_git_mode": "100644",
+      "bytes": 3042
+    },
+    {
+      "source_path": "skills/auto-memory-pro/hooks/error-capture.sh",
+      "sha256": "88a0b22826f72d0081584bdafa2b8aaacbcd4c7f5d79b60bf73deb4ed2020931",
+      "source_git_blob_sha": "393cfe8bbb69bf6e0fcffaaa77a6bfa396abbef9",
+      "source_git_mode": "100644",
+      "bytes": 2710
+    },
+    {
+      "source_path": "skills/auto-memory-pro/hooks/hooks.json",
+      "sha256": "3ff9181d8667561f0ee19ff91f649a4c8d53fbc68fdc2fe061440e6c16cb2195",
+      "source_git_blob_sha": "a164465d5e2ef6f3d189b58006ec8ed2afb20d4a",
+      "source_git_mode": "100644",
+      "bytes": 297
+    },
+    {
+      "source_path": "skills/auto-memory-pro/reference/memory-architecture.md",
+      "sha256": "20411048a15eb5aa642c65af6b148f7274a9af08356e59e9f585fa923e08218c",
+      "source_git_blob_sha": "dc15acda6db867c0372de6c03bf4bb271ac6fb1a",
+      "source_git_mode": "100644",
+      "bytes": 4833
+    },
+    {
+      "source_path": "skills/auto-memory-pro/reference/promotion-rules.md",
+      "sha256": "b25b601ebda20b804a046075ea2b2404f3f49854518ff345ff6229f34e095cb7",
+      "source_git_blob_sha": "67bc4179827b64d187e57b530b7bd977e0a34430",
+      "source_git_mode": "100644",
+      "bytes": 3229
+    },
+    {
+      "source_path": "skills/auto-memory-pro/reference/rules-directory-patterns.md",
+      "sha256": "f4da7def48e7b69e59bd077c15423c3ca96e9c8bc4e9e018fce088b5ed5fcc19",
+      "source_git_blob_sha": "0d5bd763ab6a51b62a40472115ec8c8793d4d172",
+      "source_git_mode": "100644",
+      "bytes": 3486
+    },
+    {
+      "source_path": "skills/auto-memory-pro/settings.json",
+      "sha256": "ec2408116270355f14a2335607d0304fe9cbd1a819bf48f43b1d80b211b7cb63",
+      "source_git_blob_sha": "06b52827d693455ec47c6c2c15bfe0763c47fb40",
+      "source_git_mode": "100644",
+      "bytes": 798
+    },
+    {
+      "source_path": "skills/auto-memory-pro/templates/rule-template.md",
+      "sha256": "2f0a3df205b3cbde3fff50a8f1f308b71726af926d51412724437a0dab592252",
+      "source_git_blob_sha": "3e87d515a2a39ae7ddbb0bceca3bdcd972b5c54c",
+      "source_git_mode": "100644",
+      "bytes": 240
+    },
+    {
+      "source_path": "skills/auto-memory-pro/templates/skill-template.md",
+      "sha256": "f0c47b44ab539144ceb701d75b345e20f6280084c925f23f4eff3c690ff5bbe7",
+      "source_git_blob_sha": "ce596a2fddc16f43a5a5ebe89e9d963ec9354ca5",
+      "source_git_mode": "100644",
+      "bytes": 873
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

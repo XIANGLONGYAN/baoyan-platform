@@ -1,0 +1,60 @@
+{
+  "id": "mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57:skills/analyzing-prefetch-files-for-execution-history/SKILL.md",
+  "repository": "mukul975/Anthropic-Cybersecurity-Skills",
+  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/analyzing-prefetch-files-for-execution-history/SKILL.md",
+  "source_path": "skills/analyzing-prefetch-files-for-execution-history/SKILL.md",
+  "source_commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+  "retrieved_at": "2026-11-04T16:10:51.089782+00:00",
+  "source_git_blob_sha": "96d4614680ad39753679c371352ac784a1988ef7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 35562,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "analyzing-prefetch-files-for-execution-history",
+  "description": "Parse Windows Prefetch files (versions 17, 23, 26, 30) with tools like PECmd, WinPrefetchView, or python-prefetch to determine program execution history, including run counts, execution timestamps, and referenced files/DLLs. Use when building a timeline of program execution on a Windows system, confirming whether a suspicious binary ran, or correlating execution evidence with other forensic artifacts during an investigation.",
+  "sha256": "fa8f47795848b543ab4ececa737b6a27a70abd5a71731ff7edea1c949c8f9173",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/analyzing-prefetch-files-for-execution-history/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/mukul975/Anthropic-Cybersecurity-Skills/54a798831d22/skills/analyzing-prefetch-files-for-execution-history/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/analyzing-prefetch-files-for-execution-history/LICENSE",
+      "sha256": "a941b58ef0ba43a31e24ae7ece1b743a585efed9e37792b9ca063e0798be1cbe",
+      "source_git_blob_sha": "d8851182d0218e298f8b852802581c545c60b897",
+      "source_git_mode": "100644",
+      "bytes": 11255
+    },
+    {
+      "source_path": "skills/analyzing-prefetch-files-for-execution-history/references/api-reference.md",
+      "sha256": "669d7ddaa66835fd233068d44d4fa7a84df5041777940e9876ee1de770a23e2e",
+      "source_git_blob_sha": "dd7a786bbb806e0ee1597d804d400e743a5a02bd",
+      "source_git_mode": "100644",
+      "bytes": 3146
+    },
+    {
+      "source_path": "skills/analyzing-prefetch-files-for-execution-history/scripts/agent.py",
+      "sha256": "e0e786e8ce4da7f8293963dd98501a7f958f4bef7c9a9e1d09adbbf3b9b8d326",
+      "source_git_blob_sha": "d107f28a64184a383dba11e0bd390a0cbe585c49",
+      "source_git_mode": "100644",
+      "bytes": 8231
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

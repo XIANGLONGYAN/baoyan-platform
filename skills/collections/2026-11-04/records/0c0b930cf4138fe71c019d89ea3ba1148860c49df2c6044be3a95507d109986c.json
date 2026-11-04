@@ -1,0 +1,72 @@
+{
+  "id": "JimLiu/baoyu-skills@5792c7dc8d09a28d6969e8970166c5eb090ce6ad:skills/baoyu-markdown-to-html/SKILL.md",
+  "repository": "JimLiu/baoyu-skills",
+  "source_url": "https://github.com/JimLiu/baoyu-skills/blob/5792c7dc8d09a28d6969e8970166c5eb090ce6ad/skills/baoyu-markdown-to-html/SKILL.md",
+  "source_path": "skills/baoyu-markdown-to-html/SKILL.md",
+  "source_commit": "5792c7dc8d09a28d6969e8970166c5eb090ce6ad",
+  "retrieved_at": "2026-11-04T18:32:55.434132+00:00",
+  "source_git_blob_sha": "8372edd262ac803b109a70dddaf2d0d8bb15aee0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 27273,
+  "discovery_origins": [
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/baoyu-markdown-to-html/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "baoyu-markdown-to-html",
+  "description": "Converts Markdown to styled HTML with WeChat-compatible themes. Supports code highlighting, math, Mermaid (rendered to PNG via headless Chrome), PlantUML, footnotes, alerts, infographics, and optional bottom citations for external links. Use when user asks for \"markdown to html\", \"convert md to html\", \"md 转 html\", \"微信外链转底部引用\", or needs styled HTML output from markdown.",
+  "sha256": "b0493c0e2d9cf71a8195653f13da711c5b4c2c4cdb0ee48053cbcaeddcb6bcba",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/JimLiu/baoyu-skills/5792c7dc8d09/skills/baoyu-markdown-to-html/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/baoyu-markdown-to-html/scripts/bun.lock",
+      "sha256": "663e82b6d0728cb3f5b4f585c3c3fa0d651df95a75661b71efe0803651d2a14b",
+      "source_git_blob_sha": "2d4a9d485c5252f2b241905ea35b1d6f21b8ea7a",
+      "source_git_mode": "100644",
+      "bytes": 23718
+    },
+    {
+      "source_path": "skills/baoyu-markdown-to-html/scripts/main.test.ts",
+      "sha256": "8122be8e38a227478c9aa62c9db4596951279c149828935a282667a936848185",
+      "source_git_blob_sha": "a14ec7c87959e8111d6120caa23bed1b236514b2",
+      "source_git_mode": "100644",
+      "bytes": 3587
+    },
+    {
+      "source_path": "skills/baoyu-markdown-to-html/scripts/main.ts",
+      "sha256": "fc21350d369415012db91fe66f2a2b28578cc3450eadcebf7123ce8a0a6e0bac",
+      "source_git_blob_sha": "4aa6bb4cbb25cd508807b1e742f2a56fe6eb6b27",
+      "source_git_mode": "100644",
+      "bytes": 12398
+    },
+    {
+      "source_path": "skills/baoyu-markdown-to-html/scripts/package.json",
+      "sha256": "2265564c1e99c81c3487f8f346fcf7dbef7e663c218cc0377843d1f3841a01bf",
+      "source_git_blob_sha": "4c26f3ff51ab209958b0771433d52cf7c9286141",
+      "source_git_mode": "100644",
+      "bytes": 170
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

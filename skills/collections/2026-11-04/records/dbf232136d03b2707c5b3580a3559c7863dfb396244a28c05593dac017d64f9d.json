@@ -1,0 +1,85 @@
+{
+  "id": "aaron-he-zhu/aaron-marketing-skills@9c0598510f283625f82c981225253b349a05f1d9:email/deliver/inbox-placement-monitor/SKILL.md",
+  "repository": "aaron-he-zhu/aaron-marketing-skills",
+  "source_url": "https://github.com/aaron-he-zhu/aaron-marketing-skills/blob/9c0598510f283625f82c981225253b349a05f1d9/email/deliver/inbox-placement-monitor/SKILL.md",
+  "source_path": "email/deliver/inbox-placement-monitor/SKILL.md",
+  "source_commit": "9c0598510f283625f82c981225253b349a05f1d9",
+  "retrieved_at": "2026-11-04T17:23:02.020387+00:00",
+  "source_git_blob_sha": "2c12d14cb8b73088db885b803fc76266c044d244",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3067,
+  "discovery_origins": [
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "inbox-placement-monitor",
+  "description": "Use when the user asks to \"track where my emails are actually landing after I send\", \"read my seed-list inbox vs spam vs promotions results\", \"trend my Gmail Postmaster / Microsoft SNDS reputation\", or \"did placement drop after my last send\"; produces a per-provider inbox/spam/promotions placement read, a domain/IP reputation trend from Postmaster + SNDS, a send-over-send delta with named regressions, and a reusable SEND-S placement snapshot on your own exported telemetry. Not for the pre-send SPF/DKIM/DMARC auth pre-flight — use deliverability-qa; not for computing the EQS or running the vetoes — use email-quality-auditor. 邮件收件箱落点监测/收件箱vs垃圾邮件/Postmaster声誉趋势",
+  "sha256": "b0f49e00e37d220c5a429e4c02c6a8af48a36c892103242b0c0242a59e2e7760",
+  "candidate_categories": [
+    "information",
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "email/deliver/email-quality-auditor/SKILL.md",
+    "email/deliver/send-experiment-designer/SKILL.md",
+    "email/setup/deliverability-qa/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/aaron-he-zhu/aaron-marketing-skills/9c0598510f28/email/deliver/inbox-placement-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "CONNECTORS.md",
+      "sha256": "68001b6af3f0fdf15f4110f7db7a09b557c5ffbc35553d59a93e78289f953809",
+      "source_git_blob_sha": "237af94597c19013e985c47b642566e6f906de1b",
+      "source_git_mode": "100644",
+      "bytes": 58308
+    },
+    {
+      "source_path": "SECURITY.md",
+      "sha256": "324743c5bf447d990888f816fbe286ac8953d28401f8f02d199ceb08f4852720",
+      "source_git_blob_sha": "0c8a79aa701b9b155a9286d62dcdf7d1b045a717",
+      "source_git_mode": "100644",
+      "bytes": 25720
+    },
+    {
+      "source_path": "email/deliver/inbox-placement-monitor/references/placement-telemetry-checklist.md",
+      "sha256": "a8b805c1c633862d360b544007480be3500053e0331cd9491a4665addb278d8d",
+      "source_git_blob_sha": "af28ed1f9e19ee53a30d6e64935ec7daaf5d840e",
+      "source_git_mode": "100644",
+      "bytes": 3810
+    },
+    {
+      "source_path": "email/nurture/email-sequence-designer/references/send-control.md",
+      "sha256": "907b65e5cd8475090f39a46bec8f70ae052389161dc9b749b6662f10378b2c5a",
+      "source_git_blob_sha": "5ab9864446173561773dc1ac2be6a147b9c84a95",
+      "source_git_mode": "100644",
+      "bytes": 2990
+    },
+    {
+      "source_path": "references/send-benchmark.md",
+      "sha256": "7ac0765f58f3438da1c413647c9dfd7cabec0d8e206507b199116af2e0258fe6",
+      "source_git_blob_sha": "4ff4a2ff8f2f77ebf8fb32bf3dded70405a87a7e",
+      "source_git_mode": "100644",
+      "bytes": 8982
+    },
+    {
+      "source_path": "references/skill-contract.md",
+      "sha256": "9e6ef5e4e51a46bcb5335d453bf1d448f150a3ac2358554f67dd156eac26b0ff",
+      "source_git_blob_sha": "83f23fa37f0194d05460ca8f22dff775d7f20ed5",
+      "source_git_mode": "100644",
+      "bytes": 15927
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

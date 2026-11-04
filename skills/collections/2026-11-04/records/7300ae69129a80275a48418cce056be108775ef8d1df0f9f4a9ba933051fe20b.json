@@ -1,0 +1,68 @@
+{
+  "id": "JantonioFC/skillsbank@512bb7e8cc67c53699d7697edf4376d0f4d64007:plugins/antigravity-awesome-skills-claude/skills/claude-monitor/SKILL.md",
+  "repository": "JantonioFC/skillsbank",
+  "source_url": "https://github.com/JantonioFC/skillsbank/blob/512bb7e8cc67c53699d7697edf4376d0f4d64007/plugins/antigravity-awesome-skills-claude/skills/claude-monitor/SKILL.md",
+  "source_path": "plugins/antigravity-awesome-skills-claude/skills/claude-monitor/SKILL.md",
+  "source_commit": "512bb7e8cc67c53699d7697edf4376d0f4d64007",
+  "retrieved_at": "2026-11-04T16:37:19.171610+00:00",
+  "source_git_blob_sha": "87198b276f9258113c18da86e5a9ffe05399c8b5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "claude-monitor",
+  "description": "Monitor de performance do Claude Code e sistema local. Diagnostica lentidao, mede CPU/RAM/disco, verifica API latency e gera relatorios de saude do sistema.",
+  "sha256": "2bbafa57754f8bab4bda65f67c2d88d6bb019fab4bc765546330d9ecfb9eaf02",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/JantonioFC/skillsbank/512bb7e8cc67/plugins/antigravity-awesome-skills-claude/skills/claude-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/claude-monitor/scripts/api_bench.py",
+      "sha256": "4065dd1ffe493c6af10f129546a99c8ce61886b72ae8de2e34933d02a9d924e7",
+      "source_git_blob_sha": "f210af2e51c94b644e8bc9949ba521fb9ccd9df7",
+      "source_git_mode": "100644",
+      "bytes": 7796
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/claude-monitor/scripts/config.py",
+      "sha256": "d7c1ee0c5c32822a52a510b227c0a534f9657b54bf2031eb8cebfd5942cd93f2",
+      "source_git_blob_sha": "1919a7fa12410141e3b2a7cba43bb10e7a184967",
+      "source_git_mode": "100644",
+      "bytes": 1565
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/claude-monitor/scripts/health_check.py",
+      "sha256": "d48b5544865ea586457671d840533706682c4f6eab2a9c3eb0fd55ac75cc9a98",
+      "source_git_blob_sha": "5a6b96e2f5a65ce615b86e26fbbe91c1bdbbd307",
+      "source_git_mode": "100644",
+      "bytes": 12640
+    },
+    {
+      "source_path": "plugins/antigravity-awesome-skills-claude/skills/claude-monitor/scripts/monitor.py",
+      "sha256": "dbae2698d8d7bb1b21c113b992353aabe33eb8f4f9802335c28f4b6ed396b704",
+      "source_git_blob_sha": "651fcd506cd490d653de58f5f526101a96a0f055",
+      "source_git_mode": "100644",
+      "bytes": 10415
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

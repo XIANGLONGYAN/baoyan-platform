@@ -1,0 +1,68 @@
+{
+  "id": "Nero1688/claude-academic-skills@f05579525cc7d2daaa61608e101499f291a72c1c:skills/academic-poster/SKILL.md",
+  "repository": "Nero1688/claude-academic-skills",
+  "source_url": "https://github.com/Nero1688/claude-academic-skills/blob/f05579525cc7d2daaa61608e101499f291a72c1c/skills/academic-poster/SKILL.md",
+  "source_path": "skills/academic-poster/SKILL.md",
+  "source_commit": "f05579525cc7d2daaa61608e101499f291a72c1c",
+  "retrieved_at": "2026-11-04T15:42:39.459996+00:00",
+  "source_git_blob_sha": "a3988b50cb4565b86f7b1c4e94eb03d69d70bdb1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "skills.sh:expansion-2:planning:deadline tracker",
+    "skills.sh:expansion-2:planning:申请时间线"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-poster",
+  "description": "學術研討會海報產生器。把論文或研究摘要轉成可印刷的學術海報:A0/A1 直式橫式、傳統三欄式或 Better Poster 主發現放大式兩種版式哲學、視覺層級(10秒-1分鐘-5分鐘三層閱讀動線)、出血與解析度印刷規格。產出 .pptx 單頁大版面(可直接送印或再編輯),圖表建議與 management-figure 銜接。適用:國內外研討會 poster session、系上成果展、競賽海報。觸發詞:海報、poster、研討會海報、poster session、學術海報、A0、海報設計、成果海報、poster 製作、印海報。與 academic-pptx/academic-slides 劃界:那兩個做『多頁簡報』,本 skill 做『單頁大版面海報』——閱讀情境完全不同(海報是無講者的自助閱讀+遠距吸睛)。與 management-figure 劃界:那個產統計圖,本 skill 決定圖在海報上怎麼擺;海報內的圖先用那個生成。",
+  "sha256": "b56737f3214f1920956fa4c885c214865a65ea1327ad6b34b3c7fc3c85396ad9",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Nero1688/claude-academic-skills/f05579525cc7/skills/academic-poster/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/academic-poster/ATTRIBUTION.md",
+      "sha256": "b56f8391f9f1fdc506aa8aa26f6d46d536a4925f37d10df9c3e07dcbf2a05085",
+      "source_git_blob_sha": "d83be4789e8b94b1325714660d69900c237831c2",
+      "source_git_mode": "100644",
+      "bytes": 5508
+    },
+    {
+      "source_path": "skills/academic-poster/references/poster-layout.md",
+      "sha256": "a1fa093c3465c1ad0c574f50382e5fe4e28c6d9869f8e6c7941de60c853333e4",
+      "source_git_blob_sha": "e49f150531f7f68a89e7e7eb5c3d2995bc71a26e",
+      "source_git_mode": "100644",
+      "bytes": 4980
+    },
+    {
+      "source_path": "skills/academic-poster/scripts/poster_scaffold.py",
+      "sha256": "b7f63e8af944997c0e2255e2f8c02505391482e0d0286d4df187acc3ee4bdad4",
+      "source_git_blob_sha": "67b61bf2a13e4ce781c10b85bee3d4c2f846f598",
+      "source_git_mode": "100644",
+      "bytes": 25967
+    },
+    {
+      "source_path": "skills/academic-poster/templates/poster-spec.json",
+      "sha256": "c2fdf1b5298fd82ad4b5a087583dff3fbba78e2797049e0f1dd5bd10840e4b71",
+      "source_git_blob_sha": "d9b7fd68ed32441bd7c2618fff84ebd1809a7781",
+      "source_git_mode": "100644",
+      "bytes": 3972
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

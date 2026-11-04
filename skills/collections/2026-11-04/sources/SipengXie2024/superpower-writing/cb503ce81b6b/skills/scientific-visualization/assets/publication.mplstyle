@@ -1,0 +1,72 @@
+# Generic CS publication-quality matplotlib style
+# Usage: plt.style.use('publication.mplstyle')
+#
+# Use when no specific venue style applies. Tuned for clean line plots that
+# embed cleanly into LaTeX as PDFs.
+
+# Figure
+figure.dpi: 100
+figure.facecolor: white
+figure.autolayout: False
+figure.constrained_layout.use: True
+figure.figsize: 3.5, 2.5
+
+# Font (sans-serif at sizes that survive 3.5 in column-width)
+font.size: 8
+font.family: sans-serif
+font.sans-serif: Arial, Helvetica, DejaVu Sans
+
+# Embed fonts in PDF / PS so submission portals don't flag Type 3
+pdf.fonttype: 42
+ps.fonttype: 42
+
+# Axes
+axes.linewidth: 0.8
+axes.labelsize: 9
+axes.titlesize: 9
+axes.labelweight: normal
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: True
+axes.spines.bottom: True
+axes.edgecolor: black
+axes.labelcolor: black
+axes.axisbelow: True
+axes.grid: False
+axes.prop_cycle: cycler('color', ['0F4D92', 'B64342', '8BCF8B', '42949E', '767676'])
+
+# Ticks
+xtick.major.size: 3
+xtick.minor.size: 2
+xtick.major.width: 0.8
+xtick.minor.width: 0.6
+xtick.labelsize: 7
+xtick.direction: out
+ytick.major.size: 3
+ytick.minor.size: 2
+ytick.major.width: 0.8
+ytick.minor.width: 0.6
+ytick.labelsize: 7
+ytick.direction: out
+
+# Lines
+lines.linewidth: 1.5
+lines.markersize: 4
+lines.markeredgewidth: 0.5
+
+# Legend
+legend.fontsize: 7
+legend.frameon: False
+legend.loc: best
+
+# Save
+savefig.dpi: 600
+savefig.format: pdf
+savefig.bbox: tight
+savefig.pad_inches: 0.05
+savefig.transparent: False
+savefig.facecolor: white
+
+# Image
+image.cmap: viridis
+image.aspect: auto

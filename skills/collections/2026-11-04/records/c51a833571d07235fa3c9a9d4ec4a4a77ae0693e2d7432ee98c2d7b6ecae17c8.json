@@ -1,0 +1,117 @@
+{
+  "id": "ukeSJTU/agents@ac5f7269c796d0fee765f47771ab681b4c1d6ae5:skills/pdf-read/SKILL.md",
+  "repository": "ukeSJTU/agents",
+  "source_url": "https://github.com/ukeSJTU/agents/blob/ac5f7269c796d0fee765f47771ab681b4c1d6ae5/skills/pdf-read/SKILL.md",
+  "source_path": "skills/pdf-read/SKILL.md",
+  "source_commit": "ac5f7269c796d0fee765f47771ab681b4c1d6ae5",
+  "retrieved_at": "2026-11-04T15:52:20.618163+00:00",
+  "source_git_blob_sha": "971ff0cda3a4c8979e489c6eea9ea97099448fac",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-read",
+  "description": "Read, review, summarize, search, compare, or answer questions about PDF files. Use this skill whenever the user attaches, names, or refers to a PDF and wants its native text, tables, images, charts, formulas, layout, or page-specific evidence understood—even when they only ask for a summary or a factual answer. This is a read-only, no-OCR skill: never create, edit, merge, annotate, fill, decrypt by bypass, or otherwise modify PDFs.",
+  "sha256": "ed14a95b8f5688b401db0a9331566c9198f489befce316ee293e6e2b7d500b63",
+  "candidate_categories": [
+    "information",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ukeSJTU/agents/ac5f7269c796/skills/pdf-read/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pdf-read/references/exceptions.md",
+      "sha256": "3479a742305979ce8b8331ffce693465cf1a90032e760db2fd32616e381b8e49",
+      "source_git_blob_sha": "4b574d01ecedcd80d5f82396b61c4031a3eb5375",
+      "source_git_mode": "100644",
+      "bytes": 1845
+    },
+    {
+      "source_path": "skills/pdf-read/references/runtime.md",
+      "sha256": "8b9989124ab04712a66fc69bf0efc343bf5ad56c7d1c12b7641f5ca3f80ca2dc",
+      "source_git_blob_sha": "050aaff649fe39843b6916d9aba56175021cd795",
+      "source_git_mode": "100644",
+      "bytes": 2702
+    },
+    {
+      "source_path": "skills/pdf-read/references/tables.md",
+      "sha256": "3672388a3a46f97e34f53f910f2d0781610af7445e271b97406ff31c24e576bb",
+      "source_git_blob_sha": "6004d02c7e8d478a50b526ca360b066cc2d6a0dc",
+      "source_git_mode": "100644",
+      "bytes": 1648
+    },
+    {
+      "source_path": "skills/pdf-read/references/text.md",
+      "sha256": "7409268db6883b7786324c269e339ac6d2d93f94ad348b09a4318cf071506f4b",
+      "source_git_blob_sha": "aae6a79de31e0266c826068639a6f1b05552727b",
+      "source_git_mode": "100644",
+      "bytes": 2624
+    },
+    {
+      "source_path": "skills/pdf-read/references/visuals.md",
+      "sha256": "ce7c793436600ec44989f708cc771f1666d221f4dd1d9765236db37b498f19a3",
+      "source_git_blob_sha": "f75d1608bf7d2b924329adfee72ca4a8fb5476eb",
+      "source_git_mode": "100644",
+      "bytes": 2340
+    },
+    {
+      "source_path": "skills/pdf-read/scripts/_common.py",
+      "sha256": "df55827299182823ce4a921ca9bb86699295f00e6f1cdcb7fb37ac7b60c4e028",
+      "source_git_blob_sha": "f2741c1fbcb3ac183f61ee5f50af294574e9b0f2",
+      "source_git_mode": "100644",
+      "bytes": 4959
+    },
+    {
+      "source_path": "skills/pdf-read/scripts/extract_images.py",
+      "sha256": "868621dd17a2802134ddbfad6828ab3eb21a8e94883202b64e8b5d97f8e618f9",
+      "source_git_blob_sha": "a9a1055b82901f861c9ccbcbcaa68a7e5c30f5ba",
+      "source_git_mode": "100644",
+      "bytes": 3877
+    },
+    {
+      "source_path": "skills/pdf-read/scripts/extract_tables.py",
+      "sha256": "a4c8fec0778efff65c93dc4aff9422247d36800548e00d8c69c87a7d485820ef",
+      "source_git_blob_sha": "156b624c10315a012f3cda5363a7d99a4e679daa",
+      "source_git_mode": "100644",
+      "bytes": 3966
+    },
+    {
+      "source_path": "skills/pdf-read/scripts/extract_text.py",
+      "sha256": "9eecec1b9b9cc83e2d196bd78a0cd81aca585897092e1fd50f2405913f14118e",
+      "source_git_blob_sha": "d0a0c614784d2bcd9aa645944b5631d24bf952ce",
+      "source_git_mode": "100644",
+      "bytes": 3509
+    },
+    {
+      "source_path": "skills/pdf-read/scripts/inspect_pdf.py",
+      "sha256": "1ee4f4aa2e15de6189764ec210e396d2009c85dba32817c69ede076f3f130f60",
+      "source_git_blob_sha": "c60d7582f237bbcdcdc3f17ffab51f37903c24a1",
+      "source_git_mode": "100644",
+      "bytes": 3448
+    },
+    {
+      "source_path": "skills/pdf-read/scripts/render_pages.py",
+      "sha256": "f454065d8d6793a9f9db9bed45939e6a4dc5e27e64c63eee658a8af6539792c7",
+      "source_git_blob_sha": "bb586e49d2a0884596f020919a61d13253d70a41",
+      "source_git_mode": "100644",
+      "bytes": 3513
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

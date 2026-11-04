@@ -1,0 +1,136 @@
+{
+  "id": "oaustegard/claude-skills@4884ed18fd6fdea32a1805c42ef7b0619d133634:searching-codebases/SKILL.md",
+  "repository": "oaustegard/claude-skills",
+  "source_url": "https://github.com/oaustegard/claude-skills/blob/4884ed18fd6fdea32a1805c42ef7b0619d133634/searching-codebases/SKILL.md",
+  "source_path": "searching-codebases/SKILL.md",
+  "source_commit": "4884ed18fd6fdea32a1805c42ef7b0619d133634",
+  "retrieved_at": "2026-11-04T16:25:40.761561+00:00",
+  "source_git_blob_sha": "7cc56092d93fa0c00bd91a995af870577c5e838d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 158,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "searching-codebases",
+  "description": "Binding-resolved Python symbol queries via pyright — every true caller (--refs), the real definition (--def), or an inferred signature (--hover) of a .py symbol, excluding the same-named false positives text search cannot tell apart. Use when a task needs ALL callers or users of a named Python symbol and grep would over-match. Python only, and only for the caller/definition question: measured 2026-07-04 on real issue-localization tasks, plain ripgrep tied or beat the semantic and indexed-regex tiers at 4-60x less wall-clock, so those tiers survive below without being a default.",
+  "sha256": "3658c49c783396e93c7c977195e312bfa59085a17a7ecf7d5094216fc5b41517",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/oaustegard/claude-skills/4884ed18fd6f/searching-codebases/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "searching-codebases/CHANGELOG.md",
+      "sha256": "46ca422db06b884b4706fddf28dda29171ea05cd814554f4f68a41f666d7d568",
+      "source_git_blob_sha": "be361f04af23c227b67b3e5674390ca382581d75",
+      "source_git_mode": "100644",
+      "bytes": 3655
+    },
+    {
+      "source_path": "searching-codebases/README.md",
+      "sha256": "9d3950a24a61c2446a39230e7677d2f831f97ae0b36684af215ee6a8dca965cf",
+      "source_git_blob_sha": "bc6c6153c26701738317d01bf0753d275d116cf3",
+      "source_git_mode": "100644",
+      "bytes": 1959
+    },
+    {
+      "source_path": "searching-codebases/scripts/code_rag.py",
+      "sha256": "7a4af1d0966c807ce65a5e46907da73737fdabee552d8b05ecb302213cc60f7b",
+      "source_git_blob_sha": "2ae0bdca09d941e924082ec9ebb4c0be6b942471",
+      "source_git_mode": "100644",
+      "bytes": 20857
+    },
+    {
+      "source_path": "searching-codebases/scripts/context.py",
+      "sha256": "ee88fa30f0709e8881669a08215fd864f646a97d2b75e2ebd0aaf7dbc158fd9b",
+      "source_git_blob_sha": "ce08bc3b44709aa33887601a1b67dbff78bc8e12",
+      "source_git_mode": "100644",
+      "bytes": 6501
+    },
+    {
+      "source_path": "searching-codebases/scripts/lsp_refs.py",
+      "sha256": "4495165dd5923c14b5ac235da2e2b674f0695e09b87d2254267e754bca018304",
+      "source_git_blob_sha": "fce5a9b691172c3fee5a329c5a9e7ca52d628336",
+      "source_git_mode": "100644",
+      "bytes": 18881
+    },
+    {
+      "source_path": "searching-codebases/scripts/ngram_index.py",
+      "sha256": "ec354ba60c47fa71a9949e6bf7390afb4d2afd08d7dea756a4229b08e1832f2a",
+      "source_git_blob_sha": "dceeb76028505c4372de69e7d562c362c888e275",
+      "source_git_mode": "100644",
+      "bytes": 21247
+    },
+    {
+      "source_path": "searching-codebases/scripts/resolve.py",
+      "sha256": "046263c11e2d736c2dcba1cd904897ab4cb748b42e716de52637fcc41c0b1908",
+      "source_git_blob_sha": "4bf53a23eb70aeb1cb5886d2a1636d4e7c58ef83",
+      "source_git_mode": "100644",
+      "bytes": 4585
+    },
+    {
+      "source_path": "searching-codebases/scripts/search.py",
+      "sha256": "aaf71b7e0f11db922c6713004dc74a13fd6f764de64fc23160d6cdcc84270b71",
+      "source_git_blob_sha": "abea79d26804a40447af76d5d498855ab19f885b",
+      "source_git_mode": "100644",
+      "bytes": 13106
+    },
+    {
+      "source_path": "searching-codebases/scripts/sparse_ngrams.py",
+      "sha256": "381aed2335fbac3c046e3203de30ae94c93904c58324893a7ed5f6d2eaf3ddcd",
+      "source_git_blob_sha": "a856846f0a0fad16f380b8f801cda12b8683a35b",
+      "source_git_mode": "100644",
+      "bytes": 6239
+    },
+    {
+      "source_path": "searching-codebases/tests/fixture/pkg/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "searching-codebases/tests/fixture/pkg/models.py",
+      "sha256": "e59db23e6956322ad8bde482e5deb6eb827af7aed482f033a681871d91e4ae8d",
+      "source_git_blob_sha": "e46990c2eef7c986d742166dbcd6114b92ad5b77",
+      "source_git_mode": "100644",
+      "bytes": 188
+    },
+    {
+      "source_path": "searching-codebases/tests/fixture/pkg/other.py",
+      "sha256": "e443e8e3e9e40cd9424dc61c2eb6f3c7b3c4cc7abe6bb6e445f30427e540060c",
+      "source_git_blob_sha": "dc6bbf73dff17e7de7fa1cee4343f01de7885b1c",
+      "source_git_mode": "100644",
+      "bytes": 62
+    },
+    {
+      "source_path": "searching-codebases/tests/fixture/pkg/service.py",
+      "sha256": "7dc5d6779274c3dc5d91f9461e628df109ff2be8b8148defe6b57913a9167d8e",
+      "source_git_blob_sha": "44a50dff40292e84208650f96e45797d2c71b61f",
+      "source_git_mode": "100644",
+      "bytes": 125
+    },
+    {
+      "source_path": "searching-codebases/tests/test_lsp_refs.py",
+      "sha256": "1d44fb04e5b917db02b805af132b52e4224e31969df84ecafbc4ea95666db13f",
+      "source_git_blob_sha": "b5b058beb9dd84d9a813769203ed4ac29da54c61",
+      "source_git_mode": "100644",
+      "bytes": 5595
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,71 @@
+{
+  "id": "findinfinitelabs/chuuk@5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd:.claude/skills/chuukese-language-processing/SKILL.md",
+  "repository": "findinfinitelabs/chuuk",
+  "source_url": "https://github.com/findinfinitelabs/chuuk/blob/5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd/.claude/skills/chuukese-language-processing/SKILL.md",
+  "source_path": ".claude/skills/chuukese-language-processing/SKILL.md",
+  "source_commit": "5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd",
+  "retrieved_at": "2026-11-04T16:29:57.559179+00:00",
+  "source_git_blob_sha": "42d62b92e50accf09e153499ddf62f1f9c28e9e2",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".claude/skills/scripture-reference-parsing/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "chuukese-language-processing",
+  "description": "Specialized processing for Chuukese language text including tokenization, accent handling, cultural context preservation, and language-specific patterns. Use when working with Chuukese text, translation tasks, or when building language models for this Micronesian language.",
+  "sha256": "72f43b89c3c91738f2ee8aa79d835127fb291e92a94a40a4675a3795c198968c",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/intelligent-text-chunking/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/findinfinitelabs/chuuk/5289d3a4f5ac/.claude/skills/chuukese-language-processing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "app.py",
+      "sha256": "0866abf475866ae388347e3074c3cb3c76719d4e116da021b0bce394626a916c",
+      "source_git_blob_sha": "0140617bd7f4b3e82019d9ee99dbd4ea460b8f5c",
+      "source_git_mode": "100644",
+      "bytes": 276862
+    },
+    {
+      "source_path": "src/translation/llm_trainer.py",
+      "sha256": "faae2fc84462acfb9d81ff48f58b43adf0c4847b2ee303ddb657df27fef134f1",
+      "source_git_blob_sha": "f06447bd7b32733908ee932f152cdaf79a023810",
+      "source_git_mode": "100644",
+      "bytes": 12895
+    },
+    {
+      "source_path": "src/utils/intelligent_chunker.py",
+      "sha256": "12dd3136e56da9e07bb37dcba1589800219f14b046ba9700f1dd83accf584933",
+      "source_git_blob_sha": "a064816ed3edef87963ebc94315aef251204e69e",
+      "source_git_mode": "100644",
+      "bytes": 25361
+    },
+    {
+      "source_path": "src/utils/scripture_parser.py",
+      "sha256": "013894bc6e0375fd3ebbad0f7eed440b82625c3e441054798c287d37653fd3a7",
+      "source_git_blob_sha": "4ee0f9ac5fdbba217320e8b35155c2b2df831c6a",
+      "source_git_mode": "100644",
+      "bytes": 8083
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,85 @@
+{
+  "id": "asgeirtj/system_prompts_leaks@79447393f49792cf0b77ccd9ec03af302d0c8eb2:Meta/muse-agent/skills/travel-planning/SKILL.md",
+  "repository": "asgeirtj/system_prompts_leaks",
+  "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/Meta/muse-agent/skills/travel-planning/SKILL.md",
+  "source_path": "Meta/muse-agent/skills/travel-planning/SKILL.md",
+  "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
+  "retrieved_at": "2026-11-04T15:31:48.790743+00:00",
+  "source_git_blob_sha": "b04f1045d911a3d584521380708bee96aafe6f6e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 70752,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "travel_planning",
+  "description": "Use this skill when an active or proposed trip needs planning, logistics, feasibility, entry or transit checks, itinerary work, or investigation of an airport process, immigration, ground transport, a transfer, or fast-track service, even for a narrow question with no booking intent. Route a bounded flight, hotel, restaurant, event, or other item ready for live availability or booking directly to Booking. Skip this skill for a stable travel fact alone or flight status.",
+  "sha256": "36467e52c830c0cbc5c532f0d9a7fdc4fcf0c0ece6296b90c67853c4b0f4988d",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "CC0-1.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/Meta/muse-agent/skills/travel-planning/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Meta/muse-agent/skills/travel-planning/eval/scenarios.yaml",
+      "sha256": "4198618817dee08aeeda520e5ed0b113aaeb0e17b4e9e04b35db3dc4af1bcccb",
+      "source_git_blob_sha": "0ded950659c8bbc45fabfc844de4b806e1c604ae",
+      "source_git_mode": "100644",
+      "bytes": 26072
+    },
+    {
+      "source_path": "Meta/muse-agent/skills/travel-planning/references/booking-handoff.md",
+      "sha256": "d7fed79a9b752938da3664b3d266e837a547cf0797b8617d98b2648fdf67fe79",
+      "source_git_blob_sha": "6d4cd118a5d12e554fcffce6474ef4ac526e187d",
+      "source_git_mode": "100644",
+      "bytes": 7464
+    },
+    {
+      "source_path": "Meta/muse-agent/skills/travel-planning/references/flight-itinerary-discovery.md",
+      "sha256": "bc4171714cfbefd43bfc915f88543bcbfcd6713644f3dae6c5a34df424913f8e",
+      "source_git_blob_sha": "205d67859b86c91ef9147677b16f836e11d792ee",
+      "source_git_mode": "100644",
+      "bytes": 4164
+    },
+    {
+      "source_path": "Meta/muse-agent/skills/travel-planning/references/operational-itinerary.md",
+      "sha256": "8967c79ed7f0b6a60d61612d31484c03741caec48db1eb23547761b86cd55f73",
+      "source_git_blob_sha": "bea7610e876852e3d5669adc82abe28e4fade38e",
+      "source_git_mode": "100644",
+      "bytes": 13299
+    },
+    {
+      "source_path": "Meta/muse-agent/skills/travel-planning/references/planning-kickoff.md",
+      "sha256": "108b11f46915659e5e5a363f8401b2d14331e25b69f39adc51829342e2c17524",
+      "source_git_blob_sha": "a934c02445f7bd3bfbd63d013caff0f0ef263af1",
+      "source_git_mode": "100644",
+      "bytes": 6955
+    },
+    {
+      "source_path": "Meta/muse-agent/skills/travel-planning/references/travel-fact-verification.md",
+      "sha256": "9b267e45bc3da4a1e019b494df4b7546ac4a8511cb7a034ebaf4c48ace79c69f",
+      "source_git_blob_sha": "c03e21035fb9c69ce602c9e53c48ba490f532f73",
+      "source_git_mode": "100644",
+      "bytes": 4068
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

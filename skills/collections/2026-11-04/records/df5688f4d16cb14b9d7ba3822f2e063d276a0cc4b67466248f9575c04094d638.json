@@ -1,0 +1,87 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:ra-qm-team/skills/gdpr-dsgvo-expert/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/ra-qm-team/skills/gdpr-dsgvo-expert/SKILL.md",
+  "source_path": "ra-qm-team/skills/gdpr-dsgvo-expert/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:59:05.043463+00:00",
+  "source_git_blob_sha": "b0ce5b88e0a1f79fac9ed3307f058f4b6d8f7a8c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "gdpr-dsgvo-expert",
+  "description": "Use for GDPR or DSGVO work: scanning a codebase for privacy risks, writing a DPIA or tracking data subject requests against the Art. 12(3) deadline. Runs gdpr_compliance_checker.py, dpia_generator.py and data_subject_rights_tracker.py; final calls go to the DPO.",
+  "sha256": "876a33677ea55d1c3d14f25cd33d02ac5c8fb29f86776a26714c2838e342c77d",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/ra-qm-team/skills/gdpr-dsgvo-expert/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ra-qm-team/skills/gdpr-dsgvo-expert/references/dpia_methodology.md",
+      "sha256": "61a12d5fc062de4b8c6cf2c619b1ea196b564efd790f8bf6907c2a2ddda8c1cd",
+      "source_git_blob_sha": "d2040554d1018658dcd3905d815dd8ae610980ad",
+      "source_git_mode": "100644",
+      "bytes": 10999
+    },
+    {
+      "source_path": "ra-qm-team/skills/gdpr-dsgvo-expert/references/gdpr_audit_playbook.md",
+      "sha256": "4e8b185f3cf38b3db7a348dcdebb0f136aac951bf9fe09f4927e1a92660d32c7",
+      "source_git_blob_sha": "83a2b09f8d2aa1d304f9b42f51d445cf86869a58",
+      "source_git_mode": "100644",
+      "bytes": 10677
+    },
+    {
+      "source_path": "ra-qm-team/skills/gdpr-dsgvo-expert/references/gdpr_compliance_guide.md",
+      "sha256": "553c7b24b429d956a4e656fccdda3464692a58599b757dc2a90f3e72e1346c0a",
+      "source_git_blob_sha": "c176958df926bbe614eb6da2cb9901cae4a95974",
+      "source_git_mode": "100644",
+      "bytes": 9114
+    },
+    {
+      "source_path": "ra-qm-team/skills/gdpr-dsgvo-expert/references/german_bdsg_requirements.md",
+      "sha256": "c61e760afb31faa8712420ac1d9b32e31f6ad94c1d5d44325330d2d7f7f39691",
+      "source_git_blob_sha": "8cc00529b64254acacbd43f6efc2c68ed8e3711d",
+      "source_git_mode": "100644",
+      "bytes": 8866
+    },
+    {
+      "source_path": "ra-qm-team/skills/gdpr-dsgvo-expert/scripts/data_subject_rights_tracker.py",
+      "sha256": "18c29eb6190557b06cffaa02e2db9153f9999a478ade611c31c86eb359eccef1",
+      "source_git_blob_sha": "d0e6cde794b19c9652bd01bc7a80eef7ae6220f4",
+      "source_git_mode": "100644",
+      "bytes": 20318
+    },
+    {
+      "source_path": "ra-qm-team/skills/gdpr-dsgvo-expert/scripts/dpia_generator.py",
+      "sha256": "d2d8b7608d576bde6485fd4cb4e7ec86e8ec982b1712186b9bb2cd88dfb8d78c",
+      "source_git_blob_sha": "e57baebb6f1a38bd767a2eef41ac90c6d59fb184",
+      "source_git_mode": "100644",
+      "bytes": 20683
+    },
+    {
+      "source_path": "ra-qm-team/skills/gdpr-dsgvo-expert/scripts/gdpr_compliance_checker.py",
+      "sha256": "3c63d2562eaae91a4235f83a2ba0a41ba95f2417c996f26e9c2b39a035450faf",
+      "source_git_blob_sha": "2888db2241f740b21b536da578d6cedd3a28df52",
+      "source_git_mode": "100644",
+      "bytes": 15467
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

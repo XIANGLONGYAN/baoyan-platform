@@ -1,0 +1,68 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Data Analysis/meta-forest-model-plot/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Data Analysis/meta-forest-model-plot/SKILL.md",
+  "source_path": "scientific-skills/Data Analysis/meta-forest-model-plot/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:08:03.448484+00:00",
+  "source_git_blob_sha": "08ef22880a1dc9a00064c23ac0e445403591240d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "meta-forest-model-plot",
+  "description": "Generate forest plots for meta-analysis of survival data. Input is a CSV file containing study names, HR and 95% confidence intervals, output forest plot PNG and data table CSV. Supports both R and Python scripts.",
+  "sha256": "a7806e32a32fefa7d94eb065d883288f757f6de239dc00632a312e844fb3f720",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Data Analysis/meta-forest-model-plot/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-forest-model-plot/meta-forest-model-plot_audit_result_v2.json",
+      "sha256": "3d0adc178df9295369ca1eb6e0eaeede607ef8701eee98102d488b1e055f4e69",
+      "source_git_blob_sha": "5327557b955acf54ae650d4f00d28c77cb07cf61",
+      "source_git_mode": "100644",
+      "bytes": 12146
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-forest-model-plot/scripts/forest_survival.R",
+      "sha256": "ac9b0e20c4c66733b00e0772b042d8d50a799c01113d1eff63b274f95cbf6ea5",
+      "source_git_blob_sha": "7456d7aee57e43ad42f21fcc37428e262769b780",
+      "source_git_mode": "100644",
+      "bytes": 5784
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-forest-model-plot/scripts/forest_survival.py",
+      "sha256": "b04f6783c512067ab384a534d4de217d7b9b189142561063f63247e27c4702ef",
+      "source_git_blob_sha": "8d72a276076abcd92be50cf7e66cdc8534a97199",
+      "source_git_mode": "100644",
+      "bytes": 10212
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-forest-model-plot/scripts/validate_skill.py",
+      "sha256": "7d717cda0a1829aff8ec0e62e5e5b7d9efd953686f4cf847791d829b84e255cb",
+      "source_git_blob_sha": "6eaa9aad4bb46ed42c5c0bbaeee7072c9253caa6",
+      "source_git_mode": "100644",
+      "bytes": 679
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

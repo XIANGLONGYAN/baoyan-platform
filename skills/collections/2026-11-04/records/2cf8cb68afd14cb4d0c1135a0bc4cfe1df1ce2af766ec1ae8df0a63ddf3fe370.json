@@ -1,0 +1,57 @@
+{
+  "id": "ZJU-REAL/Easel@5c12e42e9019d276368130b52385b770749ffa6f:skills/builtin/skill-publish-scheduler/SKILL.md",
+  "repository": "ZJU-REAL/Easel",
+  "source_url": "https://github.com/ZJU-REAL/Easel/blob/5c12e42e9019d276368130b52385b770749ffa6f/skills/builtin/skill-publish-scheduler/SKILL.md",
+  "source_path": "skills/builtin/skill-publish-scheduler/SKILL.md",
+  "source_commit": "5c12e42e9019d276368130b52385b770749ffa6f",
+  "retrieved_at": "2026-11-04T15:31:36.521725+00:00",
+  "source_git_blob_sha": "11c1fd6bda2d2a4055e487226c3a98755a9e66af",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 4406,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "skill-publish-scheduler",
+  "description": "批量定时发布排期：管理\"内容 × 平台 × 发布时间\"的排期表，导入排期、查看队列、计算到期项、 到期派发给各平台发布 SKILL、回填状态。当用户说\"定时发布\"\"批量发布\"\"排期发布\"\"发布队列\" \"按计划发\"\"这几条按时间自动发\"\"发布排期表\"\"到点发布\"时使用。调度逻辑纯脚本，实际发布委派平台 SKILL。",
+  "sha256": "7bbe48636fe304855c1467b11d88c0b3a0130ce4f3197090946846840e5b1dc0",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/Easel/5c12e42e9019/skills/builtin/skill-publish-scheduler/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/builtin/skill-publish-scheduler/EASEL-META.md",
+      "sha256": "ec036c6d29b73105a7ea4801f6080e428cf8920d60762d52fdbb14417d227a06",
+      "source_git_blob_sha": "cd3c7f24cd39cbcd14de0fcba982328db2c75dff",
+      "source_git_mode": "100644",
+      "bytes": 553
+    },
+    {
+      "source_path": "skills/builtin/skill-publish-scheduler/scripts/publish_queue.py",
+      "sha256": "018321e521dd844eaeae63bd689573d4aa9786f7a463ee594b5fda351fa29f4a",
+      "source_git_blob_sha": "0b5c68f41cff8e7a77454a5a85b68bbc0d26479e",
+      "source_git_mode": "100644",
+      "bytes": 11569
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

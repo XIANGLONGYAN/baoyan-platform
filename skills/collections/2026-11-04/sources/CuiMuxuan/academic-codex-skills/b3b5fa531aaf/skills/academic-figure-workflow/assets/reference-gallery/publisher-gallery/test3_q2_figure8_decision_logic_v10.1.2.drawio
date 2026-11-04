@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" pages="1"><diagram id="fig4_v813" name="Figure 4 Decision Logic">
+    <mxGraphModel dx="1163" dy="823" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fbfdff;gradientColor=#f3f8fb;strokeColor=#d5dde6;strokeWidth=2;fontFamily=Times New Roman;fontSize=16;" value="" vertex="1">
+          <mxGeometry height="426" width="966" x="345" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="HroYsKOr8RWq7PCvwXv_-21" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontFamily=Times New Roman;fontSize=16;" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fontColor=#0f172a;align=center;verticalAlign=middle;spacing=8;fillColor=#e8f0fb;gradientColor=#ffffff;strokeColor=#5c677d;fontFamily=Times New Roman;fontSize=16;" value="Step 1&lt;br&gt;Identify the dominant design&lt;br&gt;constraint&lt;br&gt;&lt;br&gt;Soluble peak load?&lt;br&gt;Hydrophobic trace odor?&lt;br&gt;Mixed fluctuating spectrum?" vertex="1">
+          <mxGeometry height="195" width="200" x="350" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="HroYsKOr8RWq7PCvwXv_-22" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontFamily=Times New Roman;fontSize=16;" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fontColor=#0f172a;align=center;verticalAlign=middle;spacing=8;fillColor=#eaf7ef;gradientColor=#ffffff;strokeColor=#5c677d;fontFamily=Times New Roman;fontSize=16;" value="Step 2&lt;br&gt;Assign the functional split&lt;br&gt;&lt;br&gt;Front-end peak shaving&lt;br&gt;Bulk removal&lt;br&gt;Trace polishing" vertex="1">
+          <mxGeometry height="195" width="200" x="600" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="HroYsKOr8RWq7PCvwXv_-23" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;fontFamily=Times New Roman;fontSize=16;" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fontColor=#0f172a;align=center;verticalAlign=middle;spacing=8;fillColor=#fff4d8;gradientColor=#ffffff;strokeColor=#5c677d;fontFamily=Times New Roman;fontSize=16;" value="Step 3&lt;br&gt;Locate the most likely&lt;br&gt;failure point&lt;br&gt;&lt;br&gt;Shock-load upset&lt;br&gt;Bio-instability&lt;br&gt;Wet breakthrough&lt;br&gt;Byproduct accumulation" vertex="1">
+          <mxGeometry height="195" width="200" x="850" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="HroYsKOr8RWq7PCvwXv_-24" edge="1" parent="1" source="7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;fontFamily=Times New Roman;fontSize=16;" target="12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fontColor=#0f172a;align=center;verticalAlign=middle;spacing=8;fillColor=#f7e8ee;gradientColor=#ffffff;strokeColor=#5c677d;fontFamily=Times New Roman;fontSize=16;" value="Step 4&lt;br&gt;Rank candidate routes with&lt;br&gt;TEA / LCA filters&lt;br&gt;&lt;br&gt;Energy, chemicals, footprint,&lt;br&gt;secondary waste, robustness" vertex="1">
+          <mxGeometry height="195" width="200" x="1100" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fontColor=#0f172a;align=center;verticalAlign=middle;spacing=8;fillColor=#f5f7fa;gradientColor=#ffffff;strokeColor=#b0b8c4;fontFamily=Times New Roman;fontSize=16;" value="Hybrid design is selected by matching constraints to unit roles,&lt;br&gt;then filtering the surviving routes through lifecycle burden and operability." vertex="1">
+          <mxGeometry height="60" width="500" x="577.5" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fontColor=#0f172a;align=center;verticalAlign=middle;spacing=8;fillColor=#E7EFF9;gradientColor=#ffffff;strokeColor=#5c677d;fontFamily=Times New Roman;fontSize=16;" value="Scrubbing + biology&lt;br&gt;for H&lt;sub&gt;2&lt;/sub&gt;S / NH&lt;sub&gt;3&lt;/sub&gt;-rich&lt;br&gt;humid shock loads" vertex="1">
+          <mxGeometry height="100" width="200" x="350" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fontColor=#0f172a;align=center;verticalAlign=middle;spacing=8;fillColor=#DFF0E3;gradientColor=#ffffff;strokeColor=#5c677d;fontFamily=Times New Roman;fontSize=16;" value="Biology + adsorption&lt;br&gt;for biodegradable bulk load&lt;br&gt;with odor-active residuals" vertex="1">
+          <mxGeometry height="100" width="200" x="602" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fontColor=#0f172a;align=center;verticalAlign=middle;spacing=8;fillColor=#fff1cb;gradientColor=#ffffff;strokeColor=#5c677d;fontFamily=Times New Roman;fontSize=16;" value="Adsorption concentration&lt;br&gt;+ RCO / RTO&lt;br&gt;for large-flow dilute VOCs" vertex="1">
+          <mxGeometry height="100" width="200" x="850" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;shadow=1;fontColor=#0f172a;align=center;verticalAlign=middle;spacing=8;fillColor=#f7e1e7;gradientColor=#ffffff;strokeColor=#5c677d;fontFamily=Times New Roman;fontSize=16;" value="Advanced oxidation&lt;br&gt;+ biology&lt;br&gt;for difficult mixed odorants" vertex="1">
+          <mxGeometry height="100" width="200" x="1100" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="13" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4d4d4d;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=16;" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4d4d4d;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=16;" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4d4d4d;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=16;" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

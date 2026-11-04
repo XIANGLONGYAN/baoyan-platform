@@ -1,0 +1,51 @@
+{
+  "id": "Research-Equality/RE-paper-writing@4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f:skills/citation-management/SKILL.md",
+  "repository": "Research-Equality/RE-paper-writing",
+  "source_url": "https://github.com/Research-Equality/RE-paper-writing/blob/4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f/skills/citation-management/SKILL.md",
+  "source_path": "skills/citation-management/SKILL.md",
+  "source_commit": "4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f",
+  "retrieved_at": "2026-11-04T18:31:37.016330+00:00",
+  "source_git_blob_sha": "02efbccd9916668f1604c96725b54fcf7d6fc574",
+  "source_git_mode": "100644",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:citation management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "citation-management",
+  "description": "Manage BibTeX citations for LaTeX papers. Harvest missing citations from a draft using Semantic Scholar, validate cite keys against .bib files, deduplicate entries, and format bibliography. Use when working with references, BibTeX, or citations.",
+  "sha256": "7b8989d7de0ef40c78c8c19b79a9b4525d137d51614d16d496890b54915c09aa",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Research-Equality/RE-paper-writing/4aa7e40c5e1b/skills/citation-management/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/citation-management/scripts/harvest_citations.py",
+      "sha256": "1b5b0132f7df40ef41593d2980c59eca4f6c808629588f5e1e943ea42c40ebe4",
+      "source_git_blob_sha": "c59e490f6efa57f1e5959821dd2c1cd6be7a5bc6",
+      "source_git_mode": "100755",
+      "bytes": 9100
+    },
+    {
+      "source_path": "skills/citation-management/scripts/validate_citations.py",
+      "sha256": "0ae925925e911572bc36a9f5644c3bdb4e5f5533d426efe8f0943a0c0a48b6b0",
+      "source_git_blob_sha": "287af72d09d2b8bfde0dd299b43af76379be8d51",
+      "source_git_mode": "100755",
+      "bytes": 8039
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

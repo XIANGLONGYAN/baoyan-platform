@@ -1,0 +1,330 @@
+{
+  "id": "microsoft/hve-core@55352bb8e9f0622ff40f5c6afa80363adaf6b07f:.github/skills/experimental/copilot-otel-metrics/SKILL.md",
+  "repository": "microsoft/hve-core",
+  "source_url": "https://github.com/microsoft/hve-core/blob/55352bb8e9f0622ff40f5c6afa80363adaf6b07f/.github/skills/experimental/copilot-otel-metrics/SKILL.md",
+  "source_path": ".github/skills/experimental/copilot-otel-metrics/SKILL.md",
+  "source_commit": "55352bb8e9f0622ff40f5c6afa80363adaf6b07f",
+  "retrieved_at": "2026-11-04T15:40:33.499441+00:00",
+  "source_git_blob_sha": "b2d402279d6845d0ca72d0b72d3255bfb66e46c7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1603,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "copilot-otel-metrics",
+  "description": "Set up GitHub Copilot OpenTelemetry capture: configure the VS Code export settings, generate a local Grafana stack and dashboard, or generate the Azure collector, infrastructure, and dashboard for an organization.",
+  "sha256": "0a393c738fb012d801557db1154b4c6b7268c50e46e25a2724b692e91b196748",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/microsoft/hve-core/55352bb8e9f0/.github/skills/experimental/copilot-otel-metrics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/SECURITY.md",
+      "sha256": "5a83aa810d10e87151662c8e700528e974e257838233fc6db8dac473ce5cae11",
+      "source_git_blob_sha": "d53cb96e897eeae86f2fcfbb30e884068d8b879f",
+      "source_git_mode": "100644",
+      "bytes": 106851
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/README.md",
+      "sha256": "8c4fac088c643a908d3ea0c9367302c9a40af8b8133970bc967c83290b0b7beb",
+      "source_git_blob_sha": "91fdac2517730a587586225767c33d6b9e2747a2",
+      "source_git_mode": "100644",
+      "bytes": 10316
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/_input_policy.py",
+      "sha256": "bf349925d10a40e3cde8f8177ec8d3017013927f2cc049273055fee73a8d468d",
+      "source_git_blob_sha": "2b716814818b74fc1bc4720721eb2b1cc3259f49",
+      "source_git_mode": "100644",
+      "bytes": 11133
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/azure/README.md",
+      "sha256": "a7f6fb416840a99b56f761bba71c5c3d3cc77915ee86133c6b5924c0e1ccaae5",
+      "source_git_blob_sha": "f8504b9cb8e3854af5b28e26336b5d6f98dd9ccc",
+      "source_git_mode": "100644",
+      "bytes": 14793
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/azure/agent-host-relay/compose.yaml",
+      "sha256": "4c13e78f5696f1344450385c7533177d1895b59aa4e8dc6ec4099885530a874d",
+      "source_git_blob_sha": "59788e92723a03632a7c9e294c5dc744ccc424b4",
+      "source_git_mode": "100644",
+      "bytes": 2531
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/azure/agent-host-relay/otel-collector-config.yaml",
+      "sha256": "316ebf655cb8b45815866aa95fa5de4ae7198cdb495f76034cd2caba0ad594bd",
+      "source_git_blob_sha": "f48b199af71478e3b4282c5cd5ef6cfa5005aa6e",
+      "source_git_mode": "100644",
+      "bytes": 6760
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/azure/deploy.sh",
+      "sha256": "c28056ea00493d8c92c5cb414d959c36bf1838932a977ef007b00b99d253b9ba",
+      "source_git_blob_sha": "8e138e672c9b90d9e2de87fa5bf3f6d572e2bcc0",
+      "source_git_mode": "100644",
+      "bytes": 4139
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/azure/main.bicep",
+      "sha256": "9ef952974ab4650fe0a399f7b765f8c44ef7fcbdb133e9479f99303f2ca186a2",
+      "source_git_blob_sha": "f9e4557c91663afa1315755fa6f28a93aa898270",
+      "source_git_mode": "100644",
+      "bytes": 5136
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/azure/main.tf",
+      "sha256": "d857a92941aaebfa168dc94178cdf55b885a287321bb5a66cfb0478c368a002e",
+      "source_git_blob_sha": "1c0ac8a9a716453dba4cac56e06021e3a355c9a0",
+      "source_git_mode": "100644",
+      "bytes": 3503
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/azure/otel-collector-config.yaml",
+      "sha256": "4ed5b9e680636a313172f5349dad4ad720db50c6d17da58f4ea5b0313256b339",
+      "source_git_blob_sha": "64c6f2d1afcdecb4ceb7093b27a696d156b15f94",
+      "source_git_mode": "100644",
+      "bytes": 8141
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/azure/outputs.tf",
+      "sha256": "e0429d2ef3e9a82c969c4fda076101c7dbc949e4b0525009cb220f9d28bbcf02",
+      "source_git_blob_sha": "545ee5c2187d1b09394892258ff301ae73e217d0",
+      "source_git_mode": "100644",
+      "bytes": 836
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/azure/variables.tf",
+      "sha256": "fd298af0745d056d296428edd90f654ce90fa48ea3f8a17fbc8a82c8802cc769",
+      "source_git_blob_sha": "207acd32874e0a68527c7332d10f6aa3ac6d8496",
+      "source_git_mode": "100644",
+      "bytes": 1968
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/azure/versions.tf",
+      "sha256": "4ca7bd764f2be9a3f5574c1f130f07d9686089efa058c54a1a4ae67c0c416f57",
+      "source_git_blob_sha": "29201e4311cef93d2a295b744965f93b181ee9de",
+      "source_git_mode": "100644",
+      "bytes": 444
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/baseline.py",
+      "sha256": "e8879bf53f66c60aad85e1a3f7434e3a155cc9466aaf8061c60244d6caa83bda",
+      "source_git_blob_sha": "b9c7115365159a6f68faf466f68a4fcc56db18a0",
+      "source_git_mode": "100644",
+      "bytes": 7048
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/compose.yaml",
+      "sha256": "9743b1d7cd55cdda1548674ff517cabce06eb1516055309d1409019526b877a7",
+      "source_git_blob_sha": "a3017b006169f8ef4b2f0082da329bf5eb1340ae",
+      "source_git_mode": "100644",
+      "bytes": 5247
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/dashboards/copilot-otel-azure.json",
+      "sha256": "cbf1861ba7c7fd89ea85cf3256c1c90cfe908b6f1c95c60586266ab4ef3e1ff0",
+      "source_git_blob_sha": "f35cd452713247735403fcf5ab2c10fb90e111a2",
+      "source_git_mode": "100644",
+      "bytes": 10331
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/dashboards/copilot-otel.json",
+      "sha256": "0b0ebdaec1b7326e377df983248f6edd0dbf784b0f285ebd10423e777bb96b33",
+      "source_git_blob_sha": "0cf7426be62b1bec2039d332ce0f4c538fdd2a0c",
+      "source_git_mode": "100644",
+      "bytes": 22998
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/inspect_metrics.py",
+      "sha256": "793fab6aebee36c166ecc79a131bacdc5e85df3307ca001a224f8e01cec9da18",
+      "source_git_blob_sha": "b9c72e904e449055b8bc0abcd325f58edcc75f06",
+      "source_git_mode": "100644",
+      "bytes": 3238
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/otel-collector-local.yaml",
+      "sha256": "a1f2b5dd53c37880e9dadef3dfbc2e5a7cce1d3cdb9547169da3ba04f73840f8",
+      "source_git_blob_sha": "736577b338214c75834661b1f3bfb666283f09f7",
+      "source_git_mode": "100644",
+      "bytes": 6294
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/settings_upsert.py",
+      "sha256": "a4f6ec4306800d43db4119dba3e11df3c3db1ceb7a3879b433cf4d1bce215eba",
+      "source_git_blob_sha": "4435741ae1cab96b93282467cfcf0249c77ecbf4",
+      "source_git_mode": "100644",
+      "bytes": 27445
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/validate_dashboard.py",
+      "sha256": "10e1a07f5bb529ab68b35c39d6815860386ace7d908e1b7687512c2d1b72d9dd",
+      "source_git_blob_sha": "44e183600842ca66dcb509c7078077111edabdd6",
+      "source_git_mode": "100644",
+      "bytes": 12963
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/examples/verify.py",
+      "sha256": "b82a727a4e48920b86ec6d73790c123691a08e7ddca0d113d2bdb2afab77042b",
+      "source_git_blob_sha": "fd171ebe23ba0d41c6915f44af91ab1da5453480",
+      "source_git_mode": "100644",
+      "bytes": 8950
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/pyproject.toml",
+      "sha256": "f91f89f6793e392040cc7f45ac714ece65fba5e676b97fa2ac45af7747bb0c17",
+      "source_git_blob_sha": "7f759e02bdff8994f5ebc52cc68b81a29e837af9",
+      "source_git_mode": "100644",
+      "bytes": 929
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/references/azure-capture.md",
+      "sha256": "2bbfeb96989b90fdcc5db053b5bfaedf5c009f0cad2c70bac8b7ec7b704f5612",
+      "source_git_blob_sha": "2dc279d0fa6fda4c620503817e48a66cb37fca44",
+      "source_git_mode": "100644",
+      "bytes": 19595
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/references/local-setup.md",
+      "sha256": "3a762f7b864360d4286d4abd61ecdb3669a086268c22de9160fb9e69076a2197",
+      "source_git_blob_sha": "9625a644570bd976d961794b7847fdc28c514b50",
+      "source_git_mode": "100644",
+      "bytes": 13741
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/references/local-stack.md",
+      "sha256": "a8d170e97f945c81918613f129f22bdb9e6df6bb35aac7c55ac8162b285bc318",
+      "source_git_blob_sha": "7ac56fccbda932a4a3846bb2411451dea46b5513",
+      "source_git_mode": "100644",
+      "bytes": 14069
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/references/org-distribution.md",
+      "sha256": "20140e54d1372483bb8a2fd2d7cea94ea1a788477616437aa86008dd38ad093c",
+      "source_git_blob_sha": "8f394a83e018fdefc7b00e3b11fd2aebed896e32",
+      "source_git_mode": "100644",
+      "bytes": 7133
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/references/verification.md",
+      "sha256": "3ba5e2216e4b9bee14c7fabe658a37008e727e33bad969f376901b40a48b1bf6",
+      "source_git_blob_sha": "64c5f4e7a9ff46ba5d96cbef88cadd6e71d88996",
+      "source_git_mode": "100644",
+      "bytes": 9322
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/_config_support.py",
+      "sha256": "7b72fbe18d6dab02a17f297d50937516171ba9a21922074220210b8e619b3523",
+      "source_git_blob_sha": "7a74db3d564a83b6f3c84e698729272da2d2cfa7",
+      "source_git_mode": "100644",
+      "bytes": 13445
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/corpus/0_empty",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/corpus/1_collector_config",
+      "sha256": "64a7969eee53cfb070c58381255d94c62dc4b94d02ef26cccb968704f23cb18e",
+      "source_git_blob_sha": "3c3ac9e92259d2339ad7eb93dead438f50e5ea0a",
+      "source_git_mode": "100644",
+      "bytes": 186
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/corpus/2_loopback_url",
+      "sha256": "a24ca14cb579dfb1a1caee6e03bbe16da0f6afee3a150f93a9c9f4d3d10e9a9e",
+      "source_git_blob_sha": "078c1133f1b00376f0bb82f31ec203f60100ea9b",
+      "source_git_mode": "100644",
+      "bytes": 40
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/corpus/3_settings_jsonc",
+      "sha256": "7b2043891f9dd63315500985e8bdbc7e86f1bebeb0b405a66b4ad14cfd1bb514",
+      "source_git_blob_sha": "7780b30c85863f8bf5dbb74abe4f30694d374c18",
+      "source_git_mode": "100644",
+      "bytes": 164
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/corpus/4_redaction_keys",
+      "sha256": "ffe7855bfb085395a312455f4193b45946238f2631ceb1ee71aa37b770416972",
+      "source_git_blob_sha": "69235ee1935776530530ebbd5d3b3368e604ab28",
+      "source_git_mode": "100644",
+      "bytes": 93
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/corpus/5_rejected_url",
+      "sha256": "833ae91631e343669c45adadd844aac4c169e762dad163dc882ad42838eae1a3",
+      "source_git_blob_sha": "1b8bcb5b38e12d9901e8e8a67a50aff798493629",
+      "source_git_mode": "100644",
+      "bytes": 51
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/fuzz_harness.py",
+      "sha256": "f7c5a5049cc96c73aa097c55c12660f7245d04250d528112f3e374e9dd112dba",
+      "source_git_blob_sha": "a4a43d78a2a5d1c48aa104a51f07a5e5917b45a0",
+      "source_git_mode": "100644",
+      "bytes": 3915
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/test_azure_templates.py",
+      "sha256": "327ef3c08b9bc0417f4c51780d9f7e457898b344ea269508644ebd913f8ba7b8",
+      "source_git_blob_sha": "2586789e9beafc524a4ffe71a2ce915a676d50f7",
+      "source_git_mode": "100644",
+      "bytes": 26895
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/test_collector_carriers.py",
+      "sha256": "449eaf02902fde4dd82a40ada36cfeefea342a0ef2e787dbbc41358f3c0177e5",
+      "source_git_blob_sha": "aa83a2afbaf85fe04a5e3ce26c92c6a8f9b30eee",
+      "source_git_mode": "100644",
+      "bytes": 62339
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/test_helpers.py",
+      "sha256": "200c313cdcf83c1bbd2962fb551e235c6cc2434433d7d42ecdd99c6a3a6c07e2",
+      "source_git_blob_sha": "c7fa4313bae0fc6e6d4b4bff39a3f82c2a87b9f3",
+      "source_git_mode": "100644",
+      "bytes": 46208
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/test_local_config.py",
+      "sha256": "646942b6518a91dc78c65fa31e1a185b7821d7ed40cdeaac7404150745895f1f",
+      "source_git_blob_sha": "b2a30323244247a4f9a538e10ce6db3a6e0dc4b6",
+      "source_git_mode": "100644",
+      "bytes": 24871
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/tests/test_settings_upsert.py",
+      "sha256": "3b0d3f6fc3612c27e58ff623b7fa06e9afbf55517918623aad39d94cd5fe7a24",
+      "source_git_blob_sha": "2c7db9618af93e9f9d698d13879c645c34cfd65d",
+      "source_git_mode": "100644",
+      "bytes": 43291
+    },
+    {
+      "source_path": ".github/skills/experimental/copilot-otel-metrics/uv.lock",
+      "sha256": "7fb229d6c6a0a09674934772d6207bd44358d06436ce76d0cbea4ef36166ccbd",
+      "source_git_blob_sha": "e249a9e2efd3d71543665089a52172e1844a761a",
+      "source_git_mode": "100644",
+      "bytes": 78338
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

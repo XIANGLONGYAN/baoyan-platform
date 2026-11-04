@@ -1,0 +1,63 @@
+{
+  "id": "EverMind-AI/Raven@05b7f9b14e0bfa33ed9f7e92e7c3b2a5f0281e0c:agents/raven-design/skills/deck-to-pptx/SKILL.md",
+  "repository": "EverMind-AI/Raven",
+  "source_url": "https://github.com/EverMind-AI/Raven/blob/05b7f9b14e0bfa33ed9f7e92e7c3b2a5f0281e0c/agents/raven-design/skills/deck-to-pptx/SKILL.md",
+  "source_path": "agents/raven-design/skills/deck-to-pptx/SKILL.md",
+  "source_commit": "05b7f9b14e0bfa33ed9f7e92e7c3b2a5f0281e0c",
+  "retrieved_at": "2026-11-04T15:36:12.369660+00:00",
+  "source_git_blob_sha": "d21cbfb18b8e6eb67e67b4e6e36efaa26a80eaff",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6020,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "deck-to-pptx",
+  "description": "Build a PowerPoint .pptx file with python-pptx, on this deployment, without the deck engine. Use when the deliverable is a .pptx on disk: presentation, deck, slides, pitch deck, keynote, report deck, 幻灯片, 演示文稿, 做一份 PPT, 出一个 pptx, 汇报材料. Carries what is specific to this deployment -- which tools exist, which parameters they take, and what the gates refuse -- and nothing a competent author already knows. Pairs with design-editorial-and-presentations, which owns content order and editorial judgement. Not for a deck bound to one of the packaged templates: that route runs on Raven-PPT and uses ppt-script-authoring.",
+  "sha256": "b970f8ecbc3a8b0237c1ed9bea6f3737ed179a877c0efc862c81c0a22e6804fd",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EverMind-AI/Raven/05b7f9b14e0b/agents/raven-design/skills/deck-to-pptx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agents/raven-design/skills/deck-to-pptx/references/assets.md",
+      "sha256": "2a7e0524e92989fe4a68f36894b278cd95390ff8b7dad5f5df28e54ba5bdfbff",
+      "source_git_blob_sha": "151dcf26be64d7f88782edde0c3987d9a4307a5f",
+      "source_git_mode": "100644",
+      "bytes": 10590
+    },
+    {
+      "source_path": "agents/raven-design/skills/deck-to-pptx/references/gates.md",
+      "sha256": "2f7021f77fdccc11c7dc283d6c62de5eb350da3fd013b1af7ac1c987801533c2",
+      "source_git_blob_sha": "89e0abfa4e05acc401f4dd998d0ef7bad633fae0",
+      "source_git_mode": "100644",
+      "bytes": 3588
+    },
+    {
+      "source_path": "agents/raven-design/skills/deck-to-pptx/references/layouts.md",
+      "sha256": "79672ae21f0932292399519b61494f0a2d7e5b02234a87390da107574a3360fc",
+      "source_git_blob_sha": "c9066bca59a591da1e614111a778136a44741f8b",
+      "source_git_mode": "100644",
+      "bytes": 11727
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,847 @@
+{
+  "id": "MiniMax-AI/minimax-code@3c21163c85a9684030cb147bfef48c6284fa3c46:packages/local-runtime/assets/skills/docx/SKILL.md",
+  "repository": "MiniMax-AI/minimax-code",
+  "source_url": "https://github.com/MiniMax-AI/minimax-code/blob/3c21163c85a9684030cb147bfef48c6284fa3c46/packages/local-runtime/assets/skills/docx/SKILL.md",
+  "source_path": "packages/local-runtime/assets/skills/docx/SKILL.md",
+  "source_commit": "3c21163c85a9684030cb147bfef48c6284fa3c46",
+  "retrieved_at": "2026-11-04T15:54:56.485825+00:00",
+  "source_git_blob_sha": "b65b1c930b5d0bd9431128fbbb5abcf73c2db086",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2172,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "docx",
+  "description": "Unified DOCX skill — create, template-apply, edit/fill, read, repair, and compare Word documents. Use for formal Word deliverables and DOCX diagnosis. Not for PDF/PPT or casual plain-text drafting.",
+  "sha256": "c9407f69ad99919bf9ecf79d306a86578c86c326ffc897f34ad28f143cf860af",
+  "candidate_categories": [
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "packages/local-runtime/assets/skills/docx/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "packages/local-runtime/assets/skills/docx/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/MiniMax-AI/minimax-code/3c21163c85a9/packages/local-runtime/assets/skills/docx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/.gitignore",
+      "sha256": "ec7f1104103454e8908002a0f9fed5219ccb795972350a2bf39cd13c1d55e932",
+      "source_git_blob_sha": "59072c51c478dec87e398591a28732be95d782fc",
+      "source_git_mode": "100644",
+      "bytes": 17
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/LICENSE",
+      "sha256": "8288840186d6d3d6a0b74395e17448c06160b38e796963c7745f579631b47b01",
+      "source_git_blob_sha": "53218a2ed6d176e4c189e0c2925aeea64996e348",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/assets/styles/academic_styles.xml",
+      "sha256": "367341503b9ff77c8f8809f4a1eb3e351b654cbaea2209b4fe305d734f714d9b",
+      "source_git_blob_sha": "85d1d06c850a89d3eb53f6f6ad715cf2c2c4f66e",
+      "source_git_mode": "100644",
+      "bytes": 7408
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/assets/styles/corporate_styles.xml",
+      "sha256": "d6216dce62323e626049172ea9c77447dfca2eb518fdf17c64d4f2239f1ef2b5",
+      "source_git_blob_sha": "5d7e2faf014b7c4de5522c69631508136f6c5652",
+      "source_git_mode": "100644",
+      "bytes": 8524
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/assets/styles/default_styles.xml",
+      "sha256": "f77d90d5c9a255a4adc351e655d2248da76c1bc01e1af6b7323e3d0e37fcddfc",
+      "source_git_blob_sha": "6efe7f83f83c96aa017c7ff4ff34be0645ebb7ed",
+      "source_git_mode": "100644",
+      "bytes": 12324
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/assets/xsd/aesthetic-rules.xsd",
+      "sha256": "8b27c5be75dd35242ceb695f1cacae4bc3a3e3da5d14bac1f4d269f1f5fe99bc",
+      "source_git_blob_sha": "91e39d50e542c87f90837733fabedffaace49ad4",
+      "source_git_mode": "100644",
+      "bytes": 25203
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/assets/xsd/business-rules.xsd",
+      "sha256": "b8ae8f3e9392e425a1222564a1fdbecaea7efd3a38017380f04e466ce97d762a",
+      "source_git_blob_sha": "7652c5299a6689aa5d644b999e90bf5ab58a6f87",
+      "source_git_mode": "100644",
+      "bytes": 5577
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/assets/xsd/common-types.xsd",
+      "sha256": "c176786f8f99b7ad3aaeead3c49bdd8b5b493a3b9de0076421a496a78abbf59a",
+      "source_git_blob_sha": "c3d4e0e9a86f56972af6b7269fb838fab4d04e51",
+      "source_git_mode": "100644",
+      "bytes": 5167
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/assets/xsd/wml-subset.xsd",
+      "sha256": "a4e968521906a0c1109d651bccf46a2551cc84debe7543f41f07e98bc23be69c",
+      "source_git_blob_sha": "6448731cdd009366e1eb33bc7bd12f655eaec5db",
+      "source_git_mode": "100644",
+      "bytes": 25735
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/acceptance-checklists/create.md",
+      "sha256": "463db99a814927ff90d01317bc0aa11f2cc5091ef22a78edd1907cb80b373098",
+      "source_git_blob_sha": "c12c03b5dbe941a98754b271c82837dca06a4dba",
+      "source_git_mode": "100644",
+      "bytes": 212
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/acceptance-checklists/edit.md",
+      "sha256": "b40fa121e7d5921c85ca80fce0e4cce9b99acdc9a3099740a40a791c7132e1fc",
+      "source_git_blob_sha": "cd0370da6415af0e0388a85650567a9a5cf34753",
+      "source_git_mode": "100644",
+      "bytes": 206
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/acceptance-checklists/layout-repair.md",
+      "sha256": "36bb904ef1820409569c6389f43fb797983d3d7dcb4000945378294ec2b7d8e0",
+      "source_git_blob_sha": "d60d5f0db7c37485e59e28a02d586e68e41babdb",
+      "source_git_mode": "100644",
+      "bytes": 212
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/acceptance-checklists/template.md",
+      "sha256": "9d992b0405799e8a0e708319aee1df87b12f26f8436d8d71a69ea156cd931131",
+      "source_git_blob_sha": "78b1b96637df64a609c12ea7befe87059c2942f7",
+      "source_git_mode": "100644",
+      "bytes": 193
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/acceptance.md",
+      "sha256": "b4c3faa16333256c0fb8011630057f144335a6134c26b842a234ae5f7fa36845",
+      "source_git_blob_sha": "fc6ecd76a8f6d90a20b53501e02218dcb392c549",
+      "source_git_mode": "100644",
+      "bytes": 4523
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/anti-patterns.md",
+      "sha256": "21d3ae91b31db49d7b617624ae60bf4f1cd3389b52ac1e15a053c1f873a874c3",
+      "source_git_blob_sha": "16c49c9192895d2d5cac055f46f506c772c6167c",
+      "source_git_mode": "100644",
+      "bytes": 663
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/backends.md",
+      "sha256": "3c3bf4187bbc8912227db0384e954dc7cdb17209c4cf1cb7a89855faff9ee2a3",
+      "source_git_blob_sha": "3e0e8758e31470a3542f48a51303406d47dc1fa5",
+      "source_git_mode": "100644",
+      "bytes": 4473
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/evidence.md",
+      "sha256": "481c5c894abf5da286cd53280a2f608139eda80749eb77d518504c80ff35beb9",
+      "source_git_blob_sha": "e48215581ca86dbf2ef964205ed6cb0364f8db83",
+      "source_git_mode": "100644",
+      "bytes": 2643
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/failure-taxonomy.md",
+      "sha256": "31767ce55b56581361f0becd8ba4e618d0ecfb8d2c1a59535112b622fbbe4acf",
+      "source_git_blob_sha": "a35531ff5115de957d599b01a1233b5dfa239f79",
+      "source_git_mode": "100644",
+      "bytes": 1682
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/index.md",
+      "sha256": "48cfc5aa4d7d8b5577c5cf7581ab01cc2169ed6ac442be276acc61a70d9fe01d",
+      "source_git_blob_sha": "7c86b993182addb684d50e5c8d5d4a67b54e7fda",
+      "source_git_mode": "100644",
+      "bytes": 1620
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/rendered-delivery.md",
+      "sha256": "1cadc863de32810414161dada46b1b89343bfc93e766b617af1164944d8a5083",
+      "source_git_blob_sha": "9a51b9f8069c5a466ef07a8bb4ebcb49fae52272",
+      "source_git_mode": "100644",
+      "bytes": 4788
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/router.md",
+      "sha256": "13399fe12685a66a1db7188e6d91bd963a3621cf98ffafb4f290eb93e916f01d",
+      "source_git_blob_sha": "4b8657076840c1234d3b568b6f7c8029ca72ce42",
+      "source_git_mode": "100644",
+      "bytes": 4338
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/tables-and-numbering.md",
+      "sha256": "c4e6a878f4b31875e38380d4d3237110555579cdc499c7134e7944891e2e87f1",
+      "source_git_blob_sha": "e6d9625f114b59d3ffe44a169c7816a9f4fa333f",
+      "source_git_mode": "100644",
+      "bytes": 866
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/task-apply-template.md",
+      "sha256": "258fb16e9a9679ef233a02ea3cae9b7e78b8ca18a0ca1c12a9d7b81b17dc42dd",
+      "source_git_blob_sha": "b8c39e9f346f61a36eb743e256bedd7d9c6b3dcc",
+      "source_git_mode": "100644",
+      "bytes": 5916
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/task-compare-two-docx.md",
+      "sha256": "9de3d91dcf6bf2560c8e9ae328ab75fdf32022ed58b42e8014415a598c33d6f8",
+      "source_git_blob_sha": "2689bfe5a1d99f4dda04140e78c73271c5f14117",
+      "source_git_mode": "100644",
+      "bytes": 1085
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/task-create.md",
+      "sha256": "99ee1e96b936c549cd1f90c443cf9cf9e7bca31d4d3bef18719df26ff3a16c1d",
+      "source_git_blob_sha": "6eef650256e439fdab777943d7bb149bdabb0d0d",
+      "source_git_mode": "100644",
+      "bytes": 5201
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/task-edit-fill.md",
+      "sha256": "a4a385595c6961f26830948d3ff290e769bfeb6ac413caad447d08109f12e52a",
+      "source_git_blob_sha": "fadc711d105b482dfcc7f6285ed378aa374a2713",
+      "source_git_mode": "100644",
+      "bytes": 2135
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/task-read-content.md",
+      "sha256": "1cf7b572160ee4518cbc0ed7e8c8e8298946ea24100f8460db3511b73df7cb6d",
+      "source_git_blob_sha": "60ae74981643160a9cf951fbe24eb7aba872f118",
+      "source_git_mode": "100644",
+      "bytes": 6297
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/task-read-rendered.md",
+      "sha256": "ac43496ffb96550daf808e0eef4f7d8a861519f39016493922a3fbd688a62de8",
+      "source_git_blob_sha": "ece391c75d0c082e7ecc38b0d0f7568aaa1d1547",
+      "source_git_mode": "100644",
+      "bytes": 2829
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/task-read-structure.md",
+      "sha256": "f76efd0efa71c0724a9f8296806d87ec25432361cf105d42f16e4b6192d8128d",
+      "source_git_blob_sha": "eff3705ee3a1d68daa69264bf389ac4de001befa",
+      "source_git_mode": "100644",
+      "bytes": 5214
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/task-repair-layout.md",
+      "sha256": "e534bcdfb829b5907c996fa1470da09386f405b257236c10e4e2eb42cf0f63d9",
+      "source_git_blob_sha": "61eafa666192f6c092b990da664d8f8f7486e3db",
+      "source_git_mode": "100644",
+      "bytes": 1859
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/template-dsl.md",
+      "sha256": "49a0e349459ee24fc5eda9e297725330d2f8def644b1e7c785893d518213ef02",
+      "source_git_blob_sha": "6dd9f1aa4a4f70f558497443dff12e9389d9108d",
+      "source_git_mode": "100644",
+      "bytes": 837
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/track-changes.md",
+      "sha256": "86e07c5fbb5fa6af9541dbafcab8d63f3d4a9011a201763b3970899dc375d58e",
+      "source_git_blob_sha": "31a39a8aedfaca201cc1cf3b37882ff46f3dfe25",
+      "source_git_mode": "100644",
+      "bytes": 525
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/docs/xml-patch-dsl.md",
+      "sha256": "e08037f0f952599eae15c28af7e13b91004a12463a4af8afc917aaa0a9b5bc3a",
+      "source_git_blob_sha": "78d86a147b3ad2bda95417c3663e4bfe30d38b71",
+      "source_git_mode": "100644",
+      "bytes": 781
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/cjk_typography.md",
+      "sha256": "ddc0b9e0984d43101da24b67df3d0603236b67fe46c8d0ecbc3c6bea7983afcd",
+      "source_git_blob_sha": "e468f10d48856a6396d3b9811629fc0c76762778",
+      "source_git_mode": "100644",
+      "bytes": 11927
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/cjk_university_template_guide.md",
+      "sha256": "986e44f5cf3ea4aa69b436c73581dca2d31ad130965269a934caf3838c9ff27d",
+      "source_git_blob_sha": "da4cfb01731944eed8fe75fb3221065b067fc67e",
+      "source_git_mode": "100644",
+      "bytes": 7901
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/comments_guide.md",
+      "sha256": "fe9150b84734844f3010561927436f6bc787fe46c4cf4d621abb330835d1ba38",
+      "source_git_blob_sha": "fa1249304ab8f74a45afea74507b0e0153b00829",
+      "source_git_mode": "100644",
+      "bytes": 6530
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/design_good_bad_examples.md",
+      "sha256": "e2c9331ed35b211f1239ed283abbac444c2a15347c710f01a97c33d0e952a079",
+      "source_git_blob_sha": "82b7c5077d1d735a6c16c3da7cd6b5290d573c00",
+      "source_git_mode": "100644",
+      "bytes": 30831
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/design_principles.md",
+      "sha256": "e9fe196ad16fecce988671cf8a8fc9ec3403e792530ee4c665370ddbc266ed20",
+      "source_git_blob_sha": "6d81dd3831e909d33c4d5aa312b76514e0dfe756",
+      "source_git_mode": "100644",
+      "bytes": 27641
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/openxml_element_order.md",
+      "sha256": "d9ab673ca87ffb2fc0586b77702bf339cdb3283edc540c2f450732746afe8ca1",
+      "source_git_blob_sha": "a84b5a2bd0f3c64efbf9016a458a2a1caf1364d6",
+      "source_git_mode": "100644",
+      "bytes": 10930
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/openxml_encyclopedia_part1.md",
+      "sha256": "598c5fbf357f536fd9f3bd1a1307be536f533495631981d9f7518751019490c9",
+      "source_git_blob_sha": "177182f5d29d499046c8804e6558f9e265d3cac9",
+      "source_git_mode": "100644",
+      "bytes": 140456
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/openxml_encyclopedia_part2.md",
+      "sha256": "c4adc5480fedaeee85e8963d09fd27914f731ce298b323df9133b9745679ecea",
+      "source_git_blob_sha": "3cf04760080c1bcb1f8261f6e2b8026db7077a9e",
+      "source_git_mode": "100644",
+      "bytes": 94465
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/openxml_encyclopedia_part3.md",
+      "sha256": "9e801e58c53b83f5988a23a533a0a5b0b3a80c6b3dea06b5a1ce902a685b2ba0",
+      "source_git_blob_sha": "04da2134c6a90f8e41635acf6d1f07e6a0ba37c4",
+      "source_git_mode": "100644",
+      "bytes": 121826
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/openxml_namespaces.md",
+      "sha256": "be2ecd2f84e02b2ba492d9c68fb4cf6cac3d016cc583425b73d4105c5464d02d",
+      "source_git_blob_sha": "f1d6afa52a8265d4f4a606e222b7bd82c7113899",
+      "source_git_mode": "100644",
+      "bytes": 5561
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/openxml_units.md",
+      "sha256": "ce480ab62cf78c045a04b0c8f9ef6400a5efaa33233ace8eb666f9cbe1f9acde",
+      "source_git_blob_sha": "50a6b07f6f9c601c18e91d3b42748eedcc3b8e30",
+      "source_git_mode": "100644",
+      "bytes": 2369
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/sample-patch-plans.json",
+      "sha256": "f1935df1e4ed5f396dcb1797bae2533706cd1bde2122dcbc46bf728415062b05",
+      "source_git_blob_sha": "14174c24678541f2db051484ef915673eb2590d6",
+      "source_git_mode": "100644",
+      "bytes": 402
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/sample-task-intents.json",
+      "sha256": "f5d133b5d04ae8e1d23905258a3d6017a8a4ba4fc50f08c67ce9842d7d3e5e9a",
+      "source_git_blob_sha": "4a1552162622d7bec09f4e38f96f53c0bd9e0203",
+      "source_git_mode": "100644",
+      "bytes": 267
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/sample-template-manifests.json",
+      "sha256": "b607603c29eec539ae46c88177185725a079c105fcfacaf078a8d279089d4c9a",
+      "source_git_blob_sha": "f059f15d9c8a8519c9cd2daf557db0497e2fea55",
+      "source_git_mode": "100644",
+      "bytes": 616
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/scenario_a_create.md",
+      "sha256": "4be8e1f88b2993a43b74854a78533233b385a84d5b3c1510be86bed2f6af567e",
+      "source_git_blob_sha": "4d1663e82c0920e441d4bee94cf40eb8b2fcaa71",
+      "source_git_mode": "100644",
+      "bytes": 7841
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/scenario_b_edit_content.md",
+      "sha256": "f04c35eec63b6e5df6b1b6d1a06a1feb26c920262686941ff705642c55e6cc4a",
+      "source_git_blob_sha": "8bd98a5f2915a88891c73024743ad3ca65e8ded1",
+      "source_git_mode": "100644",
+      "bytes": 7947
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/scenario_c_apply_template.md",
+      "sha256": "3602c5cad48ef0f3e2ed08113be2a7ce36e9b8cadb5987bc9a5a9f06e2f6d335",
+      "source_git_blob_sha": "fb74a0730fb4a607676d04386206d241307c8c36",
+      "source_git_mode": "100644",
+      "bytes": 18408
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/track_changes_guide.md",
+      "sha256": "57fa023f4a6db8b9225d56a7d5e17f3eb9fa05ddaac6f891033253f84f94b82f",
+      "source_git_blob_sha": "9bcfa34efb45dfa18e6ac73c5f2a7534f591ab9e",
+      "source_git_mode": "100644",
+      "bytes": 5323
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/troubleshooting.md",
+      "sha256": "70382108dcd419fd46b7c66cee4dfad7da82d378afe4f3bed74c60ffdb9d1caa",
+      "source_git_blob_sha": "a2f750ecb71143d0741568e32a9914a1a94d7a47",
+      "source_git_mode": "100644",
+      "bytes": 18963
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/typography_guide.md",
+      "sha256": "835f3549972f24b94b89eb08a86df932e5f957f322337fcd75e24cb3b06c0738",
+      "source_git_blob_sha": "039c99cc26648265d585d559419153ea56ebac33",
+      "source_git_mode": "100644",
+      "bytes": 10097
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/references/xsd_validation_guide.md",
+      "sha256": "8701f40304b3344c333ecfc52a0a7dae4a019a3e648cedef8723673833c0dc1a",
+      "source_git_blob_sha": "2dfad0ef814c963881e98df76e2b64cd0340e62e",
+      "source_git_mode": "100644",
+      "bytes": 5044
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/build_patch_plan.py",
+      "sha256": "f00aa4c7baccf85fcdcb9de811cf902c967000aef2665b3f988a746aac9a8781",
+      "source_git_blob_sha": "5b66c3de7c4368417d0e48a326f0f934b70d811c",
+      "source_git_mode": "100644",
+      "bytes": 1011
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/diff_docx_structure.py",
+      "sha256": "7e47b96f2a05a5dd3383b0c11e245af52fad404e03afdc75bdc8328ec49d0543",
+      "source_git_blob_sha": "3d565990939428225241847ae72cf0bc9a26ced7",
+      "source_git_mode": "100644",
+      "bytes": 2223
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/doc_to_docx.ps1",
+      "sha256": "022567e26bf8f545821c3b3be4a94efa9e3ff7c76317e882657fbb3942064b51",
+      "source_git_blob_sha": "e1d1e70c670c829681ecd8ed05ab3d3fd496a8e5",
+      "source_git_mode": "100644",
+      "bytes": 3251
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/doc_to_docx.sh",
+      "sha256": "9966b21215c82094efdd07cbeb36975307ebc5e15170c4694e9fa2a0f3645e8f",
+      "source_git_blob_sha": "a89ffab8462c5ab2c16ade53b33a967e9bb9fdef",
+      "source_git_mode": "100755",
+      "bytes": 872
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/docx_preview.ps1",
+      "sha256": "4be0505412626e5914040efbd7c3b089434ed17da79acc6ae7dccebb7a4652bc",
+      "source_git_blob_sha": "0f07a2964292d9268d9f29c55bc0a887656d3079",
+      "source_git_mode": "100644",
+      "bytes": 3237
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/docx_preview.sh",
+      "sha256": "3960b1a02b73aad32efaca316f98239079caf7993307540ed4cf4b8039e70ccd",
+      "source_git_blob_sha": "a20589e2271c2638d6d7b2a9c3cb5b6708a46616",
+      "source_git_mode": "100755",
+      "bytes": 836
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/docx_to_pdf.py",
+      "sha256": "68410cb7d944237a820e7fbd446d91e1fcda6f3c37c5e766641b7de3a2336c34",
+      "source_git_blob_sha": "cc4dbc8d8fa2701a6c611dce32ae477c3a68a2d0",
+      "source_git_mode": "100755",
+      "bytes": 2851
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Cli/MiniMaxAIDocx.Cli.csproj",
+      "sha256": "e197b05f263d6cc8e260b64cea52a7df5cbf011f9bc7b2a13700dd62269a0a46",
+      "source_git_blob_sha": "06c108de036e035b45909d8680986b8e35ca3e70",
+      "source_git_mode": "100644",
+      "bytes": 497
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Cli/Program.cs",
+      "sha256": "bea76cb9902984bd051d6292ea0a65d8cd57a29f76ea94e958766de1fd55275f",
+      "source_git_blob_sha": "99c0d9fda07a156d41806f3488246092f8947725",
+      "source_git_mode": "100644",
+      "bytes": 583
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Commands/AnalyzeCommand.cs",
+      "sha256": "b1d452ad764f4ea8ea106bb0e837adba53014e612c9166c71fb7aa9d72f0a019",
+      "source_git_blob_sha": "73a72b045bca6cd148ce7c90983870a2e513038b",
+      "source_git_mode": "100644",
+      "bytes": 6171
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Commands/ApplyTemplateCommand.cs",
+      "sha256": "934bc17f239a9bf478596312447c048b001b459ddd2db70010ca0314aed23675",
+      "source_git_blob_sha": "81b369fde4f355813baf94e3d65b0adbfabe3d11",
+      "source_git_mode": "100644",
+      "bytes": 12991
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Commands/CreateCommand.cs",
+      "sha256": "74382c607387fbf2036ee202696799f20b6bcf6a52a7670cc2fd0a01c4045449",
+      "source_git_blob_sha": "b53e4be0e6a8084e99ea4894cd90aca2bc9206bd",
+      "source_git_mode": "100644",
+      "bytes": 14530
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Commands/DiffCommand.cs",
+      "sha256": "218239b9325cde5b1955a6ce0237d1d6ac05ed6a006a340733767e59b575234f",
+      "source_git_blob_sha": "7241f044d271fb3847e5da2238fdbc2065463cd4",
+      "source_git_mode": "100644",
+      "bytes": 6097
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Commands/EditContentCommand.cs",
+      "sha256": "cc779ef7ddc364310ab942e231eb8cfc8c761beae8ae4e57b6134b8ce1702624",
+      "source_git_blob_sha": "c8bedca2111cf9b8e22f380eea76709e15c03b25",
+      "source_git_mode": "100644",
+      "bytes": 19780
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Commands/FixOrderCommand.cs",
+      "sha256": "0bdfd163069211eb17594504f4b61f26773a96c00182cb84a028df0a096b73f0",
+      "source_git_blob_sha": "588428883d0dd7ab266a20d616e8a53b8144c0d0",
+      "source_git_mode": "100644",
+      "bytes": 4495
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Commands/MergeRunsCommand.cs",
+      "sha256": "2dd5d519aa5e0cf9533448f63d89e6776b5b7019ffb34868a6c715741a389e66",
+      "source_git_blob_sha": "dbf997245bded4036e191aa3cc48e0e8a2127e44",
+      "source_git_mode": "100644",
+      "bytes": 4794
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Commands/ValidateCommand.cs",
+      "sha256": "856697852a5254b977d97f301a759e42a03b893f690fe88ede2c46a30f336480",
+      "source_git_blob_sha": "30901385db8aa9bed419de763730738dec8db288",
+      "source_git_mode": "100644",
+      "bytes": 4214
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/MiniMaxAIDocx.Core.csproj",
+      "sha256": "4ddcd866526db666fde0a01a973a6448ededb435eb492a9baaad1f87fe5564c4",
+      "source_git_blob_sha": "202662e516ad324006e5e30bc4955ddb212da249",
+      "source_git_mode": "100644",
+      "bytes": 425
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/OpenXml/CommentSynchronizer.cs",
+      "sha256": "a4454a6a493f011857a5d634a918e9e9a398556644d6706e57ac8eb4078de7f0",
+      "source_git_blob_sha": "4ef16c1f6aa288f303c25285f4c67917e60b1071",
+      "source_git_mode": "100644",
+      "bytes": 6476
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/OpenXml/ElementOrder.cs",
+      "sha256": "01620be46ba0dc6a7ae113c800181367b1da02070f661252d80187b051273c11",
+      "source_git_blob_sha": "70db9ee0eca55b4ed6e2984303dae76f49639457",
+      "source_git_mode": "100644",
+      "bytes": 4155
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/OpenXml/NamespaceConstants.cs",
+      "sha256": "8d8099f70cac3e8976b47ef34fec224b4bc92ee9ff8286483ef7315cfedeb467",
+      "source_git_blob_sha": "5a1581a016b32892c867865eb609213257f315b8",
+      "source_git_mode": "100644",
+      "bytes": 3584
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/OpenXml/RunMerger.cs",
+      "sha256": "6d90be5f4427c29eabd92a5709bbe7a0b0f6ab8177347575bc5e197a350e13c8",
+      "source_git_blob_sha": "2c9d4d387816f1bf617c9b325181f78826553df8",
+      "source_git_mode": "100644",
+      "bytes": 2630
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/OpenXml/StyleAnalyzer.cs",
+      "sha256": "8d45627608eaef19b7844c1bd8e6d8c8796bc0cbf5f9c50a47d85b45b61f8985",
+      "source_git_blob_sha": "d4be3cc3467bf08f161718821fd88e61dd4f489b",
+      "source_git_mode": "100644",
+      "bytes": 2999
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/OpenXml/TrackChangesHelper.cs",
+      "sha256": "a95da32c428f58d6fb76090de47679f0dc3ee0b9e9d1821cea7e778e0d3cccb3",
+      "source_git_blob_sha": "d468ad24756527ab5f211778c5fed26c597e7782",
+      "source_git_mode": "100644",
+      "bytes": 3032
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/OpenXml/UnitConverter.cs",
+      "sha256": "045038a1865d21cb11e32c74b7dc5152e03905e969ca892743c256840f2a1ee7",
+      "source_git_blob_sha": "981829b3e7fbbf62be8d7b0c4aa66812437c3854",
+      "source_git_mode": "100644",
+      "bytes": 1057
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/AestheticRecipeSamples.cs",
+      "sha256": "0f989de29fd8c80305e95a49aff23ed2d37662db5a4909064e55bb149a8c5e84",
+      "source_git_blob_sha": "54e4d16d9d366333c6bc20dcfc11a372337ecc69",
+      "source_git_mode": "100644",
+      "bytes": 77439
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/AestheticRecipeSamples_Batch1.cs",
+      "sha256": "e5b478f71abe1892064b5baec9c5d3d91b8e9e14e21a5ee98bdca7f543510cb6",
+      "source_git_blob_sha": "2527c3c60010e66970dd488f5a396d44deecab9e",
+      "source_git_mode": "100644",
+      "bytes": 38797
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/AestheticRecipeSamples_Batch2.cs",
+      "sha256": "f984ed0493762c12706e88295504fa2cced700d230a0de030d80e28cbc7e650f",
+      "source_git_blob_sha": "81fad0ddb5c145737181c3fdf930ddfed0c76897",
+      "source_git_mode": "100644",
+      "bytes": 43403
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/AestheticRecipeSamples_Batch3.cs",
+      "sha256": "e2e4ff1ecefcd9e984af4ac2b82c6cfda2b01e842812eb420c377a4921fb6f92",
+      "source_git_blob_sha": "c1e89c83e18fae683ca541ec24855bf16f44c335",
+      "source_git_mode": "100644",
+      "bytes": 45319
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/AestheticRecipeSamples_Batch4.cs",
+      "sha256": "6c0c370a2dc5b06e6ceb4f09333d15f043bb4314673740bd150d2d34fb13454f",
+      "source_git_blob_sha": "636814819da6ce2276ed4b6967fb45e58bb258dc",
+      "source_git_mode": "100644",
+      "bytes": 48195
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/CharacterFormattingSamples.cs",
+      "sha256": "8ba4c744d49d8fda7ab83ede9b4a56a8cf8399fe4a06fd9da99c4ec9c323a208",
+      "source_git_blob_sha": "d315cccc83ff372332042e9e4fa2b3917e097c34",
+      "source_git_mode": "100644",
+      "bytes": 47170
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/DocumentCreationSamples.cs",
+      "sha256": "de61eb9f72c76544d8bce8dceccb20d6b3abe5860c639632475ac34bba52ac39",
+      "source_git_blob_sha": "ab132439e8242788bc63206a2f744e8802f63d39",
+      "source_git_mode": "100644",
+      "bytes": 53409
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/FieldAndTocSamples.cs",
+      "sha256": "f41ec57ae8dc02c6aa153be78b84cfea4e985e1a1804fa03d8229f4d12a17b44",
+      "source_git_blob_sha": "df3c0c72e4552b0b4d5fc7ba6800c5a2d46bd1e6",
+      "source_git_mode": "100644",
+      "bytes": 26986
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/FootnoteAndCommentSamples.cs",
+      "sha256": "aace21251fd6a4aa5aa7b754d3eab3d291419641c1dad2350278ae64dc5e842c",
+      "source_git_blob_sha": "3c5898565717846a42a3a92ad0e4aa51c8155b5a",
+      "source_git_mode": "100644",
+      "bytes": 30838
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/HeaderFooterSamples.cs",
+      "sha256": "cd9159e70f31dff3d8b84f5324dbe61a7efea3e912b25b3e6401c1128625613e",
+      "source_git_blob_sha": "5b66b75f0163699fba3aa7f490d9db38881c3fc7",
+      "source_git_mode": "100644",
+      "bytes": 36291
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/ImageSamples.cs",
+      "sha256": "0fe5bbb7c810b6c99313c11829f72d01cc896d9c6e01909edcd1431b8e7c690e",
+      "source_git_blob_sha": "2a8dce7fae4317a730caac9f18c065d958d8fc6a",
+      "source_git_mode": "100644",
+      "bytes": 40191
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/ListAndNumberingSamples.cs",
+      "sha256": "5add16e53683f2bdeb1116ef4ed93292e338a21aee0fe9c44f852b59425b5b9b",
+      "source_git_blob_sha": "54f2c0e09a297906a574da95e6173ca8c52841cd",
+      "source_git_mode": "100644",
+      "bytes": 35239
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/ParagraphFormattingSamples.cs",
+      "sha256": "2fe44aa4461eafdb6d20f8e6f5480c217bf0bc54284ea025914f315f394c0258",
+      "source_git_blob_sha": "86270b73f58fbf1e20296d477238bbbbc18a453b",
+      "source_git_mode": "100644",
+      "bytes": 56837
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/StyleSystemSamples.cs",
+      "sha256": "9969263b78bb25a892b77ab3c9dc922bf536e5085ed9027b793ef08bdcd2e691",
+      "source_git_blob_sha": "2e8a39843f5444d89bb5c5bcd61a88ad954e508c",
+      "source_git_mode": "100644",
+      "bytes": 65653
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/TableSamples.cs",
+      "sha256": "cd8b5672b96b354a715c9d4e5ccf4582de61ead513f0b0668af86954176417e5",
+      "source_git_blob_sha": "8f03a912710bba8b1f26be9832ff0b14537ea522",
+      "source_git_mode": "100644",
+      "bytes": 51766
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Samples/TrackChangesSamples.cs",
+      "sha256": "067ecbc69bf70bece3f26553ddfb2452e166a570d73942dcc60c996b8fc52d6a",
+      "source_git_blob_sha": "5f258106dfd56ed54b43cc2407fd0d18ff889cf3",
+      "source_git_mode": "100644",
+      "bytes": 26780
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Typography/CjkHelper.cs",
+      "sha256": "eacdceed0103749ef34de8a32bdc1cc4df8c23dad360dce33e24ba626d733ebc",
+      "source_git_blob_sha": "64b11b10b455c648be730c8031bc29fa0b3131ca",
+      "source_git_mode": "100644",
+      "bytes": 1200
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Typography/FontDefaults.cs",
+      "sha256": "91aa2368bad387763f60e4b2156012dc699ed78eaacccc3e1e32dca95e1fc0f4",
+      "source_git_blob_sha": "5839dde2a96c8cb44171ad7f7aa27401ba69edd9",
+      "source_git_mode": "100644",
+      "bytes": 898
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Typography/PageSizes.cs",
+      "sha256": "6e95bb3f99d0b35e93ea55233e58cb1d6b4d947c0ca769ab01d983c9b78aef66",
+      "source_git_blob_sha": "7e0cc646c8c41de86446aad02fd5eb1ff5751642",
+      "source_git_mode": "100644",
+      "bytes": 979
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Validation/BusinessRuleValidator.cs",
+      "sha256": "173b07e0c24f4f5b64e145a90a2630a640e22b2afb6e092f75f3a5ec42197791",
+      "source_git_blob_sha": "0974a9472575e9747c617bf24f8c9e02e005c19a",
+      "source_git_mode": "100644",
+      "bytes": 9229
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Validation/GateCheckValidator.cs",
+      "sha256": "6f07ee9a1631d868e119313131b8cfc75a605ac6ba4046ebbae17d164f94d9d7",
+      "source_git_blob_sha": "811ac60c8272cecde44959ea1f44ea52d23f2466",
+      "source_git_mode": "100644",
+      "bytes": 5952
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Validation/ValidationResult.cs",
+      "sha256": "e992fec3bf1756869a523dfc22714f02f91639b5051f64567b76f89caa037d0f",
+      "source_git_blob_sha": "1c4350ebcb8878921a77c533d7f4f91930cea119",
+      "source_git_mode": "100644",
+      "bytes": 651
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.Core/Validation/XsdValidator.cs",
+      "sha256": "d6ca121941dcb906047f2c591eaf80f1e69bd8cd5c687a238c5b6f80f89f6a6d",
+      "source_git_blob_sha": "1b9a17ea377fffda5118d9efc593eecc572c6633",
+      "source_git_mode": "100644",
+      "bytes": 2175
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/dotnet/MiniMaxAIDocx.slnx",
+      "sha256": "145f185521c15cfc13a3cc1bd6ca5494132a88f5c242b1f0994c330faa9b2aeb",
+      "source_git_blob_sha": "a8f5a50fa42b4dd9a1d46216158214f8207b84ec",
+      "source_git_mode": "100644",
+      "bytes": 153
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/env_check.ps1",
+      "sha256": "3739be1bb87a2261342827533d96d9baf7220dee86e1ec0893cf43721e8556cf",
+      "source_git_blob_sha": "74b7e6dd919aaa1213f622761969b8965f1712a0",
+      "source_git_mode": "100644",
+      "bytes": 14392
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/env_check.sh",
+      "sha256": "1b55ee98786ac01a729459580242406ad26f439a2eba407a6cf76745b1ed6bc3",
+      "source_git_blob_sha": "4f8bf8045b7674b08b523f599d12032de81d96a5",
+      "source_git_mode": "100755",
+      "bytes": 12414
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/extract_docx_text.py",
+      "sha256": "2b6264fbff569aab1cd2455cb5440a7f922dd5adc940bd3d8b97122fdfd6472a",
+      "source_git_blob_sha": "15dc9dcff4a9ccd45c93adace4f060f1775b5fc8",
+      "source_git_mode": "100755",
+      "bytes": 40273
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/pack_docx.py",
+      "sha256": "62101fe0756fb4fb9581c480940740407247f53d182c77cd4d86b94e54ac1c52",
+      "source_git_blob_sha": "b311490021f128bc7f1bfa648ea0e3996da18db1",
+      "source_git_mode": "100644",
+      "bytes": 966
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/read_docx_structure.py",
+      "sha256": "2ebd5b74265577313249d97e0781a276549876b015add4a247ba075a19cb1977",
+      "source_git_blob_sha": "88b6d757651bd4279191e1cfd3bbeef330206da7",
+      "source_git_mode": "100755",
+      "bytes": 43193
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/render_docx_pages.py",
+      "sha256": "9f26155f105d61705f24b359acc1f261f8a21f85b206ea092577753e69023bb6",
+      "source_git_blob_sha": "ae4e10f794379043634340058975f3d247ddd857",
+      "source_git_mode": "100755",
+      "bytes": 4795
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/rendered_report.py",
+      "sha256": "b7828b6ff90c94169ef9b9d5b4ab7712df793144e92e92174bf567d9e76c4f5e",
+      "source_git_blob_sha": "c6e59bfbb9178808d253603f149d8dfe33570d74",
+      "source_git_mode": "100755",
+      "bytes": 26188
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/setup.ps1",
+      "sha256": "cf8cc43ba237cd070d39ffbdf5c641ea9aa54519271d4c65a9cbf250c3409d3b",
+      "source_git_blob_sha": "f882afa515343fc22fb3e518f88b02189d923038",
+      "source_git_mode": "100644",
+      "bytes": 23089
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/setup.sh",
+      "sha256": "62fa4b498a1ece9860c2645cbd1bef8b02184b20fb13951e8f963e1b179446b0",
+      "source_git_blob_sha": "8f145c870b7dfcf485bee25702520757a41e1bd6",
+      "source_git_mode": "100755",
+      "bytes": 15706
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/unpack_docx.py",
+      "sha256": "2c69bd5555b757ecd4784434cf0b5aff2dabe25e45f9c89440476e8bcaaf2ef3",
+      "source_git_blob_sha": "eb97249f0d49407e0f99dd90e01d3a9dc3f5aedb",
+      "source_git_mode": "100644",
+      "bytes": 816
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/validate_template_manifest.py",
+      "sha256": "544710a3ef82229b0f8413ee04246dcf7a28ed87e077f0aa6145f506c88ea8a9",
+      "source_git_blob_sha": "a627155554a1b7b82079e941f3c9b4b8717d1e7e",
+      "source_git_mode": "100644",
+      "bytes": 1999
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/docx/scripts/verify_anchor_atomicity.py",
+      "sha256": "8f4301c46cc03053c162e478779536a4af864e3971f672921033de56cb93f28c",
+      "source_git_blob_sha": "7dc7f34833ff23aeed53ce45a8127c6640110635",
+      "source_git_mode": "100644",
+      "bytes": 2691
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

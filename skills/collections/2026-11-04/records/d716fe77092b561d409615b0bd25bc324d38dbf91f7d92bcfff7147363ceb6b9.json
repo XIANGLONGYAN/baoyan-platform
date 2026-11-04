@@ -1,0 +1,114 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:project-management/team-communications/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/project-management/team-communications/SKILL.md",
+  "source_path": "project-management/team-communications/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:32:21.319298+00:00",
+  "source_git_blob_sha": "625bafaf69673f43630445745e8d4fb24af4fe44",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "team-communications",
+  "description": "Design a delivery team's communication system — channel routing, meeting-load reduction, status structure, escalation SLAs, timezone norms. Use when the calendar is full, updates go unread, or blockers surface late.",
+  "sha256": "bbaae88f86fc5e244096f2101a5afe5d1dd807f0251e3d07fb61f72514bb28e2",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/project-management/team-communications/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "project-management/team-communications/assets/communication_charter_template.md",
+      "sha256": "b2d4ba47ada21575618cdcd70b6affb04bfb16a53962b26ebe49605e179da57f",
+      "source_git_blob_sha": "cbbcd44f74573d9504a44f76e9ed57fe1b74f57a",
+      "source_git_mode": "100644",
+      "bytes": 4322
+    },
+    {
+      "source_path": "project-management/team-communications/assets/sample_calendar.json",
+      "sha256": "3ca3accccd3deebad6b176bc63ff756465ba28ce765712d763b71a6ed22464b7",
+      "source_git_blob_sha": "c86cc52b4a5e8ec95f8312f38ba1e72e41912b8b",
+      "source_git_mode": "100644",
+      "bytes": 3760
+    },
+    {
+      "source_path": "project-management/team-communications/assets/sample_messages.json",
+      "sha256": "99c67f07d9d611aed4fb0fa97066746778845ea4816ba1ebfba363cd7a35337a",
+      "source_git_blob_sha": "e525981272cccf989352c99e87e68ec8f0045b4a",
+      "source_git_mode": "100644",
+      "bytes": 2384
+    },
+    {
+      "source_path": "project-management/team-communications/assets/sample_status_update.json",
+      "sha256": "2389e308a4ec55c3ddf19ae8549388f855bba80b226ab0bf9a81c728de476d6d",
+      "source_git_blob_sha": "df6c3018f5e11fea6a267709459e1a755530800f",
+      "source_git_mode": "100644",
+      "bytes": 914
+    },
+    {
+      "source_path": "project-management/team-communications/assets/status_update_template.md",
+      "sha256": "7a2264a6ce7d4444dbf1256c8c895ad8a354e0860d081ab4877084f8f9af9387",
+      "source_git_blob_sha": "462c998b300723958cc05513e3d1c67d402adef0",
+      "source_git_mode": "100644",
+      "bytes": 1625
+    },
+    {
+      "source_path": "project-management/team-communications/references/channel-selection-and-meeting-load.md",
+      "sha256": "2b6e0a0818d2fcdbc49abdb20939a5f51fa9e3c25674eb9b1062ae49da2c18c6",
+      "source_git_blob_sha": "5907e8f8cffe22338fb84ce0380f09bc60eec3be",
+      "source_git_mode": "100644",
+      "bytes": 16566
+    },
+    {
+      "source_path": "project-management/team-communications/references/operating-rhythm-and-charter.md",
+      "sha256": "9ed98de8694e654e7a58e47b0416dd74f2569339f21729bafbaf89371cebb454",
+      "source_git_blob_sha": "45f06f682e8303688fe7b4abd9faeb6a1057e278",
+      "source_git_mode": "100644",
+      "bytes": 17199
+    },
+    {
+      "source_path": "project-management/team-communications/scripts/channel_router.py",
+      "sha256": "9397a59c3daa72f0e4450ce2806c4c68542e40f09708dd133078a638b8cea520",
+      "source_git_blob_sha": "4ae4e52580ec6e81e832322be7e82116d3b7f0e0",
+      "source_git_mode": "100644",
+      "bytes": 7517
+    },
+    {
+      "source_path": "project-management/team-communications/scripts/meeting_load_auditor.py",
+      "sha256": "4c9756c253718ac9ed8b1386007f95ad34461b0e2ee70796a9a14dbc66abdddb",
+      "source_git_blob_sha": "371e3771cedd5d4f7899d2e523caca0c6a411bf2",
+      "source_git_mode": "100644",
+      "bytes": 11200
+    },
+    {
+      "source_path": "project-management/team-communications/scripts/status_update_scorer.py",
+      "sha256": "2f7a8a1d62786c2dd5b2d533ff06d1219c365cc35b016fae99ab0a4edcdababf",
+      "source_git_blob_sha": "425334a875cb0834636fc07849dba097c2ac6715",
+      "source_git_mode": "100644",
+      "bytes": 10459
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

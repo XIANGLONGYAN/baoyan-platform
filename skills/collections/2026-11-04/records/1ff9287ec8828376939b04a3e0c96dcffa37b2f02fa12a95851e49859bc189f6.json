@@ -1,0 +1,72 @@
+{
+  "id": "huangwb8/ChineseResearchLaTeX@3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1:skills/research-topic-extractor/SKILL.md",
+  "repository": "huangwb8/ChineseResearchLaTeX",
+  "source_url": "https://github.com/huangwb8/ChineseResearchLaTeX/blob/3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1/skills/research-topic-extractor/SKILL.md",
+  "source_path": "skills/research-topic-extractor/SKILL.md",
+  "source_commit": "3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1",
+  "retrieved_at": "2026-11-04T16:19:28.668768+00:00",
+  "source_git_blob_sha": "0c6793ba27862a811800701cba10a51705b924ae",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3012,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:research:文献综述",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-topic-extractor",
+  "description": "当用户明确要求\"从文件/图片/网页/描述中提取综述主题\"、\"生成主题+关键词+核心问题结构化输出\"，或要求使用旧名 get-review-theme skill 时使用。支持文件（PDF/Word/Markdown/Tex）、文件夹、图片、自然语言描述、网页 URL 等多种输入源，自动识别输入类型并提取内容，生成可直接用于 research-literature-review 及其他文献综述技能的结构化输出。",
+  "sha256": "37c5b57509a1ac4e80fd2838d82c1b6866340060429991f5f5576a076d505c14",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "license.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/huangwb8/ChineseResearchLaTeX/3022b19f3bcc/skills/research-topic-extractor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-topic-extractor/CHANGELOG.md",
+      "sha256": "156ccff667560a7f552518ca4618ebaad1dc2de6a0ca071fa2ca2a2530a5f77f",
+      "source_git_blob_sha": "b01fcae3bb1fcf99fe2fef95bcc45a0e7cd21557",
+      "source_git_mode": "100644",
+      "bytes": 349
+    },
+    {
+      "source_path": "skills/research-topic-extractor/README.md",
+      "sha256": "e3d2350770b7ae9baa8cf4d064beea29922e09b517fba1de7df2c52df12dea3a",
+      "source_git_blob_sha": "a2145f5bd1c1f6756b2b880d84ea1e6cfe7239b5",
+      "source_git_mode": "100644",
+      "bytes": 7834
+    },
+    {
+      "source_path": "skills/research-topic-extractor/config.yaml",
+      "sha256": "a3bd5f93054e05683c9bf62e9a5c843bd8068b6407e14189cced9bec72d54279",
+      "source_git_blob_sha": "2e8d02bce40aae50aa5c21c192a24847af0dcf99",
+      "source_git_mode": "100644",
+      "bytes": 318
+    },
+    {
+      "source_path": "skills/research-topic-extractor/references/prompt_templates.md",
+      "sha256": "543bcc86a77acdd1944a7a05cf3a328e03d5090e2660ed13cf8c2e2aeabd1a59",
+      "source_git_blob_sha": "ff4569cdcadc1ac3d3485f8419d030a2662c6b8f",
+      "source_git_mode": "100644",
+      "bytes": 1803
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

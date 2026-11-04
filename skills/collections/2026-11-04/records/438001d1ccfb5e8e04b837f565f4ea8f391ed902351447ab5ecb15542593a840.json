@@ -1,0 +1,157 @@
+{
+  "id": "HaonanAlex/MGMT-Paper-Skills@971d2f510dc849b3fbf55836f78f6f2847203a1f:mgmt-paper-data-cleaning/SKILL.md",
+  "repository": "HaonanAlex/MGMT-Paper-Skills",
+  "source_url": "https://github.com/HaonanAlex/MGMT-Paper-Skills/blob/971d2f510dc849b3fbf55836f78f6f2847203a1f/mgmt-paper-data-cleaning/SKILL.md",
+  "source_path": "mgmt-paper-data-cleaning/SKILL.md",
+  "source_commit": "971d2f510dc849b3fbf55836f78f6f2847203a1f",
+  "retrieved_at": "2026-11-04T18:32:44.412404+00:00",
+  "source_git_blob_sha": "bb09a45a21fbfff57ffb2b6f6ed752f9d7d80c14",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 131,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mgmt-paper-data-cleaning",
+  "description": "CSMAR (国泰安) 数据清洗标准 SOP，覆盖高频用表 / 通用清洗规则（ST 剔除、IPO 当年剔除、金融行业处理、缺失值）/ 缩尾标准 (winsorize 1%/5%) / 公司 ID 变更追踪 / CSRC 行业代码映射 / 时间对齐 / 国内学者常见陷阱。提供 Stata / R / Python 三语言模板。当用户处理 CSMAR 数据、构建经管类面板数据、或诊断面板数据问题时调用本 Skill。",
+  "sha256": "6edba9ad013ba618b473c5a1672283528e9fd65f2767bc4367c524c6d34f0fd9",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "mgmt-paper-data-cleaning/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/HaonanAlex/MGMT-Paper-Skills/971d2f510dc8/mgmt-paper-data-cleaning/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "mgmt-paper-data-cleaning/.gitignore",
+      "sha256": "24e594e6d0c8ca6d0494e8c01c83e955b98adb0bace704c21221687b781579ff",
+      "source_git_blob_sha": "52f5566b24318e7eaecf77fbc2e023bfa2b2385a",
+      "source_git_mode": "100644",
+      "bytes": 75
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/LICENSE",
+      "sha256": "ac96eaa6a698d26b11617fa4fe733e5f5be064ec7dc850058e6d7ec4a6e5ced4",
+      "source_git_blob_sha": "007376f7bffaffc7c3f915e7e702c3e9708289be",
+      "source_git_mode": "100644",
+      "bytes": 11328
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/NOTICE",
+      "sha256": "4b4ccecd7c38c4a9ef39d2f0e68946477f0c365549ff815c82e48480e4ef243d",
+      "source_git_blob_sha": "774d965d7573c2923293433543325eda21ee6939",
+      "source_git_mode": "100644",
+      "bytes": 569
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/README.md",
+      "sha256": "5e6c3dfb2a333845d1ef43e788a3b5fdea28e38555e1cb14de76957d0b6ab196",
+      "source_git_blob_sha": "1cddbcf4ea054ecffff8b2ec1abdf6478600fc7a",
+      "source_git_mode": "100644",
+      "bytes": 1714
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/code/python/basic_cleaning.py",
+      "sha256": "5afc1a9c0a2ce507f79f322f3c213f346a58e3ebce595ec0b20cd293f18ecb80",
+      "source_git_blob_sha": "ac9b03855480d8f3e90570981118eb8c7776d571",
+      "source_git_mode": "100644",
+      "bytes": 4695
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/code/r/basic_cleaning.R",
+      "sha256": "28f3547b9145ba69e1d5aaa4167cd3f8bd9e6d4b2fb3173aae137ea828821506",
+      "source_git_blob_sha": "dcb2734da92f7c1934a5b02d99d5eebf74a4b86d",
+      "source_git_mode": "100644",
+      "bytes": 4563
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/code/stata/basic_cleaning.do",
+      "sha256": "ddc9341ba46dd7622d6371c08093d031afeeb4de3b9575a013f235c1e6882eb1",
+      "source_git_blob_sha": "93be9e6413512f2ad4e77dcb7fab964d020db4fb",
+      "source_git_mode": "100644",
+      "bytes": 4106
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/code/stata/winsor_industry.do",
+      "sha256": "b840427cde12ed703c58cee7a738ccd233b1850197823b392d5c545353a574e1",
+      "source_git_blob_sha": "1f4149c36328141c9ee5f934e5927dd5a6aebbf6",
+      "source_git_mode": "100644",
+      "bytes": 4219
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/references/cleaning-rules.md",
+      "sha256": "c6385ae5c83b49ec9316abcf3227ddd8ecba3aff1ae91ca5d290858ad6f8ddfb",
+      "source_git_blob_sha": "7594d9ee97251d48725dafe913945deda66bb894",
+      "source_git_mode": "100644",
+      "bytes": 6336
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/references/csmar-tables.md",
+      "sha256": "583cc8ce279f7ff85386da8af336cb8ed589dec0097d12bf509971be45f60b07",
+      "source_git_blob_sha": "9750e6d120d3ad9c348baa1a26cfdca6240b90e4",
+      "source_git_mode": "100644",
+      "bytes": 6168
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/references/id-tracking.md",
+      "sha256": "ac6743e18e75204749810deeceecde00d7b0a55ed7fd2a9f7475a2a5ed411ea1",
+      "source_git_blob_sha": "56cd649c97f8695fbbbe39c30374398385867dbe",
+      "source_git_mode": "100644",
+      "bytes": 5762
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/references/industry-codes.md",
+      "sha256": "51995188001efeaeee2067fb5d520289b4f9c04663a9cc81a86c622e224c2c01",
+      "source_git_blob_sha": "3959230ef98e437a0f55bac02ac28e9686ad0505",
+      "source_git_mode": "100644",
+      "bytes": 5379
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/references/pitfalls.md",
+      "sha256": "2dc2047cb932c5859d126634dc96276ee6fec1df083127fc177a649c22ca222e",
+      "source_git_blob_sha": "f92b7d0bb8e5cc15d00c37a50b5078506d7fa19f",
+      "source_git_mode": "100644",
+      "bytes": 7460
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/references/time-alignment.md",
+      "sha256": "605c31e8275a97a33f36b850985cb69018157ceb48185f60b742476c9fd5934f",
+      "source_git_blob_sha": "cf651f8ef0513b07371f6bf907ea444ee8693f53",
+      "source_git_mode": "100644",
+      "bytes": 6289
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/references/winsorize-standard.md",
+      "sha256": "6fea9803ebdca422c10c51b1c237de906a2885ce93f6a07961303e85ed31457e",
+      "source_git_blob_sha": "c2dc3ad80a38c48a43ee78812d1462ce21b1df0f",
+      "source_git_mode": "100644",
+      "bytes": 7053
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "mgmt-paper-data-cleaning/tests/test_skill_structure.py",
+      "sha256": "f3a79ee48b9320bc5db6601eefa5ef0defcfac6ee5700329d07b529d74eef347",
+      "source_git_blob_sha": "30e641d8b09110c511fcfd5eaf9528c45eafc996",
+      "source_git_mode": "100644",
+      "bytes": 4145
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

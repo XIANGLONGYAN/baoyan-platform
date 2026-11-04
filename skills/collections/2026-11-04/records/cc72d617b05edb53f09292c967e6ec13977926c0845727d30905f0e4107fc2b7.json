@@ -1,0 +1,68 @@
+{
+  "id": "nexaforgelab/english-skill@2ac77d16b3449dd8f6ec814b93063b4f0926c6d8:presentation-agent/SKILL.md",
+  "repository": "nexaforgelab/english-skill",
+  "source_url": "https://github.com/nexaforgelab/english-skill/blob/2ac77d16b3449dd8f6ec814b93063b4f0926c6d8/presentation-agent/SKILL.md",
+  "source_path": "presentation-agent/SKILL.md",
+  "source_commit": "2ac77d16b3449dd8f6ec814b93063b4f0926c6d8",
+  "retrieved_at": "2026-11-04T16:30:25.790943+00:00",
+  "source_git_blob_sha": "7751c90c7ae8dc5310f96dc8fd0add0f7e752c10",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:language:english speaking",
+    "skills.sh:initial:language:英语口语",
+    "skills.sh:initial:planning:学习计划"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "presentation-agent",
+  "description": "英语演讲助手，帮助学习者准备和练习各类英语演讲，包括开场白、结构组织、过渡语、结束语等技巧",
+  "sha256": "32c5ffd5d32eab9eacfa8f1ea447d1ab0133e6bfcdfd6ee3369690b02bd3523a",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexaforgelab/english-skill/2ac77d16b344/presentation-agent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "presentation-agent/agents/openai.yaml",
+      "sha256": "d03b28997ca949eccf5845150dfb9f6c05f15cd4f70a577e782cff47715fb883",
+      "source_git_blob_sha": "ae367985d15e1f49da4d171f64161a04d777bba4",
+      "source_git_mode": "100644",
+      "bytes": 321
+    },
+    {
+      "source_path": "presentation-agent/references/skill_profile.json",
+      "sha256": "1ab0bd64dada8d9889e0ad12e21c75511997a0c11be5e6931ac811b3f92004bd",
+      "source_git_blob_sha": "4dd8f1a2a4fca060ea95b506fba2eb6e121bfdba",
+      "source_git_mode": "100644",
+      "bytes": 1098
+    },
+    {
+      "source_path": "presentation-agent/scripts/run_skill.py",
+      "sha256": "58861fef70a1d9305cdff55caca61ba7752677a8728228a070658ff48a2067a4",
+      "source_git_blob_sha": "6ebb43761e29281204ed561b4fa057cf10d0dd5f",
+      "source_git_mode": "100755",
+      "bytes": 583
+    },
+    {
+      "source_path": "presentation-agent/scripts/validate_skill.py",
+      "sha256": "4ade550bec17214b34f0a6a12dcef46cef7585625a9c65a50646e5de1871c440",
+      "source_git_blob_sha": "794ed2217a4989a856a499fc49182339f3c0450e",
+      "source_git_mode": "100755",
+      "bytes": 601
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

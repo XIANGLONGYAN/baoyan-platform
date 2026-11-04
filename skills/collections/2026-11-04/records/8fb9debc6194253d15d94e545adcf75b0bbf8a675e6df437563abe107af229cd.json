@@ -1,0 +1,136 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/mini-context-graph/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/mini-context-graph/SKILL.md",
+  "source_path": "skills/mini-context-graph/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T18:31:01.960411+00:00",
+  "source_git_blob_sha": "04efc1459849c9dddcd7af5ac2091f1609598fc1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mini-context-graph",
+  "description": "A persistent, compounding knowledge base combining Karpathy's LLM Wiki pattern with a structured knowledge graph. Ingest documents once — the LLM writes wiki pages, extracts entities/relations into the graph, and stores raw content for evidence retrieval. Knowledge accumulates and cross-references; it is never re-derived from scratch.",
+  "sha256": "53faa986896b13ef99f03681e7b3a7a5a8ac7b93120387922459527450022aaa",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/mini-context-graph/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/mini-context-graph/references/ingestion.md",
+      "sha256": "baa6dda9e7aeedec295dbb48caa755bf2c5a8e5efe9956c49af3b0a756a5294b",
+      "source_git_blob_sha": "28ccbbe23b8b4f168e69609b3e8e5a8252a3bfd6",
+      "source_git_mode": "100644",
+      "bytes": 5161
+    },
+    {
+      "source_path": "skills/mini-context-graph/references/lint.md",
+      "sha256": "73783f25fee849584413dafcf09250d7065198308edb64c3cdf4831828b27f0c",
+      "source_git_blob_sha": "593f2fd6071a8de6e40fd6b065a46bd1290bf75e",
+      "source_git_mode": "100644",
+      "bytes": 4235
+    },
+    {
+      "source_path": "skills/mini-context-graph/references/ontology.md",
+      "sha256": "d3d88bbecc06bfe7029f25adc3889d663360c02f66def4712630eac35fa5005c",
+      "source_git_blob_sha": "0b0574c0495e236016fe8b22dd3c588b4ec594f0",
+      "source_git_mode": "100644",
+      "bytes": 3238
+    },
+    {
+      "source_path": "skills/mini-context-graph/references/retrieval.md",
+      "sha256": "380fb02052ad455986a3ed5ee39d12ae4cb4ba23d07fcda9aff8733bbeb19d63",
+      "source_git_blob_sha": "4213df98127e1488d8aed4d28defbbf238e782d8",
+      "source_git_mode": "100644",
+      "bytes": 4399
+    },
+    {
+      "source_path": "skills/mini-context-graph/scripts/config.py",
+      "sha256": "62890ab78a21ba9a0148bf12f3b703a6bbea95234a6923242c42ef945f8fc050",
+      "source_git_blob_sha": "5c246c8f9299defcabdca125efb0f40ca19e10e3",
+      "source_git_mode": "100644",
+      "bytes": 893
+    },
+    {
+      "source_path": "skills/mini-context-graph/scripts/contextgraph.py",
+      "sha256": "f5141e7f027d95c7955aeecb7a7e4ff250eeaa6cbcdcd22c480cd946c6fac514",
+      "source_git_blob_sha": "00c7165460b2819db1e527ffda1e0518706fe658",
+      "source_git_mode": "100644",
+      "bytes": 11794
+    },
+    {
+      "source_path": "skills/mini-context-graph/scripts/template_agent_workflow.py",
+      "sha256": "e1164670ca414f70d6a8e96a789cb3d59206accbd444cb283ff7b6f3ad96cd82",
+      "source_git_blob_sha": "5dd511c168380f48daa41d5116b187ef64b033f5",
+      "source_git_mode": "100644",
+      "bytes": 6708
+    },
+    {
+      "source_path": "skills/mini-context-graph/scripts/tools/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/mini-context-graph/scripts/tools/documents_store.py",
+      "sha256": "b70c70e6732b5b283e047bd436937f2c68e8b87c56c5063473232935019f584c",
+      "source_git_blob_sha": "af967cd45b0d9ba72f8e04d6c8cb185ed25c0031",
+      "source_git_mode": "100644",
+      "bytes": 5849
+    },
+    {
+      "source_path": "skills/mini-context-graph/scripts/tools/graph_store.py",
+      "sha256": "b445ea65d9cddddd4ebdba6f717b8ad7b48fbc29d805116b4bd6189f7d5023d8",
+      "source_git_blob_sha": "2412fc1f1fb70a4a27f48010dcf61d9c89023c89",
+      "source_git_mode": "100644",
+      "bytes": 6163
+    },
+    {
+      "source_path": "skills/mini-context-graph/scripts/tools/index_store.py",
+      "sha256": "6b2db10514fc4525fcd86bcabf1284df3d4a496e6b70bfcf8f5e4e70fe5115be",
+      "source_git_blob_sha": "2b6c39d1e5d5bf5a3edb19ee88a096e7c1c13066",
+      "source_git_mode": "100644",
+      "bytes": 2821
+    },
+    {
+      "source_path": "skills/mini-context-graph/scripts/tools/ontology_store.py",
+      "sha256": "bf869fbdbcb50666e9fea13ff26db309cfe22bb92eec4986f0979a6056ed2ba1",
+      "source_git_blob_sha": "cccdfca7400e8f9a8e2c75b54e1691175477de09",
+      "source_git_mode": "100644",
+      "bytes": 4953
+    },
+    {
+      "source_path": "skills/mini-context-graph/scripts/tools/retrieval_engine.py",
+      "sha256": "7e11a3e8e0abafbed5c57304b4f09c6239804ed38197db8fb4d72ec4735939d2",
+      "source_git_blob_sha": "ca66f7436718f5eefac2ec07eca5924ca860dcf7",
+      "source_git_mode": "100644",
+      "bytes": 1601
+    },
+    {
+      "source_path": "skills/mini-context-graph/scripts/tools/wiki_store.py",
+      "sha256": "0d7fb0b142c2f2f90cb6a85e6c8f23c3045040b0add2c27e1c4d305c59479ca9",
+      "source_git_blob_sha": "eccf2f74972ebb988fea4a5630b15351ae86ebac",
+      "source_git_mode": "100644",
+      "bytes": 9635
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

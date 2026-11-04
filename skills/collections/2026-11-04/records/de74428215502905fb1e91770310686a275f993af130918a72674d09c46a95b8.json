@@ -1,0 +1,76 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/research-lookup/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/research-lookup/SKILL.md",
+  "source_path": "skills/research-lookup/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:35:32.964384+00:00",
+  "source_git_blob_sha": "a337950e3425001a2edc93a531fc420d62b65db7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-lookup",
+  "description": "Compiles current scholarly evidence for a scientific manuscript or research brief when the user explicitly asks to gather literature, references, background evidence, competing findings, or a manuscript research packet. Uses Parallel Search by default, Parallel Extract for source retrieval, Parallel Research for explicitly deep/exhaustive work, optional explicit Parallel Chat, and optional Perplexity only when requested or allowed as a failure fallback.",
+  "sha256": "8da1618350bf3434e4569a180a15b7241a50118ee9b79bccc514fa1bf3b4a102",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/research-lookup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-lookup/README.md",
+      "sha256": "279299d1307e84d126f90c055d2635780ceef1478af6b3668122b14e41cf53af",
+      "source_git_blob_sha": "a4c64fbe7c0b7305a4bb3a66e8c425f745122e23",
+      "source_git_mode": "100644",
+      "bytes": 4213
+    },
+    {
+      "source_path": "skills/research-lookup/references/api-contracts.md",
+      "sha256": "4df0e547770fbccabb7a31d8c68a3a81343ce4f355eb6bb2c517ec3dd6d02b6f",
+      "source_git_blob_sha": "e4b942f9dfcd411a52cabb3d2bc704efe2ee5576",
+      "source_git_mode": "100644",
+      "bytes": 6607
+    },
+    {
+      "source_path": "skills/research-lookup/scripts/manuscript_packet.py",
+      "sha256": "604ab0e92b6ba62de10f7a4c3bc52247a5e86e28d9e26c07fb49d215302f91cf",
+      "source_git_blob_sha": "fd49e0d7a3039165045965b5908ef02043d74078",
+      "source_git_mode": "100644",
+      "bytes": 28031
+    },
+    {
+      "source_path": "skills/research-lookup/scripts/research_lookup.py",
+      "sha256": "626cdcd4a89f4c96ed4c117381612872fa5d65f2e1b8a5b6cbef69d5c36b9015",
+      "source_git_blob_sha": "f4a9153b478ba2ea50adc0216d55517a7f655656",
+      "source_git_mode": "100644",
+      "bytes": 48387
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

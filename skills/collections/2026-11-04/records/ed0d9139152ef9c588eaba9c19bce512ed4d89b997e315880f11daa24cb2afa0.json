@@ -1,0 +1,45 @@
+{
+  "id": "AkaliKong/PaperClaw@d9344cf681c574b487330d7ebaef93d87cf16dd5:skills/paper-relevance-scorer/SKILL.md",
+  "repository": "AkaliKong/PaperClaw",
+  "source_url": "https://github.com/AkaliKong/PaperClaw/blob/d9344cf681c574b487330d7ebaef93d87cf16dd5/skills/paper-relevance-scorer/SKILL.md",
+  "source_path": "skills/paper-relevance-scorer/SKILL.md",
+  "source_commit": "d9344cf681c574b487330d7ebaef93d87cf16dd5",
+  "retrieved_at": "2026-11-04T16:03:21.837353+00:00",
+  "source_git_blob_sha": "c4a8065b5c41fa9eacc56991b58e678b80c65d6c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 22,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-relevance-scorer",
+  "description": "对搜索到的论文进行相关性评分（0-10分），采用三步式 Agent 编排：脚本准备上下文→Agent LLM 打分→脚本后处理。当用户说\"给这些论文打分\"、\"评估论文相关性\"时触发。",
+  "sha256": "5d8a4800b8032f77aae5a7f7c89d59e35511006676837f12b514b3df809f6856",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AkaliKong/PaperClaw/d9344cf681c5/skills/paper-relevance-scorer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-relevance-scorer/README.md",
+      "sha256": "f8b6344a0420f9e7cb2008224319cf0c6dc535bb940c3c1294b64741a7435c28",
+      "source_git_blob_sha": "8f7c7a2690344406020ca8898aff621e49543e36",
+      "source_git_mode": "100644",
+      "bytes": 1136
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

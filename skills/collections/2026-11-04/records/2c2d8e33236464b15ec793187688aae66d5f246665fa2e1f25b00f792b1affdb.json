@@ -1,0 +1,67 @@
+{
+  "id": "nexaforgelab/english-skill@2ac77d16b3449dd8f6ec814b93063b4f0926c6d8:growth-management-agent/SKILL.md",
+  "repository": "nexaforgelab/english-skill",
+  "source_url": "https://github.com/nexaforgelab/english-skill/blob/2ac77d16b3449dd8f6ec814b93063b4f0926c6d8/growth-management-agent/SKILL.md",
+  "source_path": "growth-management-agent/SKILL.md",
+  "source_commit": "2ac77d16b3449dd8f6ec814b93063b4f0926c6d8",
+  "retrieved_at": "2026-11-04T16:29:13.459338+00:00",
+  "source_git_blob_sha": "e01ec7afc26351721c678206b12ef427211ed67e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:language:english speaking",
+    "skills.sh:initial:language:英语口语",
+    "skills.sh:initial:planning:学习计划"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "growth-management-agent",
+  "description": "个人英语成长管理助手，帮助学习者制定和跟踪长期英语学习计划，管理学习进度，实现可持续的英语能力提升",
+  "sha256": "62cbf279ca972c9330ddc766c2184781344c33bb14b614e0d728a09f8fc45e27",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexaforgelab/english-skill/2ac77d16b344/growth-management-agent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "growth-management-agent/agents/openai.yaml",
+      "sha256": "5bc250d48fd1457c290f1018613cf019018f6c22426ad90e8e667cf707d67678",
+      "source_git_blob_sha": "56be5631b9368dc306399599c03b8fe4b033b524",
+      "source_git_mode": "100644",
+      "bytes": 343
+    },
+    {
+      "source_path": "growth-management-agent/references/skill_profile.json",
+      "sha256": "a1c951c7186daefa865ea0bf75e05a504d8db6d4d3898ae0e911df762018972e",
+      "source_git_blob_sha": "bb3003bb88712f7f26bc7a9d4a1047a782c6e439",
+      "source_git_mode": "100644",
+      "bytes": 1127
+    },
+    {
+      "source_path": "growth-management-agent/scripts/run_skill.py",
+      "sha256": "58861fef70a1d9305cdff55caca61ba7752677a8728228a070658ff48a2067a4",
+      "source_git_blob_sha": "6ebb43761e29281204ed561b4fa057cf10d0dd5f",
+      "source_git_mode": "100755",
+      "bytes": 583
+    },
+    {
+      "source_path": "growth-management-agent/scripts/validate_skill.py",
+      "sha256": "4ade550bec17214b34f0a6a12dcef46cef7585625a9c65a50646e5de1871c440",
+      "source_git_blob_sha": "794ed2217a4989a856a499fc49182339f3c0450e",
+      "source_git_mode": "100755",
+      "bytes": 601
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

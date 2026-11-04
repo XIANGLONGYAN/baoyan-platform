@@ -1,0 +1,82 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/model-calibration-curve/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/model-calibration-curve/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:13:26.948851+00:00",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "model-calibration-curve",
+  "description": "Use when assessing how well a survival model's predicted probabilities agree with observed outcomes by fitting a Cox model and generating bootstrap calibration curves at one or more prediction horizons from a clinical CSV file. NOT for: nomogram construction, univariate Cox screening, ROC analysis, or decision-curve analysis.",
+  "sha256": "1dbdf02a16d4100d4ce39479972ac06432e160d32e6e01789d4f23d7a1d8484f",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/model-calibration-curve/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/eval_report_model-calibration-curve_result.json",
+      "sha256": "a2cc006e87dcb9fc6226273af66d7c3a2fcae2d0839ff2cbac377947dc165bad"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/references/algorithm.md",
+      "sha256": "269ceb75ec762eb1bc2f35d9767b2fe903a697329e47e1a9382a70da6e5055e9"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/references/cli-guide.md",
+      "sha256": "458b6cd7d089c9dab142e320ffa279ab0a7e5ff87d1ec623db52bea5574e6be2"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/references/troubleshooting.md",
+      "sha256": "53c20039669e352f5401816dba8c15244ff9579e903de9da57f064e0a6574291"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/scripts/functions.R",
+      "sha256": "83812134bf07403e8101a5a0b88a7dc9717706d1732ed1db7873dc3385a40746"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/scripts/main.R",
+      "sha256": "03e113df9fc83845fbbf6e7e1a3bd4dead11ce22bb8d4a3fa3275a27a0328b1f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/scripts/run_analysis.R",
+      "sha256": "8ad5f5ad25ee75c7d0bfba7b3ef4ae0e007a082cd528be2a61dd95c1899c38d0"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/scripts/utils.R",
+      "sha256": "e5c0a141a031ac986fac31cb77f5573462693da4c5f368a65a77bae41a0ae52a"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/tests/data/sample_clinical_survival_data.csv",
+      "sha256": "846cc18b4505e8964d12972c7f6ecb04c494be8355aa749e5c30e4c9e59b2c3a"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/tests/run_smoke_test.R",
+      "sha256": "e2e120b89c01462b8eddc1fbd5edcb9266cc235e893c1515d58515a54542b234"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/model-calibration-curve/tests/run_smoke_test.sh",
+      "sha256": "f3efe51ae24a61b2346d932495f77178a0607bb9d5408da1529721067fa8d971"
+    }
+  ],
+  "source_git_blob_sha": "6aa6f69f55d8bad6ba25d39d470f647a8c7a08ae",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

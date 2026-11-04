@@ -1,0 +1,106 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-medical-literature-monitoring/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-medical-literature-monitoring/SKILL.md",
+  "source_path": "skills/doubao-medical-literature-monitoring/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:32:06.552832+00:00",
+  "source_git_blob_sha": "fe086443f0139aaf67e0c0e04f01cd57717b143e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/doubao-medical-literature-monitoring/{本次实际",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:11:19.502586+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "doubao-medical-literature-monitoring",
+  "description": "医学进展跟踪 Skill。用于医生、研究人员或医学内容团队对相关领域最新进展的跟踪和调研需求，当用户提出“查询最新进展、订阅监控进展更新、定期更新推送”等需求时，可以调用该技能跟踪相关医学主题的研究、预印本、指南/共识、监管、临床试验、会议和专业资讯进展，首次检索生成飞书进展报告，并邀请用户确认订阅定时监控推送，用户确认后创建定时任务，定时任务中需要强调后续推送时调用本 Skill 呈现新增进展变化。调研某领域最新医学进展需求使用本 Skill，普通医学文献调研、综述或课题调研请用医学文献检索技能；基于具体患者或明确临床问题的诊疗分析请用临床诊疗与循证技能。",
+  "sha256": "4235c207130e61ea50cd0e333bce32fb218e73e4cd0639b399c5124ebbacdf58",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-medical-literature-monitoring/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-medical-literature-monitoring/agents/doubao.yaml",
+      "sha256": "b049cf396986c15df9afdf572364c188dd51db3007199a32a91030c652dbe2fd",
+      "source_git_blob_sha": "a6a41029ad8f2a882d1ad8bd1f39dfde46233286",
+      "source_git_mode": "100644",
+      "bytes": 3860
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-monitoring/assets/feishu-monitor-template.xml",
+      "sha256": "b1cd15575d3f9f642666479be46c0d264011a5ad206111ca44f85360738cf30b",
+      "source_git_blob_sha": "0e2a6d47a97e4c010d65aef37f9bc2a3ff34a1a9",
+      "source_git_mode": "100644",
+      "bytes": 10542
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-monitoring/references/baseline-and-multisource-search.md",
+      "sha256": "3a25e7e39599df16dd3649ae0ca7decd7e010e6a04c9574f42887778cdf70aec",
+      "source_git_blob_sha": "cbd6d603e8659a6dac470730732c3a4ed36573d9",
+      "source_git_mode": "100644",
+      "bytes": 13800
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-monitoring/references/dedup-and-medical-delta.md",
+      "sha256": "1275be8e0daaf6a0cdb59def967dc11123cb22786851737e5ba7b04c31d7ecef",
+      "source_git_blob_sha": "a1dad8150a3019edcb0e6c9ed10a920cf80ff223",
+      "source_git_mode": "100644",
+      "bytes": 1532
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-monitoring/references/monitor-contract.md",
+      "sha256": "d80631bd205ca5cf6c11018d78def2befe2bb8771fefb8997947c9bb6eb5edbb",
+      "source_git_blob_sha": "a6a6d360f1095ec00e09558737763622e55e7165",
+      "source_git_mode": "100644",
+      "bytes": 1485
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-monitoring/references/output-and-qa.md",
+      "sha256": "6c3226a356fce89f3c2eb95c3c8410df86e99c81a91efae2d13e60971753d0c9",
+      "source_git_blob_sha": "e2a1794d3780262ce61b3a8328e24bf4adb1ffc3",
+      "source_git_mode": "100644",
+      "bytes": 9742
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-monitoring/references/scheduled-run-protocol.md",
+      "sha256": "4b7e83e90746ba5881231d48bddd3b359ecd25325710843fcadb3588b96f8943",
+      "source_git_blob_sha": "f9a07799b97b12b055d82ae4052863a3d930add8",
+      "source_git_mode": "100644",
+      "bytes": 2129
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-monitoring/scripts/render_overview_whiteboard.py",
+      "sha256": "acf8d2071ed147abda95a60f1b89bd4733c17e3cb587eb296b516444ff6e5444",
+      "source_git_blob_sha": "cdc2b0aad1228d37018355a6abe94f87d6e45393",
+      "source_git_mode": "100644",
+      "bytes": 25832
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

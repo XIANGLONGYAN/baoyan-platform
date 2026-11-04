@@ -1,0 +1,87 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/handoff/skills/handoff/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/handoff/skills/handoff/SKILL.md",
+  "source_path": "engineering/handoff/skills/handoff/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:42:42.898433+00:00",
+  "source_git_blob_sha": "9f5d9a6b50f1f9502696e87a564f8dada8d8cdd4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "handoff",
+  "description": "Compact the current conversation into a handoff document for another agent to pick up, referencing existing artifacts (PRDs, plans, ADRs, issues, commits, diffs) by path or URL instead of duplicating them. Use whenever the user wants to hand off to a fresh agent, is ending a session mid-task, asks for a handoff doc or a summary of state, decisions and next steps for the next session, or starts a new session that picks up prior work.",
+  "sha256": "0ec61e598e46e0faff381a0b1adf9ef99c9197f3a92f82b984dc2d1c7bc8a331",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/handoff/skills/handoff/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/handoff/skills/handoff/references/companion_tooling.md",
+      "sha256": "586aa58a2aecdacab522b82b479cc5f5c51de31495d68580035b32a5db0133b3",
+      "source_git_blob_sha": "05ac5fdd62603c682ffe25ebe42c62f315239de4",
+      "source_git_mode": "100644",
+      "bytes": 3091
+    },
+    {
+      "source_path": "engineering/handoff/skills/handoff/references/deduplication_discipline.md",
+      "sha256": "0a1ad8fb9d6611912e4dba2ac2a805e45bcc6fd3955d7b50e620c3db52ddcb91",
+      "source_git_blob_sha": "7e0ce6f353b8d2ab76ea837d304919dc64ace560",
+      "source_git_mode": "100644",
+      "bytes": 6441
+    },
+    {
+      "source_path": "engineering/handoff/skills/handoff/references/handoff_structure.md",
+      "sha256": "f6da86809928db5fb286d78a3133165de9a1fd7e86606f12d36a7f76378fdfbc",
+      "source_git_blob_sha": "386ca4836a43379788b05b2af588e4aab561bee2",
+      "source_git_mode": "100644",
+      "bytes": 6060
+    },
+    {
+      "source_path": "engineering/handoff/skills/handoff/references/next_session_skill_matching.md",
+      "sha256": "caa1a8a58fdb6270eda81a1008a22ee7130804cc05f4f3b4003df946371f8c80",
+      "source_git_blob_sha": "d571579099d18ad37c2853f0e082b74f0677764c",
+      "source_git_mode": "100644",
+      "bytes": 6268
+    },
+    {
+      "source_path": "engineering/handoff/skills/handoff/scripts/artifact_deduplicator.py",
+      "sha256": "a6cf35bc37f9405c576d1341cadfe1ae46a7700f05daecd25fd65b6eb61894b4",
+      "source_git_blob_sha": "c325e948801cec6dbb31243871bf382181bc9854",
+      "source_git_mode": "100644",
+      "bytes": 8657
+    },
+    {
+      "source_path": "engineering/handoff/skills/handoff/scripts/handoff_template_generator.py",
+      "sha256": "7f74325dbb46de543151cdd81074b8540039a7b594590e200ebc3e9510ef4445",
+      "source_git_blob_sha": "a57f4d777e23f90c0e3b8bad2b93d4af360c802b",
+      "source_git_mode": "100644",
+      "bytes": 8090
+    },
+    {
+      "source_path": "engineering/handoff/skills/handoff/scripts/skill_recommender.py",
+      "sha256": "664e546467f50d42f2f7222ef78b304f333482bcb2d81b9ec613244cedcf7500",
+      "source_git_blob_sha": "cdca9c1cb2508579869ab734f933aff18e1be8ee",
+      "source_git_mode": "100644",
+      "bytes": 8337
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

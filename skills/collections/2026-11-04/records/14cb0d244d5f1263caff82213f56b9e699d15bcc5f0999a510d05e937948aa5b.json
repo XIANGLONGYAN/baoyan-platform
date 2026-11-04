@@ -1,0 +1,262 @@
+{
+  "id": "calesthio/OpenMontage@d21f5d4eaa08422b09c7091757a05affcbabb35b:.agents/skills/website-to-video/SKILL.md",
+  "repository": "calesthio/OpenMontage",
+  "source_url": "https://github.com/calesthio/OpenMontage/blob/d21f5d4eaa08422b09c7091757a05affcbabb35b/.agents/skills/website-to-video/SKILL.md",
+  "source_path": ".agents/skills/website-to-video/SKILL.md",
+  "source_commit": "d21f5d4eaa08422b09c7091757a05affcbabb35b",
+  "retrieved_at": "2026-11-04T16:31:46.705127+00:00",
+  "source_git_blob_sha": "ec795648305b365c7b3081e3c19fa0b39daed5ca",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 76270,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".agents/skills/hyperframes/references/techniques.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": ".agents/skills/hyperframes/references/html-in-canvas-patterns.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "website-to-video",
+  "description": "Capture a general website/URL and turn it into a HyperFrames video (site tour, showcase, or social clip from the site's own visuals). Uses headless Chrome screenshots + brand assets. Use when intent is general — portfolio/blog/landing-page showcase or social clip from the site. NOT for: product/SaaS launch or promo (→ /product-launch-video, even from a URL); topic explainer with no site (→ /faceless-explainer); GitHub PR (→ /pr-to-video); adding captions to existing video (→ /embedded-captions); short unnarrated page-highlight motion graphic (→ /motion-graphics). Unclear launch-vs-general-site? Ask one question or start at /hyperframes.",
+  "sha256": "034276ce1b67aa7f56652ca0304372671d568d89ba074b01b754b2ed85c6250b",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/calesthio/OpenMontage/d21f5d4eaa08/.agents/skills/website-to-video/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/CREDITS.md",
+      "sha256": "79590c7738b0427b10f362f76b02cfd2643158a40e1d5fd787f9ac6b33bcf4ce",
+      "source_git_blob_sha": "750d6e83934164d6cb38f6cc96269104dc4695b4",
+      "source_git_mode": "100644",
+      "bytes": 1183
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/chime.mp3",
+      "sha256": "74823b1b27703c56e0652db838f503c150ce9c2442d47d27430af3d5121d6d12",
+      "source_git_blob_sha": "12da953a356a49458d03e09185336d81f4b92f81",
+      "source_git_mode": "100644",
+      "bytes": 27309
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/click-soft.mp3",
+      "sha256": "075e17bdac5c13662a1c9530050e0046f81d4138e00eb3bf30427a7b4404103d",
+      "source_git_blob_sha": "2706b1d2ea64721d1888d15fee2fcc98f0609570",
+      "source_git_mode": "100644",
+      "bytes": 11702
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/click.mp3",
+      "sha256": "075e17bdac5c13662a1c9530050e0046f81d4138e00eb3bf30427a7b4404103d",
+      "source_git_blob_sha": "2706b1d2ea64721d1888d15fee2fcc98f0609570",
+      "source_git_mode": "100644",
+      "bytes": 11702
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/error.mp3",
+      "sha256": "b4882e3941ca496b5038e7c7d64318419da9f69d3da9540a1c693adc639cf121",
+      "source_git_blob_sha": "6b4487ff46c03a883ded41b2ad0bb2830b2dbde6",
+      "source_git_mode": "100644",
+      "bytes": 51827
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/glitch-1.mp3",
+      "sha256": "760b72bdaad71f83350e2ef3a9d037daf58f44855a05a6cce25d990f1ffb888a",
+      "source_git_blob_sha": "124f4501948aafd03ae655bf11570bfbe47fa704",
+      "source_git_mode": "100644",
+      "bytes": 84427
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/glitch-2.mp3",
+      "sha256": "b326efdf687f18f68f0df7443a65b0ea7a4a1287dfe3143ea23707cc645257f1",
+      "source_git_blob_sha": "580b6fdc4f665660b2c74872a0bcdccf826222be",
+      "source_git_mode": "100644",
+      "bytes": 112128
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/glitch-3.mp3",
+      "sha256": "7ebe61cfd0d69a2d35d9ee3a88c26025101e999d5cc6bfb2df410f820b433042",
+      "source_git_blob_sha": "5a8adc2442314cf79e6e1fb25598d0149afbd421",
+      "source_git_mode": "100644",
+      "bytes": 99072
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/impact-bass-1.mp3",
+      "sha256": "634d5eda5eb7b501aca98393a64f3815eccf24157cd1d95df55aaec1b5000bd7",
+      "source_git_blob_sha": "ecfe0c48a672e77c98afac6810fd4c446dde94b0",
+      "source_git_mode": "100644",
+      "bytes": 67709
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/impact-bass-2.mp3",
+      "sha256": "fb832995477784f44ba8533359d20caf706195b52117ecc2a33b3e63e3c1307b",
+      "source_git_blob_sha": "4ae448b58a5011e4aaeeab3cbcaf0e4a0d59cd86",
+      "source_git_mode": "100644",
+      "bytes": 82944
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/key-press.mp3",
+      "sha256": "bcc892df0898bf466162f14233c3e92a8c1ea351f6affd8a3a7e56c9a760bb72",
+      "source_git_blob_sha": "d669006e01071d57b3ee7c8ada064a2bf6b7dddc",
+      "source_git_mode": "100644",
+      "bytes": 3909
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/manifest.json",
+      "sha256": "198c90afa10060dffa51a119102b8548e0a9495477615e13ad81d5d0bc207b6a",
+      "source_git_blob_sha": "dd2423025faf8a9fd4f5026f44ec3179bbc7b876",
+      "source_git_mode": "100644",
+      "bytes": 4313
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/notification.mp3",
+      "sha256": "b1559967dedb7994a82371f10cec9f7f3992e6b147b4cd88d62112bcdc3f9ba3",
+      "source_git_blob_sha": "d3f0d1fa22dde07ae601b20cbafb9cc1274dafeb",
+      "source_git_mode": "100644",
+      "bytes": 78576
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/ping.mp3",
+      "sha256": "c54d088fa2709e6b3c9ce87594a9187d0d5338d3a8c683271f9c4353a8ee8c91",
+      "source_git_blob_sha": "99808c8b6399ffa82a074ffeb0f180ec9afd3920",
+      "source_git_mode": "100644",
+      "bytes": 26400
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/pop.mp3",
+      "sha256": "19ab7193f626ff57fdeef60b45543bac416fcbcec803cfb417abe4b271c1b352",
+      "source_git_blob_sha": "e3ed16fef09641bbd7c0d53f508c71d6af863efb",
+      "source_git_mode": "100644",
+      "bytes": 23040
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/riser.mp3",
+      "sha256": "d2f29d49f27dee7d3b25af22ffe5bebc39390cc5d5fb3b3e1c433499c77f3d1d",
+      "source_git_blob_sha": "0cea32c08dc8524cd592d6779165157115cb6dc2",
+      "source_git_mode": "100644",
+      "bytes": 321024
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/sparkle.mp3",
+      "sha256": "a66b2829a307bcb5b1f6551d7cdc72fe45bbe9a91abfb994d28db8d5e4e42ea8",
+      "source_git_blob_sha": "dae37802ff423cfb82a259a60812a83e5397a520",
+      "source_git_mode": "100644",
+      "bytes": 57678
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/typing.mp3",
+      "sha256": "944160652faeb7b32acc9341ede4d735a5c9a4ce3fe8509ef7eab91efb430487",
+      "source_git_blob_sha": "ff69cc04200bb1af6e0785a801ca4d77281b4fce",
+      "source_git_mode": "100644",
+      "bytes": 26852
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/whoosh-cinematic.mp3",
+      "sha256": "0a0f3505856fdfa84ac6b86b3c55ccd0ef1eb4ff0907d7b6934002218a73404e",
+      "source_git_blob_sha": "93b721800780ac4fe5e1847bb58dc60248db2402",
+      "source_git_mode": "100644",
+      "bytes": 177408
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/whoosh-short.mp3",
+      "sha256": "c2efd9d902a59bf9ec5019035d7deadd17762136896b6e3cb6dd99ea50997a30",
+      "source_git_blob_sha": "e23e513d273009fbf48e8bcd44f65953e38bc3b0",
+      "source_git_mode": "100644",
+      "bytes": 18390
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/assets/sfx/whoosh.mp3",
+      "sha256": "c2efd9d902a59bf9ec5019035d7deadd17762136896b6e3cb6dd99ea50997a30",
+      "source_git_blob_sha": "e23e513d273009fbf48e8bcd44f65953e38bc3b0",
+      "source_git_mode": "100644",
+      "bytes": 18390
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/references/beat-builder-guide.md",
+      "sha256": "d4cb02c2eab9170de1bac02ffdc79a6a8436ff9f7afbfb786142d8d5b0801483",
+      "source_git_blob_sha": "81c7349ffff23ec90dcf1087886bb3e3ea2c8ad0",
+      "source_git_mode": "100644",
+      "bytes": 20886
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/references/capabilities.md",
+      "sha256": "504ef7f7ef794884a66e2dd94feefb350886c444893859b8db3e8c43e977cab7",
+      "source_git_blob_sha": "31f61f8986fd8ebe823946f66e96adabe83b36ab",
+      "source_git_mode": "100644",
+      "bytes": 57750
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/references/step-0-capture.md",
+      "sha256": "6c1dbb4169c7dfd85f8651e133573c4aa1037edc923efe3fc19d0c76e0db6988",
+      "source_git_blob_sha": "78870d20dd10f568c18bb693a15bcd239f368daa",
+      "source_git_mode": "100644",
+      "bytes": 4087
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/references/step-1-design.md",
+      "sha256": "5da6e5018b1febb83ebaf2e3d4ffbf661a6a8c24e1e3fc39f9637517d3d35986",
+      "source_git_blob_sha": "b49f6d8adba9b1121ba00b6ba8131afdad6fc6b4",
+      "source_git_mode": "100644",
+      "bytes": 20761
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/references/step-2-brief.md",
+      "sha256": "a5d6fcbc5910f8728869c4082ae6b3f32c58094348a65379c0c267bbb84a467f",
+      "source_git_blob_sha": "52f71901d483e924606ee3540f335e6f86360cbf",
+      "source_git_mode": "100644",
+      "bytes": 14747
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/references/step-3-storyboard.md",
+      "sha256": "396515da5c0cedf93e8f2749b621f93703e3c027b9dfe4073e96fac6d37ffb17",
+      "source_git_blob_sha": "8c2bf9c81147ef3613628ddf7b26794f599980b9",
+      "source_git_mode": "100644",
+      "bytes": 48505
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/references/step-4-vo.md",
+      "sha256": "9a70b1161bafef9e2d7f765db606bd76c61938102b05546cf6ba9f98e96b85b8",
+      "source_git_blob_sha": "59b84c98d0a037734eee2a27e32353355da49bb9",
+      "source_git_mode": "100644",
+      "bytes": 13180
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/references/step-5-build.md",
+      "sha256": "557b2efe18eebe43d9980e47de14867c9251fd2d960d9510880dd0903bc6571c",
+      "source_git_blob_sha": "bdba1016280a2ddda376dfdb896c98f9c80dc8d5",
+      "source_git_mode": "100644",
+      "bytes": 28215
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/references/step-6-validate.md",
+      "sha256": "b83f5db22bb42130ae30405852790713be4b7b2a686961dd34a8d2b916af027d",
+      "source_git_blob_sha": "87bedd5093b030b7d32d7ad1ee30f2603dd6d8dd",
+      "source_git_mode": "100644",
+      "bytes": 23447
+    },
+    {
+      "source_path": ".agents/skills/website-to-video/scripts/w2h-verify.mjs",
+      "sha256": "079deae7eeb36912eade293c2e25ccdba8c5f36c78164c67e441c646c90306bd",
+      "source_git_blob_sha": "e1aeebb272c0cd29eed5a1f58f9bb14f8b584db7",
+      "source_git_mode": "100644",
+      "bytes": 28755
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

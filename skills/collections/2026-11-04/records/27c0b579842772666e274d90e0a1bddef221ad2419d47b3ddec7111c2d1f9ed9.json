@@ -1,0 +1,67 @@
+{
+  "id": "asgard-ai-platform/skills@4e7f4f8e389847757a5a4236c2f1ed9813359179:algo-sc-newsvendor/SKILL.md",
+  "repository": "asgard-ai-platform/skills",
+  "source_url": "https://github.com/asgard-ai-platform/skills/blob/4e7f4f8e389847757a5a4236c2f1ed9813359179/algo-sc-newsvendor/SKILL.md",
+  "source_path": "algo-sc-newsvendor/SKILL.md",
+  "source_commit": "4e7f4f8e389847757a5a4236c2f1ed9813359179",
+  "retrieved_at": "2026-11-04T16:11:34.287910+00:00",
+  "source_git_blob_sha": "2622111ac82962bec6dcc2ac333cab7859b4195f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 244,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "algo-sc-newsvendor",
+  "description": "Solve the newsvendor problem for single-period ordering decisions under uncertain demand. Use this skill when the user needs to determine optimal order quantity for perishable goods, seasonal products, or one-time purchase decisions — even if they say 'how much to order for this season', 'perishable inventory', or 'single-period ordering'.",
+  "sha256": "a067607ff1eaf1c81f6ced58e5fc8d82d13ceb3cefb34f6bda98f5552e5a7bab",
+  "candidate_categories": [
+    "information",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/asgard-ai-platform/skills/4e7f4f8e3898/algo-sc-newsvendor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "algo-sc-newsvendor/examples/sample_input.json",
+      "sha256": "1628c5c4c8eb3f1818775ba50e95faf052e9e48a7d5de46d74933d1f4c6e3afe",
+      "source_git_blob_sha": "e55f10a0148ac27d4ffa51b4a3a2d2953ea0f606",
+      "source_git_mode": "100644",
+      "bytes": 287
+    },
+    {
+      "source_path": "algo-sc-newsvendor/references/constrained-newsvendor.md",
+      "sha256": "91cfecc0b142006b2e1252f558c5528c1ba9c3cd36a66ac3461c6f4fa73f3440",
+      "source_git_blob_sha": "451a733bdae8908efc723ef3e13be020a9271da3",
+      "source_git_mode": "100644",
+      "bytes": 11006
+    },
+    {
+      "source_path": "algo-sc-newsvendor/references/demand-fitting.md",
+      "sha256": "6cf6673274a6420add577ef90ed8375599f788b57102798c2691f4f77530afb4",
+      "source_git_blob_sha": "a91cc1a14a8d3449cd93377cababdb44011fea44",
+      "source_git_mode": "100644",
+      "bytes": 9157
+    },
+    {
+      "source_path": "algo-sc-newsvendor/scripts/newsvendor.py",
+      "sha256": "06d5e9e050931af5e1cd391e2172c2d07dba59d2650f973680f369d53c0a3ec4",
+      "source_git_blob_sha": "dd8ff9b91662c457c742fe26c73150d63d03dc7a",
+      "source_git_mode": "100644",
+      "bytes": 5713
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

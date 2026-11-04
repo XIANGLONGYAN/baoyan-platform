@@ -1,0 +1,103 @@
+{
+  "id": "rampstackco/claude-skills@9b90db257f7395fab76ff9bfcb808456709f6af3:dist/pi/.agents/skills/comparison-tool-design/SKILL.md",
+  "repository": "rampstackco/claude-skills",
+  "source_url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/dist/pi/.agents/skills/comparison-tool-design/SKILL.md",
+  "source_path": "dist/pi/.agents/skills/comparison-tool-design/SKILL.md",
+  "source_commit": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+  "retrieved_at": "2026-11-04T16:38:20.408875+00:00",
+  "source_git_blob_sha": "b3cff632e576ae34b332cad798f5462b4e368005",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1032,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "comparison-tool-design",
+  "description": "Designing side-by-side comparison tools (plan-compare, product-compare, alternative-compare) that help users decide rather than just listing features. Axis selection, default-comparison logic, recommendation discipline. Honest about feature-list-dump (every feature in a row, no decision support), hidden-recommendation (biased comparison pretending to be neutral), and honest-comparison-with-guidance (genuine comparison plus opinionated recommendation) patterns. Triggers on comparison tool, plan compare, product compare, alternative compare, vs page, decision support tool. Also triggers when conversion through comparison stages is poor, when users are abandoning at the comparison step, or when a comparison tool is being scoped for the first time.",
+  "sha256": "3a8559eadf130bcffbc7d655eed201b12c91030eb7fe375cfbb7fb7e2241648d",
+  "candidate_categories": [
+    "application_writing",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/rampstackco/claude-skills/9b90db257f73/dist/pi/.agents/skills/comparison-tool-design/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dist/pi/.agents/skills/comparison-tool-design/references/axis-selection-patterns.md",
+      "sha256": "ee3ebf49e43c1fbf51282eb8d18046d1ac5089ad7623e963693c61f82cd29efc",
+      "source_git_blob_sha": "299644d6638fb14e08c31190dd531d4fd637db5c",
+      "source_git_mode": "100644",
+      "bytes": 4706
+    },
+    {
+      "source_path": "dist/pi/.agents/skills/comparison-tool-design/references/common-comparison-failures.md",
+      "sha256": "cdd74332f89f9fd03299870de8564a5ef671ef69aa75d85c4b13f7474985d9fa",
+      "source_git_blob_sha": "6dafdbb61b60b1685f5fb4e52d47a7ea545e387f",
+      "source_git_mode": "100644",
+      "bytes": 5720
+    },
+    {
+      "source_path": "dist/pi/.agents/skills/comparison-tool-design/references/comparison-anti-patterns.md",
+      "sha256": "6029133c1a4a7797868ba38194c55be3dc8c1aba77566cc8c1db50b858627379",
+      "source_git_blob_sha": "35ec8f07e01020370042abf22657fb681f3bddcb",
+      "source_git_mode": "100644",
+      "bytes": 5991
+    },
+    {
+      "source_path": "dist/pi/.agents/skills/comparison-tool-design/references/comparison-fatigue-patterns.md",
+      "sha256": "c6973c33e2579e8cfd25ff1de0e04644d43600ac24cdaa74e4afb79fee2b1cb9",
+      "source_git_blob_sha": "10e5a0ff9463460574bf7ca4cf3d86385533f0de",
+      "source_git_mode": "100644",
+      "bytes": 5906
+    },
+    {
+      "source_path": "dist/pi/.agents/skills/comparison-tool-design/references/comparison-tool-decision-criteria.md",
+      "sha256": "6eba4047feaa696b12d236fd4c73d4f8b96abd49230da5dca0d92a0cf8a8ad41",
+      "source_git_blob_sha": "527087f7788c202c4d513afaa15ff6ed453741d8",
+      "source_git_mode": "100644",
+      "bytes": 4643
+    },
+    {
+      "source_path": "dist/pi/.agents/skills/comparison-tool-design/references/default-comparison-logic.md",
+      "sha256": "eecd2eb41e5a544ba280081d287566a1628ea7e367f3d5b6014b58004543859f",
+      "source_git_blob_sha": "07c542a447e5ed09bb5e50d342083c99a2c17dfc",
+      "source_git_mode": "100644",
+      "bytes": 5752
+    },
+    {
+      "source_path": "dist/pi/.agents/skills/comparison-tool-design/references/filter-and-toggle-patterns.md",
+      "sha256": "eb9a4a1d65d1d098d4469174917688afc7104c8fac330012e0977d5a8ef65168",
+      "source_git_blob_sha": "2d5addb34fd8bf6fa50f2c7007aebc4522606d10",
+      "source_git_mode": "100644",
+      "bytes": 6237
+    },
+    {
+      "source_path": "dist/pi/.agents/skills/comparison-tool-design/references/honest-recommendation-discipline.md",
+      "sha256": "5aa51c8588736fb2cb2bdc3b30be55fedb9b8439c42468ed50dbfb473c5aa1bb",
+      "source_git_blob_sha": "37df1888f7c41d871e2e585bea44887709de60ef",
+      "source_git_mode": "100644",
+      "bytes": 6823
+    },
+    {
+      "source_path": "dist/pi/.agents/skills/comparison-tool-design/references/recommendation-engine-design.md",
+      "sha256": "09f150fe3873ff961b44487d51f19a9be9adf6895709b5890dbf53a6333c05f7",
+      "source_git_blob_sha": "28b7c77245ae98628f9e339e085a24a1477bb036",
+      "source_git_mode": "100644",
+      "bytes": 5157
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

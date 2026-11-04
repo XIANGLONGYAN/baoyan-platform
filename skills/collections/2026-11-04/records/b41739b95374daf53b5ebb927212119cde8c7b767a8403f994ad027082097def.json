@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/learning-and-metacognition/whiteboard-peer/SKILL.md",
   "source_path": "skills/learning-and-metacognition/whiteboard-peer/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:29.542297+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.182900+00:00",
+  "source_git_blob_sha": "782a7b3fc4fc6d95ff3ad629e2deb4575732515d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,15 +20,20 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:29.542297+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "whiteboard-peer",
-  "description": "Co-solve the unfinished middle of a research idea, conjecture, proof attempt, model design, or technical mechanism as an opinionated peer at a whiteboard. Use when the user says \"think this through with me\", \"I have a half-formed idea\", \"argue with this intuition\", \"work on this proof direction without solving it for me\", \"be my research peer\", or has partial reasoning that needs productive disagreement before a finished artifact exists. Contribute one concrete partial attempt, commit to a falsifiable position, expose its weak point, and challenge at least one premise each round. Never slide into full-solution assistant mode. Do NOT grade finished work, deliver a complete proof/solution, teach a novice, or manufacture disagreement unsupported by the object.",
+  "description": "Co-solve the unfinished middle of a research idea, conjecture, proof attempt, model design, or technical mechanism",
   "sha256": "0f15bbb2787ad1b48783815a53bb9876f2daf2cc785b7527b5348fae44956c9e",
   "candidate_categories": [
     "information",
     "research",
-    "documents",
-    "planning"
+    "documents"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -33,5 +41,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

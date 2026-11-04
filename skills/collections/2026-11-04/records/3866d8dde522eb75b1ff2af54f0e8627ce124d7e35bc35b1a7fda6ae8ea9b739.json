@@ -1,0 +1,240 @@
+{
+  "id": "NousResearch/hermes-agent@71736c9f32597bbca9d89cede5aa136e55946b2f:skills/productivity/microsoft-office/SKILL.md",
+  "repository": "NousResearch/hermes-agent",
+  "source_url": "https://github.com/NousResearch/hermes-agent/blob/71736c9f32597bbca9d89cede5aa136e55946b2f/skills/productivity/microsoft-office/SKILL.md",
+  "source_path": "skills/productivity/microsoft-office/SKILL.md",
+  "source_commit": "71736c9f32597bbca9d89cede5aa136e55946b2f",
+  "retrieved_at": "2026-11-04T16:08:31.906672+00:00",
+  "source_git_blob_sha": "554a41b16f7b0d311d62c4aeec9b534a6c18a018",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 260442,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:research proposal",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/productivity/microsoft-office/scripts/docx_template.py",
+      "reason": "source_curl_exit_56"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "microsoft-office",
+  "description": "Create, read, and edit Word, PowerPoint, and Excel files.",
+  "sha256": "4480fab452a19e4342a753f05d0a8036a65260023695ea7b7764d22b6a98dd22",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/productivity/microsoft-office/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/NousResearch/hermes-agent/71736c9f3259/skills/productivity/microsoft-office/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/productivity/microsoft-office/LICENSE",
+      "sha256": "8aa3c7717d57a68490c31eef4b57b6887e892f0566ff866078ebd76113d357e2",
+      "source_git_blob_sha": "0dddbf167070de3fd2f48f192feb198ac98d1f63",
+      "source_git_mode": "100644",
+      "bytes": 1070
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/references/excel.md",
+      "sha256": "11a810e41d6e51dbdda6937328e8b9c1d7490271e9522d287bbef2de5c34af7d",
+      "source_git_blob_sha": "e28e6aad6234f3337a875656b9754bb8658f5eab",
+      "source_git_mode": "100644",
+      "bytes": 8761
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/references/powerpoint.md",
+      "sha256": "cd471bc9033618d98a70d891b1654cc7f1c0aabdeba0cb52bc928ab5dea7305a",
+      "source_git_blob_sha": "f64b17127d7957101878badeb0ea8f3e258afe6c",
+      "source_git_mode": "100644",
+      "bytes": 9569
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/references/restructuring.md",
+      "sha256": "75ad895aabfc5e48d6226384d268efd2cea4feca230b2835fcef6c50672e6e04",
+      "source_git_blob_sha": "06a94b43ce574dfcfc446bf98d3a50f2a525d32f",
+      "source_git_mode": "100644",
+      "bytes": 3799
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/references/revisions-and-comments.md",
+      "sha256": "cd861f6e9ea77767b1a5e2ec3f48dd620b0664811d8f204c59c61571b408e9ba",
+      "source_git_blob_sha": "022db1ac3c01885e2fffb564eb883b87a0d6ef4b",
+      "source_git_mode": "100644",
+      "bytes": 3997
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/references/word.md",
+      "sha256": "102ed2e3986f3b0c283062ae020f9569255f1894f5fa989a26a970db81023455",
+      "source_git_blob_sha": "db76d18943c629e13dd20030b264805706980beb",
+      "source_git_mode": "100644",
+      "bytes": 9404
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/csv_to_xlsx.py",
+      "sha256": "4fb97f8e656d50c02d3c890c53b7864d5066a282b2568e552e168bd297c27c91",
+      "source_git_blob_sha": "a56bcf1b25e3dc4d44e0768d858e719c975346c0",
+      "source_git_mode": "100644",
+      "bytes": 3430
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/docx_comments.py",
+      "sha256": "1ab18ff6d84532f64d0a640c079ad37bee2d0e8ee91db203c438e5a98a1a5871",
+      "source_git_blob_sha": "0beeddde7d00f5e5620a682d7eabd35d0046a475",
+      "source_git_mode": "100644",
+      "bytes": 10640
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/docx_common.py",
+      "sha256": "2f25c7b13aa9f5f12d7ac14eabade638bf9b2dc6b8e54739f73fb42b68a27029",
+      "source_git_blob_sha": "aa0808008cbbc47f7fff5b20c0f7630e33a675e6",
+      "source_git_mode": "100644",
+      "bytes": 3314
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/docx_create.py",
+      "sha256": "8391869c97ab804374dddadff4fbebc060120c0b973d06133f84487cc2c442d5",
+      "source_git_blob_sha": "ea507b941c1cc9300e65b0be2efee9f8bfc7ac72",
+      "source_git_mode": "100644",
+      "bytes": 6387
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/docx_edit.py",
+      "sha256": "00feef0a58a318406077020a017dd0b2673daaef93e0bda81fa9437b237180ff",
+      "source_git_blob_sha": "7b7804aa5c3b6349c7b7ffbefd89b561cca06120",
+      "source_git_mode": "100644",
+      "bytes": 8619
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/docx_read.py",
+      "sha256": "00b4eaea70eef5e4eb8993ae1357ed35f74b765d998740e3edde13b7327bc3e3",
+      "source_git_blob_sha": "eb9991be22e3f23a229f1493fa7d607b322f45a4",
+      "source_git_mode": "100644",
+      "bytes": 6231
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/docx_revisions.py",
+      "sha256": "d0eed5c718ebc8a0d7e9f8ae80fe22b19e922202ba57a936db28092f2031e15b",
+      "source_git_blob_sha": "d50e00ae19938af9d44da498e693317cc5cf2d38",
+      "source_git_mode": "100644",
+      "bytes": 4550
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/docx_validate.py",
+      "sha256": "66c1d307e940803e1505002477ced7ac156524566f16d29913807443a8d8826c",
+      "source_git_blob_sha": "27862bd3aba0efca31bc4e783a17a3e585adba0d",
+      "source_git_mode": "100644",
+      "bytes": 6153
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/pptx_create.py",
+      "sha256": "06f52918293b3440b9cdc372b65dbf3d1da0e50ca0ccaeedfa1f5eef0d975fb8",
+      "source_git_blob_sha": "9cf0a8e60964224cff6c8a3b9b95a6cc12087fca",
+      "source_git_mode": "100644",
+      "bytes": 9044
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/pptx_edit.py",
+      "sha256": "edba76ade302c9889ffbe78b1ff8512f7b898b7871b60c24a6affa57c5ec403a",
+      "source_git_blob_sha": "3f9fda890dcbcf24edcab399f56fd1938efede97",
+      "source_git_mode": "100644",
+      "bytes": 17225
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/pptx_from_template.py",
+      "sha256": "69101b5e8d5b34f732539673fc27100b8a9454242bd5715c221c169d0214f063",
+      "source_git_blob_sha": "40c716b2d91629e15538e6fb9928fb76a549ce34",
+      "source_git_mode": "100644",
+      "bytes": 3442
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/pptx_read.py",
+      "sha256": "b2a6e246e40a6728e5e0e8bf2c4cbe4f788ab8c40bdb1b89e339571a34fdbc71",
+      "source_git_blob_sha": "09ea78fcc79da2df9666b4e53ed3067889a39dc5",
+      "source_git_mode": "100644",
+      "bytes": 4761
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/pptx_render.py",
+      "sha256": "c50e972b35ad1586e2a73d80c31d8744dda0a60c9d25e888fe04c349ecc1e7af",
+      "source_git_blob_sha": "31956e3ce37212a9eec93e0814c89c6996ec95ea",
+      "source_git_mode": "100644",
+      "bytes": 3562
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/xlsx_create.py",
+      "sha256": "f6be8af8dfe1ad70c3456cf3063276e74d9453b7f1d2b65e08b0dad5bfeed417",
+      "source_git_blob_sha": "e4e0f40abe45761821d4f0d66bf55c8a9ab380a9",
+      "source_git_mode": "100644",
+      "bytes": 9842
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/xlsx_edit.py",
+      "sha256": "f689b1c3ae284656a95b149cef95c0599b2774cb639c0103926bf25fa4c4a9cc",
+      "source_git_blob_sha": "4321cec7da2ad1e1f0c403508637f64c665c66e7",
+      "source_git_mode": "100644",
+      "bytes": 10812
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/xlsx_read.py",
+      "sha256": "5ab31b1b417efea11a8af7b15c6aa5f26d6d966effefaa19af604c1fa0ca0916",
+      "source_git_blob_sha": "836ab92fd434b32c7b8f04e0aa42d5608c64c102",
+      "source_git_mode": "100644",
+      "bytes": 5790
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/xlsx_recalc.py",
+      "sha256": "33b4143ce9dcf73e7f98c2a62030c6449fe7263d87254f916050d552b32bd496",
+      "source_git_blob_sha": "2e55bffb3f1e9872901fc9ad6bfd34cfca9bd254",
+      "source_git_mode": "100644",
+      "bytes": 4170
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/xlsx_restructure.py",
+      "sha256": "8a039e0cd04e70d3f329c4919ce68d5570280955e4a6987e4867e6bc6bb3535e",
+      "source_git_blob_sha": "b35fab3b7cddcc189471010a8d1cf0a65f1232f3",
+      "source_git_mode": "100644",
+      "bytes": 15962
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/scripts/xlsx_to_csv.py",
+      "sha256": "a141b37a01bad031970177fc48aa501524067cd882b58c9a4cf4e543e52fc896",
+      "source_git_blob_sha": "dacbffe5e1a0e1d25e00aa0d1996573a162e86c0",
+      "source_git_mode": "100644",
+      "bytes": 2351
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/tests/test_docx_skill.py",
+      "sha256": "ce979eafad377f1abd2e57afe255198cc3d635a2000976f6b5e7166ef39654c3",
+      "source_git_blob_sha": "abde4035af88c64259da57df0424894c71d863d4",
+      "source_git_mode": "100644",
+      "bytes": 22211
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/tests/test_powerpoint_skill.py",
+      "sha256": "3e26726b2e2918b012bafeeee31c5c9b704350393f3124529e69a431ab6d93b3",
+      "source_git_blob_sha": "e5bc72c95b1bb7e16f9d1c47b9ea99225c14e598",
+      "source_git_mode": "100644",
+      "bytes": 20443
+    },
+    {
+      "source_path": "skills/productivity/microsoft-office/tests/test_xlsx_skill.py",
+      "sha256": "867939b73c109c0d3fbe05d8e0b88a9a0e6dad73ffafab26d222e7384a8d8c1e",
+      "source_git_blob_sha": "c2140519769c9bc46465978606fcf2be10aad6ec",
+      "source_git_mode": "100644",
+      "bytes": 23955
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

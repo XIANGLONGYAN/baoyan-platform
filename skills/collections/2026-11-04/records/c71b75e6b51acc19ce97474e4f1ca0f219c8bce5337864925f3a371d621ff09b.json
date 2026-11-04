@@ -1,0 +1,164 @@
+{
+  "id": "Anchorite-no/dsh-zju-assistant@d816107ae37c97d7289229994c59a9c0e340e4ec:core/learn/SKILL.md",
+  "repository": "Anchorite-no/dsh-zju-assistant",
+  "source_url": "https://github.com/Anchorite-no/dsh-zju-assistant/blob/d816107ae37c97d7289229994c59a9c0e340e4ec/core/learn/SKILL.md",
+  "source_path": "core/learn/SKILL.md",
+  "source_commit": "d816107ae37c97d7289229994c59a9c0e340e4ec",
+  "retrieved_at": "2026-11-04T14:51:14.773175+00:00",
+  "source_git_blob_sha": "66e4af6950ccccabb61033191798b49573bcdc67",
+  "source_git_mode": "100644",
+  "stars_at_collection": 71,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only",
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "learn",
+  "description": "把用户想学的一份资料（课件和课堂字幕、教材章节、论文）教给他：先自己把内容学懂，再像 3Blue1Brown 那样重新讲一遍，做成带画面、字幕和配音的单文件 HTML。用户把资料放进某个主题的 data 目录并说\"教我这个\"\"讲一下这个\"\"帮我学这节课\"\"把这篇论文讲懂\"\"做成讲解或动画\"时使用；用户看完说哪里没看懂、要改讲解或画面时也使用。不要用它来做课件的摘要或笔记整理。",
+  "sha256": "4314e4e2d6f719de34e4b4c07de9e5b6ceebdc6bbf625b53a58cfb7c5665edff",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Anchorite-no/dsh-zju-assistant/d816107ae37c/core/learn/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "core/learn/.gitignore",
+      "sha256": "efaf5c13fbdc33af0a1697b062647c0262202fbcbc31a267a7670428c2cfde81",
+      "source_git_blob_sha": "705643d6999e9459323fcf56815fc1f5fab43c62",
+      "source_git_mode": "100644",
+      "bytes": 1036
+    },
+    {
+      "source_path": "core/learn/engine/build.mjs",
+      "sha256": "7190cb003c1caf2b0d39824141f2746432a895cb31b9b4f8782d317d572eaac3",
+      "source_git_blob_sha": "6241d78d08cf25d8e83e27c410fda19b59700386",
+      "source_git_mode": "100644",
+      "bytes": 16480
+    },
+    {
+      "source_path": "core/learn/engine/engine.js",
+      "sha256": "3a7c264f426b6036cad991a0bef702dc2da6aec532edbe15b3f677e56442bc48",
+      "source_git_blob_sha": "cb76dcadd4d2bdd3d184cc88ec03f8fa206c862f",
+      "source_git_mode": "100644",
+      "bytes": 32305
+    },
+    {
+      "source_path": "core/learn/engine/lib.mjs",
+      "sha256": "1d10412361fb898dd2164ea47f82915c19464df256fd57636573e037a3f551f1",
+      "source_git_blob_sha": "f050e35dfca872a841a4d54a8e629d529fd36774",
+      "source_git_mode": "100644",
+      "bytes": 3973
+    },
+    {
+      "source_path": "core/learn/engine/lint.mjs",
+      "sha256": "d86602c421d8f6f85d6477486fe69297c1f9db906c7d234d719fc1adecb2122d",
+      "source_git_blob_sha": "a43ee6665d1a0a9919684657dbccf173422ce12a",
+      "source_git_mode": "100644",
+      "bytes": 25848
+    },
+    {
+      "source_path": "core/learn/engine/player.css",
+      "sha256": "ff5c653a36788fb2e166ac5becd8b07a84fccd5a2ff69ef9b4ce02503320d92f",
+      "source_git_blob_sha": "35f27a9ccc1116de9fcbac377e5ab444e4669135",
+      "source_git_mode": "100644",
+      "bytes": 7096
+    },
+    {
+      "source_path": "core/learn/engine/player.js",
+      "sha256": "43f6052e93e1809c6bb0ee14559ef549a9f102b999177006fcd0d6dbc12f016f",
+      "source_git_blob_sha": "e7ce272957458b6a5e0a7c1cbfdd7279974b1690",
+      "source_git_mode": "100644",
+      "bytes": 17350
+    },
+    {
+      "source_path": "core/learn/engine/shots.mjs",
+      "sha256": "9148db2d41d5d70862fb9604864ca659221f38416d3a6c6987786e326a1095ba",
+      "source_git_blob_sha": "4cca76e32d46bc7f6114cfbc6b7061fb16c1d4ac",
+      "source_git_mode": "100644",
+      "bytes": 7911
+    },
+    {
+      "source_path": "core/learn/engine/split.mjs",
+      "sha256": "e35199ad59a79019df43f1758b69b513b4daf37bee25a486d85dbeaf09dc806d",
+      "source_git_blob_sha": "411622a31af58e7dec59e978e12348f09b9a39c3",
+      "source_git_mode": "100644",
+      "bytes": 6153
+    },
+    {
+      "source_path": "core/learn/engine/template.html",
+      "sha256": "8860a3cffedf7e43379f8ebcdc023f59ed72a5ea2889745cd67ecf798820326b",
+      "source_git_blob_sha": "611a28689b9ba223d27923e54caedc4bbe666f43",
+      "source_git_mode": "100644",
+      "bytes": 2383
+    },
+    {
+      "source_path": "core/learn/engine/tex.mjs",
+      "sha256": "7bae58331c72d2395605fcb3a7170088a9885c3613b8d81eac5d774bd00061ee",
+      "source_git_blob_sha": "28bb70b3c059208501060f7cf60553c2cb36891d",
+      "source_git_mode": "100644",
+      "bytes": 9051
+    },
+    {
+      "source_path": "core/learn/engine/timing.mjs",
+      "sha256": "41848097ca8dd286faa011daecf540e803f4c1ae29e64a9d96b9bf04fb152a9e",
+      "source_git_blob_sha": "ebcfc3dcbc28ec5019e92bd0c3a20bb2cc44671f",
+      "source_git_mode": "100644",
+      "bytes": 5054
+    },
+    {
+      "source_path": "core/learn/engine/vendor/package-lock.json",
+      "sha256": "65746a2fded7e30d8d9db561f7787061553204f22f1e2c7553b6688f353ee4aa",
+      "source_git_blob_sha": "db4356eff016c82e1166c56b22db21760b218b94",
+      "source_git_mode": "100644",
+      "bytes": 14538
+    },
+    {
+      "source_path": "core/learn/engine/vendor/package.json",
+      "sha256": "4a5ce452e8a592f1287135a130ccc413f5ce018df6fe9eb7dea3049ec00574f2",
+      "source_git_blob_sha": "dcef213199c07590abeae39101b0cec24307f9a8",
+      "source_git_mode": "100644",
+      "bytes": 101
+    },
+    {
+      "source_path": "core/learn/references/animation.md",
+      "sha256": "c288c0b354521ccd8e362d20c38d64968abfd136109c41b9c0d370fe0c581c28",
+      "source_git_blob_sha": "da5393e6a527e9e6d94847e2eb697e8095459309",
+      "source_git_mode": "100644",
+      "bytes": 7663
+    },
+    {
+      "source_path": "core/learn/references/narration.md",
+      "sha256": "45d2e7e9da0cc25b6b2195a8914c6ff94daa5292a9cde888b02cba32a20d727d",
+      "source_git_blob_sha": "804db23b2f8ada1b9872f957d0ce06db70017a12",
+      "source_git_mode": "100644",
+      "bytes": 532
+    },
+    {
+      "source_path": "core/learn/references/teaching.md",
+      "sha256": "1d609d11ef4aa59c11154898016fa6bf550c5ba5313aa4dea65c4672497b88e3",
+      "source_git_blob_sha": "aa75f7019980d7dac870be49b9def62ef26640d1",
+      "source_git_mode": "100644",
+      "bytes": 11504
+    },
+    {
+      "source_path": "core/learn/tools/prep/zhiyun_align.mjs",
+      "sha256": "6ec471927971711df05d250a5a2d556ee74638173fabc4eb07f26d3369f0d338",
+      "source_git_blob_sha": "51f7ed08d3f554406d9b8ad1adf418573bc1beff",
+      "source_git_mode": "100644",
+      "bytes": 3527
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

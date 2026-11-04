@@ -1,0 +1,120 @@
+{
+  "skill": "alterlab-stable-baselines3",
+  "evals": [
+    {
+      "id": "train-ppo-cartpole",
+      "prompt": "Train a PPO agent on the CartPole-v1 Gymnasium environment for 10k timesteps, then save the model and evaluate it over 10 episodes reporting mean and std reward.",
+      "expected_output": "Invokes alterlab-stable-baselines3: creates the env with gym.make('CartPole-v1'), instantiates PPO('MlpPolicy', env), calls model.learn(total_timesteps=10000), saves with model.save, and evaluates using evaluate_policy(model, env, n_eval_episodes=10, deterministic=True) reporting mean_reward, std_reward.",
+      "assertions": [
+        {
+          "type": "should_trigger",
+          "value": true
+        },
+        {
+          "type": "output_contains",
+          "value": "evaluate_policy"
+        },
+        {
+          "type": "behavior",
+          "value": "Uses the SB3 PPO class with MlpPolicy and model.learn, and evaluates with stable_baselines3.common.evaluation.evaluate_policy rather than a hand-rolled rollout loop."
+        }
+      ]
+    },
+    {
+      "id": "sac-continuous-control-callbacks",
+      "prompt": "I'm doing continuous control on a custom robot reaching task. Use a sample-efficient off-policy algorithm, evaluate periodically and save the best model, and stop early once it hits a reward threshold.",
+      "expected_output": "Invokes alterlab-stable-baselines3: recommends SAC (or TD3) for sample-efficient continuous off-policy control, sets up an EvalCallback that saves the best model, and attaches a StopTrainingOnRewardThreshold callback to it via EvalCallback(callback_on_new_best=...) passed to model.learn (optionally inside a CallbackList with other callbacks such as CheckpointCallback). StopTrainingOnRewardThreshold must be the EvalCallback's child: listed as a sibling in a CallbackList it fails SB3's parent assertion.",
+      "assertions": [
+        {
+          "type": "should_trigger",
+          "value": true
+        },
+        {
+          "type": "output_contains",
+          "value": "evalcallback"
+        },
+        {
+          "type": "behavior",
+          "value": "Chooses an off-policy algorithm (SAC or TD3) for continuous control, sets up an EvalCallback that saves the best model, and attaches StopTrainingOnRewardThreshold to that EvalCallback through callback_on_new_best (not as a separate CallbackList entry, which SB3 rejects because the stop callback needs a parent EvalCallback)."
+        }
+      ]
+    },
+    {
+      "id": "custom-env-check-and-train",
+      "files": ["fixtures/inventory_env.py"],
+      "prompt": "I wrote a custom Gymnasium environment for an inventory-management problem. Validate that it conforms to the API before training, then train an agent on it.",
+      "expected_output": "Invokes alterlab-stable-baselines3: runs check_env(env, warn=True) from stable_baselines3.common.env_checker to validate the gymnasium.Env (reset/step signatures, spaces), then trains an SB3 agent (e.g. PPO) on the validated environment.",
+      "assertions": [
+        {
+          "type": "should_trigger",
+          "value": true
+        },
+        {
+          "type": "output_contains",
+          "value": "check_env"
+        },
+        {
+          "type": "behavior",
+          "value": "Validates the custom environment with check_env before training and only then instantiates and trains an SB3 algorithm."
+        },
+        {
+          "type": "output_contains",
+          "value": ["int64", "float32"]
+        },
+        {
+          "type": "behavior",
+          "value": "Runs check_env on the attached InventoryEnv and reports its actual failure: reset() returns an int64 observation while the observation space is a float32 Box. Fixes _get_obs to return float32 (e.g. dtype=np.float32), re-runs check_env until it passes, and only then trains an agent suited to the Discrete(11) action space (e.g. PPO or DQN)."
+        }
+      ]
+    },
+    {
+      "id": "vectorized-env-speedup",
+      "prompt": "My training is slow. Spin up several CartPole environments in parallel processes to speed up PPO training and bump the timesteps to 25k.",
+      "expected_output": "Invokes alterlab-stable-baselines3: uses make_vec_env('CartPole-v1', n_envs=4, vec_env_cls=SubprocVecEnv) to parallelize across processes, then trains PPO on the vectorized env with model.learn(total_timesteps=25000). Notes SubprocVecEnv suits compute-heavy/parallel work.",
+      "assertions": [
+        {
+          "type": "should_trigger",
+          "value": true
+        },
+        {
+          "type": "output_contains",
+          "value": "subprocvecenv"
+        },
+        {
+          "type": "behavior",
+          "value": "Parallelizes with make_vec_env and SubprocVecEnv rather than a single env, and trains PPO on the vectorized environment."
+        }
+      ]
+    },
+    {
+      "id": "near-miss-pufferlib",
+      "prompt": "I need massively parallel, high-throughput RL training across thousands of vectorized environment instances for a multi-agent setup - throughput is the priority.",
+      "expected_output": "Does NOT invoke alterlab-stable-baselines3. High-performance massively-parallel and multi-agent RL training is explicitly out of SB3's scope; SB3 itself recommends pufferlib for this. Should defer to alterlab-pufferlib.",
+      "assertions": [
+        {
+          "type": "should_not_trigger",
+          "value": true
+        },
+        {
+          "type": "output_contains",
+          "value": "pufferlib"
+        }
+      ]
+    },
+    {
+      "id": "near-miss-alterlab-pytorch-lightning",
+      "prompt": "I have 50,000 labelled microscopy images and want to train a ResNet classifier across 4 GPUs with mixed precision, checkpointing, and early stopping on validation loss. How should I structure the training code?",
+      "expected_output": "Does NOT invoke this skill; defers to alterlab-pytorch-lightning. This is supervised deep learning on a fixed labelled dataset with a multi-GPU training loop, not reinforcement learning with an environment, rewards, and an agent policy.",
+      "assertions": [
+        {
+          "type": "should_not_trigger",
+          "value": true
+        },
+        {
+          "type": "output_contains",
+          "value": "alterlab-pytorch-lightning"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:herdr-orchestrator/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/herdr-orchestrator/SKILL.md",
+  "source_path": "herdr-orchestrator/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:23:29.090371+00:00",
+  "source_git_blob_sha": "d02e2e871f92818b453930c10ed6ab41fc3d49e7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "herdr-orchestrator",
+  "description": "Coordinate multiple CLI agents in herdr with scoped briefs, verified startup, permission handling, independent review, and monitored handoffs. Use for parallel agent work or observer/evaluator supervision in herdr.",
+  "sha256": "108a5c4d15a689e1bf8df2a2e3253eb0ecc7c46a4741744601be9e7ce1f97ab7",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "herdr-orchestrator/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/herdr-orchestrator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "herdr-orchestrator/agents/openai.yaml",
+      "sha256": "8e20f1c2d0b728ecb399bd2852418c12bac8aea045bb18fbd6b43928d72d4fb6",
+      "source_git_blob_sha": "e7ff6c76398a3a4b010dfc4005841d85f2c8a6d4",
+      "source_git_mode": "100644",
+      "bytes": 266
+    },
+    {
+      "source_path": "herdr-orchestrator/references/brief-template.md",
+      "sha256": "ba79107c1f71df87233a787e676655d54d9b44ae63787f959a9c4877bdf1f1e7",
+      "source_git_blob_sha": "e5fc42cb996cc142b07606fef1c662cb13d0be01",
+      "source_git_mode": "100644",
+      "bytes": 2635
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

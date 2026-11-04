@@ -1,0 +1,88 @@
+{
+  "id": "DingTalk-Real-AI/dingtalk-workspace-cli@8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea:skills/multi/dingtalk-calendar/SKILL.md",
+  "repository": "DingTalk-Real-AI/dingtalk-workspace-cli",
+  "source_url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/blob/8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea/skills/multi/dingtalk-calendar/SKILL.md",
+  "source_path": "skills/multi/dingtalk-calendar/SKILL.md",
+  "source_commit": "8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea",
+  "retrieved_at": "2026-11-04T15:53:04.215759+00:00",
+  "source_git_blob_sha": "39a9ea24d9abf6acc8b35d6c66a56ecada5752af",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3911,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dingtalk-calendar",
+  "description": "钉钉日历与会议室。Use when 用户说 约会议/查日程/订会议室/查闲忙/加参会人/改期/取消会议/今天的日程/本周日程/共同空闲。不做视频会议发起/邀请入会/会中控制（走 dingtalk-misc）、AI 听记（走 dingtalk-minutes）、待办任务（走 dingtalk-todo）。命令前缀：dws calendar。",
+  "sha256": "f42f6fe6433656a1ae3dd5ff3f040bfc44e2d6b1bd0ce760aeb2d151b900dd1c",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DingTalk-Real-AI/dingtalk-workspace-cli/8fc32dbd2ebc/skills/multi/dingtalk-calendar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/multi/dingtalk-calendar/references/03-meeting.md",
+      "sha256": "ca2ac5b20566e35118566f7b27143f2eb26f002c0f4da4b0e0f37a3da0ac960a",
+      "source_git_blob_sha": "af542c42849bca0713d65b07b459d76e5e4e35ef",
+      "source_git_mode": "100644",
+      "bytes": 9732
+    },
+    {
+      "source_path": "skills/multi/dingtalk-calendar/references/calendar.md",
+      "sha256": "1c0f3a53e9cdee84e0857de1dc2377483826df9d5eb048ddbdfc1b696036249f",
+      "source_git_blob_sha": "3e07907999e1d57aae0105b3d5fa2d65cdc1bf2b",
+      "source_git_mode": "100644",
+      "bytes": 52066
+    },
+    {
+      "source_path": "skills/multi/dingtalk-calendar/references/intent-guide.md",
+      "sha256": "790e59a9c837a9cf02fa973b0b79c4357ec37fdf7f72280a376ddfff0e72df8f",
+      "source_git_blob_sha": "ea73a546fc0c828ed80d969062aa2a5f14945ef7",
+      "source_git_mode": "100644",
+      "bytes": 778
+    },
+    {
+      "source_path": "skills/multi/dingtalk-calendar/references/lite-recipes.md",
+      "sha256": "5247b09e27f60eb495ef67c0ee290f4ebda250d1628c5dbd0085d9cfa8cbb95c",
+      "source_git_blob_sha": "f685a26f986f3ce09f27006be261c946a4cb1354",
+      "source_git_mode": "100644",
+      "bytes": 1368
+    },
+    {
+      "source_path": "skills/multi/dingtalk-calendar/scripts/calendar_free_slot_finder.py",
+      "sha256": "7a4fd3009f323e4f581cff71bc8174c93e90361519e20c8a22760c3a57964879",
+      "source_git_blob_sha": "01c9f637988225cfc43374627144418794f53bd5",
+      "source_git_mode": "100644",
+      "bytes": 5929
+    },
+    {
+      "source_path": "skills/multi/dingtalk-calendar/scripts/calendar_schedule_meeting.py",
+      "sha256": "cf74592d5e8cc1e939ca6eb954b19c99e63881e95893ffb140a87a7af9a92e9a",
+      "source_git_blob_sha": "f5ce05b06e2c6834f5e248fc7f5479fbb3cce5ad",
+      "source_git_mode": "100644",
+      "bytes": 8199
+    },
+    {
+      "source_path": "skills/multi/dingtalk-calendar/scripts/calendar_today_agenda.py",
+      "sha256": "c1d1116929ee57f165dddfd7ea2448e133fb631217ff614394e9c8a0a7595d48",
+      "source_git_blob_sha": "7e9bd04990168566169c66e540f92a51ba5a550d",
+      "source_git_mode": "100644",
+      "bytes": 4057
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

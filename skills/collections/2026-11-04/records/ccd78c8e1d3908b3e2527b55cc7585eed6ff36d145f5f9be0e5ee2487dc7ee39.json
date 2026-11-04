@@ -1,0 +1,73 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:fathom/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/fathom/SKILL.md",
+  "source_path": "fathom/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:22:52.900895+00:00",
+  "source_git_blob_sha": "c48fb702af0cad1a9d240370f3bb6f8262b6a2e1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fathom",
+  "description": "Fetch meetings, transcripts, summaries, and action items from Fathom API. Use when user asks to get Fathom recordings, sync meeting transcripts, or fetch recent calls.",
+  "sha256": "1a967b4ae5f94ddce80c7b92a68467c3d1f3ea858007e1c084e9b996b6d24b32",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/fathom/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "fathom/.claude-plugin/plugin.json",
+      "sha256": "657390cda1d73dfd8976ecbb5f2c075622bcea97528ce198a639216bc5b41236",
+      "source_git_blob_sha": "d61a48fdd772669d2be0396d43ee1165228830ed",
+      "source_git_mode": "100644",
+      "bytes": 288
+    },
+    {
+      "source_path": "fathom/scripts/.env.example",
+      "sha256": "895136ec7b949d2e3c2393851080c8aa55617b88771cb23bda7abc1cdefbd3d1",
+      "source_git_blob_sha": "a4bc0f4a644a57ab3651e3d775e7b22e3a285ee8",
+      "source_git_mode": "100644",
+      "bytes": 33
+    },
+    {
+      "source_path": "fathom/scripts/download_video.py",
+      "sha256": "24fe90fe1fc8cfc990f5731c9dea84f9b9a906c32d86b6f1f1899ebbc6d5af9d",
+      "source_git_blob_sha": "49b3ebd2a13189e59d2d7a4a9cbad6adfd57c265",
+      "source_git_mode": "100644",
+      "bytes": 8010
+    },
+    {
+      "source_path": "fathom/scripts/fetch.py",
+      "sha256": "ee33b903437b4af51507e7f084c06f0ec29bd101c1c5b23a6398267310bcd607",
+      "source_git_blob_sha": "3757c3364240b17825a4cb6d024b5727a7701a63",
+      "source_git_mode": "100644",
+      "bytes": 9739
+    },
+    {
+      "source_path": "fathom/scripts/utils.py",
+      "sha256": "4ea5fe8c1e9e1014872f767df8f9be2082363c8fe7b75ecd4ca51700ce63ef78",
+      "source_git_blob_sha": "725aeca035f97d11fb2141ac88e83fc5e5150fc7",
+      "source_git_mode": "100644",
+      "bytes": 8070
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

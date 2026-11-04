@@ -1,0 +1,75 @@
+{
+  "id": "lgili/skillex@522ee1027dd973f7a43821397a778ad7da7b5f42:skills/research-wikipedia/SKILL.md",
+  "repository": "lgili/skillex",
+  "source_url": "https://github.com/lgili/skillex/blob/522ee1027dd973f7a43821397a778ad7da7b5f42/skills/research-wikipedia/SKILL.md",
+  "source_path": "skills/research-wikipedia/SKILL.md",
+  "source_commit": "522ee1027dd973f7a43821397a778ad7da7b5f42",
+  "retrieved_at": "2026-11-04T16:37:38.604000+00:00",
+  "source_git_blob_sha": "85266f03c1ebb22cad3f952f826dddcaa2377d1c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management",
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Research Wikipedia",
+  "description": "Search and retrieve structured content from Wikipedia using the free REST API — no API key required. Fetches article summaries, full section text, infobox data, and related links. Activates when you say 'search Wikipedia', 'look up on Wikipedia', 'what does Wikipedia say about', 'get Wikipedia summary', 'find Wikipedia article', or 'research topic using Wikipedia'.",
+  "sha256": "12a6a318b3c6f5500c9bde45422ee3b387f54e4ba90010182b1a1ecfc22562a2",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lgili/skillex/522ee1027dd9/skills/research-wikipedia/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-wikipedia/references/search-strategies.md",
+      "sha256": "69e79ef151a44e1a64ac90ff9e25ddfcd8983b006d3d14fce49dde523efdf9e5",
+      "source_git_blob_sha": "ae0f5d988c55825dd8723d1e5d995d234a7bcab7",
+      "source_git_mode": "100644",
+      "bytes": 2611
+    },
+    {
+      "source_path": "skills/research-wikipedia/references/wikipedia-api.md",
+      "sha256": "6ce1455588bf0f20107a736d797e0c4fc01164c8832472896ef2f1d86ad0054a",
+      "source_git_blob_sha": "7079ee45dc241c7473ffe21c130dac08f7ce43a1",
+      "source_git_mode": "100644",
+      "bytes": 3023
+    },
+    {
+      "source_path": "skills/research-wikipedia/scripts/wikipedia_fetch.py",
+      "sha256": "f4685235bf61a5465da62825fe3dcfc77d58b04a4265db44fa6148ae53b6841a",
+      "source_git_blob_sha": "38ea8bea698f8744b271755ac390ac39ca478063",
+      "source_git_mode": "100644",
+      "bytes": 3691
+    },
+    {
+      "source_path": "skills/research-wikipedia/scripts/wikipedia_search.py",
+      "sha256": "7dfd425dd5c8c69eb02d096f1a63581afc7309fa7da7036936f25bf0e7934abf",
+      "source_git_blob_sha": "ef481a190855cb4f4a433e2211a0ce212c056a4b",
+      "source_git_mode": "100644",
+      "bytes": 2836
+    },
+    {
+      "source_path": "skills/research-wikipedia/skill.json",
+      "sha256": "338715f7f1c8f5f60abc557ae16eb851f018c4fbbcffce233e91a587bef1b9da",
+      "source_git_blob_sha": "8d5990b87085710523d4d51ff88db23c6e4b7f31",
+      "source_git_mode": "100644",
+      "bytes": 1043
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

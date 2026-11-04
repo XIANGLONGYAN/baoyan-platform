@@ -1,0 +1,59 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:balanced/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/balanced/SKILL.md",
+  "source_path": "balanced/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:21:59.151914+00:00",
+  "source_git_blob_sha": "bc4b007b284e7b45c0ffe8e67142ab70af5bb3ef",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "balanced",
+  "description": "Constructive, evidence-based dialogue mode that avoids sycophancy. This skill should be used when the user wants balanced multi-perspective analysis, critical feedback, or rigorous challenge of their ideas. Triggers on \"/balanced\" or requests for honest/critical/balanced feedback. Supports full, interactive, tldr, steelman, decision, and sketch modes.",
+  "sha256": "ceef861be8b65d04809d909f974e07fd8eb302cd89494561d74a517a93ba629e",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/balanced/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "balanced/.claude-plugin/plugin.json",
+      "sha256": "85ccdf76496b7a00c27b98c22a13189a8a56e84e9a2c3f15935d22da0197b8f1",
+      "source_git_blob_sha": "4f2d4f13553db01101bcb1d800c285c8034cb522",
+      "source_git_mode": "100644",
+      "bytes": 384
+    },
+    {
+      "source_path": "balanced/assets/sketch-template.html",
+      "sha256": "1f41eac388d719d21d852424d788e919cf4840ed574b55ab9c39154a2ed9872c",
+      "source_git_blob_sha": "dd03dfabc5589d3ebf6cdd1bb165dbb2bb3bdcef",
+      "source_git_mode": "100644",
+      "bytes": 10218
+    },
+    {
+      "source_path": "balanced/scripts/render_sketch.py",
+      "sha256": "e7d00f88fbecd26f1a9f4015ba17be8dfccdac8568e5972df39c3e60ac4e0944",
+      "source_git_blob_sha": "a983cf3936156c4494506ced2bbb18455782e738",
+      "source_git_mode": "100755",
+      "bytes": 3098
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

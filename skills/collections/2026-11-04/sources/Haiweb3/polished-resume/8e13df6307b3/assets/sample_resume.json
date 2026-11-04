@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "language": "zh",
+    "target_role": "后端开发工程师",
+    "template": "technical",
+    "industry": "tech",
+    "style_hint": "professional"
+  },
+  "basic": {
+    "name": "张明",
+    "title": "后端开发工程师",
+    "phone": "+86 138 0000 0000",
+    "email": "zhangming@example.com",
+    "location": "中国",
+    "website": "",
+    "github": "github.com/zhangming",
+    "linkedin": ""
+  },
+  "education": [
+    {
+      "school": "示例大学 (211)",
+      "degree": "本科",
+      "major": "计算机科学与技术",
+      "start_date": "2023.09",
+      "end_date": "2027.06",
+      "honors": []
+    }
+  ],
+  "skills": {
+    "languages": ["Go", "Python", "SQL"],
+    "frameworks": ["Gin", "GORM", "gRPC", "Protobuf", "go-zero"],
+    "databases": ["MySQL", "Redis", "Kafka", "RabbitMQ"],
+    "infrastructure": ["Docker", "Kubernetes", "Etcd", "Linux", "GitHub Actions"],
+    "tools": [],
+    "other": ["TCP/IP", "HTTP/HTTPS", "Raft"]
+  },
+  "projects": [
+    {
+      "name": "高性能分布式撮合交易引擎",
+      "subtitle": "High-Performance Trading Engine",
+      "start_date": "2025.10",
+      "end_date": "2025.12",
+      "bullets": [
+        "设计并实现基于 Go 的高并发撮合交易系统，拆分订单管理、内存撮合与定序广播等核心模块。",
+        "采用跳表作为核心订单簿数据结构，并使用 Channel + Goroutine 构建异步流水线，单机吞吐量达到 10k+ TPS。",
+        "结合 MySQL 持久化、WAL 机制与 Redis 热点缓存，降低数据库读取压力并提升恢复能力。"
+      ]
+    },
+    {
+      "name": "分布式键值存储系统",
+      "subtitle": "MIT 6.824 Implementation",
+      "start_date": "2025.06",
+      "end_date": "2025.09",
+      "bullets": [
+        "完整实现基于 Raft 的高可用分布式 Key-Value 存储集群。",
+        "独立完成 Leader 选举、日志复制、持久化与快照压缩等核心能力。",
+        "通过 Log Index、Term 校验与幂等性设计保证线性一致读写。"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "示例科技有限公司",
+      "role": "后端开发实习生",
+      "start_date": "2024.10",
+      "end_date": "2024.11",
+      "bullets": [
+        "参与订单中心微服务重构，将核心接口 P99 延迟从 320ms 降至 95ms。",
+        "落地基于 OpenTelemetry 的全链路追踪，覆盖 12 个核心服务。",
+        "推动接入压测平台，建立线上容量规划基线。"
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "name": "全国大学生算法竞赛 银奖",
+      "issuer": "示例组委会",
+      "date": "2024.11",
+      "note": ""
+    }
+  ]
+}

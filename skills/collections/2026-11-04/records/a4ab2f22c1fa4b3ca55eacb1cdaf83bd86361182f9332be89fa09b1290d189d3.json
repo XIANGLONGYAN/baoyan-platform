@@ -1,0 +1,68 @@
+{
+  "id": "EvoScientist/EvoSkills@4889c2270af5f9a7658bb6a6709bf37040902006:skills/research-survey/SKILL.md",
+  "repository": "EvoScientist/EvoSkills",
+  "source_url": "https://github.com/EvoScientist/EvoSkills/blob/4889c2270af5f9a7658bb6a6709bf37040902006/skills/research-survey/SKILL.md",
+  "source_path": "skills/research-survey/SKILL.md",
+  "source_commit": "4889c2270af5f9a7658bb6a6709bf37040902006",
+  "retrieved_at": "2026-11-04T16:10:55.091217+00:00",
+  "source_git_blob_sha": "644b5d4e030d0763f1ab06ba152ffcf95954c076",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 483,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:planning:task planning"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/research-survey/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "research-survey",
+  "description": "Generates structured literature survey reports from collected papers using a multi-stage pipeline: outline generation (query-type adaptive) → draft survey → section-by-section expansion → summary section refinement → final assembly. Produces survey-grade output with taxonomy-based method analysis, LaTeX formalizations, comparative tables, and dense citations. Use when: user wants a literature review, research survey, field overview, or systematic synthesis of multiple papers. Do NOT use for finding/searching papers (use paper-navigator), generating research ideas (use research-ideation), or writing a paper's Related Work section (use paper-writing).",
+  "sha256": "2d547783c85a76dad5f66c15e343bc333a9860aca3576f829a6d375624650d58",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EvoScientist/EvoSkills/4889c2270af5/skills/research-survey/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-survey/assets/survey-template.md",
+      "sha256": "0dd2db809eaa8aba248cbd8ccf7a053848ee0539729a3dcafc76c92b0e972301",
+      "source_git_blob_sha": "b6b9c5f3365ff08eb70e7cc88f60edb774f49ab6",
+      "source_git_mode": "100644",
+      "bytes": 7382
+    },
+    {
+      "source_path": "skills/research-survey/references/section-quality-checklist.md",
+      "sha256": "2fd172d8e4d7785d33f3c8b558de8fc2403a5f7d46b3e2e161ecb7a64523c7a2",
+      "source_git_blob_sha": "ac522b3f14d98fdb3cc039e5b37e4ae00b129e1f",
+      "source_git_mode": "100644",
+      "bytes": 2229
+    },
+    {
+      "source_path": "skills/research-survey/references/survey-methodology.md",
+      "sha256": "2c49a8165f6c511dce972310105e6265dba3e7fd04e14cc76543341d5c440d01",
+      "source_git_blob_sha": "2433e6f4a9d5b22f3ba1bb2ebfd54d552944c321",
+      "source_git_mode": "100644",
+      "bytes": 6005
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,132 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/data-science/alterlab-eda/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/data-science/alterlab-eda/SKILL.md",
+  "source_path": "skills/data-science/alterlab-eda/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:35:26.440267+00:00",
+  "source_git_blob_sha": "01c2e05d16c381a00a4695882d4cf92147e5cb82",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-eda",
+  "description": "Exploratory data analysis (EDA) on a scientific data file — auto-detects the format, runs structure/quality/statistics checks, and writes a markdown EDA report with downstream recommendations. Use when asked to \"explore\", \"analyze\", \"summarize\", \"profile\", or \"QC\" a data file, or to understand its structure/content/quality before deciding what analysis to run. Covers tabular (.csv .tsv .xlsx .parquet), arrays (.npy .npz .hdf5 .h5 .mat .fits), sequence/genomics (.fasta .fastq .sam .bam .vcf .bed .gff .gtf .h5ad), microscopy (.tif .nd2 .czi .lif .ims .dcm .nii), spectroscopy/MS (.mzML .mzXML .mgf .fid .jdx), chemistry (.pdb .cif .mol .sdf .xyz .gro), and proteomics/metabolomics (.pepXML .mzid .mzTab). For zero-shot forecasting of a series use alterlab-timesfm; to create/configure a chunked cloud array store use alterlab-zarr. Part of the AlterLab Academic Skills suite.",
+  "sha256": "163e42df0ca3a2f82504597b77a697050f24a97a01be0d0b7c1b427af104bac7",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/data-science/alterlab-eda/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/data-science/alterlab-eda/assets/report_template.md",
+      "sha256": "e8642c95363957e5eb5afbc29ac3c6774732c680363752323f40cd969ebc1865",
+      "source_git_blob_sha": "de0e80795a5f3bd09416cdafe724bbd5dd958cae",
+      "source_git_mode": "100644",
+      "bytes": 3488
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/evals/evals.json",
+      "sha256": "23beebcd6166e0ab5e2daf38208e29303307eea8045140aafb0419389bbf46e0",
+      "source_git_blob_sha": "f802a7ec2b12c3e9af900364796e9502c2c7b3ad",
+      "source_git_mode": "100644",
+      "bytes": 6640
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/evals/fixtures/cells.nd2",
+      "sha256": "381693ec82930e34fa255e1d5e53a551a6263b25c9397eea71109bbb3a413ea7",
+      "source_git_blob_sha": "29227f7a73a09fe3b6882ff94d4d9391052a8766",
+      "source_git_mode": "100644",
+      "bytes": 311769
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/evals/fixtures/experiment_results.csv",
+      "sha256": "8b788e406a8666cd21b54dc7a93484dadc33452b31c06e9c54573a868c2f485f",
+      "source_git_blob_sha": "008a801241436d9c8b775eb97bf4d5d7fb6a874d",
+      "source_git_mode": "100644",
+      "bytes": 8416
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/evals/fixtures/qc_run.mzML",
+      "sha256": "fc235956f885c2fa3fe029c4882b05d16fb02ac2793b611c129e48923d02cf54",
+      "source_git_blob_sha": "3215506a00a15ec9f8f518b9ab1536b2be2e4e5a",
+      "source_git_mode": "100644",
+      "bytes": 612804
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/evals/fixtures/reads.fastq",
+      "sha256": "faa45600c26dad017f8a9f33ca2af49585b2b653e23a53092b759a55eba0e8d1",
+      "source_git_blob_sha": "3d9cc0d5d74163b239645b716f8b03d8341571ca",
+      "source_git_mode": "100644",
+      "bytes": 260126
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/references/bioinformatics_genomics_formats.md",
+      "sha256": "31f2c6efd23ab9bffa6f17856e01cde88a09f9ce98e23e142b9321287a4f8a93",
+      "source_git_blob_sha": "346717dd46836046bdefd608caf6d90719f991ff",
+      "source_git_mode": "100644",
+      "bytes": 21163
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/references/chemistry_molecular_formats.md",
+      "sha256": "2610e118a9cab1306f8d12147491db55c1999e198711726c7d2e4bb5410fe140",
+      "source_git_blob_sha": "16d5becfbbd501f042c4b27e1d41e1bd2d062b48",
+      "source_git_mode": "100644",
+      "bytes": 22029
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/references/general_scientific_formats.md",
+      "sha256": "58c292bef8703102fc3b92662f529207435ddabdb12eae5a662e8d0de52d925c",
+      "source_git_blob_sha": "1a440df7971c971c2311b9410164a6e840c79cfe",
+      "source_git_mode": "100644",
+      "bytes": 15287
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/references/microscopy_imaging_formats.md",
+      "sha256": "b003335345de5dd7bbb382f7c5b03e9f94259e43a104c145a119de5ef0ddda92",
+      "source_git_blob_sha": "5cb9167e62d1ccd4606e205fcf039fa83f9231b5",
+      "source_git_mode": "100644",
+      "bytes": 18902
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/references/proteomics_metabolomics_formats.md",
+      "sha256": "d1c26264f453972562c399a0f723a7962448d067fd653e949e3840c5de525990",
+      "source_git_blob_sha": "dacc77a16a03da74cdae0f8074b100439d297a0d",
+      "source_git_mode": "100644",
+      "bytes": 15543
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/references/spectroscopy_analytical_formats.md",
+      "sha256": "05e519f099fd94374887d88f5b63f72427cb3a133fcec309bea4c76a8ffc95a1",
+      "source_git_blob_sha": "d7c8823854db8ea7e93bb8b7e5b766a826f2ac5d",
+      "source_git_mode": "100644",
+      "bytes": 18073
+    },
+    {
+      "source_path": "skills/data-science/alterlab-eda/scripts/eda_analyzer.py",
+      "sha256": "a82f1e46446c61b044cf6e5eacf24425d33cc68b49b8c982a672f8b187c8c19e",
+      "source_git_blob_sha": "80b4ddb2ecfc43d9740622b51fa458463e2f9268",
+      "source_git_mode": "100644",
+      "bytes": 23297
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

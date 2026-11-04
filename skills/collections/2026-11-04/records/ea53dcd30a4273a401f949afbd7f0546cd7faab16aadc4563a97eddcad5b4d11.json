@@ -1,0 +1,123 @@
+{
+  "id": "infometa/workbuddyskills@cd40ba108b8eee5e164a3d0a89a03055f52dde71:experts/lazy-travel-planner/skills/report-render/SKILL.md",
+  "repository": "infometa/workbuddyskills",
+  "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/experts/lazy-travel-planner/skills/report-render/SKILL.md",
+  "source_path": "experts/lazy-travel-planner/skills/report-render/SKILL.md",
+  "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
+  "retrieved_at": "2026-11-04T16:34:44.197623+00:00",
+  "source_git_blob_sha": "57b6488d86227bb7b1715aafd3d3015cd027bb5f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 416,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "report-render",
+  "description": "⭐ HTML 行程书生成 · 把上游所有 JSON（itinerary/transport/hotel/budget/risk）渲染成单文件 HTML，含 Leaflet 地图（每天分色路线）+ 时间轴 + POI 卡片 + 预算饼图 + 风险面板 + 行前清单。写到 output/，preview_url 打开。",
+  "sha256": "822889ddb8465c67e2583070a0a19c6412110f4577ecdc8410836490659cdfed",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/experts/lazy-travel-planner/skills/report-render/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/scripts/build_xhs_notes.py",
+      "sha256": "7f8a222724c663c8575920e4519abf6afd34a161865fde283d0ebcf454ae18f1",
+      "source_git_blob_sha": "67ef8af4c8a45d50f9aa52c8be9ed05bd065c3cd",
+      "source_git_mode": "100644",
+      "bytes": 6595
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/scripts/render_html.py",
+      "sha256": "c9596d96a019eae4419927f5faf2d1408b4a688205c62722fadb7ce152ea22c5",
+      "source_git_blob_sha": "ca17fe6473dc34d6d3cbf20a1fb2637296c591fd",
+      "source_git_mode": "100644",
+      "bytes": 18626
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/templates/components/budget-chart.html",
+      "sha256": "716fb80f5b0680773f8dc0116f580ffa912734b034cfb9790f7cc304c1f3916e",
+      "source_git_blob_sha": "9a21be8c0415e57ef2baa54cbf4dc471dc6a52dd",
+      "source_git_mode": "100644",
+      "bytes": 1743
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/templates/components/checklist.html",
+      "sha256": "8db3ba6c129d947fdaa047985d88f1d87fa23a9e73863cde5ed096cfb02d5890",
+      "source_git_blob_sha": "da0e8a065f710ef999cf20e5746a6f0f66448655",
+      "source_git_mode": "100644",
+      "bytes": 876
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/templates/components/data-completeness.html",
+      "sha256": "46e1fcb7025d0127c1d94c779edb3a1041d0c96ee8df6a57ac29a60c5e2d268c",
+      "source_git_blob_sha": "90e107c64d53d079ff05b8430912983ffd434023",
+      "source_git_mode": "100644",
+      "bytes": 1304
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/templates/components/day-card.html",
+      "sha256": "07dca01e915a7513885b920517df78d5ab2c242d3c67e37fd53121c62bd0316e",
+      "source_git_blob_sha": "40f1b6393855dab0f1d2c8839d6a19d691ae85b7",
+      "source_git_mode": "100644",
+      "bytes": 3139
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/templates/components/hotel.html",
+      "sha256": "7d12e4dbb9724cb89f475fb10a3099c53b0ffe65444a1ac61996b097acca9814",
+      "source_git_blob_sha": "7e257a01789350607d10f874e385a7d88bcc6dbd",
+      "source_git_mode": "100644",
+      "bytes": 1736
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/templates/components/risk-panel.html",
+      "sha256": "dc7eb4b4e38193f28023abb00ee927b18e830a813169cf309c51e588c71a4c9c",
+      "source_git_blob_sha": "1d64d50c032dbae25a6b4f87fa7155d89e8db13e",
+      "source_git_mode": "100644",
+      "bytes": 2344
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/templates/components/transport.html",
+      "sha256": "f84bf8f36efe15e5a65842902b71870f794c4dfca9b258be7f8250279cb15d47",
+      "source_git_blob_sha": "82e3272f47f9666a0aadd885e18c499d928380f8",
+      "source_git_mode": "100644",
+      "bytes": 3855
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/templates/components/xhs-notes.html",
+      "sha256": "b8263cc50a89a6386dacd3b5c8f72b4e63d95b7ca2ba9c76405f62f10e14e002",
+      "source_git_blob_sha": "e2487ef54f679c3c40e26ed33014184be15a28d8",
+      "source_git_mode": "100644",
+      "bytes": 3022
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/templates/itinerary.html",
+      "sha256": "3e5116831c9d092b76260bf393c1f37d320c83dd66b907b986dd8668bf91da54",
+      "source_git_blob_sha": "02723cdfa2db3de28c4d22261357176e7bdfa66b",
+      "source_git_mode": "100644",
+      "bytes": 14421
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/report-render/templates/styles.css",
+      "sha256": "50592e1228fc87f6d3ce21e6a15416bc961d37b464b00fc773be03298321cad5",
+      "source_git_blob_sha": "aea35dd8423d95b4af2c3987d37da6996c5c5529",
+      "source_git_mode": "100644",
+      "bytes": 9899
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

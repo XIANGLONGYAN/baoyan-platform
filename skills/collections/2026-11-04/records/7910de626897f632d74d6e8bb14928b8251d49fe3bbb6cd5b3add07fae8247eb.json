@@ -1,0 +1,61 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/clawhub/openclaw-tavily-search/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/clawhub/openclaw-tavily-search/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/openclaw-tavily-search/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:42:48.791790+00:00",
+  "source_git_blob_sha": "352ad2e0c384f58b604bbc01068436d45a499984",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tavily-search",
+  "description": "Web search via Tavily API (alternative to Brave). Use when the user asks to search the web / look up sources / find links and Brave web_search is unavailable or undesired. Returns a small set of relevant results (title, url, snippet) and can optionally include short answer summaries.",
+  "sha256": "490da2ad7c928df0418dd113b1d35544865c413db62e1f820a80afa0c6857dba",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/clawhub/openclaw-tavily-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/openclaw-tavily-search/_meta.json",
+      "sha256": "ee1ea1b05d4c0de3237c57c6cbedb68ac2bacce2fb12886afb1eac43344fe86a",
+      "source_git_blob_sha": "33a35c34c5866f0fd4a3c9a8475b8d6c258c5d5b",
+      "source_git_mode": "100755",
+      "bytes": 141
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/openclaw-tavily-search/scripts/tavily_search.py",
+      "sha256": "a590bf60b0b7bc9ea03bf7e8b32b143f4add1f07b9c17f222a0c00ab5b505472",
+      "source_git_blob_sha": "76502a7f929a59b8b14964c0a8e93e3b2b31b7ca",
+      "source_git_mode": "100755",
+      "bytes": 4297
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/openclaw-tavily-search/skill-card.md",
+      "sha256": "8bc2c9996cc309a5cef1def67aa37fe796f476a6c69c8c5e80273497f0503180",
+      "source_git_blob_sha": "b47c0e4a1738b388f69bb37930a6a583fae63405",
+      "source_git_mode": "100755",
+      "bytes": 1812
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

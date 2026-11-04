@@ -1,0 +1,195 @@
+{
+  "id": "Aperivue/medsci-skills@cc462bc2069064b557c2fea12a1f83ed1fe67f66:skills/render-pdf-doc/SKILL.md",
+  "repository": "Aperivue/medsci-skills",
+  "source_url": "https://github.com/Aperivue/medsci-skills/blob/cc462bc2069064b557c2fea12a1f83ed1fe67f66/skills/render-pdf-doc/SKILL.md",
+  "source_path": "skills/render-pdf-doc/SKILL.md",
+  "source_commit": "cc462bc2069064b557c2fea12a1f83ed1fe67f66",
+  "retrieved_at": "2026-11-04T15:37:48.684864+00:00",
+  "source_git_blob_sha": "324ec6310bf0fa6c4922f82dd752ee1b77b1f859",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 365,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "render-pdf-doc",
+  "description": "Use when rendering a Markdown document (English or Korean) such as a proposal, IRB cover letter, handout or reference table to PDF via pandoc and xelatex, with auto-fitted table widths and CJK fonts. Not for manuscripts with a bibliography (/manage-refs) or Word forms.",
+  "sha256": "43a78b1455bc0fdfa11ab28a1c6e39850608f5d3d1967751976f806a380fa864",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Aperivue/medsci-skills/cc462bc20690/skills/render-pdf-doc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/render-pdf-doc/references/known_pitfalls.md",
+      "sha256": "539e25fb7788361df9ddb43d7f4273ce10d088105f687f3a773e8c16cc40a23a",
+      "source_git_blob_sha": "577d3b217057f10cfe23acab127d0366fa3fc169",
+      "source_git_mode": "100644",
+      "bytes": 2638
+    },
+    {
+      "source_path": "skills/render-pdf-doc/references/pandoc_korean_cheatsheet.md",
+      "sha256": "aa8c15e92b4276ead60c6274205d14e001d380fd0b7fcab6a1d454b4a968c75e",
+      "source_git_blob_sha": "91ec9ef94406a06d9f0e70b5623b7c6ae5c684ab",
+      "source_git_mode": "100644",
+      "bytes": 2339
+    },
+    {
+      "source_path": "skills/render-pdf-doc/scripts/check_deps.sh",
+      "sha256": "587b5890f82890a95647fb7f8b764f8f1c559c2c2806796387b88cfa90c803a7",
+      "source_git_blob_sha": "21209227eda7382f8bdf585e859ec4ca37757174",
+      "source_git_mode": "100755",
+      "bytes": 2218
+    },
+    {
+      "source_path": "skills/render-pdf-doc/scripts/infer_colwidths.py",
+      "sha256": "3d8dbb0d78123163f9666e468301b64d44802620f16c1746e8cc9f794b07a53c",
+      "source_git_blob_sha": "4116862f115f3cf4dd924b6debe9e8c87bb20f92",
+      "source_git_mode": "100755",
+      "bytes": 5003
+    },
+    {
+      "source_path": "skills/render-pdf-doc/scripts/render_pdf.sh",
+      "sha256": "4ff5a571de175a5323f7aca077ecc578dcb4815f187f4ef579a11f5ca83adb44",
+      "source_git_blob_sha": "2b960da8f4404ce6db906a0cb5f7f3407bd3723b",
+      "source_git_mode": "100755",
+      "bytes": 12243
+    },
+    {
+      "source_path": "skills/render-pdf-doc/scripts/scan_glyph_coverage.py",
+      "sha256": "911f5cf0f5b511bcecfefe0b00ca04548a09edc3b4e39a70fa379373a589b8b8",
+      "source_git_blob_sha": "ad875e1f8f740c64a04a4839e3e7a68e9211eb8e",
+      "source_git_mode": "100644",
+      "bytes": 10494
+    },
+    {
+      "source_path": "skills/render-pdf-doc/scripts/xecjk_korean.lua",
+      "sha256": "c33cd72343930bf50c5e240971073e4975b17bfe1e505550ea924f737d721ee3",
+      "source_git_blob_sha": "8c6d6f64a66a881b8e55d244543d3948d1a91e14",
+      "source_git_mode": "100644",
+      "bytes": 691
+    },
+    {
+      "source_path": "skills/render-pdf-doc/scripts/xecjk_korean.tex",
+      "sha256": "49c56074e87544162c9136149f4d8d6d93135f63a6ca2f600b5c61539a7a8194",
+      "source_git_blob_sha": "600fddb399dfad5778c77ab60b02de1e27adb52c",
+      "source_git_mode": "100644",
+      "bytes": 655
+    },
+    {
+      "source_path": "skills/render-pdf-doc/skill.yml",
+      "sha256": "218bb31bb8d3cd7c32dbedb336542158405c881eed5e08b61d02b97f7c484f78",
+      "source_git_blob_sha": "ca81376118cc55a3a80a8decadf94a9fbdf99d3e",
+      "source_git_mode": "100644",
+      "bytes": 3258
+    },
+    {
+      "source_path": "skills/render-pdf-doc/templates/anchor-doc.md",
+      "sha256": "50632d7c1878d0ac25a302a4e498f06126fad4355af7f3b0daf8b00b54d784d7",
+      "source_git_blob_sha": "82be3b64103a14f82eb2f27a2fe095ac9ca228c9",
+      "source_git_mode": "100644",
+      "bytes": 885
+    },
+    {
+      "source_path": "skills/render-pdf-doc/templates/anchor-doc_ko.md",
+      "sha256": "de83ad49015d97cb628540c104a1d89c1618934b473e28de75aef0c3a829d0ca",
+      "source_git_blob_sha": "77d049beca4156461061646c8cabce7e30a9a4c5",
+      "source_git_mode": "100644",
+      "bytes": 764
+    },
+    {
+      "source_path": "skills/render-pdf-doc/templates/briefing-handout.md",
+      "sha256": "5bb7a2d670af4047d5fc2497954a6eaa91e8a2bbda5793551abbb55ef5f39ad5",
+      "source_git_blob_sha": "48cfe8d74ee213033a5778f6d022fd46a5fa44c7",
+      "source_git_mode": "100644",
+      "bytes": 797
+    },
+    {
+      "source_path": "skills/render-pdf-doc/templates/briefing-handout_ko.md",
+      "sha256": "ffb03f01a27a20a81be5699025a6ec46ddd9b7cbe7dbf4db71e62d1ee1c93b88",
+      "source_git_blob_sha": "3151e348694990ba16dce606522d3de214482881",
+      "source_git_mode": "100644",
+      "bytes": 710
+    },
+    {
+      "source_path": "skills/render-pdf-doc/templates/proposal-cover.md",
+      "sha256": "44f19be3a1eed2b28f7268e57bb483c951b402877daccbbc31f3166c05e6fc8b",
+      "source_git_blob_sha": "4005a8f4a308e2056d049fcd7f06b05cbc5559f7",
+      "source_git_mode": "100644",
+      "bytes": 911
+    },
+    {
+      "source_path": "skills/render-pdf-doc/templates/proposal-cover_ko.md",
+      "sha256": "f8a76b66df296be42225021c9b4289e7a5d61777a5a483aa337d484911079591",
+      "source_git_blob_sha": "6bcaf1f89c759331584caec8bc8f67820fc75b2d",
+      "source_git_mode": "100644",
+      "bytes": 812
+    },
+    {
+      "source_path": "skills/render-pdf-doc/templates/reference-table.md",
+      "sha256": "fa723c37b85101740d65be92cf7ba88d63e665d38863e5d455d3cb0fb7acaf1e",
+      "source_git_blob_sha": "39171dbc4a27b8c26cc2eb1b3c63409d89cf647d",
+      "source_git_mode": "100644",
+      "bytes": 732
+    },
+    {
+      "source_path": "skills/render-pdf-doc/templates/reference-table_ko.md",
+      "sha256": "010738b4ab54e9de08a921d2af9de0a8dc4938fbc5a43ea296e71cb55b3a1bf0",
+      "source_git_blob_sha": "a1f8a1353821974aa63e8e3a6ccd729fb1bdac78",
+      "source_git_mode": "100644",
+      "bytes": 621
+    },
+    {
+      "source_path": "skills/render-pdf-doc/tests/fixtures/glyph_plain.md",
+      "sha256": "b1a107534a4723f8d0297839170a9b0311d7e9ffce7b00181cfca973eb29b25c",
+      "source_git_blob_sha": "a9a996e487c93b56973567f46c40f96c89af7282",
+      "source_git_mode": "100644",
+      "bytes": 100
+    },
+    {
+      "source_path": "skills/render-pdf-doc/tests/fixtures/glyph_risky.md",
+      "sha256": "f3fc3c3c595e547e635d068336fb3cf58323302716e28d1092cb9ca95b026c32",
+      "source_git_blob_sha": "6b4be7595f6935dcb87914070cf514c1ddaf04ba",
+      "source_git_mode": "100644",
+      "bytes": 163
+    },
+    {
+      "source_path": "skills/render-pdf-doc/tests/test_font_faces.py",
+      "sha256": "2ea18f79690573cef5a12580c8dfd07c55416c8b0492f0002a3e2fed4015107a",
+      "source_git_blob_sha": "afe6aaa3712c31909d7c347e167cee0eed5aab21",
+      "source_git_mode": "100644",
+      "bytes": 9824
+    },
+    {
+      "source_path": "skills/render-pdf-doc/tests/test_glyph_coverage.sh",
+      "sha256": "ea5715b2593fa4304e45f9b681b9545673e77321a4b63604dff521f22b7c9979",
+      "source_git_blob_sha": "15145b64cea8e5f16b0b3165818e61a4142db8c7",
+      "source_git_mode": "100644",
+      "bytes": 1715
+    },
+    {
+      "source_path": "skills/render-pdf-doc/tests/test_render_pdf.py",
+      "sha256": "66cc39e580153aff492203724871d70e2e439d606a4765ecb6466de2891b8a72",
+      "source_git_blob_sha": "6b514684fa89d4b4fcea5f9eb100ddd65fa9a5a6",
+      "source_git_mode": "100644",
+      "bytes": 13618
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-experimentation/statistical-testing-guide/SKILL.md",
   "source_path": "skills/research-experimentation/statistical-testing-guide/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:09.548264+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.208620+00:00",
+  "source_git_blob_sha": "ff573b89dcf6c97dbd1a41fbc6c12d60b01121ad",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:09.548264+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "statistical-testing-guide",
-  "description": "Choose the right statistical test, compute effect sizes, design power analyses, and report statistics correctly in ML and AI research papers. Use whenever the user asks how to compare two models statistically, whether results are significant, how many seeds to run, how to report variance, which test to use for non-normal data, how to handle multiple comparisons, or how to answer a reviewer challenging statistical validity. Also use when planning an evaluation and needing to decide the number of seeds/trials before running, or when results are borderline and the user needs to know if they can claim significance. Prevents the most common statistical mistakes in ML papers: reporting only means without variance, choosing seeds post-hoc, and conflating statistical significance with practical significance.",
+  "description": "Choose the right statistical test, compute effect sizes, design power analyses, and report statistics correctly in",
   "sha256": "c6a1fbb24b094e9d206229864a64c3f577532e8fe8cfc053e273b0951ed5f9d0",
   "candidate_categories": [
     "information",
@@ -33,5 +42,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

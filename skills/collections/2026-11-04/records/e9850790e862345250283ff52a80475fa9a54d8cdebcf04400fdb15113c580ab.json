@@ -1,0 +1,54 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/baidu-search/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/baidu-search/SKILL.md",
+  "source_path": "skills/baidu-search/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:33:14.915309+00:00",
+  "source_git_blob_sha": "3a92886b28084340f785e998303b10858fd1188c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openakita/skills@baidu-search",
+  "description": "Baidu Web Search skill for real-time Chinese web information retrieval. Breaks through static knowledge base limitations to get the latest news and information. Use when user needs to search the Chinese web for current information.",
+  "sha256": "079ba9896b31b509c4f3bcdb72433d8bcf0cac740ac8490d7de66c89cafa99ba",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/baidu-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/baidu-search/agents/openai.yaml",
+      "sha256": "ef0e517777ace9649e41bdc28fa18d771049a30d4ece9912cf67783284cba487",
+      "source_git_blob_sha": "57cc941255bf25e854fa388e694ff6c51dfd0030",
+      "source_git_mode": "100644",
+      "bytes": 321
+    },
+    {
+      "source_path": "skills/baidu-search/scripts/baidu_search.py",
+      "sha256": "a2b3d2ae3521a0ad1c0576b03dc64462d61f8df6e291e47016cf6ddc5ed048f5",
+      "source_git_blob_sha": "5c803c6ed428920862e5046fd2f13524956d8930",
+      "source_git_mode": "100644",
+      "bytes": 3541
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

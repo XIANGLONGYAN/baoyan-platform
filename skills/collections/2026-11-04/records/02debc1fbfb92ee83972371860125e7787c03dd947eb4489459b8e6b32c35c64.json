@@ -1,0 +1,108 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/credit-review-expert/admission-rules-scan/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/credit-review-expert/admission-rules-scan/SKILL.md",
+  "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:33:56.230483+00:00",
+  "source_git_blob_sha": "429189c069db8cfd39691514efdaad5caa0354d3",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "admission-rules-scan",
+  "description": "信贷产品准入规则扫描技能。基于客户画像与目标产品的风控规则库,逐条匹配准入条件,输出\"符合/不满足/需确认\"三态评估报告,标注一票否决项与差距改进建议。用于授信方案设计阶段的主动预检,帮助客户经理提前识别准入障碍。当用户需要评估客户是否符合某产品准入条件、扫描准入规则、判断客户资质,或说\"这个客户能做流贷吗\"、\"准入扫一下\"、\"产品准入评估\"、\"admission scan\"、\"规则扫描\"、\"准入检查\"时使用此技能。不适用于:贷后管理、风险分类调整、不良资产处置、授信审批决策、或无具体客户背景的一般风控咨询。",
+  "sha256": "f0756afe3c5a845b923f5d152e7cc3865618887b4e070432594163c68c3b5578",
+  "candidate_categories": [
+    "profile",
+    "mentor",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/credit-review-expert/admission-rules-scan/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/PROVENANCE.md",
+      "sha256": "275b66ac5fd2899d4d0b5b93aa8678e1b8926fe7aa15df5c670d1e40773faf6b",
+      "source_git_blob_sha": "ec924a30e26c453360b54d28da75cc0cf0317935",
+      "source_git_mode": "100644",
+      "bytes": 8269
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/provenance/01-regulatory-review/README.md",
+      "sha256": "16180810f5ca14148c511a52be08bb536f9485c1e3934da669f152324bd9f0ef",
+      "source_git_blob_sha": "9c403c58c1aaf30df67c65a36a8b6b8730dd044f",
+      "source_git_mode": "100644",
+      "bytes": 1762
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/provenance/02-rule-extraction/README.md",
+      "sha256": "02ae177a2d1e0dc3922d6d1b686d7332798f5c6ae31814773f0c010638647c0a",
+      "source_git_blob_sha": "d1c4fa67e7bb8269df84386a136bce0e5a4937db",
+      "source_git_mode": "100644",
+      "bytes": 1961
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/provenance/03-structured-design/README.md",
+      "sha256": "670c89f2f3581684a283a3e2760629338947752f316c790fd251abe42971ae5d",
+      "source_git_blob_sha": "b409156fcbc4e3341215713b97c3d9a11c19c631",
+      "source_git_mode": "100644",
+      "bytes": 1790
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/provenance/04-skill-synthesis/README.md",
+      "sha256": "00e556cc3d2483c6e304eebf21bd44cb12e18ae880aac7b49d4d0832ed8d92a1",
+      "source_git_blob_sha": "9e7b6246326fe44d0b9309500ac500b666e8e93c",
+      "source_git_mode": "100644",
+      "bytes": 2609
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/scripts/requirements.txt",
+      "sha256": "619cfa1c9f373ed83323686ef6328b83d98f296bb9086e938b2917d43b654891",
+      "source_git_blob_sha": "f8b86d9fc4d98f6d068239c20cfcc1dd82442a3b",
+      "source_git_mode": "100644",
+      "bytes": 237
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/scripts/validate_admission_scan.py",
+      "sha256": "5d4fc6ba853aaa28c5b53ec4b1b97f15882b270fc591e99c40a3b500774d607a",
+      "source_git_blob_sha": "67b2891fa30f42c122c3f2e4dec4fac143d06bd8",
+      "source_git_mode": "100644",
+      "bytes": 5547
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/tests/golden/TC001_standard_manufacturing.md",
+      "sha256": "663341ba2e0df0f2a1009a2cddcdeed78b1b0d39c013f752d46b6b64d5375a84",
+      "source_git_blob_sha": "bbcb922fe85d526433acd49a3b0d20169932c6eb",
+      "source_git_mode": "100644",
+      "bytes": 4399
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/tests/golden/TC003_A2_rejection.md",
+      "sha256": "9a870bcd403bd4d592f517f49ea13022776c8f390e5c4ce2743fbfaa8a05452c",
+      "source_git_blob_sha": "8a28b308a123e3e4a4d875209f6b050a7b5b1b2a",
+      "source_git_mode": "100644",
+      "bytes": 3225
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/admission-rules-scan/tests/test_cases.yaml",
+      "sha256": "dc5b6b2656a69fe22b5cd3eae370df6757fdb70ab80defa759a44d95eba20157",
+      "source_git_blob_sha": "f89d311b1389e8439cdcb98673f3e59939903c0c",
+      "source_git_mode": "100644",
+      "bytes": 5654
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

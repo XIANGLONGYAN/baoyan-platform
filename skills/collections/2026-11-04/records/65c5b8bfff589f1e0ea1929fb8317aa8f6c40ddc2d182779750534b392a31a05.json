@@ -1,0 +1,94 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/lab-integrations/alterlab-benchling/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/lab-integrations/alterlab-benchling/SKILL.md",
+  "source_path": "skills/lab-integrations/alterlab-benchling/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:52:54.405160+00:00",
+  "source_git_blob_sha": "f5de0da0e9f5754107e0ebde4a00bbfae2052175",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-benchling",
+  "description": "Writes Benchling integration code against the official benchling-sdk — registry DNA/protein entities, inventory, ELN entries, workflow tasks, Benchling Apps, Data Warehouse SQL — and validates every create/update payload offline by building the SDK's typed models and serializing them, with no Benchling account; analyses Benchling CSV/warehouse exports locally. Running the code against a tenant is an optional step with the user's own API key or OAuth app. Use when scripting a Benchling registry import, inventory audit, ELN entry or workflow task, checking a Benchling payload or script before it touches a tenant, analysing a Benchling export, or querying the Benchling Data Warehouse. Part of the AlterLab Academic Skills suite.",
+  "sha256": "86f3c72c15ec885b268a98728840542ca8f24d62bff3b910db5bf7ec891bf783",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/lab-integrations/alterlab-benchling/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lab-integrations/alterlab-benchling/evals/evals.json",
+      "sha256": "b4391fb4d03387fe61a246e2bc6cd7edeb08849240bd850affbd5a2ab3278992",
+      "source_git_blob_sha": "7cb0a632fabb6616da55e7513d703edac556864e",
+      "source_git_mode": "100644",
+      "bytes": 9523
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-benchling/evals/fixtures/constructs.fasta",
+      "sha256": "9a5158675ee23b2c4781168e6d5aa157b48eb77a7d3d364fdb3d5c9a9c748073",
+      "source_git_blob_sha": "17f86efa6fa4a4cf63a2335264fec891022a492d",
+      "source_git_mode": "100644",
+      "bytes": 561
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-benchling/evals/fixtures/containers_export.csv",
+      "sha256": "df6d17c25ae9e120e6b09652d4c2a6852c3cf5472fd94fd2ba3bd059553eea07",
+      "source_git_blob_sha": "9fe6659c83d68746bdcc035907d31c292b8665ef",
+      "source_git_mode": "100644",
+      "bytes": 669
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-benchling/evals/fixtures/plasmid_constructs.fasta",
+      "sha256": "63b65e9dc19130387bc98b407d2d90b2c228aa1acb948552b47be12b0165f7da",
+      "source_git_blob_sha": "be878cccc73c34e9897e98dc7e8c42d44efb5212",
+      "source_git_mode": "100644",
+      "bytes": 12640
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-benchling/evals/fixtures/register_plasmids.py",
+      "sha256": "8d50b088efcd0587fc6e49f0a4f5e65ed520ddea3b917931fbf6df1800960712",
+      "source_git_blob_sha": "aa54cb3bfd0193942cecb5a08fb582d683626fe8",
+      "source_git_mode": "100644",
+      "bytes": 1134
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-benchling/references/api_endpoints.md",
+      "sha256": "97ef9664a328e73be168396b065ed89e20605087915121479516b4bd562e8294",
+      "source_git_blob_sha": "561756cbf9978d562e282a5f593c72c4cd4aa82e",
+      "source_git_mode": "100644",
+      "bytes": 15636
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-benchling/references/authentication.md",
+      "sha256": "da015391dad9525b62f3fcf83d4b8486fef78fba6b76b21f7cd7cbfedd8b3c13",
+      "source_git_blob_sha": "8241bcf7ab93e681454ebbe7a0c959d9aea560a7",
+      "source_git_mode": "100644",
+      "bytes": 10332
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-benchling/references/sdk_reference.md",
+      "sha256": "7b2f5c79541acb32e0ac5574f608ac119d9a5e21d4d53690b902dc13c50a2021",
+      "source_git_blob_sha": "cb1ad5814d11a1ffcb5640a06f2f866e8ce0b3d8",
+      "source_git_mode": "100644",
+      "bytes": 23035
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

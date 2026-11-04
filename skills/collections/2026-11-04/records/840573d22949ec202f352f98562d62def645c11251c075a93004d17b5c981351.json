@@ -1,0 +1,55 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-borzoi/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-borzoi/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-borzoi/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:19:59.007401+00:00",
+  "source_git_blob_sha": "3428f8f9811d1f5e71abd95c553a973eb7a35982",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/bioinformatics/alterlab-borzoi/evals/fixtures/enhancer.fasta",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "alterlab-borzoi",
+  "description": "Predict genome-wide functional genomics tracks from DNA sequence with Borzoi (Linder 2025) — a sequence-to-function model outputting RNA-seq, CAGE, ATAC, and ChIP coverage across long context, used to score non-coding and regulatory variant effects. Use when predicting functional tracks from a DNA sequence, scoring a non-coding/regulatory variant's effect on expression or chromatin, or doing in-silico mutagenesis of a locus. To LOOK UP a variant's population frequency prefer alterlab-gnomad; for its clinical significance prefer alterlab-clinvar; for protein-structure effects prefer alterlab-alphafold; for single-cell foundation models prefer alterlab-scgpt. Part of the AlterLab Academic Skills suite.",
+  "sha256": "3de6cd1f3db81b941606b701ac02112a0ae356abbf15c360e1860c71fe36ef83",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-borzoi/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-borzoi/evals/evals.json",
+      "sha256": "a3d7d130094e9a75453f509ef23ca4b80dbe45cbeb692c81664ba586090d0305",
+      "source_git_blob_sha": "38e8e10b8b1b955ffe667a66c439ae50210be0f2",
+      "source_git_mode": "100644",
+      "bytes": 2955
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-borzoi/references/borzoi_usage.md",
+      "sha256": "14a38be51952450abdc9fe61a394d6d4d96048ca22a26bd176f353626a5c570c",
+      "source_git_blob_sha": "7d44d01dacee16977be6d73460ae918bf8cd5f3a",
+      "source_git_mode": "100644",
+      "bytes": 3989
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

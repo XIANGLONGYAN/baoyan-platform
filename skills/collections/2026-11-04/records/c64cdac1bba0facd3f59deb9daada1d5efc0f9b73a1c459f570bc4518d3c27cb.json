@@ -1,0 +1,90 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/deg-screening-analysis/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/deg-screening-analysis/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:07:50.143592+00:00",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "deg-screening-analysis",
+  "description": "Use when screening differentially expressed genes from a bulk expression matrix between two user-specified groups, producing DEG tables, a volcano plot, and a clustered heatmap. Triggers include DEG analysis, volcano plot, clustered heatmap, limma-based two-group comparison, and case-vs-control screening. NOT for single-cell RNA-seq, multi-group contrasts, count-model workflows such as DESeq2/edgeR, or non-expression omics data.",
+  "sha256": "6c396523fd8732ea512613cefca36bd92b06440f4d85ad603c35c09336a9d6b0",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/deg-screening-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/eval_report_deg-screening-analysis_result.json",
+      "sha256": "7ce3305e4c02c1f04e7186d2024b94b88207403e3d0c9617df71dfe708d95fb5"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/references/algorithm.md",
+      "sha256": "e37b8e4dd86fd67a6cbc61298dd992029fa86676a4d6a4f044a0a305dc803a22"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/references/cli-guide.md",
+      "sha256": "2195f2e79770c194503a450952dbbb393cecff6e6abe42297206d92550bec9bc"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/references/troubleshooting.md",
+      "sha256": "fedcc5bfb8dc2a0fd7c30cac03eac22df3a00eca5e95fa6bd06624615dd68e99"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/scripts/diff_methods.R",
+      "sha256": "31b4f04f57a11c5c40cda7f422b42cca7388ce4491b7b4fd4747fb0bb7901db1"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/scripts/diff_visualization.R",
+      "sha256": "0654694454411f014d362b96b2240aef75f71a8e338d7f6afa9ebddcaa5ca13f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/scripts/functions.R",
+      "sha256": "41b0b27b58b4cb2bf6e95ea0ae75f9dc50b64b3c2d4f17c7d5c3a53b268c5b2d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/scripts/main.R",
+      "sha256": "ae09e5d71fa2aecfa8d8def95dc51b79af54fdab60067c962f3766034f17e547"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/scripts/run_analysis.R",
+      "sha256": "0157d37f2a1532fb1a19d0c45deb9790d975cf98b658d9f5566b94c4041fcd8d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/scripts/utils.R",
+      "sha256": "9d2c33a795a3c863a7da73430ca8a6d5d8841f9da2631d063aba8b6c8e1ef83f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/tests/data/oa_exp.csv",
+      "sha256": "13989c9421aa2f180724f12538e2e63b4eb8d68eae8775be7198b9a7a52aa170"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/tests/data/oa_group.csv",
+      "sha256": "7d0a9782708c6e57981c53e8106666e69ce49f73d3198c265907d4152abc29ba"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/deg-screening-analysis/tests/run_tests.R",
+      "sha256": "b076594e7f03b57c8913d8faa99e2b72704133aea34f2834ced8bdbd744584dc"
+    }
+  ],
+  "source_git_blob_sha": "7873ad73398d1001c54543a35c6a6884550b0888",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

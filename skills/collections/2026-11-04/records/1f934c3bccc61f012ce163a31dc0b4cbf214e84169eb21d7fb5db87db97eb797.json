@@ -1,0 +1,143 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:background-agents/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/background-agents/SKILL.md",
+  "source_path": "background-agents/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:21:44.006888+00:00",
+  "source_git_blob_sha": "6a7e362714ad47a649a2af0ac41bd2eace96fda7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "background-agents",
+  "description": "Configure and run background agents with reusable profiles for agent engines, model providers and execution backends. Use when delegating background work, reusing agents across sessions, or adding an engine or backend. Trigger.dev and Cloudflare Workflows are available backends; the approach is extensible. Includes optional source-backed evidence review.",
+  "sha256": "81087b75895aa06e2f53f510ac6f61f769ee28e00e180f8da39f17f22257cca8",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/background-agents/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "background-agents/agents/openai.yaml",
+      "sha256": "19b37325409041e6a714f461fe28d0c3816405cc39a84edfaef09b0adc343d3f",
+      "source_git_blob_sha": "a50e851cdb88e9f87fcb3e53f503e06605e3e03a",
+      "source_git_mode": "100644",
+      "bytes": 224
+    },
+    {
+      "source_path": "background-agents/assets/cloudflare-worker/.gitignore",
+      "sha256": "8d1cd1001aefc9b1d6340e86f84f91fe8c0da2f3052bca07829b6101c979a2c4",
+      "source_git_blob_sha": "b40d1ad2b1a3fcfc9cbde1274233fc470d97c394",
+      "source_git_mode": "100644",
+      "bytes": 48
+    },
+    {
+      "source_path": "background-agents/assets/cloudflare-worker/package.json",
+      "sha256": "70396673fa14e013d4f2a63fe57d90d01efae24ae9ffbc17643aa3ecf0e51ace",
+      "source_git_blob_sha": "11f782547602b0d174b565a9dfcfe1450f9ca0cf",
+      "source_git_mode": "100644",
+      "bytes": 491
+    },
+    {
+      "source_path": "background-agents/assets/cloudflare-worker/src/index.ts",
+      "sha256": "2f9b89a651cc730b2658ca8b7c5b024aad141c27222660b9c973b568a081b346",
+      "source_git_blob_sha": "a3bd0f277917095d8bd7d67913ff773b6798378f",
+      "source_git_mode": "100644",
+      "bytes": 1112
+    },
+    {
+      "source_path": "background-agents/assets/cloudflare-worker/src/pi-agent.ts",
+      "sha256": "2cd659560e79979fd5b9ee4b252169653c62ea189422e9ad74ee0317d50c0aab",
+      "source_git_blob_sha": "dddb44133eca6e1e7c4339854877b27bf31f0bb1",
+      "source_git_mode": "100644",
+      "bytes": 2175
+    },
+    {
+      "source_path": "background-agents/assets/cloudflare-worker/tsconfig.json",
+      "sha256": "ed618b858d27e161d8d6f6d11ee6c713a1b28eff93f20e090f937a4b6a5e3bd9",
+      "source_git_blob_sha": "ceae54ca2dbc709348469041f23eda3d312b82fa",
+      "source_git_mode": "100644",
+      "bytes": 253
+    },
+    {
+      "source_path": "background-agents/assets/cloudflare-worker/wrangler.jsonc",
+      "sha256": "b6a0c60ffe67d005dd7bf6cece92ab1609533b69456afeebc6d06b0381cb2179",
+      "source_git_blob_sha": "01226ebbb067f27f7442bc5c7a437809e08ac0e8",
+      "source_git_mode": "100644",
+      "bytes": 414
+    },
+    {
+      "source_path": "background-agents/assets/profiles.example.json",
+      "sha256": "35f0323844b40a24839883330631bb87ca66bd52e76dafdd0a7b7c8a6b347f71",
+      "source_git_blob_sha": "9c256ae5dcc5178e8576811eb6a1ca7998cb14fd",
+      "source_git_mode": "100644",
+      "bytes": 1859
+    },
+    {
+      "source_path": "background-agents/references/cloudflare.md",
+      "sha256": "0aceb551a6f860e4b39cf4ecd5f60239fb65f713fed849767384e6624d133427",
+      "source_git_blob_sha": "b1549d776d43864d8eaf0937e2b7e54898079c63",
+      "source_git_mode": "100644",
+      "bytes": 4040
+    },
+    {
+      "source_path": "background-agents/references/evidence-review.md",
+      "sha256": "e1ede8316fa8096c92f5e9b3572f764fc69a0cddd832b64362655ca5006004ed",
+      "source_git_blob_sha": "b5ff9aeb171f153aa4adab2d987c6c0091c7908f",
+      "source_git_mode": "100644",
+      "bytes": 2746
+    },
+    {
+      "source_path": "background-agents/references/profiles.md",
+      "sha256": "76915d18a851a7fc66a35f4630ad5c21707f9ac6c994a19ab802a06aaf1e698b",
+      "source_git_blob_sha": "1a11e893bdad47f5499205482bab5728507fe4c3",
+      "source_git_mode": "100644",
+      "bytes": 4192
+    },
+    {
+      "source_path": "background-agents/scripts/cloudflare_workflows.py",
+      "sha256": "194131ca1e1cb4349240af479966f009912b18f74292b7856ef3ef83fee9054c",
+      "source_git_blob_sha": "43db656499f0e5bfb461c2ddf965402b77732884",
+      "source_git_mode": "100644",
+      "bytes": 8741
+    },
+    {
+      "source_path": "background-agents/scripts/profiles.py",
+      "sha256": "e79f033e828cc5010602473615d0ff157d31b96518eaf30768b35c8ea2ad99e3",
+      "source_git_blob_sha": "b90c6972cab895836e6bac1cdbd4acc5b291206b",
+      "source_git_mode": "100644",
+      "bytes": 8644
+    },
+    {
+      "source_path": "background-agents/scripts/test_cloudflare_workflows.py",
+      "sha256": "4fa2a7ab2cacda6b66a44ed7cac8eb9ab04c3651aa7c351b44b333b0cc4b2b7f",
+      "source_git_blob_sha": "3970067f95fe94a6678aff30f9767c79d1dc4c4f",
+      "source_git_mode": "100644",
+      "bytes": 2717
+    },
+    {
+      "source_path": "background-agents/scripts/test_profiles.py",
+      "sha256": "5aa950301ef0cdc5fb4bddc2d5ef33ba1f7016aba192546d12d03d07eedf4535",
+      "source_git_blob_sha": "3f9975e5d7ab3a46ee2a2dbd2fb2407c9923a4a3",
+      "source_git_mode": "100644",
+      "bytes": 3879
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

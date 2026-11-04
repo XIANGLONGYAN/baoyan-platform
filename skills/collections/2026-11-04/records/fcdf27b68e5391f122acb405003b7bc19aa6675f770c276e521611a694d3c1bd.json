@@ -1,0 +1,208 @@
+{
+  "id": "houjallen/agent-skills@87c8a02a789bf6e1acb04406f69b960e16366bbc:skills/tools/eas-xlsx/SKILL.md",
+  "repository": "houjallen/agent-skills",
+  "source_url": "https://github.com/houjallen/agent-skills/blob/87c8a02a789bf6e1acb04406f69b960e16366bbc/skills/tools/eas-xlsx/SKILL.md",
+  "source_path": "skills/tools/eas-xlsx/SKILL.md",
+  "source_commit": "87c8a02a789bf6e1acb04406f69b960e16366bbc",
+  "retrieved_at": "2026-11-04T15:31:29.816841+00:00",
+  "source_git_blob_sha": "82e472321af46c34b968b3b33c070bc6f5976da6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:profile:简历解析",
+    "skills.sh:initial:research:文献综述",
+    "skills.sh:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "eas-xlsx",
+  "description": "该技能应在 Agent 需要读取、创建、编辑或校验 Excel/电子表格文件（.xlsx / .xlsm / .csv / .tsv）时使用，覆盖五条路径：READ（分析数据）/ CREATE（XML 模板从零生成）/ EDIT（保留格式修改）/ FIX（修复损坏公式）/ VALIDATE（财务配色静态 + 动态校验）。触发短语：spreadsheet、Excel、.xlsx、.xlsm、.csv、.tsv、pivot table、financial model、formula、表格、电子表格。不适用：纯文本数据（走 CSV 工具）/ 数据库导出（走 SQL 工具）/ Word 报告（走 eas-docx）。",
+  "sha256": "c9ce9bce328208045ddb48b00b88f4719c24cdbfeba1d7b5876a24dceee511a7",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/houjallen/agent-skills/87c8a02a789b/skills/tools/eas-xlsx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tools/eas-xlsx/assets/xlsx_template/[Content_Types].xml",
+      "sha256": "af1b5e212ea1c6081649269e2126f0f8c28bea7cc0b8039731f4cdd064eb9a09",
+      "source_git_blob_sha": "956b440866e79e503d162307214f13df25da6b09",
+      "source_git_mode": "100644",
+      "bytes": 836
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/assets/xlsx_template/_rels/.rels",
+      "sha256": "04fb672e829ec6d5942a95014326ff1a89365346d8593631fe58a067379f79db",
+      "source_git_blob_sha": "a0af25afd761f54761c8180cf347ad08d37d7032",
+      "source_git_mode": "100644",
+      "bytes": 309
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/assets/xlsx_template/xl/_rels/workbook.xml.rels",
+      "sha256": "f60ff34ef9eeae7a2c01f2e316180b6771cce3ce96bbef4a6ca4c8c4c60704c9",
+      "source_git_blob_sha": "9758c18a5238f0f4eba8de8ec584b5e81e3368fa",
+      "source_git_mode": "100644",
+      "bytes": 862
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/assets/xlsx_template/xl/sharedStrings.xml",
+      "sha256": "2f5b6bb2ad8bc9b7d3077555917377404f7c14e0b2736ad7ba936ae5b99fca95",
+      "source_git_blob_sha": "f00b424b1e164ed821a8e5555094d0f9cf6c0166",
+      "source_git_mode": "100644",
+      "bytes": 1167
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/assets/xlsx_template/xl/styles.xml",
+      "sha256": "7a83fa48c30277de1f2110a699f18fe6496af31a6f7264a01e3cbdff5313da32",
+      "source_git_blob_sha": "21e9c6742b41ea098430520e171f8647dc62dbd5",
+      "source_git_mode": "100644",
+      "bytes": 8383
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/assets/xlsx_template/xl/workbook.xml",
+      "sha256": "64a5961f39a8c255ba5d0c49d1e0be86c01d25ca1fd87445759d2d92756380dc",
+      "source_git_blob_sha": "94001d06f41a436655be0454d99e3478575ef477",
+      "source_git_mode": "100644",
+      "bytes": 1119
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/assets/xlsx_template/xl/worksheets/sheet1.xml",
+      "sha256": "666bff4e34691adb89a53cecddc3d84a6f1f04b38eba353c188b7d1693e342ac",
+      "source_git_blob_sha": "9c52f5c605c477f0fc34add656f23541d4c15dc6",
+      "source_git_mode": "100644",
+      "bytes": 2596
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/references/create.md",
+      "sha256": "4e979e7368a4f4e8611991faa07162c128010e392b8d4df97ea525af60f71793",
+      "source_git_blob_sha": "2b04cccfa605342e59b3d791f53a44ef1fd1e37b",
+      "source_git_mode": "100644",
+      "bytes": 26111
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/references/edit.md",
+      "sha256": "0b873c4b61ce2fbbfa97e5712d65516d496e9adcb740fde590c10c78b646e729",
+      "source_git_blob_sha": "c64be4d88e640dff5673d20dea04257b21698f21",
+      "source_git_mode": "100644",
+      "bytes": 29511
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/references/fix.md",
+      "sha256": "2faf06c257dbde13bdca39bd63a8a9581f01d6326a32a6d3410638490f6be64b",
+      "source_git_blob_sha": "4af58541af5cb4da0d8a2665f5208cd27345c773",
+      "source_git_mode": "100644",
+      "bytes": 1402
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/references/format.md",
+      "sha256": "88faba86807ebcabc02cac22957f181da16bcb44e877ef38177d138d4f8c8e36",
+      "source_git_blob_sha": "6b191e2a569841d23a29ff8b60010a4c54fab1a8",
+      "source_git_mode": "100644",
+      "bytes": 38369
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/references/ooxml-cheatsheet.md",
+      "sha256": "013f7a9e88f97b2afa21e78fc579c1b558e7c9b2c60ab8748c1d35b3cc6b413a",
+      "source_git_blob_sha": "137092df0a408e949e50ae60486cb4cbd20787e6",
+      "source_git_mode": "100644",
+      "bytes": 7064
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/references/read-analyze.md",
+      "sha256": "665a5f82c911855274ece33149e682c0e7d4c2ddc3ffa45e500c2f24c644359b",
+      "source_git_blob_sha": "a40c07dd090fce9d239719248683d97d8ab64736",
+      "source_git_mode": "100644",
+      "bytes": 5308
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/references/validate.md",
+      "sha256": "a11905ffacf8db5e3865ecb8788a7f998f2ed426cd5523e4d3c298d454e18f51",
+      "source_git_blob_sha": "df1f775e71220ea24235d485c9a9d95dc966a327",
+      "source_git_mode": "100644",
+      "bytes": 31927
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/scripts/formula_check.py",
+      "sha256": "94661b6ebbfef0450b762392b45477678a7cd641982e0eb9397fef7bcb716e15",
+      "source_git_blob_sha": "ee3ce15709abcc256a60d60683bb96eedde4c22e",
+      "source_git_mode": "100644",
+      "bytes": 17540
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/scripts/libreoffice_recalc.py",
+      "sha256": "a7967a78aff2f8f74f4975db2f674215a4dce1086c38b5312e353f7bad084f87",
+      "source_git_blob_sha": "5699e89fe53c5d443d96e3032fe11da8b632fb8c",
+      "source_git_mode": "100644",
+      "bytes": 9415
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/scripts/shared_strings_builder.py",
+      "sha256": "18cecc1990a59b6c208173a405de48d6bfb983b4682938bcb1f949ef05cd7c7c",
+      "source_git_blob_sha": "9ef359917983cccfd7d0e6542e7c9fbf29bed96a",
+      "source_git_mode": "100644",
+      "bytes": 5179
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/scripts/style_audit.py",
+      "sha256": "4ac17193e5ad306cb89007a7fe8492b9117de0d4b0136a3ffaa65223e60abcb6",
+      "source_git_blob_sha": "96205f825de830dee7051b45a6d6f4c314cc7a2f",
+      "source_git_mode": "100644",
+      "bytes": 22424
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/scripts/xlsx_add_column.py",
+      "sha256": "8575ecfb6b8863933e36546339202de9d3cc54d4a811ac3f9f5a7754a79f1bd8",
+      "source_git_blob_sha": "3374e3bbf3136294b91597231a93c034b40eef99",
+      "source_git_mode": "100644",
+      "bytes": 14737
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/scripts/xlsx_insert_row.py",
+      "sha256": "e67f580d55577cd080eabde9455869169dd1c8635a173d16f51bde05fd14c445",
+      "source_git_blob_sha": "9dc5d6ec0f62ca5ff3543f873597556af1422bb9",
+      "source_git_mode": "100644",
+      "bytes": 10046
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/scripts/xlsx_pack.py",
+      "sha256": "a267748f5e0265987094380b99e6d7a61bc3af73a82aa55763d5e99c917e22d9",
+      "source_git_blob_sha": "41bc208e90b0cfbf15122f8a0152fc9460709c9c",
+      "source_git_mode": "100644",
+      "bytes": 2956
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/scripts/xlsx_reader.py",
+      "sha256": "585071399f9e5683700081db959812bcce02edb694bb5a7dece94d9b89a5e1f0",
+      "source_git_blob_sha": "00e343205ca2ff70f619a6dd9da3d60d1d3f3539",
+      "source_git_mode": "100644",
+      "bytes": 13545
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/scripts/xlsx_shift_rows.py",
+      "sha256": "bcfdafa80414fd74c4dbfd7c11bcc69dae986ffd84b7ffacdd2d000b82911c6d",
+      "source_git_blob_sha": "5fef29d2681d608261a1aed31477dbb4e0ed67ee",
+      "source_git_mode": "100644",
+      "bytes": 13614
+    },
+    {
+      "source_path": "skills/tools/eas-xlsx/scripts/xlsx_unpack.py",
+      "sha256": "9169017fde883e6c5685fa6111b22b9027052e4721142785b037ceaf7a60fe18",
+      "source_git_blob_sha": "99580ac13147dbdf3b6337b5a6c3716f6549192c",
+      "source_git_mode": "100644",
+      "bytes": 4804
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

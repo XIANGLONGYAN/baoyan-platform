@@ -1,0 +1,96 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/a-stock-prediction/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/a-stock-prediction/SKILL.md",
+  "source_path": "skills/a-stock-prediction/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:34:11.992495+00:00",
+  "source_git_blob_sha": "883386b2508a61d8dbe9b6e480f4af43f7646f91",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "a-stock-prediction",
+  "description": "A股个股次日(T+1)走势预测 skill。当用户输入A股股票代码(如 600519、000858、300750、688981、430090)或公司名称(如\"贵州茅台\"、\"宁德时代\"、\"比亚迪\"),并要求预测次日走势、给出交易计划、评估盈亏概率时,触发本 skill。skill 会用 mcp__MiniMax__web_search 搜证大盘环境、龙虎榜、北向资金、融资融券、主力资金流、板块联动、公告与消息面等,按\"四维分析框架\"(大盘环境 30% / 资金行为 30% / 技术面 25% / 消息面 15%)交叉验证,产出可量化的方向预测(看多/看空/震荡 + 概率百分比 + 价格区间),并写入当前项目 markdown 目录下的 `a-stock-{代码}-{YYYY-MM-DD}.md`。输出包含详细逻辑推导链、中间结果与最终结果概率、专业术语小白解释、mermaid/ascii/svg 图表。适用场景:盘后复盘想做次日的方向判断与交易计划;不适用:长线基本面估值(改用 finance-core-analysis)、日内高频交易、港股/美股(改用 us-stock-prediction)。",
+  "sha256": "a7a1304760f5a2ebfe4b0f7f5abbf5f6104e49b40b0d5a4e75e61712577d4953",
+  "candidate_categories": [
+    "information",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/a-stock-prediction/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/a-stock-prediction/agents/openai.yaml",
+      "sha256": "168f485c4ddbefef26274138cdd3b7fceb90d3c6176081334bcba0849585ab4d",
+      "source_git_blob_sha": "3d63ab8ae61230ec710e6b5b558d8d2eb43f7d6f",
+      "source_git_mode": "100644",
+      "bytes": 302
+    },
+    {
+      "source_path": "skills/a-stock-prediction/assets/report-template.md",
+      "sha256": "f903bcdd09006a0a4acbdb370ff0f9170e8ba1a55a2bbca7314b562a59d5df74",
+      "source_git_blob_sha": "52d9e6959f8df92b649b14645e73804cd8ba2f86",
+      "source_git_mode": "100644",
+      "bytes": 11099
+    },
+    {
+      "source_path": "skills/a-stock-prediction/references/four-dimension-framework.md",
+      "sha256": "ce68d117bf5ace4d08e61f6ef88d0094506d639936ffb2e6b55233cd5575a004",
+      "source_git_blob_sha": "a0ffd725110f6b5cfdcd942a544dc4f6c08df261",
+      "source_git_mode": "100644",
+      "bytes": 12257
+    },
+    {
+      "source_path": "skills/a-stock-prediction/references/scenarios.md",
+      "sha256": "0397f0182511be217a38e07c2d64e6c2a696033d1be02bb0c79b518e5c60a3a1",
+      "source_git_blob_sha": "ea143d935fffae5d22f9f9f99a5615de986fe9c9",
+      "source_git_mode": "100644",
+      "bytes": 9241
+    },
+    {
+      "source_path": "skills/a-stock-prediction/references/scoring-system.md",
+      "sha256": "5f19fa6c8eb55f4dac00c604222a18d344548175e775432a0c9e9a19b5af1334",
+      "source_git_blob_sha": "d214667124bc4d1db16eb6343134a67681b91d2f",
+      "source_git_mode": "100644",
+      "bytes": 8327
+    },
+    {
+      "source_path": "skills/a-stock-prediction/references/search-queries.md",
+      "sha256": "63dc240281a8ae3fc0338faf191afdccc98d9a27c9b5e545792ec60e83f702d5",
+      "source_git_blob_sha": "a4f543c9c889d53db53d96f95cfda8f403ffc2ae",
+      "source_git_mode": "100644",
+      "bytes": 7398
+    },
+    {
+      "source_path": "skills/a-stock-prediction/references/terminology.md",
+      "sha256": "2871b980d847f6976ab1b3f35be861bb91d1d5a7e40079a6d77a37178795ab86",
+      "source_git_blob_sha": "cfa16aed3ee99d82eaf4804040534ffaa68f6fd3",
+      "source_git_mode": "100644",
+      "bytes": 11536
+    },
+    {
+      "source_path": "skills/a-stock-prediction/references/visualization-templates.md",
+      "sha256": "413fde125520e39d92446b5998936e38c40b7819608a1fd4c34a5152ed222ce2",
+      "source_git_blob_sha": "1e84402a3a9964566c0fccec7bcaaf12a095e281",
+      "source_git_mode": "100644",
+      "bytes": 9683
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

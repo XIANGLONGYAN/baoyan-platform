@@ -1,0 +1,207 @@
+{
+  "id": "forcedotcom/sf-skills@a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e:skills/agentforce-offline-experimentation-run/SKILL.md",
+  "repository": "forcedotcom/sf-skills",
+  "source_url": "https://github.com/forcedotcom/sf-skills/blob/a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e/skills/agentforce-offline-experimentation-run/SKILL.md",
+  "source_path": "skills/agentforce-offline-experimentation-run/SKILL.md",
+  "source_commit": "a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e",
+  "retrieved_at": "2026-11-04T16:13:29.484393+00:00",
+  "source_git_blob_sha": "c085d44f8e8b6035e798ca274a274ca39b85d42c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1141,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agentforce-offline-experimentation-run",
+  "description": "Use this skill when users want to execute this workflow when a user wants to test how a different LLM model would handle existing Agentforce agent conversations. Trigger when users mention agentforce, offline, experimentation.",
+  "sha256": "5e2867b1bf4e4a401510649d83c27b9d260aa086d18c5b3222c8d1f0dcff154b",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/forcedotcom/sf-skills/a8a18ce1e4ba/skills/agentforce-offline-experimentation-run/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/bt_compare.py",
+      "sha256": "7d25d77d0508c461b03cd2bed266be17e147af30dd2382f38b818ca448080b47",
+      "source_git_blob_sha": "9ff3f9639bb10c585f9aab23ab61f92aed8070fe",
+      "source_git_mode": "100755",
+      "bytes": 4074
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/bt_fetch.py",
+      "sha256": "f656b9be9cb12b0f2efd1ff85b6781588fdf60dd82ff88fba99e8d621709b609",
+      "source_git_blob_sha": "fb50ecd4b299e108f302e9f979021db86bbfeb73",
+      "source_git_mode": "100755",
+      "bytes": 20060
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/bt_patch_agent.py",
+      "sha256": "5981db52cbd6c1bd942a95deafebfcdd47bddad0486fe375ab082d5da4a99970",
+      "source_git_blob_sha": "f61c9da2930503697de9125a207db5c388b118c0",
+      "source_git_mode": "100755",
+      "bytes": 4449
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/__init__.py",
+      "sha256": "3e8de8db64b7e564bd4e2bbf2fb28161e20f664cfe533615f8ec00c3fc3ead32",
+      "source_git_blob_sha": "b60817f69e5f72005793bcc1721de4e1ca28bc12",
+      "source_git_mode": "100644",
+      "bytes": 1920
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/agentpatch.py",
+      "sha256": "89313340ed384a88f866d441fe2dc5548b8bf879905d236e80e428cdd08ec630",
+      "source_git_blob_sha": "07d973637f0752314bdade7b0095649f31b658ed",
+      "source_git_mode": "100644",
+      "bytes": 21936
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/agentsrc.py",
+      "sha256": "8cd602d596d850caf58dca917b7f5111160ca6c59521ca47e29ef2d6bd95d101",
+      "source_git_blob_sha": "2665aafc2ac1bed2345832ecdbbdf02239e4c197",
+      "source_git_mode": "100644",
+      "bytes": 21986
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/cache.py",
+      "sha256": "a2de80fae4941e0bb6b32239c24792e60794c86908d08dbb0cad1bf19d8d3d49",
+      "source_git_blob_sha": "52e303d37557ddaa67e97bbf93a1bf44e5c3ee11",
+      "source_git_mode": "100644",
+      "bytes": 3940
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/compare.py",
+      "sha256": "19ed79c48066f4e6300e32538b7607bf19f13310b430c56b65a2632f5cb6e24f",
+      "source_git_blob_sha": "a17ef5f6653206a0e99d382341884cf3d79faef3",
+      "source_git_mode": "100644",
+      "bytes": 31807
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/fetch.py",
+      "sha256": "b0cf3f331c5badb5c077430450065b4600ba7da59676891b9e042ebb326c11b8",
+      "source_git_blob_sha": "7d2050b43b4bbaa6fcc5c967ec043b9fc26f6631",
+      "source_git_mode": "100644",
+      "bytes": 49201
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/judge.py",
+      "sha256": "b9546ff7e7da1f52f780f1d727e146d4103b19582e80992100f45429f118e13d",
+      "source_git_blob_sha": "952d246a6d5893e9081461e6b600d0e632c0b646",
+      "source_git_mode": "100644",
+      "bytes": 6282
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/messages.py",
+      "sha256": "5cc266f3794214094615f4bd0df06bd27531fc6945a124e3ed867954c1b5931a",
+      "source_git_blob_sha": "247bc05eea9479c165856f5e3d8a53bbef8554f2",
+      "source_git_mode": "100644",
+      "bytes": 3501
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/patch.py",
+      "sha256": "4ffc89ed307d375aaec4ec9f549093b8cacadd2631179be72c240c02138c024d",
+      "source_git_blob_sha": "2125627ce768d67a9686d7892ae57e1c3a89c278",
+      "source_git_mode": "100644",
+      "bytes": 15170
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/redact.py",
+      "sha256": "8e3f972c7200bf7e779e4b4aff7a54fe15bab20c73a0a92a763566c263480e1f",
+      "source_git_blob_sha": "68391137ac0f770a2ca8363e7ad81954c8774725",
+      "source_git_mode": "100644",
+      "bytes": 1276
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/results.py",
+      "sha256": "3e8d49795d92c110a4247b0835b14b9a9646253467ac0ecdb108c7a1a432a4d5",
+      "source_git_blob_sha": "89adb789bb12d7e9e2bc88dbd38cfb22d6ccc9d0",
+      "source_git_mode": "100644",
+      "bytes": 13091
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/scoring.py",
+      "sha256": "a422236478e860ec2506c2b4fc5bb0717bf7ed74081f24cceb09152cbf960197",
+      "source_git_blob_sha": "d24bd1857881c56a9c77a6f6b4ee5ce51a21cb77",
+      "source_git_mode": "100644",
+      "bytes": 15741
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/sfap.py",
+      "sha256": "cba912f00c3690be56d7d6016abf5ff8e8e0cebc1b66ab4dbed4a818d4b59437",
+      "source_git_blob_sha": "d717ccc4cda8233d2c27d446ca3d350e07b730d5",
+      "source_git_mode": "100644",
+      "bytes": 11096
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/splits.py",
+      "sha256": "4ef990a9e68dd5cf909de867e84dde83e2a52c4de1e561b49a44b7e6851d180d",
+      "source_git_blob_sha": "cf6373a2a28c185fde93cd5644ad92b176d4212c",
+      "source_git_mode": "100644",
+      "bytes": 5560
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/stdm.py",
+      "sha256": "264cce48ce901a93dd83048e23e07ebba1887f8582bc60227e63cb78de5de748",
+      "source_git_blob_sha": "c4d05325b84a4b38242abbd043429b7e8aada198",
+      "source_git_mode": "100644",
+      "bytes": 4317
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/tokens.py",
+      "sha256": "6ff3f41344e5227ad2cc85c2f4139c54feecbd2002e6624b241542214f1eab34",
+      "source_git_blob_sha": "c87a26bccc9908f0a77c6ac82c5db93bda694074",
+      "source_git_mode": "100644",
+      "bytes": 7382
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/units.py",
+      "sha256": "971461d2a64a3b93d37b2d5806f38af021487b5e6f6e7fd9edd51085b565e0e3",
+      "source_git_blob_sha": "a29b39b096f4a3a3c4ce6c732d7a6eaf59a873cd",
+      "source_git_mode": "100644",
+      "bytes": 8591
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/btlib/versions.py",
+      "sha256": "95df175199f07989b83d5257e65ce7b1c6f627fd222faad3f2ab5babce861ec9",
+      "source_git_blob_sha": "af611fc5060505433b0a21bf3b42330b2512c836",
+      "source_git_mode": "100644",
+      "bytes": 9623
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/build_report.py",
+      "sha256": "3078073d438abbc3cdeb9232478d955ff391134e0206bb15013dedd7b4300464",
+      "source_git_blob_sha": "7a460bdbdc25b53f6b5f6a5fd9e1275e48910223",
+      "source_git_mode": "100755",
+      "bytes": 28993
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/resolve-token.sh",
+      "sha256": "0b9af62360d5edf0eb0a973b1bbcfbe358f1511e3735343e8be8ed4eea99de12",
+      "source_git_blob_sha": "147e7ff5ac3a36b7f303fc99004816c2acb4f77e",
+      "source_git_mode": "100755",
+      "bytes": 4823
+    },
+    {
+      "source_path": "skills/agentforce-offline-experimentation-run/scripts/sfap_replay.py",
+      "sha256": "ea64037c3807109ca4702af484964a727bb13858ffa8157b5f39fae87a6ef148",
+      "source_git_blob_sha": "741b87bba4cd9aaeebc7e363c2a6e0996a0e2792",
+      "source_git_mode": "100755",
+      "bytes": 27991
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

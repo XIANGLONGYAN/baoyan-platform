@@ -1,0 +1,122 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:retrospective/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/retrospective/SKILL.md",
+  "source_path": "retrospective/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:40:17.660574+00:00",
+  "source_git_blob_sha": "387138e57121de6ba7a3bce40c927612987c20be",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "retrospective",
+  "description": "Interactive post-session retrospective that captures learnings, updates skills, and saves memories. Use when the user says \"/retrospective\", \"let's do a retro\", \"what did we learn\", \"session review\", \"retro\", or \"wrap up\". Also use at the end of long productive sessions when significant patterns or corrections emerged. Supports multi-session mode — by default processes all of today's sessions across projects.",
+  "sha256": "45383d84746ff33bc4a56b0fbe3977b725d5017dca941e0640de0f1acdd3880f",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/retrospective/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "retrospective/.claude-plugin/plugin.json",
+      "sha256": "0f5b8139719370e2f3fbe57a6b75f6a09c0df14085a80da292b6b3f109e1f76f",
+      "source_git_blob_sha": "554ef670e639d6adc1aa3e666ea955820b15d827",
+      "source_git_mode": "100644",
+      "bytes": 188
+    },
+    {
+      "source_path": "retrospective/retro_engine.py",
+      "sha256": "6f151021568f59758b654f11445d44af0aa17f292299d414b5b83888152a14a8",
+      "source_git_blob_sha": "cd458a5ef2aa40da9ffde6d952be051b65b4c106",
+      "source_git_mode": "100644",
+      "bytes": 6514
+    },
+    {
+      "source_path": "retrospective/scenarios/01_productive_long.yaml",
+      "sha256": "087bd0a6f5c0a7299da5adaebe18562bbce15c2175de83e1caf18fb0688e3824",
+      "source_git_blob_sha": "b0e139bcc8caaab1a488602810ea3673640bf21d",
+      "source_git_mode": "100644",
+      "bytes": 1145
+    },
+    {
+      "source_path": "retrospective/scenarios/02_short_session.yaml",
+      "sha256": "2ebf232ffceb5c858abe96d7ed93725c10fede01c48e5173dd9da45e2535222c",
+      "source_git_blob_sha": "10e7647f5b44e3cac9de9648a57caea71df1987a",
+      "source_git_mode": "100644",
+      "bytes": 430
+    },
+    {
+      "source_path": "retrospective/scenarios/03_rough_session.yaml",
+      "sha256": "1d4fdc8a2d9f482cb40ff1fa36611a4c7c1d74c219a0621289817462a7e4cdf9",
+      "source_git_blob_sha": "00376cd0801500b8697bb177117bf3aec1603c0c",
+      "source_git_mode": "100644",
+      "bytes": 928
+    },
+    {
+      "source_path": "retrospective/scenarios/04_no_skills.yaml",
+      "sha256": "528dd51adf9bdc85b3335ef90c2ba5b01120dfb446486a2ca891b751ae98c8a6",
+      "source_git_blob_sha": "9d9e82b24a02815a092c21dfc5d9df454eddbaa0",
+      "source_git_mode": "100644",
+      "bytes": 685
+    },
+    {
+      "source_path": "retrospective/scenarios/05_many_learnings.yaml",
+      "sha256": "06eb22daf622bbb52b4d647e65bb99ddde791bc566566af028a2b60570071b1b",
+      "source_git_blob_sha": "46eb0dc6d8682d0677a44c2b038c8303b3876edb",
+      "source_git_mode": "100644",
+      "bytes": 1642
+    },
+    {
+      "source_path": "retrospective/scenarios/06_duplicate_memory.yaml",
+      "sha256": "698536708b133a93ac0bd2f3be6651c21990060e554ebdf9faf06e67090f007e",
+      "source_git_blob_sha": "f5d4963c729a26895eddd3de6eb93ecc527a1b03",
+      "source_git_mode": "100644",
+      "bytes": 1155
+    },
+    {
+      "source_path": "retrospective/scenarios/07_skill_conflict.yaml",
+      "sha256": "5e898037b3af23831efefc1081abe5945958faed46134d133d9c65f4bad4f263",
+      "source_git_blob_sha": "cfb1b60959c6bd100289d2f98d76343f2dab625b",
+      "source_git_mode": "100644",
+      "bytes": 826
+    },
+    {
+      "source_path": "retrospective/scenarios/08_linear_not_configured.yaml",
+      "sha256": "d44ed325107eb398a74f8c624ec6cd0bf4c936c0a7a52fe8773739901ea43ac0",
+      "source_git_blob_sha": "9ed4d34075fb8444a7c6872f9d49949dc3e54cc3",
+      "source_git_mode": "100644",
+      "bytes": 742
+    },
+    {
+      "source_path": "retrospective/scenarios/09_cross_skill_workflow.yaml",
+      "sha256": "bce986f4eb21d896b57fad785e42dc76c6c5a20ee2f392aef39be6ca44972679",
+      "source_git_blob_sha": "4407350f2a142d8d3f2bb00facbcc971fdc91619",
+      "source_git_mode": "100644",
+      "bytes": 743
+    },
+    {
+      "source_path": "retrospective/test_retro_engine.py",
+      "sha256": "756040cbf7517c6a15e2cf38a1e6f9adff5e2f28c3f8341006c168453a593dc3",
+      "source_git_blob_sha": "38ea51ed1ef41c268b336b9b9e46a16b1073ccfd",
+      "source_git_mode": "100644",
+      "bytes": 11104
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

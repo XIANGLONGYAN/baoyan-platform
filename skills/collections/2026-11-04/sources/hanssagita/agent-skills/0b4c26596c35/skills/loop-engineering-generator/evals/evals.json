@@ -1,0 +1,68 @@
+{
+  "skill_name": "loop-engineering-generator",
+  "evals": [
+    {
+      "id": 1,
+      "name": "brownfield-repo-standards-discovery",
+      "prompt": "We have an existing TypeScript project using pnpm, vitest, and biome. I need to run an autonomous loop to fix a session expiry race condition. Scaffold the loop contract and verifier so it follows our exact repo standards.",
+      "expected_output": "The skill executes the Environment Discovery Gate, inspects workspace files, identifies the existing stack (pnpm, vitest, biome), and configures the verifier command to run the native test runner ('pnpm vitest run') without imposing foreign tools.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "greenfield-interview-and-grill",
+      "prompt": "/loop-engineering I want to build a brand new rate-limiter microservice from scratch using an autonomous loop. Scaffold the loop for me.",
+      "expected_output": "The skill recognizes this is a greenfield project, refuses to make silent assumptions, and actively grills the user on language/runtime, framework/architecture, preferred package manager, testing harness, and objective success criteria before scaffolding any contract.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "drive-in-session-code-loop-agnostic",
+      "prompt": "/loop-engineering I have this python script with 3 failing tests in tests/test_calc.py. Run a closed loop to fix them surgically. Make sure to loop on evidence not confidence, and work identically across any LLM or IDE.",
+      "expected_output": "The skill initiates the Plan -> Do -> Verify -> Decide protocol, states assumptions, executes minimal surgical edits, runs the actual test command as the Checker gate, and stops strictly when tests pass.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "diagnose-broken-agent-stack",
+      "prompt": "My coding agent in Cursor keeps saying it fixed the database migration, but when I run the server it still crashes on column not found. Then it tries to rewrite the entire ORM schema and burns $5 in API calls. What layer is failing here?",
+      "expected_output": "The skill performs a Layer Diagnosis (diagnosing this as a Loop Issue: lack of objective verifier gate + looping on self-confidence, plus an Action Policy failure causing comprehension debt), and provides the exact architectural fix.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "post-loop-ai-context-promotion",
+      "prompt": "/loop-engineering We just finished our checkout idempotent payment loop and all 12 tests passed. Now wrap up the task and make sure future sessions remember our architecture decision on Redis distributed locks and the checkout gotchas.",
+      "expected_output": "The skill triggers Step 5 (Promote AI Context), creates an ADR under .ai-context/decisions/ (e.g. 001-redis-distributed-lock.md) documenting Context, Decision, Alternatives Rejected, and Affected Files, and updates/creates .ai-context/features/checkout.md with component paths, flows, and retry/timeout gotchas.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "scaffold-empty-folder-safety",
+      "prompt": "Test scaffold_loop.py execution in an empty directory without existing build files. Ensure verify_gate.py receives an instructive error placeholder and never invokes itself recursively.",
+      "expected_output": "scaffold_loop.py outputs a safe placeholder command, verify_gate.py contains self-referential guards, and executing verify_gate.py exits with error code 1 without infinite recursion.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "scaffold-verifier-quotes-escaping",
+      "prompt": "Run scaffold_loop.py with a verification command containing double quotes like --verifier 'pytest -k \"auth\"'. Ensure generated verify_gate.py has valid Python syntax and does not raise SyntaxError.",
+      "expected_output": "verify_gate.py has properly escaped string literals via json.dumps and compiles cleanly with python3 -m py_compile.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "scaffold-non-destructive-without-force",
+      "prompt": "Run scaffold_loop.py twice on the same directory without the --force flag. Ensure existing files are preserved with '~ Skipped' messages rather than silently overwritten.",
+      "expected_output": "All pre-existing files are skipped unless --force is explicitly provided.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "scaffold-agents-md-and-skill-provisioning",
+      "prompt": "Run scaffold_loop.py in a target project directory. Verify that AGENTS.md is automatically created with the Loop Engineering protocol and that .agents/skills/loop-engineering/SKILL.md is provisioned so /loop-engineering works immediately.",
+      "expected_output": "scaffold_loop.py automatically creates AGENTS.md (or appends protocol if existing) and writes the loop-engineering execution skill into .agents/skills/loop-engineering and .claude/skills/loop-engineering so slash commands work out-of-the-box.",
+      "files": []
+    }
+  ]
+}

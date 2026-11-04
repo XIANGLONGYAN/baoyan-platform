@@ -1,0 +1,178 @@
+{
+  "id": "volcengine/ai-app-lab@88c983d70a098110fc839f8cd05e29fa7715e6ce:demohouse/personal-investment-assistant/skills/investment-assistant/SKILL.md",
+  "repository": "volcengine/ai-app-lab",
+  "source_url": "https://github.com/volcengine/ai-app-lab/blob/88c983d70a098110fc839f8cd05e29fa7715e6ce/demohouse/personal-investment-assistant/skills/investment-assistant/SKILL.md",
+  "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/SKILL.md",
+  "source_commit": "88c983d70a098110fc839f8cd05e29fa7715e6ce",
+  "retrieved_at": "2026-11-04T17:21:41.193297+00:00",
+  "source_git_blob_sha": "74748c290004c94b50a9fa6361afa7b2ebdef51a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2454,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "investment-assistant",
+  "description": "中文个人投资助手初始化 Skill。引导用户确认真实股票、市场、关注偏好和盘后监控安排，检查 Agent Plan Harness，安装并启动仓库内完整前后端，导入个性化配置，真实调用 DataPro、豆包搜索和 Agent Plan 模型生成首批个股简评与盘后风险摘要，并完成可用性验收。用户提出“帮我初始化个人投资助手”“安装投资助手”“配置我的关注股票”“让我打开网站就有内容”或需要恢复、诊断该应用时使用。",
+  "sha256": "7a26868d1a8d727ac322f06205dcc7dcaa9209c08256f608e436c06c0c91c3c4",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "demohouse/personal-investment-assistant/skills/investment-assistant/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "demohouse/personal-investment-assistant/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/volcengine/ai-app-lab/88c983d70a09/demohouse/personal-investment-assistant/skills/investment-assistant/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/agents/openai.yaml",
+      "sha256": "d8ac7d1a5f7f5df0bbdc2fd06ff9065c9ee1f900a349c5435a2319c56d01551b",
+      "source_git_blob_sha": "fa9382aae2b9a3a2adb7ef6ccd0e5c839e468284",
+      "source_git_mode": "100644",
+      "bytes": 578
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/references/acceptance.md",
+      "sha256": "f25276c0a5fc9223a75842a493441d23ab44bc2f22dc3370f884e69e613c5549",
+      "source_git_blob_sha": "f7171f464653b7cd0372d117483d047beecd55dc",
+      "source_git_mode": "100644",
+      "bytes": 2971
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/references/architecture.md",
+      "sha256": "6f26e4f95016d471b8dcfb6b03199a30e9e93cbd6439393d85939dc57fd32cd9",
+      "source_git_blob_sha": "198df77e729cc42f7f0286094678fc222c7f7e5d",
+      "source_git_mode": "100644",
+      "bytes": 4344
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/references/evidence-policy.md",
+      "sha256": "a5ea78b03aab43b4c79ba6d8685c851da541d8c18f148ab6f16ba3a5ba764188",
+      "source_git_blob_sha": "1243795d48e2a7d2c5ab764f6569a19454d64ee1",
+      "source_git_mode": "100644",
+      "bytes": 6558
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/references/setup.md",
+      "sha256": "0eb88c544a1b4317155a8bd93878e627a6952aec1af7142393e732bec6982da3",
+      "source_git_blob_sha": "2da31ffbaec0e47a70d17bca699f6909d6bece30",
+      "source_git_mode": "100644",
+      "bytes": 4625
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/references/troubleshooting.md",
+      "sha256": "61455af8e116796059c309aead51d776dfbc6b0e9fe2f1fa48018c10b16d99b6",
+      "source_git_blob_sha": "e125b176232851638e9bf49679544f071d62f089",
+      "source_git_mode": "100644",
+      "bytes": 3769
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/acceptance-validators.mjs",
+      "sha256": "7377420ee504199574a94abf48b191a77a2a6f3ce8b358f866af8d6aeaff32e8",
+      "source_git_blob_sha": "24aed19fbb04525a6b4d32d706d4419bd54a20a0",
+      "source_git_mode": "100644",
+      "bytes": 6294
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/acceptance.mjs",
+      "sha256": "2ae84baea48e52a4d051c364a33fec44f8379b53c852e9917b34150a7697e6ce",
+      "source_git_blob_sha": "3dc2539ae53fbe2acbbc661a6e7918b59f507e08",
+      "source_git_mode": "100644",
+      "bytes": 15222
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/backup.mjs",
+      "sha256": "735e5a0a1dd12f6e24653b4addfb8b8faafc81e252b61d57e14075dde1f1482a",
+      "source_git_blob_sha": "b881e071a9e37813ebc3a9d26030d11ddbedf3c1",
+      "source_git_mode": "100644",
+      "bytes": 951
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/configure.mjs",
+      "sha256": "37352ffe1e72c9e079ee6cae312ea6a7bce635fff1b541652a7cd04c4c6634a1",
+      "source_git_blob_sha": "9245bad2c121d6029955fbf784a65ce2a2867f9b",
+      "source_git_mode": "100644",
+      "bytes": 2005
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/doctor.mjs",
+      "sha256": "96db276dd2a16cb307b4523a76900b02aeceb03bfd8a02cf146147c33ebc1278",
+      "source_git_blob_sha": "59176456c9ddd11a4427853d348b0b95896d2e69",
+      "source_git_mode": "100644",
+      "bytes": 448
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/install.mjs",
+      "sha256": "86f4d1e74f4466b7b9177a4cd0bb15e20fe9beee92af8f8602aad3b643be2779",
+      "source_git_blob_sha": "c8f546d30d8c6f08fded86ca10a2b615b69a15fb",
+      "source_git_mode": "100644",
+      "bytes": 3608
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/lib.mjs",
+      "sha256": "523b54681bce6c223b703a55854488531f09e87e4514d76134789ac048b91014",
+      "source_git_blob_sha": "b02ee7dbc0b792bc1ea4e67b9525fddb7ed60146",
+      "source_git_mode": "100644",
+      "bytes": 10715
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/onboard.mjs",
+      "sha256": "ad79e4c938c6a4e23f0025846a0b933f44a0eff226cbceba8b73c14da9da4014",
+      "source_git_blob_sha": "c0ef7c5f9cc337857958b7cf886e91f8e1f7bf64",
+      "source_git_mode": "100644",
+      "bytes": 3837
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/profile.mjs",
+      "sha256": "48269f59161dfad6d59cd018fd226477cf43945ea4f433689dab3a202dd90d5f",
+      "source_git_blob_sha": "0bfc5d0a93b56a2a4d180b360728ce9ff530f31d",
+      "source_git_mode": "100644",
+      "bytes": 6290
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/restore.mjs",
+      "sha256": "2dca24215301f5aa7efc34dd66a8ce26172c4e466bd2a4755c07ae1a0e7a2113",
+      "source_git_blob_sha": "59c40d5e58583cb3bbf42e7d8f2f91e4f03cc1c1",
+      "source_git_mode": "100644",
+      "bytes": 2567
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/start.mjs",
+      "sha256": "68a5df54a83b7586dcced07acc6a5b08f1379c6a67cfcdaa609dc6e529f76e06",
+      "source_git_blob_sha": "3d5e6c24c7fec5c5536021e980bcefeb1f3f39cd",
+      "source_git_mode": "100644",
+      "bytes": 1570
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/status.mjs",
+      "sha256": "db474205a7521821f372ceb402b19526af529fb6fc6086993bb2d5c3f865d599",
+      "source_git_blob_sha": "b828e922dc33d004510f7b99e9afa291cf8da049",
+      "source_git_mode": "100644",
+      "bytes": 1121
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/stop.mjs",
+      "sha256": "3835a810982b22e6746bf81afaad9929968b0a4e7015b5876aa11ce94536c83f",
+      "source_git_blob_sha": "e7b2968f49da6ddfc795d4da6944cada3588869f",
+      "source_git_mode": "100644",
+      "bytes": 641
+    },
+    {
+      "source_path": "demohouse/personal-investment-assistant/skills/investment-assistant/scripts/usage.mjs",
+      "sha256": "e4dada3044432d524d04e52ad360e045cab2fbd91f8abb9a69cf2b0eb5bec560",
+      "source_git_blob_sha": "5cd7ee0b1b997774c680beb194cd70f77662b9a8",
+      "source_git_mode": "100644",
+      "bytes": 435
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,74 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/capture-environment/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/capture-environment/SKILL.md",
+  "source_path": ".claude/skills/capture-environment/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:35:32.210476+00:00",
+  "source_git_blob_sha": "bf75d4c3ae11a2b4080bb4db21e1292bcb2d0ad7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "capture-environment",
+  "description": "Snapshot the computational environment for a replication package — detects the analysis stack (R / Stata / Python) and emits the right lockfiles (renv.lock + sessionInfo.txt, requirements.txt / environment.yml / uv.lock, Stata version + ado package list), records seeds and RNG kind, optionally writes a pinning Dockerfile, and produces a paste-ready \"Computational requirements\" block. Use when user says \"capture the environment\", \"snapshot my dependencies\", \"pin the versions\", \"make a renv.lock / requirements.txt\", \"make this byte-reproducible\", or before releasing a replication package to openICPSR / the AEA Data Editor.",
+  "sha256": "638ab8093338b625f324185583a0290b77feff0946a226ae1591457dbd1221d3",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/capture-environment/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/rules/confidential-data.md",
+      "sha256": "5d00b7ffe675557feb3ebd33c4b40264329d3ed4ae26a4e0f633ff13148502d1",
+      "source_git_blob_sha": "8f310f824586e2129e99638b528b6037e6105b55",
+      "source_git_mode": "100644",
+      "bytes": 6976
+    },
+    {
+      "source_path": ".claude/rules/r-code-conventions.md",
+      "sha256": "23b69c123a3d24ca4d2a384862ce2d0c83c3db9c4fd6bd61073003d29a86e30b",
+      "source_git_blob_sha": "d453596c8b6fff86ddb36c52ad42dd3a6c3294e3",
+      "source_git_mode": "100644",
+      "bytes": 4655
+    },
+    {
+      "source_path": ".claude/rules/replication-protocol.md",
+      "sha256": "71f1faeeaffd0657c701e32ce4e307fcdd2d369afb1ba9347b551fd1d61d8d73",
+      "source_git_blob_sha": "fb2c1f67567a4f0a3dd64591672609c269f3ef7b",
+      "source_git_mode": "100644",
+      "bytes": 16924
+    },
+    {
+      "source_path": ".claude/rules/simulation-conventions.md",
+      "sha256": "1e0e81322271a4fe722fde1240a46ae9083cea32646e508a9ee89af180938efd",
+      "source_git_blob_sha": "01960c004548e59c0f50523fc30a9546693acc35",
+      "source_git_mode": "100644",
+      "bytes": 19498
+    },
+    {
+      "source_path": ".claude/rules/stata-code-conventions.md",
+      "sha256": "7c19003dccd4a43ec5c6e844f9e38bfd51654b8a2b5a0f0fa355e69c799e0d53",
+      "source_git_blob_sha": "f463b72413161fd8f37ee4d0e74d56aa4a3b1fd4",
+      "source_git_mode": "100644",
+      "bytes": 9005
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

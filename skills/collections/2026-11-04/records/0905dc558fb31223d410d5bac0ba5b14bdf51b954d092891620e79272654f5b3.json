@@ -1,0 +1,82 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Evidence Insight/gene-database/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Evidence Insight/gene-database/SKILL.md",
+  "source_path": "scientific-skills/Evidence Insight/gene-database/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:23:27.854312+00:00",
+  "source_git_blob_sha": "8c921fd366955b9f4725580652b78edfef195cd9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "gene-database",
+  "description": "Query the NCBI Gene database via E-utilities and the NCBI Datasets API; use it when you need to search genes by symbol/ID and retrieve annotations (RefSeq, GO, location, phenotype) for single or batch gene lists.",
+  "sha256": "571f52affe8cb09c22f37cc1a7555b5a47bb211380dbb749607c8e753d0f1c46",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Evidence Insight/gene-database/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Evidence Insight/gene-database/gene-database_audit_result_v1.json",
+      "sha256": "17adfe779480742047a7e38ec908be42e66a9683e0a9d03f2f9d524c9dbf4d99",
+      "source_git_blob_sha": "817db295eb5ce3cca021f41d4be2cc046776973f",
+      "source_git_mode": "100644",
+      "bytes": 11913
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/gene-database/references/api_reference.md",
+      "sha256": "1750fe8da330717a72c49b6bad0ca120abd23c74ed751ed20227ea0fe0b12140",
+      "source_git_blob_sha": "254aab96b36099f62f20f0897e1d4e1652a29895",
+      "source_git_mode": "100644",
+      "bytes": 9669
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/gene-database/references/common_workflows.md",
+      "sha256": "d97279d4ac949264bcad77788c0a5ff7ca82af366f3d71cc189eb70c506e6c39",
+      "source_git_blob_sha": "a27f59f488753a36f4d56e7f8ed419834f6414a2",
+      "source_git_mode": "100644",
+      "bytes": 10973
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/gene-database/scripts/batch_gene_lookup.py",
+      "sha256": "a3f641bd8e9cc438315cf4ed8a5dd40b155b69ab5400ddc5c32f02954c6abddc",
+      "source_git_blob_sha": "eaf479c560f13b0dfc2585efa982b0c4c78bf899",
+      "source_git_mode": "100644",
+      "bytes": 9407
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/gene-database/scripts/fetch_gene_data.py",
+      "sha256": "08871d99350877c934c99c48df84b071152c76784ee84bd758eee637f8caf4d9",
+      "source_git_blob_sha": "63d6dc9879bef95f139502dd81f2763cb35ec548",
+      "source_git_mode": "100644",
+      "bytes": 8879
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/gene-database/scripts/query_gene.py",
+      "sha256": "582580329e3820d4b20a34b7a8d3980bf473e25683e173b450ea949045878792",
+      "source_git_blob_sha": "b705494adc0740fd171bd2063e24825a5db86cc1",
+      "source_git_mode": "100644",
+      "bytes": 7660
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

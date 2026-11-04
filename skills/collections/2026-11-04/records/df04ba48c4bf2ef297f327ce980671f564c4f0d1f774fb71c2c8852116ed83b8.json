@@ -14,7 +14,15 @@
     "skills.sh:initial:information:web research",
     "skills.sh:initial:interview:mock interview",
     "skills.sh:initial:planning:task planning",
-    "skills.sh:initial:resume:academic cv"
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -23,10 +31,7 @@
   "name": "gemini",
   "description": "Use when the user asks to run Gemini CLI for code review, plan review, or big context (>200k) processing. Ideal for comprehensive analysis requiring large context windows. Uses Gemini 3 Pro by default for state-of-the-art reasoning and coding.",
   "sha256": "bc9c52aafed25734bbfec03c007f4f85cda960a5874ba0f49a16be02ffc1aae9",
-  "candidate_categories": [
-    "information",
-    "research"
-  ],
+  "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
@@ -39,5 +44,9 @@
       "source_path": "cli-tool/components/skills/ai-research/gemini/README.md",
       "sha256": "3bd1f0dda1d158b5d3bfb0a793e8fb294f492faedcf9a5e506c8612660dc970c"
     }
-  ]
+  ],
+  "source_git_blob_sha": "d6f0e35147a920b13f7cf9fac4ec834527c464f5",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

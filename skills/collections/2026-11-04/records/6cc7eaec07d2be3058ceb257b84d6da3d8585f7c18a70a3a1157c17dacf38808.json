@@ -1,0 +1,200 @@
+{
+  "id": "curiositech/some_claude_skills@88a60e3df77034e89dda7e0611d3f8b768474b0c:corpus/meta-skills-experiment/cross-improved/skill-creator/SKILL.md",
+  "repository": "curiositech/some_claude_skills",
+  "source_url": "https://github.com/curiositech/some_claude_skills/blob/88a60e3df77034e89dda7e0611d3f8b768474b0c/corpus/meta-skills-experiment/cross-improved/skill-creator/SKILL.md",
+  "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/SKILL.md",
+  "source_commit": "88a60e3df77034e89dda7e0611d3f8b768474b0c",
+  "retrieved_at": "2026-11-04T15:51:15.755416+00:00",
+  "source_git_blob_sha": "c378caa7fa45c427f31aabfafe4a61c3ecd4a76f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 262,
+  "discovery_origins": [
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "skill-creator",
+  "description": "Use this skill when creating a new Claude skill from scratch, editing or improving an existing skill, or measuring skill performance with evals and benchmarks. Invoke whenever the user says things like \"make a skill for X\", \"turn this workflow into a skill\", \"test my skill\", \"improve my skill\", \"run evals\", \"benchmark this\", or \"optimize my skill description\". Also use proactively when the conversation has produced a repeatable workflow that would benefit from being captured as a skill. Covers the full lifecycle: capture intent → draft SKILL.md → run evals → review with user → iterate → optimize description → package. NOT for general coding help, debugging runtime errors, building MCP servers, writing Claude hooks, or creating plugins — use domain-specific skills for those.",
+  "sha256": "099adceada73867ca21c3e119d2f00c37d06b6ac4c2a70c6b33a69552bdf053d",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/curiositech/some_claude_skills/88a60e3df770/corpus/meta-skills-experiment/cross-improved/skill-creator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/CHANGELOG.md",
+      "sha256": "4f2c46c2b3c1c449b4070d4f25ca4866be60d9763b34f91d6252a8e2531740ba",
+      "source_git_blob_sha": "2c35e599783fc9deb9c82e1b277ee9fcea971864",
+      "source_git_mode": "100644",
+      "bytes": 2464
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/EVALUATION.md",
+      "sha256": "93a6adb72148d2819e8e493bcf2320ef1026285865fb27c91af7b7528fb536dd",
+      "source_git_blob_sha": "bdc27629a75a82b029fa09dc5a5e6080c5c19329",
+      "source_git_mode": "100644",
+      "bytes": 8231
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/LICENSE.txt",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "source_git_blob_sha": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "source_git_mode": "100644",
+      "bytes": 11357
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/PROVENANCE.md",
+      "sha256": "82e41f681a010b49aa4c2bea6efabee205163e587aaebe4705864d12520fc80e",
+      "source_git_blob_sha": "fbacf4b6aeee55263181e1bbeac054e92b21fd22",
+      "source_git_mode": "100644",
+      "bytes": 469
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/agents/analyzer.md",
+      "sha256": "d36449082237fe261e4c87689d74ad2062c44d7d354b1ffe406ee553a47a1f78",
+      "source_git_blob_sha": "c09f8528b559989f7e40f9cd50c430e55d1d711f",
+      "source_git_mode": "100644",
+      "bytes": 10726
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/agents/comparator.md",
+      "sha256": "fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e",
+      "source_git_blob_sha": "80e00eb45db3ee53a132fc2ba97fd59a7339e563",
+      "source_git_mode": "100644",
+      "bytes": 7287
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/agents/grader.md",
+      "sha256": "d6ef9d7fd35787395fa79a6640cd3825abfd05e40fb6270aed54978d0edffb59",
+      "source_git_blob_sha": "2000924d2485c07d31967d6d18f6120171aad5a6",
+      "source_git_mode": "100644",
+      "bytes": 9301
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/assets/eval_review.html",
+      "sha256": "ce477dcc74dc1c0d1d3352646a79167b5a63634e936b1019160025065974e452",
+      "source_git_blob_sha": "938ff32aed9bffabf723bd5492d720f4736c8e4d",
+      "source_git_mode": "100644",
+      "bytes": 7058
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/eval-viewer/generate_review.py",
+      "sha256": "fc9d1b9243fe5ab6012ebd579bd76d0035de1b79fd3b969de114defab26478fb",
+      "source_git_blob_sha": "7fa5978631fed1ed545591dbb2b0eb21ce3f3d08",
+      "source_git_mode": "100644",
+      "bytes": 16365
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/eval-viewer/viewer.html",
+      "sha256": "a53213426ee1100441d701a3a0d49cda7a842f992d2c36463f4d3cc0258575fa",
+      "source_git_blob_sha": "6d8e96348a02e66c3363d2ff3b3ae58ac11e6382",
+      "source_git_mode": "100644",
+      "bytes": 44998
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/references/description-optimization.md",
+      "sha256": "3af3f0872942074118a191d828a8e13f3738d9039aa4aa3c73290d3ce21dbcc9",
+      "source_git_blob_sha": "2d7b761d7894140460356f8e0dec1e8f2ffdfebd",
+      "source_git_mode": "100644",
+      "bytes": 6928
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/references/eval-patterns.md",
+      "sha256": "bf7f39d51aed51c226a7e7acbce3983514355bd5d2116db7ef937f0a6b7d85ca",
+      "source_git_blob_sha": "482e6524495b7831ef6b4ee10aad68bd2153fc7c",
+      "source_git_mode": "100644",
+      "bytes": 7787
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/references/schemas.md",
+      "sha256": "8e8876180a8989b406a4d3edddf875b04cdfd5805cc8616686d552b11ce4455f",
+      "source_git_blob_sha": "b6eeaa2d4a34c1653069585c6c5603da39a5bdbe",
+      "source_git_mode": "100644",
+      "bytes": 12061
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/references/troubleshooting.md",
+      "sha256": "1e4ed0e0775ab4fe6e40d4f1fd9f05c3bf8b8d262868e95bfd301a53074eaf7e",
+      "source_git_blob_sha": "6563b3f8a272428fee11bcd2276efd684c8ba489",
+      "source_git_mode": "100644",
+      "bytes": 6922
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/scripts/aggregate_benchmark.py",
+      "sha256": "123ef128ea5ccc01a4b1ac212ef5567f21e9c13d3d240609780beeb3200c49aa",
+      "source_git_blob_sha": "3e66e8c105be9bab9f0e9c61f0d1482619401580",
+      "source_git_mode": "100755",
+      "bytes": 14386
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/scripts/generate_report.py",
+      "sha256": "13df7118a3c50c83c4c3250a606d5f2b20b25a3d44cbc392b3d669ec75281453",
+      "source_git_blob_sha": "959e30a0014ec165c41a2bb7420b7dfe1416bbac",
+      "source_git_mode": "100755",
+      "bytes": 12847
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/scripts/improve_description.py",
+      "sha256": "87d864570220b699fac52da309d2d6efdb060647bfebc74f768128e646accf80",
+      "source_git_blob_sha": "06bcec76122446986e3610c20a39c466de36f495",
+      "source_git_mode": "100755",
+      "bytes": 11116
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/scripts/package_skill.py",
+      "sha256": "1a33059b0db1ef73375d46d513e5ea81369d2e8838c970597b0d52ddef8d1c0f",
+      "source_git_blob_sha": "f48eac444656ddc41204aac1760a217951ce609e",
+      "source_git_mode": "100755",
+      "bytes": 4234
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/scripts/quick_validate.py",
+      "sha256": "67cf5703402013936c8fb75ad6a1afecd8841d45cc5e606b634eb05825fde365",
+      "source_git_blob_sha": "ed8e1dddce77b16af13c6f36b3fe86c4ac7c590c",
+      "source_git_mode": "100755",
+      "bytes": 3972
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/scripts/run_eval.py",
+      "sha256": "43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f",
+      "source_git_blob_sha": "e58c70bea39d5b252a1e819f242bbdcdf20e8b87",
+      "source_git_mode": "100755",
+      "bytes": 11464
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/scripts/run_loop.py",
+      "sha256": "7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21",
+      "source_git_blob_sha": "30a263d674ef19de11c756d6f7537f91a421909e",
+      "source_git_mode": "100755",
+      "bytes": 13605
+    },
+    {
+      "source_path": "corpus/meta-skills-experiment/cross-improved/skill-creator/scripts/utils.py",
+      "sha256": "3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1",
+      "source_git_blob_sha": "51b6a07dd57174197a937034b7eecebd5768ff8a",
+      "source_git_mode": "100644",
+      "bytes": 1661
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

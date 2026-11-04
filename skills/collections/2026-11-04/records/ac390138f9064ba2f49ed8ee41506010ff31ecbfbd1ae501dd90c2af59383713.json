@@ -1,0 +1,76 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/alphapai-research/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/alphapai-research/SKILL.md",
+  "source_path": "skills/alphapai-research/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:23:03.324772+00:00",
+  "source_git_blob_sha": "f246368860bec1e0865d8e3d10f87b6d2aaa808b",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alphapai-research",
+  "description": "Alpha派金融投研平台API技能，用于调用Alpha派（AlphaPai/PaiPai）的投资研究接口。覆盖五大核心能力：投研知识问答、投研数据检索、投资研究Agent（公司一页纸/业绩点评/调研大纲/主题选股/投资逻辑/可比公司/观点Challenge/行业一页纸/个股选基/主题选基/画图）、股票公告列表查询、投研图表搜索。当用户提到AlphaPai、Alpha派、PaiPai、投研问答、召回数据、公司一页纸、行业一页纸、业绩点评、调研大纲、投资逻辑、可比公司、选基、搜图表等关键词时，务必使用本skill。",
+  "sha256": "6af669a22e95800c1e298488c1a699383b17a6203910c3d798f2f6f7baa18ba5",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/alphapai-research/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/alphapai-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/alphapai-research/_meta.json",
+      "sha256": "28df935ce99d11ba6842f4cdabbbf41dabce1c672cfe22f97490111f2a06e283",
+      "source_git_blob_sha": "527480d0d159a8e5995be5cf988b16de2c345c3b",
+      "source_git_mode": "100644",
+      "bytes": 299
+    },
+    {
+      "source_path": "skills/alphapai-research/config.json",
+      "sha256": "dddf22a0e68516a63e7081c68b1c20e3ebfb94f81fa1c5c0e958f912f279b763",
+      "source_git_blob_sha": "dab637c6e6e2d9909964c75df3fb910bf0dcb824",
+      "source_git_mode": "100644",
+      "bytes": 87
+    },
+    {
+      "source_path": "skills/alphapai-research/references/api_reference.md",
+      "sha256": "4996e36e296d34b88c7cb17efdc464f9d617747ccc7e53683cec89ae93f1b276",
+      "source_git_blob_sha": "535e95a3c7c111a2b41ec8d54d9d04615772651b",
+      "source_git_mode": "100644",
+      "bytes": 34404
+    },
+    {
+      "source_path": "skills/alphapai-research/scripts/alphapai_client.py",
+      "sha256": "be57a5cf420934b7bf48e3bb5a4545621e016a9fa1b7482758da692069523be0",
+      "source_git_blob_sha": "1d28bd7f696bea887f8e7deb61bf08d5501ebf6e",
+      "source_git_mode": "100644",
+      "bytes": 28090
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

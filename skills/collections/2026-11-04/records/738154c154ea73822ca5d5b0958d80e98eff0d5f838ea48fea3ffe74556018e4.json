@@ -1,0 +1,68 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/consulting-report-search/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/consulting-report-search/SKILL.md",
+  "source_path": "skills/consulting-report-search/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:43:16.479637+00:00",
+  "source_git_blob_sha": "388b1a35db96a430c1ec9e913fee0ac07cf64762",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "consulting-report-search",
+  "description": "Consulting and industry report search and QA skill that prioritizes iResearch free reports. Use for consulting report search, industry report QA, iResearch report lookup, and market research report search.",
+  "sha256": "d65bc3775e23f2e8fc0490444c9ef4367eb20aee98c6d52312fddeaf51068bd1",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/consulting-report-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/consulting-report-search/_meta.json",
+      "sha256": "45333da6a72f0a360db1559a3b5f0ec494f13562f457d3eb1072f4d7d0ef079a",
+      "source_git_blob_sha": "ae6388c8579c7cb374b3baa5c0ceac18b79b0fd4",
+      "source_git_mode": "100644",
+      "bytes": 303
+    },
+    {
+      "source_path": "skills/consulting-report-search/references/iresearch-api.md",
+      "sha256": "d7eb9b497e2cd3dc8a76918e90a6ef04a2e047dede0c9b16758fb8fe9d74575e",
+      "source_git_blob_sha": "16cab76ddf27a18db75843ad64f3fad3fccac5f1",
+      "source_git_mode": "100644",
+      "bytes": 4155
+    },
+    {
+      "source_path": "skills/consulting-report-search/scripts/iresearch_report_search.py",
+      "sha256": "9340086e9a518a0b6b82a8a582069a5398ff803af8a765405242647e9564b1a4",
+      "source_git_blob_sha": "9c08068d49082daf3b4ca11750168082c85fb376",
+      "source_git_mode": "100644",
+      "bytes": 59867
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

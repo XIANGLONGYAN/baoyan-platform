@@ -1,0 +1,46 @@
+{
+  "id": "tristan-mcinnis/pptx-from-layouts-skill@46e7c6638305bcb424f257b5c49dcd2603dc71ea:.claude/skills/pptx-author/SKILL.md",
+  "repository": "tristan-mcinnis/pptx-from-layouts-skill",
+  "source_url": "https://github.com/tristan-mcinnis/pptx-from-layouts-skill/blob/46e7c6638305bcb424f257b5c49dcd2603dc71ea/.claude/skills/pptx-author/SKILL.md",
+  "source_path": ".claude/skills/pptx-author/SKILL.md",
+  "source_commit": "46e7c6638305bcb424f257b5c49dcd2603dc71ea",
+  "retrieved_at": "2026-11-04T15:39:40.805377+00:00",
+  "source_git_blob_sha": "31b955b98af8e63f733169e7a1f2a0742d393edf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx-author",
+  "description": "STEP 2 of the PPTX-from-layouts pipeline. Write a slide deck in markdown using the [HINT: layout_name] system so each slide targets a real template layout, then lint it before rendering. Use when the user wants to \"draft slides\", \"write a deck outline\", \"author presentation markdown\", \"add layout hints\", or has a layout catalog from Step 1 and needs to turn content into slides. Pairs with pptx-profile (Step 1) and pptx-from-layouts (Step 3).",
+  "sha256": "3f85b527464994b132bf888d249c8f9c25c8b26fc48676844aa8109c825438e1",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/tristan-mcinnis/pptx-from-layouts-skill/46e7c6638305/.claude/skills/pptx-author/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/pptx-author/scripts/lint_hints.py",
+      "sha256": "76017bd7a5cd5eba3d2c416e57ce03ad10f5a8edbd83a34bbe09550d54c750a0",
+      "source_git_blob_sha": "db7a12be431503463361a23cf25d9f20552534e1",
+      "source_git_mode": "100644",
+      "bytes": 6604
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

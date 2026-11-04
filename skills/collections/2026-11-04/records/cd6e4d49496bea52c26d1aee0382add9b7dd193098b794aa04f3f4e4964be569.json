@@ -1,0 +1,149 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/search-flight/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/search-flight/SKILL.md",
+  "source_path": "skills/search-flight/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:47:20.166839+00:00",
+  "source_git_blob_sha": "c0db6b53151ca7596c65b9e6a38e57596254dc31",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/search-flight/scripts/create_order.py",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "flightAI",
+  "description": "AI机票助手 - 实现国内航班搜索、舱位查询、预订下单、机票改期、机票退票。适用于用户询问航班、查询机票价格、提交机票订单、改期航班、退票时使用。",
+  "sha256": "ab26f9e6c9ffbf0bf44a8572cf5d3d3ca611c9b3a51da8fdb7940b1910370dd8",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/search-flight/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/search-flight/_meta.json",
+      "sha256": "98329bc219b90426e8e480db36dd7be10c3634d874c05326c8626972c07bcb66",
+      "source_git_blob_sha": "f2ca7dcb22cd78aa6eaee1ba819474bd3bbb95f1",
+      "source_git_mode": "100644",
+      "bytes": 287
+    },
+    {
+      "source_path": "skills/search-flight/scripts/auth.py",
+      "sha256": "736a8cd4cc76ef623dec103be2948b5a0bacf42d205b2d373da2a5683a3ddd85",
+      "source_git_blob_sha": "77075d2c9990891b73f9063ee5fd9e5a25ec41c1",
+      "source_git_mode": "100644",
+      "bytes": 2983
+    },
+    {
+      "source_path": "skills/search-flight/scripts/cancel_order.py",
+      "sha256": "4b6b59bd4b50234c1de46c08f36e5ef45d4cfc944948b16d72edcbed9587f85a",
+      "source_git_blob_sha": "37b42c415b719263011ff7497ebd97679a92d7cf",
+      "source_git_mode": "100644",
+      "bytes": 770
+    },
+    {
+      "source_path": "skills/search-flight/scripts/common.py",
+      "sha256": "f461a3cff7e457318823725079491933896c47cd285d9608f5502d67f48630a2",
+      "source_git_blob_sha": "b1d720abd7c5f7bd85b41c1f3a929db61f78440f",
+      "source_git_mode": "100644",
+      "bytes": 7295
+    },
+    {
+      "source_path": "skills/search-flight/scripts/endorse_apply.py",
+      "sha256": "8f0332b13e3a664fa989f1fccf3f5d74dfb6349fa5a9fdb0db52faae34cf6532",
+      "source_git_blob_sha": "05449dc9110f6b35ad9b305d1a54ccfe09266a60",
+      "source_git_mode": "100644",
+      "bytes": 4799
+    },
+    {
+      "source_path": "skills/search-flight/scripts/endorse_search_flight.py",
+      "sha256": "92e436841218111cd1ff7a2a550751037c8760f52ceca39acf0ba0051005aebf",
+      "source_git_blob_sha": "99c399f33d470d5c35a937d08da1229fa29503a8",
+      "source_git_mode": "100644",
+      "bytes": 3771
+    },
+    {
+      "source_path": "skills/search-flight/scripts/endorse_search_price.py",
+      "sha256": "2e5f6811358765ca29bc32478733d443a0ca3702aa15ecae1a4c6738279753b1",
+      "source_git_blob_sha": "36a30e158ebd07fbd367081d217f52c1f7d80d44",
+      "source_git_mode": "100644",
+      "bytes": 6223
+    },
+    {
+      "source_path": "skills/search-flight/scripts/order_detail.py",
+      "sha256": "d8c40e7b1a9d411c828f60b7d737944f7a6b5ae9358079bb70e4bbc98c173ea6",
+      "source_git_blob_sha": "2c3b697f8f8dd93e84035e009a16ceec1a3dc882",
+      "source_git_mode": "100644",
+      "bytes": 4964
+    },
+    {
+      "source_path": "skills/search-flight/scripts/refund_apply.py",
+      "sha256": "7aec6a0d9fa063c64ae55bae80efd1c33667e0ce922f25557023fd094508c77e",
+      "source_git_blob_sha": "8e4a2e787766b117c356adc7cd423530e4b48aab",
+      "source_git_mode": "100644",
+      "bytes": 2559
+    },
+    {
+      "source_path": "skills/search-flight/scripts/refund_fee_detail.py",
+      "sha256": "773d7d516c5738c46404b1141564bbc850ad631b00eb12ef5db032a1658ce299",
+      "source_git_blob_sha": "b5449b995d5356c507e368c6462420b3f35efba2",
+      "source_git_mode": "100644",
+      "bytes": 1154
+    },
+    {
+      "source_path": "skills/search-flight/scripts/search_flights.py",
+      "sha256": "a274c186191e2d911197849da5055880924371ea5deba4f8c5ed0175233cacbc",
+      "source_git_blob_sha": "eccefe7e99b02952d1f60359df8309dd00dcde83",
+      "source_git_mode": "100644",
+      "bytes": 3117
+    },
+    {
+      "source_path": "skills/search-flight/scripts/search_guest_rule.py",
+      "sha256": "6cf0893397a0f7f28bb009490dc8a2eca208a402843289bba786ff75e93b562a",
+      "source_git_blob_sha": "11e48ceaafe9d62a63b73afbd25ac970d79fca98",
+      "source_git_mode": "100644",
+      "bytes": 5421
+    },
+    {
+      "source_path": "skills/search-flight/scripts/search_price.py",
+      "sha256": "da93ec657f59f763a73f899e75730e9b60c0eef316c044af1829ad0ca1be9107",
+      "source_git_blob_sha": "834220ab0d2fe1794dfde7e8c681ee82a259d6c0",
+      "source_git_mode": "100644",
+      "bytes": 5760
+    },
+    {
+      "source_path": "skills/search-flight/skill.json",
+      "sha256": "33592e6411327a6bbae4b0f4e81237a01736090c696fab100ddc58348b333eaa",
+      "source_git_blob_sha": "44f0fa26e7a8da565ade3073804dbe37052b843b",
+      "source_git_mode": "100644",
+      "bytes": 563
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,93 @@
+{
+  "id": "findinfinitelabs/chuuk@5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd:.claude/skills/multi-language-document-processing/SKILL.md",
+  "repository": "findinfinitelabs/chuuk",
+  "source_url": "https://github.com/findinfinitelabs/chuuk/blob/5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd/.claude/skills/multi-language-document-processing/SKILL.md",
+  "source_path": ".claude/skills/multi-language-document-processing/SKILL.md",
+  "source_commit": "5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd",
+  "retrieved_at": "2026-11-04T16:29:48.236362+00:00",
+  "source_git_blob_sha": "95557d08afaad48dc1933a0a85a741e7752e55c5",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".claude/skills/scripture-reference-parsing/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "multi-language-document-processing",
+  "description": "Patterns for documents that mix Chuukese + English (and occasionally other JW.org locales) — sentence segmentation, scripture-safe chunking, and per-language sentence stores. Use when ingesting bilingual brochures/articles or building parallel corpora.",
+  "sha256": "3975fc9d821034083f31e9940134ce981c33be874ddff4c696591936be6e96db",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/bible-epub-processing/SKILL.md",
+    ".claude/skills/chuukese-language-processing/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/findinfinitelabs/chuuk/5289d3a4f5ac/.claude/skills/multi-language-document-processing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "app.py",
+      "sha256": "0866abf475866ae388347e3074c3cb3c76719d4e116da021b0bce394626a916c",
+      "source_git_blob_sha": "0140617bd7f4b3e82019d9ee99dbd4ea460b8f5c",
+      "source_git_mode": "100644",
+      "bytes": 276862
+    },
+    {
+      "source_path": "config/scripture_books.json",
+      "sha256": "252299976a41925c3b86f3b1c45b5cad30428267234087d4e56c945b6cf3bde6",
+      "source_git_blob_sha": "e6e5daa80c6ed140e0bd3f09f9086fa3df00b7bb",
+      "source_git_mode": "100644",
+      "bytes": 7587
+    },
+    {
+      "source_path": "scripts/extract_brochure_sentences.py",
+      "sha256": "fbdd8d1e416e0148ea197d48f87cfd32a34f74291c61abfa1c81c8ea977f8893",
+      "source_git_blob_sha": "a148c02a1602dba1060a8e02ec583ef340fedf9c",
+      "source_git_mode": "100644",
+      "bytes": 5958
+    },
+    {
+      "source_path": "scripts/extract_jwpub.py",
+      "sha256": "d44e18e6b83899497b5bc50bec486731462db484b56d2d2f6eb920c87ab1f497",
+      "source_git_blob_sha": "526bf0c1bed962893739fef48c3c438eed1aae3b",
+      "source_git_mode": "100644",
+      "bytes": 7017
+    },
+    {
+      "source_path": "src/training/ai_training_generator.py",
+      "sha256": "9b0071c6301db0b7280c9dd5eb6ea2a70f95a8a3517ce71148ea1a801b7e08a7",
+      "source_git_blob_sha": "8d47bace8f3a5c1ac0ab955c74f0a95efab47664",
+      "source_git_mode": "100644",
+      "bytes": 27651
+    },
+    {
+      "source_path": "src/utils/intelligent_chunker.py",
+      "sha256": "12dd3136e56da9e07bb37dcba1589800219f14b046ba9700f1dd83accf584933",
+      "source_git_blob_sha": "a064816ed3edef87963ebc94315aef251204e69e",
+      "source_git_mode": "100644",
+      "bytes": 25361
+    },
+    {
+      "source_path": "src/utils/scripture_parser.py",
+      "sha256": "013894bc6e0375fd3ebbad0f7eed440b82625c3e441054798c287d37653fd3a7",
+      "source_git_blob_sha": "4ee0f9ac5fdbba217320e8b35155c2b2df831c6a",
+      "source_git_mode": "100644",
+      "bytes": 8083
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

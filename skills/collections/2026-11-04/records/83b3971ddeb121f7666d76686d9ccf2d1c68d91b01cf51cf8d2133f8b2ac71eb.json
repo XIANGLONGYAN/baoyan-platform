@@ -1,0 +1,71 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:research/grants/skills/grants/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/research/grants/skills/grants/SKILL.md",
+  "source_path": "research/grants/skills/grants/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:19:32.900045+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "grants",
+  "description": "Use for any NIH funding question ('find grants for my research', 'which NIH institute'). Maps the idea to institutes, study sections and NOSIs via RePORTER, matches mechanisms with mechanism_matcher.py and writes a .docx strategy. NIH only.",
+  "sha256": "e2300ec513b11b103696e8db59b377358b9545c09c4916e9fcdc21742bbc8249",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/research/grants/skills/grants/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "research/grants/skills/grants/references/docx_9_sections.md",
+      "sha256": "fc1824a4def5ac1e36cd4950236a6f7876b7741a1b16eed339705b35df0b728f"
+    },
+    {
+      "source_path": "research/grants/skills/grants/references/nih_mechanism_matching.md",
+      "sha256": "478633d06b28e46b34141201ccfa1b1943865a61594c646da4f1dd5ad4561141"
+    },
+    {
+      "source_path": "research/grants/skills/grants/references/reporter_post_patterns.md",
+      "sha256": "64cd28f1edc23c66de8c8a5a31c5ed3aac47d221a527bd2edee60877eff04126"
+    },
+    {
+      "source_path": "research/grants/skills/grants/scripts/citation_tracker.py",
+      "sha256": "dd8d6686e28879dd8c397d8d6fc5ac804e9e5445e71461dd3fabd48b88d6fcec"
+    },
+    {
+      "source_path": "research/grants/skills/grants/scripts/fiscal_year_calculator.py",
+      "sha256": "2c7f57466888a3667e7dccd5a3dbd0d7d5b41fc3a31ca094dee031e4e676f87f"
+    },
+    {
+      "source_path": "research/grants/skills/grants/scripts/mechanism_matcher.py",
+      "sha256": "738b94bac7fa82ee1edea8a839b31ab9c18f28ce0d5c726b0e318e4ef115445c"
+    }
+  ],
+  "source_git_blob_sha": "b9eb56602d6a6107a8173e1e54fec9021cbd319e",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

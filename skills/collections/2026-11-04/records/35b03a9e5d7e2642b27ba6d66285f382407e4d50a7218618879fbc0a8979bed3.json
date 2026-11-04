@@ -1,0 +1,692 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:products/posthog_ai/skills/querying-posthog-data/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/products/posthog_ai/skills/querying-posthog-data/SKILL.md",
+  "source_path": "products/posthog_ai/skills/querying-posthog-data/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T17:21:48.014963+00:00",
+  "source_git_blob_sha": "67b3329d7d168579c920f5ee9945ee2f32bfdb65",
+  "source_git_mode": "100644",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-activity-logs.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-actions.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-alerts.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-annotations.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-autoresearch.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-early-access-features.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-cohorts.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-dashboards-insights.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-data-warehouse.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-endpoints.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-error-tracking.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-flags-experiments.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-heatmaps.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-hog-flows.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-hog-functions.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-ai-observability-evaluations.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-ai-observability-reviews.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-datasets.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-messaging-opt-outs.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-notebooks.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-session-recording-playlists.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-session-recordings.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-replay-vision.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-surveys.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/models-usage-metrics.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/available-functions.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-trends-unique-users.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-trends-breakdowns.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-funnel-breakdown.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-funnel-trends.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-retention.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-paths.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-lifecycle.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-stickiness.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-llm-trace.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-web-path-stats.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-web-traffic-channels.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-web-traffic-by-device-type.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-web-overview.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-error-tracking.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-logs.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-sessions.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-session-replay.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-team-taxonomy.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-event-taxonomy.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "products/posthog_ai/skills/querying-posthog-data/references/example-person-property-taxonomy.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T16:29:19.102060+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "querying-posthog-data",
+  "description": "Explains how to query PostHog data, defaulting to typed runners for supported product analytics. Read it before you write HogQL/SQL. Also read it before you call execute-sql against PostHog. Use it to find or aggregate PostHog entities. These entities include insights, dashboards, cohorts, feature flags, experiments, surveys, hog flows, warehouse data, and persons. Use it for trends, funnels, retention, lifecycle, paths, stickiness, web analytics, error tracking, logs, sessions, and LLM traces. Before you calculate a governed business or telemetry measure, check system.information_schema.metrics for an approved definition. Examples include MRR, activation, billable usage, active organizations, and failure rates. Use the approved definition before you derive a measure from raw events or use a typed domain tool. It also covers HogQL differences, system table schemas, functions, query examples, and schema discovery.",
+  "sha256": "b0baaaaa4d64049b334c87d80d7c471d73dace48143076d03d2edd27729c116b",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/products/posthog_ai/skills/querying-posthog-data/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/available-functions.md.j2",
+      "sha256": "80966d117bbcf63dd61d70ecb45d17adae231f1c9f82e4b72b804205d73f4bd8",
+      "source_git_blob_sha": "04a6a2f14b7d827ecd4c01afbbdf99f6f9fa6644",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-error-tracking.md.j2",
+      "sha256": "248f9278777fb6f5d19e35c5a781e2765600d693027f9820f63165d2d502511a",
+      "source_git_blob_sha": "7f686bed5238e751d737bd9d836c85380ae33d3b",
+      "source_git_mode": "100644",
+      "bytes": 468
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-event-taxonomy.md.j2",
+      "sha256": "919b37ca055afcca3b697b3f36498803974385d5f493d02c06b2000921519052",
+      "source_git_blob_sha": "6f17d3b215b9b892ccd6e78978a31598d0c35ab6",
+      "source_git_mode": "100644",
+      "bytes": 410
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-funnel-breakdown.md.j2",
+      "sha256": "3b25220f7418ae70eb7c3009b2f2dcd31485514ff14563804b65cfc819dd64ba",
+      "source_git_blob_sha": "b5ed43dc3bb863151f118231ef3db1ba47f6d018",
+      "source_git_mode": "100644",
+      "bytes": 596
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-funnel-trends.md.j2",
+      "sha256": "407d1cbe7fe459e2263796896e8ecb5858d85081c8627cdfe1ff1edb03bfdc40",
+      "source_git_blob_sha": "17f17f129641bfdbbfdddd70f8d7f25a0b86e146",
+      "source_git_mode": "100644",
+      "bytes": 552
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-lifecycle.md.j2",
+      "sha256": "f719e910d7759434ed1a196ad117c4cc3e836a155291350ac22e5ce62c0c2a52",
+      "source_git_blob_sha": "61ef956f2c02989c0a0c00b479c3198c3b7101a9",
+      "source_git_mode": "100644",
+      "bytes": 248
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-llm-trace.md.j2",
+      "sha256": "f49a8de5983fc7b035282e48a463c3ae7ee94b788d974ff90efe6e6d422cff0e",
+      "source_git_blob_sha": "3440491633d797cc338b50f4156a9ab90a87e692",
+      "source_git_mode": "100644",
+      "bytes": 1450
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-llm-traces-list.md",
+      "sha256": "d728225a717f5af59876b1615b3319e1589e0640316cbf8bc0f93aefce904d7b",
+      "source_git_blob_sha": "2d8425c1d7dfd84fbe62a0b88f5982b64452dbfc",
+      "source_git_mode": "100644",
+      "bytes": 4346
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-logs.md.j2",
+      "sha256": "e4f7cf0b159b1566b8bcdc96815510c2354c08d12098970216e976fd9819cca8",
+      "source_git_blob_sha": "62d6e366be8cfcb57b981f3a3405e231df677054",
+      "source_git_mode": "100644",
+      "bytes": 312
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-observability-correlation.md",
+      "sha256": "898c459b3f23dff5c98948a1f677590e0750a58bad641cbfacec4eb4048c2148",
+      "source_git_blob_sha": "9e348b69399dd9c9a5222b4e6ba8888f84edc695",
+      "source_git_mode": "100644",
+      "bytes": 5057
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-paths.md.j2",
+      "sha256": "8d4276c95637a431cd1bf661479a107a1d7603dcc0ea62c0af8a8ab3043f5335",
+      "source_git_blob_sha": "2bf68f7fbd42d194352503f0943a6b3016f2bcb5",
+      "source_git_mode": "100644",
+      "bytes": 1567
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-person-property-taxonomy.md.j2",
+      "sha256": "39352c033e84d52151fb1c56c85f4aad5fb29d2e2a2917852a5b881383469b15",
+      "source_git_blob_sha": "00a498218db068d5942fd98f0b513894b30d1151",
+      "source_git_mode": "100644",
+      "bytes": 237
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-retention.md.j2",
+      "sha256": "dab49e73687d6b4086a4ef82fe52210d571db7a689980acef54fbfa7b420e611",
+      "source_git_blob_sha": "b7653c35559ee9e072fb274b5165fceb3df459ab",
+      "source_git_mode": "100644",
+      "bytes": 727
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-session-replay.md.j2",
+      "sha256": "97021f200680e5f5ef2981b1c6590cac4f88aaec1ae4e1a6610e1a4513eb9140",
+      "source_git_blob_sha": "a3d19accf1314b377e6e4e96c1b12de8b870b17d",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-sessions.md.j2",
+      "sha256": "14baca0fe680c8c75273bd6ce44176215c02e10a44b25f91c2c9268f46007257",
+      "source_git_blob_sha": "3cf24c862af01a1221cb4287a6e7c6983667ea0a",
+      "source_git_mode": "100644",
+      "bytes": 382
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-stickiness.md.j2",
+      "sha256": "2f5e3841bc7d13d70330c970ec8dc9a155284e522a8c840b120dd732f5450847",
+      "source_git_blob_sha": "06894ff176377e7dcd052e3ac1c53adee64e6948",
+      "source_git_mode": "100644",
+      "bytes": 327
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-team-taxonomy.md.j2",
+      "sha256": "0ece88d2bddfb5efd76405fdcbd8e9a3852aa1a8ef0d6c1ed75738ff89cfb8cf",
+      "source_git_blob_sha": "00216d874532e117632c989be968e274518fcc84",
+      "source_git_mode": "100644",
+      "bytes": 146
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-trends-breakdowns.md.j2",
+      "sha256": "ac609b64b655213dac8600d6519c0719983726992182447aab8be0f729b52da8",
+      "source_git_blob_sha": "69aab490782f85bdc183343f2fdc9877b4a093aa",
+      "source_git_mode": "100644",
+      "bytes": 373
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-trends-unique-users.md.j2",
+      "sha256": "92439f6cc1cfd6371901c5c660934813b7aa4155c69ccd5cc9478dcc897ccaff",
+      "source_git_blob_sha": "b15d77ae98446bc5f178ece747fac0794c640c95",
+      "source_git_mode": "100644",
+      "bytes": 2755
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-web-overview.md.j2",
+      "sha256": "f14d1cd290d2de8bc2aa32b5cd1b48d55e1c1d561e633ce24921e1cca4f0df0d",
+      "source_git_blob_sha": "3b302c4415ef59c74791cb71e7afceb75b93c032",
+      "source_git_mode": "100644",
+      "bytes": 230
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-web-path-stats.md.j2",
+      "sha256": "a49cd55580ae3162c153e44fb835244172043361e1519fe186c1f0aef5cc1265",
+      "source_git_blob_sha": "32089b6ee0a68854d6c4184d5c4a3e16855898ef",
+      "source_git_mode": "100644",
+      "bytes": 512
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-web-traffic-by-device-type.md.j2",
+      "sha256": "bce141ffe0456d818cd359fafc15e5dfc9aa703de7aa0271400a9b67effb05d7",
+      "source_git_blob_sha": "93616498fa14751d0a4961c20d18675e0f875313",
+      "source_git_mode": "100644",
+      "bytes": 217
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/example-web-traffic-channels.md.j2",
+      "sha256": "d89723c553fd375af8ff3161c05826d644393666ce11b8c94b7d4f37453d0d1e",
+      "source_git_blob_sha": "2c3b462d2cc5f3b4dae0ccd9004a1d8bf70972fa",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/guidelines.md",
+      "sha256": "b617dbf6d2f8289324625f4248e97513474ebcb101616ab71fb0266f73cafdfa",
+      "source_git_blob_sha": "6ba7cb951ff674ec7f4bb268e811c4d56ed79d11",
+      "source_git_mode": "100644",
+      "bytes": 23842
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/hogql-extensions.md",
+      "sha256": "53c877d1ad128188e37c6f01315036bbca4d54c57101fa39f0bb82896b3f4277",
+      "source_git_blob_sha": "2aaecd8d56ba8ba654591a9e2dfd3b2147e57386",
+      "source_git_mode": "100644",
+      "bytes": 5855
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-actions.md.j2",
+      "sha256": "16b5dd7722d56d7000b61160efce76cece7e5887848a9b17395cd2ee3d9ae201",
+      "source_git_blob_sha": "99ad7f72e31494c959ff765d51644c90b6a54895",
+      "source_git_mode": "100644",
+      "bytes": 1795
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-activity-logs.md.j2",
+      "sha256": "1a90483819b13f42bb35eb61d59224939b976e4df2862ccfcd218b0d9aac7ed5",
+      "source_git_blob_sha": "9b33172f8398ecf8aca117516bb96974e39e14b9",
+      "source_git_mode": "100644",
+      "bytes": 2199
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-ai-observability-evaluations.md.j2",
+      "sha256": "cef1d762b47fac4f2c43b9f9349d52bbee41ba2bec51e6b683198fc624f5f74b",
+      "source_git_blob_sha": "e1cb6cc7b2b4372ac74f0d339d49cedefe0cd882",
+      "source_git_mode": "100644",
+      "bytes": 1313
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-ai-observability-events.md",
+      "sha256": "2157c278ef926c898a830fbf22e22989b45793913fec112efd815fcee68edc05",
+      "source_git_blob_sha": "bab961970569211e3312fc8c79d52c2c771ca11a",
+      "source_git_mode": "100644",
+      "bytes": 3366
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-ai-observability-reviews.md.j2",
+      "sha256": "b6c0539e8c45bce42898cf758a27357f090ef1324d0741455a2efbd5f0dc9ea5",
+      "source_git_blob_sha": "c10c85149deb917fa6569ec92274fbc0332b4918",
+      "source_git_mode": "100644",
+      "bytes": 4409
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-alerts.md.j2",
+      "sha256": "1171f2f4a43804b01ade82d951b81b1c393725fc2bb2e2bdd617b97fbc9016c8",
+      "source_git_blob_sha": "40a17cc28eabc285c82d364a2e9b9fd5700223b6",
+      "source_git_mode": "100644",
+      "bytes": 1146
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-annotations.md.j2",
+      "sha256": "66d998bb2fa5a0fa46d54fa220d347b93ee2832bf36bd1a99890e7bea8b52085",
+      "source_git_blob_sha": "5cfd40e4fc14422730e50356bf59d45b43596688",
+      "source_git_mode": "100644",
+      "bytes": 1294
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-apm-spans.md",
+      "sha256": "87bc504b8026418ef125d7e7d8af666fb39a2a7fae49fdfe9ac2419e111c8202",
+      "source_git_blob_sha": "b882bfbdef1357cd91315642842dcfeda585a294",
+      "source_git_mode": "100644",
+      "bytes": 8445
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-autoresearch.md.j2",
+      "sha256": "5db85738c4b9c74254169b9e1defbb43502cbb8d4459291a082df95754566bb4",
+      "source_git_blob_sha": "db596c62690fc19e5166e5159556fc7e4b03b5bd",
+      "source_git_mode": "100644",
+      "bytes": 622
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-batch-exports.md",
+      "sha256": "334ca3472fef64a15f6b73f4b12576b4956d35866c9351c1ca622e94eff72a8f",
+      "source_git_blob_sha": "eea7ecb175f1b9864f3dfb457f9ecd62774150c9",
+      "source_git_mode": "100644",
+      "bytes": 5076
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-cohorts.md.j2",
+      "sha256": "580b9928d3522e2b0fed55027c858101ececc761544f23f027006a6d0cc5c5e7",
+      "source_git_blob_sha": "69918ea33b7530519d607d04e710f1ec9a657435",
+      "source_git_mode": "100644",
+      "bytes": 4068
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-customer-analytics.md",
+      "sha256": "00385d1b5f14308ebdfffc6db5187893546ba8d87ae0048944c4d791011fcad5",
+      "source_git_blob_sha": "0a08d5ff1e5dc89c9e3bf2c9d838049f3df9890d",
+      "source_git_mode": "100644",
+      "bytes": 15173
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-customer-analytics.md.j2",
+      "sha256": "bde49850217dddb26424641be1d250080446424776af8e79bc73e5dabf489bb0",
+      "source_git_blob_sha": "d3a78286e90bf3625d814a5f8f19b67d3f1dad8b",
+      "source_git_mode": "100644",
+      "bytes": 11952
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-customer-tasks.md",
+      "sha256": "35c180e0f313625c2ecbbed05d44daf40d433b1894e12f229469a58613358dc7",
+      "source_git_blob_sha": "67876d2d294e02880d0faedafde38dd9466b6884",
+      "source_git_mode": "100644",
+      "bytes": 1134
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-dashboards-insights.md.j2",
+      "sha256": "b74fc969f7d4ace5e22fdbb5a15a7f610821ffb162ac12d2e77e4355d125a901",
+      "source_git_blob_sha": "704b8b7d4c8709b2350c0b74875628b12328ac47",
+      "source_git_mode": "100644",
+      "bytes": 774
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-data-warehouse.md.j2",
+      "sha256": "6652e961d0cf52936becffbe7cc5df0dcad1bcf2d7404a1099d8d8a5f30e2478",
+      "source_git_blob_sha": "9340dab58cb4f811bf6c7d08d19cceaf4dc37959",
+      "source_git_mode": "100644",
+      "bytes": 5624
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-datasets.md.j2",
+      "sha256": "37d13aac9f67d821a48f0ab08798dca8e9f16ddf15a54fc6634ee4cd267c3fc3",
+      "source_git_blob_sha": "33afefe5103f58d6df1b069bdf680433fdade042",
+      "source_git_mode": "100644",
+      "bytes": 3156
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-early-access-features.md.j2",
+      "sha256": "790c0f3568e995e1edb17a271c9c4060afa0a53bbaf5937b995aeb04a9bbeac1",
+      "source_git_blob_sha": "e1d8962b18f87a90fd70547f78e9a2d9f987257e",
+      "source_git_mode": "100644",
+      "bytes": 1899
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-endpoints.md.j2",
+      "sha256": "c850a06a62c83ee9bdeb4ac917952a2e85ed1956a0076718da2942846288395b",
+      "source_git_blob_sha": "2f2c3072f37c3773b6cf81376f6aebd08f220dd3",
+      "source_git_mode": "100644",
+      "bytes": 1649
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-error-tracking.md.j2",
+      "sha256": "40dcceaa1745590c7ff4d29650de58c9f5a7feb8b2fef83f687f6ffdca44c60c",
+      "source_git_blob_sha": "3e36b8b4ac7cde7aa53995bcd5c3f327d71a695a",
+      "source_git_mode": "100644",
+      "bytes": 4814
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-flags-experiments.md.j2",
+      "sha256": "4ac8e4b0f37ad08f9f05419bed5603eb5c4b7c4b9ca7432f8b49082ebc416443",
+      "source_git_blob_sha": "6297db8e3365cc9322dcf7765c9eef1aea251c91",
+      "source_git_mode": "100644",
+      "bytes": 2406
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-heatmaps.md.j2",
+      "sha256": "04303a2a4c0771b7f420ca5d8348ae6b4217a920bbe5f4dd491ce9ddebdadb72",
+      "source_git_blob_sha": "c1680e5dbf6da906b93a207a1e48600017d49a35",
+      "source_git_mode": "100644",
+      "bytes": 1840
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-hog-flows.md.j2",
+      "sha256": "3ff6e12a8d300542e59cea1d92e65f71143668a581a4a575c236fda3502490de",
+      "source_git_blob_sha": "14e5f95b6e9bac982f2bb0978440de480fb96e81",
+      "source_git_mode": "100644",
+      "bytes": 1194
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-hog-functions.md.j2",
+      "sha256": "dc761b20b0815da1804598244a39e357c44f02a3540adaa38c21d7a326364a32",
+      "source_git_blob_sha": "a917e899cb51bfec0c7c67683a6cb3eadf291099",
+      "source_git_mode": "100644",
+      "bytes": 1840
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-integrations.md",
+      "sha256": "1f0236d91d8797a6a3209b114af0d1ac816a8f0d3569cc02e1152ca717b089a6",
+      "source_git_blob_sha": "2c9ab6bc9446664a34d253066dcfa5b626c5100c",
+      "source_git_mode": "100644",
+      "bytes": 2589
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-logs.md",
+      "sha256": "234eb5bfe7185ab032864818d68bf1a61d8abce00b8a15ddfbed7802c02bffe4",
+      "source_git_blob_sha": "2723a0b094fffcf1579ee7a02272210413839544",
+      "source_git_mode": "100644",
+      "bytes": 14869
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-mcp.md",
+      "sha256": "02057d5b18b266b79fbfd398306c1308cb587d0b260c330151e6f749826c489f",
+      "source_git_blob_sha": "7ebc271e6c8f1ffc27ffea12c4fef97b34d5623e",
+      "source_git_mode": "100644",
+      "bytes": 37847
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-messaging-opt-outs.md.j2",
+      "sha256": "ecf3209aa02276679ef293041dc237a5d1afda7cac0ee329e7b5d24d85ac94b6",
+      "source_git_blob_sha": "1a03ff0eb5eb7284e4b1c59f0bebd77d552dd641",
+      "source_git_mode": "100644",
+      "bytes": 1544
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-metrics.md",
+      "sha256": "e1215b19640fd5302f2e6be362d9905feb8c1236e2089c4fe807dc679eecad53",
+      "source_git_blob_sha": "1cffc4c09fae9083604ab6f8f3696b2fc78712d3",
+      "source_git_mode": "100644",
+      "bytes": 10253
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-notebooks.md.j2",
+      "sha256": "de2dc0878e6abe6f6944a78fc9ea5f963d0ae2569c532027375c92fdb9838b3c",
+      "source_git_blob_sha": "d8463944fe59b679b511a37a8bad7b39b549f67f",
+      "source_git_mode": "100644",
+      "bytes": 2214
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-replay-vision.md.j2",
+      "sha256": "1dfd6537a205b812c6eb73a1f369b251b9d159d4afd56d6b729aea87d4011bdd",
+      "source_git_blob_sha": "9e35907f8b3d84ccd538111a4280d98e6a868dd7",
+      "source_git_mode": "100644",
+      "bytes": 1185
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-session-recording-playlists.md.j2",
+      "sha256": "917eed5c707a3793fe567f631ec6ca6d96476819e3a483389641451d3b795c0f",
+      "source_git_blob_sha": "b3946fbeb85c137ed9671b25aad6f315a0ca28ec",
+      "source_git_mode": "100644",
+      "bytes": 994
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-session-recordings.md.j2",
+      "sha256": "4c8f4d377dc09ff33b632d88ccb34df5a5a995c0a6b00b1d787c1e9e8d32f6c5",
+      "source_git_blob_sha": "c6bc7bae409ee42397e195849e8d913a9aedeabd",
+      "source_git_mode": "100644",
+      "bytes": 975
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-support-tickets.md",
+      "sha256": "e8dec085c0a7766a7b9f1701008fa2158dd76cb1a67c4eebe7598e7567c0d2e1",
+      "source_git_blob_sha": "c7c830e604c585c1f86eea9fa75f99352802657d",
+      "source_git_mode": "100644",
+      "bytes": 2841
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-support-tickets.md.j2",
+      "sha256": "8ea4e20d8de608b3b0884bee8ee8777f122755c98fc8dd82ee387c7c744998d6",
+      "source_git_blob_sha": "e9ee422f6a66b3db8b58a1a6e944499704aa150c",
+      "source_git_mode": "100644",
+      "bytes": 965
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-surveys.md.j2",
+      "sha256": "4f8e7d2d6d27800fe952de71ca01b035018df832fbb3192b8c69737931aa8290",
+      "source_git_blob_sha": "61bf73e4e934ee69a577f98ffab73a10318b3d0a",
+      "source_git_mode": "100644",
+      "bytes": 1621
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-usage-metrics.md.j2",
+      "sha256": "4bd6582c0d8bab237dda58b966af2dc1a9e6c5668d1785bd4bf90cc9bcd27cc2",
+      "source_git_blob_sha": "6871022396ce073fc41c836ea3a233b79518c8cb",
+      "source_git_mode": "100644",
+      "bytes": 2083
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-variables.md",
+      "sha256": "3ab59c7192dc615a4d4a42feac17ab44356e9ba54e74ef20237782cdaeaceb50",
+      "source_git_blob_sha": "998d6b35e01d4b5c8b66a41cff6b7a97014c5562",
+      "source_git_mode": "100644",
+      "bytes": 3658
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/person-property-modes.md",
+      "sha256": "283bae174ed0347d1903cb291ac6ead698ce3f3e36ba94e4c8f70b187d5cf664",
+      "source_git_blob_sha": "df7a25087ea883eb70b2803e1d5d78dee40dc950",
+      "source_git_mode": "100644",
+      "bytes": 2490
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/taxonomy-dynamic-properties.md",
+      "sha256": "f490ea453a2d9d70ac1e3ff115563bacee220eda0ac5c6bfb914df51668904b6",
+      "source_git_blob_sha": "e3f4ecbaeddc2b2813bc66f1591bdeec4bb9cce2",
+      "source_git_mode": "100644",
+      "bytes": 2822
+    },
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/taxonomy-skipped-events.md",
+      "sha256": "509f49b1b801c4406e09f83dfe969bfd3651fa000593b8931c222644cd52987b",
+      "source_git_blob_sha": "89c1bb7a5a4094b686cc253f69597706cef864db",
+      "source_git_mode": "100644",
+      "bytes": 1068
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

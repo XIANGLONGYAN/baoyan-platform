@@ -1,0 +1,141 @@
+{
+  "id": "SipengXie2024/superpower-writing@cb503ce81b6b0d7daef4ee987c2be0d8ab884b96:skills/scientific-visualization/SKILL.md",
+  "repository": "SipengXie2024/superpower-writing",
+  "source_url": "https://github.com/SipengXie2024/superpower-writing/blob/cb503ce81b6b0d7daef4ee987c2be0d8ab884b96/skills/scientific-visualization/SKILL.md",
+  "source_path": "skills/scientific-visualization/SKILL.md",
+  "source_commit": "cb503ce81b6b0d7daef4ee987c2be0d8ab884b96",
+  "retrieved_at": "2026-11-04T18:31:58.559580+00:00",
+  "source_git_blob_sha": "c6d4162e81562473a19f9c20aa601202e960529d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:citation management"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/scientific-visualization/scripts/figure_export.py",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "scientific-visualization",
+  "description": "Publication-ready data plots for CS papers (systems, ML, networking, security). Use for multi-panel layouts, error bars, colorblind-safe palettes, latency CDFs, throughput curves, ablation bars, radar or speedup comparisons, and matplotlib concept plots of a mechanism, for IEEE / ACM / USENIX / NeurIPS / ICML submissions, including \"画个柱状图\", \"把这组数据画出来\", \"画条加速比曲线\". A request to estimate an error bar from the other rows is still this skill. Emits PDF for LaTeX. For exploration use seaborn; for architecture diagrams use tikz-figures or scientific-schematics.",
+  "sha256": "1f79fe5913e3bd9b1cc5d70c01b0c38dacc5ca527c33930dbc3b5c50b980ea7b",
+  "candidate_categories": [
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/SipengXie2024/superpower-writing/cb503ce81b6b/skills/scientific-visualization/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scientific-visualization/assets/acm.mplstyle",
+      "sha256": "f65db49f20baf718d4004f97cf70ee6b8904a0517024de5e8661db2b1d99c737",
+      "source_git_blob_sha": "1f7f466148c65fc98d2fee2b1abe6bcb64b59f4f",
+      "source_git_mode": "100644",
+      "bytes": 1396
+    },
+    {
+      "source_path": "skills/scientific-visualization/assets/color_palettes.py",
+      "sha256": "57af198a807ddd22cddac5fbe8ea6f90845053b4ae821e71af75b3e82c1c5f76",
+      "source_git_blob_sha": "c289839960718205178e31946d04cbe2a5ba9103",
+      "source_git_mode": "100644",
+      "bytes": 7555
+    },
+    {
+      "source_path": "skills/scientific-visualization/assets/ieee.mplstyle",
+      "sha256": "a266a0af883952839cfd3a9fec5725a12ed4ec149552db220303d398f4b0d89e",
+      "source_git_blob_sha": "368278374f05547e7c516a0963dba7135e26185c",
+      "source_git_mode": "100644",
+      "bytes": 1282
+    },
+    {
+      "source_path": "skills/scientific-visualization/assets/neurips.mplstyle",
+      "sha256": "6ad63695ff6772d3c5abc6cf1b825e37d0772714630b4f55e703c4674fcee71f",
+      "source_git_blob_sha": "5e276dc4594271da81ebdae278ca6471dddd15c3",
+      "source_git_mode": "100644",
+      "bytes": 1384
+    },
+    {
+      "source_path": "skills/scientific-visualization/assets/presentation.mplstyle",
+      "sha256": "818859948e5ff8477b26dd9a19510b3b874490c913700e36b7d8f9928d6e0fb5",
+      "source_git_blob_sha": "e946f8f3a6a1f8246d4c067e9e7bb2979696c200",
+      "source_git_mode": "100644",
+      "bytes": 1297
+    },
+    {
+      "source_path": "skills/scientific-visualization/assets/publication.mplstyle",
+      "sha256": "a936956e40396e39c3a2a790e944383ab22d65338d8c456312b32021380f8411",
+      "source_git_blob_sha": "5bac4c0d5716704186c6b73b3c572544272c38ce",
+      "source_git_mode": "100644",
+      "bytes": 1543
+    },
+    {
+      "source_path": "skills/scientific-visualization/references/chart-chooser.md",
+      "sha256": "47e88f5d1f450429cf6a22f5c27ca8279ce6836415f35c0e1a24b9ab7fa82af8",
+      "source_git_blob_sha": "761d5f31b46a0e5805dd896257a8968663d90766",
+      "source_git_mode": "100644",
+      "bytes": 15064
+    },
+    {
+      "source_path": "skills/scientific-visualization/references/color_palettes.md",
+      "sha256": "2a961f027b540cb4fbf7c991a1b3407b595032755d72d5db1c01b61814b5bc0a",
+      "source_git_blob_sha": "7fb04d449bda0e9fae2094ce97356b76d07e5b78",
+      "source_git_mode": "100644",
+      "bytes": 17136
+    },
+    {
+      "source_path": "skills/scientific-visualization/references/matplotlib_examples.md",
+      "sha256": "8c39b01a0cd5902244cadfe8b3181aa53eb7dd8f9070b070b022abdbf1de88ac",
+      "source_git_blob_sha": "00a562fe6d4c4a1fbfae3714c6d349eb239380cb",
+      "source_git_mode": "100644",
+      "bytes": 34560
+    },
+    {
+      "source_path": "skills/scientific-visualization/references/publication_guidelines.md",
+      "sha256": "6041a7b57c87ad637273eefe5de4614d01b186e105d6304a0ca56aa89a2c082c",
+      "source_git_blob_sha": "a28339a24b9be103da4c06125c76051d9e3c9738",
+      "source_git_mode": "100644",
+      "bytes": 17405
+    },
+    {
+      "source_path": "skills/scientific-visualization/references/systems-results-figures.md",
+      "sha256": "fb208f40fcc63b7deeac24eb19eca6fe0aef40131ce618d98dd584f7b2a959a8",
+      "source_git_blob_sha": "b3093320d71ba3498df8cecb905b970fa6818c6d",
+      "source_git_mode": "100644",
+      "bytes": 6231
+    },
+    {
+      "source_path": "skills/scientific-visualization/references/venue_requirements.md",
+      "sha256": "a4880973d569fc30dd2ac4f74c61ae2d6b1afa87a071db9922910a74127c8f31",
+      "source_git_blob_sha": "e970aa6893b0dc7dd812b4501a235f2cf6f258fc",
+      "source_git_mode": "100644",
+      "bytes": 11097
+    },
+    {
+      "source_path": "skills/scientific-visualization/scripts/style_presets.py",
+      "sha256": "96ffb2e41548548558406c6031ad815e6dd324db77bd2d074368804c471bea44",
+      "source_git_blob_sha": "9c49ef1b0365697c7d3bafed20cae91e8e009fd9",
+      "source_git_mode": "100644",
+      "bytes": 12340
+    },
+    {
+      "source_path": "skills/scientific-visualization/scripts/verify_layout.py",
+      "sha256": "1c7f5c69bc19cdbdf7b7174fd624d464187f3f7b3a536c7100d9fb13d3879261",
+      "source_git_blob_sha": "19957ebfbfa06c53877ed21b57a287c91dcaa5d7",
+      "source_git_mode": "100644",
+      "bytes": 7823
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,45 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/skills_for_claude_web/us-stock-predictor/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_for_claude_web/us-stock-predictor/SKILL.md",
+  "source_path": "skills/skills_for_claude_web/us-stock-predictor/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:39:07.090640+00:00",
+  "source_git_blob_sha": "8b5a645106d36c21645d59379740afd7d40dd783",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "us-stock-predictor",
+  "description": "预测美股个股次日走势，输出图文并茂的 Markdown 分析报告（含逻辑推导、中间结果、概率量化、操作建议）。触发条件：用户输入美股股票名称或代码，并希望获得次日走势预测；关键词包括\"预测明天走势\"、\"明天能涨吗\"、\"帮我分析一下XX股票\"、\"明天该买吗\"、\"次日预测\"、\"做T建议\"、\"短线操作\"、\"明日行情\"、\"值得持有吗\"等。即使用户只说\"帮我看看NVDA明天怎么走\"或\"AAPL明天能不能买\"，也应使用本 skill。输出 Markdown 文件保存到当前项目 markdown/ 目录，要求逻辑清晰、概率可量化、图文并茂，投资小白也能看懂。",
+  "sha256": "566cfbbe6c75487773c279b7aab6c8233dfd24f19c92b718feb91d789caf5c95",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_for_claude_web/us-stock-predictor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills_for_claude_web/us-stock-predictor/references/methodology.md",
+      "sha256": "364ade37fecff9d486f9a1d3276c89e72cc62cdaed23f3ae0f19324705cf8151",
+      "source_git_blob_sha": "d26ce51e9fc694cdf05aa625c7a62f7a47cccb7e",
+      "source_git_mode": "100644",
+      "bytes": 6781
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

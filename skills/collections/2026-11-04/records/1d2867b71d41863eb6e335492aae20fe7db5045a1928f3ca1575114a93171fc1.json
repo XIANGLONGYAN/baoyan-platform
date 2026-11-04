@@ -1,0 +1,262 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/data-science/alterlab-timesfm/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/data-science/alterlab-timesfm/SKILL.md",
+  "source_path": "skills/data-science/alterlab-timesfm/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:38:43.687983+00:00",
+  "source_git_blob_sha": "9a5d0f2afc82d973a57a86692caa2ea1335d4801",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-timesfm",
+  "description": "Forecasts time series zero-shot with Google's TimesFM foundation models — TimesFM 2.5 (200M, Apache-2.0 weights; ForecastConfig API, XReg covariates) and TimesFM 3.0 (~330M, multivariate with native past/future covariates; non-commercial weights) — producing point forecasts and quantile prediction intervals from CSV/DataFrame/array inputs, with a preflight system checker for RAM/GPU. Use when forecasting univariate or multivariate series (sales, sensors, energy, vitals, weather) without training a custom model, batch-forecasting many series, or flagging anomalies against forecast intervals. Part of the AlterLab Academic Skills suite.",
+  "sha256": "880bb3e5bf74fbfe854f2c6694a68bb210fb478b86a31d291bee5c02bef64615",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/data-science/alterlab-timesfm/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/evals/evals.json",
+      "sha256": "efafed81ca5ad29c46674bd9fe13683c1b8b7f2509eb1ae71b791f7bc12c3dc3",
+      "source_git_blob_sha": "cafae680814f6038375a435cc411a48557623097",
+      "source_git_mode": "100644",
+      "bytes": 7565
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/evals/fixtures/sensor_readings.csv",
+      "sha256": "fb7cc7ddd2a3fc16fcc4037cf2d9fd0204b185696af24f135e1a9d2d447f8673",
+      "source_git_blob_sha": "fa2e91594c247643af77a5c3efb9d9dc47c12013",
+      "source_git_mode": "100644",
+      "bytes": 7416
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/evals/fixtures/weekly_demand.csv",
+      "sha256": "3638c723f87a73bc945578a6ae14a289442b2253af233efd258aef9d134038b0",
+      "source_git_blob_sha": "0b7a4b87d95d0f8d70973015dbe534cba2290d7c",
+      "source_git_mode": "100644",
+      "bytes": 1684
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/anomaly-detection/detect_anomalies.py",
+      "sha256": "8345d494e5fb1ee506e8315d3b6ccff2c55fdaa6d13a2abda0b8c5c1c72426dd",
+      "source_git_blob_sha": "f2bb68d6913c22aef1d1fdc5ca38c8dd01ed239b",
+      "source_git_mode": "100644",
+      "bytes": 17240
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/anomaly-detection/output/anomaly_detection.json",
+      "sha256": "08e4a03227ae1cf2c65803e78a37bb98f511445ea7bf1715cdfced6377800a84",
+      "source_git_blob_sha": "a6bbf6048086e7c2150fc5573c1c55c7aa1fe7bb",
+      "source_git_mode": "100644",
+      "bytes": 9021
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/anomaly-detection/output/anomaly_detection.png",
+      "sha256": "209267e0dff3a1503b69723c651043d0d0d5a13df1a2349e20be661afa06342c",
+      "source_git_blob_sha": "eac03d9a2af49d70f14994b48a2063329247661e",
+      "source_git_mode": "100644",
+      "bytes": 226598
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/covariates-forecasting/demo_covariates.py",
+      "sha256": "16f29af888ebb52ecba60ff95c587837bd030595eb279a646fa6684ff456886c",
+      "source_git_blob_sha": "ac5aef92c23a1a5ca01d89d657f98ea6a1d9bcad",
+      "source_git_mode": "100644",
+      "bytes": 20058
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/covariates-forecasting/output/covariates_data.png",
+      "sha256": "24682a190ecae753d5531bce9841040709a64abb044bfb372bab34a6c7c17070",
+      "source_git_blob_sha": "4605fe4c963d18411cd8126c8f4ff7845366edb4",
+      "source_git_mode": "100644",
+      "bytes": 458505
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/covariates-forecasting/output/covariates_metadata.json",
+      "sha256": "fd70a84a4a951589a60e8a8e78803d716a357b96ecb24c8bba59e0e0680dbf4c",
+      "source_git_blob_sha": "e027910b94c42b8559d92b1722bbde8b07888343",
+      "source_git_mode": "100644",
+      "bytes": 1586
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/covariates-forecasting/output/sales_with_covariates.csv",
+      "sha256": "765621c852fd31ce7803012fd100973f20a1be796d492092df2f0ecb884a9f1c",
+      "source_git_blob_sha": "520998913fae722558c3e1b0c160964cf258193f",
+      "source_git_mode": "100644",
+      "bytes": 7399
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/README.md",
+      "sha256": "b05dc3a23909c25e5123ec65a126088ff8aa2a8cbeccd4c9f1b119eec2d9fec3",
+      "source_git_blob_sha": "f1a74ae368755e957ad0496d45f6db46bd52215e",
+      "source_git_mode": "100644",
+      "bytes": 5941
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/generate_animation_data.py",
+      "sha256": "3ec0d8fe4f389b202b92ec5d4e24bfdcb722df101f6fccc633b7faf6dcb1b744",
+      "source_git_blob_sha": "9631af66aa82d448dfa45e5ade2a5547562bc14f",
+      "source_git_mode": "100644",
+      "bytes": 5179
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/generate_gif.py",
+      "sha256": "d5d68ec2082be75a83c9f956103e48a222ab3a640886e63be93b941c76f9397f",
+      "source_git_blob_sha": "08dd5c29891fa098408a82e3c0f8d68a1ada1738",
+      "source_git_mode": "100644",
+      "bytes": 6711
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/generate_html.py",
+      "sha256": "fceaa85cfc5d42bf8e7d2733e1dc1724711bd09131c3cb33f7f2cbf40e74225e",
+      "source_git_blob_sha": "5f84214ca0e9958107dc930fc47381d5dd36bb7b",
+      "source_git_mode": "100644",
+      "bytes": 21191
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/output/animation_data.json",
+      "sha256": "f6a0bafa459e87a56e033ca1f43df2c44d1f993e7b87d2b03c3ce0c613a30c57",
+      "source_git_blob_sha": "b9c281b014ebd8c62fe741f3845036c218bcb0f3",
+      "source_git_mode": "100644",
+      "bytes": 133199
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/output/forecast_animation.gif",
+      "sha256": "df5b6d7c5934d4f9527e61ef0b8cd631434e5af78ad1d4e4110086e3f78c4234",
+      "source_git_blob_sha": "9868a94b99f1a9f68db35a7dbc7c7384f6b14fa5",
+      "source_git_mode": "100644",
+      "bytes": 874687
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/output/forecast_output.csv",
+      "sha256": "fd600a96485891b752aba6c692a6b7c5fddba793b854d10bd2e9781d13bbd394",
+      "source_git_blob_sha": "95192c12e5602b983619f14c0fb1b47a9bf8453a",
+      "source_git_mode": "100644",
+      "bytes": 1500
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/output/forecast_output.json",
+      "sha256": "26761de9c54ae5cbe0943609dd74f6d45da27ffafe9d6d6cf94c431f7b829483",
+      "source_git_blob_sha": "0e88d3b6c285df65e525cff5682dc2f14638cd97",
+      "source_git_mode": "100644",
+      "bytes": 4171
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/output/forecast_visualization.png",
+      "sha256": "4be4bced1e1e6f196de76d5385dd281ca66606c2a0c84d25842104e7df881ccf",
+      "source_git_blob_sha": "272cb0e4ca77f6a77d8c2faaae04c850b6842c42",
+      "source_git_mode": "100644",
+      "bytes": 160622
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/output/interactive_forecast.html",
+      "sha256": "3b1206c0c4dc71e04217ac61639c572025899f771184fb0da73170ff10fd332e",
+      "source_git_blob_sha": "acdc93765b09f9427a9e8fbc688596ace0ac56a4",
+      "source_git_mode": "100644",
+      "bytes": 153084
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/run_example.sh",
+      "sha256": "d305541a6477d592ccc3c2320fd52524f5501838c281eacd0760621dbb7b5c32",
+      "source_git_blob_sha": "6ac5d364b9a7b5022344383e33e3eb1e8930061d",
+      "source_git_mode": "100644",
+      "bytes": 1532
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/run_forecast.py",
+      "sha256": "0628bd5bae94875bb3e489dc319222523138398bf93de97053d51f5d26d0b7f5",
+      "source_git_blob_sha": "8c6805dd1698e1897baf9a9b60bf51497da5fcb8",
+      "source_git_mode": "100644",
+      "bytes": 5439
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/temperature_anomaly.csv",
+      "sha256": "3a32b67453575fe786983efb9cad4c491b69ee69903cd9d36b58eb04204161a7",
+      "source_git_blob_sha": "82eed54d5a5f2a028565baa40802de28d48ae905",
+      "source_git_mode": "100644",
+      "bytes": 591
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/examples/global-temperature/visualize_forecast.py",
+      "sha256": "79fbfbc55bef3be08c8582fed2bd00fd18ff04dc98c80877a03db67f89d2d209",
+      "source_git_blob_sha": "9c4633180941d00a187169ffbd9aa42672df8806",
+      "source_git_mode": "100644",
+      "bytes": 3366
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/references/api_reference.md",
+      "sha256": "f86b1a900d23d73089df5f650fa628b71fcfb72ed4d01bb30e87c5ed2dce540c",
+      "source_git_blob_sha": "9cbf9ee5678d48016e8165054e5a7c55ffd91016",
+      "source_git_mode": "100644",
+      "bytes": 12480
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/references/data_preparation.md",
+      "sha256": "6d94de757a53c1786731e1d3b8ceff7d7ed917134a83d89e33d2726c009797d7",
+      "source_git_blob_sha": "b3b8748bca0aee915d86c0ec7a61dff16c80ba34",
+      "source_git_mode": "100644",
+      "bytes": 7692
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/references/output_and_config.md",
+      "sha256": "8f4832dc4228b180ccf20dec2670f2aeda2491dab21de2dd978bb630db117408",
+      "source_git_blob_sha": "a706d480dab4d00bc92bfee210f234170fee4670",
+      "source_git_mode": "100644",
+      "bytes": 3854
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/references/pitfalls_and_validation.md",
+      "sha256": "f2279da98e6681c20d9f5bbdeab2ad4e6a23df6a9edbaf5b133fd8a9bb1905a9",
+      "source_git_blob_sha": "a0d10c464121aec855abdda7bb06b8269f651b1d",
+      "source_git_mode": "100644",
+      "bytes": 5674
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/references/system_requirements.md",
+      "sha256": "381ffa30ab980f45eabdbbb0069da249330f7e155c3907d9fe0ea5ceaa2d5178",
+      "source_git_blob_sha": "0b1c3ad196a892186cf2d658d6cdafdda8205672",
+      "source_git_mode": "100644",
+      "bytes": 6061
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/references/workflows.md",
+      "sha256": "9a811da6d8aaa4a5fcd9589bb1705ba8fa8a675f746cc11c2bfea8e97da7f13e",
+      "source_git_blob_sha": "265747a6c1f4097cd82c6bc977d6f48be85d8d21",
+      "source_git_mode": "100644",
+      "bytes": 6711
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/scripts/check_system.py",
+      "sha256": "182942a28d653e3a2bff2fca796d3e2fff4966bc643632a140e534c7642b985e",
+      "source_git_blob_sha": "4ab6e409ceab84d052e417c5eec6fcaa9730372f",
+      "source_git_mode": "100644",
+      "bytes": 17766
+    },
+    {
+      "source_path": "skills/data-science/alterlab-timesfm/scripts/forecast_csv.py",
+      "sha256": "17be4a1bfd74533b084190e49d00c277d3a51c40894038223d019cf9fdbf26b7",
+      "source_git_blob_sha": "293fb08be385b478c8cb8eec40bd1854ad68f024",
+      "source_git_mode": "100644",
+      "bytes": 9146
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

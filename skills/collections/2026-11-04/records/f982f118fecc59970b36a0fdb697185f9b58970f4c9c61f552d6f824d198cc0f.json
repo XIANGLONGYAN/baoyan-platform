@@ -1,0 +1,87 @@
+{
+  "id": "ShaishavMaisuria/research-paper-lifecycle-skills@cf30d6452cc6fd0570dd760eb65696f4a3485398:skills/literature-review/SKILL.md",
+  "repository": "ShaishavMaisuria/research-paper-lifecycle-skills",
+  "source_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/literature-review/SKILL.md",
+  "source_path": "skills/literature-review/SKILL.md",
+  "source_commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+  "retrieved_at": "2026-11-04T15:26:37.299659+00:00",
+  "source_git_blob_sha": "931a13768343e3ab29e39350a2a5b09a31a85bf4",
+  "source_git_mode": "100644",
+  "stars_at_collection": 59,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-review",
+  "description": "Builds a structured literature review — survey of prior work, state of the art, related-work landscape — where every claim cites a verified reference. Use when the user says \"literature review\", \"lit review\", \"survey the papers on X\", \"what's the state of the art\", \"synthesize prior work\", or \"organize these papers by theme\". Composes sibling skills, search via find-papers (key-free DBLP/Crossref/Semantic Scholar/arXiv), full text via fetch-paper (legal open-access only), and citation checking via verify-citations. Tracks a screening corpus, extracts claims with section-level anchors, organizes by theme, and gates the final document with a deterministic checker so no claim ships uncited, unverified, or resting on a fabricated reference.",
+  "sha256": "91fe73f99224db734e7b6e12e06b6f380e236a7aea75fbe8f4c341a0a4e29041",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShaishavMaisuria/research-paper-lifecycle-skills/cf30d6452cc6/skills/literature-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/literature-review/references/claim-extraction.md",
+      "sha256": "e6f0badd2e351ba9fa1a42f8e778920c6b64ced29d51c353979dbe1eb8364b21",
+      "source_git_blob_sha": "b4166c1a370d23df1648a7a6b294a2f1e69858e2",
+      "source_git_mode": "100644",
+      "bytes": 3677
+    },
+    {
+      "source_path": "skills/literature-review/references/methodology.md",
+      "sha256": "ff7b59fa67cc5ff5c8f267f1929341fa362baf526fc5913528b79f73c8d445fa",
+      "source_git_blob_sha": "52c85d919481aa40d85b26e987b01c05800d01e6",
+      "source_git_mode": "100644",
+      "bytes": 9608
+    },
+    {
+      "source_path": "skills/literature-review/references/review-structure.md",
+      "sha256": "f2c239d4e04e6d6e0394adbaf46640b28bdc7973cc6e93461c77da62f9fdcb57",
+      "source_git_blob_sha": "fb587e0fa3968dab603d0674e61fe9108c18f9dc",
+      "source_git_mode": "100644",
+      "bytes": 4884
+    },
+    {
+      "source_path": "skills/literature-review/scripts/check_review.py",
+      "sha256": "cc4b33435d560bd5a7dcb6ac28cc37f42fbae979e856b35d29f0b6fcf4f5343a",
+      "source_git_blob_sha": "17b2726acced9e50a920f18dea4f8a2e54b0ad9f",
+      "source_git_mode": "100644",
+      "bytes": 9457
+    },
+    {
+      "source_path": "skills/literature-review/scripts/corpus.py",
+      "sha256": "0a32316fff1ec78e0a0296b636acc6eb628982f01b7e14e295193eea44619df2",
+      "source_git_blob_sha": "a1c8ed9bba8329094eaf6251162ee02b7be2fcfc",
+      "source_git_mode": "100644",
+      "bytes": 26137
+    },
+    {
+      "source_path": "skills/literature-review/scripts/forward_refs.py",
+      "sha256": "a856d4ae02cdcf9096069159dc801cb29af87aafd6b1e4c293e14cd9bab4f363",
+      "source_git_blob_sha": "dda9afe43093295ccd65ccd915b8bed0c68e7176",
+      "source_git_mode": "100644",
+      "bytes": 10192
+    },
+    {
+      "source_path": "skills/literature-review/scripts/init_review.py",
+      "sha256": "099fd6fac888d820e9b0799a17e9d1252611757af16c7d28de7773b41a6a3360",
+      "source_git_blob_sha": "e636d45a3e32c00b648ee355f8f833dda8692b6e",
+      "source_git_mode": "100644",
+      "bytes": 4545
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

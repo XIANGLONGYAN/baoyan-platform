@@ -4,9 +4,10 @@
   "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8/us-civics-document-summarization-with-list-format/SKILL.md",
   "source_path": "AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8/us-civics-document-summarization-with-list-format/SKILL.md",
   "source_commit": "ca3a335628981df10c36e00cb9850df2c247ab9a",
-  "retrieved_at": "2026-11-04T14:32:59.669020+00:00",
+  "retrieved_at": "2026-11-04T15:27:41.554095+00:00",
   "source_git_blob_sha": "5a905e993390e022c72ca38fd5019ecb27b4184f",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 3,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,12 +15,17 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:59.669020+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "US Civics Document Summarization with List Format",
-  "description": "Summarizes main ideas of US civics documents (Federalist Papers, court cases, historical letters) and always presents the key points in a numbered list format.",
+  "description": "Summarizes main ideas of US civics documents (Federalist Papers, court cases, historical letters) and always presents",
   "sha256": "280c41939e16f82c45cca5a4588522b03f67136ac6fc2d3e4f981bf3fa1f8fda",
   "candidate_categories": [
-    "language",
     "research"
   ],
   "relevance_review": "preliminary_task_mapping",
@@ -28,5 +34,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

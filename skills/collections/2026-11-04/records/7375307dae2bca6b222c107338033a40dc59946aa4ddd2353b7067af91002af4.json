@@ -1,0 +1,61 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:products/aeo/skills/analyzing-ai-citations/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/products/aeo/skills/analyzing-ai-citations/SKILL.md",
+  "source_path": "products/aeo/skills/analyzing-ai-citations/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:28:00.829321+00:00",
+  "source_git_blob_sha": "fc0467f167ff4a7e68605e58bcd75de86bc08307",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "analyzing-ai-citations",
+  "description": "Answer AI citation and answer engine optimization (AEO) questions in PostHog: whether AI answer engines (ChatGPT, Claude, and an Exa retrieval baseline) cite the project's site for its tracked prompts, which topics and engines cite it least, which domains get cited instead, and whether citations line up with Google Search Console rankings and AI referral or AI crawler traffic. Use when the user asks \"are we cited by AI?\", \"which prompts never cite us?\", \"citation rate by topic or engine\", \"who gets cited instead of us?\", \"do AI citations drive traffic?\", or wants to cross-reference AI answers, Search Console and PostHog web traffic.",
+  "sha256": "fa2a9b2b6f4d14c86acd3491a7ba594d920bf1f55c2bab9e9017b7a0197800f1",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/products/aeo/skills/analyzing-ai-citations/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "products/aeo/skills/analyzing-ai-citations/references/ai-traffic-join.md",
+      "sha256": "949b8944852265165ab8f6275f7c526e16763248ae35d0111e694c2af412026b",
+      "source_git_blob_sha": "90a76843e574f69023cc47a53363985922577147",
+      "source_git_mode": "100644",
+      "bytes": 8206
+    },
+    {
+      "source_path": "products/aeo/skills/analyzing-ai-citations/references/citation-queries.md",
+      "sha256": "c4bd799e1db58c2d62eb616cfe19dc569496ab9116de710740896aa95ed058fa",
+      "source_git_blob_sha": "bc489b2990bdb902963e08c528c4be9fe7e4dfcd",
+      "source_git_mode": "100644",
+      "bytes": 9409
+    },
+    {
+      "source_path": "products/aeo/skills/analyzing-ai-citations/references/search-console-join.md",
+      "sha256": "519e73f5d3334b3530eb5b30fb6140994473daca25cb77150ae1e338c1ca6afd",
+      "source_git_blob_sha": "97377c171238033ad2e59702d34ee6b35c919415",
+      "source_git_mode": "100644",
+      "bytes": 10831
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -4,7 +4,10 @@
   "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/clinical-research/alterlab-clinical-reports/SKILL.md",
   "source_path": "skills/clinical-research/alterlab-clinical-reports/SKILL.md",
   "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
-  "retrieved_at": "2026-11-04T14:10:29.531868+00:00",
+  "retrieved_at": "2026-11-04T15:27:31.380633+00:00",
+  "source_git_blob_sha": "45a818372fecd6097bd880113093ccaf1e06c83e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 84,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -16,23 +19,19 @@
     "skills.sh:initial:resume:academic cv"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "skills/clinical-research/alterlab-clinical-reports/references/README.md",
-      "reason": "source_curl_exit_35"
-    },
-    {
-      "path": "skills/clinical-research/alterlab-clinical-reports/references/diagnostic_reports_standards.md",
-      "reason": "source_curl_exit_35"
+      "retrieved_at": "2026-11-04T14:10:29.531868+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "alterlab-clinical-reports",
   "description": "Writes comprehensive clinical reports — case reports (CARE guidelines), diagnostic reports (radiology, pathology, lab), clinical trial reports (ICH-E3, SAE, CSR), and patient documentation (SOAP notes, H&P, discharge summaries) — with templates, regulatory compliance (HIPAA, FDA, ICH-GCP), and validation tools. Use when drafting a case report for journal publication, a radiology/pathology/lab diagnostic report, an ICH-E3 clinical study report (CSR) or SAE narrative, or SOAP/H&P/discharge patient records needing regulatory-compliant formatting. Part of the AlterLab Academic Skills suite.",
   "sha256": "458fffb02cbdf31c0b9d41cbc1690cf41ba6b3eb353019926ab6474836ea9bcd",
   "candidate_categories": [
-    "information",
     "profile",
     "research",
     "planning"
@@ -47,131 +46,244 @@
   "resource_files": [
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/case_report_template.md",
-      "sha256": "c2c244df14d4b6ab39f15eb080ce5b59c9974d7c6768727fdbfc28b96317c069"
+      "sha256": "c2c244df14d4b6ab39f15eb080ce5b59c9974d7c6768727fdbfc28b96317c069",
+      "source_git_blob_sha": "ee0ec3ad8fbe1a3540d89a09d6e108475a807852",
+      "source_git_mode": "100644",
+      "bytes": 9771
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/clinical_trial_csr_template.md",
-      "sha256": "9b46901732df0eab787bea265365fbc225752e91e0582f8f8503824a34f8853f"
+      "sha256": "9b46901732df0eab787bea265365fbc225752e91e0582f8f8503824a34f8853f",
+      "source_git_blob_sha": "743f0f46c4ce0fe1cf0314b0882945baacfa5656",
+      "source_git_mode": "100644",
+      "bytes": 9269
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/clinical_trial_sae_template.md",
-      "sha256": "44e787a97ddc5a98c320ea444a9f76ba7e33d88697b762e872b5704158828405"
+      "sha256": "44e787a97ddc5a98c320ea444a9f76ba7e33d88697b762e872b5704158828405",
+      "source_git_blob_sha": "eb4112c6c76bb9c918405dfae9c5e402f2ab6824",
+      "source_git_mode": "100644",
+      "bytes": 10565
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/consult_note_template.md",
-      "sha256": "9d34c6c6ee8de3fa325e8edbb7191cf3122e29228bfb63c67c60003a513907e3"
+      "sha256": "9d34c6c6ee8de3fa325e8edbb7191cf3122e29228bfb63c67c60003a513907e3",
+      "source_git_blob_sha": "783f481a059f0a9cc4bc155983fd21c7b24a10d6",
+      "source_git_mode": "100644",
+      "bytes": 7345
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/discharge_summary_template.md",
-      "sha256": "9acc43e334b27bdde1e178c28aa6e9b5035b8148c2a3a209c94cc42459971078"
+      "sha256": "9acc43e334b27bdde1e178c28aa6e9b5035b8148c2a3a209c94cc42459971078",
+      "source_git_blob_sha": "03419380e198a7533154a14dc65154c23bb6d05a",
+      "source_git_mode": "100644",
+      "bytes": 11984
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/hipaa_compliance_checklist.md",
-      "sha256": "021eec9170b943f517c5ef1c320a691a0523d8bd5d47bf7b3b1355f6a8a109c2"
+      "sha256": "021eec9170b943f517c5ef1c320a691a0523d8bd5d47bf7b3b1355f6a8a109c2",
+      "source_git_blob_sha": "d1d64ffe8b9d62e1a2d63436075826e926f06df0",
+      "source_git_mode": "100644",
+      "bytes": 11804
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/history_physical_template.md",
-      "sha256": "1e9e2c0df3c14197bb8328a5f3dc569791db0385fbfa4c80b5fd15630327203c"
+      "sha256": "1e9e2c0df3c14197bb8328a5f3dc569791db0385fbfa4c80b5fd15630327203c",
+      "source_git_blob_sha": "1e8b0020b35fb449dd9af9d97038a32dc054623a",
+      "source_git_mode": "100644",
+      "bytes": 9266
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/lab_report_template.md",
-      "sha256": "6a45a4712c6f4aff116f238be991196b15300fd0900639c1f3cb7371f4431579"
+      "sha256": "6a45a4712c6f4aff116f238be991196b15300fd0900639c1f3cb7371f4431579",
+      "source_git_blob_sha": "d70929459214cd0eb7fb7491594e61cdc0571583",
+      "source_git_mode": "100644",
+      "bytes": 8478
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/pathology_report_template.md",
-      "sha256": "cd0d8fe5bad739fe30ed4247c9b27f5eb6d6c67edc2690475d7057d370e9bd24"
+      "sha256": "cd0d8fe5bad739fe30ed4247c9b27f5eb6d6c67edc2690475d7057d370e9bd24",
+      "source_git_blob_sha": "0b924dc72ef42288456d39c7344817f4fbda6890",
+      "source_git_mode": "100644",
+      "bytes": 6646
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/quality_checklist.md",
-      "sha256": "3cdc34063b9f27ec0b02129047d5b702eba3b7e5103f995fe97e0ec8cbcc3eda"
+      "sha256": "3cdc34063b9f27ec0b02129047d5b702eba3b7e5103f995fe97e0ec8cbcc3eda",
+      "source_git_blob_sha": "090139e6d017177fc9a4233937ef739b4772581e",
+      "source_git_mode": "100644",
+      "bytes": 9973
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/radiology_report_template.md",
-      "sha256": "85b017bd599a252fee79a990fc314fcea6d584e2e633ac8aa637701ac7d14edf"
+      "sha256": "85b017bd599a252fee79a990fc314fcea6d584e2e633ac8aa637701ac7d14edf",
+      "source_git_blob_sha": "9299303a3faa69238865981f0c4925a776bfb71d",
+      "source_git_mode": "100644",
+      "bytes": 8009
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/assets/soap_note_template.md",
-      "sha256": "ac94aa8861d9f6cc09036ec929b42e21c1e6300547214a8fbc7dc117250c71e2"
+      "sha256": "ac94aa8861d9f6cc09036ec929b42e21c1e6300547214a8fbc7dc117250c71e2",
+      "source_git_blob_sha": "af7617434fde570a8b7a049cda3fc221da9aa8a1",
+      "source_git_mode": "100644",
+      "bytes": 7297
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/evals/evals.json",
-      "sha256": "a2eddb5256e6cdb5be101dc506a7437da8d2cd7b75705cfa73881d4a22ff8a51"
+      "sha256": "a2eddb5256e6cdb5be101dc506a7437da8d2cd7b75705cfa73881d4a22ff8a51",
+      "source_git_blob_sha": "f8de43754771c97683aefb351cec4647867b18e6",
+      "source_git_mode": "100644",
+      "bytes": 5834
+    },
+    {
+      "source_path": "skills/clinical-research/alterlab-clinical-reports/references/README.md",
+      "sha256": "6a2b66516174c207ead1ba5583f648bd9dfcbebc8fc8b8449bae3dfe0b1ec6fb",
+      "source_git_blob_sha": "62a157c222bc388c5eb1b4ae5be510eca57dd2cc",
+      "source_git_mode": "100644",
+      "bytes": 2144
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/care_report_sections.md",
-      "sha256": "9ad0119be1efbffc3a5575659ab8e64a0826e29b81ffb045411a676734c7c895"
+      "sha256": "9ad0119be1efbffc3a5575659ab8e64a0826e29b81ffb045411a676734c7c895",
+      "source_git_blob_sha": "b569126752b23b9c959a5e168fd11b37d6134fb8",
+      "source_git_mode": "100644",
+      "bytes": 5783
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/case_report_guidelines.md",
-      "sha256": "19e101fa4e4fef1f8d6ba23652a5ff9bc2abe915944ebaf9d994398e61c8d5f3"
+      "sha256": "19e101fa4e4fef1f8d6ba23652a5ff9bc2abe915944ebaf9d994398e61c8d5f3",
+      "source_git_blob_sha": "a8091b62e5310b304e83e5e6cd4da483f575061c",
+      "source_git_mode": "100644",
+      "bytes": 18830
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/clinical_trial_report_structures.md",
-      "sha256": "fd05d200ceea20e10e7abfb28ab1105b465d1dd45c56aa32478f3c7db7b0537b"
+      "sha256": "fd05d200ceea20e10e7abfb28ab1105b465d1dd45c56aa32478f3c7db7b0537b",
+      "source_git_blob_sha": "3258c9cf50139df19faa7475541fa231d1b60f60",
+      "source_git_mode": "100644",
+      "bytes": 5806
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/clinical_trial_reporting.md",
-      "sha256": "30c5d1b5a0ef03e7ceba91800f81a0b4bb20154535a1687341937a993b86215f"
+      "sha256": "30c5d1b5a0ef03e7ceba91800f81a0b4bb20154535a1687341937a993b86215f",
+      "source_git_blob_sha": "0f425002445d8fcb2dd5f33e1f5e9c29dcc23343",
+      "source_git_mode": "100644",
+      "bytes": 22114
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/data_presentation.md",
-      "sha256": "3a14d46d0609e8d710e16331905da86260a50b31d00275dab5453747efe94b63"
+      "sha256": "3a14d46d0609e8d710e16331905da86260a50b31d00275dab5453747efe94b63",
+      "source_git_blob_sha": "f4b103d1a1b0c12381131e5114ff1aaa70aa4689",
+      "source_git_mode": "100644",
+      "bytes": 21068
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/diagnostic_report_templates.md",
-      "sha256": "9a97e5652085e99bde86e95fbc6549def5747bde5085d6b1c543726fcd01990f"
+      "sha256": "9a97e5652085e99bde86e95fbc6549def5747bde5085d6b1c543726fcd01990f",
+      "source_git_blob_sha": "e91ce748eb1227aaf85cadbb21aaa60982881ba1",
+      "source_git_mode": "100644",
+      "bytes": 6399
+    },
+    {
+      "source_path": "skills/clinical-research/alterlab-clinical-reports/references/diagnostic_reports_standards.md",
+      "sha256": "c7086a496895b4886a9959e95665e60209b89e73bf11c73d79d498e4f49abb9a",
+      "source_git_blob_sha": "c9d0ea55fad0045640f189b8e3808bc78c05576e",
+      "source_git_mode": "100644",
+      "bytes": 18384
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/medical_terminology.md",
-      "sha256": "1e74a3c74e57fe6dc7a76a36ed8c5b431a1723f9652f6d6490ce183f2b4172df"
+      "sha256": "1e74a3c74e57fe6dc7a76a36ed8c5b431a1723f9652f6d6490ce183f2b4172df",
+      "source_git_blob_sha": "1f0cf038fce6284600c1db3e511c5f3c547f00bc",
+      "source_git_mode": "100644",
+      "bytes": 15523
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/patient_documentation.md",
-      "sha256": "bfff1db28befe5057af37357ac714207542c015322d4c70699edad031474ce35"
+      "sha256": "bfff1db28befe5057af37357ac714207542c015322d4c70699edad031474ce35",
+      "source_git_blob_sha": "4da33f718d20bfc3011826b9da191d8d259d6817",
+      "source_git_mode": "100644",
+      "bytes": 21273
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/patient_record_formats.md",
-      "sha256": "7ea24edc509b0fea0f6a8aed444d36f6f3b7a423f10b0bc8611da8128cc79028"
+      "sha256": "7ea24edc509b0fea0f6a8aed444d36f6f3b7a423f10b0bc8611da8128cc79028",
+      "source_git_blob_sha": "ec280656e2bd15921749f89d958673de4f3628fc",
+      "source_git_mode": "100644",
+      "bytes": 6374
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/peer_review_standards.md",
-      "sha256": "54f4d9bb950666bbdbde6de5d83e99ac32e7b359cdb6aeb9d3378564aaffcc63"
+      "sha256": "54f4d9bb950666bbdbde6de5d83e99ac32e7b359cdb6aeb9d3378564aaffcc63",
+      "source_git_blob_sha": "40bcab1659ff1c0a67ac1afefb2d25ee6e3e599c",
+      "source_git_mode": "100644",
+      "bytes": 15703
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/references/regulatory_compliance.md",
-      "sha256": "b6cad006783c9902dd8a52da92ffcd3667c8173ffb416792413427899562e457"
+      "sha256": "b6cad006783c9902dd8a52da92ffcd3667c8173ffb416792413427899562e457",
+      "source_git_blob_sha": "e8cb59d8fdfcafa64dae3d44a0df542e34f627a9",
+      "source_git_mode": "100644",
+      "bytes": 17532
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/scripts/check_deidentification.py",
-      "sha256": "4aea7a877335eef62c29a484fc614c3db51b425f00319412476b3158f7000d7a"
+      "sha256": "4aea7a877335eef62c29a484fc614c3db51b425f00319412476b3158f7000d7a",
+      "source_git_blob_sha": "ebb793fa9980c7b40e5d0a1b1d836e9790c12ffd",
+      "source_git_mode": "100644",
+      "bytes": 11043
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/scripts/compliance_checker.py",
-      "sha256": "4445f1a631da0044d461970870e34d8f96d0980e9014807c9adf547fa088448e"
+      "sha256": "4445f1a631da0044d461970870e34d8f96d0980e9014807c9adf547fa088448e",
+      "source_git_blob_sha": "dece5cd162dae803d985c68a6e865f0b2cd22563",
+      "source_git_mode": "100644",
+      "bytes": 2176
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/scripts/extract_clinical_data.py",
-      "sha256": "120aaf4ec9aac4fe5b896ab212682fc59af04aa6008d2830017ec351b823b966"
+      "sha256": "120aaf4ec9aac4fe5b896ab212682fc59af04aa6008d2830017ec351b823b966",
+      "source_git_blob_sha": "7fdae48af4d8f25a0dceb487ce5ee594d76aca2a",
+      "source_git_mode": "100644",
+      "bytes": 2635
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/scripts/format_adverse_events.py",
-      "sha256": "341f7276986b4b38ab59e12fcaa43f07bffd00b550151ecb63cb94c251f33ed7"
+      "sha256": "341f7276986b4b38ab59e12fcaa43f07bffd00b550151ecb63cb94c251f33ed7",
+      "source_git_blob_sha": "c7e85f02edb79d3905aed8d50d1d6a140d7517a0",
+      "source_git_mode": "100644",
+      "bytes": 3024
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/scripts/generate_report_template.py",
-      "sha256": "485b41265a62d89946b44e008230af4baf832f3c7e03847bce54c44312a0ecd0"
+      "sha256": "485b41265a62d89946b44e008230af4baf832f3c7e03847bce54c44312a0ecd0",
+      "source_git_blob_sha": "3143bc7a9ec1c475baee6e3edcd833adc9667656",
+      "source_git_mode": "100644",
+      "bytes": 4713
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/scripts/terminology_validator.py",
-      "sha256": "6a1ad0f8e319f01392ec6d84e52cf2fbf4738b23fe9f5a39f933b64ed2699ce8"
+      "sha256": "6a1ad0f8e319f01392ec6d84e52cf2fbf4738b23fe9f5a39f933b64ed2699ce8",
+      "source_git_blob_sha": "f92a536b4019f969b1eb17a53a5780a0306a05c0",
+      "source_git_mode": "100644",
+      "bytes": 4140
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/scripts/validate_case_report.py",
-      "sha256": "040345205103d7b417bbbf27d19cfa92db343a8f18768a160738529ae3f4b16a"
+      "sha256": "040345205103d7b417bbbf27d19cfa92db343a8f18768a160738529ae3f4b16a",
+      "source_git_blob_sha": "be0705aecb5b47305bdf3c7874a66767cb5c623e",
+      "source_git_mode": "100644",
+      "bytes": 11528
     },
     {
       "source_path": "skills/clinical-research/alterlab-clinical-reports/scripts/validate_trial_report.py",
-      "sha256": "86963e58bbd52e5832d372bbabb9eda7e8a308500c9a24b48f278c6ef7023b33"
+      "sha256": "86963e58bbd52e5832d372bbabb9eda7e8a308500c9a24b48f278c6ef7023b33",
+      "source_git_blob_sha": "f10ab6c3c072caa1e8c5fd50809b978bce075048",
+      "source_git_mode": "100644",
+      "bytes": 2846
     }
-  ]
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

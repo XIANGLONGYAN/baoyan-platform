@@ -1,0 +1,53 @@
+{
+  "id": "Devolutions/UniGetUI@b7c40cd630c64430462557159d5af95a18ddce20:.agents/skills/translation-diff-import/SKILL.md",
+  "repository": "Devolutions/UniGetUI",
+  "source_url": "https://github.com/Devolutions/UniGetUI/blob/b7c40cd630c64430462557159d5af95a18ddce20/.agents/skills/translation-diff-import/SKILL.md",
+  "source_path": ".agents/skills/translation-diff-import/SKILL.md",
+  "source_commit": "b7c40cd630c64430462557159d5af95a18ddce20",
+  "retrieved_at": "2026-11-04T18:12:13.998353+00:00",
+  "source_git_blob_sha": "9aee2a8ee6fe844f02965bfc62a52b7684ce33a7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 26847,
+  "discovery_origins": [
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "translation-diff-import",
+  "description": "Merges translated key-value pairs from a UniGetUI JSON localization patch back into the full language file and validates the merged result. Use when the user asks to apply, merge, or import a translation patch.",
+  "sha256": "9898c69fab970cbcfd81621121d654915a20f6584caa4d9c758e4a224bab5c5a",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/translation-diff-export/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Devolutions/UniGetUI/b7c40cd630c6/.agents/skills/translation-diff-import/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/translation-diff-import/scripts/import-translation-diff.ps1",
+      "sha256": "56b4eb0a27d7427f95ee698dcbe882e406564d5c3c976e9013f4e8e091476bbb",
+      "source_git_blob_sha": "7a109949bb41b6deca7be92fa519375323435ad5",
+      "source_git_mode": "100644",
+      "bytes": 5678
+    },
+    {
+      "source_path": ".agents/skills/translation-diff-import/scripts/validate-language-file.ps1",
+      "sha256": "250cb061686bc35941a6f0ed31f9751fe89377cfb0c976647f08c0985e86e43a",
+      "source_git_blob_sha": "37f29934d9a443f9d15e99f73d1caf1abea71576",
+      "source_git_mode": "100644",
+      "bytes": 1897
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

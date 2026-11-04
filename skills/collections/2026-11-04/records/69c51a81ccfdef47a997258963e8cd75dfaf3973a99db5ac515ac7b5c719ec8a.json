@@ -1,0 +1,80 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/lab-integrations/alterlab-ginkgo-cloud/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/lab-integrations/alterlab-ginkgo-cloud/SKILL.md",
+  "source_path": "skills/lab-integrations/alterlab-ginkgo-cloud/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:53:28.071635+00:00",
+  "source_git_blob_sha": "97b4d4ddb3b7b9a51ca3b670311059c5d59748d8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-ginkgo-cloud",
+  "description": "Prepares and validates Ginkgo Bioworks Cloud Lab orders with no account — picks the right protocol (cell-free protein expression validation/optimization, fluorescent pixel art, and the newer catalog), validates the inputs offline (DNA length/format for CFPS, image-to-7-strain-palette mapping for pixel art), and assembles the sample counts, pricing and Additional Details into a ready-to-order package. Placing the order runs through the cloud.ginkgo.bio web interface (there is no public ordering API) with the user's own account. Use when running cell-free protein expression (validation or optimization), generating fluorescent pixel art, preparing or pricing a Ginkgo Cloud Lab order, or interacting with Ginkgo Cloud Lab services. Part of the AlterLab Academic Skills suite.",
+  "sha256": "f17df034163f06ae8169d80a805ad52e2c7bdc260f157ea94a7ed902296e96f2",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/lab-integrations/alterlab-ginkgo-cloud/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lab-integrations/alterlab-ginkgo-cloud/evals/evals.json",
+      "sha256": "65ece9abac3e3f9c530f6035b3f826064776898e33d039ae44a3b021ee2522ca",
+      "source_git_blob_sha": "982f84d96075d3313878fd7ef7b0542a47367bd8",
+      "source_git_mode": "100644",
+      "bytes": 7966
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-ginkgo-cloud/evals/fixtures/cfps_constructs.fasta",
+      "sha256": "7a19e8f839df7c817034da42b6daa7ef4ba9ce1312cadc1e31d16c8f4028fae3",
+      "source_git_blob_sha": "1aa1aec0996f4f60c0bf172439de688aa385ab07",
+      "source_git_mode": "100644",
+      "bytes": 2748
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-ginkgo-cloud/references/cell-free-protein-expression-optimization.md",
+      "sha256": "52429769c461eae98b2c3ac57a75256e8e0925633159e8ed555352515916c3b1",
+      "source_git_blob_sha": "71adc2bed947d10247eaf80b4fa498a6469e8f8e",
+      "source_git_mode": "100644",
+      "bytes": 2769
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-ginkgo-cloud/references/cell-free-protein-expression-validation.md",
+      "sha256": "abc54894a99c90502d533294998fb584ede455f0f3b14bfc7a3baa6fb84ea290",
+      "source_git_blob_sha": "375af458555bbf8ebc7da20e92e574b66f4894c2",
+      "source_git_mode": "100644",
+      "bytes": 2141
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-ginkgo-cloud/references/fluorescent-pixel-art-generation.md",
+      "sha256": "3be5002dcc0a9e1e1bc3ee19961cb947d39d15ffc6993c0cf881b369ca2547db",
+      "source_git_blob_sha": "15ebfad07fab4b4dd0cd98b34bfdbafd0f9b5845",
+      "source_git_mode": "100644",
+      "bytes": 2696
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-ginkgo-cloud/scripts/check_cfps_input.py",
+      "sha256": "6eda9bad5030bfab60011cece41e964dfae3ba82bec7031522552f4945f8392c",
+      "source_git_blob_sha": "7fbae7cc2c9a3fbf10a4642cd3162e3a770fe753",
+      "source_git_mode": "100644",
+      "bytes": 3212
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

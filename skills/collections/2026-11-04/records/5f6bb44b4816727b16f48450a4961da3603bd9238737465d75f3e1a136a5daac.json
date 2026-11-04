@@ -1,0 +1,50 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-ligandmpnn/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-ligandmpnn/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-ligandmpnn/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:21:50.279210+00:00",
+  "source_git_blob_sha": "83605e44cf22165a99c845c212807f8165f508ef",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-ligandmpnn",
+  "description": "Design protein sequences around bound ligands, metals, and nucleic acids with LigandMPNN (Dauparas 2023) — inverse folding that conditions on non-protein context, so binding-pocket and metal-site residues are chosen to fit the actual ligand. Use when designing a small-molecule or metal binding pocket, redesigning residues that contact a ligand/ion/nucleic acid, or doing enzyme active-site design where the substrate matters. For backbone sequence design with NO ligand/metal context prefer alterlab-proteinmpnn; to GENERATE a backbone or scaffold a functional site prefer alterlab-rfdiffusion; to validate a design by refolding prefer alterlab-alphafold; to co-fold or dock the ligand prefer alterlab-boltz or alterlab-diffdock. Part of the AlterLab Academic Skills suite.",
+  "sha256": "a37edb97d95b0a58575839bf53fd6799cb34746693c09a3338e4fda8ddf5d62e",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-ligandmpnn/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-ligandmpnn/evals/evals.json",
+      "sha256": "dd7c0707fd330bc28c8495c055ea00bdbfa403d06bc0d8ee5d1905838a159d50",
+      "source_git_blob_sha": "de33bc17556f9a6a87f25ac39e4b3c056856a934",
+      "source_git_mode": "100644",
+      "bytes": 3615
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-ligandmpnn/references/ligandmpnn_usage.md",
+      "sha256": "f0149ada81b6e41d9b80fc6c92d4578009c1f4e273b260fee359f91bc50d83a9",
+      "source_git_blob_sha": "8fb343feb197448342d44411a5177648c209863b",
+      "source_git_mode": "100644",
+      "bytes": 3283
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

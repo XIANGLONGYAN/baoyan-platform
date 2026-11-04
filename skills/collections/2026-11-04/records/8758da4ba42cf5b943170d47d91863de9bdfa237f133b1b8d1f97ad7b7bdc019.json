@@ -1,0 +1,102 @@
+{
+  "id": "asgeirtj/system_prompts_leaks@79447393f49792cf0b77ccd9ec03af302d0c8eb2:OpenAI/Codex/plugins/data-analytics/skills/build-dashboard/SKILL.md",
+  "repository": "asgeirtj/system_prompts_leaks",
+  "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/OpenAI/Codex/plugins/data-analytics/skills/build-dashboard/SKILL.md",
+  "source_path": "OpenAI/Codex/plugins/data-analytics/skills/build-dashboard/SKILL.md",
+  "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
+  "retrieved_at": "2026-11-04T15:35:16.526450+00:00",
+  "source_git_blob_sha": "9b217d45c42998a94d19842be7e9d11d73f2f298",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 70752,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "OpenAI/Codex/plugins/data-analytics/templates/data-app/examples/manifest.json",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "build-dashboard",
+  "description": "Build or update a source-backed interactive dashboard for monitoring, exploration, and operational decisions from connected data, uploaded spreadsheets, CSVs, or other structured sources.",
+  "sha256": "a76ceeb514fc78c1d072cd1976ba83bd1cf9985da8035949470441f3e7567ee9",
+  "candidate_categories": [
+    "information",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "OpenAI/Codex/plugins/data-analytics/skills/schedule-refresh-jobs/SKILL.md",
+    "OpenAI/Codex/plugins/data-analytics/skills/share-artifact-summary/SKILL.md"
+  ],
+  "license": "CC0-1.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/OpenAI/Codex/plugins/data-analytics/skills/build-dashboard/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "OpenAI/Codex/plugins/data-analytics/shared/analysis-quality.md",
+      "sha256": "80abacd47f66851c50a754e35e57b90879dd1c1a48269a32b75eec726d797472",
+      "source_git_blob_sha": "f91ec17445f96c87cf8caa27a412d66a8bafabf1",
+      "source_git_mode": "100644",
+      "bytes": 8351
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/data-analytics/shared/dashboard-quality.md",
+      "sha256": "3424f35609b00ed51d46dfff11651c29f4b0d44d4afa98c7b67178f5386d4c85",
+      "source_git_blob_sha": "c08a89f22097c81d45e63a6d89f09dd2a03671bc",
+      "source_git_mode": "100644",
+      "bytes": 6508
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/data-analytics/shared/data-app.md",
+      "sha256": "8ecaecc2a825d460b5acdc85ed0ed781660235fb8d8972931ce5704a0a7b0494",
+      "source_git_blob_sha": "5bf00636de158ff990b62309a2d124eb75817944",
+      "source_git_mode": "100644",
+      "bytes": 50875
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/data-analytics/shared/shared-skill-instructions.md",
+      "sha256": "ada5c1ed67f32188b0521c3a354eef35f6d9dcc08310e615092d07c0c99f55c7",
+      "source_git_blob_sha": "a93f70b4f798632709bbb9d754e227eac522225b",
+      "source_git_mode": "100644",
+      "bytes": 18781
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/data-analytics/skills/build-dashboard/references/content-examples.md",
+      "sha256": "15e3e85e3c00cb80b3612344eb8981574dd72138642fac64ec075e60879ffc4a",
+      "source_git_blob_sha": "cb148917b627282a3bdc1e0bb3d87eba801ac541",
+      "source_git_mode": "100644",
+      "bytes": 5679
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/data-analytics/templates/data-app/base/docs/components/comparison-formatting.md",
+      "sha256": "35faa7cc51b5e7f3a00ee2b155343589b62c645cf9ae4f053118c72c528959e9",
+      "source_git_blob_sha": "93f93cf34a7b2cc44fb0d375affd0e8bafdbeb27",
+      "source_git_mode": "100644",
+      "bytes": 2727
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/data-analytics/templates/data-app/base/docs/components/sortable-layout.md",
+      "sha256": "b88a26662a7578fda2ebe3d720011862b16ff5e1a12575585f1519190ceab5d3",
+      "source_git_blob_sha": "1b0f6337309881de701e51c04f51796df153ce8e",
+      "source_git_mode": "100644",
+      "bytes": 9024
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

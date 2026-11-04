@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/academic-career/apply-program-theme-extractor/SKILL.md",
   "source_path": "skills/academic-career/apply-program-theme-extractor/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:15.421199+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.171507+00:00",
+  "source_git_blob_sha": "d6ca71bc6850a8040a4d9d91d2f54411a1aa79d0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:15.421199+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "apply-program-theme-extractor",
-  "description": "Determine what a programme, track, specialisation pathway, doctoral school, or funding call actually selects for — its declared theme, or, where none is published, its operative theme inferred from official evidence. Use whenever the user asks \"what is this programme's theme\", \"what does this call actually want\", \"is this track themed or open\", \"the landing page doesn't say what they focus on\", \"what do these 12 programmes each specialise in\", or wants a candidate list of targets characterised before any of them is compared against a profile. Works applicant-free and over many targets at once, producing a reusable theme dossier per target. Distinct from apply-program-fit-mapper, which needs the applicant's evidence and issues the four-way fit verdict — route there once a profile enters. Distinct from apply-research-direction-mapper, which maps one person's research direction rather than an institution's selection scope. Also builds, on request for shortlisted targets, a programme profile kept apart from the theme — the programme's verified selling points, the graduate it intends to produce, and its expected learning outcomes — for questions like \"why should I choose this track\", \"w",
+  "description": "Determine what a programme, track, specialisation pathway, doctoral school, or funding call actually selects for — its",
   "sha256": "93067ffa3c73d2ee5e32383786e048478a9847d71c75586c672634c772252909",
   "candidate_categories": [
     "information",
@@ -37,5 +46,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

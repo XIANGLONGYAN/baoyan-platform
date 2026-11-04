@@ -1,0 +1,217 @@
+{
+  "id": "Sarthib7/agentsmith@ce32b25868ce2b233d6a15caef60170d5bf7abc8:skills/avoid-ai-writing/SKILL.md",
+  "repository": "Sarthib7/agentsmith",
+  "source_url": "https://github.com/Sarthib7/agentsmith/blob/ce32b25868ce2b233d6a15caef60170d5bf7abc8/skills/avoid-ai-writing/SKILL.md",
+  "source_path": "skills/avoid-ai-writing/SKILL.md",
+  "source_commit": "ce32b25868ce2b233d6a15caef60170d5bf7abc8",
+  "retrieved_at": "2026-11-04T18:30:55.116439+00:00",
+  "source_git_blob_sha": "2df118826740260da4026a0a9b24c5d9c7dd5470",
+  "source_git_mode": "100644",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/avoid-ai-writing/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "avoid-ai-writing",
+  "description": "Audit and rewrite content to remove AI writing patterns (\"AI-isms\"). Use this skill when asked to \"remove AI-isms,\" \"clean up AI writing,\" \"edit writing for AI patterns,\" \"audit writing for AI tells,\" or \"make this sound less like AI.\" Supports a detect-only mode, an edit-in-place mode for files, an optional voice profile (casual / professional / technical / warm / blunt), and an iterate-to-convergence pass.",
+  "sha256": "85f56f86d5f4379c3fe71db7d8e845898da04106c845130427d593a9518dfe25",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/avoid-ai-writing/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/Sarthib7/agentsmith/ce32b25868ce/skills/avoid-ai-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/avoid-ai-writing/.claude-plugin/marketplace.json",
+      "sha256": "d7e2491aeca8005121ed9d51f20f261226791fb62ef6a3ea3db505f0262dd626",
+      "source_git_blob_sha": "e6acf951e03a2b849f36349cc9505e6ec9563fd5",
+      "source_git_mode": "100644",
+      "bytes": 629
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/.gitattributes",
+      "sha256": "cb8c3d8acd767a39b047901cbe86a4b8e6465cb33781e7f9f2d93597a80ac3c9",
+      "source_git_blob_sha": "e535307a6f966ec7c6806c6bbafa02439480806a",
+      "source_git_mode": "100644",
+      "bytes": 34
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/.github/PULL_REQUEST_TEMPLATE.md",
+      "sha256": "39b1c0a0dce8a0c07846046ac5e79090d28295a193525fd8ab3b5d77e8588bb9",
+      "source_git_blob_sha": "70112b0ad3c6a189cee9b4003ece6edf8d5ec433",
+      "source_git_mode": "100644",
+      "bytes": 850
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/.github/workflows/detector-test.yml",
+      "sha256": "4fc58f739210e65b668687d322a2ebe28342d39149ca58653154d487a42ca4fc",
+      "source_git_blob_sha": "518c31556a18fda0410ae03e3372e7fdb0e9dfc9",
+      "source_git_mode": "100644",
+      "bytes": 436
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/.github/workflows/plugin-skill-sync.yml",
+      "sha256": "a40b587d7bd7332717ff42c250edb330831a4cdea12df66b79171a964992c07b",
+      "source_git_blob_sha": "72ebce43cc293c8df04f9a4311f998697066bda2",
+      "source_git_mode": "100644",
+      "bytes": 1272
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/.github/workflows/release.yml",
+      "sha256": "da403604e7544fd054d676ac89d0212350abbeac485be836c034a437f0a4c8fa",
+      "source_git_blob_sha": "92d441ccb8552a9fe8284334693a83992e737c33",
+      "source_git_mode": "100644",
+      "bytes": 2638
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/.gitignore",
+      "sha256": "e64606d5a617be76147b671829c0f697b649ad2186a63f3430bd6371f3ffce4a",
+      "source_git_blob_sha": "5277555d43399b45cbbddc7fae7d688731bb33ad",
+      "source_git_mode": "100644",
+      "bytes": 209
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/CHANGELOG.md",
+      "sha256": "93eb25490ab90ca58c25c866a09fdc755e0476f61b8e069ed0f42130c247b0c7",
+      "source_git_blob_sha": "43bd8efd6e7080047abdb7633cc1adb1ba4660ef",
+      "source_git_mode": "100644",
+      "bytes": 32322
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/CLAUDE.md",
+      "sha256": "bffdefbe041685a9324016c3ba45227a412139df0217a92302d7686f10f98f0a",
+      "source_git_blob_sha": "d421d52e61f7e4bb7057824f0cd0e0bebd08c5e2",
+      "source_git_mode": "100644",
+      "bytes": 3005
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/CONTRIBUTING.md",
+      "sha256": "a278b38e6bc1187968dd62dcf77d566b0675e80a4ee93cd7d98e55ddba36f39f",
+      "source_git_blob_sha": "feacc88150e6f931b37a5fff90a3032e4b502b3f",
+      "source_git_mode": "100644",
+      "bytes": 3172
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/LICENSE",
+      "sha256": "4da9b9f0bb899269b6e79fb383b4c3f24ebcadf7352f970871bae3e215401589",
+      "source_git_blob_sha": "2fbcd55c452a545d8fe75efeb3bae0c6ab01d1cc",
+      "source_git_mode": "100644",
+      "bytes": 1071
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/README.md",
+      "sha256": "02ea6965e483663578c41c1c599e3dfb42dd8edf944ac877177d7923cc8f2276",
+      "source_git_blob_sha": "097bc7f32b11d73a20c8eb43c06c4e2ac0c57567",
+      "source_git_mode": "100644",
+      "bytes": 26697
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/cursor-rules/README.md",
+      "sha256": "c8982663842f3535b3e9bd3c5d26d794247dc5bfe7ce29e57c9ea1e1eeec0ec2",
+      "source_git_blob_sha": "3851377765b08e44b331e40d57174cd46cda5047",
+      "source_git_mode": "100644",
+      "bytes": 1635
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/cursor-rules/avoid-ai-writing.mdc",
+      "sha256": "9c1c1c29626afb3c8159b418b3573b82c1bcfb8e144a0672d9c646848d8cf1a2",
+      "source_git_blob_sha": "96f50206bed18a4725a417eb1c0b3a62461f5358",
+      "source_git_mode": "100644",
+      "bytes": 69624
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/detector/CATEGORIES.md",
+      "sha256": "ddd6993c02f481d105daa5626e956beee97a1988f36ff44e34d5b9a0aa3a13c0",
+      "source_git_blob_sha": "5fc98d33bf80abfbc4c87e86b3a882055cf44fae",
+      "source_git_mode": "100644",
+      "bytes": 7099
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/detector/README.md",
+      "sha256": "1944f13ef3153f4201144cb8939e8e93d3de5f30e051ca02588467c6e4216209",
+      "source_git_blob_sha": "6642b8e74c3eb6c58004fbb72629bb45a1ee9224",
+      "source_git_mode": "100644",
+      "bytes": 2588
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/detector/categories.test.js",
+      "sha256": "bb73ce591f9b77cdadfbc0e89f6998565d73cae5c7dc477c81481de2d31ffe64",
+      "source_git_blob_sha": "9adc562d1c131660f8116417556c3ec1adfa5ccd",
+      "source_git_mode": "100644",
+      "bytes": 2482
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/detector/patterns.js",
+      "sha256": "c40a47661ab186881289993baab3674f03a4c6c187625bb56199fd6130f15cfe",
+      "source_git_blob_sha": "193e9b1d02193441835d3547795d371a3ac1a7c2",
+      "source_git_mode": "100644",
+      "bytes": 87098
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/detector/patterns.test.js",
+      "sha256": "88ce3801713104980c2b1202f40279db9a241cf97528bc74a502add84740e592",
+      "source_git_blob_sha": "c21af8ae751eed34cae4cb10a65a7323e28459ae",
+      "source_git_mode": "100644",
+      "bytes": 61656
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/docs/demo.gif",
+      "sha256": "24818ce2ee8228401c014f3229f0f516242a1b434ba0428692744432f882297d",
+      "source_git_blob_sha": "03bf978a268b1987dd57b8cb45b3002643de483f",
+      "source_git_mode": "100644",
+      "bytes": 135243
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/docs/social-preview.png",
+      "sha256": "546c62f7bc2e8a9bc4fffd408e69227d9ef143768f336870d3efc3dee10c3c87",
+      "source_git_blob_sha": "d4b87594361bb5e9027d9cdfc2ca849f96be870d",
+      "source_git_mode": "100644",
+      "bytes": 27697
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/package.json",
+      "sha256": "5fea33ef1adee9e4864e5dda822d395268020d7a2e5c2a946a098e3472300adf",
+      "source_git_blob_sha": "55d3f5f146f6e941d58f8e019c8a262bbd7d1d55",
+      "source_git_mode": "100644",
+      "bytes": 560
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/plugins/avoid-ai-writing/.claude-plugin/plugin.json",
+      "sha256": "02895f0c25a93f66b7b5b7543ddb6eb5ebe1e556d4ba63a73eb90ae580c98956",
+      "source_git_blob_sha": "a66c08b5381883e545ba3973b8eb53d99d92c963",
+      "source_git_mode": "100644",
+      "bytes": 505
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/scripts/check-pattern-count.sh",
+      "sha256": "ee8f72ea118c1336171683c45100ae3f29b7bd7307407e9acbbae9e5ced55504",
+      "source_git_blob_sha": "01dc33a21708c436d420a0cd49af4351173a30bd",
+      "source_git_mode": "100755",
+      "bytes": 3950
+    },
+    {
+      "source_path": "skills/avoid-ai-writing/scripts/sync-plugin-skill.sh",
+      "sha256": "efa878cb2af65f1e4846bf02b83a427429719338f02df92b56d4034782699653",
+      "source_git_blob_sha": "2f1e76a69c5a1798fffce45a1d8393f15091a0f6",
+      "source_git_mode": "100755",
+      "bytes": 1853
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

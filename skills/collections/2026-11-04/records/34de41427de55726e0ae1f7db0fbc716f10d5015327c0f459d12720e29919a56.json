@@ -1,0 +1,95 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/capacity-planner/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/capacity-planner/SKILL.md",
+  "source_path": "skills/capacity-planner/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:38:39.214659+00:00",
+  "source_git_blob_sha": "79fa91d99aea6e86d569e53f1765dd64485d14b1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "capacity-planner",
+  "description": "Use when sizing an ops or support team, building a headcount plan or checking utilization risk. Models queues with Erlang C in capacity_modeler.py, analyzes utilization with utilization_analyzer.py and orders hires with hiring_sequencer.py.",
+  "sha256": "178cd8d2c68ea680b2b612f43c84ce4050e5a4014766c1ba024c4f93b3173a3b",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/capacity-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/capacity-planner/assets/capacity_brief_template.md",
+      "sha256": "191830253eda83a951401f9c573970f6fa59fb5ea4b798c704301f8ce3b27f26",
+      "source_git_blob_sha": "fc322bd1f97deb89c4ff72b3626d05793ddb810d",
+      "source_git_mode": "100644",
+      "bytes": 4984
+    },
+    {
+      "source_path": "skills/capacity-planner/references/capacity_anti_patterns.md",
+      "sha256": "28883aa6550a36ca2d99b89a269c3a77509f86b9e91c0f78bddec1d42f458e26",
+      "source_git_blob_sha": "e52cfce896c6ba5f601856b9dac695115736eacc",
+      "source_git_mode": "100644",
+      "bytes": 9049
+    },
+    {
+      "source_path": "skills/capacity-planner/references/ops_workforce_planning_canon.md",
+      "sha256": "c71cd9790ad04a34554f2d6645854273010acfc05447a689e4c551cd5a4bced8",
+      "source_git_blob_sha": "eba3c3d3d0db2cbed3a63f17219e0e8bad6fa8fb",
+      "source_git_mode": "100644",
+      "bytes": 6317
+    },
+    {
+      "source_path": "skills/capacity-planner/references/queueing_theory_canon.md",
+      "sha256": "43635f8c6a0b7734ac45c31c1e88ebbae91ca4273043d468418604c75608e22e",
+      "source_git_blob_sha": "155bd6b14998ef85b1b3ae25622db584a3121d46",
+      "source_git_mode": "100644",
+      "bytes": 5981
+    },
+    {
+      "source_path": "skills/capacity-planner/scripts/capacity_modeler.py",
+      "sha256": "163becde11f95ab8693f150c6191abebeb5e8165e17adc39001b8f52fb161162",
+      "source_git_blob_sha": "d15f13edbaec3df983f3f261d7dbc62364ce76a6",
+      "source_git_mode": "100644",
+      "bytes": 16385
+    },
+    {
+      "source_path": "skills/capacity-planner/scripts/hiring_sequencer.py",
+      "sha256": "36621f2b7e4827632f2e111e071466f909fe1227223e48473567a96758c8afbd",
+      "source_git_blob_sha": "0d8d126bc375108098f59be729214064acd40ccf",
+      "source_git_mode": "100644",
+      "bytes": 12501
+    },
+    {
+      "source_path": "skills/capacity-planner/scripts/utilization_analyzer.py",
+      "sha256": "84cd4b10609f02d84039755c2f75265f041ac2bc8f374d8f3393294068b91c12",
+      "source_git_blob_sha": "ede1a87f5583121abb7870c26c9cce502a07741b",
+      "source_git_mode": "100644",
+      "bytes": 9906
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

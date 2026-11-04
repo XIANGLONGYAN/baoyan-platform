@@ -1,0 +1,76 @@
+{
+  "id": "lgili/skillex@522ee1027dd973f7a43821397a778ad7da7b5f42:skills/web-scraper/SKILL.md",
+  "repository": "lgili/skillex",
+  "source_url": "https://github.com/lgili/skillex/blob/522ee1027dd973f7a43821397a778ad7da7b5f42/skills/web-scraper/SKILL.md",
+  "source_path": "skills/web-scraper/SKILL.md",
+  "source_commit": "522ee1027dd973f7a43821397a778ad7da7b5f42",
+  "retrieved_at": "2026-11-04T16:37:56.863548+00:00",
+  "source_git_blob_sha": "78eb009b2c95e225c5ec875f908a3bcaec5ffbe9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management",
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Web Scraper",
+  "description": "Fetch and extract structured content from any public web page — no API key or external service required. Extracts clean text, tables (as CSV/Markdown), links, headings, and image metadata using Python stdlib plus optional beautifulsoup4. Activates when you say 'scrape this page', 'extract content from URL', 'fetch web page content', 'get data from website', 'parse HTML from URL', or 'extract table from web page'.",
+  "sha256": "25425aa1e4b382108d4c1b8c14b9e5b2fe14acd63b3a33bba2c48bedb62f2edd",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lgili/skillex/522ee1027dd9/skills/web-scraper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/web-scraper/references/html-extraction.md",
+      "sha256": "d50f1cd642cdcf964fbac98527485bbcbf2ea50c59c64f8dcf5efc888ef30092",
+      "source_git_blob_sha": "9d98969b6216884db8f7a1de645141aac10a885c",
+      "source_git_mode": "100644",
+      "bytes": 3585
+    },
+    {
+      "source_path": "skills/web-scraper/references/scraping-ethics.md",
+      "sha256": "c386570118d0e3a832d03041c0ac64afa1fc6eaa49a51d5ef9f1c3842b21e1b8",
+      "source_git_blob_sha": "85ab49f8472877d2c6d25b5033f566abcd4bc972",
+      "source_git_mode": "100644",
+      "bytes": 3282
+    },
+    {
+      "source_path": "skills/web-scraper/scripts/web_scrape.py",
+      "sha256": "b407053011452fea139edbc542e96e5f4d8dce9b68c28efc4ebf489a19c7fec9",
+      "source_git_blob_sha": "6edc11313755139293a10073774c0cedbaea904e",
+      "source_git_mode": "100644",
+      "bytes": 7481
+    },
+    {
+      "source_path": "skills/web-scraper/scripts/web_scrape_table.py",
+      "sha256": "0d9aeb843256a6089c01944c4719e4feb46efc7fbc7d118d746d8dd45ba02eae",
+      "source_git_blob_sha": "c8764d454507590a1468cd064facbce7e3193f7b",
+      "source_git_mode": "100644",
+      "bytes": 5739
+    },
+    {
+      "source_path": "skills/web-scraper/skill.json",
+      "sha256": "cd7cff81a52e7da5de7df97e2a2e6c57f3c77eec63c8fde5e2c59f236740098f",
+      "source_git_blob_sha": "4f56b343487df81305ee60a0761b87d2e66049fd",
+      "source_git_mode": "100644",
+      "bytes": 1082
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "SipengXie2024/superpower-writing@cb503ce81b6b0d7daef4ee987c2be0d8ab884b96:skills/scientific-schematics/SKILL.md",
+  "repository": "SipengXie2024/superpower-writing",
+  "source_url": "https://github.com/SipengXie2024/superpower-writing/blob/cb503ce81b6b0d7daef4ee987c2be0d8ab884b96/skills/scientific-schematics/SKILL.md",
+  "source_path": "skills/scientific-schematics/SKILL.md",
+  "source_commit": "cb503ce81b6b0d7daef4ee987c2be0d8ab884b96",
+  "retrieved_at": "2026-11-04T18:31:55.868797+00:00",
+  "source_git_blob_sha": "04a4a82719895e010fb2a479e0f2a513b8ebce71",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:citation management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scientific-schematics",
+  "description": "Generate raster figure PNGs (architecture diagrams, pipelines, concept art, graphical abstracts) through the local Codex CLI's built-in image tool (gpt-image-2), under a six-section prompt contract with three-attempt selection and a targeted edit loop. Use when the user wants an image-model figure, says 生图 / 用 AI 出一张架构图 / 先出几个方向看看, prefers a polished PNG, or wants layout drafts to pick from before a TikZ rendition. Data plots go to scientific-visualization; routine vector diagrams default to tikz-figures.",
+  "sha256": "4740cdd835901838969060435726d945ce2d2ec9f1ff8f52bd7ab088465f40d1",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/SipengXie2024/superpower-writing/cb503ce81b6b/skills/scientific-schematics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scientific-schematics/references/prompt-contract.md",
+      "sha256": "19fdb354937ee692e6ee54ed1ad917fdab833973d8eff253a88894d2e64089fb",
+      "source_git_blob_sha": "c4aeb8c3a07aaf996042abb72db8d58d823cd2fb",
+      "source_git_mode": "100644",
+      "bytes": 11127
+    },
+    {
+      "source_path": "skills/scientific-schematics/references/style-pastel-ml.md",
+      "sha256": "131092c33d3dd8b424d8e7174c2aa820217ba4be92352eac3933f4e86659762e",
+      "source_git_blob_sha": "fdbcb3e94affe8da2cdc98e138aedbf0a85ba151",
+      "source_git_mode": "100644",
+      "bytes": 9492
+    },
+    {
+      "source_path": "skills/scientific-schematics/scripts/imagegen.py",
+      "sha256": "99b1cda669117327bf361221e4d2d0b1035d5b1a11694a5a32eb73f2a78c8afd",
+      "source_git_blob_sha": "aeeac99c179190df64b9b0a3d71cd1f35cd22f65",
+      "source_git_mode": "100755",
+      "bytes": 8333
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

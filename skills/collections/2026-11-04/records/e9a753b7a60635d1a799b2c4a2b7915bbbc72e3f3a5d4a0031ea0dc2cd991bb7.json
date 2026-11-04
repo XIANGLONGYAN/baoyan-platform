@@ -1,0 +1,313 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:telegram-telethon/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/telegram-telethon/SKILL.md",
+  "source_path": "telegram-telethon/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:30:51.926193+00:00",
+  "source_git_blob_sha": "5a508b1d481fc35926d7bb63f3dece335b605b37",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "telegram-telethon/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "telegram-telethon/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "telegram-telethon",
+  "description": "This skill should be used for comprehensive Telegram automation via Telethon API. Use for sending/receiving messages, monitoring chats, running a background daemon that triggers Codex sessions, managing channels/groups, and downloading media. Triggers on \"telegram daemon\", \"monitor telegram\", \"telegram bot\", \"spawn Codex from telegram\", or any Telethon-related request. IMPORTANT - use the draft command for \"драфт/draft\", use send for \"отправь/send\"; if ambiguous, ASK before sending.",
+  "sha256": "5070588a63cf7bc0f1f29298fab4d4303881e02fbf94579dcacddb11de6e1dc3",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/telegram-telethon/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "telegram-telethon/.claude-plugin/plugin.json",
+      "sha256": "52be690c60563145d8ea974b63a60b0dd329fd58d2d10104ec73f6858a451e17",
+      "source_git_blob_sha": "d6ae77875c456640745aeb465d8c4bb6d386b96a",
+      "source_git_mode": "100644",
+      "bytes": 299
+    },
+    {
+      "source_path": "telegram-telethon/.gitignore",
+      "sha256": "ce550b6fba9a00c8895edf1e68494f309519f432455607b9cb92e33063967a48",
+      "source_git_blob_sha": "f933fed10f07f1d5d4efb1fa29df3fe92eda46fa",
+      "source_git_mode": "100644",
+      "bytes": 167
+    },
+    {
+      "source_path": "telegram-telethon/pyproject.toml",
+      "sha256": "f1cf737bf09eb4b842ed6b917eaa2359f023ab88d25a538737fa9f23570ce9e8",
+      "source_git_blob_sha": "adcc4269c6d8713296eb236df72cd84baf781506",
+      "source_git_mode": "100644",
+      "bytes": 1087
+    },
+    {
+      "source_path": "telegram-telethon/scripts/tg.py",
+      "sha256": "eb882ab780aad8fecfe055267ab689e86fe48776806a1d7cf28deae8413a2da6",
+      "source_git_blob_sha": "80cb9fdfb08505b99a8dd27cb055b313352dc5d9",
+      "source_git_mode": "100755",
+      "bytes": 37885
+    },
+    {
+      "source_path": "telegram-telethon/scripts/tgd.py",
+      "sha256": "fb5198799c7239dd27e57eef55ed63c278ac315f9dd7ec141a28eee0f8ff816d",
+      "source_git_blob_sha": "98440e31b8a40cd746e6790ebb448d9970c66247",
+      "source_git_mode": "100755",
+      "bytes": 3034
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/__init__.py",
+      "sha256": "ecf1355695086c9ca3b4913456f0eb9ea53a03a7798c846fcb2c2b3f7a96138d",
+      "source_git_blob_sha": "2dd24ca4a74235d1184fd5dd6cc1d48035f4f820",
+      "source_git_mode": "100644",
+      "bytes": 385
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/core/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/core/auth.py",
+      "sha256": "d486d4f561e02754194f4548e7e3f2a36d0f9b32500c02fe163d7daa2df62fe2",
+      "source_git_blob_sha": "58b31ddc6d09b3c04951a919133c29487e1313ca",
+      "source_git_mode": "100644",
+      "bytes": 10005
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/core/config.py",
+      "sha256": "80661ddb29ac4812dbdd39aa4a58575e350ba65db2467c9784a7a1c67ee1a269",
+      "source_git_blob_sha": "ebab20e5834f81eeb9745cc4b7f50dd62e32311c",
+      "source_git_mode": "100644",
+      "bytes": 8839
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/daemon/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/daemon/claude_bridge.py",
+      "sha256": "e85e52b24364121d851100e57c15c183e88438e6928d8386f8029a7ffdf8a6eb",
+      "source_git_blob_sha": "31237d50f8971a90fc4c3d46adc3d6af4c1899b9",
+      "source_git_mode": "100644",
+      "bytes": 9590
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/daemon/handlers.py",
+      "sha256": "d83102d6365ae5ba6a592ffb0b8da3f66d2ec3f7b6808e69fe9fec09421c0fd9",
+      "source_git_blob_sha": "498b0ed0bf4978d0be65e710cc29474b2fe487fd",
+      "source_git_mode": "100644",
+      "bytes": 8713
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/daemon/runner.py",
+      "sha256": "8a917a33006317b25eaa6c847fef74ad95c7d437d497f9141d5e42828e2f13a4",
+      "source_git_blob_sha": "d6ddb69ba502bf1672fea1c1266e9cba7d11f925",
+      "source_git_mode": "100644",
+      "bytes": 8913
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/modules/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/modules/lint.py",
+      "sha256": "caba1d432de1996a37e9a4fd51c99b906c7d2bbbf9a3acaa6a546186050ae17f",
+      "source_git_blob_sha": "73ad84c24d369fd970b2880a51205f43b75db7de",
+      "source_git_mode": "100644",
+      "bytes": 5305
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/modules/markdown.py",
+      "sha256": "0c245ed82bb6d77b77f0fe6ee06c4c22f57845d1304c5d04ad1219298b499cf3",
+      "source_git_blob_sha": "5d474dfdf1a4e6ad597172f58b5b7a6d5aaa8819",
+      "source_git_mode": "100644",
+      "bytes": 1961
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/modules/media.py",
+      "sha256": "5da45edf95013d3df7954a6aca592e82b1f22bc6918551d2be9b2e3aed878eb6",
+      "source_git_blob_sha": "4a69b5af0526aefa531aa44a42bb0025492edf71",
+      "source_git_mode": "100644",
+      "bytes": 13583
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/modules/messages.py",
+      "sha256": "093f3613f607c40cda0fee77be25c5d971e83df715bc5f15646a2d93a2f76cc3",
+      "source_git_blob_sha": "a808041f4e0cb1011bf18f274b58232625942464",
+      "source_git_mode": "100644",
+      "bytes": 22794
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/modules/publish.py",
+      "sha256": "16d2bee3d6d6d19caec22ab8c7567e36d0244761504574fb786d6c0d35abdbaa",
+      "source_git_blob_sha": "06444ed1d8cdf8b43a56f7ef62b47adf4e5a90c0",
+      "source_git_mode": "100644",
+      "bytes": 19531
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/modules/schedule.py",
+      "sha256": "5c8ad63d0bc5dfc916318f461ff1ad615d97cbcabc6140eb46f53230b5619e33",
+      "source_git_blob_sha": "803a0af45bba22fdd725eb9817ec68a5010a1940",
+      "source_git_mode": "100644",
+      "bytes": 2143
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "telegram-telethon/src/telegram_telethon/utils/formatting.py",
+      "sha256": "902f897c55960dec80af58916b439b00f0ef19b64f9c94472dce745cd3a46993",
+      "source_git_blob_sha": "54540ccb0a9b6c2b6682305791ab039a0204b35e",
+      "source_git_mode": "100644",
+      "bytes": 5203
+    },
+    {
+      "source_path": "telegram-telethon/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "telegram-telethon/tests/conftest.py",
+      "sha256": "3c6afeeb2e8b0af4d9d52fcfb4e3eef089454bb4d49da82cf926ae14ef4d263d",
+      "source_git_blob_sha": "5b43ec71b8d33baa32864afc6b1c531697d59d40",
+      "source_git_mode": "100644",
+      "bytes": 2319
+    },
+    {
+      "source_path": "telegram-telethon/tests/integration/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_auth.py",
+      "sha256": "25f67754cd0feda2854f929dd766b0fa2da1cb16b235183023bb80b3bcba7089",
+      "source_git_blob_sha": "2c09687a4e218eabb6cee2e17ddd1a128944a15f",
+      "source_git_mode": "100644",
+      "bytes": 7200
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_claude_bridge.py",
+      "sha256": "9b5adcda5354f2d463ad540745f10405fe585fa3bdd7c8aa277f1577358fe744",
+      "source_git_blob_sha": "b4b300685271c252af97794eabde1a235ac7e37b",
+      "source_git_mode": "100644",
+      "bytes": 9787
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_config.py",
+      "sha256": "8b5bdfda8ab245bb3c54a2e49404a4e88a3d458c09f8d70e4a1f5ae956ae362b",
+      "source_git_blob_sha": "3d33c06039160b12c97d9f771de9befd37114c57",
+      "source_git_mode": "100644",
+      "bytes": 6749
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_daemon_handlers.py",
+      "sha256": "f30607db21d867f725aa93d072398b3b0ad23d5dd42dffb1dcb24cd05349c775",
+      "source_git_blob_sha": "f1b22f503cef0db2624c25d61ab56b910436e09f",
+      "source_git_mode": "100644",
+      "bytes": 9231
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_drafts.py",
+      "sha256": "13fdabc1305fc8da50ac2dc0538ae02adf3d392ed09eac4df40bb5a25932ce2c",
+      "source_git_blob_sha": "b7b0c617a38a1460bcc78aa2d5f9cbdb8853649f",
+      "source_git_mode": "100644",
+      "bytes": 6833
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_formatting.py",
+      "sha256": "b7b292dcdd969621cbd6c01ff242f35ccf523ee155d3404c635a49d71caa8bf3",
+      "source_git_blob_sha": "8d75f5a779347d46e43556c22f202eb139fc4af7",
+      "source_git_mode": "100644",
+      "bytes": 9593
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_lint.py",
+      "sha256": "20ad4b8d22b994cd90a828dad96ebd3d0559c77aa0c4ebbc73a4d214a7d764c8",
+      "source_git_blob_sha": "752158146a9276e0d1c63e4a150bbaad70d2d0d9",
+      "source_git_mode": "100644",
+      "bytes": 5448
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_markdown.py",
+      "sha256": "7124f48bd9303d1d6d2f574606c6f8f59e7a5fa618bf1b02230082f210291966",
+      "source_git_blob_sha": "e4476d05260c5bd485e39d2183ce461f5776e646",
+      "source_git_mode": "100644",
+      "bytes": 3859
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_media.py",
+      "sha256": "fdd08d44bc035125202989de146195382f4a203e05ff24bb37c1cc9057ec609a",
+      "source_git_blob_sha": "dca738fd4681cd35a059c6738e7b64f2a22d3aa8",
+      "source_git_mode": "100644",
+      "bytes": 14654
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_messages.py",
+      "sha256": "414e8b2e10589873cd5308e28e5dca6e620ce4edbedbdb3ad39f2fa6a9b13702",
+      "source_git_blob_sha": "ab393e6f9865ec873b2a6f96aaceb4a58017fdd1",
+      "source_git_mode": "100644",
+      "bytes": 17663
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_publish.py",
+      "sha256": "a571dde85c8b7fd70cce99ac1a34896d315e7bec0fc163fb4502b0f66f685072",
+      "source_git_blob_sha": "6608de0b010d132c70c2f410aa03a621494141c4",
+      "source_git_mode": "100644",
+      "bytes": 20818
+    },
+    {
+      "source_path": "telegram-telethon/tests/unit/test_schedule.py",
+      "sha256": "ac4d74889e24c19ab1ddba65430aa2bcd24c41c77f21652bc2f40c681d371ec6",
+      "source_git_blob_sha": "449eb6242e8b7ee767d719fdac59885900dcb74f",
+      "source_git_mode": "100644",
+      "bytes": 3524
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

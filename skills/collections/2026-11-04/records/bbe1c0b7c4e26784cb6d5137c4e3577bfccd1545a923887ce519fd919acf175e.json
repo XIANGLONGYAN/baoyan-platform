@@ -1,0 +1,150 @@
+{
+  "id": "proyecto26/slides-ai-plugin@1f8505f3a89e6cafd863ebbd0ed8b465db4f3820:skills/pptx-slides/SKILL.md",
+  "repository": "proyecto26/slides-ai-plugin",
+  "source_url": "https://github.com/proyecto26/slides-ai-plugin/blob/1f8505f3a89e6cafd863ebbd0ed8b465db4f3820/skills/pptx-slides/SKILL.md",
+  "source_path": "skills/pptx-slides/SKILL.md",
+  "source_commit": "1f8505f3a89e6cafd863ebbd0ed8b465db4f3820",
+  "retrieved_at": "2026-11-04T15:39:57.326253+00:00",
+  "source_git_blob_sha": "ac70ccb7700d40ac413f1a7c8b0f8ae24c93004b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 44,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx-slides",
+  "description": "Used when the user asks to \"create a PowerPoint\", \"generate PPTX slides\", \"make a PowerPoint presentation\", \"build a .pptx deck\", \"create editable slides\", \"PptxGenJS\", \"editable presentation\", \"corporate deck\", \"slide deck for sharing\", or when the output format is PPTX for any presentation task. Also triggers on \"export to PowerPoint\", \"pitch deck PPTX\", \"offline presentation\", or when the context implies an editable/corporate format. Generates OOXML-compliant .pptx files with PptxGenJS, precise layout, text measurement, and overlap validation.",
+  "sha256": "4c1ca1d988aa8040826fcd5382ee04ef7e9c9fb4b2345f67cfe780d2e731d323",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/proyecto26/slides-ai-plugin/1f8505f3a89e/skills/pptx-slides/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pptx-slides/references/pptxgenjs-helpers.md",
+      "sha256": "00991e728ec370a33195b580a4c5a1ee4e9b5c22b4f7fbf77da76cd3d759b3ea",
+      "source_git_blob_sha": "5d6a0e044fbe1e2d4fd4f27563a2b89b48657a65",
+      "source_git_mode": "100644",
+      "bytes": 12008
+    },
+    {
+      "source_path": "skills/pptx-slides/references/slide-patterns.md",
+      "sha256": "d8ab57f03f0accc47651b242101cd34f7a484b57a53f383689acfbd55557af40",
+      "source_git_blob_sha": "2b03d062be10eb12b96d538ed0872cbb3d08c90a",
+      "source_git_mode": "100644",
+      "bytes": 10895
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/.gitignore",
+      "sha256": "dba27c31aad935787bb275c3e5e4e957708f15386de599eff1db476022cd7e4c",
+      "source_git_blob_sha": "b512c09d476623ff4bf8d0d63c29b784925dbdf8",
+      "source_git_mode": "100644",
+      "bytes": 12
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/code.ts",
+      "sha256": "6c919181b9d84105480549af6624ce33f3541aa2cd644a43c3f4db71ef4db2ea",
+      "source_git_blob_sha": "9cd4bae497832a0d4bd616cb9bff2726c24cfa1b",
+      "source_git_mode": "100644",
+      "bytes": 2513
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/decorative.ts",
+      "sha256": "2d42f04f6b2c76fd7327ff6cea7523c8b5f52d29ef2f348b7d23f9593e4a75e7",
+      "source_git_blob_sha": "9b4142a00fae804995041b73c0166dde832baf6c",
+      "source_git_mode": "100644",
+      "bytes": 2955
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/image.ts",
+      "sha256": "e532b7fe588d035260294c5c3b6531b8a1e10e8e7ea8c38c9ce240061d0eced7",
+      "source_git_blob_sha": "f6365f69d9990f6662fc2e9abfcf40610c1564e4",
+      "source_git_mode": "100644",
+      "bytes": 9294
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/layout.ts",
+      "sha256": "c4cc6726279781cda513d4d14da22dbfebe0c496afb287bd79fb1a3919a940f1",
+      "source_git_blob_sha": "0657006f5326dbbcf20f3c5319c0bb922b56ce85",
+      "source_git_mode": "100644",
+      "bytes": 18575
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/layout_builders.ts",
+      "sha256": "1c6051f06fd46b7eeebdb3c098df40e59b183b8ebebbd42216a280e1bb57b8c0",
+      "source_git_blob_sha": "b6487048ce73ac0b9ac9ac411cbfccff4eab75b7",
+      "source_git_mode": "100644",
+      "bytes": 14967
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/main.ts",
+      "sha256": "6e1712e0fc77a92ee8aa92ef4a4a728418e98a5f388229e0ec504761874c8d17",
+      "source_git_blob_sha": "9b807768d9d222d75f748bc7656dfe7e3a5ff21b",
+      "source_git_mode": "100644",
+      "bytes": 3372
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/svg.ts",
+      "sha256": "9ee0d5b3477c7043f170f1f0254c74b0c8380922191aaf7239694d02fa919234",
+      "source_git_blob_sha": "eff1a273f95c1b1d9dffff92767f6e1d3346afde",
+      "source_git_mode": "100644",
+      "bytes": 877
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/text.ts",
+      "sha256": "36506bb973589d8498f213352153b3ff10e2b140d3acef46df9e4c101ba1fffb",
+      "source_git_blob_sha": "ede058ae5ac43ddb4d98e417823a48393a1f008c",
+      "source_git_mode": "100644",
+      "bytes": 21691
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/theme.ts",
+      "sha256": "6985bc7a1b48810b539617fe60479a40925f5bf05eb2a0f08973d9cedced73f3",
+      "source_git_blob_sha": "a4a71d889a436df0461210dfbc4d44909b8113e1",
+      "source_git_mode": "100644",
+      "bytes": 5927
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/tsconfig.json",
+      "sha256": "77c55bb169da67cf9d878e31aa518854b5825c95cd761c5e4930d4fbb5171522",
+      "source_git_blob_sha": "8cee3b85f4f9270ed2eaa869b200999a8718847b",
+      "source_git_mode": "100644",
+      "bytes": 324
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/types.ts",
+      "sha256": "23c71b04b2588c30c9f39d0352e205d519e7f364bd5ca93c36b47b4dedf7d31e",
+      "source_git_blob_sha": "8cc666423745e847888abf69e9864c59d43c7478",
+      "source_git_mode": "100644",
+      "bytes": 7340
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/util.ts",
+      "sha256": "dfc03bc0839c3a2aa8fd8e20632969dbff59535736b393adf94918abcda8c4f1",
+      "source_git_blob_sha": "4fa62397e31068247f2bddb4716b6cd5eef0b874",
+      "source_git_mode": "100644",
+      "bytes": 954
+    },
+    {
+      "source_path": "skills/pptx-slides/scripts/validation.ts",
+      "sha256": "ccf669ce6f46b42873da05be6a959bd0e00ed01842a264677e1e8498f27c382e",
+      "source_git_blob_sha": "f11836d67bf1f221039a6d3d93193fbf73923f14",
+      "source_git_mode": "100644",
+      "bytes": 2922
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

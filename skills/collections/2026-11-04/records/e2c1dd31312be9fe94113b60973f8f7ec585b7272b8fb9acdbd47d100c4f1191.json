@@ -1,0 +1,61 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:telegram-post/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/telegram-post/SKILL.md",
+  "source_path": "telegram-post/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:30:49.672832+00:00",
+  "source_git_blob_sha": "898c646070f16386b28b6059a216988de0ccd579",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "telegram-post/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "telegram-post/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "telegram-post",
+  "description": "Create, preview, and send formatted Telegram posts from draft markdown files. Use when the user asks to draft a Telegram channel post, preview a draft before sending, or publish a draft from Channels/*/drafts/ to saved messages or a channel. Triggers on \"post to Telegram\", \"send to saved messages\", \"publish draft\", \"telegram post\".",
+  "sha256": "5f204508b52129a5d0eee1808e68af3e62a7b662ea980054df08ce602fbf15ba",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/telegram-post/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "telegram-post/.claude-plugin/plugin.json",
+      "sha256": "cee051a37ee7cd57290cc26dd65ff8b6f4fb577c045395ade166016e0eea018c",
+      "source_git_blob_sha": "705aa32367f58ba2edd164bb75ca8f27e5dedef2",
+      "source_git_mode": "100644",
+      "bytes": 188
+    },
+    {
+      "source_path": "telegram-post/scripts/post.py",
+      "sha256": "39a6ce823b52d7145cdd8de4fc7529b91dce30195157eff9715569fca361dd23",
+      "source_git_blob_sha": "401af10915fd896a6bfdefa6bad26363ad672c6e",
+      "source_git_mode": "100755",
+      "bytes": 22168
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

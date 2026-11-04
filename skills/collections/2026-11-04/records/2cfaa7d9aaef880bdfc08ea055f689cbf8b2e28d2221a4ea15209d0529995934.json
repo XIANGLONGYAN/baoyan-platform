@@ -1,0 +1,107 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:markdown-html/md-review/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/markdown-html/md-review/SKILL.md",
+  "source_path": "markdown-html/md-review/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:11:27.520333+00:00",
+  "source_git_blob_sha": "26e18d80e2692fe0b3c116b17ef5cf6456883b14",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "md-review",
+  "description": "Pre-publication quality gate for authored Markdown — heading structure, on-disk link resolution, readability, accessibility, terminology. Use when reviewing docs before publishing, wiring a docs CI gate, or auditing a Markdown corpus.",
+  "sha256": "f2b79ce9513bbd74b7359e8a14792d78ece390dcdce1b47213c25b22ca91b0ad",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/markdown-html/md-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "markdown-html/md-review/assets/review_report_template.md",
+      "sha256": "68ec44ce781b9c6010faf2771fb6a4f33322805900a9f8f17266ca94896bc0c6",
+      "source_git_blob_sha": "294c5f0136d53c14d2b5b6bd11d16afbfa5cb5d1",
+      "source_git_mode": "100644",
+      "bytes": 4406
+    },
+    {
+      "source_path": "markdown-html/md-review/assets/sample_article.md",
+      "sha256": "cb5322d5e71c753d67504f4a8f84240ecf4270a66c1c8cd600b6079af408bd84",
+      "source_git_blob_sha": "75e21aa7009eb0496d0e88e775e1f6199fee1281",
+      "source_git_mode": "100644",
+      "bytes": 2417
+    },
+    {
+      "source_path": "markdown-html/md-review/assets/sample_article_clean.md",
+      "sha256": "64a62c0e7e19ec3f1bd27f2f9ce7744deb457513976ce368d0ab8e778871bbd2",
+      "source_git_blob_sha": "9e2520c97e2b8babb88807497c122e806d39f4a9",
+      "source_git_mode": "100644",
+      "bytes": 1838
+    },
+    {
+      "source_path": "markdown-html/md-review/assets/sample_review_config.json",
+      "sha256": "780b3e65cf5a44fb51617238661a499c9b097e5fde41cf6a98e045ca6ae980d7",
+      "source_git_blob_sha": "cc69b684b1559069f4d7b0f261e91e52d9c98f40",
+      "source_git_mode": "100644",
+      "bytes": 2409
+    },
+    {
+      "source_path": "markdown-html/md-review/references/readability-accessibility-and-terminology.md",
+      "sha256": "0c6578df94f89b2ee5fc365d1f8fd22b368ad5c55a850a85c66ee8ed1f8553bf",
+      "source_git_blob_sha": "c19c067ad6c6a6c34d6a7edbb22337a1cb49c4ee",
+      "source_git_mode": "100644",
+      "bytes": 18132
+    },
+    {
+      "source_path": "markdown-html/md-review/references/review-rulebook-and-severity-model.md",
+      "sha256": "0cdb8ade64bbfb243de44926ad372e861982bf90ab54e0655396bcbc7124c65f",
+      "source_git_blob_sha": "ffa74015f40fc8f262e3638bad93c23baa96b5de",
+      "source_git_mode": "100644",
+      "bytes": 21016
+    },
+    {
+      "source_path": "markdown-html/md-review/scripts/link_checker.py",
+      "sha256": "f1a7a0c924c8710fb604f271750887d44cb8ecb25f992b038896b21349461d26",
+      "source_git_blob_sha": "65068fe50b32a915d80c3c9365a38c0c756d576b",
+      "source_git_mode": "100644",
+      "bytes": 12217
+    },
+    {
+      "source_path": "markdown-html/md-review/scripts/md_review_gate.py",
+      "sha256": "900313f88cc7b43d8f7bccc647bde765bc83697f9c92042505fba1403e2062bd",
+      "source_git_blob_sha": "437c02dd0bbb5e494e3e85c6ec157a89ae78aa8e",
+      "source_git_mode": "100644",
+      "bytes": 16154
+    },
+    {
+      "source_path": "markdown-html/md-review/scripts/readability_scorer.py",
+      "sha256": "abc6edd887514ef929bfd0a5afc424f3f8246df79cf287ed3a1f4a433e15c761",
+      "source_git_blob_sha": "3c91a57c8356882437086ad8c15dbc17e152b5f1",
+      "source_git_mode": "100644",
+      "bytes": 14468
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

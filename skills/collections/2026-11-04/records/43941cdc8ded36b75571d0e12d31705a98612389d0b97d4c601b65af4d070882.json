@@ -1,0 +1,165 @@
+{
+  "id": "curiositech/port-daddy@ab50e228e16cbb974797044802c1e82b51cb2a85:docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/SKILL.md",
+  "repository": "curiositech/port-daddy",
+  "source_url": "https://github.com/curiositech/port-daddy/blob/ab50e228e16cbb974797044802c1e82b51cb2a85/docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/SKILL.md",
+  "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/SKILL.md",
+  "source_commit": "ab50e228e16cbb974797044802c1e82b51cb2a85",
+  "retrieved_at": "2026-11-04T16:36:51.138624+00:00",
+  "source_git_blob_sha": "01e9884bd8b6e597c6f6a5bb4e5ebbdb64b67dbc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "semantic-conflict-prediction",
+  "description": "AST-based semantic conflict prediction for multi-agent coding environments. Uses tree-sitter to parse code into ASTs, extract symbol-level claims, build dependency graphs, and predict conflicts BEFORE they happen -- at work-assignment time, not merge time. The key insight: git's textual merge is necessary but not sufficient. Two changes can merge cleanly and break the program. This skill covers tree-sitter fundamentals, symbol-level claims, dependency graph construction, conflict prediction algorithms, and integration with Port Daddy or similar coordination daemons. NOT FOR: textual merge conflict resolution (use git skills), linting or formatting (use static analysis tools), runtime verification of invariants (use runtime-verification-for-agents), or general multi-agent orchestration (use multi-agent-coordination).",
+  "sha256": "6e3f7d5514053d2e7e8a6e5359adaee64b24d5f483cc33733d65c4d353fce39e",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/curiositech/port-daddy/ab50e228e16c/docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/CHANGELOG.md",
+      "sha256": "6133b0399e6b31ca5bc52db36068a89e2703e6109f13415bd093027fa5414200",
+      "source_git_blob_sha": "524496e0e5d6d51fa477a0b95d300045ca98bcad",
+      "source_git_mode": "100644",
+      "bytes": 941
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/affordance-scorecard.json",
+      "sha256": "f789093b7170a1b4278947d60cf6a9c5f3ea9de08e55212dd2ace7596cdac683",
+      "source_git_blob_sha": "2c7ab5aa0dcc87a32a002308d1e00bc32e24321a",
+      "source_git_mode": "100644",
+      "bytes": 788
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/diagrams/01_flowchart_decision-points.md",
+      "sha256": "7ca25ac6712679c3d60bb7a551f156ade6b588b0d8bfdab7fe1015c7882b0495",
+      "source_git_blob_sha": "af71140a90599deb710b15cfbdf5c96c7c7050e9",
+      "source_git_mode": "100644",
+      "bytes": 709
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/diagrams/INDEX.md",
+      "sha256": "afec57f92c52b9b07a68c107a15954e3ca3ccb051d4efd99a2bb6bd43586d409",
+      "source_git_blob_sha": "1e629152dde43bfedf2c9505284e2fcb964ebb64",
+      "source_git_mode": "100644",
+      "bytes": 2275
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/diagrams/research-s05-parse-and-trace-a-declared-symbol-claim-ascii-conversion.md",
+      "sha256": "a8a41b3316e64ee19897052f6b109fcb85b6bc64469ad83f10df0be38e609f4c",
+      "source_git_blob_sha": "b94844b9312f089483b6b556267bf9de1f42edd5",
+      "source_git_mode": "100644",
+      "bytes": 516
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/diagrams/research-s06-conflict-candidates-not-semantic-verdicts-ascii-conversion.md",
+      "sha256": "4922a0416d1610abbd7f7170ea7f3c673899b860fc672c899ad1006b45ae94b9",
+      "source_git_blob_sha": "f020e72036a8a3d33ba7bf8fc5b483262e4c7462",
+      "source_git_mode": "100644",
+      "bytes": 567
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/diagrams/research-s07-claim-submission-and-parse-failure-boundary-ascii-conversion.md",
+      "sha256": "272f61ea701e37f7aa93de120946d30af45e09df300bd465afb7766811b7d39a",
+      "source_git_blob_sha": "d5ce6a416e867c1d49ee9255dff9aa2a8424b1d3",
+      "source_git_mode": "100644",
+      "bytes": 695
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/diagrams/research-s08-conflict-evidence-pipeline-ascii-conversion.md",
+      "sha256": "8b9d7900c3f7e4600b9175ef3741614280585a5162863aa52f92cc8deec752be",
+      "source_git_blob_sha": "5bee713f49553451fa0f4255a8edc8a25c9627b9",
+      "source_git_mode": "100644",
+      "bytes": 462
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/diagrams/research-s09-trust-boundary-for-conflict-enforcement-ascii-conversion.md",
+      "sha256": "b94fc7ff6eda53c032dcc8ec8f06f6770898e1f7ec6689f35b013ca66bd31502",
+      "source_git_blob_sha": "b789db0a14908b95b8453638d1018c6a5dc6eb2d",
+      "source_git_mode": "100644",
+      "bytes": 450
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/diagrams/research-s10-candidate-claims-have-an-evidence-path-ascii-conversion.md",
+      "sha256": "2d568502a960bfe460e82f7b5f549030a4407335b9a3c498c25303e3820eb947",
+      "source_git_blob_sha": "aab72e9bbeeceb0359d9792a7ab8b46026903e2a",
+      "source_git_mode": "100644",
+      "bytes": 370
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/diagrams/research-s11-conflict-overview-with-unknown-path-rewrites-existing-mermaid.md",
+      "sha256": "efb764878723f480db412a1b4348992d4ffb6c1a6540921860e4fb3d5664cee7",
+      "source_git_blob_sha": "675455d516d5b5371f1e8668ef4a4b4e65137b75",
+      "source_git_mode": "100644",
+      "bytes": 592
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/diagrams/research-s12-claim-granularity-and-declared-edit-surface.md",
+      "sha256": "6832b34d00d3c27c341c142475333a58c7881b03ba18f5fdf3bc2c993d3acbf4",
+      "source_git_blob_sha": "edc11bb3aa512841008b57f09a3558dd03731817",
+      "source_git_mode": "100644",
+      "bytes": 621
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/references/INDEX.md",
+      "sha256": "4f42593c1758f48b3ef9005955e84660fa536ec2b485f765a529cd8d738efcc1",
+      "source_git_blob_sha": "8610de3029b7efb7b85b6dd4c443ffbf44240c00",
+      "source_git_mode": "100644",
+      "bytes": 1304
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/references/coordination-integration.md",
+      "sha256": "2b946f56625df67f34a287a53976356ad14c617e56ef1f91fe3b584a83f746b4",
+      "source_git_blob_sha": "924e1bfe7f43ab02e6c393d253b2eb561508090a",
+      "source_git_mode": "100644",
+      "bytes": 279
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/references/dependency-graph-recipes.md",
+      "sha256": "e7237fd7236eff70523ef52a69333577308edad983b77bf7b6306999365bc738",
+      "source_git_blob_sha": "c67d48096962682f03277e36b2b8ad782d537201",
+      "source_git_mode": "100644",
+      "bytes": 340
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/references/evidence-and-calibration.md",
+      "sha256": "1eafa357b2c98266e1082abacd09fbe126b569868b872b2355263a7abb4c0cf8",
+      "source_git_blob_sha": "3824fc6b70f771f4c575ee1dc694d6a6c9e418d0",
+      "source_git_mode": "100644",
+      "bytes": 1733
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/references/source-correction-ledger.md",
+      "sha256": "ef40689b21da24b590e63ff5d19831806cc75ca47eee2eb1ab67cfdc8b4f3f5c",
+      "source_git_blob_sha": "7b226eacc9d929fd168ba35ef20cc08944c33b56",
+      "source_git_mode": "100644",
+      "bytes": 1253
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/semantic-conflict-prediction/references/tree-sitter-foundations.md",
+      "sha256": "357a4fd8b4e76578b24f74747c6e2cfb82094653216f6648366b6f930c9c4cea",
+      "source_git_blob_sha": "095a9248df74bc167f29c72a18658ab8be070c20",
+      "source_git_mode": "100644",
+      "bytes": 297
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

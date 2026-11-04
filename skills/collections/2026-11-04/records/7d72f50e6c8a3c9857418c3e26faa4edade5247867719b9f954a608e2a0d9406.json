@@ -1,0 +1,61 @@
+{
+  "id": "dataelement/bisheng@9fe40a4f21753f792a363ad1294eb79b405747ca:src/backend/bisheng/open_api/skill_packs/knowledge-search/SKILL.md",
+  "repository": "dataelement/bisheng",
+  "source_url": "https://github.com/dataelement/bisheng/blob/9fe40a4f21753f792a363ad1294eb79b405747ca/src/backend/bisheng/open_api/skill_packs/knowledge-search/SKILL.md",
+  "source_path": "src/backend/bisheng/open_api/skill_packs/knowledge-search/SKILL.md",
+  "source_commit": "9fe40a4f21753f792a363ad1294eb79b405747ca",
+  "retrieved_at": "2026-11-04T16:34:21.224226+00:00",
+  "source_git_blob_sha": "d454053e6de8cd9e3fb9f09809afe75305752f40",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 12111,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge-search",
+  "description": "Search the user's knowledge bases and knowledge spaces (企业知识库检索). Use this whenever the user wants to 查知识库 / 检索资料 / 搜一下有没有… / 查内部文档、规范、流程、发版说明, or asks any question their organisation's knowledge base may answer. Read-only retrieval with the user's own permissions.",
+  "sha256": "25bc5159bba111a38ade977e709abd70e9a0e4e875616ef78990f41c904b96d9",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/dataelement/bisheng/9fe40a4f2175/src/backend/bisheng/open_api/skill_packs/knowledge-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/bisheng/open_api/skill_packs/knowledge-search/SECURITY.md",
+      "sha256": "7cda3043e5b8e4931560ecc638e4b21a6546ef5ee99f1f0f1f50346e1e066858",
+      "source_git_blob_sha": "59925330393cb5f105ea16bdaac99cd9ea9ce19c",
+      "source_git_mode": "100644",
+      "bytes": 1006
+    },
+    {
+      "source_path": "src/backend/bisheng/open_api/skill_packs/knowledge-search/references/api.md",
+      "sha256": "5646db6ea2b6330b06f089896be7922ed21414adc480bde6c9e1425bf2dd0cb1",
+      "source_git_blob_sha": "d3f8347dd2ecc73aa259102945ed615a3883d0b2",
+      "source_git_mode": "100644",
+      "bytes": 5106
+    },
+    {
+      "source_path": "src/backend/bisheng/open_api/skill_packs/knowledge-search/scripts/search.py",
+      "sha256": "e2a8c9767f76c90c39b256100b55a63ddd058a661238be05d294ef9c53fe8a60",
+      "source_git_blob_sha": "98daf6a0e5c76cbb136f316b043d86eb848cd762",
+      "source_git_mode": "100644",
+      "bytes": 16803
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

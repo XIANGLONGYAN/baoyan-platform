@@ -1,0 +1,101 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:skills/disk-cleanup/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/skills/disk-cleanup/SKILL.md",
+  "source_path": "skills/disk-cleanup/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:30:20.242096+00:00",
+  "source_git_blob_sha": "289a4826178b0187f11c19259791db1d256d02f8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "disk-cleanup",
+  "description": "Scan and clean macOS caches, package-manager data, crash dumps, and app caches to reclaim disk space. Deterministic — a config registry (targets.json) plus two scripts (survey.py read-only, clean.py executor) do all the measuring and deleting; the agent only relays a compressed summary and makes the few human-judgment calls. IMPORTANT — use this skill whenever the user''s request on macOS involves: freeing disk space, cleaning/clearing caches, \"disk is full\", \"clean up my Mac\", \"free up space\", \"what''s eating my disk\", \"running low on disk\", needing space for an install, or any low-storage complaint. Covers the whole workflow survey → choose → clean → empty Trash.",
+  "sha256": "d95331f7fdca73c78d61a5cffb5eed73b308cf68da241e0f43a5da91875a769b",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/skills/disk-cleanup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/disk-cleanup/.claude-plugin/plugin.json",
+      "sha256": "c2ded6765a4baabdcacf007e9a27f48f43b3caeda05878881dd9525c8bd332d8",
+      "source_git_blob_sha": "70169f984e461dd97c180fa5c442bd99c08cafae",
+      "source_git_mode": "100644",
+      "bytes": 276
+    },
+    {
+      "source_path": "skills/disk-cleanup/.gitignore",
+      "sha256": "3b022bdf98da31a2d0acd29e1c682a2be56c10b0276d9343a02d10a05ab7e7e9",
+      "source_git_blob_sha": "0b8c8c5916833210e943490793420fb75aa89a39",
+      "source_git_mode": "100644",
+      "bytes": 131
+    },
+    {
+      "source_path": "skills/disk-cleanup/config.json",
+      "sha256": "64cb1b4861f2b4ea6be4cf36383f516892c05d9c3394ae6fe1e6969b324dc191",
+      "source_git_blob_sha": "5a082a00ff0d712f4f12e0c271dd7242d12b8f23",
+      "source_git_mode": "100644",
+      "bytes": 1134
+    },
+    {
+      "source_path": "skills/disk-cleanup/config.local.example.json",
+      "sha256": "03fc218c50a187763ea0659af341d766f88e5efba0354ecee1524cb6d2d72863",
+      "source_git_blob_sha": "80f7aba2ebace76eb398d173ed125a421cec72db",
+      "source_git_mode": "100644",
+      "bytes": 605
+    },
+    {
+      "source_path": "skills/disk-cleanup/scripts/clean.py",
+      "sha256": "9ed124749c2afb0e67addf01337c0103c0acc08ef7003e8864e3e5fbac6e8cde",
+      "source_git_blob_sha": "0e2e6ea233189e55e057f542ebd68b5b8975d366",
+      "source_git_mode": "100644",
+      "bytes": 8522
+    },
+    {
+      "source_path": "skills/disk-cleanup/scripts/lib.py",
+      "sha256": "a71f481441b1bda44e2557b7d289af32a14c6aeff4b81e8cedfe26a2e2b63189",
+      "source_git_blob_sha": "645efa17179f7a5f024f1b48f89aa097ff6ab687",
+      "source_git_mode": "100644",
+      "bytes": 9972
+    },
+    {
+      "source_path": "skills/disk-cleanup/scripts/survey.py",
+      "sha256": "35a0b974fad3feb949f727f9fe0528b85a2076e7edaa07a865fad9f162f0984f",
+      "source_git_blob_sha": "5f8c71428aebecd658d4259d28bffc352e5950d1",
+      "source_git_mode": "100644",
+      "bytes": 5242
+    },
+    {
+      "source_path": "skills/disk-cleanup/scripts/tests/test_safety.py",
+      "sha256": "a3da96f642271827f7de5b6723364d7d96e07abfd0b2616057133e11359e351b",
+      "source_git_blob_sha": "12f7c5b2c63af5c8653fe47540a6d648fad0df45",
+      "source_git_mode": "100644",
+      "bytes": 3516
+    },
+    {
+      "source_path": "skills/disk-cleanup/targets.json",
+      "sha256": "a97d91b59f4661cf6ea779701322d66dc535e8b3ee5a550ee259b8a9a786a7ac",
+      "source_git_blob_sha": "5df4b7255b59fcd6bd4f4cc6dfc169a3f72de562",
+      "source_git_mode": "100644",
+      "bytes": 14022
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

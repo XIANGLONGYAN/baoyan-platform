@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/industrial-rnd/publication-grounded-solution-design/SKILL.md",
   "source_path": "skills/industrial-rnd/publication-grounded-solution-design/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:21.838425+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.176441+00:00",
+  "source_git_blob_sha": "eaada6709dd86a6411a9ea639eca950e3064c140",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:21.838425+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "publication-grounded-solution-design",
-  "description": "Design industry R&D solution directions grounded in prior successful cases, academic papers, technical reports, and credible industry publications. Use whenever the user has a vague business, banking, fintech, enterprise, or operational problem and wants to brainstorm methods, draft a theoretically motivated solution, compare solution families, or justify a proposal with publications instead of unsupported intuition. Also use when the user asks for \"prior successful cases\", \"paper-backed solutions\", \"method draft\", \"research-backed proposal\", or \"what has worked before\" for an applied industry problem.",
+  "description": "Design industry R&D solution directions grounded in prior successful cases, academic papers, technical reports, and",
   "sha256": "d9cb0d35eaaee2cf7e437fd9caf1f7d63e6613bc0ef62afbdafc858ed3d02041",
   "candidate_categories": [
     "information",
@@ -32,5 +41,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

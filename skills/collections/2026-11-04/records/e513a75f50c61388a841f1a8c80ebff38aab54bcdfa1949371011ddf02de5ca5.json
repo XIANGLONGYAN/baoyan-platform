@@ -1,0 +1,87 @@
+{
+  "id": "anthropics/knowledge-work-plugins@d900840716eb262e1feb17c6f4406c9ce0e06bcf:small-business/skills/cash-flow-snapshot/SKILL.md",
+  "repository": "anthropics/knowledge-work-plugins",
+  "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/d900840716eb262e1feb17c6f4406c9ce0e06bcf/small-business/skills/cash-flow-snapshot/SKILL.md",
+  "source_path": "small-business/skills/cash-flow-snapshot/SKILL.md",
+  "source_commit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
+  "retrieved_at": "2026-11-04T16:02:20.490288+00:00",
+  "source_git_blob_sha": "0377d29a2b47490b0c6f0c06b4f93775237f0ebe",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 34687,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cash-flow-snapshot",
+  "description": "Reads AR/AP, historical cash timing, and known fixed costs from the ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) or from PayPal, Square, or Stripe — or a CSV upload — and produces a 30/60/90-day cash flow forecast with percentage-variance confidence bands and named risk flags. Delivers a chat summary and a downloadable XLSX. Use when the user asks \"forecast my cash flow,\" \"will I make payroll,\" mentions \"runway,\" or says \"cash crunch.\" Falls back to CSV upload when no connector is live.",
+  "sha256": "1e5584378c5817981899bfa81296d8a9c2a7e4381a2f1deed616194e51944fff",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/anthropics/knowledge-work-plugins/d900840716eb/small-business/skills/cash-flow-snapshot/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "small-business/shared/artifact-style.md",
+      "sha256": "fd691d1e07b7e77a0fae64f4ff2c628bb9b2f2aae21029b15215e038e58ed0f5",
+      "source_git_blob_sha": "ffc0c2ffa56b416b163634cd8287a994469c2f1d",
+      "source_git_mode": "100644",
+      "bytes": 15320
+    },
+    {
+      "source_path": "small-business/shared/connector-neutrality.md",
+      "sha256": "9d533c0e0f54a20e9b3b650d293dc66f6f51d10bdb523dd700bb61ae34a35cb2",
+      "source_git_blob_sha": "4253240265f8ed7383d2038ea0e4bae64a0f3a69",
+      "source_git_mode": "100644",
+      "bytes": 7534
+    },
+    {
+      "source_path": "small-business/shared/currency-and-locale.md",
+      "sha256": "8b1fb6326c1de987b2f118a0e3e559083708775eb4c17dd2eacc8d726dbd5dc8",
+      "source_git_blob_sha": "6de302ecac4b68a27233cc27edbb53101ab18804",
+      "source_git_mode": "100644",
+      "bytes": 5460
+    },
+    {
+      "source_path": "small-business/shared/quickbooks-report-traps.md",
+      "sha256": "e7504fb72a3f53f5be19c4cd24dcc8aac42dfc175f9f4c0206f48b9170f62bdc",
+      "source_git_blob_sha": "2d288d31c9d286806833964d74973253a0b423d4",
+      "source_git_mode": "100644",
+      "bytes": 9449
+    },
+    {
+      "source_path": "small-business/skills/cash-flow-snapshot/reference/examples/worked-example.md",
+      "sha256": "30afc3df4f2c3fb646fcd266879e8a8f1149c24dc4b784ce5b6de2dbf63c6a97",
+      "source_git_blob_sha": "49bff843af376d60fb4b8492f9d85f25f79c2d2e",
+      "source_git_mode": "100644",
+      "bytes": 3690
+    },
+    {
+      "source_path": "small-business/skills/cash-flow-snapshot/reference/gotchas.md",
+      "sha256": "80ddfd841077d33853e4143287dee23b9a7c8d17c43d2d0286a91a5ba67199b4",
+      "source_git_blob_sha": "3b7a24d18efe88585e4d4d6a00ea362fb382188e",
+      "source_git_mode": "100644",
+      "bytes": 2406
+    },
+    {
+      "source_path": "small-business/skills/cash-flow-snapshot/reference/v2_sources.md",
+      "sha256": "4d9139527fa81123731334eff18f00670e4d7a820731242c8ed228ee60d1a72f",
+      "source_git_blob_sha": "b3cb28683e991ab9ea0d465be78a3a088fe2c8cf",
+      "source_git_mode": "100644",
+      "bytes": 5358
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

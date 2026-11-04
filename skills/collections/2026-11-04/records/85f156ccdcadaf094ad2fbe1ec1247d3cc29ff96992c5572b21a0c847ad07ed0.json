@@ -1,0 +1,221 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-announcement-analysis/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-announcement-analysis/SKILL.md",
+  "source_path": "skills/doubao-announcement-analysis/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:10:03.017722+00:00",
+  "source_git_blob_sha": "12beb79ecd92fedeec94aa44331d03e4cd7b4580",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "doubao-announcement-analysis",
+  "description": "搜索并解读上市公司公告，覆盖 A股（沪深北）、港股（HKEX）、美股（SEC EDGAR）三大市场。支持两种模式：①单条/多条具体公告的深度解读（拆解公告要点、判断重要性、给出多视角分析）；②按公司或时间段批量监控并生成公告摘要合集（时效优先、覆盖面广）。适用于业绩报告解读、重大合同/协议公告解读、股权变动（增减持/回购）解读、股权激励（期权/限制性股票/员工持股计划）解读、监管问询函/关注函及回复公告解读、停牌复牌与退市风险公告解读，以及公司近期公告的批量跟踪。不适用于不依赖具体公告原文的行业研究、公司深度研究报告（这类任务用 doubao-company-analysis / doubao-industry-analysis）。",
+  "sha256": "9eec4ff539ddf36516228250c304625ed9597e83858b065c0ea3846e8d708baa",
+  "candidate_categories": [
+    "information",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-announcement-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/data-collection-protocol.md",
+      "sha256": "6b87a43e1f8491405c0e453ec4e4acca9c14682ef06594570b31d0ef643371c3",
+      "source_git_blob_sha": "76b13873cbe85f6eddc5ead61df78d25c920f947",
+      "source_git_mode": "100644",
+      "bytes": 6436
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/data-grading-and-citation.md",
+      "sha256": "bbd1b918b45729f63a0196bda76321d4d046fa0e76b60227b9a3578e77d37fc5",
+      "source_git_blob_sha": "ebc836c9bc346e4c73f25e78c22657a8c08eb706",
+      "source_git_mode": "100644",
+      "bytes": 11869
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/delivery-pipeline.md",
+      "sha256": "c95777ab5d8db4905f87f1b36b62af8f2a342c44e1b32a3cf8d51d8652f0b266",
+      "source_git_blob_sha": "725ade8a797005e13b2e4cdc3a07354f44e0268f",
+      "source_git_mode": "100644",
+      "bytes": 14622
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/facts-template.md",
+      "sha256": "16026b2d02c54fb4f60f5a98397b77d92da01615215d16d6b88add5a4b4c0555",
+      "source_git_blob_sha": "4b89410bfabbf4862d20543726557db5e4029f9f",
+      "source_git_mode": "100644",
+      "bytes": 5321
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/linked-signals.md",
+      "sha256": "8105ccf198ff12897113656f9288f75fc848a8d46293b328ebfcf52150b117eb",
+      "source_git_blob_sha": "a2ad50d02faba88a5e328975f9a4785650050592",
+      "source_git_mode": "100644",
+      "bytes": 8053
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/markets-taxonomy.md",
+      "sha256": "08540599d5e331a5f785ba326c4bde5230a70a5e2a736daca5a086e59d00c830",
+      "source_git_blob_sha": "37d64a7f334aa7874f518d98e07ad34f030ebf34",
+      "source_git_mode": "100644",
+      "bytes": 10104
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/output-formats.md",
+      "sha256": "0ce9222e118e32ec6897b8ab53c31399eb80b8355ceeb87643094ab322e629b6",
+      "source_git_blob_sha": "6a3c48c1f520ef614f16ce1ece64b167acb66525",
+      "source_git_mode": "100644",
+      "bytes": 4736
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/output-rendering.md",
+      "sha256": "3179e4e636a67f5b8fd66373ee452c850d819d88b10be9eb2a3695fe72edafe7",
+      "source_git_blob_sha": "752e12605e6a86145f3e4f9a5c76fd141d99a85f",
+      "source_git_mode": "100644",
+      "bytes": 9776
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/playbooks/tier1-earnings.md",
+      "sha256": "ba55b0dd06d5222188123e3458606137a45510293999d17e58f6862f4713115a",
+      "source_git_blob_sha": "90cbeb5cb8c0576bab513e584e0770ccb5604c5b",
+      "source_git_mode": "100644",
+      "bytes": 4094
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/playbooks/tier1-equity-changes-buyback.md",
+      "sha256": "341ef178054b917b487b3ae05114d842cfeb308421e49a609e702230304f128b",
+      "source_git_blob_sha": "29f4484711094d046450c7c34031b09d17289db5",
+      "source_git_mode": "100644",
+      "bytes": 2836
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/playbooks/tier1-material-contracts-ma.md",
+      "sha256": "af21a66d04df1be024cc9d2b298ac35345a80726c241abd8f849bcd5dc213995",
+      "source_git_blob_sha": "e2d2e86852c6c019992b834b05d56d968de2dff7",
+      "source_git_mode": "100644",
+      "bytes": 2659
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/playbooks/tier2-equity-incentive.md",
+      "sha256": "5d08b2bc6723be621a55c0497c9922413097ceef75502d1b935e5e4196187e52",
+      "source_git_blob_sha": "a351d396ea7828f9636dc7179d480d09858df4f7",
+      "source_git_mode": "100644",
+      "bytes": 5374
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/playbooks/tier2-halt-delisting-risk.md",
+      "sha256": "d91823c8f5be86859905e6228df96363ab6a579af025c298fdf4a8d17fe93127",
+      "source_git_blob_sha": "4da300483a3a50b7b2b05a62b1ae079913da057b",
+      "source_git_mode": "100644",
+      "bytes": 2634
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/playbooks/tier2-inquiry-letter.md",
+      "sha256": "6f4094d77cb3953f1051ab61363a15245900fc6e0c3d4ea7986357a33f118330",
+      "source_git_blob_sha": "3c62880436d390e11c083ee8e36d8fccce690d1c",
+      "source_git_mode": "100644",
+      "bytes": 6149
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/playbooks/tier3-skeleton.md",
+      "sha256": "217d8946ea9f8661a1d280fee0876472e854af372a579e27d841a89de470834d",
+      "source_git_blob_sha": "e842a75278ed4148ed31051ae7b3dff184ba087a",
+      "source_git_mode": "100644",
+      "bytes": 2095
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/task-router.md",
+      "sha256": "b4608894f7c121397fdbd946a21a5c150f2452aad7d1f97af3982bb2a10a5687",
+      "source_git_blob_sha": "9266372db151948170462ff928ae355c803ddcf2",
+      "source_git_mode": "100644",
+      "bytes": 3071
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/references/writing-style.md",
+      "sha256": "1055d89732b94fdaebcca893baa0320ae474e4ecd47600d4dba313f96788076d",
+      "source_git_blob_sha": "0552a641da8bc974068ce200ae1c88d8dad538b8",
+      "source_git_mode": "100644",
+      "bytes": 6806
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/scripts/check_facts.py",
+      "sha256": "6080db5916966c1ebab0e2099f2290873d45f675db561d17c450e0b0cd81c449",
+      "source_git_blob_sha": "0d7660caa0764dd8b80a1eac22e9f07058c04dba",
+      "source_git_mode": "100644",
+      "bytes": 8375
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/scripts/finalize_report.py",
+      "sha256": "cbb645aa9ad51aedd8c6342d80be179e7f3b72a54c30d9a00b91f53a76612668",
+      "source_git_blob_sha": "fe44d673e224621573381fa952892433e8419f7e",
+      "source_git_mode": "100644",
+      "bytes": 5039
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/scripts/lint_report.py",
+      "sha256": "c106db623322b2fcb474fca18042e64c071e057e1a51dfff1fbdc958be3241ad",
+      "source_git_blob_sha": "d381766c5b51da37c8f83852355fe228f610fd89",
+      "source_git_mode": "100644",
+      "bytes": 25609
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/scripts/make_display_markdown.py",
+      "sha256": "282c8f40b38e9ea0b662a7f98171fe03229baa12d43d2cc27423ec132a1f1c83",
+      "source_git_blob_sha": "3326d370f34b8c4a54e75127a4c1359b9f4a436d",
+      "source_git_mode": "100644",
+      "bytes": 9796
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/scripts/make_docx.py",
+      "sha256": "2f99b3f97d8242da8d9ee7a34a24f4edc2993d941bfff9cb6b65694f9982ff1b",
+      "source_git_blob_sha": "834186effef088a1605c891fd180f2365b61471f",
+      "source_git_mode": "100644",
+      "bytes": 4976
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/scripts/normalize_report.py",
+      "sha256": "5e63fe7a54ffc6b67a0669ba10df784448ff6a4719c37b35b407dee45271bedb",
+      "source_git_blob_sha": "156f21ef4d3f8d6f1c38a07eef4e60e68d48dd5a",
+      "source_git_mode": "100644",
+      "bytes": 3709
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/scripts/render_charts.py",
+      "sha256": "a66db5cb467c95b4c546bca30e40b82ccc8d8bcfebe9582f818a41581cbbc69a",
+      "source_git_blob_sha": "e07091d0e2eaabf494c7c8f00a4e3dfe8f88c222",
+      "source_git_mode": "100644",
+      "bytes": 10528
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/scripts/render_html_report.py",
+      "sha256": "e8ceaee8bb71fee811e0c5affd2a5987e3163a1a4984b1163251792d88d8397b",
+      "source_git_blob_sha": "7ba3f4058517f17af432ea43e47b2ff9d3cb85ad",
+      "source_git_mode": "100644",
+      "bytes": 7357
+    },
+    {
+      "source_path": "skills/doubao-announcement-analysis/scripts/requirements.txt",
+      "sha256": "cff0fafb5b13db241274cdb1a0f741e5e8231063cf1a393270c3651a7ce25a34",
+      "source_git_blob_sha": "79c9e5eee4bfda63c1218b0218d8b1efa480db6d",
+      "source_git_mode": "100644",
+      "bytes": 210
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

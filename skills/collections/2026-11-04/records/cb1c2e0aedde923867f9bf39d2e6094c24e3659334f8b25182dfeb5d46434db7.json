@@ -1,0 +1,88 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/cheminformatics/alterlab-pytdc/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/cheminformatics/alterlab-pytdc/SKILL.md",
+  "source_path": "skills/cheminformatics/alterlab-pytdc/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:33:19.527576+00:00",
+  "source_git_blob_sha": "0010bd8238e29aa1c4c823854c8479acbfad6f30",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-pytdc",
+  "description": "Loads Therapeutics Data Commons (TDC, PyTDC) AI-ready drug-discovery datasets and benchmarks — ADME, toxicity, drug-target interaction (DTI), scaffold splits, and molecular oracles for therapeutic ML and pharmacological prediction. Use when fetching a standardized benchmark dataset, applying scaffold or cold-split evaluation, or sourcing labeled molecules for ADMET, toxicity, or DTI modeling. Sources data, splits, and oracles only — defer molecular featurization (ECFP/fingerprints), model training, and transformers to alterlab-deepchem or alterlab-molfeat. Part of the AlterLab Academic Skills suite.",
+  "sha256": "2e8ef54f735dfbd89a6bbaace8b12f9d8ef37021e47ca5e9a090a817771f6c04",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/cheminformatics/alterlab-pytdc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cheminformatics/alterlab-pytdc/evals/evals.json",
+      "sha256": "68a83db430400ad6cf5e579f5c016996a1f05a4137497d9bc143f2cf3110d088",
+      "source_git_blob_sha": "a14d64cfa290ff0b3aac88b762720914792fed24",
+      "source_git_mode": "100644",
+      "bytes": 4185
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-pytdc/references/datasets.md",
+      "sha256": "f0891a008e8e4b2080544c3dfab3002748a2b3cebdb6056e3005a3fd43291483",
+      "source_git_blob_sha": "e936f0a15dd5ce23f8d5554d186d8f25c2cbe90c",
+      "source_git_mode": "100644",
+      "bytes": 8792
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-pytdc/references/oracles.md",
+      "sha256": "6d812ba419954db39bb9735c9a35d867e8e6d09560da94e8f3541e1b26887489",
+      "source_git_blob_sha": "77ee541610349c3ce215d7541bf0dab8df90612d",
+      "source_git_mode": "100644",
+      "bytes": 10083
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-pytdc/references/utilities.md",
+      "sha256": "b545a28accc7fbf989356cecaaea02eb70461e677af5d619ae7beec75312ed3d",
+      "source_git_blob_sha": "62575481ace5dd5df1b5585785e6e2e2b5d4cff6",
+      "source_git_mode": "100644",
+      "bytes": 15761
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-pytdc/scripts/benchmark_evaluation.py",
+      "sha256": "35356bf0c8c05e91deb7dd51c604ac8ec99856c64f2ea2765466639ed477badc",
+      "source_git_blob_sha": "b3345d16d23116ee64a01676908756e54206e760",
+      "source_git_mode": "100644",
+      "bytes": 10138
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-pytdc/scripts/load_and_split_data.py",
+      "sha256": "0cee3ebe1a6f7a84e6d0d97e1eace683337a2068091766d7499fba1ecbf89f44",
+      "source_git_blob_sha": "38669235755e1a9f33f36ccfba36577a89b6c5c9",
+      "source_git_mode": "100644",
+      "bytes": 6372
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-pytdc/scripts/molecular_generation.py",
+      "sha256": "28bb26b35deca24306937c4653ccb6b489d96926e434a04fef729bea093a7d39",
+      "source_git_blob_sha": "7392f45b79757aa3d30dd258a7aa1d5a729927b4",
+      "source_git_mode": "100644",
+      "bytes": 11335
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

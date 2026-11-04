@@ -1,0 +1,80 @@
+{
+  "id": "Anchorite-no/dsh-zju-assistant@d816107ae37c97d7289229994c59a9c0e340e4ec:core/skills/homework-submit/SKILL.md",
+  "repository": "Anchorite-no/dsh-zju-assistant",
+  "source_url": "https://github.com/Anchorite-no/dsh-zju-assistant/blob/d816107ae37c97d7289229994c59a9c0e340e4ec/core/skills/homework-submit/SKILL.md",
+  "source_path": "core/skills/homework-submit/SKILL.md",
+  "source_commit": "d816107ae37c97d7289229994c59a9c0e340e4ec",
+  "retrieved_at": "2026-11-04T14:51:40.783324+00:00",
+  "source_git_blob_sha": "6bb0ac452401b02a2e2793db9957272c1bdfb693",
+  "source_git_mode": "100644",
+  "stars_at_collection": 71,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "homework-submit",
+  "description": "把一份作业从读要求到交上去办完：认定是哪门课的哪一份，读要求和老师的附件，判断要交什么格式，把照片、截图、Word 整理成要交的 PDF，给用户确认后提交到学在浙大，再回查交上没有；PTA 的题目集照它自己的规矩一题一题交。用户说「交作业」「帮我把这几张照片交到某某课」「这份 Word 交上去」「这个作业怎么交」，或者从「我的一周」里接着交时用。只看作业要求、只下附件、只查交没交和分数时直接查，不用它。",
+  "sha256": "441fad68f9958fe28c7e3c71b0cccc08e8f79b9fc45ac9668b6de43cf17c9ad8",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "core/skills/my-week/SKILL.md"
+  ],
+  "license": "GPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Anchorite-no/dsh-zju-assistant/d816107ae37c/core/skills/homework-submit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "core/skills/homework-submit/references/prepare-files.md",
+      "sha256": "885dfe45c0dcc8edd2ca40a96ce198f6d8edd74932e21e494af1c79a75615e08",
+      "source_git_blob_sha": "4803d08b23987df109bf823ed3ce73a2e328feb3",
+      "source_git_mode": "100644",
+      "bytes": 3913
+    },
+    {
+      "source_path": "core/skills/homework-submit/references/pta-sets.md",
+      "sha256": "1d219bd6e7643fef8e9cf1e87f5bfa876f5b716ba688a2bc659c26e513f6a2a4",
+      "source_git_blob_sha": "26b2ff1a5b197fef18007197ee0449274269ac5b",
+      "source_git_mode": "100644",
+      "bytes": 4595
+    },
+    {
+      "source_path": "core/skills/homework-submit/references/requirements.md",
+      "sha256": "941449cb1ba13068c0ddbe583458829f4cfff1e584629f0b77b2ba274e3f548b",
+      "source_git_blob_sha": "bd80687bc8647712a588f26c387a3645f6c2480f",
+      "source_git_mode": "100644",
+      "bytes": 5631
+    },
+    {
+      "source_path": "core/skills/homework-submit/references/verify.md",
+      "sha256": "417c1e4bbf0b22524f7adefa416c5d976ade309f62ea2b7c954a404f2661d6d5",
+      "source_git_blob_sha": "683b185c41eb079189b8fd6c538924f2a7c214c3",
+      "source_git_mode": "100644",
+      "bytes": 3823
+    },
+    {
+      "source_path": "core/skills/homework-submit/templates/confirm.md",
+      "sha256": "3546bababb7fd6b676ca009469652141a57755f2115bd50662c4b9e3e03dcd84",
+      "source_git_blob_sha": "e1c4870ef99b11e6146e6960442ba0d74fe151c4",
+      "source_git_mode": "100644",
+      "bytes": 1600
+    },
+    {
+      "source_path": "core/skills/homework-submit/templates/receipt.md",
+      "sha256": "214999e359d9704df09f4d4cfd2f37f5237f1b9e15e426f093663010f5075cbe",
+      "source_git_blob_sha": "d1b5ca6c1657f11de2e6f256ce4a60e99deee713",
+      "source_git_mode": "100644",
+      "bytes": 1955
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

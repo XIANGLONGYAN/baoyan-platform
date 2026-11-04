@@ -1,0 +1,165 @@
+{
+  "id": "curiositech/port-daddy@ab50e228e16cbb974797044802c1e82b51cb2a85:docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/SKILL.md",
+  "repository": "curiositech/port-daddy",
+  "source_url": "https://github.com/curiositech/port-daddy/blob/ab50e228e16cbb974797044802c1e82b51cb2a85/docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/SKILL.md",
+  "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/SKILL.md",
+  "source_commit": "ab50e228e16cbb974797044802c1e82b51cb2a85",
+  "retrieved_at": "2026-11-04T16:38:19.078381+00:00",
+  "source_git_blob_sha": "94c98be496058c5b746efa85e0983a6d32ca0cc9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "swarm-invocation-designer",
+  "description": "Designs and audits controller-owned multi-agent invocation contracts: capacity reservation, single-use leases, generation fences, idempotent dispatch, typed gathers, deterministic reduction, bounded rework, cancellation, settlement, and effect-denied replay. Use when projecting an approved execution plan onto bounded concurrent work. NOT for task decomposition, choosing a planning topology, context partitioning, IPC or framework selection, dialogue design, live agent operation, or granting runtime authority.",
+  "sha256": "87ba2684caffee4a2c427878a1389a4c700ffcb5418d7310693d31a0a867da7b",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/curiositech/port-daddy/ab50e228e16c/docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/CHANGELOG.md",
+      "sha256": "6bf52da51a89df5db206f2ae670c53bda9b622cab96de430d619a5a9cad3c36c",
+      "source_git_blob_sha": "b2489878d20b59136ec4ce0e1c85cce8486a54ef",
+      "source_git_mode": "100644",
+      "bytes": 1246
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/README.md",
+      "sha256": "dcae782289fea0f227457f2f3ea65d6734df3696413d70a73b6ab578cace612a",
+      "source_git_blob_sha": "d4d1d38bb9de224f4edaea581880b7cc6a95acff",
+      "source_git_mode": "100644",
+      "bytes": 1877
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/agents/openai.yaml",
+      "sha256": "b4389fc721d42d60385a67395fb87e28e54f023ac3130d9d6299452441fbe96b",
+      "source_git_blob_sha": "9993c63f02fd848dd0fb1f70d46794634c86b902",
+      "source_git_mode": "100644",
+      "bytes": 552
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/diagrams/01_lost_ack_reconciliation.md",
+      "sha256": "28e3d513f308850f77f58ce723fc8e8887f1e6d683e88cf750b358e4a2bb9998",
+      "source_git_blob_sha": "ca7fa88114a6acd10ff343c888123275495ccb05",
+      "source_git_mode": "100644",
+      "bytes": 910
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/diagrams/02_contract_states.md",
+      "sha256": "7964395cdfcf94897a095737f38e3021e9176db3b72f2eb9a34f4b6b17b43b5f",
+      "source_git_blob_sha": "3b2955cfdb571af57389446750e66b1e0fea056b",
+      "source_git_mode": "100644",
+      "bytes": 848
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/examples/expected-output.md",
+      "sha256": "2ba4f357e446c17c8b23168efc8e43249a789f0e5293fc613eded96eab579575",
+      "source_git_blob_sha": "e445f99b1993f4bc0513f5f25690921d41cd51d4",
+      "source_git_mode": "100644",
+      "bytes": 1592
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/examples/valid-static-contract.json",
+      "sha256": "c56216ae4de2aeb12f6643750737d98ffe9cb7b879f52e948efe847d5a1dcf36",
+      "source_git_blob_sha": "259bc32c135cc99d4f4adea82772a0e91d72c3fd",
+      "source_git_mode": "100644",
+      "bytes": 2696
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/package.json",
+      "sha256": "680152b4d5aec36c9d3400344b417d8fc01dfc715af4decca0639cf03cca1bd8",
+      "source_git_blob_sha": "0fdf617d5b32d0effd14541d0d6888cb1ee118ac",
+      "source_git_mode": "100644",
+      "bytes": 137
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/references/authority-admission-lifecycle.md",
+      "sha256": "29ea9041fdb21e2ecc39f4d881d1c2fe870e55bbfe2ed54046236349c9aa4953",
+      "source_git_blob_sha": "7235385f3559988147e60f68c40f72fdb6cb2421",
+      "source_git_mode": "100644",
+      "bytes": 1639
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/references/exactly-once-decomposition.md",
+      "sha256": "60560f0b78986d006e3b67f77bc7423ebdef5f33105d805de913b4166f26777c",
+      "source_git_blob_sha": "bde7c79bacdeeb46e43745cb8cd4f94ceebb71dc",
+      "source_git_mode": "100644",
+      "bytes": 1389
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/references/fast-agent-bus.md",
+      "sha256": "d0f6725c41bc5ae97d64a2a4f9eb48e41ad256048b551f89a9c35bd090424813",
+      "source_git_blob_sha": "683479b1cc67c61df5b25cd506ccd7499801d7eb",
+      "source_git_mode": "100644",
+      "bytes": 2084
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/references/gathers-reducers-and-replay.md",
+      "sha256": "08c5d985e9517ce1e1e6d81699f262a2796ba3baa10c544ce7bec36d3004cf9b",
+      "source_git_blob_sha": "c65c24befb1597e34462e2e820b416fe9811bd02",
+      "source_git_mode": "100644",
+      "bytes": 679
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/references/invocation-patterns.md",
+      "sha256": "9f11b4deef6f2fdec6d1d8f255670778a16a11405876287855ea3b6ada80b56f",
+      "source_git_blob_sha": "029bfbadf1f14bc01cbb41f27ef4a08d5679bc51",
+      "source_git_mode": "100644",
+      "bytes": 1992
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/schemas/swarm-invocation-trace.schema.json",
+      "sha256": "d10ba2dd5af5c3570752cd2edc0279f539ab3676ada1716b4e3610fd78f6a579",
+      "source_git_blob_sha": "1abf8e96e7bdaeee9c3c1e98a7b2d5f245a53862",
+      "source_git_mode": "100644",
+      "bytes": 945
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/schemas/swarm-invocation.schema.json",
+      "sha256": "efae9dec1a972490260a1a28a4a72d068211f4c434d434d460543e5b2fc6605c",
+      "source_git_blob_sha": "f2c6fd60995cc84d1d6e0b2ee43349f66fcc0cf4",
+      "source_git_mode": "100644",
+      "bytes": 7097
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/scripts/test-bundle.mjs",
+      "sha256": "20c67de35278d9a52f42942340b2b78306368d2679dfac9b16621b1359c89b74",
+      "source_git_blob_sha": "7d1a0d66cc16dae3b5157c353e1198defa554a87",
+      "source_git_mode": "100644",
+      "bytes": 3564
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/scripts/validate-swarm-invocation.mjs",
+      "sha256": "747efc281629deea37d5f2c6dab17995c1819b64dce2ca67d28a19385733afca",
+      "source_git_blob_sha": "10480ef6d2725e996978c43de66e29d6a20e1f73",
+      "source_git_mode": "100644",
+      "bytes": 7540
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/swarm-invocation-designer/tests/activation.md",
+      "sha256": "1a16e225221aee6d099a2f0870335f016d2717b8f968c31b6c5f7537b8e4396c",
+      "source_git_blob_sha": "f6f8d369f7af29c1c33ef636cc72dd5e422ef4e4",
+      "source_git_mode": "100644",
+      "bytes": 681
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/social-science-workflow/alterlab-meta-analysis/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/social-science-workflow/alterlab-meta-analysis/SKILL.md",
+  "source_path": "skills/social-science-workflow/alterlab-meta-analysis/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:55:14.341025+00:00",
+  "source_git_blob_sha": "2790acb8a9202584c6d92cbad3fc4ada363d978a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-meta-analysis",
+  "description": "Runs quantitative meta-analysis — computes effect sizes (Hedges' g / standardized mean difference, log odds/risk ratios) with their variances, pools them under fixed-effect and random-effects models, quantifies heterogeneity (I-squared, tau-squared, Cochran's Q), draws forest and funnel plots, and tests publication bias (Egger's regression, trim-and-fill) — using statsmodels.stats.meta_analysis in Python or the field-standard R metafor via Rscript. It enforces PRISMA reporting and the random- vs fixed-effect decision. Use when pooling effect sizes across studies, running a systematic review's quantitative synthesis, or assessing heterogeneity and publication bias. For finding and screening the literature prefer alterlab-deep-research; for a single study's statistics prefer alterlab-statistical-analysis. Part of the AlterLab Academic Skills suite.",
+  "sha256": "3e857406704908a9a7ccd400658b594324d558d0de6c6195ba18916c382a939e",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/social-science-workflow/alterlab-meta-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/social-science-workflow/alterlab-meta-analysis/evals/evals.json",
+      "sha256": "3f1c6705bd849ce8a7947204f8267148c1325f15ba22bc0e3f085d749a03a2bf",
+      "source_git_blob_sha": "588880aa28a0dc1f8e1b2ef5a5ce897f7f72c577",
+      "source_git_mode": "100644",
+      "bytes": 3105
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-meta-analysis/evals/fixtures/studies.csv",
+      "sha256": "aebb3002ba0fd41a21bad05f28405254308e30f53ef824feb4f27583d115f515",
+      "source_git_blob_sha": "8e396ed9a68cb083d1001175c5e82a91d73d1a24",
+      "source_git_mode": "100644",
+      "bytes": 944
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-meta-analysis/references/pooling_and_bias.md",
+      "sha256": "c1b76b7e6856d2c92e932079ba7805368855607ff82cca7830a2ec77102c7e8f",
+      "source_git_blob_sha": "8fd9547960b0423302d87d06eca5027454a18788",
+      "source_git_mode": "100644",
+      "bytes": 3462
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

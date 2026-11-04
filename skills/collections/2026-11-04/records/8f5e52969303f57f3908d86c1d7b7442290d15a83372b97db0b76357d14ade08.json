@@ -1,0 +1,59 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/react18-legacy-context/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/react18-legacy-context/SKILL.md",
+  "source_path": "skills/react18-legacy-context/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T18:32:55.171461+00:00",
+  "source_git_blob_sha": "7c21cb4ee5c59c0e5e70b7a6052d3e7e13483744",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "react18-legacy-context",
+  "description": "Provides the complete migration pattern for React legacy context API (contextTypes, childContextTypes, getChildContext) to the modern createContext API. Use this skill whenever migrating legacy context in class components - this is always a cross-file migration requiring the provider AND all consumers to be updated together. Use it before touching any contextTypes or childContextTypes code, because migrating only the provider without the consumers (or vice versa) will cause a runtime failure. Always read this skill before writing any context migration - the cross-file coordination steps here prevent the most common context migration bugs.",
+  "sha256": "688905b5520f59b3e1c3990391dd8a6bcdb75b59dd80ec6414c6fea70fd51f2f",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/react18-legacy-context/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/react18-legacy-context/references/context-file-template.md",
+      "sha256": "49e622fec7b85c4759585564124df0b6f24e233715259afdf190254838c525c6",
+      "source_git_blob_sha": "367199994ce2545636616e8a05cc5a4770e37ccc",
+      "source_git_mode": "100644",
+      "bytes": 3294
+    },
+    {
+      "source_path": "skills/react18-legacy-context/references/multi-context.md",
+      "sha256": "46234f3cd234701aca63b40e191bfd5d765c05d57f6818764cfc15c7a3730a03",
+      "source_git_blob_sha": "e3f374d15c5fca33eb3559b80478d4fc7a42e8dd",
+      "source_git_mode": "100644",
+      "bytes": 5770
+    },
+    {
+      "source_path": "skills/react18-legacy-context/references/single-context.md",
+      "sha256": "5d5e520162442d3e5d1d7d8a952b6afef6fb16d987fe9e6b23ecc7ff2b807aaf",
+      "source_git_blob_sha": "e7e2374545929991e5dc559614d23641e1cc43bc",
+      "source_git_mode": "100644",
+      "bytes": 5205
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

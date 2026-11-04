@@ -1,0 +1,131 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/productivity/notebooklm/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/productivity/notebooklm/SKILL.md",
+  "source_path": "cli-tool/components/skills/productivity/notebooklm/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T14:50:28.447362+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "notebooklm",
+  "description": "Use this skill to query your Google NotebookLM notebooks directly from Claude Code for source-grounded, citation-backed answers from Gemini. Browser automation, library management, persistent auth. Drastically reduced hallucinations through document-only responses.",
+  "sha256": "8fcfe1aa04523483c1d1a5aa10835bc796228d2de9a66460a767bf2d6ed7432e",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "cli-tool/components/skills/productivity/notebooklm/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/productivity/notebooklm/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/.gitignore",
+      "sha256": "a36cd64c569dcc96ce1c63745f2b371bde906a2c03cdf89ccbf23e31a3239d8d"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/AUTHENTICATION.md",
+      "sha256": "2b1dbabbe732d011203debf38ed4af41bfb518d30c43bece928dfd45daa6e350"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/CHANGELOG.md",
+      "sha256": "04c7d84879cd07d7ac2012fb190ea3587bf91515e1af7b8a57ea00a11ddf03c2"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/LICENSE",
+      "sha256": "0ad77d6e05eea79c29fbadce21fb7ed7aad883acde73f4a2c5fef77c9536cd07"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/README.md",
+      "sha256": "1c009fc025e0bcff9fa9c0126644d60011f38f50a4f61dcfd9f74a4df050b450"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/images/example_notebookchat.png",
+      "sha256": "c31d39e839c4326fd7a492d1d9ca076512ec81765addb5266ad1e4a35b15ad8b"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/references/api_reference.md",
+      "sha256": "bb4b57b7f39f213961be77fedf83fd5a8ebe30746a6d212e5c36ac1d64bb8eac"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/references/troubleshooting.md",
+      "sha256": "b32709f82c66564ed5c1948f37f80a7d7b3f49a250e10ffb37e579733a4a0b45"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/references/usage_patterns.md",
+      "sha256": "be990a67326e1f1612e7a00cca6a6a2263593dd7a623a137194b87f55446a650"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/requirements.txt",
+      "sha256": "001076a8c9bc206a8dc6556f5bcb5fcb1864494cca2bdf698160b001923a8aa1"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/scripts/__init__.py",
+      "sha256": "b8ccc9d7d23f336fb570f946bd015367a73cc27d5eef7f5fc2eb74f1503a9e46"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/scripts/ask_question.py",
+      "sha256": "29ee6d8744783ef81bf09145ad64bfa1f7f7aff217b0de1ba21e0f4c80bda1b6"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/scripts/auth_manager.py",
+      "sha256": "2494af0da219bad907b097d26f663eb2557ee5f1db25b8a926d8945b1c1e9d30"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/scripts/browser_session.py",
+      "sha256": "6c2de8e83be0e2843b27d502744978f45c563cb8334f109938ac557e27f78496"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/scripts/browser_utils.py",
+      "sha256": "98172e3e02e42348093ec6e9ddfa754ba3fa2603ad2d188fc9838ca27e44a39a"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/scripts/cleanup_manager.py",
+      "sha256": "0a85a8d0164eb3ae7aa15356af814a28717cfc1000a43f0291a2a1946401d7e0"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/scripts/config.py",
+      "sha256": "e614bb83a1b2fa230a9848b6480e6ff62fd3d7e37aee4349f40298e7e582b65b"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/scripts/notebook_manager.py",
+      "sha256": "759384d94eabab346e9c4da73ee968d68277498d8ec19d261554a63ec3ac0238"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/scripts/run.py",
+      "sha256": "7f81301b8dde236a5a15a01f4db9530e5cd90bd2bcc1d7b0eb13bc58da81d79f"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/notebooklm/scripts/setup_environment.py",
+      "sha256": "895c9055577e8e0bad8801681ad9becd9ff6b6bb72107b6b359c1cf8512f0ac0"
+    }
+  ],
+  "source_git_blob_sha": "2be7e1615889f128c87c6938ca2c4f262f861a9a",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

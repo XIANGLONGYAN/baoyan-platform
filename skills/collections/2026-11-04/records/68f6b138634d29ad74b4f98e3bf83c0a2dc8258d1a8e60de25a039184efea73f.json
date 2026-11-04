@@ -1,0 +1,108 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/agent-memory/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/agent-memory/SKILL.md",
+  "source_path": "skills/agent-memory/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:21:28.300762+00:00",
+  "source_git_blob_sha": "b215124ac708ea3273c19a583da6c349de745261",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-memory",
+  "description": "Persistent memory system for AI agents. Remember facts, learn from experience, and track entities across sessions.",
+  "sha256": "124935b44c3972d63d3c7317edefb300039224952b1b5a76dc6377a8f17135b7",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/agent-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/agent-memory/README.md",
+      "sha256": "4598c26fd23e2218417cb666d18dbcf971c805d5887dbd205eeb846a0f81dbde",
+      "source_git_blob_sha": "305b76077e3e681dff619e5742abb15b2f222a80",
+      "source_git_mode": "100644",
+      "bytes": 5617
+    },
+    {
+      "source_path": "skills/agent-memory/cli/entity.py",
+      "sha256": "34bf34dad6b73e48f20ab61e83e3dba1ab1beadcc7d05885f6dac66a9def17dc",
+      "source_git_blob_sha": "1b72f53925250e8252b77c9e92da46ba227e6e07",
+      "source_git_mode": "100644",
+      "bytes": 3626
+    },
+    {
+      "source_path": "skills/agent-memory/cli/fact.py",
+      "sha256": "de3eab5852fe233a90955380a4620d077e9df5db9d0d97cdb07f37e84c4784e3",
+      "source_git_blob_sha": "183f9aa53230f5d31d82fc74c1c2855ff19a6db0",
+      "source_git_mode": "100644",
+      "bytes": 3462
+    },
+    {
+      "source_path": "skills/agent-memory/cli/learn.py",
+      "sha256": "827e5700253c754605975d367ab9f2d6d6c6806467fdd8eb72fd029fdff4584d",
+      "source_git_blob_sha": "ef71b20ac16d2b3b971bd00617ab500c13eb94c9",
+      "source_git_mode": "100644",
+      "bytes": 2392
+    },
+    {
+      "source_path": "skills/agent-memory/examples/basic_usage.py",
+      "sha256": "2d4aee57035cb5db1c0dfbfd609d2d2f55913ecee0e40d26fbbbc5ff48651ab2",
+      "source_git_blob_sha": "21f728c0ae005995b680d7cc6e04d90c18f5fb9b",
+      "source_git_mode": "100644",
+      "bytes": 2848
+    },
+    {
+      "source_path": "skills/agent-memory/requirements.txt",
+      "sha256": "8c0ba1c2073a16ba91088673bcdd919b49778f3c99636e26132876d6c21a6da3",
+      "source_git_blob_sha": "e997477680ea73df9b24e0d62f7b9b16866a1350",
+      "source_git_mode": "100644",
+      "bytes": 48
+    },
+    {
+      "source_path": "skills/agent-memory/src/__init__.py",
+      "sha256": "1e54d9d2881854ff3b1c77775b68b8539aa653ba9cf83f275aa9ac9b8b50243d",
+      "source_git_blob_sha": "fae18535153b33e7c5df51a28f2af0a3b7ffccda",
+      "source_git_mode": "100644",
+      "bytes": 212
+    },
+    {
+      "source_path": "skills/agent-memory/src/memory.py",
+      "sha256": "296dec24ca81fc42f118b7dd5a09c27918968a89bed94ec718c7c1881a109cb3",
+      "source_git_blob_sha": "c73f14558c5e7b5925106202e0c4a5ac6a629b98",
+      "source_git_mode": "100644",
+      "bytes": 22097
+    },
+    {
+      "source_path": "skills/agent-memory/tests/test_memory.py",
+      "sha256": "4a726aa0db0ee8a53b37a9c80332ac8f8dc77eb4cd713352314e1a4536f64822",
+      "source_git_blob_sha": "90dba3c62679efd556a04b6d7fc62313cdefadac",
+      "source_git_mode": "100644",
+      "bytes": 5253
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

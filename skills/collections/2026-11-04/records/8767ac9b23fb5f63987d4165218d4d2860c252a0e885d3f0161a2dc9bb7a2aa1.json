@@ -1,0 +1,95 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/SKILL.md",
+  "source_path": "plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:31:17.896416+00:00",
+  "source_git_blob_sha": "820d0e74056375e2203861bbcc7b6a939f468496",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "arxiv-source-first-paper-ingest",
+  "description": "Read an arXiv paper faithfully by fetching the authors' own LaTeX source instead of OCR-ing the PDF. Extracts every display equation with its label, environment and enclosing proposition, renders each to MathML, and proves usability by compiling each formula with a real TeX engine. Use when you need a paper's formulas exactly — to replicate a method, implement a loss function or custom objective, verify a quoted number, or check a claim against what the authors actually wrote. TRIGGERS - read this paper, get the paper, arxiv paper, extract formulas from a paper, replicate a method, implement the loss from, verify the paper's numbers, machine-readable paper, latex source, mathml, e-print.",
+  "sha256": "6bec80e59461fc80523969c6a0baaf87061528a0e37c0bb992dceeaed15b8369",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/arxiv-source-first/references/OCR-VERSUS-AUTHOR-LATEX-GROUND-TRUTH.md",
+      "sha256": "1de70fc4061ca94e3411b20ec1c42c9ab669a08e0be52a092a23e6c2ceeaba2f",
+      "source_git_blob_sha": "3f3684a71599882f9283578bc8b330c08e5b4b12",
+      "source_git_mode": "100644",
+      "bytes": 7865
+    },
+    {
+      "source_path": "plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/tools/arxiv-latex-display-math-extractor/Cargo.lock",
+      "sha256": "7d07f05adf98dff18e3769a221681a7b2a9412471f4ce9e43f8929f0cbb19b6b",
+      "source_git_blob_sha": "7a556ee16c592529eaa563a5f0d3fb3a2dc8d6d7",
+      "source_git_mode": "100644",
+      "bytes": 4270
+    },
+    {
+      "source_path": "plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/tools/arxiv-latex-display-math-extractor/Cargo.toml",
+      "sha256": "5d9ae8560e313cf5b5035a3ddc5456378e3b7255f48e75f7c1c282a62ba00130",
+      "source_git_blob_sha": "dd4eece6fddc804623b96cab9911e7720c022b0a",
+      "source_git_mode": "100644",
+      "bytes": 315
+    },
+    {
+      "source_path": "plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/tools/arxiv-latex-display-math-extractor/src/main.rs",
+      "sha256": "2d82a9e2a1ce4882b21a4baf9f3bdfdb9d5c58d034b9d699958f0383cde82dd7",
+      "source_git_blob_sha": "688c23dfac0324f0b194c5a6cedcc16bea7b4b58",
+      "source_git_mode": "100644",
+      "bytes": 11566
+    },
+    {
+      "source_path": "plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/tools/compile_each_formula_with_real_tex_engine.ts",
+      "sha256": "d7ee59c004f988e1cab34185f80bdb137a2826cc479c2dd1fa9e0325e231b75e",
+      "source_git_blob_sha": "08aeae140348eca6be81c659c7f9b180f224f799",
+      "source_git_mode": "100644",
+      "bytes": 6081
+    },
+    {
+      "source_path": "plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/tools/latex-math-validity-oracle/Cargo.lock",
+      "sha256": "266ad7faa6699e16e75836559380b597e7edfafc70c22f17a03bfe72730f2dd1",
+      "source_git_blob_sha": "148cf042dc4dd211b3f382ac3d80d4a0b4fabb87",
+      "source_git_mode": "100644",
+      "bytes": 3123
+    },
+    {
+      "source_path": "plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/tools/latex-math-validity-oracle/Cargo.toml",
+      "sha256": "68f3a460eb28c45f409ff67e68a9fe8cb3a1ad270850082a0bb31c3eec25c969",
+      "source_git_blob_sha": "ad6738f2947b389e44fea90271b55b0afd852608",
+      "source_git_mode": "100644",
+      "bytes": 250
+    },
+    {
+      "source_path": "plugins/arxiv-source-first/skills/arxiv-source-first-paper-ingest/tools/latex-math-validity-oracle/src/main.rs",
+      "sha256": "eb54f567fd7b46f3949f45805c8d747a1e34f1eb763698e20719e28b0ee1689a",
+      "source_git_blob_sha": "4ae59f3c5eb39a9c3d5b405f439f14e0dd80136b",
+      "source_git_mode": "100644",
+      "bytes": 2426
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

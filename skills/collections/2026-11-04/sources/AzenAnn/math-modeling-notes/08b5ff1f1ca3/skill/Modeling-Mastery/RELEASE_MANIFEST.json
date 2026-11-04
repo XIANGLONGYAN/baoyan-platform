@@ -1,0 +1,37 @@
+{
+  "project": "Modeling-Mastery",
+  "version": "0.3.0",
+  "built_on": "2026-09-06",
+  "python_requirement": ">=3.11",
+  "verified_python": "3.13.9",
+  "verification": {
+    "tests_passed": 59,
+    "new_quality_tests_passed": 17,
+    "source_benchmark_passed": 15,
+    "skill_format_passed": 8,
+    "independent_fix_retest_passed": 7,
+    "wheel_isolated_smoke": true,
+    "source_asset_parity_files": 38,
+    "packaged_skill_parity": 8,
+    "git_diff_check": true,
+    "real_llm_api_tested": false,
+    "real_authenticated_codex_cli_tested": false,
+    "real_authenticated_claude_code_cli_tested": false,
+    "mineru_runtime_tested": false,
+    "docling_runtime_tested": false,
+    "octave_runtime_tested": false,
+    "real_full_paper_result_reproduction_tested": false
+  },
+  "wheel": {
+    "path": "dist/modeling_mastery-0.3.0-py3-none-any.whl",
+    "sha256": "f554abb9c40bf6c0a4e0fcb3a41a4e13698eb824f71e7840dd9dc3360578a2aa",
+    "size_bytes": 165425
+  },
+  "reports": [
+    "docs/verification.md",
+    "docs/benchmark-report.json",
+    "docs/forward-test-report.md",
+    "docs/package-smoke.json"
+  ],
+  "notes": "See docs/verification.md for actual scope. Package smoke uses existing interpreter dependencies. No global skill installation or historical paper migration performed."
+}

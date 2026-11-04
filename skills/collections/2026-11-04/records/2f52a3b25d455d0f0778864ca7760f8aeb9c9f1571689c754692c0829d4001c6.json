@@ -1,0 +1,87 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/development/plugin-settings/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/development/plugin-settings/SKILL.md",
+  "source_path": "cli-tool/components/skills/development/plugin-settings/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T16:37:52.879138+00:00",
+  "source_git_blob_sha": "912a06e184c8e77553264adf7dbc57c817c02335",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Plugin Settings",
+  "description": "This skill should be used when the user asks about \"plugin settings\", \"store plugin configuration\", \"user-configurable plugin\", \".local.md files\", \"plugin state files\", \"read YAML frontmatter\", \"per-project plugin settings\", or wants to make plugin behavior configurable. Documents the .claude/plugin-name.local.md pattern for storing plugin-specific configuration with YAML frontmatter and markdown content.",
+  "sha256": "03edd6f2bbf2499468e9ee8cfb75b34b4fbe04dd43b9133d94920db71459306d",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/development/plugin-settings/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/development/plugin-settings/examples/create-settings-command.md",
+      "sha256": "abf0a36bb3f6425041046f2da1ebfac5505c5b37656fdd4772cfc4d8bd2fa655",
+      "source_git_blob_sha": "987e9a1948565e75e23f464fa70aa79015feec53",
+      "source_git_mode": "100644",
+      "bytes": 2177
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/plugin-settings/examples/example-settings.md",
+      "sha256": "f07209b6e2fb62d443ae07d01bc1674c6c741c352a04549bfa978e1f34b9769e",
+      "source_git_blob_sha": "307289ddd099c38ec513530b826ce2ec50659a83",
+      "source_git_mode": "100644",
+      "bytes": 2930
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/plugin-settings/examples/read-settings-hook.sh",
+      "sha256": "627fce38d37d64c971401ecc85d548f060075670bcac52f65c92ca156e810c70",
+      "source_git_blob_sha": "8f84ed69eabebc632872316a42671a86ff0a64ce",
+      "source_git_mode": "100755",
+      "bytes": 2205
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/plugin-settings/references/parsing-techniques.md",
+      "sha256": "bc90aa020aa5fcbb3483d7316754450dcc91d086ee96f9304fa655e878f7712e",
+      "source_git_blob_sha": "7e83ae867f8f6cef2e2ae11f40fe6d1ccde10eb5",
+      "source_git_mode": "100644",
+      "bytes": 11513
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/plugin-settings/references/real-world-examples.md",
+      "sha256": "565c3af7f6190b7f4dbd9623c471bd2ca5b303432224e69165d18d2bdf62eac6",
+      "source_git_blob_sha": "b62a91035c84e76920242d363be1041288ba1b79",
+      "source_git_mode": "100644",
+      "bytes": 9496
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/plugin-settings/scripts/parse-frontmatter.sh",
+      "sha256": "1ab8c42d5a19e0b404af3c573d0267fc19b5987e1d7885f522066ffd76e54553",
+      "source_git_blob_sha": "f247571baeabe6ec0e6899dd953ea98e13d78d2d",
+      "source_git_mode": "100755",
+      "bytes": 1269
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/plugin-settings/scripts/validate-settings.sh",
+      "sha256": "2f4975285cba7f16b82c764a95fe76d34ac488308ba6705c04561267da4f4f75",
+      "source_git_blob_sha": "e34e4323119fbc3050dd83177a7ca5faae68f5dd",
+      "source_git_mode": "100755",
+      "bytes": 2712
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

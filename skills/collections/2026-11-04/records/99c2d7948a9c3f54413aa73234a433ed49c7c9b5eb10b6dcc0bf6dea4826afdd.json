@@ -1,0 +1,58 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-scvelo/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-scvelo/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-scvelo/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:24:14.181834+00:00",
+  "source_git_blob_sha": "c0bd8a1901bf496ca4ce5eab63c0a1ddca6d835f",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-scvelo",
+  "description": "Run RNA velocity analysis with scVelo on single-cell RNA-seq data — estimate cell-state transitions from spliced/unspliced mRNA dynamics, infer trajectory direction, compute latent time, and identify driver genes. Use when adding directionality to trajectories or studying differentiation dynamics from spliced/unspliced layers (velocyto/STARsolo output); for the general QC, clustering, UMAP, and differential-expression analysis pipeline prefer alterlab-scanpy instead, and for .h5ad data-structure I/O and layer wrangling prefer alterlab-anndata instead. Part of the AlterLab Academic Skills suite.",
+  "sha256": "e0e90c8cecb51c4b0b59ea8d2cdcf361a7cdd07191e4e2f62c2aaf56faa99b85",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-scvelo/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-scvelo/evals/evals.json",
+      "sha256": "27792d50a9baacd041e087458c463425af26f810a6be7ec96e39bc18551cd0e2",
+      "source_git_blob_sha": "c8aa221a84d7226c98a93c34b54e5000a46b5886",
+      "source_git_mode": "100644",
+      "bytes": 4354
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-scvelo/references/velocity_models.md",
+      "sha256": "84557949af666c2b899be7c4e34919a2d5ef20001986dd9ad87d3393a2ceae29",
+      "source_git_blob_sha": "e2bff4f7612bc71a21023a541c47aa668d45e3cb",
+      "source_git_mode": "100644",
+      "bytes": 5010
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-scvelo/scripts/rna_velocity_workflow.py",
+      "sha256": "955e319617c4d35fdfdfb751fe154d1d6e9af7a62f185b2129cfee791ad19598",
+      "source_git_blob_sha": "07b08d7fa24981ecd6252ab67f06b7fa8217ca55",
+      "source_git_mode": "100644",
+      "bytes": 8166
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

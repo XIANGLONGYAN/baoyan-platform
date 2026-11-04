@@ -1,0 +1,63 @@
+{
+  "id": "OpenSenseNova/SenseNova-Skills@004a2426fa092097d65ac9233ca0bcb2be793f57:skills/sn-image-resume/SKILL.md",
+  "repository": "OpenSenseNova/SenseNova-Skills",
+  "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills/blob/004a2426fa092097d65ac9233ca0bcb2be793f57/skills/sn-image-resume/SKILL.md",
+  "source_path": "skills/sn-image-resume/SKILL.md",
+  "source_commit": "004a2426fa092097d65ac9233ca0bcb2be793f57",
+  "retrieved_at": "2026-11-04T15:24:04.530749+00:00",
+  "source_git_blob_sha": "6f46da44e20be1b4d4f38dab56f2b857018770d6",
+  "source_git_mode": "100644",
+  "stars_at_collection": 6017,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:profile:简历解析",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sn-image-resume",
+  "description": "Generates a designed portfolio-resume image from resume content provided in conversation text. Extracts optional style instructions, converts the resume into a fixed portfolio-resume layout prompt, and generates the final image through sn-image-base. Use when user asks to create \"resume image\", \"portfolio resume\", \"简历图\", \"简历海报\", or \"个人简历视觉设计\".",
+  "sha256": "9618db1eadee4b16e1ad2d38530adcfc32f0f6a18d54f94ce594e1b0e45cd2e8",
+  "candidate_categories": [
+    "profile",
+    "resume"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/sn-image-base/SKILL.md",
+    "skills/sn-image-resume/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/OpenSenseNova/SenseNova-Skills/004a2426fa09/skills/sn-image-resume/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/sn-image-base/references/api_spec.md",
+      "sha256": "d4fa950b696932ac5ff5aa81b3ef67a574cab6f6cac52c2bd8784462a07cffe3",
+      "source_git_blob_sha": "6b9fd587d392c1e1ff06559dadcfbda3a6a14aaf",
+      "source_git_mode": "100644",
+      "bytes": 13197
+    },
+    {
+      "source_path": "skills/sn-image-resume/prompts/resume.md",
+      "sha256": "5fab55c40d2e163c1afd4ca24781df9edce935e1e2752cf661d8ab96eecb5ce6",
+      "source_git_blob_sha": "db1546dcf5e2ba254c90c4d0dea5f35a5882486d",
+      "source_git_mode": "100644",
+      "bytes": 12750
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

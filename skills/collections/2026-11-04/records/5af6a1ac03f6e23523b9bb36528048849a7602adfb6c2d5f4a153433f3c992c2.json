@@ -1,0 +1,61 @@
+{
+  "id": "ailabs-393/ai-labs-claude-skills@1a12bc7aadcc7b211f77a7455db454b77a71f827:packages/skills/resume-manager/SKILL.md",
+  "repository": "ailabs-393/ai-labs-claude-skills",
+  "source_url": "https://github.com/ailabs-393/ai-labs-claude-skills/blob/1a12bc7aadcc7b211f77a7455db454b77a71f827/packages/skills/resume-manager/SKILL.md",
+  "source_path": "packages/skills/resume-manager/SKILL.md",
+  "source_commit": "1a12bc7aadcc7b211f77a7455db454b77a71f827",
+  "retrieved_at": "2026-11-04T14:46:39.216591+00:00",
+  "stars_at_collection": 463,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "resume-manager",
+  "description": "This skill should be used whenever users need help with resume creation, updating professional profiles, tracking career experiences, managing projects portfolio, or generating tailored resumes for job applications. On first use, extracts data from user's existing resume and maintains a structured database of experiences, projects, education, and skills. Generates professionally styled one-page PDF resumes customized for specific job roles by selecting only the most relevant information from the database.",
+  "sha256": "a6c901d036f89910c00414b187c671206e24c2900cdc47bffaec959d4441f02f",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "resume",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ailabs-393/ai-labs-claude-skills/1a12bc7aadcc/packages/skills/resume-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/skills/resume-manager/assets/resume_template.json",
+      "sha256": "dfbbc924b9e6e4dd5af0b70954ce6c1311fe897cf5f00d2dca825a11d7e5c575"
+    },
+    {
+      "source_path": "packages/skills/resume-manager/index.js",
+      "sha256": "136b9f8329009f8b99cf51858f4a956ec5a7a59b80b5a2323f830e94b2e08867"
+    },
+    {
+      "source_path": "packages/skills/resume-manager/package.json",
+      "sha256": "6178dff636420a030b7d7c0222e86289f56090ee0683a31e2a891855a5cdc3de"
+    },
+    {
+      "source_path": "packages/skills/resume-manager/scripts/pdf_generator.py",
+      "sha256": "67a4ea5a59213064d07f66e86274d9a81c8dcf2d9284f22c7bb65e19424fb6f3"
+    },
+    {
+      "source_path": "packages/skills/resume-manager/scripts/resume_db.py",
+      "sha256": "a87b452b9fdc6b7b63ae10b4cb043c112fc703e3a077449997d5b07ddfa6cb30"
+    }
+  ],
+  "source_git_blob_sha": "5385114e8faeee8f160353b8e0d4f9a781199c6e",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

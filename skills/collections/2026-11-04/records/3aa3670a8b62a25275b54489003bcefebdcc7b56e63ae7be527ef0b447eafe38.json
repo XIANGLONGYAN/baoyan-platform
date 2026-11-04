@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-experimentation/hypothesis-and-ablation-planner/SKILL.md",
   "source_path": "skills/research-experimentation/hypothesis-and-ablation-planner/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:06.344395+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.207146+00:00",
+  "source_git_blob_sha": "890a4c2936bfd8d4f049a5aafe28e30a2fcae56b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,12 +20,17 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:06.344395+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "hypothesis-and-ablation-planner",
-  "description": "Design ablations that isolate causal mechanisms instead of producing decorative tables. Use during paper preparation, benchmark analysis, reviewer response, or whenever multiple mechanisms could explain an observed gain and the user needs to determine which component matters, why it matters, and whether alternative explanations remain plausible.",
+  "description": "Design ablations that isolate causal mechanisms instead of producing decorative tables. Use during paper preparation, benchmark",
   "sha256": "930ae50630b1bea6c1b21433c580bcca2f87179274e53fd371f71d089232d9ef",
   "candidate_categories": [
-    "information",
     "research",
     "planning"
   ],
@@ -32,5 +40,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

@@ -1,0 +1,94 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:wow-digest/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/wow-digest/SKILL.md",
+  "source_path": "wow-digest/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:32:21.403251+00:00",
+  "source_git_blob_sha": "86163f0083331d6e526f479186954f2c66b7f7f8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "wow-digest",
+  "description": "Daily digest of 3-7 genuinely surprising items from newsletters and Telegram channels. Scores content for epistemic friction, not just relevance. Appends to daily note. Use when the user says \"/wow-digest\", \"run the wow digest\", \"what's surprising today\", \"morning reading\", or \"digest my newsletters\".",
+  "sha256": "678709d9c515ac01e5e0bda37107995a609f1a8d056be004dd4463025b955769",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/wow-digest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "wow-digest/config/sources.yaml",
+      "sha256": "224c7779cd81605a2143ec680b08ef6bc3c7b7b26a7de959cac679425f3d1e89",
+      "source_git_blob_sha": "83117e4b7a708c978e214f6740b0cbcaa98c673c",
+      "source_git_mode": "100644",
+      "bytes": 897
+    },
+    {
+      "source_path": "wow-digest/config/wow_prompt.txt",
+      "sha256": "5751d2fee6f97db5305c8d962144e127217729ec48b07dcc1045e2206bc4a609",
+      "source_git_blob_sha": "3535af7f8da55cd6acac7ece1a78dcf0ab3c3c48",
+      "source_git_mode": "100644",
+      "bytes": 2779
+    },
+    {
+      "source_path": "wow-digest/requirements.txt",
+      "sha256": "3c5378ff6b4ecfaabff8bc06eafd670d4feba13c0a0a49c9e15d17eae1ef1fd5",
+      "source_git_blob_sha": "34e670684cf3dde6e0bb3bf30e091adac5e7d0fb",
+      "source_git_mode": "100644",
+      "bytes": 246
+    },
+    {
+      "source_path": "wow-digest/scripts/enrich.py",
+      "sha256": "f84542e5557ce6508e9962bb9f4b5e216546180b2f8668a3de4f23b82ccd8b94",
+      "source_git_blob_sha": "f8c75904f5bb319fae66bf7e1bf2431369379597",
+      "source_git_mode": "100755",
+      "bytes": 4610
+    },
+    {
+      "source_path": "wow-digest/scripts/feedback.py",
+      "sha256": "35c179675f7e8543f7e5120ed3b34a48b2ff5f7bbf86adcd57d3d3d9e8944f5a",
+      "source_git_blob_sha": "0ca47385aca2edd1e326b98ade76ae8c6dfac9f8",
+      "source_git_mode": "100755",
+      "bytes": 3399
+    },
+    {
+      "source_path": "wow-digest/scripts/ingest.py",
+      "sha256": "d7d30b2dd9d1e49b9694f96bd57671b386224cc457aef585ed921ac57c6d7618",
+      "source_git_blob_sha": "9cf56de0bc2358f08a829c6a6b8be50b517cc09d",
+      "source_git_mode": "100755",
+      "bytes": 8584
+    },
+    {
+      "source_path": "wow-digest/scripts/salience_filter.py",
+      "sha256": "bcb4d5a4ca58b30131a43875cc49034d752427b1c79034547a5ad1af84e022aa",
+      "source_git_blob_sha": "e5a62a57855379b25949ee92f81fb5199304af05",
+      "source_git_mode": "100755",
+      "bytes": 2503
+    },
+    {
+      "source_path": "wow-digest/scripts/wow_score.py",
+      "sha256": "0b90a8e3ff0a52d8f6703eb1ee334791933ddafe516b18c32c4fd624c62b5b47",
+      "source_git_blob_sha": "a83e0f04287d22a60419a870bf57e7a864e7e7ec",
+      "source_git_mode": "100755",
+      "bytes": 7574
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

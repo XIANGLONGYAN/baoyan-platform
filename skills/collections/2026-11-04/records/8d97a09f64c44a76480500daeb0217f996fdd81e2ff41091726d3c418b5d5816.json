@@ -4,7 +4,10 @@
   "source_url": "https://github.com/sickn33/agentic-awesome-skills/blob/48de968b4615c294de601f72268aa7be88dde863/plugins/agentic-awesome-skills-claude/skills/noaa-radar-satellite-fetching/SKILL.md",
   "source_path": "plugins/agentic-awesome-skills-claude/skills/noaa-radar-satellite-fetching/SKILL.md",
   "source_commit": "48de968b4615c294de601f72268aa7be88dde863",
-  "retrieved_at": "2026-11-04T14:19:43.144783+00:00",
+  "retrieved_at": "2026-11-04T15:27:32.691494+00:00",
+  "source_git_blob_sha": "23aad75ac7e2138c0d92ce1c43c4640c673a76e4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 49132,
   "discovery_origins": [
     "skills.sh:initial:decision:decision making",
@@ -18,8 +21,30 @@
     "skills.sh:initial:profile:personal knowledge"
   ],
   "automatic_execution": false,
-  "status": "acquisition-failed",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
-  "error": "source_curl_exit_35"
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:19:43.144783+00:00",
+      "status": "acquisition-failed",
+      "error": "source_curl_exit_35"
+    }
+  ],
+  "name": "noaa-radar-satellite-fetching",
+  "description": "Retrieve NOAA NEXRAD and GOES products from public cloud archives using verified site, product, channel, sector, and scan-time selection.",
+  "sha256": "fa5a6d4d5154aaedb91bdbc78abab16f6050dd8f44817508d2478198f0ab09f0",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/sickn33/agentic-awesome-skills/48de968b4615/plugins/agentic-awesome-skills-claude/skills/noaa-radar-satellite-fetching/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

@@ -14,7 +14,15 @@
     "skills.sh:initial:information:web research",
     "skills.sh:initial:interview:mock interview",
     "skills.sh:initial:planning:task planning",
-    "skills.sh:initial:resume:academic cv"
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -23,10 +31,7 @@
   "name": "infrastructure-lambda-labs",
   "description": "Reserved and on-demand GPU cloud instances for ML training and inference. Use when you need dedicated GPU instances with simple SSH access, persistent filesystems, or high-performance multi-node clusters for large-scale training.",
   "sha256": "4eeb1170052fa88d9884c9daf70904651c0d5bfef71857ec939979b0b3386336",
-  "candidate_categories": [
-    "information",
-    "research"
-  ],
+  "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
@@ -43,5 +48,9 @@
       "source_path": "cli-tool/components/skills/ai-research/infrastructure-lambda-labs/references/troubleshooting.md",
       "sha256": "0225b965ea55d05cc8e6f71b6678010207b48573e5b2dd0d223c2cd1f30c57fc"
     }
-  ]
+  ],
+  "source_git_blob_sha": "75b36d0d36a98665137ee5d243f4fca8e6afac78",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

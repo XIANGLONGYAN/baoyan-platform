@@ -1,0 +1,57 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/disclosure-check/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/disclosure-check/SKILL.md",
+  "source_path": ".claude/skills/disclosure-check/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:35:54.941009+00:00",
+  "source_git_blob_sha": "ed16ec64f1715b9f4cddd7dfb1eb54838e7f23ff",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "disclosure-check",
+  "description": "Pre-screen analysis outputs (tables, figures, logs) built on restricted or confidential data for statistical-disclosure-limitation problems before any release. Scans for small cell counts, complementary-suppression gaps, dominance (p-percent / (n,k)), re-identifiable exact counts, PII leakage, and unrounded sensitive statistics; classifies each finding CRITICAL / WARNING / OK and gates on any CRITICAL. Use before depositing or sharing restricted-data results, or when the user says \"disclosure check\", \"SDL scan\", \"is this output safe to release\", \"check for small cells\", \"disclosure avoidance\", \"pre-screen for the RDC\", or \"can I export this from the enclave\".",
+  "sha256": "eb9d02f9177a00be6c5b2837bb50c309bec31b18da5781eb5bbf2ef94d025af1",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/audit-reproducibility/SKILL.md",
+    ".claude/skills/data-analysis/SKILL.md",
+    ".claude/skills/stata-replication/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/disclosure-check/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/rules/confidential-data.md",
+      "sha256": "5d00b7ffe675557feb3ebd33c4b40264329d3ed4ae26a4e0f633ff13148502d1",
+      "source_git_blob_sha": "8f310f824586e2129e99638b528b6037e6105b55",
+      "source_git_mode": "100644",
+      "bytes": 6976
+    },
+    {
+      "source_path": ".claude/rules/replication-protocol.md",
+      "sha256": "71f1faeeaffd0657c701e32ce4e307fcdd2d369afb1ba9347b551fd1d61d8d73",
+      "source_git_blob_sha": "fb2c1f67567a4f0a3dd64591672609c269f3ef7b",
+      "source_git_mode": "100644",
+      "bytes": 16924
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

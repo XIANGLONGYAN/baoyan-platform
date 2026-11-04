@@ -1,0 +1,52 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Other/phi-prompt-guard/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Other/phi-prompt-guard/SKILL.md",
+  "source_path": "scientific-skills/Other/phi-prompt-guard/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T17:22:01.032650+00:00",
+  "source_git_blob_sha": "b06f13ca5aa9e8360224bccfc8c40a7be44c9bc7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "phi-prompt-guard",
+  "description": "Runtime, prompt-time behavioral guardrail that helps reduce PHI exposure in LLM-assisted workflows by detecting PHI-bearing prompts, avoiding unsafe tool actions that would pull more PHI in, and redirecting users toward de-identified or synthetic inputs. Use when the user is about to paste, query, or read clinical/patient data, or when an action (DB query, file read, tool output) may pull PHI into the conversation. Honors a [PHI-OK] attestation for synthetic / test data.",
+  "sha256": "305cb7e846866df608019962c32b06112f1434d35121c74c8effa420d20f241a",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Other/phi-prompt-guard/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Other/phi-prompt-guard/eval_report_phi-prompt-guard_result.json",
+      "sha256": "38268f72d0b949816d75478456f0332fbf823bc215f24a26f913497e784ddd2a",
+      "source_git_blob_sha": "84ece80fc0a1816150be0c2645a6884871371d51",
+      "source_git_mode": "100644",
+      "bytes": 12154
+    },
+    {
+      "source_path": "scientific-skills/Other/phi-prompt-guard/phi-prompt-guard_structural_precheck.json",
+      "sha256": "600d5f286e09a826b3c2f7362e7064199f6d5825c005591729e7198cd3728013",
+      "source_git_blob_sha": "f75657e9650403c01febf5d3c70c235b3c4316dd",
+      "source_git_mode": "100644",
+      "bytes": 2083
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

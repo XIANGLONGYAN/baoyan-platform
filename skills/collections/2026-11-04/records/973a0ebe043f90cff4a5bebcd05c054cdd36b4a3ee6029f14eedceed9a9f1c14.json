@@ -1,0 +1,66 @@
+{
+  "id": "garrytan/gbrain@79dc93ee3311ade04c47866c54ab96e130ec7982:plugin/skills/citation-fixer/SKILL.md",
+  "repository": "garrytan/gbrain",
+  "source_url": "https://github.com/garrytan/gbrain/blob/79dc93ee3311ade04c47866c54ab96e130ec7982/plugin/skills/citation-fixer/SKILL.md",
+  "source_path": "plugin/skills/citation-fixer/SKILL.md",
+  "source_commit": "79dc93ee3311ade04c47866c54ab96e130ec7982",
+  "retrieved_at": "2026-11-04T16:36:12.745254+00:00",
+  "source_git_blob_sha": "66f82bfb36107e00028b674ae4049eced9cfc0a6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 31519,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "citation-fixer",
+  "description": "Audit and fix citation formatting across brain pages. Ensures every fact has an inline [Source: ...] citation matching the standard format. Extended in v0.25.1: scans for broken tweet/post references that lack actual URLs and resolves them via the host's X / Twitter API integration.",
+  "sha256": "d5544045144b015911274f253e04afb3ebb17e887c129c00de38523721c97c2e",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/garrytan/gbrain/79dc93ee3311/plugin/skills/citation-fixer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugin/skills/_output-rules.md",
+      "sha256": "0722ec2ecea7f9fa2f065cf12dfe1347956a9709d29898bf9fe95e875c64b800",
+      "source_git_blob_sha": "84299150753a34acef79c0a5f3f8c2ad9913dbfa",
+      "source_git_mode": "100644",
+      "bytes": 3236
+    },
+    {
+      "source_path": "plugin/skills/citation-fixer/routing-eval.jsonl",
+      "sha256": "52b23b71e66fdc18aee67d0576099b0c83997d648cf4ecf8fe7753b91b6c9c53",
+      "source_git_blob_sha": "1daf9696e5a0ca79ca607990a1ffe6ee2c98fc3f",
+      "source_git_mode": "100644",
+      "bytes": 585
+    },
+    {
+      "source_path": "plugin/skills/conventions/agent-operator-protocol.md",
+      "sha256": "1dc2a6a71469b1802cb2e9802c609a61a066a78afae9499e92ed0490221022a4",
+      "source_git_blob_sha": "c59a3df0a62742277a2082b708165f056729453d",
+      "source_git_mode": "100644",
+      "bytes": 65702
+    },
+    {
+      "source_path": "plugin/skills/conventions/quality.md",
+      "sha256": "8aa681001114689d34268ccadaf0e2ff07b8f68aa5987c093a8c4a7a744f12a6",
+      "source_git_blob_sha": "5845cb4c95e0d2a588408806b0221431e015731c",
+      "source_git_mode": "100644",
+      "bytes": 1423
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,84 @@
+{
+  "id": "existential-birds/beagle@d1a74899fbfec74974d1818e4cac7c3d54d44b65:plugins/beagle-docs/skills/review-ai-writing/SKILL.md",
+  "repository": "existential-birds/beagle",
+  "source_url": "https://github.com/existential-birds/beagle/blob/d1a74899fbfec74974d1818e4cac7c3d54d44b65/plugins/beagle-docs/skills/review-ai-writing/SKILL.md",
+  "source_path": "plugins/beagle-docs/skills/review-ai-writing/SKILL.md",
+  "source_commit": "d1a74899fbfec74974d1818e4cac7c3d54d44b65",
+  "retrieved_at": "2026-11-04T16:10:35.932230+00:00",
+  "source_git_blob_sha": "12412bba4891d07f5922eac5d7c231cfb80293d1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 85,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "review-ai-writing",
+  "description": "Detect AI-generated writing patterns in developer text — docs, docstrings, commit messages, PR descriptions, and code comments. Use when reviewing any text artifact for authenticity and clarity, or when the user mentions ai writing, ai-generated or robotic writing, text that sounds like AI or ChatGPT, or writing quality. Builds on the docs-style core writing principles.",
+  "sha256": "bf84024e6a4d09e25ca29b2e6b7907405f878b44c8c42cd95f77d27b4941a81c",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/beagle-core/skills/llm-artifacts-detection/SKILL.md",
+    "plugins/beagle-core/skills/review-verification-protocol/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/existential-birds/beagle/d1a74899fbfe/plugins/beagle-docs/skills/review-ai-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/beagle-docs/skills/review-ai-writing/references/code-docs-patterns.md",
+      "sha256": "16a655aaef873916a74084ea115aee761dead17b3ff5d4bf6a23c3263611fe53",
+      "source_git_blob_sha": "e4b870364d37d895d5a359d87a1b78017c9e0521",
+      "source_git_mode": "100644",
+      "bytes": 10509
+    },
+    {
+      "source_path": "plugins/beagle-docs/skills/review-ai-writing/references/communication-patterns.md",
+      "sha256": "e23c6cb6770da352a690c2ecbc766efb5a466592804690ae2174bed0d01d13b0",
+      "source_git_blob_sha": "36db8012e4659072c36c202cc6f21f7492c062d3",
+      "source_git_mode": "100644",
+      "bytes": 4212
+    },
+    {
+      "source_path": "plugins/beagle-docs/skills/review-ai-writing/references/content-patterns.md",
+      "sha256": "4dc85a1640d17f02495809b4a2097cb35a85a4b53d0026047e017feb1e8864ff",
+      "source_git_blob_sha": "73894af4d0a95cfa1906bebfd70f831b16337184",
+      "source_git_mode": "100644",
+      "bytes": 6087
+    },
+    {
+      "source_path": "plugins/beagle-docs/skills/review-ai-writing/references/filler-patterns.md",
+      "sha256": "45c1b411ad157594afb49cf9170cfb61ca02891c153f0e2b3231dfe19c8cb642",
+      "source_git_blob_sha": "60917daafe6d61e7981de648921368b18b09a81d",
+      "source_git_mode": "100644",
+      "bytes": 5286
+    },
+    {
+      "source_path": "plugins/beagle-docs/skills/review-ai-writing/references/formatting-patterns.md",
+      "sha256": "dbee452a6b57c25386dd23b4f164f1a301dd392383f2907097198271ead42f67",
+      "source_git_blob_sha": "5f6b4ec02dc8a274659b345225595bc936af3bd9",
+      "source_git_mode": "100644",
+      "bytes": 5357
+    },
+    {
+      "source_path": "plugins/beagle-docs/skills/review-ai-writing/references/vocabulary-patterns.md",
+      "sha256": "67b5e7256db229a3d48a1e79bc8604cfa47792c4d4e3f7cf34dc34e2c91bb187",
+      "source_git_blob_sha": "affcee206c0838e159878b379e40d1cf7311daa0",
+      "source_git_mode": "100644",
+      "bytes": 7153
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,880 @@
+{
+  "id": "Aperivue/medsci-skills@cc462bc2069064b557c2fea12a1f83ed1fe67f66:skills/write-paper/SKILL.md",
+  "repository": "Aperivue/medsci-skills",
+  "source_url": "https://github.com/Aperivue/medsci-skills/blob/cc462bc2069064b557c2fea12a1f83ed1fe67f66/skills/write-paper/SKILL.md",
+  "source_path": "skills/write-paper/SKILL.md",
+  "source_commit": "cc462bc2069064b557c2fea12a1f83ed1fe67f66",
+  "retrieved_at": "2026-11-04T16:02:02.899109+00:00",
+  "source_git_blob_sha": "72e988fbffb90d974bde1fc880b9867ad29757e5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 365,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/write-paper/analysis/figures/filename.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:39:02.247895+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "write-paper",
+  "description": "Use when drafting a medical research manuscript or any IMRAD section. Runs an 8-phase pipeline from outline to submission-ready draft for original articles, AI validation studies, case reports, meta-analyses, technical notes and more. Checking a draft is /self-review.",
+  "sha256": "07dee8fece78d2026884d06e8fb4dded48d6f89b5bed305514e37955be072b94",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Aperivue/medsci-skills/cc462bc20690/skills/write-paper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/write-paper/references/exemplar_abstract.md",
+      "sha256": "bec9a3119b2ae2ce74cbc755efd7ce64ab8992c31c3aa1ade34b72c0592f5ebc",
+      "source_git_blob_sha": "d2e4f881afdb948126cc80f7c77af938677a2a41",
+      "source_git_mode": "100644",
+      "bytes": 3798
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_case_report.md",
+      "sha256": "3d65dae3501371ca6e1fbb674d4fe0775dddfd2967d4a4d7e5fdf4cb67407767",
+      "source_git_blob_sha": "573588870919508e7e2d00239f59539a7de66962",
+      "source_git_mode": "100644",
+      "bytes": 10716
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_case_report_radiology.md",
+      "sha256": "0458970e27ab19aa6738a106ebaee91df8abfc46543e2cbab018f340097a252e",
+      "source_git_blob_sha": "2a4df7326e0dd88f1fd8666ab41c7caed17a0288",
+      "source_git_mode": "100644",
+      "bytes": 5753
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_discussion/README.md",
+      "sha256": "1db58e8d3801a7fd2bd6a6bb9c271f22436a71e82ba034a8c888e9468945a026",
+      "source_git_blob_sha": "5a1be648c104ac50547fb646643f00021911ef1f",
+      "source_git_mode": "100644",
+      "bytes": 2902
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_discussion/ai_validation_tripod_claim.md",
+      "sha256": "89b6b57140d2252f6cf7e2438a8025aabe924378ce001afc1f496e50d8a3d270",
+      "source_git_blob_sha": "cbea28261ba82afb0768e1f56f7863604e493f61",
+      "source_git_mode": "100644",
+      "bytes": 2647
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_discussion/diagnostic_accuracy_stard.md",
+      "sha256": "7d49d926eb9aa78c42ce0e6579ca299f528dec77dafc17ed9451ada0c2340b3c",
+      "source_git_blob_sha": "7906256f6cdce7c9015edee12e161e740948f875",
+      "source_git_mode": "100644",
+      "bytes": 2500
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_discussion/meta_analysis_prisma.md",
+      "sha256": "3cc8542c754372b19acbc25b3c6d6211479b4bbec361c7638c5d2550db3ecc5f",
+      "source_git_blob_sha": "05d7edde3c07cfe2febe2bd9c005109958a0d4f2",
+      "source_git_mode": "100644",
+      "bytes": 3357
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_discussion/observational_cohort_strobe.md",
+      "sha256": "21ec3cbfcb626cc00f09e66aa27d8f2f835a202ed083bcebcba57b787ddff866",
+      "source_git_blob_sha": "5e87dff58b358f9b443fc3f55d997189053b2237",
+      "source_git_mode": "100644",
+      "bytes": 3652
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_discussion/rct_consort.md",
+      "sha256": "2fa6e9f621219974f07294e8637da83d923327207e38e1692b62bb45c7d20ab5",
+      "source_git_blob_sha": "91b94bba00b3b6a9c54a4a56aca372f4fa89f03c",
+      "source_git_mode": "100644",
+      "bytes": 2613
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_introduction.md",
+      "sha256": "9c61b51427bba2e4fab0cb619ae55dcfad868c078044fb18269b41d259ae90d1",
+      "source_git_blob_sha": "064b75eb4139e95279fce159befd549a5cfad83f",
+      "source_git_mode": "100644",
+      "bytes": 2636
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_methods/README.md",
+      "sha256": "b55addd809841fdb8ae8e834693c7a03602cb1d8aeb00131ed86ecb8fbc713f6",
+      "source_git_blob_sha": "546a5c15052da0908d5dc057bcfa72870c966625",
+      "source_git_mode": "100644",
+      "bytes": 2426
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_methods/ai_validation_tripod_claim.md",
+      "sha256": "98d8a587b6b9e72f2f88d1f50bb92e9854937a015902cf0bc5dafc0371410fdd",
+      "source_git_blob_sha": "0c8063b77d5b372eec33b3e5e840c67d0587269b",
+      "source_git_mode": "100644",
+      "bytes": 2540
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_methods/diagnostic_accuracy_stard.md",
+      "sha256": "f403613a0f3625c5c7dab8fa16a21635007821ede2b58d265440db51b55165a6",
+      "source_git_blob_sha": "82d4f2eecc658edbe08c658615cfae3f8b7ba8d4",
+      "source_git_mode": "100644",
+      "bytes": 2739
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_methods/meta_analysis_prisma.md",
+      "sha256": "72e4376a49cd021594f3b2767ba93ecdf9e904abbc1d9dea018379fd3481974f",
+      "source_git_blob_sha": "cbe5826853ff44f52bba9f5c960b23d8ec657975",
+      "source_git_mode": "100644",
+      "bytes": 4346
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_methods/observational_cohort_strobe.md",
+      "sha256": "e2ea3f64be321d2fb8249d4d528cfd24231c0b69d2562e4290cf3dcddd29d419",
+      "source_git_blob_sha": "57e0623c4d1d0808402698f9adfc2017c3da4a35",
+      "source_git_mode": "100644",
+      "bytes": 2364
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_methods/rct_consort.md",
+      "sha256": "742e343b163336a6dda2fa2054e0f486df489e1d6cb2cf3eb782e05d25d9710d",
+      "source_git_blob_sha": "c56570c12b54942b803c8da85761d0687c097015",
+      "source_git_mode": "100644",
+      "bytes": 3268
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_results/README.md",
+      "sha256": "b67ec682f899a1774af10913eaeb8f33956859da2ef787250c01ef3b437f1155",
+      "source_git_blob_sha": "2e4db1e47c01fd8ec83e4b3ae014af4baf5c40de",
+      "source_git_mode": "100644",
+      "bytes": 2989
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_results/ai_validation_tripod_claim.md",
+      "sha256": "b70f1dad0ec31ad1680a46555c8a55cd134e890472c4c2bdff43954fc0de674d",
+      "source_git_blob_sha": "c0db37ba31b6c08fc5a1db8e7a802975d985e3ee",
+      "source_git_mode": "100644",
+      "bytes": 2998
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_results/diagnostic_accuracy_stard.md",
+      "sha256": "8e45e0b30b4ab505b4eb8c37007f970bfb5aa81375fd011915b07d85c9419598",
+      "source_git_blob_sha": "6b689a03dbcd4785ed3d0aa201aba4fd867605fd",
+      "source_git_mode": "100644",
+      "bytes": 2772
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_results/meta_analysis_prisma.md",
+      "sha256": "8aed3ee5d36c15515843d77b5f69fe76f433c9972827a9e18303b38802fac782",
+      "source_git_blob_sha": "9da4f35e2859a0407236df0d44bd2a2c0c17da75",
+      "source_git_mode": "100644",
+      "bytes": 3170
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_results/observational_cohort_strobe.md",
+      "sha256": "4c8e1fc5c5d00a3c0dc26ea0d94dc80e3077a96503ada653ccdcee8eeb8b14da",
+      "source_git_blob_sha": "6eb65363f1454b1ee024d036abe487726a8413f6",
+      "source_git_mode": "100644",
+      "bytes": 2452
+    },
+    {
+      "source_path": "skills/write-paper/references/exemplar_results/rct_consort.md",
+      "sha256": "6a0becfe8f24db7f686bd23f26c9caec749dd996914705679ea915398fc7c3dd",
+      "source_git_blob_sha": "f133a953e2c40d19113fb398bd261d9b7910b26d",
+      "source_git_mode": "100644",
+      "bytes": 2356
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/AJKD.md",
+      "sha256": "b0183fb94e2cb41a534807b0cb79e861683aee00e95b6850e3ddcb5036e15014",
+      "source_git_blob_sha": "d70b3735e741e7437708e3e679fb8aa1fb6e7bd1",
+      "source_git_mode": "100644",
+      "bytes": 5809
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/AJNR.md",
+      "sha256": "9f644f4c374c9b76fb4641af5bb1ae4835f8d71b53769e281d22790286064967",
+      "source_git_blob_sha": "987a73365b03feb48662a5c6b6500fb8d1a524bc",
+      "source_git_mode": "100644",
+      "bytes": 6381
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/AJR.md",
+      "sha256": "6a498057959c9d3df7dce6f7353f91a7780a0cbaca264e6d3026c4f87e9540ef",
+      "source_git_blob_sha": "53330eec9fe83ca31a0b5b03f9183b21303f450b",
+      "source_git_mode": "100644",
+      "bytes": 5249
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Abdominal_Radiology.md",
+      "sha256": "2027a1af7412fe7c45ea963754dc973f4f54be76d2b72810e21fc21667442e1e",
+      "source_git_blob_sha": "75bc32ee26c318e2b29007ee88a97ebf25832ad2",
+      "source_git_mode": "100644",
+      "bytes": 5059
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Academic_Radiology.md",
+      "sha256": "1c068ae1edf608acc398fc1b56d0680b24ccce63bc1ff9fec07cded97f9c544b",
+      "source_git_blob_sha": "e4434e2499a0ce539edc4b8fdbde9852d4085ff6",
+      "source_git_mode": "100644",
+      "bytes": 3828
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Annals_of_Internal_Medicine.md",
+      "sha256": "58e6ee1186985e75054194070a8e97e871fe6207bfaab07264d8ea1e5cc330eb",
+      "source_git_blob_sha": "a497b8c704be68518e83eb03f386b13b860c57dd",
+      "source_git_mode": "100644",
+      "bytes": 6387
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Annals_of_Oncology.md",
+      "sha256": "5352cfac5c6a396c78fc506224371b5ee6fc69bdd26694d261ef299cf1dfab09",
+      "source_git_blob_sha": "60aeb5e91a45673f73c6799038b315dfe9258d2f",
+      "source_git_mode": "100644",
+      "bytes": 7859
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Artificial_Intelligence_in_Medicine.md",
+      "sha256": "12a515fe526cb9cfcd09cabf168b9c47f2d1b6cb6918c74751bbb0f91d6558ff",
+      "source_git_blob_sha": "7d23660a85dbadeb1b51bdd4415a1f61378902e3",
+      "source_git_mode": "100644",
+      "bytes": 3492
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/British_Journal_of_Radiology.md",
+      "sha256": "2e6eca7a4d83d787a6693d04cb25fe5aee5885c1846a46d58939d5f0c6c68df2",
+      "source_git_blob_sha": "41dfc7e5c1a7dfb179f7c9c504a4987bd0e911ca",
+      "source_git_mode": "100644",
+      "bytes": 7333
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/CVIR.md",
+      "sha256": "db438eb8e86a2f6f6da37c9495eaf65d45bb6139f42b409a3c3a16ca1da78ea8",
+      "source_git_blob_sha": "902b484537238970eb7ee83501e0ebf2f776765c",
+      "source_git_mode": "100644",
+      "bytes": 7825
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Cancer_Research_and_Treatment.md",
+      "sha256": "c1549dec158b9e00a3032c4da78a61ad3a0919f736e2f7d24d07af0afc02e94b",
+      "source_git_blob_sha": "92577d5402e0eb5b9a13f760f751f0af1dbef488",
+      "source_git_mode": "100644",
+      "bytes": 7484
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Chest.md",
+      "sha256": "24f7de1e22a61aee85b22c0b34cbf13a237ca04065a14512102c83b9ed584808",
+      "source_git_blob_sha": "a5bd76abaaf3c15ca853a1d2f06445e38e45dd01",
+      "source_git_mode": "100644",
+      "bytes": 16316
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Clinical_Cancer_Research.md",
+      "sha256": "d45c8aa63feb2ad197a19bffdcef477f7ac801c374a7a30c13591c2ffff7d2c4",
+      "source_git_blob_sha": "6fdaadcdbbd872851d1ae5a26c602c842082fe9d",
+      "source_git_mode": "100644",
+      "bytes": 10002
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Clinical_Radiology.md",
+      "sha256": "e2e5fe603c35956663bfa85c093f80b7a55b42031ecd2a1ea5f3f658a42791b8",
+      "source_git_blob_sha": "31e57eaef547b3f2a76b68d1effa97c07cf3e728",
+      "source_git_mode": "100644",
+      "bytes": 5409
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Clinical_and_Molecular_Hepatology.md",
+      "sha256": "b268d9cf8caa255e72ab4cbc7960473de7666e8c65e86cb3d2e41ea6791a0642",
+      "source_git_blob_sha": "ae4f0bec9f0aeaf1b2fa99c5559af4589fb12a93",
+      "source_git_mode": "100644",
+      "bytes": 8585
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Diabetes_Metabolism_Journal.md",
+      "sha256": "4daf7d32d76c1ccbfbb0ca34381d22aa32dca04c2d475755137818d8256de95f",
+      "source_git_blob_sha": "b29f983950279d331ae3d398ebd270535942f071",
+      "source_git_mode": "100644",
+      "bytes": 7217
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Diagnostic_and_Interventional_Radiology.md",
+      "sha256": "a91d4fc6351610cf9bea8ed43a452a6babf37a7ab4d223703f1298b6678a3bec",
+      "source_git_blob_sha": "df576f3ff4008d9799b87902e7395657aed2c408",
+      "source_git_mode": "100644",
+      "bytes": 12534
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/ESMO_Open.md",
+      "sha256": "2c4d46e246d4a8f2cc1bff1a7d3a4c422ad66da1bdb46e01ef08828dd93e20e6",
+      "source_git_blob_sha": "77d9dcbc437a28e5b8a150035aa4ed9ff9c3fdb5",
+      "source_git_mode": "100644",
+      "bytes": 8040
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Endocrinology_and_Metabolism.md",
+      "sha256": "ada055c0c3fd382e0bb134ec21951a459097dab3c7927b64ff867a4123443ae1",
+      "source_git_blob_sha": "3dbeea2bd8596c8b3a6c92c2712315334ed0f195",
+      "source_git_mode": "100644",
+      "bytes": 7164
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/European_Journal_of_Preventive_Cardiology.md",
+      "sha256": "c742c651737363dc65b78f16ca31e3004ae20999aa5aa5c4d517e1280a419501",
+      "source_git_blob_sha": "6e6bcfcb994ea2af5c2de5e1bfc30b3c7ca30a64",
+      "source_git_mode": "100644",
+      "bytes": 9384
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/European_Radiology.md",
+      "sha256": "414c8b21de8f343b407b4e336c93c7d2512151216b337e83795fcda55400a6a3",
+      "source_git_blob_sha": "9014630df73d5186fc8f1948ec235f515392db56",
+      "source_git_mode": "100644",
+      "bytes": 7230
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Hepatology_Communications.md",
+      "sha256": "4aa6b9e343feaf12c6620341d144af24eb10fff0f6250dd0f4fafc0b2438e67b",
+      "source_git_blob_sha": "e9cda50adcda5f8d68efb9184b8046b07bcdfc0a",
+      "source_git_mode": "100644",
+      "bytes": 8500
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Hepatology_International.md",
+      "sha256": "53f6ea362440b0b61ee304df9cc5d9d1d42f92f50ec9b4057742058b99b78961",
+      "source_git_blob_sha": "9c21c5668f67eeef6f33229bb842c1f980e751fb",
+      "source_git_mode": "100644",
+      "bytes": 6435
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/IEEE_TMI.md",
+      "sha256": "b73f90dffd457496ef97f83aec6cc89d06722841c5ddc8408774fbe94822512e",
+      "source_git_blob_sha": "4e1d31e4df52419248091abef3318a8956d953fb",
+      "source_git_mode": "100644",
+      "bytes": 7383
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/INSI.md",
+      "sha256": "1cdb06378dfe5436404a960e66537550326161a83a0eca56e11c63adf8bd4018",
+      "source_git_blob_sha": "d76feca0fffad17e84fb7799efe51c686062d5a2",
+      "source_git_mode": "100644",
+      "bytes": 7234
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Investigative_Radiology.md",
+      "sha256": "f4e95b3b0d6c9024bbab92bf464ef1c0d2caa6123c410cdaf7aee04376952a79",
+      "source_git_blob_sha": "63c7d867478ae2c013ed386e616a439f71310f04",
+      "source_git_mode": "100644",
+      "bytes": 3723
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JACC_Advances.md",
+      "sha256": "04a68743d59d14bee992894538f29847938cb1c47d9c9ccd5547aef41d8d9734",
+      "source_git_blob_sha": "2a5f71a478b62775ce04648592e9ae46296151a0",
+      "source_git_mode": "100644",
+      "bytes": 11748
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JACC_Asia.md",
+      "sha256": "a3eaa3a0f677ecdff6c68b3b389b7a08f870b51cc441fe7f5c1edbd8c10fa457",
+      "source_git_blob_sha": "8802b18661967cea5468d99c4289fad3172838cb",
+      "source_git_mode": "100644",
+      "bytes": 9152
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JACR.md",
+      "sha256": "2c8811f6d903795eecab3398485835e15f845938181ed5cd3dd6968b338cce17",
+      "source_git_blob_sha": "ea51bb4e7e48490320ad4885502c2b30a890f857",
+      "source_git_mode": "100644",
+      "bytes": 3699
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JAMA.md",
+      "sha256": "55a27204fd31cd22838751bc97445e11dd3576e4155312a40c857ebda5b45c15",
+      "source_git_blob_sha": "31c213e59aea09154b3ce6ebcd06368194ca1163",
+      "source_git_mode": "100644",
+      "bytes": 9586
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JAMA_Network_Open.md",
+      "sha256": "7efd367db5b0d824c269c3feb815453c4502afb2ec6458da22900eb65f319440",
+      "source_git_blob_sha": "c48bda3db07630a7b8971b4c3bbd0e0b10ae76b9",
+      "source_git_mode": "100644",
+      "bytes": 8887
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JAMA_Surgery.md",
+      "sha256": "6fe3493668326df935f0f43669722dd64286ddeceb9a24409b2ae5d332f635f5",
+      "source_git_blob_sha": "ae600982f182800654a53043d0537f1c3ac28959",
+      "source_git_mode": "100644",
+      "bytes": 13347
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JAMIA.md",
+      "sha256": "8a7e81fa374e729fc767771b5fc336125e3f66259a646378178eed3bf7631739",
+      "source_git_blob_sha": "f13e9ecf33348d0e99802693b150b1e3d22f5157",
+      "source_git_mode": "100644",
+      "bytes": 11005
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JASN.md",
+      "sha256": "9f64bc923ec708e10f514636fa31cac57f1611167304ea9d4d86920a18b6bd58",
+      "source_git_blob_sha": "12a4b6434a02564b35db2cfd3eab2c8837dea5ba",
+      "source_git_mode": "100644",
+      "bytes": 6619
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JCSM.md",
+      "sha256": "f5407732afbde46286d1effe12616ddfb014d7103535d7059fc0eb800393b87c",
+      "source_git_blob_sha": "78531139c9c4c21e165c9e9985a9f134fd44958a",
+      "source_git_mode": "100644",
+      "bytes": 13680
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JKMS.md",
+      "sha256": "bd4fb2f56caf9d6b9a4ad2afb9bd30b7dd50a3e7889689039202a726e499351a",
+      "source_git_blob_sha": "f42691a6df3be6470d757cc95203b0a8d4a449b9",
+      "source_git_mode": "100644",
+      "bytes": 11442
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JMIR.md",
+      "sha256": "4379cf4bb198a6a7e51a94db9712295970e44f4de43df43b23be28ab06fa3217",
+      "source_git_blob_sha": "f639e52478ca1ea959a677d51dc9e358ebe32b73",
+      "source_git_mode": "100644",
+      "bytes": 3737
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JMIR_Medical_Education.md",
+      "sha256": "3fa333558080031b0f95159e6b17afce916753ce29e6c617f36753170cf2594f",
+      "source_git_blob_sha": "221f9469fd9251818f5263cdb82ddb633af539b8",
+      "source_git_mode": "100644",
+      "bytes": 3559
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JNIS.md",
+      "sha256": "0ba37375a08032323ee15dae79c878957e2099b50b8ebf26d7caa4e1e9e50df4",
+      "source_git_blob_sha": "a27624d59e8102b01333638f1534f25d15a4c7cf",
+      "source_git_mode": "100644",
+      "bytes": 10418
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/JVIR.md",
+      "sha256": "313604759c6e6471ec82e55ab0db489058fe2a7a2628f4fae92471423fb64f60",
+      "source_git_blob_sha": "dc96c15e03cab60283609d83e78b2377616c02c3",
+      "source_git_mode": "100644",
+      "bytes": 6124
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Journal_of_Breast_Cancer.md",
+      "sha256": "a713d0d3fa38ee7f0f59b2e212cbd92e76374d499d63c12c2a37432ab962aec6",
+      "source_git_blob_sha": "ff0653ce52e452bba2515003d8baa9446b3a5fc4",
+      "source_git_mode": "100644",
+      "bytes": 7443
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Journal_of_Clinical_Endocrinology_and_Metabolism.md",
+      "sha256": "2cade69fc364915be5ff06cee7a6b77b9bde0c5499fac75f05007332affca8d8",
+      "source_git_blob_sha": "733c00370b2e58c7c75963507958949b4fdb6e2e",
+      "source_git_mode": "100644",
+      "bytes": 9600
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Journal_of_Clinical_Oncology.md",
+      "sha256": "582dc60183235ed628c0c4483bcc803e337ea62e8fdd5856ccfc2cd1277dbc41",
+      "source_git_blob_sha": "f8e3a85a31cfeec0ef34b3d5dc2c839393cc03ab",
+      "source_git_mode": "100644",
+      "bytes": 9172
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Journal_of_Stroke.md",
+      "sha256": "079a49839844824645be89c0d5abbccace3ddb765f925f2bee0ec43cc8c806c3",
+      "source_git_blob_sha": "880619114370653afb1c601db8f07dd850a24759",
+      "source_git_mode": "100644",
+      "bytes": 7737
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/KJR.md",
+      "sha256": "13d697c98f566c008511afef9f23ab6c2d93f516c79e5e5327a44d3b9dccbe64",
+      "source_git_blob_sha": "b1883888755c5e62e02ae64401834ff76a2b57b9",
+      "source_git_mode": "100644",
+      "bytes": 13051
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Kidney_International.md",
+      "sha256": "d370e1706d7e9972d2764ce1321d930ba7d6f006fae873019a49c6fdcd10c84e",
+      "source_git_blob_sha": "e0c49ebc79975e2fb030389aebbd8c0c52e1ce0e",
+      "source_git_mode": "100644",
+      "bytes": 5538
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Korean_Circulation_Journal.md",
+      "sha256": "c0f3ed994b25f552bf726d39c67b5b3d0c96fa309573f3319294f8bb27d6e257",
+      "source_git_blob_sha": "c31908d214e7c4803b9e8402777fce95fb5bd94d",
+      "source_git_mode": "100644",
+      "bytes": 8761
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Korean_Journal_of_Internal_Medicine.md",
+      "sha256": "c6ac806e28486f4ee7264ef620a8fcfbea2b1fab41c1fa9f9989f2cb4fd89564",
+      "source_git_blob_sha": "9c94acd4de2def151607a6aa8b18dc44c8b26441",
+      "source_git_mode": "100644",
+      "bytes": 8240
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Lancet_Gastroenterology_and_Hepatology.md",
+      "sha256": "9779040b087c0139df46e557f69897cb103b94df88e4acf772d33d67e39d2763",
+      "source_git_blob_sha": "7a88a6d65c20326ecade39ca041dc5031b74e204",
+      "source_git_mode": "100644",
+      "bytes": 9149
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Liver_International.md",
+      "sha256": "e0d280ab2302a09f03a4be6fea6c4518f48ee1c0b9558cf8158006223a6e6fa2",
+      "source_git_blob_sha": "9ae464ad9bb9206afe13cf8d4b82471f4067728d",
+      "source_git_mode": "100644",
+      "bytes": 12370
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Medical_Image_Analysis.md",
+      "sha256": "3f0c2d9ccc70e8b163326334f8ce52ef2eca83ad94b1b3738d44fb3661902cf8",
+      "source_git_blob_sha": "4cf652748ad7cbc7bee981bb93f43a05cd6e984c",
+      "source_git_mode": "100644",
+      "bytes": 6828
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/NEJM.md",
+      "sha256": "3dd39fc1884bd57ae4a4e5e1380cf52d278a110852bdb384e48b088d8e88791e",
+      "source_git_blob_sha": "f5607194e9a2cdcb0df8d7b46fc30aa9a834b772",
+      "source_git_mode": "100644",
+      "bytes": 6655
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/NEJM_AI.md",
+      "sha256": "f5f37d90f639df3cfad31769168e0758b70674e7f04e284cf003cb4f743955a3",
+      "source_git_blob_sha": "fadea5cf24ca3b497d271e9c7862ae2d15b5aaa2",
+      "source_git_mode": "100644",
+      "bytes": 9503
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Nature_Medicine.md",
+      "sha256": "57f50491e35c51ee452c4a2d600945a5cf564226e3476ee6528656ae828e57df",
+      "source_git_blob_sha": "f86c7b056d0b71d79df7e3d7aaa60e01cf7ce7b4",
+      "source_git_mode": "100644",
+      "bytes": 8448
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Neuroradiology.md",
+      "sha256": "8c968db901e396910c5e7ce619e51de0210fda751e1b36304c8512b414d35490",
+      "source_git_blob_sha": "bd9d3b8683478cd23aa06af581e7bd2a85b98225",
+      "source_git_mode": "100644",
+      "bytes": 5732
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Nutrition_Metabolism_and_Cardiovascular_Diseases.md",
+      "sha256": "b080347afd5f77afd103054c2057041d5a4bde83df77e613c4a7bbcfea238943",
+      "source_git_blob_sha": "0a9fad09c4c992da0d07a29acc33d6c424d29d06",
+      "source_git_mode": "100644",
+      "bytes": 8442
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/PLOS_Medicine.md",
+      "sha256": "3620a76075b44b7d529cf83cbb1c57c1e4fea01601d7868aa5d1e632c2968da3",
+      "source_git_blob_sha": "1080c5f329bc5db35a1b85f4c2e2a866c4c29e39",
+      "source_git_mode": "100644",
+      "bytes": 8518
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/RYAI.md",
+      "sha256": "4c3b196a254523141159b0ab7b48920e40e6c3115fa03d136477eef1676fc9ad",
+      "source_git_blob_sha": "84167fb217913e15074766284a34b1ba698b62d7",
+      "source_git_mode": "100644",
+      "bytes": 6045
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Radiology.md",
+      "sha256": "8be4958d412c33e2c9d8099c0580c21b7aa6e3365c952cfb1ae78609b9308bac",
+      "source_git_blob_sha": "76f1e4327da8cc4be6ef63718dbd88afb1680847",
+      "source_git_mode": "100644",
+      "bytes": 7487
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Skeletal_Radiology.md",
+      "sha256": "c6f007957bbce1623e938174fda820ff86363a8c931fa9d4ee477b8a612effee",
+      "source_git_blob_sha": "93edae55e29754b93c8354d75a76418c8f1e4e95",
+      "source_git_mode": "100644",
+      "bytes": 4589
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/Stroke.md",
+      "sha256": "6c7ab7b6fd0ee1c18f905333bd42770f6e8b430eab7edb692a7b3cf9ba775df4",
+      "source_git_blob_sha": "06b891d35117a123abb5eb044d340716c47c88e0",
+      "source_git_mode": "100644",
+      "bytes": 8780
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/The_BMJ.md",
+      "sha256": "87ee1f2bdfd27666f91bb8a078e222405a3db3f4fc663552b7bbdac15860c111",
+      "source_git_blob_sha": "4b1e60dc137d40d8d9e2ae662bcd442e3a4c337a",
+      "source_git_mode": "100644",
+      "bytes": 6008
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/The_Lancet.md",
+      "sha256": "834e990d9aa9e8a90e47197ab81d31fafaa8942404a76d46098cc073f6f5cb03",
+      "source_git_blob_sha": "bcae9fed8b280c874708391a198d8ae1e8883035",
+      "source_git_mode": "100644",
+      "bytes": 5776
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/The_Lancet_Digital_Health.md",
+      "sha256": "723b0f5e91be86298401ea2f1b6e76675881675de1a7622dde8de906f0033a2f",
+      "source_git_blob_sha": "86ee9f28084bed1f9f0a146a99b278b7de8ceac1",
+      "source_git_mode": "100644",
+      "bytes": 8944
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/World_Journal_of_Hepatology.md",
+      "sha256": "4f8594e07080dafb56dc6945addf45e7ceddbc3185f781f4edcd211744a8fb24",
+      "source_git_blob_sha": "b4889001d105ae9f26416b3707f63ddc747937b3",
+      "source_git_mode": "100644",
+      "bytes": 7289
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/npj_Breast_Cancer.md",
+      "sha256": "84eced761fe6094146bde8f09f812b1df28c464997c07c36c641c076a170f832",
+      "source_git_blob_sha": "0407c58091b345a618f901192e5aecda02c29c34",
+      "source_git_mode": "100644",
+      "bytes": 10165
+    },
+    {
+      "source_path": "skills/write-paper/references/journal_profiles/npj_Digital_Medicine.md",
+      "sha256": "25a50631414d7bdc7a921e8933250439007cbaa480027fd1cf9d1a0d1c01851e",
+      "source_git_blob_sha": "df89d300fe48961281c993c1abe94abbf0990771",
+      "source_git_mode": "100644",
+      "bytes": 6280
+    },
+    {
+      "source_path": "skills/write-paper/references/paper_types/ai_validation.md",
+      "sha256": "b5f48f7e254bc138d51f7a7af2217dc7338a625cd4e8a809fee40f901191d2a0",
+      "source_git_blob_sha": "ef44f464bda5155c8e7c2cf5b48944344b11fc7f",
+      "source_git_mode": "100644",
+      "bytes": 13029
+    },
+    {
+      "source_path": "skills/write-paper/references/paper_types/animal_study.md",
+      "sha256": "f51247663dc1f6930bbf2835fd30f248efa6af82f23b7763f094bbc635225e67",
+      "source_git_blob_sha": "fb66c3a6c57922f4923b85619a794ee611897127",
+      "source_git_mode": "100644",
+      "bytes": 9083
+    },
+    {
+      "source_path": "skills/write-paper/references/paper_types/case_report.md",
+      "sha256": "dc3e331ad1cbc1752f241f8d06ecaec5069a824d9cd3dd8b98c0503fa6fa94c8",
+      "source_git_blob_sha": "9529827ca82982bc8899b0025e1faa41fbe77efe",
+      "source_git_mode": "100644",
+      "bytes": 9499
+    },
+    {
+      "source_path": "skills/write-paper/references/paper_types/case_series.md",
+      "sha256": "a6ce307d609e8c807be001ac3f1dfefd9df62f051494bb2b5e1246500a4ed775",
+      "source_git_blob_sha": "dc7dd7c07f1ae109b4007ac9d53dad1904400543",
+      "source_git_mode": "100644",
+      "bytes": 5399
+    },
+    {
+      "source_path": "skills/write-paper/references/paper_types/cross_national.md",
+      "sha256": "f6aa58a7fdd9c04f419ede213d84119a578e6db3bbc6f1865f6225aac3a65147",
+      "source_git_blob_sha": "f6bea20d191f68d3c485e86868983cebcce3a870",
+      "source_git_mode": "100644",
+      "bytes": 17100
+    },
+    {
+      "source_path": "skills/write-paper/references/paper_types/letter.md",
+      "sha256": "eab54a483214c1db1a1c593f09578a0c9a269270325ab8f626f3ce57e51f6b1c",
+      "source_git_blob_sha": "76c46e103023c175359e9f52b11861676e859abf",
+      "source_git_mode": "100644",
+      "bytes": 4607
+    },
+    {
+      "source_path": "skills/write-paper/references/paper_types/meta_analysis.md",
+      "sha256": "71ac5443dd74d105d79e718e4af7e94251a043d14845625d8a5808dad1bbd85f",
+      "source_git_blob_sha": "e173ba8ed2c991fbcff2fc34b762ffb91aeebd14",
+      "source_git_mode": "100644",
+      "bytes": 11207
+    },
+    {
+      "source_path": "skills/write-paper/references/paper_types/nhis_cohort.md",
+      "sha256": "2de7c4763ac0fa57727bd485bd583f70cb493180925ac126b8d4ae133ac5e203",
+      "source_git_blob_sha": "48661d602bfa396e51000fa35ca5177a5b0d6ac8",
+      "source_git_mode": "100644",
+      "bytes": 15302
+    },
+    {
+      "source_path": "skills/write-paper/references/paper_types/original_article.md",
+      "sha256": "b9a563a06513911089abd95a342cd9c7798adb307501bce7d8dae50c0570ab00",
+      "source_git_blob_sha": "42b7be4b0e6f3afaba68f765555ea297b4fe03b0",
+      "source_git_mode": "100644",
+      "bytes": 9670
+    },
+    {
+      "source_path": "skills/write-paper/references/paper_types/technical_note.md",
+      "sha256": "20af90805a78bd3017786180c339881d831f9f3c81561e2124ac106f1bd476a6",
+      "source_git_blob_sha": "8cbed797f31ab49df1f1220483590718da01c0f1",
+      "source_git_mode": "100644",
+      "bytes": 5949
+    },
+    {
+      "source_path": "skills/write-paper/references/phase0_init_detail.md",
+      "sha256": "7336d02942a9308420946d286b5942a9dd8548d1ff63cfe6a1776e8eb5837f2f",
+      "source_git_blob_sha": "a060065736129074bd239baff4dde1c23f5d6c48",
+      "source_git_mode": "100644",
+      "bytes": 11788
+    },
+    {
+      "source_path": "skills/write-paper/references/phase7_integrity_audits.md",
+      "sha256": "2aa01836365eab4ddc46f83a9b64f86982ac405f001e197f0b15641eca335ab1",
+      "source_git_blob_sha": "70bfb68c40604f513f6cb74abc2a40e77fc1ab17",
+      "source_git_mode": "100644",
+      "bytes": 12447
+    },
+    {
+      "source_path": "skills/write-paper/references/phase7_polish_detail.md",
+      "sha256": "21ab068a7ae820f0e073b2fb410030134f542af79e3f42acfc528a3a37ce6bd8",
+      "source_git_blob_sha": "87332d00047f1a75d72c77622608c8c6dffff8c1",
+      "source_git_mode": "100644",
+      "bytes": 19847
+    },
+    {
+      "source_path": "skills/write-paper/references/phase8_cover_letter.md",
+      "sha256": "9aa9b78e075d5fd3a16b0db5e67dad042aefa27ab1e34acfb2f0a2c7f2baacc3",
+      "source_git_blob_sha": "17a388cef812cb11803f1d702bc77787a0b2acc1",
+      "source_git_mode": "100644",
+      "bytes": 1999
+    },
+    {
+      "source_path": "skills/write-paper/references/section_guides/discussion.md",
+      "sha256": "4fa8628a6321880ddb80054548912d6cdb5786a5cddef7c1a5a0f75898033564",
+      "source_git_blob_sha": "005e13f88d140a7b52b939511949931e12794d0b",
+      "source_git_mode": "100644",
+      "bytes": 6787
+    },
+    {
+      "source_path": "skills/write-paper/references/section_guides/introduction.md",
+      "sha256": "92635b353689c7ff54102be1f0cab8a76fa3187bc994b8bcf2166822bc043b96",
+      "source_git_blob_sha": "0b88bdf9d49b1a4866c77c7db11229c4d25db32c",
+      "source_git_mode": "100644",
+      "bytes": 3998
+    },
+    {
+      "source_path": "skills/write-paper/references/section_guides/methods.md",
+      "sha256": "3aa2f5aa6a9b6899a8d606a5f530bea95299ea8cdf8c8b94aa6396c8aa2245a9",
+      "source_git_blob_sha": "6222f3ae9cb99d99ebad1840d51d363141d45fdb",
+      "source_git_mode": "100644",
+      "bytes": 6455
+    },
+    {
+      "source_path": "skills/write-paper/references/section_guides/results.md",
+      "sha256": "c720617f018be264337b77a6f3b947b087aa21f47dfea094432c836f5ba822f5",
+      "source_git_blob_sha": "0ddb16a86c2a746245126836c1e276eb5f9dac00",
+      "source_git_mode": "100644",
+      "bytes": 4169
+    },
+    {
+      "source_path": "skills/write-paper/references/section_guides/step7_1_classical_qc.md",
+      "sha256": "2f8e7928f6c3bb67d440babdd05e91c8a4747875b71f0d27207cbf103750d2f3",
+      "source_git_blob_sha": "ce13db1df1af5181f0d60221b9c9cc41d627632a",
+      "source_git_mode": "100644",
+      "bytes": 3364
+    },
+    {
+      "source_path": "skills/write-paper/references/section_guides/step7_4a_audit_recovery.md",
+      "sha256": "41a3d5557466cb9528a43b5d6ab2d4819cc10045c4c5754bfcb16d5133f71ce7",
+      "source_git_blob_sha": "6a270d3daef236c9bf4a47d6f36547dd34740b5b",
+      "source_git_mode": "100644",
+      "bytes": 4324
+    },
+    {
+      "source_path": "skills/write-paper/references/section_guides/title_abstract.md",
+      "sha256": "064699fc03ffd2b203da2b9b5a4840dc92a4cf9927d87105cd3b846a2b4083d7",
+      "source_git_blob_sha": "f69be6001eefd75b5229614704fc86157e76c99a",
+      "source_git_mode": "100644",
+      "bytes": 7244
+    },
+    {
+      "source_path": "skills/write-paper/references/section_templates/methods_statistical.md",
+      "sha256": "94f897f9cb5fc20307801fd678ec2a773e25d3473d11b3b0b6005fc585a2f0e2",
+      "source_git_blob_sha": "8d3e9b684df23d2940880e56519851b612677d39",
+      "source_git_mode": "100644",
+      "bytes": 11247
+    },
+    {
+      "source_path": "skills/write-paper/scripts/build_title_page_affiliations.py",
+      "sha256": "493f2faedcd57639780c5ecd8a59239b166ea5d736ef56b2955c10d91621f8f6",
+      "source_git_blob_sha": "8b43f7a3faaf308c053a21f0643eb387f6218c80",
+      "source_git_mode": "100644",
+      "bytes": 12344
+    },
+    {
+      "source_path": "skills/write-paper/scripts/check_placeholders.py",
+      "sha256": "4f2f34cbbe876368c258813ad2e9a01fd69242fc6143c473def8bd13fb88b2f9",
+      "source_git_blob_sha": "ed2dd87497c7b67ad6e04e97f4dd8884e3eea715",
+      "source_git_mode": "100644",
+      "bytes": 11181
+    },
+    {
+      "source_path": "skills/write-paper/scripts/gate_backbone_fulltext.py",
+      "sha256": "13cb223806474ef29cd8ae0c4be82df775c6c2458f71c244d4bba1059cd70cd0",
+      "source_git_blob_sha": "407c9553441aef0855a77f8b051ac4cdec3d3077",
+      "source_git_mode": "100755",
+      "bytes": 9493
+    },
+    {
+      "source_path": "skills/write-paper/skill.yml",
+      "sha256": "185eb0948913e0fd0c0f6ddcf4bea30ff7d6b50185b5c6c401b51600039b745c",
+      "source_git_blob_sha": "e4d95c544d57086a27e6290d6701e7b01e4013d3",
+      "source_git_mode": "100644",
+      "bytes": 2466
+    },
+    {
+      "source_path": "skills/write-paper/tests/test_backbone_fulltext.sh",
+      "sha256": "a3e28d7da2c8b8f6d45427da9dc52dc2c358a0ad3a448851fc064b191fd78e57",
+      "source_git_blob_sha": "eb6953e8afe43aee221e4455bbb7a0773de25050",
+      "source_git_mode": "100755",
+      "bytes": 5223
+    },
+    {
+      "source_path": "skills/write-paper/tests/test_placeholders.sh",
+      "sha256": "6b7f0df61a01d83b3e1cb3239b62ab66bff4eaa54b8f8ed5246c903e63073729",
+      "source_git_blob_sha": "c1712431dfa7988f9d3ca453f87fe34da610ec40",
+      "source_git_mode": "100755",
+      "bytes": 6525
+    },
+    {
+      "source_path": "skills/write-paper/tests/test_title_page_affiliations.sh",
+      "sha256": "85f76bac9e6ac1725415dfe2b70f2ee8997274d2523ae613b67ff06106be883f",
+      "source_git_blob_sha": "35a89fdab49420eb216c1a9a3ba81101a2024c69",
+      "source_git_mode": "100755",
+      "bytes": 4667
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

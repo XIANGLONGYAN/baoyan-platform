@@ -1,0 +1,156 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:29:49.286736+00:00",
+  "source_git_blob_sha": "2fa31a703b702bb512b243eb5b676da6c012672d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/tests/data/expr_matrix.csv",
+      "reason": "large_resource_not_downloaded"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:10:54.887962+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "gsva-analysis-and-visualization",
+  "description": "Use this skill to run GSVA or ssGSEA pathway-level differential analysis from a bulk expression matrix and a sample group file, then generate a heatmap from the saved GSVA result object. Trigger keywords: GSVA, ssGSEA, pathway enrichment, KEGG pathway analysis, MSigDB. NOT for: gene-level differential expression, single-cell analysis, methylation analysis, clinical diagnosis.",
+  "sha256": "5fc350c43e98d3137de0cbd6c30816635de0e80619dd8b7a64f0f6b7078d061b",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/eval_report_gsva-analysis-and-visualization_result.json",
+      "sha256": "75496fc44a78d0e279baa732bd6692a958fc8f3de8987d219a8fbf3491465d83",
+      "source_git_blob_sha": "8c46c58ae0b11867f540c4e73929834bf8a55c93",
+      "source_git_mode": "100644",
+      "bytes": 16262
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/references/algorithm.md",
+      "sha256": "fba8758a51f2e583c591806b633c77f30a75a1424952baf0df244bd6f83ded78",
+      "source_git_blob_sha": "45d69e5c59a2fa5923fe345b430014647aa52d75",
+      "source_git_mode": "100644",
+      "bytes": 2577
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/references/cli-guide.md",
+      "sha256": "559716acfe2ef5d40d6efd0d528d81a15c84a1b42e81e8d42e4ee52042dea056",
+      "source_git_blob_sha": "269ec36bd9b110ab173fee4b7d448f101b13e8bd",
+      "source_git_mode": "100644",
+      "bytes": 5892
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/references/troubleshooting.md",
+      "sha256": "3902e17ba44eb75393883e53916fab5c30c2832730c242eb8c5b4a37bee15319",
+      "source_git_blob_sha": "235b1a43419647aeef7beff33d1c46937517cd99",
+      "source_git_mode": "100644",
+      "bytes": 2579
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/scripts/cli_options.R",
+      "sha256": "0c2bea6469398f63015567ad1961ed79cd1bd113bebc7c16af7d723c58811ac1",
+      "source_git_blob_sha": "7935d56ed6fa8b292a2014a4b0507939752f3630",
+      "source_git_mode": "100644",
+      "bytes": 7090
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/scripts/functions.R",
+      "sha256": "2e2c96cb99088ec655662cdd239c4ae6c7d4911b4fa09adea4e437d96e0b149b",
+      "source_git_blob_sha": "6454443aa39af9beeaac68bbd9b55c0fae8b5c9e",
+      "source_git_mode": "100644",
+      "bytes": 4495
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/scripts/io.R",
+      "sha256": "e2ff4bcbb6deff7c4082988dd55af2ae7ceed757f46303119bd34e6c79c56af3",
+      "source_git_blob_sha": "2758909cd25098190b8033565b82bb709ce105a4",
+      "source_git_mode": "100644",
+      "bytes": 3510
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/scripts/main.R",
+      "sha256": "1babd45c55270fd3cc6202851df184e3fba37a5fcb4c543d739dc8d638fd5bf2",
+      "source_git_blob_sha": "62e0c2c142c81326e6821f57b896a216a5da7eab",
+      "source_git_mode": "100644",
+      "bytes": 4759
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/scripts/plot_helpers.R",
+      "sha256": "099c8e47035ab304e1bd87bb77afe5c99166c307ef1c648a6c484260f65768fe",
+      "source_git_blob_sha": "785220eeb029706e2cccf23526a81683eb5d5798",
+      "source_git_mode": "100644",
+      "bytes": 2715
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/scripts/recording.R",
+      "sha256": "7e836daf756a15d7fa749f0b080b6de76f10577e597c6625cee3cf9408d4d22d",
+      "source_git_blob_sha": "d2412e5e800a2104ae82feede35419e0a2d836e0",
+      "source_git_mode": "100644",
+      "bytes": 3435
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/scripts/run_analysis.R",
+      "sha256": "5934873f026b314fce3b940c7307051afc94d8ca00a481ee206b15fbbfda2a2b",
+      "source_git_blob_sha": "f625b43708e03f12b0007dd081af497840667631",
+      "source_git_mode": "100644",
+      "bytes": 2315
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/scripts/utils.R",
+      "sha256": "ccacf4c89ad306f2f9683a62d90467e8f739c74c2329f8bf46f5536e58ae414b",
+      "source_git_blob_sha": "32c1e3943d431a2e51e483e0718403cb569e9739",
+      "source_git_mode": "100644",
+      "bytes": 2893
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/scripts/visualization.R",
+      "sha256": "1cdb607faf003c8c8c0abe346b21fdf945e9fec0c7be4f5ed07498c6b8912f9a",
+      "source_git_blob_sha": "cc34fbb399dfadd954de26de6b018d786e38cd16",
+      "source_git_mode": "100644",
+      "bytes": 3053
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/tests/data/group.csv",
+      "sha256": "78df4f9629606218cb42a5e3c2f14a3390a4b5ce72d148c8a20e7f869e137c9f",
+      "source_git_blob_sha": "33eff54b17e10bc251d8d88ed6ea6bf261837bd8",
+      "source_git_mode": "100644",
+      "bytes": 2778
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/gsva-analysis-and-visualization/tests/run_tests.R",
+      "sha256": "75cd48fc0aee916acf4182454efaf33a179738511e9d3b8d09b01d49ba640cbb",
+      "source_git_blob_sha": "c0ca2549134934e3765f8d82cf6ccdabcb317a7f",
+      "source_git_mode": "100644",
+      "bytes": 2191
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

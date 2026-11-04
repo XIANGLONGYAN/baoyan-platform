@@ -1,0 +1,74 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-hmdb/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-hmdb/SKILL.md",
+  "source_path": "skills/databases/alterlab-hmdb/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:44:17.354620+00:00",
+  "source_git_blob_sha": "04c90a0a5550b3cf9c83e5b693d30ba219b6cb45",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-hmdb",
+  "description": "Access the Human Metabolome Database (HMDB, 220K+ metabolites), searching by name, HMDB ID, or structure to retrieve chemical properties, biomarker data, NMR/MS reference spectra, and associated pathways. Use when identifying a human metabolite, looking up its biomarker or disease associations, matching NMR/MS spectra, or running metabolomics annotation. Part of the AlterLab Academic Skills suite.",
+  "sha256": "7461da0e1abdfebf1ad18f8cb3eedc03351bbbe216500dfb76c3de37a42bf330",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-hmdb/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-hmdb/evals/evals.json",
+      "sha256": "d87a2059594afa83124af5fa579621c2122a83dc347846b9b9990316202ea93c",
+      "source_git_blob_sha": "95418550b2d36db74cf954a78c4c313feac9583e",
+      "source_git_mode": "100644",
+      "bytes": 5790
+    },
+    {
+      "source_path": "skills/databases/alterlab-hmdb/evals/fixtures/unknown_compound.smi",
+      "sha256": "6d471766b55cbd7055ed0e26f696c798b8b3d0ab36837bb3c9ad7e593e698d31",
+      "source_git_blob_sha": "cbb69ac7fbb64722918a004c00ddc63263ade3e1",
+      "source_git_mode": "100644",
+      "bytes": 136
+    },
+    {
+      "source_path": "skills/databases/alterlab-hmdb/references/hmdb_data_fields.md",
+      "sha256": "607646d5ab8840bd0a5355f32945faef661cba6ef7ef29e9103c9bb5be2df503",
+      "source_git_blob_sha": "0fa684d7d671d5274479bd95c840f7eb6be4571e",
+      "source_git_mode": "100644",
+      "bytes": 8868
+    },
+    {
+      "source_path": "skills/databases/alterlab-hmdb/scripts/hmdb_open.py",
+      "sha256": "3b56c4d3e70f5c2cbaf635bfecb8f612c91e56eddb425f3a33475d98c9af486f",
+      "source_git_blob_sha": "e449b55a360a05f1caa993785879eacb72c210d8",
+      "source_git_mode": "100644",
+      "bytes": 14463
+    },
+    {
+      "source_path": "skills/databases/alterlab-hmdb/scripts/query_hmdb.py",
+      "sha256": "a649499096e9e99b4ca063cd46a3a13abf5a5b9b8b6bdde19e35ef7bfeb46d8b",
+      "source_git_blob_sha": "7eecd30b699b57abc1f1f49550f1b0eebe901127",
+      "source_git_mode": "100644",
+      "bytes": 3278
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

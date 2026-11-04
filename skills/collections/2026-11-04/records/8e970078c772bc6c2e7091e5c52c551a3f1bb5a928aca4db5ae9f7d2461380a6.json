@@ -1,0 +1,87 @@
+{
+  "id": "TencentCloud/Octop@a40f54a8099b1faebc89c680ec1e1ece8b97a4e6:src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/guideline-update-reminder/SKILL.md",
+  "repository": "TencentCloud/Octop",
+  "source_url": "https://github.com/TencentCloud/Octop/blob/a40f54a8099b1faebc89c680ec1e1ece8b97a4e6/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/guideline-update-reminder/SKILL.md",
+  "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/guideline-update-reminder/SKILL.md",
+  "source_commit": "a40f54a8099b1faebc89c680ec1e1ece8b97a4e6",
+  "retrieved_at": "2026-11-04T15:40:43.500293+00:00",
+  "source_git_blob_sha": "5c9f79cc5f98369ba00dd736e1cc3d780ab72b94",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 11628,
+  "discovery_origins": [
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/guideline-update-reminder/{URL}",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "guideline-update-reminder",
+  "description": "为基层医生学习小助手生成专业指南更新提醒。适用于每3天一次或按需输出与医生科室、亚专业、职称深度和基层场景相关的指南、共识、规范、临床路径或质控标准更新。只提供学习提醒和权威信源，不输出临床行动、疾病SOP、个体患者建议、药物剂量或院内流程变更。",
+  "sha256": "8702a461765da49e5ac86c4d7a0d018edee6a4963e9fc8a69879563beaf89202",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "src/octop/infra/agents/experts/library/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TencentCloud/Octop/a40f54a8099b/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/guideline-update-reminder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/USER.md",
+      "sha256": "019a57373912a65deb592fe3068dc6911d294b74eb08c4f996bee23b637a0495",
+      "source_git_blob_sha": "17d9e25c5c590ab8ef4bd731add4c22a13d3d0ec",
+      "source_git_mode": "100644",
+      "bytes": 987
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/compliance-boundary.md",
+      "sha256": "1c5dea64dba5b83f6cb0a5cb70397c2fea93b5e4444c37064124d1f139f0f458",
+      "source_git_blob_sha": "4e764be994335084bdbb7e24417446cb995e5788",
+      "source_git_mode": "100644",
+      "bytes": 5453
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/international-guideline-source-routes.yaml",
+      "sha256": "aed850933bb4f4e8b40a0ef02c893d34c84fa5a17cddef5c4f419d37ca02c110",
+      "source_git_blob_sha": "90a39fc21f2bf2da77ccbafc66218da848625b07",
+      "source_git_mode": "100644",
+      "bytes": 4681
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/output-templates.md",
+      "sha256": "24a0de7369fea1de8d61206d37698023fa7f972dcc15f8f2c25994a93aed07b9",
+      "source_git_blob_sha": "b4bd16d42db311880b6cc211ad4a144d946c929d",
+      "source_git_mode": "100644",
+      "bytes": 10609
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/professional-society-source-routes.yaml",
+      "sha256": "6758e57a854f529ef756c28f02e6d5cc656ec92377cd3dd932ea158c305fa51a",
+      "source_git_blob_sha": "757c153db91a50cd7519dcd98b80e09aa0b269ae",
+      "source_git_mode": "100644",
+      "bytes": 6545
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/source-policy.yaml",
+      "sha256": "380ae4f93a026977777a058fff988b410a6092327ff477cd21ef265fd1e925a4",
+      "source_git_blob_sha": "65582534b3d4ba8b668b66971293fd4e97a63995",
+      "source_git_mode": "100644",
+      "bytes": 14252
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

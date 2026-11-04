@@ -1,0 +1,65 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:plugins/aws-startup-advisor/skills/start-building-for-startups/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/plugins/aws-startup-advisor/skills/start-building-for-startups/SKILL.md",
+  "source_path": "plugins/aws-startup-advisor/skills/start-building-for-startups/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T15:59:59.675877+00:00",
+  "source_git_blob_sha": "f18b46a868f78bfad6ab83fb13f4abc924ebaea1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/aws-startup-advisor/skills/start-building-for-startups/source_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/aws-startup-advisor/skills/start-building-for-startups/source_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "start-building-for-startups",
+  "description": "Interactive discovery + implementation workflow that gathers requirements through picker-based questions (intent, scope, constraints, preferences), scans the codebase for what it can already infer, then writes an AWS architectural scaffold and implementation directly into the project. Use when the user wants to build a new app, scaffold a project, or expand/refactor an existing one on AWS — anything that calls for a structured discovery flow followed by code changes, not a one-off lookup. Do not use for: factual lookups about AWS Activate / programs / credits, requests for a single copy-paste prompt, non-AWS architectural work, architecture advice/recommendations without code changes (see architect-for-startups), a new idea centered on an AI agent — runtime selection, agentic architecture, or an agent POC (see agent-advisor), or migrating an existing GCP/Azure/Heroku workload or an LLM SDK rewrite (see gcp-to-aws / azure-to-aws / heroku-to-aws / llm-to-bedrock).",
+  "sha256": "9084497944c99ca88c0b0e69e0cc5dfc0ea26aa940bad68872f1a5725b999d9f",
+  "candidate_categories": [
+    "mentor",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/aws-startup-advisor/skills/contextual-offers-for-startups/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/plugins/aws-startup-advisor/skills/start-building-for-startups/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/observability.md",
+      "sha256": "dc7c25412b4d1aa09f61bc59b62d2559690d5296c72632e3a7658f7e0e8d744a",
+      "source_git_blob_sha": "a01ad62ed82869dd4ce2fbd235337892e394d9e5",
+      "source_git_mode": "100644",
+      "bytes": 7518
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers.md",
+      "sha256": "fde5e08addf7b6fad9b47ab73dd0b5a83c29f146874e17eacf042fb860a9621d",
+      "source_git_blob_sha": "a1247d5edf38b834ae340d8da15da081afe45402",
+      "source_git_mode": "100644",
+      "bytes": 33124
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

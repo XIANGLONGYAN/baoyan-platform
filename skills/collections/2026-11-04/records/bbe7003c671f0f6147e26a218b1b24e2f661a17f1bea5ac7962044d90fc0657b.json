@@ -1,0 +1,513 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-personal-info-audit/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-personal-info-audit/SKILL.md",
+  "source_path": "skills/doubao-personal-info-audit/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:19:10.761908+00:00",
+  "source_git_blob_sha": "5420ff5a1821f0e9e7b4ecc5dd944e8f2bdb16cb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/doubao-personal-info-audit/references/module-details/m10-public-image-collection.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "doubao-personal-info-audit",
+  "description": "开展中国个人信息保护合规审计、审计触发判断、证据登记与证明力评价、事实和不确定性分析、数据分类、处理活动盘点、法律角色和处理情形识别、适用规则检索、上下位法与配套规范衔接、26模块107子项评价、风险与整改设计，并生成可追溯的Word审计报告和Excel底稿。用于个人信息保护法、网络数据安全、App/SDK、敏感个人信息、未成年人、人脸识别、自动化决策、AI、委托共享、数据出境、监管检查准备及整改复核任务。",
+  "sha256": "c56e1ea5559bfee817a282600061c2bd7180fbb74ccaecbe70e260a737c57c0d",
+  "candidate_categories": [
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-personal-info-audit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/107项点检.csv",
+      "sha256": "e1fcefa3c417567346ad6894676f532c83002be25dc1f1ebd133cacb1cc62cfe",
+      "source_git_blob_sha": "644f01f727332dd5b1746988ac61069aa87d27f4",
+      "source_git_mode": "100644",
+      "bytes": 377
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/AI系统与自动化决策清单.csv",
+      "sha256": "2ab1dc327c4287bcd85a2e33cd85d179887508dc6d5c56e0a9be9a7df3c3499f",
+      "source_git_blob_sha": "aac8ad8387b446cdb7147b65ef05ce8eccc27f5a",
+      "source_git_mode": "100644",
+      "bytes": 618
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/AI高风险专项分析.csv",
+      "sha256": "4b68ccfc790b18274c3855bfb0a4ffee4a4d470c9c7afe5ea144b194688e2b19",
+      "source_git_blob_sha": "7ee585a161b2a8bf68261ee384229dc86cb32fad",
+      "source_git_mode": "100644",
+      "bytes": 694
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/主要问题与整改.csv",
+      "sha256": "a64a4fefd55b71140d5e97ed1d19db93a6884bd83403e79996746731f41ef0a8",
+      "source_git_blob_sha": "f23bbb5223db742853fac9749d7940074ba46860",
+      "source_git_mode": "100644",
+      "bytes": 711
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/事实与不确定性.csv",
+      "sha256": "582f6a5248f01b90571a2f2e44eefb7fa5a5857c93a29abf3528b4ea432cc5ff",
+      "source_git_blob_sha": "534c0f185bd2b33e2fdcc576590481ce887e600f",
+      "source_git_mode": "100644",
+      "bytes": 475
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/信息分类.csv",
+      "sha256": "feef3e27dc4c3fe19602b2043e58c7e4c41eff54fa7f83a31b0213011340d96c",
+      "source_git_blob_sha": "2ac186a02477dc21920c69735afd780fcd0ebee3",
+      "source_git_mode": "100644",
+      "bytes": 449
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/处理情形与模块适用性.csv",
+      "sha256": "10a04712dcab01398c3db0dc6c9a4751575eb416a4a49caddc470467609f4652",
+      "source_git_blob_sha": "caa57770374ef00f94a0dccf1b274950b29da8da",
+      "source_git_mode": "100644",
+      "bytes": 275
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/处理活动与角色.csv",
+      "sha256": "b12f430dc10a9b490e09a864a5073d973f4b7d806da98075112fc5eaf2dfbf10",
+      "source_git_blob_sha": "ba3a8570bc3a027554b62b3878eb21c3af3b3a2c",
+      "source_git_mode": "100644",
+      "bytes": 519
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/审计分析链.csv",
+      "sha256": "e90071e22b6e4d9ec194c8a2eca34edbab10383f409347b45dba3cacc2e17806",
+      "source_git_blob_sha": "47a4a3663ed5612aabd8aef436b3088f33e9d795",
+      "source_git_mode": "100644",
+      "bytes": 172
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/审计报告正文模板.md",
+      "sha256": "5500c3b7b63cc67dc686cb27a9dd2c2bc0234a17cd1e50dfa6741442ee990d3d",
+      "source_git_blob_sha": "e2a7774d5029a14ad52500dedeb29066b7b5606a",
+      "source_git_mode": "100644",
+      "bytes": 12669
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/审计程序点检.csv",
+      "sha256": "e24e22442482a6f75d8d54b6773e30f15f07c7c4a306734ea6f5172055559014",
+      "source_git_blob_sha": "263dfe083115f00400306b3251ac7c462909507b",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/法规文献数据库.csv",
+      "sha256": "37579797d5f53ec4a7779641ff76f6ff7615b1582adcb74f0172e7f7a619ee3f",
+      "source_git_blob_sha": "23e104fbf1800e75704888c762b57c4a65b25d80",
+      "source_git_mode": "100644",
+      "bytes": 18234
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/法规版本台账.csv",
+      "sha256": "287ae1252816ebca4471eb5d2e35acea79c54ab353f9134d8c7aa4268de6b9c1",
+      "source_git_blob_sha": "710cbf02103d2e6e116f91853a3ff803348a14ad",
+      "source_git_mode": "100644",
+      "bytes": 407
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/第三方委托与跨境链路.csv",
+      "sha256": "6b16ee487412ac8f0734c8452009ce11d4a61482aa7839a70bbe635848486ea0",
+      "source_git_blob_sha": "101bbf9a0d2b200c238de0bad6232c5a1b9ca5ca",
+      "source_git_mode": "100644",
+      "bytes": 349
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/证据矛盾与未决事项.csv",
+      "sha256": "57587964cf8008c2a01c275d862722265483e7ab84743ed140ae2eb67085e015",
+      "source_git_blob_sha": "a2a667e603079813e69544754462a2fa7704563e",
+      "source_git_mode": "100644",
+      "bytes": 184
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/适用规范矩阵.csv",
+      "sha256": "cdf7e9732dab546c2758fcd5354e638710120b788d3a141349fc4d17d3701642",
+      "source_git_blob_sha": "5ec4aebfb1f953763665d11bce3aec9884a56cb1",
+      "source_git_mode": "100644",
+      "bytes": 569
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/assets/templates/附件与证据目录.csv",
+      "sha256": "80a4de386ef9b403160252444a605b4a62f74759aa46eb190f1ec20ab4e1bd55",
+      "source_git_blob_sha": "e8f1b5d5fb517c1b7057d4a8ad53ba0123a84106",
+      "source_git_mode": "100644",
+      "bytes": 215
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/0、任务分流与成果分级.md",
+      "sha256": "691c40fb5b638fb26c8206d276e7aef6ab36a3e0f5b941a289b7e969d162c208",
+      "source_git_blob_sha": "0aedc79704f59e41210f243125e5ff3dfa0f02ab",
+      "source_git_mode": "100644",
+      "bytes": 4007
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/1、审前工作流程.md",
+      "sha256": "eb125767543e412425a0f1f7eb957bd7c853bc69483ced96173acfecab97943e",
+      "source_git_blob_sha": "e50816aab56880eedd70607a2d3857818a56d7b4",
+      "source_git_mode": "100644",
+      "bytes": 8566
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/1、审计情形判断话术.md",
+      "sha256": "85eb12eafebe330df4b7003f2dac17c98af18402aad4582cb84bae9f03f5ca42",
+      "source_git_blob_sha": "7b7c704cda128a1832e9ecd9407742d2f59bc4c6",
+      "source_git_mode": "100644",
+      "bytes": 18063
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/1、审计触发事由判断指南.md",
+      "sha256": "3cde9c22574234bea6fc569261c624eac1af0cada2efb21b74a6ccd6db073394",
+      "source_git_blob_sha": "3de8f16e3836960b0c4b919257d267c1d9046736",
+      "source_git_mode": "100644",
+      "bytes": 17582
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/2、事实顺序分析详细操作规范.md",
+      "sha256": "37ddc1c28283f8f51ef095b7ad01d968fc3554a53bba16c9b02e3c0f280aa750",
+      "source_git_blob_sha": "8029b3727fb547f2695362c4750ba4d432cafb78",
+      "source_git_mode": "100644",
+      "bytes": 10055
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/2、审计内容详细说明.md",
+      "sha256": "b7fe156f958e55370beddc0d67e5606b3576827842083a0b4fd5657b7dc11dca",
+      "source_git_blob_sha": "b9c2132d1d617c6a2f7caf5b7b982f36aacb3855",
+      "source_git_mode": "100644",
+      "bytes": 21589
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/2、审计报告各模块审计点完整清单.md",
+      "sha256": "51ca9436a36a25411ef820af7666334b0b124e341fbdae0e0b64f4faf0624a74",
+      "source_git_blob_sha": "ab70e6f864bd1ccdf732c0d83dd2abae260b0ec7",
+      "source_git_mode": "100644",
+      "bytes": 7710
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/2、证据事实分析链与问题台账.md",
+      "sha256": "6a13bd73f141ce4f20801e4460c3a9b62a395f907cf8e978ecd1fa3291b22d1b",
+      "source_git_blob_sha": "379e2c80f668caf03da6ae6c341a964d9078c855",
+      "source_git_mode": "100644",
+      "bytes": 7628
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/3、审计底稿格式规范.md",
+      "sha256": "8a07a03e94f135c7edfeb3460c255449545ad8bea615f659596da3948918d7ab",
+      "source_git_blob_sha": "1b2fe7f20d64b28c6acb6a38afe0a4b6c13572d0",
+      "source_git_mode": "100644",
+      "bytes": 5166
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/3、审计报告格式规范.md",
+      "sha256": "909b1305c995390466ccbeac2e8493dc104f7073b1b7717d6ee868795eb9cd74",
+      "source_git_blob_sha": "3043440febcaafb37a2126829998083f2fb3fa8a",
+      "source_git_mode": "100644",
+      "bytes": 14848
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/4、AI与高风险场景专项审计.md",
+      "sha256": "460164cfcfc15fb14d194d05d5f19d636f9ee59c13b559ec17b9bc4f9f8d2b53",
+      "source_git_blob_sha": "08da7358d0a440a861d320e9c3addc5a0ec73f1b",
+      "source_git_mode": "100644",
+      "bytes": 11339
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/4、适用法规与权威出处库.md",
+      "sha256": "b9ccd8176e46884ac0742ca49a3b8d3007a824d6c52c99211da9e47457e751e2",
+      "source_git_blob_sha": "e7c7d870a404b726927260d28f00bae9c9c1edcf",
+      "source_git_mode": "100644",
+      "bytes": 37670
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/5、上下位规范衔接与引用规则.md",
+      "sha256": "af8a69305c3fbfbfff71c29822e94a5db0f90a287706dd30ec902a1a5dda8872",
+      "source_git_blob_sha": "98733e749b8e98e7fc94c5af6bafe5938436972f",
+      "source_git_mode": "100644",
+      "bytes": 8525
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/5、法规与资料输出引注规范.md",
+      "sha256": "1c980e761dc8fac49c60b1cc4d51ea09b2b39c8ce96838ad058a11ec2d62efa5",
+      "source_git_blob_sha": "c6346e79ebee0dafd68f9c8416da652d741c3789",
+      "source_git_mode": "100644",
+      "bytes": 13478
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/6、质量保证与交付门禁.md",
+      "sha256": "a742df25716ce42a077449352c3fcbd270358cfd497c6d703955787b44deddd8",
+      "source_git_blob_sha": "d22c7daf3e933cb3694ab15ad255d85f525a2080",
+      "source_git_mode": "100644",
+      "bytes": 5293
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m01-legality.md",
+      "sha256": "1d2a399bf4bb6b83466f58b9ba27df896c02624e59d2b6d8f516b20d3cf7dac4",
+      "source_git_blob_sha": "9596e051a831cc1ec7621259c4bfe23f63280c35",
+      "source_git_mode": "100644",
+      "bytes": 6633
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m02-processing-rules.md",
+      "sha256": "326225298ca154e355bddee15a94bf82deeb76f6185a4e2ae504a2c330fe3dbb",
+      "source_git_blob_sha": "1e07787314e659575226a3b1710d5b30e6fcf298",
+      "source_git_mode": "100644",
+      "bytes": 7642
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m03-notification.md",
+      "sha256": "5fcf8b788588365001e36c70848e10e12eea1d3548497e18490672883e78d7fa",
+      "source_git_blob_sha": "8fa0500857a192fef0bfd5bb31e37ab4667774a9",
+      "source_git_mode": "100644",
+      "bytes": 5734
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m04-joint-processing.md",
+      "sha256": "446adf8fc15f05d6aceb2558e690a0bb221e4980160b83315c4a376e068f38e0",
+      "source_git_blob_sha": "d55f8f6ef271d280dc0e8a0a3da9fe5a0c332e30",
+      "source_git_mode": "100644",
+      "bytes": 4843
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m05-delegated-processing.md",
+      "sha256": "7420c36095f9cb2573b9bb88b8269ae759c8dc570ad2884701ee9199ceefbf2f",
+      "source_git_blob_sha": "84f566490dab2b2361b6d58d2b9e61fef70d0d8b",
+      "source_git_mode": "100644",
+      "bytes": 4513
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m06-transfer.md",
+      "sha256": "b7d673ef300869fc70fb1a4dcd2ce6654a46887e515defc9bc7609ef0f0ebb8e",
+      "source_git_blob_sha": "824fb0339cd5b92cf5c9a25ab669897a6a0cc315",
+      "source_git_mode": "100644",
+      "bytes": 2238
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m07-provision-to-others.md",
+      "sha256": "4b892bfa62289f040ff3db3bb6678bdbdd3cfc052b6c168e0eca2bf8595ade21",
+      "source_git_blob_sha": "c60e525078eb39eed00bbbf1b8895b2bb7f092aa",
+      "source_git_mode": "100644",
+      "bytes": 6100
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m08-automated-decision.md",
+      "sha256": "cfa4119383757d58f8f951de96999bf401abba95a977d979f68c0f1101e8473d",
+      "source_git_blob_sha": "6adc81a5522c49a7d4cf8700b9c47bc7961c0f78",
+      "source_git_mode": "100644",
+      "bytes": 7105
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m09-public-disclosure.md",
+      "sha256": "ca8f6285808f24c52a189fd7752ae92c83500f22ad2260d583006f9041ff5709",
+      "source_git_blob_sha": "c32b94138089e2f47e95047ab8c01e015eada9fd",
+      "source_git_mode": "100644",
+      "bytes": 3097
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m11-publicly-available-info.md",
+      "sha256": "653ce40c0ebac6356edb981a8114bdf9ff5181e09c6ca5730d88ff29dcefa561",
+      "source_git_blob_sha": "b233dad26b05e50c70d616d28cb9950d511beb8b",
+      "source_git_mode": "100644",
+      "bytes": 5126
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m12-sensitive-info.md",
+      "sha256": "d316649e8645b5b36c6f4aafde1037fbdc724ec991a1dfe6bb3144bb9f6a0475",
+      "source_git_blob_sha": "edcaadeb7d362f4a55982700b1bd2d71eda73108",
+      "source_git_mode": "100644",
+      "bytes": 10622
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m13-minor-info.md",
+      "sha256": "1089590b95d737d2fa5bf31e1983ab307fc681636a5e95b2d7a4a2e1c194e5ca",
+      "source_git_blob_sha": "bda9297641b7e0f61025adac517f1876561a8234",
+      "source_git_mode": "100644",
+      "bytes": 4444
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m14-cross-border-transfer.md",
+      "sha256": "4d198eaafc412df7dde809673301a85dcee6812ae7215f2d6845ff06b40e3049",
+      "source_git_blob_sha": "5885e73a5e8e453e06d47e93d02e503d71beb989",
+      "source_git_mode": "100644",
+      "bytes": 8133
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m15-deletion-rights.md",
+      "sha256": "14945222f77ad0a82d4e52fb2bb6270bc424eda892d6ae0b059c1087cc831804",
+      "source_git_blob_sha": "dc03e7b8c1b849e3539a4b48a1d78128edf7da2a",
+      "source_git_mode": "100644",
+      "bytes": 6809
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m16-rights-protection.md",
+      "sha256": "c8c08444831e509254b8bfa0d2857eb93db73c75a0373c23c032ba9a2f9219fb",
+      "source_git_blob_sha": "0a5cbe82845d9c04286ad787ede37e3d24582a23",
+      "source_git_mode": "100644",
+      "bytes": 4596
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m17-rule-explanation.md",
+      "sha256": "b0bc620ccc21529bb26f8d63451f6093d43ebc916f992e2b886b2dba2284a8d6",
+      "source_git_blob_sha": "40a5b73d8eabb98ecc938ebb611c7f263cf229c0",
+      "source_git_mode": "100644",
+      "bytes": 1981
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m18-internal-management.md",
+      "sha256": "4e927d2b295cd220121ce69f7f6f94db975b684d6b10e9050520f73d83bca1b0",
+      "source_git_blob_sha": "9616b14a7320f4630463c5a4f63f33db4b8fee79",
+      "source_git_mode": "100644",
+      "bytes": 9091
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m19-security-measures.md",
+      "sha256": "3112456374ae3c942a5665ded1dbf854fae6637791913670bcf056a2b0dedeaf",
+      "source_git_blob_sha": "b0d40906018b67e5b9c3202b1e2bc3a9999b3bd4",
+      "source_git_mode": "100644",
+      "bytes": 3651
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m20-training.md",
+      "sha256": "6b14b9a0fb247cc3f9ed891831e4709d506d736095ee175bcae43bdceafca8d8",
+      "source_git_blob_sha": "29e4f3002f262d56ffd4606846d64d9633390e74",
+      "source_git_mode": "100644",
+      "bytes": 3259
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m21-protection-officer.md",
+      "sha256": "9afcb660da12c8ed8d549adba3a5dc526bde75af7c6e8ad529c50ded58bea9b4",
+      "source_git_blob_sha": "8a2aeb1d42051ab6cd91675d1cc9d4dcb23e6387",
+      "source_git_mode": "100644",
+      "bytes": 5008
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m22-pia.md",
+      "sha256": "5f09f43bbb7c01eecab4da88c86e73ac842117bdf86f9544aa399d34cd5a60f7",
+      "source_git_blob_sha": "96d5687e2ede3abd25369c5817bf540f821af61a",
+      "source_git_mode": "100644",
+      "bytes": 4231
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m23-emergency-plan.md",
+      "sha256": "092758463d971f04a25f140b9b39214d239ab3534d4476caee8612c15f821d31",
+      "source_git_blob_sha": "adbdd2171f779eba4749590d774c8b1b3af85f94",
+      "source_git_mode": "100644",
+      "bytes": 4562
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m24-emergency-response.md",
+      "sha256": "30e5ef2e630fb5dc70279d3d70ea2279944d75b92164e5d0d764507d86874e44",
+      "source_git_blob_sha": "b4f5af95ddb0ba05b32677412f9df120cf81356a",
+      "source_git_mode": "100644",
+      "bytes": 7007
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m25-platform-rules.md",
+      "sha256": "c8172f53ad10db76cc6efe69f0d1cd669b4b31a06ea68766be7e192cbdbf3a22",
+      "source_git_blob_sha": "29a85a71ab77222042ae97b101c971a49177f992",
+      "source_git_mode": "100644",
+      "bytes": 2910
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/references/module-details/m26-social-responsibility.md",
+      "sha256": "12f0d7e2bc83340bdd9894af95bb70d2b60a14cadcbb8529593a67c5bda00d1e",
+      "source_git_blob_sha": "4b94be28eea5a72cf2a1ab8ed2ae6ad82315ed2a",
+      "source_git_mode": "100644",
+      "bytes": 4860
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/scripts/generate_audit_report.py",
+      "sha256": "35daec6fc4cf809c30657a22b29a7367659f68ef18733daf744625e3580970f0",
+      "source_git_blob_sha": "33f10bdcbf942293143e854edb17dfcad30c6c8e",
+      "source_git_mode": "100644",
+      "bytes": 21839
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/scripts/generate_audit_workbook.py",
+      "sha256": "e5cd306881712e5b5afed626f3548e41cf47a0cb40d7cf775babf453a715aeb5",
+      "source_git_blob_sha": "792c1cffdbfa363da3dd15477851c5a529aa0303",
+      "source_git_mode": "100644",
+      "bytes": 7074
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/scripts/generate_skill_manifest.py",
+      "sha256": "e8edc96a6403ff894ec88cb27a880ef677e5c01dda3194e60aff01e92b5bf32e",
+      "source_git_blob_sha": "a7105c0d25a9bd7c4fede1fbfbae1fc65dc76baa",
+      "source_git_mode": "100644",
+      "bytes": 1514
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/scripts/validate_analysis_chain.py",
+      "sha256": "2fe0cd00f60b8c11698421075d788a66e0b7152892d0cc0362a80f8612bb3b0e",
+      "source_git_blob_sha": "6f6b41b79a7041a01fa859068d9b952b96ffe48f",
+      "source_git_mode": "100644",
+      "bytes": 5458
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/scripts/validate_audit_package.py",
+      "sha256": "d094e9a178fe2904ccb0896d834994b07d7bd89a69c3c753d4ed5131bbe20f41",
+      "source_git_blob_sha": "47e448e55be77666c03448be41659feccdc5b648",
+      "source_git_mode": "100644",
+      "bytes": 11485
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/scripts/validate_audit_workpaper.py",
+      "sha256": "535237e8a2e67b0158adfee2c631b5ea40c4815b12bd1464fcc01fcc5eb1a04d",
+      "source_git_blob_sha": "15e2153ab690330a7bb134483100d78546ffcada",
+      "source_git_mode": "100644",
+      "bytes": 8080
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/scripts/validate_docx_format.py",
+      "sha256": "24c927c4300e3851999c6f6117dd39b2d0d29f28787a9e701768a4b96557272c",
+      "source_git_blob_sha": "61b38e99a0778ff678ff4352c2921e86b94a8cd6",
+      "source_git_mode": "100644",
+      "bytes": 5466
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/scripts/validate_fact_sequence.py",
+      "sha256": "4e3924429c80fee3905043c73c047b1074e93b7740f7431f22e6ff8f111d62c2",
+      "source_git_blob_sha": "ba4c8aa2e3ca6476d2345f7f69207aea328a4056",
+      "source_git_mode": "100644",
+      "bytes": 8927
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/scripts/validate_norm_hierarchy.py",
+      "sha256": "bedaeff56a70b0b94e0accfe494eddd2a7bf9c66b74a0d87d3e872baff18e201",
+      "source_git_blob_sha": "a6d96feb33ec0c9db4d00102fdc0f9da4d7c1e23",
+      "source_git_mode": "100644",
+      "bytes": 6336
+    },
+    {
+      "source_path": "skills/doubao-personal-info-audit/scripts/validate_report_citations.py",
+      "sha256": "fd3be26ae16216631cdea4cd37960719ee57c089be4c8bdb0427d5fa5a0d2330",
+      "source_git_blob_sha": "a8e17da5d13eb170d569e7f28766f27f8b33a257",
+      "source_git_mode": "100644",
+      "bytes": 6444
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

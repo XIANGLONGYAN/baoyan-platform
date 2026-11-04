@@ -1,0 +1,55 @@
+{
+  "id": "bojieli/ai-agent-book@dbc046eb896ac4e39aa19c7774c8bf49583b89a6:chapter2/agent-skills-ppt/skills/pptx/SKILL.md",
+  "repository": "bojieli/ai-agent-book",
+  "source_url": "https://github.com/bojieli/ai-agent-book/blob/dbc046eb896ac4e39aa19c7774c8bf49583b89a6/chapter2/agent-skills-ppt/skills/pptx/SKILL.md",
+  "source_path": "chapter2/agent-skills-ppt/skills/pptx/SKILL.md",
+  "source_commit": "dbc046eb896ac4e39aa19c7774c8bf49583b89a6",
+  "retrieved_at": "2026-11-04T15:48:43.734710+00:00",
+  "source_git_blob_sha": "f7457effe5697f7d5b0b69c6af02b73a8c10e45e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 57132,
+  "discovery_origins": [
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:research:论文阅读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx",
+  "description": "从论文、大纲或结构化文本生成 PowerPoint (.pptx) 演示文稿。Use when 用户需要把一篇论文/文章/大纲做成幻灯片、slides、演示文稿、PPT、deck。Don't use when 只需纯文本总结、生成 Word/PDF、或修改已有 pptx 的单个像素级样式。",
+  "sha256": "24561726e75c71f28de36ebb9b0c8c693b9d0d18e78c8bccb6e74d7de81aa195",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/bojieli/ai-agent-book/dbc046eb896a/chapter2/agent-skills-ppt/skills/pptx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "chapter2/agent-skills-ppt/skills/pptx/reference.md",
+      "sha256": "fb1d8218622c66da43967ceb8492e505969787672ff6364d73872fb9ca3ae868",
+      "source_git_blob_sha": "8d5c9cdc056a692b17944abefde27080546addf0",
+      "source_git_mode": "100644",
+      "bytes": 1777
+    },
+    {
+      "source_path": "chapter2/agent-skills-ppt/skills/pptx/scripts/generate_pptx.py",
+      "sha256": "f6cf5e73947e71c4bb4294601a604c004d39112a47bf2246354ced3d14da358e",
+      "source_git_blob_sha": "e627ebec8d49096b0022e1da2fd259cc3150a97b",
+      "source_git_mode": "100644",
+      "bytes": 4849
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

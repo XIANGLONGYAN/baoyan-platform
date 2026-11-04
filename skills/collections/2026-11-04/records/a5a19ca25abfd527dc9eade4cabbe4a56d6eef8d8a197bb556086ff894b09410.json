@@ -1,0 +1,55 @@
+{
+  "id": "findinfinitelabs/chuuk@5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd:.claude/skills/translation-quality-assessment/SKILL.md",
+  "repository": "findinfinitelabs/chuuk",
+  "source_url": "https://github.com/findinfinitelabs/chuuk/blob/5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd/.claude/skills/translation-quality-assessment/SKILL.md",
+  "source_path": ".claude/skills/translation-quality-assessment/SKILL.md",
+  "source_commit": "5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd",
+  "retrieved_at": "2026-11-04T16:29:51.866468+00:00",
+  "source_git_blob_sha": "2db996e6e10b7fb278c083923fd7905cf7734050",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".claude/skills/translation-orchestration-and-feedback/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "translation-quality-assessment",
+  "description": "Assess and validate translation quality between Chuukese and English with cultural context awareness, linguistic accuracy checking, and automated quality metrics. Supports Helsinki-NLP model evaluation with BLEU, chrF, and model-specific scoring. Use when evaluating translation outputs, building quality control systems, or validating translation models.",
+  "sha256": "888a301a4f1b3d26df8744824e68435be0eb530e4ace081ceb0748364b0d9f97",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/findinfinitelabs/chuuk/5289d3a4f5ac/.claude/skills/translation-quality-assessment/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "app.py",
+      "sha256": "0866abf475866ae388347e3074c3cb3c76719d4e116da021b0bce394626a916c",
+      "source_git_blob_sha": "0140617bd7f4b3e82019d9ee99dbd4ea460b8f5c",
+      "source_git_mode": "100644",
+      "bytes": 276862
+    },
+    {
+      "source_path": "src/translation/helsinki_translator_v2.py",
+      "sha256": "4db6ba97099c9bcbc8a0960993b55bbfd7d4aed92e625737c5890d89ea788b55",
+      "source_git_blob_sha": "a074d47c067d525fe4325e3bd9c0799566c1d51c",
+      "source_git_mode": "100644",
+      "bytes": 22017
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

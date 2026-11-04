@@ -1,0 +1,81 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/scientific-schematics/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/scientific-schematics/SKILL.md",
+  "source_path": "skills/scientific-schematics/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:39:47.930901+00:00",
+  "source_git_blob_sha": "5f2ff1b3f73818b05c649438e71f50961d01f2eb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scientific-schematics",
+  "description": "Generates scientific diagram drafts using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.7 Flash for quality review. Refines when the review requests improvement, with at most two generations. Specialized in neural network architectures, system diagrams, flowcharts, biological pathways, and complex scientific visualizations.",
+  "sha256": "e15d761ef88013c98fd5b19cc144aba7336e20dbadf340db17bd1ba2227d1d69",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/scientific-schematics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scientific-schematics/references/best_practices.md",
+      "sha256": "a991e1f2219feaffea93360c39cb5a7102c7cd8985c0c7aafc68fa617d3b8581",
+      "source_git_blob_sha": "86d326e4afb010ec2aa11d2d6c29bdc4c881d8dd",
+      "source_git_mode": "100644",
+      "bytes": 20486
+    },
+    {
+      "source_path": "skills/scientific-schematics/references/iterative_refinement.md",
+      "sha256": "f151ecba3c786b55f6f4b505ddca01957deabbc8f5dc9dcd0d3e27e766c3da75",
+      "source_git_blob_sha": "ff238a91286a2975109c498a849c6a066bf6d0af",
+      "source_git_mode": "100644",
+      "bytes": 15304
+    },
+    {
+      "source_path": "skills/scientific-schematics/scripts/example_usage.sh",
+      "sha256": "921e4c2332f83cafa75491be4bb92dd863c86cd9118ef0e04028a7eb74a9ae0b",
+      "source_git_blob_sha": "b321f6861f0308a3a88cad7a923681ba2d9bd28c",
+      "source_git_mode": "100755",
+      "bytes": 3548
+    },
+    {
+      "source_path": "skills/scientific-schematics/scripts/generate_schematic.py",
+      "sha256": "0c81ce099d5ab9aa3d3c486aa9bd3e81ee1117e18a54db14bb0a68de61eaa4bc",
+      "source_git_blob_sha": "10aacec40261d1dfb4c51c406e1d12590ab865bb",
+      "source_git_mode": "100644",
+      "bytes": 7782
+    },
+    {
+      "source_path": "skills/scientific-schematics/scripts/generate_schematic_ai.py",
+      "sha256": "7316f2df92f442b8c60a5dd2bd8b504e17449d4be89352e5af24be2239700046",
+      "source_git_blob_sha": "a7f586678624e23fb70b271188b70fa539d8fc99",
+      "source_git_mode": "100644",
+      "bytes": 35684
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

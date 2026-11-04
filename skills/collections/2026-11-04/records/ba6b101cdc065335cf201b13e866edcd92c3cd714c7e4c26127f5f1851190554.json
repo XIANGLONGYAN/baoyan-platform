@@ -1,0 +1,368 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/development/claude-api/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/development/claude-api/SKILL.md",
+  "source_path": "cli-tool/components/skills/development/claude-api/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T16:25:46.372211+00:00",
+  "source_git_blob_sha": "9412f082c05a715d9b4410ad6073f465a0ae9ff0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "claude-api",
+  "description": "Build, debug, and optimize Claude API / Anthropic SDK apps. Apps built with this skill should include prompt caching. Also handles migrating existing Claude API code between Claude model versions (4.5 → 4.6, 4.6 → 4.7, retired-model replacements). TRIGGER when: code imports `anthropic`/`@anthropic-ai/sdk`; user asks for the Claude API, Anthropic SDK, or Managed Agents; user adds/modifies/tunes a Claude feature (caching, thinking, compaction, tool use, batch, files, citations, memory) or model (Opus/Sonnet/Haiku) in a file; questions about prompt caching / cache hit rate in an Anthropic SDK project. SKIP: file imports `openai`/other-provider SDK, filename like `*-openai.py`/`*-generic.py`, provider-neutral code, general programming/ML.",
+  "sha256": "617512252b92969fbbe71cb0bc5f18641e1b8ee00a799cd3276a0f28f7a2e017",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "cli-tool/components/skills/development/claude-api/LICENSE.txt",
+  "declared_skill_license": "Complete terms in LICENSE.txt",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/development/claude-api/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/LICENSE.txt",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "source_git_blob_sha": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "source_git_mode": "100644",
+      "bytes": 11345
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/csharp/claude-api.md",
+      "sha256": "c17ddeb20330f54d8fbf9af3e1225ab0370396b86d211cf71b1f8a5008c39e5f",
+      "source_git_blob_sha": "e0e790aabad365d99c852b1fd3fe99df749a01d3",
+      "source_git_mode": "100644",
+      "bytes": 14390
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/curl/examples.md",
+      "sha256": "fa77288bc86b055868d8934d2b81a8fb4da783241bc7dd0c15a5b55e3d0570cb",
+      "source_git_blob_sha": "54eb35c69c5d6c87ad0e5263d313cb2dc2c379f0",
+      "source_git_mode": "100644",
+      "bytes": 6465
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/curl/managed-agents.md",
+      "sha256": "e383f71c696d7ee55437cc743e657fe31483bca5e71a5d404ac7c65b045d5dba",
+      "source_git_blob_sha": "cd7d2f6b95f0d6c20d5fa4017854c2a0570db587",
+      "source_git_mode": "100644",
+      "bytes": 7379
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/go/claude-api.md",
+      "sha256": "79730feb26fde385d351e269ff5dec022e9d2f88f1b94230c48b18db1b3e1a9b",
+      "source_git_blob_sha": "019b80f3d4b93c3481e52ca4de4d31e873d369e3",
+      "source_git_mode": "100644",
+      "bytes": 13873
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/go/managed-agents/README.md",
+      "sha256": "127a472f2d97a34edd096cbaa864ce49912f6cef0477b892b819ea5467457a9d",
+      "source_git_blob_sha": "52b0237de6857dc15a120beb2307a2eecbb15f4c",
+      "source_git_mode": "100644",
+      "bytes": 18478
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/java/claude-api.md",
+      "sha256": "631e1014b2e5994c74994b6e5f9694c4e059375d1692eca233af49134fb613cc",
+      "source_git_blob_sha": "408d5bc9b304c812abe4a083063250fd09d9215e",
+      "source_git_mode": "100644",
+      "bytes": 15095
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/java/managed-agents/README.md",
+      "sha256": "a58bf7306937bd17cc1d344043235d5004ef4524bf14a063027c7c395784efc5",
+      "source_git_blob_sha": "9b83b24c1fb414ea7439576432c3e5b26ca4f82f",
+      "source_git_mode": "100644",
+      "bytes": 16585
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/php/claude-api.md",
+      "sha256": "bfe37758d6ad0edaf0e3328347742e88990646cb11d8cf22e74dcbd9b82db020",
+      "source_git_blob_sha": "1b8d361f2a67b1f5e833620b2e61645b333b83b9",
+      "source_git_mode": "100644",
+      "bytes": 11161
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/php/managed-agents/README.md",
+      "sha256": "e9cf486cd1ecb738b34c3c720392e9d8448c7f520932875314a3395a4c781c87",
+      "source_git_blob_sha": "873d5afc179f48631642416aba35cc5c47288192",
+      "source_git_mode": "100644",
+      "bytes": 13184
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/python/agent-sdk/README.md",
+      "sha256": "f06fc8a83a16e28183f66733e08eb7e2633f6e31348fcfe384ae2389c185bab6",
+      "source_git_blob_sha": "0b5015aa02ad7dbc995a0723bcedd9ff2c7c1a79",
+      "source_git_mode": "100644",
+      "bytes": 12672
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/python/agent-sdk/patterns.md",
+      "sha256": "1a42261beea4f9dce4884931b311a88123b4b0981c7a303b10513c8796218303",
+      "source_git_blob_sha": "c29d0d1de8b4386feb276488483b410799c39697",
+      "source_git_mode": "100644",
+      "bytes": 9197
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/python/claude-api/README.md",
+      "sha256": "0791f8bcdd080d1aea992620a477006d5e722ebb5649f31841a8e6a9e6b51dd4",
+      "source_git_blob_sha": "74463ff62ce00963d03f4e07fa7127326cb1e8af",
+      "source_git_mode": "100644",
+      "bytes": 12163
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/python/claude-api/batches.md",
+      "sha256": "b7c22eade4ffbbb92cf1dca1760904d6bd35c1b26e3c2e512c8d5f0ab895c728",
+      "source_git_blob_sha": "b22b4237a1fe7ac00f260f37b4b4f564c19e2b9d",
+      "source_git_mode": "100644",
+      "bytes": 5095
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/python/claude-api/files-api.md",
+      "sha256": "76d5f216111559a386bb1257cef82d147a9182a3559e143d7b00004dbdc60469",
+      "source_git_blob_sha": "d4ab9551fd813ed782f7ecf6b44e0d991f71dbc2",
+      "source_git_mode": "100644",
+      "bytes": 3994
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/python/claude-api/streaming.md",
+      "sha256": "0293136bfee6cf09d9eca79c15f48aad3a3075bc0cab5c9d72f81582ec3d7232",
+      "source_git_blob_sha": "5fc923be9bf9cc9d8a0ba43402ce7a5a314d6da4",
+      "source_git_mode": "100644",
+      "bytes": 5233
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/python/claude-api/tool-use.md",
+      "sha256": "ea3ce9e218176fa78790cd37b8a6ff01d7f6b2bd3cb282bd5d2d0b91a44822c6",
+      "source_git_blob_sha": "18e11aa0f56fa75e86c72572484670d956015f29",
+      "source_git_mode": "100644",
+      "bytes": 16933
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/python/managed-agents/README.md",
+      "sha256": "008a5c11226dc071c110b84b75177540d9bb9a58ef15994b3a784d3db1722200",
+      "source_git_blob_sha": "616c97a2ae3711b17c75799cff96535a56697097",
+      "source_git_mode": "100644",
+      "bytes": 9815
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/ruby/claude-api.md",
+      "sha256": "91819394c0c6929a2612ea9ba28d3843d31b9938be6f6eba08ffe5169740d0c1",
+      "source_git_blob_sha": "8705939e0a85a802393e32881537fd516cfab929",
+      "source_git_mode": "100644",
+      "bytes": 2935
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/ruby/managed-agents/README.md",
+      "sha256": "0ecda024060a4d229a98843566144a7b8bca3ad665423f9b17989fc669f17946",
+      "source_git_blob_sha": "1957f8545ce52493a70e80b901f025c95b066bff",
+      "source_git_mode": "100644",
+      "bytes": 10175
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/agent-design.md",
+      "sha256": "4801b81580e1251c0df809da9647b05b6e30513014f439f814caccfb7750e8a4",
+      "source_git_blob_sha": "6756c39a3562a413561451391fcfd2fcf496cdee",
+      "source_git_mode": "100644",
+      "bytes": 8335
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/error-codes.md",
+      "sha256": "fbfefc37fe4a89bc4af3ffc6bf204c4163297f115827a937e8ce2ad093ff0988",
+      "source_git_blob_sha": "0fb2a1843579a6afbfb0a503dda3c5963ffc1e63",
+      "source_git_mode": "100644",
+      "bytes": 7703
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/live-sources.md",
+      "sha256": "377a6774ca00191e114aeff763bfc5c36871122452a5d9ba40e44a128e861096",
+      "source_git_blob_sha": "d2f835519f783dad9c2e0f150a03a3b929932794",
+      "source_git_mode": "100644",
+      "bytes": 16632
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-api-reference.md",
+      "sha256": "787fe7c4edf3fdddce3d6f5f4e08f690a4e1c9a5936020788aa2d73f29513100",
+      "source_git_blob_sha": "d018d3399d2fe99e1f2e6dc51d1d818817673c23",
+      "source_git_mode": "100644",
+      "bytes": 23782
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-client-patterns.md",
+      "sha256": "8fff1efb9c21f214a5597586b24e42c74ba680a4e90a98d6c291df1eaa880a64",
+      "source_git_blob_sha": "ac0e60b0972f55af4bed971aae3391daec97fad4",
+      "source_git_mode": "100644",
+      "bytes": 9403
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-core.md",
+      "sha256": "c4c9bca6bb8f0ca4e9dfeb7802a63d394bf292a01dc72b3ba4dea141e9bf86bb",
+      "source_git_blob_sha": "f5e0127e1327841ed1d1153db75d5241e8ad213f",
+      "source_git_mode": "100644",
+      "bytes": 13135
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-environments.md",
+      "sha256": "7524862b02fc0c49c98ee46e800029491c5af2cac9abcd4369bbff322e512a1c",
+      "source_git_blob_sha": "6724503baabd9f0305e15c0a1fbc41c14c4c7987",
+      "source_git_mode": "100644",
+      "bytes": 10700
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-events.md",
+      "sha256": "925de73f0b239811fa220462ecd621a579f8fef3b24fa90bc0e1b354e537f154",
+      "source_git_blob_sha": "28e3fbcb1b4c3c2b79b13010c01baf0e1d684ac7",
+      "source_git_mode": "100644",
+      "bytes": 9663
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-memory.md",
+      "sha256": "1c2825364115ccf9d0a779447336764ebbaaf875f79c2a064075ca9235d16c16",
+      "source_git_blob_sha": "70e6d3aebb40dd42a4aa869515649bb14e345413",
+      "source_git_mode": "100644",
+      "bytes": 9583
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-multiagent.md",
+      "sha256": "febbd902aeae3e7763cdb84df04d35d2b954c0c935f840dec36f9db5e1d36fae",
+      "source_git_blob_sha": "1d5872c9b70f7c984322343979f289ae0f8930a2",
+      "source_git_mode": "100644",
+      "bytes": 6544
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-onboarding.md",
+      "sha256": "3936f4af7922a160042e221c6c1caf079acf4d7b21b44c2be0cae693310afb39",
+      "source_git_blob_sha": "e6bc3416d3c7942339bdd1b33e502223d9aa3934",
+      "source_git_mode": "100644",
+      "bytes": 8135
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-outcomes.md",
+      "sha256": "bf195965dca27a07a996c66df16ccb62c745dd000039f1f364b8a4e75dd73b96",
+      "source_git_blob_sha": "aee3f4e3f5af7613ec936b375d9e80bec51fef65",
+      "source_git_mode": "100644",
+      "bytes": 6140
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-overview.md",
+      "sha256": "b2a92a7a156082592ec00ba5c9f6c8b2d753301744c8a4d7486bb1313b54e75e",
+      "source_git_blob_sha": "689f510dfbc67a7f65eab13bda6df733f9e3e04c",
+      "source_git_mode": "100644",
+      "bytes": 9219
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-tools.md",
+      "sha256": "ac586e9b199c2df2d30daba86980d1c21ebb0f61dd99b7cc2727596ca214af6a",
+      "source_git_blob_sha": "3a7247f6a4f9d2054a9ca55b8f4b7698ef280828",
+      "source_git_mode": "100644",
+      "bytes": 13496
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/managed-agents-webhooks.md",
+      "sha256": "6fa05e6f8ae950e164d06990de1b3f69ddc7cbc744e404a32ffd7f556ac8f64e",
+      "source_git_blob_sha": "4d2e5e15bbbe6c1dd344b75a370164766aa191cd",
+      "source_git_mode": "100644",
+      "bytes": 5051
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/model-migration.md",
+      "sha256": "769f3c4bf7debc03ca349e858d1e0652c28d51dbb956bd2d56c14eaa6a69acaa",
+      "source_git_blob_sha": "23bc68e8a3579703d7d22794ea878e3b81377076",
+      "source_git_mode": "100644",
+      "bytes": 65577
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/models.md",
+      "sha256": "0d08f60e064e104d537d66181e50c692343fbd3a4a19cd9946ff0bb557709dcc",
+      "source_git_blob_sha": "b6cae3d09eba70ec81d82015731739d0629fe690",
+      "source_git_mode": "100644",
+      "bytes": 7560
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/prompt-caching.md",
+      "sha256": "1ed4b531b10dfb65b85e967045c7ed704dd36b2113a8c5b4f94d2ed0631891e3",
+      "source_git_blob_sha": "01e8702018bef441a06eaaf5ba251fe210d0119f",
+      "source_git_mode": "100644",
+      "bytes": 9783
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/shared/tool-use-concepts.md",
+      "sha256": "1f4f1c4e0a87d911139ebf01b4d5f97839df327e22abd0e8d0854acadeff77fd",
+      "source_git_blob_sha": "91cf685671025b11aa730d390af8da9a7819abde",
+      "source_git_mode": "100644",
+      "bytes": 16743
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/typescript/agent-sdk/README.md",
+      "sha256": "8b887efb720def6c51303d169e79ae94b6d78f8bbf81c66791543c77329f39c2",
+      "source_git_blob_sha": "23cc1cd7bcc8bca1260ec84b7ee9ec38b20eaece",
+      "source_git_mode": "100644",
+      "bytes": 10834
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/typescript/agent-sdk/patterns.md",
+      "sha256": "8a47275106399f7274ff5db2978a8ea7addb1ac5d81086abebd42a5a620c7619",
+      "source_git_blob_sha": "44995b6fb9150c9c053fd1f91ea3639331c4623d",
+      "source_git_mode": "100644",
+      "bytes": 4711
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/typescript/claude-api/README.md",
+      "sha256": "b6a7db2c213419a4bba7217642b51ecd4655a1b59d2aa29a36dd861ac1611bb9",
+      "source_git_blob_sha": "a1386f8e3dcab76c527b88acf8f1ccfcf9a32b3e",
+      "source_git_mode": "100644",
+      "bytes": 9920
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/typescript/claude-api/batches.md",
+      "sha256": "706af0ee8c62f45cc9696bbe7cc81a35f6df636c3a877215864b32c418a3e136",
+      "source_git_blob_sha": "b4e0f75036308120ee87756d8ad28aca5685f886",
+      "source_git_mode": "100644",
+      "bytes": 2596
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/typescript/claude-api/files-api.md",
+      "sha256": "8b43d5583490d5bf340e48acee0c4fb5fb43b7da00fe3c41c93e2048eab595fb",
+      "source_git_blob_sha": "ddc4d4ee0754dc0d442f91e0c7d8cac5e3745534",
+      "source_git_mode": "100644",
+      "bytes": 2261
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/typescript/claude-api/streaming.md",
+      "sha256": "92813bdc545b87599c04853cbd4a2f5204693f8cc07996be9b6570e2a662cad5",
+      "source_git_blob_sha": "6a3517121b7a2d66931c44fee59ae41a6e692201",
+      "source_git_mode": "100644",
+      "bytes": 5596
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/typescript/claude-api/tool-use.md",
+      "sha256": "636e5ad9826aef67fea9e2aea86ae48cfa54532eedaa37171dc1f9d401469f11",
+      "source_git_blob_sha": "fe5f8339883c0428d7dae5f9abae0e053475017c",
+      "source_git_mode": "100644",
+      "bytes": 15358
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/claude-api/typescript/managed-agents/README.md",
+      "sha256": "45f7466eaf2c110969bd584a51f580245c088739d7b02c986db19a2874a000dc",
+      "source_git_blob_sha": "045470196fbe2101d5c8547ba26843a2f98e8627",
+      "source_git_mode": "100644",
+      "bytes": 9384
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

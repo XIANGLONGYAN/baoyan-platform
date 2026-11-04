@@ -1,0 +1,68 @@
+{
+  "id": "nexaforgelab/english-skill@2ac77d16b3449dd8f6ec814b93063b4f0926c6d8:stress-rhythm-agent/SKILL.md",
+  "repository": "nexaforgelab/english-skill",
+  "source_url": "https://github.com/nexaforgelab/english-skill/blob/2ac77d16b3449dd8f6ec814b93063b4f0926c6d8/stress-rhythm-agent/SKILL.md",
+  "source_path": "stress-rhythm-agent/SKILL.md",
+  "source_commit": "2ac77d16b3449dd8f6ec814b93063b4f0926c6d8",
+  "retrieved_at": "2026-11-04T16:31:26.908054+00:00",
+  "source_git_blob_sha": "2243d32e4034a3f819dc432a7c2fd8a921366626",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:language:english speaking",
+    "skills.sh:initial:language:英语口语",
+    "skills.sh:initial:planning:学习计划"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "stress-rhythm-agent",
+  "description": "专注于英语句子重音节奏训练，帮助学习者掌握英语韵律和自然语调的技能。通过系统练习重音模式、音节节奏和语调变化，提升口语地道性和听力理解能力。",
+  "sha256": "6b92de43b2e7024abdc423755b36da653b2d15fca1fa1de637f030a36852da58",
+  "candidate_categories": [
+    "language",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexaforgelab/english-skill/2ac77d16b344/stress-rhythm-agent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "stress-rhythm-agent/agents/openai.yaml",
+      "sha256": "4dc670c3d583b2f64616c0de4e4281b129b1923b1bb25c4b58caac626a9a6a52",
+      "source_git_blob_sha": "286a31b3c1e706974f9a0e8c2e7efeeef8e7c397",
+      "source_git_mode": "100644",
+      "bytes": 398
+    },
+    {
+      "source_path": "stress-rhythm-agent/references/skill_profile.json",
+      "sha256": "e02f1ded39bbe0b899f414a538bcc25767e0de7d510d4d0e94c51c43235893a2",
+      "source_git_blob_sha": "806740d8dcbd72e1536d36aba4414503dd1ac4f8",
+      "source_git_mode": "100644",
+      "bytes": 1185
+    },
+    {
+      "source_path": "stress-rhythm-agent/scripts/run_skill.py",
+      "sha256": "58861fef70a1d9305cdff55caca61ba7752677a8728228a070658ff48a2067a4",
+      "source_git_blob_sha": "6ebb43761e29281204ed561b4fa057cf10d0dd5f",
+      "source_git_mode": "100755",
+      "bytes": 583
+    },
+    {
+      "source_path": "stress-rhythm-agent/scripts/validate_skill.py",
+      "sha256": "4ade550bec17214b34f0a6a12dcef46cef7585625a9c65a50646e5de1871c440",
+      "source_git_blob_sha": "794ed2217a4989a856a499fc49182339f3c0450e",
+      "source_git_mode": "100755",
+      "bytes": 601
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

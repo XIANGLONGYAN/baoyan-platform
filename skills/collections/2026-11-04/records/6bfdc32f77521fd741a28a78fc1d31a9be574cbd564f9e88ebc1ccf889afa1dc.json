@@ -1,0 +1,68 @@
+{
+  "id": "Nero1688/claude-academic-skills@f05579525cc7d2daaa61608e101499f291a72c1c:skills/experiment-design-architect/SKILL.md",
+  "repository": "Nero1688/claude-academic-skills",
+  "source_url": "https://github.com/Nero1688/claude-academic-skills/blob/f05579525cc7d2daaa61608e101499f291a72c1c/skills/experiment-design-architect/SKILL.md",
+  "source_path": "skills/experiment-design-architect/SKILL.md",
+  "source_commit": "f05579525cc7d2daaa61608e101499f291a72c1c",
+  "retrieved_at": "2026-11-04T15:43:30.186218+00:00",
+  "source_git_blob_sha": "470aaad597fb1017acf1e2dccd391f5757d76bd1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "skills.sh:expansion-2:planning:deadline tracker",
+    "skills.sh:expansion-2:planning:申请时间线"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experiment-design-architect",
+  "description": "管理與商學實驗設計架構師(Q1 標準):組間/組內/混合設計選型、隨機分派與對抗平衡(counterbalancing:完全對抗/拉丁方陣,處理順序效果與練習效應)、情境實驗(experimental vignette methodology, Aguinis & Bradley 2014)的情境撰寫與擬真度、操弄檢核(manipulation check)與前測、先驗檢定力分析與樣本數、預先註冊建議、受試者倫理。輸出:實驗設計書(設計矩陣+隨機化計畫+分析對應)、情境材料模板、前測計畫、實驗執行檢核表。何時用:要做實驗、情境實驗、受試者內外設計怎麼選、順序效果怎麼處理、操弄有沒有效、實驗樣本數。觸發詞:實驗設計、實驗法、組間、組內、受試者間、受試者內、混合設計、對抗平衡、counterbalancing、拉丁方陣、Latin square、平衡成對、隨機分派、操弄檢核、manipulation check、情境實驗、vignette、情境設計、前測、實驗樣本數、2x2 設計、因子設計、順序效果。與 survey-research-architect 劃界:情境實驗嵌在問卷平台發放時,實驗邏輯(操弄/隨機化/檢核)歸本 skill,測量與發放規劃借那邊。與 r-spss-syntax-architect 劃界:實驗資料的 ANOVA/混合模型語法找它,本 skill 產設計不產語法。與 research-method-selector 劃界:該不該做實驗由它適配,怎麼做實驗歸本 skill。",
+  "sha256": "ea3f73f8700e92a0d91ad4939122a29efbddaeb9a6fd4f69c7444828e5485b34",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Nero1688/claude-academic-skills/f05579525cc7/skills/experiment-design-architect/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experiment-design-architect/references/counterbalancing.md",
+      "sha256": "57542f6e5bdf082b061a0cf762df246198ffc8a11a54c19189b614582b5e823d",
+      "source_git_blob_sha": "ee96e6a36ab200e2b95fa8e98b7175215dbc5746",
+      "source_git_mode": "100644",
+      "bytes": 5915
+    },
+    {
+      "source_path": "skills/experiment-design-architect/scripts/latin_square.py",
+      "sha256": "c27a289add0364ca48a8fdf7f73862f53800d859c3271fc9eb298c5201ed396a",
+      "source_git_blob_sha": "1c3afa9c15a05564ab36c82cff21aac3114c8cc7",
+      "source_git_mode": "100644",
+      "bytes": 10766
+    },
+    {
+      "source_path": "skills/experiment-design-architect/templates/pretest-plan.md",
+      "sha256": "2ee1e414aa449190e3d4865e98233d108741d8d34050bfed15abe8d489f7b32d",
+      "source_git_blob_sha": "9564fb9ac4c94cd72d6f4ba5c02fe01097d7a501",
+      "source_git_mode": "100644",
+      "bytes": 4097
+    },
+    {
+      "source_path": "skills/experiment-design-architect/templates/vignette-template.md",
+      "sha256": "8846c0999455f9a9738cef683944bf95daaf1fc565d70f85a27ca126eb0c66b2",
+      "source_git_blob_sha": "4e408158d6b62d554d8873fe9a3ff21f9043d0cc",
+      "source_git_mode": "100644",
+      "bytes": 5055
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "haomingz/kimi-skills@0ed44c8b4ae17e2967436e7fa82e77f5a97505f3:skills/log-diagnostic/SKILL.md",
+  "repository": "haomingz/kimi-skills",
+  "source_url": "https://github.com/haomingz/kimi-skills/blob/0ed44c8b4ae17e2967436e7fa82e77f5a97505f3/skills/log-diagnostic/SKILL.md",
+  "source_path": "skills/log-diagnostic/SKILL.md",
+  "source_commit": "0ed44c8b4ae17e2967436e7fa82e77f5a97505f3",
+  "retrieved_at": "2026-11-04T18:32:25.625004+00:00",
+  "source_git_blob_sha": "3e98d40b0806de7b7e53e0687971bc6cba7ea9ac",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "log-diagnostic",
+  "description": "分析日志文件的错误模式，支持JSON、syslog、Nginx等常见格式，自动检测并输出错误聚类、频率统计和时间分布报告，用于排查问题、定位高发时段。当用户上传.log文件并要求排查错误、分析错误分布、定位高发时段，或提及错误统计、日志分析等关键词时触发。",
+  "sha256": "af6a91923271ba6ca91e8b08d64cef0516ec676bb721509c59b7c17eb917f4f4",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/log-diagnostic/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/haomingz/kimi-skills/0ed44c8b4ae1/skills/log-diagnostic/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/log-diagnostic/LICENSE",
+      "sha256": "40bcc52972364d9cdafa73ed035eb0a2f084440eb9e7e103b16c4a9c910320ff",
+      "source_git_blob_sha": "112f90d6d88ce2c55aad2b87f6f011611683a2d2",
+      "source_git_mode": "100644",
+      "bytes": 1082
+    },
+    {
+      "source_path": "skills/log-diagnostic/scripts/analyze_logs.py",
+      "sha256": "5e69522137e16fdb31958b45ff7b3f22d8c313e0c99059860c8ba3713c52321a",
+      "source_git_blob_sha": "cfb7ba5142beac6cc4d1ae4ea75af3cda030104f",
+      "source_git_mode": "100644",
+      "bytes": 13327
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

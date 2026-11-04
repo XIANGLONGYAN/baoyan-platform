@@ -1,0 +1,76 @@
+{
+  "id": "ailabs-393/ai-labs-claude-skills@1a12bc7aadcc7b211f77a7455db454b77a71f827:dist/skills/test-specialist/SKILL.md",
+  "repository": "ailabs-393/ai-labs-claude-skills",
+  "source_url": "https://github.com/ailabs-393/ai-labs-claude-skills/blob/1a12bc7aadcc7b211f77a7455db454b77a71f827/dist/skills/test-specialist/SKILL.md",
+  "source_path": "dist/skills/test-specialist/SKILL.md",
+  "source_commit": "1a12bc7aadcc7b211f77a7455db454b77a71f827",
+  "retrieved_at": "2026-11-04T15:20:17.070389+00:00",
+  "source_git_blob_sha": "41bc051d726f19c1e68e2dc3aa13913de4241851",
+  "source_git_mode": "100644",
+  "stars_at_collection": 463,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "dist/skills/test-specialist/package.json",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "test-specialist",
+  "description": "This skill should be used when writing test cases, fixing bugs, analyzing code for potential issues, or improving test coverage for JavaScript/TypeScript applications. Use this for unit tests, integration tests, end-to-end tests, debugging runtime errors, logic bugs, performance issues, security vulnerabilities, and systematic code analysis.",
+  "sha256": "688c3b735d0991a57336b4a8a970ebcd8b7ec5f5e298c2614a185c9d61f3095b",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ailabs-393/ai-labs-claude-skills/1a12bc7aadcc/dist/skills/test-specialist/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dist/skills/test-specialist/index.js",
+      "sha256": "b9bc77e041f6f070a59099865f78d8038dec178b3868d0822a8d7a811f2b734e",
+      "source_git_blob_sha": "a2238bd2ae5fc59bfc3764133463b6fb1fe647ed",
+      "source_git_mode": "100644",
+      "bytes": 252
+    },
+    {
+      "source_path": "dist/skills/test-specialist/references/bug_analysis.md",
+      "sha256": "2fa508050682894b0649b390938606699803a19db00a01434ea0d92e694d7c7e",
+      "source_git_blob_sha": "7bcbae575addb3230150c4195c18f9f1b66b6248",
+      "source_git_mode": "100644",
+      "bytes": 13759
+    },
+    {
+      "source_path": "dist/skills/test-specialist/references/testing_patterns.md",
+      "sha256": "a806abb4ca71a31865c9e69934ad93d686a60dfe76d917dd7f85e66b742c4f05",
+      "source_git_blob_sha": "a11881e945f1f36f591042c693ca6a5d259223fa",
+      "source_git_mode": "100644",
+      "bytes": 7677
+    },
+    {
+      "source_path": "dist/skills/test-specialist/scripts/analyze_coverage.py",
+      "sha256": "ace04a12f3dfc364651877a7ce128d93e8c3ab3263b3e243fc1b929a450c6913",
+      "source_git_blob_sha": "d0ec4facf5b231162d17c1c02f317ccc435f699c",
+      "source_git_mode": "100644",
+      "bytes": 4896
+    },
+    {
+      "source_path": "dist/skills/test-specialist/scripts/find_untested_code.py",
+      "sha256": "4048ff079aebb433954282bdfe73313b9844f287d1fc303c0bcb8c2e70040c6e",
+      "source_git_blob_sha": "0de9f0eb42b3d9b6352266ab453eda81488b5432",
+      "source_git_mode": "100644",
+      "bytes": 6154
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

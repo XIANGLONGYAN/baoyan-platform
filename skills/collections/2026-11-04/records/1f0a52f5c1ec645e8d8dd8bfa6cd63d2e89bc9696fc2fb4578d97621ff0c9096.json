@@ -1,0 +1,86 @@
+{
+  "id": "TokenRhythm/opensquilla@c8fdb272d8e1fb9b8c321e397b80bba38460bd00:src/opensquilla/skills/bundled/pdf-toolkit/SKILL.md",
+  "repository": "TokenRhythm/opensquilla",
+  "source_url": "https://github.com/TokenRhythm/opensquilla/blob/c8fdb272d8e1fb9b8c321e397b80bba38460bd00/src/opensquilla/skills/bundled/pdf-toolkit/SKILL.md",
+  "source_path": "src/opensquilla/skills/bundled/pdf-toolkit/SKILL.md",
+  "source_commit": "c8fdb272d8e1fb9b8c321e397b80bba38460bd00",
+  "retrieved_at": "2026-11-04T16:29:52.128558+00:00",
+  "source_git_blob_sha": "122c6e346861fc954e8e634a66ee3edca84c97fe",
+  "source_git_mode": "100644",
+  "stars_at_collection": 7102,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-toolkit",
+  "description": "Structured `.pdf` operations: extract text/tables, merge pages from multiple PDFs, split a PDF by page ranges, fill PDF form fields, and generate fresh PDFs from JSON. Trigger when the user wants deterministic programmatic PDF work — examples: pull tables from a report, combine three PDFs, extract pages 5-12, fill a tax form, or build a new PDF from data. This is the single public PDF entry and uses pypdf, pdfplumber, and reportlab.",
+  "sha256": "a9e013b1da873e51e44c400a0b438619dabebe567af82940f38156b259fe8955",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TokenRhythm/opensquilla/c8fdb272d8e1/src/opensquilla/skills/bundled/pdf-toolkit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/opensquilla/skills/bundled/pdf-toolkit/THIRD_PARTY_NOTICES.md",
+      "sha256": "3ff392cea02e69b3072d410a04f7b91e545bbcef85e90a25f12887a381e247b1",
+      "source_git_blob_sha": "63afc1e438332836e89a6205ff3d4b0f2b1d62bc",
+      "source_git_mode": "100644",
+      "bytes": 915
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/pdf-toolkit/references/pypdf.md",
+      "sha256": "e7801e511c6736a24377599e340d1f481799b201fe5844d5fcef4588962237e2",
+      "source_git_blob_sha": "74b840c3f4bd6ea39fb5f41a7a13560af072ff82",
+      "source_git_mode": "100644",
+      "bytes": 2422
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/pdf-toolkit/references/reportlab.md",
+      "sha256": "2342e193c017636350f9b1813807a116e858685732c3e9677bf04572ad7d303a",
+      "source_git_blob_sha": "f9e30cd6f444b30c014d26a690b4f31835e6ac8a",
+      "source_git_mode": "100644",
+      "bytes": 3581
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/pdf-toolkit/scripts/extract.py",
+      "sha256": "aebb4ce62875290d43808c6c2a22345a038a8da03e395764a8b07dc6875b7b16",
+      "source_git_blob_sha": "4d575a316f734064d5bdb7bf4f532775fb771355",
+      "source_git_mode": "100644",
+      "bytes": 2151
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/pdf-toolkit/scripts/form_fill.py",
+      "sha256": "78b610f0ea2c58d0c9e85fdacd169afb97009c560d2a2b9737170fdeed5bccd2",
+      "source_git_blob_sha": "848cf8268986630df258ffb4b4938a5c7f13c33c",
+      "source_git_mode": "100644",
+      "bytes": 2584
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/pdf-toolkit/scripts/merge.py",
+      "sha256": "36217f42a686245fba6233b28f5d1f34ada034afc95ec2f3819665ca688c0d52",
+      "source_git_blob_sha": "e22beb4461a84b2e3e034bafe58a89fedb05862e",
+      "source_git_mode": "100644",
+      "bytes": 2735
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/pdf-toolkit/scripts/split.py",
+      "sha256": "2fb2c14a62e2ea7fbb8e2ab6e57f4f9f5ffc5a2a276dc622b3880b10138063ab",
+      "source_git_blob_sha": "8764dcceb985aa0cdc5a916f74b4a8067e634642",
+      "source_git_mode": "100644",
+      "bytes": 2331
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

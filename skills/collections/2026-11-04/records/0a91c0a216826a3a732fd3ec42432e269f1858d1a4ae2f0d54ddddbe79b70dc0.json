@@ -1,0 +1,76 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:project-management/skills/pm-skills/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/project-management/skills/pm-skills/SKILL.md",
+  "source_path": "project-management/skills/pm-skills/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:14:59.427779+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pm-skills",
+  "description": "Router for project-management skills: sprints, portfolio health, Jira, Confluence, stakeholder comms, plus a delivery loop. Use whenever a delivery request is unclear about which PM skill fits, or the user asks to run a delivery loop or pull Jira data into one.",
+  "sha256": "31916029a891ad1e0b7c54f0dd4f268fcb7d4f94e3d16a5381042b547aaaa4b8",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/project-management/skills/pm-skills/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "project-management/skills/pm-skills/assets/expected_flow_metrics.json",
+      "sha256": "02224892bdd1c69c6ecfcaee7100c50a43250c22e73242ae52f37629808d87c7"
+    },
+    {
+      "source_path": "project-management/skills/pm-skills/assets/sample_jira_snapshot.json",
+      "sha256": "40713d986b6c2704dff41bfe3808213ac876d3e27a31e75a7dcc8e2ae585cb6c"
+    },
+    {
+      "source_path": "project-management/skills/pm-skills/references/agentic_delivery_governance.md",
+      "sha256": "fae5a382ae38bd89b2bc069fba39c7591342224ac69999a7c61a6fee2dde80be"
+    },
+    {
+      "source_path": "project-management/skills/pm-skills/references/flow_forecasting_canon.md",
+      "sha256": "2c92c6476ad81fe0f50ea850642cf783c137c7698708ca3c3c48871f05aa99eb"
+    },
+    {
+      "source_path": "project-management/skills/pm-skills/references/pm_loop_playbook.md",
+      "sha256": "1077375bd5c1a2a8a8ed93ba6cd33b98c320be4dcb821157326ad3d54e9d6600"
+    },
+    {
+      "source_path": "project-management/skills/pm-skills/scripts/delivery_loop_gate.py",
+      "sha256": "34c869f227c1a62145342f0212645a8f898160f6b4589e3cec0e9baad74c692d"
+    },
+    {
+      "source_path": "project-management/skills/pm-skills/scripts/jira_snapshot_bridge.py",
+      "sha256": "e78c239ce54086a141d1abe06961867d69e81a5c0a2384ad76b30353703b508d"
+    },
+    {
+      "source_path": "project-management/skills/pm-skills/scripts/pm_goal_router.py",
+      "sha256": "a681231b7b6d57f06d88a73432f17c5642c540750b83fb76abb0613fa7bdaeca"
+    }
+  ],
+  "source_git_blob_sha": "d45fc5e271b41ab4e1cf1816d48e74771c8f6686",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

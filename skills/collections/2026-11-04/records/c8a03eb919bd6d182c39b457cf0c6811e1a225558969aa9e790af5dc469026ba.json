@@ -1,0 +1,698 @@
+{
+  "id": "openJiuwen-ai/jiuwenswarm@26acdaddae1fa0daf0f888f8012f0284a2548204:jiuwenswarm/resources/agent/workspace/skills/ppt-creation/SKILL.md",
+  "repository": "openJiuwen-ai/jiuwenswarm",
+  "source_url": "https://github.com/openJiuwen-ai/jiuwenswarm/blob/26acdaddae1fa0daf0f888f8012f0284a2548204/jiuwenswarm/resources/agent/workspace/skills/ppt-creation/SKILL.md",
+  "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/SKILL.md",
+  "source_commit": "26acdaddae1fa0daf0f888f8012f0284a2548204",
+  "retrieved_at": "2026-11-04T16:11:07.990798+00:00",
+  "source_git_blob_sha": "46e063877a37b93599a014dc24b5cf2083253c50",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 8559,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ppt-creation",
+  "description": "当任务要求创建、读取、解析、提取、编辑、修改、合并、拆分、转换或检查 PPT / 幻灯片 / 演示文稿 / deck / slides / presentation / .pptx 文件时使用。本 skill 以内置模板为版面底座，让 Agent 在内容区自由设计；支持原生 PptxGenJS 绘制、可选组件、用户素材、论文原图和合规网络素材。",
+  "sha256": "e3c736032bdc4fdde79e5362aa7c8c510e723961a326413458596e0ca4efeb95",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/openJiuwen-ai/jiuwenswarm/26acdaddae1f/jiuwenswarm/resources/agent/workspace/skills/ppt-creation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/base/design-spec-reference.md",
+      "sha256": "7b5c2eab1b5368b0efbe73b320912874475721edd3b83c8d34747b7dbd9d576a",
+      "source_git_blob_sha": "f1c851491bf5678e64860da5fa509798287f6b44",
+      "source_git_mode": "100644",
+      "bytes": 7461
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/base/evidence-plan.json",
+      "sha256": "e2485d77ee369cadd7a92c9e629f97a48914cbf7c666fd9bf58f70ac6d0315b3",
+      "source_git_blob_sha": "b99e7aa23886956ffc815ca0373f28fa51c2c5bb",
+      "source_git_mode": "100644",
+      "bytes": 135
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/base/evidence-plan.schema.json",
+      "sha256": "728a1c810bee57553427d2c6e7c0b73537044e60d0a3af552b0f4ce5fd71f019",
+      "source_git_blob_sha": "1cc72e01f5ed6b462c83e4470efec9558c4a59c3",
+      "source_git_mode": "100644",
+      "bytes": 3406
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/base/execution-lock-reference.json",
+      "sha256": "cb49b02db67f192dbc88ee38c869a966ed5ddb4da4865fe38a6f973c7f5718d4",
+      "source_git_blob_sha": "08b9117ad49b05640dd5b8f007cc2c272066b683",
+      "source_git_mode": "100644",
+      "bytes": 2426
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/base/execution-lock.schema.json",
+      "sha256": "063862e81d41aae1de44a2bd45b333c3d4c6589f865d5e8c6ed169dcbada749a",
+      "source_git_blob_sha": "a9f75d1c7b31ea79ac11cd8a805d769196dde95f",
+      "source_git_mode": "100644",
+      "bytes": 10620
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/base/pptx-safety.md",
+      "sha256": "109370b061f62c5f8d007fe40f74c55c24c1e5752fba5df9de2e1c32d064a62b",
+      "source_git_blob_sha": "2d152d852da63ec40f31c7de21ddfb1ce77d2587",
+      "source_git_mode": "100644",
+      "bytes": 5635
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/base/quality-gates.md",
+      "sha256": "370951d05a15f3a7ff5b6bf358d4665e7af098ab73d2e44d3b0084b8e925ae4c",
+      "source_git_blob_sha": "91dccdcde441903003ae5807ec895a0884ed38c1",
+      "source_git_mode": "100644",
+      "bytes": 8131
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/base/sourcing.md",
+      "sha256": "77066a08b7873072c0361ffdc6d88694de4cc8268ba762047f27af3986bb22a9",
+      "source_git_blob_sha": "a7470ad33edd90f7097c1c18d0047fae32aaa2ca",
+      "source_git_mode": "100644",
+      "bytes": 2036
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/base/template-contract.md",
+      "sha256": "5d0a240b814c6a25f6a7a8c6768ab3d96cd45b4147fc7d2d39b4d63afda828f5",
+      "source_git_blob_sha": "3677ac3f6de9a565422967c26f5c6f2b083d0998",
+      "source_git_mode": "100644",
+      "bytes": 7529
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/components/brand.js",
+      "sha256": "631e94c43011914e29b0531d047bdb1dab957a926deabdbeab1eaad1c0dca7b9",
+      "source_git_blob_sha": "85c4b67c685f07c41723774a1227ec312aade012",
+      "source_git_mode": "100644",
+      "bytes": 550
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/components/charts.js",
+      "sha256": "e708ff2e159e54d96ab94b4f11d2e01d06d7d7199532872e4eaac7d5333bb6ca",
+      "source_git_blob_sha": "21ef165dcd051567d01b3f0dfb8dcb105fe10259",
+      "source_git_mode": "100644",
+      "bytes": 395
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/components/content.js",
+      "sha256": "ae152a556a7dcc2588d8aa5b433d61346bbdbc86980755c480a5a7a89f6acdcf",
+      "source_git_blob_sha": "8b3ad8a7670609876b4bd12c90a0c7dab68a6a44",
+      "source_git_mode": "100644",
+      "bytes": 491
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/components/diagrams.js",
+      "sha256": "b0be4e864ffcf3f16164610164a61357fed91e0b5f5542c8bdf9e7d66da7b9cc",
+      "source_git_blob_sha": "41ba594031e8e603e6ff40f62df9a7e761ad969b",
+      "source_git_mode": "100644",
+      "bytes": 536
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/components/index.js",
+      "sha256": "a3a0619537f572ca7e3f5e7c02444a523728dc33929547019dc769cea31510b3",
+      "source_git_blob_sha": "6782be498f05428d3e1b0280742ac91235f90f62",
+      "source_git_mode": "100644",
+      "bytes": 296
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/components/index.md",
+      "sha256": "c840e6922846c158893cf6fe948572dd0485787a3be4008fe7a8eb537a2f7bfd",
+      "source_git_blob_sha": "81545bc5dc5fbfacace71be528d1fd8c2f661f2b",
+      "source_git_mode": "100644",
+      "bytes": 3454
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/editing.md",
+      "sha256": "b1f0c2a110eea5d779fccc18791b6b24b01c9f6ae7d90df2e8d7264f3d58fab2",
+      "source_git_blob_sha": "a54a2dbe29d61d60316878ad54dd190910240b16",
+      "source_git_mode": "100644",
+      "bytes": 9308
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/pptxgenjs.md",
+      "sha256": "595a63c1f5124fe2e943c208624c7f4b48da220d44648e52bfb43b504078918b",
+      "source_git_blob_sha": "cf5a471aabb7bd6f499d26c013c7fdaf1487e26b",
+      "source_git_mode": "100644",
+      "bytes": 6433
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/references/architecture-evidence.jpg",
+      "sha256": "7b531728b96329925d6ba4b8fc5d67901226da36604cdff74e28a8595c90624c",
+      "source_git_blob_sha": "66aa4952a0f6b619b08c0b33b638933fd9eb5e29",
+      "source_git_mode": "100644",
+      "bytes": 483858
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/references/complex-slide.jpg",
+      "sha256": "cfb28950e2c36b17bd7e9be0ee144d8d1fb9a0dee143cc9ccb6cba39d3343044",
+      "source_git_blob_sha": "8828567652d28902886adef4962fbf1fc3f1b64a",
+      "source_git_mode": "100644",
+      "bytes": 59446
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/references/conclusion-editorial.jpg",
+      "sha256": "ea5f2636838798abcee2adf17da206a7cbf3303776a8381232f241d61a42be86",
+      "source_git_blob_sha": "a53b6f5129587188b813a98ee004ffe9d3a95c71",
+      "source_git_mode": "100644",
+      "bytes": 380912
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/references/evidence-workflow.jpg",
+      "sha256": "fb1145f2575dac086d42feab5a7db829da23e7ce69c130e79398ff3c096a6a99",
+      "source_git_blob_sha": "3f84f6379cd80cb542fdb21f1c70b438e7d84ad0",
+      "source_git_mode": "100644",
+      "bytes": 544475
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/references/evolution-landscape.jpg",
+      "sha256": "941563dba98e3929e15e1c5c98a99bbd9a3ae9afeb2907c300bc93eb00535796",
+      "source_git_blob_sha": "36d6d10e313ec4db022b33f8f6e6b9f68d4d7f77",
+      "source_git_mode": "100644",
+      "bytes": 324739
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/references/index.yaml",
+      "sha256": "5ea82fa3a6b86775e5ec0fa90130e283f43fc62b5a4b5da83a994cf1221f6f9d",
+      "source_git_blob_sha": "4adaff7e2190990f22e39460705776a8e3766a53",
+      "source_git_mode": "100644",
+      "bytes": 23032
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/references/paper-reproduction.jpg",
+      "sha256": "63ec2085b3fdbf642ba236d476e86ea58d38d2dd70ca059e8055efa5d80c8244",
+      "source_git_blob_sha": "e17f35ca199f1305d79cff64a7b42c856a2b581d",
+      "source_git_mode": "100644",
+      "bytes": 300016
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/references/problem-diagram-analysis.jpg",
+      "sha256": "7a25d9092e1612a3c31bac4ef8b400cfe3cf442ce4be1569d7010bebb5ae30f1",
+      "source_git_blob_sha": "7b8333b4a43e1824c319790f8efd886084b98182",
+      "source_git_mode": "100644",
+      "bytes": 452895
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/references/taxonomy-matrix.jpg",
+      "sha256": "ce5dda75d9e68d1f072a9dbd38a2ce7eec5b76c5387f5b2c53818407527308df",
+      "source_git_blob_sha": "2f4e76ab933ca7331a270715c9704f332f0c36f4",
+      "source_git_mode": "100644",
+      "bytes": 291844
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/references/template.pptx",
+      "sha256": "9ddca3d3eb18bdc8350c1258f65e05b3f24981d6bfbf972d2877c441650561ee",
+      "source_git_blob_sha": "bf33edbb56535abf1b8a800e53406ad5c8b8fe75",
+      "source_git_mode": "100644",
+      "bytes": 31950
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/audit_pptx.py",
+      "sha256": "05c3165d0ed09b8065e722fcb49b00372aac35f75f37c064b43fae4ab1182baf",
+      "source_git_blob_sha": "fd605429b2d76fb64a95553e676c675949afb987",
+      "source_git_mode": "100644",
+      "bytes": 23015
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/components.js",
+      "sha256": "19dae4f121ea3786c657cb72783cfe3cd5587269e39eb282d6d01c14039c29c1",
+      "source_git_blob_sha": "4ccf73a0e4c11fe8b857ab2b80c2e135a94f5d39",
+      "source_git_mode": "100644",
+      "bytes": 97106
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/demo_components.js",
+      "sha256": "8594a3b4f4c373a210469726fe9ab52a66f554741dc18e561bcf38dce6239be1",
+      "source_git_blob_sha": "019ab7d226c55d0b006b352c24bd4395eb8a79b6",
+      "source_git_mode": "100644",
+      "bytes": 17941
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/extract_arxiv_visuals_v2_2.py",
+      "sha256": "834ed726a8997724d67d0ef536be1e0f03e6ff6b787d0a764661309edb47fd13",
+      "source_git_blob_sha": "cf0e6ae5e50bec70839a9c041dcec5f89a0a4464",
+      "source_git_mode": "100644",
+      "bytes": 53793
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/figure-panel.js",
+      "sha256": "885a3d518b6446ee01c337f423851871d0ceef5be135c940336750f5365c3ed4",
+      "source_git_blob_sha": "44842932bc35b04d378b52ddd1cd2e51f50bd14b",
+      "source_git_mode": "100644",
+      "bytes": 4313
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/fill_cover.py",
+      "sha256": "70de16266e61d4d0cc0ce7e1d5414fe0432858944006008fcf03508a291a6f0f",
+      "source_git_blob_sha": "e0bc62bcc709de61ea747c294a0b67f56444e645",
+      "source_git_mode": "100644",
+      "bytes": 6833
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/finalize_deck.py",
+      "sha256": "e0628c212f670f13b791afef741a544f661414fdfdca5fcf8fa6ae1c5bce1d5f",
+      "source_git_blob_sha": "2a7e648b90c4cab2cd1c57c2bdac18eac5169db9",
+      "source_git_mode": "100644",
+      "bytes": 9033
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/make_blank_template.py",
+      "sha256": "5b13a02bae6c766e9d02bb67488ddadefa7c41471775d363055d31810b70b787",
+      "source_git_blob_sha": "5c9a1ccdbba465a897b9ea558e3ec23d6750cff6",
+      "source_git_mode": "100644",
+      "bytes": 6755
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/merge_slides.py",
+      "sha256": "6149972d4f49513830daa6cd266061787e6f74890a225630e03f2feb7f579d85",
+      "source_git_blob_sha": "e4ce61d52164fce38215c6a4f79d5da7a311194b",
+      "source_git_mode": "100644",
+      "bytes": 25629
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/add_slide.py",
+      "sha256": "8127cfaad5f5249a7506cbc0ac435520559ce32762be9755c7f514ed50a21b91",
+      "source_git_blob_sha": "e134c57915282530d859cc9f625b64d3daefb510",
+      "source_git_mode": "100644",
+      "bytes": 6847
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/pack.py",
+      "sha256": "5b3837a5e09dc06c4bd856377cf9b6703c466d253e06b2eca191ca55c9e4c3a6",
+      "source_git_blob_sha": "2e35328e02b0c08e8ee1d609d2e4407ab2323008",
+      "source_git_mode": "100644",
+      "bytes": 5859
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/prune.py",
+      "sha256": "94f6f30300353941b5749031df22370bbbd73518d79519e472c0661430bd0e6f",
+      "source_git_blob_sha": "8a5b2e13cbcde57aca7209d4ab8590240a2e35ab",
+      "source_git_mode": "100644",
+      "bytes": 6403
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/repair.py",
+      "sha256": "03cf51fd29da8958da7fe2459a023c35edfab996be054eb03887fe64bc091f41",
+      "source_git_blob_sha": "cbb205ad76a2690284f09130ea4f9bdf258cd638",
+      "source_git_mode": "100644",
+      "bytes": 7261
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354",
+      "source_git_blob_sha": "6454ef9a94d52512e4905df61280a3fd1dafc0a4",
+      "source_git_mode": "100644",
+      "bytes": 74984
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412",
+      "source_git_blob_sha": "afa4f463e3140a3f626c73f7966d689270d89b2c",
+      "source_git_mode": "100644",
+      "bytes": 6956
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40",
+      "source_git_blob_sha": "64e66b8abd496d2e450c08110e40607e90b3fe13",
+      "source_git_mode": "100644",
+      "bytes": 51302
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026",
+      "source_git_blob_sha": "687eea8297caa298581aa06c40ca40ef7b8a58bc",
+      "source_git_mode": "100644",
+      "bytes": 624
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9",
+      "source_git_blob_sha": "6ac81b06b7a3ef916d677953084ae225504a77bc",
+      "source_git_mode": "100644",
+      "bytes": 152039
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c",
+      "source_git_blob_sha": "1dbf05140d07fa014f18a5630acc0613d8058e52",
+      "source_git_mode": "100644",
+      "bytes": 1231
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88",
+      "source_git_blob_sha": "f1af17db4e83b1c40152577eca4a575ab63a1ca7",
+      "source_git_mode": "100644",
+      "bytes": 8862
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614",
+      "source_git_blob_sha": "0a185ab6ed0c2dd9b383a403c56c909bbab8b9a1",
+      "source_git_mode": "100644",
+      "bytes": 14795
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff",
+      "source_git_blob_sha": "14ef488865f3ae6150776220ebbcf4788f89066a",
+      "source_git_mode": "100644",
+      "bytes": 83612
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8",
+      "source_git_blob_sha": "c20f3bf14720d34247e8e1302dc3c40f7b832099",
+      "source_git_mode": "100644",
+      "bytes": 1269
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2",
+      "source_git_blob_sha": "ac60252262534e7b87523fd04d252f085b38bec0",
+      "source_git_mode": "100644",
+      "bytes": 7328
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece",
+      "source_git_blob_sha": "424b8ba8d1f9ebb22ba72cdd174c8a2ade0ecf89",
+      "source_git_mode": "100644",
+      "bytes": 6382
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281",
+      "source_git_blob_sha": "2bddce29214882eb9fdf2be8a50ed5bdd0c69dfc",
+      "source_git_mode": "100644",
+      "bytes": 1248
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4",
+      "source_git_blob_sha": "8a8c18ba2d5caa7e60a365e77ae0d1b872141bb0",
+      "source_git_mode": "100644",
+      "bytes": 880
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285",
+      "source_git_blob_sha": "5c42706a0d53c5e8b96818d9c29a292d1504f720",
+      "source_git_mode": "100644",
+      "bytes": 2608
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368",
+      "source_git_blob_sha": "853c341c87feb51e10d757aea28b4185ae4c2731",
+      "source_git_mode": "100644",
+      "bytes": 3507
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b",
+      "source_git_blob_sha": "da835ee82d5cc31be9fa9792512930f7ae3fb5ce",
+      "source_git_mode": "100644",
+      "bytes": 7507
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a",
+      "source_git_blob_sha": "87ad2658fa51cb4c172f82d0fdf33a492a750eca",
+      "source_git_mode": "100644",
+      "bytes": 23313
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637",
+      "source_git_blob_sha": "9e86f1b2be0d431cd3c250ddeaf4efabdbcb088b",
+      "source_git_mode": "100644",
+      "bytes": 1367
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578",
+      "source_git_blob_sha": "d0be42e757f3cce533c1c80770239f0097d3de6b",
+      "source_git_mode": "100644",
+      "bytes": 242277
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763",
+      "source_git_blob_sha": "8821dd183caf9c8c3b809e0e2d9e0df56c4e9ed9",
+      "source_git_mode": "100644",
+      "bytes": 26148
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155",
+      "source_git_blob_sha": "ca2575c753be78cdaa96de56b3ff8770173c324d",
+      "source_git_mode": "100644",
+      "bytes": 25279
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e",
+      "source_git_blob_sha": "dd079e603f5770176212776a1d565b108875cf64",
+      "source_git_mode": "100644",
+      "bytes": 535
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519",
+      "source_git_blob_sha": "3dd6cf625a740398c2a4dc8abbe18e25e0ac5e9f",
+      "source_git_mode": "100644",
+      "bytes": 5712
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831",
+      "source_git_blob_sha": "f1041e34ef365926f5670b896f5bb23e553ac36d",
+      "source_git_mode": "100644",
+      "bytes": 4010
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd",
+      "source_git_blob_sha": "9c5b7a633411c2313ce839f748e4623bb0a70efe",
+      "source_git_mode": "100644",
+      "bytes": 171367
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2",
+      "source_git_blob_sha": "0f13678d80a762375223f060e23b56c7b2eac89e",
+      "source_git_mode": "100644",
+      "bytes": 4646
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/README.md",
+      "sha256": "a79eeb46acb65afddf62c036b3601b19c62fa0d919dca5ff6d39fed8dc458551",
+      "source_git_blob_sha": "e6b467ff68d1bc2dba1a7670522dbe5363421ee9",
+      "source_git_mode": "100644",
+      "bytes": 1271
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a",
+      "source_git_blob_sha": "a6de9d2733d3f0eea12ae87b24122495df1f0928",
+      "source_git_mode": "100644",
+      "bytes": 1963
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8",
+      "source_git_blob_sha": "10e978b661fc291cbeea9ab0c248601cf216f96d",
+      "source_git_mode": "100644",
+      "bytes": 2515
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24",
+      "source_git_blob_sha": "4248bf7a39c793c9f319bae7d09f92983efe5368",
+      "source_git_mode": "100644",
+      "bytes": 2856
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26",
+      "source_git_blob_sha": "56497467120b52b742756379959d4b2536be6df7",
+      "source_git_mode": "100644",
+      "bytes": 1344
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/mce/mc.xsd",
+      "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413",
+      "source_git_blob_sha": "ef725457cf39116672e285d021be69b7ad022574",
+      "source_git_mode": "100644",
+      "bytes": 3127
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/microsoft/wml-2010.xsd",
+      "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2",
+      "source_git_blob_sha": "f65f777730d82162f4248f03c703b1b85fda5fe2",
+      "source_git_mode": "100644",
+      "bytes": 26549
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/microsoft/wml-2012.xsd",
+      "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74",
+      "source_git_blob_sha": "6b00755a9a8733f0fb171a47b25d0d7b4c70dee8",
+      "source_git_mode": "100644",
+      "bytes": 3745
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/microsoft/wml-2018.xsd",
+      "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad",
+      "source_git_blob_sha": "f321d333a5e6ef98cbdfeeeaa334923e4cfc8a6c",
+      "source_git_mode": "100644",
+      "bytes": 901
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/microsoft/wml-cex-2018.xsd",
+      "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081",
+      "source_git_blob_sha": "364c6a9b8df6e252bb5ae39e2ca031fcbfc4e8a5",
+      "source_git_mode": "100644",
+      "bytes": 1778
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/microsoft/wml-cid-2016.xsd",
+      "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d",
+      "source_git_blob_sha": "fed9d15b7f504e14ac82793d79db2d7ad83d56ed",
+      "source_git_mode": "100644",
+      "bytes": 1002
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604",
+      "source_git_blob_sha": "680cf15400cd57ce2bf17a58ecd29caa0d8a8422",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/schemas/microsoft/wml-symex-2015.xsd",
+      "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b",
+      "source_git_blob_sha": "89ada90837b2db3f3d453212ae426520acedbbea",
+      "source_git_mode": "100644",
+      "bytes": 745
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/thumbnail.py",
+      "sha256": "476fd93f1fc88a4056e3df992205682d00d0a36b9f831fd5c0df76ad7efdb2b9",
+      "source_git_blob_sha": "abfa26f9e1e0ca74f5cb0eeca9b4ccc9240f5942",
+      "source_git_mode": "100644",
+      "bytes": 5143
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/unpack.py",
+      "sha256": "a00fcad3ef52b6920193b867b9dcc7b72deacd892c8745376aa825c676abac10",
+      "source_git_blob_sha": "fa2ea3aedfd27d65f3fd4bf19b77910fe1a8d045",
+      "source_git_mode": "100644",
+      "bytes": 4268
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/opc/validate.py",
+      "sha256": "eafe8a2374e2a41854694ea52d428adbabeec10f779642e6d58736ca74845a8c",
+      "source_git_blob_sha": "7961d4ca47d8cb6e4ddde964162a726a353d96ea",
+      "source_git_mode": "100644",
+      "bytes": 8746
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/prepare_evidence.py",
+      "sha256": "9e6eac59ae00beb39c41495d6b4aa967e4139fade51e1f027e71a3ee03d35ff0",
+      "source_git_blob_sha": "b84c00093cea2fb20539405a15e963f8cd0b9e06",
+      "source_git_mode": "100644",
+      "bytes": 15898
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/qa_density.py",
+      "sha256": "af61c8b7917bfdaa8109cc6f2574f40c43529449fa7fea797f53ea0cbb1a9156",
+      "source_git_blob_sha": "7e7fc4d95a66c2d85c5871511dff0bbd26d62828",
+      "source_git_mode": "100644",
+      "bytes": 4152
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/qa_geometry.py",
+      "sha256": "fb2142219758301a02a1704f69459f1aaa1466bf7f5868270e573944c0f6ee1b",
+      "source_git_blob_sha": "5dd066c2f34389031ce4b7eb3baaaf9f6632283a",
+      "source_git_mode": "100644",
+      "bytes": 17303
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/sync-runtime-skill.js",
+      "sha256": "ff259c43e774a64af6a35a9f8445969d60b637ce1600041a9739332a8f2afcb6",
+      "source_git_blob_sha": "e93b61d8d084dbdf4033e65539c4ba909e28b7c7",
+      "source_git_mode": "100644",
+      "bytes": 7340
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/system-diagram.js",
+      "sha256": "521aedbb2e8c040526465af849d2d01c6c3075984e505ecaa82921ecf6314f71",
+      "source_git_blob_sha": "eaffabf212a52c1e50fd99d83b93bfd8cc98f97e",
+      "source_git_mode": "100644",
+      "bytes": 39706
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/validate-evidence-plan.js",
+      "sha256": "a788a4e3e0e0febf8dc4b0a9ee3526eb074ae647f449779ac8afeba7e1fdc8a1",
+      "source_git_blob_sha": "f72521a1669613fa4c762efa21e7548e58104094",
+      "source_git_mode": "100644",
+      "bytes": 7533
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/scripts/validate-execution-lock.js",
+      "sha256": "7f73f8182dbf7883ae683e60ffd1c65ca1f95d821842aa0e70b4077dcf87cb3c",
+      "source_git_blob_sha": "43fff2450e0b6b25b0d660d33ef9a7b26984005f",
+      "source_git_mode": "100644",
+      "bytes": 13110
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/workflows/acquire-visuals.md",
+      "sha256": "0c9b47e2ab4945cf963b876a16e7ab3da9a296de085368b775aaafc40f82dbc3",
+      "source_git_blob_sha": "7a3a82e0b5fa76dd662d831df2dc364104e5b575",
+      "source_git_mode": "100644",
+      "bytes": 5127
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/workflows/create-deck.md",
+      "sha256": "7d8164ffe964703fd53dbfb0eb3e4682da067e0e3e84d0a6a1413b58c7d4ec83",
+      "source_git_blob_sha": "ac4bf81c30c5d28e6f9a1e6de38b1b626af5d0d7",
+      "source_git_mode": "100644",
+      "bytes": 10572
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/ppt-creation/workflows/edit-existing.md",
+      "sha256": "15c0fc64cf34053381c0c63a34b00066900fc5c9d503bcc66ce2d4288699d144",
+      "source_git_blob_sha": "dd88a613126fd0abb337f052583f6d8124d6c615",
+      "source_git_mode": "100644",
+      "bytes": 1378
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

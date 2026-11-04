@@ -1,0 +1,55 @@
+{
+  "id": "lamm-mit/scienceclaw@894598cd3a90891a077c254566276bd379038bad:skills/pubmed/SKILL.md",
+  "repository": "lamm-mit/scienceclaw",
+  "source_url": "https://github.com/lamm-mit/scienceclaw/blob/894598cd3a90891a077c254566276bd379038bad/skills/pubmed/SKILL.md",
+  "source_path": "skills/pubmed/SKILL.md",
+  "source_commit": "894598cd3a90891a077c254566276bd379038bad",
+  "retrieved_at": "2026-11-04T16:08:09.238057+00:00",
+  "source_git_blob_sha": "d0f1690f45f50c766404a968bd58019a834637ba",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 251,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pubmed",
+  "description": "Search PubMed for scientific literature and retrieve abstracts",
+  "sha256": "c3148d23b8f96a164cce8a5516f653b71be276cfb4f1ba3c9c7d0bc52d713538",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lamm-mit/scienceclaw/894598cd3a90/skills/pubmed/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pubmed/references/ncbi-api.md",
+      "sha256": "9647d3ccdddfa37c7795b28991459bdcd0f3469c88e565356061fc0b88b5824e",
+      "source_git_blob_sha": "6369665360a2155873c5ae7b1820a03a20971506",
+      "source_git_mode": "100644",
+      "bytes": 5569
+    },
+    {
+      "source_path": "skills/pubmed/scripts/pubmed_search.py",
+      "sha256": "39c7152c0f5879f608faf8259077499fe7ed3d029cfcec1eb8bbbc1e1debf519",
+      "source_git_blob_sha": "167fc1441c8b79c0fea94c058594ec23f60c0182",
+      "source_git_mode": "100755",
+      "bytes": 12310
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

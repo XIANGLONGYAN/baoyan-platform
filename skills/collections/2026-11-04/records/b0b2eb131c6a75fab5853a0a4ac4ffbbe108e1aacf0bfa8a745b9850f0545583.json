@@ -1,0 +1,53 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/core/alterlab-skill-finder/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/core/alterlab-skill-finder/SKILL.md",
+  "source_path": "skills/core/alterlab-skill-finder/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:34:35.352747+00:00",
+  "source_git_blob_sha": "956bbb521953b1f2a7a969d967f0811e297a7f62",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-skill-finder",
+  "description": "The AlterLab front door and multi-agent launcher — routes a task to the right AlterLab skill(s) when the user invokes the suite without naming one, and for a multi-stage goal (or on the keyword 'alterflow', aliases 'alterresearch' / 'ultralab') it clarifies the goal with a few questions before anything runs, selects the skills the task needs, and runs a multi-agent workflow composing them (a packaged alterlab-workflows workflow, alterlab-research-pipeline, alterlab-ssci-orchestrator, or a bespoke plan via alterlab-workflow-orchestration). Triggers on 'use AlterLab skills', 'which AlterLab skill for X', 'is there an AlterLab skill for…', a multi-stage research goal, 'alterflow …', or any generic AlterLab request where the user does not know skill names. Use when someone references AlterLab generically, describes a multi-stage goal, or fires the alterflow keyword; when the user already names a specific skill, defer to that skill directly. Part of the AlterLab Academic Skills suite.",
+  "sha256": "f211d093ed9d37135a95a9223b32ab849e668fa0f714473c3995e6df37b96590",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/core/alterlab-skill-finder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/core/alterlab-skill-finder/evals/evals.json",
+      "sha256": "8330ad4f9d3c9499ded219e665f8adf8f5bd05f01c7720de1a443d0409f66389",
+      "source_git_blob_sha": "56e1d0b4ae6a97765c9da101782b9371e98ea928",
+      "source_git_mode": "100644",
+      "bytes": 6836
+    },
+    {
+      "source_path": "skills/core/alterlab-skill-finder/references/skill_index.md",
+      "sha256": "82d007acd22036087f2a11f86b4c021a21b67943eb773ef2ad0522c08f6427d3",
+      "source_git_blob_sha": "1e61f375ece7788eec1cb197ec4e0dbdae3b7f85",
+      "source_git_mode": "100644",
+      "bytes": 91419
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

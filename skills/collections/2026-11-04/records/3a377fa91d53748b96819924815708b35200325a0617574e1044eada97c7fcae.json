@@ -1,0 +1,118 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/clinical-research/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/clinical-research/SKILL.md",
+  "source_path": "skills/clinical-research/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:41:37.560949+00:00",
+  "source_git_blob_sha": "0af0abdbea39ba977964d4fbd57b5518392ab678",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "clinical-research",
+  "description": "Use when designing a prospective clinical study: choosing primary and secondary endpoints, estimating sample size and power, or scoring feasibility before submission. Runs endpoint_selector.py, sample_size_estimator.py and phase_gate_scorer.py; outputs are estimates for a biostatistician to confirm.",
+  "sha256": "57a04b70c8c2d65dd520f17da1f4d7305867c31934a54252290040ba5ea5daed",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/clinical-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/clinical-research/assets/protocol_synopsis_template.md",
+      "sha256": "771c5a858d8003885ebf40994d4e7e1bc6eea2b95acd5443c3baadf8c547e429",
+      "source_git_blob_sha": "37daeb69a901bc28fb931127fd8ade39ee26bc47",
+      "source_git_mode": "100644",
+      "bytes": 1950
+    },
+    {
+      "source_path": "skills/clinical-research/references/endpoint_and_power.md",
+      "sha256": "cf64ef85371ed60da0154f57206f5ee930b334d8d05784ed4219148bd6a00564",
+      "source_git_blob_sha": "902e3f7e801151b919d25c42dfdfc68e4998aac5",
+      "source_git_mode": "100644",
+      "bytes": 3110
+    },
+    {
+      "source_path": "skills/clinical-research/references/study_design_canon.md",
+      "sha256": "a405ca4bb0127a1aacee1b6c2616a5e0aed35c9fe10427359c9e8483aa1a55da",
+      "source_git_blob_sha": "a1c0bb82df51a4ec5446397dbf74805c86fb365e",
+      "source_git_mode": "100644",
+      "bytes": 3078
+    },
+    {
+      "source_path": "skills/clinical-research/references/trial_operations.md",
+      "sha256": "1e2cf94b86dd44a98a96b30066f37cc8b371932cbead4b3b920268487b716428",
+      "source_git_blob_sha": "b1bbc842931b7e61a28e1a8f8a40b89f26a80392",
+      "source_git_mode": "100644",
+      "bytes": 2957
+    },
+    {
+      "source_path": "skills/clinical-research/scripts/ar_evaluator.py",
+      "sha256": "ece903774dd5196ab5eb70939d8190880ea6c97e7805e062de6b79c7ae557161",
+      "source_git_blob_sha": "5c4c7f3b831abb1828f4d6485dc1cdb0e570c0c6",
+      "source_git_mode": "100644",
+      "bytes": 2770
+    },
+    {
+      "source_path": "skills/clinical-research/scripts/config_loader.py",
+      "sha256": "a11052365a00da34b26051ce07ed1119600210917b19197cd9ea1c60078c5ba1",
+      "source_git_blob_sha": "cbfc194df028267254abef0b21308500c2d4c531",
+      "source_git_mode": "100644",
+      "bytes": 4101
+    },
+    {
+      "source_path": "skills/clinical-research/scripts/endpoint_selector.py",
+      "sha256": "f203e064e5e37cb964828ba893e5396dc46cdd44d79b7646a9bc4c3ba9edd73d",
+      "source_git_blob_sha": "4d754482d03ef48cb87100112cb0556c18b50ec6",
+      "source_git_mode": "100644",
+      "bytes": 6783
+    },
+    {
+      "source_path": "skills/clinical-research/scripts/onboard.py",
+      "sha256": "7032774a75be13046bd2f3e810b882e09b1d1f24f4535eacffb3889e6bf59a48",
+      "source_git_blob_sha": "69d9b5d3a4d9ffd4ea576ff6ee30ab0b1e7354d4",
+      "source_git_mode": "100644",
+      "bytes": 5551
+    },
+    {
+      "source_path": "skills/clinical-research/scripts/phase_gate_scorer.py",
+      "sha256": "3f030a4aeefec1a38a153542c73168ac3c5a2d859376a3aefc8feb7e80bc85a3",
+      "source_git_blob_sha": "4e54dc260221af46c9948ff3c23d1aafbd061d87",
+      "source_git_mode": "100644",
+      "bytes": 9390
+    },
+    {
+      "source_path": "skills/clinical-research/scripts/sample_size_estimator.py",
+      "sha256": "c755b9d65630cef753d02d0c9a6ceffcb5531951f910937aa9498750ddc7bff5",
+      "source_git_blob_sha": "596c193efb5a5aa430c022a5a1c454f63a3c61ee",
+      "source_git_mode": "100644",
+      "bytes": 8739
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

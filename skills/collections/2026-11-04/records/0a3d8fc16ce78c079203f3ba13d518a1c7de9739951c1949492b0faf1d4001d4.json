@@ -1,0 +1,64 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-alphafold/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-alphafold/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-alphafold/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:18:55.628458+00:00",
+  "source_git_blob_sha": "87f42b1b21ba1b60d061238a907fda124ff54047",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-alphafold",
+  "description": "Predict protein 3D structures with AlphaFold2 via ColabFold — MMseqs2-accelerated MSAs, monomer and AlphaFold2-Multimer complex folding, and confidence-based validation (pLDDT, pTM/ipTM, PAE). Use when folding a protein sequence or complex from FASTA, generating a predicted structure with confidence metrics, ranking models, or checking self-consistency of a design. For co-folding a protein WITH a small-molecule ligand or predicting binding affinity prefer alterlab-boltz; for antibody–antigen or one-FASTA multi-entity complexes prefer alterlab-chai; to LOOK UP an already-computed structure prefer alterlab-alphafold-db; for ESM embeddings or inverse folding prefer alterlab-esm. Part of the AlterLab Academic Skills suite.",
+  "sha256": "f7242633f10492757aa9cd925c7037fcfc2081204c3479572417e48a5905c4fa",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-alphafold/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-alphafold/evals/evals.json",
+      "sha256": "1e41dd44cd473e19c6bf73d1bb5f8151ebd445c46cfdf908663b6f9dd1a819fb",
+      "source_git_blob_sha": "28137b5670216addb626d4793a8511fcca19ad03",
+      "source_git_mode": "100644",
+      "bytes": 4067
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-alphafold/evals/fixtures/designed_sequence.fasta",
+      "sha256": "0b61ce0f03d57cdc00b662fa8b70e95ddec4bf2e481ee67db9ba23d3b26aca05",
+      "source_git_blob_sha": "07719e09e7680fc6ffddf5f4e0d149dfc4a6d650",
+      "source_git_mode": "100644",
+      "bytes": 137
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-alphafold/evals/fixtures/target_backbone.pdb",
+      "sha256": "42199a30a0701864a2a5cc76cd7f35cc544cd0e65fbcf63e03c166543249b811",
+      "source_git_blob_sha": "dae09458322295f49f68462ff684503d28757a77",
+      "source_git_mode": "100644",
+      "bytes": 49491
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-alphafold/references/colabfold_usage.md",
+      "sha256": "2825ed16f3e43b9badc645611660b56410eeb72f1ed6f1be1e0cede79bff5514",
+      "source_git_blob_sha": "46eb2d4cd4be81f2fd461ea7dc3c74345319a253",
+      "source_git_mode": "100644",
+      "bytes": 4680
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

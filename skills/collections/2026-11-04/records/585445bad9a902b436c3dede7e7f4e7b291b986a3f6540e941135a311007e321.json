@@ -1,0 +1,52 @@
+{
+  "id": "TriliumNext/Trilium@cc50d177917f0f0acebd476ef01ffe6719220768:.claude/skills/developing-electron-desktop/SKILL.md",
+  "repository": "TriliumNext/Trilium",
+  "source_url": "https://github.com/TriliumNext/Trilium/blob/cc50d177917f0f0acebd476ef01ffe6719220768/.claude/skills/developing-electron-desktop/SKILL.md",
+  "source_path": ".claude/skills/developing-electron-desktop/SKILL.md",
+  "source_commit": "cc50d177917f0f0acebd476ef01ffe6719220768",
+  "retrieved_at": "2026-11-04T16:29:32.490866+00:00",
+  "source_git_blob_sha": "b181c50264b0d67a82d9c5ad91ab7eec639f7d7c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 38699,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "developing-electron-desktop",
+  "description": "Use when working on the Trilium Electron desktop app (`apps/desktop`) — adding or changing an `electronApi` method / IPC channel, touching `preload.ts`, `main.ts`, `services/window.ts` or any main-process service (tray, printing, dialogs, import/export, spellcheck, autostart, security settings), the `trilium-app://` protocol, launching or debugging the desktop build, or writing tests for desktop code. Covers the process/security model, the four-file recipe for a new Electron API (plus the handler-module map, the send/sendSync/invoke transport table, ipcMain crash-safety and the shell input validators), a runnable ipc-parity checker, triage for `trilium-app://` protocol and WebContents failures (STATUS_BREAKPOINT, (blocked:origin), non-streaming SSE, blocked webview/permission), running (`pnpm desktop:start`) and the known launch errors, and how desktop specs mock `electron`.",
+  "sha256": "3f94be1fb847001bc8f769cf57f5f9b990097aa34f5715aa02250ee57232229a",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TriliumNext/Trilium/cc50d177917f/.claude/skills/developing-electron-desktop/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/developing-electron-desktop/references/protocol-and-security-triage.md",
+      "sha256": "17519e1bb4aef6558a1cd53023ae561a5139ffc7a42dfa68527445cb178a8fd4",
+      "source_git_blob_sha": "3e8dd4683478584ecbd650b3c642f1e289e2a7b2",
+      "source_git_mode": "100644",
+      "bytes": 8620
+    },
+    {
+      "source_path": ".claude/skills/developing-electron-desktop/scripts/ipc-parity.mjs",
+      "sha256": "71e512f9262d145a7808ad9b1cb735a46a80d9d3e7be9da802ac8dfa923629ec",
+      "source_git_blob_sha": "ab3336d47f1522d00b6f569d5a472d6e83dc5dfb",
+      "source_git_mode": "100644",
+      "bytes": 11536
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,66 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:health-data/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/health-data/SKILL.md",
+  "source_path": "health-data/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:23:24.820115+00:00",
+  "source_git_blob_sha": "82aa4fb12d0fd4f26c04c3e7e38877061a650c25",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "health-data",
+  "description": "Query Apple Health SQLite database for vitals, activity, sleep, and workouts. Supports Markdown, JSON, and FHIR R4 output formats. This skill should be used when analyzing health metrics, generating health reports, answering questions about fitness or sleep patterns, or exporting health data in standard formats.",
+  "sha256": "e8912b59ad3646564bfef8a6a7af35acb507d3ee595f20e6d86145816e17e512",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/health-data/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "health-data/.claude-plugin/plugin.json",
+      "sha256": "e98c0297daedf4225c6128b79f58f433e3d78d2defae8c59ce5110cf8fbb432f",
+      "source_git_blob_sha": "b8a9a52ae31b1ef09ff66c6fb7d6aa6f3c9cb820",
+      "source_git_mode": "100644",
+      "bytes": 293
+    },
+    {
+      "source_path": "health-data/references/fhir_mappings.md",
+      "sha256": "9b2d887af38df4f68ea35e1743c2f5517eda53bd6db585b4b31c16c995beafcb",
+      "source_git_blob_sha": "d18d06b5ad82274f48891fbe8b6a620da2b135b4",
+      "source_git_mode": "100644",
+      "bytes": 7230
+    },
+    {
+      "source_path": "health-data/references/schema.md",
+      "sha256": "ef05f1502beb4a5eba5ba37c4a18c164a1cd452e5fbaa9387d705af4805141af",
+      "source_git_blob_sha": "6414f86fcd1a7a5cec8c2057d5fb1e899a41943a",
+      "source_git_mode": "100644",
+      "bytes": 10559
+    },
+    {
+      "source_path": "health-data/scripts/health_query.py",
+      "sha256": "8db7f85b593656c2e37ea18a45c8f6d599c6396d21e7e3843c3a645b66e9312c",
+      "source_git_blob_sha": "c1964909a021a1a01a04c590fe812466064650b4",
+      "source_git_mode": "100644",
+      "bytes": 30348
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

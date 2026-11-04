@@ -1,0 +1,129 @@
+{
+  "id": "crazynomad/skills@2bc470fc08b47b63af8c1721058672ad0678ab78:visual-slides/SKILL.md",
+  "repository": "crazynomad/skills",
+  "source_url": "https://github.com/crazynomad/skills/blob/2bc470fc08b47b63af8c1721058672ad0678ab78/visual-slides/SKILL.md",
+  "source_path": "visual-slides/SKILL.md",
+  "source_commit": "2bc470fc08b47b63af8c1721058672ad0678ab78",
+  "retrieved_at": "2026-11-04T18:31:50.610758+00:00",
+  "source_git_blob_sha": "d9aa080b9cbac11a5a2cf65aa4f1819193f5e84e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 27,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "visual-slides",
+  "description": "[DEPRECATED — narrow use only] Inject content into a pre-existing hand-authored Google Slides master template via gws CLI batchUpdate (replaceAllText + replaceAllShapesWithImage). Use ONLY when (1) a polished Slides master template already exists on Drive and (2) you need to batch-fill it with N variants of content. For all other \"make a visual deck\" use cases (general drafting, ep-style content decks, first-time deck), use the visual-deck skill instead — it ships better visual fidelity via open-slide and no template wall.",
+  "sha256": "1b83c988cd7249bd48e802304859fe112cfbf4db9e1e007c595d997612d6ac1e",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/crazynomad/skills/2bc470fc08b4/visual-slides/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "visual-slides/examples/minimal/README.md",
+      "sha256": "5ea76074ddf533327d1bc47246928bee7a16c3e048b3bbb9076e359506885f5c",
+      "source_git_blob_sha": "74b3379f02c6d1fa849d7e24f967e31d9f60c3cc",
+      "source_git_mode": "100644",
+      "bytes": 3555
+    },
+    {
+      "source_path": "visual-slides/examples/minimal/content-plan.json",
+      "sha256": "11293f9b0384432b52e90a899d1ca86cb66c9c68b05c20d81f45648d70213dd6",
+      "source_git_blob_sha": "70a2e0c4f41f6786bdc89080c100381c409722b7",
+      "source_git_mode": "100644",
+      "bytes": 909
+    },
+    {
+      "source_path": "visual-slides/examples/minimal/image-prompts.md",
+      "sha256": "2172285bcb0653820cfe7a46bb22df68f124e72e14a360db10c0e1f6c4af446f",
+      "source_git_blob_sha": "4c41ef5f55189f94fde7c1c8376ea01d194dea34",
+      "source_git_mode": "100644",
+      "bytes": 1774
+    },
+    {
+      "source_path": "visual-slides/references/gws-cli-cheatsheet.md",
+      "sha256": "455ddf1f5978bca30e11197591f47db8444e8c0d502867b49e2383ebd222ea4b",
+      "source_git_blob_sha": "b1a93bbb1d63f7c1be1bb112640b3cc94fe408fc",
+      "source_git_mode": "100644",
+      "bytes": 3262
+    },
+    {
+      "source_path": "visual-slides/references/image-prompts-v2.md",
+      "sha256": "84259d4550742732f1c30177b10b629ad0a6cb880bf2ac9db2a5d8f9894b4775",
+      "source_git_blob_sha": "257b6ddb9d4754581aac83dd60a5fb836387a968",
+      "source_git_mode": "100644",
+      "bytes": 3860
+    },
+    {
+      "source_path": "visual-slides/references/nano-banana-ratios.md",
+      "sha256": "721d651dcf3645a9893cd42c6fd69aa0482a00ca17033dfb27d36e478d042f34",
+      "source_git_blob_sha": "2946d064646e4caa0537e6fab30510d8903277cc",
+      "source_git_mode": "100644",
+      "bytes": 1810
+    },
+    {
+      "source_path": "visual-slides/references/placeholder-naming.md",
+      "sha256": "727e625fdeb6c3fad3f0a8b50d2315bb938ffe31eae6addac0a9b0a93fcca24b",
+      "source_git_blob_sha": "a71ff349c1b006b3e8ea9dab95281dbacb85767f",
+      "source_git_mode": "100644",
+      "bytes": 3571
+    },
+    {
+      "source_path": "visual-slides/references/safe-zone-spec.md",
+      "sha256": "4d73a61dc9d14b5921eea7adf640b2b9bc986d52b6a9b725540b597daffc53a6",
+      "source_git_blob_sha": "af184bac39be68ba7f731cdb481bd5dd1e73a424",
+      "source_git_mode": "100644",
+      "bytes": 3901
+    },
+    {
+      "source_path": "visual-slides/references/template-spec.md",
+      "sha256": "29d94af6af264f54026ff7b1ff7b1a3056b50524fe583712ae4277b12c7f75fb",
+      "source_git_blob_sha": "ad14e371a6a4955960e1cc70e1eaed929a4ce59b",
+      "source_git_mode": "100644",
+      "bytes": 4439
+    },
+    {
+      "source_path": "visual-slides/scripts/inject.py",
+      "sha256": "8823356b5a7c8271f3bea3e063f01ef59e2062069a595ee2dc06557f4f3e71dc",
+      "source_git_blob_sha": "bbad2cd384dbd269e7be6d57be9eace4dc5a1e1c",
+      "source_git_mode": "100755",
+      "bytes": 9016
+    },
+    {
+      "source_path": "visual-slides/scripts/scrim_bake.py",
+      "sha256": "2b84268e990b8dd6870b40391e9d31f582f3af6e819cffbdc40b4496a5df71b3",
+      "source_git_blob_sha": "050d818e6710f2d16e9bd98a8ac03238b4d575d2",
+      "source_git_mode": "100755",
+      "bytes": 2828
+    },
+    {
+      "source_path": "visual-slides/scripts/validate_plan.py",
+      "sha256": "e5761dfacaf2c80e8480b1bfd9f6ae2481b5e26c99ff30eb5d82fd3ce8e05618",
+      "source_git_blob_sha": "138dde79878fa86c6c1ede50954c488e9eed9b9b",
+      "source_git_mode": "100755",
+      "bytes": 3127
+    },
+    {
+      "source_path": "visual-slides/templates/content-plan.example.json",
+      "sha256": "d1dfaf6f60fbfd9397db84f55f49cf107539de86d31da43f257cebf870e57d60",
+      "source_git_blob_sha": "b4c386a4e7418076460ed4d7f41cdd0ff769501d",
+      "source_git_mode": "100644",
+      "bytes": 1162
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

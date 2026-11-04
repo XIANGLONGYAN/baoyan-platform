@@ -4,9 +4,10 @@
   "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8/web-page-relevance-evaluation/SKILL.md",
   "source_path": "AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8/web-page-relevance-evaluation/SKILL.md",
   "source_commit": "ca3a335628981df10c36e00cb9850df2c247ab9a",
-  "retrieved_at": "2026-11-04T14:33:22.655689+00:00",
+  "retrieved_at": "2026-11-04T15:27:41.564000+00:00",
   "source_git_blob_sha": "1f6ce0af46e4ddafe7f9d1fc60f5870ff647d788",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 3,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,13 +15,18 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:22.655689+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "Web Page Relevance Evaluation",
-  "description": "Evaluate the relevance of a provided web article to a specific search query using a three-point scale.",
+  "description": "Evaluate the relevance of a provided web article to a specific search query using a three-point",
   "sha256": "b995f409ae0657e0e5921ca281b21c51c2b6ef79be4a73537c05cd547d609bbf",
   "candidate_categories": [
-    "information",
-    "language"
+    "information"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -28,5 +34,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

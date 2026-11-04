@@ -1,0 +1,55 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/baidu-scholar/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/baidu-scholar/SKILL.md",
+  "source_path": "skills/baidu-scholar/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:33:08.762206+00:00",
+  "source_git_blob_sha": "a3cadd5d5138e1249914531d83261bd434145cc5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openakita/skills@baidu-scholar",
+  "description": "Baidu Scholar academic search skill. Search academic papers, journals, and knowledge resources. Use when user needs academic literature, research papers, or scholarly information.",
+  "sha256": "e6bd5743020cb460f9a4fbfd0d1f18256a18941af0d35e3b0e32be39a83bb381",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/baidu-scholar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/baidu-scholar/agents/openai.yaml",
+      "sha256": "7e6bc64ec8f3c8b094ae79eb970412899f2535332ea552bc5081196572e3a184",
+      "source_git_blob_sha": "9f819bac2e57ed4f41227d1ee6d4e9ca08245f30",
+      "source_git_mode": "100644",
+      "bytes": 325
+    },
+    {
+      "source_path": "skills/baidu-scholar/scripts/baidu_scholar.py",
+      "sha256": "c6e904fff7e911947392b130eecf89d39ed104050c89ed842cc01445a9478d41",
+      "source_git_blob_sha": "0c25948a19aca28a1f3fab3576781a1b231272e5",
+      "source_git_mode": "100644",
+      "bytes": 1923
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

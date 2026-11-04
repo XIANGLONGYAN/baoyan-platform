@@ -1,0 +1,53 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/social-science-workflow/alterlab-multilevel-models/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/social-science-workflow/alterlab-multilevel-models/SKILL.md",
+  "source_path": "skills/social-science-workflow/alterlab-multilevel-models/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:55:23.563493+00:00",
+  "source_git_blob_sha": "8c5136630206f9758a5894a6a8b52a43c6f2b87c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-multilevel-models",
+  "description": "Fits and reports mixed-effects / multilevel / hierarchical models for clustered, nested, longitudinal, and repeated-measures data — random intercepts and slopes, variance components and the ICC, cross-level interactions, and GLMMs (logistic/Poisson) — using statsmodels MixedLM and bambi (Bayesian on PyMC) in Python, or the field-standard R lme4 / glmmTMB / brms via Rscript. It enforces the reporting items reviews find under-reported: full fixed + random specification, centering, variance components + ICC, estimation method, assumption checks, model comparisons, and effect sizes. Use when data are grouped/nested (students in schools, repeated measures, panel/longitudinal) and the question concerns within- vs between-cluster variation. For general single-level regression prefer alterlab-statsmodels; for panel fixed effects used for causal identification prefer alterlab-causal-inference. Part of the AlterLab Academic Skills suite.",
+  "sha256": "8d0409147d2379cd08971ad69117ad6c4a111df277236429bff54ccdb4021c31",
+  "candidate_categories": [
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/social-science-workflow/alterlab-multilevel-models/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/social-science-workflow/alterlab-multilevel-models/evals/evals.json",
+      "sha256": "35abc60c30ab2a021bb46b47166cd9b571799b5305d5d20badbabe0b9849caf5",
+      "source_git_blob_sha": "35b343b1c791e0ac2b7b50a1a97572205a552f9d",
+      "source_git_mode": "100644",
+      "bytes": 3084
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-multilevel-models/references/mlm_reporting.md",
+      "sha256": "7feed42b8e34b1becef6f3891266a6bd125881152c5adbd502c5a1941ad7c90e",
+      "source_git_blob_sha": "db0d24985cc703117f10500970483fe84179277e",
+      "source_git_mode": "100644",
+      "bytes": 3878
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

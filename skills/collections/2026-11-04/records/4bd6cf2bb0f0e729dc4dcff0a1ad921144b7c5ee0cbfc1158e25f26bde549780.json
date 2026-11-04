@@ -1,0 +1,83 @@
+{
+  "id": "rookie-ricardo/erduo-skills@1fb6ec5df76c01dc43fb71631b8ae6121b9251df:skills/translate-polisher/SKILL.md",
+  "repository": "rookie-ricardo/erduo-skills",
+  "source_url": "https://github.com/rookie-ricardo/erduo-skills/blob/1fb6ec5df76c01dc43fb71631b8ae6121b9251df/skills/translate-polisher/SKILL.md",
+  "source_path": "skills/translate-polisher/SKILL.md",
+  "source_commit": "1fb6ec5df76c01dc43fb71631b8ae6121b9251df",
+  "retrieved_at": "2026-11-04T17:23:45.554590+00:00",
+  "source_git_blob_sha": "76af648a4ba535b73666c4204b640bfc48d8d8d0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 936,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/translate-polisher/attachments/example-cover.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/translate-polisher/attachments/example-diagram.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "translate-polisher",
+  "description": "高质量文章翻译技能，采用\"分析→初译→审校→终稿\"四步精翻工作流。仅支持中文↔英文、中文↔日文翻译。当用户明确提出\"翻译\"、\"translate\"、\"精翻\"、\"翻訳\"、\"翻译文章\"、\"translate to Chinese/English/Japanese\"、\"改成中文\"、\"改成英文\"、\"改成日文\"、\"翻成中文\"、\"翻成日文\"、\"翻成英文\"、\"英译中\"、\"中译英\"、\"中译日\"、\"日译中\"、\"日本語に翻訳\"、\"中国語に翻訳\"、\"英語に翻訳\"、\"これを翻訳して\"、\"put this in Chinese\"、\"put this in English\"、\"put this in Japanese\"、\"convert to Chinese\"、\"convert to English\"、\"convert to Japanese\"、\"帮我翻一下\"、\"本地化\"、\"localize\"、\"这篇文章翻译一下\"，或给出 URL/文件/正文并明确要求输出目标语言成稿时触发。不用于仅做摘要、解释、理解或整理的请求。若输入是 URL，优先使用 `curl -L` 请求 `r.jina.ai` 抓取正文 Markdown；抓取失败或正文不完整时必须直接停止并要求用户自行提供正文。",
+  "sha256": "98fb771156c11f892f2a72e6e05bcf42a6b4310a9697bae0e640dcbbec001c76",
+  "candidate_categories": [
+    "language",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/rookie-ricardo/erduo-skills/1fb6ec5df76c/skills/translate-polisher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/translate-polisher/references/glossary-en-ja.md",
+      "sha256": "2eea2e357a291cf6d6ed4f2270708969e620688300c8cded1aaa64d6db6e553a",
+      "source_git_blob_sha": "bd15b8a32eb32501a676b7388c2eae31389a4b4d",
+      "source_git_mode": "100644",
+      "bytes": 1051
+    },
+    {
+      "source_path": "skills/translate-polisher/references/glossary-en-zh.md",
+      "sha256": "3d9269fb6b584a371f096e0255a4a9bf07cbb02a7021b01e7862cc244052fd06",
+      "source_git_blob_sha": "d5211d821cfb2d92b5ec8ddc91409232695e47f2",
+      "source_git_mode": "100644",
+      "bytes": 1266
+    },
+    {
+      "source_path": "skills/translate-polisher/references/glossary-zh-ja.md",
+      "sha256": "35aa6c2366ebb3e27845093f4696ad48882e01dcd7ba80bc18a9e0afc7403524",
+      "source_git_blob_sha": "c9d6f034344263061f72278d2ce2387fd739c847",
+      "source_git_mode": "100644",
+      "bytes": 1882
+    },
+    {
+      "source_path": "skills/translate-polisher/references/subagent-prompt-template.md",
+      "sha256": "b4427455057d1974c33d62ccce998b4de29c4241677ff2100136967f1180b3f0",
+      "source_git_blob_sha": "46ee16634051d664e2847a68fdb4896c86495e34",
+      "source_git_mode": "100644",
+      "bytes": 9350
+    },
+    {
+      "source_path": "skills/translate-polisher/scripts/fix_punctuation.py",
+      "sha256": "d028e54bcf52b9d1ebc62f90d8edda104d60042b5309941e29a549ee2f6561f9",
+      "source_git_blob_sha": "36c2b91c92888dfe8d9d3ec83c5b9927adc5d197",
+      "source_git_mode": "100755",
+      "bytes": 2798
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

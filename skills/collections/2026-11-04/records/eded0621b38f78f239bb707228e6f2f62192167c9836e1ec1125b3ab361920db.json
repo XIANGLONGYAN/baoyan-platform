@@ -1,0 +1,153 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/mechanism-skills/representation-and-parameter-analysis/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/mechanism-skills/representation-and-parameter-analysis/SKILL.md",
+  "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:18:40.111558+00:00",
+  "source_git_blob_sha": "a4641e1e823456cff3716a2460644aaa9db123e8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Representation and Parameter Analysis",
+  "description": "Representation and Parameter Analysis interprets and controls a model by directly manipulating its two kinds of internal objects — features (the hidden-state activations produced during a forward pass) and weights (the parameters of the target model). The analysis side relies on standard linear-algebra tools applied straight to these objects: techniques such as PCA, mean-difference, or simple linear classifiers are run over collected features (e.g., from contrastive prompt pairs) or over weight differences between a fine-tuned and a pre-trained checkpoint, in order to extract a small set of meaningful directions. The control side then operates directly through arithmetic on those objects: adding such a direction back into the features steers behavior at inference time, while adding, subtracting, or combining task-level weight differences edits the model in one shot — so that interpretability findings translate into behavioral control without any retraining.",
+  "sha256": "359ceebebc959cdae61a86c8d9884700f9f6180010dc4e3e75ced7eb4542afa7",
+  "candidate_categories": [
+    "profile",
+    "language",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/mechanism-skills/representation-and-parameter-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/article_references.md",
+      "sha256": "9154912577853e7474dde26db62edd8382812609c099467030199992e01a28f5",
+      "source_git_blob_sha": "1c6c54a3a22dfb2e43ed6db191f32e4007999352",
+      "source_git_mode": "100644",
+      "bytes": 610
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/parameter-space-task-vectors/article_references.md",
+      "sha256": "aa6ed99f68067f80a7f3af42b025a5684a386cb510bc40ba548f9587ea463550",
+      "source_git_blob_sha": "7bd39cdd09cce66dc3dfd914158c0641468c6053",
+      "source_git_mode": "100644",
+      "bytes": 114
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/parameter-space-task-vectors/references/api_reference.md",
+      "sha256": "707437d4e52ff296401027505d396415de68fb3aecfacf2e2c784c4d7212ea95",
+      "source_git_blob_sha": "cf970fa20204846d52f91ca3040b82a6a49fa45d",
+      "source_git_mode": "100644",
+      "bytes": 11011
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/parameter-space-task-vectors/scripts/task_vectors_demo.py",
+      "sha256": "6a328e64c60e3ece76a55f3416599c9f7f66cfa443dc6ffa54daa2a6cf5260fb",
+      "source_git_blob_sha": "88d541843907fd84de4fa089af7e1401dcc9d243",
+      "source_git_mode": "100644",
+      "bytes": 10652
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/representation-engineering/article_references.md",
+      "sha256": "15e89966d907f700f3a9ede9a6cf16c9dcf8cf04eb4ee253e032aac1c121cabe",
+      "source_git_blob_sha": "b1efefc15defeedc1252546a138cc0106f76caa0",
+      "source_git_mode": "100644",
+      "bytes": 145
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/representation-engineering/references/api_reference.md",
+      "sha256": "daff99aa1d3f6ed99a2e297e9dd9ea186f444cf656dee050abb444141ec2c26a",
+      "source_git_blob_sha": "40c6a756faf66f59e2bad5393067c44693528742",
+      "source_git_mode": "100644",
+      "bytes": 12867
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/representation-engineering/scripts/repe_demo.py",
+      "sha256": "0de2ac14905a9518e6d2a8cf41414af9a0b3132841c03af4fc1e68dc1c57faa3",
+      "source_git_blob_sha": "5b557ce6df99c05810feb4c1bb8c53bd55423832",
+      "source_git_mode": "100644",
+      "bytes": 12695
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/steer-features/article_references.md",
+      "sha256": "df2173cd0e2cdefb7ac6ef563cd5692583a8216742c0ff616ebe874d35c5081b",
+      "source_git_blob_sha": "96d2663626143a1a61a101faaeea6ba865236fad",
+      "source_git_mode": "100644",
+      "bytes": 141
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/steer-features/references/api_reference.md",
+      "sha256": "9167fca08a1d3662255e211467a036d91747ecb4785a05c34171d06baf94f832",
+      "source_git_blob_sha": "f210d2e0cf9855616a81f05f41e72a734588c065",
+      "source_git_mode": "100644",
+      "bytes": 7486
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/steer-features/scripts/compute_scores.py",
+      "sha256": "56c2741c3266c9f338b4a9b58f66dfb29340d0c3ac1b1512910f8682c7cfd9ff",
+      "source_git_blob_sha": "242b517c2ea706210f7a8f2d629285ab81a746d9",
+      "source_git_mode": "100644",
+      "bytes": 8759
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/steer-features/scripts/steer_model.py",
+      "sha256": "0b815bc2e18059b186692dbc3f1f64a5a0a276e91b98d071c3ab9230b2d947a9",
+      "source_git_blob_sha": "f9080a0a976c3fbd2a9e32506512fcd9ff5f2721",
+      "source_git_mode": "100644",
+      "bytes": 9842
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/steering-vectors/article_references.md",
+      "sha256": "81d3a271763768a0204c4cdd9f704fe767abe5189b12162392629821daff719d",
+      "source_git_blob_sha": "dfb2fb499c5356ff0d51148cb8fcf1b559635159",
+      "source_git_mode": "100644",
+      "bytes": 131
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/steering-vectors/references/api_reference.md",
+      "sha256": "609c933af4ed8876a357ec2f313f20c9d816a64a0e08945e53947aa0e38c9b2f",
+      "source_git_blob_sha": "ef550660b4feedf17a53aad8ff9a0a738191a411",
+      "source_git_mode": "100644",
+      "bytes": 10722
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/steering-vectors/scripts/analyze_vectors.py",
+      "sha256": "322e32579737d1e6476f1877005e59a96c0b1c40a7aa1967025ed3ca85f91906",
+      "source_git_blob_sha": "b8885759108c26dbcc41bdba82ba3547f941b294",
+      "source_git_mode": "100644",
+      "bytes": 14570
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/steering-vectors/scripts/apply_steering.py",
+      "sha256": "8e00bae153e13a0c68f2597eaf337f74b9e3d2b8bcfc18adca31696c65c31edc",
+      "source_git_blob_sha": "17eb8c2276c2e286f7fae6dba0c6dee23f9a1d54",
+      "source_git_mode": "100644",
+      "bytes": 12367
+    },
+    {
+      "source_path": "skills/mechanism-skills/representation-and-parameter-analysis/steering-vectors/scripts/generate_steering_vectors.py",
+      "sha256": "b9bf38294c313ea50ece67c6e778928de7f7d722fbb6fb46195ecba6c2c9b9a9",
+      "source_git_blob_sha": "2e1bda6d9814218ab13358b5247069af0fb1fc31",
+      "source_git_mode": "100644",
+      "bytes": 9257
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

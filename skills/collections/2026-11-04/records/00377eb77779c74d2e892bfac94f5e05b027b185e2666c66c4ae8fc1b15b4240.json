@@ -1,0 +1,53 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/enterprise-communication/daily-meeting-update/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/enterprise-communication/daily-meeting-update/SKILL.md",
+  "source_path": "cli-tool/components/skills/enterprise-communication/daily-meeting-update/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T17:21:25.679912+00:00",
+  "source_git_blob_sha": "190b0702d226c00a591fb6c25f027f4370eec676",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "daily-meeting-update",
+  "description": "Interactive daily standup/meeting update generator. Use when user says 'daily', 'standup', 'scrum update', 'status update', 'what did I do yesterday', 'prepare for meeting', 'morning update', or 'team sync'. Pulls activity from GitHub, Jira, and Claude Code session history. Conducts 4-question interview (yesterday, today, blockers, discussion topics) and generates formatted Markdown update.",
+  "sha256": "153c2d8ddee3fd3b1c92143c829d9bf1e0456a70ded8258a2000807f85a09a05",
+  "candidate_categories": [
+    "interview",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/enterprise-communication/daily-meeting-update/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/enterprise-communication/daily-meeting-update/README.md",
+      "sha256": "9f8a757fbe1be03f101157c129a7375097648be8ae4ce178d3fe24b675208529",
+      "source_git_blob_sha": "4f50a423136dce9de0007b3f685a313dca1fb736",
+      "source_git_mode": "100644",
+      "bytes": 7533
+    },
+    {
+      "source_path": "cli-tool/components/skills/enterprise-communication/daily-meeting-update/scripts/claude_digest.py",
+      "sha256": "fa678a4188a2f66bc48fabf6c5bd5b01072a8d9493e41d1a227b222164e9ad54",
+      "source_git_blob_sha": "41e4721ccaff7e0cb88408b5d825db7605a5e6a3",
+      "source_git_mode": "100755",
+      "bytes": 10692
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

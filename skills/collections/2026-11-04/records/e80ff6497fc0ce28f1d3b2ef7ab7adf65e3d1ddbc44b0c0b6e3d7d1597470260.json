@@ -1,0 +1,76 @@
+{
+  "id": "Pitkil/MySkills@9b42b4bc5d8df224eee816cbf08f0a606df85bab:collections/video-paper-workflow/aris/skills/render-html/SKILL.md",
+  "repository": "Pitkil/MySkills",
+  "source_url": "https://github.com/Pitkil/MySkills/blob/9b42b4bc5d8df224eee816cbf08f0a606df85bab/collections/video-paper-workflow/aris/skills/render-html/SKILL.md",
+  "source_path": "collections/video-paper-workflow/aris/skills/render-html/SKILL.md",
+  "source_commit": "9b42b4bc5d8df224eee816cbf08f0a606df85bab",
+  "retrieved_at": "2026-11-04T18:31:39.680417+00:00",
+  "source_git_blob_sha": "812f7dabf086a95c97b5e53ebf8172e95af102b1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "collections/video-paper-workflow/aris/skills/shared-references/integration-contract.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "collections/video-paper-workflow/aris/skills/render-html/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "collections/video-paper-workflow/aris/skills/render-html/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "render-html",
+  "description": "Render an ARIS Markdown / JSON artifact (IDEA_REPORT, AUTO_REVIEW, KILL_ARGUMENT, PAPER_PLAN, research-wiki state, etc.) into a single-file HTML view designed for human reading. Use when the user says \\\"渲染 HTML\\\", \\\"出一份 HTML 报告\\\", \\\"render html\\\", \\\"make this readable\\\", \\\"export to html\\\", or wants a polished web-rendered view of a Markdown artifact.",
+  "sha256": "2d34c2a878194209e1d4679147cfa8eef47eaa75271d4abbee6721060bead97b",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "collections/video-paper-workflow/aris/skills/render-html/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "collections/video-paper-workflow/aris/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Pitkil/MySkills/9b42b4bc5d8d/collections/video-paper-workflow/aris/skills/render-html/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "collections/video-paper-workflow/aris/skills/render-html/scripts/render_html.py",
+      "sha256": "f563872737d1fafbc38ea6a6de85451063daa196b219e163dcb32c3abeb6d58f",
+      "source_git_blob_sha": "405186cf37e0422acbf3083ceacf744951281d32",
+      "source_git_mode": "100644",
+      "bytes": 40953
+    },
+    {
+      "source_path": "collections/video-paper-workflow/aris/skills/render-html/scripts/templates/academic.html",
+      "sha256": "af3a2f998091edd2804b9e64eab21bf77b6caa57349fcfbbe767b1a8d16380cc",
+      "source_git_blob_sha": "a9de7621a32969b45b9cc486764187787bb1ac66",
+      "source_git_mode": "100644",
+      "bytes": 21148
+    },
+    {
+      "source_path": "collections/video-paper-workflow/aris/skills/render-html/scripts/templates/dashboard.html",
+      "sha256": "156e0825a131279debe55d1b91d7aa7c5f85e755458414932110687c9c3b3779",
+      "source_git_blob_sha": "ce26857a8403e79efd710f67815c2101615e6241",
+      "source_git_mode": "100644",
+      "bytes": 8371
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

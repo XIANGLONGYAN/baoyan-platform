@@ -1,0 +1,53 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/stata-replication/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/stata-replication/SKILL.md",
+  "source_path": ".claude/skills/stata-replication/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:36:02.457241+00:00",
+  "source_git_blob_sha": "86d0e659af7fc17cb992b8f04cea0c8a18b0a99f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "stata-replication",
+  "description": "End-to-end Stata replication pipeline — scaffolds numbered `.do` files in `scripts/stata/`, executes them via the `stata-mcp` MCP server, captures logs and outputs to `output/`, and produces publication-ready tables (esttab) and figures (graph export). Mirrors `/data-analysis` for R-first projects. Use when user says \"stata replication\", \"set up Stata pipeline\", \"scaffold the .do files\", \"run Stata analysis\", \"AEA replication package in Stata\", or when a project's analysis language is Stata not R.",
+  "sha256": "17f998028fa9ed194076a9dbe80f58c29dc0c027eb3f56a0f3360bb5073a2bc4",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/stata-replication/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/rules/replication-protocol.md",
+      "sha256": "71f1faeeaffd0657c701e32ce4e307fcdd2d369afb1ba9347b551fd1d61d8d73",
+      "source_git_blob_sha": "fb2c1f67567a4f0a3dd64591672609c269f3ef7b",
+      "source_git_mode": "100644",
+      "bytes": 16924
+    },
+    {
+      "source_path": ".claude/rules/stata-code-conventions.md",
+      "sha256": "7c19003dccd4a43ec5c6e844f9e38bfd51654b8a2b5a0f0fa355e69c799e0d53",
+      "source_git_blob_sha": "f463b72413161fd8f37ee4d0e74d56aa4a3b1fd4",
+      "source_git_mode": "100644",
+      "bytes": 9005
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,95 @@
+{
+  "id": "OpenSenseNova/SenseNova-Skills@004a2426fa092097d65ac9233ca0bcb2be793f57:skills/sn-search-social-media/SKILL.md",
+  "repository": "OpenSenseNova/SenseNova-Skills",
+  "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills/blob/004a2426fa092097d65ac9233ca0bcb2be793f57/skills/sn-search-social-media/SKILL.md",
+  "source_path": "skills/sn-search-social-media/SKILL.md",
+  "source_commit": "004a2426fa092097d65ac9233ca0bcb2be793f57",
+  "retrieved_at": "2026-11-04T15:28:21.852704+00:00",
+  "source_git_blob_sha": "558c76975d06948c2e461b130c28ded1d7f79568",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6017,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:profile:简历解析",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sn-search-social-media",
+  "description": "搜索社区、社媒、新闻热点、百科趋势、开发者生态和技术讨论时使用。",
+  "sha256": "69bd0bd8f298afc225fb14e597f65d0376f78eb72a98063aa07487d7f9ca9704",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/OpenSenseNova/SenseNova-Skills/004a2426fa09/skills/sn-search-social-media/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/sn-search-social-media/requirements.txt",
+      "sha256": "5e001466b9dac8aea97b90a9fe6a13d696c875ceca9aae7a5722c2f9665e2404",
+      "source_git_blob_sha": "6ecf62066b006f055be7a3f80862a9a2a6e0b8fe",
+      "source_git_mode": "100644",
+      "bytes": 12
+    },
+    {
+      "source_path": "skills/sn-search-social-media/scripts/_filters.py",
+      "sha256": "fb691d60040ccda5ddfe579658f92d4cbe1c833aee7ff9b500817b872aa9bdcb",
+      "source_git_blob_sha": "fb8b0a4c5f86d9e58ac7a09ca3841fc6b310c1bd",
+      "source_git_mode": "100644",
+      "bytes": 1600
+    },
+    {
+      "source_path": "skills/sn-search-social-media/scripts/github_public_search.py",
+      "sha256": "5622c4201100a08c1c22b508ce7d271427a8888e4263b2cc9a6a434d8272de31",
+      "source_git_blob_sha": "c8f923cb79708dcc91359d1751cff1ac60b96f24",
+      "source_git_mode": "100644",
+      "bytes": 3891
+    },
+    {
+      "source_path": "skills/sn-search-social-media/scripts/hackernews_hotspots.py",
+      "sha256": "b836d01089cd3d9101c12986fcd228a2cba55fc068368ff587e3c5ea87451446",
+      "source_git_blob_sha": "fd0e44a05aa5a8c4b8f0fff57f18adbf41a1f48f",
+      "source_git_mode": "100644",
+      "bytes": 3885
+    },
+    {
+      "source_path": "skills/sn-search-social-media/scripts/search_utils.py",
+      "sha256": "45fe2a9ee25547305926202db12b2a394911e8430b18a6a41b1b1e055f213bd5",
+      "source_git_blob_sha": "9656c75c346bbb44f6b8827c5d145565ea3156fe",
+      "source_git_mode": "100644",
+      "bytes": 4444
+    },
+    {
+      "source_path": "skills/sn-search-social-media/scripts/stackexchange_search.py",
+      "sha256": "5fe0aec18507ea86c7dabdd28292249b955e416d77ea8525049943f08055bf2b",
+      "source_git_blob_sha": "01ae0b52f090b4b43ba79996eb7b8b15244d2fb9",
+      "source_git_mode": "100644",
+      "bytes": 3233
+    },
+    {
+      "source_path": "skills/sn-search-social-media/scripts/wikimedia_pageviews.py",
+      "sha256": "be76e3e1a2c92d7be29b73d6c6c85ff1a39c9c451f9f42a3594aacf4efe0f989",
+      "source_git_blob_sha": "d0815595ade2f1e2272be3dd2657366d4ed1b0f9",
+      "source_git_mode": "100644",
+      "bytes": 6073
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "TencentCloud/Octop@a40f54a8099b1faebc89c680ec1e1ece8b97a4e6:src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/intent-routing/SKILL.md",
+  "repository": "TencentCloud/Octop",
+  "source_url": "https://github.com/TencentCloud/Octop/blob/a40f54a8099b1faebc89c680ec1e1ece8b97a4e6/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/intent-routing/SKILL.md",
+  "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/intent-routing/SKILL.md",
+  "source_commit": "a40f54a8099b1faebc89c680ec1e1ece8b97a4e6",
+  "retrieved_at": "2026-11-04T15:40:46.659799+00:00",
+  "source_git_blob_sha": "43b6885eda51e03d3875dee1c101db6a51aa2350",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 11628,
+  "discovery_origins": [
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "intent-routing",
+  "description": "请求入口的意图识别与技能路由。按渐进式判断意图：先通用任务（直接做）、再高风险临床（拒绝）、再区分纯信源核验与医学学习、最后登记/订阅。纯信源核验先走 source-verify；原始路径受限时再进入 medical-source-failover。医学学习才调对应 skill + output-format 校验。",
+  "sha256": "9be77ee3642485d2a6ab52cf140731554ccd49f5fd5648220c4e09e11c1bbcb7",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "src/octop/infra/agents/experts/library/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TencentCloud/Octop/a40f54a8099b/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/intent-routing/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

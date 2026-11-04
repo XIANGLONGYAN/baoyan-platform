@@ -1,0 +1,64 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:qmd-search/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/qmd-search/SKILL.md",
+  "source_path": "qmd-search/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T15:23:48.480438+00:00",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "qmd-search",
+  "description": "This skill should be used to search the local Obsidian vault / markdown knowledge base by meaning, not just keywords, using the on-device qmd engine (BM25 + vector + LLM rerank). Trigger when the user asks to \"search my vault/notes\", \"find notes about X\", \"what do my notes say about Y\", \"do I have anything on Z\", \"semantic search my knowledge base\", or wants concept/cross-lingual retrieval over markdown. Fully local — nothing leaves the machine.",
+  "sha256": "4f3324200c20ba1d58e5cd5d998d1c8da823946b33ca05781edba364686bb550",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/qmd-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "qmd-search/evals/BASELINE.md",
+      "sha256": "e44d8f77cd9581bca673dd75ebd90b1d8eaa56b03fd4dca36bba29c13c69faca"
+    },
+    {
+      "source_path": "qmd-search/evals/fixture.example.json",
+      "sha256": "2672d724ce3299848043ca195485d0cd6c270502e53cc2b132c6a68ecf73fece"
+    },
+    {
+      "source_path": "qmd-search/references/cli-reference.md",
+      "sha256": "59ceed2f027dbbac3c7df8a9226b7f0cfd69e6fce949caa8d65dc6e5795db43e"
+    },
+    {
+      "source_path": "qmd-search/scripts/qmd-search.sh",
+      "sha256": "bfaae26bc0f30ed53e490a9b455d690cbd787e04980335434a031b80ff9b6848"
+    },
+    {
+      "source_path": "qmd-search/scripts/run-evals.sh",
+      "sha256": "f32dc232c9e1f1d315638b127ed19c9011ee4d67bde4fbc4ad8baff20efc8cc9"
+    },
+    {
+      "source_path": "qmd-search/scripts/test_qmd_search.sh",
+      "sha256": "8ba29fbda2937edf11e86ba88f6c282ce8e695ebf884ccfb9fae594bdcd192c3"
+    }
+  ],
+  "source_git_blob_sha": "c4af6e6f261686458c1a8598d701f6b649051ecf",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

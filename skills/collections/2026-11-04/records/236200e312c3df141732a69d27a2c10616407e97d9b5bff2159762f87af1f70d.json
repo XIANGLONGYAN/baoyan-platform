@@ -1,0 +1,139 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/opentrons-integration/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/opentrons-integration/SKILL.md",
+  "source_path": "skills/opentrons-integration/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:40:39.075057+00:00",
+  "source_git_blob_sha": "af09abc34db631ea2141942b8e2f7ca28108331e",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "opentrons-integration",
+  "description": "Authors, reviews, migrates, simulates, and troubleshoots official Opentrons Python Protocol API v2 protocols for Flex and OT-2 robots. Use for robot-specific liquid handling, deck and labware setup, pipettes, modules, runtime parameters, liquid classes, and Opentrons App analysis. Use pylabrobot instead when one workflow must support multiple robot vendors.",
+  "sha256": "3600fece96f89e7cedc23d13e48ce7eb25a90698d7ae3d8bae65035d89f392ff",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/opentrons-integration/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/opentrons-integration/references/api_reference.md",
+      "sha256": "b9eb6f69448aac21280873001f7d1987025788f73bb094e8d146fa2e84fb717a",
+      "source_git_blob_sha": "cd9610b8a66716c58de2a6d50465345e8f892637",
+      "source_git_mode": "100644",
+      "bytes": 12935
+    },
+    {
+      "source_path": "skills/opentrons-integration/references/liquid_handling.md",
+      "sha256": "43ecc24ca569f1d838187fe2b429afa5efa8385a0dcdf4efd147f87033ef6390",
+      "source_git_blob_sha": "0a52617d3db13c283d9351c0e2d92b06d87a3189",
+      "source_git_mode": "100644",
+      "bytes": 13245
+    },
+    {
+      "source_path": "skills/opentrons-integration/references/migration-api-2-19-to-2-29.md",
+      "sha256": "e86cb298aa962abfe837ef15d91ff28854814a57b8d56d3eefbee810a0038df0",
+      "source_git_blob_sha": "5315d461f9e293ca964a91db5714c980805c9ecb",
+      "source_git_mode": "100644",
+      "bytes": 8711
+    },
+    {
+      "source_path": "skills/opentrons-integration/references/modules_and_deck.md",
+      "sha256": "1f591afa878fc53690c30de9a74ad0193b785b46b6160c92c8d22404bdf39c47",
+      "source_git_blob_sha": "951a5e7960da1aab6b8a5d1af0953c2807544cdf",
+      "source_git_mode": "100644",
+      "bytes": 12156
+    },
+    {
+      "source_path": "skills/opentrons-integration/references/protocol_authoring.md",
+      "sha256": "c4df26ea1df2f6262b5cccab1aba48582cc87c16c8ac7c5462678f2c40aaca7d",
+      "source_git_blob_sha": "e694ea974c156c72e70f2dda19589df68138f3f0",
+      "source_git_mode": "100644",
+      "bytes": 11685
+    },
+    {
+      "source_path": "skills/opentrons-integration/references/sources.md",
+      "sha256": "473c62c41d48f3dd05b23ab74b151828f30c1cb02b33d8dd7953feee62af60d4",
+      "source_git_blob_sha": "83d30f94e8a17230d1b0e994d9b490094b587c2b",
+      "source_git_mode": "100644",
+      "bytes": 9295
+    },
+    {
+      "source_path": "skills/opentrons-integration/references/validation_and_operations.md",
+      "sha256": "fd10cf66e300b9f75dd0114e9224aeb211a6672ae057fa0c82654482933e5eb3",
+      "source_git_blob_sha": "99b622a3cb65a6a7794b7894285ff58a5d851e68",
+      "source_git_mode": "100644",
+      "bytes": 10398
+    },
+    {
+      "source_path": "skills/opentrons-integration/requirements-flex.txt",
+      "sha256": "3662419994f7633377dbcfb12b7c99093ad80159b398a8cd805b44aa0b7dded0",
+      "source_git_blob_sha": "e381333183db0c4c85900933ab38f3ed90278563",
+      "source_git_mode": "100644",
+      "bytes": 18
+    },
+    {
+      "source_path": "skills/opentrons-integration/requirements-ot2.txt",
+      "sha256": "95b907a29f0a2307bafb7849429e2e551fd484b846a43681d909c397e1e5d95d",
+      "source_git_blob_sha": "b4ecfc45a40b4676185aeaa8177d8ac7b002b6c1",
+      "source_git_mode": "100644",
+      "bytes": 17
+    },
+    {
+      "source_path": "skills/opentrons-integration/scripts/absorbance_reader_template.py",
+      "sha256": "2a88d00fdbccbcc35c1a17c6dc72bbf56321e308abc0c915759ea41fea0f9284",
+      "source_git_blob_sha": "f3f12d74ff951bc4cfb55b1af1bfbb438c6e40eb",
+      "source_git_mode": "100644",
+      "bytes": 2329
+    },
+    {
+      "source_path": "skills/opentrons-integration/scripts/basic_protocol_template.py",
+      "sha256": "f95d2488c28180f3427d426bb7a8b0de80661070328813f2a3dc7af8c44ff5ce",
+      "source_git_blob_sha": "3b0aba1ba53ed1486e49fa7f5df200143b108b88",
+      "source_git_mode": "100644",
+      "bytes": 1851
+    },
+    {
+      "source_path": "skills/opentrons-integration/scripts/ot2_basic_protocol_template.py",
+      "sha256": "9514eb6d4ab0a737cea93a8a0c0b8990c1a9d8fcd7d1f9f8ef250a35d65a126f",
+      "source_git_blob_sha": "9fd65e5bf9acc050c7639f1dd55183bc9b367e25",
+      "source_git_mode": "100644",
+      "bytes": 1706
+    },
+    {
+      "source_path": "skills/opentrons-integration/scripts/pcr_setup_template.py",
+      "sha256": "bd1a6a55cf687a11baea88381b6be028391105917d7c5aa299abe3bf42c645bd",
+      "source_git_blob_sha": "7932738f5750beff8d236a9107d62d250a4559f8",
+      "source_git_mode": "100644",
+      "bytes": 4774
+    },
+    {
+      "source_path": "skills/opentrons-integration/scripts/runtime_parameters_template.py",
+      "sha256": "0deec847b4f355400a5ed149f42f85bed703932486ee71ee12d18419fd860ae7",
+      "source_git_blob_sha": "020b407af7cde64b745f09abacfde6017905a073",
+      "source_git_mode": "100644",
+      "bytes": 3295
+    },
+    {
+      "source_path": "skills/opentrons-integration/scripts/serial_dilution_template.py",
+      "sha256": "b86d6a752f3d33f44a7b3b508d6729fa8234774554a037abd9d9fd0737d22586",
+      "source_git_blob_sha": "e87f0f9d8518c886f5ecf819aebe9898919fb45c",
+      "source_git_mode": "100644",
+      "bytes": 3420
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

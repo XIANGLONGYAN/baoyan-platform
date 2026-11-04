@@ -1,0 +1,364 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>蓝标工程 居中头像 - 简历模板</title>
+  <style>
+    :root {
+      --paper-w: 210mm;
+      --paper-h: 297mm;
+      --ink: #111;
+      --blue: #111;
+      --soft-blue: #e1e1e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #d8dce3;
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: grid;
+      place-items: start center;
+      padding: 28px 12px 42px;
+    }
+
+    .page {
+      position: relative;
+      width: var(--paper-w);
+      height: var(--paper-h);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 14px 36px rgba(20, 28, 44, .22);
+    }
+
+    .wave {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .page-inner {
+      position: relative;
+      z-index: 2;
+      padding: 14mm 11mm 13mm;
+    }
+
+    .hero {
+      text-align: center;
+      height: 43mm;
+    }
+
+    h1 {
+      margin: 6px 0 0;
+      font-size: 22px;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .contact,
+    .role {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .role {
+      margin-top: 2px;
+    }
+
+    .avatar {
+      width: 22mm;
+      height: 27mm;
+      margin: 0 auto;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 52% 25%, #fff7f2 0 10%, transparent 10.5%),
+        radial-gradient(circle at 50% 35%, #f0c8b3 0 17%, transparent 17.5%),
+        radial-gradient(ellipse at 50% 34%, #171a21 0 27%, transparent 27.5%),
+        linear-gradient(145deg, #172134 0 43%, #233a66 44% 100%);
+      border: 1px solid rgba(0, 0, 0, .08);
+    }
+
+    .avatar::after {
+      content: "";
+      width: 48%;
+      height: 34%;
+      margin-top: 52%;
+      background: linear-gradient(90deg, #f8f8f8 0 34%, #b6152d 35% 52%, #f8f8f8 53% 100%);
+      clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+    }
+
+    .section {
+      margin-top: 8px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 7px;
+      color: var(--blue);
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .section-icon {
+      flex: 0 0 5.4mm;
+      width: 5.4mm;
+      height: 5.4mm;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+
+    .section-icon svg {
+      width: 3.15mm;
+      height: 3.15mm;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .section-title::after {
+      content: "";
+      height: .25mm;
+      flex: 1;
+      background: var(--soft-blue);
+    }
+
+    .summary {
+      margin: 8px 0 12px;
+      font-size: 12.5px;
+      line-height: 1.58;
+      text-align: justify;
+    }
+
+    .entry {
+      margin: 7px 0 8px;
+      break-inside: avoid;
+    }
+
+    .entry-head,
+    .entry-sub {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: baseline;
+    }
+
+    .entry-head {
+      font-size: 12.7px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .entry-sub {
+      margin-top: 2px;
+      color: #222;
+      font-size: 12.3px;
+      line-height: 1.45;
+    }
+
+    ul {
+      margin: 5px 0 0;
+      padding-left: 19px;
+    }
+
+    li {
+      margin: 3.8px 0;
+      padding-left: 3px;
+      font-size: 11.8px;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .awards {
+      margin: 6px 0 0;
+      font-size: 12.8px;
+      line-height: 1.62;
+    }
+
+    .strong {
+      font-weight: 800;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        display: block;
+        padding: 0;
+        background: #fff;
+      }
+
+      .page {
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px 8px 28px;
+      }
+
+      .page {
+        width: min(100%, var(--paper-w));
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <svg class="wave" viewBox="0 0 794 1123" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#e1e1e1" stroke-width="1">
+        <circle cx="82" cy="68" r="95" />
+        <circle cx="166" cy="74" r="42" />
+        <circle cx="196" cy="102" r="62" />
+        <path d="M0 120 L300 0" />
+      </g>
+    </svg>
+
+    <div class="page-inner">
+      <header class="hero">
+        <div class="avatar" aria-label="头像占位"></div>
+        <div>
+          <h1>云无心</h1>
+          <div class="contact">186-5829-0417&nbsp;&nbsp;|&nbsp;&nbsp;yunwuxin.design@example.com</div>
+          <div class="role">AI设计师</div>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z" /><path d="M16 4v4h4" /><path d="M8 12h8" /><path d="M8 16h6" /></svg>
+          </span>
+          个人总结
+        </h2>
+        <p class="summary">AI设计师，具备AIGC视觉设计、品牌海报、社媒封面与电商主图落地经验。熟悉Midjourney、Stable Diffusion、ComfyUI与Figma工作流，能够从创意概念、提示词拆解、图像生成到后期合成交付完整视觉方案。</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14" /><path d="M9 21v-6h6v6" /><path d="M8 10h.01" /><path d="M12 10h.01" /><path d="M16 10h.01" /></svg>
+          </span>
+          工作经历
+        </h2>
+        <div class="entry">
+          <div class="entry-head"><span>杭州星河互动文化有限公司</span><span></span></div>
+          <div class="entry-sub"><span>AI设计师 AIGC内容设计组</span><span>北京</span></div>
+          <ul>
+            <li>负责品牌海报、信息流广告、小红书封面与电商主图的AI视觉方案，月均交付80+张商业物料。</li>
+            <li>搭建Midjourney与ComfyUI出图流程，统一角色、材质、光影和版式风格，提升团队出图效率。</li>
+            <li>沉淀提示词库、参考图规范和后期修图SOP，降低跨项目风格漂移与返工成本。</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><span>上海映禾品牌设计有限公司</span><span></span></div>
+          <div class="entry-sub"><span>视觉设计师 品牌与内容营销</span><span>北京</span></div>
+          <ul>
+            <li>参与消费品牌VI延展、社媒视觉、活动KV和电商详情页设计，服务美妆、咖啡、家居等项目。</li>
+            <li>将AIGC引入前期创意发散和风格提案，使用Moodboard、关键词矩阵和AI草图快速产出方向。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /><path d="M7 5v14" /><path d="M17 5v14" /></svg>
+          </span>
+          项目经历
+        </h2>
+        <div class="entry">
+          <div class="entry-head"><span>小红书AI封面批量生成系统</span><span></span></div>
+          <div class="entry-sub"><span>AI设计师（项目组长）</span><span>北京</span></div>
+          <ul>
+            <li>拆解高互动封面，建立教程、清单、测评、PLOG等版式模板和色彩规则。</li>
+            <li>用ComfyUI封装角色一致性、背景替换、局部重绘和高清放大节点，配合Figma组件完成标题排版。</li>
+            <li>建立封面检查清单，覆盖文字安全区、主体遮挡、字体层级和AI瑕疵修复。</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><span>AI虚拟模特电商视觉升级</span><span></span></div>
+          <div class="entry-sub"><span>AI设计师（核心成员）</span><span>北京</span></div>
+          <ul>
+            <li>定义虚拟模特人设、姿态库、布料质感和棚拍光效，结合局部重绘保证服装细节真实可用。</li>
+            <li>完成电商主图与详情页视觉，整理多类场景模板，支持运营团队快速组合上新物料。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0" /><path d="M3 21a7 7 0 0 1 18 0" /><path d="M17 8a3 3 0 0 1 3 3" /><path d="M7 8a3 3 0 0 0-3 3" /></svg>
+          </span>
+          社团和组织经历
+        </h2>
+        <div class="entry">
+          <div class="entry-head"><span>AIGC设计工作坊</span><span></span></div>
+          <div class="entry-sub"><span>负责人</span><span>北京</span></div>
+          <ul>
+            <li>组织AI海报与社媒封面训练营，带领同学完成提示词拆解和商业视觉练习。</li>
+            <li>维护设计素材库与模板库，统一字体、版式、色彩和导出规范。</li>
+            <li>协助校园活动完成KV、海报和推文封面设计，提升视觉一致性。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0z" /><path d="M7 7H4a3 3 0 0 0 3 3" /><path d="M17 7h3a3 3 0 0 1-3 3" /></svg>
+          </span>
+          荣誉奖项
+        </h2>
+        <div class="awards">AIGC商业设计挑战赛优秀作品<br>站酷推荐设计师<br>校级优秀毕业设计</div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18" /><path d="M5 8h14" /><path d="M5 16h14" /><path d="M8 5l-3 3 3 3" /><path d="M16 13l3 3-3 3" /></svg>
+          </span>
+          其他
+        </h2>
+        <ul>
+          <li><span class="strong">技能：</span>AIGC视觉设计、Prompt Engineering、ComfyUI工作流、品牌海报、电商主图、社媒封面、Figma、Photoshop</li>
+          <li><span class="strong">语言：</span>CET-6，英语可作为工作语言</li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</body>
+</html>
+
+
+

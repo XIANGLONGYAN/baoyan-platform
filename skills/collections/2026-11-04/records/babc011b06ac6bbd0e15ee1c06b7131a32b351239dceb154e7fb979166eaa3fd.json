@@ -1,0 +1,117 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/arxiv-search-collector/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/arxiv-search-collector/SKILL.md",
+  "source_path": "data/arxiv-search-collector/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T17:23:30.030133+00:00",
+  "source_git_blob_sha": "6d3dbd65d220556cf2be74bb0773cad889207797",
+  "source_git_mode": "100755",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page1",
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T17:04:00.623652+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "arxiv-search-collector",
+  "description": "Model-driven arXiv retrieval workflow for building a paper set with a manual language parameter: initialize a run, fetch metadata for each model-designed query, let the model filter irrelevant items per query by keep indexes, then merge and dedupe into per-paper metadata directories. Use when query planning and relevance filtering should be done by the model, not rule-based heuristics.",
+  "sha256": "8b921d29de9fdddb9348ff84a2a01ba176d822751907b180daea6e47ad67e982",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/arxiv-search-collector/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/arxiv-search-collector/agents/openai.yaml",
+      "sha256": "5d402bb20ae8f4b38291404b252db1dbe0e7f6b83d128244e4014aaa97db532e",
+      "source_git_blob_sha": "33e152814e8f3a5344bf41a9b04fbc458d748261",
+      "source_git_mode": "100755",
+      "bytes": 233
+    },
+    {
+      "source_path": "data/arxiv-search-collector/references/io-contract.md",
+      "sha256": "0bbb986dc288e7eb9a9f5bb0222a51469785faa8624f3aec252f3a71b09dc02c",
+      "source_git_blob_sha": "9044bfa3842ab7bd66ad3bbee0123da15839bac6",
+      "source_git_mode": "100755",
+      "bytes": 8180
+    },
+    {
+      "source_path": "data/arxiv-search-collector/references/query-plan-format.md",
+      "sha256": "ca805f8b9c20c60c785abdb5417ac7a5901d6dbb9896a1bca6a7e1553f9829ea",
+      "source_git_blob_sha": "1abbe2212be5a9ab5c22f9c5ae64df77119b5147",
+      "source_git_mode": "100755",
+      "bytes": 2655
+    },
+    {
+      "source_path": "data/arxiv-search-collector/scripts/fetch_queries_batch.py",
+      "sha256": "62ac88de04d7746a2875cb90087f3ad5cc49979a5cbdb00964df9a97344a9a50",
+      "source_git_blob_sha": "0aa904b5c75b5509ced5e39d5a851c67d129dd20",
+      "source_git_mode": "100755",
+      "bytes": 11576
+    },
+    {
+      "source_path": "data/arxiv-search-collector/scripts/fetch_query_metadata.py",
+      "sha256": "4edbc3a6b27de97955334bf3140b00b592598a0c59d7f1aed513b276d3bbe026",
+      "source_git_blob_sha": "56c0afdddcf8fb4350f18f7d1b24750b432c3f70",
+      "source_git_mode": "100755",
+      "bytes": 25188
+    },
+    {
+      "source_path": "data/arxiv-search-collector/scripts/init_collection_run.py",
+      "sha256": "ec006dc74408e3fc98cc5ad5d86f6b502bfc54edbef366f8d01440ac57583f13",
+      "source_git_blob_sha": "882bb5553d98227fa9f61b4d5889de6b2363fab1",
+      "source_git_mode": "100755",
+      "bytes": 8541
+    },
+    {
+      "source_path": "data/arxiv-search-collector/scripts/merge_selected_papers.py",
+      "sha256": "147919901c811bb6d32cb81830b73492a25c5dad968f1e70351eba77622473b0",
+      "source_git_blob_sha": "814f7f0814494dedfb37e0c2f28c29b2642df637",
+      "source_git_mode": "100755",
+      "bytes": 23099
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

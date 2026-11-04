@@ -1,0 +1,547 @@
+{
+  "id": "mk502802788-droid/nature-skills@8d674eb50454d4b49d3e0be625a121ad4863840b:skills/nature-writing/SKILL.md",
+  "repository": "mk502802788-droid/nature-skills",
+  "source_url": "https://github.com/mk502802788-droid/nature-skills/blob/8d674eb50454d4b49d3e0be625a121ad4863840b/skills/nature-writing/SKILL.md",
+  "source_path": "skills/nature-writing/SKILL.md",
+  "source_commit": "8d674eb50454d4b49d3e0be625a121ad4863840b",
+  "retrieved_at": "2026-11-04T16:15:43.190745+00:00",
+  "source_git_blob_sha": "e62629c4e3f80cfce182322b8ce58900590b8608",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/nature-writing/templates/submission/highlights-and-summary.tex",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "nature-writing",
+  "description": "Draft, restructure, or plan Nature-style manuscript sections and initial-submission materials from author-provided claims, results, figures, notes, or Chinese drafts. Use when the user wants to write or rebuild an abstract, introduction, related-work, method, experiments, discussion, conclusion, title, full manuscript argument, pre-submission cover letter, title page, highlights, author-contribution statement, availability/declaration text, reviewer suggestions, or a complete initial submission package rather than only polish finished prose. Also trigger on general academic-writing and first-submission requests such as writing a paper from scratch, drafting a manuscript/section, structuring a paper, submission package, 投稿材料、首次投稿、投稿前 cover letter、投稿信、标题页、亮点、作者贡献、数据可用性声明、推荐审稿人.",
+  "sha256": "ee5a26c639e40ee1d2df71684873626b3e207651f72662e93d46f9bb14f2b42b",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/mk502802788-droid/nature-skills/8d674eb50454/skills/nature-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-writing/README.md",
+      "sha256": "d5eefa235f61d4e52422df0fd49408d21e2d8d923b6a31b52be293077a45d0a9",
+      "source_git_blob_sha": "c448d261542d84eef04307c7331ccbfc80bf8c36",
+      "source_git_mode": "100644",
+      "bytes": 2400
+    },
+    {
+      "source_path": "skills/nature-writing/README_EN.md",
+      "sha256": "f1fd1ab361dff25c77061079b4d2acb1af7aee7da3664bd57d7453f31e7c8648",
+      "source_git_blob_sha": "2ad0ac7acd7d97aad12ecdbe6264f02ccfcc51ab",
+      "source_git_mode": "100644",
+      "bytes": 2700
+    },
+    {
+      "source_path": "skills/nature-writing/agents/openai.yaml",
+      "sha256": "26bdd2d9c847cface467c9f2b3258bf76fff0c373d081911934de8a5405f887d",
+      "source_git_blob_sha": "861c2da4ff814b1a52b17f8f0ef4538efcd3a372",
+      "source_git_mode": "100644",
+      "bytes": 306
+    },
+    {
+      "source_path": "skills/nature-writing/manifest.yaml",
+      "sha256": "81e1a142a23429695af833223a941c9bcd4e1f3591b8d942070f89408fe7824f",
+      "source_git_blob_sha": "27eed9074c33ec1639e81a6d903e694ff6bf70d1",
+      "source_git_mode": "100644",
+      "bytes": 5580
+    },
+    {
+      "source_path": "skills/nature-writing/references/abstract.md",
+      "sha256": "992251e754bdbe6d9e49070cde496f2ca23e78bfce940bd32421a2a70d01e574",
+      "source_git_blob_sha": "73f687e78bc88bdad2fbdc723d398a75f7ffefc1",
+      "source_git_mode": "100644",
+      "bytes": 3628
+    },
+    {
+      "source_path": "skills/nature-writing/references/article-architecture.md",
+      "sha256": "8026c1a1e27bfe06d8ad96ff2392aa1635c24d91f197e6469f6b7ba796ec0f96",
+      "source_git_blob_sha": "97de24210299db3f4e776917d0212a5d0aad669c",
+      "source_git_mode": "100644",
+      "bytes": 3221
+    },
+    {
+      "source_path": "skills/nature-writing/references/chinese-author-workflow.md",
+      "sha256": "42fc1cb975d94d1ecdb8901fb6f6e727ca321379b0faa3745d4814c0b1268bf1",
+      "source_git_blob_sha": "7800b420dd8b19166a9f10698b88473f0f22d956",
+      "source_git_mode": "100644",
+      "bytes": 1821
+    },
+    {
+      "source_path": "skills/nature-writing/references/conclusion.md",
+      "sha256": "64de66f24ceb42ff5cefb4498a8bd16f595661bbaa604d9cde6e743b39dab9c6",
+      "source_git_blob_sha": "60209f9f1442847724efa36c9465888fa148048f",
+      "source_git_mode": "100644",
+      "bytes": 1244
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/abstract-examples.md",
+      "sha256": "8228ce8ec4a35b8339bcb439c4292bb2d678e5be17af2ef1d7631d03ebf40010",
+      "source_git_blob_sha": "ccc112aecc03c7127fdc56b25911bded4832db17",
+      "source_git_mode": "100644",
+      "bytes": 875
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/abstract/template-a.md",
+      "sha256": "c4cec6346be6d76350bfacea36c1abad5bce669e810f7facc2c884b664a8d83e",
+      "source_git_blob_sha": "8b58534065506402530f60e3d923f0bc85512110",
+      "source_git_mode": "100644",
+      "bytes": 950
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/abstract/template-b.md",
+      "sha256": "dc41e8d5206fca72dd41b2cd188ec447b7735b54c164b6da1785bd88c2e0b78d",
+      "source_git_blob_sha": "ae7ee9de59729d42e58c2de1abf857fa813771e1",
+      "source_git_mode": "100644",
+      "bytes": 3265
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/abstract/template-c.md",
+      "sha256": "4f6269a1b1ad47055eb4287cdd0410ea1d1d1198dbf02d74671f50d3fa0d1447",
+      "source_git_blob_sha": "3865325c919788b1168a7007e12f732d1efe42a2",
+      "source_git_mode": "100644",
+      "bytes": 1750
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/index.md",
+      "sha256": "8652823627fd0f56a5e2be3eff192dcc5925f482380d7b45321cd9cfc6ba4b03",
+      "source_git_blob_sha": "3babc90d5dafb9cde6ba1ca549c27976d34b484d",
+      "source_git_mode": "100644",
+      "bytes": 2402
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction-examples.md",
+      "sha256": "0fb5b62e4353f71e586f8873881d2a60a86ad756e02bd0e7ef626dcafa0e5d71",
+      "source_git_blob_sha": "d3aed2ee3fe291b7fa29fc864b85ab8c6584d830",
+      "source_git_mode": "100644",
+      "bytes": 1544
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/novel-task-challenge-decomposition.md",
+      "sha256": "5613ddd24911efde77aaf35a7ff883a9ef886b99b9863782aeec426282cd286c",
+      "source_git_blob_sha": "de159627ddec1f744b2d4343432f328800e9950f",
+      "source_git_mode": "100644",
+      "bytes": 1550
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/pipeline-not-recommended-abstract-only.md",
+      "sha256": "33ab449b0eadc7cc968c0ff4cddcc4538811d2abc2a0497ebca15c629da80cd2",
+      "source_git_blob_sha": "e508e53b2fec103d8c66cd203f9d67d5c59d9b7e",
+      "source_git_mode": "100644",
+      "bytes": 2976
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/pipeline-version-1-one-contribution-multi-advantages.md",
+      "sha256": "a39b95c76a19f7fd214048dd2e8861d825495662b9144529326abc4ab94c7f23",
+      "source_git_blob_sha": "a5ce72d8bfeb032717467552637e10f65e95e842",
+      "source_git_mode": "100644",
+      "bytes": 2039
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/pipeline-version-2-two-contributions.md",
+      "sha256": "fc6d13cfdd6e69b9bf7238e86f400e7d120d35c053718a56ae9faf442f0e86f1",
+      "source_git_blob_sha": "aeff8fc7c41ca690cbf9878b7bb0428db3473554",
+      "source_git_mode": "100644",
+      "bytes": 2049
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/pipeline-version-3-new-module-on-existing-pipeline.md",
+      "sha256": "71fe9465e12602517ca47a693572bd7db0c08b7cd046ae1c55ec88ba679e1d49",
+      "source_git_blob_sha": "becdcd05a8d1f0eb90a664e2e39343ea39a02f81",
+      "source_git_mode": "100644",
+      "bytes": 1514
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/pipeline-version-4-observation-driven.md",
+      "sha256": "f5e59e8c578cd3996870c3863ac1f2ce503fe74ec76c909a66a9cb9100020e70",
+      "source_git_blob_sha": "254a5b1e826794cdf18797a4a2c3ba39933b192e",
+      "source_git_mode": "100644",
+      "bytes": 1441
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/technical-challenge-version-1-existing-task.md",
+      "sha256": "470195180f159d7f240409c0685a927fea21c82ed7d7c766a03b76ed3765e276",
+      "source_git_blob_sha": "831dedb49b2d1c40ec5b86ae8722ac55165e9081",
+      "source_git_mode": "100644",
+      "bytes": 2690
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/technical-challenge-version-2-existing-task-insight-backed-by-traditional.md",
+      "sha256": "b90e9edf376f9dc2cac1fcbe9174b8878a090763dac08302a301c8b743301b1f",
+      "source_git_blob_sha": "3eb078e44a7bb27c1f8cf2e0681d1d9e1d610995",
+      "source_git_mode": "100644",
+      "bytes": 3848
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/technical-challenge-version-3-novel-task.md",
+      "sha256": "3b3b58cc0cffe2e1ae1e192b2344223924f9dfb880eeae3c955e09cd923269ef",
+      "source_git_blob_sha": "fde702ad3f8649fb6c7af4b4bde9c93760c56027",
+      "source_git_mode": "100644",
+      "bytes": 1629
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/version-1-task-then-application.md",
+      "sha256": "d9296f2f23e8589e068a06fd063d2b9291b30b630ffeac19f0cf0290fde52284",
+      "source_git_blob_sha": "75e91bfa9a154c42aa4b6119141e3e091b064364",
+      "source_git_mode": "100644",
+      "bytes": 727
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/version-2-application-first.md",
+      "sha256": "3f57603bd5fd56bc185a3d78f12edc43bd202e2593b01d1bda943f3745af7ea5",
+      "source_git_blob_sha": "9550e3a36ea910d490cd443cea4ac906919c99b4",
+      "source_git_mode": "100644",
+      "bytes": 405
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/version-3-general-to-specific-setting.md",
+      "sha256": "0afbf79dd9c47e65ec0d9debf08c701838b5398327a0864b8f8a0421ea786a2a",
+      "source_git_blob_sha": "b56dcb610ad763eb3092294b6c70c0fd7b3f6e80",
+      "source_git_mode": "100644",
+      "bytes": 847
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/introduction/version-4-open-with-challenge.md",
+      "sha256": "974379058c3d5448bbb95ad989b68564ede2dc7e262f4b9bb82820058ad098b1",
+      "source_git_blob_sha": "f310a238beb734daffebfb3a55ab6c283961bb4d",
+      "source_git_mode": "100644",
+      "bytes": 1753
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/method-examples.md",
+      "sha256": "8a8499c32096fbdf9baac6d00d71df750fba2909d29a0bc37e559ebd02d10210",
+      "source_git_blob_sha": "948e69d1bc6ef06f6013d54b19d4820b83f0f046",
+      "source_git_mode": "100644",
+      "bytes": 1028
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/method/example-of-the-three-elements.md",
+      "sha256": "a08a1201e6b4a9629262e16827b8d95e62eeee97f6117a1d97659a37200a4dea",
+      "source_git_blob_sha": "df9d8ec6a60abdc55fae032d971f444ce978b967",
+      "source_git_mode": "100644",
+      "bytes": 7440
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/method/method-writing-common-issues-note.md",
+      "sha256": "265ca143a785401c29d754d022e761aca41cce7f17db316a3a12cf2e35b5bfa9",
+      "source_git_blob_sha": "f701c6c4b6f02e2ed4f7a57e3aa8e5f049dd19e8",
+      "source_git_mode": "100644",
+      "bytes": 355
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/method/module-design-instant-ngp.md",
+      "sha256": "a7c72221545e83d05b3becc4209b9fec71188a9a758434aa1ae3c4bc673e1dad",
+      "source_git_blob_sha": "255ac212bd1f8a087a9743f0eb079fd6874d2eb4",
+      "source_git_mode": "100644",
+      "bytes": 4557
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/method/module-motivation-patterns.md",
+      "sha256": "0d1476b9e31662ecd135eec0ec70bc959f91235622e874e2a1e12a5234d195ce",
+      "source_git_blob_sha": "d85d88fbe8dac360a98f0e655c52cff4719ace29",
+      "source_git_mode": "100644",
+      "bytes": 410
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/method/module-triad-neural-body.md",
+      "sha256": "eabc41af8b001bcab30bc8373bb44b798ab0a21d32045d01d6b672d49c1ed76f",
+      "source_git_blob_sha": "91b5dee3db8752fd7ba197ceddd28fc5f4b0ffcb",
+      "source_git_mode": "100644",
+      "bytes": 763
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/method/neural-body-annotated-figure-text.md",
+      "sha256": "f671d284186011497291fcec22dadd1dabe835f60fb97dc607cfa0246d08b6be",
+      "source_git_blob_sha": "249ed0b6e74a505c10d915d71841af717d3baeac",
+      "source_git_mode": "100644",
+      "bytes": 2845
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/method/overview-template.md",
+      "sha256": "3328ea5b1100e8068bfd94455486a5934d55a888bf0095df727eef9ec7eadf93",
+      "source_git_blob_sha": "ca9cbfe750568994a2ab9c5242818802586b2022",
+      "source_git_mode": "100644",
+      "bytes": 2054
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/method/pre-writing-questions.md",
+      "sha256": "b6466d5d6fbe8785a45a0b67134c9c08a0d8b3e14f2e17db2f2fe3a2053b3c69",
+      "source_git_blob_sha": "8a971c06de255bed689f9ee36b0ce38e500239af",
+      "source_git_mode": "100644",
+      "bytes": 479
+    },
+    {
+      "source_path": "skills/nature-writing/references/examples/method/section-skeleton.md",
+      "sha256": "e437a48be1e608bed3200844e1033b8b9da900aa1e4512dccb80f778e6fe0590",
+      "source_git_blob_sha": "07eee76e9a1e182afb1ccfc121fa1864aaff9ffc",
+      "source_git_mode": "100644",
+      "bytes": 110
+    },
+    {
+      "source_path": "skills/nature-writing/references/experiments.md",
+      "sha256": "c006493e48996121af46332af8a833b6607508773668ade35b374cb5081a8812",
+      "source_git_blob_sha": "5b42791ea13e32f3c6322ea4428662296ef387e7",
+      "source_git_mode": "100644",
+      "bytes": 4476
+    },
+    {
+      "source_path": "skills/nature-writing/references/introduction.md",
+      "sha256": "dafee03483388185bf923fafd3bbf8b4988fc9e5672628690653892cc6367cd0",
+      "source_git_blob_sha": "d678070ce8f4d6ff3764f3c5103fdd49a21755f8",
+      "source_git_mode": "100644",
+      "bytes": 15015
+    },
+    {
+      "source_path": "skills/nature-writing/references/method.md",
+      "sha256": "a11a743cadd5137bb633c5d031f0d5d179e4092070696206bcd8c92de20df57c",
+      "source_git_blob_sha": "667fcfe3b7f59e7885b1ba1031a26377dc6f489c",
+      "source_git_mode": "100644",
+      "bytes": 6256
+    },
+    {
+      "source_path": "skills/nature-writing/references/nat-comms-2025-corpus.md",
+      "sha256": "220398897991a1bbbfbda7c0a39390afdfac3706324e3c5b7c2c2a93f9195161",
+      "source_git_blob_sha": "983d08d4295a1975d9f621aab11ffadb84ff0c31",
+      "source_git_mode": "100644",
+      "bytes": 7457
+    },
+    {
+      "source_path": "skills/nature-writing/references/nature-summary-paragraph.md",
+      "sha256": "4787adac886152e7bd3ebe73e8682d5db9fd20dc952a2d30d101fd4377e58729",
+      "source_git_blob_sha": "d9d86a3f325dae5dd55162e6199822a0a7893de3",
+      "source_git_mode": "100644",
+      "bytes": 9984
+    },
+    {
+      "source_path": "skills/nature-writing/references/paper-review.md",
+      "sha256": "7a46e0805a7048e66f9f2f91cbc13134eff1864bf0152d699c987df078051f20",
+      "source_git_blob_sha": "1b83e216c89c9b64ed48fbf767d26ff0b3cb4183",
+      "source_git_mode": "100644",
+      "bytes": 5428
+    },
+    {
+      "source_path": "skills/nature-writing/references/paragraph-flow.md",
+      "sha256": "7fe339e94763c97902d846fffb1116c64e140d3a3d6949fa65c88b2eebf014ec",
+      "source_git_blob_sha": "dccc564c4a89379b089ae3652cbc7a3b46543aa3",
+      "source_git_mode": "100644",
+      "bytes": 1695
+    },
+    {
+      "source_path": "skills/nature-writing/references/related-work.md",
+      "sha256": "2b37fce3ae4ea604492689215e835d45f85cc39ed74e6f6132b2723bbe506e0d",
+      "source_git_blob_sha": "dff0c70908292e55782c8a76c087658b5a3f3f64",
+      "source_git_mode": "100644",
+      "bytes": 1283
+    },
+    {
+      "source_path": "skills/nature-writing/references/submission-package.md",
+      "sha256": "d172f51072818b53fd5486dd4a846a4f2cbb0abf01682c285afd05a7e8449691",
+      "source_git_blob_sha": "fe5d63ea0bf44903431fabf877f02abd1eba4f47",
+      "source_git_mode": "100644",
+      "bytes": 7608
+    },
+    {
+      "source_path": "skills/nature-writing/static/core/output-format.md",
+      "sha256": "9e854f614191b47a9734128ee852f772df0ec493a1785967c9df2955ee16bcb5",
+      "source_git_blob_sha": "429394d1ca0b8f988be3cdfca510fb2ef18f8d7a",
+      "source_git_mode": "100644",
+      "bytes": 1276
+    },
+    {
+      "source_path": "skills/nature-writing/static/core/stance.md",
+      "sha256": "d3167ff9f1f61c1f39d3460b25571d3459721aed41776c9b30e5b02fc6acde30",
+      "source_git_blob_sha": "b35c14d8119e1342b3fea05e547812cbf52d7cd1",
+      "source_git_mode": "100644",
+      "bytes": 2279
+    },
+    {
+      "source_path": "skills/nature-writing/static/core/workflow.md",
+      "sha256": "adc05f4c0a02ff24b7b77aa4ae179f52b5673e0c1dcadfdb5dc40585440f5068",
+      "source_git_blob_sha": "d66f5bc0d7ce40645735f612fc21d0d9a7568d08",
+      "source_git_mode": "100644",
+      "bytes": 5914
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/journal/generic.md",
+      "sha256": "5e249c87e06ce3dbcaa0dd44551d2c6064465f88766bc89fd051f3a6e3379f6f",
+      "source_git_blob_sha": "7e257afababe2d1ee0704cab967a321e07015ab8",
+      "source_git_mode": "100644",
+      "bytes": 876
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/journal/nat-comms.md",
+      "sha256": "9150210f9dd1521ac78a830be51cc4a6397a84888cf0d8237ca495fe0223cd27",
+      "source_git_blob_sha": "e6db734c5022c28582a9f2c06a44aa173d004416",
+      "source_git_mode": "100644",
+      "bytes": 2954
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/journal/nature.md",
+      "sha256": "adb5520d697026a594ad497670e6d1d0acad566a68879f2a6fd99d1c78559eb8",
+      "source_git_blob_sha": "e11f3061fd7791bccf910ff67e2c8e483af28178",
+      "source_git_mode": "100644",
+      "bytes": 1913
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/language/en.md",
+      "sha256": "6de5e67bf7c90361237f998c10f98d6d2c61e9c067ce3c686cab6a3cdf919caf",
+      "source_git_blob_sha": "13e3d96530455c49436e9eecabab7c6420da4d1e",
+      "source_git_mode": "100644",
+      "bytes": 1026
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/language/zh-to-en.md",
+      "sha256": "a60506956df0a5b1e006fe17aec2bc843b1a0463662f5675cb9dc6db112a96c8",
+      "source_git_blob_sha": "e955e26cf0f050152dc2cca408c91f6f01d5b520",
+      "source_git_mode": "100644",
+      "bytes": 1616
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/paper_type/algorithmic.md",
+      "sha256": "a6e548d38dfbb60bbc9beac713da4b51c625adcce55cdc688d4578a530b2c35b",
+      "source_git_blob_sha": "fd213af4a70e4a5f8798ef626bc635193fef6267",
+      "source_git_mode": "100644",
+      "bytes": 1237
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/paper_type/hypothesis.md",
+      "sha256": "c2ef6457304001a14fba41c615e62d47a852a9b0137ae13def6117669143da23",
+      "source_git_blob_sha": "067b5d84206c040e423877e16d5a1e81b92d1959",
+      "source_git_mode": "100644",
+      "bytes": 1043
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/paper_type/methods.md",
+      "sha256": "eebf6bdd16e3114abf8b03b524af22c9183444d7e30e8c4ecc5fc37b32a636f0",
+      "source_git_blob_sha": "0c4c4c74f957d6131f6ccb88c732abbb9ff3f404",
+      "source_git_mode": "100644",
+      "bytes": 1241
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/paper_type/research.md",
+      "sha256": "29a20cfce7525107867faf5ff8b6215d4b86fc8587b1dc92993154c18b2f33e1",
+      "source_git_blob_sha": "d9aedd749987596bc5f03512284e924ed89c3410",
+      "source_git_mode": "100644",
+      "bytes": 1288
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/paper_type/review.md",
+      "sha256": "f26f847b44761faf44aee024bc05d079490ead7bd5ffa975b277add7795f2b21",
+      "source_git_blob_sha": "c15e138e0119bfac4bf3f17614ca6c4c799ff07b",
+      "source_git_mode": "100644",
+      "bytes": 1209
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/section/abstract.md",
+      "sha256": "5088e0891eae48f05aef2a75a540a19e015147ec68a0fbc909be6682a46354bc",
+      "source_git_blob_sha": "f24ad9a99e569ee3c28636be1737e65d73d8cd63",
+      "source_git_mode": "100644",
+      "bytes": 1337
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/section/conclusion.md",
+      "sha256": "5287996cba0ef8f41a540abc4e50aae8e830a056a5de7188f6bc2b701ac78bd6",
+      "source_git_blob_sha": "38ce0b35432d96276e3edb26de38f2876b0e5ae9",
+      "source_git_mode": "100644",
+      "bytes": 929
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/section/discussion.md",
+      "sha256": "99700796e9e1d51720c974218d7507c2a34bfc0a6791c033848a64dd78eb677b",
+      "source_git_blob_sha": "f0287678f78c141a6ee56ad13a2500db01bd648a",
+      "source_git_mode": "100644",
+      "bytes": 1154
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/section/experiments.md",
+      "sha256": "8c06aa04a4fcef43c938d8158eeac2b4331035eb6114ffc03b11cdef549affe3",
+      "source_git_blob_sha": "bf424f320dcb29d6a89475e34a686395775ee0fb",
+      "source_git_mode": "100644",
+      "bytes": 1503
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/section/intro.md",
+      "sha256": "3cd340e024c383ea1b5ba32453e624d11b506f6e4b775c0b5c5bc0cf8797b225",
+      "source_git_blob_sha": "27f73139eadd15b417ff168e91e24aa7b2bbee40",
+      "source_git_mode": "100644",
+      "bytes": 2048
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/section/method.md",
+      "sha256": "47bbc70c2f61df13a5402ad404df13670400d58979a5d24750f1c64ae4478c70",
+      "source_git_blob_sha": "3221d8198039a6142582a17678e00dcf7a6cddc3",
+      "source_git_mode": "100644",
+      "bytes": 1365
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/section/related-work.md",
+      "sha256": "96f42b73af918123173c30467698e78d42ed00dc043171265cdd2bc6e5fb3bd6",
+      "source_git_blob_sha": "8116d5a0af2b8912ac3ae4d64d8625e65bf3f245",
+      "source_git_mode": "100644",
+      "bytes": 1178
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/section/title.md",
+      "sha256": "667fafc45b0a38c439998d6d8ed18fb98ffea1b196fc9343bc3a4629fcdc110a",
+      "source_git_blob_sha": "724e94ccfd6e4c1e97e6a7313fb9cce8ca67a80e",
+      "source_git_mode": "100644",
+      "bytes": 999
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/task/manuscript.md",
+      "sha256": "c798ea7e70241be9d00b62a762650b0984e3ea1abc228c5f469499551ae6bf94",
+      "source_git_blob_sha": "80587db7be2c93448e22187b683d964fbc8e3c3e",
+      "source_git_mode": "100644",
+      "bytes": 288
+    },
+    {
+      "source_path": "skills/nature-writing/static/fragments/task/submission-package.md",
+      "sha256": "dc799a04b20fadbd5e1159bde79633b6f1b7905c1bcd3708079bf19618e93a97",
+      "source_git_blob_sha": "e45a606c85fa80d9c917b2bf8f7f3ecd984be784",
+      "source_git_mode": "100644",
+      "bytes": 1816
+    },
+    {
+      "source_path": "skills/nature-writing/templates/submission/declarations-and-reviewers.tex",
+      "sha256": "7fe9d93bcde4ba7f20dcf5a9194728e3cd156d99b0fe8567279bd9c399f2eba9",
+      "source_git_blob_sha": "e5a97fd4af6463b11948e015369bf3cce2c966b4",
+      "source_git_mode": "100644",
+      "bytes": 2650
+    },
+    {
+      "source_path": "skills/nature-writing/templates/submission/initial-cover-letter.tex",
+      "sha256": "4b040e28937d6dd467c7575bb3b043b7ce5a69f881635f8af544e5a031a024be",
+      "source_git_blob_sha": "ff9a429e52faa31a30d3ea087a1dd177962b9b2a",
+      "source_git_mode": "100644",
+      "bytes": 1589
+    },
+    {
+      "source_path": "skills/nature-writing/templates/submission/title-page.tex",
+      "sha256": "e25038ba6b300a2a567e6c8e45a1babf310f64eae14f902f89a6c9b881ecb6e4",
+      "source_git_blob_sha": "968037d2a576340f2f3320f267e988d91f5cf500",
+      "source_git_mode": "100644",
+      "bytes": 1959
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

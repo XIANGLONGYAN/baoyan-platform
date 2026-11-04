@@ -1,0 +1,55 @@
+{
+  "id": "existential-birds/beagle@d1a74899fbfec74974d1818e4cac7c3d54d44b65:plugins/beagle-analysis/skills/resolve-beagle/SKILL.md",
+  "repository": "existential-birds/beagle",
+  "source_url": "https://github.com/existential-birds/beagle/blob/d1a74899fbfec74974d1818e4cac7c3d54d44b65/plugins/beagle-analysis/skills/resolve-beagle/SKILL.md",
+  "source_path": "plugins/beagle-analysis/skills/resolve-beagle/SKILL.md",
+  "source_commit": "d1a74899fbfec74974d1818e4cac7c3d54d44b65",
+  "retrieved_at": "2026-11-04T16:10:02.091677+00:00",
+  "source_git_blob_sha": "96f1916a99b8c49d422adae1aa3793e34d1b444b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 85,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "resolve-beagle",
+  "description": "Use as the follow-up to brainstorm-beagle when a spec has an Open Questions section (or quietly carries latent gaps) that need closing before planning or implementation can begin. Triggers on: \\\"resolve the open questions\\\", \\\"close the gaps in this spec\\\", \\\"research the open items\\\", \\\"finalize my spec\\\", \\\"make this spec implementation-ready\\\", \\\"answer the TBDs\\\". Also triggers whenever the user points at a brainstorm-beagle spec and asks for research, proposals, or answers to unresolved items. Orchestrates parallel research subagents when available (falls back to inline sequential research otherwise), proposes answers one at a time for user approval, then rewrites the spec in place so it arrives at planning with no known gaps. Does NOT write code, design implementation, or create plans — it only produces a complete spec.",
+  "sha256": "419df911f3b98bdf4c840a5f3aa46b5d9feee1efc290c91c74946aba3607b2be",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/existential-birds/beagle/d1a74899fbfe/plugins/beagle-analysis/skills/resolve-beagle/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/beagle-analysis/skills/brainstorm-beagle/references/spec-reviewer.md",
+      "sha256": "c4edf87a9be7a5b9265ba7093a7c5a3fc734cce8870a4b8138d2d26e2a8a96e4",
+      "source_git_blob_sha": "8a3077b5db2f827a509062f6a93a99742144ca4c",
+      "source_git_mode": "100644",
+      "bytes": 5830
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/resolve-beagle/references/subagent-prompts.md",
+      "sha256": "a71786eea6a2cdf543028811275ef181f77a016aff2777bfac02e33f42e43906",
+      "source_git_blob_sha": "013c9c31a77735d6988af157680ef61c2edb89ea",
+      "source_git_mode": "100644",
+      "bytes": 6124
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

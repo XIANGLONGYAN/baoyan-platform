@@ -1,0 +1,265 @@
+{
+  "id": "OpenSenseNova/SenseNova-Skills@004a2426fa092097d65ac9233ca0bcb2be793f57:skills/sn-deep-research/SKILL.md",
+  "repository": "OpenSenseNova/SenseNova-Skills",
+  "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills/blob/004a2426fa092097d65ac9233ca0bcb2be793f57/skills/sn-deep-research/SKILL.md",
+  "source_path": "skills/sn-deep-research/SKILL.md",
+  "source_commit": "004a2426fa092097d65ac9233ca0bcb2be793f57",
+  "retrieved_at": "2026-11-04T15:27:40.987675+00:00",
+  "source_git_blob_sha": "1df21b5bf5165bafd3d2aead8ab1b6c047f5452f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6017,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:profile:简历解析",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:23:07.502738+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "sn-deep-research",
+  "description": "用于用户请求深度研究、系统性研究、竞品分析、方案对比、趋势分析或事实核查时。**遇到以下任一情况就主动使用本 skill，不要自行搜几条就回答**：①用户出现触发词：深度研究 / 深度调研 / 深入研究 / 全面研究 / 系统研究 / 调研 / 调查 / 尽调 / 行业研究 / 市场研究 / 竞品分析 / 政策研究 / 技术研究 / 趋势研究 / 事实核查 / 写一份研究报告 / 调研报告 / 深度报告 / research / deep research；②请求需要跨多来源取证、多维度对比、交叉验证才能给出可靠结论；③用户要求产出报告、白皮书、行业分析或尽调文档；④话题涉及最新政策/市场/产品/价格/法规，需要系统核查。无核验要求的简单常识问答不使用。模糊或宽泛的\"研究/了解一下 X\"也优先触发。仅不用于：一句话摘要、已给定单一来源的整理、纯文字润色改写。",
+  "sha256": "4339409cc45986c07dd9ce44f846490a4b230a9d507b0df7ce6b7a9ed6cca760",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/OpenSenseNova/SenseNova-Skills/004a2426fa09/skills/sn-deep-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/sn-deep-research/agents/perspective.md",
+      "sha256": "15348a93f47cc12049f18a06b7d17fe86f6ba27d491cc69ce8fff8caf275b567",
+      "source_git_blob_sha": "09a41b9b5dbdf0d1ae1e5bf60bff85511c1a902d",
+      "source_git_mode": "100644",
+      "bytes": 6402
+    },
+    {
+      "source_path": "skills/sn-deep-research/agents/plan.md",
+      "sha256": "c3d5ad0eaea77f60adcac85b9996f919d78619a99126bae008ccf5aae7d1dd30",
+      "source_git_blob_sha": "2727d1f0c2e569bd65f8e8795d0822dfb508f432",
+      "source_git_mode": "100644",
+      "bytes": 21757
+    },
+    {
+      "source_path": "skills/sn-deep-research/agents/report-planner.md",
+      "sha256": "4fae82f987d6b518a540eb56f5c860005c0745138d00615e946697ddba451224",
+      "source_git_blob_sha": "7d9560184f8d971a4c84c2f967cc45d183bd07f0",
+      "source_git_mode": "100644",
+      "bytes": 10073
+    },
+    {
+      "source_path": "skills/sn-deep-research/agents/report-stitcher.md",
+      "sha256": "83a97644efb2c95b0d25dda346ba83c983281275bf9181973655caf60b445b46",
+      "source_git_blob_sha": "8ac4537b5c4807697a349d0a491016a7971d8491",
+      "source_git_mode": "100644",
+      "bytes": 7160
+    },
+    {
+      "source_path": "skills/sn-deep-research/agents/report-writer.md",
+      "sha256": "548a88f5f0123df31a808827bb4c9f57ed367c6c1a040154756bf472939415cf",
+      "source_git_blob_sha": "97fa6864687fdd43201343f8aba28865fa49edd6",
+      "source_git_mode": "100644",
+      "bytes": 11311
+    },
+    {
+      "source_path": "skills/sn-deep-research/agents/research.md",
+      "sha256": "4eb79b893c35542441e85e8ef228f632d9aaf421e284e76d044aab3c97e31b61",
+      "source_git_blob_sha": "04f7c7a172e5a66192556d48892fba57e52086ab",
+      "source_git_mode": "100644",
+      "bytes": 25113
+    },
+    {
+      "source_path": "skills/sn-deep-research/agents/review.md",
+      "sha256": "0ef4b5438a6b11fe3da337bdd6743f035572439db23dbe936cb0f85d4f1c6b87",
+      "source_git_blob_sha": "e5c2a9cc3470df286c50adadb63f09228c45e416",
+      "source_git_mode": "100644",
+      "bytes": 15883
+    },
+    {
+      "source_path": "skills/sn-deep-research/agents/scout.md",
+      "sha256": "988e7e39a4eb37ba21a60dc8f2ecfdc7d08e57cfc70f207b1e1a70894bf1529a",
+      "source_git_blob_sha": "20f82ee15359197e6c217a3f1a108130b66f80c6",
+      "source_git_mode": "100644",
+      "bytes": 11916
+    },
+    {
+      "source_path": "skills/sn-deep-research/agents/supplement-planner.md",
+      "sha256": "06e463ac91ff4badba0469c085007fe620045afea008f4ff8186095be5712a2f",
+      "source_git_blob_sha": "02b4dd0d01dbf06556f99b5806581bf5e841a0d9",
+      "source_git_mode": "100644",
+      "bytes": 11320
+    },
+    {
+      "source_path": "skills/sn-deep-research/schemas/briefing.schema.md",
+      "sha256": "2713bfe3bab6f3f58b6c467ec2f67057b4f075bdddb119636374e00a0d5b6a7e",
+      "source_git_blob_sha": "e42ea849a9cf1c48e942a114629f16ed6525b5f0",
+      "source_git_mode": "100644",
+      "bytes": 8473
+    },
+    {
+      "source_path": "skills/sn-deep-research/schemas/evidence.schema.md",
+      "sha256": "91eac9f491fa4dd7df3a5a5d24100cdbc55f4b5116625e34839095b200bf13f2",
+      "source_git_blob_sha": "e508902f7cc8af32ac9ffe6e6994a69a67c654a8",
+      "source_git_mode": "100644",
+      "bytes": 8958
+    },
+    {
+      "source_path": "skills/sn-deep-research/schemas/outline.schema.md",
+      "sha256": "1dc81e8a1ae1fe2c35314a45425c505cdf222758ba70229bb40601b0427cbde5",
+      "source_git_blob_sha": "ec030a1e34d52c3380846d675bb28ff992e90b08",
+      "source_git_mode": "100644",
+      "bytes": 12282
+    },
+    {
+      "source_path": "skills/sn-deep-research/schemas/perspective_feedback.schema.md",
+      "sha256": "04e72fbc3d0819582578a3e894f57205e11cfe35c0a0444ef830e9a7b57ab2b1",
+      "source_git_blob_sha": "7acaef94d731125c304ef01cdf6a2930380cf7c0",
+      "source_git_mode": "100644",
+      "bytes": 2722
+    },
+    {
+      "source_path": "skills/sn-deep-research/schemas/plan.schema.md",
+      "sha256": "9ba7c534e701492c2d6d67a4066ebb09747d3b48a3fbdc8b59a982bd2cc46fe3",
+      "source_git_blob_sha": "0c21644bfab89fc4f16c3615fd9fbec4fade2949",
+      "source_git_mode": "100644",
+      "bytes": 6955
+    },
+    {
+      "source_path": "skills/sn-deep-research/schemas/supplement_plan.schema.md",
+      "sha256": "f17b89fddaa07df7ecf454f39e23bf5560594ae38cb9d52222258a845bd87fc1",
+      "source_git_blob_sha": "8950c2ea1d2667485065576838cf91ff21b0558c",
+      "source_git_mode": "100644",
+      "bytes": 3353
+    },
+    {
+      "source_path": "skills/sn-deep-research/scripts/validate_briefing.py",
+      "sha256": "d0e9fa8060caafbe09dfca012be0e3afed29062b9ba726e99f155d5d57694d89",
+      "source_git_blob_sha": "61dd9cdc76dfa164aced4daddb34acf62f34d45f",
+      "source_git_mode": "100644",
+      "bytes": 42494
+    },
+    {
+      "source_path": "skills/sn-deep-research/scripts/validate_evidence.py",
+      "sha256": "3c40d99d2077b2cf87578cb2f546104efb73f75ca9ea29d33721fa4e365d5558",
+      "source_git_blob_sha": "24ad72dd1b87c73556636e7d52c7be8ac2823391",
+      "source_git_mode": "100644",
+      "bytes": 19057
+    },
+    {
+      "source_path": "skills/sn-deep-research/scripts/validate_outline.py",
+      "sha256": "982c6cb8d57b28cb91b6bd0d5d24e377ae6a82eaac41f4f9b3d7c1fc02820f22",
+      "source_git_blob_sha": "b003a4cac9960c9c132f35fe4742d049709f6c4b",
+      "source_git_mode": "100644",
+      "bytes": 44074
+    },
+    {
+      "source_path": "skills/sn-deep-research/scripts/validate_plan.py",
+      "sha256": "9e66cb9cf8d19850dfbf0bd2d679b3782310999df6bfb6c67e86d16c079c3890",
+      "source_git_blob_sha": "f2d8e81a10fbdc4408f33feea6d980b6745bfd94",
+      "source_git_mode": "100644",
+      "bytes": 13181
+    },
+    {
+      "source_path": "skills/sn-deep-research/scripts/validate_supplement_plan.py",
+      "sha256": "c746fce04856d9791ed1d55fd7c6dfee4dc3820f33a584caf54996e3a8a51cf6",
+      "source_git_blob_sha": "86c5a9bd9c087653abf64f07f7413b25605a32dc",
+      "source_git_mode": "100644",
+      "bytes": 15562
+    },
+    {
+      "source_path": "skills/sn-deep-research/workbench-runtime/bin/sensenova-ppt-workbench.mjs",
+      "sha256": "5bbe473de7d48cd12f5963d7b7d1dc45598cb9d82512d7d71291106d76490369",
+      "source_git_blob_sha": "8d6febf1348902419a934a78326d89c58f9deaf1",
+      "source_git_mode": "100644",
+      "bytes": 21196
+    },
+    {
+      "source_path": "skills/sn-deep-research/workbench-runtime/bin/sensenova-research-workbench.mjs",
+      "sha256": "51ef8d3b9986b37acb864bb6a0ae9d8352bd6ed8ff928dd6e6e9b0c5cedc0e26",
+      "source_git_blob_sha": "72f6f7aa0c1453a0a704cc6aacac0967824e2f29",
+      "source_git_mode": "100644",
+      "bytes": 142
+    },
+    {
+      "source_path": "skills/sn-deep-research/workbench-runtime/dist-server/index.mjs",
+      "sha256": "d44f9be5bfdbfdce1e92534df37481ef6162db7f98fcae0f28242019307e3730",
+      "source_git_blob_sha": "b9bdfdf0636eb4b0a577aac8cb96184d6bd5fe78",
+      "source_git_mode": "100644",
+      "bytes": 1890132
+    },
+    {
+      "source_path": "skills/sn-deep-research/workbench-runtime/dist/assets/MarkdownArtifactViewer-C7xIspsK.js",
+      "sha256": "9597538acdfc35c7aa58cb8460f6071def636c7e553c300492290b43fea7cd8e",
+      "source_git_blob_sha": "54aabb2f4d77af5784ab00d0610e81a5992eb417",
+      "source_git_mode": "100644",
+      "bytes": 110452
+    },
+    {
+      "source_path": "skills/sn-deep-research/workbench-runtime/dist/assets/index-BrQYg30H.js",
+      "sha256": "8a2423ccbf131b65a903a0b662926b829953a0500f0bd49ec9b86eee48a64cf5",
+      "source_git_blob_sha": "7d3c7716d9d2f049850c9f76bfae679865a3b848",
+      "source_git_mode": "100644",
+      "bytes": 559490
+    },
+    {
+      "source_path": "skills/sn-deep-research/workbench-runtime/dist/assets/index-Bv_HE0iq.css",
+      "sha256": "8a575bbea7e6d58a78db85d4e70c018ca6b4d138a347886f3a49e1637084dc33",
+      "source_git_blob_sha": "071e4eb38ea0e08077204bfba69e2a1eb4ae2485",
+      "source_git_mode": "100644",
+      "bytes": 151096
+    },
+    {
+      "source_path": "skills/sn-deep-research/workbench-runtime/dist/favicon.svg",
+      "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "source_git_blob_sha": "6893eb13237060adc0c968a690149a49faa2d7d3",
+      "source_git_mode": "100644",
+      "bytes": 9522
+    },
+    {
+      "source_path": "skills/sn-deep-research/workbench-runtime/dist/index.html",
+      "sha256": "7b5f2665f23a3c036cba71bea6b23447b6ebc902766c9d4d1f629b5ac447f9b4",
+      "source_git_blob_sha": "dbbfd4d43547d9b249655eb1f319541bf725f9a5",
+      "source_git_mode": "100644",
+      "bytes": 531
+    },
+    {
+      "source_path": "skills/sn-deep-research/workbench-runtime/dist/sensetime-mark.png",
+      "sha256": "eeba464357e479f43a7b89d7331af27f49585ec3184e84f01a7187a0ea2a320b",
+      "source_git_blob_sha": "45e20ada4d4cf028e483da64928e18ab1f1b8934",
+      "source_git_mode": "100644",
+      "bytes": 25072
+    },
+    {
+      "source_path": "skills/sn-deep-research/workbench-runtime/package.json",
+      "sha256": "b3765706ac4f1b439d74c219437a287f7a89954749e7dfce9e39a8ec98359356",
+      "source_git_blob_sha": "c17f8be7be977b95e1ff343fd96551a3dd8d55b7",
+      "source_git_mode": "100644",
+      "bytes": 418
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

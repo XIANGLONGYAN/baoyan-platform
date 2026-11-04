@@ -1,0 +1,293 @@
+{
+  "id": "herowzr2023/paper-scraper-skill@8b3cf1512c7f7c23f3210a84e1c65d0c6c765b10:SKILL.md",
+  "repository": "herowzr2023/paper-scraper-skill",
+  "source_url": "https://github.com/herowzr2023/paper-scraper-skill/blob/8b3cf1512c7f7c23f3210a84e1c65d0c6c765b10/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "8b3cf1512c7f7c23f3210a84e1c65d0c6c765b10",
+  "retrieved_at": "2026-11-04T17:23:02.308431+00:00",
+  "source_git_blob_sha": "5c38e5e4c4e3f2cfedf1081311355c1f48b7a64d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-scraper",
+  "description": "Retrieve exact academic DOIs and supporting information through lawful public access, one configured institutional identity, BrowserAct-only publisher automation, a verified loopback DOI API fallback, and public manuscript discovery. Use for ScienceDirect, Springer Nature and Nature journals, IEEE Xplore, Wiley Online Library, CNKI, INFORMS PubsOnLine, generic DOI retrieval, BrowserAct session diagnostics, CAPTCHA/remote-assistance handoff, FTQQ notifications, resume, and strict PDF verification.",
+  "sha256": "fe12073afab2a3076fb8acb309405951f926ee6dfaffcb923b53651bf9d9a748",
+  "candidate_categories": [
+    "information",
+    "resume",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/herowzr2023/paper-scraper-skill/8b3cf1512c7f/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "d727f9dc5c86d9dd78d58836fa0d2052cfafc449e85ae1067972bcbf6ac8112f",
+      "source_git_blob_sha": "e9ff267a68a702d08b0f653f991af25b2f083b71",
+      "source_git_mode": "100644",
+      "bytes": 1109
+    },
+    {
+      "source_path": "NOTICE",
+      "sha256": "997f56796bcc43b5d7305311a4739c891d71da1cd9d83e885ecdec68fc6aad82",
+      "source_git_blob_sha": "06db87da1da2830b117a4eade15b40e4e195cded",
+      "source_git_mode": "100644",
+      "bytes": 619
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "da6161cdfb2aa960e21154982e3f7aaae529438996e1adc159bf4f25549a85b0",
+      "source_git_blob_sha": "9d5b77ddccc95ab8503900328617296aad92e1f3",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "assets/accounts.example.toml",
+      "sha256": "fb18cb652fa252f67de57be26a67b6a4800294b38f4137b8503003528d693a39",
+      "source_git_blob_sha": "f5f92a7e905f7e956899766480bde842ede7e739",
+      "source_git_mode": "100644",
+      "bytes": 2406
+    },
+    {
+      "source_path": "references/configuration.md",
+      "sha256": "b25618b80de71b9bfdcc3ee6ea33c3153e5d6f8a0f3f43c52daea64470b524ec",
+      "source_git_blob_sha": "7f2cda05f36f481b7419ea918c0123266552f19d",
+      "source_git_mode": "100644",
+      "bytes": 6351
+    },
+    {
+      "source_path": "scripts/lib/__init__.py",
+      "sha256": "8ca4faf9ce8f6832ca6dca886c788ad897300eb4a249ceeb798b14e69c6e4753",
+      "source_git_blob_sha": "ecf60dae9686455b905afc0e817f9b83be1373d0",
+      "source_git_mode": "100644",
+      "bytes": 50
+    },
+    {
+      "source_path": "scripts/lib/account_context.py",
+      "sha256": "a5d2b1e3e6d7a413506e013c216ab49466c23991490603aee8af213494ccf3ed",
+      "source_git_blob_sha": "a61ac5765e7ca9a8c95a2b185f0e528c36cdee41",
+      "source_git_mode": "100644",
+      "bytes": 5021
+    },
+    {
+      "source_path": "scripts/lib/browser_act_session.py",
+      "sha256": "757554281a43780cfcd0aa27200b35ebf4394a04381dff698f9fe894261aeba0",
+      "source_git_blob_sha": "c59d8873a66d09a46378ff92feb4e411dc668809",
+      "source_git_mode": "100644",
+      "bytes": 42733
+    },
+    {
+      "source_path": "scripts/lib/browser_auth.py",
+      "sha256": "cd7fb5d39810e16b7ca3f2d8503dac9c9300b26ea3f17ce3f230c2ab3cb28e0d",
+      "source_git_blob_sha": "0a5416a36b2683ffc28e91dc07e84ed02c3a325f",
+      "source_git_mode": "100644",
+      "bytes": 1995
+    },
+    {
+      "source_path": "scripts/lib/config.py",
+      "sha256": "7fe8026a22e0d05352ba17396a22f9f5ed83e1dcc345ee1a4195f490424eeefc",
+      "source_git_blob_sha": "99ee33b58fdddf95b637737e44b732a5f19d4673",
+      "source_git_mode": "100644",
+      "bytes": 20689
+    },
+    {
+      "source_path": "scripts/lib/config_migration.py",
+      "sha256": "775ac8b3171a98b17e40beb8dd15b0fce34984ceb3830c441a27ac977882b603",
+      "source_git_blob_sha": "8a332cf3208b119653f4c9c938ccbd064e63a2ed",
+      "source_git_mode": "100644",
+      "bytes": 7879
+    },
+    {
+      "source_path": "scripts/lib/doi_pipeline.py",
+      "sha256": "fc853587cb88f835de40310bc3d990aa055f76f86e70dee60ab956587440eb63",
+      "source_git_blob_sha": "add4324200d2c80bbab83cf3676c5d374d20d9bd",
+      "source_git_mode": "100644",
+      "bytes": 58300
+    },
+    {
+      "source_path": "scripts/lib/ftqq.py",
+      "sha256": "b2dea6644c1252b5c6cca7f277cfce0e9d4bdacaabd9fecb3cdf859a132e939d",
+      "source_git_blob_sha": "e29f915ac80b59592245c7a88d08243967a0269b",
+      "source_git_mode": "100644",
+      "bytes": 4485
+    },
+    {
+      "source_path": "scripts/lib/human_verification.py",
+      "sha256": "dd492049373bd6c795a09d1d0c32594bb71ca88fdb93751eb9708d05b8656503",
+      "source_git_blob_sha": "33b9f55d2826df6c414ecb8d34016a5f9ff54355",
+      "source_git_mode": "100644",
+      "bytes": 11627
+    },
+    {
+      "source_path": "scripts/lib/local_doi_api.py",
+      "sha256": "f43b46b5625bab6c66d446e0a5c1046135918ae6cd4fa68cd3f529f07efca5b1",
+      "source_git_blob_sha": "1a325c43e25ba1856f16bfae75faab8b8ed59bcb",
+      "source_git_mode": "100644",
+      "bytes": 4811
+    },
+    {
+      "source_path": "scripts/lib/manifest.py",
+      "sha256": "98d4acb09e503ae22dbfd0496c44e5e8b26e7b95c7c410d8eefd9327e14c2f13",
+      "source_git_blob_sha": "35cc90ea25cfca88b5994c7b4ae51877852d4957",
+      "source_git_mode": "100644",
+      "bytes": 4164
+    },
+    {
+      "source_path": "scripts/lib/metadata.py",
+      "sha256": "838f9dec10c1144af4d1ec5706d0f3990ce1bb57c32fbf254a78035eb64fceae",
+      "source_git_blob_sha": "40398a00131c21702897e27ee8e36409381d9cd1",
+      "source_git_mode": "100644",
+      "bytes": 3299
+    },
+    {
+      "source_path": "scripts/lib/public_version_resolver.py",
+      "sha256": "f681f226daa462bc339e70880fcbadefef8d9226de21f083aab979a142b6fcc6",
+      "source_git_blob_sha": "14dcc8d9f0e840a5bcf7d6c73418aacfda421247",
+      "source_git_mode": "100644",
+      "bytes": 6121
+    },
+    {
+      "source_path": "scripts/lib/request_pacing.py",
+      "sha256": "e2417840507b054c7ff508d0c5a464b788d679fe4b0a772c736bc9bb5765ce31",
+      "source_git_blob_sha": "7f7920a15f88f6318a9937cc9b7fa311b73dac4b",
+      "source_git_mode": "100644",
+      "bytes": 1920
+    },
+    {
+      "source_path": "scripts/lib/resume_state.py",
+      "sha256": "d10693aa5b4329d06ec5e69cce0df366914c7d26bf60278c4a3c1ca36349879a",
+      "source_git_blob_sha": "9099b9e29c952933864b46871b8b877cb629471c",
+      "source_git_mode": "100644",
+      "bytes": 1179
+    },
+    {
+      "source_path": "scripts/lib/retry.py",
+      "sha256": "56349d4485b63ad33c6f9885963d8ffd9c65152116e3f2fa51b135947ee51e06",
+      "source_git_blob_sha": "4dc42ec45ca66f71992769aff33245e524d53421",
+      "source_git_mode": "100644",
+      "bytes": 3936
+    },
+    {
+      "source_path": "scripts/lib/security.py",
+      "sha256": "2ef7be0bcdab98190f77aeac639de99f810d654f56d693e5359014b9274f44c5",
+      "source_git_blob_sha": "d5d00f3c5f004b87589a383e653265abdae8e51d",
+      "source_git_mode": "100644",
+      "bytes": 691
+    },
+    {
+      "source_path": "scripts/lib/session_preflight.py",
+      "sha256": "bdb3090389ad188c9c6f83a6741198c2690b67b2b152f465c2c3a1b41983ec60",
+      "source_git_blob_sha": "faf7c7dc2cf79ec6451b13254aeab97388debcd1",
+      "source_git_mode": "100644",
+      "bytes": 35483
+    },
+    {
+      "source_path": "scripts/lib/verification.py",
+      "sha256": "4eeff2a0164d872c97412415c63b37a2737a759a1dc90163f9cd6850ec091c5b",
+      "source_git_blob_sha": "26d3240247eb2793d6e8c38cfc2c30f756ef8aca",
+      "source_git_mode": "100644",
+      "bytes": 6154
+    },
+    {
+      "source_path": "scripts/paper_scraper.py",
+      "sha256": "427f7dda943076b1c9e58ffbd5f07a5fd26dcf2ee862a3e25726d243b58bbb42",
+      "source_git_blob_sha": "d35d5571426ff9c272d73e466bc6bde590884740",
+      "source_git_mode": "100644",
+      "bytes": 15608
+    },
+    {
+      "source_path": "scripts/providers/__init__.py",
+      "sha256": "b08805297c8ffe9add0d45547f93f5dfc0a2e44f2594ff2bc60cb41140a1a9d1",
+      "source_git_blob_sha": "04341a3d18ec84c9822dc89717d95d5a28047018",
+      "source_git_mode": "100644",
+      "bytes": 1366
+    },
+    {
+      "source_path": "scripts/providers/base.py",
+      "sha256": "fb5ede9689f12782dbd85d78541687a1470825f50e519497543595ef167b41e0",
+      "source_git_blob_sha": "85162be3cfef58cdfc5c2c2680370a8e787332da",
+      "source_git_mode": "100644",
+      "bytes": 48066
+    },
+    {
+      "source_path": "scripts/providers/cnki.py",
+      "sha256": "6379c31169eae3961639b5961f98677095a6417e92752ee290c1cf8dab88a529",
+      "source_git_blob_sha": "847a1f90a219c4e96723e6b93427419788c9d859",
+      "source_git_mode": "100644",
+      "bytes": 320
+    },
+    {
+      "source_path": "scripts/providers/generic.py",
+      "sha256": "ebcda445c769e84c4dff540245778240f77f7fd2325a8c0f0f34e375eae7a313",
+      "source_git_blob_sha": "3665ca0450782723d628674d9556a9e596b984c2",
+      "source_git_mode": "100644",
+      "bytes": 104
+    },
+    {
+      "source_path": "scripts/providers/ieee.py",
+      "sha256": "f67fc2579fea49716cf077723db2e9922eadab5dd23d61cb59bc48be9356f884",
+      "source_git_blob_sha": "2ec16e7309ee010bab987e334671bf3d7afc198e",
+      "source_git_mode": "100644",
+      "bytes": 933
+    },
+    {
+      "source_path": "scripts/providers/informs.py",
+      "sha256": "2901e0cdfc15f316ff300d601144db8c8f0d62d0ca5023df52715af5ef59b90e",
+      "source_git_blob_sha": "26361c6df2458914fffa88b7a282333f19de7d28",
+      "source_git_mode": "100644",
+      "bytes": 468
+    },
+    {
+      "source_path": "scripts/providers/sciencedirect.py",
+      "sha256": "352fdce2bfab1ecbfef0691e568fd3d8ff057342d29340283b55823a4e470a2e",
+      "source_git_blob_sha": "eadb682431ed67ec858b2b8e211d071728d789fc",
+      "source_git_mode": "100644",
+      "bytes": 6638
+    },
+    {
+      "source_path": "scripts/providers/springer.py",
+      "sha256": "efe0aebdd2e55b0bff243365d45934b71a9c6b9fe114c72e343e5278af518f3e",
+      "source_git_blob_sha": "3767100f1749dbef2cfd374a65e851b921a2a398",
+      "source_git_mode": "100644",
+      "bytes": 678
+    },
+    {
+      "source_path": "scripts/providers/wiley.py",
+      "sha256": "4e59553f6eeed1fb6eca06afd331effdebfe0366dc377f39640859c3e4bc5a97",
+      "source_git_blob_sha": "8a49f2fd9cd72a8e5356e9e865363c3e60ce0716",
+      "source_git_mode": "100644",
+      "bytes": 640
+    },
+    {
+      "source_path": "scripts/report_retrieval.py",
+      "sha256": "5dac56bd1ab04a528fa2738483173f0a1d3f2cb5bb84cb5f24f5db6069b3e30d",
+      "source_git_blob_sha": "495a155c4a057075488d9be23b0b734628667336",
+      "source_git_mode": "100644",
+      "bytes": 24181
+    },
+    {
+      "source_path": "scripts/session_preflight.py",
+      "sha256": "35401b99c8a5b6bc251caacde3826946712ab41db2eb19cf7aa9e154f0d8809b",
+      "source_git_blob_sha": "c441ff396b1c5cd87fd2f7b514b7fb964fb13a81",
+      "source_git_mode": "100644",
+      "bytes": 2665
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,122 @@
+{
+  "id": "mk502802788-droid/nature-skills@8d674eb50454d4b49d3e0be625a121ad4863840b:skills/nature-citation/SKILL.md",
+  "repository": "mk502802788-droid/nature-skills",
+  "source_url": "https://github.com/mk502802788-droid/nature-skills/blob/8d674eb50454d4b49d3e0be625a121ad4863840b/skills/nature-citation/SKILL.md",
+  "source_path": "skills/nature-citation/SKILL.md",
+  "source_commit": "8d674eb50454d4b49d3e0be625a121ad4863840b",
+  "retrieved_at": "2026-11-04T16:12:54.289064+00:00",
+  "source_git_blob_sha": "866cb206554619d49e667848aa78079abc184c50",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "nature-citation",
+  "description": "Add strict Nature/CNS citations to manuscript text by splitting long passages into citable segments, searching only accepted flagship and subjournal titles from Nature Portfolio, the AAAS Science family, and Cell Press, filtering by publication time range, and exporting one reference-manager-ready output by default. Use this skill whenever the user asks to input text and automatically get references, add citations to a paragraph/manuscript, find Nature-series or CNS support for statements, create text-to-reference correspondence, \"分段引用\", \"自动给出引用\", \"Nature系列引用\", \"CNS及子刊\", \"支撑文献\", \"补引用\", \"找引用\", or export EndNote/RIS/ENW/Zotero RDF. Also trigger on general academic-writing citation needs even without the word \"Nature\", such as adding references while writing a paper, finding sources/literature for a claim, building a reference list, citation/referencing for academic writing, and Chinese phrasings like 学术写作引用、写论文加引用、写paper找文献、加参考文献、配文献、引用文献、文献支撑.",
+  "sha256": "58928bef2e20b3501eb87bbe0065d1096e359e65e079faac78c93ff5e7779afc",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/mk502802788-droid/nature-skills/8d674eb50454/skills/nature-citation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-citation/README.md",
+      "sha256": "c8eb57c4c6b072182f8dbb2ee298affde4a2ad1f23109214ba54fe5b6e2742fa",
+      "source_git_blob_sha": "c27b319e79b7e6fd64d5d1233ad0346e75bf92b1",
+      "source_git_mode": "100644",
+      "bytes": 1863
+    },
+    {
+      "source_path": "skills/nature-citation/README_EN.md",
+      "sha256": "ab69e0fc09b77cc9a212f7ae0e6ad24008e59c15c4e688df9380c0f8c4422646",
+      "source_git_blob_sha": "c01090454981169f4f305e6d3e9bdc2693c7c895",
+      "source_git_mode": "100644",
+      "bytes": 1985
+    },
+    {
+      "source_path": "skills/nature-citation/evals/evals.json",
+      "sha256": "0bc4a6ffe5186ead61502df34190d57bee27b0b6094f70eefdcb507f519c8b15",
+      "source_git_blob_sha": "f6a39f1c62fa8d5cb7ff50b04d8c0739d506160b",
+      "source_git_mode": "100644",
+      "bytes": 1854
+    },
+    {
+      "source_path": "skills/nature-citation/manifest.yaml",
+      "sha256": "db876914e764c29a65f2f2eca4378af6a65d6ff227f22ebe5d0dd371f53aee73",
+      "source_git_blob_sha": "bd37a8aface0e4a98065688427ba9b1501c5ab9d",
+      "source_git_mode": "100644",
+      "bytes": 1648
+    },
+    {
+      "source_path": "skills/nature-citation/references/journal-scope.md",
+      "sha256": "5c591ab2580bfc42e0cb44445149be994aafe7a99162eb025ac533998b36eec9",
+      "source_git_blob_sha": "9fa6240c97036aed0a1caba8641646c8c5f496ab",
+      "source_git_mode": "100644",
+      "bytes": 2152
+    },
+    {
+      "source_path": "skills/nature-citation/references/ris-endnote.md",
+      "sha256": "1d8358eb4af0826742b8693b951f64d9a1bfac1b195c0d77d0db7c849a88ca1c",
+      "source_git_blob_sha": "d3ee7068675221e1666c6a492867494754db73b7",
+      "source_git_mode": "100644",
+      "bytes": 2068
+    },
+    {
+      "source_path": "skills/nature-citation/references/script-usage.md",
+      "sha256": "8e10cad84193d0c83666ca39fb51879556ecbf69cd5ece7d1feb18c040a7707d",
+      "source_git_blob_sha": "9d7e7455f5ace18e047a2c697f8474334acd984d",
+      "source_git_mode": "100644",
+      "bytes": 3271
+    },
+    {
+      "source_path": "skills/nature-citation/references/search-strategy.md",
+      "sha256": "6d71658fa005b07895a8120c218dffe851314c45fcc5980caa9c79a79b58ba7d",
+      "source_git_blob_sha": "e11e907ead0816043175dc84f0750e6da17755b1",
+      "source_git_mode": "100644",
+      "bytes": 2952
+    },
+    {
+      "source_path": "skills/nature-citation/scripts/nature_citation.py",
+      "sha256": "7e1b729fc98e76f8f47ce860cd29821d044f40a81e9703e9473c3da909bf27cc",
+      "source_git_blob_sha": "0140e3673d8bd9fdf418c461f1a6f61ab0c2ddea",
+      "source_git_mode": "100644",
+      "bytes": 70621
+    },
+    {
+      "source_path": "skills/nature-citation/static/core/chinese-mode.md",
+      "sha256": "bd96a0bb93e42209def50af56d09a8deff0618847e8f9ddce96196421f5ca9c6",
+      "source_git_blob_sha": "db50837e6b9bea55ea4351b3eaa847e842f57621",
+      "source_git_mode": "100644",
+      "bytes": 767
+    },
+    {
+      "source_path": "skills/nature-citation/static/core/principles.md",
+      "sha256": "f47358cc1389b7da9b3783aefbd8361ea448c24144728595417b5f595a8f86db",
+      "source_git_blob_sha": "57da9a1988b819ba29ed5da79ea87d95a84c8afa",
+      "source_git_mode": "100644",
+      "bytes": 3079
+    },
+    {
+      "source_path": "skills/nature-citation/static/core/workflow.md",
+      "sha256": "5617471bf3c52decdfd5a39abbe3d6e1385eed591ce39a020aac5f303d6dc3c4",
+      "source_git_blob_sha": "a1d2ac68736570dd58af175f1f407b162e527556",
+      "source_git_mode": "100644",
+      "bytes": 5469
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

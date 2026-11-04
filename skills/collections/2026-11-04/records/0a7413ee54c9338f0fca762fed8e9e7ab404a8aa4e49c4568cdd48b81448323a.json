@@ -1,0 +1,77 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:business-operations/skills/knowledge-ops/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/business-operations/skills/knowledge-ops/SKILL.md",
+  "source_path": "business-operations/skills/knowledge-ops/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T14:50:01.539777+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge-ops",
+  "description": "Use when writing, checking or cleaning up SOPs and runbooks. Generates them with sop_generator.py, checks 5W2H completeness and links with runbook_validator.py and ingests an existing knowledge base with kb_ingester.py.",
+  "sha256": "219052a419506699ac72da7761ce8c95448df431f28084db04109b5202d33546",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/business-operations/skills/knowledge-ops/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "business-operations/skills/knowledge-ops/assets/runbook_template.md",
+      "sha256": "98badbe8ed0a609e0cdda2a0247c2baa14898e0ab7d03432851ef185d45d4049"
+    },
+    {
+      "source_path": "business-operations/skills/knowledge-ops/assets/sop_template.md",
+      "sha256": "8011cb9cdb174c534c6ab7ab7e2735de2056d94641aa7b762b2535903c90eb4f"
+    },
+    {
+      "source_path": "business-operations/skills/knowledge-ops/references/5w2h_sop_canon.md",
+      "sha256": "89038df69c0d591f91df5f17faf99c3b3953e673feba0c5acb1caa43a6916059"
+    },
+    {
+      "source_path": "business-operations/skills/knowledge-ops/references/kb_hygiene_anti_patterns.md",
+      "sha256": "172ec9c146b2eb734a01f649a824671ada463b0ef0d976d885351350d76c69f4"
+    },
+    {
+      "source_path": "business-operations/skills/knowledge-ops/references/runbook_canon.md",
+      "sha256": "90599a3aed933751bc94d7e29febf7681520fe2d97459e7904dd57d555ebf7a3"
+    },
+    {
+      "source_path": "business-operations/skills/knowledge-ops/scripts/kb_ingester.py",
+      "sha256": "0d62d690533294937bdda72c06d5e24d9cb157eed53924a1cb265d72934f7ff5"
+    },
+    {
+      "source_path": "business-operations/skills/knowledge-ops/scripts/runbook_validator.py",
+      "sha256": "385fa0a7bb6d4fe3535411f4c6f4a4cf9c375baceba179f6e1dde60d0f055128"
+    },
+    {
+      "source_path": "business-operations/skills/knowledge-ops/scripts/sop_generator.py",
+      "sha256": "0065d5f7c3ec358442a25e5ef13e796b6f51ddac73c28f796671ad90abe9961b"
+    }
+  ],
+  "source_git_blob_sha": "a667b365d45b5ef950c941239328a785c3cdb729",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

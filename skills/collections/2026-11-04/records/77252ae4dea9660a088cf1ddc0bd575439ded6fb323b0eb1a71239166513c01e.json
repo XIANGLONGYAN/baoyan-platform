@@ -1,0 +1,61 @@
+{
+  "id": "Pitkil/MySkills@9b42b4bc5d8df224eee816cbf08f0a606df85bab:collections/video-paper-workflow/ai-research-skills/10-optimization/flash-attention/SKILL.md",
+  "repository": "Pitkil/MySkills",
+  "source_url": "https://github.com/Pitkil/MySkills/blob/9b42b4bc5d8df224eee816cbf08f0a606df85bab/collections/video-paper-workflow/ai-research-skills/10-optimization/flash-attention/SKILL.md",
+  "source_path": "collections/video-paper-workflow/ai-research-skills/10-optimization/flash-attention/SKILL.md",
+  "source_commit": "9b42b4bc5d8df224eee816cbf08f0a606df85bab",
+  "retrieved_at": "2026-11-04T17:23:22.534340+00:00",
+  "source_git_blob_sha": "b8a7245efc973e81e7d932e0aa848f95fdc80ec2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "collections/video-paper-workflow/ai-research-skills/10-optimization/flash-attention/references/algorithm.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "collections/video-paper-workflow/ai-research-skills/10-optimization/flash-attention/references/advanced-features.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "optimizing-attention-flash",
+  "description": "Optimizes transformer attention with Flash Attention for 2-4x speedup and 10-20x memory reduction. Use when training/running transformers with long sequences (>512 tokens), encountering GPU memory issues with attention, or need faster inference. Supports PyTorch native SDPA, flash-attn library, H100 FP8, and sliding window attention.",
+  "sha256": "e0c1da83766332e0f3db4bcca954c3a70be399632758dcec2680aa82e236438d",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "collections/video-paper-workflow/ai-research-skills/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Pitkil/MySkills/9b42b4bc5d8d/collections/video-paper-workflow/ai-research-skills/10-optimization/flash-attention/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/10-optimization/flash-attention/references/benchmarks.md",
+      "sha256": "264ff3060af824c32f7a6e3c0e0208c38646c728b2292fb35ede923a38d60b6b",
+      "source_git_blob_sha": "f798a6dda35d41662b32a42f045dfc5e288f797b",
+      "source_git_mode": "100644",
+      "bytes": 7129
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/10-optimization/flash-attention/references/transformers-integration.md",
+      "sha256": "89ebe8e20756ee218103a1144d4682e960a0faa07870c2588530bc8d26c441a1",
+      "source_git_blob_sha": "48736755d5d01849127cec8af5f5b4a078de5900",
+      "source_git_mode": "100644",
+      "bytes": 7427
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

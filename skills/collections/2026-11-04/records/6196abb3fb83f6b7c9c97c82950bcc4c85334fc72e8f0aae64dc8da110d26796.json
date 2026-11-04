@@ -1,0 +1,74 @@
+{
+  "id": "aaron-he-zhu/aaron-marketing-skills@9c0598510f283625f82c981225253b349a05f1d9:social/observe/social-pulse-monitor/SKILL.md",
+  "repository": "aaron-he-zhu/aaron-marketing-skills",
+  "source_url": "https://github.com/aaron-he-zhu/aaron-marketing-skills/blob/9c0598510f283625f82c981225253b349a05f1d9/social/observe/social-pulse-monitor/SKILL.md",
+  "source_path": "social/observe/social-pulse-monitor/SKILL.md",
+  "source_commit": "9c0598510f283625f82c981225253b349a05f1d9",
+  "retrieved_at": "2026-11-04T17:24:17.518263+00:00",
+  "source_git_blob_sha": "766c4f8e4dd1556fe82dd9b06d97f668672405f0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3067,
+  "discovery_origins": [
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "social-pulse-monitor",
+  "description": "Use when the user asks to \"monitor brand mentions\", \"set up social listening\", \"did anything spike about us this week\", or \"watch these accounts for buying triggers\"; runs always-on keyless listening — a versioned listening-query architecture (brand variants incl. misspellings and 中文 names, exclusion terms, per-source syntax for HN Algolia / Bluesky / GDELT / Tavily), a mention sweep with six-class triage (crisis / bug / lead / praise / question / spam) each routed with an SLA, a 7-day rolling baseline with spike flags (the crisis trigger input), a B2B trigger watchlist (funding / hiring / launch signals), and an explicit coverage disclosure where X/IG/TikTok/LinkedIn/小红书 numbers are proxy-labeled, never Measured. Not for launch-window telemetry (T-0→T+30 rank and review polling) — use launch-monitor. 舆情监听/品牌提及监测/基线突刺/触发信号",
+  "sha256": "bde5c77af3334f9a35d7735fa0ca7a61fee8fb0274788884335bbedb6bb97672",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "launch/prove/launch-monitor/SKILL.md",
+    "protocol/channel-registry/SKILL.md",
+    "social/host/crisis-response-planner/SKILL.md",
+    "social/host/engagement-inbox-manager/SKILL.md",
+    "social/host/social-quality-auditor/SKILL.md",
+    "social/host/social-selling-planner/SKILL.md",
+    "social/observe/share-of-voice-tracker/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/aaron-he-zhu/aaron-marketing-skills/9c0598510f28/social/observe/social-pulse-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "CONNECTORS.md",
+      "sha256": "68001b6af3f0fdf15f4110f7db7a09b557c5ffbc35553d59a93e78289f953809",
+      "source_git_blob_sha": "237af94597c19013e985c47b642566e6f906de1b",
+      "source_git_mode": "100644",
+      "bytes": 58308
+    },
+    {
+      "source_path": "SECURITY.md",
+      "sha256": "324743c5bf447d990888f816fbe286ac8953d28401f8f02d199ceb08f4852720",
+      "source_git_blob_sha": "0c8a79aa701b9b155a9286d62dcdf7d1b045a717",
+      "source_git_mode": "100644",
+      "bytes": 25720
+    },
+    {
+      "source_path": "references/echo-benchmark.md",
+      "sha256": "a685aab57c6d3278067e1be97ce9b5ca879f54d7f59b4a32ed4bc2b09cbbbfc3",
+      "source_git_blob_sha": "114b442b02a3f16930d512c43a5cff77dc167d89",
+      "source_git_mode": "100644",
+      "bytes": 9371
+    },
+    {
+      "source_path": "references/skill-contract.md",
+      "sha256": "9e6ef5e4e51a46bcb5335d453bf1d448f150a3ac2358554f67dd156eac26b0ff",
+      "source_git_blob_sha": "83f23fa37f0194d05460ca8f22dff775d7f20ed5",
+      "source_git_mode": "100644",
+      "bytes": 15927
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

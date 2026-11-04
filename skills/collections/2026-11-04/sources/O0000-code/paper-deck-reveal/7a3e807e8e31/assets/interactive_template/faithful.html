@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验 · 完整流程（被试视角）</title>
+<!-- ============================================================================
+     FAITHFUL interaction template — 还原被试当年真正用的程序本身（不是"讲实验"的可视化）。
+     ★ 动手前先读 references/interactive_components.md §0「根本视角」。一票否决式自检：
+       「被试当年在屏幕上看得到这个吗？」看不到→不进程序。由此：
+       - 纯被试第一人称、零旁白（绝无"你将作为被试 / 室内设置 / 实验员在身后"这类第三方解释）；
+       - 结果永不进程序（I-2，无任何模式例外——结果归结果页）；
+       - 一切说明 / 方法学 / 标签 / 版权声明 / 效价界定 → 移到观众层（设计页 / slide 小注 / 备注），
+         刺激卡上只放干净材料、不渲染条件名或"非原刺激"标；
+       - 删到不能再删；动画极简（选中只用红框，无悬浮上浮 / 阴影 / 花哨过渡）。
+     行为选择范式（看两图选一张→放大看）可参考随本 skill 分发的参考实现 `faithful_choice.html`。
+
+     Copy this file into the deck's interactive/ folder, rename per experiment, and fill the
+     DECK_STIMULI data file (via scripts/extract_stimuli.py — never type sensitive bodies here).
+     - @import "../tokens.css": colors/fonts come from the ONE source of truth, NEVER re-typed.
+     - speaker_sync.js + iframe_nav.js give it dual-screen + boundary paging.
+     See references/interactive_components.md (the why) and render_qa.md (the checks).
+     ============================================================================ -->
+
+<!-- local fonts — offline, file:// safe, no remote dependencies -->
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<!-- real stimuli, externalized for content safety (I-4); loads BEFORE the main script.
+     ★ ONE stimuli file PER interaction, UNIQUELY named — rename the placeholder below to match
+       THIS interaction (e.g. _stimuli_exp1.js) and point extract_stimuli.py --out at the same name.
+       A deck with multiple interactions must NOT let two of them share interactive/_stimuli.js.
+     It must define window.DECK_STIMULI. -->
+<script src="_stimuli_REPLACE.js"></script>
+
+<style>
+  /* ── deck design tokens: the single source of truth. NEVER re-type --accent here. ── */
+  @import "../tokens.css";
+
+  :root{
+    /* Interaction-chrome tokens — these are NOT deck-wide, so they live here, after the
+       import. Tune px freely; keep it ONE scale for the whole interaction (the ironclad rule). */
+    --fs-hero:26px;   /* step-1 centered framing instruction — the one focus-hero per screen */
+    --fs-title:22px;  /* screen sub-title (measure / QC), weight 600 */
+    --fs-body:19px;   /* stimulus body + question stems — strictly the same size */
+    --fs-label:13px;  /* secondary label / kicker / construct name */
+    --fs-note:12px;   /* footnote / source / scale anchor */
+    --dot:44px;       /* likert dot diameter */
+
+    --surface-2:#F4F4F2;                 /* slightly deeper surface for segmented controls */
+    --accent-line:color-mix(in srgb, var(--accent) 22%, white);  /* derived from --accent, no new hue */
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s6:48px;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--font-text); font-size:16px; letter-spacing:.005em;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    height:100%; overflow:hidden;
+  }
+  i,em{ font-style:italic; }
+
+  /* whole-page grid: top bar / body / bottom nav, shared left-right margins */
+  .stage{ height:100%; display:flex; flex-direction:column; padding:24px 56px 20px; gap:20px; }
+
+  /* ── top bar = unified chrome: step indicator (left) | controls (right) ── */
+  .topbar{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:24px;
+    padding-bottom:16px; border-bottom:1px solid var(--line);
+  }
+  .steps{ display:flex; align-items:center; }
+  .steps .stp{
+    display:flex; align-items:center; gap:9px;
+    font-family:var(--font-cn); font-size:var(--fs-label); color:var(--ink-3);
+    letter-spacing:.01em; white-space:nowrap; transition:color .25s ease;
+  }
+  .steps .stp .num{
+    width:21px; height:21px; flex:0 0 auto; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line-2); background:var(--bg);
+    font-family:var(--font-latin); font-size:11.5px; font-weight:600; color:var(--ink-3); line-height:1;
+    transition:background .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .steps .stp.on{ color:var(--ink); }
+  .steps .stp.on .num{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .steps .stp.done .num{ background:var(--ink); border-color:var(--ink); color:#fff; }
+  .steps .sep{ width:16px; height:1px; background:var(--line-2); margin:0 9px; flex:0 0 auto; transition:background .25s ease; }
+  .steps .sep.done{ background:var(--ink-3); }
+
+  .controls{ display:flex; align-items:center; gap:22px; }
+  .ctrl{ display:flex; align-items:center; gap:11px; }
+  .ctrl .clabel{ font-family:var(--font-cn); font-size:11px; color:var(--ink-3); letter-spacing:.14em; white-space:nowrap; }
+
+  /* segmented control — used by BOTH a trial selector and a "toggle"-type manipulation */
+  .seg{ display:inline-flex; padding:3px; border:1px solid var(--line-2); border-radius:999px; background:var(--surface-2); gap:2px; }
+  .seg button{
+    appearance:none; cursor:pointer; background:transparent; border:none;
+    font-family:var(--font-cn); font-size:13.5px; color:var(--ink-2);
+    padding:7px 15px; border-radius:999px; letter-spacing:.01em; line-height:1; white-space:nowrap;
+    transition:background .26s cubic-bezier(.16,1,.3,1), color .26s ease, box-shadow .26s ease;
+  }
+  .seg button:hover{ color:var(--ink); }
+  .seg.sel-trial button.on{ background:var(--bg); color:var(--ink); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.07); }
+  .seg.manip button{ padding:7px 19px; font-size:14px; }
+  .seg.manip button.on{ background:var(--accent); color:#fff; font-weight:600; box-shadow:0 1px 4px color-mix(in srgb, var(--accent) 24%, transparent); }
+
+  /* ── body: stacked scenes ── */
+  .body{ flex:1 1 auto; min-height:0; position:relative; }
+  .scene{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    opacity:0; pointer-events:none;
+    transition:opacity .26s ease, transform .26s cubic-bezier(.16,1,.3,1); transform:translateY(8px);
+  }
+  .scene.on{ opacity:1; pointer-events:auto; transform:none; }
+
+  /* STEP framing (centered hero) */
+  .framing{ align-items:center; justify-content:center; text-align:center; }
+  .frametext{
+    max-width:32ch; margin:0; font-family:var(--font-cn); font-size:var(--fs-hero);
+    line-height:1.5; color:var(--ink); font-weight:400; letter-spacing:.004em;
+  }
+  .frametext b{ color:var(--accent-deep); font-weight:600; }
+
+  /* STEP stimulus — text reading card (stimulus.kind:"text") */
+  .reading{ display:flex; flex-direction:column; min-height:0; gap:var(--s2); }
+  .reading .rmeta{ flex:0 0 auto; display:flex; align-items:baseline; justify-content:space-between; gap:18px; }
+  .reading .asnow{ font-family:var(--font-cn); font-size:var(--fs-label); color:var(--ink-2); letter-spacing:.01em; }
+  .reading .asnow b{ color:var(--accent-deep); font-weight:600; }
+  .reading .rsrc{ font-family:var(--font-latin); font-size:var(--fs-note); color:var(--ink-3); white-space:nowrap; }
+  .card{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .textscroll{ flex:1 1 auto; min-height:0; overflow:auto; scrollbar-gutter:stable; padding:30px 46px; }
+  .textscroll::-webkit-scrollbar{ width:9px; }
+  .textscroll::-webkit-scrollbar-thumb{ background:var(--line-2); border-radius:99px; border:3px solid var(--surface); }
+  .bodytext p{ font-family:var(--serif-read,"Fraunces","Georgia",serif); font-size:var(--fs-body); line-height:1.85; color:var(--ink); margin:0 0 1.05em; text-align:justify; }
+  .bodytext p:last-child{ margin-bottom:0; }
+
+  /* STEP stimulus — real image hero (stimulus.kind:"image") */
+  .imagewrap{ flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; }
+  .imagewrap img{ max-width:100%; max-height:100%; object-fit:contain; border-radius:12px; border:1px solid var(--line); }
+  .imagewrap .ph{ /* honest placeholder when an image is copyright-blocked (I-3) */
+    max-width:60ch; text-align:center; font-family:var(--font-cn); font-size:var(--fs-note);
+    color:var(--ink-3); line-height:1.7; padding:40px; border:1px dashed var(--line-2); border-radius:12px;
+  }
+
+  /* STEP measure — likert (measures kind:"likert") */
+  .measure{ display:flex; flex-direction:column; min-height:0; }
+  .measure .mtitle{ flex:0 0 auto; font-family:var(--font-cn); font-size:var(--fs-title); color:var(--ink); font-weight:600; margin:0; }
+  .qlist{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:30px; }
+  .qitem{ display:flex; flex-direction:column; gap:15px; }
+  .qitem .qtxt{ font-family:var(--font-cn); font-size:var(--fs-body); line-height:1.5; color:var(--ink); font-weight:500; }
+  .qitem .qtxt .em{ color:var(--accent-deep); font-weight:600; }
+  .likert{ display:flex; align-items:center; gap:18px; }
+  .likert .anchor{ font-family:var(--font-cn); font-size:var(--fs-note); color:var(--ink-2); width:62px; flex:0 0 auto; line-height:1.3; }
+  .likert .anchor .n{ font-family:var(--font-latin); font-weight:700; color:var(--ink-3); font-size:11px; margin-right:.4em; }
+  .likert .anchor.lo{ text-align:right; }
+  .scale{ display:flex; gap:14px; flex:0 0 auto; }
+  .scale button{
+    appearance:none; cursor:pointer; width:var(--dot); height:var(--dot); border-radius:50%;
+    border:1.5px solid var(--line-2); background:var(--bg);
+    font-family:var(--font-latin); font-variant-numeric:tabular-nums; font-size:17px; color:var(--ink-2); font-weight:500;
+    transition:background .16s ease, border-color .16s ease, color .16s ease, transform .12s cubic-bezier(.16,1,.3,1);
+  }
+  .scale button:hover{ border-color:var(--accent); color:var(--accent-deep); }
+  .scale button:active{ transform:scale(.93); }
+  .scale button.sel{ background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; transform:scale(1.04); }
+
+  /* STEP measure — forced-choice (measures kind:"forced-choice") */
+  .choices{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:14px; max-width:60ch; }
+  .opt{
+    appearance:none; cursor:pointer; text-align:left; display:flex; align-items:center; gap:13px;
+    padding:15px 18px; border:1.5px solid var(--line-2); border-radius:11px; background:var(--bg);
+    font-family:var(--font-cn); font-size:16px; color:var(--ink); line-height:1.4;
+    transition:border-color .18s ease, background .18s ease;
+  }
+  .opt .mark{ width:18px; height:18px; flex:0 0 auto; border-radius:50%; border:1.5px solid var(--ink-4,#BFBFBF); position:relative; transition:border-color .18s ease; }
+  .opt:hover{ border-color:var(--ink-3); }
+  .opt.sel{ border-color:var(--accent); background:var(--accent-tint); }
+  .opt.sel .mark{ border-color:var(--accent); }
+  .opt.sel .mark::after{ content:""; position:absolute; inset:3px; border-radius:50%; background:var(--accent); }
+
+  /* STEP qc (optional — only rendered if a measure has kind:"qc") */
+  .qc{ display:flex; flex-direction:column; min-height:0; }
+  .qc .qctitle{ font-family:var(--font-cn); font-size:var(--fs-title); color:var(--ink); font-weight:600; margin:0; }
+  .qc .honest{ flex:0 0 auto; margin:13px 0 20px; padding:14px 18px; background:var(--surface-2); border-radius:10px; font-family:var(--font-cn); font-size:var(--fs-note); line-height:1.65; color:var(--ink-2); }
+  .qc .honest b{ color:var(--ink); font-weight:600; }
+  .qc .honest .ex{ color:var(--accent-deep); font-weight:600; }
+
+  /* ── bottom nav ── */
+  .foot{ flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:20px; padding-top:4px; }
+  .nav{
+    appearance:none; cursor:pointer; background:var(--bg); border:1px solid var(--line-2); border-radius:999px;
+    font-family:var(--font-cn); font-size:14.5px; color:var(--ink-2); padding:11px 24px;
+    display:inline-flex; align-items:center; gap:.5em; line-height:1;
+    transition:background .2s ease, border-color .2s ease, color .2s ease, transform .12s ease;
+  }
+  .nav:hover:not([disabled]){ border-color:var(--accent); color:var(--accent-deep); }
+  .nav[disabled]{ opacity:.34; cursor:default; }
+  .nav .ar{ font-family:var(--font-latin); font-size:16px; line-height:1; }
+  .nav.next{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .nav.next:hover:not([disabled]){ background:var(--accent-deep); color:#fff; }
+  .nav.next[disabled]{ background:var(--bg); border-color:var(--line-2); color:var(--ink-3); }
+  .hint{ font-family:var(--font-cn); font-size:var(--fs-note); color:var(--ink-3); text-align:center; flex:1 1 auto; }
+  .hint b{ color:var(--accent); font-weight:600; }
+
+  .seg button:focus-visible, .scale button:focus-visible, .opt:focus-visible, .nav:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation-duration:.001ms!important; transition-duration:.001ms!important; scroll-behavior:auto!important; } }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="topbar">
+      <div class="steps" id="steps" aria-label="流程步骤"></div>
+      <div class="controls" id="controls"></div>
+    </div>
+    <div class="body" id="sceneHost"></div>
+    <div class="foot">
+      <button class="nav prev" id="btnPrev"><span class="ar">←</span>上一步</button>
+      <div class="hint" id="hint"></div>
+      <button class="nav next" id="btnNext">下一步<span class="ar">→</span></button>
+    </div>
+  </div>
+
+<script src="../assets/interactive_template/speaker_sync.js"></script>
+<script src="../assets/interactive_template/iframe_nav.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* ============================================================================
+     FAITHFUL driver — reads window.DECK_STIMULI declaratively, builds the timeline
+     from trials + manipulations[] + stimulus.kind + measures[]. NO results are shown
+     (mode must be "faithful"). Adapt the per-paper bits in the DATA file, not here.
+     ============================================================================ */
+  var DATA = window.DECK_STIMULI || { meta:{}, trials:[], measures:[] };
+  if ((DATA.meta && DATA.meta.mode) !== "faithful" && DATA.meta && DATA.meta.mode) {
+    // mode is always "faithful" — the only interaction model (§0). The old "experiential"
+    // reveal-the-results mode is deprecated/removed; set meta.mode:"faithful".
+    console.warn("[faithful] meta.mode should be \"faithful\" (the only model) — got: " + DATA.meta.mode);
+  }
+  var TRIALS   = DATA.trials   || [];
+  var MEASURES = DATA.measures || [];          // e.g. [{kind:"likert", items:[…]}, {kind:"qc", …}]
+  var DECK_ID  = (DATA.meta && DATA.meta.deck) || "deck";
+  var MODE     = (DATA.meta && DATA.meta.mode) || "faithful";
+  var SYNC_ID  = (DATA.meta && DATA.meta.syncId) || "faithful";
+  var CHANNEL  = (DATA.meta && DATA.meta.channel) || (DECK_ID + "-sync");
+
+  /* ── CONTRACT: expose the runtime mode + sync channel to the DOM so render_qa.mjs can
+     read them by penetrating the iframe (body.dataset.mode / body.dataset.syncChannel),
+     instead of guessing from source-grep. mode decides which leak-guard bucket the QA runs
+     (faithful → "never show results"); syncChannel names the BroadcastChannel for the dual-
+     screen mirror test. These datasets ARE the verification interface — keep them in sync
+     with MODE/CHANNEL above. ── */
+  document.body.dataset.mode = MODE;
+  document.body.dataset.syncChannel = CHANNEL;
+
+  /* ---- state (independent of DOM, so re-render never drops answers) ---- */
+  var trialIdx = 0;                            // which trial (selector index)
+  var armSel = {};                             // {manipKey: armId} current arm per toggle-manipulation
+  var step = 0;                                // 0 framing … then one step per measure
+  var answers = {};                            // {measureIdx: value|array}
+
+  // steps = [framing, stimulus] + one per measure
+  function buildStepPlan(){
+    var plan = ["framing", "stimulus"];
+    MEASURES.forEach(function(m, i){ plan.push({ measure:i, kind:m.kind }); });
+    return plan;
+  }
+  var PLAN = buildStepPlan();
+  var NSTEP = PLAN.length;
+
+  /* ---- declarative helpers ---- */
+  function curTrial(){ return TRIALS[trialIdx] || {}; }
+  function toggleManips(){ return (curTrial().manipulations || []).filter(function(m){ return m.control !== "choice"; }); }
+  function curArm(manip){ return armSel[manip.key] || (manip.arms[0] && manip.arms[0].id); }
+  function armLabel(manip){ var id=curArm(manip); var a=(manip.arms||[]).find(function(x){return x.id===id;}); return a? a.label : ""; }
+
+  /* ---- DOM ---- */
+  var elSteps = document.getElementById("steps");
+  var elControls = document.getElementById("controls");
+  var elHost = document.getElementById("sceneHost");
+  var elPrev = document.getElementById("btnPrev");
+  var elNext = document.getElementById("btnNext");
+  var elHint = document.getElementById("hint");
+
+  /* ---- top step indicator ---- */
+  function stepNames(){
+    var names = ["框定","材料"];
+    MEASURES.forEach(function(m){ names.push(m.label || ({likert:"评定","forced-choice":"选择",qc:"质量控制"}[m.kind] || "测量")); });
+    return names;
+  }
+  function buildSteps(){
+    elSteps.innerHTML="";
+    stepNames().forEach(function(name,i){
+      if(i>0){ var sep=document.createElement("span"); sep.className="sep"; elSteps.appendChild(sep); }
+      var s=document.createElement("span"); s.className="stp";
+      var num=document.createElement("span"); num.className="num"; num.textContent=(i+1);
+      var lb=document.createElement("span"); lb.textContent=name;
+      s.appendChild(num); s.appendChild(lb); elSteps.appendChild(s);
+    });
+  }
+  function paintSteps(){
+    var stps=elSteps.querySelectorAll(".stp"), seps=elSteps.querySelectorAll(".sep");
+    stps.forEach(function(s,i){ s.classList.toggle("on", i===step); s.classList.toggle("done", i<step); });
+    seps.forEach(function(sep,i){ sep.classList.toggle("done", i<step); });
+  }
+
+  /* ---- top controls: trial selector (if >1 trial) + each toggle-manipulation ---- */
+  function buildControls(){
+    elControls.innerHTML="";
+    if(TRIALS.length > 1){
+      var c=ctrlGroup(TRIALS[0].selectorLabel || "材料");
+      var seg=document.createElement("div"); seg.className="seg sel-trial"; seg.setAttribute("role","group");
+      TRIALS.forEach(function(t,i){
+        var b=mkSegBtn(t.selectorName || ("#"+(i+1)), i===trialIdx);
+        b.addEventListener("click", function(){ if(i!==trialIdx){ trialIdx=i; armSel={}; rerender(); sync.broadcast(); } });
+        seg.appendChild(b);
+      });
+      c.appendChild(seg); elControls.appendChild(c);
+    }
+    toggleManips().forEach(function(manip){
+      var c=ctrlGroup(manip.label || manip.key);
+      var seg=document.createElement("div"); seg.className="seg manip"; seg.setAttribute("role","group");
+      (manip.arms||[]).forEach(function(arm){
+        var b=mkSegBtn(arm.label, curArm(manip)===arm.id);
+        b.addEventListener("click", function(){ if(curArm(manip)!==arm.id){ armSel[manip.key]=arm.id; rerender(); sync.broadcast(); } });
+        seg.appendChild(b);
+      });
+      c.appendChild(seg); elControls.appendChild(c);
+    });
+  }
+  function ctrlGroup(label){ var c=document.createElement("div"); c.className="ctrl"; var l=document.createElement("span"); l.className="clabel"; l.textContent=label; c.appendChild(l); return c; }
+  function mkSegBtn(text,on){ var b=document.createElement("button"); b.type="button"; b.textContent=text; if(on) b.classList.add("on"); return b; }
+
+  /* ---- scene builders (one per PLAN entry) ---- */
+  function render(){
+    elHost.innerHTML="";
+    var plan = PLAN[step];
+    var scene;
+    if(plan==="framing")        scene=sceneFraming();
+    else if(plan==="stimulus")  scene=sceneStimulus();
+    else                        scene=sceneMeasure(plan.measure, plan.kind);
+    scene.classList.add("on");
+    elHost.appendChild(scene);
+    paintSteps(); refreshNav(); paintHint();
+  }
+
+  function sceneFraming(){
+    var s=el("div","scene framing");
+    var p=el("p","frametext");
+    // framing text comes from the trial + current arms (data-provided, never invented)
+    p.innerHTML = curTrial().framingHtml || defaultFraming();
+    s.appendChild(p); return s;
+  }
+  function defaultFraming(){
+    // generic, safe template if the trial didn't supply framingHtml
+    var bits = toggleManips().map(function(m){ return "<b>"+armLabel(m)+"</b>"; }).join(" · ");
+    return "接下来你将读到一段材料" + (bits ? "（"+bits+"）" : "") + "——请以被试当年的视角来体验它。";
+  }
+
+  function sceneStimulus(){
+    var t=curTrial(), kind=(t.stimulus && t.stimulus.kind) || "text";
+    if(kind==="image" || kind==="pair-of-images"){
+      var s=el("div","scene reading"); var w=el("div","imagewrap");
+      var paths = kind==="image" ? [t.stimulus.src] : [t.stimulus.a, t.stimulus.b];
+      paths.forEach(function(src){
+        if(src){ var img=document.createElement("img"); img.src=src; img.alt="实验刺激图"; w.appendChild(img); }
+        else { var ph=el("div","ph"); ph.textContent = t.stimulus.placeholder || "该刺激图论文未公开 / 受版权限制——此处以代表条件示意。"; w.appendChild(ph); }
+      });
+      s.appendChild(w); return s;
+    }
+    // text reading card
+    var s2=el("div","scene reading");
+    var meta=el("div","rmeta");
+    var as=el("div","asnow"); as.innerHTML = t.asNowHtml || ""; meta.appendChild(as);
+    var src=el("div","rsrc"); src.textContent = (t.stimulus && t.stimulus.source) || t.source || ""; meta.appendChild(src);
+    var card=el("div","card"); var scroll=el("div","textscroll"); scroll.tabIndex=0;
+    var body=el("div","bodytext");
+    var text = (t.stimulus && t.stimulus.text) || "";
+    String(text).split(/\n\s*\n/).map(function(x){return x.trim();}).filter(Boolean).forEach(function(p){
+      var pe=document.createElement("p"); pe.textContent=p; body.appendChild(pe);
+    });
+    scroll.appendChild(body); card.appendChild(scroll); s2.appendChild(meta); s2.appendChild(card); return s2;
+  }
+
+  function sceneMeasure(mi, kind){
+    var m=MEASURES[mi];
+    if(kind==="qc")            return sceneQC(mi, m);
+    if(kind==="forced-choice") return sceneForcedChoice(mi, m);
+    return sceneLikert(mi, m); // default likert
+  }
+
+  function sceneLikert(mi, m){
+    var s=el("div","scene measure");
+    var title=el("div","mtitle"); title.textContent=m.title||"评定"; s.appendChild(title);
+    var list=el("div","qlist");
+    var items = m.items || [{stem:"请评分"}];
+    if(!Array.isArray(answers[mi])) answers[mi]=items.map(function(){return null;});
+    items.forEach(function(it, qi){
+      var item=el("div","qitem");
+      var qt=el("div","qtxt"); qt.innerHTML = it.stem; item.appendChild(qt);
+      var row=el("div","likert");
+      var lo=el("span","anchor lo"); lo.innerHTML='<span class="n">1</span>'+(it.lo||(m.anchorLo||"完全不"));
+      var sc=el("div","scale");
+      var N=m.points||7;
+      for(var v=1; v<=N; v++){ (function(val){
+        var b=document.createElement("button"); b.type="button"; b.textContent=val;
+        if(answers[mi][qi]===val) b.classList.add("sel");
+        b.addEventListener("click", function(){
+          answers[mi][qi]=val;
+          sc.querySelectorAll("button").forEach(function(x,xi){ x.classList.toggle("sel", xi===val-1); });
+          refreshNav(); sync.broadcast();
+        });
+        sc.appendChild(b);
+      })(v); }
+      var hi=el("span","anchor hi"); hi.innerHTML='<span class="n">'+N+'</span>'+(it.hi||(m.anchorHi||"非常"));
+      row.appendChild(lo); row.appendChild(sc); row.appendChild(hi);
+      item.appendChild(row); list.appendChild(item);
+    });
+    s.appendChild(list); return s;
+  }
+
+  function sceneForcedChoice(mi, m){
+    var s=el("div","scene measure");
+    var title=el("div","mtitle"); title.textContent=m.title||"选择"; s.appendChild(title);
+    var box=el("div","choices");
+    (m.options||[]).forEach(function(o){
+      var b=document.createElement("button"); b.type="button"; b.className="opt"+(answers[mi]===o.key?" sel":""); b.setAttribute("role","radio");
+      var mk=el("span","mark"); var lab=document.createElement("span"); lab.textContent=o.label;
+      b.appendChild(mk); b.appendChild(lab);
+      b.addEventListener("click", function(){
+        answers[mi]=o.key;
+        box.querySelectorAll(".opt").forEach(function(x,xi){ x.classList.toggle("sel", (m.options[xi].key===o.key)); });
+        refreshNav(); sync.broadcast();
+      });
+      box.appendChild(b);
+    });
+    s.appendChild(box); return s;
+  }
+
+  function sceneQC(mi, m){
+    // OPTIONAL step — only present if the data declared a measure with kind:"qc".
+    // QC is a faithful re-creation of the paper's checks; it reports "recorded", never a result.
+    var s=el("div","scene qc");
+    var title=el("div","qctitle"); title.textContent=m.title||"质量控制"; s.appendChild(title);
+    if(m.honestHtml){ var h=el("div","honest"); h.innerHTML=m.honestHtml; s.appendChild(h); }
+    var box=el("div","choices");
+    (m.options||[]).forEach(function(o){
+      var b=document.createElement("button"); b.type="button"; b.className="opt"+(answers[mi]===o.key?" sel":""); b.setAttribute("role","radio");
+      var mk=el("span","mark"); var lab=document.createElement("span"); lab.textContent=o.label;
+      b.appendChild(mk); b.appendChild(lab);
+      b.addEventListener("click", function(){ answers[mi]=o.key; box.querySelectorAll(".opt").forEach(function(x,xi){ x.classList.toggle("sel",(m.options[xi].key===o.key)); }); refreshNav(); sync.broadcast(); });
+      box.appendChild(b);
+    });
+    s.appendChild(box); return s;
+  }
+
+  /* ---- nav / hint ---- */
+  function measureComplete(mi){
+    var a=answers[mi]; var m=MEASURES[mi];
+    if(m.kind==="likert") return Array.isArray(a) && a.every(function(x){return x!==null;});
+    if(m.optional) return true;
+    return a!==undefined && a!==null;
+  }
+  function refreshNav(){
+    elPrev.disabled = (step===0);
+    var plan=PLAN[step], gateOk=true;
+    if(plan && plan.measure!==undefined && MEASURES[plan.measure].requireAnswer!==false) gateOk=measureComplete(plan.measure);
+    elNext.disabled = !gateOk;
+    elNext.innerHTML = (step===NSTEP-1) ? '下一页<span class="ar">→</span>' : '下一步<span class="ar">→</span>';
+  }
+  function paintHint(){
+    var plan=PLAN[step];
+    if(plan==="framing")      elHint.innerHTML='第 1 / '+NSTEP+' 步 · 先读框定指示语';
+    else if(plan==="stimulus")elHint.innerHTML='第 2 / '+NSTEP+' 步 · 阅读这段材料（被试当年所见）';
+    else if(plan.kind==="qc") elHint.innerHTML='仅作质控 · <b>不展示研究结果</b>';
+    else                      elHint.innerHTML='为本题作答（答完可进入下一步）';
+  }
+
+  /* ---- step movement ---- */
+  function goStep(s){ if(s<0||s>=NSTEP) return false; step=s; render(); sync.broadcast(); return true; }
+  function rerender(){ buildControls(); render(); }
+
+  /* ---- el helper ---- */
+  function el(tag, cls){ var e=document.createElement(tag); if(cls) e.className=cls; return e; }
+
+  /* ---- sync (speaker_sync.js) — serialize/apply are the only per-interaction bits ---- */
+  var sync = initDeckSync({
+    id: SYNC_ID, channel: CHANNEL,
+    serialize: function(){ return { trialIdx:trialIdx, armSel:armSel, step:step, answers:answers }; },
+    apply: function(s){ if(!s) return;
+      trialIdx = (typeof s.trialIdx==="number") ? s.trialIdx : 0;
+      armSel = s.armSel || {}; answers = s.answers || {};
+      buildControls();
+      goStep(typeof s.step==="number" ? s.step : 0);
+    }
+  });
+
+  /* ---- boundary nav (iframe_nav.js) — declares first/last + how to step ---- */
+  initBoundaryNav({
+    atStart: function(){ return step===0; },
+    atEnd:   function(){ return step===NSTEP-1; },
+    stepNext:function(){ if(!elNext.disabled) goStep(step+1); },
+    stepPrev:function(){ goStep(step-1); }
+  });
+  elNext.addEventListener("click", function(){ if(!elNext.disabled){ if(step<NSTEP-1) goStep(step+1); else parent.postMessage({revealNav:'next'},'*'); } });
+  elPrev.addEventListener("click", function(){ if(step>0) goStep(step-1); else parent.postMessage({revealNav:'prev'},'*'); });
+
+  /* ---- init (sync channel built LAST, inside initDeckSync above) ---- */
+  buildSteps(); buildControls(); goStep(0);
+})();
+</script>
+</body>
+</html>

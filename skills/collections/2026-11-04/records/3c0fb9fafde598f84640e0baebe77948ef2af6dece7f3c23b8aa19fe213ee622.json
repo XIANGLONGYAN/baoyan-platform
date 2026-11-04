@@ -1,0 +1,230 @@
+{
+  "id": "Aperivue/medsci-skills@cc462bc2069064b557c2fea12a1f83ed1fe67f66:skills/search-lit/SKILL.md",
+  "repository": "Aperivue/medsci-skills",
+  "source_url": "https://github.com/Aperivue/medsci-skills/blob/cc462bc2069064b557c2fea12a1f83ed1fe67f66/skills/search-lit/SKILL.md",
+  "source_path": "skills/search-lit/SKILL.md",
+  "source_commit": "cc462bc2069064b557c2fea12a1f83ed1fe67f66",
+  "retrieved_at": "2026-11-04T15:38:31.788646+00:00",
+  "source_git_blob_sha": "bf46578273e1648aaf9b1225529bf89ea748300c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 365,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "search-lit",
+  "description": "Use when finding papers or building a reference list. Searches PubMed, Semantic Scholar and bioRxiv/medRxiv, includes only references verified through an API, and generates BibTeX. Auditing an existing reference list is /verify-refs.",
+  "sha256": "d3ea8542a0b49d899e25b1e0629745e9a6efa7c1c719011a26897ada7a733e8b",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Aperivue/medsci-skills/cc462bc20690/skills/search-lit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/search-lit/references/embase_browser.md",
+      "sha256": "8410b8ad6f099be3318baceabf1999862467e9eb8e48713dd7b17fc3c1210bce",
+      "source_git_blob_sha": "0a42fc99b6730cd8eb77a58413a6e5a10d0d5ed9",
+      "source_git_mode": "100644",
+      "bytes": 1351
+    },
+    {
+      "source_path": "skills/search-lit/references/parse_pubmed.py",
+      "sha256": "10a122f9c07e4cc2ee1343767863d66b47b1d387d888a6649e1e8d851909f065",
+      "source_git_blob_sha": "04411b0733b055be133c3361f8978cf172cc9113",
+      "source_git_mode": "100644",
+      "bytes": 14111
+    },
+    {
+      "source_path": "skills/search-lit/references/pubmed_eutils.sh",
+      "sha256": "44a2d03ae8c747dd30f55d1f6bc2c1e6a5aaf388530e715a63559b1a7fb855cc",
+      "source_git_blob_sha": "b705f43742b2c824b43a85b39577c5e148423160",
+      "source_git_mode": "100755",
+      "bytes": 4295
+    },
+    {
+      "source_path": "skills/search-lit/references/snowball.py",
+      "sha256": "2c40dd6a42c7383d4c50aba02ac4edbdb8188f77bd3fdca15b2bbd18b26fc401",
+      "source_git_blob_sha": "2232a43bcaeedf7fdf0feb7f0fd3e8cc9ae243c2",
+      "source_git_mode": "100644",
+      "bytes": 14990
+    },
+    {
+      "source_path": "skills/search-lit/references/snowball_challenge/expected/snowball.bib",
+      "sha256": "ccad27d5a2b55eb1632d5063f5f54081a76bf9489c9cd96f4c364630977d847e",
+      "source_git_blob_sha": "cd3dc50bf811ae1ea697b68f322cd55e58f0962c",
+      "source_git_mode": "100644",
+      "bytes": 1576
+    },
+    {
+      "source_path": "skills/search-lit/references/snowball_challenge/fixture/DOI_10_0_seed1.backward.json",
+      "sha256": "5cccfe10680cff0ea19a7051fe6f1f96b416fd74a3b5195d14cf57e959a3f745",
+      "source_git_blob_sha": "202393883782adb98b10e0f3b6bf40da0a550e3e",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "skills/search-lit/references/snowball_challenge/fixture/DOI_10_0_seed1.forward.json",
+      "sha256": "fe3ebe96986f8406c365eac2bad3122ca7dcd0b09d588996be052382ca02ca9a",
+      "source_git_blob_sha": "4c30b9056ab1cddb8ce4524370162a89a239058e",
+      "source_git_mode": "100644",
+      "bytes": 571
+    },
+    {
+      "source_path": "skills/search-lit/references/snowball_challenge/fixture/DOI_10_0_seed1.similar.json",
+      "sha256": "d05e87d6afc1c8faaf06f20f53b791095f1c1b1172b6f194ea26d98d0d633412",
+      "source_git_blob_sha": "a4d9fd0543d79ace9c0a4a4729681fcf480f65e3",
+      "source_git_mode": "100644",
+      "bytes": 263
+    },
+    {
+      "source_path": "skills/search-lit/references/snowball_challenge/fixture/DOI_10_0_seed_err.backward.json",
+      "sha256": "d5f282f6969d3a4ec0dc6de9391d9ffe35feff2fab5b0044d985c77d5c91fac0",
+      "source_git_blob_sha": "be5fc38ec21e96b01bc03786f6ffa48967985c2e",
+      "source_git_mode": "100644",
+      "bytes": 59
+    },
+    {
+      "source_path": "skills/search-lit/references/snowball_challenge/fixture/DOI_10_0_seed_trunc.forward.json",
+      "sha256": "0ea707ae51c824bbf320b363739410dfc65fc9d321e64741be50483bab12987a",
+      "source_git_blob_sha": "402c2b0cbeb759117cebffcb238019879c88441e",
+      "source_git_mode": "100644",
+      "bytes": 678
+    },
+    {
+      "source_path": "skills/search-lit/references/snowball_challenge/fixture/library.bib",
+      "sha256": "f778db88f7f5727d1d8e322c2c83ca9eed1ddd57ee165015980d81e801e0b221",
+      "source_git_blob_sha": "04bdb59e5deb75355411dde3fdfa3408d7e775b2",
+      "source_git_mode": "100644",
+      "bytes": 277
+    },
+    {
+      "source_path": "skills/search-lit/references/snowball_challenge/problem.md",
+      "sha256": "ec91c3ee2e56997fc1b3688839872c7b4b12f7caff3541354e4953839830517c",
+      "source_git_blob_sha": "a9d185de554866627aa4228857046401807bdb91",
+      "source_git_mode": "100644",
+      "bytes": 2687
+    },
+    {
+      "source_path": "skills/search-lit/references/snowball_challenge/verify.sh",
+      "sha256": "c11bdd788e03e3bae206ae351f2d1c67699bd5b2d642a6de83c7c61085149f84",
+      "source_git_blob_sha": "5c7d33cfa326d723d7e0078f3bab723ee466cf40",
+      "source_git_mode": "100755",
+      "bytes": 3125
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match.py",
+      "sha256": "3791a1ee945aa3bd0238434b11cb4f3d98de86519d450e487bcdd8707a11a58b",
+      "source_git_blob_sha": "fa10f60e13cc5cf5ac31febc462feaf2def6c336",
+      "source_git_mode": "100755",
+      "bytes": 13230
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match_challenge/fixture/cache/10.1000%2Farticle.008.json",
+      "sha256": "477a95c17a48b076295d0005c5d58a84a926f99dbe6bc428e368b1beb3b51088",
+      "source_git_blob_sha": "b1017d7566b4e43b1fe7b2ea8132731a733bdd1d",
+      "source_git_mode": "100644",
+      "bytes": 278
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match_challenge/fixture/cache/10.1000%2Ferratum.007.json",
+      "sha256": "d001f0932c7ffa497f6c24499eae6fd3a134a5da60a873a45e8966f24e72ae16",
+      "source_git_blob_sha": "71936eb880b9cec36dfbd47ae94f7ea56f81944d",
+      "source_git_mode": "100644",
+      "bytes": 292
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match_challenge/fixture/cache/10.1000%2Fmarkup.005.json",
+      "sha256": "93efc0bb39bd634e6c2d60e7daa7168e6132b8358d1301b425c5af829031fc4b",
+      "source_git_blob_sha": "984db31b8c4099ab2dc4425a43c404571e0e26b0",
+      "source_git_mode": "100644",
+      "bytes": 180
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match_challenge/fixture/cache/10.1000%2Fmatch.001.json",
+      "sha256": "e36890e26b0b49bbdfcf9d4966402adb67d2fe6c0709dbb891191580639079d2",
+      "source_git_blob_sha": "940f5f6c425d9a5c314b3e438441ef9e8049a8a6",
+      "source_git_mode": "100644",
+      "bytes": 183
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match_challenge/fixture/cache/10.1000%2Fother.002.json",
+      "sha256": "eeb2db8a08ed59b2ac87c6d4e1e45389dd02aed71ed97c193dfd1556fd1ecf86",
+      "source_git_blob_sha": "425958cbee32d636ae73f184d332be7af45ef040",
+      "source_git_mode": "100644",
+      "bytes": 154
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match_challenge/fixture/cache/10.1000%2Fsuppl.003.json",
+      "sha256": "1495ead4a558dfdbc464429105e52da0d65b3b53dd36fb42999c0d2d8d07ba05",
+      "source_git_blob_sha": "74189cd7394bef568a3c4f92b93f28ecc8e20f9e",
+      "source_git_mode": "100644",
+      "bytes": 135
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match_challenge/fixture/cache/10.1000%2Fversion.009.json",
+      "sha256": "f44d2dd5cb250656210889e4568a907ecb1d56009c02d84666fbe94469f509c9",
+      "source_git_blob_sha": "78833bfb5ad000f9a6620c66d729f4cc917b521d",
+      "source_git_mode": "100644",
+      "bytes": 265
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match_challenge/fixture/screening.tsv",
+      "sha256": "63fe9a58d6c3aa80426f8e2b958edfc0f93cc260e5bb68abefdf99ced648f575",
+      "source_git_blob_sha": "c649ddf7686e9719410cdfb43709769146462c0d",
+      "source_git_mode": "100644",
+      "bytes": 615
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match_challenge/fixture/update_notice.tsv",
+      "sha256": "d553180fde5c89d769ff485096bfada8eea409dbbd08d832e3b9427f7a980e7f",
+      "source_git_blob_sha": "009ef2a969ae4281526be3050f4316bd99fc19ae",
+      "source_git_mode": "100644",
+      "bytes": 444
+    },
+    {
+      "source_path": "skills/search-lit/scripts/check_doi_record_match_challenge/verify.sh",
+      "sha256": "0c4e1e4b7a57e6dfa2796694f4d6146074aeb3ac6c661bfa5eb05c08ea2c2b8e",
+      "source_git_blob_sha": "c70ac4584b8e80b80a177e59035fe22dc5cb2b0e",
+      "source_git_mode": "100755",
+      "bytes": 6065
+    },
+    {
+      "source_path": "skills/search-lit/skill.yml",
+      "sha256": "e2012645dc4296fdb1096f2e711969698e832051ab3ede8de8ce28d3a9735ea2",
+      "source_git_blob_sha": "1bc0e9f4005f3f815f58c0fcd3046731addfb7b2",
+      "source_git_mode": "100644",
+      "bytes": 2909
+    },
+    {
+      "source_path": "skills/search-lit/tests/test_parse_pubmed.sh",
+      "sha256": "6e56d9de7a6af794f75d77e27af1b1626dd25ff64306003c72aa7c99005007a0",
+      "source_git_blob_sha": "419a01820494fe982735168c997e65c73c26f4e9",
+      "source_git_mode": "100755",
+      "bytes": 3967
+    },
+    {
+      "source_path": "skills/search-lit/tests/test_pubmed_eutils.sh",
+      "sha256": "ff798524b235c8ddbf84d3d47ec8b99f1f310ee615f89c19410d6fc9d71bc6ef",
+      "source_git_blob_sha": "752b6c1b47cdf4f0e29727ba65491a3904012db0",
+      "source_git_mode": "100755",
+      "bytes": 3775
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

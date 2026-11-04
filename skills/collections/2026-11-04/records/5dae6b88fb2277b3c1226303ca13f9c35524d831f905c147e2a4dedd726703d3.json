@@ -1,0 +1,57 @@
+{
+  "id": "smartworldarafath/REA_Skill@6642a0c74e0a7c3c98c823e2746d29c9cedbc7d0:.agents/skills/understand-knowledge/SKILL.md",
+  "repository": "smartworldarafath/REA_Skill",
+  "source_url": "https://github.com/smartworldarafath/REA_Skill/blob/6642a0c74e0a7c3c98c823e2746d29c9cedbc7d0/.agents/skills/understand-knowledge/SKILL.md",
+  "source_path": ".agents/skills/understand-knowledge/SKILL.md",
+  "source_commit": "6642a0c74e0a7c3c98c823e2746d29c9cedbc7d0",
+  "retrieved_at": "2026-11-04T16:31:49.905665+00:00",
+  "source_git_blob_sha": "6a667012490e4b06c40f9fe1335b2c4cdb2cbb37",
+  "source_git_mode": "100644",
+  "stars_at_collection": 5,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "understand-knowledge",
+  "description": "Analyze a Karpathy-pattern LLM wiki knowledge base and generate an interactive knowledge graph with entity extraction, implicit relationships, and topic clustering.",
+  "sha256": "e2b225a82d0fc59a83b8391afe17d1ff7f84acb831d2cf716f0ab583ba09c010",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/smartworldarafath/REA_Skill/6642a0c74e0a/.agents/skills/understand-knowledge/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/understand-knowledge/agents/openai.yaml",
+      "sha256": "c8de94068da9b258b634c0511e8015d7018469b037d206c57250b4f6433a1845",
+      "source_git_blob_sha": "0bfc580794036493a660ccaed46a3292dd14a630",
+      "source_git_mode": "100644",
+      "bytes": 139
+    },
+    {
+      "source_path": ".agents/skills/understand-knowledge/merge-knowledge-graph.py",
+      "sha256": "97e625234ce28bec7b1b02ec7191c70c6c75a54dda3579f7e94bc06ec10679f3",
+      "source_git_blob_sha": "6e3f142acc3ad4abce35222d7b45e1f505bc73b9",
+      "source_git_mode": "100644",
+      "bytes": 17330
+    },
+    {
+      "source_path": ".agents/skills/understand-knowledge/parse-knowledge-base.py",
+      "sha256": "4eb78d9a8a628bb4547a0c88cb57c2b2a22ba595664736a579ad56d9e46d7249",
+      "source_git_blob_sha": "cd16868960a7f7353d216444eb81e7ce29e2e7b0",
+      "source_git_mode": "100644",
+      "bytes": 20916
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

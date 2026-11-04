@@ -1,0 +1,78 @@
+{
+  "id": "Chasen-Liao/resume-skills@d21e2a9c44fcd9ba96592a9983a4f328eb7344ac:skills/resume-workflow/SKILL.md",
+  "repository": "Chasen-Liao/resume-skills",
+  "source_url": "https://github.com/Chasen-Liao/resume-skills/blob/d21e2a9c44fcd9ba96592a9983a4f328eb7344ac/skills/resume-workflow/SKILL.md",
+  "source_path": "skills/resume-workflow/SKILL.md",
+  "source_commit": "d21e2a9c44fcd9ba96592a9983a4f328eb7344ac",
+  "retrieved_at": "2026-11-04T15:45:35.400647+00:00",
+  "source_git_blob_sha": "e682ccaa0489d35882dcf2d57712b49b8a898f08",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 41,
+  "discovery_origins": [
+    "skills.sh:initial:interview:面试",
+    "skills.sh:initial:profile:简历解析",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "resume-workflow",
+  "description": "编排从导入已有简历或采访开始，到母版制作、针对 JD 定制、质量审计与本地排版微调的完整简历流程。当用户想创建、更新、投递或持续维护简历，但不想自己选择多个简历 Skill 时使用。只基于用户确认的事实，不自动提交、推送或覆盖版本历史。",
+  "sha256": "0a39f4a1896588f17eb970377ecd236634d5814072415ed0327d2ed5ab76c056",
+  "candidate_categories": [
+    "resume",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/resume-workflow/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Chasen-Liao/resume-skills/d21e2a9c44fc/skills/resume-workflow/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/resume-builder/references/content-writing.md",
+      "sha256": "7a034e851ef3b5c4201241476ce9ddd8200685ec41b441820e45377fbb49c615",
+      "source_git_blob_sha": "f4e8134c4eced55a8efe3875f7e1dec65ea04c40",
+      "source_git_mode": "100644",
+      "bytes": 10247
+    },
+    {
+      "source_path": "skills/resume-builder/references/resume-contract.md",
+      "sha256": "459139a18366bbeb1cb056cbaabb3964fce09c154f4ee53f18b8963fc71c4505",
+      "source_git_blob_sha": "aa5d78588e10dcbb9f098594d236897cd20624a7",
+      "source_git_mode": "100644",
+      "bytes": 7075
+    },
+    {
+      "source_path": "skills/resume-builder/references/resume-facts.example.yaml",
+      "sha256": "9e50626afac2aad75c6fd0a85499274af59950848a4b134a9de81da18c370abe",
+      "source_git_blob_sha": "264a4dbb9c9b31970d367d3849ac1121ea396167",
+      "source_git_mode": "100644",
+      "bytes": 568
+    },
+    {
+      "source_path": "skills/resume-builder/references/runtime-setup.md",
+      "sha256": "afd91214d2b7f5d07fc34293bed93f82d149c8ca469a78b904409531fa519e6a",
+      "source_git_blob_sha": "b980702e8c9e40436533fee90ba6c51adf6ca072",
+      "source_git_mode": "100644",
+      "bytes": 2310
+    },
+    {
+      "source_path": "skills/resume-workflow/agents/openai.yaml",
+      "sha256": "596b6c921994837be95904ac7fb3987843d0e583df4dbdec9071b20e2f56cd76",
+      "source_git_blob_sha": "d9cceedf70fc8d91f95943be5a1fd983b1467620",
+      "source_git_mode": "100644",
+      "bytes": 207
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

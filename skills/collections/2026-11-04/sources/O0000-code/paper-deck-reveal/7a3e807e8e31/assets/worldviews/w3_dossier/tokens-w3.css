@@ -1,0 +1,102 @@
+/* ============================================================
+   W3 ·「手记」The Annotated Dossier — token 单一真源（the ONE source of truth）
+   物件隐喻：一本被研究者反复翻阅、用酒红笔标注、归档进档案夹的「当代」学术工作手册。
+   现代 · 非复古 · 非黑底。
+
+   用法：theme-w3.css 与每个 W3 页面 @import 本文件；绝不各自硬抄变量/字号，否则双源漂移。
+   字体本地 woff2 在 ../fonts/（零 CDN，science E15）。
+   ⚠ 继承 science_invariants.md 全部冻结条款；本文件只承载 L1-craft 的取值。
+   ============================================================ */
+
+/* ────────────── 字体本地内嵌（零 CDN · file:// 安全 · OFL 可内嵌）──────────────
+   Spectral（display + 阅读衬线）· IBM Plex Sans（正文，变量字重 100–700）·
+   IBM Plex Mono（档案元数据/页边刻度/批注标签）。中文走系统 CJK（PingFang/Songti），不内嵌。
+   路径相对本文件（w3_dossier/ → ../fonts/）。 */
+
+/* ---- Spectral（latin · 现代高对比衬线，静态分字重）---- */
+@font-face{font-family:"Spectral";font-style:normal;font-weight:300;font-display:swap;src:url("../fonts/Spectral-300.woff2") format("woff2")}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/Spectral-400.woff2") format("woff2")}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/Spectral-500.woff2") format("woff2")}
+@font-face{font-family:"Spectral";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/Spectral-600.woff2") format("woff2")}
+@font-face{font-family:"Spectral";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/Spectral-Italic-400.woff2") format("woff2")}
+@font-face{font-family:"Spectral";font-style:italic;font-weight:500;font-display:swap;src:url("../fonts/Spectral-Italic-500.woff2") format("woff2")}
+@font-face{font-family:"Spectral";font-style:italic;font-weight:600;font-display:swap;src:url("../fonts/Spectral-Italic-600.woff2") format("woff2")}
+
+/* ---- IBM Plex Sans（latin · 正文；normal 为变量字重单文件，覆盖 100–700）---- */
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url("../fonts/IBMPlexSans-Variable.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/IBMPlexSans-Italic-400.woff2") format("woff2")}
+
+/* ---- IBM Plex Mono（latin · 档案元数据/刻度/批注，静态分字重）---- */
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/IBMPlexMono-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/IBMPlexMono-500.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/IBMPlexMono-Italic-400.woff2") format("woff2")}
+
+:root{
+  /* ────────────── 调色板（闭合 · 材料/角色命名 · 守去饱和高级感，见 references/science_invariants.md 色彩底线）──────────────
+     地基永远净纸 + 近黑 + 中性灰阶（~90% 面积）；酒红是「批注/学术警示」视觉修辞，非泛用强调；
+     冷灰蓝只做「档案结构线」（克制）。accent 取暖/中性，远离论文真图数据色（金/蓝/绿，science A2）。 */
+  --paper:    #FAF9F6;   /* 现代净纸地基（比暖纸更冷净、更现代） */
+  --canvas:   #E6E4DF;   /* 舞台之外的画布灰——让净纸幻灯成为可见的「卷宗页」 */
+  --card:     #FFFFFF;   /* 卡白 / 档案图版 plate 衬底 */
+  --card-2:   #FCFBF9;   /* 微差卡白（对照卡底） */
+  --ink:      #1F1D1A;   /* 近黑主文字（高对比、非纯黑） */
+  --ink-2:    #55504A;   /* 次级文字 */
+  --ink-3:    #8C867D;   /* 三级 / mono 元数据灰 */
+  --line:     #DCD8D1;   /* 暖中性内容发丝线（ledger 行线/卡边） */
+  --line-2:   #ECE9E3;   /* 更淡分隔 */
+  --arc:      #C2CAD0;   /* 冷灰蓝档案结构线（装订线/folio 框，克制） */
+  --arc-2:    #D9DEE2;   /* 更淡档案线 */
+
+  /* —— 酒红 oxblood = 批注 / 学术警示（视觉修辞，非"泛用强调色"；整片点睛、不铺面）——
+     这是 W3 唯一彩色信号域；论文图表的「数据语义色」是另一色域、属论文不可改、绝不写进此处。 */
+  --ox:       #7A2E33;   /* 酒红：批注下划线/marginalia 边/警示/选中态 */
+  --ox-deep:  #5E2227;   /* 更深酒红（白底反白标签/强调文字） */
+  --ox-tint:  #F4EDEC;   /* 极低彩度酒红 callout 底（警示批注/沉底结论，至多一两处/页） */
+  --ox-tint-2:#F8F3F2;   /* 更淡酒红底（this 卡/微焦点） */
+
+  /* ────────────── 字号标度（type scale 单一真源 · px · W3 固定舞台 1280×720 尺度）──────────────
+     纪律（science F18）：固定小档位集，正文一律走 var(--ts-*)、绝不硬写散值；同角色同档；
+     标题档不泄漏进正文。具体 px 是 craft 取值（蒸馏自已验证 sampler，可整体重定）；
+     绑定为不变量的是「固定档位集 + 同角色同档 + 投影下限」这套原则，不是具体数字。 */
+  --ts-micro:    9.5px;  /* mono 微标签：批注 lab / ruler 标 / 图版 caption（最小档，仅 mono uppercase） */
+  --ts-folio:    10px;   /* 档案页眉 folio / 页脚 / mono 元数据戳 */
+  --ts-tab:      10.5px; /* 装订线索引标签 / 刻度数字 */
+  --ts-eyebrow:  11px;   /* kicker 眉标（mono uppercase letter-spaced） */
+  --ts-compact:  13px;   /* 紧凑正文 / 漏斗描述 / 密集说明 */
+  --ts-body-s:   13.5px; /* 次级正文 / 三段式 stat 段落 */
+  --ts-body:     14px;   /* 正文主档 / ledger 单元格 / 警示批注正文（绝大多数文字在这档） */
+  --ts-body-serif:14.5px;/* 衬线页边批注 / 操作化注 / neq 卡正文（Spectral italic/roman） */
+  --ts-cite:     15.5px; /* 档案折页标签引文（flabel cite，Spectral） */
+  --ts-lead:     16.5px; /* 沉底结论 / 引导句（Spectral 500） */
+  --ts-read:     17px;   /* 封面导读句（Spectral） */
+  --ts-def:      18px;   /* 定义先行 / 概念卡名（Spectral） */
+  --ts-h2-tight: 27px;   /* 内容密页章标题（如结果页） */
+  --ts-h2:       30px;   /* 章标题主档（.hed h2 一族） */
+  --ts-display:  50px;   /* 封面论文标题（display） */
+  --ts-hero:     62px;   /* 收尾/分割大字（display 嗓音页） */
+
+  /* —— 科学内容 token（science_invariants F/A3 要求"存在"冻结；字号取值随世界 craft）——
+     统计排版的斜体/正体/tabular 规则由 theme-w3.css 的 .stat/.ledger 强制，不在此重述。 */
+  --ts-stat-figure:      23px;   /* 拎出的统计/计数大数字（漏斗终值、预测英雄数）：tabular（用于 .intake .final .qty） */
+  --ts-stat-symbol-italic:14px;  /* 行内统计量符号参考尺寸（拉丁单字母 F/r/p/N/M/SD…）：实际随正文流、不强制字号，仅 <em> 斜体由 .stat em 保证 */
+  --ts-table-cell-num:   14px;   /* ledger 数值单元格：mono tabular，右对齐 */
+  --ts-fig-caption:      9.5px;  /* 真图图版 plate 图注：mono */
+  --ts-source-line:      9.5px;  /* 归因 / SOURCE / DOI / 出处行：mono */
+
+  /* ────────────── 字体角色变量（latin 承载设计身份；CJK 走系统体作中性载体）──────────────
+     display=serif=Spectral（W3 标题与阅读体同源，编辑档案气质）；
+     sans=正文 IBM Plex Sans；mono=档案元数据/刻度/批注 IBM Plex Mono。 */
+  --font-display:"Spectral","Songti SC","STSong",serif;          /* 大标题 / 论文名 / 嗓音大字 */
+  --font-serif:  "Spectral","Songti SC","STSong",serif;          /* 阅读体：定义/引文/页边批注/结论 */
+  --font-sans:   "IBM Plex Sans","PingFang SC","Microsoft YaHei",sans-serif; /* 正文 / 卡片 / 警示批注 */
+  --font-mono:   "IBM Plex Mono","PingFang SC",monospace;        /* 档案元数据 / 刻度 / 批注标签 / 统计数值 */
+  --font-cn:     "PingFang SC","Microsoft YaHei",sans-serif;     /* 纯中文中性载体 */
+
+  /* ────────────── 间距 / 舞台（canvas 1280×720 为 science 冻结）────────────── */
+  --stage-w: 1280px;
+  --stage-h: 720px;
+  --bind-w:  58px;       /* 左侧装订线宽 */
+  --folio-h: 46px;       /* 顶档案页眉高 */
+  --folio-b-h: 38px;     /* 底页脚高 */
+  --margin-w: 256px;     /* 页边批注区宽（main/margin 不对称双区的窄列） */
+}

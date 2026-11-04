@@ -1,0 +1,58 @@
+{
+  "id": "DobroslavRadosavljevic/skills@62de8fa9c3434c0d0a2b80dcff1f4f43f5b5a497:skills/setup-copywriting-md/SKILL.md",
+  "repository": "DobroslavRadosavljevic/skills",
+  "source_url": "https://github.com/DobroslavRadosavljevic/skills/blob/62de8fa9c3434c0d0a2b80dcff1f4f43f5b5a497/skills/setup-copywriting-md/SKILL.md",
+  "source_path": "skills/setup-copywriting-md/SKILL.md",
+  "source_commit": "62de8fa9c3434c0d0a2b80dcff1f4f43f5b5a497",
+  "retrieved_at": "2026-11-04T18:32:41.657994+00:00",
+  "source_git_blob_sha": "a6924de2c1a6c6a5632fc1e5014e2d0e43153678",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/setup-copywriting-md/COPYWRITING.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "setup-copywriting-md",
+  "description": "One-time setup that analyzes a project's existing copy, competitor and category messaging, and writes a root COPYWRITING.md with voice, patterns, good/bad examples, and writing rules. Use when the user invokes $setup-copywriting-md, says \"setup copywriting\", \"create COPYWRITING.md\", or asks to extract copywriting patterns, tone, or messaging guidelines for the current project.",
+  "sha256": "807809c337d5784296994c406ce75306161b7673764432000980e20dd8e5ff21",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DobroslavRadosavljevic/skills/62de8fa9c343/skills/setup-copywriting-md/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/setup-copywriting-md/agents/openai.yaml",
+      "sha256": "ff4b53b90ca1412c3b55e46d87bc5d442941fb898f2a4237bbe0cddb663102cb",
+      "source_git_blob_sha": "c106ed4a1cf4b7a12c162462bc940a963c6bd351",
+      "source_git_mode": "100644",
+      "bytes": 302
+    },
+    {
+      "source_path": "skills/setup-copywriting-md/references/template.md",
+      "sha256": "18fbf881bb3ba03b1ef6129e7c40cf40f11ed7b3436d887340c84e04b7bbc883",
+      "source_git_blob_sha": "79982053435b5d8acb9309929e5eecd29a50e160",
+      "source_git_mode": "100644",
+      "bytes": 2667
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

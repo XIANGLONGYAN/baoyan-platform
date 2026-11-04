@@ -1,0 +1,80 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:the-goal/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/the-goal/SKILL.md",
+  "source_path": "the-goal/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:31:29.635423+00:00",
+  "source_git_blob_sha": "0d99165df4e5c1da11d5590ce7ea698f86ffbe8d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "the-goal",
+  "description": "A Theory-of-Constraints diagnostic for deciding what to automate with AI agents. Before building any automation, skill, Goal, loop, or schedule, it walks Goldratt's Five Focusing Steps over the user's work system to find the real bottleneck, then recommends the single highest-leverage automation aimed at the constraint plus a what-NOT-to-automate list. Use when the user asks \"what should I automate\", \"where do I point my agents\", \"prioritize my automation backlog\", \"which workflow should I agentify\", \"is this worth building\", \"find my bottleneck\", \"what's the highest-leverage thing\", when they are about to build a Claude Code skill/Goal/loop/schedule and aren't sure it matters, or during a review of their automations. Guards against the common failure of automating busywork (a local optimum) instead of the constraint.",
+  "sha256": "44d04af28fcc9e66a1cf433866adfdabf0a5bd8b98f4283dbb8ecdd33311ce28",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/the-goal/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "the-goal/assets/constraint-analysis-template.md",
+      "sha256": "54a23b9c8e12aca28f50f80768b167a7ebfa99804c5256782883a47f27efa261",
+      "source_git_blob_sha": "c35fcc5e46007d2734431c7a83d8b71183382fe4",
+      "source_git_mode": "100644",
+      "bytes": 1165
+    },
+    {
+      "source_path": "the-goal/references/autonomy-ladder.md",
+      "sha256": "92bd67e07eae87979b9151d8657dd7c8c4a145d03a757f19b8f663b1c3177148",
+      "source_git_blob_sha": "b06a0a230919e2faedb358eab817ec0d415df798",
+      "source_git_mode": "100644",
+      "bytes": 2849
+    },
+    {
+      "source_path": "the-goal/references/cenno-mode.md",
+      "sha256": "dff174224ec5df0733dfc7c3cd4349312b681edcac99270117c9b6585f59a988",
+      "source_git_blob_sha": "b209d037c1ccc8611af37c63b3e0de02503a05a3",
+      "source_git_mode": "100644",
+      "bytes": 5707
+    },
+    {
+      "source_path": "the-goal/references/five-focusing-steps.md",
+      "sha256": "30434b889ac7e05d8f4f0dfe1d1989dc318f2544def57f058c0e987437975765",
+      "source_git_blob_sha": "9f9d1c4b2590e0a9ba06103d6d6fd79bb6b10cb5",
+      "source_git_mode": "100644",
+      "bytes": 5783
+    },
+    {
+      "source_path": "the-goal/scripts/recommend_rung.py",
+      "sha256": "1bc6547e8b550995a7e90d6c01c62b648957721c8601b0824fa431a6cfe29972",
+      "source_git_blob_sha": "fcb79b51a7a9b6c8b62a523e10d09463740f8bd9",
+      "source_git_mode": "100755",
+      "bytes": 5422
+    },
+    {
+      "source_path": "the-goal/scripts/score_constraints.py",
+      "sha256": "ff6347cb17a4c6d91a003dc6558f086fd4923b8c8c59eda4659c7386075cecc5",
+      "source_git_blob_sha": "742fdec14c7c4f788c727bcc36c35a2736256765",
+      "source_git_mode": "100755",
+      "bytes": 7219
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

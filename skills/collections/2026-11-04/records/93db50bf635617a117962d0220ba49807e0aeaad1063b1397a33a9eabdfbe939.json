@@ -1,0 +1,70 @@
+{
+  "id": "GongYuanCaiJi/dsh-claude-code-templates@51493f354fd03e3f941d4df7fd64c0b8c7a2632d:skills/ai-research/inference-serving-vllm/SKILL.md",
+  "repository": "GongYuanCaiJi/dsh-claude-code-templates",
+  "source_url": "https://github.com/GongYuanCaiJi/dsh-claude-code-templates/blob/51493f354fd03e3f941d4df7fd64c0b8c7a2632d/skills/ai-research/inference-serving-vllm/SKILL.md",
+  "source_path": "skills/ai-research/inference-serving-vllm/SKILL.md",
+  "source_commit": "51493f354fd03e3f941d4df7fd64c0b8c7a2632d",
+  "retrieved_at": "2026-11-04T16:40:17.326566+00:00",
+  "source_git_blob_sha": "36b260ba4db56fb36af7bf73614157049b04f9a6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "serving-llms-vllm",
+  "description": "Serves LLMs with high throughput using vLLM's PagedAttention and continuous batching. Use when deploying production LLM APIs, optimizing inference latency/throughput, or serving models with limited GPU memory. Supports OpenAI-compatible endpoints, quantization (GPTQ/AWQ/FP8), and tensor parallelism.",
+  "sha256": "57eaf97e982fe758b6fd0ef2281b6961940e4a1c8258f303b0ce02d55d0636c6",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/GongYuanCaiJi/dsh-claude-code-templates/51493f354fd0/skills/ai-research/inference-serving-vllm/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ai-research/inference-serving-vllm/references/optimization.md",
+      "sha256": "0f860d337adb1d0723d4070d8b3144517f111ad7f653606927bc67a7a019b1ac",
+      "source_git_blob_sha": "3d0cac5893fee862ac8dfa733bfc44b930424fa8",
+      "source_git_mode": "100644",
+      "bytes": 5769
+    },
+    {
+      "source_path": "skills/ai-research/inference-serving-vllm/references/quantization.md",
+      "sha256": "5fb30ea9e8fbec4a7f3047f37d10c0900d10cd2df66555818ffd425a3b29b270",
+      "source_git_blob_sha": "44901a2ac54bed6778d177be814df797e93e3be5",
+      "source_git_mode": "100644",
+      "bytes": 6746
+    },
+    {
+      "source_path": "skills/ai-research/inference-serving-vllm/references/server-deployment.md",
+      "sha256": "7db618ec40b865fe2efacf46c04c3d5dc233fc64a3c63d26451afb97b795113e",
+      "source_git_blob_sha": "da5b837bca49a454711e36a12d528b2e056258eb",
+      "source_git_mode": "100644",
+      "bytes": 5252
+    },
+    {
+      "source_path": "skills/ai-research/inference-serving-vllm/references/troubleshooting.md",
+      "sha256": "307acd908e60674017bd2363726e6b9be19410062e3db0645290a69802976283",
+      "source_git_blob_sha": "c00cc9a96b5bbee298002e98849b884c31a69614",
+      "source_git_mode": "100644",
+      "bytes": 9037
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

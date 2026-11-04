@@ -1,0 +1,65 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/underwriting-expert/medical-assessment/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/underwriting-expert/medical-assessment/SKILL.md",
+  "source_path": "DianJin-SKILLS/underwriting-expert/medical-assessment/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:37:35.029651+00:00",
+  "source_git_blob_sha": "ce70131847a3faec5ac5b8d19307aa40632d766d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "insurance-underwriting-medical-assessment",
+  "description": "对被保险人医疗材料进行全面核保医学评估，涵盖体检报告深度解析、病历与病理材料结构化提取、异常指标核保风险判定、多疾病交叉推理及核保结论输出。当需要解读体检报告以支持核保决策、评估体检异常指标的核保影响、解析病历/病理材料、判断是否需要要求加做体检项目、输出含具体加费比例与除外责任描述的核保结论时触发。适用于健康险/寿险核保中的体检报告评估、病历风险分析、加费/除外/拒保依据分析、多疾病交叉核保推理、被保险人医疗结果核保咨询场景。 触发词：体检报告、病历风险、异常指标。",
+  "sha256": "f28c7f83022f75cd6b47a79ec7015cc3be499451328e0ffd3befd095499cc6c2",
+  "candidate_categories": [
+    "application_writing",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/underwriting-expert/medical-assessment/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/medical-assessment/.env.example",
+      "sha256": "208d8e8d46c32a7ea8fc619196718b70a48071c7c157bea7b775694681e08952",
+      "source_git_blob_sha": "c02c74cd2585ffce5067dbc83f9aaa06abfccc78",
+      "source_git_mode": "100644",
+      "bytes": 257
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/medical-assessment/config.json",
+      "sha256": "b8bb17c833f1d9c65c5468c30298fd27844c12c2dfc8958f996b495893d0e939",
+      "source_git_blob_sha": "94f6780837d8e5f0f2b2095086bd8664d5ecc360",
+      "source_git_mode": "100644",
+      "bytes": 1190
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/medical-assessment/requirements.txt",
+      "sha256": "2d859bc46fb8146e4e3e86283a46b3ceb01fc71fee2e0415cff3686c9ab0b229",
+      "source_git_blob_sha": "76984b48a8ad165346ec4dfd0dc1efdb01fa15c3",
+      "source_git_mode": "100644",
+      "bytes": 166
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/medical-assessment/scripts/validate_input.py",
+      "sha256": "30f443d876d679d69c5a8ec753faad4c2f320e18aded72121fae16ae2376cb18",
+      "source_git_blob_sha": "898a6e1c3fd680d25131034a2ece429fbbf84abe",
+      "source_git_mode": "100755",
+      "bytes": 1615
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

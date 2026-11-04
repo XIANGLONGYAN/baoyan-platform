@@ -14,7 +14,15 @@
     "skills.sh:initial:information:web research",
     "skills.sh:initial:interview:mock interview",
     "skills.sh:initial:planning:task planning",
-    "skills.sh:initial:resume:academic cv"
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -24,9 +32,7 @@
   "description": "Parameter-efficient fine-tuning for LLMs using LoRA, QLoRA, and 25+ methods. Use when fine-tuning large models (7B-70B) with limited GPU memory, when you need to train <1% of parameters with minimal accuracy loss, or for multi-adapter serving. HuggingFace's official library integrated with transformers ecosystem.",
   "sha256": "aa490773a2ab5200b750124d1627ec103ebd26514387c44ffb86dc4498b32c8c",
   "candidate_categories": [
-    "information",
-    "profile",
-    "research"
+    "profile"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -44,5 +50,9 @@
       "source_path": "cli-tool/components/skills/ai-research/fine-tuning-peft/references/troubleshooting.md",
       "sha256": "06645be59b9ad0461e837fce5a1b0a7121b19a1353635c04fdf9df5a13578738"
     }
-  ]
+  ],
+  "source_git_blob_sha": "b202afafa57a7e2af406861352fbe458b3650806",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

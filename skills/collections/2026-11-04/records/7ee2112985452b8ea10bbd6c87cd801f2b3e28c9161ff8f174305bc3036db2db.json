@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/learning-and-metacognition/knowledge-debt-audit/SKILL.md",
   "source_path": "skills/learning-and-metacognition/knowledge-debt-audit/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:23.171359+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.178441+00:00",
+  "source_git_blob_sha": "8d78cff2b0ce7a43cb7790380ebd8efc6f3b73c8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:23.171359+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "knowledge-debt-audit",
-  "description": "Detect when AI assistance has produced output you cannot regenerate yourself, call the loan before it compounds, and re-probe repaid debt on a spaced, variable-cue schedule. \"Get the work done\" is not \"I understand it.\" Trigger when the user is about to BUILD ON an AI-produced result (\"before I extend this\", \"am I understanding this or just getting it done\", \"check whether I really get this\"), wants a standing audit (\"what am I in debt for\", \"what could I not rebuild alone\"), or starts a session or periodic review in a workspace with `debt-ledger.yaml`. Two modes — REACTIVE (circuit breaker at the borrow moment) and PERIODIC (statement of account plus due re-probes). Probe UNDERSTANDING of the load-bearing step, never RECALL of incidentals. Do NOT use to generate practice (concept-exercise-generator) or teach a concept fresh (professor-mentor-technical-teaching).",
+  "description": "Detect when AI assistance has produced output you cannot regenerate yourself, call the loan before it",
   "sha256": "7bfab476bd338f1c880f6c0ac25f88d5b2824f9cda9990b72d0b5355a152e99e",
   "candidate_categories": [
     "profile",
@@ -32,5 +41,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

@@ -1,0 +1,50 @@
+{
+  "id": "vesviet/agent-skills@8fba4e19bacaa59f365d66e33afd4ad84c56ec2b:core/skills/agent/agent-memory-compaction/SKILL.md",
+  "repository": "vesviet/agent-skills",
+  "source_url": "https://github.com/vesviet/agent-skills/blob/8fba4e19bacaa59f365d66e33afd4ad84c56ec2b/core/skills/agent/agent-memory-compaction/SKILL.md",
+  "source_path": "core/skills/agent/agent-memory-compaction/SKILL.md",
+  "source_commit": "8fba4e19bacaa59f365d66e33afd4ad84c56ec2b",
+  "retrieved_at": "2026-11-04T15:54:35.936474+00:00",
+  "source_git_blob_sha": "24ae2c76ecf004d734e8ba8ed83bb91cdaff7b42",
+  "source_git_mode": "100644",
+  "stars_at_collection": 5,
+  "discovery_origins": [
+    "skills.sh:expansion-1:planning:exam preparation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-memory-compaction",
+  "description": "Use when compacting long-running agent conversation context into an anchored 10-slot working state, applying 60/80 compaction triggers, Head-Tail Tool Output Truncation (TOC), and attention allocation to prevent context window degradation and goal drift.",
+  "sha256": "d0810abe5d7898b6adde6b1f4559529ed1d73173b82e031b96a461539a4d4a58",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/vesviet/agent-skills/8fba4e19baca/core/skills/agent/agent-memory-compaction/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "core/skills/agent/agent-memory-compaction/agents/openai.yaml",
+      "sha256": "e1d2f9c035b782ff3584aa26ea669cdf65094c8ed85a7ba2dd67ec87748bffa2",
+      "source_git_blob_sha": "bcb2002f582df3c69b859c13adafc557ca24edc0",
+      "source_git_mode": "100644",
+      "bytes": 196
+    },
+    {
+      "source_path": "core/skills/agent/agent-memory-compaction/references/anchored-schema-and-compaction-algorithms.md",
+      "sha256": "ad3274c3b949383a9f670dc9901620f0bfe7a40b9764b7f8c0cbd270ed0bf6ac",
+      "source_git_blob_sha": "7c8b229f553bd9cac00cfd5dc7c44fa8a8ff183c",
+      "source_git_mode": "100644",
+      "bytes": 7223
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,87 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-medical-literature-interpretation/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-medical-literature-interpretation/SKILL.md",
+  "source_path": "skills/doubao-medical-literature-interpretation/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T15:11:05.201506+00:00",
+  "source_git_blob_sha": "4bb632af77188dcd9d46a3484fca5de7cbac5171",
+  "source_git_mode": "100644",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "doubao-medical-literature-interpretation",
+  "description": "医学文献解读 Skill，仅面向医学领域文献资料。面向医生、护士、研究者和医学生，对指定医学论文、指南的 PDF、网页、摘要、段落、表格或图片进行总结、问答、内容与图表解读、方法学和局限评价。未主动选择本 Skill 时，明确要求总结、回答文章问题、不要文档或仅提供短内容，在聊天中充分回答；只说“解读/介绍”、主动选择本 Skill，或要求深入、完整解读时生成飞书完整报告。PPT 直接使用 lark-ppt；多篇检索改用医学文献检索；具体病例诊疗改用临床诊疗与循证。",
+  "sha256": "1442040d12bda808c25dc3ad7244d6b2325166ee852bc8c155a29c8db17a2589",
+  "candidate_categories": [
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-medical-literature-interpretation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-medical-literature-interpretation/agents/doubao.yaml",
+      "sha256": "7720e233e0022ea96d912033404f77a8684aa54564077e0ec1a0db902057cc10",
+      "source_git_blob_sha": "09510bd368bf9f6aa46c26feca730ffd6b16df32",
+      "source_git_mode": "100644",
+      "bytes": 1884
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-interpretation/assets/feishu-doc-template.xml",
+      "sha256": "da2547aa7ef7d24966b03f2c96c2685d0e7e7af1b3949cc449b7e78e92f85daf",
+      "source_git_blob_sha": "ab2faba60f9c6f5785fde34fc69e571fcaaf2717",
+      "source_git_mode": "100644",
+      "bytes": 2320
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-interpretation/references/article-type-playbooks.md",
+      "sha256": "6408af298f0e057f980615b47c623296a045ef1c976c7c316a56dceb2d99d822",
+      "source_git_blob_sha": "ba65cc3f7cf5ad341b1bd3cf97a78ea6d70c939e",
+      "source_git_mode": "100644",
+      "bytes": 9286
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-interpretation/references/output-and-qa.md",
+      "sha256": "3d8ad4b0c11a1fcae3a5bd561241b9c92622dc282d7642edaaa8554acb286959",
+      "source_git_blob_sha": "81f6134eb1ceb3797c22817d0e8ba60e9d70e515",
+      "source_git_mode": "100644",
+      "bytes": 13898
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-interpretation/references/specialty-lenses.md",
+      "sha256": "2af6d92e1a619e3f4df316752dfd15d0536d301ce66b74d93d1aec5202c8a59a",
+      "source_git_blob_sha": "3b5ee405955450243363dbd457ca8f0799312f58",
+      "source_git_mode": "100644",
+      "bytes": 2018
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-interpretation/references/visualization.md",
+      "sha256": "e168f458f592a30c83069663a7dbcf4e5ebd0c2f71420b04d07d4c960eb98cad",
+      "source_git_blob_sha": "01f1e35a9e4712b4409824f9e576ebe077b7b5c1",
+      "source_git_mode": "100644",
+      "bytes": 11723
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-interpretation/scripts/validate-report-structure.js",
+      "sha256": "424d5a13038d863ad0097974891e7c8a23b43b8a37152972901dc3cf51c74454",
+      "source_git_blob_sha": "b3e2b4c593a52b5c39c20710c87f6bfd23323b8e",
+      "source_git_mode": "100644",
+      "bytes": 4895
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,297 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:plugins/aws-startup-advisor/skills/architect-for-startups/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/plugins/aws-startup-advisor/skills/architect-for-startups/SKILL.md",
+  "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T15:39:20.875673+00:00",
+  "source_git_blob_sha": "9af84d3df545bec1f07caa0430555ab61a65e7a1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/aws-startup-advisor/skills/architect-for-startups/source_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/aws-startup-advisor/skills/architect-for-startups/source_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "architect-for-startups",
+  "description": "Startup-tailored AWS architecture advice for non-agent workloads, adjusted to the company's stage (pre-revenue through Series B+), team size, runway, and credits. Not for AI agents: deploying an AI agent on AWS, picking its runtime, or any agentic architecture is agent-advisor. Use when a founder wants guidance or a recommendation rather than code changes: which services to choose, how to plan or review an architecture, how to stretch credits and control cost, or how to prepare architecture for a fundraise or technical diligence. For an interactive discovery flow that scaffolds and writes the architecture into the codebase, use start-building-for-startups. Do not use for: writing or scaffolding code, factual AWS Activate / programs / credits lookups (see knowledge-base-for-startups), a single copy-paste prompt (see prompt-library-for-startups), or migration intent such as GCP-to-AWS, Azure-to-AWS, or Heroku-to-AWS (see the migration skills: `gcp-to-aws`, `azure-to-aws`, `heroku-to-aws`, `llm-to-bedrock`).",
+  "sha256": "111f3a125d955c5a89ff1774cd3298389e23b5fd5dc7f65196d0448eb3553896",
+  "candidate_categories": [
+    "profile",
+    "mentor",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/aws-startup-advisor/skills/contextual-offers-for-startups/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/plugins/aws-startup-advisor/skills/architect-for-startups/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/agentcore.md",
+      "sha256": "3c8c946deeb793ea172ca20d63f95d7a519b65c0ac19cea8fde87ef1352249a4",
+      "source_git_blob_sha": "13947b0774ed158fe3d5737b934f6f308732438b",
+      "source_git_mode": "100644",
+      "bytes": 6155
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/api-gateway.md",
+      "sha256": "1f495c878e2f42e294e3b4eee67522613e4d95e1cb5bb12df1cfca451ce08146",
+      "source_git_blob_sha": "fccc56c49775e8316e5514248a7ef0003ff5b3bf",
+      "source_git_mode": "100644",
+      "bytes": 3047
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/aws-architect.md",
+      "sha256": "39d0495aecc1ec1b3201565f767297061bf3fe3ff7ecf40585a177969459e1e6",
+      "source_git_blob_sha": "bee7e186a73640ac5fca9ae5bc37910fe45bd434",
+      "source_git_mode": "100644",
+      "bytes": 12586
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/aws-plan.md",
+      "sha256": "99701fc99e090617e4c108c45bee7b3174ca01be8105f9a5147758a8cdab60fa",
+      "source_git_blob_sha": "caf2fed1b187421e478cfe6526a21e7f6d19b9f1",
+      "source_git_mode": "100644",
+      "bytes": 3947
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/bedrock.md",
+      "sha256": "80b2a766fc132b8c7665fef0a59834c0f07b57f01e6222d22f93820798844a97",
+      "source_git_blob_sha": "2d8f1ca2c3abd3665f4f0fe73637b3b79827a73f",
+      "source_git_mode": "100644",
+      "bytes": 4896
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/challenger.md",
+      "sha256": "4721c44e3f22d0e0d2299459dff5f4b22265d7e4bc8cf67f3170a97c123bbfd7",
+      "source_git_blob_sha": "12afad2b9f73dfae94f0f8ee936d8e20fa1dc7de",
+      "source_git_mode": "100644",
+      "bytes": 4029
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/cloudfront.md",
+      "sha256": "c518fab88b2c57bf750d3ffd88caf9f627fc8201d3341ae8dc14e6a0b716ba78",
+      "source_git_blob_sha": "d944b2fafe3f76c3fe1ee987c302a54608fddbaa",
+      "source_git_mode": "100644",
+      "bytes": 4791
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/cost-check.md",
+      "sha256": "25f79d4d21703e37bff8b45d765e911375a3dc949323766bbe0bc7ff12c33b1a",
+      "source_git_blob_sha": "34a557793c71b364f84aff8802d5a13d9c3f71c3",
+      "source_git_mode": "100644",
+      "bytes": 6516
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/credits-strategy.md",
+      "sha256": "33d31616694b7b8db338ff161a27348c9597e8dfa66ee53017600f441a9180c9",
+      "source_git_blob_sha": "c6bae02b13fe5c9156153cdcdba218799d03ae4b",
+      "source_git_mode": "100644",
+      "bytes": 3283
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/customer-ideation.md",
+      "sha256": "1d101cf75afbe14381b456daa107989bb6356ce261031d9d6d3fa626c3478b75",
+      "source_git_blob_sha": "b97d4dcd18acf7722f5cdfc4de584ab42af1c8b1",
+      "source_git_mode": "100644",
+      "bytes": 4136
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/dynamodb.md",
+      "sha256": "ee731b429f5b2d6a0bb5eb67e2661a896e679a948f1f6596d9e05ef7de55050f",
+      "source_git_blob_sha": "443b594d26540a060fb2c175159a490cc8cd760b",
+      "source_git_mode": "100644",
+      "bytes": 6044
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/ec2.md",
+      "sha256": "afc8f7a4346a61b394aabafce875fcb7bc535d137f408cbea83ce0217c458c3e",
+      "source_git_blob_sha": "3a6ae23f3248314f2adcc0f467866bbbac6e7336",
+      "source_git_mode": "100644",
+      "bytes": 5070
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/ecs.md",
+      "sha256": "3c5ce99147e93bfb5720aeab04f8757bc9ec62606f50df326b8c063715b58ce4",
+      "source_git_blob_sha": "46e412ffdbd89f5a705a97652401806b8f70036b",
+      "source_git_mode": "100644",
+      "bytes": 5282
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/eks.md",
+      "sha256": "dc2ed8f1c2c74953d548e724f50ff27469c9e3c468d51d3566149eb24722ae10",
+      "source_git_blob_sha": "8cdaa5252a9eb87a11f26cc23d8da80ac857560f",
+      "source_git_mode": "100644",
+      "bytes": 5484
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/iac-scaffold.md",
+      "sha256": "23e6972031f5ea696a418b475b11964b5fa37d057b9f31556015de0b232ee478",
+      "source_git_blob_sha": "f8ea27801dabd535d8a55732d099621a29ff4403",
+      "source_git_mode": "100644",
+      "bytes": 5147
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/iam.md",
+      "sha256": "b5e8b1ef7f362975d8a78509339d8f85eae9d8b732b5d3ac1194b29506456e7d",
+      "source_git_blob_sha": "5301623abd8c85188dfdcec49fd7f395ee284602",
+      "source_git_mode": "100644",
+      "bytes": 4719
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/investor-readiness.md",
+      "sha256": "d2932b761f6008ccc8efd0fa242fd0dcb6298dd3f66185c45eb725fc95f9b86a",
+      "source_git_blob_sha": "d8f800a5eed36094ed137738ff2a732484967afb",
+      "source_git_mode": "100644",
+      "bytes": 3175
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/iot.md",
+      "sha256": "8117250d95dd4567e25e391181f0322d027dc4531100c7d2a85e14a22d6a5ae6",
+      "source_git_blob_sha": "371100fb386def86dfc1f5974bd27a5e72fa584e",
+      "source_git_mode": "100644",
+      "bytes": 14507
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/lambda.md",
+      "sha256": "bf4ebb20f07c31fd63f230e0bd5ebe88681bd20490a4e918216b32d8a3312b3c",
+      "source_git_blob_sha": "13c4195b67b9ae7ff46587c14c0208e383915fa4",
+      "source_git_mode": "100644",
+      "bytes": 5856
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/messaging.md",
+      "sha256": "3b5fb7e8079194e31b6de939cf065c2ac5ce69fd72a8fdaeb248745314f74227",
+      "source_git_blob_sha": "8d4530cb44bc8809332fd2c48d2dbf0dc7a1d8ab",
+      "source_git_mode": "100644",
+      "bytes": 5076
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/migration-apprunner-to-ecs-express.md",
+      "sha256": "87bf35b674f5349ecf1453055803edf63d269f4052ed39cc57f164a371f1a884",
+      "source_git_blob_sha": "87dcffd89714e69216400f6b5cdcb3b6130b47a9",
+      "source_git_mode": "100644",
+      "bytes": 4949
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/migration-azure-to-aws.md",
+      "sha256": "b3d8a012da01274e85433c65fdbc59acd7f7fbabde60aec69279df0a9a6fd181",
+      "source_git_blob_sha": "489e1b2d2edec37a647e0d66ff2dd5977f3bb4eb",
+      "source_git_mode": "100644",
+      "bytes": 4683
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/mlops.md",
+      "sha256": "83fb0950256e593ecc98059977c6618601f7a92b347a8f0e938e13b720b47659",
+      "source_git_blob_sha": "de0557126fb34a1b4a9e6a345b5de0a02e54051c",
+      "source_git_mode": "100644",
+      "bytes": 7238
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/networking.md",
+      "sha256": "55303f36bbf755278ff8b1619f412db746954e914044b9be1afd0bfc383d7b0e",
+      "source_git_blob_sha": "fc273c4948915caac7d8ea01f1b1d99ac745ea32",
+      "source_git_mode": "100644",
+      "bytes": 6988
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/observability.md",
+      "sha256": "dc7c25412b4d1aa09f61bc59b62d2559690d5296c72632e3a7658f7e0e8d744a",
+      "source_git_blob_sha": "a01ad62ed82869dd4ce2fbd235337892e394d9e5",
+      "source_git_mode": "100644",
+      "bytes": 7518
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/rapid-patterns.md",
+      "sha256": "463a55921bd579c28d7d543be8cf9469c1c39c1c200bcc94169f12083d0a5602",
+      "source_git_blob_sha": "04e5168dd3b52bc6a24cc80a031fac0c3eb1a416",
+      "source_git_mode": "100644",
+      "bytes": 2390
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/rds-aurora.md",
+      "sha256": "ce993d8af77780ea9e2acce336364571bf6c0f48c15701587558745f3281a010",
+      "source_git_blob_sha": "26f4f93a1243f3be0f5af60d8900d8fc5b283a7d",
+      "source_git_mode": "100644",
+      "bytes": 6239
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/s3.md",
+      "sha256": "ebe08b059eae8b3566676b88ff6fb5a1dd2f134e5bf58b54fcd5152102acd340",
+      "source_git_blob_sha": "5ec9d6da1662f7a4755f7f2aad77a6dfe1ef812b",
+      "source_git_mode": "100644",
+      "bytes": 4611
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/security-review.md",
+      "sha256": "afcc09bc3741f28bc69bb59d54dc65f54b4e89ac9f888b0f8c732c0031f00c48",
+      "source_git_blob_sha": "0212ed318bf42ea150aa6efc689835b9b8e5775c",
+      "source_git_mode": "100644",
+      "bytes": 7636
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/stage-frameworks.md",
+      "sha256": "dfe6312cf403646f9047ae3fd7d30f44de9920822b9c9b8ce4338f81b2773626",
+      "source_git_blob_sha": "2fab617c9f9ab174e65a41e2f38f4972ed0e7a6e",
+      "source_git_mode": "100644",
+      "bytes": 3981
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/step-functions.md",
+      "sha256": "0741275ebca41daed91e775b4f812af75f9756606acd74f8596f602cb65e2b89",
+      "source_git_blob_sha": "8a9c216a725c2bcae2a97cbcfbe73510cdc24025",
+      "source_git_mode": "100644",
+      "bytes": 5448
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/strands-agent.md",
+      "sha256": "7a6f2d27f61be68b5e05b111619a03b68e4fced1d9a3eb63b4cd2d3be6b02f23",
+      "source_git_blob_sha": "17c6e6e054cb4b4210db769be0aa152be938db3b",
+      "source_git_mode": "100644",
+      "bytes": 7997
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/team-scaling.md",
+      "sha256": "0e00648c8eec5cab6b0248e22af91759ad220beb58f32e4c83e6f888559d9820",
+      "source_git_blob_sha": "8ac1f35648a8ca4e8d3c9b6667462d0ac51aa97e",
+      "source_git_mode": "100644",
+      "bytes": 3350
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/architect-for-startups/references/well-architected.md",
+      "sha256": "289a69af445fc0fa1431cdb042be6070e2b2795bfebb5f7d7854a9e84be77e61",
+      "source_git_blob_sha": "ea0e6191a2753c10c1c11d23df3d088aeb83555f",
+      "source_git_mode": "100644",
+      "bytes": 4301
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers.md",
+      "sha256": "fde5e08addf7b6fad9b47ab73dd0b5a83c29f146874e17eacf042fb860a9621d",
+      "source_git_blob_sha": "a1247d5edf38b834ae340d8da15da081afe45402",
+      "source_git_mode": "100644",
+      "bytes": 33124
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,51 @@
+{
+  "id": "Research-Equality/RE-paper-writing@4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f:skills/paper-compilation/SKILL.md",
+  "repository": "Research-Equality/RE-paper-writing",
+  "source_url": "https://github.com/Research-Equality/RE-paper-writing/blob/4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f/skills/paper-compilation/SKILL.md",
+  "source_path": "skills/paper-compilation/SKILL.md",
+  "source_commit": "4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f",
+  "retrieved_at": "2026-11-04T18:32:03.824525+00:00",
+  "source_git_blob_sha": "3d4a87c22fac9453d3afd473c2426e5daf43cc15",
+  "source_git_mode": "100644",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:citation management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-compilation",
+  "description": "Compile LaTeX papers to PDF with automatic error detection, chktex style checking, and citation/reference validation. Runs the full pdflatex + bibtex pipeline. Use when the user wants to compile a paper, fix compilation errors, or debug LaTeX.",
+  "sha256": "4ca0971f66247e390bcbe7091a0158cf607a677c1f396e824cde2d1503945ea0",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Research-Equality/RE-paper-writing/4aa7e40c5e1b/skills/paper-compilation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-compilation/scripts/compile_paper.py",
+      "sha256": "46d784d31282a1e0e804094d14bd4e7f6378539ff1b0f15b1cfa2728b248ab39",
+      "source_git_blob_sha": "02b6b741e429a6839f626b90204bcfe234dcd4a7",
+      "source_git_mode": "100644",
+      "bytes": 9653
+    },
+    {
+      "source_path": "skills/paper-compilation/scripts/fix_latex_errors.py",
+      "sha256": "80ccd9cc3fff82110530b88d92fe693cd4997de9d2cfc20f274cce114c278850",
+      "source_git_blob_sha": "9c9a11d11385fd678ea4de539af6aaf51dbf7cbc",
+      "source_git_mode": "100644",
+      "bytes": 11460
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

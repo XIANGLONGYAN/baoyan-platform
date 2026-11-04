@@ -1,0 +1,185 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/treatment-plans/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/treatment-plans/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/treatment-plans/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:27:57.980419+00:00",
+  "source_git_blob_sha": "24b4f497a0632b14cd37429b89ef3042331b8e7d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "treatment-plans",
+  "description": "Generate concise (3-4 page), focused medical treatment plans in LaTeX/PDF format for all clinical specialties. Supports general medical treatment, rehabilitation therapy, mental health care, chronic disease management, perioperative care, and pain management. Includes SMART goal frameworks, evidence-based interventions with minimal text citations, regulatory compliance (HIPAA), and professional formatting. Prioritizes brevity and clinical actionability.",
+  "sha256": "a2d24523ab30d3bd38a345b3efe67f16f95005f9b1ab5868adf33a18ba4a5475",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/treatment-plans/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/README.md",
+      "sha256": "bb4a573d8285ed0d239557de99040ec07f1b24a3a1df513cd25d6bc4361c51cd",
+      "source_git_blob_sha": "9cf0ff53f8d6ebff085fba2f04414d8ab71b7aa7",
+      "source_git_mode": "100644",
+      "bytes": 16970
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/assets/STYLING_QUICK_REFERENCE.md",
+      "sha256": "d5e983954876e93dda29d70e7c0a39aa8376301cecbaf8b6d58a0eefc7901a55",
+      "source_git_blob_sha": "c52583e83922bfb1ab98f8da4eef1d3196dfaca4",
+      "source_git_mode": "100644",
+      "bytes": 3912
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/assets/chronic_disease_management_plan.tex",
+      "sha256": "2db9bfe39024becc29e7ca47716b11cfabd47c8867df6fa13df76a7fef1fe2d7",
+      "source_git_blob_sha": "73160af55a30846c8d2320aff6af34765538a337",
+      "source_git_mode": "100644",
+      "bytes": 29371
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/assets/general_medical_treatment_plan.tex",
+      "sha256": "b78b4e06a0f46cbc1ce452e09f02557a52e8b8f867007b89338a49ab3a6ba341",
+      "source_git_blob_sha": "dc4d0cee61e42e6c4a22e795014b4a5f27451df0",
+      "source_git_mode": "100644",
+      "bytes": 23289
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/assets/medical_treatment_plan.sty",
+      "sha256": "565b4577c70b75da90817fe4ca6d61fdbc02c2b3782233994f03ee16d9329620",
+      "source_git_blob_sha": "8cb1ca629dd0478f13e19e4e5699c3d2fcdfcf0e",
+      "source_git_mode": "100644",
+      "bytes": 5404
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/assets/mental_health_treatment_plan.tex",
+      "sha256": "f4eced1d8e4d47673dd3d1518f037c5f666a98f1a7d2fd524e68f84f8afa20ed",
+      "source_git_blob_sha": "60a582cf6e972c8c3756e97878e20c2b7f31619c",
+      "source_git_mode": "100644",
+      "bytes": 34509
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/assets/one_page_treatment_plan.tex",
+      "sha256": "55bab78e6b36b8afccfec6f3b7b0c1d5cf2a4ec8a9a0d4fb14150c35d5f39e9e",
+      "source_git_blob_sha": "2897b6e074981a8ff4f14b83d8032f4de70eef03",
+      "source_git_mode": "100644",
+      "bytes": 5377
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/assets/pain_management_plan.tex",
+      "sha256": "11b213885847849a06c18d9b48ba31aacf8fbda8e73aa631f4d73a8e349520b3",
+      "source_git_blob_sha": "cf7678f483b3694d154f6b8c05ced868b646ebe2",
+      "source_git_mode": "100644",
+      "bytes": 33326
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/assets/perioperative_care_plan.tex",
+      "sha256": "49482a6561811da2279654a8a4a097439bf007d5a70c9189f17fb3308a97c778",
+      "source_git_blob_sha": "3b47a0991a2dd63ac876b37079293eb62b430174",
+      "source_git_mode": "100644",
+      "bytes": 30005
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/assets/quality_checklist.md",
+      "sha256": "1b2d5ee6663cf8b9a254a628b628e60a8993e3edb2f94b896546c7a5c7cb5c0b",
+      "source_git_blob_sha": "c9bcbda45fc658597536d0e0dbeed72f9df5eb3a",
+      "source_git_mode": "100644",
+      "bytes": 15081
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/assets/rehabilitation_treatment_plan.tex",
+      "sha256": "b9267bb5ebdb29d7dec06c9642d67d44dd23f3dd30a95df83adcdfd64243ac07",
+      "source_git_blob_sha": "9115c5f5d70c9a1b342cb5eaa038c9eb13efd405",
+      "source_git_mode": "100644",
+      "bytes": 30462
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/references/goal_setting_frameworks.md",
+      "sha256": "69b4790f9d31749d410f485baed52c37f11677e4451a0935085b702a2deda4b5",
+      "source_git_blob_sha": "c57763e0aba0743bf31421ca0a7861da04fa1598",
+      "source_git_mode": "100644",
+      "bytes": 16554
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/references/intervention_guidelines.md",
+      "sha256": "5a8dffd2ee2625057d7f7ab194133e7055fb59cb07fdd3c44af0d20a591155b2",
+      "source_git_blob_sha": "2c29a7dca4cd00a8f4617e2749b9b8201bb9a69e",
+      "source_git_mode": "100644",
+      "bytes": 19024
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/references/regulatory_compliance.md",
+      "sha256": "6fc30ac7f5023775caf85747c85e1c875028019acf85bd0f95b5d168f88a4bca",
+      "source_git_blob_sha": "95a217258038c33758f6a8567d28549939982ee0",
+      "source_git_mode": "100644",
+      "bytes": 17565
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/references/specialty_specific_guidelines.md",
+      "sha256": "e4243be9bdcdd585c7d92303a3d3f338fa9164cea46ccef8d50de82a552abb28",
+      "source_git_blob_sha": "f13f6d1de2f7ce7981f8076470e35fefe2bfca66",
+      "source_git_mode": "100644",
+      "bytes": 26678
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/references/treatment_plan_standards.md",
+      "sha256": "526050f709b677808f7007e2d3c7705f6f43e213abda8293b105371a57226e30",
+      "source_git_blob_sha": "21126d402000d37e1cd6acfac5d05ce783654bc4",
+      "source_git_mode": "100644",
+      "bytes": 16643
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/scripts/check_completeness.py",
+      "sha256": "b034f7333976ca8bdde293f117c39dde0df79da660346f374e4f25a8c69c5c13",
+      "source_git_blob_sha": "058527864895060a298658ef27e5e8c41f40ce6e",
+      "source_git_mode": "100644",
+      "bytes": 9919
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/scripts/generate_template.py",
+      "sha256": "94c9dbfbb7708f0099cfad4272a3a4c6506014b3296611973283995ec34e2310",
+      "source_git_blob_sha": "a5860c563a0120fed47f49c35248cbf52b905d94",
+      "source_git_mode": "100644",
+      "bytes": 7490
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/scripts/timeline_generator.py",
+      "sha256": "bbb9594fb3f78b83b5b592693b3838d4bdc8344cdfdd8783d836c410e9cf1c4f",
+      "source_git_blob_sha": "b31180484b284e0c07f3742360cf0305335fe3d9",
+      "source_git_mode": "100644",
+      "bytes": 12631
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/treatment-plans/scripts/validate_treatment_plan.py",
+      "sha256": "448863d1a65307ab2ce02390b526d2296acc6af4a6dbc6d94b8ebf56a286c781",
+      "source_git_blob_sha": "742f9c49df7940f0c86c536a2d47bc928ecbc78f",
+      "source_git_mode": "100644",
+      "bytes": 12392
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,65 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/product-multi-role-analysis/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/product-multi-role-analysis/SKILL.md",
+  "source_path": "skills/product-multi-role-analysis/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:37:52.111126+00:00",
+  "source_git_blob_sha": "89a6a37cc5c96aee3cd4bc1ca0d385a6dc8c8cdf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/product-multi-role-analysis/assets/product-workflow.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "product-multi-role-analysis",
+  "description": "Analyze a product from documentation, websites, PDFs, articles, release notes, pricing pages, app listings, reviews, filings, or related links; save separate intermediate analyses from seven roles (user, investor, product manager, market operator, brand operator, competitor, partner), then synthesize a sourced illustrated Markdown report. Use when the user asks for product analysis, product teardown, multi-role evaluation, investment/product/marketing/brand/competitive/partnership perspectives, or a report with assumptions, boundaries, verification signals, and scenario updates.",
+  "sha256": "5fcdbc267f7c19895ff048c60e908d82fda7d460066f64a41e5c0e389a97c9dd",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/product-multi-role-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/product-multi-role-analysis/agents/openai.yaml",
+      "sha256": "6cc594f699cfa080d56ee589d28f109c840964a34a00d133f6f76b50867d9614",
+      "source_git_blob_sha": "790a5d4f5c5a5b0fe73589010a10b77d544dec41",
+      "source_git_mode": "100644",
+      "bytes": 294
+    },
+    {
+      "source_path": "skills/product-multi-role-analysis/references/role-checklist.md",
+      "sha256": "f173094aaced6d85cb057c5583ab7c269c273e86091b033484422bff59c589ec",
+      "source_git_blob_sha": "bd988d1eab92591ffbabfba478c978e86989c630",
+      "source_git_mode": "100644",
+      "bytes": 1845
+    },
+    {
+      "source_path": "skills/product-multi-role-analysis/scripts/create_analysis_workspace.py",
+      "sha256": "09168af8c2a257a09843f6e291c14a4c24f2e957ae05d29773cf455469a286c3",
+      "source_git_blob_sha": "0ca1e563c58e2a35845a8d5a122808a39eb2fa63",
+      "source_git_mode": "100755",
+      "bytes": 2136
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

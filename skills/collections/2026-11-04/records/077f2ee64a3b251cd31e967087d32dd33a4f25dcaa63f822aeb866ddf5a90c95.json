@@ -1,0 +1,78 @@
+{
+  "id": "yemugua/agent-skills@9a117981e3103a31f2c68c8748092c491fc7739a:skills/life-service/passport-application-check-tianbao/SKILL.md",
+  "repository": "yemugua/agent-skills",
+  "source_url": "https://github.com/yemugua/agent-skills/blob/9a117981e3103a31f2c68c8748092c491fc7739a/skills/life-service/passport-application-check-tianbao/SKILL.md",
+  "source_path": "skills/life-service/passport-application-check-tianbao/SKILL.md",
+  "source_commit": "9a117981e3103a31f2c68c8748092c491fc7739a",
+  "retrieved_at": "2026-11-04T17:21:09.400421+00:00",
+  "source_git_blob_sha": "63cdface455a7d47a01a0204df37261f0452c4ab",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "passport-application-check",
+  "description": "办护照前先判断走首次申领、换发还是补发，材料差在哪、照片能不能过、登记备案人员要不要单位审批、能不能异地办、多久能拿到、被拒了怎么办。当用户说\"护照怎么办\"\"护照要带什么材料\"\"护照过期了怎么换\"\"护照丢了怎么补\"\"护照照片有什么要求\"\"异地能办护照吗\"\"国家工作人员办护照要什么手续\"\"护照办理要多久\"\"护照被拒签了吗\"\"护照有效期不足六个月怎么办\"时使用。内置三类办理情形判定、通用材料清单、六类高频不予签发情形、照片规格核查、登记备案人员审批路径、办理时限与加急情形、救济途径。适用于首次出境人员、留学与劳务人员、企事业单位登记备案人员及其人事部门。本技能只做材料整理与流程提示，最终受理与签发口径以所在地公安机关出入境管理部门要求为准。",
+  "sha256": "d78c69e03717fc57e900b6246ae7b250b7f15b4163ff28f7f69f0e9cc9e6014f",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/yemugua/agent-skills/9a117981e310/skills/life-service/passport-application-check-tianbao/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/life-service/passport-application-check-tianbao/icon.svg",
+      "sha256": "999ad4079658c64698ae3aedf6b031a3d41e3f3b8e8bdd7719385dad19633ef0",
+      "source_git_blob_sha": "061332d1d625ce9f4f077f60e1be7c747718c92d",
+      "source_git_mode": "100644",
+      "bytes": 732
+    },
+    {
+      "source_path": "skills/life-service/passport-application-check-tianbao/overview.md",
+      "sha256": "09f89e2dd2583b6123bef2d0cc26a553045298d56c63689bbb0239c1b30ca1cf",
+      "source_git_blob_sha": "1ab9f4c4402a36ea8f8dc6446f1db24dc1aef0a5",
+      "source_git_mode": "100644",
+      "bytes": 2465
+    },
+    {
+      "source_path": "skills/life-service/passport-application-check-tianbao/rules/application_rules.md",
+      "sha256": "f5f7ae45cc0d38bbaa4e28228eec03140ed90b7f855bffae1ac9fa41f5b4bb1a",
+      "source_git_blob_sha": "974c9e1aefa91a851a34ad8179eed9b82298ea0c",
+      "source_git_mode": "100644",
+      "bytes": 5584
+    },
+    {
+      "source_path": "skills/life-service/passport-application-check-tianbao/scripts/_selftest_result.txt",
+      "sha256": "f4745df40db25fad8530ab0be7076acbac3fa2ad5607e10619568146932bd2b8",
+      "source_git_blob_sha": "cf93e2eb2e83a07b52ebb546ac05b0cb837b60fb",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": "skills/life-service/passport-application-check-tianbao/scripts/passport_material_check.py",
+      "sha256": "e3f1e5a0c72b0069e2082b78bdaca3295c6d1491a530c2774b6e8e29e0269eec",
+      "source_git_blob_sha": "b87719af4f2e17eda770578afdc534caaa529108",
+      "source_git_mode": "100644",
+      "bytes": 22070
+    },
+    {
+      "source_path": "skills/life-service/passport-application-check-tianbao/templates/材料清单与办理时限表.md",
+      "sha256": "a52215b8009cb630a1fc7d2d5ad3fba271f9a10fa7f854d6c1d35a79465e001e",
+      "source_git_blob_sha": "ea6c6f23ad763cac24b89b5bed7bd65e5f36bb1f",
+      "source_git_mode": "100644",
+      "bytes": 2242
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

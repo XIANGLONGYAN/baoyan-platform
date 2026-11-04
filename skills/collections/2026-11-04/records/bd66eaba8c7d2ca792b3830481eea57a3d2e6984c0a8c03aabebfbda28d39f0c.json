@@ -1,0 +1,1730 @@
+{
+  "id": "Pinvou/pinvou-agent@582ab6d8fdf18960e32cc42f65f62995bc44e91a:pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/SKILL.md",
+  "repository": "Pinvou/pinvou-agent",
+  "source_url": "https://github.com/Pinvou/pinvou-agent/blob/582ab6d8fdf18960e32cc42f65f62995bc44e91a/pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/SKILL.md",
+  "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/SKILL.md",
+  "source_commit": "582ab6d8fdf18960e32cc42f65f62995bc44e91a",
+  "retrieved_at": "2026-11-04T15:38:28.449321+00:00",
+  "source_git_blob_sha": "a3137c777eeea9b1c2c71e39b958994edfdd4771",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2823,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dws",
+  "description": "【何时用:仅当用户明确指向钉钉/DingTalk(钉钉文档、钉钉日程等)时使用;泛指做文档/表格/待办/审批默认走本地工具,不要误用钉钉】用 dws CLI 管理钉钉:AI表格/AI搜问(找人首选)/目标管理(Agoal)/组织大脑/日历/通讯录/群聊与机器人消息/待办/审批/智能合同/考勤/日志(日报周报)/DING消息/钉钉文档/云盘/Markdown文件/HTML文件/AI听记/邮箱/在线电子表格(axls)/知识库/白板/开放平台文档/个人IM与OA事件订阅。用户要求操作上述钉钉产品时使用。",
+  "sha256": "7fa7c0852035f150c5931d24f84b90cb0d33f441a4d3e4a045e781e838eaed06",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Pinvou/pinvou-agent/582ab6d8fdf1/pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/LICENSE",
+      "sha256": "1d951e8ca1019e1ad6fc14b8450df1b7ba788b9f242002873ca79df70ee376fd",
+      "source_git_blob_sha": "3ccf5cacea97a55a314d7b0c8b9333875bc4b7e0",
+      "source_git_mode": "100644",
+      "bytes": 10098
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/NOTICE",
+      "sha256": "857324ddd7206bdc1c25a2aba90a81367b7d172f000e7a35741cb5557003b587",
+      "source_git_blob_sha": "9254f3f2f07d8c984ad27b8431f27b77cf29ab83",
+      "source_git_mode": "100644",
+      "bytes": 666
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/01-messaging.md",
+      "sha256": "d2600ec8ba53881836f9cb8094f02707a693a11b7e661b63136f0086fd79ac8e",
+      "source_git_blob_sha": "9c98b50d1d76d7c0aa5b9a18d05e9b0c0b17c2fa",
+      "source_git_mode": "100644",
+      "bytes": 3266
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/02-task.md",
+      "sha256": "94ba9b3f15d841446b2542420452ab2242411d51081312a407ecb23ceeea75be",
+      "source_git_blob_sha": "c7a845f67b599a570201208adedd6fd261282a62",
+      "source_git_mode": "100644",
+      "bytes": 2817
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/03-meeting.md",
+      "sha256": "6cdb918be44e49e7016f08c33a61525b87932ac1ead9eea2d261041431560833",
+      "source_git_blob_sha": "41d6cd0a96767b72c8857e8556c06fb77742e5b2",
+      "source_git_mode": "100644",
+      "bytes": 11841
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/04-document.md",
+      "sha256": "95f00dc9f5e4921f29cd1fb18685ac4c2d02a35fb642f78729863fdca278787f",
+      "source_git_blob_sha": "53d79852bd2fdd68cfa7e82c8147a384a53e5f58",
+      "source_git_mode": "100644",
+      "bytes": 11213
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/05-reporting.md",
+      "sha256": "16e60aba1410b62c3bf0ba5f2617c07444d87b55720ba185e7bef2415e4a6573",
+      "source_git_blob_sha": "aacf78a60a6ea52bc9cd99008c5fe93bfcf11404",
+      "source_git_mode": "100644",
+      "bytes": 6346
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/06-data-analytics.md",
+      "sha256": "e8cf0f8cf61e2cc7c448595629b815f7be294178261ac5695cd0ef10d72f42d4",
+      "source_git_blob_sha": "25fa26319570843f3551f0010476bf6e6cbc257d",
+      "source_git_mode": "100644",
+      "bytes": 5511
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/07-minutes.md",
+      "sha256": "6281f709d64aabe71cf3d0375047e9dc0a4190c5138410ef4ffe9e78b903eb8b",
+      "source_git_blob_sha": "6bc6e35b187ae27c7579551becca9c82ac6a140a",
+      "source_git_mode": "100644",
+      "bytes": 8549
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/08-directory.md",
+      "sha256": "a063d2ade5fba5f3674fd4130e83154129840e89decba8a2650abcd4061c7486",
+      "source_git_blob_sha": "4ba388ba4804a5059a950045815a3ef26016d70e",
+      "source_git_mode": "100644",
+      "bytes": 8164
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/09-mail.md",
+      "sha256": "9082f7a1c0a4c24fac996eb229f47be4d4df54f2f6e37002942ff3b1d357d812",
+      "source_git_blob_sha": "3acb327482cc3a88b08c1229ee552ff5a22ca3fc",
+      "source_git_mode": "100644",
+      "bytes": 5323
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/10-minutes-speaker-match.md",
+      "sha256": "5e2204fc8d8b6852a9f86a90cd1082231194cbc67b81a9537b4f902302f43856",
+      "source_git_blob_sha": "10a994f4195bec4f04baf03654b85c7077c5584c",
+      "source_git_mode": "100644",
+      "bytes": 9189
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/11-minutes-speaker-correct.md",
+      "sha256": "910c066d91fb00bc04c042a0eb753e2a5c06c587cbf8731e0586aad11e813c16",
+      "source_git_blob_sha": "87015a04e905599f6e377d765d4c72dacf9a9f00",
+      "source_git_mode": "100644",
+      "bytes": 4463
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/_common/conventions.md",
+      "sha256": "be49cec68c8607e7ef0335fc85337761fa5e9e68a936a71d0512d742e8f2baef",
+      "source_git_blob_sha": "758e7bdb6d9d26abf1b93bba75379c13f21456da",
+      "source_git_mode": "100644",
+      "bytes": 3445
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/_common/recipe-conventions.md",
+      "sha256": "a8840d78e260a78c5601f0cfeee2b11c3b5f12b2f6740b42dd8c46597908cd8f",
+      "source_git_blob_sha": "3b0db88bb6ee2c8d5130a4ce2f5d6188cd3b7bd2",
+      "source_git_mode": "100644",
+      "bytes": 1856
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/best_practices/lite-recipes.md",
+      "sha256": "e45b0d2e29f699068150702b06e7223259cfc44a712e2a1656d096b671fd04b8",
+      "source_git_blob_sha": "7e185d49b8012b2ce9abbdd66be73d0170e7840f",
+      "source_git_mode": "100644",
+      "bytes": 16059
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/capability-limits.md",
+      "sha256": "7e2f2f014709318a6876c6a4c9e05378e4ba0f523f10e8fd1700221a518eba43",
+      "source_git_blob_sha": "33abf4986fb8c002b6b5c453dfadef9815356053",
+      "source_git_mode": "100644",
+      "bytes": 3017
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/error-codes.md",
+      "sha256": "554a791cdf3ac14c0748e13c860fa144e299e18b70334c86c108677e35ec223d",
+      "source_git_blob_sha": "1daced39db33f7172180426995402c8761abc168",
+      "source_git_mode": "100644",
+      "bytes": 4106
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/field-rules.md",
+      "sha256": "da5eb3ad7c383032dc2828277afac2d14547ad3d7884e6c167c3f92d86db376b",
+      "source_git_blob_sha": "cc2b676bd7446f3c608fdbd59a690ebbfdcad6b8",
+      "source_git_mode": "100644",
+      "bytes": 5536
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/global-reference.md",
+      "sha256": "ac5842f9e07ff71287146728b5d075ffab2d9c9e3efcf852b8feb13cb7e03a75",
+      "source_git_blob_sha": "9d7786830bed1e132394c949e3efe044fa75b7d1",
+      "source_git_mode": "100644",
+      "bytes": 5273
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/intent-guide.md",
+      "sha256": "22a2e74e461f65e649401d76b584448c82f2b416ad6e4031a7e9e3960fb41454",
+      "source_git_blob_sha": "0310954f277bda30eedcecf9248172e5ebebcc64",
+      "source_git_mode": "100644",
+      "bytes": 48920
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/agoal.md",
+      "sha256": "845f20cbc37e8f4532d24a5dfb1b1121a58240a78fcd556546820ee636f24cd9",
+      "source_git_blob_sha": "035ca860e13580971f64ce308844ceefce801125",
+      "source_git_mode": "100644",
+      "bytes": 12378
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aisearch.md",
+      "sha256": "7b642e75c4fa618ef12957ca0138473440d7b9fe6097680418e6332c016cf56b",
+      "source_git_blob_sha": "e40083f6bf0d9e86f365088dfe71337dcf2e7d19",
+      "source_git_mode": "100644",
+      "bytes": 14449
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable-record-ops.md",
+      "sha256": "a3c3fbf0ca8680ea788646fe64b8af438678b673a3d29cf70c0d7ca35f775712",
+      "source_git_blob_sha": "987cd3c5c596b6c31aede0a9699f9de4dc3721c1",
+      "source_git_mode": "100644",
+      "bytes": 4965
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable.md",
+      "sha256": "74d8c381b72a584f3629017f3b31d88a67dd1fe4bf211d8277924176b3e0b16e",
+      "source_git_blob_sha": "1637c4fedc9b9c895afb5bbf487701d0295c0d40",
+      "source_git_mode": "100644",
+      "bytes": 30839
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-advperm.md",
+      "sha256": "082382f8ed827ec3aff0a4296394726160b303c694ad4db6e5bc05eefda8073b",
+      "source_git_blob_sha": "84d9dfe6d4a15f58cb379f4a40f7954a3dcef6e6",
+      "source_git_mode": "100644",
+      "bytes": 10431
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-api-key.md",
+      "sha256": "ad5ac360e8c941cb829a291ba741b8b8b3ecaa4e0f806b529a5d77b9d44dbec1",
+      "source_git_blob_sha": "8bdeed6287718b58fcf7e93159a10682d027e5b0",
+      "source_git_mode": "100644",
+      "bytes": 1746
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-attachment.md",
+      "sha256": "4ea1335d2bacc19dee0da2439a1730855d47b06a9b0c029ca3e949d15f23ac05",
+      "source_git_blob_sha": "43b5679bd6015d65798ccbddce2afc2073ce1f40",
+      "source_git_mode": "100644",
+      "bytes": 3616
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-best-practices.md",
+      "sha256": "2fe1f9d771003d935d87d9f8ac92affb4c6e14e7e716e6bb9f4c047ce6f3e0ce",
+      "source_git_blob_sha": "d0299eaeef4244698aecb321663459d21b3b2f5f",
+      "source_git_mode": "100644",
+      "bytes": 3612
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-cell-value.md",
+      "sha256": "55b2d6eff3f967ec058fdb40882f8e919178f27b7063da099db70a389fccfbb2",
+      "source_git_blob_sha": "5f4c799805d4067b0b7923c07cd71ef622abd160",
+      "source_git_mode": "100644",
+      "bytes": 9321
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-comment.md",
+      "sha256": "66cf4f3aa8d983f0e7060cc7b6ce0e6174d1b35edaeac4ce7d36ae358f1d78a2",
+      "source_git_blob_sha": "44f148856128d0b99dfdb24561b3c98247df06cc",
+      "source_git_mode": "100644",
+      "bytes": 2891
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-dashboard-chart.md",
+      "sha256": "d05da6b954e00f41aba45fcfc9364ed44b06bf65a9e0c2a70c0f6ac76e919c4e",
+      "source_git_blob_sha": "6318125504e3f62cfdc201c70cc9a7badb68b2e0",
+      "source_git_mode": "100644",
+      "bytes": 4595
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-data-analysis-sop.md",
+      "sha256": "ea5de1edc5ff4bd4d8df83db71d257daac102cb8ede5032fa5c6a9a5d0074a38",
+      "source_git_blob_sha": "c8bd0019585d8887d1aba15271b4086695af0b1e",
+      "source_git_mode": "100644",
+      "bytes": 5766
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-error-recovery.md",
+      "sha256": "bd54e2a03fe25d0544858df1b3e2f0ae6271e68e1a1b9b11e7743e941a533f44",
+      "source_git_blob_sha": "559ad3eacddd3106ba43e66fbdc99f2b47532e36",
+      "source_git_mode": "100644",
+      "bytes": 7100
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-export-import.md",
+      "sha256": "0ba1539fc611a99289cfdc8d31de57e61853d421fc9af65e05f86bcc7c1d464f",
+      "source_git_blob_sha": "461cee40867c81ed1e6e6ff4da413011de8ea766",
+      "source_git_mode": "100644",
+      "bytes": 10081
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-field-properties.md",
+      "sha256": "04840026978bc297609a465382c23e94e26261144cde09cee9d956d0890fdcd1",
+      "source_git_blob_sha": "7e8d55eec0069ecea90b55e3e17df8951a105e6a",
+      "source_git_mode": "100644",
+      "bytes": 8718
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-field.md",
+      "sha256": "6786391626bd5960868c292dc53fe438850ac2718dcfb86e4dddc6ffb0bf1f4f",
+      "source_git_blob_sha": "122b60066875cd55779d966cfc324330337f474e",
+      "source_git_mode": "100644",
+      "bytes": 6752
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-filter-sort.md",
+      "sha256": "ef840096715c4ebca7ce0380d2ad29f89721ef1f7418ba02370d8b5881e83e8f",
+      "source_git_blob_sha": "566aa6ed592b30f49e6d2116becdd2ffc7fe62ed",
+      "source_git_mode": "100644",
+      "bytes": 12700
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-form.md",
+      "sha256": "93a42e7abacc840ee90c78c762a70fe0cf5425ba14e3366820d9af6c7d16cc09",
+      "source_git_blob_sha": "a25d3da67b9a6dcde34f90f846bee4160bd177ef",
+      "source_git_mode": "100644",
+      "bytes": 15441
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-formula-guide.md",
+      "sha256": "743b3a0fdb86f3cc874c2d7484fc31d04a14712fd15669993ea62c8c69d7b9f6",
+      "source_git_blob_sha": "b350e44fb58ebc603ba3384df8a41dbb492b325c",
+      "source_git_mode": "100644",
+      "bytes": 8346
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-primary-doc.md",
+      "sha256": "1b69c881763eceaaf5a1cf83ff85fca2da7ab8576981622d863bbb96b5c55a24",
+      "source_git_blob_sha": "8ed2198db0e4f3d79ded1aca264aa57687631692",
+      "source_git_mode": "100644",
+      "bytes": 2362
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-psql.md",
+      "sha256": "76e6995f4f65e1bdcc9577b4a2d9f0533236642173ee46e0c661661dfdab69ab",
+      "source_git_blob_sha": "bfcbf921ada26b3196faf662bad5337beccd1bc6",
+      "source_git_mode": "100644",
+      "bytes": 15021
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-record-create.md",
+      "sha256": "2cd3ae1c2a8196a2a567af5edcf0793a9bde3295531b2ef8c3c2393874dd5e32",
+      "source_git_blob_sha": "ec597412149429f658be49420c9a16f1d6305543",
+      "source_git_mode": "100644",
+      "bytes": 2239
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-record-delete.md",
+      "sha256": "2eb097c11319919fc7987595c6d71146a2776930d817cf2ab67cddad5ac86c55",
+      "source_git_blob_sha": "34a0e7a2985ea25764a85732789db4a6fbe8d06e",
+      "source_git_mode": "100644",
+      "bytes": 582
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-record-history.md",
+      "sha256": "5f1b52790fdae743a29f0d51042e41c4abeeb26d8952f6a2da705b0346e429d9",
+      "source_git_blob_sha": "e33441c3c9fa88ab709efd31fa1aa1071866cdf9",
+      "source_git_mode": "100644",
+      "bytes": 4111
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-record-name-key.md",
+      "sha256": "a6c333da9ff6b2475526dad1ebe58926d06d3f88a71b513f7ec7bde6a3408ac1",
+      "source_git_blob_sha": "65a7fe89cffca27fb216c33ca75b149e7b2dd501",
+      "source_git_mode": "100644",
+      "bytes": 2457
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-record-query.md",
+      "sha256": "29c6bfcf0d994606a1e62955c4ae92ed282ea0010dfd8b95f26cc2569b7cb9aa",
+      "source_git_blob_sha": "f7a2fbdb02703094aaf3bcf6dd70fca0dc391125",
+      "source_git_mode": "100644",
+      "bytes": 15325
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-record-share.md",
+      "sha256": "2abbebabca38734b161bfe9721c6da526da72bd4b1acc5b8e4f9ee94187564cc",
+      "source_git_blob_sha": "305ce7d5e1b7e1300f215eae1fd62aa25025e1ee",
+      "source_git_mode": "100644",
+      "bytes": 1689
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-record-stats.md",
+      "sha256": "f44158eb7113c856206f7f098af08591f40008c218342212ee202bebb3df9dec",
+      "source_git_blob_sha": "df34d206066211bb49d0b51585f42bb03cd6135f",
+      "source_git_mode": "100644",
+      "bytes": 3913
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-record-update.md",
+      "sha256": "3768b561ebdabebab8299c9fbf8536674bd9dcf2a6a691d225d2e2d77f13a685",
+      "source_git_blob_sha": "d39408ae35e14cc3570f4ced87b638b2ae2dd6a4",
+      "source_git_mode": "100644",
+      "bytes": 3281
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-record-upsert.md",
+      "sha256": "b7c619454fb1c3da9ef0c5b86d0b29e86791358c908af78c37e214adf4d0740e",
+      "source_git_blob_sha": "1642282bf0133a0ba3a89dd50f045435cad96a9e",
+      "source_git_mode": "100644",
+      "bytes": 3423
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-view-config.md",
+      "sha256": "a4a71c596e3f3fad916a86807e142fc16c04f8dba047767c998845723d255a8d",
+      "source_git_blob_sha": "d2da09f6dda926f1260e9c641dcb0d67eec01987",
+      "source_git_mode": "100644",
+      "bytes": 12113
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-view-extras.md",
+      "sha256": "0727a7c65673743ed1156b4b08a94ed174c4d704a82fd622f4148f2393e1ac8f",
+      "source_git_blob_sha": "c9174158761cb06ee85096f8d3f7e1295a90bb9b",
+      "source_git_mode": "100644",
+      "bytes": 8234
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/aitable/aitable-workflow.md",
+      "sha256": "54eaec51e704eea13b7e3214a3586eac1003afd85b2dd40940586dd4cea5d173",
+      "source_git_blob_sha": "428b6e77b93dd4f27e2c1e1689cccfbc01a2d922",
+      "source_git_mode": "100644",
+      "bytes": 14793
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/attendance-report.md",
+      "sha256": "3eb185efe86c7bd1c05004360e09bb8c1770df8ef6dc6f1654f3505cd15f2aa3",
+      "source_git_blob_sha": "363509f6fe4cc8726f13f4e2619432054c20d97b",
+      "source_git_mode": "100644",
+      "bytes": 30583
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/attendance-schedule.md",
+      "sha256": "1f15a4492b79b33a5388cefe7fb70fa8e7de7f19dd1b2acfaf89141472aa7cb7",
+      "source_git_blob_sha": "3260d0477f740eb368a1c223da0e6e8df48ba741",
+      "source_git_mode": "100644",
+      "bytes": 28158
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/attendance-vacation.md",
+      "sha256": "a7513c6a0abd37b3a403166266f1463e30893438e7b0e74ed2574da9cc1c8ca5",
+      "source_git_blob_sha": "b8fb97d2c21e95a8bfaca119b3cb861be3045ec6",
+      "source_git_mode": "100644",
+      "bytes": 9609
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/attendance.md",
+      "sha256": "a5f4099ea3ff150957834ecf80fd2bccdca667fe5ac1109b17515b7f8c84c57e",
+      "source_git_blob_sha": "4d2096050394f02d9c0ee9a2fa12fc271f8f7c69",
+      "source_git_mode": "100644",
+      "bytes": 104447
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/calendar.md",
+      "sha256": "d7dd127899135268c6447ad5b00c457ab4314578d947aece3cdb9eea1026bbca",
+      "source_git_blob_sha": "48ea5b8db7d5bdd1053d00234b28b01fc4620bb1",
+      "source_git_mode": "100644",
+      "bytes": 51528
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/chat-emoji-list.md",
+      "sha256": "e8f003947aa6a7a04c6dc335e885684cef15dd365a086bddd509b7cd9e1a1cce",
+      "source_git_blob_sha": "338710fd00833e3b75de3fd5cdbdb978e8d660e5",
+      "source_git_mode": "100644",
+      "bytes": 8624
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/chat.md",
+      "sha256": "d583f29c51b923d25b2da11bd2bed0c9f49db9c4a30a4e1e9b6eb114014539c4",
+      "source_git_blob_sha": "9b7fb83e4b7ea0f678bd90a9146592e871ab56b0",
+      "source_git_mode": "100644",
+      "bytes": 162100
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/chat/a2ui.md",
+      "sha256": "b0825564931a47c76e74b2b7419e99ffa04347a8daace6ca8d261d5816c36c48",
+      "source_git_blob_sha": "19d976d251d080c8627b29900605d102715abc54",
+      "source_git_mode": "100644",
+      "bytes": 4266
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/contact.md",
+      "sha256": "460930856a806c6304d4615865282d69375748999a50f677d41649714cd147e1",
+      "source_git_blob_sha": "a61d37b0c16739cc3d43a0f55b4ccd859344bdfd",
+      "source_git_mode": "100644",
+      "bytes": 31239
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/contract.md",
+      "sha256": "edc46d52b03978e9fcc901f98fb5ab09fcb2eeb90e16bb20ee2e3c9d12a68bfc",
+      "source_git_blob_sha": "5025edb1c1d797b45c76a88407212e21ac94329a",
+      "source_git_mode": "100644",
+      "bytes": 15521
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/dev.md",
+      "sha256": "5e0d402b25dcc669109b65ec269461b2c08e260d756a3f429753076d8e85443a",
+      "source_git_blob_sha": "1bbc5f5a38c18c83dc87cd32af244a383eac8c42",
+      "source_git_mode": "100644",
+      "bytes": 15021
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/devdoc.md",
+      "sha256": "095e310b849c2686754528a36126ed90d1a358327f987839f49ef0de31fead9c",
+      "source_git_blob_sha": "e6e3e239afe5612e34fad50cd2679539da493b4b",
+      "source_git_mode": "100644",
+      "bytes": 1886
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/ding.md",
+      "sha256": "bf8182a3fe155fe93bff2de8348cd9eb47a9252601d9e7ace2285259748a4abc",
+      "source_git_blob_sha": "e2c5b70f0da736aaf6c7811c2b68161587f85d71",
+      "source_git_mode": "100644",
+      "bytes": 10122
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/dingtalk-tag/capability.md",
+      "sha256": "f9899ba1bb522c692d67f79b6f023f267874ca36cd7f65496bc335d3bb2d2eae",
+      "source_git_blob_sha": "02c40eafcb46faed76230676506613514a307e3e",
+      "source_git_mode": "100644",
+      "bytes": 5812
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/dingtalk-tag/dingtalk-tag-index.md",
+      "sha256": "8e8fff5ba310aab6a9038136eecf979dc2619f904d47c66ca70840f04c88da2e",
+      "source_git_blob_sha": "2bc4253277906e865c54df5c97b97be61cf2bf28",
+      "source_git_mode": "100644",
+      "bytes": 3979
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/dingtalk-tag/manage-and-connect.md",
+      "sha256": "5dab9c0769e3b38d567ebbce9dcd57b4156e81673b893dbed8a0bcc6e4aaa8a8",
+      "source_git_blob_sha": "8ff625fc13d775f44735cd61311c0954d7c74c9a",
+      "source_git_mode": "100644",
+      "bytes": 8421
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/dingtalk-tag/manage.md",
+      "sha256": "9987ba0dee50e23d60c32603c648c9f95edb125fb925e46a5ff81353ff93d0bf",
+      "source_git_blob_sha": "5a44e7dc39461d7ac8fdf8da3d2d96d2533cfbe6",
+      "source_git_mode": "100644",
+      "bytes": 9962
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/dingtalk-tag/run.md",
+      "sha256": "f0262fe2ce263771edb7b10e1864b68dae1b471612627032cdb6aec168589725",
+      "source_git_blob_sha": "5c0314bdf819cdac385af722dfd0334712ee82dd",
+      "source_git_mode": "100644",
+      "bytes": 5551
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc.md",
+      "sha256": "486a7d09525b44b86d6080675b81099b9b4bd58aa4f90773ca7473ec0c607420",
+      "source_git_blob_sha": "d59258c66ad82fd23ba14a6c26ffc1b919cfa87f",
+      "source_git_mode": "100644",
+      "bytes": 66717
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-block.md",
+      "sha256": "b26663c123b967014e21abcc12b95c2941cf488f3b821e4360b9abba714fb1e3",
+      "source_git_blob_sha": "dc484b1ac3e05ef32072c7cb02df5b4a6318d84f",
+      "source_git_mode": "100644",
+      "bytes": 14994
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-comment.md",
+      "sha256": "31ec664fb332be6ddc1855ae0212f3b4a7053237869665c8e046f2519ce5f5ac",
+      "source_git_blob_sha": "d11796eac692aa639b1dd2e800000b9a05ba908f",
+      "source_git_mode": "100644",
+      "bytes": 10158
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-create.md",
+      "sha256": "214ed1af5192cc0594e22511838716725f0381acb1dcb70f16622bec031509b0",
+      "source_git_blob_sha": "647c00c490cda2bb7c72610bee75775bbfd151aa",
+      "source_git_mode": "100644",
+      "bytes": 6721
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-export.md",
+      "sha256": "5aaab40bfc70c52927c7b306c96ffa299ee0c6e10b13385a568006d2c3cbd353",
+      "source_git_blob_sha": "afc6b51994796fa0d17b35b664f9fb770857c931",
+      "source_git_mode": "100644",
+      "bytes": 3573
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-file-ops.md",
+      "sha256": "3e8c87ac07dffd5fa838464622548dd283fa218d1fc8f0caedb51ef2ec64be72",
+      "source_git_blob_sha": "cf31088eb8f52c4d09e2c28b7d31c6ca0e1d2b93",
+      "source_git_mode": "100644",
+      "bytes": 9576
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-import.md",
+      "sha256": "32b0c783748e0688384b91381c4a4cca92dc702ea3512e323d4348ad8e7eb9bb",
+      "source_git_blob_sha": "9544626d88aaebc23c489588752397af444b3b69",
+      "source_git_mode": "100644",
+      "bytes": 2852
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-info.md",
+      "sha256": "eadb9e54385fc353717762a7d36176b132712647a54295737bbbfdc88c76445f",
+      "source_git_blob_sha": "052c7733bca9b09027bab186bcef16f92b7b0e34",
+      "source_git_mode": "100644",
+      "bytes": 10135
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-list.md",
+      "sha256": "a9e5514a5a774b5a7a9489da1c64f32774342a8f6ac787ff09d397f95bce728b",
+      "source_git_blob_sha": "dff792679dd890d56002de688231cd22cec0f20f",
+      "source_git_mode": "100644",
+      "bytes": 1364
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-media.md",
+      "sha256": "1e2893bf90ad3c71a611b7b2c07f91847ea1f2adefa645febefbc7eb5e916ec0",
+      "source_git_blob_sha": "ca928ac7439b0b0c34ab73719266a24e36d27636",
+      "source_git_mode": "100644",
+      "bytes": 4851
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-permission.md",
+      "sha256": "4db9674dc705f80a7d0e212684af396c68d6a587de43edb2381998a2712e7e7f",
+      "source_git_blob_sha": "5dbff79977ce82cf7efec9521596bfb489d37aed",
+      "source_git_mode": "100644",
+      "bytes": 4991
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-read.md",
+      "sha256": "95b379f87081249759471b7c8368c768bb944365617f230fa8c659d501fc74fd",
+      "source_git_blob_sha": "83beab895089e026a41441dbd964d4481e87d563",
+      "source_git_mode": "100644",
+      "bytes": 8690
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-search.md",
+      "sha256": "170cb0f8fd16ab17288d62909d618407c175920b54a97999793fb1298910e818",
+      "source_git_blob_sha": "bbd75afc58a19c7c3be388fd08e5824daefb672f",
+      "source_git_mode": "100644",
+      "bytes": 1417
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-update.md",
+      "sha256": "32f710610a19413a1999699b0d766a0348d4de715e92c1248066a92bc9ed5691",
+      "source_git_blob_sha": "098f56f3fa47d5dca905a098a228271de5900df1",
+      "source_git_mode": "100644",
+      "bytes": 15845
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/doc-whiteboard.md",
+      "sha256": "b1793de4d9c5238e136a1e6772194abb7bc2c2e3f53e381f5e9ccfa85d709895",
+      "source_git_blob_sha": "25e76085f03080ec3a2b9c9679853a187e6e67d6",
+      "source_git_mode": "100644",
+      "bytes": 3983
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/format/doc-jsonml-cookbook.md",
+      "sha256": "69a8200dea6b643221f72c6033f5cbd3e1cf0a3009b4aa8d9a8b57410997a2cd",
+      "source_git_blob_sha": "92753daa6fc222a7348d85c280e1a674e3f61568",
+      "source_git_mode": "100644",
+      "bytes": 25594
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/format/doc-jsonml-schema.json",
+      "sha256": "74b51477f2966b3b758bc3dd7910485c60f34fb75fc81ea6942d51fb3e57cd8c",
+      "source_git_blob_sha": "f8e05185c362a5981ac7b5954ea9d2cb814c560d",
+      "source_git_mode": "100644",
+      "bytes": 16937
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/format/doc-jsonml-schema.md",
+      "sha256": "7ddbd72c8dc2362bd2814cf5481256c08c0edd29b07c9953f93a2e9f6a0fbc84",
+      "source_git_blob_sha": "33046228339ba57d5d5dd4ad25a2cbfe93f86b9c",
+      "source_git_mode": "100644",
+      "bytes": 29781
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/style/doc-create-workflow.md",
+      "sha256": "665c1c6d622b0d236c39eb28324a3a80a29f20ae7ebf7af7de7a59f1717e50d2",
+      "source_git_blob_sha": "996099aa214c1b7f289bf84c4d413299c480220b",
+      "source_git_mode": "100644",
+      "bytes": 23612
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/style/doc-style-guideline.md",
+      "sha256": "e19c6bda1845de741e005359d0c0b01ac82217ed81e48e7bfed343f2432bfe25",
+      "source_git_blob_sha": "bf1390f878c45988efaf692e4f13338112f60a1c",
+      "source_git_mode": "100644",
+      "bytes": 21623
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/doc/style/doc-update-workflow.md",
+      "sha256": "e1d5186e1af783eae2935b6b419fe49954156c412696905f8918d0e0fa26cfac",
+      "source_git_blob_sha": "db2d88738d016fc66507057ef61e9c55278c01fe",
+      "source_git_mode": "100644",
+      "bytes": 16826
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/drive.md",
+      "sha256": "a76bfd495a9debb94e3622bd90c98021f2cb8d5c00ecc3d7c389c92bd007bf66",
+      "source_git_blob_sha": "799c01c1f680aabde5d18056db97f498187917d8",
+      "source_git_mode": "100644",
+      "bytes": 67005
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/drive/drive-export.md",
+      "sha256": "31546cb58fa4040e4ffc38fd42a996955a1fef5c9c4ea060d426c94784f4f358",
+      "source_git_blob_sha": "2e5bf9a576dba93ec8a062134ff7b7e50e2c254b",
+      "source_git_mode": "100644",
+      "bytes": 2638
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/drive/drive-storage.md",
+      "sha256": "b044f4b4c5763d290cb211b8ac96311d306712ded8a8d34775fc9db9f771cc9b",
+      "source_git_blob_sha": "fb1fb7fa55c69184dda90e4729ce6cb158304125",
+      "source_git_mode": "100644",
+      "bytes": 2198
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/drive/drive-task.md",
+      "sha256": "ed58ac60cb41aaf83a6634572dbe8382b530fe129a7fa73b6df27a1b87c21955",
+      "source_git_blob_sha": "32741cd6a95ee3adb416c4bad9df89d37d6bead2",
+      "source_git_mode": "100644",
+      "bytes": 2494
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/event.md",
+      "sha256": "5e421811fc132f2aaea9371966ecdfdb2ccdc1012b18bb4b28089fd855678e3f",
+      "source_git_blob_sha": "033c79c5498c6bc303002ff9eac9510f32676ec9",
+      "source_git_mode": "100644",
+      "bytes": 30387
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/hrbrain.md",
+      "sha256": "51d246f93a3135c3d90b6721eeafdd12c3af479b7d84f033e01023c55ebc45f5",
+      "source_git_blob_sha": "538e098afc88199f25a73becfe5dd716b0043b35",
+      "source_git_mode": "100644",
+      "bytes": 7702
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/html.md",
+      "sha256": "a7d4ea4637ab7d03fc4222f1da92d3f26c7938cbac6fe57c155d239e9c247917",
+      "source_git_blob_sha": "88bb64ed05c404bceefd3284926baeb0e40c5fcf",
+      "source_git_mode": "100644",
+      "bytes": 6545
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/mail.md",
+      "sha256": "97fb75d862cc1d2315af906d9c6396e59a1ad5cf32ec386ac70916061fa30a7a",
+      "source_git_blob_sha": "b4d9798c380d0ef3a7e039b547d1dd4e758a8964",
+      "source_git_mode": "100644",
+      "bytes": 90219
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/markdown.md",
+      "sha256": "d139baefe4916da23fdbb3bf8feda377a927b0b4fb38706b790de1d57aa5cbd6",
+      "source_git_blob_sha": "88267059d9719561e1b05fa10a5ecf3133ef47d5",
+      "source_git_mode": "100644",
+      "bytes": 11708
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/minutes.md",
+      "sha256": "1a44324ddcfe75274c9ae1e5bc2b6c8c06bc22b5d83679f32aaa5e858f17c399",
+      "source_git_blob_sha": "8e0ca47448ee2dd40561207ade33545cca230624",
+      "source_git_mode": "100644",
+      "bytes": 177970
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa-template-write.md",
+      "sha256": "fa053a491561079552eac56da7bd691e46b419bcbaa86368e42b51340c2a7b0e",
+      "source_git_blob_sha": "026b54705e381038d2175bfe5465623f15a2679a",
+      "source_git_mode": "100644",
+      "bytes": 8314
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa.md",
+      "sha256": "30a1f5f67a86e1d697e1bf07a35483c49720d1d4e152a9781ba49f7b80ec25c5",
+      "source_git_blob_sha": "c05f8e399be219ebbaae3c5e1627ca142c0e1159",
+      "source_git_mode": "100644",
+      "bytes": 63213
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/oa-form-components.md",
+      "sha256": "57911bf369c04b85aca1f267ae16e23a7e79c3c4044ae36609a41f9e640a3150",
+      "source_git_blob_sha": "e4d87b366c909e49e57169344ad03d4875d07849",
+      "source_git_mode": "100644",
+      "bytes": 34553
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/oa-goout.md",
+      "sha256": "cd30c9fe81b32634056722825abfc7dff5f06bde3f62cd9103ff9dbfca945d4c",
+      "source_git_blob_sha": "d68b73606f0cfa04d879984389ede1415f7d44ad",
+      "source_git_mode": "100644",
+      "bytes": 7710
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/oa-leave.md",
+      "sha256": "9f76a275e3ecfda79f35b422245faea08b7338599d606772cb9cd04f706dc800",
+      "source_git_blob_sha": "340f7bacec166d6cb9a740e3d77395c76dac1cb4",
+      "source_git_mode": "100644",
+      "bytes": 7378
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/oa-overtime.md",
+      "sha256": "e4bfd1acb456a7fcf720bcb8826d9217e32c8da91e088c2f0995f98c60dd706d",
+      "source_git_blob_sha": "42b86569199453dd284cbd0fe12a9ac482e86371",
+      "source_git_mode": "100644",
+      "bytes": 10329
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/oa-process-nodes.md",
+      "sha256": "bf43292d3278878027a0a7984e3417e5fc804917181b92bdbe8e7fa4753b3b9b",
+      "source_git_blob_sha": "cff7da1c6339f481612574bda74fb877d7e629ca",
+      "source_git_mode": "100644",
+      "bytes": 11850
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/oa-supply.md",
+      "sha256": "5e93471a71c8eba416d97a95a96bf9f9e8b1b0144ae418969a1018a242e14db1",
+      "source_git_blob_sha": "8b8658fb758695bf81df6f6593dc485d5ae849cb",
+      "source_git_mode": "100644",
+      "bytes": 6302
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/AddressField.md",
+      "sha256": "92ad9e8b02eb4f8b5a5162f60a34e3616751fcfdebb5de15a24be02c537df299",
+      "source_git_blob_sha": "b49a5c5e2892768cf4f18590a5cefec7ac8de41c",
+      "source_git_mode": "100644",
+      "bytes": 718
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/CalculateField.md",
+      "sha256": "f70992e4e7e1c087eab982c6b524930848fe076adc3518e8fcdb1709e95f0ac8",
+      "source_git_blob_sha": "946b2701df279b23207ad7c45315e1b1c590d67c",
+      "source_git_mode": "100644",
+      "bytes": 2026
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/CascadeField.md",
+      "sha256": "4c72c1384136c709d43540cfcfc8ded31be2d884730ca6cf80a34b30958346c4",
+      "source_git_blob_sha": "e47f3c5262dfaba7395c4c791f566d7c655f731e",
+      "source_git_mode": "100644",
+      "bytes": 1134
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/ColumnLayout.md",
+      "sha256": "3f189301ac342e8ce856a296cfb7f637c2b1bc37ce000355c992e44552254265",
+      "source_git_blob_sha": "7c9299efc9f68ef632f2c74b068f481402d845c7",
+      "source_git_mode": "100644",
+      "bytes": 746
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/DDAttachment.md",
+      "sha256": "da1b61a1bef8a6a80e4368451e0f42485c468085d23d259c85f0b48cd50583bd",
+      "source_git_blob_sha": "3e033d3ce871da5c33d8d8110ecc53a39239933a",
+      "source_git_mode": "100644",
+      "bytes": 586
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/DDDateField.md",
+      "sha256": "7cc261d8c734a4f6fbc972be8b66f67e68ceda681ca00afa35d7f8eaa1784c35",
+      "source_git_blob_sha": "27a97d758d40058845062f794f2f40e6292b9e65",
+      "source_git_mode": "100644",
+      "bytes": 857
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/DDDateRangeField.md",
+      "sha256": "4cc8ab72b7dadffb81a3f066cdb46e69395ec804d2958640b1ede0c40d544fa7",
+      "source_git_blob_sha": "888b15beb9507ef854e702bb5bc71fa50ce43b53",
+      "source_git_mode": "100644",
+      "bytes": 1598
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/DDMultiSelectField.md",
+      "sha256": "87643a318cc8274eadfba5c9461073405684b6dfb61782b901b57af361e022aa",
+      "source_git_blob_sha": "a2cf366c5efba8d0139257546796785d8a9201a1",
+      "source_git_mode": "100644",
+      "bytes": 1292
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/DDPhotoField.md",
+      "sha256": "03c123eb7370fa2773a88cedb6ae5fe3696d1d540db02a5c7e17eb293a6b2206",
+      "source_git_blob_sha": "7d3234b21bc29d619d675ca4f406ede961c29d43",
+      "source_git_mode": "100644",
+      "bytes": 699
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/DDSelectField.md",
+      "sha256": "9d3494755a9247009b1eded2a2fe21f9baafe8b9bdc6175270af0235158798e9",
+      "source_git_blob_sha": "49f4d0db4f2b2d5a0f459f2e9c18b42b2bd5dc9e",
+      "source_git_mode": "100644",
+      "bytes": 1267
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/DepartmentField.md",
+      "sha256": "a286e6bcbe3259a71ab1f2704a8eb11e4cef580302c6ffda297742454dbf7d1d",
+      "source_git_blob_sha": "68b06f4173c23a15c3772088c66999b018646b91",
+      "source_git_mode": "100644",
+      "bytes": 789
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/ExternalContactField.md",
+      "sha256": "8499a0157fdcab6b1baa5eb3728d1c7dab96d7c5695b5460d6f7b59ee658bcac",
+      "source_git_blob_sha": "3fe7ffd59866de506da944dd782bf42d4d208973",
+      "source_git_mode": "100644",
+      "bytes": 751
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/FormRelateField.md",
+      "sha256": "73f9291fd2ada236616009320d4ff3f7b5476a1cc3106f490479640b805f7087",
+      "source_git_blob_sha": "5324c239e2a15b8f2708197cee6884485388316e",
+      "source_git_mode": "100644",
+      "bytes": 2198
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/IdCardField.md",
+      "sha256": "e6f3a6611b8f59d952ca6630d3e95da653343ccb7eda4a87d3ca0c3970256a66",
+      "source_git_blob_sha": "bcffb8034d5e1cda6b524464225b3ac9d714eec7",
+      "source_git_mode": "100644",
+      "bytes": 709
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/InnerContactField.md",
+      "sha256": "20eef425eaf4d30ce9ec5f08aa3313de4dd2bf21db4ed312fdd40931e9b77819",
+      "source_git_blob_sha": "929214a667abe63fc0e3087ba571a47bf73b1dc8",
+      "source_git_mode": "100644",
+      "bytes": 819
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/InvoiceField.md",
+      "sha256": "79e01774ee7d6e32c086c5edcbc540e48a7f344dcdfd9d7bd02ec85c78c7f1be",
+      "source_git_blob_sha": "2094cf3cc9912e66969eec44f110cc636310c352",
+      "source_git_mode": "100644",
+      "bytes": 1140
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/MoneyField.md",
+      "sha256": "f122cf8c4412f2c6e48a2b78a9e6cf90bbee0263f456adbaca10d85220da42fb",
+      "source_git_blob_sha": "6e536ee666fdea7dd4e5490acf691b4264076f61",
+      "source_git_mode": "100644",
+      "bytes": 811
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/NumberField.md",
+      "sha256": "e1a89f275cb381699d2469aabb8ccdd2976f99a6216029ef0e3bd68023cd0a03",
+      "source_git_blob_sha": "df95fc14abc4ffe647e1963751499c7834395238",
+      "source_git_mode": "100644",
+      "bytes": 807
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/OcrIdCardField.md",
+      "sha256": "32a0bcd3b35d1bddb018d7ffa4c44362a5f3fc1ba7471dfad0a653ee26725f91",
+      "source_git_blob_sha": "104ee6a255b08090568cc193d2ba96e22db8f802",
+      "source_git_mode": "100644",
+      "bytes": 1738
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/OcrTextField.md",
+      "sha256": "ae7faf65fe1c603fb7f2e4349243b32c3a38bae7ca92364702a8e688be79da46",
+      "source_git_blob_sha": "80ac7642f35516f62639cb0664634299554bdd41",
+      "source_git_mode": "100644",
+      "bytes": 900
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/PhoneField.md",
+      "sha256": "a1586790a47a0df7c4cc608995f6be25bf24abdf5aa06f95b2dff2f94251ab5c",
+      "source_git_blob_sha": "20d5a4634e8c681a8b062adf453360dee6fe33b9",
+      "source_git_mode": "100644",
+      "bytes": 760
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/RecipientAccountField.md",
+      "sha256": "e0740ce6ec4eca2d28640e0a85a013d312161fe58c582390374799aad3cb4962",
+      "source_git_blob_sha": "c20f350ffbfef88a0e22e08b12dc60de7ba77f70",
+      "source_git_mode": "100644",
+      "bytes": 746
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/RelateField.md",
+      "sha256": "9c3a1e0e158f42f41ca9c219d141511ac01ea0de67aa8ded383807010c5a3fbf",
+      "source_git_blob_sha": "5c43866fc86de6a9e7ba80c7c4580831be1f82ee",
+      "source_git_mode": "100644",
+      "bytes": 804
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/SeqNumberField.md",
+      "sha256": "9009edc7c583b19c8ef31783d754d0221b3d3335fa53b506ec96d50f46b973d1",
+      "source_git_blob_sha": "c6ec7ea20d5a763be78f9b5e65919b98b2e3ae90",
+      "source_git_mode": "100644",
+      "bytes": 1155
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/SignatureField.md",
+      "sha256": "f59769b8f8a347a6d45ff28a68d856f5183acaa86ea636915b12bfdeb9edd607",
+      "source_git_blob_sha": "5cb9dadf1921c3a5b3ee3326cbec442d0323156c",
+      "source_git_mode": "100644",
+      "bytes": 722
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/StarRatingField.md",
+      "sha256": "83bda8f6fed761a99d478ab4569e6c81b80e0f4470aab6d339239fc09e91490c",
+      "source_git_blob_sha": "5ea01ae5a6fe8847a5cbfb269c21509d5b0348f7",
+      "source_git_mode": "100644",
+      "bytes": 774
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/TableField.md",
+      "sha256": "0daa63fd5cca7fa7cdf8d4c9c261c43280e67baa6c521f31f74db90618f025c8",
+      "source_git_blob_sha": "9fc696e753bdf5f8bafb99c79b5a1f58df2d54f6",
+      "source_git_mode": "100644",
+      "bytes": 1193
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/TextField.md",
+      "sha256": "2844855cffe2d424c4d4509a697461bf9881c6484d09fb10bb8abad1f456d044",
+      "source_git_blob_sha": "1d56c68311213ab1a699dd612efe8ba5a2c45810",
+      "source_git_mode": "100644",
+      "bytes": 775
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/TextNote.md",
+      "sha256": "b765a3370814b9b35f92fe75ec4a469ad0c0a534820f4d2d0d146b7b0107e191",
+      "source_git_blob_sha": "569d6b7ba94775d7ae076ce04bf95073e290d307",
+      "source_git_mode": "100644",
+      "bytes": 675
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/TextareaField.md",
+      "sha256": "09a0c03ad3934dc73bf1ddf749a740a76c9e5d6656b75e237ddec0c696f4587e",
+      "source_git_blob_sha": "5dcf04960d70da5f5b82ffa7376e804b1bc36345",
+      "source_git_mode": "100644",
+      "bytes": 754
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/components/TimeAndLocationField.md",
+      "sha256": "079bce1487819f1105b37f09e137d5e68d5ff799950695cdb292adf9e1d21ce0",
+      "source_git_blob_sha": "78547eaffc2b138b334bcd8d7b9a3d67b3079253",
+      "source_git_mode": "100644",
+      "bytes": 719
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/example/form_components.json",
+      "sha256": "b320f9965ccd6c72a65bab1aa20c5d4e5dd9807e6b5be6d9a396b5d3b4abaee8",
+      "source_git_blob_sha": "c504c74a91842fce7c59deac91d51265a7c77f9a",
+      "source_git_mode": "100644",
+      "bytes": 7473
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/example/process_config.json",
+      "sha256": "b466ac973d698520759ce8c89e234f551ed5a54ca190b31d3828c9760234638f",
+      "source_git_blob_sha": "dc0c8ce77c351af5ae01dc585425785ff7fa4dd1",
+      "source_git_mode": "100644",
+      "bytes": 23242
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/form-components.md",
+      "sha256": "b492d14b8b1218fa930598a362f4d5c485c152cb4eeda473f7a89855d482ead2",
+      "source_git_blob_sha": "451929f37b07a729b579f79fb2b3188dde132b98",
+      "source_git_mode": "100644",
+      "bytes": 11766
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/nodes/approver.md",
+      "sha256": "1a1c31680f2b58cddb2127de76b8f06c9bc66051a712654254070ca7728f2a93",
+      "source_git_blob_sha": "42544068d4e33442fe1f992256bb57b001eacee9",
+      "source_git_mode": "100644",
+      "bytes": 3744
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/nodes/cc.md",
+      "sha256": "3b45daa4135dd8d1984a0449cd903bdcaf08061e4fd3e40ed6b4610ee6971cda",
+      "source_git_blob_sha": "83fa2ca2557ff6a203bcd15eb239a67790d248d3",
+      "source_git_mode": "100644",
+      "bytes": 2656
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/nodes/condition.md",
+      "sha256": "a0b603c2dfd465089a7c8909e857ac5e8695b30f02e9ebd58c5e7c87be4e5003",
+      "source_git_blob_sha": "0cd100f9bdf2da5fd5ce8cc1d14408222b032e23",
+      "source_git_mode": "100644",
+      "bytes": 11071
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/nodes/handler.md",
+      "sha256": "cc16709b737da0c363fc906dbacbeca7fee8b4ec71fdd1f9a1afdcc6d95e20fd",
+      "source_git_blob_sha": "1a5530b70fdb2eac3feebe245f8097fb76a02d86",
+      "source_git_mode": "100644",
+      "bytes": 2458
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/nodes/originator.md",
+      "sha256": "480a4b5a74e56c57b08f463b83d39bb47500d8fa3d188a95b2dbab4b3a768e92",
+      "source_git_blob_sha": "d480b78c27325332cca74d9b3e8892ce9deeca55",
+      "source_git_mode": "100644",
+      "bytes": 941
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/nodes/parallel.md",
+      "sha256": "1cd2d83fe4546f15f26c10b541938ccba0dcf7605209fb97f4eccdce03c1a15c",
+      "source_git_blob_sha": "5665fab28daff81112890403f7a624de88e55a58",
+      "source_git_mode": "100644",
+      "bytes": 2749
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/nodes/payer.md",
+      "sha256": "1d2fc0090668cd4db8537febe525d9c5387a058a80e4bf4e508651d0a5f4673f",
+      "source_git_blob_sha": "a0dbd5d1f5078735ecfb31f211b5db1cf2136855",
+      "source_git_mode": "100644",
+      "bytes": 1675
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/process-nodes.md",
+      "sha256": "ad2d245b15b6dab3c944b1060735a73280e397061fff1cc6edb3cb7dcd102d41",
+      "source_git_blob_sha": "78ee3e665791024df88671f8dad12d2c08a6834a",
+      "source_git_mode": "100644",
+      "bytes": 9042
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_approval.md",
+      "sha256": "c6ae1c192a8de4eceaf5bedee4f58c1d66745762516a2e382065e37ed18e05c4",
+      "source_git_blob_sha": "ff26bdf00f28da03647bbc785d7504867fd9e293",
+      "source_git_mode": "100644",
+      "bytes": 3342
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_connect_approval.md",
+      "sha256": "b9d10af6554bce8443dc47bb46519433e885d17fb46886b7e147e5972bf65565",
+      "source_git_blob_sha": "8fa3904196fa19bf914b2e92282a9b48bb8bf716",
+      "source_git_mode": "100644",
+      "bytes": 3275
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_formcomponent_approval.md",
+      "sha256": "492fffb9acd978295f0a1d722da1dda41728dd47f5a60b7a24adc9bd0cb41c0e",
+      "source_git_blob_sha": "f5d197c63650f5b154de77193efeceff0e74b64d",
+      "source_git_mode": "100644",
+      "bytes": 1233
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_formula_managerOfDept.md",
+      "sha256": "b711d068cc49c290e5d3a519b5b0f5c60cc04643b66ca854af112d6ca93c3ad9",
+      "source_git_blob_sha": "94fe237a27ceabb365ed7838da636d80d25c520a",
+      "source_git_mode": "100644",
+      "bytes": 1493
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_formula_reportLineManager.md",
+      "sha256": "a72ca2b7b8a2919e2abccf61a6dfb6258b28ac11a7846aa1d4fca2e2c9254fcd",
+      "source_git_blob_sha": "c45866a1450c4c384e2fa1f8e1b2733cfc09e722",
+      "source_git_mode": "100644",
+      "bytes": 1523
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_label.md",
+      "sha256": "8718b6b6cc62a3733113f46f53a5da86afc5dbab870aa9558c4495983f9e96da",
+      "source_git_blob_sha": "5def3572cd5c2ebbea907815d03e04597a550a3b",
+      "source_git_mode": "100644",
+      "bytes": 3987
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_management.md",
+      "sha256": "20e247fedf8922879f9935642036ba9b36b36df8a94a977c6fae6449caf1c60a",
+      "source_git_blob_sha": "6d64ee98ec82419553a51dbdec01b85c5610e857",
+      "source_git_mode": "100644",
+      "bytes": 1313
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_managers_labels.md",
+      "sha256": "8c82ad7e065be7de8a8499cbb2dbd45eee8fec8b96add50cfab5ee6bfa78ea7a",
+      "source_git_blob_sha": "ba9947d369b8ddaffcb716564cacd44f1658bd72",
+      "source_git_mode": "100644",
+      "bytes": 1317
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_matrix_approval.md",
+      "sha256": "ae1034f1b307de4eb487838452e88981f1848d54a443f38172f19489e023fdaf",
+      "source_git_blob_sha": "83341780e44cd9eadf86afaf45b0a8a7ffc147a9",
+      "source_git_mode": "100644",
+      "bytes": 2408
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_originator.md",
+      "sha256": "f5947755444cb814e42446725d0b4043f9905aa7f380d0a41252afc6530e6752",
+      "source_git_blob_sha": "a62dd469904f310d996a91c953fa03aaf5b3caa8",
+      "source_git_mode": "100644",
+      "bytes": 698
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/oa/template/rules/target_select.md",
+      "sha256": "fd9284ac63ae981cf08a5b58cc3c53b873c773151c655f029a34a48fc8a20aa7",
+      "source_git_blob_sha": "1952d41a89f17a4384e841a17f33586fe3d87d23",
+      "source_git_mode": "100644",
+      "bytes": 1645
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/openapi-explorer.md",
+      "sha256": "f26ea9dae7e6997c2df7e759f40271ad772448380a36327fb5b30284b7563170",
+      "source_git_blob_sha": "0166cfc53b4719a6e2b05730fe3e9c7b861f20a2",
+      "source_git_mode": "100644",
+      "bytes": 3946
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/pat.md",
+      "sha256": "6baa12a333f88da6e32e616750e07357eb44eb648cabb07aac26775b24527017",
+      "source_git_blob_sha": "020dcddd4a6cb8157e33500d066e22ce58a96d5f",
+      "source_git_mode": "100644",
+      "bytes": 1884
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/report.md",
+      "sha256": "9d0c89af2c9e741afe80fb96c5612dd26344fb0544a081a86cb68f03a3f7983c",
+      "source_git_blob_sha": "d19f86e6049646b2218c85ad76adfcf0a80357f7",
+      "source_git_mode": "100644",
+      "bytes": 30623
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet.md",
+      "sha256": "e0f9c3e26ff98d573316288e11d27000d826f3cfc55bd9271e84f36d5b8e9360",
+      "source_git_blob_sha": "a22f5ef77cbd4cb7b7f7d8fd639e717635218d88",
+      "source_git_mode": "100644",
+      "bytes": 16586
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-batch-operations.md",
+      "sha256": "7ef62447fb81d5ef5935d9e0790750d304801a1caa3332760f03e13522383357",
+      "source_git_blob_sha": "dd0467e43517d715cb0bae3d9b6a363e1769ed56",
+      "source_git_mode": "100644",
+      "bytes": 7875
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-chart.md",
+      "sha256": "9c0933d84893549c63e70a7c3bdf9d4ceac60683058112fa006ba2a1c51c2e9a",
+      "source_git_blob_sha": "6b2e055b2ee787dab859312da880c5b82ef46a1b",
+      "source_git_mode": "100644",
+      "bytes": 4027
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-comment.md",
+      "sha256": "aa6e1d7e303bfeeb5eecf7ca7bed9cb386b12896a40418a9890cdfcbb45c9040",
+      "source_git_blob_sha": "bfbf9a38dedb2fc7af3ff5d50047244cae753fd7",
+      "source_git_mode": "100644",
+      "bytes": 8086
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-conditional-format.md",
+      "sha256": "d86ab2a79151ca7eebb1b113873aae128b1e66f020aff9264423706d31c5e013",
+      "source_git_blob_sha": "af9130bb50eb8e2b4fa654365cabdec9a7175042",
+      "source_git_mode": "100644",
+      "bytes": 4625
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-dimension-operations.md",
+      "sha256": "45ece08ad12dc0e0bbeb8a08da47708a3d3948907470b8ec55ff416f39126c5f",
+      "source_git_blob_sha": "73c2403e214bfb10891c9b67c645c308ddb60d02",
+      "source_git_mode": "100644",
+      "bytes": 3766
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-dropdown.md",
+      "sha256": "9082212d377c4c657487b004e91e317a5f9ddc4e483505932e81f5a3a82cd6eb",
+      "source_git_blob_sha": "07c32d659bbfe48599453140cda4b64b306b7ba6",
+      "source_git_mode": "100644",
+      "bytes": 6875
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-export.md",
+      "sha256": "379fde038b582e7a0a88518ea80574c1193f8945290ef3d7c44373bcec35fee2",
+      "source_git_blob_sha": "8c067affcc6b2a12f9c4690930ec345c5ee0941a",
+      "source_git_mode": "100644",
+      "bytes": 8798
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-filter-view.md",
+      "sha256": "4f3b796d065761ce5a4860e6932733fadc104d6a3630774bd483601d72afb259",
+      "source_git_blob_sha": "9f35e67a6012c4484ab9bfd1f318797dada18d4f",
+      "source_git_mode": "100644",
+      "bytes": 3813
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-filter.md",
+      "sha256": "96f2f163b2a5d27c412d7e7eef6f03cc59298fa0b15640996fdecab83a6b178d",
+      "source_git_blob_sha": "90bfe695cbe6f3737aef4073239c65082bb0ad62",
+      "source_git_mode": "100644",
+      "bytes": 10262
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-formula.md",
+      "sha256": "529895fa937e3dfe9816ac776c04f7af6c2bf60ef2ff3ce124f003f99d483ce2",
+      "source_git_blob_sha": "81f1c74d1cc506e0ddb143885efae647a66cfcae",
+      "source_git_mode": "100644",
+      "bytes": 10260
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-import.md",
+      "sha256": "a8d028671052390b3693f69703cf5624aa05b58191b939656384647d0b192df1",
+      "source_git_blob_sha": "b301e4bfb2034dfcd917afc6320beb350cfea74c",
+      "source_git_mode": "100644",
+      "bytes": 2620
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-media-image.md",
+      "sha256": "e9a8fe46f37f98341eb08b90f7403c4fc837d745bb98329a585153cb61660d46",
+      "source_git_blob_sha": "9518caab1d3b4beabdd5cef9d27b40e030c7203c",
+      "source_git_mode": "100644",
+      "bytes": 14250
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-pivot-table.md",
+      "sha256": "4e085b6cb328332e10585d2cecb04028dfd5484cef3cfb844423f45746c1c00c",
+      "source_git_blob_sha": "2e451972850526dbac84b9236952d24b48cb8584",
+      "source_git_mode": "100644",
+      "bytes": 12933
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-range-operations.md",
+      "sha256": "6274c151291e69b4227255fb7c6b536ad66386f689711f5fb42f6f9ff565271f",
+      "source_git_blob_sha": "54bc630e3e51b5928d077c9394d64e7165b99a94",
+      "source_git_mode": "100644",
+      "bytes": 8877
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-read-data.md",
+      "sha256": "00d93c5acf5d439dd4648b800cd7697153eecb128629f8c0f8fa2869bd56b24b",
+      "source_git_blob_sha": "5f2739121aea3e51c1e33615cd2606a2c08e4897",
+      "source_git_mode": "100644",
+      "bytes": 4050
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-revision-changeset.md",
+      "sha256": "c22a3cfc8c2bb8eafbd44e5a8a761fb6836fb22280455cfcd0d2831f2cc875b3",
+      "source_git_blob_sha": "3458f6f75df4781c4a0679f7422fb50ef572898a",
+      "source_git_mode": "100644",
+      "bytes": 3247
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-search-replace.md",
+      "sha256": "e0b6d75b66c2e83046fc108517d3972860ecb24905d90ec040fd2968ed980937",
+      "source_git_blob_sha": "c4ba5066dcdc31eb8616f872756f67daf1f54ceb",
+      "source_git_mode": "100644",
+      "bytes": 6426
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-style-format.md",
+      "sha256": "d630933546b377604e51daeb0500b2c2dcbbf8f903f666912d7c9f5d9b623aee",
+      "source_git_blob_sha": "5c7db579075e607317da364aaf8c5f8aadf656a5",
+      "source_git_mode": "100644",
+      "bytes": 4559
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-version.md",
+      "sha256": "ab577438793150505a08751c734d553f97744bbcd62e6e90dd17cfe00171fcf0",
+      "source_git_blob_sha": "928e9ad4a1d8bc6417520b93c10d5354acece41d",
+      "source_git_mode": "100644",
+      "bytes": 5117
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-workbook.md",
+      "sha256": "6c24fbbf3393f2c1e949ff01498e90ffe0dfdd10ab078ce6e969ddd28a234ca3",
+      "source_git_blob_sha": "904a83cf06296ca7dd091ce15888f4cfa1bee93f",
+      "source_git_mode": "100644",
+      "bytes": 4429
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/sheet/sheet-write-data.md",
+      "sha256": "abc870347a29b318801c771dabe1e324b24df62ece4b2b05e54026387109885a",
+      "source_git_blob_sha": "f8dbaa0ef4c2bc838151593c7cdc67487f1f4e02",
+      "source_git_mode": "100644",
+      "bytes": 7955
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/simple.md",
+      "sha256": "48967d188e773937f156d9013745543939df1cd741593ca6bbd8c3fa14bceda1",
+      "source_git_blob_sha": "6915b66b5fc430f9509d0d0ffc57bcc856b35d32",
+      "source_git_mode": "100644",
+      "bytes": 2712
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/todo.md",
+      "sha256": "d3aff588cb186eae969337eceeefd36255be9fcdf96b37548fbf16baca8c6c03",
+      "source_git_blob_sha": "1edbe3b6e72485ca87713058e4f392040b0d308f",
+      "source_git_mode": "100644",
+      "bytes": 21480
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard.md",
+      "sha256": "3de4f6476218c1b58b5be79f0df554c6c3ec2424bc6b8a0b1c1cc81517ceba42",
+      "source_git_blob_sha": "82bda159a00d4c4f35313e4effc8934037bf3f38",
+      "source_git_mode": "100644",
+      "bytes": 20175
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/compose.md",
+      "sha256": "5d197c070c9a7a90ad49f4af2746fe1ffc5a2b3f4ae3eaee2bdd738267deada8",
+      "source_git_blob_sha": "86de290177126a72e14d5dd56369121f385624ca",
+      "source_git_mode": "100644",
+      "bytes": 5787
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/diff.md",
+      "sha256": "1c93c7e71f435c8ee4e6dc8055786a2d8007f3594de6d1dc809f098208463d26",
+      "source_git_blob_sha": "c7a84fa252b2ddd2ea4cbdd72f79412a0d39449a",
+      "source_git_mode": "100644",
+      "bytes": 3838
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/open-nodes-v1.md",
+      "sha256": "9c199a9dd12aaa67c184093872a4fb30ca20f4b382211ab6d6d27024cc738b0d",
+      "source_git_blob_sha": "30a6d993bd62b8554b69277df3ba3e32bea3c323",
+      "source_git_mode": "100644",
+      "bytes": 4087
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/open-nodes-v1/01-overview.md",
+      "sha256": "7db66398061f6ce04839bd82e2fa1f93ee26ba267caf987b9d0dbd8563ccf60b",
+      "source_git_blob_sha": "2762dfd57dd42bd3b48461d36c8889f1335c5d6c",
+      "source_git_mode": "100644",
+      "bytes": 3369
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/open-nodes-v1/02-query.md",
+      "sha256": "60aacae3c88d2d4d51d5e0c491003d0275d105806fa7b2c096b333fde1cbda9c",
+      "source_git_blob_sha": "796645afda80ff6c320e261d4f4b9120472348dc",
+      "source_git_mode": "100644",
+      "bytes": 7512
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/open-nodes-v1/03-update.md",
+      "sha256": "9c12e62d41915084f64f741f2c309a4d1252cb1e0b74a4cd7885cf9c24055961",
+      "source_git_blob_sha": "787a17007b58875c9747934a5e64e15857834ba8",
+      "source_git_mode": "100644",
+      "bytes": 8774
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/open-nodes-v1/04-text-style.md",
+      "sha256": "0c278caa4a624639f91ad92a35fb2da621558d5e2523e64d3ab982d01fe302c9",
+      "source_git_blob_sha": "5937e61b441d3e286a99afc1f4285de9a5fe7013",
+      "source_git_mode": "100644",
+      "bytes": 12096
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/open-nodes-v1/05-shape-frame-group-connector.md",
+      "sha256": "aeb448e373a641c0841c327e63a8c8ee1d51d7c80afc76580d5a351c60aae4a3",
+      "source_git_blob_sha": "5f584c0e0afe40337c58a0a8f19e3896a64536d0",
+      "source_git_mode": "100644",
+      "bytes": 5024
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/open-nodes-v1/06-vector-icon-path.md",
+      "sha256": "4d1da8e3893437d588f1b3f4db1e18899920eb5209cba5c7c5c9a572027c9a04",
+      "source_git_blob_sha": "7844f13f92ce472b7831ff2bda4cfa2886d9dfe4",
+      "source_git_mode": "100644",
+      "bytes": 9692
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/open-nodes-v1/07-examples-errors-write-support.md",
+      "sha256": "1c30165c4ad27a4c34542a28cf761209cc119ae2f526baa460f997fd1bb1221a",
+      "source_git_blob_sha": "1212068dc99d0da8e8054b5f3b02484cae3bc6f2",
+      "source_git_mode": "100644",
+      "bytes": 9049
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/open-nodes-v1/08-catalogs.md",
+      "sha256": "c5e6afb853296b070582d95e0361557c4a1e22eb804020db2704ebd518c5d24c",
+      "source_git_blob_sha": "cd8b20637c57530edddcbb3894b7dffa0d2662f7",
+      "source_git_mode": "100644",
+      "bytes": 3850
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/render.md",
+      "sha256": "10eef4f33e55ab5f13fa85b896f5812171b93c73ff1da84b0949dd8a68f402c3",
+      "source_git_blob_sha": "948f73848b286f4d3dd4204e81981058a0bfc5dd",
+      "source_git_mode": "100644",
+      "bytes": 3381
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/replace.md",
+      "sha256": "e2b865c8bc88da6493dbb170942e3ae22f6c3a6401c0d2e874f3ffb31fbb4a0c",
+      "source_git_blob_sha": "aa67f11e703bea569f7d244573903350b65cb30a",
+      "source_git_mode": "100644",
+      "bytes": 3352
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/whiteboard/vector.md",
+      "sha256": "81f646e9294341a88f92e05d60360237ab1dfc2e422a81aac6c159a84bf3171e",
+      "source_git_blob_sha": "6b72950d05e73c48ef6196643e11513f97d6ac55",
+      "source_git_mode": "100644",
+      "bytes": 1517
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/products/wiki.md",
+      "sha256": "b374e9d760e78f7bd598a6e6045564b2880363d8a35c9dfe880bace7ec92ae24",
+      "source_git_blob_sha": "fac967a10de15dbfc274df5a0b04fd83bd26e476",
+      "source_git_mode": "100644",
+      "bytes": 32367
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/references/url-patterns.md",
+      "sha256": "60ea1a1d92a0f5a6c138fb2b2356db5f498a2991599c6542bed82e814bfa7f95",
+      "source_git_blob_sha": "7a786e2b159c37513f8fcd99500b463be434f2ae",
+      "source_git_mode": "100644",
+      "bytes": 12702
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/aitable_export_via_task.py",
+      "sha256": "f381ba6829f8cd45f34048d374f281567a1f4f6c4b9572207a95e271ff3e9cb2",
+      "source_git_blob_sha": "7fb390d9a5c8681bc5fb4e2ba1e73b06901aed4e",
+      "source_git_mode": "100644",
+      "bytes": 10145
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/aitable_import_via_task.py",
+      "sha256": "c479f54868474fae97c84aaf487cf00b9fd538e9c63ba29c8ed6e414a1cfa0c4",
+      "source_git_blob_sha": "e0946362add5de3e1eddb0a231ffb425c3db5aff",
+      "source_git_mode": "100644",
+      "bytes": 3247
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_my_record.py",
+      "sha256": "22335fd7fec62c554b531db54b453330b5243fb1fb37de0d3133d363ec858c45",
+      "source_git_blob_sha": "7f8974540d30687f364d0b09f9f97b7283fd0cb4",
+      "source_git_mode": "100644",
+      "bytes": 3183
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_report_checkin.py",
+      "sha256": "5437be30fdb8e9aca68dfac9ff009ead300af61804cff16a5f65b8caf1103607",
+      "source_git_blob_sha": "38b53f5fab86e0ee2b756f36515c395027216313",
+      "source_git_mode": "100644",
+      "bytes": 17746
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_report_common.py",
+      "sha256": "6064a8c61f3e5ca7a6aefb4ce1add0441654774ea12fab9c8aecd65723654a2c",
+      "source_git_blob_sha": "6a5084139727f7a724f54ec74de5915c8fa3df5c",
+      "source_git_mode": "100644",
+      "bytes": 69686
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_report_daily.py",
+      "sha256": "4b059ec44deb869fc5a34a205fd642b841391b25e4649dc4336b28ccb1e1c965",
+      "source_git_blob_sha": "be0aac02d1b4cef0e40dccbf9ec193c153cfdc54",
+      "source_git_mode": "100644",
+      "bytes": 22363
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_report_detail.py",
+      "sha256": "afc0fb01c188db856636659a960e2c5ff76861c5706e288e0a14345c349ff31a",
+      "source_git_blob_sha": "f293536c683ef1cdd87db30f505bf15c1a8064a7",
+      "source_git_mode": "100644",
+      "bytes": 33877
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_report_monthly.py",
+      "sha256": "6fa582e9693a5f44fc83153a995d1cd1088ca901a0f75821b21b6abed29dde0a",
+      "source_git_blob_sha": "15197602af6faa8288f7c82fd310a070e9b727c0",
+      "source_git_mode": "100644",
+      "bytes": 31816
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_report_record.py",
+      "sha256": "a5aa7ecee298bfdc02377f0c0a96b28f31ac099b1b3f90a1b89b167ebfcd3a6b",
+      "source_git_blob_sha": "d469566df2155d6dcc09a46661e03b41908d62b5",
+      "source_git_mode": "100644",
+      "bytes": 37986
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_schedule_export.py",
+      "sha256": "7318c8dcb393ef32553ed70af3f50731b59ccd9f3471ccc0286249883fbaa1ff",
+      "source_git_blob_sha": "cbae411209277bf47c54d7aa6becc138c357a355",
+      "source_git_mode": "100644",
+      "bytes": 13239
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_schedule_import.py",
+      "sha256": "693db45c1cc2a1ddbcfecbe849fb43f0c1d94c271847dd3bc08c82208a4413c6",
+      "source_git_blob_sha": "f40517502f236b0dc21969264fa3b2386c6f8892",
+      "source_git_mode": "100644",
+      "bytes": 20532
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_team_shift.py",
+      "sha256": "9b4bf878db892f9334236f825bd325683fff4e908d46a4935e8f775db5de516f",
+      "source_git_blob_sha": "c606e02ec8673336054d41d58790234ca5e57ea3",
+      "source_git_mode": "100644",
+      "bytes": 2552
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/attendance_vacation_balance.py",
+      "sha256": "61566f68092d8d06e6990f83264a3e6dbbeabdacd2fc984b22fbfaa490f1d621",
+      "source_git_blob_sha": "83bf0a4ea527ed1a79a8dcd2ae0275bf0da5a440",
+      "source_git_mode": "100644",
+      "bytes": 22746
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/bulk_add_fields.py",
+      "sha256": "5a0f419d050d7e566c796f1b3c2f4770fed32190d9ce37be95395824b2439566",
+      "source_git_blob_sha": "ace1caa90debd5e153bcaa683fb38c82cd1833c1",
+      "source_git_mode": "100644",
+      "bytes": 9564
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/calendar_free_slot_finder.py",
+      "sha256": "be320094b7c7ff1eac67da1b8dfb98e5d06086e64f415e66e1f65a89c3ba3beb",
+      "source_git_blob_sha": "44bf89452717a8513438b60104d829afd4135c74",
+      "source_git_mode": "100644",
+      "bytes": 7205
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/calendar_schedule_meeting.py",
+      "sha256": "09a87c04b9f1be1068cf023e3bdbae2f4db6c018f1d5d28fd2c0ea01ce29f8a9",
+      "source_git_blob_sha": "c0fa079e31e46f06392e258df3380e947cd80eea",
+      "source_git_mode": "100644",
+      "bytes": 5465
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/calendar_today_agenda.py",
+      "sha256": "7ed22012af31fee6af60f48a3db80274332b4af3e87cc823d62694a8591da8b4",
+      "source_git_blob_sha": "9e8042fab096bd8868e3e375bffe414d18f154a5",
+      "source_git_mode": "100644",
+      "bytes": 4232
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/contact_dept_members.py",
+      "sha256": "788553bb1f1d49dada0a4e918dfe1da4479c5b88a291b2dc2db33e0b436f19c7",
+      "source_git_blob_sha": "d9825a53163c59a5aafa811706de01697132955a",
+      "source_git_mode": "100644",
+      "bytes": 4536
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/drive_tree_list.py",
+      "sha256": "0af4b0d1a28cdc1a0d5bed47d6d55f984400895c6dc2b10d81365d451b13c40b",
+      "source_git_blob_sha": "db471a1cacd9c37016b719ef5ec5c8036d4e2a06",
+      "source_git_mode": "100644",
+      "bytes": 4324
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/generate_form_component_id.py",
+      "sha256": "2cfc332674e5ae8186413bf97df96f0e3f4adbbb42f8d8c9fa746d6c526a63e9",
+      "source_git_blob_sha": "4856e6a6e2d9eaf87ac8cc010e58d61dbe3ca1c1",
+      "source_git_mode": "100644",
+      "bytes": 3315
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/generate_node_id.py",
+      "sha256": "42e65137830437d21a6650be49f1796eac407c14e8fa03bf2f6a63df323b4b30",
+      "source_git_blob_sha": "464bda540abad1683e2dc8917a0984cfba5f4395",
+      "source_git_mode": "100644",
+      "bytes": 980
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/import_records.py",
+      "sha256": "8078a2066e9513d567886ea928b2921c61d30097ca0d7799753056fc3348d8d4",
+      "source_git_blob_sha": "9afe98b454a4c3fcbffd6383e943266086b0670e",
+      "source_git_mode": "100644",
+      "bytes": 9702
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/mail_send_with_cc.py",
+      "sha256": "4a9b4dfd6d2e662ccd1fe5ec12222b4504f26d2a52ffe9617ca86a7349b4ce98",
+      "source_git_blob_sha": "819e643791882558611af51a1e253df60b45ced6",
+      "source_git_mode": "100644",
+      "bytes": 4335
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/mail_unread_summary.py",
+      "sha256": "ed431ae452ffb675b4719f4993dfbd4801b024a793e617eec0397013b0845c92",
+      "source_git_blob_sha": "75276a883b4eae09e036b988ff770b9687ee0ca0",
+      "source_git_mode": "100644",
+      "bytes": 4090
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/minutes_recent_summary.py",
+      "sha256": "7691a6bc7b10809a68eb05a6a930df7d7fd82d75357f4ea15fa7f14d231c5d31",
+      "source_git_blob_sha": "95bb714473023faadea4eb7e393b54fe765969bc",
+      "source_git_mode": "100644",
+      "bytes": 6215
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/oa_batch_approve.py",
+      "sha256": "f0f20e1a81a5b12bd15a2a5ee808197bec9308577dcf69c480b461bfb6aa977c",
+      "source_git_blob_sha": "19e6654aa77645cc12e108511aa98be00a2f4fdd",
+      "source_git_mode": "100644",
+      "bytes": 5219
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/oa_pending_review.py",
+      "sha256": "65921d90d4fc22d9a4e863501e8bacb8bbb4bb5884e6018396d33c1634e7bf8e",
+      "source_git_blob_sha": "35cb6db5c901397444e0892d9fb80540b980faeb",
+      "source_git_mode": "100644",
+      "bytes": 3964
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/report_inbox_today.py",
+      "sha256": "f3fbce6981d30c6ef61541a9db66279090938f2f4e39babd81a8aa99714914e4",
+      "source_git_blob_sha": "a3b17174714e998cfc08f1f15584cc6882e860b0",
+      "source_git_mode": "100644",
+      "bytes": 5208
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/report_received_today.py",
+      "sha256": "ae4dffbf2bedc688a5f6e3b334432797595cca9e1bd882675facb89ac7d77d14",
+      "source_git_blob_sha": "0852fdfe44feed696f9f2c30f9a048dae11e5e5d",
+      "source_git_mode": "100644",
+      "bytes": 11319
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/todo_batch_create.py",
+      "sha256": "849abe97e84e397e937581afc46c6db037e0f8daae7d11b91b4632db83987ca1",
+      "source_git_blob_sha": "7e6deb96a9928ac6940c725d138170b6667796dc",
+      "source_git_mode": "100644",
+      "bytes": 13474
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/todo_daily_summary.py",
+      "sha256": "7f23d7da5741279b17083f6a1b7907aa5659af7e82376e44dc9f85782e131518",
+      "source_git_blob_sha": "85d3b0cd3109403d6521caaef57f5ef9faa054f9",
+      "source_git_mode": "100644",
+      "bytes": 5301
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/todo_overdue_check.py",
+      "sha256": "3a9c83f6089791713468ef92ef0e53e08d8b082d9608941aa94e45f5a21f71f5",
+      "source_git_blob_sha": "893355f197ab8a4fb16ddf10c10e23a93a3fa0b8",
+      "source_git_mode": "100644",
+      "bytes": 3719
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/bundle/dingtalk-skills/dws/scripts/upload_attachment.py",
+      "sha256": "11cb5ec47b0155447ac7e71649501d04482395d12351002a2b48902be7daa38b",
+      "source_git_blob_sha": "e035999fdc132f7ed6c8fe0cf365171d15c376f8",
+      "source_git_mode": "100644",
+      "bytes": 6456
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

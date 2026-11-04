@@ -1,0 +1,67 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/batch-resume-screener/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/batch-resume-screener/SKILL.md",
+  "source_path": "skills/batch-resume-screener/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:31:40.781526+00:00",
+  "source_git_blob_sha": "64e39365a25517281dc82fa5a0702109c6c1f9ff",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "batch-resume-screener",
+  "description": "Batch screens multiple resumes against multiple job positions using strict evaluation rules from java-resume-screener skill. Invoke when user asks to batch screen resumes or evaluate multiple candidates against multiple job requirements.",
+  "sha256": "133377cd1c41eca0d9156c0b3959a54178b6a5269f7ad9dfeb1abd54605397c8",
+  "candidate_categories": [
+    "resume"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/batch-resume-screener/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/batch-resume-screener/README.md",
+      "sha256": "d74371826f685930203d61d52a60e9229aec3ec2fbda967552956018813b786f",
+      "source_git_blob_sha": "42128bbd59c2200e94f01a76ce2637998312caa2",
+      "source_git_mode": "100644",
+      "bytes": 7452
+    },
+    {
+      "source_path": "skills/batch-resume-screener/_meta.json",
+      "sha256": "e026405a95a6b8395f3c8808de0e9aaf0ef6206ca447f12317d98dc80cdae4cd",
+      "source_git_blob_sha": "958fb7b35965cbc17454d68b6ed512c7b1440fac",
+      "source_git_mode": "100644",
+      "bytes": 296
+    },
+    {
+      "source_path": "skills/batch-resume-screener/step1_extract_resumes.py",
+      "sha256": "06ce064cac1f9240d1af1a61e64870e595a63f64ec99f2805c283d755b0dadb1",
+      "source_git_blob_sha": "dbbc9c1d91300e555331388445f6b1c586e470df",
+      "source_git_mode": "100644",
+      "bytes": 2507
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

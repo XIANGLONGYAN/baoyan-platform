@@ -1,0 +1,67 @@
+{
+  "id": "nexaforgelab/english-skill@2ac77d16b3449dd8f6ec814b93063b4f0926c6d8:speech-imitation/SKILL.md",
+  "repository": "nexaforgelab/english-skill",
+  "source_url": "https://github.com/nexaforgelab/english-skill/blob/2ac77d16b3449dd8f6ec814b93063b4f0926c6d8/speech-imitation/SKILL.md",
+  "source_path": "speech-imitation/SKILL.md",
+  "source_commit": "2ac77d16b3449dd8f6ec814b93063b4f0926c6d8",
+  "retrieved_at": "2026-11-04T16:31:19.079196+00:00",
+  "source_git_blob_sha": "67dfc5828a98bbfb153126e0ef394f258a92a1ea",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:language:english speaking",
+    "skills.sh:initial:language:英语口语",
+    "skills.sh:initial:planning:学习计划"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "speech-imitation",
+  "description": "演讲模仿Agent，通过模仿名人演讲提升英语发音、语调和演讲技巧，适合口语进阶训练",
+  "sha256": "aa633068309713e576cbe80c66f93f7825a05a09413da176d5a4dffb9f8f3fb9",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexaforgelab/english-skill/2ac77d16b344/speech-imitation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "speech-imitation/agents/openai.yaml",
+      "sha256": "fa000c7016d03acf0fc4a78c5bdcfba3b93f5e4a5b01e286099516e3b5962bda",
+      "source_git_blob_sha": "d0efcc9dfe751cd38873d3d637f7efb6eedb8ac5",
+      "source_git_mode": "100644",
+      "bytes": 295
+    },
+    {
+      "source_path": "speech-imitation/references/skill_profile.json",
+      "sha256": "551314dbf0c08d2841d38dab61812783104a08486dd85f230c295a2540f83a93",
+      "source_git_blob_sha": "32c2b0f4c3a8aa97f910a3cd7c8308890179de9f",
+      "source_git_mode": "100644",
+      "bytes": 1084
+    },
+    {
+      "source_path": "speech-imitation/scripts/run_skill.py",
+      "sha256": "58861fef70a1d9305cdff55caca61ba7752677a8728228a070658ff48a2067a4",
+      "source_git_blob_sha": "6ebb43761e29281204ed561b4fa057cf10d0dd5f",
+      "source_git_mode": "100755",
+      "bytes": 583
+    },
+    {
+      "source_path": "speech-imitation/scripts/validate_skill.py",
+      "sha256": "4ade550bec17214b34f0a6a12dcef46cef7585625a9c65a50646e5de1871c440",
+      "source_git_blob_sha": "794ed2217a4989a856a499fc49182339f3c0450e",
+      "source_git_mode": "100755",
+      "bytes": 601
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

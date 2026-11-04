@@ -1,0 +1,88 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:marketing/linkedin/skills/linkedin-analytics/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/marketing/linkedin/skills/linkedin-analytics/SKILL.md",
+  "source_path": "marketing/linkedin/skills/linkedin-analytics/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:55:22.472589+00:00",
+  "source_git_blob_sha": "49b5225f923d0f0fe282d50cecc798a6b43a642e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "linkedin-analytics",
+  "description": "Use when someone asks why their LinkedIn reach dropped, which posts worked, whether a pattern is real or how to test one. Analyzes posts with post_performance_analyzer.py, mines patterns with pattern_miner.py and plans tests with experiment_planner.py.",
+  "sha256": "c7f4c1b7a6893841d5820b2c1d604ba11fb1ae31439f5c50b859ee9590949002",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/marketing/linkedin/skills/linkedin-analytics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-analytics/assets/example_post_export.csv",
+      "sha256": "0f97cb44da9b258e31a85dd267bf175bff226fc038a531f63e6ec285003d19ed",
+      "source_git_blob_sha": "6da0408d752986efd3248802081264be79d58876",
+      "source_git_mode": "100644",
+      "bytes": 992
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-analytics/assets/measurement_log_template.md",
+      "sha256": "eb26b00de9f52eb9a07c4ab4f832e02635f4c1fa7109afb1c40e7a492061e809",
+      "source_git_blob_sha": "f0aa927af8760278ef4afa482d6d6b1502d9fd8a",
+      "source_git_mode": "100644",
+      "bytes": 2440
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-analytics/references/evidence_thresholds.md",
+      "sha256": "76e4f560b667344877ab6cf5ef30f086cb7453d20b686590e4af4b27454db343",
+      "source_git_blob_sha": "8558b5dbbb3aed69b971cbbe255b1b90a4f0ad5e",
+      "source_git_mode": "100644",
+      "bytes": 6592
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-analytics/references/linkedin_metrics_canon.md",
+      "sha256": "03a8f9005fa61e41771e6bf9158a21b1d692ffcfe0c4c8f843445fca905b04c8",
+      "source_git_blob_sha": "18aa616805ce73129c7811fbe276ec4bab665e6c",
+      "source_git_mode": "100644",
+      "bytes": 5913
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-analytics/scripts/experiment_planner.py",
+      "sha256": "e9d2f8f8c444bda54adf5525c8790072ac512463923ff3242b51760f078be63d",
+      "source_git_blob_sha": "98d68f8bb0670af9fa89d8ac945eed43de661b6a",
+      "source_git_mode": "100644",
+      "bytes": 10919
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-analytics/scripts/pattern_miner.py",
+      "sha256": "9829ec5de2a9b3917cbb46c6d73c961bb60a865edeb21187bc30c03fb8cac2b4",
+      "source_git_blob_sha": "951cc4263aa8e8ef35f46a46dadce26a657f8323",
+      "source_git_mode": "100644",
+      "bytes": 15896
+    },
+    {
+      "source_path": "marketing/linkedin/skills/linkedin-analytics/scripts/post_performance_analyzer.py",
+      "sha256": "e6bfc4eba2a74251080171251e8e066b8824ece820c2bdc07cf9cf09c46d2dcc",
+      "source_git_blob_sha": "ea5c2c4f96fc29509851cf21fba2f389de552b49",
+      "source_git_mode": "100644",
+      "bytes": 13115
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

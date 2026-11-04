@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-publishing/artifact-release-packager/SKILL.md",
   "source_path": "skills/research-publishing/artifact-release-packager/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:10.477987+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.209697+00:00",
+  "source_git_blob_sha": "75975dd56e4260d9074178059c7a0c17afe69a54",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:10.477987+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "artifact-release-packager",
-  "description": "Plan and audit research artifact releases for papers, including code, data, models, configs, checkpoints, scripts, environment files, licenses, and artifact evaluation instructions. Use this skill whenever the user wants to release a paper codebase, prepare an artifact evaluation package, map paper tables to reproduction commands, write release instructions, check whether a repository supports the paper's claims, or package models/data safely. Use reproducibility-audit to test whether results can be reproduced; use this skill to decide what to include and how to present the release.",
+  "description": "Plan and audit research artifact releases for papers, including code, data, models, configs, checkpoints, scripts, environment",
   "sha256": "56ee6559ec1392fc96d84bae749b331245a697cbd8df321789e4130df72cd069",
   "candidate_categories": [
     "information",
@@ -31,5 +40,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

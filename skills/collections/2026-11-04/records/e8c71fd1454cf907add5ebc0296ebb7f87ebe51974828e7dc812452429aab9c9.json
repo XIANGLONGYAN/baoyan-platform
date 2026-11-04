@@ -1,0 +1,86 @@
+{
+  "id": "openJiuwen-ai/jiuwenswarm@26acdaddae1fa0daf0f888f8012f0284a2548204:jiuwenswarm/resources/agent/workspace/skills/docx-pro/SKILL.md",
+  "repository": "openJiuwen-ai/jiuwenswarm",
+  "source_url": "https://github.com/openJiuwen-ai/jiuwenswarm/blob/26acdaddae1fa0daf0f888f8012f0284a2548204/jiuwenswarm/resources/agent/workspace/skills/docx-pro/SKILL.md",
+  "source_path": "jiuwenswarm/resources/agent/workspace/skills/docx-pro/SKILL.md",
+  "source_commit": "26acdaddae1fa0daf0f888f8012f0284a2548204",
+  "retrieved_at": "2026-11-04T16:10:28.230924+00:00",
+  "source_git_blob_sha": "cd47c1cd9ee094b94c932ec7ed0b823db12749d1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 8559,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "jiuwenswarm/resources/agent/workspace/skills/docx-pro/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "docx-pro",
+  "description": "Professional Word (.docx) document generation, faithful text replacement, Markdown round-trip conversion, document inspection, TOC insertion and watermarking. Use when the user asks to create rich-formatted Word documents (cover page, TOC, multi-level headings, styled tables with merged cells, images, code blocks, quotes, headers/footers, page numbers, watermarks), replace or batch-replace text in existing docx files while preserving every other byte and all formatting (handles text split across runs, tables, headers/footers), convert Markdown to docx or docx to Markdown, inspect document structure, insert TOC fields, or add text watermarks to existing docx files. Triggers on docx-pro, 生成 Word 文档, 生成报告文档, 富格式文档, Word 替换, Word 文本替换, Word 保真替换, 批量替换, 合同替换, 替换甲方, Markdown 转 Word, Word 转 Markdown, md 转 docx, docx 转 md, 插入目录, 添加水印, 文档结构分析, 专业排版.",
+  "sha256": "ce0ed5090f27339974fd3c8cd5661b63fd530852b02c5a0f1c45f54c0884c2d3",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/openJiuwen-ai/jiuwenswarm/26acdaddae1f/jiuwenswarm/resources/agent/workspace/skills/docx-pro/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/docx-pro/scripts/docx_pro.py",
+      "sha256": "07b1bbd594eeab85daf2a4b7e37548cd183f0ada9af5c6f11bdcf992dbe6648b",
+      "source_git_blob_sha": "9443fb449ba2abd31a3e46b2bdf74bfd8439dd9a",
+      "source_git_mode": "100644",
+      "bytes": 18410
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/docx-pro/scripts/docx_replace.py",
+      "sha256": "63400e5c5b32e1033d704aff25563ff05476a701afb98155e617fe859999a3d4",
+      "source_git_blob_sha": "6a1f00fd068b5e0eaadbe3f43d6fc2a7d365ff73",
+      "source_git_mode": "100644",
+      "bytes": 13782
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/docx-pro/scripts/md_export.py",
+      "sha256": "ad2e34a6a4e91fb6fd354a1a1c596b310b970d276ee98771b7c5a5e301c8db4d",
+      "source_git_blob_sha": "851a5c64d179b9a84d3f928bb376c1b518ccd51e",
+      "source_git_mode": "100644",
+      "bytes": 7455
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/docx-pro/scripts/md_parser.py",
+      "sha256": "a997b43d6dd6bd25a5733c8a4198c49451b3a5e8b09d17dec01970faa0de12bb",
+      "source_git_blob_sha": "08d47827cb2e9bcaf3fe47b21c300fd1acf93f02",
+      "source_git_mode": "100644",
+      "bytes": 7598
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/docx-pro/scripts/renderer.py",
+      "sha256": "c1ec348ba25b443917eccb7181b102e98c46f2b995c9845f0978d23d7e611bdc",
+      "source_git_blob_sha": "669ac1af7b3cf07edf04a646c8201e6446a33be0",
+      "source_git_mode": "100644",
+      "bytes": 27822
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/docx-pro/scripts/setup_check.py",
+      "sha256": "9c48978b9a09211cf9de085006d3ddab61b1ace52a543b277ae3b0d3618a7226",
+      "source_git_blob_sha": "5f0d2cff6b4afe1247c4d29652c5a83bd67d20c6",
+      "source_git_mode": "100644",
+      "bytes": 857
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

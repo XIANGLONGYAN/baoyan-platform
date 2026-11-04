@@ -1,0 +1,65 @@
+% Chinese thesis scaffold — adapt to your university .cls template
+\documentclass[doctor,oneside,openany]{ctexbook}
+\usepackage{gbt7714}
+\bibliographystyle{gbt7714-numerical}
+
+\ctexset{
+  chapter = {
+    format = \heiti\zihao{3}\centering,
+    name = {第,章},
+  },
+}
+
+\title{论文题目}
+\author{作者姓名}
+\school{学院名称}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\begin{abstract}
+% 中文摘要：研究目的、方法、结果、结论
+\end{abstract}
+\keywords{关键词1；关键词2；关键词3}
+
+\begin{abstract}
+% English abstract — informationally equivalent to Chinese
+\end{abstract}
+\keywords{keyword1; keyword2; keyword3}
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{绪论}
+\section{研究背景与意义}
+\section{国内外研究现状}
+\section{研究内容与创新点}
+\section{论文结构安排}
+
+\chapter{相关工作}
+% Literature review
+
+\chapter{方法}
+% Your approach
+
+\chapter{实验与结果分析}
+% Experiments
+
+\chapter{总结与展望}
+\section{工作总结}
+\section{未来工作}
+
+\backmatter
+\bibliography{references}
+
+\chapter*{致谢}
+% Acknowledgments
+
+\chapter*{攻读学位期间发表的学术论文}
+% Publications list
+
+\end{document}

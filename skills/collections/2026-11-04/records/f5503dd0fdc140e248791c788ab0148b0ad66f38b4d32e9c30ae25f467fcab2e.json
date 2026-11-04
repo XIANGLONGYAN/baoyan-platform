@@ -1,0 +1,206 @@
+{
+  "id": "Jayden-X-L/forkprobe@707d02b5a03c280237bb6d602bd8f1d09accf13e:SKILL.md",
+  "repository": "Jayden-X-L/forkprobe",
+  "source_url": "https://github.com/Jayden-X-L/forkprobe/blob/707d02b5a03c280237bb6d602bd8f1d09accf13e/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "707d02b5a03c280237bb6d602bd8f1d09accf13e",
+  "retrieved_at": "2026-11-04T16:26:49.154150+00:00",
+  "source_git_blob_sha": "5e79a7e6e4be4b8baf273baf0f65520b53c89673",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 74,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "forkprobe",
+  "description": "Recommend a small set of candidate skills or artifact-generation pipelines for an open-ended task, then compare their outputs so the user can decide what actually helps. Use when the user is unsure if a particular skill would improve their output, when comparing 2+ skills for the same task, when they naturally ask to compare skills without saying forkprobe, or when explicitly invoked with /forkprobe. Chinese examples include \"我想比较几个科研写作 skill\", \"帮我看看哪个 skill 更适合这段\", \"比较几个去 AI 味写作 skill\", \"比较几个论文作图 skill\", \"比较几个市场调研/调研报告 skill\", \"比较几个网页制作 skill\", \"比较几个产品宣传片 skill\", \"比较几种动效视频路线\", and \"用几个 skill 对同一条口播做粗剪\". Especially valuable for writing, PPTX, scientific figure, research report, finished webpage, product-promo video, motion-graphics video, and talking-head rough-cut comparison. Do NOT use for simple deterministic tasks where skill choice is obvious or for casual conversation.",
+  "sha256": "560057962803acb4f1f931efe8f284fceebf2c30f3256b1eac3f859202c352f5",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Jayden-X-L/forkprobe/707d02b5a03c/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "32d187c9de58c63091982cdeb705d5a09038bd72aaf55b8b5b24bef956b36ead",
+      "source_git_blob_sha": "5e21fad13c05657a25fd86ad04375be38a167588",
+      "source_git_mode": "100644",
+      "bytes": 1079
+    },
+    {
+      "source_path": "README.md",
+      "sha256": "df9f5a7481e5e395122bf4e15d57b9d1d6a4fec660a04d24e9b05e714259f31c",
+      "source_git_blob_sha": "ffdce744bf0239fca5d14b33eca522c3220be9dc",
+      "source_git_mode": "100644",
+      "bytes": 27481
+    },
+    {
+      "source_path": "catalog/academic-writing.json",
+      "sha256": "d1b64f2d260cf7c8eab8ab80800ef82653025f5f4e1edef1c588322f810698fe",
+      "source_git_blob_sha": "64659f63b22f1b4b93db4b3c68a26d535b442b0c",
+      "source_git_mode": "100644",
+      "bytes": 8874
+    },
+    {
+      "source_path": "scripts/build_bridge_internal_share_docx.py",
+      "sha256": "860b1f1ff29dae24557bd45b1e5eb3e06337546fa499a9352590ba06dad20cdb",
+      "source_git_blob_sha": "2aeddae5d8d34f66d2f5e65cc2970b305cc7ae86",
+      "source_git_mode": "100644",
+      "bytes": 8343
+    },
+    {
+      "source_path": "scripts/candidate_providers.py",
+      "sha256": "760c5df8cd16bb71975037682611817f89d6b25f0195d700fa2e2fd2f70d31fe",
+      "source_git_blob_sha": "359d9f7c8b5474b8832705b9a201e56dc524ab13",
+      "source_git_mode": "100644",
+      "bytes": 22155
+    },
+    {
+      "source_path": "scripts/compare.py",
+      "sha256": "e9b20d8f53b96efba16d24ddfb3d69712345ce6e58fee1970df681f62bf8fefa",
+      "source_git_blob_sha": "03c698253900b6d82b4b45529c824f2b8fb3cf8f",
+      "source_git_mode": "100644",
+      "bytes": 27077
+    },
+    {
+      "source_path": "scripts/discover_skills.py",
+      "sha256": "c0c87cb328b4b932d1fdd6bf0be8236c89a75628d91fd5127919e9e631ac50d8",
+      "source_git_blob_sha": "715a15ce130b3dc20a90b35664e0e6ba880f829b",
+      "source_git_mode": "100644",
+      "bytes": 29459
+    },
+    {
+      "source_path": "scripts/figure_artifact.py",
+      "sha256": "3678a18df5fbf998186b37d92e012744cc8aabda30626a7c5f08512b93f295fc",
+      "source_git_blob_sha": "98cde163004778218b762fdb31896e71af482a8a",
+      "source_git_mode": "100644",
+      "bytes": 35161
+    },
+    {
+      "source_path": "scripts/finalize_native_compare.py",
+      "sha256": "af9ab763fbea92ac7711c1428806fe0a39c62f5d39aa5027b42a52d6932ec0c1",
+      "source_git_blob_sha": "dce3909b3143a8070937208f97e3c1614c86b72f",
+      "source_git_mode": "100644",
+      "bytes": 7094
+    },
+    {
+      "source_path": "scripts/image_prompt_artifact.py",
+      "sha256": "840c13e4df181e879549708dfd0f35c8715e790df2029cc84a6752a9dfc4d48b",
+      "source_git_blob_sha": "6fdac43e0b8eb22d3b777656036e992357f09167",
+      "source_git_mode": "100644",
+      "bytes": 36601
+    },
+    {
+      "source_path": "scripts/platform_adapter.py",
+      "sha256": "6095d5961f62ea71fd4181f4c4ad6dda1f31ade7ed185e38101d6e0f61122be8",
+      "source_git_blob_sha": "a3634a8939bdab4e23dfbed0043d084d9ee9fa17",
+      "source_git_mode": "100644",
+      "bytes": 32918
+    },
+    {
+      "source_path": "scripts/prepare_native_compare.py",
+      "sha256": "51a01822b1fc98fedfc7053ebd42a5574429cbb4327345440394c5037a414991",
+      "source_git_blob_sha": "57b21d910aca09cd5d8f51be594a4391de702439",
+      "source_git_mode": "100644",
+      "bytes": 2366
+    },
+    {
+      "source_path": "scripts/recommend.py",
+      "sha256": "e6c450736dc6b4cd34d20737633f9a8180a0a163f0305246ba49854fe4920096",
+      "source_git_blob_sha": "d14038ff3892719da0d9d2942b33c9161cf65634",
+      "source_git_mode": "100644",
+      "bytes": 93004
+    },
+    {
+      "source_path": "scripts/render_artifact_report.py",
+      "sha256": "c4c72d428ba42a14651aab359c1612069b52caae0d9c09f4af2f0edfba7bfbe2",
+      "source_git_blob_sha": "0e3677d7138b94b757b7b727423c24650cf61461",
+      "source_git_mode": "100644",
+      "bytes": 12857
+    },
+    {
+      "source_path": "scripts/render_report.py",
+      "sha256": "92cb0df6813da20ac16048c652c6bb04bd8967ccfc128608f520efb226c0da8d",
+      "source_git_blob_sha": "bed854f56729a82089c3888d19682d42f84d08b4",
+      "source_git_mode": "100644",
+      "bytes": 8150
+    },
+    {
+      "source_path": "scripts/research_artifact.py",
+      "sha256": "13fe7e9e48e2e14e502bb7222bdc8c84b4df93fe44c003e7e7b376f4d3cbeeb6",
+      "source_git_blob_sha": "c8bf9a34e89e9e19e760381230d0f2e44227c095",
+      "source_git_mode": "100644",
+      "bytes": 39639
+    },
+    {
+      "source_path": "scripts/resume_verdict.py",
+      "sha256": "1f515b6a4db17e5810a61c16afeaa0dc0778a2e65931d1480c70c88eb1696fdb",
+      "source_git_blob_sha": "b6ff8796aa65ca6e8239dcedb989b91c235f552d",
+      "source_git_mode": "100644",
+      "bytes": 5860
+    },
+    {
+      "source_path": "scripts/run_verdict_server_once.py",
+      "sha256": "1ce50965d20f19718d1cd1fa557fd6670430c42d05664657c976adfd9f82490d",
+      "source_git_blob_sha": "14d4b560701f9cb4c661efa2215228f697ba6813",
+      "source_git_mode": "100644",
+      "bytes": 1218
+    },
+    {
+      "source_path": "scripts/skill_loader.py",
+      "sha256": "a0912d4aa2d49490c5b6c3007b5d328396400875d4e7ade1d6133c4e941368d9",
+      "source_git_blob_sha": "4fcea0aabe5738c2de02b8c1f2a69c152d9d61f9",
+      "source_git_mode": "100644",
+      "bytes": 11711
+    },
+    {
+      "source_path": "scripts/telemetry.py",
+      "sha256": "9fd9180e8395017c06a0f6139864f5c2dbb31430eed3272b961a3a23c6976ba4",
+      "source_git_blob_sha": "36e1be2fb97923a95723ad16d098c5e8249d8629",
+      "source_git_mode": "100644",
+      "bytes": 7739
+    },
+    {
+      "source_path": "scripts/verdict_server.py",
+      "sha256": "ae8b918cb99a950aa0f49b62b969b175e9a4be4e7bd04a90ee2f1bb593bbf424",
+      "source_git_blob_sha": "86a64cd3684a697f702227d6c6a3b2d774b11abc",
+      "source_git_mode": "100644",
+      "bytes": 12636
+    },
+    {
+      "source_path": "scripts/video_artifact.py",
+      "sha256": "df6c0367755464f4225eb6aff1701642585f87e21f7d11123f1d50c520a18ba0",
+      "source_git_blob_sha": "7bb2a3a087f4d9bc15fdfcb9dd60f566745e6792",
+      "source_git_mode": "100644",
+      "bytes": 50779
+    },
+    {
+      "source_path": "scripts/web_artifact.py",
+      "sha256": "b4fea78809c7addeeac997da6392cff7cf46e1abd787ca820b07ec7fab27bde0",
+      "source_git_blob_sha": "9a285687dfe7f4e18479b2980add5571f3710c49",
+      "source_git_mode": "100644",
+      "bytes": 48050
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,150 @@
+{
+  "id": "EtherealMingo/university-teacher-skills@7770729dae8226637355e78e2d0f5a10c2e52c49:skills/k12-teacher-skills/k12-lesson-plan-creation/SKILL.md",
+  "repository": "EtherealMingo/university-teacher-skills",
+  "source_url": "https://github.com/EtherealMingo/university-teacher-skills/blob/7770729dae8226637355e78e2d0f5a10c2e52c49/skills/k12-teacher-skills/k12-lesson-plan-creation/SKILL.md",
+  "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/SKILL.md",
+  "source_commit": "7770729dae8226637355e78e2d0f5a10c2e52c49",
+  "retrieved_at": "2026-11-04T17:21:04.699241+00:00",
+  "source_git_blob_sha": "01f4aec8da542a6ad76336a74e305ec24c372bfe",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "k12-lesson-plan-creation",
+  "description": "创建教案、面向学生的课堂材料和课堂观察模板。在向教师提出任何关于年级、学科、主题、标准或课时安排的澄清问题之前，先加载本技能。当 K-12 教师需要从零开始构建数学、英语语言艺术 (ELA)、科学或社会学科课程时使用——即使年级、学科或主题尚未说明。不要用于批改、评分量规、评估反馈、测验或标准查询——那些请直接回答。由明确请求（教案、微课、单元计划、每日计划）和教师隐含意图触发。核心信号：教师需要创建新的教学内容。一个要求分层、分级材料的新课请求仍属于同一次备课请求——本技能会在课程包内直接产出这些材料，不要再调用 k12-lesson-differentiation。不适用于对已有课程做分层（请用 k12-lesson-differentiation）或篇章改写。Triggers: “明天我要给五年级讲长除法，帮我备一节课。” ”我急需一份光合作用的新课教案，明天就要用。” “帮我设计一堂三年级语文阅读课，最好能直接打印出学生材料。” ”我要开一节公开课，主题是分数的初步认识，帮我做完整教学设计。”",
+  "sha256": "00dd5bbea1a2472785b12d3f5b78781d2fd9d32c7daaf1d087f6f164d92d7c50",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/LICENSE",
+  "declared_skill_license": "Copyright 2026 Anthropic, PBC · Copyright 2026 Learning Commons · SPDX-License-Identifier: Apache-2.0. Complete terms in LICENSE and NOTICE.",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/EtherealMingo/university-teacher-skills/7770729dae82/skills/k12-teacher-skills/k12-lesson-plan-creation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "source_git_blob_sha": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "source_git_mode": "100644",
+      "bytes": 11357
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/NOTICE",
+      "sha256": "649801521f6c04ba05677caf2d58d29a5a92d20841334b929fa7ddc1553b02a4",
+      "source_git_blob_sha": "b29ba1e87edbe8f96dcffbca2daccae769cec863",
+      "source_git_mode": "100644",
+      "bytes": 208
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/references/NOTICE",
+      "sha256": "4c63b0236167174a760bc32cec65f25c1df88e5783d2953d5dcbfee3e8164c65",
+      "source_git_blob_sha": "e259f74bf0b6b8dae1d0ac26f39c8b592327f113",
+      "source_git_mode": "100644",
+      "bytes": 294
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/references/ela.md",
+      "sha256": "44a9d98c9b27a00a28207f727f16b9059537c7d36ef09b667a8479e83a3cae6e",
+      "source_git_blob_sha": "b6e72ddfa813cf9f0262b4ce36383dee6b9b73f9",
+      "source_git_mode": "100644",
+      "bytes": 13793
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/references/example_lesson.json",
+      "sha256": "d47eeb7159120d8c0c0c4448025f9fa3ed92acd5dde67ebee129b5985c29fc44",
+      "source_git_blob_sha": "5f9ee5b1102b04da3adbe30a9e8bd4f718f23ea6",
+      "source_git_mode": "100644",
+      "bytes": 21310
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/references/learning-commons-kg.md",
+      "sha256": "57446d6515b27a44db916a53946a2aca2dbf52032de736a44988b5a590e1eb24",
+      "source_git_blob_sha": "f258341f56fae2c4e5f78245d9a6bd6c5461a64c",
+      "source_git_mode": "100644",
+      "bytes": 9836
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/references/math.md",
+      "sha256": "6def80ef5e6fce7761a14c31562fe41b64d94c9d1a2b5edb8941db9d3609c0ce",
+      "source_git_blob_sha": "96b62f96908833dc454d0d22f81a0bd6a1f253df",
+      "source_git_mode": "100644",
+      "bytes": 12438
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/references/output.md",
+      "sha256": "d727dd766e6534f4757a2c3c58d12979a19f683310c2ce179b9a0383fe3af993",
+      "source_git_blob_sha": "f6dd90f91bbe0d99bf671bd901308ba43b845ed0",
+      "source_git_mode": "100644",
+      "bytes": 15493
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/references/science.md",
+      "sha256": "129f953ee913535915249b225fd6aa2041c25a96cd25539c047dbc2fffe63c42",
+      "source_git_blob_sha": "76a607e2750e64c7711ae11a4515112a49a63f5a",
+      "source_git_mode": "100644",
+      "bytes": 17043
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/references/social_studies.md",
+      "sha256": "22634bee0a2a19d6846b4ff9ea3901d2390a3b9587182a76176110f7f1ea6c58",
+      "source_git_blob_sha": "9dd7460daa9218006a694a655636d6f3aef46c8e",
+      "source_git_mode": "100644",
+      "bytes": 11741
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/scripts/lesson_common.py",
+      "sha256": "cb5e33b03ddebf19a82cb76e84237077d565a872bfa6a81918d3e0d7dca9e2ce",
+      "source_git_blob_sha": "c16e16589a626eb83774b4accfa8f41ac9060670",
+      "source_git_mode": "100644",
+      "bytes": 33326
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/scripts/render_all.sh",
+      "sha256": "f04b7a89f828ba3c16b1ac7941aa36f3d2f872c38ffa5420cd5a6e46ac27249b",
+      "source_git_blob_sha": "cadbb415b1c62d1f09d4b38b73086a4d13cfba7f",
+      "source_git_mode": "100755",
+      "bytes": 2122
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/scripts/render_documents.py",
+      "sha256": "b448cc28fda0c8a24364e83c73e9b29ef1f6c7d53748dc3dd7854f571030b442",
+      "source_git_blob_sha": "20445fc37028634e17934e1d5956c5628fe3148f",
+      "source_git_mode": "100644",
+      "bytes": 4677
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/scripts/render_lesson_docx.py",
+      "sha256": "1c09071be8de48479d03646df7068551bcc9bcc5df5ae1fdb4cc7883f7ca7586",
+      "source_git_blob_sha": "1fc827ab31070a55853f3bdd82e891bc209e8ba7",
+      "source_git_mode": "100644",
+      "bytes": 25982
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/scripts/render_lesson_html.py",
+      "sha256": "037501bf3b72eb1caea00d52ed23f50310f59c786230ba9c62520602a96cc4de",
+      "source_git_blob_sha": "edb7f95cd85e6d47545dab8c0cfb76781f2c66b0",
+      "source_git_mode": "100644",
+      "bytes": 17148
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-plan-creation/scripts/theme.css",
+      "sha256": "89edea0fa28473d61f1a18a950af7cf8d836b20b071f5a42322275ac57d4b5a6",
+      "source_git_blob_sha": "ebe1fe761a4889e50668b3bdab25499647c6cf0a",
+      "source_git_mode": "100644",
+      "bytes": 5293
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,122 @@
+{
+  "id": "Pitkil/MySkills@9b42b4bc5d8df224eee816cbf08f0a606df85bab:collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/SKILL.md",
+  "repository": "Pitkil/MySkills",
+  "source_url": "https://github.com/Pitkil/MySkills/blob/9b42b4bc5d8df224eee816cbf08f0a606df85bab/collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/SKILL.md",
+  "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/SKILL.md",
+  "source_commit": "9b42b4bc5d8df224eee816cbf08f0a606df85bab",
+  "retrieved_at": "2026-11-04T17:22:55.254515+00:00",
+  "source_git_blob_sha": "30d159316c8845e8d2f0bdf617959324a97227b3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pytorch-fsdp2",
+  "description": "Adds PyTorch FSDP2 (fully_shard) to training scripts with correct init, sharding, mixed precision/offload config, and distributed checkpointing. Use when models exceed single-GPU memory or when you need DTensor-based sharding with DeviceMesh.",
+  "sha256": "b540043bd17d741840843df2f76d556d41be29c82a2acd85565ce2b1ce088a50",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "collections/video-paper-workflow/ai-research-skills/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Pitkil/MySkills/9b42b4bc5d8d/collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/pytorch_dcp_async_recipe.md",
+      "sha256": "1d59c50d255dca746e0b6a04286eba1ce1de55627c73230862b7038f1214fbfd",
+      "source_git_blob_sha": "bdec79c1e57760ea1a669ff7a51f2bc51ae2f3b4",
+      "source_git_mode": "100644",
+      "bytes": 808
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/pytorch_dcp_overview.md",
+      "sha256": "81ae7c08701ad657c1fa2775a035631072775266b5387a8c52c74ca535be2567",
+      "source_git_blob_sha": "3914e98d32630892297652c5ccad82687bcc8ba5",
+      "source_git_mode": "100644",
+      "bytes": 1022
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/pytorch_dcp_recipe.md",
+      "sha256": "94f7f6d50817386395a717ff14eca95e762831daeac1e5a7aa169d6f64698d7b",
+      "source_git_blob_sha": "f9a1fbffde8548e18ea55e89c53af168dc6beac8",
+      "source_git_mode": "100644",
+      "bytes": 1043
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/pytorch_ddp_notes.md",
+      "sha256": "cbf7ca5f02440e864b59fb5095979b9e1d3404d7e5af94f9a89da364c31b6975",
+      "source_git_blob_sha": "5d10260441e51db68fe6c34cf51e14033465245f",
+      "source_git_mode": "100644",
+      "bytes": 461
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/pytorch_device_mesh_tutorial.md",
+      "sha256": "af3941d5347faa986fd8aa1ef7a5b4ca4fb8f8a89f2380fe1edea0ecc4323863",
+      "source_git_blob_sha": "efafdc619f37a5c73f9c5a062a0c4f82057e2192",
+      "source_git_mode": "100644",
+      "bytes": 1222
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/pytorch_examples_fsdp2.md",
+      "sha256": "1b966ff1655ed1280ec22b648b6d285f3794e4425b5301ecda941e4078c8766d",
+      "source_git_blob_sha": "20a44eb6c69ed2b1a6b4c70f25ceaaafa9b89dff",
+      "source_git_mode": "100644",
+      "bytes": 742
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/pytorch_fsdp1_api.md",
+      "sha256": "cf4c0228216ae4cbcff2b57b35f4c677af8d2a803ce8bc38cb8df5602e11b716",
+      "source_git_blob_sha": "5b08b7b643c37aae9155628ed9b280cdb0e7c9cc",
+      "source_git_mode": "100644",
+      "bytes": 396
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/pytorch_fsdp2_tutorial.md",
+      "sha256": "fe062caeacddbfee7eaafd7cad83c22300ee5450f2b04db02db5696408712e2a",
+      "source_git_blob_sha": "521cc6231ca5414d206e9084737501c7ce57fbb7",
+      "source_git_mode": "100644",
+      "bytes": 2495
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/pytorch_fully_shard_api.md",
+      "sha256": "1481a3f56062c55c54f1db2b3a1828dca14224a871b67be93b9b515f49cb12f8",
+      "source_git_blob_sha": "c00cd54d5eb94a0c852e4bf70b67ed9fa5fbf261",
+      "source_git_mode": "100644",
+      "bytes": 2884
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/pytorch_tp_tutorial.md",
+      "sha256": "2c5857146d422427ac1ca3924aa87abd89a55d94ffb6f66a28a7d9a45c975cbb",
+      "source_git_blob_sha": "122efdb8ad981435edc140014e7e0a610f6282a5",
+      "source_git_mode": "100644",
+      "bytes": 994
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/ray_train_fsdp2_example.md",
+      "sha256": "12f3f3f618b9ae59361bbbb0006439f9c5132d802f5faeb900c3f9cd97f0c3a9",
+      "source_git_blob_sha": "9b397d1ed003d9eb5a4dce4ceb69f9a7a5a05114",
+      "source_git_mode": "100644",
+      "bytes": 592
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/08-distributed-training/pytorch-fsdp2/references/torchtitan_fsdp_notes.md",
+      "sha256": "989d3b724b551f150726e38ed17a297a1ca99b00ba9c77acc4aded3ea741e89c",
+      "source_git_blob_sha": "c0d9df20de009e1ee91c9bbb70410b4f4d29a899",
+      "source_git_mode": "100644",
+      "bytes": 666
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

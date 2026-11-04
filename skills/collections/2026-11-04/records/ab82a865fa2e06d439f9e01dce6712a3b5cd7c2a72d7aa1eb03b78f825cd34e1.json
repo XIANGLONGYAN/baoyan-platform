@@ -1,0 +1,81 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:.agents/skills/working-with-storybook/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/working-with-storybook/SKILL.md",
+  "source_path": ".agents/skills/working-with-storybook/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:30:40.791483+00:00",
+  "source_git_blob_sha": "86bfadc2b638c1fc050b0276e71f96efda5ea8a8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "working-with-storybook",
+  "description": "Runs, writes and debugs PostHog Storybook stories and their visual review snapshots. Use when you start Storybook to look at a change, write or change a `*.stories.tsx` file, set feature flags, the date, the URL, mocks or `testOptions` for a story, or fix a story that times out, renders nothing or flakes in visual review, including the offline baseline check on a fork PR. Points to the Storybook docs in `common/storybook/` and adds the steps an agent follows to render and screenshot a story. Trigger terms: storybook, story, stories, pnpm storybook, STORYBOOK_STORIES, featureFlags, testOptions, mswDecorator, mockDate, visual review, snapshot, flaky story, Visual regression tests pass.",
+  "sha256": "d2568366fa717e9e76039c7b892c5ebe507b5556f92000944a5560c967104c95",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "products/visual_review/skills/triaging-visual-review-runs/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/.agents/skills/working-with-storybook/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "common/storybook/README.md",
+      "sha256": "1f490f0231033085395230f2864d1f9f9fad015c12a39e63396f133c129a0dae",
+      "source_git_blob_sha": "c2a9b4683f5eee18de736b2354a6a62d91172d39",
+      "source_git_mode": "100644",
+      "bytes": 8620
+    },
+    {
+      "source_path": "common/storybook/docs/mocking-data.md",
+      "sha256": "ce4678f156112ec9a9d8cb7289c14bb3673e1ab658d386cdd1465f3dfcee7c8a",
+      "source_git_blob_sha": "0a4960bf041cf99dfa9def16a82072c4a3f913b6",
+      "source_git_mode": "100644",
+      "bytes": 9060
+    },
+    {
+      "source_path": "common/storybook/docs/snapshots.md",
+      "sha256": "9bd325659cb429b8d8931df5928837e23cf4c558b18ccf6186a6d599aec2a4a0",
+      "source_git_blob_sha": "7605aa7391739583b6405bad62316ea4dbf3925c",
+      "source_git_mode": "100644",
+      "bytes": 9812
+    },
+    {
+      "source_path": "common/storybook/docs/writing-stories.md",
+      "sha256": "79f162c311077b0130b42d7b827b7d506093422d15ccffccd1234877df4b3b7e",
+      "source_git_blob_sha": "196ae5913d335aa406f24814e4bd30a6c06dc0d5",
+      "source_git_mode": "100644",
+      "bytes": 13287
+    },
+    {
+      "source_path": "docs/published/handbook/engineering/conventions/frontend-coding.md",
+      "sha256": "04aa0d4836c3dd2a05055d0bdedb2684792d7aaa3f718133be7dfa9b90858c23",
+      "source_git_blob_sha": "5029716177323633c1c14df2eb7f7fc20bec7938",
+      "source_git_mode": "100644",
+      "bytes": 16102
+    },
+    {
+      "source_path": "docs/published/handbook/engineering/fork-pull-requests.md",
+      "sha256": "3886250e14e63f491f16760b43671130d5790cec9873074a0a4fcac84c15779d",
+      "source_git_blob_sha": "8acae3a24236b0776e907e2e0a0c1421eed23a8c",
+      "source_git_mode": "100644",
+      "bytes": 2219
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

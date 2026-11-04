@@ -1,0 +1,53 @@
+{
+  "id": "ellmos-ai/skills@65b7592fdaaef5eaec42e71e893f5259778f730f:skills/utilities/decision-shot/SKILL.md",
+  "repository": "ellmos-ai/skills",
+  "source_url": "https://github.com/ellmos-ai/skills/blob/65b7592fdaaef5eaec42e71e893f5259778f730f/skills/utilities/decision-shot/SKILL.md",
+  "source_path": "skills/utilities/decision-shot/SKILL.md",
+  "source_commit": "65b7592fdaaef5eaec42e71e893f5259778f730f",
+  "retrieved_at": "2026-11-04T15:56:14.808220+00:00",
+  "source_git_blob_sha": "86ec1a9cd5ba57dd8412491217a3ba7d47d3b0c3",
+  "source_git_mode": "100644",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-1:decision:weighted decision matrix"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "decision-shot",
+  "description": "Extrem kurzes, substantielles Ausgabe-FORMAT fuer EINE Entscheidung oder Entscheidungsgruppe, wenn die dahinterstehende Analyse bereits existiert (im Chat entstanden, aus `decide`, aus `decision-briefing`, aus einem Ticket oder Dokument): Kontext in 2-3 Zeilen, Pro/Contra je Option als Stichpunkte im paveman/caveman-reduzierten Stil, Talking Points, eine begruendete Empfehlung, und ein Pfad/Link zur Vollanalyse zum Komplett-Nachlesen. Nutze diesen Skill bei \"gib mir das kurz mit Pro Contra und Empfehlung\", \"executive summary zur Entscheidung\", \"kurzkontext zu <Thema>\", \"fass die Entscheidung X in einer Kurzform zusammen\", /decision-shot, oder wenn ein Ergebnis an jemanden weitergereicht werden soll, der nur die Essenz braucht, nicht die volle Herleitung. NICHT nutzen, um viele offene Entscheidungen zu SAMMELN und per Buchstabe abzufragen -- das macht decision-briefing; NICHT nutzen, um eine Entscheidung erst zu ANALYSIEREN -- das macht decide. decision-shot setzt eine fertige Analyse voraus und komprimiert nur deren Praesentation.",
+  "sha256": "26ff135e844d526543d9f5df212d36e408a427a71cc13a9e744a55abdb5ed991",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/utilities/decide/SKILL.md",
+    "skills/utilities/decision-briefing/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ellmos-ai/skills/65b7592fdaae/skills/utilities/decision-shot/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/utilities/decision-shot/SKILL.en.md",
+      "sha256": "5eff5d6f895c583e9e6e3b508baf4ec6649006d9d817766f38620fad302deffd",
+      "source_git_blob_sha": "8967e67de79ea1babe13ab8ab46f73a40bc5f8a8",
+      "source_git_mode": "100644",
+      "bytes": 7577
+    },
+    {
+      "source_path": "skills/utilities/decision-shot/banner.png",
+      "sha256": "5f81fa2f0553dbe3bb9b88c51933e4060ad377500e9d73e4fc35a4b90ef6eae1",
+      "source_git_blob_sha": "e1d7b98d30dfedbc1442bec02043faa1e262abf0",
+      "source_git_mode": "100644",
+      "bytes": 125504
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

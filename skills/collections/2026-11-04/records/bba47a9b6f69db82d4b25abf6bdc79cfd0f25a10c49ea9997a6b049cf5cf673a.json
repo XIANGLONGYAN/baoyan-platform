@@ -4,9 +4,10 @@
   "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8/rewrite_wikipedia_style_no_pronouns/SKILL.md",
   "source_path": "AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8/rewrite_wikipedia_style_no_pronouns/SKILL.md",
   "source_commit": "ca3a335628981df10c36e00cb9850df2c247ab9a",
-  "retrieved_at": "2026-11-04T14:29:41.161266+00:00",
+  "retrieved_at": "2026-11-04T15:27:41.467994+00:00",
   "source_git_blob_sha": "ffccc0bbdc682caa32d9e6b00ec4689edc2187cc",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 3,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,9 +15,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:29:41.161266+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "rewrite_wikipedia_style_no_pronouns",
-  "description": "Translates or rewrites text into English using a formal, encyclopedic Wikipedia style while strictly eliminating all pronouns.",
+  "description": "Translates or rewrites text into English using a formal, encyclopedic Wikipedia style while strictly eliminating all",
   "sha256": "dc11e9579494165158b39b18e5f977682ddb3763c155f8b15adb14766953ad48",
   "candidate_categories": [
     "language"
@@ -27,5 +34,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

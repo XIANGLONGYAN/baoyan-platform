@@ -1,0 +1,93 @@
+schema_version: "2"
+profile: journal_double
+backend: drawio
+figure:
+  id: fig_publisher_hub
+  kind: architecture
+  claim_anchor_id: GALLERY_HUB
+  caption: "A governed feature service connects ingestion, audit, training, and review consumers."
+diagram:
+  page_name: Governed feature service
+  node_budget: 10
+  layout:
+    topology: hub_spoke
+    direction: vertical
+    mode: manual
+    engine: builtin
+    padding_mm: 6
+    node_gap_mm: 10
+    rank_gap_mm: 13
+  nodes:
+    - id: registry
+      label: Data registry
+      role: external
+      shape: data
+      emphasis: terminal
+      x: 77
+      y: 7
+      width_mm: 31
+      height_mm: 18
+    - id: service
+      label: Feature service
+      role: core
+      shape: process
+      emphasis: primary
+      x: 74
+      y: 39
+      width_mm: 37
+      height_mm: 18
+    - id: archive
+      label: Reproducible archive
+      role: data
+      shape: document
+      x: 7
+      y: 83
+      width_mm: 38
+      height_mm: 19
+    - id: training
+      label: Training pipeline
+      role: model
+      shape: process
+      x: 51
+      y: 83
+      width_mm: 34
+      height_mm: 18
+    - id: review
+      label: Review console
+      role: interface
+      shape: note
+      x: 99
+      y: 83
+      width_mm: 34
+      height_mm: 18
+    - id: audit
+      label: Audit log
+      role: risk
+      shape: document
+      x: 136
+      y: 83
+      width_mm: 34
+      height_mm: 19
+  edges:
+    - source: registry
+      target: service
+      kind: data
+    - source: service
+      target: archive
+      kind: evidence
+    - source: service
+      target: training
+      kind: control
+    - source: service
+      target: review
+      kind: control
+    - source: service
+      target: audit
+      kind: evidence
+visual_review:
+  status: approved
+  reviewer: publisher-gallery-review
+  passes: 2
+  evidence: exports/fig_publisher_hub-preview.png
+  checks: [hub-hierarchy, port-distribution, route-clearance, semantic-shapes, accessibility]
+  remaining_defects: []

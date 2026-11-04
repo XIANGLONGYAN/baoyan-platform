@@ -1,0 +1,52 @@
+{
+  "id": "haomingz/kimi-skills@0ed44c8b4ae17e2967436e7fa82e77f5a97505f3:skills/py-perf-analyzer/SKILL.md",
+  "repository": "haomingz/kimi-skills",
+  "source_url": "https://github.com/haomingz/kimi-skills/blob/0ed44c8b4ae17e2967436e7fa82e77f5a97505f3/skills/py-perf-analyzer/SKILL.md",
+  "source_path": "skills/py-perf-analyzer/SKILL.md",
+  "source_commit": "0ed44c8b4ae17e2967436e7fa82e77f5a97505f3",
+  "retrieved_at": "2026-11-04T18:32:34.192039+00:00",
+  "source_git_blob_sha": "7b718de1e66e43a591d04bf95f47893ac5336045",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "py-perf-analyzer",
+  "description": "定位 Python 脚本的性能瓶颈，集成 cProfile、tracemalloc 和 line_profiler，一键执行 CPU 热点函数、内存分配或逐行耗时分析，并可输出 JSON 报告。当用户提到优化脚本、分析性能、定位 CPU 或内存热点、进行逐行分析，或询问代码为什么慢、如何加速、内存泄漏等问题时触发。",
+  "sha256": "26ee753a53de4c321016254dd761ff4d95f2cd9ee925d05115a5e56484ac1efa",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/py-perf-analyzer/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/haomingz/kimi-skills/0ed44c8b4ae1/skills/py-perf-analyzer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/py-perf-analyzer/LICENSE",
+      "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+      "source_git_blob_sha": "14fac913ccf80234b1848540089a3bbcb6e5283d",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": "skills/py-perf-analyzer/scripts/perf_profile.py",
+      "sha256": "8fced3e1f91e9318c67f4e69db89f30fef6963c4f0f135a77276310f5d96030b",
+      "source_git_blob_sha": "01e28feb485a25f25e55ee6f6acde8969feabd2b",
+      "source_git_mode": "100644",
+      "bytes": 21262
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/skills_for_claude_web/content-humanizer/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_for_claude_web/content-humanizer/SKILL.md",
+  "source_path": "skills/skills_for_claude_web/content-humanizer/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:38:32.175623+00:00",
+  "source_git_blob_sha": "00a4dbd367307542b0bfb609ad801b4355caf7d9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "content-humanizer",
+  "description": "分析一段内容或一个文件的\"人味\"（即像不像人类自然写出来的，AI 生成痕迹有多重），给出 0-100 量化打分，并在低于目标线（默认 80 分，用户可指定其他数值如90分）时在不改变原意的前提下改写到目标分数以上。触发条件：用户提到\"人味\"、\"AI味\"、\"AI感\"、\"降AI率\"、\"去AI化\"、\"人性化改写\"、\"像人写的\"、\"过人工检测\"、\"过AI检测\"、\"让文章更自然\"、\"这段话是不是AI写的\"、\"帮我把这篇文章改得不像AI写的\"，或者给出一段文字/文件并希望知道\"读起来自然不自然\"、\"会不会被认出是AI写的\"。即使用户只说\"这段话感觉很机器，帮我改一下\"或\"帮我看看这篇稿子像不像真人写的\"，也应使用本 skill。输出为 Markdown 报告，保存到当前项目 markdown/ 目录。",
+  "sha256": "9ff0e70621055e98a2cdf300a9edea527f10782ee41c92a6fbf22865d69239c2",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_for_claude_web/content-humanizer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills_for_claude_web/content-humanizer/references/rubric.md",
+      "sha256": "a3601f642824d396129859510222df3bc52c42a0f90329ae3b8c531ab8211583",
+      "source_git_blob_sha": "650c4687b2e058e84d74e7ac90669367a13e0ad1",
+      "source_git_mode": "100644",
+      "bytes": 4660
+    },
+    {
+      "source_path": "skills/skills_for_claude_web/content-humanizer/scripts/human_score.py",
+      "sha256": "93d01ea4303a60b4809a0a348ff977dfcb7073147272af1d12346ff81e5327ea",
+      "source_git_blob_sha": "9de6b929f7b7e6b955cdbf0660a75eaa446c164c",
+      "source_git_mode": "100644",
+      "bytes": 9960
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

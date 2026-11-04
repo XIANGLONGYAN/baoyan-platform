@@ -1,0 +1,51 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:browser-mate/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/browser-mate/SKILL.md",
+  "source_path": "browser-mate/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T15:21:33.008383+00:00",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browser-mate",
+  "description": "Use when automating a real, logged-in Chrome WITHOUT disturbing the user's open tabs — e.g. authenticated sessions like ChatGPT, LinkedIn, or any site needing a persistent login. Launches or reuses a dedicated debug Chrome instance per named profile that coexists with the user's main browser; it never quits or kills any browser (unlike real-browser, which closes Chrome Beta's tabs). Trigger on \"automate this site without closing my tabs\", \"use my logged-in session\", \"open ChatGPT/LinkedIn in automation\", or when a browser task must preserve the user's existing windows. macOS, requires the agent-browser CLI.",
+  "sha256": "a20d8286ab972049a509de73c235944d4581794f5142f8684308ec37874bfae7",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/browser-mate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "browser-mate/assets/profiles.example.json",
+      "sha256": "8009bba3bea90746baa7a29a2c1f638cfb2a072d25cbfb78f6d99c36aeeca971"
+    },
+    {
+      "source_path": "browser-mate/references/agent-browser.md",
+      "sha256": "259ad0f7f488a06af60d2084505360fbb64dcb74cd021ba950c739595c60eeb3"
+    },
+    {
+      "source_path": "browser-mate/scripts/browser.py",
+      "sha256": "6ef36c7415e953255eff7f20735924343624ea4d85a26fef29a8ec6852a1d3a6"
+    }
+  ],
+  "source_git_blob_sha": "b8b8f21b5ad3b03e4b1bcebaef6244523d6d1dfa",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,260 @@
+{
+  "id": "odoochain/legal-skills@8613d9fb510cb40438fdfa5cef63630917456e5f:skills/pdf-processor/SKILL.md",
+  "repository": "odoochain/legal-skills",
+  "source_url": "https://github.com/odoochain/legal-skills/blob/8613d9fb510cb40438fdfa5cef63630917456e5f/skills/pdf-processor/SKILL.md",
+  "source_path": "skills/pdf-processor/SKILL.md",
+  "source_commit": "8613d9fb510cb40438fdfa5cef63630917456e5f",
+  "retrieved_at": "2026-11-04T16:38:56.458284+00:00",
+  "source_git_blob_sha": "91e0bedb8f768a7350bc11f4a99d884ab9f6c6c0",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-processor",
+  "description": "PDF 处理工具，支持扫描件预处理、OCR 双层 PDF、页码添加、PDF 合并、解密、水印去除和压缩。本技能应在用户需要一键处理、优化或整理 PDF 文档时使用。不要用于：纯文本 PDF 内容编辑、PDF 阅读与批注、电子签名、非压缩目的的格式转换。",
+  "sha256": "a7029f0595b47afacd3321dca7f90e52c2a827b49df34bfb5fac9a7c37051458",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/pdf-processor/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/odoochain/legal-skills/8613d9fb510c/skills/pdf-processor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pdf-processor/CHANGELOG.md",
+      "sha256": "9ff48eed355bc7485b5c2dab37ca880b3dc0eee8799f825f610abcd9f2023a3e",
+      "source_git_blob_sha": "a06bb69e2dcae967f07e9199894525b707039497",
+      "source_git_mode": "100644",
+      "bytes": 43302
+    },
+    {
+      "source_path": "skills/pdf-processor/LICENSE",
+      "sha256": "a5e3bd458cfb4dfd5c984fb55c863a5375ae09464fb2ec6ab07834cea04ae9c9",
+      "source_git_blob_sha": "866f4e6beeb4183f36f058b49a9ecc7ec99d805e",
+      "source_git_mode": "100644",
+      "bytes": 1064
+    },
+    {
+      "source_path": "skills/pdf-processor/archive/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/pdf-processor/config/.env.example",
+      "sha256": "c1deceab4b7ddcb00750e34dfbf2adec53a7ebed428cab9ed906f2041a9af65c",
+      "source_git_blob_sha": "fea2cb2c374772454943cb43f11471b16276b579",
+      "source_git_mode": "100644",
+      "bytes": 897
+    },
+    {
+      "source_path": "skills/pdf-processor/references/mineru-api-guide.md",
+      "sha256": "832d9a278b5b41b30da91944b582c97ee6db14c91d9a8e5db92c0c5384267513",
+      "source_git_blob_sha": "2740f8c324b1fc50681e3a1d4c7c83bb907fd182",
+      "source_git_mode": "100644",
+      "bytes": 6550
+    },
+    {
+      "source_path": "skills/pdf-processor/references/ocr-backend-guide.md",
+      "sha256": "749fb67f53c2c734bf01bdf77676530ee80b37035fd6276ec767f02bb196080f",
+      "source_git_blob_sha": "8a7c7b8cbbe533bafc48dce474c7686f444a44fd",
+      "source_git_mode": "100644",
+      "bytes": 3951
+    },
+    {
+      "source_path": "skills/pdf-processor/references/ocr-corrections-reference.json",
+      "sha256": "47f8adf2325e0ff31a4a7963702443440c70d1d81709dac93e59775c9e7ecb8d",
+      "source_git_blob_sha": "b158aebc0e82fa103c811e941bc0b8e5890e8f08",
+      "source_git_mode": "100644",
+      "bytes": 2838
+    },
+    {
+      "source_path": "skills/pdf-processor/references/optional-dependencies.txt",
+      "sha256": "000c0c82bf0873654ade6d68d8233c53cfb7c321f60dca08b4f6a00cc2347024",
+      "source_git_blob_sha": "c6a31db704fdec2ec04a6f8a46770c5600127e49",
+      "source_git_mode": "100644",
+      "bytes": 406
+    },
+    {
+      "source_path": "skills/pdf-processor/references/paddleocr-api-guide.md",
+      "sha256": "81b7a8cfe21abe510919b3bb421af0926fd3326178eb04025a0264a48fd5ed1b",
+      "source_git_blob_sha": "aa42b7b035a41fe3cae9eca1e57c219a6d13d67a",
+      "source_git_mode": "100644",
+      "bytes": 14699
+    },
+    {
+      "source_path": "skills/pdf-processor/references/pdf-workflows.md",
+      "sha256": "6df350e721b61b4e9071fbd399f29477e2b732dd76d146f818d10f05d201ef2b",
+      "source_git_blob_sha": "12373f42c7584d3e45a928e983172fcf9d3dd3e5",
+      "source_git_mode": "100644",
+      "bytes": 4177
+    },
+    {
+      "source_path": "skills/pdf-processor/references/troubleshooting.md",
+      "sha256": "aebdf83e787dd60ba04fbff7ff6a3e56ea4e39b43f63998c59e1342aae7a9d21",
+      "source_git_blob_sha": "63041ec4247b935d73265de3dc5abf6a5416b3c3",
+      "source_git_mode": "100644",
+      "bytes": 1557
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-add-page-numbers.py",
+      "sha256": "5b09895d5dfc1f1f1a72e8f5bf0bc1818a090fa1812dd3adab9454e0ab78fac7",
+      "source_git_blob_sha": "bde25b83bf99b954312321cbf55edaf50ac19ae4",
+      "source_git_mode": "100755",
+      "bytes": 7316
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-compress.py",
+      "sha256": "4bc7382c2df3631c390630c348ae3a0599d78c55bcac994d41e5631423113f7f",
+      "source_git_blob_sha": "46da447ac795065c4621586250eb08bc437e459f",
+      "source_git_mode": "100644",
+      "bytes": 10362
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-decrypt.py",
+      "sha256": "ff0486c10f6574e7e97d426806c59ee69c96025d7c88c1ef9c0a5c8ebc5f1e7a",
+      "source_git_blob_sha": "4b6573f7189164a951aa4c8f42c915fed7dce31d",
+      "source_git_mode": "100644",
+      "bytes": 3992
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-merge.py",
+      "sha256": "b0c4a54e411c909a4a885e153cbb70807eec95359bd6e945a4ee1f99ab2fc8b7",
+      "source_git_blob_sha": "27949f7808cf973a68b01776e7736d956ecb5c93",
+      "source_git_mode": "100755",
+      "bytes": 7452
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-ocr-benchmark.py",
+      "sha256": "dcef51f7cdf1b73ee187248e93b031a85ebb4429792e1c3bc0b43095c74ef5d4",
+      "source_git_blob_sha": "63c8397f687573cf1f01adedd7d8adf065bec765",
+      "source_git_mode": "100755",
+      "bytes": 14201
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-ocr-quality-check.py",
+      "sha256": "f45fb0d70d6377fd1ad35835b52667b418e8ee8ef4a9f6b7206cca101757764f",
+      "source_git_blob_sha": "05a253ef82d9c37e6b42f93b7029957b905e91bf",
+      "source_git_mode": "100644",
+      "bytes": 8439
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-ocr.py",
+      "sha256": "ecabc43c29da7baef4a3e18633a24126fbd99969bd85c540373b3aac8d27262a",
+      "source_git_blob_sha": "8c98a63d349e20730250cf5ca860fa32ef69662c",
+      "source_git_mode": "100644",
+      "bytes": 31247
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-preprocess-core.py",
+      "sha256": "58eaefbbd05d4e167ba6cc0dd5f07dbe998fbd2fb022863c1738ebad960b8373",
+      "source_git_blob_sha": "f8eabd529c4008d75b79dc5c9e4414b83959e658",
+      "source_git_mode": "100644",
+      "bytes": 34987
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-preprocess-ocr.py",
+      "sha256": "15f3346d7302b569985edba0a5863697e773131209497b4e43678af0d906ba00",
+      "source_git_blob_sha": "2940ffc17a7b50f5e31181f0bb77b53dce9098c6",
+      "source_git_mode": "100644",
+      "bytes": 32357
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-remove-watermark.py",
+      "sha256": "99cbef50bcf880c592b0819962d8226e7dc8a1171e7433fe9de0ed4fc25941ce",
+      "source_git_blob_sha": "ffc03216f353783d347b91a89df47f83fd733b49",
+      "source_git_mode": "100644",
+      "bytes": 7605
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf-rotate.py",
+      "sha256": "d1d4425478447ed5e12d3095dbb58bd29a84e6d693ca2f73755f62ad4bbf66d1",
+      "source_git_blob_sha": "325e792514a42a46ab34e6f6b06427e2783fbf1e",
+      "source_git_mode": "100644",
+      "bytes": 6487
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_corrections.py",
+      "sha256": "12681d45dc56b92e2c5e6f6578491f39861bbefb9776f1c1ee7f73abc57883d3",
+      "source_git_blob_sha": "5120750c1b0cbf46fc48370c1c7b827cfa2ba29c",
+      "source_git_mode": "100644",
+      "bytes": 11553
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_layered.py",
+      "sha256": "04c85acb0a2f0fc7545e202fcc0f83fd91da24342551d585d6ae8d07904544ef",
+      "source_git_blob_sha": "fc50a00612d4ecb683f07a89484e83182e94bd8e",
+      "source_git_mode": "100644",
+      "bytes": 17881
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_mineru.py",
+      "sha256": "77c2f314da22961f68d12488885b71a375ef598f4100c798f66f75ecb374078e",
+      "source_git_blob_sha": "97455166228ae6c7bbc91741d33dc7a7b1f500d9",
+      "source_git_mode": "100644",
+      "bytes": 17391
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_paddle_api.py",
+      "sha256": "e7ecf3f3e0decdf2dbf84eb36632ac55f2410deac791f87de3add89b2721c935",
+      "source_git_blob_sha": "7a5dfc75621df321a3d176c9b0f21f325cbbdcbb",
+      "source_git_mode": "100644",
+      "bytes": 32426
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_ocr_paddle_local.py",
+      "sha256": "b1ed15dc74d605428445988d6445489742a44c2ce57c97351a8546b8953d3ca2",
+      "source_git_blob_sha": "4e299955a270e25ecdc8dcaa7bce23f36124702b",
+      "source_git_mode": "100644",
+      "bytes": 11823
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_preprocess_skew.py",
+      "sha256": "5ce7bbc9f4220f0a3ccb16483c2d190acf8471a934e15f95257f34680314cc85",
+      "source_git_blob_sha": "67bf9b28feee3b0520b43550e4b407dcd210d434",
+      "source_git_mode": "100644",
+      "bytes": 9602
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/pdf_runtime.py",
+      "sha256": "1dadcef2d23c94e3f1a34cda335433b92f00205805fcfa467fceb68310bb8c01",
+      "source_git_blob_sha": "09e016f8f3eaeda560aa426f711f62b1b8ff3b58",
+      "source_git_mode": "100644",
+      "bytes": 10462
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/test_pdf_ocr_benchmark.py",
+      "sha256": "c3413c7c132de59b30af0116950f33288db936e990c85996398caaf7b5c202a5",
+      "source_git_blob_sha": "36f9c3cce089989aeaf8153d961bf007dc15c953",
+      "source_git_mode": "100644",
+      "bytes": 3504
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/test_pdf_preprocess_skew.py",
+      "sha256": "447c5e4fd5c7f3a330f69cb6247c9fb3727bd4dea205e867207b381d6b78b030",
+      "source_git_blob_sha": "1d7047005128e8a3bf5504f754ab9420b82b9867",
+      "source_git_mode": "100644",
+      "bytes": 2680
+    },
+    {
+      "source_path": "skills/pdf-processor/scripts/test_pdf_preprocess_speed_options.py",
+      "sha256": "f4013de410b38c04db94ac0e33041620924527af0f8d449542630842794d0f9c",
+      "source_git_blob_sha": "74292dafb6595f6ff93d12a64471c498987a95c6",
+      "source_git_mode": "100644",
+      "bytes": 10056
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

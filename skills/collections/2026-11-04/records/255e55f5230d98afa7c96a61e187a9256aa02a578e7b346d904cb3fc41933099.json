@@ -1,0 +1,45 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:confide/skills/rehydrate/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/confide/skills/rehydrate/SKILL.md",
+  "source_path": "confide/skills/rehydrate/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:22:35.808968+00:00",
+  "source_git_blob_sha": "b893ad3f7c23d600a10360f9c428fa682130b50d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "rehydrate",
+  "description": "Put the real values back into an analysis that was produced from GREEN (placeholder) text — LOCALLY, using the user's own reversible map. Completes the confide round-trip (redact -> cloud-analyze the green -> rehydrate locally). Use when the user says \"rehydrate\", \"restore real names\", \"unmask the analysis\", \"put the names back\", \"de-redact this output\", \"reverse the placeholders\", or hands you an analysis full of [CONFIDE_PERSON_0001]/[CONFIDE_DATE_0002] plus a *.map.json. Runs only on the user's own map; the map never leaves the machine; nothing fetched or transmitted. Prints counts only — never echoes restored PII. Warns on placeholders not in the map (possible LLM hallucination).",
+  "sha256": "4aec44de2949b2d7cf6d1a8b39a89ac123198eb917eee00b08c1b86392a52ddb",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/confide/skills/rehydrate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "confide/skills/rehydrate/scripts/rehydrate.py",
+      "sha256": "a5c5919cd522b72eaa198039731a8dcb1b72dbe37a06be50cedee9158d46aff3",
+      "source_git_blob_sha": "26538d21ed88169e581cc3509870a0ae6b3df853",
+      "source_git_mode": "100644",
+      "bytes": 7475
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

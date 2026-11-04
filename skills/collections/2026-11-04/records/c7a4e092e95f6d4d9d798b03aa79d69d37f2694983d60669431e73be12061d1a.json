@@ -1,0 +1,59 @@
+{
+  "id": "rookie-ricardo/erduo-skills@1fb6ec5df76c01dc43fb71631b8ae6121b9251df:skills/ak-rss-digest/SKILL.md",
+  "repository": "rookie-ricardo/erduo-skills",
+  "source_url": "https://github.com/rookie-ricardo/erduo-skills/blob/1fb6ec5df76c01dc43fb71631b8ae6121b9251df/skills/ak-rss-digest/SKILL.md",
+  "source_path": "skills/ak-rss-digest/SKILL.md",
+  "source_commit": "1fb6ec5df76c01dc43fb71631b8ae6121b9251df",
+  "retrieved_at": "2026-11-04T17:23:39.373823+00:00",
+  "source_git_blob_sha": "226474503ac41f6a87dd07de75652281a2f240ca",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 936,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ak-rss-digest",
+  "description": "Curate a Chinese reading digest from a fixed bundle of RSS and Atom feeds, with a strong preference for AI agent thinking, frontier AI commentary, deep interviews, and non-boring high-signal essays. Use when Codex needs to pull the latest week's posts by default, or a specific day's posts when explicitly requested, summarize them, score each article on a 10-point scale, and output only the posts scoring above 7 in a concise Chinese daily-brief style.",
+  "sha256": "604f88432c490986a663624ac0469dbcc9b31f6855fa1e3dc71b334e776d6c83",
+  "candidate_categories": [
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/rookie-ricardo/erduo-skills/1fb6ec5df76c/skills/ak-rss-digest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ak-rss-digest/agents/openai.yaml",
+      "sha256": "da09ce1f6277f9d57aee64abb144ccbd581b631c94cccb0c66610cafc3bdf9f1",
+      "source_git_blob_sha": "cfa841bb10e1419dcc571f14aa6c81bcd5b6005f",
+      "source_git_mode": "100644",
+      "bytes": 306
+    },
+    {
+      "source_path": "skills/ak-rss-digest/references/feeds.opml",
+      "sha256": "cd61d812579dccbba487e77947d26e0769358ad9b12c1e36ad1d44423fb15e1f",
+      "source_git_blob_sha": "ca0baa22afe8535cbf6f943294d4ab101a2f7d2b",
+      "source_git_mode": "100644",
+      "bytes": 13910
+    },
+    {
+      "source_path": "skills/ak-rss-digest/scripts/fetch_today_feed_items.py",
+      "sha256": "207fb5bf5f94be35cb3141878764e6a767855805ce414d3a19ad6ba579c704fd",
+      "source_git_blob_sha": "cd8a76a15fdf0b2f147c6a441d5e0cde1abab6b6",
+      "source_git_mode": "100644",
+      "bytes": 11133
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

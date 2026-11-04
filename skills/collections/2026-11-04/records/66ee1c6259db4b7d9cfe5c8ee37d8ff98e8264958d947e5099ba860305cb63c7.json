@@ -1,0 +1,92 @@
+{
+  "id": "nexu-io/open-design@e7a18df64d0e5e1161903e93bb5a302229dbeb96:skills/pptx-html-fidelity-audit/SKILL.md",
+  "repository": "nexu-io/open-design",
+  "source_url": "https://github.com/nexu-io/open-design/blob/e7a18df64d0e5e1161903e93bb5a302229dbeb96/skills/pptx-html-fidelity-audit/SKILL.md",
+  "source_path": "skills/pptx-html-fidelity-audit/SKILL.md",
+  "source_commit": "e7a18df64d0e5e1161903e93bb5a302229dbeb96",
+  "retrieved_at": "2026-11-04T15:21:59.949349+00:00",
+  "source_git_blob_sha": "6a31b90add3cc0d8c3ab6a9f5710263a38029159",
+  "source_git_mode": "100644",
+  "stars_at_collection": 105870,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:outreach:套磁",
+    "skills.sh:initial:planning:task planning",
+    "skillsmp:initial:application_writing:research proposal",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx-html-fidelity-audit",
+  "description": "Audit a python-pptx export against its source HTML deck, identify layout/content drift (footer overflow, cropped content, missing italic/em, lost styling, off-rhythm spacing), and re-export with strict footer-rail + cursor-flow layout discipline. Use this skill whenever the user has a .pptx that was generated from an HTML slide deck and asks to compare/audit/verify/fix the export — including phrases like \"compare ppt with html\", \"fidelity audit\", \"fix the pptx\", \"ppt is cut off\", \"footer overlap\", \"italic missing in pptx\", \"re-export the deck\", \"pptx-html-fidelity-audit\", or any case where a python-pptx → HTML round-trip needs verification or repair. Also trigger when the user shows you a deck.html and a deck.pptx side by side and is debugging visual differences.",
+  "sha256": "4d1fe39410f0169830aa1f1ad5342e14541f89060d8bb9f695484f21d57e23a1",
+  "candidate_categories": [
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexu-io/open-design/e7a18df64d0e/skills/pptx-html-fidelity-audit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pptx-html-fidelity-audit/references/audit-table-template.md",
+      "sha256": "c757c9ec349ed6191f2fd2db87e4960596b4a3db51c2391391731d8096acaa98",
+      "source_git_blob_sha": "69daa2da31ee49060e270d6cdbe424fd64469b8c",
+      "source_git_mode": "100644",
+      "bytes": 3009
+    },
+    {
+      "source_path": "skills/pptx-html-fidelity-audit/references/font-discipline.md",
+      "sha256": "da6a9614ede9dc6475ffdfef72ccc6eb89fdd9000a21abc561c6bbb3672d2dfc",
+      "source_git_blob_sha": "5854a41322682646595c39b0bec451cd3453a3e6",
+      "source_git_mode": "100644",
+      "bytes": 16232
+    },
+    {
+      "source_path": "skills/pptx-html-fidelity-audit/references/layout-discipline.md",
+      "sha256": "591cbd4d70425b10542a88a1aa4463b2f76e0b43324c4155986eef8751b665c6",
+      "source_git_blob_sha": "8fbeff8c6393a0481a2a1f016d8f54c003135482",
+      "source_git_mode": "100644",
+      "bytes": 14895
+    },
+    {
+      "source_path": "skills/pptx-html-fidelity-audit/scripts/.gitignore",
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+      "source_git_blob_sha": "7a60b85e148f80966a550e5ab6a762a907c69ca6",
+      "source_git_mode": "100644",
+      "bytes": 19
+    },
+    {
+      "source_path": "skills/pptx-html-fidelity-audit/scripts/extract_pptx.py",
+      "sha256": "613ec07d0aaca4e25455ccea51ccfc4b36e6464eba2560e65e579dc0cd36a128",
+      "source_git_blob_sha": "4f3042084a574daf3d3a9de8852defcb8ad835f5",
+      "source_git_mode": "100755",
+      "bytes": 4384
+    },
+    {
+      "source_path": "skills/pptx-html-fidelity-audit/scripts/verify_layout.py",
+      "sha256": "54cb0704bf1db6c74f6e0e412aee4c704dd3e8afba473f2184f1f5d7d4e9ce77",
+      "source_git_blob_sha": "16ae39d9041afbd809d3f5c0b3f0d32b4bdd68ff",
+      "source_git_mode": "100755",
+      "bytes": 5644
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

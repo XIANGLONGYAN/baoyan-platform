@@ -1,0 +1,67 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/cellprofiler/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/cellprofiler/SKILL.md",
+  "source_path": "skills/cellprofiler/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:38:46.981865+00:00",
+  "source_git_blob_sha": "e68a8b4e77871fa31887e90d5d16e4b2e775d971",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cellprofiler",
+  "description": "Runs reproducible CellProfiler microscopy pipelines for nuclear segmentation, cell counts, and per-object fluorescence measurements. Supports image/channel manifests, headless batch execution, segmentation overlays, and measurement QC for 2D fluorescence assays.",
+  "sha256": "b822ed64acb189d900f59ba69418e5e41261d539fd2fd847e402cded2fc1bb38",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/cellprofiler/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cellprofiler/assets/nuclei.cppipe",
+      "sha256": "9e1564f79d5a54171aad28d366ef17b88f2003dfceded1055cac521743bdb568",
+      "source_git_blob_sha": "b14c0a584b3bde1f794e99b08cd59a4333bdd7eb",
+      "source_git_mode": "100644",
+      "bytes": 5663
+    },
+    {
+      "source_path": "skills/cellprofiler/references/runtime-and-qc.md",
+      "sha256": "960863799dd94485ce6105271854db899d3b1fd309c2923d3a21076fc21384b1",
+      "source_git_blob_sha": "7b816b35e268c368c40ddbdd62aa941834e03813",
+      "source_git_mode": "100644",
+      "bytes": 7703
+    },
+    {
+      "source_path": "skills/cellprofiler/scripts/nuclei_assay.py",
+      "sha256": "2578f242515eec87a3d78926e33d2f0763094a834e3733353a92878cc5a83037",
+      "source_git_blob_sha": "4d9682e4d7bdc8117886c164dedadbacac13e2dd",
+      "source_git_mode": "100644",
+      "bytes": 11283
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

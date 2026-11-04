@@ -4,9 +4,13 @@
   "source_url": "https://github.com/kevinaimonster/skill-hub/blob/1ec784695e288b86f0da9d6b5c267145796f8a56/skills/translator/SKILL.md",
   "source_path": "skills/translator/SKILL.md",
   "source_commit": "1ec784695e288b86f0da9d6b5c267145796f8a56",
-  "retrieved_at": "2026-11-04T14:09:31.220527+00:00",
+  "retrieved_at": "2026-11-04T15:32:56.335893+00:00",
+  "source_git_blob_sha": "c2fb67de1abdce6e4373801b046677e330e0b447",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 4,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:幻灯片",
     "skills.sh:initial:documents:文档处理",
     "skills.sh:initial:interview:mock interview",
@@ -18,13 +22,25 @@
     "skills.sh:initial:planning:学习计划"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:09:31.220527+00:00",
+      "status": "metadata-only",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T15:27:31.361563+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "translator",
   "description": "翻译大师。中英互译，保持语境和专业术语，说人话的翻译。当用户说「帮我翻译」「翻译一下」「translate」「英译中」「中译英」「这句话英文怎么说」「翻译这段」「帮我润色英文」「翻译成中文」「翻译成英文」「把这个翻译了」「translation」时触发。关键词：翻译、translate、translation、英译中、中译英、中英互译、双语、润色、本地化、localization、意译、直译、专业术语、语境、tone、口吻、商务翻译、技术翻译、学术翻译、文档翻译、信达雅",
   "sha256": "b824e232a7347a1b97c518af08b1e64607bafd9ba8e3d2503a5bdea728fd2f63",
   "candidate_categories": [
+    "application_writing",
     "language",
     "documents"
   ],
@@ -34,5 +50,11 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review"
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/kevinaimonster/skill-hub/1ec784695e28/skills/translator/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

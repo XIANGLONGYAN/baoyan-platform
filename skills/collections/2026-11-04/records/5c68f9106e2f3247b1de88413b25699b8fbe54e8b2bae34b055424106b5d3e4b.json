@@ -1,0 +1,102 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/stable-baselines3/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/stable-baselines3/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/stable-baselines3/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:24:19.157821+00:00",
+  "source_git_blob_sha": "c68933220e35d61bd9c92e98917c6af83740da02",
+  "source_git_mode": "100644",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "stable-baselines3",
+  "description": "Use this skill for reinforcement learning tasks including training RL agents (PPO, SAC, DQN, TD3, DDPG, A2C, etc.), creating custom Gym environments, implementing callbacks for monitoring and control, using vectorized environments for parallel training, and integrating with deep RL workflows. This skill should be used when users request RL algorithm implementation, agent training, environment design, or RL experimentation.",
+  "sha256": "274d5aa69544c8274506ae2c10a90bd603604895ce6591d472b266a5bf248da5",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/stable-baselines3/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/stable-baselines3/references/algorithms.md",
+      "sha256": "5068ea8e5974575e051fdd8647b573d3aeb92a0bac44d613dd2d7fed60859346",
+      "source_git_blob_sha": "9cbc23b7f1067da51e23596456e8d0143d368776",
+      "source_git_mode": "100644",
+      "bytes": 10038
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/stable-baselines3/references/callbacks.md",
+      "sha256": "88aa51e6ae86a2ee980736453f70e5a9285b1b0c6d7b721fb724d5789975f6bf",
+      "source_git_blob_sha": "78a4056144d6fd2f3c8319188ff5fd836ec7f2fe",
+      "source_git_mode": "100644",
+      "bytes": 15631
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/stable-baselines3/references/custom_environments.md",
+      "sha256": "bfc69c7244f0e95027f56f4e2a73fa2c4afbdd6378110eff0c30b79ebfb06cf4",
+      "source_git_blob_sha": "a0437066c8eece3432a95e7fc3a232ff57d2447d",
+      "source_git_mode": "100644",
+      "bytes": 13729
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/stable-baselines3/references/vectorized_envs.md",
+      "sha256": "0b2efb8b2b09fb2b1c3612a6f8ccfc5cdd62cb78b9600c413dc28d18d638962f",
+      "source_git_blob_sha": "b47a63ad64405da16e3456af4142713e12aca29b",
+      "source_git_mode": "100644",
+      "bytes": 14789
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/stable-baselines3/scripts/custom_env_template.py",
+      "sha256": "10d4d2f55fef72b091d65faa409746484fa8ef9472578c6f96de551f2b37512d",
+      "source_git_blob_sha": "269602c27359d2b2c0de0d2d549f348d399c28cc",
+      "source_git_mode": "100644",
+      "bytes": 9350
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/stable-baselines3/scripts/evaluate_agent.py",
+      "sha256": "16024c0322e4c70b82dae620fa7481da08a1ea6e10fd36ec203c2c32fa0da464",
+      "source_git_blob_sha": "d39ba375a86b9846a2051cfe4066e49e8229afa1",
+      "source_git_mode": "100644",
+      "bytes": 7335
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/stable-baselines3/scripts/train_rl_agent.py",
+      "sha256": "edcf8ffde633496650d96e468e50408859dc396fbe9b369f3e10ac98a4aeb164",
+      "source_git_blob_sha": "baaa39ab7ff79986322224c96956d678c6f881ae",
+      "source_git_mode": "100644",
+      "bytes": 5123
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

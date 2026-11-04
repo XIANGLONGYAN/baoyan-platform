@@ -1,0 +1,175 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/content-collector/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/content-collector/SKILL.md",
+  "source_path": "skills/content-collector/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:43:21.534368+00:00",
+  "source_git_blob_sha": "22d4e9b57cfc424f88ab1a1f4bc7b3f09f6a4a36",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/content-collector/images/{slug}/filename.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "content-collector",
+  "description": "个人内容收藏与知识管理系统。收藏、整理、检索、二创。 Use when: (1) 用户分享链接/文字/截图并要求保存或收藏, (2) 用户说\"收藏这个\"/\"存一下\"/\"记录下来\"/\"save this\"/\"bookmark\"/\"clip this\", (3) 用户要求按关键词/标签搜索之前收藏的内容, (4) 用户要求基于收藏内容生成小红书/社交媒体文案（二创/改写/洗稿）, (5) 用户发送 URL 并要求提取/总结/摘要内容, (6) 用户提到\"之前看过一个...\"/\"上次收藏的...\"等回忆性检索, (7) 用户转发或粘贴了一段内容（文章片段/推文/视频链接）并暗示想留存。 即使用户没有明确说\"收藏\"，只要涉及保存外部内容、整理知识、检索历史收藏、 或基于已收藏内容进行二次创作，都应使用此技能。 已支持来源：博客、X/Twitter、网页、B站视频。 内容类型：文字、长视频（B站可自动转录）、短视频。",
+  "sha256": "2e7627535016f914f371482006200ca66cae4198f972acb63c49be09675cb68f",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/content-collector/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/content-collector/README.md",
+      "sha256": "dd0dddd9cbcfe54f2b21c3d3fe31e9fb920ebf71939f9d934660f2c665ef50bd",
+      "source_git_blob_sha": "7ba6e20b0ce0d3f378b13bb20f0e9991d73d72f1",
+      "source_git_mode": "100644",
+      "bytes": 1933
+    },
+    {
+      "source_path": "skills/content-collector/_meta.json",
+      "sha256": "ff68a7a0b4c6938ecb27d3886822a8080277c551ba73d5216dd81e3cac981b4e",
+      "source_git_blob_sha": "a0ec2a0ee010d1b12bd18826e869d1ca785c287a",
+      "source_git_mode": "100644",
+      "bytes": 473
+    },
+    {
+      "source_path": "skills/content-collector/evals/benchmark.md",
+      "sha256": "9ab859af663b8ae12b76dedd1f53d152da501abef6f14320cf50ad2e77c34129",
+      "source_git_blob_sha": "8487922a0e6935aec67ef470e6a76fe34f23ce09",
+      "source_git_mode": "100644",
+      "bytes": 1788
+    },
+    {
+      "source_path": "skills/content-collector/evals/evals.json",
+      "sha256": "4ae3485f2044b686140163a4283a650d83cfe7c364da44c9668e76aee1b207f6",
+      "source_git_blob_sha": "34a8011e4e64ae35db4217725f4f2dbeabb6cb5b",
+      "source_git_mode": "100644",
+      "bytes": 2826
+    },
+    {
+      "source_path": "skills/content-collector/evals/results/bilibili-with-skill.md",
+      "sha256": "a0b3bb615f72515f27eba7cbeb63a05f60a42f20d6101a31e9c0a2a05d7e6ef7",
+      "source_git_blob_sha": "bc5953ffb21f771bfe67563cfbf1ef335fa2af3f",
+      "source_git_mode": "100644",
+      "bytes": 1139
+    },
+    {
+      "source_path": "skills/content-collector/evals/results/bilibili-without-skill.md",
+      "sha256": "17cb715928d5b75b73f4628950cef9514aa53a1b8dd4c1a45a96da08dedb0d33",
+      "source_git_blob_sha": "e5ae00679010af0ec6b37a1e3d10c387af864f0a",
+      "source_git_mode": "100644",
+      "bytes": 894
+    },
+    {
+      "source_path": "skills/content-collector/evals/results/blog-with-skill.md",
+      "sha256": "320b2404b2712768aa42de8ff02670e4c37ce7973622ce36607518bfb742259b",
+      "source_git_blob_sha": "9cbc29bf646f173f6ad6e77915c19400d4e932f0",
+      "source_git_mode": "100644",
+      "bytes": 1278
+    },
+    {
+      "source_path": "skills/content-collector/evals/results/blog-without-skill.md",
+      "sha256": "1ccf25a1262eaf50be3693a651397b051e722520e9ec0084d134fe15ecf2018e",
+      "source_git_blob_sha": "2c40d752c454c5b33098bf37405ff8e234fcd3e8",
+      "source_git_mode": "100644",
+      "bytes": 1057
+    },
+    {
+      "source_path": "skills/content-collector/evals/results/search-with-skill.md",
+      "sha256": "27f7773df9132eb5493c8a437866688e614d0739712cd5869a757e720b5b9ae9",
+      "source_git_blob_sha": "168cfe4e00046c07b75a24dd91a2b0b2f922a127",
+      "source_git_mode": "100644",
+      "bytes": 798
+    },
+    {
+      "source_path": "skills/content-collector/evals/results/search-without-skill.md",
+      "sha256": "664a6f91f248ab8b5bab05a62cc5c6ce54bbc75048f1fcf8be75bbec0b78640d",
+      "source_git_blob_sha": "8e0a016022342c9888cce03c960cebbc119c8189",
+      "source_git_mode": "100644",
+      "bytes": 822
+    },
+    {
+      "source_path": "skills/content-collector/references/bilibili-comments.md",
+      "sha256": "f25348ed55fdfda6f8d91f35d167460637abe44ebd07d388b83f94760a0ea781",
+      "source_git_blob_sha": "53ec47b95ec7533fb2e30e6f2a9a96af799dd249",
+      "source_git_mode": "100644",
+      "bytes": 3161
+    },
+    {
+      "source_path": "skills/content-collector/references/mermaid-syntax-rules.md",
+      "sha256": "660965a794a26aa6db3efc0cab5f98b52c052b76ec3f33efed1084c722e90ad9",
+      "source_git_blob_sha": "75a319a1f77675d6baa465e8ccc439c95386da03",
+      "source_git_mode": "100644",
+      "bytes": 9999
+    },
+    {
+      "source_path": "skills/content-collector/references/xiaohongshu-style.md",
+      "sha256": "f05c0aff7b549d23e7b307692d01fa0c1d689bd3c0e13ae099d72279a5a6c687",
+      "source_git_blob_sha": "4fe565a415d85436731ae8bd23057f4cb32f1f7d",
+      "source_git_mode": "100644",
+      "bytes": 1154
+    },
+    {
+      "source_path": "skills/content-collector/scripts/bilibili_extract.py",
+      "sha256": "0f8151ff779307f82a4efd09f388ca060331d9eafc926069edf709383b505081",
+      "source_git_blob_sha": "11a8859804b5d3d2c0d5c446df72a77a8bb24af4",
+      "source_git_mode": "100644",
+      "bytes": 6975
+    },
+    {
+      "source_path": "skills/content-collector/scripts/bilibili_subtitle.py",
+      "sha256": "cf40f69d64692ef08ee05a7ad3b7736e0c317d96e7fb1da317216d74c6ecf1da",
+      "source_git_blob_sha": "31d0cf4064f4330055dee4aa0943dbf0abc155a4",
+      "source_git_mode": "100644",
+      "bytes": 11081
+    },
+    {
+      "source_path": "skills/content-collector/scripts/bilibili_transcribe.sh",
+      "sha256": "8af3333f25db057c791ff80c52090f6dfcd336f78d01ed7e732daed9edc5f157",
+      "source_git_blob_sha": "fc5a38cf552ace4f23a142003fa32f4dce9bf0cc",
+      "source_git_mode": "100644",
+      "bytes": 2820
+    },
+    {
+      "source_path": "skills/content-collector/scripts/supadata_fetch.py",
+      "sha256": "2afc8a1f658fc2b71d7914d4fbcf9992eb11d87cd615196f0acaa5ffe574b385",
+      "source_git_blob_sha": "c99cee866109ce8f56c08d6b0f5f28d3eb5ad14b",
+      "source_git_mode": "100644",
+      "bytes": 5821
+    },
+    {
+      "source_path": "skills/content-collector/scripts/sync_to_obsidian.py",
+      "sha256": "0bb8c5dd4f8661c1c3b829e52cdd86aec0d3d1d640290b8880181e4c6a089175",
+      "source_git_blob_sha": "d0a27e29064db2f8beb9612f0602b53fe56a325b",
+      "source_git_mode": "100644",
+      "bytes": 4067
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

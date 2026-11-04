@@ -1,0 +1,89 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/vaex/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/vaex/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/vaex/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:28:48.140360+00:00",
+  "source_git_blob_sha": "9174485028a6f500fe556ff6e1ce0ee123ff689c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "vaex",
+  "description": "Use this skill for processing and analyzing large tabular datasets (billions of rows) that exceed available RAM. Vaex excels at out-of-core DataFrame operations, lazy evaluation, fast aggregations, efficient visualization of big data, and machine learning on large datasets. Apply when users need to work with large CSV/HDF5/Arrow/Parquet files, perform fast statistics on massive datasets, create visualizations of big data, or build ML pipelines that don't fit in memory.",
+  "sha256": "9336a50e3b80de630f085db4500c2ad4327f4db8e5fa95c8f1bec48af41ee3be",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/vaex/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/vaex/references/core_dataframes.md",
+      "sha256": "609f8e4d1e391f65ace719edfabce6b40f24395179d5a52f5543933cc4712280",
+      "source_git_blob_sha": "8a26fdae4ea63f6f7ae7285d8c1b87b88515b18b",
+      "source_git_mode": "100644",
+      "bytes": 7878
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/vaex/references/data_processing.md",
+      "sha256": "0bfb464538829064f592bf7974563b19a0b5839dda5d7efcad4ce0f68b2fc0e9",
+      "source_git_blob_sha": "2e406054316135dcdddaa2357b75ad3497bfec33",
+      "source_git_mode": "100644",
+      "bytes": 12451
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/vaex/references/io_operations.md",
+      "sha256": "8dc1340826cb51208b619a48c22a5a22e26e804c41a8132ee580957bc94dbe2b",
+      "source_git_blob_sha": "16e1915f927f31584c611c42edcac615c9012441",
+      "source_git_mode": "100644",
+      "bytes": 14989
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/vaex/references/machine_learning.md",
+      "sha256": "defc2eafe1f86f973ed9431f770e2b8a9547355a490f466f78de42a879e7d398",
+      "source_git_blob_sha": "e307cd20a2fdea89339b855e1f268cfd4422aa29",
+      "source_git_mode": "100644",
+      "bytes": 15941
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/vaex/references/performance.md",
+      "sha256": "8c028a3ed48171bd37b97fb9fa156a5ba5d90f03a967fba79524f01eeb75c0e2",
+      "source_git_blob_sha": "36eb7cc3d12e15b5e111c7b06d14fa9134c26064",
+      "source_git_mode": "100644",
+      "bytes": 13705
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/vaex/references/visualization.md",
+      "sha256": "c31cfbbe1da2c1420f6734eb5837099e5a180bab3380f8c5e035af09d355d637",
+      "source_git_blob_sha": "66dbee0aee3c55dac6e370176591579787296d4e",
+      "source_git_mode": "100644",
+      "bytes": 13188
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

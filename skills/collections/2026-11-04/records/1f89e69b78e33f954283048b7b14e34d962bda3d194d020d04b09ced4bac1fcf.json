@@ -1,0 +1,121 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/nomogram-construction/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/nomogram-construction/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:13:43.894568+00:00",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "nomogram-construction",
+  "description": "Use when constructing a prognosis nomogram from survival-related clinical predictors, exporting the nomogram bundle and C-index table, and optionally rendering the final nomogram PDF. NOT for: univariate/multivariable Cox feature screening, calibration curves, ROC analysis, decision-curve analysis, or non-survival outcomes.",
+  "sha256": "a5e26dad0f47c2969a4c86b15ae3fa92776ab5bbd691bbd428a7f1a22c64b5ea",
+  "candidate_categories": [
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "awesome-med-research-skills/Data Analysis/nomogram-construction/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/nomogram-construction/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/eval_report_nomogram-construction_result.json",
+      "sha256": "545573e2516e964946e81be676e4110c0a44206ceeb8e9aceae7cdd212f069fe"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/references/algorithm.md",
+      "sha256": "2199500af1d824fedf82dd4900c74f601593af7e0a3f45bd6bc63ff6e32c1ff3"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/references/cli-guide.md",
+      "sha256": "cec2feed53e52022517598fe75cda97af0857943791bc8fc98bb7b0db67d73ea"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/references/troubleshooting.md",
+      "sha256": "4d4948c80e5a2912228ac4a4238c772dc11c23e57904f0e0a708f9a251872ffd"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/scripts/functions.R",
+      "sha256": "ae2b94aff9f2eea440c04f5c8d547345341a2d49039692c503e9600e7ee98fdd"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/scripts/io.R",
+      "sha256": "301aaae5053cb7565671cc704f47d82b2916a3bd921cf15508df108c9b1a9b12"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/scripts/main.R",
+      "sha256": "4817db6286d0f5bd67cfe076fb298018a0fd0dce4605585f3c11b8c5c97fa1c1"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/scripts/run_analysis.R",
+      "sha256": "e493572e1b11bbe6f67895a4a1751fb63f360df18eeac91185a444d8e99037d3"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/scripts/utils.R",
+      "sha256": "b7573077c44529a584a561124d9c869c6928597575ffdae333590c691b2d468f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/scripts/validation.R",
+      "sha256": "19523d38c96cae768e6b0de9803432bb316a2991ff7479a6792c90977ccda772"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/tests/data/yuhou_cli_data.csv",
+      "sha256": "846cc18b4505e8964d12972c7f6ecb04c494be8355aa749e5c30e4c9e59b2c3a"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/tests/expected_output/data/Nomogram_list.qs",
+      "sha256": "0404f7fb36d0c1201e5dcfc2b84ae408a592e6a63d34f155b5fb5a80e7ce6898"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/tests/expected_output/data/analysis_data.rds",
+      "sha256": "1ef2f2aba3a2957327b89564867497acc65c8ba1b80d6521181db1db2b19f722"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/tests/expected_output/plot/session_info.txt",
+      "sha256": "522d9e3b33b68377bfdc856f6949deb57f459f1e6ea6bacfb62e96f98604389f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/tests/expected_output/session_info.txt",
+      "sha256": "422f5ad309ffe7a01d16371366df47697e0ae65a8c87c8beed49b600edc05bfa"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/tests/expected_output/table/nomogram_c_index.xlsx",
+      "sha256": "99fbeeaa98e456502c3b8a4626c8f3cf08f2cae19141a6a6944f7a1c1600c21b"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/tests/run_smoke_test.R",
+      "sha256": "e799b8982c3b4716fff4ab2adcc7be64deaeeab0cc9c87999ba5e6508b05dd2e"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/tests/run_smoke_test.sh",
+      "sha256": "f3efe51ae24a61b2346d932495f77178a0607bb9d5408da1529721067fa8d971"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/tests/testthat.R",
+      "sha256": "27270b3204a91ee4c5fc5aa6ce7278a4f252375e67bc5bec9dfccb5e7ed22081"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/nomogram-construction/tests/testthat/test-cli-smoke.R",
+      "sha256": "c72e7330393c6b2c074c63053d885d8245c9f46dd8b42a106136de40862ff95d"
+    }
+  ],
+  "source_git_blob_sha": "992f5efa1dc440028383d04cb43035b7a85ffbac",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

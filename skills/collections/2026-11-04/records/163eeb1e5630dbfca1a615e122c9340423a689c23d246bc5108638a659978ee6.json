@@ -1,0 +1,58 @@
+{
+  "id": "zhaoxuya520/reverse-skill@cab634bd855fc287f6e420c1f36fd1a6b9245960:skills/dotnet-reverse/SKILL.md",
+  "repository": "zhaoxuya520/reverse-skill",
+  "source_url": "https://github.com/zhaoxuya520/reverse-skill/blob/cab634bd855fc287f6e420c1f36fd1a6b9245960/skills/dotnet-reverse/SKILL.md",
+  "source_path": "skills/dotnet-reverse/SKILL.md",
+  "source_commit": "cab634bd855fc287f6e420c1f36fd1a6b9245960",
+  "retrieved_at": "2026-11-04T16:22:49.097880+00:00",
+  "source_git_blob_sha": "711e86c28b28080dbbf6e9710bbf3aca6596da05",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 44099,
+  "discovery_origins": [
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dotnet-reverse",
+  "description": ".NET / C# 二进制逆向。当目标是 .NET assembly（PE 头含 CLR、.exe/.dll 托管程序）、C# 编译产物（含 NativeAOT）、红队 Sharp* 工具（Rubeus / SharpHound / SharpHound 等）、.NET 混淆程序（ConfuserEx / SmartAssembly / Babel / Eazfuscator）、.NET loader / info-stealer / 套壳 malware 时使用。优先用 dnSpyEx + de4dot，需要 AI 直接操作时联动 dnSpy MCP。不用于纯 native 二进制（走 reverse-engineering / ida-reverse）。",
+  "sha256": "12154b4dd685e9fa4cf3c1912e1582cfaa1a2996dce95fee4c563a2d6c120dd7",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/zhaoxuya520/reverse-skill/cab634bd855f/skills/dotnet-reverse/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/dotnet-reverse/references/common-workflow.md",
+      "sha256": "2da25776e246b65d9ef4d5104a3a17f40c8587e29f633a1d00bb91d561da48a7",
+      "source_git_blob_sha": "f142249bdab6dcb7dd68a60be71b8f8156e7930f",
+      "source_git_mode": "100644",
+      "bytes": 6785
+    },
+    {
+      "source_path": "skills/dotnet-reverse/references/obfuscators.md",
+      "sha256": "7e62af27d2aa4eabbe5489d6eafa35ca0e796f9e622b85b6eb7affc3f5c42dfe",
+      "source_git_blob_sha": "6c60e9492d22689b245bcd77187d464877a52f2c",
+      "source_git_mode": "100644",
+      "bytes": 5808
+    },
+    {
+      "source_path": "skills/dotnet-reverse/references/sharp-tools.md",
+      "sha256": "085a7627bddd3ec074c9bd8884a3779f3f37749aeee26cf79dd56d53d719ba67",
+      "source_git_blob_sha": "bd107c8aaeaa0b8548ca749ca30473d0fffbe48a",
+      "source_git_mode": "100644",
+      "bytes": 6499
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

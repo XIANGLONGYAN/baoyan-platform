@@ -1,0 +1,76 @@
+{
+  "id": "findinfinitelabs/chuuk@5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd:.claude/skills/intelligent-text-chunking/SKILL.md",
+  "repository": "findinfinitelabs/chuuk",
+  "source_url": "https://github.com/findinfinitelabs/chuuk/blob/5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd/.claude/skills/intelligent-text-chunking/SKILL.md",
+  "source_path": ".claude/skills/intelligent-text-chunking/SKILL.md",
+  "source_commit": "5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd",
+  "retrieved_at": "2026-11-04T16:29:56.742911+00:00",
+  "source_git_blob_sha": "72128b2154726811d12a2a3d82bc31f9c7d1757b",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".claude/skills/scripture-reference-parsing/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "intelligent-text-chunking",
+  "description": "Split long Chuukese/English documents into chunks for OCR pipelines, AI training, or retrieval — using the in-repo `IntelligentTextChunker`. Use when a downstream consumer requires bounded context windows or when feeding large documents into the training generator.",
+  "sha256": "8f5f77e88e33425befc06d84d5fe7d3b2a23f736f07e219685668d31547f33bd",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/findinfinitelabs/chuuk/5289d3a4f5ac/.claude/skills/intelligent-text-chunking/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/ocr/enhanced_ocr_processor.py",
+      "sha256": "240a03fdfa8d7a9490b10b336694e3e77f3b5c94790a95fd86aadeae3633e911",
+      "source_git_blob_sha": "ee11de9f58ebabfbb22100222adc8e94df84040d",
+      "source_git_mode": "100644",
+      "bytes": 12992
+    },
+    {
+      "source_path": "src/pipeline/large_document_processor.py",
+      "sha256": "79d025ebaed0d23587005c18a75c7111990a6e9615552d2a98444f065547b892",
+      "source_git_blob_sha": "7e580469ce3d97d9689a3c4b01c2cd6db18864cc",
+      "source_git_mode": "100644",
+      "bytes": 20078
+    },
+    {
+      "source_path": "src/training/ai_training_generator.py",
+      "sha256": "9b0071c6301db0b7280c9dd5eb6ea2a70f95a8a3517ce71148ea1a801b7e08a7",
+      "source_git_blob_sha": "8d47bace8f3a5c1ac0ab955c74f0a95efab47664",
+      "source_git_mode": "100644",
+      "bytes": 27651
+    },
+    {
+      "source_path": "src/utils/intelligent_chunker.py",
+      "sha256": "12dd3136e56da9e07bb37dcba1589800219f14b046ba9700f1dd83accf584933",
+      "source_git_blob_sha": "a064816ed3edef87963ebc94315aef251204e69e",
+      "source_git_mode": "100644",
+      "bytes": 25361
+    },
+    {
+      "source_path": "src/utils/scripture_parser.py",
+      "sha256": "013894bc6e0375fd3ebbad0f7eed440b82625c3e441054798c287d37653fd3a7",
+      "source_git_blob_sha": "4ee0f9ac5fdbba217320e8b35155c2b2df831c6a",
+      "source_git_mode": "100644",
+      "bytes": 8083
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

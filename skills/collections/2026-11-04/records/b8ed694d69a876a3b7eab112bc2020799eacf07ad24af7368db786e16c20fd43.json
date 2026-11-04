@@ -1,0 +1,80 @@
+{
+  "id": "Aidenwu0209/Unlimited-OCR-Skill@f01fd87551ef07b891521c101edaf25b856d7e7f:skills/unlimited-ocr-document-parsing/SKILL.md",
+  "repository": "Aidenwu0209/Unlimited-OCR-Skill",
+  "source_url": "https://github.com/Aidenwu0209/Unlimited-OCR-Skill/blob/f01fd87551ef07b891521c101edaf25b856d7e7f/skills/unlimited-ocr-document-parsing/SKILL.md",
+  "source_path": "skills/unlimited-ocr-document-parsing/SKILL.md",
+  "source_commit": "f01fd87551ef07b891521c101edaf25b856d7e7f",
+  "retrieved_at": "2026-11-04T16:27:41.006914+00:00",
+  "source_git_blob_sha": "c59b95e1f43592dff8f9a44fd3ca92c50fdc9948",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "unlimited-ocr-document-parsing",
+  "description": "Convert long documents to complete Markdown with Unlimited-OCR. Supports images, scanned PDFs, OFD, Office and text files through Baidu Cloud, plus local image/PDF inference through SGLang or an OpenAI-compatible server. Use for OCR, PDF-to-Markdown, Chinese/CJK text, tables, formulas, reading order, multi-page scans, invoices, reports, papers, and structured document extraction.",
+  "sha256": "dfaef5611d19a486c08ec6702441086e1bf33b979307a317a84774db13768629",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/unlimited-ocr-document-parsing/LICENSE",
+  "declared_skill_license": "MIT-0",
+  "path": "skills/collections/2026-11-04/sources/Aidenwu0209/Unlimited-OCR-Skill/f01fd87551ef/skills/unlimited-ocr-document-parsing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/unlimited-ocr-document-parsing/.clawhubignore",
+      "sha256": "fa5b2d4433b835933b22140e01833a4972a0ee8532d76951286e3dd071994af0",
+      "source_git_blob_sha": "4a5bb25f7096ae714e1567277512b7b2c15ce857",
+      "source_git_mode": "100644",
+      "bytes": 33
+    },
+    {
+      "source_path": "skills/unlimited-ocr-document-parsing/LICENSE",
+      "sha256": "ccb30306f1acb52fcf76fcd48a99e239fec701228db3add8f105c4017bf1e158",
+      "source_git_blob_sha": "fb295291e452065886ac5d535c5af10c95e6e9a8",
+      "source_git_mode": "100644",
+      "bytes": 906
+    },
+    {
+      "source_path": "skills/unlimited-ocr-document-parsing/references/output_schema.md",
+      "sha256": "9aa1455dba2711f6b36a28084b270dd034a7a1b5e1ab415dab23db7700e1c0ff",
+      "source_git_blob_sha": "a682492afd4f97a716ce54dc83dd212f5c5593ce",
+      "source_git_mode": "100644",
+      "bytes": 784
+    },
+    {
+      "source_path": "skills/unlimited-ocr-document-parsing/scripts/client.py",
+      "sha256": "a412df2ab86c309cc1156d345c441c79d9c8a5a19cff7d2dba1fbce7529d8bc7",
+      "source_git_blob_sha": "36c20c368f0f788699e7d4968c20caf9a4d7468c",
+      "source_git_mode": "100644",
+      "bytes": 19548
+    },
+    {
+      "source_path": "skills/unlimited-ocr-document-parsing/scripts/smoke_test.py",
+      "sha256": "16bb289c42df3bac386c0a97acd61b2337b8cc4302c421cdf20a46bd0462edb8",
+      "source_git_blob_sha": "c87afa073c36cf34cf3f67390822c9b7e387433f",
+      "source_git_mode": "100644",
+      "bytes": 3758
+    },
+    {
+      "source_path": "skills/unlimited-ocr-document-parsing/scripts/unlimited_ocr_caller.py",
+      "sha256": "bbea9de7dd35197ad257041f78f6c3e6a14b933413446ee22fb64558dc81444f",
+      "source_git_blob_sha": "5a089c15d84b559769d1fe3f4496f3670533ed3a",
+      "source_git_mode": "100644",
+      "bytes": 2895
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

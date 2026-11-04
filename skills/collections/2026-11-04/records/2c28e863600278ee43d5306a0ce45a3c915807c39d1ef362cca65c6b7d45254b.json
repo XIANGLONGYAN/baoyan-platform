@@ -1,0 +1,59 @@
+{
+  "id": "FreedomIntelligence/OpenClaw-Medical-Skills@b1f9b6e3306f8d870e23b2023057bf730090036f:skills/drug-discovery-search/SKILL.md",
+  "repository": "FreedomIntelligence/OpenClaw-Medical-Skills",
+  "source_url": "https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills/blob/b1f9b6e3306f8d870e23b2023057bf730090036f/skills/drug-discovery-search/SKILL.md",
+  "source_path": "skills/drug-discovery-search/SKILL.md",
+  "source_commit": "b1f9b6e3306f8d870e23b2023057bf730090036f",
+  "retrieved_at": "2026-11-04T16:05:13.699213+00:00",
+  "source_git_blob_sha": "94f3c801a7268c9b0f71aad184bb6fd456e18e62",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3092,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page7"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "drug-discovery-search",
+  "description": "End-to-end drug discovery platform combining ChEMBL compounds, DrugBank, targets, and FDA labels. Natural language powered by Valyu.",
+  "sha256": "bc6b2461302636493fc6b0185131e74b1886cd33f0d7ab867f895a30cb970538",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/FreedomIntelligence/OpenClaw-Medical-Skills/b1f9b6e3306f/skills/drug-discovery-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/drug-discovery-search/scripts/search",
+      "sha256": "288a35c66b56df27f292cd06db1305c1bb2e4d8aa3eec190d7e12890ea8b30e6",
+      "source_git_blob_sha": "23910df0a5e335b33233612748aae11d6cd95b44",
+      "source_git_mode": "100755",
+      "bytes": 381
+    },
+    {
+      "source_path": "skills/drug-discovery-search/scripts/search.mjs",
+      "sha256": "6c88a1071ea0b7ee53018165bfb2f95bf0a7a404b119ef1ab41ec8a13f9432ce",
+      "source_git_blob_sha": "f1daec45dd2aed764ef6a294e941da91be38de35",
+      "source_git_mode": "100644",
+      "bytes": 3758
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

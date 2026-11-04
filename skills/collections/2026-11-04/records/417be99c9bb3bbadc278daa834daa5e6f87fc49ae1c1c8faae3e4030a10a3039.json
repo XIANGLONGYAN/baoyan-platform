@@ -1,0 +1,53 @@
+{
+  "id": "asgeirtj/system_prompts_leaks@79447393f49792cf0b77ccd9ec03af302d0c8eb2:Meta/muse-code/skills/import/SKILL.md",
+  "repository": "asgeirtj/system_prompts_leaks",
+  "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/Meta/muse-code/skills/import/SKILL.md",
+  "source_path": "Meta/muse-code/skills/import/SKILL.md",
+  "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
+  "retrieved_at": "2026-11-04T15:32:19.490802+00:00",
+  "source_git_blob_sha": "beeaaf5433feaf04ed940bd167a4bd23f6ddf46c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 70752,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "import",
+  "description": "Handle explicit /import requests for read-only transcript recovery and a resume checkpoint, or continue work from other coding agents and unnamed artifacts. For Claude Code or Codex continuation, including recovery of unfinished work with or without a session ID or path, use resume-claude or resume-codex. For memory notes or MCP servers, use migrate.",
+  "sha256": "35b286cba17dae730182b7929b152c3ea56dfa0c1c6d0923fa5193e3074d8319",
+  "candidate_categories": [
+    "profile",
+    "resume"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "Meta/muse-code/skills/import/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "Meta/muse-code/skills/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/Meta/muse-code/skills/import/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Meta/muse-code/skills/import/scripts/find-session.py",
+      "sha256": "a840cbe65cd025d996c89a240d185a0ba7d2ec4ef0a8c098182cb01cf88fb97a",
+      "source_git_blob_sha": "137afadfc3fdcb57f44a425f960859cf03d8ed35",
+      "source_git_mode": "100644",
+      "bytes": 18946
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

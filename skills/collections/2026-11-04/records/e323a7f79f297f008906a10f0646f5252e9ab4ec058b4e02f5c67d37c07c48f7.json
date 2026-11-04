@@ -1,0 +1,82 @@
+{
+  "id": "EtherealMingo/university-teacher-skills@7770729dae8226637355e78e2d0f5a10c2e52c49:skills/ibook-skills/chapter-content-generator/SKILL.md",
+  "repository": "EtherealMingo/university-teacher-skills",
+  "source_url": "https://github.com/EtherealMingo/university-teacher-skills/blob/7770729dae8226637355e78e2d0f5a10c2e52c49/skills/ibook-skills/chapter-content-generator/SKILL.md",
+  "source_path": "skills/ibook-skills/chapter-content-generator/SKILL.md",
+  "source_commit": "7770729dae8226637355e78e2d0f5a10c2e52c49",
+  "retrieved_at": "2026-11-04T17:03:39.621125+00:00",
+  "source_git_blob_sha": "95f107e996c246797ca021fb9288390f0ccf6e51",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/ibook-skills/chapter-content-generator/path",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/chapter-content-generator/[fullscreen_url]",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "chapter-content-generator",
+  "description": "智能教材的章节正文生成：依据学习图谱与概念影响力分数（CIS）为每个概念分配篇幅预算，生成正文、图示、MicroSim 与练习的规格说明。当章节目录已建好、index.md 里已有标题/摘要/概念清单时使用。Triggers: 「生成章节内容」「把这一章的正文写出来」「按大纲写教材」「帮我补全章节正文」「给这本教材生成内容」。",
+  "sha256": "698f279818984c2b667ba828e6564827becc9b93c047383d1dd0087c762e0145",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/EtherealMingo/university-teacher-skills/7770729dae82/skills/ibook-skills/chapter-content-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ibook-skills/chapter-content-generator/references/blooms-taxonomy.md",
+      "sha256": "99b1d71f806f21c21712e39fc29ee6439e1e08380340a28e91e1213e8b1c7157",
+      "source_git_blob_sha": "940a2fab078dee46606731697d698dbf7825622d",
+      "source_git_mode": "100644",
+      "bytes": 13504
+    },
+    {
+      "source_path": "skills/ibook-skills/chapter-content-generator/references/content-element-types.md",
+      "sha256": "26ca6a9c13975270d44b06e12c72e1d30457b7950b410fdbaf81486570cf470b",
+      "source_git_blob_sha": "55d247ac0d601e03821aaf23e3b8cf8148d0667a",
+      "source_git_mode": "100644",
+      "bytes": 37230
+    },
+    {
+      "source_path": "skills/ibook-skills/chapter-content-generator/references/math-equations.md",
+      "sha256": "b94322bbbb3061e7d2886c65e0c93da207ccc38fceb83a195580d7e48a29a92e",
+      "source_git_blob_sha": "1e7c8a37e404ecaf7aff3e9974b56eed373937ce",
+      "source_git_mode": "100644",
+      "bytes": 2547
+    },
+    {
+      "source_path": "skills/ibook-skills/chapter-content-generator/references/microsim-specification-rules.md",
+      "sha256": "26a8bc79a14542e9eba5bcd841d263c3db524d913f425a61ee110a6b267ec927",
+      "source_git_blob_sha": "e7c9df28876f9b508c4fe4e8a8178c7f89e680ec",
+      "source_git_mode": "100644",
+      "bytes": 21445
+    },
+    {
+      "source_path": "skills/ibook-skills/chapter-content-generator/references/reading-levels.md",
+      "sha256": "de62039080e9c23e16db101503181ad5efcf8bda7140c5766c3907ac237dce51",
+      "source_git_blob_sha": "01a7a76fcd070c8763e192136e6f5a4ab62aa8a3",
+      "source_git_mode": "100644",
+      "bytes": 11019
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

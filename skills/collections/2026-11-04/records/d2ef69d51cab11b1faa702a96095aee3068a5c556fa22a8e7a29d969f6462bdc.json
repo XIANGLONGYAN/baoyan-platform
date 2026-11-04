@@ -1,0 +1,55 @@
+{
+  "id": "ellmos-ai/skills@65b7592fdaaef5eaec42e71e893f5259778f730f:skills/utilities/decision-path/SKILL.md",
+  "repository": "ellmos-ai/skills",
+  "source_url": "https://github.com/ellmos-ai/skills/blob/65b7592fdaaef5eaec42e71e893f5259778f730f/skills/utilities/decision-path/SKILL.md",
+  "source_path": "skills/utilities/decision-path/SKILL.md",
+  "source_commit": "65b7592fdaaef5eaec42e71e893f5259778f730f",
+  "retrieved_at": "2026-11-04T15:56:09.734506+00:00",
+  "source_git_blob_sha": "151606923bd54f23ee1d885d36a9ddffebbf081d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-1:decision:weighted decision matrix"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "decision-path",
+  "description": "Erzeugt aus einem Bestand offener und gefallener Entscheidungen einen strukturierten ASCII-Abhängigkeitsgraphen (maximal 100 Spalten) für das Terminal. Bewertet Knoten nach fünf festen Kriterien: sinnvoll, empfohlen, usertypisch (Richtung und decision-avatar-Konfidenz getrennt), zusammenpassend und widersprechend; Kanten tragen Beziehungstyp und Belegstatus. Deckt Blocker, Freischaltungen, Reihenfolgen und widersprüchliche Empfehlungen gnadenlos auf. Nutze diesen Skill bei \"welche Entscheidungen hängen voneinander ab\", \"Abhängigkeitsgraph der Entscheidungen\", \"Entscheidungspfad visualisieren\", \"Widersprüche zwischen Entscheidungen prüfen\", \"Reihenfolge der Beschlüsse\", /decision-path. NICHT nutzen, um Entscheidungen erst zu inventarisieren -- das macht decision-briefing; NICHT nutzen, um das empfohlene Gesamtkonzept zur Abnahme zu bündeln -- das macht decision-draw; NICHT für kompakte Fünfteiler- Einzelblöcke mit Optionen und Pro/Contra -- das macht decision-shot; NICHT für die Einzelfall-Erwägung mit Frameworks -- das macht decide.",
+  "sha256": "68422f7ca7043f158883734f79aadf21f8830b6238588a896255dccd8abc952a",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/utilities/decide/SKILL.md",
+    "skills/utilities/decision-briefing/SKILL.md",
+    "skills/utilities/decision-draw/SKILL.md",
+    "skills/utilities/decision-shot/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ellmos-ai/skills/65b7592fdaae/skills/utilities/decision-path/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/utilities/decision-path/SKILL.en.md",
+      "sha256": "0e652cd429432268c28a27fdcffc943949b1f3d4b770595e173f881dc1976f47",
+      "source_git_blob_sha": "4d3314930309833c4a0ebbeb2aae9f0cfe960a6f",
+      "source_git_mode": "100644",
+      "bytes": 17313
+    },
+    {
+      "source_path": "skills/utilities/decision-path/banner.png",
+      "sha256": "ab255039ff75dd52a89876d58356dd5416f12aa8b52cd233223c918d69a351e7",
+      "source_git_blob_sha": "9ef743b02fcbec8707e3ca32f48b0bd8ead4b242",
+      "source_git_mode": "100644",
+      "bytes": 470395
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

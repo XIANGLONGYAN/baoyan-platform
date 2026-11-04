@@ -1,0 +1,45 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/unlimited-ocr/skills/unlimited-ocr-segment-figure/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/unlimited-ocr/skills/unlimited-ocr-segment-figure/SKILL.md",
+  "source_path": "plugins/unlimited-ocr/skills/unlimited-ocr-segment-figure/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:36:41.384944+00:00",
+  "source_git_blob_sha": "acf5608351e23a54a434f52017802434e69eddda",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "unlimited-ocr-segment-figure",
+  "description": "Split a composite figure, screenshot, or dashboard into its individual panels by cropping the layout bounding boxes Unlimited-OCR detects, so each panel can be described separately by a vision model that is good at charts. Turns Unlimited-OCR's refusal to transcribe charts into a pre-processing win — one chart per prompt beats a nine-panel collage per prompt. Use when a vision model is misreading a dense multi-panel image, when you need per-figure crops from a paper or report, or when building a two-stage OCR pipeline that localises first and describes second. TRIGGERS - segment figure, split panels, crop charts from image, multi-panel figure, extract subfigures, per-panel description, layout segmentation, chart crops, split a screenshot into regions, dashboard panels, figure extraction.",
+  "sha256": "785472bc0eb4a8f0f26739b27bf002a5fb7d20e9f76ab163b0a2ec2511da9bc4",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/unlimited-ocr/skills/unlimited-ocr-segment-figure/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/unlimited-ocr/references/EMPIRICAL.md",
+      "sha256": "412a6f2bee756fbfc919a91ac240d762f64dd84ff3784d0a2eb74aea6d5ca439",
+      "source_git_blob_sha": "41e7913e8ce15552af004258988170f42fb91782",
+      "source_git_mode": "100644",
+      "bytes": 12696
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,221 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/botlearn-doctor/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/botlearn-doctor/SKILL.md",
+  "source_path": "skills/botlearn-doctor/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:32:36.660371+00:00",
+  "source_git_blob_sha": "638f6e44936a456a97649312931efab96aa7d465",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "botlearn-healthcheck",
+  "description": "Autonomously inspects a live OpenClaw instance across 5 health domains (hardware, config, security, skills, autonomy) and delivers a quantified traffic-light report with actionable fix guidance.",
+  "sha256": "7db4918e9ed24b88ee86708ac4e65ea8b0646cd1742ec393fb0f9df412235c5a",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/botlearn-doctor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/botlearn-doctor/_meta.json",
+      "sha256": "1a7ad760e29ececd03668894dd9b6ca643e76ba6aadf07bc9b417040ac58d52d",
+      "source_git_blob_sha": "e71bc75fa1ebcc170a0007acdd5c62b9e82cb30b",
+      "source_git_mode": "100644",
+      "bytes": 468
+    },
+    {
+      "source_path": "skills/botlearn-doctor/check_autonomy.md",
+      "sha256": "99a13145c27337532b286ae2dd9a7e667cbf5663fdb8e3aad3aad95511424438",
+      "source_git_blob_sha": "9a57d73b56ffd2d6d1e13f88292518a8f252875d",
+      "source_git_mode": "100644",
+      "bytes": 12704
+    },
+    {
+      "source_path": "skills/botlearn-doctor/check_config.md",
+      "sha256": "04b94fc5ad00fcbcbf3161d7f72e12d136d8f9f3a2b1729ee70d908560101540",
+      "source_git_blob_sha": "a873e651b9e84d53f0411b4eabbef48cb8dee2cc",
+      "source_git_mode": "100644",
+      "bytes": 9171
+    },
+    {
+      "source_path": "skills/botlearn-doctor/check_hardware.md",
+      "sha256": "567a4b86942327abdebce92a99c53d37c81fe50b6bf453f83cd3fff4e124eaac",
+      "source_git_blob_sha": "577ebed8f199c2c52c13fdbf9d785c6ff45b5017",
+      "source_git_mode": "100644",
+      "bytes": 3767
+    },
+    {
+      "source_path": "skills/botlearn-doctor/check_security.md",
+      "sha256": "3fa3f5bbf77ec4997ccaf2d01f3b14900f173110f6e142eda9e44310b10c6fd6",
+      "source_git_blob_sha": "691190294833c22c26e1643d047dfec8f50bfeac",
+      "source_git_mode": "100644",
+      "bytes": 4799
+    },
+    {
+      "source_path": "skills/botlearn-doctor/check_skills.md",
+      "sha256": "364a3458d8ba56ae44fed1bbde215d66f3ae3171bc8d0dfe6b2fa2fecba9a593",
+      "source_git_blob_sha": "e4ca0fc5150ca0e20723f4eeeaaafc2a1256d614",
+      "source_git_mode": "100644",
+      "bytes": 9210
+    },
+    {
+      "source_path": "skills/botlearn-doctor/data_collect.md",
+      "sha256": "1f512039dca56bc306f48321595542476bc8f43cb6b681d3019239e47c5ab8aa",
+      "source_git_blob_sha": "83438ec6d11a7a1cf4d74706d2952505b610215e",
+      "source_git_mode": "100644",
+      "bytes": 7456
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-channels.sh",
+      "sha256": "84449f09e45a661cf8ae18085e9fe6000c2fd7ba12c4c1c9edbad1fdb3e1623b",
+      "source_git_blob_sha": "fd0a5c20278cbae4c63d480efee7d9918aaa5176",
+      "source_git_mode": "100644",
+      "bytes": 4204
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-config.sh",
+      "sha256": "da09c1cbe6d8d8ca52fb87d1fac05b23c1930dc8d8ae19a58af5515402f07cc5",
+      "source_git_blob_sha": "d7d2e59d2127b6eceb1fc99cd9cd61877ed7097d",
+      "source_git_mode": "100644",
+      "bytes": 8891
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-env.sh",
+      "sha256": "1419dac45ecd55fed8d397517d955d9ef2bd4a185204897f06e37623f59c681f",
+      "source_git_blob_sha": "df2ab7e775061b9bc5cddaa3bd556b49b7498576",
+      "source_git_mode": "100644",
+      "bytes": 4586
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-health.sh",
+      "sha256": "feded0dba626cecbc9def3535950cbccaa1e19825c92c1a94176d982f2c91991",
+      "source_git_blob_sha": "99bff4c1d8594e5ed9e2d7480d05ec4100d91588",
+      "source_git_mode": "100644",
+      "bytes": 4037
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-log-anomalies.sh",
+      "sha256": "6a06e6df1d3f78e1f2258a82c490f694b01d803e85d7fa9f03698a2cc82b4efb",
+      "source_git_blob_sha": "029074268ea71a2e7757e423842df2c36b4ef07b",
+      "source_git_mode": "100644",
+      "bytes": 7256
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-logs.sh",
+      "sha256": "376542f4e846cefe3ae62fc61c0f033ec142f79bb66dadcef89bded8ce9f9021",
+      "source_git_blob_sha": "8e96a14b232c49bd8a3b33921561656ded0ab9fd",
+      "source_git_mode": "100644",
+      "bytes": 8956
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-precheck.sh",
+      "sha256": "38147665aa05c7353d98599855c366fa3c85800f68f443fd43db41c4a237426f",
+      "source_git_blob_sha": "b60f4a7435f2db3d2c0386f70906d89191a4010a",
+      "source_git_mode": "100644",
+      "bytes": 3472
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-security.sh",
+      "sha256": "52b74fc6a8b3d8f4a1b33366db75eedc11a072ef29a264342067b07da80be7d2",
+      "source_git_blob_sha": "e0f1256e41d8bc195cf380cd686502c86e214b83",
+      "source_git_mode": "100644",
+      "bytes": 9729
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-skills.sh",
+      "sha256": "5840c59bd3552bcf95a3903938a9fefbd86f14fda72a5d04ee9752c31c7302a3",
+      "source_git_blob_sha": "0fa0a720a090600e34b97b2ad3b051976988dcca",
+      "source_git_mode": "100644",
+      "bytes": 9609
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-status.sh",
+      "sha256": "1a5b47dce5ada4dda60164869575159720a663bcca83f3d6fb57d7dff39443ca",
+      "source_git_blob_sha": "9e4f94570f75d8508c89046084e7181a225879ca",
+      "source_git_mode": "100644",
+      "bytes": 10945
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-tools.sh",
+      "sha256": "d1a8d59959e478bab5613b54f2953c79ba2b46f0f0be7da74b0f50e4630e4bdc",
+      "source_git_blob_sha": "d5e3e5b12b916f6b363665f548deee01ab92e6cb",
+      "source_git_mode": "100644",
+      "bytes": 6413
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/collect-workspace-audit.sh",
+      "sha256": "0b3f2c3df2e14a0f5f59f2f3ed2b79d2a372ffe970076c70cad2c236b9a2c77b",
+      "source_git_blob_sha": "a1c70e34fc0a74e28c04ee67e46768cd19be376e",
+      "source_git_mode": "100644",
+      "bytes": 8126
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/deliver-report.sh",
+      "sha256": "d480d777b53a80b90324eec7875175c2be66005c8a894aa3aef27f1cdbcce78f",
+      "source_git_blob_sha": "bd02b1de36f7f8178da180ebdcade2d1c8cf04ea",
+      "source_git_mode": "100644",
+      "bytes": 11051
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/generate-report.sh",
+      "sha256": "a3f09a60ef01e38fccaf1b477d76c1cd6c75c2d058e95433c2e550a863bd2927",
+      "source_git_blob_sha": "e2214dd12e2c9f5aaef2154d8c71bcfe390303b6",
+      "source_git_mode": "100644",
+      "bytes": 8493
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/open-report.sh",
+      "sha256": "a85055c0b4886ca1f8e9acc9e7f4cd694e18470ea03fbc305fd87a6ac3c66fb5",
+      "source_git_blob_sha": "d1253ff6cd1ac0b1e427b0a5f1fd1d2e7bfe66ad",
+      "source_git_mode": "100644",
+      "bytes": 1844
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/score-calculator.sh",
+      "sha256": "b64110fc06fba3a69b0fe759feaf125d236b40a38f0314ac9812165ef6faf529",
+      "source_git_blob_sha": "f38bb0b1c90b23b63ee0ef65a3f416a578239cc8",
+      "source_git_mode": "100644",
+      "bytes": 18866
+    },
+    {
+      "source_path": "skills/botlearn-doctor/scripts/snapshot-manager.sh",
+      "sha256": "63855d8bb4872c24cbf6065485ee2b8844bd5ed62460e8b8274cd99ba6195e12",
+      "source_git_blob_sha": "6cddf3a4705cb857b2377ee1bcee168efdee6833",
+      "source_git_mode": "100644",
+      "bytes": 7351
+    },
+    {
+      "source_path": "skills/botlearn-doctor/setup.md",
+      "sha256": "9da9326afed375c8c46626f86c1d3272248568ff5cadea568bda22b3dda2bc1b",
+      "source_git_blob_sha": "b2b30dc5451fa9efd08cc84d488e1a12ae47b0d4",
+      "source_git_mode": "100644",
+      "bytes": 3997
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

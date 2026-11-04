@@ -1,0 +1,96 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/md-slides/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/md-slides/SKILL.md",
+  "source_path": "skills/md-slides/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:19:01.813164+00:00",
+  "source_git_blob_sha": "5912becec1b559af2d3c06cb3bccf74bb0dcb542",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "md-slides",
+  "description": "Use when converting a markdown deck into a single-file HTML presentation with keyboard navigation, presenter notes and print-to-PDF. Splits slides with slide_splitter.py and renders with deck_html_renderer.py.",
+  "sha256": "989c2e100de429e82063b6e25f62dbcaf0622b75c0f4b7dd6a75efe85de19379",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/md-slides/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/md-slides/assets/md_slides_template.html",
+      "sha256": "d648170a1e787fd1f63d47e936257f064679620dc0b260f108c0466243dd632a",
+      "source_git_blob_sha": "8518211e94a354fd3cf59ca7c512643e1d69e4a8",
+      "source_git_mode": "100644",
+      "bytes": 4921
+    },
+    {
+      "source_path": "skills/md-slides/references/keyboard_nav_patterns.md",
+      "sha256": "3ba729cd061c55b7d1c25ac18c4eb897c1608a82f47cb1e446b2e4e3569c4ee7",
+      "source_git_blob_sha": "3c58c66147820f8c45c1d3e8411bc10aadb01a1f",
+      "source_git_mode": "100644",
+      "bytes": 4706
+    },
+    {
+      "source_path": "skills/md-slides/references/presentation_ux.md",
+      "sha256": "afa1f7442f5e43239ff5a9bdedb590cc9091f45955dd4afec837f699b54c4d22",
+      "source_git_blob_sha": "06e7a4455312a455abe9ce1ffb9a74454f36017e",
+      "source_git_mode": "100644",
+      "bytes": 5187
+    },
+    {
+      "source_path": "skills/md-slides/references/single_file_deck_conventions.md",
+      "sha256": "73b7389338dea42e4356f6519f6aa2839eec62665639bc2e8c17510ee5df4b4f",
+      "source_git_blob_sha": "9cfb2dd8860bb07054fd790d0619ee52a2479569",
+      "source_git_mode": "100644",
+      "bytes": 5208
+    },
+    {
+      "source_path": "skills/md-slides/scripts/deck_html_renderer.py",
+      "sha256": "9f795302f9473873e250daa1f5c76ebe1203022935bfd715d42e7bcc817d24e8",
+      "source_git_blob_sha": "d6e5e4a85248f29986f638c920d4ac8b78201bb8",
+      "source_git_mode": "100644",
+      "bytes": 20866
+    },
+    {
+      "source_path": "skills/md-slides/scripts/presenter_notes_parser.py",
+      "sha256": "fb437bc0c66b4b8848c0ec2c45096b4a9f8b3ccef0e1cac165c7fbbd6e11ce0f",
+      "source_git_blob_sha": "51e9bb5a572d004ee26259741a5272574e234ba0",
+      "source_git_mode": "100644",
+      "bytes": 3996
+    },
+    {
+      "source_path": "skills/md-slides/scripts/slide_splitter.py",
+      "sha256": "089f26a5d87ab9b988288b5994847992dad433afb2177490b7e1406debda05d0",
+      "source_git_blob_sha": "b6c67525a3bdfc6d807c26c899c01394934d9428",
+      "source_git_mode": "100644",
+      "bytes": 10117
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

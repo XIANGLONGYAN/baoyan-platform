@@ -1,0 +1,86 @@
+{
+  "id": "Yuan1z0825/nature-skills@d774add241c65e89ed17a4da573b472b0972fd42:skills/nature-ref-verifier/SKILL.md",
+  "repository": "Yuan1z0825/nature-skills",
+  "source_url": "https://github.com/Yuan1z0825/nature-skills/blob/d774add241c65e89ed17a4da573b472b0972fd42/skills/nature-ref-verifier/SKILL.md",
+  "source_path": "skills/nature-ref-verifier/SKILL.md",
+  "source_commit": "d774add241c65e89ed17a4da573b472b0972fd42",
+  "retrieved_at": "2026-11-04T15:27:39.714067+00:00",
+  "source_git_blob_sha": "8d0216f4de9d641e265fb07194929fd41b66fbe0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 52177,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:academic cv",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:22:18.757664+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "nature-ref-verifier",
+  "description": "对学术文献逐条执行多源交叉验证，逐字段对比作者、标题、年份、卷期、页码， 标记卷年/DOI年冲突、作者顺序异常、页码偏差等问题，输出结构化验证报告。 可批量处理整篇论文/开题报告的参考文献列表，也可单条校验，支持与 Zotero 同步修正。",
+  "sha256": "6a975074d7a1c62c00dd9e8c7367cd2af0ef9d573d6d6ce5ea12f70d9320a516",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Yuan1z0825/nature-skills/d774add241c6/skills/nature-ref-verifier/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-ref-verifier/README.md",
+      "sha256": "57d07eebb059a5117c20b9626a4361f3648b0b6f031fb9c76ea018aca4a0ca5d",
+      "source_git_blob_sha": "d516c5032f8345205145101108af39741bb0f8d5",
+      "source_git_mode": "100644",
+      "bytes": 1930
+    },
+    {
+      "source_path": "skills/nature-ref-verifier/README_EN.md",
+      "sha256": "986aafcee95af57fee26434707bcd70138c7b831fca9d79de81f1ea86ad4ed80",
+      "source_git_blob_sha": "f087367dabb909ebe1b8e524778723875691e862",
+      "source_git_mode": "100644",
+      "bytes": 2089
+    },
+    {
+      "source_path": "skills/nature-ref-verifier/agents/openai.yaml",
+      "sha256": "8ff76548af85a85dc397d6a519a35d5f4a275a2b0c9f696cb1f7d084cf86d5b6",
+      "source_git_blob_sha": "22688b13b70e3b0a985120c060706eff2b402e93",
+      "source_git_mode": "100644",
+      "bytes": 258
+    },
+    {
+      "source_path": "skills/nature-ref-verifier/manifest.yaml",
+      "sha256": "fc496c04d7e1b7ffe7ad3e1ed513841234b8206ef2bf4e965643fd6e8a766d18",
+      "source_git_blob_sha": "0e394b6f94bd41300ebc134dd0802eb78c796325",
+      "source_git_mode": "100644",
+      "bytes": 793
+    },
+    {
+      "source_path": "skills/nature-ref-verifier/references/common-patterns.md",
+      "sha256": "0f8bba9f8d4e159c7a8dd8a7c971f8faa9ce03c25ce0248015be67eaf1fdf243",
+      "source_git_blob_sha": "2a158ebe13c3bc1118cd5a029a81b6a51a2c4dcb",
+      "source_git_mode": "100644",
+      "bytes": 3623
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,123 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/decision-curve-analysis/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/decision-curve-analysis/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:27:46.687220+00:00",
+  "source_git_blob_sha": "e22d2c7b7d25a969f7d7408b92bd6119d196bb8d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:07:17.193049+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "decision-curve-analysis",
+  "description": "Use when evaluating the clinical utility of a binary prediction model from a single clinical CSV file by fitting a logistic decision-curve model, plotting decision and clinical-impact curves, and exporting summary outputs. NOT for: survival calibration, ROC-only discrimination analysis, nomogram construction, or time-to-event outcomes.",
+  "sha256": "a029cf4473fe464b2fe2386cdf48f87a292a99d85fe94f42549f10579e28b7a8",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/decision-curve-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/eval_report_decision-curve-analysis_result.json",
+      "sha256": "d0fa0ca41b955173040cd1d9ef6144b246946919065e3beeddfe54c6c9cb3857",
+      "source_git_blob_sha": "5db8521231f40fa16e37b79748bb590f1c797531",
+      "source_git_mode": "100644",
+      "bytes": 13292
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/references/algorithm.md",
+      "sha256": "74ccd7f3e693a556bec34a58865e4393c04996cac38f85d76a32c863406dba04",
+      "source_git_blob_sha": "44680850e8debde91560ce22441eb9f7536c7e50",
+      "source_git_mode": "100644",
+      "bytes": 2675
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/references/cli-guide.md",
+      "sha256": "66568e97d82b3c2b13badc762e2082efc2dfaf6d22f50e7da53ac7d01e766bd5",
+      "source_git_blob_sha": "b76ab262b31d2f229f3582a8aed3b701661ddfcb",
+      "source_git_mode": "100644",
+      "bytes": 2655
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/references/troubleshooting.md",
+      "sha256": "d68a593a28f1edb8f8112d8988142b82ae1fa62103bfd11b40d9be6b9d520112",
+      "source_git_blob_sha": "4cb636e5db67718de13cf198fc5b6c02daecdee1",
+      "source_git_mode": "100644",
+      "bytes": 2503
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/scripts/functions.R",
+      "sha256": "e86882f134295274d1706638f9badc15e96e3c9fde5691789e6462501d39353c",
+      "source_git_blob_sha": "ca5dba29370521cdcc0ebf043c45357671829170",
+      "source_git_mode": "100644",
+      "bytes": 4365
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/scripts/main.R",
+      "sha256": "7df83c5484fb30ae254543b5027c5b0079cf11a7e05241cf068dfdb8d8ca1255",
+      "source_git_blob_sha": "746f00d5340c0d9d5f1ca51cbc4d4f72f42dad6b",
+      "source_git_mode": "100644",
+      "bytes": 5515
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/scripts/run_analysis.R",
+      "sha256": "24dde44c789760ddfada0670800f6ada2e6bf0d5b382e077c68e49fa4142c5fe",
+      "source_git_blob_sha": "73d9a349481bda841cade5253e3806e8953495eb",
+      "source_git_mode": "100644",
+      "bytes": 4532
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/scripts/utils.R",
+      "sha256": "add75b9439fcf0b219407ed3e5536cb26eb4539f5c1b660a6a310a06ac3e3fee",
+      "source_git_blob_sha": "a527ff46d8175be836e6a92a10bde9193529ff94",
+      "source_git_mode": "100644",
+      "bytes": 4607
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/tests/data/dca_data.csv",
+      "sha256": "90bb56d11a29b8f839c35f0b76dfe3a7e22277a055614a9e3605a007ab355f52",
+      "source_git_blob_sha": "249cdfcddd0957db0ca225c8a654e4996e1f500e",
+      "source_git_mode": "100644",
+      "bytes": 19839
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/tests/run_smoke_test.R",
+      "sha256": "74e1a15de3753bf625b55b533eec63e5f54fc4a7ef6aface33ee1f94eb2c8e43",
+      "source_git_blob_sha": "3409964b8aa7298a588edac43f95c131df416f96",
+      "source_git_mode": "100644",
+      "bytes": 1939
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/decision-curve-analysis/tests/run_smoke_test.sh",
+      "sha256": "f3efe51ae24a61b2346d932495f77178a0607bb9d5408da1529721067fa8d971",
+      "source_git_blob_sha": "daad5e515026864339773e69c56f101a9c9903b9",
+      "source_git_mode": "100644",
+      "bytes": 127
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

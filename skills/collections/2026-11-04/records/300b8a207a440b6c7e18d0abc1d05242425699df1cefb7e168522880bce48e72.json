@@ -1,0 +1,77 @@
+{
+  "id": "huangwb8/ChineseResearchLaTeX@3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1:skills/paper-explain-figures/SKILL.md",
+  "repository": "huangwb8/ChineseResearchLaTeX",
+  "source_url": "https://github.com/huangwb8/ChineseResearchLaTeX/blob/3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1/skills/paper-explain-figures/SKILL.md",
+  "source_path": "skills/paper-explain-figures/SKILL.md",
+  "source_commit": "3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1",
+  "retrieved_at": "2026-11-04T16:13:15.730709+00:00",
+  "source_git_blob_sha": "b80bef224da43a2b47fa5bb6e9213503e4d484d3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3012,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:research:文献综述",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-explain-figures",
+  "description": "解读论文 Figure 的含义并输出一份“教会人类如何读图”的高可读性 Markdown 报告；支持输入 1 个或多个 figure 文件绝对路径与人工解读，自动尝试从图附近检索生成该图的源代码，并采用类似 parallel-vibe 的方式通过 `codex exec`/`claude -p` 以进程级隔离解读每张图（并发上限默认 3，可在 config.yaml 调整）。⚠️ 不适用：用户只是想改图尺寸/裁剪/改格式；或要求直接修改图片/源代码（本 skill 对图片与源代码全程只读，严禁修改）。",
+  "sha256": "1a3c579c8ad82cbb44aef98f881d98a7a8a99c68139a757a451b3b3326b2f3a0",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "license.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/huangwb8/ChineseResearchLaTeX/3022b19f3bcc/skills/paper-explain-figures/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-explain-figures/CHANGELOG.md",
+      "sha256": "7da86841e176ee7e4429668545e044e7c49ec1da679b449a7f8a39859ac15702",
+      "source_git_blob_sha": "6d5ee15165cc0dc0351bcfe9cee9cc76e21a97f5",
+      "source_git_mode": "100644",
+      "bytes": 2874
+    },
+    {
+      "source_path": "skills/paper-explain-figures/README.md",
+      "sha256": "eba8a48489d3df9dd6b1cdbd46652fec18137b6c023c00e43d5b9eee7f6872f6",
+      "source_git_blob_sha": "31ea37fdcfdc6bda16dd6a19aa9261f87d91a8db",
+      "source_git_mode": "100644",
+      "bytes": 7926
+    },
+    {
+      "source_path": "skills/paper-explain-figures/config.yaml",
+      "sha256": "ce66a30dc39c7bfe3d4170c894db0cc1323b848257d7c647d98411b5868aa52a",
+      "source_git_blob_sha": "d081dd0fc39317c66e8a25074bcb60a7b7af54fe",
+      "source_git_mode": "100644",
+      "bytes": 2305
+    },
+    {
+      "source_path": "skills/paper-explain-figures/scripts/merge.py",
+      "sha256": "27909e886a2e58c989158e4f0a480e1f9d689d2041ebf3a5447272f7ab956aa8",
+      "source_git_blob_sha": "bab853936317ec2ae1b22f8c7f2b65f79061c3c2",
+      "source_git_mode": "100644",
+      "bytes": 2164
+    },
+    {
+      "source_path": "skills/paper-explain-figures/scripts/paper_explain_figures.py",
+      "sha256": "fdb493c9f339a0948f14b3a1b54cf7d16cc9ad4055d115b0cddb7bb3ed00e163",
+      "source_git_blob_sha": "5e27cbad15ea34b8118a4fe98caf5bc20af68e1e",
+      "source_git_mode": "100644",
+      "bytes": 49197
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

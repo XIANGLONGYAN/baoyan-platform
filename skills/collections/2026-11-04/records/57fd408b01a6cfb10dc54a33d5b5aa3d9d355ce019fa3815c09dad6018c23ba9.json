@@ -1,0 +1,47 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/image-scraper/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/image-scraper/SKILL.md",
+  "source_path": "skills/image-scraper/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:38:17.878468+00:00",
+  "source_git_blob_sha": "3e21f94c2f2054e6ff581b362e38a2c9c9b5b61d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "image-scraper",
+  "description": "Scrape and download all images from a given URL. Takes a URL, extracts image URLs from the page, and downloads them. Uses python3/curl as primary method, falls back to browser automation if needed. Use when user provides a URL and wants to download images from that page.",
+  "sha256": "5c4531484b2225d98fcb42d52ee12bf86b300fcf8b82b83aa94d94083edce129",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/image-scraper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/image-scraper/scripts/scrape.py",
+      "sha256": "154dfe077ee6b39f1c7e651a2fd88408b2eda96aa1cd26a1170bf1753dd3ce96",
+      "source_git_blob_sha": "ba48a978d4709880318dcb42df635fae85cdc68b",
+      "source_git_mode": "100644",
+      "bytes": 3009
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

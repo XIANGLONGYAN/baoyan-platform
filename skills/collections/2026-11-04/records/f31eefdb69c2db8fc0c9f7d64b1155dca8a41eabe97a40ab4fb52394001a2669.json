@@ -1,0 +1,404 @@
+{
+  "id": "iwanhe/pandawa@8d80feaf0cd9b77aea0719296df6be6c1800cd2f:skills/engineering/llm-wiki/SKILL.md",
+  "repository": "iwanhe/pandawa",
+  "source_url": "https://github.com/iwanhe/pandawa/blob/8d80feaf0cd9b77aea0719296df6be6c1800cd2f/skills/engineering/llm-wiki/SKILL.md",
+  "source_path": "skills/engineering/llm-wiki/SKILL.md",
+  "source_commit": "8d80feaf0cd9b77aea0719296df6be6c1800cd2f",
+  "retrieved_at": "2026-11-04T16:32:17.840961+00:00",
+  "source_git_blob_sha": "b1080ef2c5d21b3e5fe63339dfc86fe0341c7fbf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "llm-wiki",
+  "description": "Use when building or maintaining a persistent personal knowledge base (second brain) in Obsidian where an LLM incrementally ingests sources, updates entity/concept pages, maintains cross-references, and keeps a synthesis current. Triggers include \"second brain\", \"Obsidian wiki\", \"personal knowledge management\", \"ingest this paper/article/book\", \"build a research wiki\", \"compound knowledge\", \"Memex\", or whenever the user wants knowledge to accumulate across sessions instead of being re-derived by RAG on every query.",
+  "sha256": "1dd4bb1fc372bc5c4733e19b197ab1c2b90238b69e4830fb543f1a8641f59e31",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/iwanhe/pandawa/8d80feaf0cd9/skills/engineering/llm-wiki/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/engineering/llm-wiki/.claude-plugin/plugin.json",
+      "sha256": "5ffb9418a1b298d5c0a8bcc7bf8e20487ab5ead8d2b34608cc4913c3b6670bc8",
+      "source_git_blob_sha": "22c0a291ba9b9c6d06908353a4f7bf7656ed0db5",
+      "source_git_mode": "100644",
+      "bytes": 891
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/README.md",
+      "sha256": "e510dcd997ca61808a5f1b4108595bccf9fb0e91b61c7073224c3333d45ee4f0",
+      "source_git_blob_sha": "38dfb9f2c0d551d394fdee5f807de59ef444f83a",
+      "source_git_mode": "100644",
+      "bytes": 5356
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/agents/wiki-ingestor.md",
+      "sha256": "874a7a9007bb1c7c38aa04928cfcbab21cf38c3ab4fe03382830bafb338536ca",
+      "source_git_blob_sha": "0df48677cf301e15cc73f5ce2d01a45c67993cbd",
+      "source_git_mode": "100644",
+      "bytes": 4448
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/agents/wiki-librarian.md",
+      "sha256": "ffae0f8fafe79991decd2a17c0a3e2613e139e19a3600f4d60ae7a5513f9d76d",
+      "source_git_blob_sha": "1b300cd3754c7e079bdcc399756545020de3f102",
+      "source_git_mode": "100644",
+      "bytes": 3718
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/agents/wiki-linter.md",
+      "sha256": "b5c77e96505459957fce15b1fdea658e37cfd835649b9046bfc0c75dabd73c5d",
+      "source_git_blob_sha": "938afa6a08f2e976fafe8af12271e76a2618633a",
+      "source_git_mode": "100644",
+      "bytes": 4143
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/AGENTS.md.template",
+      "sha256": "0b740d72e18bd17421afd5949aa37f829af2f7dc51d51f2666c98a8e1b61e557",
+      "source_git_blob_sha": "e1858914e179e852a7ed6e3f2338fe7bddca0f5b",
+      "source_git_mode": "100644",
+      "bytes": 4378
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/CLAUDE.md.template",
+      "sha256": "512400aac08424d3150fa3a6e8b1cc9020fe9de50842804d9b9a85789eb7a4ef",
+      "source_git_blob_sha": "aff2ee8987621419a04a9f15c29caadb8e0387cd",
+      "source_git_mode": "100644",
+      "bytes": 5113
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/cursorrules.template",
+      "sha256": "0903f1c3c56285ea4e37f1c5c2272ad6d29ea9051d9e6388f02ad5977177455f",
+      "source_git_blob_sha": "8872314725fcd6db0c09182974284353fc9a6c4e",
+      "source_git_mode": "100644",
+      "bytes": 1260
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/example-vault/README.md",
+      "sha256": "12524b4dc30d7af0810e3650be12394ab88906887e997f8906f98c2feb3d1857",
+      "source_git_blob_sha": "bd831ec6b3a1c0b515a4da4e4fda8d99e9b2c271",
+      "source_git_mode": "100644",
+      "bytes": 1361
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/example-vault/wiki/concepts/sparse-autoencoder.md",
+      "sha256": "9817bb744368cad1c345b68fdee95bd7f09154d7b30bd94b142afa65be02af77",
+      "source_git_blob_sha": "d8d924ec25c0a74a3845a7579a066111f175ad16",
+      "source_git_mode": "100644",
+      "bytes": 1455
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/example-vault/wiki/entities/anthropic.md",
+      "sha256": "ed958998219efd117590c448488b9f47dc33dfb0960596ebb6e54d97e7c8fc33",
+      "source_git_blob_sha": "4e9c4dd4e3eaf392a8009c775e6415346eb1fb82",
+      "source_git_mode": "100644",
+      "bytes": 1028
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/example-vault/wiki/index.md",
+      "sha256": "f9eea520e9a7447ce17b6aed7f1c4ee8f7e4a0c2c87f9d82f47b932da5137e43",
+      "source_git_blob_sha": "51bfd15773a0da43c00d06ad3608abc31c21786d",
+      "source_git_mode": "100644",
+      "bytes": 899
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/example-vault/wiki/log.md",
+      "sha256": "e800e908320a7a418308d1e05e2bf35e8f1a643bf9d51d8ce152e6602256e1b3",
+      "source_git_blob_sha": "4dabbd403555c81ac7e9c2c285a92219db114d5d",
+      "source_git_mode": "100644",
+      "bytes": 416
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/example-vault/wiki/sources/monosemanticity.md",
+      "sha256": "4548bc216868872a5fe7f729a2aa4577c76f7eea6e707796c51fe035fcc5f7c8",
+      "source_git_blob_sha": "69f929821760221111dd62a05b729eddf824352e",
+      "source_git_mode": "100644",
+      "bytes": 1421
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/example-vault/wiki/synthesis/interpretability-overview.md",
+      "sha256": "2b796cfc329774ca5aba6a563f79fb5c16b30e18131a1a5c467f909ad2b6c45e",
+      "source_git_blob_sha": "7221022e2a5014bf234c48bc3bdc2f271cd838ca",
+      "source_git_mode": "100644",
+      "bytes": 1291
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/index.md.template",
+      "sha256": "45d3a8c944f6bf9c8a73f28a89e122f1692b17dee848b04a22c806d8bf439f83",
+      "source_git_blob_sha": "4cbad75cf5e66a62546f4489aaeee7decd2b5391",
+      "source_git_mode": "100644",
+      "bytes": 911
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/log.md.template",
+      "sha256": "ea43660ca44d21867659aff82bbbb2535cfc6e3811770550f8c37e5db3dc361f",
+      "source_git_blob_sha": "7d6a1d2c1dd44da2c18353fb28623ed3646a2daf",
+      "source_git_mode": "100644",
+      "bytes": 519
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/page-templates/comparison.md",
+      "sha256": "b25e54583049ee90184f8226c22c75e4849108c227c31abc97bea9266ec0797c",
+      "source_git_blob_sha": "345136fc6f7cfa670c4fdf35e9277bc0efe13e4a",
+      "source_git_mode": "100644",
+      "bytes": 765
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/page-templates/concept.md",
+      "sha256": "ca85b8c11f47534342cc038a6e92f479d7d2a78a8c6f9feca2bc93242d21bf92",
+      "source_git_blob_sha": "2423ec917ea67b4bd928d4eae3d5e118d19e90dc",
+      "source_git_mode": "100644",
+      "bytes": 689
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/page-templates/entity.md",
+      "sha256": "589c7ba6b81e40a4e266c324bc3303f9447f6687f2a89ca36a851d0d7d9bb972",
+      "source_git_blob_sha": "702f8c8cb6748f5501bcc1940a0677181155e077",
+      "source_git_mode": "100644",
+      "bytes": 776
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/page-templates/source-summary.md",
+      "sha256": "354db5ec0faad9671040c9a819c68f2e966cc741062f18e4ffe3acf7e853b10b",
+      "source_git_blob_sha": "81e92e79b0779a3921e72ff42889f72e1a632157",
+      "source_git_mode": "100644",
+      "bytes": 923
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/assets/page-templates/synthesis.md",
+      "sha256": "d798c730286213d969a29dc0fafc3115c7767bc7ea305a94f72d4b2eddc911d9",
+      "source_git_blob_sha": "a6516946ca453d4b81b4778f8ebb6dc0ce0f72ee",
+      "source_git_mode": "100644",
+      "bytes": 958
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/commands/wiki-ingest.md",
+      "sha256": "a7d7bfe6d82cb938f2bbe023e582607d699fc72b72c6a40660598d60b8ea8b36",
+      "source_git_blob_sha": "e640ca2f387bba04420c5978531d5e53c9743522",
+      "source_git_mode": "100644",
+      "bytes": 2207
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/commands/wiki-init.md",
+      "sha256": "aeea9bb94e3f679cceec025a5ba02285c6610263f18fda9045a6cad4ad495373",
+      "source_git_blob_sha": "e62f95754399c6f9002d6a60010d29bb9cfeba7e",
+      "source_git_mode": "100644",
+      "bytes": 1797
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/commands/wiki-lint.md",
+      "sha256": "461cf01d5354a82e5ac02b652fd057130cb4635f2a7760c0cd6b665a3d654dc6",
+      "source_git_blob_sha": "1822a2f85f0862cee47176791539b396f8f26059",
+      "source_git_mode": "100644",
+      "bytes": 2426
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/commands/wiki-log.md",
+      "sha256": "22acffcb90fc559e16af97d5900a54d2aa25a8c0eb1c6773a50f64a26dc4ebca",
+      "source_git_blob_sha": "404c38c4b7d4a00c18c01f4d2558a4f35c3b7010",
+      "source_git_mode": "100644",
+      "bytes": 1856
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/commands/wiki-query.md",
+      "sha256": "def3278679730482b4549901774db019bdf184e50fd12c40ec74c7708e9c8b33",
+      "source_git_blob_sha": "d209dc52e3fc2d7c52921ec1f16c2f5d59c92688",
+      "source_git_mode": "100644",
+      "bytes": 2341
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/expected_outputs/README.md",
+      "sha256": "9bd03db623330debf00a5378cd999f65bc4f2574fe1f0ca100a2e64f7dbd76c8",
+      "source_git_blob_sha": "7071a0b14d1e5210c998435e8ef09d11b2021400",
+      "source_git_mode": "100644",
+      "bytes": 760
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/expected_outputs/append_log.json",
+      "sha256": "b78f724e85c5762a5b74df20fc9447ea714f06b87e9fd22142fe49de68c0e8f5",
+      "source_git_blob_sha": "8cf06853e10fa19243dfd205defd1932080f7a8b",
+      "source_git_mode": "100644",
+      "bytes": 237
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/expected_outputs/export_marp.json",
+      "sha256": "397fb2f06f34fac2c7ed2ae33bcfa9bf9a6214a1bf19728a5e47a862aa22c012",
+      "source_git_blob_sha": "c30ea46867ea01dbfbbf27bb83a1981551a47ae2",
+      "source_git_mode": "100644",
+      "bytes": 223
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/expected_outputs/graph_analyzer.json",
+      "sha256": "e6ad3a7cb9f52f3b293ce6b5814d69838c654455211444119c5f5185fc025536",
+      "source_git_blob_sha": "9fa5827283c5a20bc2c303c6471f4cd2c9d349f9",
+      "source_git_mode": "100644",
+      "bytes": 465
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/expected_outputs/ingest_source.json",
+      "sha256": "48ae09c1b8eb6b0aeb3d9ea1d59137016473d37cc5564857d54caef70dcdf97d",
+      "source_git_blob_sha": "a815de6db6292577f7f527a906795e78932d2d47",
+      "source_git_mode": "100644",
+      "bytes": 553
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/expected_outputs/init_vault.json",
+      "sha256": "7da834a13e7d299b7444f3ade17f118a21efd44a6cf90bf63607098708fac2dc",
+      "source_git_blob_sha": "a2d511b5fe5a8f8ce70d51e4f06e6f1cadac080b",
+      "source_git_mode": "100644",
+      "bytes": 577
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/expected_outputs/lint_wiki.json",
+      "sha256": "dce67974817d8bc36549b0df98f9e458057a7e0427ffa26e2f65a87a9f0d374c",
+      "source_git_blob_sha": "f6a941d1463fb627598bfdf89d966d1d87907a6a",
+      "source_git_mode": "100644",
+      "bytes": 181
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/expected_outputs/update_index.json",
+      "sha256": "2cff0752497fe0d22c5c75bf2e82c843cf8c59fedca09555f32c9b05695e9663",
+      "source_git_blob_sha": "a8e31bcabad2c21cf1a841782fe7a3b9dfd02224",
+      "source_git_mode": "100644",
+      "bytes": 198
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/expected_outputs/wiki_search.json",
+      "sha256": "82d2bf7f80ef62b84c03d08e0cb50f767be8d4ecdeb2d7675882d3ceb177eeb8",
+      "source_git_blob_sha": "80ca05faeef4cbe43f4fb3e6f1dfe20521432eaf",
+      "source_git_mode": "100644",
+      "bytes": 378
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/references/cross-tool-setup.md",
+      "sha256": "2a151991adcd6e976f0db129be431ffb15e625a0f86c8677272b34ec7e8208f9",
+      "source_git_blob_sha": "5862c78ee3c0c2840ef4d2c30f054f6d5a3446ea",
+      "source_git_mode": "100644",
+      "bytes": 3658
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/references/ingest-workflow.md",
+      "sha256": "fe57d429729a87d332be3d97906534ae000bc87be9d8c3acba4337e45f3ea67b",
+      "source_git_blob_sha": "c17382c9b6bdabecff2ae242709d5e875a39ec59",
+      "source_git_mode": "100644",
+      "bytes": 3926
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/references/lint-workflow.md",
+      "sha256": "84ae50ff9f8cd21972ee555b6b90118c41e197edfd30057544226f8db49d19db",
+      "source_git_blob_sha": "392aa13821dc5ec08758f9919c8f146af59d632f",
+      "source_git_mode": "100644",
+      "bytes": 3613
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/references/memex-principles.md",
+      "sha256": "df281e7f7cbb50e138a87955354a0dbbf1bb51482145f3fd1d52c8547fd8c737",
+      "source_git_blob_sha": "a4df1a709fb544d5edb12028c7f60460ca28ac93",
+      "source_git_mode": "100644",
+      "bytes": 4097
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/references/obsidian-setup.md",
+      "sha256": "ef396c9fc67b073bb2d73038a9b09d781948ec30f6aeaba0ad8a109b50d94ba5",
+      "source_git_blob_sha": "e65db76c53f9e6f0ce897de4aea252f731a9e678",
+      "source_git_mode": "100644",
+      "bytes": 2991
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/references/page-formats.md",
+      "sha256": "b8c7ef14998067bffb9db28a90097e6bc22774f4ae9fc1f275d3df1e7ef35510",
+      "source_git_blob_sha": "ebeb3e7c87650ec647c5da7c59f4d24c8878ca4f",
+      "source_git_mode": "100644",
+      "bytes": 5172
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/references/query-workflow.md",
+      "sha256": "6d817690a413f60ad956ae28dea636e09f3648cec16e5798bca0f5e01f2ff4d8",
+      "source_git_blob_sha": "c32f0d46d8ffcc39f029665f00345e54f6dff022",
+      "source_git_mode": "100644",
+      "bytes": 3129
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/references/wiki-schema.md",
+      "sha256": "eb78a0337dfa198fe07a5407ecea9d3aa04b82da8e4e80246d90c26f27bd0478",
+      "source_git_blob_sha": "fd842ee280dbbe42c081b23b047a8d0f05dac0d0",
+      "source_git_mode": "100644",
+      "bytes": 4528
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/scripts/append_log.py",
+      "sha256": "d4af4411c8785c2a0fd52a713c993b7be74e0b9b5a91709bd789a7ad5227adf0",
+      "source_git_blob_sha": "6725c448428127a529c659cd4d5c9ad5626ac284",
+      "source_git_mode": "100644",
+      "bytes": 4291
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/scripts/export_marp.py",
+      "sha256": "66e83f938ad9b7948c073bfad802e759f6da06ebe9a32fb178899992e46e2030",
+      "source_git_blob_sha": "23c45ab34127c935001873d213ed6371d2dd21fd",
+      "source_git_mode": "100644",
+      "bytes": 4561
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/scripts/graph_analyzer.py",
+      "sha256": "f0ddc123746ee4f604c0b2fce62f7ca2471946d1963c60b740748297994aa21b",
+      "source_git_blob_sha": "8ed6a78a34445e379e267e762e2457fb17e3cf45",
+      "source_git_mode": "100644",
+      "bytes": 4814
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/scripts/ingest_source.py",
+      "sha256": "a5ae8ddee3008ed7ec92984e7b3580d703d5700fd7e2884ca3d02064abb3737c",
+      "source_git_blob_sha": "8309cb430aad7714a907e3b86707fee5284a6ff7",
+      "source_git_mode": "100644",
+      "bytes": 5709
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/scripts/init_vault.py",
+      "sha256": "9d42c8d21fb1292885a4a43e4c2305362f50e3d82b6a1a0672f052066c810b2e",
+      "source_git_blob_sha": "02656dcd3d1ef35fec94aca7cee9b42e87ebe078",
+      "source_git_mode": "100644",
+      "bytes": 7182
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/scripts/lint_wiki.py",
+      "sha256": "d1171b6fea6f191d70c462d821b58a20f3ebaa4729a6c746b48755a056bdd423",
+      "source_git_blob_sha": "0b9d963dca03a7ed8e187c357ae446bf2ea289bc",
+      "source_git_mode": "100644",
+      "bytes": 6765
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/scripts/update_index.py",
+      "sha256": "b0d4f64f2268b6d432225e3ff9931903787534acafc6c2529609d39357cb3059",
+      "source_git_blob_sha": "991141eb9a3b4344724210f617354610624e729a",
+      "source_git_mode": "100644",
+      "bytes": 6580
+    },
+    {
+      "source_path": "skills/engineering/llm-wiki/scripts/wiki_search.py",
+      "sha256": "42de7b71f84fdb32d4ba8869255fd34ac956ecb9a63e1bcf6cead1623f0decfa",
+      "source_git_blob_sha": "1bb0a9fc4993b4318e071ed7ce1a761a69175543",
+      "source_git_mode": "100644",
+      "bytes": 4771
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,78 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/browser-bookmarks-cleanup/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/browser-bookmarks-cleanup/SKILL.md",
+  "source_path": "data/browser-bookmarks-cleanup/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T17:55:52.690587+00:00",
+  "source_git_blob_sha": "3c17bfac5027ebe64e562d433ed37f22a17a69f7",
+  "source_git_mode": "100755",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browser-bookmarks-cleanup",
+  "description": "Analyze, organize, and clean browser bookmarks on macOS using on-disk bookmark and history files. Detects duplicates, stale bookmarks, tracking parameters, and folder issues. All writes are opt-in with backup and rollback.",
+  "sha256": "2ab66ae60902cf090646fe31e57b1d9983a7e5c3a0e511ccde10d4c238955b44",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/browser-bookmarks-cleanup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/browser-bookmarks-cleanup/references/plan-schema.md",
+      "sha256": "0c77a9c4eee731e5226eba67c038032f997543e4c043afc78a643e5ef838547e",
+      "source_git_blob_sha": "dd2b7a75051a61f43c7a64f06c0437512fec1df8",
+      "source_git_mode": "100755",
+      "bytes": 1128
+    },
+    {
+      "source_path": "data/browser-bookmarks-cleanup/scripts/_common.py",
+      "sha256": "007b96b9640c39aafac5acc36b6339188df1c73642a635d9a83bc7fca1d762de",
+      "source_git_blob_sha": "044a360ff15f2d5e5f53dd97adbeb781859d7e4f",
+      "source_git_mode": "100755",
+      "bytes": 11241
+    },
+    {
+      "source_path": "data/browser-bookmarks-cleanup/scripts/analyze.py",
+      "sha256": "0e389f552ec1ba2bdade192d9f26063e812a0661ba24cae12a7a88c670165e78",
+      "source_git_blob_sha": "c9acc92f53fe10c7014fe20c71cc7d8939f50d85",
+      "source_git_mode": "100755",
+      "bytes": 12328
+    },
+    {
+      "source_path": "data/browser-bookmarks-cleanup/scripts/apply_plan.py",
+      "sha256": "6215787d2c3cffe69cbd02f46e04fdb800e46b53245701776d8348c06e1d0a37",
+      "source_git_blob_sha": "623e8e369271191e850446c9d60b7a9c77a83f9d",
+      "source_git_mode": "100755",
+      "bytes": 7817
+    },
+    {
+      "source_path": "data/browser-bookmarks-cleanup/scripts/browser_bookmarks.py",
+      "sha256": "19a423559dd54ca7427ac5764b6805c0dc5b9521864c37d3454fafa05506ad88",
+      "source_git_blob_sha": "40a1b40071e46c3edb645ed1644b4c8e13d43aa5",
+      "source_git_mode": "100755",
+      "bytes": 769
+    },
+    {
+      "source_path": "data/browser-bookmarks-cleanup/scripts/discover.py",
+      "sha256": "03449b176b342ac2b42831415a4095b9522e8c09b6b51589ca85fdb597522190",
+      "source_git_blob_sha": "6f8638c8b3aac3dee906a10b40fbdc19b277fe3d",
+      "source_git_mode": "100755",
+      "bytes": 3906
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

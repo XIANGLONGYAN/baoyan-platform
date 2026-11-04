@@ -1,0 +1,76 @@
+{
+  "id": "TriliumNext/Trilium@cc50d177917f0f0acebd476ef01ffe6719220768:.claude/skills/writing-documentation/SKILL.md",
+  "repository": "TriliumNext/Trilium",
+  "source_url": "https://github.com/TriliumNext/Trilium/blob/cc50d177917f0f0acebd476ef01ffe6719220768/.claude/skills/writing-documentation/SKILL.md",
+  "source_path": ".claude/skills/writing-documentation/SKILL.md",
+  "source_commit": "cc50d177917f0f0acebd476ef01ffe6719220768",
+  "retrieved_at": "2026-11-04T16:29:45.371968+00:00",
+  "source_git_blob_sha": "1282b016908e1e154057d387f0041eb981d5bfbd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 38699,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".claude/skills/Rel/Path.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": ".claude/skills/writing-documentation/…/Troubleshooting/Reporting issues.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "writing-documentation",
+  "description": "Use whenever a change is user-facing — a new feature, a moved or removed button, a label, a shortcut, an option, a default, a note type, a collection view, an import format — or when asked to write, fix, restructure or audit Trilium's documentation (\"document this\", \"update the User Guide\", \"add a page for X\", \"is X documented?\", \"which page describes X?\", \"the docs still say…\", \"rename/move this page\", \"add a screenshot\", \"which icon do I use?\"). Covers the docs trees (`docs/User Guide`, `docs/Developer Guide`, `docs/Release Notes`) and the generated in-app help, `!!!meta.json` (noteId, shareAlias, iconClass, attachments), the User Guide house style (register, templates, reference pills, `<kbd>`, admonitions, figures, `bx`/`cke`/`tn-brand` icon spans), and `docs.mjs` (find/show/scaffold pages, register images, rename/move/delete, map a diff to affected pages, audit, regenerate the in-app help). A user-facing change is not finished until the User Guide describes it, in the same commit.",
+  "sha256": "494318e368de853fdc50a1539086bf84a04acfd4926ab19eda8f0e1787221bc5",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TriliumNext/Trilium/cc50d177917f/.claude/skills/writing-documentation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/writing-documentation/docs.mjs",
+      "sha256": "bc036e4df6acf557e57243b0a0c9e2dbcea8356fd85b4c7ccc222cb143628b69",
+      "source_git_blob_sha": "ccbff45985d45cb2557ee3d8c73fd5a5badb930f",
+      "source_git_mode": "100644",
+      "bytes": 57310
+    },
+    {
+      "source_path": ".claude/skills/writing-documentation/references/page-templates.md",
+      "sha256": "d39d4ed601932516cbfa15115c5dd28f312a98217ae917873da112e0bf2cf3a3",
+      "source_git_blob_sha": "f1d7795aaa3adadc846598b1abb0a76a9bf57e79",
+      "source_git_mode": "100644",
+      "bytes": 4623
+    },
+    {
+      "source_path": ".claude/skills/writing-documentation/references/pipeline.md",
+      "sha256": "99f1e5c9354e4fc09f2963950120814432e6c966bbfed0b35e8c50ab1fa1d605",
+      "source_git_blob_sha": "1f9de0e106685069cbd4313703ea5286f4b2ff66",
+      "source_git_mode": "100644",
+      "bytes": 8890
+    },
+    {
+      "source_path": ".claude/skills/writing-documentation/references/style-guide.md",
+      "sha256": "9387356aab412956e2a50e229636dea24838455ffd41ea0c9956ea7956228535",
+      "source_git_blob_sha": "a878b5fe995f85a2f58c3a0984d83b125d74bfbe",
+      "source_git_mode": "100644",
+      "bytes": 14643
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

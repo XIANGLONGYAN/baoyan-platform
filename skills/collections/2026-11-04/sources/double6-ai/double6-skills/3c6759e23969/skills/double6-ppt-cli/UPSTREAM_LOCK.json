@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-10-15T18:00:00+08:00",
+  "status": "released",
+  "verified_for_double6_ppt_cli": "0.4.0",
+  "verification_note": "0.4.0：vendor/ 取自 PPT Master v6.7.0 官方 release asset（173 文件逐字节一致，BOM 由 attribution_guard.py 复核）。覆盖 generate 与 template-fill（roundtrip 导入/导出；v4.8 只读分析模块由 Double6 移植在 vendor 之外）。",
+  "upstreams": [
+    {
+      "name": "ppt-master",
+      "official_repository": "https://github.com/hugohe3/ppt-master",
+      "release_url": "https://github.com/hugohe3/ppt-master/releases/tag/v6.7.0",
+      "tag": "v6.7.0",
+      "commit": "b4efe3ddf237a97a42880164759162f8e2412f2f",
+      "published_at": "2026-10-08T02:01:38Z",
+      "license": "MIT",
+      "license_sha256": "80cefc234c1ec12a8cece4344f16300c634fa03df7891686fcf979e3828f0921",
+      "official_release_asset": {
+        "name": "ppt-master-skill-v6.7.0.zip",
+        "bytes": 22549906,
+        "sha256": "40424d9784fa25f771da8b312258c3c67a168925122aa6bb7faf6848e77ceee9"
+      },
+      "integration_boundary": "vendored lean core (generate closure + pptx_to_svg.py roundtrip import entry) + design_subset (references, styles, layouts, chart/table templates, 435 tabler-outline icons, authoring scripts; see BOM.json); Template Fill Native absent upstream since v5.0.0 (read-only v4.8 modules ported outside vendor tree in pm6_template/fillnative); Double6 integration lives outside vendor tree",
+      "previous_lock": {
+        "tag": "v4.8.0",
+        "commit": "53c9c2a5e9f1a49096324fba4f95833649c6a0f4"
+      }
+    },
+    {
+      "name": "OfficeCLI",
+      "official_repository": "https://github.com/iOfficeAI/OfficeCLI",
+      "release_url": "https://github.com/iOfficeAI/OfficeCLI/releases/tag/v1.0.157",
+      "npm_package": "@officecli/officecli@1.0.157",
+      "tag": "v1.0.157",
+      "commit": "b65272a18aef891941451705ff93e8a287f3eb72",
+      "published_at": "2026-10-12T13:01:22Z",
+      "license": "Apache-2.0",
+      "license_sha256": "7e282402a5a6db33995fe638bb3fe79013f9884d8f7d15a42e481c1e86aadda1",
+      "notice_sha256": "3a4715b268e148a8e9566f5e835f766f5c95c3da4d6e5ddd908806a258a2f07b",
+      "integration_boundary": "pinned_external_runtime_dependency; do_not_vendor binary; bootstrap installs pin 1.0.157 only; runtime accepts >=1.0.144 within major 1 (non-pin => warn), fails closed on other majors or older builds",
+      "npm_dist_integrity": "sha512-ZWMAd18gpsgHGx+QGbLjeDbHoVNSMSOrzMB8MJaKevnnSsnWBPVPXIyxEQ9FFF/Nvi4tcyAu5rUAG2HMwx4Ytw==",
+      "minimum_runtime_version": "1.0.144",
+      "previous_pin": {
+        "tag": "v1.0.144",
+        "commit": "1ced45e900782c5083ed550ddf328ee974e425e7"
+      }
+    }
+  ],
+  "identity_exclusion": {
+    "package": "officecli@0.2.121",
+    "repository": "https://github.com/officecli/officecli",
+    "reason": "This is a separate same-name line. Its official npm metadata says UNLICENSED and it is not the evaluated iOfficeAI/@officecli package."
+  },
+  "claim_boundary": "Official release metadata and licenses establish identity and redistribution obligations, not product quality."
+}

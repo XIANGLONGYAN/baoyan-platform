@@ -1,0 +1,70 @@
+{
+  "id": "brycewang-stanford/Auto-Empirical-Research-Skills@bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba:skills/42-wanshuiyin-ARIS/skills/experiment-queue/SKILL.md",
+  "repository": "brycewang-stanford/Auto-Empirical-Research-Skills",
+  "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba/skills/42-wanshuiyin-ARIS/skills/experiment-queue/SKILL.md",
+  "source_path": "skills/42-wanshuiyin-ARIS/skills/experiment-queue/SKILL.md",
+  "source_commit": "bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba",
+  "retrieved_at": "2026-11-04T15:41:32.805120+00:00",
+  "source_git_blob_sha": "d9cddd766f06b766535c29af15e004ce2fcc8a8e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 4920,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experiment-queue",
+  "description": "SSH job queue for multi-seed/multi-config ML experiments with OOM-aware retry, stale-screen cleanup, and wave-transition race prevention. Use when user says \"batch experiments\", \"队列实验\", \"run grid\", \"multi-seed sweep\", \"auto-chain experiments\", or when /run-experiment is insufficient for 10+ jobs that need orchestration.",
+  "sha256": "6da32285f905d77664334bba7f7bbc2c069814ff5c3bc266ecc00f6c77d77208",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/42-wanshuiyin-ARIS/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/brycewang-stanford/Auto-Empirical-Research-Skills/bfa0a6e5a843/skills/42-wanshuiyin-ARIS/skills/experiment-queue/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/42-wanshuiyin-ARIS/skills/experiment-queue/scripts/build_manifest.py",
+      "sha256": "2fe0d13d2bba863e9bbde65f8a746f1c0f46b7e2c08e16107786fad6980a5820",
+      "source_git_blob_sha": "ec52fb749d0c1e25908f54a90759e1d438579057",
+      "source_git_mode": "100755",
+      "bytes": 4562
+    },
+    {
+      "source_path": "skills/42-wanshuiyin-ARIS/skills/experiment-queue/scripts/queue_manager.py",
+      "sha256": "9b53e554bda3fec88d9d293e323e26f531d8c074b7544a8ca7b4c3b529ab0129",
+      "source_git_blob_sha": "5c5d09420b3f9e4aad82d55ddbb69a5fcb9f5d82",
+      "source_git_mode": "100755",
+      "bytes": 15116
+    },
+    {
+      "source_path": "skills/42-wanshuiyin-ARIS/skills/shared-references/compute-env-contract.md",
+      "sha256": "293606bcf6281712e0f5e1a05be9b67e001f2e5b567e2a956e2099de9c648974",
+      "source_git_blob_sha": "cc4abcc8742044069d38d80aa97b0ff805ff209e",
+      "source_git_mode": "100644",
+      "bytes": 10567
+    },
+    {
+      "source_path": "skills/42-wanshuiyin-ARIS/skills/shared-references/external-cadence.md",
+      "sha256": "d0d8e92c9c8f5e60555c8ddf32cf15c78d0bdc61a367ef35d8b0fef8dab906f3",
+      "source_git_blob_sha": "46b13d0680641f77c1a9e483746fa63c0fd1483b",
+      "source_git_mode": "100644",
+      "bytes": 19084
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

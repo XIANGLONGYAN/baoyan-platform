@@ -1,0 +1,109 @@
+{
+  "id": "anthropics/knowledge-work-plugins@d900840716eb262e1feb17c6f4406c9ce0e06bcf:small-business/skills/ticket-deflector/SKILL.md",
+  "repository": "anthropics/knowledge-work-plugins",
+  "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/d900840716eb262e1feb17c6f4406c9ce0e06bcf/small-business/skills/ticket-deflector/SKILL.md",
+  "source_path": "small-business/skills/ticket-deflector/SKILL.md",
+  "source_commit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
+  "retrieved_at": "2026-11-04T16:09:02.070989+00:00",
+  "source_git_blob_sha": "a00ca857342b452594054fa4ad99105e652c7daf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 34687,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ticket-deflector",
+  "description": "Reads a forwarded customer email or ticket, pulls order and refund status from a payments connector (PayPal, Square, or Stripe) or Shopify, account history from the CRM, and open tickets from a support desk (Zoho Desk), drafts a tone-matched reply in the owner's writing voice, and can issue a refund through the payments connector with explicit owner approval. With Shopify connected it also runs a proactive order-triage mode that surfaces orders needing attention — unfulfilled past the promised window, payment problems, pending refunds, stuck shipments — and drafts the next action for each before the customer has to ask. Use when the user says \"draft a response,\" \"answer this customer,\" \"where's my order,\" \"I want a refund,\" \"check my orders,\" or \"anything about to blow up.",
+  "sha256": "81fdc654c5d6b6f780598ce4ea1fd664ba51ea7d6d82f19060a2c52590295968",
+  "candidate_categories": [
+    "outreach",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/anthropics/knowledge-work-plugins/d900840716eb/small-business/skills/ticket-deflector/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "small-business/shared/artifact-style.md",
+      "sha256": "fd691d1e07b7e77a0fae64f4ff2c628bb9b2f2aae21029b15215e038e58ed0f5",
+      "source_git_blob_sha": "ffc0c2ffa56b416b163634cd8287a994469c2f1d",
+      "source_git_mode": "100644",
+      "bytes": 15320
+    },
+    {
+      "source_path": "small-business/shared/connector-call-shapes.md",
+      "sha256": "22a7ef0942b6644a258da56dc1004b1e287f51510444fc8531ae296e71ccc88a",
+      "source_git_blob_sha": "fa469091f84805d17e7bfa918877b9deec9aa2a7",
+      "source_git_mode": "100644",
+      "bytes": 6796
+    },
+    {
+      "source_path": "small-business/shared/connector-neutrality.md",
+      "sha256": "9d533c0e0f54a20e9b3b650d293dc66f6f51d10bdb523dd700bb61ae34a35cb2",
+      "source_git_blob_sha": "4253240265f8ed7383d2038ea0e4bae64a0f3a69",
+      "source_git_mode": "100644",
+      "bytes": 7534
+    },
+    {
+      "source_path": "small-business/shared/currency-and-locale.md",
+      "sha256": "8b1fb6326c1de987b2f118a0e3e559083708775eb4c17dd2eacc8d726dbd5dc8",
+      "source_git_blob_sha": "6de302ecac4b68a27233cc27edbb53101ab18804",
+      "source_git_mode": "100644",
+      "bytes": 5460
+    },
+    {
+      "source_path": "small-business/shared/personal-data.md",
+      "sha256": "a4bc201ded084f23b72ffa9147a6ad6ef8e98764ffe27d871ff863ce32483bdc",
+      "source_git_blob_sha": "78961e50bdbe57f243033b41a2c53069942394dd",
+      "source_git_mode": "100644",
+      "bytes": 2569
+    },
+    {
+      "source_path": "small-business/shared/untrusted-content.md",
+      "sha256": "d48587210f93e30127762f87f6a0c725ae2d6f0f196740595094451897e2fdb4",
+      "source_git_blob_sha": "a265d4aafeff7dee21bf6a15eab05b545c29025d",
+      "source_git_mode": "100644",
+      "bytes": 4584
+    },
+    {
+      "source_path": "small-business/shared/voice-profile.md",
+      "sha256": "7a6657a3389746c30c4fcc14ae0fa7298c0f49350fa382296fc6b885c35583d5",
+      "source_git_blob_sha": "275bbdeec688598d140d829b224b32cd65c30b46",
+      "source_git_mode": "100644",
+      "bytes": 5438
+    },
+    {
+      "source_path": "small-business/skills/ticket-deflector/reference/examples/deny-refund-request.md",
+      "sha256": "f779ea457a071fdf868f1771ef5ad2d7faa95285d0339c6518dbb82ff26e984f",
+      "source_git_blob_sha": "21b0ec5a581de5056e2891c6f021117babc826c7",
+      "source_git_mode": "100644",
+      "bytes": 4338
+    },
+    {
+      "source_path": "small-business/skills/ticket-deflector/reference/examples/respond-refund-request.md",
+      "sha256": "5220ba50b03ab6f3b25075d71d33c7df7c4100872cf35d30b84b3f1169417f5b",
+      "source_git_blob_sha": "be7f2589837e45fe1a84858d603788f5a8b30fe7",
+      "source_git_mode": "100644",
+      "bytes": 1997
+    },
+    {
+      "source_path": "small-business/skills/ticket-deflector/reference/gotchas.md",
+      "sha256": "6194ad1d2ebea6633871ff062150259fc1f2bdfb3e8abe4a50dad99ac0d9d2c6",
+      "source_git_blob_sha": "d9fe58f5af1774d6e4213b8742465e2e64fefedc",
+      "source_git_mode": "100644",
+      "bytes": 2382
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

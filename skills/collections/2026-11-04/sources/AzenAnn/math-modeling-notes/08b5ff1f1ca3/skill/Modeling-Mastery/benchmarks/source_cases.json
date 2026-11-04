@@ -1,0 +1,203 @@
+{
+  "annotation_scope": "Source locator regression fixtures; semantic and OCR-quality validation are separate.",
+  "cases": [
+    {
+      "id": "correct-page",
+      "kind": "text",
+      "markdown": "We use linear programming.",
+      "quote": "We use linear programming.",
+      "page": 1,
+      "pages": [
+        {
+          "page": 1,
+          "text": "We use linear programming."
+        }
+      ],
+      "expected_status": "exact_page",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "invented-claim",
+      "kind": "hallucination",
+      "markdown": "The model returns 10.",
+      "quote": "The model returns 100.",
+      "page": null,
+      "pages": [],
+      "expected_status": "unmatched",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "page-out-of-range",
+      "kind": "page",
+      "markdown": "The model returns 10.",
+      "quote": "The model returns 10.",
+      "page": 999,
+      "pages": [
+        {
+          "page": 1,
+          "text": "The model returns 10."
+        }
+      ],
+      "expected_status": "invalid_page",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "wrong-existing-page",
+      "kind": "page",
+      "markdown": null,
+      "quote": "Model A",
+      "page": 2,
+      "pages": [
+        {
+          "page": 1,
+          "text": "Model A"
+        },
+        {
+          "page": 2,
+          "text": "Model B"
+        }
+      ],
+      "expected_status": "page_mismatch",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "unknown-page",
+      "kind": "page",
+      "markdown": "Model A",
+      "quote": "Model A",
+      "page": null,
+      "pages": [],
+      "expected_status": "exact_document",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "unverified-supplied-page",
+      "kind": "page",
+      "markdown": "Model A",
+      "quote": "Model A",
+      "page": 2,
+      "pages": [],
+      "expected_status": "unverified_page",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "superscript",
+      "kind": "formula",
+      "markdown": "y = x²",
+      "quote": "y = x2",
+      "page": null,
+      "pages": [],
+      "expected_status": "unmatched",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "decimal",
+      "kind": "numeric",
+      "markdown": "value = 0.450338",
+      "quote": "value = 0.45033",
+      "page": null,
+      "pages": [],
+      "expected_status": "unmatched",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "negative-sign",
+      "kind": "formula",
+      "markdown": "x = -1.5",
+      "quote": "x = 1.5",
+      "page": null,
+      "pages": [],
+      "expected_status": "unmatched",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "empty",
+      "kind": "empty",
+      "markdown": "source",
+      "quote": "",
+      "page": null,
+      "pages": [],
+      "expected_status": "empty",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "missing-source",
+      "kind": "unavailable",
+      "markdown": null,
+      "quote": "source",
+      "page": null,
+      "pages": [],
+      "expected_status": "source_unavailable",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "punctuation-normalization",
+      "kind": "text",
+      "markdown": "采用模型，得到结果。",
+      "quote": "采用模型,得到结果。",
+      "page": null,
+      "pages": [],
+      "expected_status": "exact_document",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "repeated-page-text",
+      "kind": "ambiguous",
+      "markdown": null,
+      "quote": "Repeated statement",
+      "page": null,
+      "pages": [
+        {
+          "page": 1,
+          "text": "Repeated statement"
+        },
+        {
+          "page": 2,
+          "text": "Repeated statement"
+        }
+      ],
+      "expected_status": "exact_document",
+      "source": "Maintainer-authored regression example"
+    },
+    {
+      "id": "real-ocr-A016",
+      "kind": "real_ocr_excerpt",
+      "markdown": "播 , 用不同的步长增加时刻 , 逐步遇近碌撞时刻 , 得到终止时刻为 412.473838 s。 用问",
+      "quote": "播 , 用不同的步长增加时刻 , 逐步遇近碌撞时刻 , 得到终止时刻为 412.473838 s。 用问",
+      "page": 1,
+      "pages": [
+        {
+          "page": 1,
+          "text": "播 , 用不同的步长增加时刻 , 逐步遇近碌撞时刻 , 得到终止时刻为 412.473838 s。 用问"
+        }
+      ],
+      "expected_status": "exact_page",
+      "source": {
+        "paper": "A016",
+        "pdf_page": 1,
+        "page_map_sha256": "b5aa7a34577f822b3b15fcbf62d694af8c35073959cfb92c57e790458ccd2b40",
+        "annotation": "Original OCR excerpt; no visual/formula verification claimed"
+      }
+    },
+    {
+      "id": "real-ocr-C094",
+      "kind": "real_ocr_excerpt",
+      "markdown": "针对问题一 ; 定义第 1 年的第 ? 季度时 , 在第 〗 块地种植第种作物种植面积为决策",
+      "quote": "针对问题一 ; 定义第 1 年的第 ? 季度时 , 在第 〗 块地种植第种作物种植面积为决策",
+      "page": 1,
+      "pages": [
+        {
+          "page": 1,
+          "text": "针对问题一 ; 定义第 1 年的第 ? 季度时 , 在第 〗 块地种植第种作物种植面积为决策"
+        }
+      ],
+      "expected_status": "exact_page",
+      "source": {
+        "paper": "C094",
+        "pdf_page": 1,
+        "page_map_sha256": "9744aa4c5cbd48ac9ffefed07ce9a78647b1b951785404750388ef5b2cef8f81",
+        "annotation": "Original OCR excerpt; no visual/formula verification claimed"
+      }
+    }
+  ]
+}

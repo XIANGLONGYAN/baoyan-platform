@@ -1,0 +1,68 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Data Analysis/meta-rob2-plot/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Data Analysis/meta-rob2-plot/SKILL.md",
+  "source_path": "scientific-skills/Data Analysis/meta-rob2-plot/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:08:21.985288+00:00",
+  "source_git_blob_sha": "03acc1960cccaa878a450f6de5c1af7b346ed91f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "meta-rob-plot",
+  "description": "Draw ROB2 risk-of-bias plots, including a Traffic Light Plot and a Summary Bar Plot. Input is a CSV file with ROB2 assessments for each study; output are two PNG plot files.",
+  "sha256": "7cceac909fd00362c1b88f1cddd4c2ddc20d568d940cb7ca9019a098f7eac51c",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Data Analysis/meta-rob2-plot/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-rob2-plot/meta-rob2-plot_audit_result_v2.json",
+      "sha256": "7196a314e1771aa8a3f9ed71b3670154595af4482163e9d22152908448561fdc",
+      "source_git_blob_sha": "0f965f1da2e30f98cab3f5c02c584a8d7f250e0a",
+      "source_git_mode": "100644",
+      "bytes": 11841
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-rob2-plot/scripts/rob2_plot.R",
+      "sha256": "487d60c274847bc9dfa6cd77a6baf15ad361ca570c9fdbe0a6a2b856a3ebd9bf",
+      "source_git_blob_sha": "38cd7b0406522709024e4e6dbe33ba1280416d3b",
+      "source_git_mode": "100644",
+      "bytes": 8018
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-rob2-plot/scripts/rob2_plot.py",
+      "sha256": "fe89832c32bb93e8fad0095bad5e1dc10ad45eb19b4191cde14f7c7aa5e407a4",
+      "source_git_blob_sha": "8d5d2e1231c64823172acf338ddda0b524a39c71",
+      "source_git_mode": "100644",
+      "bytes": 5867
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-rob2-plot/scripts/validate_skill.py",
+      "sha256": "7d717cda0a1829aff8ec0e62e5e5b7d9efd953686f4cf847791d829b84e255cb",
+      "source_git_blob_sha": "6eaa9aad4bb46ed42c5c0bbaeee7072c9253caa6",
+      "source_git_mode": "100644",
+      "bytes": 679
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

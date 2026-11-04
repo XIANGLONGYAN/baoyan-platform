@@ -1,0 +1,81 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/development/systematic-debugging/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/development/systematic-debugging/SKILL.md",
+  "source_path": "cli-tool/components/skills/development/systematic-debugging/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T17:03:32.765110+00:00",
+  "source_git_blob_sha": "8e11ced6438a798cb5902c5d427a234a5371829f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "systematic-debugging",
+  "description": "You MUST use this whenever something is broken, before proposing or making any fix, including quick fixes and when the user is in a hurry: a bug, a failing or red test, a build or CI failure, a crash, a performance problem, unexpected behavior. Finds the root cause in four phases (investigate, compare, test one hypothesis, fix with a failing test first) instead of guessing, and stops after three failed fixes to question the design. Not for writing new features.",
+  "sha256": "98c593a96258d15ffcee71edb0f4743f9e90449c6412c46742b1ffc580db43c4",
+  "candidate_categories": [
+    "application_writing",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "cli-tool/components/skills/development/systematic-debugging/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/development/systematic-debugging/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/development/systematic-debugging/LICENSE",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "source_git_blob_sha": "abf0390320aa14406af7a520b9b0739fdda9bf08",
+      "source_git_mode": "100644",
+      "bytes": 1070
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/systematic-debugging/references/condition-based-waiting-example.ts",
+      "sha256": "40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e",
+      "source_git_blob_sha": "703a06b653160d060bbf46ab5c6e0cd7446bd592",
+      "source_git_mode": "100644",
+      "bytes": 5054
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/systematic-debugging/references/condition-based-waiting.md",
+      "sha256": "04d0fec92b8c8536e919f46b33798d8792877b7a4056264d5deee8b0b587bc57",
+      "source_git_blob_sha": "b7c312358fab58b01fbaa00e8b4b7e7c7168f103",
+      "source_git_mode": "100644",
+      "bytes": 3767
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/systematic-debugging/references/defense-in-depth.md",
+      "sha256": "b4996a9ad6af356ecba6880f1285c7ba95d88c0969017453752e5da55c9c1adc",
+      "source_git_blob_sha": "caec1e9cc777fa5720fc8cf51b8969042138ca35",
+      "source_git_mode": "100644",
+      "bytes": 3665
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/systematic-debugging/references/root-cause-tracing.md",
+      "sha256": "1860d7d7b2ba0065a65113fe464d758e5f87ba510b50036853a2e16248b68d8b",
+      "source_git_blob_sha": "981fefa02105dcdf7609fe8d4cd91ba485f22b57",
+      "source_git_mode": "100644",
+      "bytes": 5546
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/systematic-debugging/scripts/find-polluter.sh",
+      "sha256": "e77279a621808f55b528a919186799490647f54d42b9c7e92b5486e334d124de",
+      "source_git_blob_sha": "d188997aa929c2bfd8d7d2e73a81e57d9fa2159e",
+      "source_git_mode": "100755",
+      "bytes": 3491
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,112 @@
+{
+  "id": "findinfinitelabs/chuuk@5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd:.claude/skills/document-ocr-processing/SKILL.md",
+  "repository": "findinfinitelabs/chuuk",
+  "source_url": "https://github.com/findinfinitelabs/chuuk/blob/5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd/.claude/skills/document-ocr-processing/SKILL.md",
+  "source_path": ".claude/skills/document-ocr-processing/SKILL.md",
+  "source_commit": "5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd",
+  "retrieved_at": "2026-11-04T16:29:29.639854+00:00",
+  "source_git_blob_sha": "eb8ce6de491df659d1778ec2562e5cf4ecbbed4a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".claude/skills/scripture-reference-parsing/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "document-ocr-processing",
+  "description": "OCR pipeline for the Chuuk Dictionary — Tesseract + Google Vision via `OCRProcessor`, large-document handling via `EnhancedOCRProcessor`, structure-aware parsing via `AdvancedDocumentParser`. Use when ingesting scanned dictionary pages, PDFs, or DOCX files, or debugging extraction quality.",
+  "sha256": "cebc17f0e772b9fe93bad56b7e8dedf089e0a3afa2eca96a0b0f96defe5c8e40",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/findinfinitelabs/chuuk/5289d3a4f5ac/.claude/skills/document-ocr-processing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Dockerfile",
+      "sha256": "f976a937a404c015277c17526ea61c8228086f75e9d2e94853938c8f7b1c6c11",
+      "source_git_blob_sha": "581d0c9c67bc07eacdfd833c0bde63315c6f0bfa",
+      "source_git_mode": "100644",
+      "bytes": 1309
+    },
+    {
+      "source_path": "app.py",
+      "sha256": "0866abf475866ae388347e3074c3cb3c76719d4e116da021b0bce394626a916c",
+      "source_git_blob_sha": "0140617bd7f4b3e82019d9ee99dbd4ea460b8f5c",
+      "source_git_mode": "100644",
+      "bytes": 276862
+    },
+    {
+      "source_path": "frontend/src/pages/PublicationDetail.tsx",
+      "sha256": "09e0fde390439900d1612601581f285b359656c5c97c771f7139a2070534bde2",
+      "source_git_blob_sha": "3b00cfc3036ec908697d5e6b5aff8df79895abe3",
+      "source_git_mode": "100644",
+      "bytes": 26890
+    },
+    {
+      "source_path": "scripts/check_hyphens.py",
+      "sha256": "242e372f6ad7622c9626e13631ed382566e1e0dfc5a8f010db4580f11dcb3875",
+      "source_git_blob_sha": "cedef3e29709f03bb1d5b545eef381928cdd8ae8",
+      "source_git_mode": "100644",
+      "bytes": 1380
+    },
+    {
+      "source_path": "scripts/identify_base_words.py",
+      "sha256": "2d01d0276598b6da0db2fff0983b3b57ed83026a9a650a6a62cfdd6a5aeebf09",
+      "source_git_blob_sha": "4df6a3b4e95251d768a042ff9a974fcd5e236fc7",
+      "source_git_mode": "100644",
+      "bytes": 6258
+    },
+    {
+      "source_path": "src/ocr/advanced_document_parser.py",
+      "sha256": "352a377c9abd7f635546b6bd25f7c85c547d53b28f0dae4596c4cb7385c9f8e3",
+      "source_git_blob_sha": "519b9cc2365c5aadac6bcb3e7b675230485b5381",
+      "source_git_mode": "100644",
+      "bytes": 19051
+    },
+    {
+      "source_path": "src/ocr/enhanced_ocr_processor.py",
+      "sha256": "240a03fdfa8d7a9490b10b336694e3e77f3b5c94790a95fd86aadeae3633e911",
+      "source_git_blob_sha": "ee11de9f58ebabfbb22100222adc8e94df84040d",
+      "source_git_mode": "100644",
+      "bytes": 12992
+    },
+    {
+      "source_path": "src/ocr/ocr_processor.py",
+      "sha256": "e31030255475dc1e7675c47e111a009f2ed8e08938f2981453109fb74762105c",
+      "source_git_blob_sha": "af9f0785a6c741c75b8526ab13a32cc40ee9bd31",
+      "source_git_mode": "100644",
+      "bytes": 11412
+    },
+    {
+      "source_path": "src/training/ai_training_generator.py",
+      "sha256": "9b0071c6301db0b7280c9dd5eb6ea2a70f95a8a3517ce71148ea1a801b7e08a7",
+      "source_git_blob_sha": "8d47bace8f3a5c1ac0ab955c74f0a95efab47664",
+      "source_git_mode": "100644",
+      "bytes": 27651
+    },
+    {
+      "source_path": "src/utils/intelligent_chunker.py",
+      "sha256": "12dd3136e56da9e07bb37dcba1589800219f14b046ba9700f1dd83accf584933",
+      "source_git_blob_sha": "a064816ed3edef87963ebc94315aef251204e69e",
+      "source_git_mode": "100644",
+      "bytes": 25361
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

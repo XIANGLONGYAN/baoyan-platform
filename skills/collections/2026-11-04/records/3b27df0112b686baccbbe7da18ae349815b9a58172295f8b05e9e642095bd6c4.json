@@ -1,0 +1,103 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/cheminformatics/alterlab-torchdrug/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/cheminformatics/alterlab-torchdrug/SKILL.md",
+  "source_path": "skills/cheminformatics/alterlab-torchdrug/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:33:53.640376+00:00",
+  "source_git_blob_sha": "35d0a620472359ab0aac9ebba47d1b23c2591637",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-torchdrug",
+  "description": "Builds PyTorch-native graph neural networks with TorchDrug for molecules and proteins, exposing custom GNN architectures, task/dataset abstractions, molecular generation, retrosynthesis planning, and knowledge-graph reasoning. Use when a project specifically needs TorchDrug's datasets and tasks — GearNet protein-structure models, center-identification/synthon-completion retrosynthesis, or Hetionet knowledge-graph baselines. TorchDrug has had no release since 0.2.1 (July 2023) and needs Python < 3.11, so for new custom GNN work prefer alterlab-torch-geometric, and for ready-made featurizers, MoleculeNet benchmarks, and pre-trained models prefer alterlab-deepchem. Part of the AlterLab Academic Skills suite.",
+  "sha256": "e54c6697cb7056a3d920dd2afe5721bb18634d1e665fc9d8185604d2886c3867",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/cheminformatics/alterlab-torchdrug/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cheminformatics/alterlab-torchdrug/evals/evals.json",
+      "sha256": "87196a66068f01b800659fa0f93153c3d29b7af49d3424dd54a0cc843e79d402",
+      "source_git_blob_sha": "4db2f24f5aecf2e19883cd462e375ad331f383c0",
+      "source_git_mode": "100644",
+      "bytes": 5888
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-torchdrug/references/core_concepts.md",
+      "sha256": "a21ec44e729d3531acdea5ca1d9128184f1b2f84fe48682d5cec563a2f99d05a",
+      "source_git_blob_sha": "0a521338266b2660ba4bcb314a5cafddd0caf634",
+      "source_git_mode": "100644",
+      "bytes": 15518
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-torchdrug/references/datasets.md",
+      "sha256": "ec6858145efa4d9722bde5bb282c8d4764c2e29c23ed2cda336b3b9dcde16aad",
+      "source_git_blob_sha": "00f7d8347bc4beade20ad250f7d54adfa6533735",
+      "source_git_mode": "100644",
+      "bytes": 11365
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-torchdrug/references/knowledge_graphs.md",
+      "sha256": "2162d8494d8c58aafad24a790c2e31ddd680a7e00c16293057ba3216bc422afd",
+      "source_git_blob_sha": "f3163e6ead4c4dc1dd024f5380ca10efac05a037",
+      "source_git_mode": "100644",
+      "bytes": 8480
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-torchdrug/references/models_architectures.md",
+      "sha256": "04cbeaf72676752868cc30c918433441068e436e25d6db9d77e2158c13b4ff82",
+      "source_git_blob_sha": "4b64b45dd59880871f1ef720c5e46dbc1ea20f70",
+      "source_git_mode": "100644",
+      "bytes": 13694
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-torchdrug/references/molecular_generation.md",
+      "sha256": "fae52a6b2c7909f0a6f1e313629069dc1101c913381b50115df68153fa396706",
+      "source_git_blob_sha": "47e7f3d5b3956c6f28482f9c064ccb1a0bc7ee16",
+      "source_git_mode": "100644",
+      "bytes": 10074
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-torchdrug/references/molecular_property_prediction.md",
+      "sha256": "1c4d6c9d1777ea967022672b9944e529b01bcb740344766cf3e47cb54425cf6a",
+      "source_git_blob_sha": "9d97c6dca975afb08d1c8ed41c3370f8aabcd6be",
+      "source_git_mode": "100644",
+      "bytes": 5667
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-torchdrug/references/protein_modeling.md",
+      "sha256": "09988e58f569d96bf0114f7f932c214a945923c9fae9606eb590e2a36ed37f54",
+      "source_git_blob_sha": "11796c39c14c1f36339a3e85ea2e4ef879ee264f",
+      "source_git_mode": "100644",
+      "bytes": 7737
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-torchdrug/references/retrosynthesis.md",
+      "sha256": "97b28eafad5cf55f606d808b67f8f47ae48ec8c191a0be6adac95cd40082415d",
+      "source_git_blob_sha": "93a45e9f8ba9c4632dbca77a1c705dbecd509612",
+      "source_git_mode": "100644",
+      "bytes": 11656
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

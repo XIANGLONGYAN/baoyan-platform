@@ -1,0 +1,50 @@
+{
+  "id": "garrytan/gbrain@79dc93ee3311ade04c47866c54ab96e130ec7982:plugin/skills/minion-orchestrator/SKILL.md",
+  "repository": "garrytan/gbrain",
+  "source_url": "https://github.com/garrytan/gbrain/blob/79dc93ee3311ade04c47866c54ab96e130ec7982/plugin/skills/minion-orchestrator/SKILL.md",
+  "source_path": "plugin/skills/minion-orchestrator/SKILL.md",
+  "source_commit": "79dc93ee3311ade04c47866c54ab96e130ec7982",
+  "retrieved_at": "2026-11-04T16:37:28.778699+00:00",
+  "source_git_blob_sha": "9b4c897e86391296cd1d178480c3b71308ccdb62",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 31519,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "minion-orchestrator",
+  "description": "Unified Minions skill for both deterministic shell jobs and LLM subagent orchestration. Replaces the older `gbrain-jobs` routing intent. Use when: submitting gbrain jobs, shell/background tasks, spawning subagents, checking progress, steering running work, pausing/resuming, parallel fan-out. One durable, observable, steerable queue interface. Also carries the durable-execution doctrine for any operation expected to exceed ~2 minutes: capability ladder, deadman checks that verify the result was reported, and content-addressed stage checkpoints for expensive pipelines.",
+  "sha256": "6a760a72a54d9046af17d752b460b878727190dcdca2ac3259592754fddd1015",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/garrytan/gbrain/79dc93ee3311/plugin/skills/minion-orchestrator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugin/skills/conventions/agent-operator-protocol.md",
+      "sha256": "1dc2a6a71469b1802cb2e9802c609a61a066a78afae9499e92ed0490221022a4",
+      "source_git_blob_sha": "c59a3df0a62742277a2082b708165f056729453d",
+      "source_git_mode": "100644",
+      "bytes": 65702
+    },
+    {
+      "source_path": "plugin/skills/minion-orchestrator/routing-eval.jsonl",
+      "sha256": "501ed2e19cb16847ff8425219d246b7a774de1accd42cb28fd44edbb64204992",
+      "source_git_blob_sha": "c1c847c16bade20119ae39fc08b511db8a44affc",
+      "source_git_mode": "100644",
+      "bytes": 1229
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

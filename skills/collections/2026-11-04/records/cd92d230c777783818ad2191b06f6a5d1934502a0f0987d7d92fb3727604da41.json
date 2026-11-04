@@ -1,0 +1,113 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/send-email-tool/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/send-email-tool/SKILL.md",
+  "source_path": "skills/send-email-tool/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T17:03:08.582588+00:00",
+  "source_git_blob_sha": "b0a9421d195af2cef636d0ad8a494a8f046cf9c3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/send-email-tool/path",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/send-email-tool/path/to/image.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/send-email-tool/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/send-email-tool/path",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "send-email",
+  "description": "邮件发送工具。配置 SMTP 发件人后，通过脚本发送纯文本或 HTML 邮件，支持附件、抄送、密送。在需要发送邮件通知、报告、自动化邮件时触发。",
+  "sha256": "e40e50e90d46f9bb3b9b88afbd4da0406605da2d0a7d3fe088da37bb850b82a4",
+  "candidate_categories": [
+    "information",
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/send-email-tool/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/send-email-tool/_meta.json",
+      "sha256": "cf761cdc649cb6c15741f51b2c448c46f5b29805cd17b1318c94df09fa3ba61f",
+      "source_git_blob_sha": "cf88a6a7f29c5c5f4c98d60180454ce53364729f",
+      "source_git_mode": "100644",
+      "bytes": 817
+    },
+    {
+      "source_path": "skills/send-email-tool/examples/README.md",
+      "sha256": "a6f08f4ff5d7fc0202816eec8f7c5655ff742f7dc34851a3dd5c15169a3d28f8",
+      "source_git_blob_sha": "995399a301c93dee11ef5b7becfad8307939ca8c",
+      "source_git_mode": "100644",
+      "bytes": 4302
+    },
+    {
+      "source_path": "skills/send-email-tool/examples/inline-image-test.html",
+      "sha256": "3a0a62b8d2c156e5b93a2001a2a43d1be98a50ee15f0fe85940e858ef7d6baab",
+      "source_git_blob_sha": "d291e1801f8743c29a34bfb392360086ee356fbd",
+      "source_git_mode": "100644",
+      "bytes": 2028
+    },
+    {
+      "source_path": "skills/send-email-tool/examples/markdown-auto-test.md",
+      "sha256": "e8cac432da7b6c235ee425d4ca43b48be2883a3d662b9ae76de1f9b84cb4eccf",
+      "source_git_blob_sha": "3ccf339aa39f36dda6f02d5841d7ddb8e1ecfb8b",
+      "source_git_mode": "100644",
+      "bytes": 1286
+    },
+    {
+      "source_path": "skills/send-email-tool/scripts/send_email.py",
+      "sha256": "2415777c7fa0ca34fa531a8eff01a833c69f56efb605a77d7c3d4f7e4931361a",
+      "source_git_blob_sha": "d9618c65fb790028ce69f55b0616007b9a527b65",
+      "source_git_mode": "100644",
+      "bytes": 32387
+    },
+    {
+      "source_path": "skills/send-email-tool/templates/README.md",
+      "sha256": "6262aee2fbd5089a198e2268cb1a8ad51a6091d69936fa13f7be9685c29ceca9",
+      "source_git_blob_sha": "69d212bd065911ce09ad430d91a083d8a1febd1f",
+      "source_git_mode": "100644",
+      "bytes": 3540
+    },
+    {
+      "source_path": "skills/send-email-tool/templates/default.html",
+      "sha256": "3baadc6f8e17d464172f86ed9add45bde797d150bab2037da9e499e9e7739641",
+      "source_git_blob_sha": "912515ab28aabf1117fd4b0550f06fc97657fe1d",
+      "source_git_mode": "100644",
+      "bytes": 6223
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

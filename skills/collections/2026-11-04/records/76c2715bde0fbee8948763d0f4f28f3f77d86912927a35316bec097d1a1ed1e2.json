@@ -1,0 +1,80 @@
+{
+  "id": "Lzy599775/agent-auto-sci-skills@56558678e711a565aed1648c67b9cee8a606a737:skills/literature/SKILL.md",
+  "repository": "Lzy599775/agent-auto-sci-skills",
+  "source_url": "https://github.com/Lzy599775/agent-auto-sci-skills/blob/56558678e711a565aed1648c67b9cee8a606a737/skills/literature/SKILL.md",
+  "source_path": "skills/literature/SKILL.md",
+  "source_commit": "56558678e711a565aed1648c67b9cee8a606a737",
+  "retrieved_at": "2026-11-04T16:14:48.411032+00:00",
+  "source_git_blob_sha": "dfe595781a15c387e5c164b0b6d55e5f88ecc0a3",
+  "source_git_mode": "100644",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature",
+  "description": "Route and execute evidence-traceable literature research for papers, references, citations, DOI/metadata verification, Zotero library use, reviews, source synthesis, and citation-support questions. Use when Codex must search, deduplicate, verify, extract, audit, or synthesize scholarly sources; do not use as a substitute for direct data analysis or manuscript drafting when literature evidence is not the primary task.",
+  "sha256": "08c1f970f4c16937ddaace2377b32ff79985ebd2a09f2083594bf0b8444dff82",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Lzy599775/agent-auto-sci-skills/56558678e711/skills/literature/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "docs/workflows/PAPER_ARTIFACT_AVAILABILITY_PROTOCOL_V1.md",
+      "sha256": "642cbccf4dc4671a5c4ebb2b0d8c3917de78fb4dfa1f56372843e69647bfd7d1",
+      "source_git_blob_sha": "30560c16a9c16f491385b13e99b8079f81ce98de",
+      "source_git_mode": "100644",
+      "bytes": 9271
+    },
+    {
+      "source_path": "skills/literature/agents/openai.yaml",
+      "sha256": "8a163ae8041c6fedd90d83fd9d52755da3af7d936e7901765ccc2077f55335b4",
+      "source_git_blob_sha": "73e9073846d1845126d3868a1c2a9b3ab3a74db2",
+      "source_git_mode": "100644",
+      "bytes": 241
+    },
+    {
+      "source_path": "skills/literature/references/contracts.md",
+      "sha256": "183b0f815b4bdd926e660f7aa82742c330fec1f3d4a33c3c67c1ffdf292bb417",
+      "source_git_blob_sha": "5ea355e54487daaf0ef16500e284e9876d0c438a",
+      "source_git_mode": "100644",
+      "bytes": 1477
+    },
+    {
+      "source_path": "skills/literature/references/failure-and-qc.md",
+      "sha256": "45451cb66078bfee3093ab4d6fc838ae9c449a459929b2b52eb914a4f6888d14",
+      "source_git_blob_sha": "3589f9f2d91d3b98c99c5093b860d8baa8f4fc3c",
+      "source_git_mode": "100644",
+      "bytes": 1789
+    },
+    {
+      "source_path": "skills/literature/references/zotero-integration.md",
+      "sha256": "7d6a1094420ea88185f0c9ad8b72798810a19c0bc7407a104eb273517905f7d4",
+      "source_git_blob_sha": "be693d1fb71118242141f6a3708d8a214f972302",
+      "source_git_mode": "100644",
+      "bytes": 1327
+    },
+    {
+      "source_path": "skills/literature/tests/activation_cases.md",
+      "sha256": "1bf8b8a145c203f5bea4ebb1f8d8bcbeda68673b7c101d009db4937d0341dbcc",
+      "source_git_blob_sha": "274310aa604b4119cca14ee5cd9b2159f4e144f9",
+      "source_git_mode": "100644",
+      "bytes": 957
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

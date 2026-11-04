@@ -1,0 +1,101 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/agent-run-forensics/skills/agent-run-forensics/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/agent-run-forensics/skills/agent-run-forensics/SKILL.md",
+  "source_path": "engineering/agent-run-forensics/skills/agent-run-forensics/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:39:43.932283+00:00",
+  "source_git_blob_sha": "8281dbf80d29f32939f30a002e5615362212398c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-run-forensics",
+  "description": "Use when asked why an agent did something, what a past session or run changed, whether tests really passed, or to verify a session summary. Answers from the recorded transcript, not memory, with trace_finder.py, trace_timeline.py and claim_checker.py.",
+  "sha256": "6b6113f2fe461ba2f712abdc15ce56de9377d3e424d6a7f238c6fa79b8326ba0",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/agent-run-forensics/skills/agent-run-forensics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/agent-run-forensics/skills/agent-run-forensics/assets/claims_example.txt",
+      "sha256": "e4772466ede7492d748e7b419f8f812c3cb86d95e844f73294e4fd5025ef4d93",
+      "source_git_blob_sha": "9ef830f16bab4d6e4e60852f2e0f4266f955da45",
+      "source_git_mode": "100644",
+      "bytes": 210
+    },
+    {
+      "source_path": "engineering/agent-run-forensics/skills/agent-run-forensics/assets/forensic_answer_template.md",
+      "sha256": "6b5d0eb48a734b4ee3d610769a7b694b990f17ae3100abb48e91439e2d5030cc",
+      "source_git_blob_sha": "705e12de52b6fee9e13e7f7abbf5f429c0e23e2d",
+      "source_git_mode": "100644",
+      "bytes": 754
+    },
+    {
+      "source_path": "engineering/agent-run-forensics/skills/agent-run-forensics/references/claim_verification.md",
+      "sha256": "1a1e9b983780540032e2fb87b32dffbdfa47f46077457b81fa9a5b24b30f6790",
+      "source_git_blob_sha": "29abe06586e00b6e667f2a242570ecb24e3a54b3",
+      "source_git_mode": "100644",
+      "bytes": 3442
+    },
+    {
+      "source_path": "engineering/agent-run-forensics/skills/agent-run-forensics/references/recorded_vs_inferred.md",
+      "sha256": "60d7233e4d2e5ea575a894066e2550a2fa29faaee5fa3c2931aff0bff024d12c",
+      "source_git_blob_sha": "0f4f01a21fb46f1c4527082f4db12bb255874cca",
+      "source_git_mode": "100644",
+      "bytes": 4005
+    },
+    {
+      "source_path": "engineering/agent-run-forensics/skills/agent-run-forensics/references/trace_sources.md",
+      "sha256": "a3fbff2c38410d6fb0e9e626317e42becae508e0783ea153851ecc1fc21b3e00",
+      "source_git_blob_sha": "c674f9882d829f09baf031944fdbfc1e2a66d639",
+      "source_git_mode": "100644",
+      "bytes": 3927
+    },
+    {
+      "source_path": "engineering/agent-run-forensics/skills/agent-run-forensics/scripts/claim_checker.py",
+      "sha256": "57439d2b8608d2613bb0a3d4b5b15312987ef5edf22d7b6167fed5c93c13b832",
+      "source_git_blob_sha": "ba18e005c295d30a7d4ef5337b05b6085540fada",
+      "source_git_mode": "100644",
+      "bytes": 10443
+    },
+    {
+      "source_path": "engineering/agent-run-forensics/skills/agent-run-forensics/scripts/trace_core.py",
+      "sha256": "35aeb172471a536ce895116352414e33db0f4c7384d6fc3d0d1bf2cd45f2973d",
+      "source_git_blob_sha": "c74af5c0bf38f98261d6d4ee1c9f3d9bc7a8a847",
+      "source_git_mode": "100644",
+      "bytes": 35873
+    },
+    {
+      "source_path": "engineering/agent-run-forensics/skills/agent-run-forensics/scripts/trace_finder.py",
+      "sha256": "b18324158f76befcbca71f061adbaf925b299137910e6a0b88421df26bc3e504",
+      "source_git_blob_sha": "dd31ac1f7c3a7e2264675e7eab39bbcc4df93dcf",
+      "source_git_mode": "100644",
+      "bytes": 7308
+    },
+    {
+      "source_path": "engineering/agent-run-forensics/skills/agent-run-forensics/scripts/trace_timeline.py",
+      "sha256": "0263cf57b629d4b5aec6d64a6667b6fcbcdbc6ad9e705a0cad8928dd6845cac0",
+      "source_git_blob_sha": "abe616a461b2fc7d5cc0793d3c22c621ecec4804",
+      "source_git_mode": "100644",
+      "bytes": 14611
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

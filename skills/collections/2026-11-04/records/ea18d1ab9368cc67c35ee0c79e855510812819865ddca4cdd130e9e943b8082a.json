@@ -1,0 +1,81 @@
+{
+  "id": "yemugua/agent-skills@9a117981e3103a31f2c68c8748092c491fc7739a:skills/life-service/resume-screening-scorecard-tianbao/SKILL.md",
+  "repository": "yemugua/agent-skills",
+  "source_url": "https://github.com/yemugua/agent-skills/blob/9a117981e3103a31f2c68c8748092c491fc7739a/skills/life-service/resume-screening-scorecard-tianbao/SKILL.md",
+  "source_path": "skills/life-service/resume-screening-scorecard-tianbao/SKILL.md",
+  "source_commit": "9a117981e3103a31f2c68c8748092c491fc7739a",
+  "retrieved_at": "2026-11-04T17:21:42.784682+00:00",
+  "source_git_blob_sha": "b2eda17847982b6b5cf70e2462ab8a10278ece7c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"personal statement\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:information:推免 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:language:英语口语 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:outreach:套磁 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page9",
+    "github-code:initial:mentor:保研:page1",
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "resume-screening-scorecard",
+  "description": "简历太多看不过来、面试官各说各话、招进来的人干不久、同一个岗位不同人评出差很大的分、JD 写了半天和实际打分对不上。当用户说\"简历怎么筛\"\"招聘评分表怎么做\"\"这个候选人约不约面试\"\"面试问题怎么问\"\"招的人为什么总留不住\"\"岗位 JD 和筛选标准对不上\"时使用。内含七维度评分框架（权重可配）、S/A/B/C/D 五级分档、硬性红线清单、邀约优先级矩阵、面试问题生成方法、评分校准流程，输出候选人评分排序表、邀约优先级清单与定制面试问题。适用于 HR、用人部门面试官与创业公司负责人。本技能只做筛选方法与材料整理，不替代背景调查与用人决策，不涉及任何歧视性筛选。",
+  "sha256": "3c76f77fab2c519bd2706e0186f68f7cf6212f6ab55526cb77a786b76ce03f42",
+  "candidate_categories": [
+    "resume",
+    "interview",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/yemugua/agent-skills/9a117981e310/skills/life-service/resume-screening-scorecard-tianbao/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/life-service/resume-screening-scorecard-tianbao/icon.svg",
+      "sha256": "1623405e38558735579fd5b1ee6aca94caa7a290339e7722e4c5ea465f6cecb4",
+      "source_git_blob_sha": "42df99fc292618632bffe0c8a97f3f497ff23b9c",
+      "source_git_mode": "100644",
+      "bytes": 698
+    },
+    {
+      "source_path": "skills/life-service/resume-screening-scorecard-tianbao/rules/scoring_rubric.md",
+      "sha256": "c3e0dfee0057e0f3aa801c678bcf24b0366f99a9f3830dbee392fd4f05347157",
+      "source_git_blob_sha": "cfcdd0230834b72aa80041d9c77a434ff87e31fb",
+      "source_git_mode": "100644",
+      "bytes": 2135
+    },
+    {
+      "source_path": "skills/life-service/resume-screening-scorecard-tianbao/scripts/score_calc.py",
+      "sha256": "7f7a7e12802f03e2db6cef41bc7cd93a0a823ac08b70e45f357b5790b08901d2",
+      "source_git_blob_sha": "613e5e513d0a69652deee468a455813c005a20ab",
+      "source_git_mode": "100644",
+      "bytes": 7071
+    },
+    {
+      "source_path": "skills/life-service/resume-screening-scorecard-tianbao/templates/面试邀约话术.md",
+      "sha256": "e3ff92fee0b0fa7c1ce3f1bf8ea96e7f89882aa6707bfb72922ade9ecd521ade",
+      "source_git_blob_sha": "383f18cb4d75e3a6b3dd1ca2e5aa18bb2435915c",
+      "source_git_mode": "100644",
+      "bytes": 2631
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

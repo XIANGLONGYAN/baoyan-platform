@@ -1,0 +1,52 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/postgres-commit-history-article/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/postgres-commit-history-article/SKILL.md",
+  "source_path": "skills/postgres-commit-history-article/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:37:36.963621+00:00",
+  "source_git_blob_sha": "536d75b9737ae713986f3cdcfbe2add990197678",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "postgres-commit-history-article",
+  "description": "Analyze PostgreSQL git commit history between two commit ids and, when valuable DBA/application-developer changes exist, write a Chinese Markdown article for WeChat/公众号 readers with examples checked against SQL tests, docs, or relevant source. Use when the user is inside a PostgreSQL source checkout and provides two commit ids, asks to interpret Postgres commits, summarize a release/development window, identify DBA/application-developer value from commit logs, group related commits, exclude reverted commits, and either output a sourced article under the current project's markdown directory or return a no-article analysis when no valuable commits are present.",
+  "sha256": "4e038bbfd15a0578e18ed5fc65d9bb72ef669b9d89e1c615562d59844be4060f",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/postgres-commit-history-article/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/postgres-commit-history-article/agents/openai.yaml",
+      "sha256": "af03d44fddf40bf302a66607eee7ac32154186fc953d638eb959f1bc1869c46d",
+      "source_git_blob_sha": "231a6eb36148eb5fcf4883c7fe63cfec9dad3258",
+      "source_git_mode": "100644",
+      "bytes": 475
+    },
+    {
+      "source_path": "skills/postgres-commit-history-article/scripts/collect_pg_commits.py",
+      "sha256": "79c39942a22c5349510c7de6bff2f575bdeeea4064d263f2fb17cba5fad26d24",
+      "source_git_blob_sha": "63f49e001d13a8875fff8412d5d1d4eed47f218b",
+      "source_git_mode": "100755",
+      "bytes": 6119
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

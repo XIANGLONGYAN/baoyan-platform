@@ -1,0 +1,101 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/skills/changelog-generator/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/skills/changelog-generator/SKILL.md",
+  "source_path": "engineering/skills/changelog-generator/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:45:24.060811+00:00",
+  "source_git_blob_sha": "e7d0fd181f5d0186479ed0ef7cd2b4fa6bcd6312",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "changelog-generator",
+  "description": "Write release notes and CHANGELOG.md from commits and pick the next semver version. Use whenever the user is cutting a release, asks what changed since the last one or what version comes next, or wants commits linted first.",
+  "sha256": "a690fe88c0794b738499394b08009c4ed0a5a2f6d478f91125e05bae61106b00",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/skills/changelog-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/skills/changelog-generator/README.md",
+      "sha256": "ed6920c97a0bb76032085fbde949531400e9df5e6bdb7ea2ccfe4e231eae4017",
+      "source_git_blob_sha": "7fd35eaa3866f547152e38eb2c2c0d22f594bd0d",
+      "source_git_mode": "100644",
+      "bytes": 1451
+    },
+    {
+      "source_path": "engineering/skills/changelog-generator/assets/sample_git_log.txt",
+      "sha256": "8de6b9810ff92d673ea497612026efa32f1805c285bd92b7c8818f59c15d2107",
+      "source_git_blob_sha": "37d17afa9a86e22424ac440c8c30d30ba37e1b7e",
+      "source_git_mode": "100644",
+      "bytes": 2004
+    },
+    {
+      "source_path": "engineering/skills/changelog-generator/references/changelog-formatting-guide.md",
+      "sha256": "6e897d8e7cc86cfeae9df7541cb700553d0e4e0f02638ac4481cf984e6608cf6",
+      "source_git_blob_sha": "5a7540a1876078fb5e2b453c8344c4f77cfe8ce4",
+      "source_git_mode": "100644",
+      "bytes": 316
+    },
+    {
+      "source_path": "engineering/skills/changelog-generator/references/ci-integration.md",
+      "sha256": "bfb00d7f1d7e8605d2df0279741df45c25edc42d8e4521e325af74f44dffc01c",
+      "source_git_blob_sha": "fe0ca6ce636e55965d32c49a6fa259dec0594250",
+      "source_git_mode": "100644",
+      "bytes": 509
+    },
+    {
+      "source_path": "engineering/skills/changelog-generator/references/hotfix-procedures.md",
+      "sha256": "7b5b85c6a40fc48af84bc612229ba774f29c3329486117b6600a52fc0370f640",
+      "source_git_blob_sha": "c627883f1cc6fb5f26cdc581183a32e0406c18af",
+      "source_git_mode": "100644",
+      "bytes": 15809
+    },
+    {
+      "source_path": "engineering/skills/changelog-generator/references/monorepo-strategy.md",
+      "sha256": "0eb9dcc2983128f4e782145963cc84635e40fbf581618ea84c2f2b796a0c8edd",
+      "source_git_blob_sha": "3082a1b03230cabbe1189215a7bb6f17809d5c78",
+      "source_git_mode": "100644",
+      "bytes": 1356
+    },
+    {
+      "source_path": "engineering/skills/changelog-generator/scripts/commit_linter.py",
+      "sha256": "7d17097737410f45acedbf149341f6339c107281298241f23362122d199727de",
+      "source_git_blob_sha": "d7d8e300db7384d397511dd5e70d33e7ccd9b4bf",
+      "source_git_mode": "100755",
+      "bytes": 4013
+    },
+    {
+      "source_path": "engineering/skills/changelog-generator/scripts/generate_changelog.py",
+      "sha256": "9e13484ffd99eec5d1cce31aae41890f6e2088f4b3971b15fb639d67a1dca23c",
+      "source_git_blob_sha": "ce23f30db94cf5c4d343816cccf56066a2b1a925",
+      "source_git_mode": "100755",
+      "bytes": 7911
+    },
+    {
+      "source_path": "engineering/skills/changelog-generator/scripts/version_bumper.py",
+      "sha256": "1423be76d7376cee055ef47bcf6fd5f0f7d0b444e2f807cfb8dcc9dd11dddf11",
+      "source_git_blob_sha": "5cb1d51f84933162dafd2ec2d6c80a4601b3ad88",
+      "source_git_mode": "100644",
+      "bytes": 23293
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

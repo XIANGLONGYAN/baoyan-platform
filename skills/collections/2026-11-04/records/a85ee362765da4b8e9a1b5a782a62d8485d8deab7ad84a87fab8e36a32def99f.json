@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/test-prep/ielts-writing-task2/SKILL.md",
   "source_path": "skills/test-prep/ielts-writing-task2/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:41.921818+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.229858+00:00",
+  "source_git_blob_sha": "5a05236c142e8f8e2fd09a14e766a130e1ecd1fc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:41.921818+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "ielts-writing-task2",
-  "description": "Draft, analyse, score, and improve IELTS Academic or General Training Writing Task 2 essays (250-word minimum). Use this skill when the user shares a Task 2 prompt, wants a model essay, needs band-score feedback on their own essay, or asks about essay structure, argument development, thesis writing, or common Task 2 mistakes. Covers all Task 2 types: opinion/agree-disagree, discuss-both-views, advantages-disadvantages, problem-solution, two-part questions. Also use when the user asks about Task 2 vocabulary, paraphrasing, or how to avoid common errors. Task 2 carries more weight than Task 1 in the overall Writing band score.",
+  "description": "Draft, analyse, score, and improve IELTS Academic or General Training Writing Task 2 essays (250-word",
   "sha256": "476c80c3ab273ad8ff52218f3068146f799902c5ec5bb194b39beb62f7b4d960",
   "candidate_categories": [
     "application_writing",
@@ -31,5 +40,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

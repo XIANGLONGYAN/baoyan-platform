@@ -1,0 +1,52 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/skills_for_claude_web/product-feature-tech-design/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_for_claude_web/product-feature-tech-design/SKILL.md",
+  "source_path": "skills/skills_for_claude_web/product-feature-tech-design/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:38:51.564870+00:00",
+  "source_git_blob_sha": "10151af235b9d5c2deb44fb925b771d1df49412f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "product-feature-tech-design",
+  "description": "输入 PRD 文档（Markdown 或 PDF），以开发架构师的角色编写字段/接口级精度的功能设计文档（Functional/Technical Design Doc），以 Markdown 格式保存到当前项目 markdown/ 目录。这份文档是开发者、reviewer、测试者三方协作的唯一契约——三者互相隔离、不能看对方的产出物（测试者看不到代码，reviewer 不参与开发），所以必须把每个功能点写到可直接落地、可直接测试的精度：接口请求/响应字段、错误码、状态机、数据模型、异常边界场景都要明确。触发条件：用户提到\"功能设计文档\"、\"技术设计文档\"、\"tech design\"、\"functional design\"、\"从 PRD 生成设计文档\"、\"帮我把这份 PRD 转成开发文档\"、\"写一份给开发和测试用的设计文档\"、\"接口设计 + 验收标准\"，或者用户上传了一份 PRD 并希望进入开发落地阶段。即使用户只说\"基于这个 PRD 帮我写设计文档\"或\"把这个需求文档详细化成开发能直接看懂的文档\"，也应立即使用本 skill。不要将本 skill 与 write-prd/write-brd 混淆——那两个 skill 输出的是面向业务评审的需求文档（WHY/WHAT 层），本 skill 输出的是面向研发落地的技术设计文档（HOW 层，包含具体字段和契约），通常以 PRD 作为输入而非从零开始的 idea。",
+  "sha256": "1dd3e3f64fd33b39e230e5b6d381db8fb4cdd996948f282234c43d63c2a29d5d",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_for_claude_web/product-feature-tech-design/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills_for_claude_web/product-feature-tech-design/references/module-template.md",
+      "sha256": "30f7141fea7dc2418ce23b9dce20d5cca06a74cdab77a3a66c9b4b50550a474a",
+      "source_git_blob_sha": "5b9ea8016d8622675d2d389dd2ebc893f1503358",
+      "source_git_mode": "100644",
+      "bytes": 7540
+    },
+    {
+      "source_path": "skills/skills_for_claude_web/product-feature-tech-design/references/precision-rules.md",
+      "sha256": "756609dd57684c9aa7f3df2f0d64282026105531ef239451e55caa6d3673de40",
+      "source_git_blob_sha": "5581bd71d5f58d8376232cddab47dcd102e4f0a4",
+      "source_git_mode": "100644",
+      "bytes": 6053
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,210 @@
+{
+  "id": "zhubowen-bot/Guncat-Work-for-pc@5636bca5e05d8ab94a66bf5f8e9894a01437c54a:resources/skills/research-intelligence/SKILL.md",
+  "repository": "zhubowen-bot/Guncat-Work-for-pc",
+  "source_url": "https://github.com/zhubowen-bot/Guncat-Work-for-pc/blob/5636bca5e05d8ab94a66bf5f8e9894a01437c54a/resources/skills/research-intelligence/SKILL.md",
+  "source_path": "resources/skills/research-intelligence/SKILL.md",
+  "source_commit": "5636bca5e05d8ab94a66bf5f8e9894a01437c54a",
+  "retrieved_at": "2026-11-04T18:32:11.478811+00:00",
+  "source_git_blob_sha": "974e34297a0f36c8a5bb7dc0f1d8da1972a3c9c4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-intelligence",
+  "description": "【新增】主 Skill（路由入口）。用户请求需要联网检索、溯源、验证、调研、舆情、行业研究、模型评测或用户研究并产出分析/报告时，先加载本技能做意图判别与分支分流，再 load_skill 对应分支 Skill（research/sift/llm-eval/sentiment-tracker/industry-analysis/research-lineage-map/questionnaire）。涉及论文/学术写作与引用审计的任务，先转 academic-publishing。",
+  "sha256": "6d3a20f3c583651ed41d0154e13cc696b0fd4d7a9ff1f9d5d75f63871001fba2",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "resources/skills/research-intelligence/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zhubowen-bot/Guncat-Work-for-pc/5636bca5e05d/resources/skills/research-intelligence/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "resources/skills/research-intelligence/ROUTING.md",
+      "sha256": "75159ddca438d0e223e24622a15d5c90697d875451d80a7b46054df714aa933e",
+      "source_git_blob_sha": "80ed252758d0a05009ceddd0a2c2ca9ed9bbe07c",
+      "source_git_mode": "100644",
+      "bytes": 2573
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/industry-analysis/agents/openai.yaml",
+      "sha256": "c7b89b1a4e4c87714efcf6ac0719d30223c3048764cd6a618252f62254c4532f",
+      "source_git_blob_sha": "81d2896abbbfaf7ed7c5e405d19c9bdb4833e3cd",
+      "source_git_mode": "100644",
+      "bytes": 542
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/industry-analysis/references/analysis-framework.md",
+      "sha256": "6903e659759451cb67eaa4c3b6cbf3a4a76337e758734e749910dcaea0255b2b",
+      "source_git_blob_sha": "be270ebfa192ee7a846f5d0f2530a4a9cbc8015c",
+      "source_git_mode": "100644",
+      "bytes": 7599
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/industry-analysis/references/data-collection-protocol.md",
+      "sha256": "71b98f6c0d25af03965be52d5a196cb166d3009bafd08ec347965fbddba2ddf4",
+      "source_git_blob_sha": "de5e90fb0669b97b39d9d191e0fad17132237b91",
+      "source_git_mode": "100644",
+      "bytes": 10190
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/industry-analysis/references/data-grading-and-citation.md",
+      "sha256": "b665e70a8d0e5a0144a83cf3ad0e17d777a011f56fd44105f2db24bbe1c27160",
+      "source_git_blob_sha": "53f722f11fe6ccc04a466f9cecae30bc67295c4d",
+      "source_git_mode": "100644",
+      "bytes": 16630
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/industry-analysis/references/industry-structure-playbooks.md",
+      "sha256": "4067003f3335c55e4ef44b0e86fe6925ffe0a2322d7cc40a3a717969fad69fe7",
+      "source_git_blob_sha": "d2ccb436e06796967f0e502c9dcfe979cfae17b8",
+      "source_git_mode": "100644",
+      "bytes": 6307
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/industry-analysis/references/insight-spine.md",
+      "sha256": "462bef5965f0e81c3a9ff25a0d68fe89547e8e210369e4d01e15fe1067609eb2",
+      "source_git_blob_sha": "644c00a5b1921355bcdd2df1c8c9aef9b9d49506",
+      "source_git_mode": "100644",
+      "bytes": 6969
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/industry-analysis/references/lark-doc-report-standard.md",
+      "sha256": "64d429caf514aaa33f60f87c6d3e020b45ddad29f2608409fe117fe5cf64ef54",
+      "source_git_blob_sha": "021c9b8115b040f994c6e56a315fa4ab6bfd89fb",
+      "source_git_mode": "100644",
+      "bytes": 7670
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/industry-analysis/references/report-finalization.md",
+      "sha256": "bf8a7842a9d2b3a53c436c21d1925c4351527b5bc45f376097e02165b28043ad",
+      "source_git_blob_sha": "722c169adec6c14fc17a976a186c08bc46e894c0",
+      "source_git_mode": "100644",
+      "bytes": 23352
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/industry-analysis/references/task-router.md",
+      "sha256": "0e8d2b28e008baf00b5472926722d168ee586961bdbe1884ce1805a5c9195542",
+      "source_git_blob_sha": "dde9312b20e0166d1b71d3c7ec702db6eb773bb1",
+      "source_git_mode": "100644",
+      "bytes": 5680
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/llm-eval/reference/capability-alignment.md",
+      "sha256": "eb88496a943049952b55aad6810e20156a371b22b84517983ba29f7cec712cc1",
+      "source_git_blob_sha": "1087416cf59e6ad8b4e1e0ade51292de45140cad",
+      "source_git_mode": "100644",
+      "bytes": 30167
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/llm-eval/reference/output-checklist.md",
+      "sha256": "ec796e34790a6b60c7cd063e29f0335fac4ae14bfeb88ecf191615aa89e8e253",
+      "source_git_blob_sha": "831693278e804b1b5ed7818a4265ac4257262650",
+      "source_git_mode": "100644",
+      "bytes": 10574
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/questionnaire/CHANGELOG.md",
+      "sha256": "531b69144ddcddf06c292a95851eb7319d3518335dfe097638863ac973fa050f",
+      "source_git_blob_sha": "70fe79a953ba504e8d32cf238e9340fa61e77204",
+      "source_git_mode": "100644",
+      "bytes": 2033
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/questionnaire/references/m1-questionnaire-design.md",
+      "sha256": "443af3263cdeddd1aac73fee4960affaabd3c26036e1dde4694563c5d4af1c99",
+      "source_git_blob_sha": "26ededed2b1d52448e907ade23dad94102c650ff",
+      "source_git_mode": "100644",
+      "bytes": 11974
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/questionnaire/references/m2-interview-outline.md",
+      "sha256": "a3c9109558aeef9b7985e37c8b1e4702279f5518b0f0d6cb6c6df637d026a076",
+      "source_git_blob_sha": "ab67b8115aa5e5c8b9fa76d34b6212d2c31c099c",
+      "source_git_mode": "100644",
+      "bytes": 8963
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/questionnaire/references/m3-verbatim-tagging.md",
+      "sha256": "5e163b7e447517be53b4f02ceade64820f24b65d36deba5edbcbb4b80ab5777b",
+      "source_git_blob_sha": "f0517ae985dcaeaf1452aab938e691e1acfd7a24",
+      "source_git_mode": "100644",
+      "bytes": 6716
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/questionnaire/references/m4-quantitative-analysis.md",
+      "sha256": "8676db8fc19670a66669a841a252f7af21b3d1d70f968c52f3a693bd1782feaa",
+      "source_git_blob_sha": "2900aae9161a236142d68eb73d33338509ef6433",
+      "source_git_mode": "100644",
+      "bytes": 10388
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/research-lineage-map/references/mermaid-patterns.md",
+      "sha256": "260b7e8361aa794d2e9ee9dc75afb38ba83d88545f16169f6e580f88c3539eed",
+      "source_git_blob_sha": "593c77817039164bbb0bd87e5fb22d5543be52c5",
+      "source_git_mode": "100644",
+      "bytes": 5696
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/research-lineage-map/references/output-template.md",
+      "sha256": "e1a823fcab6e9ed2c45a7ba35af9cf561bf374980612b181561ea1b9b9c421c8",
+      "source_git_blob_sha": "3c1cc90156d1cd19d53e8b8729dac6bdbd447b79",
+      "source_git_mode": "100644",
+      "bytes": 4915
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/research/reference/report-template.md",
+      "sha256": "016949a1d898c68b183b06ab5b1a3e1243c1ebdc7d17cd6713873a7194993087",
+      "source_git_blob_sha": "458afeaa859aa1991cb2da43259e1fe8378e7945",
+      "source_git_mode": "100644",
+      "bytes": 2319
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/sentiment-tracker/agents/openai.yaml",
+      "sha256": "ccbcd31d7e156507ec36ae7c1c9136ed25dbe44157aec15eb42f2032abfe8944",
+      "source_git_blob_sha": "49f85777b86a7ebd7fa1e7e6117d01cdf4e9893c",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/sentiment-tracker/references/evaluation-set.md",
+      "sha256": "12723fb427c0322dc96c3e9b6410e812df183880fa03322bbfcf58284d8a695c",
+      "source_git_blob_sha": "28209502c6892b92e46f2cd08790bc5d94eef55a",
+      "source_git_mode": "100644",
+      "bytes": 10070
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/sentiment-tracker/references/twitter-guide.md",
+      "sha256": "df2e36460651db229cee4641c7ce2bd56ebae8c86988ce036014f01da654db08",
+      "source_git_blob_sha": "930d421e8c73d326dac2a0a55affcc4105de9e1d",
+      "source_git_mode": "100644",
+      "bytes": 2187
+    },
+    {
+      "source_path": "resources/skills/research-intelligence/sentiment-tracker/references/weibo-guide.md",
+      "sha256": "d07bd3a3677edae9bfec8db11046508e6ca51c7c00295265b823908d46488797",
+      "source_git_blob_sha": "d9f8d2197e19d4b599f8db00f882cc25cca579ce",
+      "source_git_mode": "100644",
+      "bytes": 3188
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

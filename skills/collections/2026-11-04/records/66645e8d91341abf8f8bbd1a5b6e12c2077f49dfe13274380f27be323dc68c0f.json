@@ -1,0 +1,114 @@
+{
+  "id": "ShaishavMaisuria/research-paper-lifecycle-skills@cf30d6452cc6fd0570dd760eb65696f4a3485398:skills/find-papers/SKILL.md",
+  "repository": "ShaishavMaisuria/research-paper-lifecycle-skills",
+  "source_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/find-papers/SKILL.md",
+  "source_path": "skills/find-papers/SKILL.md",
+  "source_commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+  "retrieved_at": "2026-11-04T15:26:24.309639+00:00",
+  "source_git_blob_sha": "3c86736167ffeb97b21a0d63928ae0b322beacf9",
+  "source_git_mode": "100644",
+  "stars_at_collection": 59,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "find-papers",
+  "description": "Searches scholarly literature with zero API keys across DBLP, Crossref, Semantic Scholar, and arXiv. Use when the user wants to find papers, search the literature, list a conference's proceedings (e.g. \"all SIGSPATIAL 2025 papers\"), survey related work on a topic, look up papers by author/venue/year, get DOIs or citation counts, or check recent arXiv preprints. Ships a venue-alias table that solves cross-API venue naming (DBLP \"conf/gis\" vs Semantic Scholar \"SIGSPATIAL/GIS\" vs Crossref proceedings titles) plus polite, cached, 429-resilient search scripts. Trigger words - find papers, literature search, related work, proceedings, DBLP, Crossref, Semantic Scholar, arXiv, citation count, DOI lookup, venue search.",
+  "sha256": "abe1168000cad23f39b0e7120fb7e9de5dd7508c22847524a32f46be6b16722d",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShaishavMaisuria/research-paper-lifecycle-skills/cf30d6452cc6/skills/find-papers/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/find-papers/references/api-notes.md",
+      "sha256": "f8f688729fe02c83d4794b78b0a701591a9b05299b46d741558700cc95faa392",
+      "source_git_blob_sha": "4ee0032ed6e8a8171b6317a217cb57e8c0168670",
+      "source_git_mode": "100644",
+      "bytes": 15621
+    },
+    {
+      "source_path": "skills/find-papers/references/citation-graph-expansion.md",
+      "sha256": "2d12ef05eae797eb7b73b9e576020176b42c38dc0b23320a11fc4d9fbc5730ed",
+      "source_git_blob_sha": "1d2aef578801035a7b1f89aa3fbbea918ed52eb2",
+      "source_git_mode": "100644",
+      "bytes": 8905
+    },
+    {
+      "source_path": "skills/find-papers/references/venue-aliases.md",
+      "sha256": "b7987aa2540b2f645ffe6d63157ecf1c201abf1f5dde88ce6ed43a93a56d444b",
+      "source_git_blob_sha": "c4d39f5994fc271dfdaa6641f32d80b2ff925e6d",
+      "source_git_mode": "100644",
+      "bytes": 11371
+    },
+    {
+      "source_path": "skills/find-papers/scripts/arxiv_search.py",
+      "sha256": "b5df086a70864b172eaddade42f503fcf23b523908bc7c9607e70cf2e462488e",
+      "source_git_blob_sha": "f40acc8a0cac0c766e59ce22fcd6303582312c84",
+      "source_git_mode": "100644",
+      "bytes": 6318
+    },
+    {
+      "source_path": "skills/find-papers/scripts/citation_graph.py",
+      "sha256": "ce3ef889e9be3c989f6a1dedea361690003cc5122df5616fef14378e0e2284bb",
+      "source_git_blob_sha": "bddd36a672c36f5557419b566d067b0f4a2be053",
+      "source_git_mode": "100644",
+      "bytes": 14279
+    },
+    {
+      "source_path": "skills/find-papers/scripts/crossref_search.py",
+      "sha256": "819a9c81abbdd71abe097a75c94044e3b0310bdfa116eb8088fb378603ecb194",
+      "source_git_blob_sha": "e034d3155148f51675d09c8d05a5ff7f2e013c3d",
+      "source_git_mode": "100644",
+      "bytes": 5233
+    },
+    {
+      "source_path": "skills/find-papers/scripts/dblp_search.py",
+      "sha256": "31a37961ad20d72526df226104cb425703494c4e97042ba092c6b9e565ac0992",
+      "source_git_blob_sha": "9ab90fb4a8cd8457491834ae13e2de658d90c4b4",
+      "source_git_mode": "100644",
+      "bytes": 7256
+    },
+    {
+      "source_path": "skills/find-papers/scripts/polite_http.py",
+      "sha256": "eff633c1219f5878c24896191aca9ab09ab991746c85d929dcc80d4f557e089d",
+      "source_git_blob_sha": "04d3c4142da5fd1a8adf784373242c71f03b7b73",
+      "source_git_mode": "100644",
+      "bytes": 13091
+    },
+    {
+      "source_path": "skills/find-papers/scripts/resolve_canonical.py",
+      "sha256": "09a901ed116c7102e3d8b7676b4a4f6a2df3911d15b5c6fd475a061d0211031c",
+      "source_git_blob_sha": "c5e40edc279cdc5e2448fd5d730e47863590275b",
+      "source_git_mode": "100644",
+      "bytes": 17967
+    },
+    {
+      "source_path": "skills/find-papers/scripts/resolve_papers.py",
+      "sha256": "751c0b8ccee9c75f3448fcea89b7171f8dff627a3bfa849e9f10dcce0450b890",
+      "source_git_blob_sha": "bd91d70ec05f8366cfbcb20945e61c384cf2abf1",
+      "source_git_mode": "100644",
+      "bytes": 22592
+    },
+    {
+      "source_path": "skills/find-papers/scripts/s2_search.py",
+      "sha256": "907f3c28bcca285cc49473b4eacd3968563d8e16212db74f1afe953e899f9b29",
+      "source_git_blob_sha": "ce5283d69e77a58efb07553591f35c3a83137085",
+      "source_git_mode": "100644",
+      "bytes": 6473
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

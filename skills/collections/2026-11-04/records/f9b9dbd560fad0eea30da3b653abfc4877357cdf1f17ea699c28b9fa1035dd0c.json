@@ -1,0 +1,58 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/ai-research/optimization-flash-attention/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/ai-research/optimization-flash-attention/SKILL.md",
+  "source_path": "cli-tool/components/skills/ai-research/optimization-flash-attention/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T14:42:51.020364+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "optimization-flash-attention",
+  "description": "Optimizes transformer attention with Flash Attention for 2-4x speedup and 10-20x memory reduction. Use when training/running transformers with long sequences (>512 tokens), encountering GPU memory issues with attention, or need faster inference. Supports PyTorch native SDPA, flash-attn library, H100 FP8, and sliding window attention.",
+  "sha256": "f9879c089dd346c2673008ae140e4ab453369d98869ba7188b023101e279a8a8",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/ai-research/optimization-flash-attention/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/ai-research/optimization-flash-attention/references/benchmarks.md",
+      "sha256": "264ff3060af824c32f7a6e3c0e0208c38646c728b2292fb35ede923a38d60b6b"
+    },
+    {
+      "source_path": "cli-tool/components/skills/ai-research/optimization-flash-attention/references/transformers-integration.md",
+      "sha256": "89ebe8e20756ee218103a1144d4682e960a0faa07870c2588530bc8d26c441a1"
+    }
+  ],
+  "source_git_blob_sha": "ba13b7e810020c5a4d8a08b933b68bf21c36d201",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

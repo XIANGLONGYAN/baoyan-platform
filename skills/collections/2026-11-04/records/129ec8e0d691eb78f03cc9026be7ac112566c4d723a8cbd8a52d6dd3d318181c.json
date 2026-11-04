@@ -1,0 +1,104 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Other/paper-tweet-generator/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Other/paper-tweet-generator/SKILL.md",
+  "source_path": "scientific-skills/Other/paper-tweet-generator/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T17:21:38.721021+00:00",
+  "source_git_blob_sha": "6dc9f16015510486afb898e6bd10c99d5a974ca4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-tweet-generator",
+  "description": "Generates a structured reading tweet from an academic paper (PDF, Word, or Text), highlighting specific product advantages. Use when the user wants to turn a document into a social media post or reading summary.",
+  "sha256": "043ab7f755544bc020c4924943dff248dc25a6ca67834af0408b2546e8aaff45",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Other/paper-tweet-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Other/paper-tweet-generator/check_pdf.py",
+      "sha256": "baf6906954961f71b21186becb7e08c995bbbbe6465905249d6fec773303c707",
+      "source_git_blob_sha": "b39cb0cc24c7749254d674b55d93e85781d31c89",
+      "source_git_mode": "100644",
+      "bytes": 866
+    },
+    {
+      "source_path": "scientific-skills/Other/paper-tweet-generator/extract_partial.py",
+      "sha256": "8107410196e4ba4ba299331933ab5844c901a1d4bf0c940558cf522bd6e8546b",
+      "source_git_blob_sha": "4a7c33050389fddcc5608dd81c3293839dbf2c3d",
+      "source_git_mode": "100644",
+      "bytes": 951
+    },
+    {
+      "source_path": "scientific-skills/Other/paper-tweet-generator/extract_temp.py",
+      "sha256": "268c45904de5d0995ae6858ce01dd44a9aa40eca0b03d5cb6d2e34f52bb56b0c",
+      "source_git_blob_sha": "9d20a2ad597b2b6dabd9b629f474a4c9bc99af05",
+      "source_git_mode": "100644",
+      "bytes": 873
+    },
+    {
+      "source_path": "scientific-skills/Other/paper-tweet-generator/extract_to_file.py",
+      "sha256": "772c8fe08843410c06ed6d26a80ed2828780381fdfbbcc8cf0b07a4ae64c241e",
+      "source_git_blob_sha": "eb93b672fa5dddca26c0538ee4015f0bc3a9e1ce",
+      "source_git_mode": "100644",
+      "bytes": 1186
+    },
+    {
+      "source_path": "scientific-skills/Other/paper-tweet-generator/extracted_text.txt",
+      "sha256": "adcc0b3872cbf27805de5146009c3d3d078b4394d86f76012d63546649c95b3c",
+      "source_git_blob_sha": "26184ba32e6b70402516602c3f31ee559ed4a917",
+      "source_git_mode": "100644",
+      "bytes": 164512
+    },
+    {
+      "source_path": "scientific-skills/Other/paper-tweet-generator/paper-tweet-generator_audit_result_v2.json",
+      "sha256": "b341365845442a9f3e59916f3babd0b6ebaa12500f2fc991d4f0e9534117d658",
+      "source_git_blob_sha": "cd354f2fa41b8ccdab4c048dd5dda2c6f6fbb0d1",
+      "source_git_mode": "100644",
+      "bytes": 11382
+    },
+    {
+      "source_path": "scientific-skills/Other/paper-tweet-generator/references/prompt_templates.md",
+      "sha256": "3ec04ea11ad8b2b21957da34daf01d50acedd932c105ab77294db3017663c96b",
+      "source_git_blob_sha": "dcd3f7140ac8ec4e21458a8cd6d75257b65604cc",
+      "source_git_mode": "100644",
+      "bytes": 1968
+    },
+    {
+      "source_path": "scientific-skills/Other/paper-tweet-generator/scripts/extract_pdf.py",
+      "sha256": "abf607e6cee215e511507844eecf7b111124ab7a2a054575f9200ae6126a88a5",
+      "source_git_blob_sha": "052bed792ba3af33e52dd3069f3210518d782f22",
+      "source_git_mode": "100644",
+      "bytes": 633
+    },
+    {
+      "source_path": "scientific-skills/Other/paper-tweet-generator/scripts/extract_text.py",
+      "sha256": "6d28b585a4c7d6254c7ec51dbd92d80cd475e3e8d48d34944d2ecb17362626c5",
+      "source_git_blob_sha": "143bf72f09da905b153b2e5b5ae239606bda31bd",
+      "source_git_mode": "100644",
+      "bytes": 3241
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

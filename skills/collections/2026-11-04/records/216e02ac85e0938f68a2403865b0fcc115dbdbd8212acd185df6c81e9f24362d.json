@@ -1,0 +1,374 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-stock-screening/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-stock-screening/SKILL.md",
+  "source_path": "skills/doubao-stock-screening/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:28:19.875038+00:00",
+  "source_git_blob_sha": "a52aaefac4e668f42d22f0fd491da02cab22677b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "doubao-stock-screening",
+  "description": "用于 A 股、港股、美股及其他股票市场的股票筛选、候选股构建、指定股票比较、行业筛选、主题概念筛选、产业链环节筛选、策略风格筛选和龙头识别。适用于用户要求找股票、筛股票池、比较指定股票、识别行业或主题龙头、按市场/行业/主题/产业链/投资风格/透明指标排序候选标的等场景。强调动态检索、权威信源、业务证据验证、透明分组和可解释结论；禁止隐藏评分、不可解释排名和确定性投资建议。",
+  "sha256": "13ac0285c80fa68e954c975daa3aa49635f7c9d49d5ed03aa3f005cc463d40f0",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-stock-screening/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-stock-screening/config/tool-routing.json",
+      "sha256": "241f93e359f9e1f24316fd07502c8aeb420ea1387bdbbc6d13f9bec3cc398339",
+      "source_git_blob_sha": "d836820db98248dd13f9935e4c6135788acb0ccb",
+      "source_git_mode": "100644",
+      "bytes": 3266
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/playbooks/direct-stock-screening.md",
+      "sha256": "e7f74d18e359d6d9f727fb6b770cd81c62b9fe3681134a03e95e9fe28db34c5d",
+      "source_git_blob_sha": "5e3b98707729af61e22a8a8889d055580bd016b1",
+      "source_git_mode": "100644",
+      "bytes": 7461
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/playbooks/evidence-conflict-resolution.md",
+      "sha256": "f511c135eb94c25f8a552e453abc1ccf33b7276f648eb9938cf9bfe805b61205",
+      "source_git_blob_sha": "51b974bd974e886ea7c10523b1ba2e603a4bcd4f",
+      "source_git_mode": "100644",
+      "bytes": 5176
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/playbooks/historical-theme-event-check.md",
+      "sha256": "899b676bd07b64bec7b788857a16cc7ed1a4018712eb08201034d12c69d5a629",
+      "source_git_blob_sha": "abc6e34578cafdbea6fc58d69ee37df45c1f1e9d",
+      "source_git_mode": "100644",
+      "bytes": 4998
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/playbooks/industry-discovery.md",
+      "sha256": "54df5b3943b84f1b226c8b69f5de82005b534a98d557a6c74ef69a96e1278e2d",
+      "source_git_blob_sha": "bb912cb1bac93e8b762a1c0b4bc036c51d75e586",
+      "source_git_mode": "100644",
+      "bytes": 3595
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/playbooks/industry-screening.md",
+      "sha256": "2729c72d6ed7ad1c9858687a119fd4392b91af55395755394e900ca8117b87b7",
+      "source_git_blob_sha": "09b8f71575632f6c1a5f25211cd4b41ed49ab7e7",
+      "source_git_mode": "100644",
+      "bytes": 8856
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/playbooks/leader-identification.md",
+      "sha256": "cf9d081e6f2502575ef227700b023b70efe45ac90323db1a6b00e4681ef04e3d",
+      "source_git_blob_sha": "eb1867c536afcdb32767ed8edf5c8c8aa2a6d461",
+      "source_git_mode": "100644",
+      "bytes": 9950
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/playbooks/stock-comparison.md",
+      "sha256": "83dfde0c424a9c87f84064b62e634f4f7b73237ab16b95e51eaa566ae638f999",
+      "source_git_blob_sha": "ca950cb3951ffb0c8a0d05e9f37079098cbbb85b",
+      "source_git_mode": "100644",
+      "bytes": 7205
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/playbooks/strategy-screening.md",
+      "sha256": "7e5a7c4554d56f1860eff7ec633aab65e30874a9fa986a34a064185111d7685c",
+      "source_git_blob_sha": "4e9566541eba8b53367546339427896447d55510",
+      "source_git_mode": "100644",
+      "bytes": 6623
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/playbooks/supply-chain-screening.md",
+      "sha256": "61d57bb42b9f928744762fbea29aab405c075240d3d44873eb380161cee6915d",
+      "source_git_blob_sha": "1ca9aea8f65bceceabc2f9b5b730df6589b7744a",
+      "source_git_mode": "100644",
+      "bytes": 11903
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/playbooks/theme-screening.md",
+      "sha256": "276b1031e7c4bae0ea37ce0e6ea74b1458fb48a2bf3f48a74a74326a4bd8b6d3",
+      "source_git_blob_sha": "dda36ee5085cac35e48837ce376b3e31f426a1f0",
+      "source_git_mode": "100644",
+      "bytes": 11596
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/broker-research-usage.md",
+      "sha256": "5cc97ec00668b94bc3094a49e49ee17ae10ee86a913d0c263dba4941b540ab73",
+      "source_git_blob_sha": "ac1036ab64c3b07dad3fef38940f871174a8a9f4",
+      "source_git_mode": "100644",
+      "bytes": 7843
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/company-analysis-dimensions.md",
+      "sha256": "bccb057137c1b1ac2e14a41efec2fbc0fb9747237a663677cca83bc913821a5b",
+      "source_git_blob_sha": "94c7d621fcf58a49bfce29f2626cad0448dbc217",
+      "source_git_mode": "100644",
+      "bytes": 4832
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/conclusion-language.md",
+      "sha256": "52a1129caa9c08b35d4bfa71a5737e588f221422b5383ef50dab05d623a6589d",
+      "source_git_blob_sha": "858a6be2bf463c8ffcce86528ae4a617591047e0",
+      "source_git_mode": "100644",
+      "bytes": 962
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/data-freshness-and-conflicts.md",
+      "sha256": "7aa9d3c4c73dad98e4c48fc252ddfba910cd1c9fd9a5eeffbccfecb81760f395",
+      "source_git_blob_sha": "6234bea0436a94a46ceba7f6e11b05775037a7c4",
+      "source_git_mode": "100644",
+      "bytes": 6674
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/delivery-workflow.md",
+      "sha256": "c4b200f6c63865f720a48429510660172fd2a33ffc4fda9002c43c0a1fcf1656",
+      "source_git_blob_sha": "30555cc455ad8ba316f65c4318344aa69bafefb4",
+      "source_git_mode": "100644",
+      "bytes": 4980
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/evidence-grading-and-citation.md",
+      "sha256": "8a1e9b8214328edc87bf7ee82a01878a6f624cf81d9e409daf500eb02ef10976",
+      "source_git_blob_sha": "e95eaae6c5f85f629f90cce45ebaac46aa3978f9",
+      "source_git_mode": "100644",
+      "bytes": 3300
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/evidence-sources.md",
+      "sha256": "ea8241efd27226910769d784a96bb01f9ddfb6a09244622b66e36abd349280d9",
+      "source_git_blob_sha": "4117347e3e5424ff314feecfeff3229135b0a81f",
+      "source_git_mode": "100644",
+      "bytes": 2743
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/formal-report-execution-contract.md",
+      "sha256": "ae59430bea004cde13cc86e9f6e679f67db96679cf7e14f9659e2e4eea8b0e50",
+      "source_git_blob_sha": "477c97195a5e7eb5bfefe301f34b40328dff314f",
+      "source_git_mode": "100644",
+      "bytes": 11544
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/industry-theme-taxonomy.md",
+      "sha256": "33116e8b2868d391eaeb8be26699715e19c9edf8c69fbbb12722dab17b2e3a91",
+      "source_git_blob_sha": "18cbb6fbc120111c59091ba95740380de0b94fb6",
+      "source_git_mode": "100644",
+      "bytes": 5756
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/market-and-time-conventions.md",
+      "sha256": "8123288ada24aafa22a0786a11acbcef87cb70d25f1859fc30fbeba1ab2d0fdb",
+      "source_git_blob_sha": "0b9edd7e7162bdd082d5c105e6e2c5f061333a78",
+      "source_git_mode": "100644",
+      "bytes": 1324
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/market-data-completeness-rules.md",
+      "sha256": "838f6092065bca516fda47f898ec0fd98e46c2aa9d5a3c4951876442e85b5512",
+      "source_git_blob_sha": "5ef4e08a24cc66fd55db7b56b123c99e082f5096",
+      "source_git_mode": "100644",
+      "bytes": 6528
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/metric-definitions.md",
+      "sha256": "6ce5f8c3ce50769f0c2fed1de2fc4b1cb33a7b516dc1fc9006bdd3e64e8bf123",
+      "source_git_blob_sha": "e9e9bcfbf21dcd0b982f562a87140bd4edae0a7f",
+      "source_git_mode": "100644",
+      "bytes": 10312
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/report-quality-gate.md",
+      "sha256": "4dd3cb0483844fddb9a65b741ff45fa5b1998cb7f52da7174086b151e962e1bc",
+      "source_git_blob_sha": "a4d71df7b67c1201d24ca0e3a259b116b653f560",
+      "source_git_mode": "100644",
+      "bytes": 8860
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/research-depth-rules.md",
+      "sha256": "ca79091282348ca3f18d4128e8ef9c26e309148f0d22127bb380c0a20b505e3c",
+      "source_git_blob_sha": "d7f2601393b5b14c2bbd4193a707872dc184176c",
+      "source_git_mode": "100644",
+      "bytes": 13957
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/retrieval-budget-and-stop-rules.md",
+      "sha256": "6964101bafbbd37d24bf3c7f3f4a829f1c588728a9d50cc58fdc1acbf725d938",
+      "source_git_blob_sha": "9097ce5a97a31407347b2d632e6d9ad84b217fff",
+      "source_git_mode": "100644",
+      "bytes": 4580
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/risk-handling.md",
+      "sha256": "b9a0e060f027e8c88ad7ad7ecc0bc4cc3aba96843e85d77a3bde2bf8b660858d",
+      "source_git_blob_sha": "014aeffb349808b98490cc98b0ac1ea1babe9d29",
+      "source_git_mode": "100644",
+      "bytes": 5948
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/scope-context-rules.md",
+      "sha256": "6c4d188a30e52e955a0c75b5a0c107dcc13d37b8f8578a02efe5899810560959",
+      "source_git_blob_sha": "f254c0f1096c3ee7991b5c015759624a3bf11fcc",
+      "source_git_mode": "100644",
+      "bytes": 5144
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/screening-and-ranking-rules.md",
+      "sha256": "c0258e5411f165b55801e6f0df3c56fb933cc49cbf4a22a083ff8178a3932057",
+      "source_git_blob_sha": "1a0248d6f4cfa5fc7265b73e309cd7c418faa1cf",
+      "source_git_mode": "100644",
+      "bytes": 1458
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/strategy-factor-library.md",
+      "sha256": "c2ce297b52bd576860045013c3d6bbc62a14ce372adcefd297fba86275ed25d4",
+      "source_git_blob_sha": "5870c28b6338bbc40d554b75992a57f396c84238",
+      "source_git_mode": "100644",
+      "bytes": 11095
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/task-routing.md",
+      "sha256": "3bdf95184f7d635c461443f6c4aafbcf3916bdcbb88a93fa1679937e41c84545",
+      "source_git_blob_sha": "86330f9c96f857d050bff62047ee7f706e7724b6",
+      "source_git_mode": "100644",
+      "bytes": 2641
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/user-constraints.md",
+      "sha256": "604acef608ebaf4080a0dcc25ad4bb71347acbf6e5e2c42ca604e1452f82ad44",
+      "source_git_blob_sha": "61ceb4d39d8a2dbca02eb4f5d29a1fbf291458df",
+      "source_git_mode": "100644",
+      "bytes": 1433
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/references/visualization-rules.md",
+      "sha256": "c289e9338ede606fcccbf07be8152de0ed2691f0b1b2bc9d24b7b39bcbe6e30e",
+      "source_git_blob_sha": "ab86adaf52bda735b71b793211cbb0a4e18a63fb",
+      "source_git_mode": "100644",
+      "bytes": 7600
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/candidate-facts-table.md",
+      "sha256": "1ae323d56f22a0c1db43087939074fc6418691cc9cad58b973cd408e79e57575",
+      "source_git_blob_sha": "844683d1f2920255cae4cb0562335763a089f39f",
+      "source_git_mode": "100644",
+      "bytes": 2546
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/direct-stock-screening.md",
+      "sha256": "d691fe91b84c0c729530e5f3d8972258fdf73585472db69194ea451d5f36e392",
+      "source_git_blob_sha": "87405e0727baf5dd444fc1d02c153f780e5d6621",
+      "source_git_mode": "100644",
+      "bytes": 4014
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/event-timeline.md",
+      "sha256": "7e9f9e679a114c60bef2e0c21bad49575ee69658c652cc0f2d86d086b0cb7b82",
+      "source_git_blob_sha": "607d3dcdf312ea8879c4678c730ff7f2cda659da",
+      "source_git_mode": "100644",
+      "bytes": 497
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/evidence-table.md",
+      "sha256": "3e87f954ec1c8402454d390ac6c2158cbd51757a2554319edb579d3ad560f97b",
+      "source_git_blob_sha": "f52792bd9a335243504a26d7a930ca0f641909a8",
+      "source_git_mode": "100644",
+      "bytes": 500
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/industry-discovery.md",
+      "sha256": "83d756a0f0ede46d45517df82862013fe0ef703375f2de2833659b6549df9d61",
+      "source_git_blob_sha": "02ffebcacb5fd563623ee947384b1b471e98c03f",
+      "source_git_mode": "100644",
+      "bytes": 1703
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/industry-screening.md",
+      "sha256": "f96dcbb04bae48d26c42d1f934395e97d52fdf47028c708cce3e1c93f2e8c050",
+      "source_git_blob_sha": "c9f2000dd649043cce66bfceb14ecef3de22d0b2",
+      "source_git_mode": "100644",
+      "bytes": 4596
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/key-company-card.md",
+      "sha256": "fcb21674eb0c7e8fef60bda749375ceac90410030ea9130d96831bf083fef4af",
+      "source_git_blob_sha": "86fa5d4709fcd65ad8862f530b8f13d977e916f9",
+      "source_git_mode": "100644",
+      "bytes": 3860
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/leader-identification.md",
+      "sha256": "1b420f52eea7d13481b81a39bf2dd6f74964768c3f7b27de215b1eacf26e1794",
+      "source_git_blob_sha": "125cd20142bd51e0f79a6cbae90e60bd20f5513f",
+      "source_git_mode": "100644",
+      "bytes": 4957
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/market-valuation-table.md",
+      "sha256": "0e90395c9efbeafd8b47b0b03463da10484653c1f21534fed508a09fb699e543",
+      "source_git_blob_sha": "e5bf5d3cdea0ef275cc1517ba30fcacd4c762dfc",
+      "source_git_mode": "100644",
+      "bytes": 3297
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/standard-response.md",
+      "sha256": "a2ad0510c7a6e33b3dcd372f7818da37251a59bf153b9f2fcab948f4b9f3b0ce",
+      "source_git_blob_sha": "998c2217dda53150ef564fe2cbc8f8e7107a2f65",
+      "source_git_mode": "100644",
+      "bytes": 4726
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/stock-comparison.md",
+      "sha256": "d4a449e8057d11173d7a30c74fa1ce45d788aac8c8f1311b07951a7c92c7a292",
+      "source_git_blob_sha": "e2064eb724211644c8af8b1042999ff4b32bf1bf",
+      "source_git_mode": "100644",
+      "bytes": 3794
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/stock-screening-report.md",
+      "sha256": "24bec687077904a802ec9e832bc407694492f2ad28fe88cbb9558cdd313f30b8",
+      "source_git_blob_sha": "6b51bebeee6480de9085e41b17375a097ea51f42",
+      "source_git_mode": "100644",
+      "bytes": 10929
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/strategy-screening.md",
+      "sha256": "c5f1a13b2830c66eb68318a19b0bd4d0ea825b29a082b2cc277e0962c87e12fd",
+      "source_git_blob_sha": "4cd08794408040c9f716f6ae07bdfde3577bfda0",
+      "source_git_mode": "100644",
+      "bytes": 4465
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/supply-chain-screening.md",
+      "sha256": "1e7823dc873601a254e0514154df0166229ecdc8d535623a1a8afca52f0bc675",
+      "source_git_blob_sha": "8f9615487d43c6678a4258b93de2df463d46fb3a",
+      "source_git_mode": "100644",
+      "bytes": 6078
+    },
+    {
+      "source_path": "skills/doubao-stock-screening/templates/theme-screening.md",
+      "sha256": "64fc5eea0e39ee867fb170e7f558d7e8ed80d481f857fc33b7e464438b73dddf",
+      "source_git_blob_sha": "c848c0b496b48bb18628010c4caaf051d33b0be6",
+      "source_git_mode": "100644",
+      "bytes": 6510
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

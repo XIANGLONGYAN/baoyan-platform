@@ -1,0 +1,87 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/domain-specific/alterlab-cirq/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/domain-specific/alterlab-cirq/SKILL.md",
+  "source_path": "skills/domain-specific/alterlab-cirq/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:48:01.123164+00:00",
+  "source_git_blob_sha": "dd1c48dcbb85060f4c6809f036335a71b4420f5c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-cirq",
+  "description": "Builds, simulates, and runs quantum circuits with Cirq, Google Quantum AI's framework for NISQ hardware, noise-aware low-level circuit design, and noise characterization. Use when targeting Google Quantum AI processors or their Quantum Virtual Machine models (Willow, Sycamore-class Rainbow/Weber), IonQ/AQT/Pasqal via Cirq plugins, designing noise-aware NISQ circuits, or running characterization experiments (randomized benchmarking, XEB). For IBM Quantum hardware and Qiskit Runtime prefer alterlab-qiskit; for gradient-trained quantum ML and hybrid quantum-classical models prefer alterlab-pennylane; for open-system Lindblad/master-equation dynamics prefer alterlab-qutip. Part of the AlterLab Academic Skills suite.",
+  "sha256": "b14da2e337cae11435ed101b47dae5ce6040f840288955050996f2ce5a67c636",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/domain-specific/alterlab-cirq/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/domain-specific/alterlab-cirq/evals/evals.json",
+      "sha256": "ce7fe963bc646a35914c7bab823a6b388b07d49ccd248575d962234cd5a7309d",
+      "source_git_blob_sha": "7177777f249076515fe43c5b6b8a7178fbd468b5",
+      "source_git_mode": "100644",
+      "bytes": 5396
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-cirq/references/building.md",
+      "sha256": "6d8d6ef3888639670b3ab664faf1c26cd604cc093ce514aabf3780c3c84a250f",
+      "source_git_blob_sha": "26afb7e2a620c7f038b0b8d8d18144737944e1be",
+      "source_git_mode": "100644",
+      "bytes": 6051
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-cirq/references/experiments.md",
+      "sha256": "90a490240dfcf75fa6b3a2d94dbd6ab83b869162f9dd1534eae7f9688cab4b9e",
+      "source_git_blob_sha": "fb1ab9ee92153f48def970a878703fc86d308aa2",
+      "source_git_mode": "100644",
+      "bytes": 15487
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-cirq/references/hardware.md",
+      "sha256": "22e6d3397abbc781b5f863a216906b5207b66cd40690feb87a307654f016f615",
+      "source_git_blob_sha": "c36969a17b89b2c927ad8197b02f9bdf0a25e7d2",
+      "source_git_mode": "100644",
+      "bytes": 12974
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-cirq/references/noise.md",
+      "sha256": "8da60326bfc2de0bc7cb42edff032796510c66c687a35d907c0f83da418b4fe8",
+      "source_git_blob_sha": "639ba0727cecd5fd0b56cf0876aa0b1208c3927e",
+      "source_git_mode": "100644",
+      "bytes": 13516
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-cirq/references/simulation.md",
+      "sha256": "fa5eeee2eb7416a922cedbbe87040e829658088e4738bc24a7f4fb00741f5ff8",
+      "source_git_blob_sha": "758d501f63f65bef944e96515e1056133d8906ac",
+      "source_git_mode": "100644",
+      "bytes": 9235
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-cirq/references/transformation.md",
+      "sha256": "df18c9ada63e0ba2e8670d689dd3d80731e46b2c37bac0672535cd4fb1a5597b",
+      "source_git_blob_sha": "e906fd2035248efb17b9ccbae7fb8ad123d86f99",
+      "source_git_mode": "100644",
+      "bytes": 11014
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

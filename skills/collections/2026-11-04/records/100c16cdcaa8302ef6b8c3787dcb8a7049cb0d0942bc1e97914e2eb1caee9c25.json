@@ -1,0 +1,66 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-alphafold-db/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-alphafold-db/SKILL.md",
+  "source_path": "skills/databases/alterlab-alphafold-db/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:40:46.704001+00:00",
+  "source_git_blob_sha": "e002478eeed6336bd63959e66e0bb400efece592",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-alphafold-db",
+  "description": "Access the AlphaFold DB of 240M+ AI-PREDICTED protein structures (v6, plus precomputed homodimer/heterodimer complexes) — retrieve models by UniProt accession, download PDB/mmCIF files, and analyze prediction confidence metrics (pLDDT, PAE). Use when a UniProt ID needs a computationally predicted 3D structure or when no experimental structure exists, for homology modeling, protein engineering, or structure-based drug discovery; for EXPERIMENTALLY determined structures (X-ray, cryo-EM, NMR) prefer alterlab-pdb, to fold a NEW sequence or complex yourself prefer alterlab-alphafold, and for protein sequences, annotations, or accession ID mapping prefer alterlab-uniprot instead. Part of the AlterLab Academic Skills suite.",
+  "sha256": "ca1f606b592978473f0dfa71409ceabb0caeda8eb9d39a15198e5496ccd6eec9",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-alphafold-db/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-alphafold-db/evals/evals.json",
+      "sha256": "4a4b9be15e47f190cfed3c2ee44e5ca04d76ec7b704a32221e6bf85e071bd96b",
+      "source_git_blob_sha": "ca1e7c9b205001d273493fd73a3e97cc7fbf7db9",
+      "source_git_mode": "100644",
+      "bytes": 6431
+    },
+    {
+      "source_path": "skills/databases/alterlab-alphafold-db/references/api_reference.md",
+      "sha256": "40468b9fe8e378309aacc7d24f2464f9c6085aa5e0f79e16202c43b6cae32240",
+      "source_git_blob_sha": "831d7b645164ab2a0b0ea1fe71e191687e66fc1b",
+      "source_git_mode": "100644",
+      "bytes": 18393
+    },
+    {
+      "source_path": "skills/databases/alterlab-alphafold-db/references/code_examples.md",
+      "sha256": "8d37448dfd348159e8dc7b7573dd2062d0092cc3deb11fc5c731ecd6dd39ba41",
+      "source_git_blob_sha": "b743b4d0536f0ff892cbc3afa745635613ea32e5",
+      "source_git_mode": "100644",
+      "bytes": 12549
+    },
+    {
+      "source_path": "skills/databases/alterlab-alphafold-db/scripts/query_alphafold.py",
+      "sha256": "28034bf39e596fb0cf1ec15bdee3d2b1ffe7a0a5193f8cee7fc5505f60de3af2",
+      "source_git_blob_sha": "72efc2ab67fd87e2d99a159600c8daf6b63647f2",
+      "source_git_mode": "100644",
+      "bytes": 9185
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

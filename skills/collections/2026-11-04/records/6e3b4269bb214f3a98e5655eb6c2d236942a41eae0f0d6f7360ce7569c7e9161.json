@@ -1,0 +1,436 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/lark-drive/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/lark-drive/SKILL.md",
+  "source_path": "skills/lark-drive/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T15:19:28.429932+00:00",
+  "source_git_blob_sha": "0a6d700c8d10d8a784ae2acde883f87e2b2405c5",
+  "source_git_mode": "100644",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-drive",
+  "description": "飞书云空间（云盘/云存储）：管理 Drive 文件和文件夹，包含上传/下载、创建文件夹、复制/移动/删除、查看元数据、查询权限设置、评论/权限/订阅、标题、版本、飞书文档密级标签（secure labels）和本地文件导入。用户需要整理云盘目录、处理云空间资源 URL/token、判断链接类型/真实 token/标题，或导入 Word/Markdown/Excel/CSV/PPTX/.base 为 docx/sheet/bitable/slides 时使用；doubao.com 云空间 URL/token 也按资源路径和 token 路由，不回退 WebFetch。不负责：文档内容编辑（走 lark-doc）、表格/Base 表内数据操作（走 lark-sheets/lark-base）、知识空间节点/成员管理（走 lark-wiki）、原生 Markdown 文件读写/patch/diff（走 lark-markdown）。",
+  "sha256": "5adfa8a68139defa548c0f220d8deecef8c7b3ae6e98eb64837fa32231efaa0a",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/lark-drive/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-add-comment.md",
+      "sha256": "6da3094dd7dc6c08f892ef8b167ef7afd0c8f7d249945b56123ec860852c36ff",
+      "source_git_blob_sha": "8e9ec41ea3172e47a89ed1acde37085ccffc777f",
+      "source_git_mode": "100644",
+      "bytes": 12047
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-add-reply.md",
+      "sha256": "b18d4f8380dc63b58033c34902cc24c46bcfe4059f14414c0feb4e202d01409b",
+      "source_git_blob_sha": "db9a62a1b92c19322bbe2eb2921c836b80a1c035",
+      "source_git_mode": "100644",
+      "bytes": 2321
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-apply-permission.md",
+      "sha256": "fc7dcce13bc6f0869acbf62441efd96ce8ce544e40a0d57112035d157ace7a32",
+      "source_git_blob_sha": "f30b4fc6271029abaf206cd4a7df633242eeb904",
+      "source_git_mode": "100644",
+      "bytes": 3419
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-batch-query-comments.md",
+      "sha256": "123c697403331ea46cfda46dc5a3126f7d4673df7de769eb2de58c2c3419801b",
+      "source_git_blob_sha": "e758f9c6a4f4c76af63b0c4b4bce9a9289856123",
+      "source_git_mode": "100644",
+      "bytes": 2365
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-comment-content.md",
+      "sha256": "7abde1590bc6c66e4a81a8303b5d21a081f3b432546a7095621dbb58884a19ce",
+      "source_git_blob_sha": "790ebd3ec57132e17097cbe2fd0a33233658dc5c",
+      "source_git_mode": "100644",
+      "bytes": 2654
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-comment-location.md",
+      "sha256": "d6fb5bec768b880c44dc47ee3a6abd8bdd5df985c1db1b1c97a0f973b6403d73",
+      "source_git_blob_sha": "cc62d62f561b8ea66531804d9f46bfb6a60fb1c5",
+      "source_git_mode": "100644",
+      "bytes": 10977
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-cover.md",
+      "sha256": "1d6608b73a2245e364478708199ae0cb9f4b80f202fd14e6097de93cad65bd87",
+      "source_git_blob_sha": "50216c4e3edf0abee497dd203ca4472afb2cbb01",
+      "source_git_mode": "100644",
+      "bytes": 2237
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-create-folder.md",
+      "sha256": "ea86b6f3e485bd54075a9d83915588d07d34389f3a6d3b6f0ff98e8e2c986fff",
+      "source_git_blob_sha": "4f9aa519848159546254200a4f14f6fa4ed4e2f8",
+      "source_git_mode": "100644",
+      "bytes": 2246
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-create-shortcut.md",
+      "sha256": "ac13a97f56bb4d3d3aca08074e881dc7a0bcf5057da88730c91e243171ce2f54",
+      "source_git_blob_sha": "8a540c9545736ba92ad710040fc47f3f950bac1d",
+      "source_git_mode": "100644",
+      "bytes": 4163
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-delete-reply.md",
+      "sha256": "c42aadc18e3692f457dd91f442f7262d0751ac5b3737a5cb24b1db7db5d1c224",
+      "source_git_blob_sha": "68117abd7e84e63f1e6c4661bd97bd2cac3dcb54",
+      "source_git_mode": "100644",
+      "bytes": 2254
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-delete.md",
+      "sha256": "3ed6a53a36f4e5f1fae03384f4aa0445988a18eb34b2aa41e4cb40415925889b",
+      "source_git_blob_sha": "fa6309a4f4afff5cc7a0196371cadf9760d9a435",
+      "source_git_mode": "100644",
+      "bytes": 4448
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-download.md",
+      "sha256": "618ebffd34dd906617a220e2c4f2888aaa21337280c49d3130d4c7aeac8f546e",
+      "source_git_blob_sha": "1c0baba5201f9475ef8398f9bb26dc9e9e827f0b",
+      "source_git_mode": "100644",
+      "bytes": 702
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-export-download.md",
+      "sha256": "0a5e1d55790884c8b9d772de230d1b1e43c3d9d12edce685cb2fbd36aa90efab",
+      "source_git_blob_sha": "374c018026de3eebdf1aaff463d4670000125181",
+      "source_git_mode": "100644",
+      "bytes": 1333
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-export.md",
+      "sha256": "16c2f64e8c43cb9f2c8b10fcd57efe68322d4f57ebaa4e2e3157a7f967f2f6b7",
+      "source_git_blob_sha": "18c1c317752a1eef15b6cc4af3904e4ed730090f",
+      "source_git_mode": "100644",
+      "bytes": 7073
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-files-list.md",
+      "sha256": "f19683396d75b1f245b7332010edaaa19b98d90eb143563980abeef125bb441d",
+      "source_git_blob_sha": "0b3d19a26e1cb7c8e5d1a6b6cfee37aba7b34f4f",
+      "source_git_mode": "100644",
+      "bytes": 10472
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-import.md",
+      "sha256": "a4fe7707e8a22794cf98d185955f88a1600618011fa6a75c3acc6271973a3d15",
+      "source_git_blob_sha": "86a017dbcb212d8514eac9a438e33b815868dfb2",
+      "source_git_mode": "100644",
+      "bytes": 8870
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-inspect.md",
+      "sha256": "9f3842ea20bfd8dded8b90389b9e98eb8859765c49703ed9ce5f22131e454260",
+      "source_git_blob_sha": "f86aa9be9d7150809a7d8f31c5853d959c119eb3",
+      "source_git_mode": "100644",
+      "bytes": 1993
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-list-comments.md",
+      "sha256": "c15a10317e6088bb76325c35b851144d91fd33020dcd87f41ad7aa180d4af78c",
+      "source_git_blob_sha": "5a7a530a84127c20a4973fe85749e74853f7e291",
+      "source_git_mode": "100644",
+      "bytes": 5918
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-list-replies.md",
+      "sha256": "34086529546dfbf95dbae0b2867fa875128d2abb81f92199eb7a228eba7eb4cb",
+      "source_git_blob_sha": "a6944d60f6fb7be0c6d2461b33ad53eb45d2b87f",
+      "source_git_mode": "100644",
+      "bytes": 2506
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-member-add.md",
+      "sha256": "570585f9787cb0305623dfb5242fa02c0f303ab113f41b4ece98674335fff39b",
+      "source_git_blob_sha": "f50161e173b387e7a46c1b2450b83e85c1964346",
+      "source_git_mode": "100644",
+      "bytes": 5127
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-member-list.md",
+      "sha256": "ce82c8e59e7d0e8e6d3df0f22bc7cff38ebe1a8a2b873500074764be325efa1b",
+      "source_git_blob_sha": "caafecd7d173d5f773ff93408965b07c1d994843",
+      "source_git_mode": "100644",
+      "bytes": 3107
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-move.md",
+      "sha256": "a716c7cf3c3da77b2db56ebba99ae8ff5408bffd639b5b2768bc491d9ec04090",
+      "source_git_blob_sha": "76dfacb0a2d472adeb24108492420b199fba576f",
+      "source_git_mode": "100644",
+      "bytes": 4881
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-permission-get-setting.md",
+      "sha256": "5b5b4b1e88da89647c9bcbfb2099297970ab41324ab2379564d4a7bd7e0c886c",
+      "source_git_blob_sha": "454cafdf54481e45c4ec448148799e17669c225f",
+      "source_git_mode": "100644",
+      "bytes": 1866
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-permission-guide.md",
+      "sha256": "0323a8073f80f5c96e88a8cd68173f93fb868d629eb789032c7f2cc544444ffd",
+      "source_git_blob_sha": "bffd8d7bd5755b34e504726294130d6e3fb2874a",
+      "source_git_mode": "100644",
+      "bytes": 3412
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-preview.md",
+      "sha256": "b83bbfc3f9738849481fca5b2c7a65bb750dd78ea5a3cac31f08994254eb4850",
+      "source_git_blob_sha": "8c2f420393dec6205c34dc2b940008847948f2ab",
+      "source_git_mode": "100644",
+      "bytes": 3136
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-pull.md",
+      "sha256": "5550a8a2505e935efe75d859b22ad2955840fa4e3e81d6c4520dd3eecbbae4ca",
+      "source_git_blob_sha": "6e61ed6850f6c81226bb0a8c027b04d0dd039e04",
+      "source_git_mode": "100644",
+      "bytes": 9703
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-push.md",
+      "sha256": "eeabc4fbca19c69935b827afec2a76ed9f80db3f3068bd3e194508993d811a9a",
+      "source_git_blob_sha": "b8d9131b3b2cfd3f979ad59578e4fbefb91f6f56",
+      "source_git_mode": "100644",
+      "bytes": 17266
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-react-reply.md",
+      "sha256": "69d17bfabb063bc2d243aaa1b40bfbf5de9977b06e0af7ccd6cdf0e1beff58fa",
+      "source_git_blob_sha": "734392e326a1be4364443af20d8c9412001693b0",
+      "source_git_mode": "100644",
+      "bytes": 2690
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-reactions.md",
+      "sha256": "f58fdb73be9a2aebfca444227587403264b1ee0e3e6efecc22ffcda908159c77",
+      "source_git_blob_sha": "50e88129372e0996aed73df9ea405e2107772554",
+      "source_git_mode": "100644",
+      "bytes": 7012
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-resolve-comment.md",
+      "sha256": "b475c19df6b5f64aa8cdbe9a6e56e63553a3335a775a6de3f5793faa42e1e01d",
+      "source_git_blob_sha": "4d0b90e44a20fc30fdd4a3f3c96ee137007ea047",
+      "source_git_mode": "100644",
+      "bytes": 1638
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-restore-comment.md",
+      "sha256": "2c6c1efb42f40995f578995b56a6dd15add6b1523e6109116f526365ed74e1e6",
+      "source_git_blob_sha": "c7c7fd247f7004c732f5ff97ac71789ebaa7b651",
+      "source_git_mode": "100644",
+      "bytes": 1984
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-search.md",
+      "sha256": "df00915566c2a32ce57bfd773a0cb5fa5aa8bbf491963d06b57f67beed7bed9f",
+      "source_git_blob_sha": "9d02612f70d364055187dafcf317c955e49737a6",
+      "source_git_mode": "100644",
+      "bytes": 22208
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-secure-label.md",
+      "sha256": "08569ed5612347a0cfae4ae423b28e94fc090cf0d4a5881b577cc05720cb3619",
+      "source_git_blob_sha": "b713e5c521e93589f09e5fab85c5f5ace57c6e35",
+      "source_git_mode": "100644",
+      "bytes": 2002
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-status.md",
+      "sha256": "6d3e745104a2cb46af6ddc684eb56bb557598d3de8b192c0107790280c9567da",
+      "source_git_blob_sha": "cfaff9b2aec2b81dfe4b40a3eec7e701f15ca717",
+      "source_git_mode": "100644",
+      "bytes": 7299
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-task-result.md",
+      "sha256": "dbaa775767dc0b32700ab4183493e87d29a64091c2c6a31bbe10ddb76e8ee188",
+      "source_git_blob_sha": "94277911a724b1af56b94324499f3713391521cb",
+      "source_git_mode": "100644",
+      "bytes": 11680
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-update-reply.md",
+      "sha256": "4b44041df71b795922a859b206bdf8f90ace1c04d1160a5e5d4edda9be782870",
+      "source_git_blob_sha": "7d8393f0a2baea87c1ea90e54faeaa682119dc4f",
+      "source_git_mode": "100644",
+      "bytes": 2211
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-upload.md",
+      "sha256": "20f474bb7d88f05dec994942d46a9affee0b272f0adbf298de6f0cd12d76ea92",
+      "source_git_blob_sha": "ecb8ec0c47f0fc7fca81b1cf6c452aa293251fbb",
+      "source_git_mode": "100644",
+      "bytes": 4031
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-version-delete.md",
+      "sha256": "71d62e7196fa59b08261a04ef473988af2e4692efae9ae1da50791ef7ae8a9ef",
+      "source_git_blob_sha": "f0950e8c8aefdb3ccaf234c177ecb655da7cbdc2",
+      "source_git_mode": "100644",
+      "bytes": 610
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-version-get.md",
+      "sha256": "593eb0e8feaf9e8bbf337d18957331f3ee41adc0eb5d4c42c8f9cc42057f74f3",
+      "source_git_blob_sha": "f33c96bfa6912b8f3fb32496b4d93a6f481e4a58",
+      "source_git_mode": "100644",
+      "bytes": 1618
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-version-history.md",
+      "sha256": "ee3d8c54d35a1070e9c4180fee577916e30c00573bf812aa781e847a6030737c",
+      "source_git_blob_sha": "8b61b5c76f3790bdcb21b696dd722952cdef2fb2",
+      "source_git_mode": "100644",
+      "bytes": 1496
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-version-revert.md",
+      "sha256": "928cb5183f6a87581a429cbd247c2443d82fe30018655233aa908fbc3fe1e950",
+      "source_git_blob_sha": "be652aac19087faf0a823eb43e7a09ad2e692c77",
+      "source_git_mode": "100644",
+      "bytes": 555
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-knowledge-organize-analysis.md",
+      "sha256": "0d3664de00cf75c9d8180897388ddd6bba0bf106c157a8449e73861ec2fc1030",
+      "source_git_blob_sha": "715312975057bb7b62505aca141746dd2365e089",
+      "source_git_mode": "100644",
+      "bytes": 12938
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-knowledge-organize-discovery.md",
+      "sha256": "ff47133f053e3f09bfd909b4f79dcd25d5f356aa7b8c8a040140e3a581d32062",
+      "source_git_blob_sha": "84b978c2911cc91ab6265c381ba4040384a88a63",
+      "source_git_mode": "100644",
+      "bytes": 19237
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-knowledge-organize-execution.md",
+      "sha256": "93dd81ce050c69a02a684b888a16eaa05b43fb81b90eef99faf3953e5e31498a",
+      "source_git_blob_sha": "64b1000a084255a261e85a544402bfb9483426c3",
+      "source_git_mode": "100644",
+      "bytes": 9563
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-knowledge-organize-planning.md",
+      "sha256": "8d4e41a33087cc0330a0535877a5e5910c2ca4b2ed7d3e6243ffa78614c1320f",
+      "source_git_blob_sha": "5e50c81ff1782cfcf9e354fb4ddffc3c729bcf26",
+      "source_git_mode": "100644",
+      "bytes": 14529
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-knowledge-organize-rollback.md",
+      "sha256": "6c413f2dd193e626f1c5e02dbb52bc90500af931ee8b598aa4d10636c9c6180f",
+      "source_git_blob_sha": "173cdac10524b72ed85fbfa110c27ceaa5888f3a",
+      "source_git_mode": "100644",
+      "bytes": 11075
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-knowledge-organize.md",
+      "sha256": "288376ca121e13826755405d2cee3877909e33c6360d131af028b81b803aee2c",
+      "source_git_blob_sha": "8ff8ab015498b26b9d3db5f59f15d19e47a2fd73",
+      "source_git_mode": "100644",
+      "bytes": 19920
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-permission-governance-commands.md",
+      "sha256": "06885f0fce3d8e9f674cb2115ba97161cb67064705dbaec988c6dc2e5b8c7202",
+      "source_git_blob_sha": "1693ed9a7f0091e923f86fed436c020ee2d305ed",
+      "source_git_mode": "100644",
+      "bytes": 6512
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-permission-governance-outputs.md",
+      "sha256": "84fd75ff213c56639199f3bf20abb346852f90c7dd9437d48089dbcc5bc1a549",
+      "source_git_blob_sha": "119075d76121735756502763e06c73a4c4730e2b",
+      "source_git_mode": "100644",
+      "bytes": 28399
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-permission-governance.md",
+      "sha256": "f4a4ccc56e42ff4379ef2cc1db3ad3be1ac6ca1d04a0fe9fa39de958c6e65277",
+      "source_git_blob_sha": "416eac7c3c8f03feb62bc9171d7858bcbfd33ac6",
+      "source_git_mode": "100644",
+      "bytes": 26130
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-topic-move-collector-execute.md",
+      "sha256": "94eb7362dbfd0709e528adfb08d16d38441fb4275592f4b32baf060832d1a89e",
+      "source_git_blob_sha": "c0c872bc39c8c1b85d2d2521be2846791d63eb5f",
+      "source_git_mode": "100644",
+      "bytes": 13609
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-topic-move-collector-recall.md",
+      "sha256": "7fa06d18cc272969727431a8a865f6d11a6f1f0b195b346f623ea6a4e32d1aa8",
+      "source_git_blob_sha": "422ac9127d8f9e416d68f29f7e83c91ad5a8a9d0",
+      "source_git_mode": "100644",
+      "bytes": 9419
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-topic-move-collector-resolve-verify.md",
+      "sha256": "737ebf9c07ec5060fc8da1c2b5659a40ab96a5ab827868966d81f4f37982dd6a",
+      "source_git_blob_sha": "9c9a032da1bc089679af236ef268f9e12724f748",
+      "source_git_mode": "100644",
+      "bytes": 13824
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-topic-move-collector-review-plan.md",
+      "sha256": "61772e75afaafa0d2dedfccde5199ae0c6581a564796f25984682a870f96715d",
+      "source_git_blob_sha": "cbae8e690329919856219b9c7d2cbc242b373132",
+      "source_git_mode": "100644",
+      "bytes": 12808
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-topic-move-collector-setup.md",
+      "sha256": "617b665d3f66c31efde2c672b3a5cc50ae2c4861fc0b523512cc8f0cf041c406",
+      "source_git_blob_sha": "71e1ceab696b923fcba50175e11aabee062677f4",
+      "source_git_mode": "100644",
+      "bytes": 8371
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-topic-move-collector.md",
+      "sha256": "4769d65234b17b7187cddc13a2f6eb3a9103cee97919c0a4a2e3e2ab075a8df9",
+      "source_git_blob_sha": "754b2e29b74a4cf27d90e0b8a6401ef8d0af739b",
+      "source_git_mode": "100644",
+      "bytes": 15903
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow.md",
+      "sha256": "b12450c404143757786b7f04e06d6dacb12447ca805319047e5b6aad495832ec",
+      "source_git_blob_sha": "7f75ab231ac7c632cdc1ac24364c6f4e89f16aaa",
+      "source_git_mode": "100644",
+      "bytes": 8378
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

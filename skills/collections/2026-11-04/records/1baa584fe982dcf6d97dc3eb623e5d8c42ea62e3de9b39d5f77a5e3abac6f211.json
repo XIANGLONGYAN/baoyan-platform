@@ -1,0 +1,68 @@
+{
+  "id": "EvoScientist/EvoSkills@4889c2270af5f9a7658bb6a6709bf37040902006:skills/paper-figures/SKILL.md",
+  "repository": "EvoScientist/EvoSkills",
+  "source_url": "https://github.com/EvoScientist/EvoSkills/blob/4889c2270af5f9a7658bb6a6709bf37040902006/skills/paper-figures/SKILL.md",
+  "source_path": "skills/paper-figures/SKILL.md",
+  "source_commit": "4889c2270af5f9a7658bb6a6709bf37040902006",
+  "retrieved_at": "2026-11-04T16:09:08.296493+00:00",
+  "source_git_blob_sha": "6d97f5cf307a2a21a04a6ca1326d30ecce5df862",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 483,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:planning:task planning"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-figures",
+  "description": "Use this skill to produce standalone, publication-ready PNG graphics and reproducible matplotlib scripts from tabular data (CSVs or DataFrames). It renders numerical data into formal scientific visualizations—including scatter, line, bar, pie, ring, bubble, tornado, KDE, violin, box, heatmap, histogram, and area charts, plus composite multi-panel figures that combine these types in a single image—for scholarly manuscripts. Only trigger when the final deliverable is an individual image file. Do not use for interactive dashboards or HTML-rendered outputs (Plotly, Streamlit, Quarto, Jupyter notebooks), nor when the request involves building a container document or presentation that includes charts (slide deck, conference poster). It is not for non-data conceptual illustrations like flowcharts, algorithm schematics, or process diagrams. This skill focuses on high-fidelity data rendering into final image files, not presentation design, document layout, or reverse-engineering code from existing screenshots.",
+  "sha256": "a7a0f5ae95c17e2b3a060b52beb6968f3e98027e18af0c1c2c273ca9fa67d327",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EvoScientist/EvoSkills/4889c2270af5/skills/paper-figures/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-figures/references/chart-types.md",
+      "sha256": "4893b768b09ff715d4f82d99730beccd1f80e0ea3f50b2533e3bd56a1327209d",
+      "source_git_blob_sha": "ee875726110a7ea32803eb77b04b9e45df635268",
+      "source_git_mode": "100644",
+      "bytes": 26345
+    },
+    {
+      "source_path": "skills/paper-figures/references/publication-style.md",
+      "sha256": "65a314774669c9c555545bcef754afc233a92d393fdcd0d8f2094f07cda65f8b",
+      "source_git_blob_sha": "66e0b662477baa6237ad992494485edf5e736c76",
+      "source_git_mode": "100644",
+      "bytes": 13768
+    },
+    {
+      "source_path": "skills/paper-figures/requirements.txt",
+      "sha256": "934f894a459c33d115771e481015e8102e95a6e75f052a2291c743ba6037198d",
+      "source_git_blob_sha": "6e43ea822344b99af32fecf8bd76f486cafd46b5",
+      "source_git_mode": "100644",
+      "bytes": 30
+    },
+    {
+      "source_path": "skills/paper-figures/scripts/validate_figure.py",
+      "sha256": "4e7bf6eed50bbee056bfbf6434b93a375e30fa12816f1d3a44138605bfdb98c5",
+      "source_git_blob_sha": "e9ff359d9acd069128b6996ba39e41e80feece26",
+      "source_git_mode": "100644",
+      "bytes": 6179
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

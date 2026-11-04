@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-evidence/related-work-writer/SKILL.md",
   "source_path": "skills/research-evidence/related-work-writer/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:02.934996+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.203497+00:00",
+  "source_git_blob_sha": "9ca491db33ba1078658f8a95a702e269f33526c6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,13 +20,20 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:02.934996+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "related-work-writer",
-  "description": "Write or revise a Related Work section from a source-grounded literature map, annotated bibliography, paper list, or draft. Use this skill whenever the user asks to write related work inside an original research paper, position a paper against prior work, organize citations into themes, explain how their work differs from baselines or prior methods, avoid citation laundry lists, or calibrate novelty claims. This skill assumes the user has sources or a literature map; if they need to discover and verify the literature first, use literature-triangulation before this skill. If the user wants to write a standalone survey, tutorial, review, or perspective paper whose main contribution is the synthesis itself, use survey-paper-writer instead.",
+  "description": "Write or revise a Related Work section from a source-grounded literature map, annotated bibliography, paper list",
   "sha256": "08b165c57de87393361ea54dc5eabf9c94d5c2318f86d0f464b41238989f84dd",
   "candidate_categories": [
     "information",
-    "research"
+    "research",
+    "planning"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -31,5 +41,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

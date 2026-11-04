@@ -1,0 +1,54 @@
+{
+  "id": "NVIDIA/NVFlare@655922e633164855251af0009d1e79e07cb06813:research/auto-fl-research/skills/autofl-nvflare-report/SKILL.md",
+  "repository": "NVIDIA/NVFlare",
+  "source_url": "https://github.com/NVIDIA/NVFlare/blob/655922e633164855251af0009d1e79e07cb06813/research/auto-fl-research/skills/autofl-nvflare-report/SKILL.md",
+  "source_path": "research/auto-fl-research/skills/autofl-nvflare-report/SKILL.md",
+  "source_commit": "655922e633164855251af0009d1e79e07cb06813",
+  "retrieved_at": "2026-11-04T16:02:27.976385+00:00",
+  "source_git_blob_sha": "393fd3c0ef565f3000ac5c96ad165bac3cd57904",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1006,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "autofl-nvflare-report",
+  "description": "Generate and commit a markdown report after an Auto-FL NVFlare autoresearch experiment has been manually stopped. Use when the user asks to summarize a stopped campaign, report achieved improvements, explain implemented literature-derived ideas and sources, refresh progress plots, capture pasted agent model/effort/cost context when available, or commit the final report and progress plot to the current experiment branch.",
+  "sha256": "9788515a73763118bcbe4d0c394ebc1218ee0bd62c9d2c4c5da39aaac76ccb86",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/NVIDIA/NVFlare/655922e63316/research/auto-fl-research/skills/autofl-nvflare-report/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "research/auto-fl-research/skills/autofl-nvflare-report/agents/openai.yaml",
+      "sha256": "fbdfbabccbdecd815b0d8a94907695603aa750edd78f7b23adf5499a2a2e63de",
+      "source_git_blob_sha": "bb459d1c04bfc07826670252a60073ef9e8dea9a",
+      "source_git_mode": "100644",
+      "bytes": 378
+    },
+    {
+      "source_path": "research/auto-fl-research/skills/autofl-nvflare-report/scripts/generate_report.py",
+      "sha256": "a910ff714152454aae20b24c37d15a7cafe37e03db19af8c9fe3e3f555b0ed2f",
+      "source_git_blob_sha": "d0e188e26e628377d3be57b0e39ecdbcca5cdbaf",
+      "source_git_mode": "100755",
+      "bytes": 19548
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

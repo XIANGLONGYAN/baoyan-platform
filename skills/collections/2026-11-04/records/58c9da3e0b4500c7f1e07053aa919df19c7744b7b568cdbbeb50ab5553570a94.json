@@ -1,0 +1,394 @@
+{
+  "id": "volcengine/ai-app-lab@88c983d70a098110fc839f8cd05e29fa7715e6ce:demohouse/chemistry-research-skills/skills/chemistry-research-router/SKILL.md",
+  "repository": "volcengine/ai-app-lab",
+  "source_url": "https://github.com/volcengine/ai-app-lab/blob/88c983d70a098110fc839f8cd05e29fa7715e6ce/demohouse/chemistry-research-skills/skills/chemistry-research-router/SKILL.md",
+  "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/SKILL.md",
+  "source_commit": "88c983d70a098110fc839f8cd05e29fa7715e6ce",
+  "retrieved_at": "2026-11-04T16:46:48.740440+00:00",
+  "source_git_blob_sha": "054007fc292b1593c7a73fc8521c5294b56d7ad5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2454,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/bundle_spec.py",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "chemistry-research-router",
+  "description": "理解化学科研自然语言需求，生成带来源绑定的 ResearchIntent，并通过本地确定性校验路由到七个化学 Skill、受控 Skill 链或 Workflow A/B。用于复杂、多步、模糊、需要自动编排，或可能联网、产生费用和发送数据的化学身份、结构、特征、分子库、反应和已有路线任务；毒性预测、路线生成、实验安全和放大审批不支持。",
+  "sha256": "aba0fa2f9a02f8386d6690fc4a95494614476732cd04a607d3a6507b75274b65",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "demohouse/chemistry-research-skills/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/volcengine/ai-app-lab/88c983d70a09/demohouse/chemistry-research-skills/skills/chemistry-research-router/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/agents/openai.yaml",
+      "sha256": "4a657876f8a3e137ff82b3149b5d1b55701ac9e1e6af170c707b406b474b6f76",
+      "source_git_blob_sha": "414d0a5708f08842c508c0cbd3f41af840bf0247",
+      "source_git_mode": "100644",
+      "bytes": 385
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/assets/clarification-templates-v1.json",
+      "sha256": "3f1e8ea8f271e9c1f6a6538a17c8d8f56f18cc1a17656b54d694b14babf77fe8",
+      "source_git_blob_sha": "daa30a50a6593b55cae16e508a4c83a9b5bb198b",
+      "source_git_mode": "100644",
+      "bytes": 1172
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/references/attachment-manifest-v1.schema.json",
+      "sha256": "3ee4eefde2079f11a2a58581ede6c6e91d7baee14ab43a35944ddb4972afb1c2",
+      "source_git_blob_sha": "80ec136ddd8177485c2264865692ce33dbf87ab7",
+      "source_git_mode": "100644",
+      "bytes": 1597
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/references/certification-record-v1.schema.json",
+      "sha256": "252cc1c508f9dce4e6b43f62dcb61c141216c104a6bae2fd53250b9ac3180b1d",
+      "source_git_blob_sha": "3008611a69c8ab11cdcaef9b3c8c5b161b88e8b6",
+      "source_git_mode": "100644",
+      "bytes": 1444
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/references/clarification-request-v1.schema.json",
+      "sha256": "cbacf975435d42040181eaaab5350e0a285299e9e671f44a1f4ce71478bcf6d8",
+      "source_git_blob_sha": "271e856e946c78e51d60e66183a448313bb4ed39",
+      "source_git_mode": "100644",
+      "bytes": 2318
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/references/research-intent-v1.schema.json",
+      "sha256": "2b6d03a808af59269237e9c7c84e74b0653a7b7f12fca3e9d3f897b9c408d9de",
+      "source_git_blob_sha": "9530178dd56b75c3dbe055b20ad74ed42f95c982",
+      "source_git_mode": "100644",
+      "bytes": 10894
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/references/route-catalog-v1.json",
+      "sha256": "6b8e37d32799753a69c1752924e6f00064809a1650debcc89c8ff2f26d8e36cf",
+      "source_git_blob_sha": "921c6c4efa3bf2dcf3d2f4d829378f1ef78b8f6d",
+      "source_git_mode": "100644",
+      "bytes": 13369
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/references/route-confirmation-v1.schema.json",
+      "sha256": "652ff1a4e343af7bd731b198d36a55bee2513f462c6d690a42e8a0b5a5cc1ae4",
+      "source_git_blob_sha": "aa902df4efa5483cd82e6c3f82724b7b4df8d441",
+      "source_git_mode": "100644",
+      "bytes": 1533
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/references/route-decision-v1.schema.json",
+      "sha256": "a77e1a69e43c1a33e4770649b403a1a2a88dc555c14996975bef0625bd4c3649",
+      "source_git_blob_sha": "5da0a41b23f603c6a5e7816ef23b6bfbc7fa93e4",
+      "source_git_mode": "100644",
+      "bytes": 6037
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/references/router-execution-request-v1.schema.json",
+      "sha256": "22496a497e49837dbf46c54ee00a6539a44d972f268fc9e1e4fa25f4b2e184ab",
+      "source_git_blob_sha": "93e7e1f7475c5c9625a31294351c363fdcefb98d",
+      "source_git_mode": "100644",
+      "bytes": 9432
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/references/routing-boundaries.md",
+      "sha256": "87700625e89ab58549a0f35b9bc3d3ae7aeafd277765eea1fea0f48c52ff05dc",
+      "source_git_blob_sha": "0cf41a2a4c18552f0d4714051f98261f6dd3497d",
+      "source_git_mode": "100644",
+      "bytes": 1938
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/references/routing-examples.md",
+      "sha256": "f2e8f3b12b18cc37612fd07869c5b289706cf871ce5258ed0de195ec3cf17493",
+      "source_git_blob_sha": "a6c9e9472ab7e118c37f5733c184a8028cee5c7d",
+      "source_git_mode": "100644",
+      "bytes": 1505
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/build_intent.py",
+      "sha256": "cf0b0510ac058938736d83028e3f327b53d6f77da795e2c7761d9b1d16046181",
+      "source_git_blob_sha": "25aaa45d430999131aea07471bde0f18bf8d0356",
+      "source_git_mode": "100644",
+      "bytes": 6534
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/bundle_install_cli.py",
+      "sha256": "bba36ca37edb1ea31a5034e2c42b4d72d262c0bbf370b3fc193d16e9096b9c34",
+      "source_git_blob_sha": "15d7053528d7f640d797a4a7ad7fed5cbfd579dd",
+      "source_git_mode": "100644",
+      "bytes": 1422
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/bundle_manifest.py",
+      "sha256": "e5fdf318c39ef3b7dcdf10ab3e05374e32cb5bf81f7f840e9e293b9180af7337",
+      "source_git_blob_sha": "40751a3a9f4874efda0e886b019c29e22c8b8626",
+      "source_git_mode": "100644",
+      "bytes": 13256
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/certification_contract.py",
+      "sha256": "71872b7a3a5db0501ca90a8695988f0ee77f4b0b79983bc34aaf6e3f38366e73",
+      "source_git_blob_sha": "7f693ba27d36ee3af511ad09ea21ab5bdf221927",
+      "source_git_mode": "100644",
+      "bytes": 2109
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/chain_definitions.py",
+      "sha256": "4160ff0fa2a3013e6eb53b0f688787b33e047f4239071f8044ab8cb480054631",
+      "source_git_blob_sha": "ec45cc97b2312b8e6be6ae42c8001563a1c1c039",
+      "source_git_mode": "100644",
+      "bytes": 8117
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/chain_handoffs.py",
+      "sha256": "b9524e67a3f53d128adc0b9de41898fafc423d79c8683dc6cf75235f17ffcf23",
+      "source_git_blob_sha": "c38d014351647ea825ed4f9b877f0297d0ceba7d",
+      "source_git_mode": "100644",
+      "bytes": 9124
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/chain_lock.py",
+      "sha256": "594773c48a2b3551319b6103e07bdcab7f93552f0260443b651a9ea3a89704b7",
+      "source_git_blob_sha": "ad0c228fe936ebd50dac24186e203f73a2ee5e09",
+      "source_git_mode": "100644",
+      "bytes": 1425
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/chain_nodes.py",
+      "sha256": "8bbc1e12f5f77aae52cd356f7fa4c8eac1efbc384b9260962549b824fd74f85b",
+      "source_git_blob_sha": "87bf9f2517a2a7d258bc86a0b5c93ed14def7aa5",
+      "source_git_mode": "100644",
+      "bytes": 11780
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/chain_runner.py",
+      "sha256": "b2606452504c885e96ab82e08ba8c3319fb38302ac33b4f21b535a5b663dd05b",
+      "source_git_blob_sha": "e0282c4d6d96af01015c13f30703996536de1ab2",
+      "source_git_mode": "100644",
+      "bytes": 12989
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/chain_validation.py",
+      "sha256": "ea9133996727e0567bcaae5168c178d74ef48ad540856d1249a00446528df152",
+      "source_git_blob_sha": "ee0596a54c0f2c3ee45fcaa39a0fb4ac745f7ab3",
+      "source_git_mode": "100644",
+      "bytes": 8295
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/confirmation_contract.py",
+      "sha256": "6cfa0ba496040e09463f3259552b2fda9a20b3d660294b0b9f938b76941b1266",
+      "source_git_blob_sha": "0739c6b115434495ad5a857cdbc016c0813fb881",
+      "source_git_mode": "100644",
+      "bytes": 2877
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/decision_contracts.py",
+      "sha256": "f61e34a697205e1cd2667e3d39757ea0690526b1551651ed1f7fc7b20d03a54d",
+      "source_git_blob_sha": "c251643d1f996dca2111be4fb663ec84a13a6ef8",
+      "source_git_mode": "100644",
+      "bytes": 5897
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/direct_preparation.py",
+      "sha256": "e27856925f42614945854508a21069510df4baf47a65f3b30ee48b3313a18147",
+      "source_git_blob_sha": "d35b814f5a37882140db642d909201b9d4db07b5",
+      "source_git_mode": "100644",
+      "bytes": 12342
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/direct_runner.py",
+      "sha256": "76507b5f76639962e1e93529b7ecedbc6686f732fbdb894574a48e82a3ebe8b7",
+      "source_git_blob_sha": "14a458207f55f2e3d510a807e508849519be4aac",
+      "source_git_mode": "100644",
+      "bytes": 8139
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/execution_authorization.py",
+      "sha256": "d422d9a6ebf0a4c3f6fdbd84624017577fb2e26f57bc97c8fee31ba73b85ae7e",
+      "source_git_blob_sha": "e7d845d355f6fa9cdeae7cb5893a45b1b8347e04",
+      "source_git_mode": "100644",
+      "bytes": 7609
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/install_bundle.py",
+      "sha256": "b42cbdce4011018df8df5d1cc4f1e8ff7ff31cb390b2c066630bfa3af078b09a",
+      "source_git_blob_sha": "9b9d7e172df28c8a59d3f3657cb7bcb411819d85",
+      "source_git_mode": "100644",
+      "bytes": 13296
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/installation_smoke.py",
+      "sha256": "2951a4541e883a46ca702968be08d31fa57f33f1c2e2055b87c8a585ca6fe3cb",
+      "source_git_blob_sha": "2a452680655d213bfab22ada1c50b6682e4c5767",
+      "source_git_mode": "100644",
+      "bytes": 7688
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/installation_smoke_cases.py",
+      "sha256": "045768aceedd61c1c9514691ff43cd4ac34b821d9e722e8221ab248ea7516824",
+      "source_git_blob_sha": "f91f4bd4d17444a385e18feda41c0ac3d0c21f74",
+      "source_git_mode": "100644",
+      "bytes": 5851
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/intent_builder.py",
+      "sha256": "2302d2c105a2b32c23b26753831823c072b8a7aaf5f8140409a883fc790e30a8",
+      "source_git_blob_sha": "f2cb7a7d855acde6add95f1304c29e2ab10ac99c",
+      "source_git_mode": "100644",
+      "bytes": 11466
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/policy_guard.py",
+      "sha256": "24f5779479fdb7a036aca586bcbb0c0922014593eeb6786840f79e52d92c3216",
+      "source_git_blob_sha": "acc2407ed032a6c64713eba0eada3bfe97adcd9a",
+      "source_git_mode": "100644",
+      "bytes": 7349
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/request_builders.py",
+      "sha256": "c17e4c077d3ce181fa595af0e84523140a55888140a6d13e072069f440df2d9d",
+      "source_git_blob_sha": "51622e82f3a35efbf4448d7dcfdc9f6f24bd6a51",
+      "source_git_mode": "100644",
+      "bytes": 7603
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/request_contracts.py",
+      "sha256": "be8774986ee182ad484e6ed61b99af5c4270ff15d961ce124933a8e04e526a9a",
+      "source_git_blob_sha": "a74efe4b699dff650c9d40313863bce8350e4d4f",
+      "source_git_mode": "100644",
+      "bytes": 10085
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/request_library_builder.py",
+      "sha256": "fe08fa8b41ca845fc6972187f9976c1c4773d8818d4788e0229cdededf62b87e",
+      "source_git_blob_sha": "9ffcb4a001c28ddb4614e777d98641db45980990",
+      "source_git_mode": "100644",
+      "bytes": 6387
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/request_target_builders.py",
+      "sha256": "a4fb8479ce2843b99995543d91d574d222e6b864968ae1af15342a60eda6371e",
+      "source_git_blob_sha": "e3a729b11db25bf726539b74d6e97e36be7ec28d",
+      "source_git_mode": "100644",
+      "bytes": 13429
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/requirements.txt",
+      "sha256": "44ff0dc2f1e40311b8239e83146749ab9d9cee2a650e699f5464755d552ee20d",
+      "source_git_blob_sha": "12aab93705b2b51f99a7f3296ea79360aa2ce8c3",
+      "source_git_mode": "100644",
+      "bytes": 19
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/route_catalog.py",
+      "sha256": "7eb3278c4af259e675a2eecdb8188580eebba97308ed660be06f295d08a56b21",
+      "source_git_blob_sha": "26d8dc74352f6f74a8a25f5e24d724a325cb7121",
+      "source_git_mode": "100644",
+      "bytes": 9079
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/route_catalog_spec.py",
+      "sha256": "465d55744a874a1778bdc920c9a58a322975d50e6450686b5df4edc81a536f75",
+      "source_git_blob_sha": "8687aa76ce1f95f077c1949e9e2f7e15dfd77629",
+      "source_git_mode": "100644",
+      "bytes": 5025
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/route_engine.py",
+      "sha256": "7959062e85a295038e97b1783ef3bdaf42b2af962234fb67ea9e4ba22de49ca0",
+      "source_git_blob_sha": "9fd08fc070b1b70d8c7d4e6c94cb4689db87842b",
+      "source_git_mode": "100644",
+      "bytes": 10551
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/route_intent.py",
+      "sha256": "e95cefdcc77b4d16efdf0c3917042ad88a768cf74d0a0266a664c43fb07c9d51",
+      "source_git_blob_sha": "67c7735c905a502e6d1f1d6028fd5bc9943c1d6b",
+      "source_git_mode": "100644",
+      "bytes": 3536
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/router_contracts.py",
+      "sha256": "d9b4fcf41d190cedba6b6ab3a4eb4545b03a637454d0744ad57050f558802fae",
+      "source_git_blob_sha": "f94685d0c57fa600b81d96db423738dbc20841bd",
+      "source_git_mode": "100644",
+      "bytes": 2537
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/run_router.py",
+      "sha256": "3ad27e238895c9b776c3a94df8c00c76180d5dd70e4589ffc82c36f0bf30c43d",
+      "source_git_blob_sha": "40b0396fd0fe18174873feff2646338b5fbce0b3",
+      "source_git_mode": "100644",
+      "bytes": 9730
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/runtime_layout.py",
+      "sha256": "727f88dae84462749e0c67afa83ddd0c5dc3ee18083f0cb1fe72b5475dc0a5b1",
+      "source_git_blob_sha": "6ed56324a549b6d92e1a319ec60c28145f999492",
+      "source_git_mode": "100644",
+      "bytes": 4778
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/schema_validation.py",
+      "sha256": "63eb5b317a648bca3a3b1249523f0320b9b2b468aa8965fd294ccd5de84ca9c1",
+      "source_git_blob_sha": "b8de0d8b736fc9ecb50f8cabe2bd82a15d02d788",
+      "source_git_mode": "100644",
+      "bytes": 3105
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/source_binding.py",
+      "sha256": "ed5471897724be901cc7b1442f05c21dd5119d7134e6045aabfa3623b42b75d6",
+      "source_git_blob_sha": "2285348272809075a03644db29e26a384741fa9d",
+      "source_git_mode": "100644",
+      "bytes": 5470
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/target_runner.py",
+      "sha256": "aad931d707ea34550d8d13de119d3fb639d9f912c4b5203337aa48a0c2b99a04",
+      "source_git_blob_sha": "0d61b9bd9febe18ae6a59bba50473b13fd5e6e6f",
+      "source_git_mode": "100644",
+      "bytes": 6903
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/target_staging.py",
+      "sha256": "fc7220f4a1e582b56c06c625e02d043115f950b7015f62f9bcfd363b02e980c2",
+      "source_git_blob_sha": "48d554a20a721af052401d8f65c8e58cd197e69d",
+      "source_git_mode": "100644",
+      "bytes": 2223
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/validate_installation.py",
+      "sha256": "3fcb04cc7c5de2a616ba62a1c608f5192de198ee332f8ece11cf0f0a63737947",
+      "source_git_blob_sha": "015696be092ca2c7f7a44cbe77d1f93315b067bf",
+      "source_git_mode": "100644",
+      "bytes": 11061
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/chemistry-research-router/scripts/validate_intent.py",
+      "sha256": "4ea928ba0a258c40cc7478943c1d44b8813797e947397f643eac9116b77df350",
+      "source_git_blob_sha": "7988eaf941f2cedbdca76c41814ff0be46c7a056",
+      "source_git_mode": "100644",
+      "bytes": 4195
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

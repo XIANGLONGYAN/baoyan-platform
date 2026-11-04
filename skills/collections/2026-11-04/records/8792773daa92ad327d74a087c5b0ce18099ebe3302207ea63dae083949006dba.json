@@ -1,0 +1,53 @@
+{
+  "id": "rampstackco/claude-skills@9b90db257f7395fab76ff9bfcb808456709f6af3:dist/codex/.agents/skills/monitoring-and-alerting/SKILL.md",
+  "repository": "rampstackco/claude-skills",
+  "source_url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/dist/codex/.agents/skills/monitoring-and-alerting/SKILL.md",
+  "source_path": "dist/codex/.agents/skills/monitoring-and-alerting/SKILL.md",
+  "source_commit": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+  "retrieved_at": "2026-11-04T16:37:43.706679+00:00",
+  "source_git_blob_sha": "9a2e140cb552fc8bb37058ea4c3efca5e0292ad3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1032,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "monitoring-and-alerting",
+  "description": "Design and run a monitoring system for a website or web app. Use this skill when setting up uptime checks, defining SLOs, configuring error tracking, choosing what to alert on, designing on-call rotations, or fixing alert fatigue. Triggers on monitoring, alerts, uptime, SLO, SLA, error rate, on-call, pager, alert fatigue, observability, dashboards, what should we monitor. Also triggers when an incident reveals a gap in monitoring.",
+  "sha256": "c13b4e447499ac90da97796b6fa781eebefb68d8f25f9313e81eccaeeff32914",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/rampstackco/claude-skills/9b90db257f73/dist/codex/.agents/skills/monitoring-and-alerting/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dist/codex/.agents/skills/monitoring-and-alerting/references/_claude-frontmatter-extras.yaml",
+      "sha256": "083586898228c0ec2429e566c684493258315bb5f8646bc5f5f9365af677ae64",
+      "source_git_blob_sha": "611a252cb9367edaf8eb5165d720a187727c1c4c",
+      "source_git_mode": "100644",
+      "bytes": 400
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/monitoring-and-alerting/references/slo-design-guide.md",
+      "sha256": "b1dca1a7bec8b45b490899c918dc6a40f5c2206e29b3e9aecceb466379d2e5ad",
+      "source_git_blob_sha": "1f5ec494bd5940ca7310350459221de76756b794",
+      "source_git_mode": "100644",
+      "bytes": 9231
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

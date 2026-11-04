@@ -1,0 +1,95 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/review-paper/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/review-paper/SKILL.md",
+  "source_path": ".claude/skills/review-paper/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:35:06.096924+00:00",
+  "source_git_blob_sha": "070cff34e37b1c36fa274f2080011e5da65e0b5d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "review-paper",
+  "description": "Comprehensive manuscript review with three modes: single-pass (default), --adversarial critic-fixer loop, and --peer [journal] simulated peer-review pipeline (editor + 2 dispositioned referees + editorial decision, calibrated to a target journal). R&R continuation via --peer --r2/--r3; hostile-editor stress test via --peer --stress; reviewer-disposition variance reporting via --peer --variance N. Auto-invokes /review-r + /audit-reproducibility on referenced scripts unless --no-cross-artifact.",
+  "sha256": "91aa5081b8f14c51760360d5d75a3df9987d9f791e0d6a40f20aa499d78a0d7a",
+  "candidate_categories": [
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/audit-reproducibility/SKILL.md",
+    ".claude/skills/capture-environment/SKILL.md",
+    ".claude/skills/disclosure-check/SKILL.md",
+    ".claude/skills/replication-package/SKILL.md",
+    ".claude/skills/seven-pass-review/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/review-paper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/references/finding-schema.json",
+      "sha256": "4d542a4a0ffa58104dd45fb77492c2c059e79599bae26c6331e5d0621c0d7479",
+      "source_git_blob_sha": "8ed7f4f18e84d81eb278ad6a12fb9e39f354be31",
+      "source_git_mode": "100644",
+      "bytes": 3647
+    },
+    {
+      "source_path": ".claude/references/orchestration-schemas.md",
+      "sha256": "93640756384e8c0a86f45bafe74ec1a89c52e8d4e3d936c22660977824308dcb",
+      "source_git_blob_sha": "fe34c7ec664b1cc2b752077abfe9d6862bb35594",
+      "source_git_mode": "100644",
+      "bytes": 16865
+    },
+    {
+      "source_path": ".claude/rules/cross-artifact-review.md",
+      "sha256": "cb9d9c4354711290139be938c8280556bf2d2244b645d2873222a48f22bd0294",
+      "source_git_blob_sha": "3c232633b416bfe6b3430a96b3c25fffa9b940e3",
+      "source_git_mode": "100644",
+      "bytes": 5035
+    },
+    {
+      "source_path": ".claude/rules/model-routing.md",
+      "sha256": "ffcad52be3e1e90c56cf0f5da3e307da99526d4a48af494bb18b60bef2a93791",
+      "source_git_blob_sha": "38f9c43ddb01f819701f4a86b51f9f16d6824af8",
+      "source_git_mode": "100644",
+      "bytes": 10969
+    },
+    {
+      "source_path": ".claude/rules/orchestrator-protocol.md",
+      "sha256": "981121f9691d65239ad175d4eb29c0b8dde276a2dc2d95acff193c230d51cdf7",
+      "source_git_blob_sha": "951cc5a359bd092994aa35d9deba814ee3990a4c",
+      "source_git_mode": "100644",
+      "bytes": 15261
+    },
+    {
+      "source_path": ".claude/rules/post-flight-verification.md",
+      "sha256": "486fc81ca1412e9979df63df7bb811338298b205e9e0bea9840745af3dbeda96",
+      "source_git_blob_sha": "e5ec080a83439369faf25846cb989cd1407623dc",
+      "source_git_mode": "100644",
+      "bytes": 7328
+    },
+    {
+      "source_path": ".claude/rules/summary-parity.md",
+      "sha256": "f77488e8ce6399de788e66420bdf7eb8ee548ec630cc9223a84acd2269d0bd38",
+      "source_git_blob_sha": "37d52321ccd48c8748ec8da7e1d1b1588ac7c602",
+      "source_git_mode": "100644",
+      "bytes": 4311
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

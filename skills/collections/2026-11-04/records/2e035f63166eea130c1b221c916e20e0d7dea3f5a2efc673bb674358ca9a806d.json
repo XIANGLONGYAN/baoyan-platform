@@ -1,0 +1,572 @@
+{
+  "id": "nexu-io/open-design@e7a18df64d0e5e1161903e93bb5a302229dbeb96:design-templates/last30days/SKILL.md",
+  "repository": "nexu-io/open-design",
+  "source_url": "https://github.com/nexu-io/open-design/blob/e7a18df64d0e5e1161903e93bb5a302229dbeb96/design-templates/last30days/SKILL.md",
+  "source_path": "design-templates/last30days/SKILL.md",
+  "source_commit": "e7a18df64d0e5e1161903e93bb5a302229dbeb96",
+  "retrieved_at": "2026-11-04T15:27:33.490277+00:00",
+  "source_git_blob_sha": "5a04f8c35b1e75602c61d01d270a72e23255fa9f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 105870,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:research proposal",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:14:19.898573+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "last30days",
+  "description": "Recent community and social trend research over the last 30 days. Use when the brief asks what people are saying now, recent sentiment, community reactions, social proof, launch reaction, trend scan, or last-30-days context.",
+  "sha256": "440670e9f17f95bb929657d0c4fe638332466e3d865647fc21b631f2a1405f5b",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "design-templates/last30days/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexu-io/open-design/e7a18df64d0e/design-templates/last30days/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "design-templates/last30days/LICENSE",
+      "sha256": "31803213a789825dc419de43542381e1d570b4408cf2bcf2e8a9947a6d3fd2ab",
+      "source_git_blob_sha": "c7d2838bcc549a5cda7b7a3556a422e0074e56a5",
+      "source_git_mode": "100644",
+      "bytes": 1070
+    },
+    {
+      "source_path": "design-templates/last30days/references/save-html-brief.md",
+      "sha256": "5e5296b3519d479c6a90b4afbbe8c93c87ccf434a55b491ddc5c8ce7e3ae47b7",
+      "source_git_blob_sha": "a66c3f470469e62a7cc93cf4ace1a7f71bfbc720",
+      "source_git_mode": "100644",
+      "bytes": 1785
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/briefing.py",
+      "sha256": "d4881d16493f5504c5a947f31ced861d674e2423e5fc668305beaf5e849420b7",
+      "source_git_blob_sha": "ac8f6112adf2ce0f5c37cd1f016ab4fa85a22079",
+      "source_git_mode": "100644",
+      "bytes": 8342
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/last30days.py",
+      "sha256": "2d4309f95c8ea95916b61013d0c793eeeddecf10e448f67696c480349ba8370b",
+      "source_git_blob_sha": "d8cb7cf458ac55fdfaba0e9e9624c7677b381d34",
+      "source_git_mode": "100644",
+      "bytes": 38970
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/__init__.py",
+      "sha256": "3fb925405f898201188f9b5eea04e214ea8c8a64643397fd727f08ffeea234d9",
+      "source_git_blob_sha": "2297618b3121c77cf64269fd5f741059124e03ad",
+      "source_git_mode": "100644",
+      "bytes": 29
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/bird_x.py",
+      "sha256": "7cf15b9f63fef6f9e776ba30e7039cd295adb110dd1dcacd87eae0dd1a28dada",
+      "source_git_blob_sha": "72f9bab072bb7574a6a8200b2de1b2e07fa97088",
+      "source_git_mode": "100644",
+      "bytes": 15231
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/bluesky.py",
+      "sha256": "966d7f1b29b842bc4832bb092f4620576e02649a3c5a8ebdf46c62c38d732666",
+      "source_git_blob_sha": "7c3436a81559c6641c36af0d3a66a900ca839d38",
+      "source_git_mode": "100644",
+      "bytes": 8663
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/categories.py",
+      "sha256": "e4ab8435e09c371f2475751fdc1c58150799b3746afcc7e38d5dad30adb210d5",
+      "source_git_blob_sha": "f21f07c14a3d2904a1d545c74e6420b683f85016",
+      "source_git_mode": "100644",
+      "bytes": 7635
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/chrome_cookies.py",
+      "sha256": "f1d2555e0ea2cbb3d7be61764e83755d3647a7f9f4a322ffc1f254cbc0469491",
+      "source_git_blob_sha": "c89e4af2480d1b274d310ebcecac71496eb71081",
+      "source_git_mode": "100644",
+      "bytes": 8683
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/cluster.py",
+      "sha256": "fa9fb8905552e7bb5a2a2854f8b3c620a464054238a008d74ba89d0c247a776e",
+      "source_git_blob_sha": "bd9e501a11b1c02c8a1aa19d3436dcdc1d0bf3be",
+      "source_git_mode": "100644",
+      "bytes": 11018
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/competitors.py",
+      "sha256": "a76c5d679b7f3c93a07e389811f79526f11e1e03411cecd4d9569e3aca32a77d",
+      "source_git_blob_sha": "ac4a393c0ced72de308cb29abb12fb6d13c95f2d",
+      "source_git_mode": "100644",
+      "bytes": 7332
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/cookie_extract.py",
+      "sha256": "5623ff21c5b4591e11e8d3ff6c0960040c74f636e03aa701412a18a59fad3d7b",
+      "source_git_blob_sha": "589c0fe780f5338dad6764d6338d11ad124f56e1",
+      "source_git_mode": "100644",
+      "bytes": 13482
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/dates.py",
+      "sha256": "ae4ec6455021c82ef3321ef5dde6f7ba41e6b91a3e6ff601174ac9aa20e5c8f9",
+      "source_git_blob_sha": "164f395cfe58c7b29b1e8b0146bdb22a2f6f9223",
+      "source_git_mode": "100644",
+      "bytes": 3201
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/dedupe.py",
+      "sha256": "b9acabf496e0743189fbeed43d447280fee17e10a40931f9083d2a1f2894d863",
+      "source_git_blob_sha": "43324404d1e76c0de9f5556bfabeaae3d36e5f8e",
+      "source_git_mode": "100644",
+      "bytes": 3315
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/entity_extract.py",
+      "sha256": "f342068d0cd3869d52799a79bf51d6bffa148cff49105ebf4689f4341461130e",
+      "source_git_blob_sha": "42e271e5371d4e15a3b1b8f1e7029063673216ca",
+      "source_git_mode": "100644",
+      "bytes": 4205
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/env.py",
+      "sha256": "d1a45c7ce2ad9dd1037ea0477cf3102d0310b42fa96ccd11e2d30d301c13a321",
+      "source_git_blob_sha": "e78f012037a7fbe0f285de38c9d02e23cbed2335",
+      "source_git_mode": "100644",
+      "bytes": 21687
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/fanout.py",
+      "sha256": "43f21244f9bd1bf143d2f4c478cc2fcc9ffc4e403539e8c08e86e106ed5f0b83",
+      "source_git_blob_sha": "d594391d49799ce95b0928656fe9c95e28220e75",
+      "source_git_mode": "100644",
+      "bytes": 3155
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/fusion.py",
+      "sha256": "c764709a7d4576121c193ae75ded057dd177b6bea512ca57dd72680d74030b41",
+      "source_git_blob_sha": "80959d5c72873cebe0513b50fb4e0a9db41cd7e3",
+      "source_git_mode": "100644",
+      "bytes": 8553
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/github.py",
+      "sha256": "0f8eb97c20463b975b3bb752d0e3afec98ef853430e495f21fc06f01c27d2baf",
+      "source_git_blob_sha": "a48dd21b19840d0dfca7f367d0e41e3800aaa215",
+      "source_git_mode": "100644",
+      "bytes": 34879
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/grounding.py",
+      "sha256": "0feb9b49292aa1721178a4aab8c9f97ad5e4893800a7b5f6fd02bcabe204c094",
+      "source_git_blob_sha": "3aa4a98f8c47f20b6088ffd2a3f136cddfef49d9",
+      "source_git_mode": "100644",
+      "bytes": 9030
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/hackernews.py",
+      "sha256": "05c1ba6cf4f733251d04b50197f2b4856c0f9ec1d3bc0f370e667e0828b144d7",
+      "source_git_blob_sha": "e052b264e62cadd111d601092346295296257594",
+      "source_git_mode": "100644",
+      "bytes": 9784
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/html_render.py",
+      "sha256": "5070f6a58d6fcae44a20ecd9108fd204b042bea1d47f8a67efce6d3831aa87ad",
+      "source_git_blob_sha": "f80b7cb86ec3c5c3b7898256691b04e8c9d19e5b",
+      "source_git_mode": "100644",
+      "bytes": 17791
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/http.py",
+      "sha256": "948f3f69951ad5e3b362c3d6a0b7c177f8944b99b75e8e90433bcd048e659735",
+      "source_git_blob_sha": "1b09d7694e335a315ca28fc42bae3b60d8524ca1",
+      "source_git_mode": "100644",
+      "bytes": 7237
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/instagram.py",
+      "sha256": "af0f54db1972f80f7e9596a567c4da266865ee7608f1d0be5e1bd3cd70bfc7ba",
+      "source_git_blob_sha": "8ae63570635493de2b7a44e4e94924d914123aa9",
+      "source_git_mode": "100644",
+      "bytes": 17044
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/log.py",
+      "sha256": "11c4d61cdb5b1ff91919dcd28ec62ce88e555def30eed62a8071973b5ffe8317",
+      "source_git_blob_sha": "d8f60b01e877bcb5af457cbbc2fb7d4bac5ff55a",
+      "source_git_mode": "100644",
+      "bytes": 831
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/normalize.py",
+      "sha256": "eeb34af03e204bd52b2a4ef63beba408ea0523c4447a55520d5e1b59538d84b1",
+      "source_git_blob_sha": "b7e823dd1e09b5d609a2d4b5cf6d14ecb30a3312",
+      "source_git_mode": "100644",
+      "bytes": 17797
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/perplexity.py",
+      "sha256": "70859e7296035936ae0da441119edfe381158d5d0de06afee87a3504007f91c7",
+      "source_git_blob_sha": "6a44b8856001bb09f9ac12403792e10e62167710",
+      "source_git_mode": "100644",
+      "bytes": 4789
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/pinterest.py",
+      "sha256": "7d08872ac3f0a01e223b1e545e750a50d34e33377d2a5ae5d617a1443656b32b",
+      "source_git_blob_sha": "7d56d337992e72effda84a82e4d4bfc9029fd17e",
+      "source_git_mode": "100644",
+      "bytes": 6152
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/pipeline.py",
+      "sha256": "6aee43bd03b5f10999203241e016207e726dd79b1512373fa236f40b616868fc",
+      "source_git_blob_sha": "0ff456ec14b0a4f2dd40fb7b4dd9e3adb6582294",
+      "source_git_mode": "100644",
+      "bytes": 42516
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/planner.py",
+      "sha256": "dacfa0947003ca997aa0fee769ff72e5022a76807a6740491d49ed42eacc4274",
+      "source_git_blob_sha": "bfbfbbab987e03d2049a0b4a526d4e676743345a",
+      "source_git_mode": "100644",
+      "bytes": 30333
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/polymarket.py",
+      "sha256": "cbd54a66988b4ebc4aebf2db6c637d4e516065518c333cd0495332458c2d9080",
+      "source_git_blob_sha": "f5b51e5870b6582478120e4ecac37dd592c95429",
+      "source_git_mode": "100644",
+      "bytes": 30318
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/preflight.py",
+      "sha256": "0fafa53bc63a44ad4525d99d6bb37080b0693e2d45265ce36af09b4a0e9b2c9b",
+      "source_git_blob_sha": "ea9eedd6ca5e02cc4c5323e01344c8f4ca639cfd",
+      "source_git_mode": "100644",
+      "bytes": 4541
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/providers.py",
+      "sha256": "d0479479e0bb417fdda59d58bb74e20c1543b09c19894fe56b87a1a6643e5202",
+      "source_git_blob_sha": "8c1a12101ca9a05a5e2e33efff9f1f3edf1a8998",
+      "source_git_mode": "100644",
+      "bytes": 15541
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/quality_nudge.py",
+      "sha256": "2f929809ed4b985284aaf3982a177e0244fa34b0c7b050849794e5e951814705",
+      "source_git_blob_sha": "6e84fe4038d381c7a528562da8a85e716771c497",
+      "source_git_mode": "100644",
+      "bytes": 6439
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/query.py",
+      "sha256": "6bc2e0649034cdb28471346a66e2448ba58762cb7774c4fce45c055ab160912a",
+      "source_git_blob_sha": "77f35f8f21447d979fbbe296104b636262927629",
+      "source_git_mode": "100644",
+      "bytes": 4018
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/reddit.py",
+      "sha256": "f2f03182d4ca6d3c579daff6330ffcfcce649056cb2cefffc096ab10bbffd927",
+      "source_git_blob_sha": "66e1dc072403408548ac5b350a5bd2e1cffd1116",
+      "source_git_mode": "100644",
+      "bytes": 24365
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/reddit_enrich.py",
+      "sha256": "652a9c5abecf22f3c26ff6d6b732a43703113a559ce31acab7af012eb25d4e7a",
+      "source_git_blob_sha": "dd844a95a94483eff15a6457cddf07382eeb4a66",
+      "source_git_mode": "100644",
+      "bytes": 9535
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/reddit_public.py",
+      "sha256": "a49b6a0fe6cc79781c39a3d28ed46eb3f0f904d8211e23d661953d9cf3ad1880",
+      "source_git_blob_sha": "8e4aefedb538ceec6482ffa0a76acd36611973f6",
+      "source_git_mode": "100644",
+      "bytes": 12662
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/relevance.py",
+      "sha256": "b9f776f9f8e5d4fbf1fcc86f6604bc0c391c988153d3264b8dc431ff34783382",
+      "source_git_blob_sha": "c99051bd161f022a8ed90932e8288f2a7fabe909",
+      "source_git_mode": "100644",
+      "bytes": 5941
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/render.py",
+      "sha256": "5e62d5872d78bfc0819a82981c94e3454264fd2322584320fce8a20732fd75f9",
+      "source_git_blob_sha": "daaf8de8b7008d5780d1d2ee02e4e5a14e05de8d",
+      "source_git_mode": "100644",
+      "bytes": 68854
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/rerank.py",
+      "sha256": "419c52fc08144c41e08f7574093c5b6cd21271900b51680b6393e61441ffea3c",
+      "source_git_blob_sha": "fa07fd3bcc32f815cda75112aaf2be07ba2f705a",
+      "source_git_mode": "100644",
+      "bytes": 17106
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/resolve.py",
+      "sha256": "c1bb544031113351d2e413cca50470b2cea9f5bac99b075192adc22a1bb0b82f",
+      "source_git_blob_sha": "6bc77486e51088828bf132552a333bb4c2edae4a",
+      "source_git_mode": "100644",
+      "bytes": 9381
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/safari_cookies.py",
+      "sha256": "398f6aee95db4f68a0de2e5525295096bbb572f9c22b37daee8d296876d853b6",
+      "source_git_blob_sha": "6a3ba5d0fc113032358451943c3be8f752a1ae99",
+      "source_git_mode": "100644",
+      "bytes": 5406
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/schema.py",
+      "sha256": "8d815d3daee8d469e504bb1264fc174af4abc179dd7d1fa87d7313ed01d914c6",
+      "source_git_blob_sha": "d9a600b8e5e96dcc0b780e024ac707fba7fbc58e",
+      "source_git_mode": "100644",
+      "bytes": 11206
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/setup_wizard.py",
+      "sha256": "fa35804a97517c0f54444773073beff92e8ca3fd41d2b628262e044d8b13cccf",
+      "source_git_blob_sha": "4818a80f64fcfbd18f4ad9463ca2d332354d2961",
+      "source_git_mode": "100644",
+      "bytes": 18661
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/signals.py",
+      "sha256": "f971bd3a5c3e244d75f73ff5fff5c573878b0750aabb1c55bad24ca272b01e60",
+      "source_git_blob_sha": "9a7f335fddb4f566f3173a4c9356648c6d961d0f",
+      "source_git_mode": "100644",
+      "bytes": 9607
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/snippet.py",
+      "sha256": "6bd2143a4264fe11d5be1b805742336ab82397ae0293c13e8b5b3084bfa2612d",
+      "source_git_blob_sha": "74edbd760028ba6b863a9e22b3ab6eec800fcae4",
+      "source_git_mode": "100644",
+      "bytes": 1560
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/subproc.py",
+      "sha256": "cf7bf3dcaf79375c5bd014718a8eb5f6565275294eeaa0059fef93d8e4b6452d",
+      "source_git_blob_sha": "bc5772e44f9676660355850cb4ad24a576e40dba",
+      "source_git_mode": "100644",
+      "bytes": 2807
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/threads.py",
+      "sha256": "06afe865e62e0e0f8543f5df1ea4b403b97e09a6fdb5676239b67dd87a7992bc",
+      "source_git_blob_sha": "fbc2460be085e79ed96b584602a5b1909fc6c41a",
+      "source_git_mode": "100644",
+      "bytes": 7530
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/tiktok.py",
+      "sha256": "4a1fc66b1c762ae5cb3b084c5cf6b8f91040147eff7c04c7fd9e742b40494976",
+      "source_git_blob_sha": "564065bf441891c586998fa88cfe97159e98a1c3",
+      "source_git_mode": "100644",
+      "bytes": 23751
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/truthsocial.py",
+      "sha256": "fd745d0a61b1c69bea813832f3e2c5923b08d476766a378c07f0963b0be2f330",
+      "source_git_blob_sha": "22070a53f6b2c443d5c2cf10614948ce22fb866d",
+      "source_git_mode": "100644",
+      "bytes": 5196
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/ui.py",
+      "sha256": "d050f904fa8bae0b15302ab1e0c81b5d8da170ab3076688d80b44ed993fe08d6",
+      "source_git_blob_sha": "a6c94762df01e2f9b93e49d153cb41cd2634a76e",
+      "source_git_mode": "100644",
+      "bytes": 25673
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/LICENSE",
+      "sha256": "62316704df7426e5a79d2827ff8aca36e9abb3a73b8e68557030749ebefec667",
+      "source_git_blob_sha": "f7b526698bb7ed2d26d96c49f2f32234c88f69bc",
+      "source_git_mode": "100644",
+      "bytes": 1074
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/bird-search.mjs",
+      "sha256": "584482e894c38bbde7a915013f741974fa8ea722ac34c56704dccf184f7c3d56",
+      "source_git_blob_sha": "03cdde746ba5cf2e3820715bbbd6e840335f8745",
+      "source_git_mode": "100644",
+      "bytes": 3998
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/cookies.js",
+      "sha256": "66044440cef3d3b3e3136091b6e224051e8ff97fb1d156f40ccf2d4f3cf203ae",
+      "source_git_blob_sha": "eb0d85bd036280bee3a1e587c5a3477e64c52df5",
+      "source_git_mode": "100644",
+      "bytes": 8153
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/features.json",
+      "sha256": "36361f4cae0040255f84709459ebb1f0131566a567269ed7b99d073cad930f66",
+      "source_git_blob_sha": "c43e03c536014ddc77bcd4bf8c9f9a9f85afe3b8",
+      "source_git_mode": "100644",
+      "bytes": 523
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/paginate-cursor.js",
+      "sha256": "5f20227de1d68250ad59b7ad593db4bfb1d0f1a21694963eab3ed413c2d0d5c0",
+      "source_git_blob_sha": "6c061feb488a9d9f6b49374b19414719865f8625",
+      "source_git_mode": "100644",
+      "bytes": 1225
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/query-ids.json",
+      "sha256": "eba47a9d26f87d0b4eb8a4f554833ed8d11b3d8728e363deeae702d09f87fc02",
+      "source_git_blob_sha": "6033f3101762ffbbfae1d4bc3c87fcd675fca44b",
+      "source_git_mode": "100644",
+      "bytes": 815
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/runtime-features.js",
+      "sha256": "f41614d62b6c91dfc85fc4af389e6f49435324bf26460b715a991486609579d8",
+      "source_git_blob_sha": "6910e9dfb04865d1ad8785f719688bc4f13f6aab",
+      "source_git_mode": "100644",
+      "bytes": 5036
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/runtime-query-ids.js",
+      "sha256": "0f5c61dbaad3de7fb44a14c57ed005228e51f9fc361472eff59bff4cb2a1199e",
+      "source_git_blob_sha": "c09fe6207fe03a208ca9534e96089b7511b6b9a0",
+      "source_git_mode": "100644",
+      "bytes": 9424
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/twitter-client-base.js",
+      "sha256": "ea972b7894458e78edd1927d102a052ae45726a7c967b376ac7f5544f5b65499",
+      "source_git_blob_sha": "8b7e969019507719a8066d839052b817506fc847",
+      "source_git_mode": "100644",
+      "bytes": 4853
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/twitter-client-constants.js",
+      "sha256": "27bd1416ff1f5d4f4516d784a8fb9ee08a87413f07b375752821a32e5b0cd6e3",
+      "source_git_blob_sha": "a9fcde3519ec04b627ed3cfcf17c17bde07b36da",
+      "source_git_mode": "100644",
+      "bytes": 2535
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/twitter-client-features.js",
+      "sha256": "4b4f2048069f751a821777cb2084f3b9126d99a958494fef71f0699d8145c4dd",
+      "source_git_blob_sha": "608386112459c6cceef2f7c875a42c6b54121cd2",
+      "source_git_mode": "100644",
+      "bytes": 18400
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/twitter-client-search.js",
+      "sha256": "3dfbe18ea54215d9a6393ff0884d9977dd9ddf0884a06486bdaee8a4e30d4616",
+      "source_git_blob_sha": "64d1fdb93d34a654b3d091d46ea2cec2e10cf1a5",
+      "source_git_mode": "100644",
+      "bytes": 7310
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/twitter-client-types.js",
+      "sha256": "6450f74c664db958d703e09288184ef1ca5f622782f9e11a5a9bfa3d3c78c534",
+      "source_git_blob_sha": "3277c71aa2bf9ba86a96499e23df74b23617942f",
+      "source_git_mode": "100644",
+      "bytes": 59
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/lib/twitter-client-utils.js",
+      "sha256": "b230db5583760ccd0b5b5fb1592f449a7d0bc92f6184808e8ffb6f8968df20e9",
+      "source_git_blob_sha": "b6e869db265948727807485a561bf982dcb38063",
+      "source_git_mode": "100644",
+      "bytes": 19169
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/vendor/bird-search/package.json",
+      "sha256": "96b65305969a179ee7a7735f1b475599d6035f32fda1fd030ea57ee09380cdb5",
+      "source_git_blob_sha": "9446bb3572f10e052d68fde32f6ce876a61fdcf3",
+      "source_git_mode": "100644",
+      "bytes": 331
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/xai_x.py",
+      "sha256": "d8d997f1d8b293ac829bf19532cd3c2f5ce9e6fdc223e6909e4093485e8fdb2c",
+      "source_git_blob_sha": "fdb044bf10f558446a0630474d05255783469621",
+      "source_git_mode": "100644",
+      "bytes": 7110
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/xiaohongshu_api.py",
+      "sha256": "c7a29dfa03f871993dc13a8ad528beed8a648102404b658242ca57878077ef60",
+      "source_git_blob_sha": "12cee072fd2380c01e4b9abc025f6869a965703d",
+      "source_git_mode": "100644",
+      "bytes": 5321
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/xquik.py",
+      "sha256": "7c487cb2ba543ff12e38ec6466a2de6ff6762ccd415c1f07093620b49137681a",
+      "source_git_blob_sha": "80b6ae3f65561eb675cf34a047765113e0db456a",
+      "source_git_mode": "100644",
+      "bytes": 6839
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/xurl_x.py",
+      "sha256": "8cf6bb235cfc7f39386b282a922487816089fa6ebf4fa49a4d562d95f9686e78",
+      "source_git_blob_sha": "c2a60ef86642ceab93278056465d3056a0e74756",
+      "source_git_mode": "100644",
+      "bytes": 5302
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/lib/youtube_yt.py",
+      "sha256": "de1e247d91677b1b4cb4467c43be462cccab43b98e6b86c7bda3366cda893a6d",
+      "source_git_blob_sha": "03001c27af096ed4be3a2f7a064138c8e805ca2e",
+      "source_git_mode": "100644",
+      "bytes": 33992
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/store.py",
+      "sha256": "a8d4d44678ccea32833b6cc974773b2c9989d3c78a7a45c3dd42623a27fe7ff1",
+      "source_git_blob_sha": "30bfd9607e6431544c85a561224690a380eed10f",
+      "source_git_mode": "100644",
+      "bytes": 24887
+    },
+    {
+      "source_path": "design-templates/last30days/scripts/watchlist.py",
+      "sha256": "a3867f9d8ed03d7817704d07ab2d113cc5867be3e6ae3f4a99374b1f48298fc0",
+      "source_git_blob_sha": "4379d361e9ec9726f69ce57c7d47d3e591dbf12b",
+      "source_git_mode": "100644",
+      "bytes": 9362
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,101 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:business-operations/knowledge-ops/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/business-operations/knowledge-ops/SKILL.md",
+  "source_path": "business-operations/knowledge-ops/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:02:07.986740+00:00",
+  "source_git_blob_sha": "7f58e0fc94928f99d5018590bada1a13cd3179cd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge-ops",
+  "description": "Audit and repair an internal knowledge base — staleness, ownership gaps, orphans, duplication, and findability. Use when the wiki is untrusted, docs are out of date, nobody owns pages, or search returns the wrong answer.",
+  "sha256": "1375a231c7d40cc5403a5e9c59f40915118553fb2944f9cb985645f536ef21a0",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/business-operations/knowledge-ops/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "business-operations/knowledge-ops/assets/doc-ownership-charter.md",
+      "sha256": "cc799e96253419ce42e40c6d38717c6aae5920eb78465f196013c27cdc206fb4",
+      "source_git_blob_sha": "af80ef2607eaff774de3140922106a00509e3c26",
+      "source_git_mode": "100644",
+      "bytes": 3496
+    },
+    {
+      "source_path": "business-operations/knowledge-ops/assets/kb-audit-report-template.md",
+      "sha256": "0201418caee6fb7b9e183d5a27696dbb0db55e7a114699ea8db4775d66965fd0",
+      "source_git_blob_sha": "cc1cc4b5c0e52c42d30d360b3db00f05f1d802ba",
+      "source_git_mode": "100644",
+      "bytes": 2461
+    },
+    {
+      "source_path": "business-operations/knowledge-ops/assets/sample_kb.json",
+      "sha256": "a39402d8d20f6831798d0d00d7636dec3e87f0def4c477563a370e1d997201b6",
+      "source_git_blob_sha": "48779758de1e5af3d80700d348cd072ee657e8ca",
+      "source_git_mode": "100644",
+      "bytes": 3966
+    },
+    {
+      "source_path": "business-operations/knowledge-ops/references/freshness-sla-and-ownership.md",
+      "sha256": "9fe9abda30a7d858e4b048629102287ba53f4b5adfa5ae75ceb4248d7d09d4c6",
+      "source_git_blob_sha": "f37001d2c7dfb7be869dd870beb3d9318391d69a",
+      "source_git_mode": "100644",
+      "bytes": 10712
+    },
+    {
+      "source_path": "business-operations/knowledge-ops/references/information-architecture-patterns.md",
+      "sha256": "fecfb1f08353e7562155f7c875d91c10c9318ca402e37ff2093e4e087c6b4dea",
+      "source_git_blob_sha": "322cf26b02f1e5c7dc9ee64c07159c859a336f53",
+      "source_git_mode": "100644",
+      "bytes": 10815
+    },
+    {
+      "source_path": "business-operations/knowledge-ops/scripts/doc_debt_ranker.py",
+      "sha256": "a29d16b0974a8a80863ae98afc3d25bbaea1b3579508a2d2eefb03465ba4fba2",
+      "source_git_blob_sha": "70b6c1c7696e7b096ba14a506c0d2d58a16bcb9b",
+      "source_git_mode": "100644",
+      "bytes": 9280
+    },
+    {
+      "source_path": "business-operations/knowledge-ops/scripts/kb_health_auditor.py",
+      "sha256": "25573cd9a16c52dc5aec9f6fd27f68e16cb07c882d3bb5fb913ad4364f85dc02",
+      "source_git_blob_sha": "973998554bdfc6224755ec2a95f6b7414be3a0a5",
+      "source_git_mode": "100644",
+      "bytes": 10431
+    },
+    {
+      "source_path": "business-operations/knowledge-ops/scripts/orphan_detector.py",
+      "sha256": "5720772c32764d48c70ab0b5d7df4d79db3ffb597cf20cb838a91daccc17431d",
+      "source_git_blob_sha": "7f02219a3560a7855d80193ced468bb6b038a7fe",
+      "source_git_mode": "100644",
+      "bytes": 7670
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,92 @@
+{
+  "id": "huangwb8/ChineseResearchLaTeX@3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1:skills/research-citation-check/SKILL.md",
+  "repository": "huangwb8/ChineseResearchLaTeX",
+  "source_url": "https://github.com/huangwb8/ChineseResearchLaTeX/blob/3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1/skills/research-citation-check/SKILL.md",
+  "source_path": "skills/research-citation-check/SKILL.md",
+  "source_commit": "3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1",
+  "retrieved_at": "2026-11-04T16:14:15.684526+00:00",
+  "source_git_blob_sha": "64b6b6ef90503ab966ab4ae35111471701d6c677",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3012,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:research:文献综述",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-citation-check",
+  "description": "当用户明确要求\"核查/优化综述 `{主题}_review.tex` 的正文引用\"、\"运行 research-citation-check\"，或要求使用旧名 check-review-alignment skill 时使用。通过宿主 AI 的语义理解逐条核查引用是否与文献内容吻合，只在发现致命性引用错误时对\"包含引用的句子\"做最小化改写，并优先复用 `research-literature-review` 的渲染脚本输出 PDF/Word，过渡期允许 fallback 到旧名 systematic-literature-review。核心原则：不为了改而改，无法确定是否为致命性错误时保留原样并在报告中警告。⚠️ 不适用：用户只是想生成系统综述正文（应使用 research-literature-review）；用户只是想新增/核对 BibTeX 条目（应使用专门的 bib 管理流程）。",
+  "sha256": "889166873df2c9af191046db4fce3fd77de1a9fdb3ae3c509cfaf73a9ac67f09",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "license.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/huangwb8/ChineseResearchLaTeX/3022b19f3bcc/skills/research-citation-check/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-citation-check/CHANGELOG.md",
+      "sha256": "1b831f62bed26ad43066981aeca6e52d4ef10aa85960d5457436466a316dfb88",
+      "source_git_blob_sha": "d82dc6e05824e508a2be76b39001f29231b22efa",
+      "source_git_mode": "100644",
+      "bytes": 7803
+    },
+    {
+      "source_path": "skills/research-citation-check/README.md",
+      "sha256": "c73cd5993020677b0209ecb508b92ee70dc2796728ee47547b95b83e338ff865",
+      "source_git_blob_sha": "4da36b1b09e62bdf31670cfe3c592cf3801399be",
+      "source_git_mode": "100644",
+      "bytes": 11628
+    },
+    {
+      "source_path": "skills/research-citation-check/config.yaml",
+      "sha256": "bc11280f8d4968445463e40ada6efabddd5a097948c7999a89698acdfe04df85",
+      "source_git_blob_sha": "3ff4bad855c1a3519c9bf2c205ae28752e72f700",
+      "source_git_mode": "100644",
+      "bytes": 2811
+    },
+    {
+      "source_path": "skills/research-citation-check/scripts/bib_utils.py",
+      "sha256": "9e1497cf09b2b4bec12179db227b772be0389c9475ad13de3e19354d61e86855",
+      "source_git_blob_sha": "fe47518a12742065e6bb589973e3f82c0f088ed6",
+      "source_git_mode": "100644",
+      "bytes": 3663
+    },
+    {
+      "source_path": "skills/research-citation-check/scripts/paragraph_analyzer.py",
+      "sha256": "2d23a1c149b61099bf808ce63cd4562a1502d384bfea71cb7ec52bb0d8adc275",
+      "source_git_blob_sha": "04ebf0a094d8870282b45523667f0cd49db05f6b",
+      "source_git_mode": "100644",
+      "bytes": 15476
+    },
+    {
+      "source_path": "skills/research-citation-check/scripts/run_ai_alignment.py",
+      "sha256": "62ef37cbc7765d37e22c5411ad0ab402014bcb9fa119878e1608b03f815d87e0",
+      "source_git_blob_sha": "2ce71a94e9e41b36f2c5e690a1b804660b485026",
+      "source_git_mode": "100644",
+      "bytes": 12495
+    },
+    {
+      "source_path": "skills/research-citation-check/scripts/runtime_utils.py",
+      "sha256": "15c9a30851717cc8ad16886ce01cddb773fc944f814985e840f9e47b534dedee",
+      "source_git_blob_sha": "12d0cb3c3ffa47243b3d1c3f6770be191df871ef",
+      "source_git_mode": "100644",
+      "bytes": 8836
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

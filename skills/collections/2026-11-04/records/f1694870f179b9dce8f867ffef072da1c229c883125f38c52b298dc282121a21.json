@@ -1,0 +1,63 @@
+{
+  "id": "ailabs-393/ai-labs-claude-skills@1a12bc7aadcc7b211f77a7455db454b77a71f827:dist/skills/travel-planner/SKILL.md",
+  "repository": "ailabs-393/ai-labs-claude-skills",
+  "source_url": "https://github.com/ailabs-393/ai-labs-claude-skills/blob/1a12bc7aadcc7b211f77a7455db454b77a71f827/dist/skills/travel-planner/SKILL.md",
+  "source_path": "dist/skills/travel-planner/SKILL.md",
+  "source_commit": "1a12bc7aadcc7b211f77a7455db454b77a71f827",
+  "retrieved_at": "2026-11-04T14:46:05.636134+00:00",
+  "stars_at_collection": 463,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "travel-planner",
+  "description": "This skill should be used whenever users need help planning trips, creating travel itineraries, managing travel budgets, or seeking destination advice. On first use, collects comprehensive travel preferences including budget level, travel style, interests, and dietary restrictions. Generates detailed travel plans with day-by-day itineraries, budget breakdowns, packing checklists, cultural do's and don'ts, and region-specific schedules. Maintains database of preferences and past trips for personalized recommendations.",
+  "sha256": "aefbddc96ba0a9c54a1fb3208380c3a09cd2242ed05aca1e1202af4af2cdbb3a",
+  "candidate_categories": [
+    "application_writing",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ailabs-393/ai-labs-claude-skills/1a12bc7aadcc/dist/skills/travel-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dist/skills/travel-planner/index.js",
+      "sha256": "870750cdc5f6ae8a9afe531ab935df5a152508b163c0913ec299c2b35502ef0b"
+    },
+    {
+      "source_path": "dist/skills/travel-planner/package.json",
+      "sha256": "bdde58429df4f2a19e15344d98fd82ea73301ad442309e1675af82b223dff913"
+    },
+    {
+      "source_path": "dist/skills/travel-planner/references/cultural_etiquette.md",
+      "sha256": "03b0f2bb55d4b29f9d14f94b229cc1a6d9898bdb3e7445c0f8a47972a8ea62dc"
+    },
+    {
+      "source_path": "dist/skills/travel-planner/references/travel_guidelines.md",
+      "sha256": "4487f9ddff60548f7fad559d566ba5215477966ef1d7c757c98a5b5feade4c73"
+    },
+    {
+      "source_path": "dist/skills/travel-planner/scripts/plan_generator.py",
+      "sha256": "b8e651f7d8aefb57214ce543b5d22c7b5a9e2f077b2cffbb779df06821730546"
+    },
+    {
+      "source_path": "dist/skills/travel-planner/scripts/travel_db.py",
+      "sha256": "53b302b81f86ee3e96203a94ea820271fe0152aa9bdc91332bfcc8a87cadbf8e"
+    }
+  ],
+  "source_git_blob_sha": "c5929eb4d5584aa56a31431a13c1c7a4ba4279d1",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,90 @@
+{
+  "id": "eabait/codebase-onboarding-skill@1723ff4a248ed0ac125d9f3cf478ace896f48d92:SKILL.md",
+  "repository": "eabait/codebase-onboarding-skill",
+  "source_url": "https://github.com/eabait/codebase-onboarding-skill/blob/1723ff4a248ed0ac125d9f3cf478ace896f48d92/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "1723ff4a248ed0ac125d9f3cf478ace896f48d92",
+  "retrieved_at": "2026-11-04T15:41:11.777588+00:00",
+  "source_git_blob_sha": "5a4a6fd44a0ec439db881b45e1b613298d52b5ac",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:document understanding"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "codebase-onboarding",
+  "description": "Generate a DeepWiki-style structured wiki for any codebase to accelerate developer onboarding. Use this skill whenever a user wants to understand, document, or onboard into an unfamiliar repository — including requests like 'explain this codebase', 'generate documentation for this repo', 'help me understand this project', 'create an onboarding guide', 'map out the architecture', or 'how does this codebase work'. Also trigger when a user provides a repo URL or file tree and asks for analysis, or when onboarding new team members into existing codebases. Even if the user doesn't say 'wiki' or 'onboarding', trigger this skill if they want a structured understanding of a codebase.",
+  "sha256": "554b2d91703ed5df72f985404c42eb000582eb271c68b9245ab534f4b11f69e2",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/eabait/codebase-onboarding-skill/1723ff4a248e/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "bd86fc8b46f31f844b3f2b06911be78f4935a6b5596b33cb0db36885d54988ff",
+      "source_git_blob_sha": "2a7dbdf1da4cde6ea4dc4034f3cf0f4976e7a211",
+      "source_git_mode": "100644",
+      "bytes": 1073
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "dfee73c683317c1deaad8900ec33fdbad1cf447c9811eef6c771e2e864fc2d16",
+      "source_git_blob_sha": "db44af2682ef3d2ed3a121816f770c5d1d6ff206",
+      "source_git_mode": "100644",
+      "bytes": 282
+    },
+    {
+      "source_path": "references/diagram-patterns.md",
+      "sha256": "3cf376c9415016b90279c57e4ef3aeb4f6175ec6202a768025da1c4fd01168be",
+      "source_git_blob_sha": "d3c26a9d076d47134f413c2860b5b90309bb9783",
+      "source_git_mode": "100644",
+      "bytes": 6524
+    },
+    {
+      "source_path": "references/language-guides.md",
+      "sha256": "14b7b69db5ee656a8d4ebda2eb264586f27072bb0cb1f89df59851fea50303db",
+      "source_git_blob_sha": "98abac42dd7ec0d91f4dac2f7dff7b4a18834d41",
+      "source_git_mode": "100644",
+      "bytes": 7023
+    },
+    {
+      "source_path": "references/page-template.md",
+      "sha256": "109bc863c134286573f3c9a2d94695f8e110665dc6a04154ee1e695e7a839f29",
+      "source_git_blob_sha": "a02735967ac3f524d135e7c5f9e1d6885de18215",
+      "source_git_mode": "100644",
+      "bytes": 5848
+    },
+    {
+      "source_path": "scripts/analyze.py",
+      "sha256": "8c439d1ae686738885c0e2f9e2c8dc4980751c36cea611c4d0b5b4df109b7086",
+      "source_git_blob_sha": "3382bfa844672419b40314fa7d255727a041971b",
+      "source_git_mode": "100644",
+      "bytes": 35022
+    },
+    {
+      "source_path": "scripts/eval.py",
+      "sha256": "035b2dfe5782d79f0bdb349c17d6bfbbc6f27d29c6fb7323a98779341776281b",
+      "source_git_blob_sha": "6f844300c21a5c126b98d666e0bcd22dab9453b1",
+      "source_git_mode": "100644",
+      "bytes": 12775
+    },
+    {
+      "source_path": "scripts/requirements.txt",
+      "sha256": "fa52f5049ecc0a83221799d3a7b8ce898a958bc1ff12b39e8992d1e99362fddf",
+      "source_git_blob_sha": "35123cd87839b77d6bc3601b96258fb742ae2dde",
+      "source_git_mode": "100644",
+      "bytes": 565
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

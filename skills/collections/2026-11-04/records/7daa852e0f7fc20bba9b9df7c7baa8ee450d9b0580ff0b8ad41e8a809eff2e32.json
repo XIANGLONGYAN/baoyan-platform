@@ -1,0 +1,146 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/lecture-notes-master/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/lecture-notes-master/SKILL.md",
+  "source_path": "skills/lecture-notes-master/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:14:40.149617+00:00",
+  "source_git_blob_sha": "e6bbd08a9bfe9ec2bfb6e9a166bce12c2c0694a4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lecture-notes-master",
+  "description": "Obsidian lecture notes with recursive atomic decomposition. Generates main note (hub), atomic notes (3+ layers deep, rich structure each), and unlimited glossary entries. Inputs: lectures, articles, videos, URLs, transcripts, PDFs. Outputs: Obsidian markdown with Mermaid diagrams, comparison tables, bilingual terms, wikilinks.",
+  "sha256": "d6aa1c847575ff0909b3a2ead10d4261d6bc8a4e29c6815e0d2048bdca62940e",
+  "candidate_categories": [
+    "profile",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/lecture-notes-master/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lecture-notes-master/EXAMPLES.md",
+      "sha256": "ec4db577f5dcc436fa639bfe27e285f6e7724819e31dd369b338030d287712d0",
+      "source_git_blob_sha": "1533b0761cfc68c2a3e2e4ff0d30f200ee37f8ea",
+      "source_git_mode": "100644",
+      "bytes": 14458
+    },
+    {
+      "source_path": "skills/lecture-notes-master/_meta.json",
+      "sha256": "c6a9c34a65200888da5410f3917f6fab09276499c6cc7f7ab656d4ec378d4d05",
+      "source_git_blob_sha": "f5e77e73d22e46b2c28174847bb2c88880ebce91",
+      "source_git_mode": "100644",
+      "bytes": 299
+    },
+    {
+      "source_path": "skills/lecture-notes-master/config.json",
+      "sha256": "269737def5360b52270e37af87f93512cce5e6282d0deb75b076d8d661634d59",
+      "source_git_blob_sha": "5c204a4c5e5ad3e5906ddf58d62553dbbc79e192",
+      "source_git_mode": "100644",
+      "bytes": 628
+    },
+    {
+      "source_path": "skills/lecture-notes-master/data/glossary.csv",
+      "sha256": "27a14f22b53f061fa9fe752adb6f3028580fff99e8fde2cd7e0c0f9214558b6e",
+      "source_git_blob_sha": "c4b711efa74de6591e1e0a3490bfc38955d0b2be",
+      "source_git_mode": "100644",
+      "bytes": 16006
+    },
+    {
+      "source_path": "skills/lecture-notes-master/data/mermaid-templates.csv",
+      "sha256": "1ad390138e8a4c535147aa621f58c2a59c4ad32e23292e063defe13ac324061f",
+      "source_git_blob_sha": "32cdcf6243d3ddf1b054e35e14a7ea2dc83a28d6",
+      "source_git_mode": "100644",
+      "bytes": 6417
+    },
+    {
+      "source_path": "skills/lecture-notes-master/data/review-questions.csv",
+      "sha256": "38af0ef04251d6cde542624b25607b6b94e4833c1f83ad7b94c6cd6094a7c0a6",
+      "source_git_blob_sha": "b4579297491f2cd544a89ca11899949c4654fc0b",
+      "source_git_mode": "100644",
+      "bytes": 5461
+    },
+    {
+      "source_path": "skills/lecture-notes-master/data/writing-rules.csv",
+      "sha256": "0e4049184fab03c25703e0c5fa880e1e828a0e21a6d342d18de01ebc29f6c6dd",
+      "source_git_blob_sha": "e533a174b261f36044fccc800568dc23d7513bc6",
+      "source_git_mode": "100644",
+      "bytes": 8669
+    },
+    {
+      "source_path": "skills/lecture-notes-master/scripts/generate.py",
+      "sha256": "1abd5bf6798db697e70964f435793d3bd553623b2c84a7c7a9b7de1db5636bc2",
+      "source_git_blob_sha": "d1d83044c25d9230433da71e067efdd2da90802f",
+      "source_git_mode": "100644",
+      "bytes": 13622
+    },
+    {
+      "source_path": "skills/lecture-notes-master/scripts/search.py",
+      "sha256": "98525153528c1c0281d2b2527407e10776db841de6cfe4fd58624f109c50c68d",
+      "source_git_blob_sha": "ef7eab37c71c3c34af6c120dd913334f1c7a7d87",
+      "source_git_mode": "100644",
+      "bytes": 13570
+    },
+    {
+      "source_path": "skills/lecture-notes-master/scripts/visualize.py",
+      "sha256": "a63bb39afa7ce9bdda16b3d8e69110a9a08afb4c51a0e2089a7427ff3834c6ba",
+      "source_git_blob_sha": "64129f350f57d08f2cf11781c52fb58304559f54",
+      "source_git_mode": "100644",
+      "bytes": 15880
+    },
+    {
+      "source_path": "skills/lecture-notes-master/templates/atomic-note.md",
+      "sha256": "f61adba1c276fbfdd2ad9a275b7a294d8a152a96cdb5e0f6d92ed4d4cbdd2f29",
+      "source_git_blob_sha": "c7e572c6f595e633b7bb4a38574c7b2fc7d31ea3",
+      "source_git_mode": "100644",
+      "bytes": 2199
+    },
+    {
+      "source_path": "skills/lecture-notes-master/templates/course-moc.md",
+      "sha256": "f799e80c30c3bacc376f3a9c142e1c894267df7104550f1a6ab55c83db3b82af",
+      "source_git_blob_sha": "f19acb627110a1689f136f2395dac27d91ea3763",
+      "source_git_mode": "100644",
+      "bytes": 2166
+    },
+    {
+      "source_path": "skills/lecture-notes-master/templates/glossary-entry.md",
+      "sha256": "824abe0156521d6463970f12420e92b83213d2b41aff7a34cc0307f8b6e20917",
+      "source_git_blob_sha": "33ac8856cc0ac10165a0a29508cd66d6d788d24c",
+      "source_git_mode": "100644",
+      "bytes": 463
+    },
+    {
+      "source_path": "skills/lecture-notes-master/templates/lecture-note.md",
+      "sha256": "a2214edfe7919b402f873af0515d6aa342c460fd561a8978d48d5d56ff0d5b08",
+      "source_git_blob_sha": "b6d4b2a22a2331c305898d46e2ecaf3d7c4594bf",
+      "source_git_mode": "100644",
+      "bytes": 2536
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,173 @@
+{
+  "id": "forcedotcom/sf-skills@a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e:skills/dx-org-manage/SKILL.md",
+  "repository": "forcedotcom/sf-skills",
+  "source_url": "https://github.com/forcedotcom/sf-skills/blob/a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e/skills/dx-org-manage/SKILL.md",
+  "source_path": "skills/dx-org-manage/SKILL.md",
+  "source_commit": "a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e",
+  "retrieved_at": "2026-11-04T16:14:16.667290+00:00",
+  "source_git_blob_sha": "fcdd489fe7c63bb560e6a4810a68240863598db9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1141,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dx-org-manage",
+  "description": "Use to EXECUTE Salesforce org operations immediately via the sf CLI (this skill runs them, it does NOT generate scripts): create scratch orgs (from edition, definition file, snapshot, or org shape), list/display/resume/delete scratch orgs, open orgs in browser. Trigger: 'create scratch org', 'create org from snapshot', 'delete scratch org', 'open my org'. Do NOT use for switching the default org (use dx-org-switch), deploying metadata (use platform-metadata-deploy), or creating/checking/listing/deleting org snapshots (use dx-org-snapshot-manage).",
+  "sha256": "241f8ac76bc0e7538f7d4eed4638ac6da506e14aea7c2db8a8cd79819904753f",
+  "candidate_categories": [
+    "information",
+    "resume"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/forcedotcom/sf-skills/a8a18ce1e4ba/skills/dx-org-manage/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/dx-org-manage/assets/derive-alias.sh",
+      "sha256": "1d4fbfb8f01e46eaafed32e17e60e21c2c1ae4a0fd004de4e47ef3b4eeb92c76",
+      "source_git_blob_sha": "add1344d492a525dd7864a735d859d1be3d9e494",
+      "source_git_mode": "100755",
+      "bytes": 3258
+    },
+    {
+      "source_path": "skills/dx-org-manage/assets/scratch-def.seed.json",
+      "sha256": "d2393066896976f431f1d6b2b784cd63e33242b3596c9bfd11f722e3bd3a0045",
+      "source_git_blob_sha": "30cde9f0bf8e66f8e08c9fabfcc50f94dbcf287d",
+      "source_git_mode": "100644",
+      "bytes": 92
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/README.md",
+      "sha256": "0d9356211ae86a3485c497904c3f70f098471ef24700ca4afc14fe7c1a35d92e",
+      "source_git_blob_sha": "8565126ed75f781671c219a00313890d75172243",
+      "source_git_mode": "100644",
+      "bytes": 1508
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/scratch-orgs/delete_output.json",
+      "sha256": "5cbf9e2fc33bfb44c63f1330b664e590c7bb800facf7de9464ca8dba6bf5b96e",
+      "source_git_blob_sha": "cbabd594b53dffc91e966be563aa7a79632bfc09",
+      "source_git_mode": "100644",
+      "bytes": 130
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/scratch-orgs/display_output.json",
+      "sha256": "848ddf84f1ff4b9c0fb379ef764ef3a57bd4c016e3d8802b2b9571aa6c2b3d1f",
+      "source_git_blob_sha": "2c093e3ec945ee6871763391594fd580521345af",
+      "source_git_mode": "100644",
+      "bytes": 905
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/scratch-orgs/error_no_devhub.json",
+      "sha256": "71b98152afadf21c0ee9dcef9ced845cb5c8931d1d226a5df88387a3634f6b44",
+      "source_git_blob_sha": "6108b810b76b121d45e8deee407975a36b212024",
+      "source_git_mode": "100644",
+      "bytes": 316
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/scratch-orgs/error_timeout.json",
+      "sha256": "26b83d41045965d4392bb2efc149601c7cec3f06d5daecaa631a40d91c72d8c9",
+      "source_git_blob_sha": "df38baf699f5470c68a44b7292bd52389b4afc27",
+      "source_git_mode": "100644",
+      "bytes": 437
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/scratch-orgs/list_output.json",
+      "sha256": "ac40aff60f1c348b3b0118be5a08585aa4da39c47066f934da4748d4179d8ea8",
+      "source_git_blob_sha": "a965d0c13c34e787858f1ca12221f50e68be68b5",
+      "source_git_mode": "100644",
+      "bytes": 1936
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/scratch-orgs/resume_output.json",
+      "sha256": "dcd805cbc2fe0354247aa134d68576e43e8f3826a8ed33a2468b15bf33f418c2",
+      "source_git_blob_sha": "8e783878afbcd0986724154bec1e39f672a066dc",
+      "source_git_mode": "100644",
+      "bytes": 1182
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/scratch-orgs/success_definition_file.json",
+      "sha256": "20b44b35621de1d88df43ca9492568bec1e3ad257a3a10b14b9af5f6f62760cb",
+      "source_git_blob_sha": "a160f805cc69354e92592b3d0fa91c29cfa7ba85",
+      "source_git_mode": "100644",
+      "bytes": 891
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/scratch-orgs/success_edition.json",
+      "sha256": "28d98fd7c86debb1ae4eb4c8c2a89ecf2d429637d046a41f64af0f0d9a23cd7c",
+      "source_git_blob_sha": "f438fcad096c60fdddceb1f7bca934446a1ca6dd",
+      "source_git_mode": "100644",
+      "bytes": 789
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/scratch-orgs/success_shape.json",
+      "sha256": "54a967ef76ee233d8a5c83d084dedb07caa62b5ab1c532038af001b6d6fadfad",
+      "source_git_blob_sha": "1ea69d082152a77926d7303cef1a43556a1dab5c",
+      "source_git_mode": "100644",
+      "bytes": 1493
+    },
+    {
+      "source_path": "skills/dx-org-manage/examples/scratch-orgs/success_snapshot.json",
+      "sha256": "3c3dae3c390aa389de1ab6936d10082b15131f3dc19c43cccd0dc0800bec0a51",
+      "source_git_blob_sha": "915a3b81f0904d064b403a78ec9f1fc312e7d82b",
+      "source_git_mode": "100644",
+      "bytes": 828
+    },
+    {
+      "source_path": "skills/dx-org-manage/references/creating-scratch-org.md",
+      "sha256": "877c4009ea3f8041d6af97b4b4e94a0591c551690ce4846e6692bbc6f4b12c91",
+      "source_git_blob_sha": "67b94244e0abe2a35bafe421ad9992ffefe1d5d6",
+      "source_git_mode": "100644",
+      "bytes": 8047
+    },
+    {
+      "source_path": "skills/dx-org-manage/references/definition_file_options.md",
+      "sha256": "13917e28703b739ed47b2a6993807166000f3dc772eb7be2d690cfd9d65aab77",
+      "source_git_blob_sha": "60fb59af5cdb58e12c760280c89d5ea047328381",
+      "source_git_mode": "100644",
+      "bytes": 7445
+    },
+    {
+      "source_path": "skills/dx-org-manage/references/edition_types.md",
+      "sha256": "3411e24afc36d437c30d12a338f26463f69b6e66c649467c7a19d52df38ed167",
+      "source_git_blob_sha": "e3d448bd035a1aecbeeea3d1520dd52cbbaa27a9",
+      "source_git_mode": "100644",
+      "bytes": 3585
+    },
+    {
+      "source_path": "skills/dx-org-manage/references/opening-org.md",
+      "sha256": "30dbfed9b3eed8c2634220bcfccfbecf71a25852c7fad2a204d1d37bcfc0a2ea",
+      "source_git_blob_sha": "16e4cba3ae091dd2908fe4ce2c38d7f7bf9ae27b",
+      "source_git_mode": "100644",
+      "bytes": 7651
+    },
+    {
+      "source_path": "skills/dx-org-manage/references/scratch-org-create.md",
+      "sha256": "d4f915bcad7a220a0ba378eae3ec7cd94c28bbfaeabd165a072332c091975f4f",
+      "source_git_blob_sha": "90b65c573d625b82f29162e7008ad1db39149999",
+      "source_git_mode": "100644",
+      "bytes": 16416
+    },
+    {
+      "source_path": "skills/dx-org-manage/references/scratch-org-operations.md",
+      "sha256": "a9c37c56ad1d97817a8703e0777d43b4d14b4da50eb63d26ae913708bf82c1a7",
+      "source_git_blob_sha": "0b2d8d43ea7da573ed9342930767aedb4777f58d",
+      "source_git_mode": "100644",
+      "bytes": 6437
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

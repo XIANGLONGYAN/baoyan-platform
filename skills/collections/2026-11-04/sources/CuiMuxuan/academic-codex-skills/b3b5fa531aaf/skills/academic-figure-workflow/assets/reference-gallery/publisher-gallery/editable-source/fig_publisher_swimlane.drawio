@@ -1,0 +1,87 @@
+<mxfile host="Electron" agent="academic-codex-skills">
+  <diagram id="fig_publisher_swimlane" name="Ownership by stage">
+    <mxGraphModel dx="1158" dy="708" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="691.65" pageHeight="570.71" background="#FCFCFA" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane_01_data" data-container-kind="lane" parent="1" style="swimlane;rounded=0;container=1;horizontal=1;startSize=22;whiteSpace=wrap;html=1;fillColor=#F1F4F5;fillOpacity=38;strokeColor=#A4B0B8;dashed=0;dashPattern=;fontColor=#64737E;fontFamily=Arial;fontSize=8;fontStyle=1;verticalAlign=top;spacingTop=9;spacingLeft=10;shadow=0;" value="Data" vertex="1">
+          <mxGeometry height="551.81" width="190.87" x="49.13" y="9.45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_ingest" data-lane="01_data" data-node-id="ingest" data-node-shape="document" data-role="external" parent="lane_01_data" style="shape=document;boundedLbl=1;whiteSpace=wrap;html=1;fillColor=#FCFCFA;strokeColor=#687985;strokeWidth=2;fontColor=#1F2A33;fontFamily=Arial;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;spacing=7;shadow=0;gradientColor=none;arcSize=12;" value="Ingest" vertex="1">
+          <mxGeometry height="66.14" width="86.93" x="47.25000000000001" y="9.45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_qc" data-lane="01_data" data-node-id="qc" data-node-shape="decision" data-role="core" parent="lane_01_data" style="shape=rhombus;whiteSpace=wrap;html=1;fillColor=#E8F0F6;strokeColor=#2E668F;strokeWidth=1;fontColor=#1F2A33;fontFamily=Arial;fontSize=8;fontStyle=0;align=center;verticalAlign=middle;spacing=7;shadow=0;gradientColor=none;arcSize=12;" value="Quality control" vertex="1">
+          <mxGeometry height="64.25" width="162.52" x="9.45" y="100.16" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_02_compute" data-container-kind="lane" parent="1" style="swimlane;rounded=0;container=1;horizontal=1;startSize=22;whiteSpace=wrap;html=1;fillColor=#F1F4F5;fillOpacity=38;strokeColor=#A4B0B8;dashed=0;dashPattern=;fontColor=#64737E;fontFamily=Arial;fontSize=8;fontStyle=1;verticalAlign=top;spacingTop=9;spacingLeft=10;shadow=0;" value="Computation" vertex="1">
+          <mxGeometry height="551.81" width="115.28" x="287.24" y="9.45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_transform" data-lane="02_compute" data-node-id="transform" data-node-shape="data" data-role="data" parent="lane_02_compute" style="shape=cylinder;boundedLbl=1;whiteSpace=wrap;html=1;fillColor=#E8F2EC;strokeColor=#34755A;strokeWidth=1;fontColor=#1F2A33;fontFamily=Arial;fontSize=8;fontStyle=0;align=center;verticalAlign=middle;spacing=7;shadow=0;gradientColor=none;arcSize=12;" value="Transform" vertex="1">
+          <mxGeometry height="62.36" width="86.93" x="9.45" y="194.65" as="geometry" />
+        </mxCell>
+        <mxCell id="node_infer" data-lane="02_compute" data-node-id="infer" data-node-shape="process" data-role="model" parent="lane_02_compute" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#815276;strokeColor=#815276;strokeWidth=2;fontColor=#FCFCFA;fontFamily=Arial;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;spacing=7;shadow=0;gradientColor=none;arcSize=12;" value="Infer" vertex="1">
+          <mxGeometry height="62.36" width="86.93" x="9.45" y="285.35" as="geometry" />
+        </mxCell>
+        <mxCell id="node_audit" data-lane="02_compute" data-node-id="audit" data-node-shape="note" data-role="risk" parent="lane_02_compute" style="shape=note;whiteSpace=wrap;html=1;fillColor=#F8E9E7;strokeColor=#AE4D47;strokeWidth=1;fontColor=#1F2A33;fontFamily=Arial;fontSize=8;fontStyle=0;align=center;verticalAlign=middle;spacing=7;shadow=0;gradientColor=none;arcSize=12;" value="Audit trail" vertex="1">
+          <mxGeometry height="62.36" width="86.93" x="9.45" y="379.84" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_03_report" data-container-kind="lane" parent="1" style="swimlane;rounded=0;container=1;horizontal=1;startSize=22;whiteSpace=wrap;html=1;fillColor=#F1F4F5;fillOpacity=38;strokeColor=#A4B0B8;dashed=0;dashPattern=;fontColor=#64737E;fontFamily=Arial;fontSize=8;fontStyle=1;verticalAlign=top;spacingTop=9;spacingLeft=10;shadow=0;" value="Reporting" vertex="1">
+          <mxGeometry height="551.81" width="145.51" x="525.35" y="9.45" as="geometry" />
+        </mxCell>
+        <mxCell id="node_publish" data-lane="03_report" data-node-id="publish" data-node-shape="document" data-role="external" parent="lane_03_report" style="shape=document;boundedLbl=1;whiteSpace=wrap;html=1;fillColor=#FCFCFA;strokeColor=#687985;strokeWidth=2;fontColor=#1F2A33;fontFamily=Arial;fontSize=8;fontStyle=1;align=center;verticalAlign=middle;spacing=7;shadow=0;gradientColor=none;arcSize=12;" value="Publish figure" vertex="1">
+          <mxGeometry height="68.03" width="117.17" x="9.45" y="474.33" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" data-corridor="rank-gap-channel" data-edge-id="edge_1" data-feedback="0" data-kind="data" data-route="auto" data-source-port="bottom" data-target-port="top" edge="1" parent="1" source="node_ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#34755A;strokeWidth=1.0;fontColor=#2D3941;fontFamily=Arial;fontSize=8;labelBackgroundColor=#FCFCFA;dashed=0;dashPattern=;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="node_qc" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="140" y="90" />
+              <mxPoint x="140" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_2" data-corridor="rank-gap-channel" data-edge-id="edge_2" data-feedback="0" data-kind="control" data-route="auto" data-source-port="bottom" data-target-port="top" edge="1" parent="1" source="node_qc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#2E668F;strokeWidth=1.0;fontColor=#2D3941;fontFamily=Arial;fontSize=8;labelBackgroundColor=#FCFCFA;dashed=0;dashPattern=;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="node_transform" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="139.84" y="188.98" />
+              <mxPoint x="340.16" y="188.98" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_3" data-corridor="direct-vertical" data-edge-id="edge_3" data-feedback="0" data-kind="data" data-route="auto" data-source-port="bottom" data-target-port="top" edge="1" parent="1" source="node_transform" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeColor=#34755A;strokeWidth=1.0;fontColor=#2D3941;fontFamily=Arial;fontSize=8;labelBackgroundColor=#FCFCFA;dashed=0;dashPattern=;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="node_infer" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="340.16" y="280.63" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_4" data-corridor="direct-vertical" data-edge-id="edge_4" data-feedback="0" data-kind="evidence" data-route="auto" data-source-port="bottom" data-target-port="top" edge="1" parent="1" source="node_infer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#705A92;strokeWidth=1.0;fontColor=#2D3941;fontFamily=Arial;fontSize=8;labelBackgroundColor=#FCFCFA;dashed=1;dashPattern=3 2;exitPerimeter=1;entryPerimeter=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="node_audit" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="340.16" y="373.23" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_5" data-corridor="external-left" data-edge-id="edge_5" data-feedback="0" data-kind="success" data-route="auto" data-source-port="left" data-target-port="left" edge="1" parent="1" source="node_infer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#53616B;strokeWidth=1.0;fontColor=#2D3941;fontFamily=Arial;fontSize=8;labelBackgroundColor=#FCFCFA;dashed=0;dashPattern=;entryPerimeter=0;exitX=1;exitY=0.5;entryX=0.556;entryY=0.033;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="node_publish" value="trace">
+          <mxGeometry relative="1" x="-0.4346" y="-14" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="600" y="326" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_6" data-corridor="rank-gap-channel" data-edge-id="edge_6" data-feedback="0" data-kind="evidence" data-route="auto" data-source-port="bottom" data-target-port="top" edge="1" parent="1" source="node_audit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#705A92;strokeWidth=1.0;fontColor=#2D3941;fontFamily=Arial;fontSize=8;labelBackgroundColor=#FCFCFA;dashed=1;dashPattern=3 2;exitPerimeter=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="node_publish" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="340" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

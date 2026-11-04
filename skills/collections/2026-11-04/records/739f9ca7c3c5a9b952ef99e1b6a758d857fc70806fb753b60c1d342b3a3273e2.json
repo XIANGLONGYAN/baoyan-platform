@@ -1,0 +1,96 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/linkedin-profile/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/linkedin-profile/SKILL.md",
+  "source_path": "skills/linkedin-profile/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:14:57.234899+00:00",
+  "source_git_blob_sha": "262ea67ef8561c972b156d9b3b5de9fa6c40e2ad",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "linkedin-profile",
+  "description": "Use when auditing or rewriting a LinkedIn profile (headline, About, experience, Featured). Scores the headline with headline_scorer.py, audits completeness with profile_completeness_auditor.py and drafts About with about_section_builder.py.",
+  "sha256": "41e8f0574640c70efbdff78ef75d94fce6d97e6bd0a94e8f261adc28eba67293",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/linkedin-profile/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/linkedin-profile/assets/example_profile.json",
+      "sha256": "b049fccba3146f81a8dca016f61bb9fb07bc66b541c86c718b9e51532b4b362b",
+      "source_git_blob_sha": "b0b52d3f238bcfa5da15a11155b589ceeb9dd56b",
+      "source_git_mode": "100644",
+      "bytes": 1531
+    },
+    {
+      "source_path": "skills/linkedin-profile/assets/profile_worksheet.md",
+      "sha256": "37a21e67e9bd2085ad6a95fc9a502d360f5ef2f2a86b97d8ec565ba32183f837",
+      "source_git_blob_sha": "5d07bab23e683725e147ae58368797ed5d884a49",
+      "source_git_mode": "100644",
+      "bytes": 1897
+    },
+    {
+      "source_path": "skills/linkedin-profile/references/headline_and_positioning.md",
+      "sha256": "1e973afbb1e11ca7ddd64f87a6b7bba93a4bcf998e60e41def37bf148cafe9b4",
+      "source_git_blob_sha": "658cadb3c866e5da8815cd66b72ea430683cc3c2",
+      "source_git_mode": "100644",
+      "bytes": 5752
+    },
+    {
+      "source_path": "skills/linkedin-profile/references/profile_architecture.md",
+      "sha256": "5b3d6b21602cbb264cee6dc2bdaefad12b16934c19201c0c8a86a370167e3c3d",
+      "source_git_blob_sha": "b6b08f48448727952b04eb5cf93f59079ba9a1f3",
+      "source_git_mode": "100644",
+      "bytes": 5897
+    },
+    {
+      "source_path": "skills/linkedin-profile/scripts/about_section_builder.py",
+      "sha256": "5f268e92e731aefd08c282ca20c74a7d5c8d33f3c156d17234de65aaf7023928",
+      "source_git_blob_sha": "13609ba2b2549734f00c5f99f99b5f04d9742a39",
+      "source_git_mode": "100644",
+      "bytes": 12840
+    },
+    {
+      "source_path": "skills/linkedin-profile/scripts/headline_scorer.py",
+      "sha256": "76c7a1882df1fe23c3f682ffd63a137bd72ed69653163aef50a7e0d5232246ce",
+      "source_git_blob_sha": "2e7ba9125141fba28cacf1672ac350144272fd9e",
+      "source_git_mode": "100644",
+      "bytes": 15741
+    },
+    {
+      "source_path": "skills/linkedin-profile/scripts/profile_completeness_auditor.py",
+      "sha256": "10c6267a464f8d20ff1ef9e23f6f050dbf845b20c3be1c10fc66e14809164d44",
+      "source_git_blob_sha": "a73c73cd2719ecfb82c46a4caf26a2db14d708ee",
+      "source_git_mode": "100644",
+      "bytes": 14278
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

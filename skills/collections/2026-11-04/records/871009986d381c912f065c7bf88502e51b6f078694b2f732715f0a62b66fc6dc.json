@@ -1,0 +1,54 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/extract-tikz/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/extract-tikz/SKILL.md",
+  "source_path": ".claude/skills/extract-tikz/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:34:50.000345+00:00",
+  "source_git_blob_sha": "1c1089c6f8615530916fb3934cbc6f05c8e54feb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "extract-tikz",
+  "description": "Extract TikZ diagrams from Beamer `.tex` source, compile each to a standalone PDF, and convert to SVG with 0-based indexing. Use when user says \"extract the tikz\", \"regenerate the diagrams\", \"rebuild the SVGs\", \"sync tikz to quarto\", or after editing TikZ blocks in a Beamer deck that also has a Quarto mirror.",
+  "sha256": "dfe2c0233d55eb3b7b0274d9e4e38ed3edc193b070b0a62ffd84e644672e522e",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/extract-tikz/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/rules/tikz-measurement.md",
+      "sha256": "bb3815a69b4109b6c62782c5d7ec3b1fc401a9e39440030353a1bc1e11292c48",
+      "source_git_blob_sha": "3cd2cdefacb7bb8b8b9d350a61dac3629e792457",
+      "source_git_mode": "100644",
+      "bytes": 11393
+    },
+    {
+      "source_path": ".claude/rules/tikz-prevention.md",
+      "sha256": "9af7f0989bc9783be64dc52e883db3aaced245745cdb15daba66e7c807a4f518",
+      "source_git_blob_sha": "c8a8bc2bd32ce10f678076f4404cf4b246d01466",
+      "source_git_mode": "100644",
+      "bytes": 7134
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/baidu-paddleocr-doc/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/baidu-paddleocr-doc/SKILL.md",
+  "source_path": "skills/baidu-paddleocr-doc/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:32:55.847102+00:00",
+  "source_git_blob_sha": "1a7d0fcf7593015707bef6cbfa4cc2f8e36a8ea5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openakita/skills@baidu-paddleocr-doc",
+  "description": "PaddleOCR document parsing skill based on PaddleOCR-VL-1.5. Provides SOTA-level document understanding with ultra-high precision recognition and parsing. Use when user needs to parse, extract, or understand document content.",
+  "sha256": "10ccbaf4b53855ba2835e5becac47588c2f924f1ec04f230d2c07d92d5a82e7a",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/baidu-paddleocr-doc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/baidu-paddleocr-doc/agents/openai.yaml",
+      "sha256": "cd9d689f3d5924994441a398f2163cd31030cb157b965352b4b9af704e180efc",
+      "source_git_blob_sha": "15f8ba813f562a87aa3ae48c00298b08573fe9ac",
+      "source_git_mode": "100644",
+      "bytes": 358
+    },
+    {
+      "source_path": "skills/baidu-paddleocr-doc/scripts/baidu_ocr_doc.py",
+      "sha256": "925d1cc79d9754fe071e3533bdd7267d0f348be44133d54bccb457c105b37a30",
+      "source_git_blob_sha": "b151d6184d2cc41621b3a5c2c305c7974f86da10",
+      "source_git_mode": "100644",
+      "bytes": 4490
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

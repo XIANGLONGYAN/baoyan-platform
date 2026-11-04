@@ -1,0 +1,54 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/claude-science/literature-review/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/claude-science/literature-review/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/claude-science/literature-review/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:41:48.734341+00:00",
+  "source_git_blob_sha": "87e2062a42d528bef48d93d0d5ff1490ee6e6a5a",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-review",
+  "description": "Find, verify, and synthesize scientific literature — from \"what's the seminal paper for X\" through full multi-source reviews. Covers grounding claims in real retrieved sources, avoiding fabricated citations, handling retractions, and calibrating confidence to evidence strength.",
+  "sha256": "d5c5e780369ab9e2d342c6fca025339c92f78d2128e344a28a158cd3ebc651f8",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/claude-science/literature-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/claude-science/literature-review/.catalog_stamp",
+      "sha256": "6b4f4a453e289bdd74fadc95afa2dfbb031cf6a976459b71501b55eed519814d",
+      "source_git_blob_sha": "267b449ac7af5326abcb1f5a532eb50b0e31d377",
+      "source_git_mode": "100755",
+      "bytes": 13
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/claude-science/literature-review/kernel.py",
+      "sha256": "da0868b18c37b4611619bdfd275e58a9f07e4560b2d7d723990e8e0f0141773c",
+      "source_git_blob_sha": "47a8df40921782ffccfede46c0ae8ca9173a4869",
+      "source_git_mode": "100755",
+      "bytes": 21422
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

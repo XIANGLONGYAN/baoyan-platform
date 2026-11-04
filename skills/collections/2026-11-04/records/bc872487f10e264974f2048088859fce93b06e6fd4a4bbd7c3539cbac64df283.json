@@ -1,0 +1,121 @@
+{
+  "id": "DingTalk-Real-AI/dingtalk-workspace-cli@8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea:skills/multi/dingtalk-event/SKILL.md",
+  "repository": "DingTalk-Real-AI/dingtalk-workspace-cli",
+  "source_url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/blob/8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea/skills/multi/dingtalk-event/SKILL.md",
+  "source_path": "skills/multi/dingtalk-event/SKILL.md",
+  "source_commit": "8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea",
+  "retrieved_at": "2026-11-04T15:53:14.001146+00:00",
+  "source_git_blob_sha": "b21ef004f689ea73545066fb1892096000fa67e6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3911,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dingtalk-event",
+  "description": "钉钉个人 IM、OA 审批、VoIP 通话邀请、待办、日历、互动卡片、好友与听记事件长连接监听。Use when 监听消息/@我/已读/撤回/reaction/群成员加入/群成员退出，审批任务创建/完成/转交、审批实例发起/抄送/终止/完成、待办创建/更新/删除、日程创建/新增参与/修改/取消、好友申请/添加、听记创建/纪要生成或互动卡片回调。命令前缀：dws event。",
+  "sha256": "2d5540fd3105456ebe1e283b8e9dbcb110a6317a56c7d6af0c476f6b9c976441",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DingTalk-Real-AI/dingtalk-workspace-cli/8fc32dbd2ebc/skills/multi/dingtalk-event/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-calendar.md",
+      "sha256": "29c6d23e07f5a67936358ff30fe59f57c00e722a9410d52fccb0fd75ebd75ab9",
+      "source_git_blob_sha": "d4302865c196826ab70e9ea4ed525dcac1a00e07",
+      "source_git_mode": "100644",
+      "bytes": 4323
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-card.md",
+      "sha256": "b02ce4a2e50bf35d1afd0c2a6943b127cdf49e3d5a4253c2ba19ae6d2a3836f0",
+      "source_git_blob_sha": "741c2b2fa5e493c43a867a4c2355a75d292fe145",
+      "source_git_mode": "100644",
+      "bytes": 4846
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-contact.md",
+      "sha256": "028b439f5bc82bc01a2a5e395d7bd54fcd67ab630957bc2b0187c4d41aeb7185",
+      "source_git_blob_sha": "fbba6b0c81eb59e2ab81d96f45e55c4fcf62e2bb",
+      "source_git_mode": "100644",
+      "bytes": 4448
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-im-keys.md",
+      "sha256": "4768da2552ab2e6b2cdc9dc8598efb23ef7cabf853727907f1b540a1132253c2",
+      "source_git_blob_sha": "d82a0de12ea43ca5e85f5a6e1d82a85be3e45066",
+      "source_git_mode": "100644",
+      "bytes": 2609
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-im-lifecycle.md",
+      "sha256": "4b042a1ab9c5f5da2ba7e6f66a852b0c0a8615c44015b7053c1a797f06290543",
+      "source_git_blob_sha": "b4676106bf19e7f4b34c62f4fccfc37aaad4ea98",
+      "source_git_mode": "100644",
+      "bytes": 1406
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-im-operations.md",
+      "sha256": "3765da378075ec8f4bf047ea2f9d817256a0fe00a23ed6882613b2b87bc86073",
+      "source_git_blob_sha": "36da899b99432b1d6023607421c779f1d4c206a2",
+      "source_git_mode": "100644",
+      "bytes": 3216
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-im-output.md",
+      "sha256": "21595773df596583d414cd0dbd67c02e3844f3fcb30db32e36a70b18276157c0",
+      "source_git_blob_sha": "5325c02982364e0c95eff6bafd7efb7b33907a64",
+      "source_git_mode": "100644",
+      "bytes": 2885
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-im.md",
+      "sha256": "3f6245e7d1b552d8ebc1b9322d693a310ca7a1dbbfef59ab5a365b2e428736f0",
+      "source_git_blob_sha": "fc074dd311839e98469bfe5c1476b1afd6d7b392",
+      "source_git_mode": "100644",
+      "bytes": 3844
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-minutes.md",
+      "sha256": "ce15133d399c8ffed329eb974d968d9ca89c9decf4254772322a1488ec6db7bd",
+      "source_git_blob_sha": "2d1d01f092edda08ea401688930db2e6fb5d92da",
+      "source_git_mode": "100644",
+      "bytes": 4995
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-oa.md",
+      "sha256": "60cf64da86e1814c265d93b4fdb86e202bb764fdcf6503cb18df60f7f80f7030",
+      "source_git_blob_sha": "c8333e16fb3ceb8d702cd915411f098662d56f54",
+      "source_git_mode": "100644",
+      "bytes": 8474
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-todo.md",
+      "sha256": "1d19cc732a0294b0f12175656838f20ceb0389b099d9164fdce1f92487d38c20",
+      "source_git_blob_sha": "7444ad6419eecf1adca8b6a6a86b3630b8f2200d",
+      "source_git_mode": "100644",
+      "bytes": 3232
+    },
+    {
+      "source_path": "skills/multi/dingtalk-event/references/event-voip.md",
+      "sha256": "de4714656874eebb6225d95a299f5fecc8505e720fc9873f475cd9326c164308",
+      "source_git_blob_sha": "85202f1ece03f5f647f8f07d6c8ef83e9e2b62cc",
+      "source_git_mode": "100644",
+      "bytes": 3446
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

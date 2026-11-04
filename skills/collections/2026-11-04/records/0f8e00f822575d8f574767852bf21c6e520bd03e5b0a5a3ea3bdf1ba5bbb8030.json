@@ -1,0 +1,81 @@
+{
+  "id": "ShaishavMaisuria/research-paper-lifecycle-skills@cf30d6452cc6fd0570dd760eb65696f4a3485398:skills/make-slides/SKILL.md",
+  "repository": "ShaishavMaisuria/research-paper-lifecycle-skills",
+  "source_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/make-slides/SKILL.md",
+  "source_path": "skills/make-slides/SKILL.md",
+  "source_commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+  "retrieved_at": "2026-11-04T15:26:45.613700+00:00",
+  "source_git_blob_sha": "d5d4d08e33d4c354dd47a3fc90b3f1e3a4e35267",
+  "source_git_mode": "100644",
+  "stars_at_collection": 59,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "make-slides",
+  "description": "Builds a conference talk deck (Beamer or Marp markdown) from a paper draft - problem-first narrative, one claim per slide, figures reused straight from the paper's LaTeX source, sized to the real slot (12-20 minute full talk vs 5-minute lightning). Use when the user asks to make slides, build a presentation or talk deck for an accepted paper, turn a paper into a talk, prepare a conference presentation, fit a talk into N minutes, or check and trim an existing deck that is too long or too text-heavy. Inventories the paper's figures by in-text reference count, computes a minutes-and-slides budget per section, drafts the deck, and deterministically lints pacing, overfull slides, missing or unrenderable figures, and generic non-claim titles. Venue profiles give context only; the slot length must come from the venue's presenter instructions or acceptance email.",
+  "sha256": "669eb546bebbccd64bc776c5287e1e2ad2417a1fa72c54b5b836547339fee315",
+  "candidate_categories": [
+    "profile",
+    "outreach",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShaishavMaisuria/research-paper-lifecycle-skills/cf30d6452cc6/skills/make-slides/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/make-slides/references/deck-formats.md",
+      "sha256": "a6ff858a2e542c2104f377dcd582fc6d01b43b5bc49123247575008447a9a034",
+      "source_git_blob_sha": "b14f19083126367d18b56621bb63e7f0e50bc7fb",
+      "source_git_mode": "100644",
+      "bytes": 6447
+    },
+    {
+      "source_path": "skills/make-slides/references/narrative-storyboard.md",
+      "sha256": "886102ec9bf39983797549358aa3b7ff958113a1be905f7bc2ac4a7eaa956512",
+      "source_git_blob_sha": "bb501b6a6bcea583fc476ba5eb51f6d723eba891",
+      "source_git_mode": "100644",
+      "bytes": 6562
+    },
+    {
+      "source_path": "skills/make-slides/references/venue-timing.md",
+      "sha256": "38a6a9f361e6c8e6c088393dfba908728405dfd3e7fcd4b6171f9aa8dd3c84f8",
+      "source_git_blob_sha": "2d7245cb35905eeaeeb405b44963b2009c2a669e",
+      "source_git_mode": "100644",
+      "bytes": 5021
+    },
+    {
+      "source_path": "skills/make-slides/scripts/deck_lint.py",
+      "sha256": "c8594ca05905e68ffb7ce63343c7ecfcbc32f9c9891c9884b82acbcf496064f0",
+      "source_git_blob_sha": "116295afaba057b1cf39e8120be6fc791528a8ad",
+      "source_git_mode": "100644",
+      "bytes": 13007
+    },
+    {
+      "source_path": "skills/make-slides/scripts/extract_figures.py",
+      "sha256": "39c4d8952b0b251d5c8087bbd4686a4a14ada9d782f48885a0e407081c1b8985",
+      "source_git_blob_sha": "67857125aa98563ca5f12c9815512c5a53571891",
+      "source_git_mode": "100644",
+      "bytes": 9202
+    },
+    {
+      "source_path": "skills/make-slides/scripts/slide_budget.py",
+      "sha256": "87e8975cac26d209f0907cf8d1ca3467fa8100ed232cb579e1d07658924fc685",
+      "source_git_blob_sha": "e0b525edcc1f1d70e36e893893fe755115fbfaaa",
+      "source_git_mode": "100644",
+      "bytes": 7456
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

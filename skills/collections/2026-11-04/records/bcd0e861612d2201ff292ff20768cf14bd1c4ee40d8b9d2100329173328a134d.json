@@ -1,0 +1,92 @@
+{
+  "id": "odoochain/legal-skills@8613d9fb510cb40438fdfa5cef63630917456e5f:skills/agent-email/SKILL.md",
+  "repository": "odoochain/legal-skills",
+  "source_url": "https://github.com/odoochain/legal-skills/blob/8613d9fb510cb40438fdfa5cef63630917456e5f/skills/agent-email/SKILL.md",
+  "source_path": "skills/agent-email/SKILL.md",
+  "source_commit": "8613d9fb510cb40438fdfa5cef63630917456e5f",
+  "retrieved_at": "2026-11-04T16:37:47.486792+00:00",
+  "source_git_blob_sha": "beb72794aa551ba78c5d6aa6a971792550313260",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-email",
+  "description": "Agent 专用邮箱服务，让 Claude Code、Codex 等平台的 Agent 收发邮件、分发任务。目前支持网易 ClawEmail。",
+  "sha256": "bbc251dfe30a92c9a15685393089e44342b77f2ff22308fd639622b50ffcaa0d",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/agent-email/LICENSE.txt",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/odoochain/legal-skills/8613d9fb510c/skills/agent-email/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/agent-email/CHANGELOG.md",
+      "sha256": "e26fd71856a3238bd86375e8efef69557051e2c6a4261022fa518b7ac5787127",
+      "source_git_blob_sha": "c69e71dda484c279a8ba5d03a5984473be8e8dc1",
+      "source_git_mode": "100644",
+      "bytes": 1549
+    },
+    {
+      "source_path": "skills/agent-email/LICENSE.txt",
+      "sha256": "ed4ff28c587cd8943f7198f3b14282bb0712b9775fcd3d82a699995318fe28de",
+      "source_git_blob_sha": "072ca2f4d45e104c7b26bea851941320f8394054",
+      "source_git_mode": "100644",
+      "bytes": 1090
+    },
+    {
+      "source_path": "skills/agent-email/references/clawemail-mail-cli-guide.md",
+      "sha256": "592d898afad867286294f9a56548cd7b3fdd7e48a4672571f38e9fa09f007c7d",
+      "source_git_blob_sha": "2fb62a049da86532fcd621883e03eeb50332615f",
+      "source_git_mode": "100644",
+      "bytes": 2039
+    },
+    {
+      "source_path": "skills/agent-email/references/clawemail-overview.md",
+      "sha256": "52fa538fd2507310e02077a7d01814d68074a5b3c7b393bca5673a9439eb95f7",
+      "source_git_blob_sha": "10d8e9822ebfc596b3ad29b322107d567aea9825",
+      "source_git_mode": "100644",
+      "bytes": 7311
+    },
+    {
+      "source_path": "skills/agent-email/references/clawemail-setup-guide.md",
+      "sha256": "6346d5aa0ada5790d60b6e495157e2f60cd216ae791300b805ab643a9fe8a146",
+      "source_git_blob_sha": "15c906cfd65c27e60e27e135f48d46a7e238c261",
+      "source_git_mode": "100644",
+      "bytes": 2839
+    },
+    {
+      "source_path": "skills/agent-email/scripts/.env.example",
+      "sha256": "010ecd19d2b040da727842e082e9288c3a58882b5e7019574b85759894508e49",
+      "source_git_blob_sha": "82867f4b99c5cd24ed1e301d4e4dc9fbc4d3b4b0",
+      "source_git_mode": "100644",
+      "bytes": 688
+    },
+    {
+      "source_path": "skills/agent-email/scripts/mail-ops.sh",
+      "sha256": "068e11e2e5e38157fb083bfb34b885268a762a747839ae132fda849621dcc3b6",
+      "source_git_blob_sha": "a9cb22720f849e2be1f3c7ce78c6ae1063500958",
+      "source_git_mode": "100755",
+      "bytes": 4180
+    },
+    {
+      "source_path": "skills/agent-email/templates/reply-template.md",
+      "sha256": "c85e597e1dd818486c2c8f75cb901bb6d328406d4275f129dd810876f0d17e63",
+      "source_git_blob_sha": "d57634172f2da0b190dcd7d74c41161a17a5bfca",
+      "source_git_mode": "100644",
+      "bytes": 522
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

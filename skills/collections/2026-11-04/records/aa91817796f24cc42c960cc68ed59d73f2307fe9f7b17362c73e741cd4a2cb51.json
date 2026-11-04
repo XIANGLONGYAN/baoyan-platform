@@ -1,0 +1,100 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/student-discount-application/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/student-discount-application/SKILL.md",
+  "source_path": "skills/student-discount-application/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:32:07.896908+00:00",
+  "source_git_blob_sha": "1b4604c089c2a2093a33e6e0c72764c06f4cf3bb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/student-discount-application/URL",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/student-discount-application/URL",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:17:21.976628+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "student-discount-application",
+  "description": "仅当用户明确提出豆包专业版学生优惠办理类诉求，方可加载本 Skill 并调用student_discount_run_application_step依次执行全流程；若用户仅咨询学生优惠资讯、咨询其他优惠、诉求模糊无法判定、未提出办理申请，一律禁止加载 Skill 与调用该工具，严格区分目标权益，杜绝一切误触发。",
+  "sha256": "22880b9be33a290d0cf7b5d739a66725b6ba9a47f6c0011db00e2a72d58dba55",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/student-discount-application/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/student-discount-application/agents/openai.yaml",
+      "sha256": "0184f02cdfa04ae198504a658a4b788d786a2933ec0aadf626ed23c7170d697d",
+      "source_git_blob_sha": "5d94fa7048a334b75d3187c2a1380cfaa0a9e46a",
+      "source_git_mode": "100644",
+      "bytes": 280
+    },
+    {
+      "source_path": "skills/student-discount-application/references/chsi-enrollment-verification.md",
+      "sha256": "024d20e49be3dd98a610bc76aa0a9bad10520cebf3f02b8b32966de41e1341f3",
+      "source_git_blob_sha": "c5bd94fd6232d10b009d7ea030ffe9122a0c3ba3",
+      "source_git_mode": "100644",
+      "bytes": 5280
+    },
+    {
+      "source_path": "skills/student-discount-application/references/content-routing.md",
+      "sha256": "67644c99834532a882c61b84d1eab748a807037a017575bfa4c90afdd60e3091",
+      "source_git_blob_sha": "4d069e7b9efc9875871ef48a8b42d647f554388c",
+      "source_git_mode": "100644",
+      "bytes": 4217
+    },
+    {
+      "source_path": "skills/student-discount-application/references/stage-reminders.md",
+      "sha256": "bbf0612512cd867e8d3b3d6762e2c450dd4edc977c28881dd79d13acd0361944",
+      "source_git_blob_sha": "770520518bde9073af62b1db6f0547f465228e62",
+      "source_git_mode": "100644",
+      "bytes": 11877
+    },
+    {
+      "source_path": "skills/student-discount-application/references/student-auth-workflow.md",
+      "sha256": "8b7dfdaf62453234b3d224276395eaf13279446442d2517b02e0993979f0804c",
+      "source_git_blob_sha": "cd4b60246bc288bb963dd98bb73f2dc9af0cc356",
+      "source_git_mode": "100644",
+      "bytes": 3674
+    },
+    {
+      "source_path": "skills/student-discount-application/references/tool-contract.md",
+      "sha256": "28185586593f45c2f82805a16ce2b2643c15727eeb5a3bca3c64944faf27f506",
+      "source_git_blob_sha": "36862284468e5bfacac679542706816427094779",
+      "source_git_mode": "100644",
+      "bytes": 5733
+    },
+    {
+      "source_path": "skills/student-discount-application/references/tool-schema.json",
+      "sha256": "c37453586684809626824ee87c37e94227c8c361f66af31e107868a6912c552c",
+      "source_git_blob_sha": "7e22ddab77e2fdb9b6d7b4790240ff430bd31a13",
+      "source_git_mode": "100644",
+      "bytes": 11792
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,694 @@
+{
+  "id": "ConardLi/garden-skills@2b9a89340b70f632d31c0f1c69fce94a7912423e:skills/web-video-presentation/SKILL.md",
+  "repository": "ConardLi/garden-skills",
+  "source_url": "https://github.com/ConardLi/garden-skills/blob/2b9a89340b70f632d31c0f1c69fce94a7912423e/skills/web-video-presentation/SKILL.md",
+  "source_path": "skills/web-video-presentation/SKILL.md",
+  "source_commit": "2b9a89340b70f632d31c0f1c69fce94a7912423e",
+  "retrieved_at": "2026-11-04T18:12:47.542591+00:00",
+  "source_git_blob_sha": "d4e0beca1b145fc2fc52efb49657296af0b22eca",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 13798,
+  "discovery_origins": [
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/web-video-presentation/references/EXAMPLES/hook-chapter/README.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "web-video-presentation",
+  "description": "把一篇文章或口播稿，做成\"看起来像视频\"的点击驱动 16:9 网页演示，可选合成口播音频。流程：原始文章 → **一次产出**口播稿 + outline 开发计划 → 用户**一次对齐** 5 件事（稿子 / outline / 主题 / 素材 / 开发模式）→ 网页开发（逐章 / 顺序 / 并行）→ 可选音频合成（provider-agnostic：内置 MiniMax mmx-cli + OpenAI TTS，可换 ElevenLabs / edge-tts / Azure / 自带 TTS）。**outline 只规划节奏与信息密度，不规划动画** —— 动画由章节开发时按 PRINCIPLES + ANTI-AI 法则即时设计。每次点击推进口播稿的一个节拍，每一步独占整屏，进度条平时隐藏只在悬浮时出现。适用场景：用网页做视频（动态 PPT 但不像 PPT）、把口播稿 / 文章变成可交互的解说、为 B 站 / YouTube / 视频号录屏教程、做有电影感的产品 / talk demo。本 Skill 沉淀的是设计方法论 + 协作流程 —— 不绑定任何特定样式 / 字体 / 颜色 —— 因此能复用到任意主题与美学。",
+  "sha256": "0197b0dcbaad0a018ed645cb6ea241dda54c509d920a1b49ba3d516cc0f57f34",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ConardLi/garden-skills/2b9a89340b70/skills/web-video-presentation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/web-video-presentation/README.md",
+      "sha256": "32f07fadcabc1549e20d20a07ec59659fb9373158f19b68db10472251a2d12e0",
+      "source_git_blob_sha": "6501afe9d4f9e1410efd1fe020e48d8000f3537b",
+      "source_git_mode": "100644",
+      "bytes": 17939
+    },
+    {
+      "source_path": "skills/web-video-presentation/README.zh-CN.md",
+      "sha256": "0cc2561fca3f36d9488ecc7b4be62636c2863f55af4c9172fb77bb7dab0712e6",
+      "source_git_blob_sha": "2d84650ab9a5b2109d5698712d9b3c513f56708b",
+      "source_git_mode": "100644",
+      "bytes": 17563
+    },
+    {
+      "source_path": "skills/web-video-presentation/manifest.json",
+      "sha256": "658704633c765694b3d41e1ab33fce35b48761115389d3d0b635b4b6b76c5b9e",
+      "source_git_blob_sha": "5352b605ba75bfde2aac6e049ae7a997d1a05106",
+      "source_git_mode": "100644",
+      "bytes": 629
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/AUDIO.md",
+      "sha256": "99923bf8b90fc710c827dd4de3477f6376ef5d62618c199a491450f726bc1aaf",
+      "source_git_blob_sha": "73875961bc002a11e71e29add25fe7c511d46e29",
+      "source_git_mode": "100644",
+      "bytes": 11126
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/CHAPTER-CRAFT.md",
+      "sha256": "017012946c8dec0fd15f0d3e8beaff276e313c3ee8193d7ea5d6aee6b3838290",
+      "source_git_blob_sha": "f6df13acd7a8e0b87d981447102dee90eeb96ac2",
+      "source_git_mode": "100644",
+      "bytes": 10676
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/EXAMPLES/README.md",
+      "sha256": "f54c15e8f46f8ed3b8bd1a060fb9f798d85afccec5acbe7cc104a5319a695a11",
+      "source_git_blob_sha": "da3f62a1492894d581885db80c83eced5cb9d8b1",
+      "source_git_mode": "100644",
+      "bytes": 5155
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/EXAMPLES/case-tech-review/README.md",
+      "sha256": "df1cdc8b1ef482a2edae827538ef9dd8e9bf825a2932d0f71eb1ac2138756da2",
+      "source_git_blob_sha": "6506a2e04b6cdaf369083fe8fa795cf53ba7a3de",
+      "source_git_mode": "100644",
+      "bytes": 2917
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/EXAMPLES/case-tech-review/outline-snippet.md",
+      "sha256": "ff268394991ec450d11f9eaae1774b0a005004b90e522911fe58addbe257b1f0",
+      "source_git_blob_sha": "e947b13dbdf153b68f8c5aa5e836fad178f88ede",
+      "source_git_mode": "100644",
+      "bytes": 6516
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/EXAMPLES/hook-chapter/chapter.css",
+      "sha256": "c2029c3d0b445fe22eb3228056d3a76490065f4199cd864a1259ba7d164973da",
+      "source_git_blob_sha": "9dc76a49f0fb0dc393a0822c5eb996f6c6acd6f3",
+      "source_git_mode": "100644",
+      "bytes": 4882
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/EXAMPLES/hook-chapter/chapter.tsx",
+      "sha256": "80ee23cc04e0e403fe944e093aed2e9b907a8967e3701ebc828839c90db07a82",
+      "source_git_blob_sha": "f0f5bcd9649fb2c65a3b0653c97bb9dfaff0db74",
+      "source_git_mode": "100644",
+      "bytes": 4529
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/EXAMPLES/list-reveal/README.md",
+      "sha256": "68229245fbb70a85ac1f57c151d831c1dd62970c7ed43d8df1e9c876f3573ead",
+      "source_git_blob_sha": "82607774f909d240ae1536c4ea1e2e5a80c50da6",
+      "source_git_mode": "100644",
+      "bytes": 3660
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/EXAMPLES/list-reveal/chapter.css",
+      "sha256": "20243a77cb581cec0e93ca38ffafc93083c9188db00686c54d4f465cf2fea2e1",
+      "source_git_blob_sha": "532280932aa397d6511445fe82d4943da8870517",
+      "source_git_mode": "100644",
+      "bytes": 3508
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/EXAMPLES/list-reveal/chapter.tsx",
+      "sha256": "03ab7568f9d411e056084353af915a2df71a0e8b724633064db143c8fb466a53",
+      "source_git_blob_sha": "872a1d204610152e514d776960539838fcaa2347",
+      "source_git_mode": "100644",
+      "bytes": 3549
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/OUTLINE-FORMAT.md",
+      "sha256": "ca0c3b3128a8bb3aced7be72013a484af13fd475622b8daf58db35f0ecc7bfea",
+      "source_git_blob_sha": "d5ba0f16d98b4dc27c01093bde38952818a76628",
+      "source_git_mode": "100644",
+      "bytes": 8523
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/RECORDING.md",
+      "sha256": "22c5957614d53f0e4e9f4b38e2ba47700bcad0a99688421b0a74072cd67463b9",
+      "source_git_blob_sha": "b5fd09b27f1203e35e057fe1de3c0bc23a3e4272",
+      "source_git_mode": "100644",
+      "bytes": 2988
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/SCRIPT-STYLE.md",
+      "sha256": "c0334ca9ee5409c65e25cdd2aa0c3c7499cef52f240453bad50c5c9d9a374453",
+      "source_git_blob_sha": "a97447f06b89151cdd5beb70e7d33a4e0c5496e3",
+      "source_git_mode": "100644",
+      "bytes": 17950
+    },
+    {
+      "source_path": "skills/web-video-presentation/references/THEMES.md",
+      "sha256": "e056b937952b41b154fc3c2782388c3e3acd278feb36e30825160d4503f37937",
+      "source_git_blob_sha": "51ed4ceb46f390cea88f4a3da60197f00ebb07a6",
+      "source_git_mode": "100644",
+      "bytes": 23359
+    },
+    {
+      "source_path": "skills/web-video-presentation/scripts/scaffold.sh",
+      "sha256": "42da66790da184fc9e6eea0af5ddfbc8cec74b382943e5e6f2a28402509594f7",
+      "source_git_blob_sha": "8cceeaa9155167123482fcd7bc0d8a1ff110fd2f",
+      "source_git_mode": "100755",
+      "bytes": 9537
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/index.html",
+      "sha256": "55b51cdbec03bd52a44505ea7ed21a454fbe845ee7b774a68b5ae3568e833c97",
+      "source_git_blob_sha": "5b30a2fa0f37e16b4ee8215426816926b1946abb",
+      "source_git_mode": "100644",
+      "bytes": 302
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/scripts/extract-narrations.ts",
+      "sha256": "0bb12ecd80dbba8280473f18ea0bfc9ebbd01de3eb939becc05e5ead22eb8a39",
+      "source_git_blob_sha": "55e84545c62887bea58346ffe388431e9260699f",
+      "source_git_mode": "100644",
+      "bytes": 4717
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/scripts/synthesize-audio.sh",
+      "sha256": "bb91adcdf02baa15ff0a0a51a6f1c505a1c694a25c29e595ccfdbab1c1e96cd4",
+      "source_git_blob_sha": "4fabe7ea947385c0fafae7e1dcd43173c6c4749c",
+      "source_git_mode": "100644",
+      "bytes": 5119
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/scripts/tts-providers/README.md",
+      "sha256": "c380c1b1abcdd11c1d63e3c6a4ee669cca3c6b1c00cf64d88f7128a28b01c1d2",
+      "source_git_blob_sha": "af1683ac383dab431b502f46facf625227414431",
+      "source_git_mode": "100644",
+      "bytes": 11950
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/scripts/tts-providers/minimax.sh",
+      "sha256": "0799cd8af0a576889e845d9487ea472f5a5b695e7899b8a71ca3199ecb658e76",
+      "source_git_blob_sha": "b2aca2ba2fc6ea26c1ed3b9b1d3a49eb9804ae0d",
+      "source_git_mode": "100644",
+      "bytes": 1771
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/scripts/tts-providers/openai.sh",
+      "sha256": "969fe614c04124e7550f353971f959c90abf740f4b922257738b384744fa67bb",
+      "source_git_blob_sha": "4f14e0b5e154944058a54a590e7c4f941e26d7aa",
+      "source_git_mode": "100644",
+      "bytes": 2636
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/App.tsx",
+      "sha256": "b878c2a0f869f947a3160ef588483cd897ffd543f9ad810c839e598b46c41fde",
+      "source_git_blob_sha": "799a61dfbfa2fc1f84a129707368baf4d1fac8c5",
+      "source_git_mode": "100644",
+      "bytes": 2487
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/chapters/01-example/Example.css",
+      "sha256": "4a03b1ece0f0e104af8dc68142bd54899afc68984b2485de5972fe9939955759",
+      "source_git_blob_sha": "b84eb7d89ea3557d12fae40d001df0fbd1187ae8",
+      "source_git_mode": "100644",
+      "bytes": 1990
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/chapters/01-example/Example.tsx",
+      "sha256": "249e88bb06603e2dc57e28862e336999867b297dff44e86907efb4543b090627",
+      "source_git_blob_sha": "50193452bf8d416c22623f4cd9a02debc897723a",
+      "source_git_mode": "100644",
+      "bytes": 3878
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/chapters/01-example/narrations.ts",
+      "sha256": "b53f769d6822df09f769b5ef84058b62b8f72fa35dc4ee1c18f286fa9a27ec2d",
+      "source_git_blob_sha": "94b430e847fbcae0db5d949511f8dd3bb9fa8141",
+      "source_git_mode": "100644",
+      "bytes": 1280
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/components/AutoStartGate.css",
+      "sha256": "f355a9e3188375bccda040695a2bf0f7ad306872f4d6c8eacd73b70e2cb6a69c",
+      "source_git_blob_sha": "b6661c4434472234607e14c48564df5a3c299a27",
+      "source_git_mode": "100644",
+      "bytes": 1209
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/components/AutoStartGate.tsx",
+      "sha256": "056e5ab163e297914047667bead412a9ad9903d7ee26426c0c6a2b517a6e02db",
+      "source_git_blob_sha": "3651c833a88cad0e970b99ccbac7816ef4d91dea",
+      "source_git_mode": "100644",
+      "bytes": 1014
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/components/AutoToggle.css",
+      "sha256": "22591190849c1fe6a94df656c85951b85f51c81c0caa633a261c73d5fc8fa2d8",
+      "source_git_blob_sha": "cbc12e83147f995ef31478ee7a983b089df16032",
+      "source_git_mode": "100644",
+      "bytes": 1062
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/components/AutoToggle.tsx",
+      "sha256": "883cbc3218cc1afcf30074381091bb60f635b24cc5c7ed153f4920f192297cf6",
+      "source_git_blob_sha": "34da8390890539e050644809f6bced8d03afccc8",
+      "source_git_mode": "100644",
+      "bytes": 898
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/components/MaskReveal.tsx",
+      "sha256": "ba780d748f5e3842c4ad2cbb5fa7b3e0593dad80994cc3e643c42fe4b60b5c87",
+      "source_git_blob_sha": "83eea5d1e20e35d30dc431a14cecf25966a94951",
+      "source_git_mode": "100644",
+      "bytes": 797
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/components/ProgressBar.css",
+      "sha256": "db88926183b97fd92de79ef4970ef0401c6b76ca49ea0394e43e396b695b3736",
+      "source_git_blob_sha": "fd6eee4791f28a0d0d7c40d97e9af511fdaf7c36",
+      "source_git_mode": "100644",
+      "bytes": 2501
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/components/ProgressBar.tsx",
+      "sha256": "56f3296aa9e27345ca07f88d4babd39a029f8aa93845500516a7fe1527624bae",
+      "source_git_blob_sha": "19669cb6c2bc01a62ffe8b62c9e39b8c4e664518",
+      "source_git_mode": "100644",
+      "bytes": 3837
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/components/Stage.tsx",
+      "sha256": "911ed9d9a4c707e31529079ac5ff895f062541e5fab6d58514830429ac858fa0",
+      "source_git_blob_sha": "c43f1aa97d63efd583045a13ee8133d88d8a8baf",
+      "source_git_mode": "100644",
+      "bytes": 1507
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/hooks/useAudioPlayer.ts",
+      "sha256": "b07c8ee988df4e9fd54c69d42ed65ba5275875862f3ebc1e273a37274036b7f0",
+      "source_git_blob_sha": "2db29f734e01074cf91ad28b179b836a1f0ccc97",
+      "source_git_mode": "100644",
+      "bytes": 3768
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/hooks/useAutoMode.ts",
+      "sha256": "28263924cf2d67866f77c8b62eebe0bd85a44bb45e43bafbd2337e3c160373d9",
+      "source_git_blob_sha": "a897490c5012671a585fab6661f8fbbffa3a1735",
+      "source_git_mode": "100644",
+      "bytes": 2473
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/hooks/useStageScale.ts",
+      "sha256": "3fb2020290ec46496b71eb924c0f07c90af40128192dbfcf2623a4cf6648a6d5",
+      "source_git_blob_sha": "3f4f074a5f372d70cd0852b134594b2ebe20eafe",
+      "source_git_mode": "100644",
+      "bytes": 843
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/hooks/useStepper.ts",
+      "sha256": "5b82b58e9f7407ebaf6b0698f7c59eae729124b5d76334bfecf4e276b2538f21",
+      "source_git_blob_sha": "93b84741d549c063a8ed1c98e561906888c2126a",
+      "source_git_mode": "100644",
+      "bytes": 5192
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/main.tsx",
+      "sha256": "daedab8e601d5b57b2e2bf1b61a85ca18894c350e267b4ef260fec4f300e6318",
+      "source_git_blob_sha": "f8fc6f511f8d79f0eba6468a5b8cce5afcd08718",
+      "source_git_mode": "100644",
+      "bytes": 209
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/registry/chapters.ts",
+      "sha256": "af0d9d5c2a52c2e1fa66739510399639118bdad4d15655d532084bb28886b61d",
+      "source_git_blob_sha": "02ee947894591b35f94c00d90d8e0c0df99106ab",
+      "source_git_mode": "100644",
+      "bytes": 833
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/registry/types.ts",
+      "sha256": "6e38715f23f5ca3db8c586a42a52672fbf6b5f46da6f914fa0f5af4bc057af0c",
+      "source_git_blob_sha": "b84a9f84df56ff6d71eef3d7057b81ba5acba3d5",
+      "source_git_mode": "100644",
+      "bytes": 704
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/styles/animations.css",
+      "sha256": "693294e6768c3c13a93327a1c6e2a0551b78b6313eaac9cac875c2582f63c48b",
+      "source_git_blob_sha": "1adb98796fe3d8efc01f257c618f54f6bed4580c",
+      "source_git_mode": "100644",
+      "bytes": 2320
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/styles/base.css",
+      "sha256": "dac976230c99efb135aff87a3cf585f29acb80261891817d2db333b5e296a30d",
+      "source_git_blob_sha": "06a9597084dcb6beab955f87f9184c027a08c15a",
+      "source_git_mode": "100644",
+      "bytes": 15271
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/src/styles/fonts.css",
+      "sha256": "cb8929f702a320a40b0059f01ab6877a7421653d51141bc46d42ce11aacbbc08",
+      "source_git_blob_sha": "527b4b0890f71d347135843499d3d59b16fc9d94",
+      "source_git_mode": "100644",
+      "bytes": 2129
+    },
+    {
+      "source_path": "skills/web-video-presentation/templates/vite.config.ts",
+      "sha256": "810719bf806eaa6d6606e8c67a1a9a9e21322a4252a451af4d525d66bae3cc96",
+      "source_git_blob_sha": "6cb21f28f4f4124ba7746c2e8a894c5e61b5da86",
+      "source_git_mode": "100644",
+      "bytes": 196
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/bauhaus-bold/theme.json",
+      "sha256": "20f4a8233b8bcecdf6e2c937ff2c238770d350b74c8fbea2c5adda761b31c1ee",
+      "source_git_blob_sha": "85f7c7a4a5543d318202a0a68b12f59c4ba3716f",
+      "source_git_mode": "100644",
+      "bytes": 750
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/bauhaus-bold/tokens.css",
+      "sha256": "0aede01b0d14e71e0b37692049b7bbfcd141a53fee61e75b946304011cef4348",
+      "source_git_blob_sha": "e8030e36a3f5c7b40cc3af3bc4867298f3951118",
+      "source_git_mode": "100644",
+      "bytes": 2767
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/blueprint/theme.json",
+      "sha256": "7e4e8d2c792c64e55cf511043a89468d13ece710d0d91e1cf7f3168330204b6a",
+      "source_git_blob_sha": "ebdb1ad72db0a8050c2d0524815142bb9e1b2e30",
+      "source_git_mode": "100644",
+      "bytes": 744
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/blueprint/tokens.css",
+      "sha256": "c476536059664185cc60c651cebb99c04f1608cc10a6b05048522019a96b2632",
+      "source_git_blob_sha": "9e5f2d881a924bd8f129b0dcc16d6d990d605105",
+      "source_git_mode": "100644",
+      "bytes": 2957
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/bold-signal/theme.json",
+      "sha256": "1fbffbda998c0179d8bd87b15a2a82b171c040c12338aa6a6228f7d9b7eac6d6",
+      "source_git_blob_sha": "25992eff6238355ed6e3baeb8781c213bc2ec8dd",
+      "source_git_mode": "100644",
+      "bytes": 956
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/bold-signal/tokens.css",
+      "sha256": "002ca2bd4f5fa1d21dbdc057f8d9c48e2f6c71282076d55d8dd613b7b4e61114",
+      "source_git_blob_sha": "dd50ccf7a2039dfdfe71c7c0f59aa29e72898ed6",
+      "source_git_mode": "100644",
+      "bytes": 3184
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/chalk-garden/theme.json",
+      "sha256": "f50c352369618e1b01ba284b8f542474fb2589f6bd95696f80af58dc3f7f95fa",
+      "source_git_blob_sha": "b93970d2f517a0e456e036337235f1fd3b03438a",
+      "source_git_mode": "100644",
+      "bytes": 705
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/chalk-garden/tokens.css",
+      "sha256": "7a99ecc4ada743860877d0f0071d41da4ac8e83eaf07fa301564b4f58e5c6abf",
+      "source_git_blob_sha": "8dda90aacea30b27a52dbb62eaac93f9d0fff6b1",
+      "source_git_mode": "100644",
+      "bytes": 2917
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/creative-voltage/theme.json",
+      "sha256": "136066e8e97e9316fc4d094737604ef626e21106e393da9abfb7d5023e72102a",
+      "source_git_blob_sha": "5662aa4f23f043bb0e1e660dcf5719fc41dafed8",
+      "source_git_mode": "100644",
+      "bytes": 970
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/creative-voltage/tokens.css",
+      "sha256": "c2f56ca264dcd6fdc093e27880e2ca8e3a2e83e22b02e5cee8cb3f2eb68deee5",
+      "source_git_blob_sha": "d9fe85779533a58538443407110ab1cd5cd04331",
+      "source_git_mode": "100644",
+      "bytes": 3087
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/dark-botanical/theme.json",
+      "sha256": "cb4b995ac0996ae67b9ba8f5cb709d360381085b5d0c0b5ad27132231ba21b00",
+      "source_git_blob_sha": "b7e7ef50f0628e94883aae2f5160751d22a6f6e6",
+      "source_git_mode": "100644",
+      "bytes": 911
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/dark-botanical/tokens.css",
+      "sha256": "518da7d93c98d3242cba2270be9956a22facc5b48c6f5ff9c5a684c166dc8d75",
+      "source_git_blob_sha": "ac5747d49d026aa4504383cee9a6e32f89c7fa84",
+      "source_git_mode": "100644",
+      "bytes": 3211
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/dune/theme.json",
+      "sha256": "b593255bd028e4c16cddf16b1bf8e95fc7787d9e4a1cbc32cdf3f48932a021ad",
+      "source_git_blob_sha": "728a9ae7ebdd28afac69d1fcfafd6835d0ab0f8a",
+      "source_git_mode": "100644",
+      "bytes": 879
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/dune/tokens.css",
+      "sha256": "2a8f8df4fcc7a17b383d64931ce626c8b717bb6fa88532bd6f97319227adfbbc",
+      "source_git_blob_sha": "c22865c47c9bf1a10d725ae2d0f0aff51ad57505",
+      "source_git_mode": "100644",
+      "bytes": 2920
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/electric-studio/theme.json",
+      "sha256": "28e124ddbcb2a4e8273fe674a37e83e4f4a131d40d162fc5adfcd804a080284b",
+      "source_git_blob_sha": "184456f76558869f08fde9234d4a7f5a01b4e89d",
+      "source_git_mode": "100644",
+      "bytes": 885
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/electric-studio/tokens.css",
+      "sha256": "1f0ea463a6fcf13eeeeb8e79da0951d81bd9f8a5e3a1c1a924e49ef684fa5043",
+      "source_git_blob_sha": "874e3fee8e48a1fb9daea545b231f8cb73db42ce",
+      "source_git_mode": "100644",
+      "bytes": 3013
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/forest-ink/theme.json",
+      "sha256": "a72fe675cd649f7ae5f418998effc04d0e0407efcef755cae538604a30745720",
+      "source_git_blob_sha": "1044fbdb876d468ba17734bfad31d6449afbefd6",
+      "source_git_mode": "100644",
+      "bytes": 902
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/forest-ink/tokens.css",
+      "sha256": "3d63acd8b506c821c184625bb6d0c5cd6367ffb85e82e47cee6cb82682054844",
+      "source_git_blob_sha": "3d8ed8d922032b6f9e287a0964e22e78136a36ed",
+      "source_git_mode": "100644",
+      "bytes": 3337
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/indigo-porcelain/theme.json",
+      "sha256": "081fb1ab7f17bb9c2c1b87c1c0a6df4b3f69c1acbc5247377b3a4f8f86c0ef8a",
+      "source_git_blob_sha": "f3262a6dbf3456d46f74cf6b3974dd9eb04e42a4",
+      "source_git_mode": "100644",
+      "bytes": 953
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/indigo-porcelain/tokens.css",
+      "sha256": "ac310495631842c3800b63c0a035d94e33b183c35c281a2bdf1bf104809d86ba",
+      "source_git_blob_sha": "ea249f6132aec166a9cd7ea984af358eb703330e",
+      "source_git_mode": "100644",
+      "bytes": 2931
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/kraft-paper/theme.json",
+      "sha256": "ecbc33e14aeb818df1d084e8a7ae6cc55f51957107f2e69d6a1b85802a3edc00",
+      "source_git_blob_sha": "dada830928675510424afaac8e16924d56973e41",
+      "source_git_mode": "100644",
+      "bytes": 869
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/kraft-paper/tokens.css",
+      "sha256": "54158e812cca4ad90cd278ddd2bd0baf2da5a36d90f9cfc67790e9bd204693b6",
+      "source_git_blob_sha": "93ffce90ddb866fda82d67e2b5db6d0c35df691a",
+      "source_git_mode": "100644",
+      "bytes": 3241
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/midnight-press/theme.json",
+      "sha256": "2d41e34d5d0c49e8352d669db60840cdcdbd6009c21f1d29d15b3669d0be7a02",
+      "source_git_blob_sha": "3c37533a02389adb79d05827ce690584f056426e",
+      "source_git_mode": "100644",
+      "bytes": 623
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/midnight-press/tokens.css",
+      "sha256": "f388bba2c4527a90be90a6f1187482db99e8f7e7238f2a60603f1577b9eb6eef",
+      "source_git_blob_sha": "718f089155a7de72ccb3d37ba2738095dfe59523",
+      "source_git_mode": "100644",
+      "bytes": 2455
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/monochrome-print/theme.json",
+      "sha256": "bbab1927b255de6aaa5467257093398062a5b7065acd39f5b7dd56b726c13827",
+      "source_git_blob_sha": "eda16b45f9b9c35ec282ba2723efce57bb921f17",
+      "source_git_mode": "100644",
+      "bytes": 818
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/monochrome-print/tokens.css",
+      "sha256": "dbff690178ea717adbd20c6c915154e0c4710a8cad3d76cd0b456eca9a4c1a68",
+      "source_git_blob_sha": "f4fc0e800ff86d102af27408c5aa2e0fd42669d9",
+      "source_git_mode": "100644",
+      "bytes": 2754
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/neon-cyber/theme.json",
+      "sha256": "8b194abf44014a5c206b0f273986d17890d1fdd2a9f2f3e91046305f9139e8f8",
+      "source_git_blob_sha": "01edd9995233f3818217bfe211461c721b52dcf2",
+      "source_git_mode": "100644",
+      "bytes": 874
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/neon-cyber/tokens.css",
+      "sha256": "eedaee8a96bf1dab2a06f9a51c971f544e45fffd31e7c70e1748437c1c9110f3",
+      "source_git_blob_sha": "f79c8aebf41721f58e40bb7d236753a85881cab4",
+      "source_git_mode": "100644",
+      "bytes": 3451
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/newsroom/theme.json",
+      "sha256": "e1c513b80d6a4fe59a8672475239855804a8e74bc9a5926f525abe1d4ec320e9",
+      "source_git_blob_sha": "08f3a03b9fbd0b9ab38094e07353d4c371d691f5",
+      "source_git_mode": "100644",
+      "bytes": 734
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/newsroom/tokens.css",
+      "sha256": "ff35cefdb8e72e183f5ff6f6899c54c00b535ddf9c5ed7d3ce305bef6bcbc70a",
+      "source_git_blob_sha": "6440f3258c2d685cdceea5eeedcba0eb10020ab9",
+      "source_git_mode": "100644",
+      "bytes": 3052
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/paper-press/theme.json",
+      "sha256": "ef3bc141b59c2fe609f4015d4da7f061e195f12e90c23db4174fbcd544e3ee61",
+      "source_git_blob_sha": "7f4c2217ec50cc1e44008f268d2647f01066ee62",
+      "source_git_mode": "100644",
+      "bytes": 637
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/paper-press/tokens.css",
+      "sha256": "78a2573ffcb2c35a1bb08a91b49e323c5dfb27e7f4a9a2f7c740c05534b8ddec",
+      "source_git_blob_sha": "f699943c306195dfb6efed8860d8a2457f900d06",
+      "source_git_mode": "100644",
+      "bytes": 2920
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/pastel-dream/theme.json",
+      "sha256": "ba090145c4d7f70ebd8f7cf5db69d612d5c86ab9f55c80a3987b44806d6dc34f",
+      "source_git_blob_sha": "b547a2a73ba90fcb7a2a79407a6a343667048f0f",
+      "source_git_mode": "100644",
+      "bytes": 908
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/pastel-dream/tokens.css",
+      "sha256": "6695efab5a6f3dcc2598a538206e2fef791e2ba36df00f00e2be1dde30dcf56e",
+      "source_git_blob_sha": "9a3564d7ed1f3f25f302c2435d09fa01f2719541",
+      "source_git_mode": "100644",
+      "bytes": 3415
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/split-canvas/theme.json",
+      "sha256": "2d38e4741eeeaf6a9d2e224874c37c735c33b3a7fab8b98f19d2a61ca2a7cca9",
+      "source_git_blob_sha": "282346059c2afaf4bfdcae1a45a33a78ee7cdd1e",
+      "source_git_mode": "100644",
+      "bytes": 888
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/split-canvas/tokens.css",
+      "sha256": "f9e0591b7e70f5eb9c5f55a47763484d602c8d59d1ba13921670ebd205015810",
+      "source_git_blob_sha": "94e6f41cccd40fa9f60dbb0ed7dda0161cb636d4",
+      "source_git_mode": "100644",
+      "bytes": 3100
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/sunset-zine/theme.json",
+      "sha256": "df62f8eb52388307fc1a0c69d9db058b346dce0c719703244b0ee055cfb25f86",
+      "source_git_blob_sha": "ad43fbdc319aea720870dc84ff208b7723c1d284",
+      "source_git_mode": "100644",
+      "bytes": 745
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/sunset-zine/tokens.css",
+      "sha256": "96716707b131cc0a9700aca568900e89f1e5a92d648c694487c1eaee96dd9268",
+      "source_git_blob_sha": "3e4e6f6292adffe1b53234a8a57c9fc24a6d148d",
+      "source_git_mode": "100644",
+      "bytes": 3120
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/swiss-ikb/theme.json",
+      "sha256": "37dbcf4c0041b4373fbd45c950f4cd737b9b8b09dd0c9727ff865da51aaad55f",
+      "source_git_blob_sha": "719dcf0022b77a6d42a51863796a148ac4ec9fda",
+      "source_git_mode": "100644",
+      "bytes": 1048
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/swiss-ikb/tokens.css",
+      "sha256": "c74f6b113a57cd6f3a9aa99f8de4637f8c5c0d31c47843a5907803c47ab6a13b",
+      "source_git_blob_sha": "a77ecc8dfc87724e4de7410dcd01eb2697924bb3",
+      "source_git_mode": "100644",
+      "bytes": 3735
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/terminal-green/theme.json",
+      "sha256": "9756cfc4cf37f80b18c503ded006cf54dcfa82e0c142737a1b71487152eed552",
+      "source_git_blob_sha": "7f4ae1d12b2310c9f52bbb24ae611477bb0b0169",
+      "source_git_mode": "100644",
+      "bytes": 780
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/terminal-green/tokens.css",
+      "sha256": "a523f289f54460dbdaf4047fe5f1e08621bfb8ddcf8acc2353eb346d0c83145d",
+      "source_git_blob_sha": "ebf07f406ea00d10701cc5061475cd7d472629d9",
+      "source_git_mode": "100644",
+      "bytes": 3098
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/vintage-editorial/theme.json",
+      "sha256": "5ead00885a6a132dd57ded7f1edbc66918074b39979acb81f47d708d0cd37971",
+      "source_git_blob_sha": "46b6eefbdcdfdd6a6d0c8a240a1292e945857541",
+      "source_git_mode": "100644",
+      "bytes": 970
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/vintage-editorial/tokens.css",
+      "sha256": "203bc5373a07ba39343204aebc847d6034ebdf3a696a7487db32ade791b64298",
+      "source_git_blob_sha": "6abdba386faef0787ee377ab6fd850bca354765f",
+      "source_git_mode": "100644",
+      "bytes": 3274
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/warm-keynote/theme.json",
+      "sha256": "3b2936d031724e5b3f1634054fec07861b571e0d081a0443a1d20b9dd0cc8902",
+      "source_git_blob_sha": "82870455c0d4776ef305e4df2612fc70e1039856",
+      "source_git_mode": "100644",
+      "bytes": 681
+    },
+    {
+      "source_path": "skills/web-video-presentation/themes/warm-keynote/tokens.css",
+      "sha256": "d162c58064435c9956acaab6919b582c15fa215fd5dd44d48561ad7805e978f9",
+      "source_git_blob_sha": "ee2288b427b2c9bce7cb8a0c7cf2aa6a31bd1eea",
+      "source_git_mode": "100644",
+      "bytes": 2849
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

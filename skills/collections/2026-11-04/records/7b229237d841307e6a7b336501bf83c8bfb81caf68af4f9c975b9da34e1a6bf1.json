@@ -1,0 +1,52 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:ra-qm-team/skills/agent-decision-receipts/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/ra-qm-team/skills/agent-decision-receipts/SKILL.md",
+  "source_path": "ra-qm-team/skills/agent-decision-receipts/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:15:59.098580+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-decision-receipts",
+  "description": "Use when an autonomous agent takes a side-effecting action (deploy, delete, pay, grant access) that may need proving later, or for EU AI Act Art. 12 record-keeping. Builds a tamper-evident signed receipt with build_action_manifest.py and verifies it.",
+  "sha256": "b0f41f2cb3e72324e1cd39c8002259d599e12395e5782ca702a570322fcdface",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/ra-qm-team/skills/agent-decision-receipts/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ra-qm-team/skills/agent-decision-receipts/references/receipt-fields.md",
+      "sha256": "bf9ff7b5f66d86a9aeecc7d8d92f5abb94cb56eb61ed0bb6a9af63cef7b2d82c"
+    },
+    {
+      "source_path": "ra-qm-team/skills/agent-decision-receipts/scripts/build_action_manifest.py",
+      "sha256": "9c366d1974e1e905cf8dfacfe37ccc1c265adcaa89f11fd77300a880b12defd3"
+    }
+  ],
+  "source_git_blob_sha": "de4969d65c9572bbcf884731df9d82f891eb9ea2",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,250 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/lark-whiteboard/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/lark-whiteboard/SKILL.md",
+  "source_path": "skills/lark-whiteboard/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:33:02.864150+00:00",
+  "source_git_blob_sha": "115cc3e0a0dc3e29cc94def649656a7b4a3527f9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/lark-doc/references/lark-doc-whiteboard.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "lark-whiteboard",
+  "description": "飞书画板：查询和编辑飞书云文档中的画板。支持导出画板为预览图片、导出原始节点结构、使用多种格式更新画板内容。 当用户需要查看画板内容、导出画板图片、编辑画板时使用此 skill。不负责：飞书云文档内容编辑（lark-doc）、文档内嵌电子表格/Base（lark-sheets / lark-base）。",
+  "sha256": "d19f1868817e3d459c71932532d34fa62daf3bfb4ee708d0969e0849264477da",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/lark-base/SKILL.md",
+    "skills/lark-doc/SKILL.md",
+    "skills/lark-sheets/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/lark-whiteboard/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lark-whiteboard/elements/connectors.md",
+      "sha256": "c4211b04f7decc0f63422d0f0bb6e47bdaa1fa85ce04ec508fe99d6e880b7db6",
+      "source_git_blob_sha": "ed9a684bed2df46cff989f89488649efd704c0bc",
+      "source_git_mode": "100644",
+      "bytes": 5589
+    },
+    {
+      "source_path": "skills/lark-whiteboard/elements/content.md",
+      "sha256": "8ed9a8b5552f63f7072e14957219eea369a06b4bb7d6ebe8f401df802a0eecf2",
+      "source_git_blob_sha": "a8c7c4f5a29b8fa6442e457343d2645f76bf4ce7",
+      "source_git_mode": "100644",
+      "bytes": 1512
+    },
+    {
+      "source_path": "skills/lark-whiteboard/elements/image.md",
+      "sha256": "5d5b60de1edc20781f4d731e1b523eb5637166ab25e3c4467fe97866eb59820e",
+      "source_git_blob_sha": "dd9ba9f6e0d641931c70224b12bb5f4dbb07ab75",
+      "source_git_mode": "100644",
+      "bytes": 4429
+    },
+    {
+      "source_path": "skills/lark-whiteboard/elements/layout.md",
+      "sha256": "72224bfdd1c253d6500c5a2eb73401d1f37ea3fe73fdfbce2132c49cf9c7f960",
+      "source_git_blob_sha": "64b3292c9d32725b3bad21f028b9401c399293c7",
+      "source_git_mode": "100644",
+      "bytes": 19128
+    },
+    {
+      "source_path": "skills/lark-whiteboard/elements/schema.md",
+      "sha256": "ab27a1bb931ce76e85441aff748ab56e15d05ad7dd89adf7b938bc3f4b7fc540",
+      "source_git_blob_sha": "5ad601e0adc01c3ca551c111859c478cb9863d78",
+      "source_git_mode": "100644",
+      "bytes": 15308
+    },
+    {
+      "source_path": "skills/lark-whiteboard/elements/style.md",
+      "sha256": "b596a86895b7d6858b14cb8d18e37a842cb0078d774654f50fcd6b37be146752",
+      "source_git_blob_sha": "0324c522e074a965c617f4a1d785c2f80efb87cd",
+      "source_git_mode": "100644",
+      "bytes": 11095
+    },
+    {
+      "source_path": "skills/lark-whiteboard/elements/typography.md",
+      "sha256": "9df28a4ec089b7bfe894e2ac798d28f992c697b1a1012ce2a4561ca35fcee761",
+      "source_git_blob_sha": "b4adf061500fe331fe1a9f1a269e6be26de5b7ee",
+      "source_git_mode": "100644",
+      "bytes": 2151
+    },
+    {
+      "source_path": "skills/lark-whiteboard/references/lark-whiteboard-export.md",
+      "sha256": "47d28febbdc373403d0aefa8f606b974192edf3a723cd6715bf064edda8600d3",
+      "source_git_blob_sha": "785a14b3633562f9c4a8591e196d1456ce12c210",
+      "source_git_mode": "100644",
+      "bytes": 3039
+    },
+    {
+      "source_path": "skills/lark-whiteboard/references/lark-whiteboard-update.md",
+      "sha256": "c1de1fcf9275bd8ca1e37da77966199ce692cf2f1f8c400f9ab5b3d1ed23a338",
+      "source_git_blob_sha": "1a831cac3b49a9e597639b38123b25dfd32a4eba",
+      "source_git_mode": "100644",
+      "bytes": 4369
+    },
+    {
+      "source_path": "skills/lark-whiteboard/references/lark-whiteboard-workflow.md",
+      "sha256": "cee26e9717bb6f56e122176d302977561a10974cf97979f735196607019295d9",
+      "source_git_blob_sha": "29374a621f1785c00870f6e7809cfbb4da8303cc",
+      "source_git_mode": "100644",
+      "bytes": 4803
+    },
+    {
+      "source_path": "skills/lark-whiteboard/routes/dsl.md",
+      "sha256": "68974c381cf97b79cc9b641aeca337b1c616cca3ed0e5d0c93c1887f6f305571",
+      "source_git_blob_sha": "1a98121aaa6dabc03b98b62cf61161f9c8f97c25",
+      "source_git_mode": "100644",
+      "bytes": 6703
+    },
+    {
+      "source_path": "skills/lark-whiteboard/routes/mermaid.md",
+      "sha256": "0eae7ecfd513ce628f7d76b770fafa3ab0c10e20f8d68340b5ac74e6431356a4",
+      "source_git_blob_sha": "414102b61cb916b6a659596d8cc36900fe08e07e",
+      "source_git_mode": "100644",
+      "bytes": 1151
+    },
+    {
+      "source_path": "skills/lark-whiteboard/routes/svg-edit.md",
+      "sha256": "8e840a84eba13448b3be79d9a1050f3046d8fe62bbeafacfb4443a5b0570b490",
+      "source_git_blob_sha": "aa7b92ad4b4cb51f2a6cb6bd837df5137216cee9",
+      "source_git_mode": "100644",
+      "bytes": 3387
+    },
+    {
+      "source_path": "skills/lark-whiteboard/routes/svg.md",
+      "sha256": "161fa59c217dad0e36dc6db17f3b4dc5d8b917620ad1cb332bb9a9190979f7a5",
+      "source_git_blob_sha": "179d7996fc09c282ca30fcff2d5f5f16d9ea6a60",
+      "source_git_mode": "100644",
+      "bytes": 4455
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/architecture.md",
+      "sha256": "12eed6cca334d58eb31d45c2eba9b8f9a5204597dc56d0dc52bd384f64cf2191",
+      "source_git_blob_sha": "5765f69116e2eead401588d441c69e48685a95c3",
+      "source_git_mode": "100644",
+      "bytes": 22418
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/bar-chart.md",
+      "sha256": "e25cd5b927e32d0252b8e4bfc8a2d5ea27d2bac4599737c26d88843d4dadcf73",
+      "source_git_blob_sha": "0a5b1846bee0bc7a5ae996db87f0c007ef9a6e2f",
+      "source_git_mode": "100644",
+      "bytes": 8029
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/comparison.md",
+      "sha256": "8f93eb09b817f4c13f50acacae83b44b10d01996f6e586e610a7ef80d90665ca",
+      "source_git_blob_sha": "3af8cdaf769f266eac0682ecf1f81b9500066413",
+      "source_git_mode": "100644",
+      "bytes": 7595
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/fishbone.md",
+      "sha256": "71173f07d5ada6c296da42c1f8fa20a35fe8388af91ee49ac5c9fbc557c366ab",
+      "source_git_blob_sha": "821b9c447e716f97a16996b318ed26864ace79d7",
+      "source_git_mode": "100644",
+      "bytes": 9815
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/flowchart.md",
+      "sha256": "ede7f8dbd48b1c79c6fbd739d63bc8a327b43a6e950c5165b3ef9a1f1bc3820f",
+      "source_git_blob_sha": "c5c3a5fd97ed79d5735b054a49d4ec6f73f93bb2",
+      "source_git_mode": "100644",
+      "bytes": 10830
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/flywheel.md",
+      "sha256": "a4a551be042be3976b59833bcae8035f30905e31f9c5e4650d810a03866dcd3b",
+      "source_git_blob_sha": "b07479155ce29e3dc8e86b6280d06b24c4a5fc04",
+      "source_git_mode": "100644",
+      "bytes": 8809
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/funnel.md",
+      "sha256": "5198fc1d84ea27dd4501a8e8a451f390ca3be1373c587bcaf6d2238c28eae2a3",
+      "source_git_blob_sha": "1f59fe3d38dbea8e1f35ef4f498e74318f7333ff",
+      "source_git_mode": "100644",
+      "bytes": 4319
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/line-chart.md",
+      "sha256": "33b6ccb3e63c0170c7aabcb65f9f7ecc234578301e498a5ec9d90ee5197fde96",
+      "source_git_blob_sha": "d67253728e44c5e5aa905b69a3cdc439cb7e7578",
+      "source_git_mode": "100644",
+      "bytes": 9599
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/mermaid.md",
+      "sha256": "87d26d7a29736623b59354a9c2d8fb094e6138cf2aa574f92404959964e3fbfc",
+      "source_git_blob_sha": "9d6795a17b023300870d2172a31863c52d703d56",
+      "source_git_mode": "100644",
+      "bytes": 3528
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/milestone.md",
+      "sha256": "a047231f45e8a514a2b198606d1484fe845613d1700dafe0b8e8c02199559c43",
+      "source_git_blob_sha": "1921571d0c64f8f60c6af2dbcf70155544f50fc5",
+      "source_git_mode": "100644",
+      "bytes": 4098
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/organization.md",
+      "sha256": "508110eb0b15a400b3d91ec744db31dce5a492c3310f1202b03d02479b1a3ca8",
+      "source_git_blob_sha": "5e1d0ceca269da8c0441c405b1ab8fd01249b4ef",
+      "source_git_mode": "100644",
+      "bytes": 8439
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/photo-showcase.md",
+      "sha256": "426aa7cfb4cb3c5a30a2dfe63d3729ff5bbb151d2264fba19206125f0887c76b",
+      "source_git_blob_sha": "84d7a42420c81da53e57556023118a75d7c2beca",
+      "source_git_mode": "100644",
+      "bytes": 6098
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/pyramid.md",
+      "sha256": "9cd7c1e3c509a8183919ac7b6a10a1a184a2d2e9eca88dcf6800d0b5e3d7a64b",
+      "source_git_blob_sha": "906b85c1c0e5104d45ebcdde283da2b4b0055300",
+      "source_git_mode": "100644",
+      "bytes": 4015
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/swimlane.md",
+      "sha256": "32ae9bc3ab3a870654cd66411915d27e456624acdf672da5e6ddee98b38c213b",
+      "source_git_blob_sha": "302e48c9495fc25db3cccbd7061e7916842ce626",
+      "source_git_mode": "100644",
+      "bytes": 20046
+    },
+    {
+      "source_path": "skills/lark-whiteboard/scenes/treemap.md",
+      "sha256": "15f34c71addf36645a68c5fbbfb637f879d87e3cbe6ae5b1b5119722f0e3fbcc",
+      "source_git_blob_sha": "fab92b6c940dc5266a5a4b91d270656f12a1c4f9",
+      "source_git_mode": "100644",
+      "bytes": 6437
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

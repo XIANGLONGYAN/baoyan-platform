@@ -1,0 +1,65 @@
+{
+  "id": "OpenSenseNova/SenseNova-Skills@004a2426fa092097d65ac9233ca0bcb2be793f57:skills/sn-da-excel-workflow/capability/excel-data-statistics/percentage-calculation/SKILL.md",
+  "repository": "OpenSenseNova/SenseNova-Skills",
+  "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills/blob/004a2426fa092097d65ac9233ca0bcb2be793f57/skills/sn-da-excel-workflow/capability/excel-data-statistics/percentage-calculation/SKILL.md",
+  "source_path": "skills/sn-da-excel-workflow/capability/excel-data-statistics/percentage-calculation/SKILL.md",
+  "source_commit": "004a2426fa092097d65ac9233ca0bcb2be793f57",
+  "retrieved_at": "2026-11-04T16:34:25.851543+00:00",
+  "source_git_blob_sha": "43867c3ed2cd10d059b7add7c58cf6149324a33c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6017,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:profile:简历解析",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/sn-da-excel-workflow/capability/excel-data-statistics/percentage-calculation/{output_path}",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/sn-da-excel-workflow/capability/excel-data-statistics/percentage-calculation/{chart_path}",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:22:58.505722+00:00",
+      "status": "partial",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T15:27:40.982155+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "dynamic-percentage-and-large-file-analysis",
+  "description": "根据文件行数动态切换大文件处理策略（Parquet转换），通过逐行扫描或列匹配提取关键指标并计算占比、均值等统计量，最终输出结构化Excel报告及可视化图表。",
+  "sha256": "8e38e3a4751ba792ab373e8f206d639f19eefa8ba8a6f59b6c5fe0c8574ac677",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/OpenSenseNova/SenseNova-Skills/004a2426fa09/skills/sn-da-excel-workflow/capability/excel-data-statistics/percentage-calculation/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

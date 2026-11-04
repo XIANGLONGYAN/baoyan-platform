@@ -1,0 +1,81 @@
+{
+  "id": "ZLHad/agent-skills@d1af98cecf6ed14a69e402e0ede6fa93681206bb:claude-code-skills/conversation-knowledge-extractor/SKILL.md",
+  "repository": "ZLHad/agent-skills",
+  "source_url": "https://github.com/ZLHad/agent-skills/blob/d1af98cecf6ed14a69e402e0ede6fa93681206bb/claude-code-skills/conversation-knowledge-extractor/SKILL.md",
+  "source_path": "claude-code-skills/conversation-knowledge-extractor/SKILL.md",
+  "source_commit": "d1af98cecf6ed14a69e402e0ede6fa93681206bb",
+  "retrieved_at": "2026-11-04T16:11:02.331016+00:00",
+  "source_git_blob_sha": "596e92165d05cf69286cfd5ade279f4abf9ba639",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "conversation-knowledge-extractor",
+  "description": "深度分析当前对话窗口内容，智能识别对话类型（学术写作、学术探讨、编程任务等），提取关键知识点、方法论、个人习惯、常见错误，并结构化输出为详细的可复用知识库文档。特别针对学术写作场景进行深度记录（修改前后对比、写作偏好、习惯模式）。触发词：\"总结这次对话\"、\"提取知识点\"、\"整理对话精华\"、\"构建知识库\"、\"记录学习内容\"等。",
+  "sha256": "8190166e20a01c616470af0f6372fc995b32e0ae9e90e01dd49970d99f4b274b",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ZLHad/agent-skills/d1af98cecf6e/claude-code-skills/conversation-knowledge-extractor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "claude-code-skills/conversation-knowledge-extractor/README.md",
+      "sha256": "357c0083ad38b20886ea0c2d6811a454c860aa837580b1856b32543ab28a27c9",
+      "source_git_blob_sha": "900cd11e872da7dd8ffeb94380d3151cdab8f35b",
+      "source_git_mode": "100644",
+      "bytes": 2405
+    },
+    {
+      "source_path": "claude-code-skills/conversation-knowledge-extractor/references/academic-discussion-template.md",
+      "sha256": "0bea9eaba5cf82e6a358dd0846d94f35f7435428b13f2e515cc984eea4551c28",
+      "source_git_blob_sha": "ef4c1f7db2f3ed65c83e1984c003f2bdb54e2da8",
+      "source_git_mode": "100644",
+      "bytes": 7263
+    },
+    {
+      "source_path": "claude-code-skills/conversation-knowledge-extractor/references/academic-writing-template.md",
+      "sha256": "18b7b3c7e4aaedad974134a9bb18c8b41cff63505374fa7b46319dab405d4475",
+      "source_git_blob_sha": "b1311d3cb5cc9c9acd614c2be9f91a3bad7366f9",
+      "source_git_mode": "100644",
+      "bytes": 7877
+    },
+    {
+      "source_path": "claude-code-skills/conversation-knowledge-extractor/references/general-conversation-template.md",
+      "sha256": "0169e24ea15259142ff08b982331fbc5c3e41c212a09053a722afd2e5b1180ae",
+      "source_git_blob_sha": "ad792ec1afe2321c3babf30a2fce3b350540bee0",
+      "source_git_mode": "100644",
+      "bytes": 4075
+    },
+    {
+      "source_path": "claude-code-skills/conversation-knowledge-extractor/references/technical-task-template.md",
+      "sha256": "51748f1a5b2d1a7d5c9691c1325971539a1cbe3dc6ff820e1d5a724171eedd83",
+      "source_git_blob_sha": "4dbd17e4a9ddf3074e04ccd4c2a90f4cca5ed64e",
+      "source_git_mode": "100644",
+      "bytes": 5501
+    },
+    {
+      "source_path": "claude-code-skills/conversation-knowledge-extractor/templates/output-example.md",
+      "sha256": "9f369f6e8ef03e2b7934a6b32d59f2911dfa58234e636949e5123baec181cb31",
+      "source_git_blob_sha": "521881547b93dacf3c628edd8444f431360ba19a",
+      "source_git_mode": "100644",
+      "bytes": 2098
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,61 @@
+{
+  "id": "elvisun/newsjack@47d0fb2f7fa6296aa6baa207c21ffce6defcf78e:plugins/newsjack/skills/newsjack-detector/SKILL.md",
+  "repository": "elvisun/newsjack",
+  "source_url": "https://github.com/elvisun/newsjack/blob/47d0fb2f7fa6296aa6baa207c21ffce6defcf78e/plugins/newsjack/skills/newsjack-detector/SKILL.md",
+  "source_path": "plugins/newsjack/skills/newsjack-detector/SKILL.md",
+  "source_commit": "47d0fb2f7fa6296aa6baa207c21ffce6defcf78e",
+  "retrieved_at": "2026-11-04T17:56:11.969525+00:00",
+  "source_git_blob_sha": "6717f8d36d36a95b16f2bcac6256e10c83e8c18d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1668,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "newsjack-detector",
+  "description": "Monitor current news and reaction signals, then decide which are credible newsjacking opportunities for a client. Uses the local monitoring engine for evidence, but the skill owns PR judgment, brand safety, standing, decay, angle fit, and handoff.",
+  "sha256": "8faa11ed83c17885348746ebf4d644f2bb94ddf77e3734aba122572bb6ada209",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/newsjack/skills/newsjack-detector/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/elvisun/newsjack/47d0fb2f7fa6/plugins/newsjack/skills/newsjack-detector/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/newsjack/skills/newsjack-detector/references/engine-cli.md",
+      "sha256": "d00f1f1ca89b29dbb0bc23095a030b1ab519ec8fc0549a8ae87f0e843c78bdbf",
+      "source_git_blob_sha": "260e9bc07a139b9605f49db114d2069c4d41f59b",
+      "source_git_mode": "100644",
+      "bytes": 1428
+    },
+    {
+      "source_path": "plugins/newsjack/skills/newsjack-detector/references/harness-routing.md",
+      "sha256": "f0682d8e9240fdf7d788b7b96d7c5e6dbf8cd2cc8a9f9eef44ae6fd12c66cef7",
+      "source_git_blob_sha": "c18dd9dd58c1fb117c4111cb5bc59fbfff5dc62e",
+      "source_git_mode": "100644",
+      "bytes": 5382
+    },
+    {
+      "source_path": "plugins/newsjack/skills/newsjack-detector/references/rss-feeds.json",
+      "sha256": "e296a2e91baa7fbae85ef2e35e60fa865a99521dab13143f122918853390d55f",
+      "source_git_blob_sha": "ae1a5a0aaa2cc7c27a694b9f9c48279dc81b3e98",
+      "source_git_mode": "100644",
+      "bytes": 5073
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

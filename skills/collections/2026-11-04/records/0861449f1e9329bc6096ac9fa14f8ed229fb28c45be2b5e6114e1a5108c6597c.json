@@ -1,0 +1,45 @@
+{
+  "id": "Hylouis233/workbuddy-skills@477988705e392f08eb9356efaf021744bac7384e:catalog/data-compliance-cn-review/SKILL.md",
+  "repository": "Hylouis233/workbuddy-skills",
+  "source_url": "https://github.com/Hylouis233/workbuddy-skills/blob/477988705e392f08eb9356efaf021744bac7384e/catalog/data-compliance-cn-review/SKILL.md",
+  "source_path": "catalog/data-compliance-cn-review/SKILL.md",
+  "source_commit": "477988705e392f08eb9356efaf021744bac7384e",
+  "retrieved_at": "2026-11-04T18:32:48.986222+00:00",
+  "source_git_blob_sha": "faae47f272c49f205ed55d27e82bd1c883620ed6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "review",
+  "description": "数据合规统一入口。触发场景：用户提出个人信息保护、数据出境、隐私政策或 数据安全事件相关的评估与审查请求时——同义场景词包括「个保评估」「PIPIA」 「个人信息保护影响评估」「上线新功能收集信息」「数据出境评估」「跨境传输」 「回传境外」「SCC 标准合同」「隐私政策审查」「App 上架隐私合规」「数据泄露」 「拖库」「安全事件应急」「被监管通报」。用户给出文件路径、粘贴文本或口头 描述场景均可。本技能是路由器：先做执业画像检查，再按场景 CLAUDE.md 的 B2 路由表识别任务类型并征得用户确认，随后加载对应专项技能（pipl-assessment、 data-export-assessment、privacy-policy-review、data-incident-response） 执行，输出统一格式的评估/审查 memo。逐项深度评估由被路由的技能完成， 本技能不直接产出合规结论，不持实体立场。",
+  "sha256": "ff74d67168cda1be880a60a68860802a02612bfd04672666264c2a9978820449",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Hylouis233/workbuddy-skills/477988705e39/catalog/data-compliance-cn-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "catalog/data-compliance-cn-review/references/plugin-context.md",
+      "sha256": "fdd123223c1449523ac03cce84c12181ccacd0eb69546e21cd10a213ef8b9a23",
+      "source_git_blob_sha": "4de2f894d0556be9cba5950e3b6870a74672587c",
+      "source_git_mode": "100644",
+      "bytes": 15078
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

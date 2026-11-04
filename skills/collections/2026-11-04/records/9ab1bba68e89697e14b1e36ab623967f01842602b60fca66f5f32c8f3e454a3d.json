@@ -1,0 +1,81 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/domain-specific/alterlab-geniml/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/domain-specific/alterlab-geniml/SKILL.md",
+  "source_path": "skills/domain-specific/alterlab-geniml/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:48:26.529548+00:00",
+  "source_git_blob_sha": "78a880906c93530da8a41d87f3e456d572e2bb06",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-geniml",
+  "description": "Machine learning on genomic interval data (BED files) with the geniml Python package — region embeddings (Region2Vec), joint region+metadata embeddings (BEDspace/StarSpace), single-cell ATAC-seq embeddings (scEmbed), consensus peak sets / universes (build-universe), tokenization, BEDshift randomization, and BBClient/BEDbase caching. Use when training or using region/cell embeddings, clustering scATAC-seq, building a tokenization universe from BED collections, or any ML/feature-learning task over genomic regions. NOT for plain interval arithmetic (overlap/intersect/merge counts) — that is gtars, not geniml. Part of the AlterLab Academic Skills suite.",
+  "sha256": "e8b9cfff92e255702c2848dec7c4bece32b2b2f13c1f05a13f2bb811f24d4650",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/domain-specific/alterlab-geniml/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/domain-specific/alterlab-geniml/evals/evals.json",
+      "sha256": "c88b185ee1473d1e20dca35ab4c9199b963fc9eebc715a8df3a702b09e259275",
+      "source_git_blob_sha": "99d92e20b5ec6185cd2ec55015f41a2509c76ea4",
+      "source_git_mode": "100644",
+      "bytes": 4692
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-geniml/references/bedspace.md",
+      "sha256": "9319bc773b676b790663db729da56dac9ac58785af1605863963578ac0832114",
+      "source_git_blob_sha": "eb617d585ee0eb22b1870404961b6f572c92457b",
+      "source_git_mode": "100644",
+      "bytes": 4361
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-geniml/references/consensus_peaks.md",
+      "sha256": "5ad84e0e8378a5644b02b6b4dff3100c385ea305582c324b71b770f878797e2f",
+      "source_git_blob_sha": "3fdfdfd94aba5dbfb0d28590dea7ef23cf3752ad",
+      "source_git_mode": "100644",
+      "bytes": 6330
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-geniml/references/region2vec.md",
+      "sha256": "47070704de4e3516f397ac83c62f6663a5fb3d095086f8ef0fa70d3d9fa085ae",
+      "source_git_blob_sha": "72503648555a9d206f7b87352354623d1a1fc983",
+      "source_git_mode": "100644",
+      "bytes": 3637
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-geniml/references/scembed.md",
+      "sha256": "674a6020938cefca1957fa62fa1ca4b0507c7f679b96df3be82de4cdbe45f545",
+      "source_git_blob_sha": "5ca62cda6d0cb00d469f6ecec4cdf7038be6db7c",
+      "source_git_mode": "100644",
+      "bytes": 6323
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-geniml/references/utilities.md",
+      "sha256": "a4050bfeb41d1d5dd67c78affb14fad983e46c2ac6fdff00bc5cc6c808528318",
+      "source_git_blob_sha": "e84817b5006da4dc883bba30968782ee26414c3d",
+      "source_git_mode": "100644",
+      "bytes": 10053
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

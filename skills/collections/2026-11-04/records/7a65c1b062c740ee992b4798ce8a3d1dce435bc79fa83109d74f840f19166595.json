@@ -1,0 +1,78 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/skills_archive/multi-expert-analyzer_20260705/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_archive/multi-expert-analyzer_20260705/SKILL.md",
+  "source_path": "skills/skills_archive/multi-expert-analyzer_20260705/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:38:03.141529+00:00",
+  "source_git_blob_sha": "cf93c2af9ef5afa412c382265e6691ba85621fca",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/skills_archive/multi-expert-analyzer_20260705/expert-{N}-{领域}-fig-{K}.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "multi-expert-analyzer",
+  "description": "多领域专家联合分析 skill，深度思考分析解答任何领域的棘手问题。流程：主控 agent 识别问题所属领域，动态调度 1~N 个领域专家并行搜证、分析、产稿，再交由事实核查员与红队进行克制温和的二次审查，最终综合成第一人称、面向小白、文笔一气呵成的 markdown 文章。当用户提出跨界、复杂、有争议的硬问题，希望从多视角深度拆解；或明确要求\"深度分析 / 多角度分析 / 专家会诊 / 多领域联合分析\"时触发。",
+  "sha256": "a7c27590a7bf7331f9325c27123d34699ab17c44fe1e22634a894227c450c19f",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_archive/multi-expert-analyzer_20260705/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260705/references/diagram-guide.md",
+      "sha256": "547256c27b1841dcedc6f6646dbb6ebca11263313c3d1a5b2ffc9fe5fb36e9f3",
+      "source_git_blob_sha": "7164b440d9e051b061690b0ba3bf2858fa322e3d",
+      "source_git_mode": "100644",
+      "bytes": 5476
+    },
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260705/references/expert-prompt-template.md",
+      "sha256": "81193975e18d0b4a064c19f8fc74a9a91b87f146141fff50a9aab47484b7204f",
+      "source_git_blob_sha": "706468d51250cc92fd20d53452cd953e2aea71d5",
+      "source_git_mode": "100644",
+      "bytes": 4409
+    },
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260705/references/expert-roster.md",
+      "sha256": "bbebd5d82ec185786fe83df0f213d5258917def9283f89505de8826fbcae2709",
+      "source_git_blob_sha": "70e92a1b2adbea5590afd5020445a14e89beae96",
+      "source_git_mode": "100644",
+      "bytes": 5071
+    },
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260705/references/fact-checker-prompt.md",
+      "sha256": "d4c132a99346f7b2b70e75a07b11e5301e9066d276ca357d4dc3dc70046433be",
+      "source_git_blob_sha": "3ca5fc0edda514f5eba51a6810b7e2b4408136eb",
+      "source_git_mode": "100644",
+      "bytes": 3250
+    },
+    {
+      "source_path": "skills/skills_archive/multi-expert-analyzer_20260705/references/red-team-prompt.md",
+      "sha256": "b1dde0198972fb3202ac799eb94e72bd68354f5ac51b3e8bef372b688f068a88",
+      "source_git_blob_sha": "ed157a60cd7590ba0e00db40e5b76fda6e04c67d",
+      "source_git_mode": "100644",
+      "bytes": 3053
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

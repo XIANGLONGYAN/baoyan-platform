@@ -1,0 +1,110 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Other/icd10-cpt-coding-assistant/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Other/icd10-cpt-coding-assistant/SKILL.md",
+  "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:40:16.559382+00:00",
+  "source_git_blob_sha": "1d54f5163ade56dbea5315041c626908439dd13c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "icd10-cpt-coding-assistant",
+  "description": "Parse clinical notes and recommend ICD-10-CM diagnosis codes and CPT procedure codes with confidence scoring. Cross-references diagnoses with procedure codes, generates alternatives for medium-confidence matches, and produces structured coding reports with human-review flags.",
+  "sha256": "ea370fd225cd393c19b1ac22bfde92b2d62d5829fe9f3cf2661d97ca7e774a4c",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Other/icd10-cpt-coding-assistant/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/POLISH_CHANGELOG.md",
+      "sha256": "1c3b515376a9aa02eead4fa9c9b6679bd2e18f7e672f6bff03ec32c34ca0ed06",
+      "source_git_blob_sha": "40b5254086046590620bc5014dc9b81b8a9cd8f6",
+      "source_git_mode": "100644",
+      "bytes": 625
+    },
+    {
+      "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/eval_report_icd10-cpt-coding-assistant_result.json",
+      "sha256": "a2fb51b000dfde359f2f97760f75771a28acb80a329dbc1232715caa28e5e488",
+      "source_git_blob_sha": "712ce61a4418bc98f575d42d01fdc977daa35e7d",
+      "source_git_mode": "100644",
+      "bytes": 10890
+    },
+    {
+      "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/references/code_examples.md",
+      "sha256": "d5f75d23dda76b4dcf5931d402e8b602d82f68ff8bef0093bbc35d0de5e85b1c",
+      "source_git_blob_sha": "0d85a8cf04e2a8356f7b45c3d025e44cb30791cb",
+      "source_git_mode": "100644",
+      "bytes": 10821
+    },
+    {
+      "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/references/coding_guidelines.md",
+      "sha256": "d87936a124c26e27ebf17d9cfd8cb0619d74085d5b0a0f727a047a0e89c3a3e1",
+      "source_git_blob_sha": "2c31c6b24a8480228b95b13ab0a6feb873beddad",
+      "source_git_mode": "100644",
+      "bytes": 4448
+    },
+    {
+      "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/references/common_mappings.json",
+      "sha256": "0b41161e9c748280b9eaef0901306cf02a5b511c79d30161715c917a9d63c921",
+      "source_git_blob_sha": "010841c1f466d6baa42411f85109c7d6c7d1bade",
+      "source_git_mode": "100644",
+      "bytes": 11024
+    },
+    {
+      "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/references/cpt_common_codes.json",
+      "sha256": "213d86f3e91bc054c5681b1809a285009e365b22d21a3b347932e0d5f3512573",
+      "source_git_blob_sha": "86d860205a2eb6017b8710fd40b1ba9bfa560979",
+      "source_git_mode": "100644",
+      "bytes": 8095
+    },
+    {
+      "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/references/cpt_guidelines.md",
+      "sha256": "7179e5edd9586e2740470d369ca2b1f0b2214a76f100dd1bb51f3f51d7605190",
+      "source_git_blob_sha": "9be6a1a43c3c86d8e5f89597380336e51d4353a3",
+      "source_git_mode": "100644",
+      "bytes": 11291
+    },
+    {
+      "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/references/icd10_common_codes.json",
+      "sha256": "eb55cef1f3a80a8128d4531cf21e6fa15edc41dfc55f82ff1c702d50de46d331",
+      "source_git_blob_sha": "1530f59996bcb5af569e851e1ac74098ba5653cd",
+      "source_git_mode": "100644",
+      "bytes": 3831
+    },
+    {
+      "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/references/icd10_guidelines.md",
+      "sha256": "59842958123731ab98c97c4242b4c27176729825338b7e5bcc0501b249677736",
+      "source_git_blob_sha": "e29c759bd3c20c9b1bcf485a8d8457c269bcb4fc",
+      "source_git_mode": "100644",
+      "bytes": 5773
+    },
+    {
+      "source_path": "scientific-skills/Other/icd10-cpt-coding-assistant/scripts/main.py",
+      "sha256": "970bca1552bd0adf5ab70e42314b05f0542502ec720161e60b6b7cc255d390f0",
+      "source_git_blob_sha": "b680db73b890576cc7b21c5c79ccf01317069488",
+      "source_git_mode": "100644",
+      "bytes": 29167
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

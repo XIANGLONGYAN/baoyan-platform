@@ -1,0 +1,52 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:skills/job-babysitter/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/skills/job-babysitter/SKILL.md",
+  "source_path": "skills/job-babysitter/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:30:26.886728+00:00",
+  "source_git_blob_sha": "10cce2aa1b49396c50074c0992608f45ebea5a0d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "job-babysitter",
+  "description": "This skill should be used to watch a long-running background job (ffmpeg/media encode, qmd or other embedding/vector-DB run, batch agent/LLM pipeline, or a real-browser/agent-browser daemon) until it finishes or wedges, then deliver a verdict (done, needs-attention, or blocked) plus the exact next command, without burning dozens of manual poll commands. Triggers on \"babysit this job\", \"watch this until it's done\", \"ping me when the encode/embed/batch finishes\", \"is this background process stuck\", \"monitor this ffmpeg/qmd run\", or any request to wait on a long-running process and be told when it's complete or hung.",
+  "sha256": "be45a1ed8c1ce462db15e7ed8f10aabbb30f48b19119bcf5048ae26dd0db421a",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/skills/job-babysitter/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/job-babysitter/references/playbook.md",
+      "sha256": "682bffb27f719c90138f4ddaa45d7798dd1187fcafbbd96b5fb4ae214e099111",
+      "source_git_blob_sha": "6af2a54520c0495b1396b3151ba07fa8dfce64b5",
+      "source_git_mode": "100644",
+      "bytes": 5297
+    },
+    {
+      "source_path": "skills/job-babysitter/scripts/watch_job.py",
+      "sha256": "2656efb671017b9046112bb63482ddb216d145d74fcd25a9da6dfb08eac32b99",
+      "source_git_blob_sha": "816f6c45f92f9309aa2789f50213f75f2277b9fa",
+      "source_git_mode": "100755",
+      "bytes": 8904
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

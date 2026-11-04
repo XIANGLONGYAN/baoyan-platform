@@ -1,0 +1,153 @@
+{
+  "id": "Nero1688/claude-academic-skills@f05579525cc7d2daaa61608e101499f291a72c1c:skills/research-framework-figure/SKILL.md",
+  "repository": "Nero1688/claude-academic-skills",
+  "source_url": "https://github.com/Nero1688/claude-academic-skills/blob/f05579525cc7d2daaa61608e101499f291a72c1c/skills/research-framework-figure/SKILL.md",
+  "source_path": "skills/research-framework-figure/SKILL.md",
+  "source_commit": "f05579525cc7d2daaa61608e101499f291a72c1c",
+  "retrieved_at": "2026-11-04T15:44:38.428498+00:00",
+  "source_git_blob_sha": "6f317053cfb83fa48d724fe9f0570025f1790b9c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "skills.sh:expansion-2:planning:deadline tracker",
+    "skills.sh:expansion-2:planning:申请时间线"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-framework-figure",
+  "description": "研究架構圖（概念模型圖）產生器。把研究假說畫成投稿與口試等級的架構圖：中介模型 X→M→Y、調節模型、被調節的中介、序列中介，以及台灣商管論文最常用的『中介＋雙控制變數框』版式（每個依變數各一組控制變數，以虛線彎箭頭接入）。輸入一份 JSON 規格，輸出可再編輯的向量圖：SVG（零依賴、可用 Illustrator/Inkscape 編修、可直接插入 Word）與 PPTX（原生圖形，口試前可在 PowerPoint 內直接改字改框）。內建字型紀律：中文標楷體、英數 Times New Roman，並在字型缺漏時誠實告知而非假裝已套用。何時用：論文第三章要畫研究架構圖、口試簡報要放概念模型、假說路徑圖要重畫或改版、審稿人要求補架構圖時。觸發詞：研究架構圖、架構圖、概念模型、概念性架構、研究模型圖、假說圖、路徑圖、中介模型圖、調節模型圖、被調節的中介、moderated mediation、序列中介、mediation diagram、conceptual model、conceptual framework、研究框架、變數關係圖、H1 H2 H3 圖、畫模型圖、模型示意圖、控制變數框。另支援 sample_flow 版式：PRISMA 流程圖、樣本篩選流程圖、樣本刪減圖、樣本流程、attrition。與 management-figure 劃界：那個畫『統計結果圖』（係數森林圖、交互作用圖、轉折點圖、邊際效果圖——已經有跑出來的係數才用），本 skill 畫『理論架構圖』（還沒跑資料就能畫的假說關係圖）；有係數要視覺化找那個，要畫假說關係找我。與 causal-inference-architect 劃界：那個決定識別策略與估計量（DiD/IV/RDD 的方法論），本 skill 只負責把已定的模型畫成圖。與 academic-pptx 劃界：那個管簡報整體內容與結構，本 skill 產出單張架構圖供其嵌入。",
+  "sha256": "5fe36fb89dc3a41845b8d95762feba525eb6cc962cd862473e0983b00db1c5ff",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Nero1688/claude-academic-skills/f05579525cc7/skills/research-framework-figure/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-framework-figure/ATTRIBUTION.md",
+      "sha256": "d217daf8361e66d4459a1a3b20429a74ec140970489060026c4984e5c92836a5",
+      "source_git_blob_sha": "15c1e1d6f4af6d0e7e407751ea0c6fa8509fe59a",
+      "source_git_mode": "100644",
+      "bytes": 6974
+    },
+    {
+      "source_path": "skills/research-framework-figure/references/diagram-conventions.md",
+      "sha256": "854267b20f91a340d55158e8405ab5970b974e3fafaf82156a109853eb633da0",
+      "source_git_blob_sha": "7a5ba7e536d28414615f4df303c4fe411bd3a8b7",
+      "source_git_mode": "100644",
+      "bytes": 4143
+    },
+    {
+      "source_path": "skills/research-framework-figure/references/diagram-type-selector.md",
+      "sha256": "35258853aa88c08dd492c412f7a93980e78b679730461ccaa20be3547c835ba7",
+      "source_git_blob_sha": "4d1774c21cdaace256f8b428b79cc4bf1d893e8b",
+      "source_git_mode": "100644",
+      "bytes": 7014
+    },
+    {
+      "source_path": "skills/research-framework-figure/references/framework-figure-spec.md",
+      "sha256": "cdb6f43fc0bac242240097716470509ee96c9e38c31102561ff2d33a79bc1717",
+      "source_git_blob_sha": "efc2ff81f516347c51cd6f5244663111e27211aa",
+      "source_git_mode": "100644",
+      "bytes": 14171
+    },
+    {
+      "source_path": "skills/research-framework-figure/references/output-tiers.md",
+      "sha256": "5bc41a232692bd24e1bc098da92479bfc0ed5309ed1b610ad158f0cd50600463",
+      "source_git_blob_sha": "f1ce172ad89d9e69c2427afe5b5df4ec4a7ab02b",
+      "source_git_mode": "100644",
+      "bytes": 6465
+    },
+    {
+      "source_path": "skills/research-framework-figure/references/visual-discipline.md",
+      "sha256": "808c83113cb9465c81b3a713406b4e7203d5a9715a74a9e597f71c3f4ca05dbd",
+      "source_git_blob_sha": "ac1e9859c8fa3f77ced8e0a15b760e1d6c7baf68",
+      "source_git_mode": "100644",
+      "bytes": 12334
+    },
+    {
+      "source_path": "skills/research-framework-figure/scripts/README.md",
+      "sha256": "5dcf36ed8459a836778e576d1b344ffa07935cfe795d553525b61fa5afab50a8",
+      "source_git_blob_sha": "b30e347b2374aa1379f73088268ea19b773e6851",
+      "source_git_mode": "100644",
+      "bytes": 2421
+    },
+    {
+      "source_path": "skills/research-framework-figure/scripts/count_elements.py",
+      "sha256": "3455e788dfcf8e04a4862376f10f160e31ee10482d21fc987699f888c0032631",
+      "source_git_blob_sha": "bb2c2ea7a7dee133a84aa69207ff87d6ea97e840",
+      "source_git_mode": "100644",
+      "bytes": 11706
+    },
+    {
+      "source_path": "skills/research-framework-figure/scripts/examples/README.md",
+      "sha256": "b36f4b7955bc41093a0f9842ff44f70967d8340debd8db26f8a56deec6fad096",
+      "source_git_blob_sha": "2b6bdd0a04d2d8b876370f3c50ce5152a6b35c0e",
+      "source_git_mode": "100644",
+      "bytes": 2530
+    },
+    {
+      "source_path": "skills/research-framework-figure/scripts/examples/example-mediation-dual-controls.json",
+      "sha256": "555222e9a5446a2a53084b2be3eeb1c79d475888af617f2356426b7eb344cc0f",
+      "source_git_blob_sha": "e6a7f4322a3e1fdf11f0f1a60edffb6c300ce3a5",
+      "source_git_mode": "100644",
+      "bytes": 879
+    },
+    {
+      "source_path": "skills/research-framework-figure/scripts/examples/example-moderation.json",
+      "sha256": "2239555bb36369ae643aacca665a7d553ee6cbf05dfd32c739b4895233f8a07d",
+      "source_git_blob_sha": "fa60c2807aeab0ed92c038c86efe6853a00875a9",
+      "source_git_mode": "100644",
+      "bytes": 258
+    },
+    {
+      "source_path": "skills/research-framework-figure/scripts/examples/example-sample-flow-attrition.json",
+      "sha256": "edd415a114ea781e5230c2ca46fd27f0a8621ea84fb151419d0e6c2d8024439f",
+      "source_git_blob_sha": "8c78cd812d6ea5f373791445d6606e1a9e6004ed",
+      "source_git_mode": "100644",
+      "bytes": 924
+    },
+    {
+      "source_path": "skills/research-framework-figure/scripts/examples/example-sample-flow-prisma.json",
+      "sha256": "ba7f27410308ee511537b3ccf4b9795606f7cfcb30973a7a064161fb346bc427",
+      "source_git_blob_sha": "1037f4c88085129a8cdb4993401d8b6876e545ba",
+      "source_git_mode": "100644",
+      "bytes": 902
+    },
+    {
+      "source_path": "skills/research-framework-figure/scripts/examples/example-serial-mediation.json",
+      "sha256": "ec813177e7fd7e20b06c709219f9083a7df71657fc350b8cd79735833338627d",
+      "source_git_blob_sha": "eae84cfcaef9224f31c2f4707d2769d21109f2f4",
+      "source_git_mode": "100644",
+      "bytes": 373
+    },
+    {
+      "source_path": "skills/research-framework-figure/scripts/framework_figure.py",
+      "sha256": "2cf5d14fb33eab9a701f69dff6c6c655d93b5b7c10b8c82b68d229e1a1e77c58",
+      "source_git_blob_sha": "287fd6998a9fde0037bb4d51deb4b46a2d0e1561",
+      "source_git_mode": "100644",
+      "bytes": 60245
+    },
+    {
+      "source_path": "skills/research-framework-figure/scripts/svg2drawingml.py",
+      "sha256": "3aa8f5e1cda0bbfa13f8786bc27d81ae29c77f9196a10eefd4f4ec7723e8d560",
+      "source_git_blob_sha": "3f7cac1db3b0fb7398a14cad24e4a297e881e854",
+      "source_git_mode": "100644",
+      "bytes": 14365
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

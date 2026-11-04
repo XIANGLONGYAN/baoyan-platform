@@ -1,0 +1,102 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:markdown-html/skills/md-review/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/markdown-html/skills/md-review/SKILL.md",
+  "source_path": "markdown-html/skills/md-review/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:27:52.325157+00:00",
+  "source_git_blob_sha": "c9d35f89c81b1af523429286a10113dd8d4e24c2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:10:38.906690+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "md-review",
+  "description": "Use when converting a markdown code review with diff blocks and severity callouts into a two-column HTML review. Parses diffs with diff_parser.py and annotations with annotation_extractor.py; requires a named reviewer.",
+  "sha256": "bccb96baeffe70dd7d10c068c968aa8405385d1958f4ddae509535d6b68e8579",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/markdown-html/skills/md-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "markdown-html/skills/md-review/assets/md_review_template.html",
+      "sha256": "e7105ae18f2dd479bd6c7531b8206c8490bf6933600e415392421a8b22a6e2f6",
+      "source_git_blob_sha": "e3f043a5529329ba8c19469c62f6fe6420b3fa9e",
+      "source_git_mode": "100644",
+      "bytes": 4649
+    },
+    {
+      "source_path": "markdown-html/skills/md-review/references/diff_rendering_canon.md",
+      "sha256": "9364fb6aa75fe4322c0d26b4943bbcac4000cbb71d2373a599327a24ed6c1752",
+      "source_git_blob_sha": "dd4d51b7bb3ebe70718098660c0cfd330f4c8bc2",
+      "source_git_mode": "100644",
+      "bytes": 5161
+    },
+    {
+      "source_path": "markdown-html/skills/md-review/references/pr_annotation_ux.md",
+      "sha256": "60058ea423e72b654a539021189773b1d47a916a4d6cc4c7790ebebdfbb8c80f",
+      "source_git_blob_sha": "ab97926d21b8cb9094f41d67bfb2c0ec7713a8cc",
+      "source_git_mode": "100644",
+      "bytes": 5491
+    },
+    {
+      "source_path": "markdown-html/skills/md-review/references/severity_coding.md",
+      "sha256": "4ea9637cf0f86cdb52eebc9641e6a203f0afac11f13d5c7436c108254629ebf4",
+      "source_git_blob_sha": "b6bc8675b123b3dad6b40e52d838d38f563df28b",
+      "source_git_mode": "100644",
+      "bytes": 5064
+    },
+    {
+      "source_path": "markdown-html/skills/md-review/scripts/annotation_extractor.py",
+      "sha256": "810fe4992eba98d9dc08625dcdc5312577ec236a65b79627b3b12b2636891dbb",
+      "source_git_blob_sha": "5da2456f6d1e317c1037730b046c698698c06897",
+      "source_git_mode": "100644",
+      "bytes": 7761
+    },
+    {
+      "source_path": "markdown-html/skills/md-review/scripts/diff_parser.py",
+      "sha256": "be165678573be8847cada3c32088935cd2cb11f5da39bfb3a6d4e28d89e2fcc4",
+      "source_git_blob_sha": "79a78577e9bd7cd02373c7fd5e7f094550fd6677",
+      "source_git_mode": "100644",
+      "bytes": 10132
+    },
+    {
+      "source_path": "markdown-html/skills/md-review/scripts/review_html_renderer.py",
+      "sha256": "2e9a0b20ef8b58ac7436de41455158245283b4ca364d9cd908ec949870561cbe",
+      "source_git_blob_sha": "d0783fe67d3dc48b3e7dd62905f647d688d5342a",
+      "source_git_mode": "100644",
+      "bytes": 22213
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

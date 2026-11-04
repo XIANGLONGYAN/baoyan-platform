@@ -1,0 +1,80 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:agent-launcher/skills/agent-launcher-orchestrator/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/agent-launcher/skills/agent-launcher-orchestrator/SKILL.md",
+  "source_path": "agent-launcher/skills/agent-launcher-orchestrator/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:33:10.216675+00:00",
+  "source_git_blob_sha": "a8fff929ab8144518792e346c5416cce71cbe1de",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-launcher-orchestrator",
+  "description": "Use when someone wants to build, launch, grade or schedule a Claude Managed Agent in their own Anthropic account ('build me an agent', 'run this nightly'). Reads the session goal, routes with goal_router.py and compiles the loop with loop_compiler.py.",
+  "sha256": "5e7e096aa672a148442025526b2194c0b20343ce1acf5515f38d50ea777221a7",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/agent-launcher/skills/agent-launcher-orchestrator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-launcher/references/cma-primitives.md",
+      "sha256": "6c20133a7903ba811e2ded7f2b0b240d3abd564b235fe2c6d5c9270f28c8f2bf",
+      "source_git_blob_sha": "8003e71784b1d931ac38afd3a33ec354e94d1006",
+      "source_git_mode": "100644",
+      "bytes": 7114
+    },
+    {
+      "source_path": "agent-launcher/references/loops-and-workflows.md",
+      "sha256": "511c197a3b0ae193f54a9fea3a7da3aa025e10bcadd4643a97edc7fdc120bb7b",
+      "source_git_blob_sha": "16cb5df2f2ac9530b3ce595389f14f99a3abb65d",
+      "source_git_mode": "100644",
+      "bytes": 3551
+    },
+    {
+      "source_path": "agent-launcher/skills/agent-launcher-orchestrator/README.md",
+      "sha256": "0986d9564473da38f2a0d92a582ddfcbea6b971319018a6526734e2037645b06",
+      "source_git_blob_sha": "11bc98f1677ae3d6487e001de6ca79af9cbfe505",
+      "source_git_mode": "100644",
+      "bytes": 1261
+    },
+    {
+      "source_path": "agent-launcher/skills/agent-launcher-orchestrator/scripts/goal_router.py",
+      "sha256": "caa3231c70df3b5841b4d9bba2beba77dd0fde26a0cbc0bd2107e9a55531d404",
+      "source_git_blob_sha": "1e92a26fb8fb10cfdfec33a03581c53c75f5a148",
+      "source_git_mode": "100644",
+      "bytes": 6249
+    },
+    {
+      "source_path": "agent-launcher/skills/agent-launcher-orchestrator/scripts/goal_state.py",
+      "sha256": "1f19edaff5c9e386d7139c789daa6e2d148cf03310e894cf3a4257f611b4e660",
+      "source_git_blob_sha": "b3613ff87cd48ae3dc25ff612a9aee9abbc0991a",
+      "source_git_mode": "100644",
+      "bytes": 7582
+    },
+    {
+      "source_path": "agent-launcher/skills/agent-launcher-orchestrator/scripts/loop_compiler.py",
+      "sha256": "4f2ed9302353906bc9372caff715a4e38b6c30d2ddab2b98e673b1737ba52432",
+      "source_git_blob_sha": "f28a448ca37473c67db9405d222192c8ce5e81fd",
+      "source_git_mode": "100644",
+      "bytes": 7658
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

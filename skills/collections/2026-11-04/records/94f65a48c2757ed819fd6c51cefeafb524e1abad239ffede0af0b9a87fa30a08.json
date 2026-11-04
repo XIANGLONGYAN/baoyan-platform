@@ -1,0 +1,127 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/pptx-posters/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/pptx-posters/SKILL.md",
+  "source_path": "skills/pptx-posters/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:37:58.416003+00:00",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv",
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx-posters",
+  "description": "Creates and audits editable scientific posters in macro-free PowerPoint (.pptx) from author-approved local content and assets. Used when the requested deliverable is a PowerPoint research/conference poster and exact physical, printer, accessibility, provenance, and package-security checks are required.",
+  "sha256": "bb4923ec520ac5175f837e75c8b600344cc1eb71490b1fa9c809ac65e64f1fb9",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/pptx-posters/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pptx-posters/assets/generation_dependencies.json",
+      "sha256": "49a5cfa05452a2f0705564403bc2a5112715c9930d6e2bc7ccd5f6a739719a94"
+    },
+    {
+      "source_path": "skills/pptx-posters/assets/poster_manifest_template.json",
+      "sha256": "89a90c38b843132c303844d311a525eade912a746e800ff933513f31b6e17930"
+    },
+    {
+      "source_path": "skills/pptx-posters/assets/poster_quality_checklist.md",
+      "sha256": "80652cf483e62b806fe93a72a62350532f9b60b4bdcb91f0f5cfb5b55f9b90e3"
+    },
+    {
+      "source_path": "skills/pptx-posters/references/manifest_spec.md",
+      "sha256": "e0cfd7cff23044eac88778250b405d90c82b52877eda8ad6ac3b33edb5d2d16c"
+    },
+    {
+      "source_path": "skills/pptx-posters/references/poster_content_guide.md",
+      "sha256": "dea961f67f1da228da3deb873770f61780789108183450d84f93078d40884a63"
+    },
+    {
+      "source_path": "skills/pptx-posters/references/poster_design_principles.md",
+      "sha256": "7fac4022b656ad9dc529a7a9fc192b88818db7217798941fbb1a4ca3beb6ed4c"
+    },
+    {
+      "source_path": "skills/pptx-posters/references/poster_layout_design.md",
+      "sha256": "1de74eb36dad66918b625861406f0d939d6c50a2c03035f1e6c53481412310de"
+    },
+    {
+      "source_path": "skills/pptx-posters/references/pptx_security.md",
+      "sha256": "a349556e4be4db69153a3ca6a00a1cd8212b218e5d38b0861929cb2be9fd2fed"
+    },
+    {
+      "source_path": "skills/pptx-posters/references/security_validation.md",
+      "sha256": "7816362599697b0e01d4b01861711d6a212d1d09d358282c272d856f12632f00"
+    },
+    {
+      "source_path": "skills/pptx-posters/references/source_ledger.md",
+      "sha256": "95f151df546050a949b5364d145227da0030bfb97abcb40b41a4a17ca1658deb"
+    },
+    {
+      "source_path": "skills/pptx-posters/scripts/_common.py",
+      "sha256": "9e3ccb3dd3ad34802a3b79f0c5b12d7c82f32fa7513bf3a7d340707f3ed0846c"
+    },
+    {
+      "source_path": "skills/pptx-posters/scripts/_manifest.py",
+      "sha256": "14188676f811c23cadaecf85ec9fc2c27f21b22ba9bd35a82480ad9f4253940c"
+    },
+    {
+      "source_path": "skills/pptx-posters/scripts/_pptx.py",
+      "sha256": "7c350c4aa56db63ae2789c499ad8b48a037a0847d4d0408adfe99a0054ad0394"
+    },
+    {
+      "source_path": "skills/pptx-posters/scripts/check_layout.py",
+      "sha256": "d49588b8c9658abe3e621b2ddbbf9fd7253e3b2f0e01185eb145a1c8d23d9d5b"
+    },
+    {
+      "source_path": "skills/pptx-posters/scripts/check_palette.py",
+      "sha256": "f9bfc91cfc9c95461acb6c7ade5c4cf60fa76ebf2e2cdd818ed4b9a13ced6b32"
+    },
+    {
+      "source_path": "skills/pptx-posters/scripts/generate_poster.py",
+      "sha256": "b8ce6011c1a17191b62f73e2563e2b2d65f85d74a91c9b62650fa43b0f42b34c"
+    },
+    {
+      "source_path": "skills/pptx-posters/scripts/inspect_pptx.py",
+      "sha256": "76b504075af984436db03b7d093cc80a373c3388c993cda7c4a2be4668aebafc"
+    },
+    {
+      "source_path": "skills/pptx-posters/scripts/inventory_images.py",
+      "sha256": "07c6df85ca9f05510224c4e976b344d46a218d1843d9f31196adae31d975ed82"
+    },
+    {
+      "source_path": "skills/pptx-posters/scripts/plan_export.py",
+      "sha256": "e428f3b29b584898508cf1571a5515155c603b5b3d5276be5c92de23a1237e86"
+    },
+    {
+      "source_path": "skills/pptx-posters/scripts/validate_manifest.py",
+      "sha256": "e888bc04fca0e326091e6be509fa31d9b5097127aaf42bb045aa337320237c33"
+    }
+  ],
+  "source_git_blob_sha": "04a323b515537dcbcbea248b6d4c23aba36aa4f3",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

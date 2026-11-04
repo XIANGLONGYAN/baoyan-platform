@@ -1,0 +1,93 @@
+{
+  "id": "yemugua/agent-skills@9a117981e3103a31f2c68c8748092c491fc7739a:skills/life-service/kafka-partition-planning-tianbao/SKILL.md",
+  "repository": "yemugua/agent-skills",
+  "source_url": "https://github.com/yemugua/agent-skills/blob/9a117981e3103a31f2c68c8748092c491fc7739a/skills/life-service/kafka-partition-planning-tianbao/SKILL.md",
+  "source_path": "skills/life-service/kafka-partition-planning-tianbao/SKILL.md",
+  "source_commit": "9a117981e3103a31f2c68c8748092c491fc7739a",
+  "retrieved_at": "2026-11-04T17:03:30.416834+00:00",
+  "source_git_blob_sha": "2aa6f153f3b816ed3faf6c55fdbff1c81ed70613",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"personal statement\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:information:推免 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:language:英语口语 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:mentor:保研 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:outreach:套磁 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page9",
+    "github-code:initial:mentor:保研:page1",
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "kafka-partition-planning",
+  "description": "要给 Kafka topic 定分区数、估算能扛多少吞吐、纠结是否扩分区、担心 key 乱序或 broker 恢复慢时使用。当用户说\"分区数怎么定\"\"多少个分区合适\"\"分区是不是越多越好\"\"目标 100MB/s 要几个分区\"\"消费者加到 12 个为什么吞吐没涨\"\"分区扩容会不会打乱顺序\"\"分区多了为什么重启恢复很慢\"\"Too many open files 是不是分区太多\"时使用。内置三侧估算公式（生产侧 / 消费侧 / 消费者并发取最大值并对齐 broker 倍数）、五种环境的单分区吞吐基准、分区过多在文件句柄与 leader 选举上的量化代价、保留数据量与单分区体积换算、key 重分布风险与三种应对方案，配 scripts/kafka_partition_calc.py 计算建议分区数并解析 kafka-topics --describe 输出做配置体检。适用于后端研发、消息中间件运维与数据平台工程师。",
+  "sha256": "4da3deb4e351fb61dd0805f6da1a37d1176a655d3956cce32e64020be8e7c2b5",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/yemugua/agent-skills/9a117981e310/skills/life-service/kafka-partition-planning-tianbao/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/life-service/kafka-partition-planning-tianbao/icon.svg",
+      "sha256": "76373bac1e8ad02bdf67ea71fc5efef9ee4f392c85024853a4bcdcc7b7174526",
+      "source_git_blob_sha": "3f23d329d6f9231760eef0eaea42586d70db5408",
+      "source_git_mode": "100644",
+      "bytes": 747
+    },
+    {
+      "source_path": "skills/life-service/kafka-partition-planning-tianbao/overview.md",
+      "sha256": "1b00efade6fc0235e0fa1b6ec64d93ac3256352489e1fac57f794efabf9700e2",
+      "source_git_blob_sha": "a1ee1825bc5fdd98727b2e0a54d0955326f92bf5",
+      "source_git_mode": "100644",
+      "bytes": 2856
+    },
+    {
+      "source_path": "skills/life-service/kafka-partition-planning-tianbao/rules/partition_sizing.md",
+      "sha256": "11e406225093a026577b40e033151624914b04c1de1197a737a4d407a391b956",
+      "source_git_blob_sha": "a2eace3210e3a77c6de22087182ca3b5329c429a",
+      "source_git_mode": "100644",
+      "bytes": 11214
+    },
+    {
+      "source_path": "skills/life-service/kafka-partition-planning-tianbao/scripts/_selftest_result.txt",
+      "sha256": "f4745df40db25fad8530ab0be7076acbac3fa2ad5607e10619568146932bd2b8",
+      "source_git_blob_sha": "cf93e2eb2e83a07b52ebb546ac05b0cb837b60fb",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": "skills/life-service/kafka-partition-planning-tianbao/scripts/kafka_partition_calc.py",
+      "sha256": "9676f19c7fb378c06a029b3b395beeda016236ae2d0a6ea380ad35f1874eb807",
+      "source_git_blob_sha": "d26689ce9526a9d73c03dcab7945f9bb381daa04",
+      "source_git_mode": "100644",
+      "bytes": 29295
+    },
+    {
+      "source_path": "skills/life-service/kafka-partition-planning-tianbao/templates/sizing_report.md",
+      "sha256": "e1eef805febc37d0ed0c38b94220b302c573cea582adb2b65b158096d40fe9dc",
+      "source_git_blob_sha": "acdd1ac5b751fd4833d18d9c2b06ef2e0683dc45",
+      "source_git_mode": "100644",
+      "bytes": 3693
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

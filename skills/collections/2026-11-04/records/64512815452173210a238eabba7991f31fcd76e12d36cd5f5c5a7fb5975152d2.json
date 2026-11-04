@@ -1,0 +1,76 @@
+{
+  "id": "ZJU-REAL/Easel@5c12e42e9019d276368130b52385b770749ffa6f:skills/builtin/skill-news-intelligence/SKILL.md",
+  "repository": "ZJU-REAL/Easel",
+  "source_url": "https://github.com/ZJU-REAL/Easel/blob/5c12e42e9019d276368130b52385b770749ffa6f/skills/builtin/skill-news-intelligence/SKILL.md",
+  "source_path": "skills/builtin/skill-news-intelligence/SKILL.md",
+  "source_commit": "5c12e42e9019d276368130b52385b770749ffa6f",
+  "retrieved_at": "2026-11-04T15:31:19.075197+00:00",
+  "source_git_blob_sha": "1a7bf1b84d52c059716c32f6e64520fed5a01636",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 4406,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/builtin/skill-news-intelligence/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "skill-news-intelligence",
+  "description": "聚合中文行业媒体、垂类资讯和平台商业动态，按创作者赛道过滤，生成结构化情报简报与可执行选题。 当用户说“行业资讯/深度情报、最近行业动态、每日简报、选题情报、财经/科技/AI 动态”时使用。 本 SKILL 做日级深度资讯；分钟级实时热搜与快速二创选题用 skill-trending-topics。",
+  "sha256": "c5251b8ef8416ad5b4fe1d1a7ffe93a18ee0a7328bc97b56af1b7c9e0dc93be5",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/Easel/5c12e42e9019/skills/builtin/skill-news-intelligence/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/builtin/skill-news-intelligence/EASEL-META.md",
+      "sha256": "0210faa19bb5b1af0aed0729b04d5675cd544ef86d32aa08abdfd0b2aafcc06a",
+      "source_git_blob_sha": "7b4cc3518347a018c3d1e800d29a1ffcd4b25455",
+      "source_git_mode": "100644",
+      "bytes": 2968
+    },
+    {
+      "source_path": "skills/builtin/skill-news-intelligence/scripts/daily_briefing.py",
+      "sha256": "bca2263c2fc951da80d8f434619886bda7726298f337271d890374fe920ef88c",
+      "source_git_blob_sha": "0ff01da0b44f894ac457341c8cd4d0b9555ef0ff",
+      "source_git_mode": "100644",
+      "bytes": 5267
+    },
+    {
+      "source_path": "skills/builtin/skill-news-intelligence/scripts/fetch_news.py",
+      "sha256": "3543d4b0fb173a12a5257cb3792d9eed1b99ab830c10c5219e796b0fd9bc9782",
+      "source_git_blob_sha": "cd8ce00b20854c70a78ad012850cf10d95da57d2",
+      "source_git_mode": "100644",
+      "bytes": 12811
+    },
+    {
+      "source_path": "skills/builtin/skill-news-intelligence/scripts/rss_parser.py",
+      "sha256": "f46487864bcf7c98c4598db61b127faf8b7c5f9fb269b345190ba365d0fc20ef",
+      "source_git_blob_sha": "f781bd9a04e902ffa1d4f76e62776f6959e1e475",
+      "source_git_mode": "100644",
+      "bytes": 4362
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,82 @@
+{
+  "id": "lgili/skillex@522ee1027dd973f7a43821397a778ad7da7b5f42:skills/pdf-reader/SKILL.md",
+  "repository": "lgili/skillex",
+  "source_url": "https://github.com/lgili/skillex/blob/522ee1027dd973f7a43821397a778ad7da7b5f42/skills/pdf-reader/SKILL.md",
+  "source_path": "skills/pdf-reader/SKILL.md",
+  "source_commit": "522ee1027dd973f7a43821397a778ad7da7b5f42",
+  "retrieved_at": "2026-11-04T16:37:19.974864+00:00",
+  "source_git_blob_sha": "65aa5cca622e863227f1b7631e5fbd9b4a861040",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management",
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "PDF Reader",
+  "description": "PDF extraction specialist for text, tables, and embedded images. Converts digital PDFs to clean Markdown, GFM tables, and PNG exports. Activates when you say 'read this PDF', 'extract text from PDF', 'get tables from PDF', 'export images from PDF', 'convert PDF to markdown', or 'parse PDF document'.",
+  "sha256": "4ce91bf7143920043bc359afc1e2c2c0a45fda68bbc9e1d6daff9cf0f6dccc73",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lgili/skillex/522ee1027dd9/skills/pdf-reader/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pdf-reader/references/image-extraction.md",
+      "sha256": "230fe386034b1db7bae124bd3ee21135f4a3822bd71a3b7733189564d701715b",
+      "source_git_blob_sha": "74d6161a2e7b9b989869371acca5391b7a972e1e",
+      "source_git_mode": "100644",
+      "bytes": 5084
+    },
+    {
+      "source_path": "skills/pdf-reader/references/pdf-formats.md",
+      "sha256": "36d5374b53f6ba422866283a10e7d6cfcd613f9d6febb0831b536b969f7be095",
+      "source_git_blob_sha": "f324dd568f2bc461578368892b6c097eb11f66da",
+      "source_git_mode": "100644",
+      "bytes": 4007
+    },
+    {
+      "source_path": "skills/pdf-reader/references/table-extraction.md",
+      "sha256": "ba9534f403aa314c25b9e8bf0f1deb2911d415054f948680252b6902740359f6",
+      "source_git_blob_sha": "e33223db5e4b65b9b271aadce4589c219e1eb164",
+      "source_git_mode": "100644",
+      "bytes": 4981
+    },
+    {
+      "source_path": "skills/pdf-reader/scripts/pdf_extract_images.py",
+      "sha256": "6c86f9fc7dbb90293fb33c5e6e444f8703fc8ab85e45c055436047506a77518d",
+      "source_git_blob_sha": "bf50f5f4756aab03fe6ded799ebc3f704f804967",
+      "source_git_mode": "100644",
+      "bytes": 12217
+    },
+    {
+      "source_path": "skills/pdf-reader/scripts/pdf_extract_text.py",
+      "sha256": "e072a2606f55076879b435881ba7735e02a2cbee67c09d4c5e2ab36bdd4050ae",
+      "source_git_blob_sha": "0d94871ddf5fc3b44933a50728a304b1c20da4ea",
+      "source_git_mode": "100644",
+      "bytes": 11597
+    },
+    {
+      "source_path": "skills/pdf-reader/skill.json",
+      "sha256": "cbcd64d27f3c0a3c9db54a79207fc07260b9589fb9327db8d6655fcc107397ef",
+      "source_git_blob_sha": "c91c23e2f86ee0ffdc18fd848cf015eb3f99da2b",
+      "source_git_mode": "100644",
+      "bytes": 1112
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

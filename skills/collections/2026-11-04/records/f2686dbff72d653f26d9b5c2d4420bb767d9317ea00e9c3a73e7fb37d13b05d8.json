@@ -1,0 +1,131 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/mechanism-skills/neural-feature-learning/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/mechanism-skills/neural-feature-learning/SKILL.md",
+  "source_path": "skills/mechanism-skills/neural-feature-learning/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:18:14.345562+00:00",
+  "source_git_blob_sha": "d6b791281c50875a3a08cc90b681a5bb6dfbcfbd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Neural Feature Learning",
+  "description": "Neural Feature Learning methods open the black box of *how* a trained neural network discovers useful representations from data, by deriving the directions along which each layer's effective input geometry is reshaped during training. The unifying object is the Neural Feature Matrix (NFM) — for a fully-connected layer, the NFM is the weight matrix multiplied by its transpose, and acts as a metric on that layer's input space. Empirically, the NFM aligns at convergence with the Expected Gradient Outer Product (EGOP), defined as the average outer product of the network output's gradient with respect to the same layer's input. The NFM's top eigenvectors point in the directions the network has learned to use — turning feature learning into an analyzable, kernel-shaped object.",
+  "sha256": "bc84b9b3ae4dff6e365b0cb86a67ee0fbd1d7ca33010d2982b61149d5328480a",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/mechanism-skills/neural-feature-learning/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/article_references.md",
+      "sha256": "1e662a66973e47587865d46eb729321f016de9af4a31145e8987df70dc470f81",
+      "source_git_blob_sha": "660c95ccf372b2648ac41122e4cffb88f3e40461",
+      "source_git_mode": "100644",
+      "bytes": 835
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/eigenvector-feature-direction/article_references.md",
+      "sha256": "15ebadbb223412e3082c78ba15da13c3319c1e5a17ddfdd2fc3b786a4983c7f1",
+      "source_git_blob_sha": "0719b2e9745810fe4a8420526ba24a7a0178d087",
+      "source_git_mode": "100644",
+      "bytes": 193
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/eigenvector-feature-direction/scripts/train_network.py",
+      "sha256": "e9f3d9e75b82f4131a6e2726bc89432d75bbcd66eff5d30b69df04b4d3e0014c",
+      "source_git_blob_sha": "4262f15b59d06fc654808e1eef4b11255cef5dea",
+      "source_git_mode": "100644",
+      "bytes": 16375
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/eigenvector-feature-direction/scripts/verify_ansatz.py",
+      "sha256": "ec695b661bca8d55eee1184b181b83abbf379f964a5e86e6e289370e4fe44751",
+      "source_git_blob_sha": "1d3c229c7e40c25d0deec19ab39f5c0d39f89bc2",
+      "source_git_mode": "100644",
+      "bytes": 3394
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/gradient-outer-product/article_references.md",
+      "sha256": "15ebadbb223412e3082c78ba15da13c3319c1e5a17ddfdd2fc3b786a4983c7f1",
+      "source_git_blob_sha": "0719b2e9745810fe4a8420526ba24a7a0178d087",
+      "source_git_mode": "100644",
+      "bytes": 193
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/gradient-outer-product/references/api_reference.md",
+      "sha256": "75ae5c3fe48c9c5642b091b0e044060622edf7f84f71b04c74093dcbecebbbbf",
+      "source_git_blob_sha": "c2e7523b78fb54e57d03cc6519098d4d21e0940a",
+      "source_git_mode": "100644",
+      "bytes": 5452
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/gradient-outer-product/scripts/rfm_usage_example.py",
+      "sha256": "9f8c496c89c58e578da5bb5a4cf1211875037a4bcc8bf5391d229abdc5ec171c",
+      "source_git_blob_sha": "51af40f6737c1d6c943f9d885798177925c8aa90",
+      "source_git_mode": "100644",
+      "bytes": 4972
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/kernel-ntk-feature-regime/article_references.md",
+      "sha256": "2fac25e8864c08a9c4972eb31c6cde119efed78560234be1f76fd1fcae98ac47",
+      "source_git_blob_sha": "eeac6e059811bfafde6751da59281ca19572b350",
+      "source_git_mode": "100644",
+      "bytes": 129
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/kernel-ntk-feature-regime/references/api_reference.md",
+      "sha256": "3bcea66480c5a27338106ed93ebaf3c65bcd75ea6ba8f73b12d3108755ae2ae6",
+      "source_git_blob_sha": "4f86017836c9268beb3d9f4733a139bf610236ae",
+      "source_git_mode": "100644",
+      "bytes": 6920
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/kernel-ntk-feature-regime/scripts/inf_network_demo.py",
+      "sha256": "6e900f31a889cd8171b1494838733e1382dac434eed8c8fc1e033ba0484705b1",
+      "source_git_blob_sha": "2287e712b288a4443890285f47122505afbc9288",
+      "source_git_mode": "100644",
+      "bytes": 6132
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/kernel-ntk-feature-regime/scripts/maml_training_demo.py",
+      "sha256": "a5059e6e72532282f7ebce3b823b07377fc320a28371ae62f0b5ebceda05d046",
+      "source_git_blob_sha": "869d8b2d68ba9f2a5ddc4f905fe22471682821b6",
+      "source_git_mode": "100644",
+      "bytes": 5925
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/network-as-filter-nfm/article_references.md",
+      "sha256": "596c19cd3ffe4c6d43e3372bdc1f202014c9b73f67d4126988e8873904de30ef",
+      "source_git_blob_sha": "8d24d115f16d45163e1d2b171af2f7030f193b1c",
+      "source_git_mode": "100644",
+      "bytes": 141
+    },
+    {
+      "source_path": "skills/mechanism-skills/neural-feature-learning/network-as-filter-nfm/scripts/egop_and_patchify_demo.py",
+      "sha256": "26c3ed023fe65982f440fab83e46ff2d08c2284b2f6f09a0ba18f3f11f399cde",
+      "source_git_blob_sha": "5652a039df51aef3b430a5806a590f88742b4c1a",
+      "source_git_mode": "100644",
+      "bytes": 17682
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

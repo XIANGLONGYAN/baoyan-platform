@@ -1,0 +1,66 @@
+{
+  "id": "deepseek-ai/deepseek-harness@fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159:.agents/skills/dsh-ci-test-reliability/SKILL.md",
+  "repository": "deepseek-ai/deepseek-harness",
+  "source_url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/skills/dsh-ci-test-reliability/SKILL.md",
+  "source_path": ".agents/skills/dsh-ci-test-reliability/SKILL.md",
+  "source_commit": "fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159",
+  "retrieved_at": "2026-11-04T16:35:55.127883+00:00",
+  "source_git_blob_sha": "ba97a377453d629c6e356d20249612acfc4875b0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 272191,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dsh-ci-test-reliability",
+  "description": "Design, review, and diagnose DeepSeek Harness tests and fixtures that can fail nondeterministically under CI concurrency, shared host resources, clocks, process-global state, subprocesses, network listeners, or asynchronous teardown. Use when adding or changing tests with those risks, investigating flaky CI, or reviewing test isolation; use dsh-pre-push-checks separately to select outgoing commands.",
+  "sha256": "6ed04407132759698e5e5e9684178f826b4c659e15e90e8e996141e5ad7edb4c",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/dsh-pre-push-checks/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/deepseek-ai/deepseek-harness/fcc0ad462172/.agents/skills/dsh-ci-test-reliability/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/dsh-ci-test-reliability/references/ci-flake-diagnosis.md",
+      "sha256": "9fb8d3a56e9e90331dd2155f5bc55a9bea7d000f7dd2b519a4e59524a97f2b44",
+      "source_git_blob_sha": "9cdfb619728906d9dbe58f02f047811aeb1c2a5a",
+      "source_git_mode": "100644",
+      "bytes": 5346
+    },
+    {
+      "source_path": "docs/defensive-patterns/general.md",
+      "sha256": "9a0e837386581e977be739e7d2ff5657fc2a060d86c75744bd0a92aa29a54b33",
+      "source_git_blob_sha": "d0e2da7011bceba047320f2bdefa621864b75a7d",
+      "source_git_mode": "100644",
+      "bytes": 18455
+    },
+    {
+      "source_path": "docs/testing.md",
+      "sha256": "12027738dfdd1a3a5b4a2cc846d0d9e02ad651cd5dfa05667344e19f670a4d20",
+      "source_git_blob_sha": "9064aef93da111351e3d882d1cb8b5112846e32f",
+      "source_git_mode": "100644",
+      "bytes": 10819
+    },
+    {
+      "source_path": "snapshots/AGENTS.md",
+      "sha256": "c09fc456a5ddae41f95bbf8f874a737cf2308fdbc33670003552f57595efa9b3",
+      "source_git_blob_sha": "644ddc9747feebb516e61a1086e7dc525cab6a37",
+      "source_git_mode": "100644",
+      "bytes": 3497
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

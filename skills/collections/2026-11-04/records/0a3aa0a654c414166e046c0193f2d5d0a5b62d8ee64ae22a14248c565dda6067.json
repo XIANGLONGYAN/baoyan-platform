@@ -1,0 +1,39 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/experiment-tips/image/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/experiment-tips/image/SKILL.md",
+  "source_path": "skills/experiment-tips/image/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:16:30.051483+00:00",
+  "source_git_blob_sha": "abeb567b5b7fde2c6b4f0cf349338a32744880b1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "image",
+  "description": "Canonical ImageNet eval preprocessing — square 256×256 resize → 224 center crop → ImageNet mean/std — for CV experiments probing ImageNet-pretrained backbones (ResNet, ViT, VGG, EfficientNet). Use this skill whenever a `torchvision.transforms` / `PIL` pipeline is being written, audited, or debugged for inference-time eval: feature extraction, activation hooks, mechanistic interpretability, top-k-activating-image retrieval, neuron labeling, or reproducibility checks. Apply it even when the user does not say \"preprocessing\" — triggers include `Resize`, `CenterCrop`, `T.Compose`, \"ImageNet eval\", \"my activations changed between runs\", or \"results differ from the paper\". Covers the `Resize(256)` (int, short-side) vs `Resize((256, 256))` (tuple, square) trap.",
+  "sha256": "306b8328132e3a96040cbde8ee0a941bc329b7bf9ae418da190eda8f6e9468a0",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/experiment-tips/image/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

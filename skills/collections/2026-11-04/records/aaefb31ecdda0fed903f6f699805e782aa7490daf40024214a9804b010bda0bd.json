@@ -1,0 +1,85 @@
+{
+  "id": "budoyh/paper-explainer@8e195ddc65957c09307dad7690c9b55ab4267daa:SKILL.md",
+  "repository": "budoyh/paper-explainer",
+  "source_url": "https://github.com/budoyh/paper-explainer/blob/8e195ddc65957c09307dad7690c9b55ab4267daa/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "8e195ddc65957c09307dad7690c9b55ab4267daa",
+  "retrieved_at": "2026-11-04T17:22:10.517197+00:00",
+  "source_git_blob_sha": "87a667d9f6ac43ce5a78ffde957592db80f003e8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6,
+  "discovery_origins": [
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-explainer",
+  "description": "Read academic paper PDFs and produce self-contained, paper-complete, high-fidelity, reader-adapted Chinese deep-reading Markdown files. Use when Codex needs to explain, teach, translate, or rewrite a research paper so thoroughly that the reader can master the paper without opening the original PDF for first-pass study; preserve the paper's full structure, important subsections, terminology, figures, tables, formulas, algorithms, claims, classic short quotes, limitations, and future work; adapt explanations to the reader's resume or background materials; redraw conceptual figures with Codex's built-in GPT Image 2 first, not Mermaid/SVG/Markdown substitutes; and run multi-subagent quality review for exhaustive coverage, factual consistency, terminology, visual/formula fidelity, and readability.",
+  "sha256": "6eae696532a570d594808c323ab2190029e7f3e23566c51f1799f238094e5cd2",
+  "candidate_categories": [
+    "information",
+    "resume",
+    "language",
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/budoyh/paper-explainer/8e195ddc6595/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "f33989e2373d47db07269853199fbbc22cb4bb6b966172d1d989352f404522c8",
+      "source_git_blob_sha": "0461f8ca2cc2e4fa88fe9c2685c378dda5a4f0dd",
+      "source_git_mode": "100644",
+      "bytes": 1064
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "c5610fe637fdb5598d2d37d7eca6f8b264ed5d97ff07018a3cb90f10ad55c799",
+      "source_git_blob_sha": "fb483cabce736cdb9c0c08cbb48e2491f68d6270",
+      "source_git_mode": "100644",
+      "bytes": 538
+    },
+    {
+      "source_path": "references/output-spec.md",
+      "sha256": "8e07444d48820f75fbcde2a7a2c65514f0d3d4609a52526b64fb6f373c23206a",
+      "source_git_blob_sha": "7433a3760fa4d881e12424243fdeef161e3ab859",
+      "source_git_mode": "100644",
+      "bytes": 11555
+    },
+    {
+      "source_path": "references/quality-rubric.md",
+      "sha256": "4d4917e587a5ca0a33141447bb098928ba46db873ed1a52ec9c68d1b95faa6b6",
+      "source_git_blob_sha": "c5d6ae3d05761a7c28ceff568d42e999ed8104e9",
+      "source_git_mode": "100644",
+      "bytes": 10459
+    },
+    {
+      "source_path": "references/routing.md",
+      "sha256": "56dc3b7ae31c47d09e7bb5f04a26ed4b1eb92136c21ee5320c76ff8b8ec25a92",
+      "source_git_blob_sha": "355e907de95e9b5d91f7be77037d67dcce0a183f",
+      "source_git_mode": "100644",
+      "bytes": 4065
+    },
+    {
+      "source_path": "scripts/render_pdf_region.py",
+      "sha256": "d987668a07dd2b14e03018beba8b4562aa961a4c4e32850c671e62febe857b0f",
+      "source_git_blob_sha": "b1a2b81fff4583d0528310bee7fb3a2775afe087",
+      "source_git_mode": "100644",
+      "bytes": 4178
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

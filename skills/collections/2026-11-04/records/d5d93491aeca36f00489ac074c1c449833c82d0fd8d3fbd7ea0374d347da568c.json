@@ -1,0 +1,66 @@
+{
+  "id": "almostimperfect/codex-ppt-skills@1132b86f6f79448320610056290b225b215c4746:.agents/skills/image-based-ppt-generator/SKILL.md",
+  "repository": "almostimperfect/codex-ppt-skills",
+  "source_url": "https://github.com/almostimperfect/codex-ppt-skills/blob/1132b86f6f79448320610056290b225b215c4746/.agents/skills/image-based-ppt-generator/SKILL.md",
+  "source_path": ".agents/skills/image-based-ppt-generator/SKILL.md",
+  "source_commit": "1132b86f6f79448320610056290b225b215c4746",
+  "retrieved_at": "2026-11-04T18:32:40.155997+00:00",
+  "source_git_blob_sha": "8788e215453827656dfa47a05123963bac746c42",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:documents:文字识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "image-based-ppt-generator",
+  "description": "创建、修改、重新生成或打包图片版 PowerPoint/PPTX，每一页幻灯片都是一张完整的整页图片。适用于用户明确要求“图片版 PPT”“图片生成 PPT”“每页一张图的 PPT”“full-slide-image PowerPoint”“把这些图片打包成 PPTX”“重新生成某几页图片幻灯片”等场景。不要用于普通可编辑 PPT 制作；如果用户要求“可编辑版本”或“文字可编辑”，应使用 image-ppt-to-editable。",
+  "sha256": "7ea16104e1c7f74c41c384986e2f08ee00242d8acd9f903f0d609fd68e886daf",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/almostimperfect/codex-ppt-skills/1132b86f6f79/.agents/skills/image-based-ppt-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/image-based-ppt-generator/agents/openai.yaml",
+      "sha256": "398eac5807e9e893226c5901760365680a6f2a3826343b21ea87f36858bab1a7",
+      "source_git_blob_sha": "fede79f868df1b12baae345453adb030f982a8d4",
+      "source_git_mode": "100644",
+      "bytes": 310
+    },
+    {
+      "source_path": ".agents/skills/image-based-ppt-generator/references/prompt-rules.md",
+      "sha256": "52509bd18b67e79213b358775a8742085f22db03cf79b1412929c36cf00716b6",
+      "source_git_blob_sha": "c15cd4c16fb6baca43ba9069af5b5cd089a01b46",
+      "source_git_mode": "100644",
+      "bytes": 4315
+    },
+    {
+      "source_path": ".agents/skills/image-based-ppt-generator/references/qa-checklist.md",
+      "sha256": "4d885da95d71e6ec6ea5d17311898c07ab4b9c05b86dc73d8fe663f673ea45a8",
+      "source_git_blob_sha": "0a986cdecb19c0db583ae1a16d7ff0717abfcd15",
+      "source_git_mode": "100644",
+      "bytes": 1534
+    },
+    {
+      "source_path": ".agents/skills/image-based-ppt-generator/scripts/images_to_pptx.py",
+      "sha256": "37820fca05bae5aefbe2ba58034ecb009836c461b4ad984c88c3ac5103128d74",
+      "source_git_blob_sha": "704c9f3ca2aced4da6e3316716294c3f47c60e37",
+      "source_git_mode": "100644",
+      "bytes": 2093
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

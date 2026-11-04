@@ -1,0 +1,37 @@
+{
+  "id": "evolution-foundation/evo-nexus@7f5dd760b5854f2217a376fd34c48b32195f6d76:.claude/skills/knowledge-query/SKILL.md",
+  "repository": "evolution-foundation/evo-nexus",
+  "source_url": "https://github.com/evolution-foundation/evo-nexus/blob/7f5dd760b5854f2217a376fd34c48b32195f6d76/.claude/skills/knowledge-query/SKILL.md",
+  "source_path": ".claude/skills/knowledge-query/SKILL.md",
+  "source_commit": "7f5dd760b5854f2217a376fd34c48b32195f6d76",
+  "retrieved_at": "2026-11-04T17:39:50.649844+00:00",
+  "source_git_blob_sha": "e905be8f3cf4b6b0b7c446447daaf783b8695623",
+  "source_git_mode": "100644",
+  "stars_at_collection": 550,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge-query",
+  "description": "Hybrid search (vector + BM25 via RRF + metadata boost) against the pgvector Knowledge base, with optional RAG synthesis. Use when the user asks factual questions that should be grounded in indexed documents (e.g., 'what do we know about X', 'search the knowledge base for Y', '@knowledge <query>'). Pass answer=true to synthesize a narrative response with citations instead of raw snippets.",
+  "sha256": "9764cbf5a9996535b151cd19470aadb1a9dcb580ad075cee662f404465be019e",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/evolution-foundation/evo-nexus/7f5dd760b585/.claude/skills/knowledge-query/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

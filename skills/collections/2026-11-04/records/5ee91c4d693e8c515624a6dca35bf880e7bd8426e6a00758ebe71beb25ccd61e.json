@@ -1,0 +1,39 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/experiment-tips/steering-block-selection/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/experiment-tips/steering-block-selection/SKILL.md",
+  "source_path": "skills/experiment-tips/steering-block-selection/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:16:33.074775+00:00",
+  "source_git_blob_sha": "7e14c1a8d166c3df16f3e5d71abd51e73f61b049",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "steering-block-selection",
+  "description": "How to choose where (and how many sites) to intervene for any operation on internal representations — activation patching, steering, CAA, DAS, SAE feature scaling, attribution patching. Use whenever the plan declares a target block / layer / site, especially when it hard-codes a single index (`target_block: 4`, `layer: 16`) without justification or copied from another paper. Covers picking the site by screening (gradient / attribution, or an activation signal) and by heuristic (mid-to-late layers usually steer best; widen to 3–5 layers if one is inert; sweep the stack at spaced intervals), and which component to target (attention / MLP / residual stream — circuit discovery studies attention heads + MLP). Prevents two symmetric failures: too few sites → downstream norm/attention denoise it → false \"no effect\"; too many → off-distribution collapse and the localization claim becomes untestable. Triggers include `target_block = 4`, `sliding window = 15`, `layer ∈ [12,18]`, `early blocks (0-7)`, \"steering had no effect\" while the same coefficient at a window did.",
+  "sha256": "7ece6cf1ac746ae1631230e7124faf53924467e4961634dcc87a8f4bef6ca491",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/experiment-tips/steering-block-selection/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

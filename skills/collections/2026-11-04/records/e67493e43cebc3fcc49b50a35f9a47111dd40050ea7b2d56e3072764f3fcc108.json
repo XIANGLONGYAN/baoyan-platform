@@ -1,0 +1,80 @@
+{
+  "id": "digoal/skills@ea5e09f18df4842f9aaf42c9596ae26a70d0e81a:kingbase/kingbase-parameter-tuning-advisor/SKILL.md",
+  "repository": "digoal/skills",
+  "source_url": "https://github.com/digoal/skills/blob/ea5e09f18df4842f9aaf42c9596ae26a70d0e81a/kingbase/kingbase-parameter-tuning-advisor/SKILL.md",
+  "source_path": "kingbase/kingbase-parameter-tuning-advisor/SKILL.md",
+  "source_commit": "ea5e09f18df4842f9aaf42c9596ae26a70d0e81a",
+  "retrieved_at": "2026-11-04T15:50:17.490470+00:00",
+  "source_git_blob_sha": "5167fe5d0dd9e3a25d159dcc2bf6f72057e22f65",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 41,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "kingbase-parameter-tuning-advisor",
+  "description": "以 KingbaseES DBA 专家、操作系统专家、存储专家、网络专家的复合视角，给定一个金仓（KingbaseES）实例的连接串和账号密码，自动连接实例并（在授权情况下）登录其所在主机，采集数据库侧（pg_settings/kingbase.conf 参数、pg_stat_*/sys_catalog.sys_stat_* 统计视图、sys_stat_statements、EXPLAIN）与操作系统侧（CPU/内存/磁盘/文件系统/网络）指标，识别 workload 特征与瓶颈，产出一份 kingbase.conf 参数调整建议报告，逐项给出调整前后的值、调整原因（有数据支撑）、预期收益、生效方式与风险。KingbaseES 默认采用 PG 兼容模式，因此 pg_settings/pg_stat_* 等视图与 PostgreSQL 一致，但 pg_stat_statements 不存在，需使用 sys_stat_statements；配置文件名是 kingbase.conf 而非 postgresql.conf。触发条件：用户提到'帮我调优这个金仓实例'、'金仓参数优化'、'KingbaseES 参数调优'、'kingbase.conf 怎么调'、'金仓这个库跑得慢帮我看看参数'、'金仓内核参数/数据库参数调优建议'、'给我一份金仓调优报告'、'金仓 connection string + 密码 帮我分析一下'，或提供了 KingbaseES 连接串/密码并希望得到调优建议时，必须使用本 skill。即使用户只说'帮我看看这个金仓实例的参数'或'这个金仓库最近跑得怎么样、参数要不要调'，也应使用本 skill。只产出分析报告，不生成、不执行任何修改数据库配置的可执行脚本或 ALTER SYSTEM 语句。",
+  "sha256": "6c984123d4166248d1c9b2395252c3849ea1799db9318eb94e1e9ee838560f0b",
+  "candidate_categories": [
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/skills/ea5e09f18df4/kingbase/kingbase-parameter-tuning-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "kingbase/kingbase-parameter-tuning-advisor/assets/report_template.md",
+      "sha256": "426ca2d62ba3f2ab7856e1467ddd35817280b20307db98ba68ff6cb31523b717",
+      "source_git_blob_sha": "88ca12205a3116a378cf9242117d98248bf6acd6",
+      "source_git_mode": "100644",
+      "bytes": 1910
+    },
+    {
+      "source_path": "kingbase/kingbase-parameter-tuning-advisor/references/parameter_knowledge_base.md",
+      "sha256": "0f7e9c2453445187f4991d09e9119eae6594b618661d75eeb36215a21414d5b3",
+      "source_git_blob_sha": "9cd6524cd77faa62f580a07828ad9e4c4e2cd680",
+      "source_git_mode": "100644",
+      "bytes": 12857
+    },
+    {
+      "source_path": "kingbase/kingbase-parameter-tuning-advisor/scripts/collect_kingbase_metrics.py",
+      "sha256": "6dadd99be4e37e31600d39a18b3c15ce1da823d590c0a982f744910dac2124bc",
+      "source_git_blob_sha": "586f4c62a0b3116ac2dddb321f8cef0e05a5400c",
+      "source_git_mode": "100755",
+      "bytes": 10971
+    },
+    {
+      "source_path": "kingbase/kingbase-parameter-tuning-advisor/scripts/collect_kingbase_metrics.sh",
+      "sha256": "f89826b24284db3997ca04a60116ec1ef7567764f87daccf96c76eeea58935cd",
+      "source_git_blob_sha": "2e5fc707676ec7087250a05b367c506ea2f427ce",
+      "source_git_mode": "100755",
+      "bytes": 5665
+    },
+    {
+      "source_path": "kingbase/kingbase-parameter-tuning-advisor/scripts/collect_kingbase_metrics.sql",
+      "sha256": "2424fe1196503d9f5d6ae16198ce3543e0335340bd4bad6a1087425ab5f359e0",
+      "source_git_blob_sha": "f45f6366a0c19560b436865e0184227edaff554c",
+      "source_git_mode": "100644",
+      "bytes": 5119
+    },
+    {
+      "source_path": "kingbase/kingbase-parameter-tuning-advisor/scripts/collect_os_metrics.sh",
+      "sha256": "408821ce6ef03627339b39045a37d4bc5b3fbff0ab48280360fd22b330c44518",
+      "source_git_blob_sha": "4b7df33873853b69e4e8b91a33dcee884f701ee1",
+      "source_git_mode": "100755",
+      "bytes": 3287
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

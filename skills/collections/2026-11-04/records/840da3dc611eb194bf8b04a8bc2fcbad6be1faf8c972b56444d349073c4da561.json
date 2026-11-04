@@ -1,0 +1,67 @@
+{
+  "id": "nexaforgelab/english-skill@2ac77d16b3449dd8f6ec814b93063b4f0926c6d8:meeting-speaking/SKILL.md",
+  "repository": "nexaforgelab/english-skill",
+  "source_url": "https://github.com/nexaforgelab/english-skill/blob/2ac77d16b3449dd8f6ec814b93063b4f0926c6d8/meeting-speaking/SKILL.md",
+  "source_path": "meeting-speaking/SKILL.md",
+  "source_commit": "2ac77d16b3449dd8f6ec814b93063b4f0926c6d8",
+  "retrieved_at": "2026-11-04T16:29:43.472529+00:00",
+  "source_git_blob_sha": "64710e78e59da3df40fae89f8d28d5c083d3bfeb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:language:english speaking",
+    "skills.sh:initial:language:英语口语",
+    "skills.sh:initial:planning:学习计划"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "meeting-speaking",
+  "description": "会议发言训练，模拟商务会议场景，练习主持、汇报、提问、总结等职场英语表达",
+  "sha256": "cfdb813b7986f3581dea452c05f63f63cabd364748b820bae7b6603c4dc8dea5",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexaforgelab/english-skill/2ac77d16b344/meeting-speaking/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "meeting-speaking/agents/openai.yaml",
+      "sha256": "684456a6446b849a17aa69261dc042a0bd23d05589bb94900fa2ce0d2bb60c3a",
+      "source_git_blob_sha": "cd7c4599b0dd5bfecc8e98483e91894e10b861e8",
+      "source_git_mode": "100644",
+      "bytes": 290
+    },
+    {
+      "source_path": "meeting-speaking/references/skill_profile.json",
+      "sha256": "de6f57d7f78f56de13fbfe3cca9228799de62574baf2b0cf052c27bbd6124705",
+      "source_git_blob_sha": "fdc18276eefa0fa4f6eb9d01afe702fba1ac6172",
+      "source_git_mode": "100644",
+      "bytes": 1036
+    },
+    {
+      "source_path": "meeting-speaking/scripts/run_skill.py",
+      "sha256": "58861fef70a1d9305cdff55caca61ba7752677a8728228a070658ff48a2067a4",
+      "source_git_blob_sha": "6ebb43761e29281204ed561b4fa057cf10d0dd5f",
+      "source_git_mode": "100755",
+      "bytes": 583
+    },
+    {
+      "source_path": "meeting-speaking/scripts/validate_skill.py",
+      "sha256": "4ade550bec17214b34f0a6a12dcef46cef7585625a9c65a50646e5de1871c440",
+      "source_git_blob_sha": "794ed2217a4989a856a499fc49182339f3c0450e",
+      "source_git_mode": "100755",
+      "bytes": 601
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,80 @@
+{
+  "id": "hanzhangzzz/agent-skills-zh@fd7c6083428a39f06e23261b32385e0157f5d008:scanned-book-ocr/SKILL.md",
+  "repository": "hanzhangzzz/agent-skills-zh",
+  "source_url": "https://github.com/hanzhangzzz/agent-skills-zh/blob/fd7c6083428a39f06e23261b32385e0157f5d008/scanned-book-ocr/SKILL.md",
+  "source_path": "scanned-book-ocr/SKILL.md",
+  "source_commit": "fd7c6083428a39f06e23261b32385e0157f5d008",
+  "retrieved_at": "2026-11-04T16:08:35.189106+00:00",
+  "source_git_blob_sha": "61b48de9cfcdea76f4728b44709517aa5c4f96ab",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scanned-book-ocr",
+  "description": "将纯图片或扫描版书籍 PDF 转为确定性、页码可追溯的文本，并在不降低识别质量的前提下基准测试并发、执行完整性校验和视觉抽检。用于整本扫描书 OCR、OCR 工具选型落地和给后续拆书/检索准备可信文本；不用于已有可靠文字层的普通 PDF，也不把未经回看原页的 OCR 当作精确引文。",
+  "sha256": "5201355b40d0d1e996247f6e880213ae76f454cd415e5133df8de9faacd88541",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/hanzhangzzz/agent-skills-zh/fd7c6083428a/scanned-book-ocr/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scanned-book-ocr/agents/openai.yaml",
+      "sha256": "12c7b7f8a75e05d4edb96d2ce461284ec95ca2fff51b55e1d0c4bf2c79e71425",
+      "source_git_blob_sha": "c04fa116b06769819852504cef15176177370ae5",
+      "source_git_mode": "100644",
+      "bytes": 246
+    },
+    {
+      "source_path": "scanned-book-ocr/scripts/bootstrap_runtime.py",
+      "sha256": "ad7fa61d69e6c16b67f0d44d011a60a1a412e8320fa6be22cac3aae95b4695b4",
+      "source_git_blob_sha": "3dabdc1c53fb16b0fc24a233f4c892428f34ba58",
+      "source_git_mode": "100755",
+      "bytes": 11568
+    },
+    {
+      "source_path": "scanned-book-ocr/scripts/ocr_book.py",
+      "sha256": "d143723919f38b639b184d934e91285123eb346196e14d9adf62af42bfa6e290",
+      "source_git_blob_sha": "0d3d3010cd03546a48d10cbf77a1e68601ce89e8",
+      "source_git_mode": "100755",
+      "bytes": 30909
+    },
+    {
+      "source_path": "scanned-book-ocr/scripts/ocr_worker.py",
+      "sha256": "92abbca8437dfb8c33c6d9af57e6dd8e8f1c99d2d10e1d26322e79d0df29ebbb",
+      "source_git_blob_sha": "2bc682816a56f5150a869854e690539df6a3f6fe",
+      "source_git_mode": "100755",
+      "bytes": 4056
+    },
+    {
+      "source_path": "scanned-book-ocr/scripts/test_bootstrap_runtime.py",
+      "sha256": "021286c86d80c2a3fe7f4e3f34807f653a94d0efb5b13a2bc7de941781962e19",
+      "source_git_blob_sha": "8f3bbb1afea9d694e26205e611f7303c9646fa5b",
+      "source_git_mode": "100755",
+      "bytes": 2792
+    },
+    {
+      "source_path": "scanned-book-ocr/scripts/test_ocr_book.py",
+      "sha256": "bf132d6368e3fcff727db42d7956e7565a443d084433331d1990ce61ed2858f6",
+      "source_git_blob_sha": "e57ad29e62e44edb405f2e5768473be788039411",
+      "source_git_mode": "100755",
+      "bytes": 2302
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

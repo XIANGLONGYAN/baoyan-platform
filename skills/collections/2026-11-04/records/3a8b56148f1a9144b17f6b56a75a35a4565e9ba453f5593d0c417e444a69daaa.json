@@ -1,0 +1,122 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:product-team/skills/design-qa/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/product-team/skills/design-qa/SKILL.md",
+  "source_path": "product-team/skills/design-qa/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:56:43.093555+00:00",
+  "source_git_blob_sha": "fa7adfef6b6fa705e71ef8ed865ced2e15f58a9f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "design-qa",
+  "description": "Use when a UI screen, page or component is about to be called done, handed off or shipped, or when generated UI looks generic or half-finished. Gates the rendered result, not the design file - finds controls that do nothing, placeholder copy, removed focus rings, missing loading/empty/error states, low contrast, small targets, hidden focus and broken reflow measured in the real browser, and flags template defaults without blocking on taste.",
+  "sha256": "5c024fdb42a94b4682e11f5d5b3b0a9178cbe16e1a090f9a1f181248d9ac0a20",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/product-team/skills/design-qa/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "product-team/skills/design-qa/assets/capture_snapshot.mjs",
+      "sha256": "d86edd23462ae1b181c5092873da064eda9765be6d51b710bf5870898ef04faf",
+      "source_git_blob_sha": "05c2dae31e1aab2e2cef66dbf125185426dc3108",
+      "source_git_mode": "100644",
+      "bytes": 3439
+    },
+    {
+      "source_path": "product-team/skills/design-qa/assets/collect_snapshot.js",
+      "sha256": "a1cd4eac9116ebd278c0d957fa95d27910a7321d5a8466971eec5225769576cf",
+      "source_git_blob_sha": "4ad5731ae5b5e68ad07583c18ded6fe2301f710b",
+      "source_git_mode": "100644",
+      "bytes": 9857
+    },
+    {
+      "source_path": "product-team/skills/design-qa/assets/finish_signoff.md",
+      "sha256": "79916e84e1cced6341ddaf207fdfea70ff038841bfb5f78f65f60939f0623c45",
+      "source_git_blob_sha": "e60e9e840afe1c95416960f72dc307ce5804b1b0",
+      "source_git_mode": "100644",
+      "bytes": 1795
+    },
+    {
+      "source_path": "product-team/skills/design-qa/assets/snapshot.example.json",
+      "sha256": "278bebaa9ca6d84a5e443de28e94ce717e676eefe8614a48394e68f2379a7b9e",
+      "source_git_blob_sha": "d0cb52dc668d2beb385d11515efe73e6d5fb2bcb",
+      "source_git_mode": "100644",
+      "bytes": 3211
+    },
+    {
+      "source_path": "product-team/skills/design-qa/assets/states.example.csv",
+      "sha256": "96a2b62171d7ceb08b564e105ffd2d43da3c78da9e13c820f3f6ab9f3d6cde88",
+      "source_git_blob_sha": "212aa25a5755730ee2b5c4a5b66a38a01fdf1a4b",
+      "source_git_mode": "100644",
+      "bytes": 1221
+    },
+    {
+      "source_path": "product-team/skills/design-qa/assets/waivers.example.csv",
+      "sha256": "f0215b927754dfc29110da1d4400dac845cb81ff997405161662fcb25cec3af7",
+      "source_git_blob_sha": "2841c0fd5553b02cd65f72080cf41c209a639e0c",
+      "source_git_mode": "100644",
+      "bytes": 263
+    },
+    {
+      "source_path": "product-team/skills/design-qa/references/generic_ui_defaults.md",
+      "sha256": "6412f69eea135388ba2a37c2ffcf2e1d593b4cd03124aff42aee931e396bdf90",
+      "source_git_blob_sha": "f183b9145105f2f13baef208c72cd8aaaad4ca58",
+      "source_git_mode": "100644",
+      "bytes": 6508
+    },
+    {
+      "source_path": "product-team/skills/design-qa/references/interaction_states.md",
+      "sha256": "b23a0cfaaa933d69e0a42980ca8f0d79639a164ff82b6e5a02d818dd65e8a5a0",
+      "source_git_blob_sha": "bcd0bfdd917976a0b5623aeef6097ed55dd2c326",
+      "source_git_mode": "100644",
+      "bytes": 5991
+    },
+    {
+      "source_path": "product-team/skills/design-qa/references/rendered_checks_wcag22.md",
+      "sha256": "3b0a5c4ac10ee32d9ade036f59e724b06130abc1c69d851d220e1fc2c68c6d43",
+      "source_git_blob_sha": "468e62929cf9c27aab33fc904162fc68be319257",
+      "source_git_mode": "100644",
+      "bytes": 6850
+    },
+    {
+      "source_path": "product-team/skills/design-qa/scripts/finish_lint.py",
+      "sha256": "45f3dd9dedc26cfef562657a46b0d88f98888410a04cb09f19ba0b3c1fd7e297",
+      "source_git_blob_sha": "aacd5a6ebf9075d62e271ecc81c609ae1a163960",
+      "source_git_mode": "100644",
+      "bytes": 18241
+    },
+    {
+      "source_path": "product-team/skills/design-qa/scripts/rendered_audit.py",
+      "sha256": "7927f4869fb2ca929e89ce3ca1aa47f7ce94cfe982213d98aa8ebe702b30eee5",
+      "source_git_blob_sha": "e882bd970b8470267e8d9be5c739edf7f9ea3e55",
+      "source_git_mode": "100644",
+      "bytes": 17337
+    },
+    {
+      "source_path": "product-team/skills/design-qa/scripts/state_matrix_checker.py",
+      "sha256": "9a227e7f3e8031faf71a56f2f46f7afc3c08ff72a34ef6c4bf297175c9377256",
+      "source_git_blob_sha": "936857a746209db8358a6bc4506e8d783af45740",
+      "source_git_mode": "100644",
+      "bytes": 12086
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

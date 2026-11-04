@@ -1,0 +1,82 @@
+{
+  "id": "rampstackco/claude-skills@9b90db257f7395fab76ff9bfcb808456709f6af3:skills/oss-contribution-research/SKILL.md",
+  "repository": "rampstackco/claude-skills",
+  "source_url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/skills/oss-contribution-research/SKILL.md",
+  "source_path": "skills/oss-contribution-research/SKILL.md",
+  "source_commit": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+  "retrieved_at": "2026-11-04T17:03:06.702883+00:00",
+  "source_git_blob_sha": "e3c8e723d788b3a279112f8152c3dd82467652a1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1032,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "oss-contribution-research",
+  "description": "Research and prepare an outside contribution to an open-source repo, then stop at a queue item for a human to approve: policy check, intake, duplicate check, reproduction, patch, the repo's own checks, an independent critic rerun, and a disclosed, hashed draft of the exact text to post. Use this skill whenever the user wants to contribute to someone else's repo, fix an upstream bug, pick up a good-first-issue, draft an AI-assisted pull request for an outside project, follow up on their own outside PR, or run a gated contribution pipeline. Triggers on open source contribution, contribute to this repo, upstream fix, outside PR, external PR, good first issue, fix this issue in their repo, contribution research, AI-assisted PR, disclose AI in PR, reply to review on my PR. Also triggers when the user names an issue in a repo they do not maintain and asks for a fix, even if they do not say contribute.",
+  "sha256": "48316e3d7c87b70e55f560d472755af3928c6f02a9645fc12842210cb0e9a1e4",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/rampstackco/claude-skills/9b90db257f73/skills/oss-contribution-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/oss-contribution-research/README.md",
+      "sha256": "a88bbe4fe7fe93c78b046e55f76e40ce2c3ac748e8cb219e1020d7b79ce65a67",
+      "source_git_blob_sha": "744e300823b375b7240faab34da835e2a5898a3a",
+      "source_git_mode": "100644",
+      "bytes": 366
+    },
+    {
+      "source_path": "skills/oss-contribution-research/references/example-intake-item.md",
+      "sha256": "0d1563a81b19f8da16e609208545f8fbc5b00362895ece1ba9d65f8cab5256f1",
+      "source_git_blob_sha": "a34e336f6b7595d8580667126bb114eedbd550e0",
+      "source_git_mode": "100644",
+      "bytes": 3366
+    },
+    {
+      "source_path": "skills/oss-contribution-research/references/policy-classification.md",
+      "sha256": "0547be61c47971852f91db97936aa9081c4a72ceb0f9bb2440ec6ef75f857dd3",
+      "source_git_blob_sha": "0dcb0112ad939884ec22c5b7975afaf5c74ad9e2",
+      "source_git_mode": "100644",
+      "bytes": 5088
+    },
+    {
+      "source_path": "skills/oss-contribution-research/references/pr-description-template.md",
+      "sha256": "bff665c60ad396a9cd1b94d895d81c1304ef01239bafedaf549b4c651e8408f3",
+      "source_git_blob_sha": "d62880cba2cc82fafcb8a888fceeba0145d480dc",
+      "source_git_mode": "100644",
+      "bytes": 5476
+    },
+    {
+      "source_path": "skills/oss-contribution-research/references/queue-item-template.md",
+      "sha256": "bec5077c7f0a48aeaf36f51aab14eb8f7b2d8ebffbb9c80a42b47e7aa8804e3b",
+      "source_git_blob_sha": "fb3c9d5ac64e222a21d16bb01754a0404ee3bf46",
+      "source_git_mode": "100644",
+      "bytes": 6802
+    },
+    {
+      "source_path": "skills/oss-contribution-research/references/repro-record-template.md",
+      "sha256": "ae1bb844a15af2d409ba01fea71e8edf883ed679d1930789cdce151f8f368019",
+      "source_git_blob_sha": "685d3bb372dc78297208c961e4bba47c13443579",
+      "source_git_mode": "100644",
+      "bytes": 4985
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

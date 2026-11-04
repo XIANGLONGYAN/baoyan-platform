@@ -1,0 +1,47 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/system/update-scheduled-task/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/system/update-scheduled-task/SKILL.md",
+  "source_path": "skills/system/update-scheduled-task/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:34:41.115271+00:00",
+  "source_git_blob_sha": "61b948a2e2571b9ea2ee38ec79cd342c316bba06",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "update-scheduled-task",
+  "description": "Modify scheduled task settings WITHOUT deleting. Can modify notify_on_start, notify_on_complete, enabled. Common uses - (1) 'Turn off notification' = notify=false, (2) 'Pause task' = enabled=false, (3) 'Resume task' = enabled=true.",
+  "sha256": "03427b5c79ea1df9cb0ad417231483d5bf4f0555d44bd61dff2caeb7ec371d8c",
+  "candidate_categories": [
+    "resume",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/system/update-scheduled-task/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/system/update-scheduled-task/agents/openai.yaml",
+      "sha256": "307d6bcb5d855ba0461c439e2c9f3180304ff05566ab34a155588d7762207c99",
+      "source_git_blob_sha": "be3601d8c8eee64313af5d628e1e9fdf9ea246d3",
+      "source_git_mode": "100644",
+      "bytes": 304
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

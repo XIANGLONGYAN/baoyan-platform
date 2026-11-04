@@ -1,0 +1,173 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:vision-bench/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/vision-bench/SKILL.md",
+  "source_path": "vision-bench/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:31:58.423792+00:00",
+  "source_git_blob_sha": "ea8a8ef25b9a5a096e8039f3561bdbf740bed33f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "vision-bench",
+  "description": "Score and compare images using vision LLMs as judges. YAML-defined criteria presets for 11 use cases (text-to-image, photorealism, document OCR, charts, UI, portrait, product, scientific, invoice, alt-text, artistic style). Supports OpenAI, Anthropic, Gemini, Mistral, and OpenRouter as judge providers. Keys auto-decrypted via SOPS + age.",
+  "sha256": "3cf25b03deff59575f41da97e5bd6bd7428377c78424adf37248596d9991fc83",
+  "candidate_categories": [
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/vision-bench/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "vision-bench/.claude-plugin/plugin.json",
+      "sha256": "9a54b7d86eb2d92218541c1f0a5305539d57928bc35cce970aef80e1b6327d50",
+      "source_git_blob_sha": "b273ee8abfbd96b6ca8c2edc5d9e60e6f42dd389",
+      "source_git_mode": "100644",
+      "bytes": 294
+    },
+    {
+      "source_path": "vision-bench/.gitignore",
+      "sha256": "69f5ed2a73da07274d2e167d042b90be574bf3a410ced2a361565e10af1cb5ad",
+      "source_git_blob_sha": "a6f6be389108913e5a332dcdc097c71c13742394",
+      "source_git_mode": "100644",
+      "bytes": 59
+    },
+    {
+      "source_path": "vision-bench/.sops.yaml",
+      "sha256": "3d223295e54339ca1a67b1cb3ea1cdb412171976bf3d964136226bd21e7b2034",
+      "source_git_blob_sha": "9dee0ec2c2f5ec1a633aed85d49ea51f367ad411",
+      "source_git_mode": "100644",
+      "bytes": 112
+    },
+    {
+      "source_path": "vision-bench/bench.py",
+      "sha256": "bf65b9f7d0652cc01d4d37a94f64d50343dce4c1ba88c326cd3cdfa0ed15d7d5",
+      "source_git_blob_sha": "ea83edd6f7f52f1b6de944597279052ca948f14e",
+      "source_git_mode": "100644",
+      "bytes": 2866
+    },
+    {
+      "source_path": "vision-bench/criteria/alt_text.yaml",
+      "sha256": "8bb20747fd27eaca7f1f74df736197caff56822fc2a8230561892875e95fcac4",
+      "source_git_blob_sha": "6441b2fbcf5d05f0d7c7a97119fc19930b46dd14",
+      "source_git_mode": "100644",
+      "bytes": 2033
+    },
+    {
+      "source_path": "vision-bench/criteria/artistic_style.yaml",
+      "sha256": "9c2c23362cfaf8d0d87808e2842b3631ca5cf9a46a3f99b20adada6b7b04fae3",
+      "source_git_blob_sha": "950c19dee9936745f061dc17f4aef138169a8c8a",
+      "source_git_mode": "100644",
+      "bytes": 1870
+    },
+    {
+      "source_path": "vision-bench/criteria/chart_analysis.yaml",
+      "sha256": "83925f17a64e3472cab3ccef6e1f0aca3ea48427103cc95dc5539479d774857c",
+      "source_git_blob_sha": "077c24a0a45d57dcfddc8e4d0a36719350398911",
+      "source_git_mode": "100644",
+      "bytes": 1786
+    },
+    {
+      "source_path": "vision-bench/criteria/document_ocr.yaml",
+      "sha256": "26eacbd67feb882842c019dce0de8787ec1444a4b2ae61be60f1956580a977f9",
+      "source_git_blob_sha": "3b06fe478a74d56f0a482aff6a84f988e47b4193",
+      "source_git_mode": "100644",
+      "bytes": 1756
+    },
+    {
+      "source_path": "vision-bench/criteria/invoice.yaml",
+      "sha256": "b1e1e0b040ec2fe43d92d9890c54d872cb8db749b3bd8783b9b66ecb0bf04e7f",
+      "source_git_blob_sha": "eae375ba275df3812a0b8ebd1cf34b96fe3eb425",
+      "source_git_mode": "100644",
+      "bytes": 1977
+    },
+    {
+      "source_path": "vision-bench/criteria/photorealism.yaml",
+      "sha256": "fdc8d3aa7724a8037c96fbb9dd06df143c2c9ff82825721c727ed6e10439b75e",
+      "source_git_blob_sha": "f56c1e8fd57a16af7b8146f03274be70454468a5",
+      "source_git_mode": "100644",
+      "bytes": 1906
+    },
+    {
+      "source_path": "vision-bench/criteria/portrait.yaml",
+      "sha256": "323ee1fc5faf0d0e8e246afd693ac0bc21fecb6780abb5dbec87cafb269e453d",
+      "source_git_blob_sha": "51f0364dd997e7f13dfce20c4943b51861b71d14",
+      "source_git_mode": "100644",
+      "bytes": 1898
+    },
+    {
+      "source_path": "vision-bench/criteria/product_photo.yaml",
+      "sha256": "b7ec20abab5216997503965c4986fe3179afaea2fe542fd62efa98a2fb9f1f3a",
+      "source_git_blob_sha": "89e6c72d83a5540f728c3cca1ed8da92f94c61d4",
+      "source_git_mode": "100644",
+      "bytes": 1826
+    },
+    {
+      "source_path": "vision-bench/criteria/scientific.yaml",
+      "sha256": "0ea24026da488edb4c937681868b3cc172e62169f3508b9fa4f50280f790af76",
+      "source_git_blob_sha": "09916971882cf34f8a89bb55dd7d4d8796c7370d",
+      "source_git_mode": "100644",
+      "bytes": 1893
+    },
+    {
+      "source_path": "vision-bench/criteria/text_to_image.yaml",
+      "sha256": "fed6be1a035710a6874048a65dc23cf53de4a38bc4a9b8897649ebf5a05b7a4c",
+      "source_git_blob_sha": "0dee59bdd1833bdacfe8a2f1a60c5620829f8960",
+      "source_git_mode": "100644",
+      "bytes": 1951
+    },
+    {
+      "source_path": "vision-bench/criteria/ui_screenshot.yaml",
+      "sha256": "d30abcaf8f0291ba6e1309ae7ba3edfbe215b4fc9b4cfd78600da92b328f6e74",
+      "source_git_blob_sha": "9f2d648dd126d70e92d2ba1b43539ec3bce9fa16",
+      "source_git_mode": "100644",
+      "bytes": 1851
+    },
+    {
+      "source_path": "vision-bench/judge.py",
+      "sha256": "86175fc890959043e7acb3212430fd78bd10542f3711751ed27ae9b3b27cd560",
+      "source_git_blob_sha": "5b9a920dc01cbc671ada600df55167c2db622e11",
+      "source_git_mode": "100644",
+      "bytes": 7456
+    },
+    {
+      "source_path": "vision-bench/report.py",
+      "sha256": "a32fe5b32937876aa2720dcf224ebbae99133614f44274c4859d24225c72d642",
+      "source_git_blob_sha": "b43e5f66fab40c944c7acd7998b6f47c8cc1bb5b",
+      "source_git_mode": "100644",
+      "bytes": 2418
+    },
+    {
+      "source_path": "vision-bench/requirements.txt",
+      "sha256": "daea0c56a4865fc6269916cf9ebb8d24e822afbe69d8c8bd92063be19d3edb58",
+      "source_git_blob_sha": "09b624aef73ff35de176d4ece842ae1f68619683",
+      "source_git_mode": "100644",
+      "bytes": 55
+    },
+    {
+      "source_path": "vision-bench/vault.py",
+      "sha256": "d476c4ab1c076a156fb48a698e9edbe19f159db064f549f6ed224319ce58eb6b",
+      "source_git_blob_sha": "0c33d6612cdbe45632cb113b1b1ea4f4b3d18b7c",
+      "source_git_mode": "100644",
+      "bytes": 1292
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

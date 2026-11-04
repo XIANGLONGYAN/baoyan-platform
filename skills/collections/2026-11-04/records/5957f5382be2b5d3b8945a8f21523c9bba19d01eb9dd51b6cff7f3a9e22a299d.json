@@ -1,0 +1,135 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/knn-imputation/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/knn-imputation/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:29:49.302100+00:00",
+  "source_git_blob_sha": "445c43544c36a321c39730df643ae6ffbc683d04",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:12:36.917890+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "knn-imputation",
+  "description": "Use when filtering genes with high missingness and then imputing missing values in a bulk expression matrix with group-aware KNN through DMwR2, where donor samples are restricted by one annotation column before imputation. For strata with 10 or fewer samples, the script falls back to row-wise direct filling with mean or median. NOT for: single-cell data, multi-column stratification, non-tabular inputs, network access, or interactive workflows.",
+  "sha256": "d0da0e05ae4888fb517859fa4f477a7e6bceeb165f7fa8fad22be2fbaa6d0c1f",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/knn-imputation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/eval_report_knn-imputation_result.json",
+      "sha256": "9c69c03672720ced5349a29eb482d5ca99c257705967ffac9fbad25298b05511",
+      "source_git_blob_sha": "fa781bc9560523671f1f21144b49a2a1ee945ac4",
+      "source_git_mode": "100644",
+      "bytes": 15339
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/references/algorithm.md",
+      "sha256": "d096d2879bdbf8dbbcdc9b94694573e0f624e060c3bc23343842275211b7a04f",
+      "source_git_blob_sha": "339a7678b7cdb3e25adadc965417b471d1ae4a1d",
+      "source_git_mode": "100644",
+      "bytes": 3556
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/references/cli-guide.md",
+      "sha256": "b67ccca19d33cff4ab01a92e7aa7b034f7b5942167505a3894f68f67d5ae3e0c",
+      "source_git_blob_sha": "7f99ad903dbe0dd1157c35d2550ab8ea99b72bc2",
+      "source_git_mode": "100644",
+      "bytes": 4108
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/references/troubleshooting.md",
+      "sha256": "7b3af9bbaa3ddfa1b0bd9adadcd9a3c9a390a6a8c7271c490e64308002ecbd3a",
+      "source_git_blob_sha": "88a61e8862876fa47275cb63fbc2adf734fad708",
+      "source_git_mode": "100644",
+      "bytes": 3122
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/scripts/functions.R",
+      "sha256": "6943963631b76f4fa2932114a50afa010617688df4094659371dd7ace974d9b4",
+      "source_git_blob_sha": "3f1101fafdb54022dd954c366115e8ce85497186",
+      "source_git_mode": "100644",
+      "bytes": 4266
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/scripts/imputation_functions.R",
+      "sha256": "b55124c1ffc4d7e6733f400489c3c6e41773cdbcd01fdc2d6839b6f4225775f9",
+      "source_git_blob_sha": "7ab029a613406cee4d4ac52cc441be94882ef24d",
+      "source_git_mode": "100644",
+      "bytes": 5095
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/scripts/imputation_helpers.R",
+      "sha256": "e283d14410b27be34d1f42b3065214eb3d9ebf2c8176ea1512000397e985943c",
+      "source_git_blob_sha": "7f1da2daa10b4c88ce2184f28eb1ff7d215177dd",
+      "source_git_mode": "100644",
+      "bytes": 3016
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/scripts/main.R",
+      "sha256": "11a01fe79c7b9458197ad43e07e9ffafd7829843f017c09c99c7900d5f6b3329",
+      "source_git_blob_sha": "352914198cc892503eb3db8247a82b0d22dfc779",
+      "source_git_mode": "100644",
+      "bytes": 5005
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/scripts/run_analysis.R",
+      "sha256": "00fe40c1af3bc42ec4803cfedbd7ee112b40b797b0b018d211b6be6ce7c6995f",
+      "source_git_blob_sha": "4c753f3b2fcf000f3e2e32feebc9424d9558cc6e",
+      "source_git_mode": "100644",
+      "bytes": 5561
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/scripts/utils.R",
+      "sha256": "d6a64a05dba757d2f189da672a2494815436cd96a5dfd10f8b53d1514e8fcb99",
+      "source_git_blob_sha": "7b28b69dbbd747e6ea7c8464e32ee9435ead59fa",
+      "source_git_mode": "100644",
+      "bytes": 4131
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/tests/data/sample_expression_matrix.csv",
+      "sha256": "53f278cd8411b73f62adc0c47eee5874d22df264d37e462272f3e5c03c4daf66",
+      "source_git_blob_sha": "ef5abcf1affe09ba0a47744686d123e649c2bec7",
+      "source_git_mode": "100644",
+      "bytes": 7313333
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/tests/data/sample_groups.csv",
+      "sha256": "f35fb264bfcbeb3d5390fb70484285f2d9a096241c5142ecb6d6717fd03564eb",
+      "source_git_blob_sha": "f96bbdbb237bee5acf87426e6398164c2edd5771",
+      "source_git_mode": "100644",
+      "bytes": 674
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/knn-imputation/tests/data/sample_groups_custom.csv",
+      "sha256": "32b8cf3e3383c4abf6f78f71c9b34133f05efb76e09045ad4771f9a76b20c646",
+      "source_git_blob_sha": "94a7133d385ec329d62d77aa56b73bfae36029cb",
+      "source_git_mode": "100644",
+      "bytes": 634
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

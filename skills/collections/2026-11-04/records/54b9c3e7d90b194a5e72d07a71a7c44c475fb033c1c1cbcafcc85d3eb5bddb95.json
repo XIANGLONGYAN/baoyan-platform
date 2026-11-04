@@ -1,0 +1,159 @@
+{
+  "id": "richyhu/skills_for_application@1aed1f5f0a9e3b05e83b88937163d7ece7bca7f5:SKILL.md",
+  "repository": "richyhu/skills_for_application",
+  "source_url": "https://github.com/richyhu/skills_for_application/blob/1aed1f5f0a9e3b05e83b88937163d7ece7bca7f5/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "1aed1f5f0a9e3b05e83b88937163d7ece7bca7f5",
+  "retrieved_at": "2026-11-04T15:53:56.928774+00:00",
+  "source_git_blob_sha": "d08b62c37d3e808078c9a8d8af7b35c85d542f15",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "public-fork-of:cuic19053-hue/awesome-student-ai-skills"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "college-application-doc",
+  "description": "大学生申报书/申请书制作 skill 集群 v2.0。当用户提到\"大学生申报书\"\"申请书\"\"立项书\"\"申报材料\"\"申报模板\"等模糊词时触发，先用 utils/dispatcher.py 5 级决策树分流到 35 个细分子 skill 之一。9 大类全覆盖：奖学金(6)/评优(6)/政治(4)/科研(5)/竞赛(3)/三下乡实践(5)/征兵入伍(1)/公派留学交流(2)/其他(3)。每个子 skill 含万字级 SKILL.md + 千行级 build.py，配套 utils 工程化能力（dispatcher 分流/docx_common 共享样式/school_template 学校适配/pdf_export PDF 导出/plagiarism_checker 查重预检/review_simulator 评审模拟）。即使用户只说\"帮我写个申报书\"也应当触发并先确认具体类型。",
+  "sha256": "c9074bab2937b1af1de3d0da1499a190feb2b6979164e92b483c3ea142b65b75",
+  "candidate_categories": [
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/richyhu/skills_for_application/1aed1f5f0a9e/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "AGENT_PROMPT.md",
+      "sha256": "9bbd7060df94fa6acfd6c92c95667957afac70409d80b5a560d5f0fcaab8b58a",
+      "source_git_blob_sha": "24f5ab2aafedafd2688efedb109bc21166ec1447",
+      "source_git_mode": "100644",
+      "bytes": 18620
+    },
+    {
+      "source_path": "LICENSE",
+      "sha256": "6fb44efa600bf11b1a057b1205b7216277b4718b7794d8cb9964baacb422ad09",
+      "source_git_blob_sha": "d405473041f1d4af483cda216471cf5aa32f6b98",
+      "source_git_mode": "100644",
+      "bytes": 1070
+    },
+    {
+      "source_path": "README.md",
+      "sha256": "40cacace01a2f5e56408db79ee73fda3d1d5178277b6a14a6da585f3e4ce4bc4",
+      "source_git_blob_sha": "ed42540b5bca8a0320ef7ce04b1d774594fc011e",
+      "source_git_mode": "100644",
+      "bytes": 22870
+    },
+    {
+      "source_path": "assets/social-preview.png",
+      "sha256": "e330cd023298a812503e10a067a3f88e1cbc094f37f6fd2a88fdb6799495b37e",
+      "source_git_blob_sha": "e7b4c3d2234d84cf9b644f911bc359293e489741",
+      "source_git_mode": "100644",
+      "bytes": 176626
+    },
+    {
+      "source_path": "index.json",
+      "sha256": "04e8c6501ce21745aed9afc455acd238fea73f7e067b9af80d513cd00075ff7c",
+      "source_git_blob_sha": "abc44953e9ae26fdebc98cc70d3702d54a019501",
+      "source_git_mode": "100644",
+      "bytes": 21320
+    },
+    {
+      "source_path": "references/pitfalls.md",
+      "sha256": "e85e8dc436f7a528405eb88e3a1d68fd39523ac1aba8fc73d0740eafa06b95b8",
+      "source_git_blob_sha": "c9987e0d835c0aa2fb226f6d1b91604153ccb446",
+      "source_git_mode": "100755",
+      "bytes": 20553
+    },
+    {
+      "source_path": "references/review_criteria.md",
+      "sha256": "80440b2d884d872fb6af22a1979fc3ce2136eed84e60d9c0742f048829d4988c",
+      "source_git_blob_sha": "1bf5f668493a3277c85930f51e821056d28b448f",
+      "source_git_mode": "100755",
+      "bytes": 13114
+    },
+    {
+      "source_path": "references/types.md",
+      "sha256": "6266a1d3350735d4e1ec40f1f95fd803a8d9e09cd85c9160664c6b71bbd915c4",
+      "source_git_blob_sha": "b8f6d5409e566163500d27348b15d1b082ad7bff",
+      "source_git_mode": "100755",
+      "bytes": 19484
+    },
+    {
+      "source_path": "references/writing_guide.md",
+      "sha256": "b7f91c28fd9b461a1b6072cc9cdbf15cf5957c27f7cd49e8408c69f543c5cde5",
+      "source_git_blob_sha": "2498a57f0688d0d4894b3a21a5fa0ee5c0f290b6",
+      "source_git_mode": "100755",
+      "bytes": 12100
+    },
+    {
+      "source_path": "scripts/build_docx.py",
+      "sha256": "3dd36e4d104a40a67515ab683a32a1f719c48c66970a4df9810b75e60a7e1601",
+      "source_git_blob_sha": "d2b136ca4d511ab4932ca80898b9ae249ca2476b",
+      "source_git_mode": "100755",
+      "bytes": 24750
+    },
+    {
+      "source_path": "utils/DISPATCHER_README.md",
+      "sha256": "e8feb15bada0f31aaca8ee9f34ec4057eebaca859df1fff3583b5ff2ae55aaa4",
+      "source_git_blob_sha": "d89a4147f8d9495b4d62e310ea3caaa64e9ecfab",
+      "source_git_mode": "100644",
+      "bytes": 8848
+    },
+    {
+      "source_path": "utils/dispatcher.py",
+      "sha256": "17bb522736f7834465bebabbee257ec7dd61fdcc74e441c62ad9aed2e244662a",
+      "source_git_blob_sha": "1f53e52ab878cfcf316c40ecaaae333c3b6e3554",
+      "source_git_mode": "100644",
+      "bytes": 40777
+    },
+    {
+      "source_path": "utils/pdf_export.py",
+      "sha256": "669c710133140e52d2db3fa9acae2581a108cadaca769dcf5627a44c983262fa",
+      "source_git_blob_sha": "322ed1435bc46967bff7880c6047e0298fa698e7",
+      "source_git_mode": "100644",
+      "bytes": 35979
+    },
+    {
+      "source_path": "utils/plagiarism_checker.py",
+      "sha256": "ea384793712e972331ec81cb6bfbe572d834e2115333328740185ac476003ccf",
+      "source_git_blob_sha": "042f75f9b4fc343b6ffa0475ab62e05b913ce94d",
+      "source_git_mode": "100644",
+      "bytes": 32282
+    },
+    {
+      "source_path": "utils/review_criteria.json",
+      "sha256": "01b1207c817d710d66ee30f669c2ac3427ae684f86371375e1ff7e7f0ad5d786",
+      "source_git_blob_sha": "750209cb7e75377df9bcf614190a8c95cba1b57b",
+      "source_git_mode": "100644",
+      "bytes": 33110
+    },
+    {
+      "source_path": "utils/school_template.py",
+      "sha256": "88b291b2e27b79c7c1b6303fc71e451a576b9127b960f48fd6f988a30417b15c",
+      "source_git_blob_sha": "fdb67d7d4b197c9a38f448998e591e4388445fcb",
+      "source_git_mode": "100644",
+      "bytes": 25893
+    },
+    {
+      "source_path": "version.json",
+      "sha256": "ff84870ee9cfe1ddd0075c0f0c1fe0cbeb640681a46a08564cfc29665c83be1f",
+      "source_git_blob_sha": "26eb7682b8aef53328032f41b3e3558dd8428251",
+      "source_git_mode": "100644",
+      "bytes": 9881
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

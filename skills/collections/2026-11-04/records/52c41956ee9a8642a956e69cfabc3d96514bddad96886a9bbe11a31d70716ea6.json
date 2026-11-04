@@ -1,0 +1,66 @@
+{
+  "id": "digoal/skills@ea5e09f18df4842f9aaf42c9596ae26a70d0e81a:postgresql/pg-parameter-tuning-advisor/SKILL.md",
+  "repository": "digoal/skills",
+  "source_url": "https://github.com/digoal/skills/blob/ea5e09f18df4842f9aaf42c9596ae26a70d0e81a/postgresql/pg-parameter-tuning-advisor/SKILL.md",
+  "source_path": "postgresql/pg-parameter-tuning-advisor/SKILL.md",
+  "source_commit": "ea5e09f18df4842f9aaf42c9596ae26a70d0e81a",
+  "retrieved_at": "2026-11-04T15:50:42.496690+00:00",
+  "source_git_blob_sha": "ef493a0b2497ba23f8a7988b6d680283ab26857c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 41,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pg-parameter-tuning-advisor",
+  "description": "以 PostgreSQL DBA 专家、操作系统专家、存储专家、网络专家的复合视角，给定一个 PostgreSQL 实例的连接串和账号密码，自动连接实例并（在授权情况下）登录其所在主机，采集数据库侧（pg_settings/pg_stat_*/pg_stat_statements/EXPLAIN）与操作系统侧（CPU/内存/磁盘/文件系统/网络）指标，识别 workload 特征与瓶颈，产出一份 postgresql.conf 参数调整建议报告，逐项给出调整前后的值、调整原因（有数据支撑）、预期收益、生效方式与风险。触发条件：用户提到'帮我调优这个数据库实例'、'PostgreSQL 参数优化'、'postgresql.conf 怎么调'、'这个库跑得慢帮我看看参数'、'内核参数/数据库参数调优建议'、'给我一份调优报告'、'connection string + 密码 帮我分析一下'，或提供了 PG 连接串/密码并希望得到调优建议时，必须使用本 skill。只产出分析报告，不生成、不执行任何修改数据库配置的可执行脚本或 ALTER SYSTEM 语句。",
+  "sha256": "26b5c5b7b3ebd588bc991ac79328ae28035e40bcf9c6a7f776f6b7ce22b553dc",
+  "candidate_categories": [
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/skills/ea5e09f18df4/postgresql/pg-parameter-tuning-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "postgresql/pg-parameter-tuning-advisor/assets/report_template.md",
+      "sha256": "15016a08442519949d9883803d43eb7a69b5941867a9e8b014cf1043717b6612",
+      "source_git_blob_sha": "d81b041c09435f1c9e67885eddeb02fbfa10c0a9",
+      "source_git_mode": "100644",
+      "bytes": 1508
+    },
+    {
+      "source_path": "postgresql/pg-parameter-tuning-advisor/references/parameter_knowledge_base.md",
+      "sha256": "ffff1ebd4f09d99e4aa466b8cd61dfff8f24e4ea3a3588465a5b5ad01cb5dac6",
+      "source_git_blob_sha": "1270c649a52743490ea75a7ac78a15500de92dcf",
+      "source_git_mode": "100644",
+      "bytes": 10884
+    },
+    {
+      "source_path": "postgresql/pg-parameter-tuning-advisor/scripts/collect_os_metrics.sh",
+      "sha256": "7e89152041f95222662b596de90177446a9684a68f38269bca2101ffb1a38a99",
+      "source_git_blob_sha": "119d5582c36a9b33661311c2e420076e2af7e6ee",
+      "source_git_mode": "100644",
+      "bytes": 3166
+    },
+    {
+      "source_path": "postgresql/pg-parameter-tuning-advisor/scripts/collect_pg_metrics.sql",
+      "sha256": "9cd8aa5348ee285ecbc50327b5900b80d78e01b73b81cd74a96c7cc33560d50a",
+      "source_git_blob_sha": "dade08fb337b037a41f6f2440678c83e6d22a0ca",
+      "source_git_mode": "100644",
+      "bytes": 4155
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

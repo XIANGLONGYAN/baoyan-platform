@@ -1,0 +1,109 @@
+{
+  "id": "LuoHaomin/read-paper@2d722bce5b6df7ff0274fb1e33fe7d46eb96bd1d:SKILL.md",
+  "repository": "LuoHaomin/read-paper",
+  "source_url": "https://github.com/LuoHaomin/read-paper/blob/2d722bce5b6df7ff0274fb1e33fe7d46eb96bd1d/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "2d722bce5b6df7ff0274fb1e33fe7d46eb96bd1d",
+  "retrieved_at": "2026-11-04T15:43:42.461755+00:00",
+  "source_git_blob_sha": "0f2e2c6fa85de1f873ec53eedf2c16f0f2d62697",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "images/fig1.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "fig.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "Theorem1.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "LemmaS3.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "read-paper",
+  "description": "精读并拆解学术论文（以 PDF 为主），自动适配论文类型（理论证明 / 实验方法 / 综述 / 系统）。把一篇或多篇论文整理成一套详细、可教学的分析条目（每个承重结果 / 方法 / 实验一个 markdown 文件）外加一份快速导读（导读.md，30 分钟读懂核心思路）与导航总览（README.md）：条目含形式陈述或问题动机、大白话直觉、分步推导或实验解读、非平凡之处、以及它在全局里的角色；公式用规范 LaTeX，关系图用 mermaid、几何图用内联 SVG。当用户要求 读论文 / 解读 / 拆解 / 整理 / 分析 / 精读 / summarize / analyze / digest 一篇或多篇论文、PDF、或要把论文变成学习笔记时使用。",
+  "sha256": "4b0ea3d4d725589ee3d192e1564b0facefabb3fa57744688c72d94033e1d6b5b",
+  "candidate_categories": [
+    "application_writing",
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/LuoHaomin/read-paper/2d722bce5b6d/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "f7d7f99cc9f54374a8518b72ec2100c6eb5738cd50ec39b470a7ff9ca5a9cdde",
+      "source_git_blob_sha": "684d16e6f9242742105bb2adc93c21a409e53a38",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "README.md",
+      "sha256": "b4c0596011eca83e1672da7eb91f02638ea4f7875adff48b1a6c24a118d881df",
+      "source_git_blob_sha": "a1d6d915d4bec2a07006455975d9b9bc0f88e820",
+      "source_git_mode": "100644",
+      "bytes": 2290
+    },
+    {
+      "source_path": "extract.sh",
+      "sha256": "a362cb430ae2e4326ede597202b3f357c78f4490d30591e839e1de8f31830fb6",
+      "source_git_blob_sha": "2fd13eb1fc3f9635d6fc88f848ff0511b1069127",
+      "source_git_mode": "100755",
+      "bytes": 2403
+    },
+    {
+      "source_path": "reference/entry-method.md",
+      "sha256": "02cfee973afae694fb53c673a7e4d18c7fc84e3c95c4135ab81ee1442c5c1e61",
+      "source_git_blob_sha": "87bee2d86f4dd692bd7afacdd8be4155df0de910",
+      "source_git_mode": "100644",
+      "bytes": 7166
+    },
+    {
+      "source_path": "reference/entry-theory.md",
+      "sha256": "0052b7e2412f3219372fb582f697499387cddf0a02c7e13696823448407366d1",
+      "source_git_blob_sha": "033a67a505cf06fb73d91357debc4d4d110706c4",
+      "source_git_mode": "100644",
+      "bytes": 8750
+    },
+    {
+      "source_path": "reference/guide-template.md",
+      "sha256": "b35f5224ddcc81d116f12d14eb34e0742fda0e9e656bdbb7986b44aee1fa2c52",
+      "source_git_blob_sha": "505e6d06e9a4c01a6ceefc92a88fece21939ef76",
+      "source_git_mode": "100644",
+      "bytes": 7440
+    },
+    {
+      "source_path": "reference/overview-template.md",
+      "sha256": "9bd74c7bcbfd23efb950c2d2857e0da46a2b979a6278514ae2f5579887c73b3e",
+      "source_git_blob_sha": "0ccb4a4f498003ba6054d64ef237ae0c7743cecc",
+      "source_git_mode": "100644",
+      "bytes": 4374
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

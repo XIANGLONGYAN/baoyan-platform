@@ -1,0 +1,277 @@
+{
+  "id": "lovstudio/skills@4abe08f86068d13b3c7af7159565d6defaaf1fa5:skills/media-fetch/SKILL.md",
+  "repository": "lovstudio/skills",
+  "source_url": "https://github.com/lovstudio/skills/blob/4abe08f86068d13b3c7af7159565d6defaaf1fa5/skills/media-fetch/SKILL.md",
+  "source_path": "skills/media-fetch/SKILL.md",
+  "source_commit": "4abe08f86068d13b3c7af7159565d6defaaf1fa5",
+  "retrieved_at": "2026-11-04T16:30:44.483525+00:00",
+  "source_git_blob_sha": "d83fef85f729d24370740799fe9dc66fc2622065",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 72,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lov-media-fetch",
+  "description": "Use when the user asks to find and download a film, series, or long video. 以 aria2 为默认传输后端，完成多源测速、续传、容量预检、版本核验与字幕验收；也适用于“帮我下载这部电影”。",
+  "sha256": "d4a50c3558952e99aeabc91cfe3e79e68f57135e9ff969248da6f362dbb4dfad",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/media-fetch/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/lovstudio/skills/4abe08f86068/skills/media-fetch/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/media-fetch/.gitignore",
+      "sha256": "0ee39de8cd941bdd57ed5d06c882ab7f5db378a762718ccd4e3fc023751d4df4",
+      "source_git_blob_sha": "0d389cebca99d1c76fae3cf172976ee3efee1747",
+      "source_git_mode": "100644",
+      "bytes": 84
+    },
+    {
+      "source_path": "skills/media-fetch/AGENTS.md",
+      "sha256": "918bf57f31691b86bea50595710f77b8e7d51f853437a6ef371602e1ba4ccd6a",
+      "source_git_blob_sha": "5745f2e11c98c58c9740394079d2593cc668ca7b",
+      "source_git_mode": "100644",
+      "bytes": 1031
+    },
+    {
+      "source_path": "skills/media-fetch/CHANGELOG.md",
+      "sha256": "1366df1093bc1b6e78242ddea520d93be441413f7d60e623195ac63643cc451e",
+      "source_git_blob_sha": "95cbe9a31600ec9a2eac26c40cdf82325088fa52",
+      "source_git_mode": "100644",
+      "bytes": 2130
+    },
+    {
+      "source_path": "skills/media-fetch/LICENSE",
+      "sha256": "3577ef5e65c0dc01bb54c3059f1e76f99c121cdec08bfc95d18bb7715ec9a64d",
+      "source_git_blob_sha": "96fe3d14f5094ba07cbfc83bd09921a70668477f",
+      "source_git_mode": "100644",
+      "bytes": 1072
+    },
+    {
+      "source_path": "skills/media-fetch/README.md",
+      "sha256": "c6afb9b884bfbc96edc1847c3e969f7a22d82ae59adea8661c40072d2761bab9",
+      "source_git_blob_sha": "8312b094aeabc39f5f3069559285e196d95008d8",
+      "source_git_mode": "100644",
+      "bytes": 4927
+    },
+    {
+      "source_path": "skills/media-fetch/assets/example-candidates.json",
+      "sha256": "7eeb0dbaefb81d48719aeed8e3d4ef83e348d78ed1b8b15317e298d5729e052d",
+      "source_git_blob_sha": "6675e967aac88508c884eb5de3d0ee13d27711e1",
+      "source_git_mode": "100644",
+      "bytes": 2827
+    },
+    {
+      "source_path": "skills/media-fetch/assets/example-qbit-results.json",
+      "sha256": "fe485fad4658b43308a5a56bcd9e4bf19eb7aceeafc9a81f73348f62f7acfbb9",
+      "source_git_blob_sha": "d328647ca5a0d455fb23b5d4fe0341caa6166e2b",
+      "source_git_mode": "100644",
+      "bytes": 708
+    },
+    {
+      "source_path": "skills/media-fetch/cases/cases.json",
+      "sha256": "64e7cfec9711a97669976e15b48dcc8b35a0c7a2adf923b767528ce9a3810774",
+      "source_git_blob_sha": "525b61ee9cebc322e7d781f6b4242c8ba941e3a8",
+      "source_git_mode": "100644",
+      "bytes": 1661
+    },
+    {
+      "source_path": "skills/media-fetch/cases/evidence/lotr-download.json",
+      "sha256": "fe59ae7b223b43500defd64e9e558c3d768518f1929ea216bf076cec667c88f4",
+      "source_git_blob_sha": "5e0aef789f7a55a87d1653e34f8a276b8db13777",
+      "source_git_mode": "100644",
+      "bytes": 1300
+    },
+    {
+      "source_path": "skills/media-fetch/cases/evidence/lotr-verification.json",
+      "sha256": "5aee6a70cf113a8cd61ba1426ae8471292c6672cd1a9857af232f9880bbd49ab",
+      "source_git_blob_sha": "067fb62fbab7bb638a1a26088ebb0323fdaa3673",
+      "source_git_mode": "100644",
+      "bytes": 1182
+    },
+    {
+      "source_path": "skills/media-fetch/kit.yaml",
+      "sha256": "dc1ad2ae7a56d438fbb0e4a21365c711fb159e8d47c0eb68fc9cd20adff5916b",
+      "source_git_blob_sha": "026c0497fbdb4830455cf40c104c88759057dc0e",
+      "source_git_mode": "100644",
+      "bytes": 874
+    },
+    {
+      "source_path": "skills/media-fetch/pricing-card.yaml",
+      "sha256": "7e953895fe3ff331f00ec3737bf18353f02d9ff30e0f94d1f93fe24520696091",
+      "source_git_blob_sha": "9f00bd5c920263e47c201b8992e211096a8e6b03",
+      "source_git_mode": "100644",
+      "bytes": 648
+    },
+    {
+      "source_path": "skills/media-fetch/references/acquisition-policy.md",
+      "sha256": "55877a638e7122cbadc285fa9f34142bb50cabaf56f7fa0de475d2030b001b47",
+      "source_git_blob_sha": "65eeeb0403bf552f6bd6cb95d0ed34dbef055ba0",
+      "source_git_mode": "100644",
+      "bytes": 4126
+    },
+    {
+      "source_path": "skills/media-fetch/references/candidate-schema.md",
+      "sha256": "53335eed30ec8b1db0248464d6dd5852206b0536ff9b27a6861d19e27f53dac8",
+      "source_git_blob_sha": "73cd295c49172ab3caf38d311f594f969c2ea40d",
+      "source_git_mode": "100644",
+      "bytes": 3550
+    },
+    {
+      "source_path": "skills/media-fetch/references/quality-policy.md",
+      "sha256": "a9b27e19cbca0607832d2c762c1e3a175c5a99e072e4db388317d1379cf40d88",
+      "source_git_blob_sha": "7f29ecb0f177bf401153a5e039360f7d39978fbc",
+      "source_git_mode": "100644",
+      "bytes": 3406
+    },
+    {
+      "source_path": "skills/media-fetch/references/subtitle-handoff.md",
+      "sha256": "7d16f124ad78d9425f68985ac928cc638f2fa7a7cf034e4597d587a60841b617",
+      "source_git_blob_sha": "d85a15d117d84f7d3ab6f3b2350164baabfde1af",
+      "source_git_mode": "100644",
+      "bytes": 1492
+    },
+    {
+      "source_path": "skills/media-fetch/references/user-config.md",
+      "sha256": "173290a19d5643e7ffb3e038fa096d97dbb5bce0008be544ba45e507b432b7f9",
+      "source_git_blob_sha": "5c52d144fc9c3c9c46b3b54da53f32fb1b11883d",
+      "source_git_mode": "100644",
+      "bytes": 3157
+    },
+    {
+      "source_path": "skills/media-fetch/scripts/aria2_acquire.py",
+      "sha256": "3e6b33ea7f9fca593b34d4e67d9ef8e47e294d1b6cc2f177cdf8615dad47be31",
+      "source_git_blob_sha": "e8185760b9e210f42aa075a1fe0de4bdd00c7107",
+      "source_git_mode": "100644",
+      "bytes": 19947
+    },
+    {
+      "source_path": "skills/media-fetch/scripts/media_config.py",
+      "sha256": "822aa16b2e1acf9cdb741fae0365f85811e2cea63981cb789fcfaf3eade50b0f",
+      "source_git_blob_sha": "6c9f024bedc21ccf5e74f635f348ffd44e8ae017",
+      "source_git_mode": "100755",
+      "bytes": 6965
+    },
+    {
+      "source_path": "skills/media-fetch/scripts/qbittorrent_acquire.py",
+      "sha256": "404770c554872c8497a6c5853e2b2bf1f788abcea51279b3845fac6fe186d250",
+      "source_git_blob_sha": "b7ce6330cb839b8bc4a3992548f93ef01cdda41f",
+      "source_git_mode": "100755",
+      "bytes": 18446
+    },
+    {
+      "source_path": "skills/media-fetch/scripts/qbittorrent_search.py",
+      "sha256": "9053d181d442d17f2b85689bc1b215cca96849c64e6bb4b46bd64a41899924a2",
+      "source_git_blob_sha": "fa494125ab7435e315dd5ec80d8d4e2aee6210db",
+      "source_git_mode": "100755",
+      "bytes": 7716
+    },
+    {
+      "source_path": "skills/media-fetch/scripts/rank_candidates.py",
+      "sha256": "0efc3568fa2480818eaa94cc9661087503136c3e4baa4af59c0f83099b57dd87",
+      "source_git_blob_sha": "37b2b84bf7fb4eea526dcb981435e517005dc976",
+      "source_git_mode": "100755",
+      "bytes": 10127
+    },
+    {
+      "source_path": "skills/media-fetch/scripts/storage_preflight.py",
+      "sha256": "50a05094f3e8578406df0e7ddde521a1df48a61b6f9465901a797db3080f4052",
+      "source_git_blob_sha": "ade314cf58d5fa846a0f2d5e9c4772c7b1c81f6a",
+      "source_git_mode": "100755",
+      "bytes": 4477
+    },
+    {
+      "source_path": "skills/media-fetch/scripts/test_aria2_acquire.py",
+      "sha256": "9228ce4f06a2c473623ba68d4a28133c2be67f812dd0592f65e475c20b645bcd",
+      "source_git_blob_sha": "e9250ed88a9459b96c84dafcf511080da1375ad8",
+      "source_git_mode": "100644",
+      "bytes": 3299
+    },
+    {
+      "source_path": "skills/media-fetch/scripts/test_media_config.py",
+      "sha256": "bed62c10ce6d0a346f0d9655d1e244e19a895d4201ca51c23a320fa0087aaec7",
+      "source_git_blob_sha": "4efae0e07c0e11b6e4026e425e4843e3dfdd65bb",
+      "source_git_mode": "100644",
+      "bytes": 1755
+    },
+    {
+      "source_path": "skills/media-fetch/scripts/validate_skill.py",
+      "sha256": "21827b1ea102a5a400ec272b556c4fb5304682ef8626c559c7876072c024a7e1",
+      "source_git_blob_sha": "c5b60a90dbbb8c0d0b113e38527ae2669a0bce93",
+      "source_git_mode": "100755",
+      "bytes": 17914
+    },
+    {
+      "source_path": "skills/media-fetch/scripts/verify_media.py",
+      "sha256": "a4aedd032a08b54d45bb757737af340bdacbd3e7927991c787fd4eb1a3dc5b35",
+      "source_git_blob_sha": "3788a3d3a1b16eab885984757956e3fff2273be2",
+      "source_git_mode": "100755",
+      "bytes": 8093
+    },
+    {
+      "source_path": "skills/media-fetch/skill-card.md",
+      "sha256": "cdbbeed63f95a4d2d55f6ae2b9925ac6b8bfa52c4fd6aa620d12c614370ba410",
+      "source_git_blob_sha": "adb5a9db7559a824cc7a863072cb1e7a6e14e08d",
+      "source_git_mode": "100644",
+      "bytes": 4350
+    },
+    {
+      "source_path": "skills/media-fetch/skill-card.yaml",
+      "sha256": "4e6071d843c44ab2f587417ab32cca4c773045985f8d6fbca89a5dbc39a5c21b",
+      "source_git_blob_sha": "41dbc3e5a77ed0d54c8727258678392f6564bfeb",
+      "source_git_mode": "100644",
+      "bytes": 6338
+    },
+    {
+      "source_path": "skills/media-fetch/skill.yaml",
+      "sha256": "31284378891ffc97fd26fa4c8317ed2d41bc3877a0d545571202075fe02cd701",
+      "source_git_blob_sha": "ae8096ae94f6a7d888c95c20da855e3cccd5c57e",
+      "source_git_mode": "100644",
+      "bytes": 749
+    },
+    {
+      "source_path": "skills/media-fetch/skills/media-acquisition/CHANGELOG.md",
+      "sha256": "8d60667b4f210c7ac36b23526982cd1b7be49b5abf6eade3648a1a8d4eed5068",
+      "source_git_blob_sha": "1a3f89a30826daf25d7c433b56ea0614bafb0711",
+      "source_git_mode": "100644",
+      "bytes": 292
+    },
+    {
+      "source_path": "skills/media-fetch/skills/media-discovery/CHANGELOG.md",
+      "sha256": "c313dd0a169922f8dc80f623e652a5113773d175d21553d8df401b36e3b63833",
+      "source_git_blob_sha": "e294581c81c6f74f182cfb5dc22c0c548d6e19ca",
+      "source_git_mode": "100644",
+      "bytes": 292
+    },
+    {
+      "source_path": "skills/media-fetch/skills/media-selection/CHANGELOG.md",
+      "sha256": "c1c80c8b96203509b8565c3fb919cdcdfb368357a02b0dd6088a8b65cf8a6539",
+      "source_git_blob_sha": "9833362a5288df748c3a36e3f24fe5618d68bffb",
+      "source_git_mode": "100644",
+      "bytes": 292
+    },
+    {
+      "source_path": "skills/media-fetch/skills/media-verification/CHANGELOG.md",
+      "sha256": "2e19a434ac592ab683f507505fc50a37542dca80f60f015267b6741a85527245",
+      "source_git_blob_sha": "3429ce52690d3ec484973b8a0c62965a317f4a83",
+      "source_git_mode": "100644",
+      "bytes": 292
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

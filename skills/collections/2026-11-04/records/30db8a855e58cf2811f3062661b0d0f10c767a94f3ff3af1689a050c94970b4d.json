@@ -1,0 +1,191 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/financial-engineering-expert/auto-experiment/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/financial-engineering-expert/auto-experiment/SKILL.md",
+  "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:34:46.602571+00:00",
+  "source_git_blob_sha": "5d460337cea47d9656c3e6329731de654306d8c9",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "auto-experiment",
+  "description": "【自主实验循环·特征组级探索】当用户说\"自动探索哪些特征组有用\"、\"批量对比不同特征组贡献\"、\"帮我自主试多种方案\"、\"自动跑一下\"、\"试各种特征组合\"、\"自动特征选择\"、\"消融分析\"时使用。核心能力：自动发现数据中的特征分组，按组执行 独立评估→增量叠加→消融分析→精细筛选 四阶段渐进探索。不做超参数调优，不做单次固定方案训练。与 xgb-tuning 的区别：本 Skill 负责\"自主探索特征和方案\"，xgb-tuning 负责\"调整模型超参数\"。与 xgb-modeling 的区别：本 Skill 自主多轮探索，xgb-modeling 按指定方案单次训练。",
+  "sha256": "1ba006eb041e316530654b39c8c56a420ddb0ec599d3921b86196b027c0c1186",
+  "candidate_categories": [
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/financial-engineering-expert/auto-experiment/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/__init__.py",
+      "sha256": "af9c839f5d1226dc9f18937054003f434c5e7d607df82852197ad01728fb349f",
+      "source_git_blob_sha": "7c86681744dfe5a515b085be5183955a32f091ce",
+      "source_git_mode": "100644",
+      "bytes": 321
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/data/__init__.py",
+      "sha256": "dbf88ad904b75653855d39859824a1805e04698903e1b678b61c7b200608a25b",
+      "source_git_blob_sha": "cb1eb9fc7a40c369cedbe25b88cbc491d64d1657",
+      "source_git_mode": "100644",
+      "bytes": 989
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/data/loading.py",
+      "sha256": "fcbfdfb2b4b81895db29b74573132558104f40944d29ac87a07fd304d6f21eed",
+      "source_git_blob_sha": "7e2f1ca2ecc8c4956c36359d63dca78b51da213d",
+      "source_git_mode": "100644",
+      "bytes": 3239
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/data/missing.py",
+      "sha256": "7758a76543d1ca555922400db33510fcc53905fd7c7768861b91842bf6100368",
+      "source_git_blob_sha": "7b3acdb2db71f8e030932ad7da3ea8360816aabf",
+      "source_git_mode": "100644",
+      "bytes": 6431
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/data/splitting.py",
+      "sha256": "71c9dc2ec457f501b2fe8898db0ce855a2ca5df31ec92e5ca5b06124adfe408c",
+      "source_git_blob_sha": "9ec6b6a3c14273aaa1a7a467820643e2f9ba004d",
+      "source_git_mode": "100644",
+      "bytes": 20407
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/data/woe_transform.py",
+      "sha256": "477ef09ff64450bec531b8583224d75e79c0a4bf247a4d4ca33c436cb3471eb4",
+      "source_git_blob_sha": "18cc306b454c6942c281792cc592b163dfcca2f1",
+      "source_git_mode": "100644",
+      "bytes": 8666
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/data_utils.py",
+      "sha256": "2f3f0d3eb3016d40997f7d7da0888accf31243dfcc15191f28221e7a0c4250ff",
+      "source_git_blob_sha": "73615848f043a75bf315c4c8d2e40baed0415640",
+      "source_git_mode": "100644",
+      "bytes": 1325
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/evaluation/__init__.py",
+      "sha256": "0f37e8b427362712c101040112f4b5a4e5b5ce44456fc837b12f4132bf856dae",
+      "source_git_blob_sha": "b505a7551e5dabb21e9b4e3101f0dd64283ee416",
+      "source_git_mode": "100644",
+      "bytes": 766
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/evaluation/bootstrap.py",
+      "sha256": "00ee07162717dc2287236968505c40ff1debab57cac24493bac9dd92bbadee28",
+      "source_git_blob_sha": "b7737df89b594ff89b57b60870e90839bef07275",
+      "source_git_mode": "100644",
+      "bytes": 3817
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/evaluation/metrics.py",
+      "sha256": "46488a67a2a89562f77a666c2d8870cf072ad769454a62378cc8982ce9f9ec40",
+      "source_git_blob_sha": "c968f298a540b716eb6df8782064e8b33deb527b",
+      "source_git_mode": "100644",
+      "bytes": 4838
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/evaluation/significance.py",
+      "sha256": "62f5e77ed2bfb51fd8195430f3581be7af77738ead158c090c50793279478059",
+      "source_git_blob_sha": "3d55b7ac619e719cf6a7d9e2304716fe21206d6b",
+      "source_git_mode": "100644",
+      "bytes": 5159
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/report_artifact.py",
+      "sha256": "77e362075852ce3835411dc8493967376a9da42322f27bee751cf5f6e24969ab",
+      "source_git_blob_sha": "ed41b9af15213ce08ecea44f8d61ba32e96eba88",
+      "source_git_mode": "100644",
+      "bytes": 28991
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/result_emitter.py",
+      "sha256": "137fcad3ead3810cdcea473c344f0417870396fd14ac7ab2836586b04ee40063",
+      "source_git_blob_sha": "b01cfc0e83bd3802ac14c4c3985afecec3d49313",
+      "source_git_mode": "100644",
+      "bytes": 7477
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/xgb_core/__init__.py",
+      "sha256": "962dc7bf45224b02bc6e05624762e2ebe8a8255c0ab03c4a7063bcf47f7a72eb",
+      "source_git_blob_sha": "f238a1bcafa2d821a732d68014f2bfcbe764f2f4",
+      "source_git_mode": "100644",
+      "bytes": 616
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/xgb_core/evaluator.py",
+      "sha256": "c9490b485dd65922d792a457749b4c4f25963120e91337c2118e838c04316ee4",
+      "source_git_blob_sha": "ffdf39833458f45aba088b25da7298b0e333d9e9",
+      "source_git_mode": "100644",
+      "bytes": 22271
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/xgb_core/stability.py",
+      "sha256": "0b17679099abd8058339055ac09b191e0e5a150f1da19f635da119bad00a0319",
+      "source_git_blob_sha": "07860563c53b8edc07dd1a44524566c2f6d85aca",
+      "source_git_mode": "100644",
+      "bytes": 9168
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/_vendor/xgb_core/trainer.py",
+      "sha256": "794766000d925569c699401863ef00cd3d694a66449f302f5500653ec41bc29a",
+      "source_git_blob_sha": "fe77468be3dc1510953ae48c750af6ab6aa19fe5",
+      "source_git_mode": "100644",
+      "bytes": 13620
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/scripts/experiment_loop.py",
+      "sha256": "b9726c56139db4e87dcd43f22065c164a3d8f91ef52a636829874ab936d17129",
+      "source_git_blob_sha": "e03ad915faaf1cc6c49aaceda5398fd45d068554",
+      "source_git_mode": "100644",
+      "bytes": 24040
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/scripts/hypothesis_generator.py",
+      "sha256": "3a4c22491a567fea0a856a5f234eef571f721561a8e7b1584195dd5f2b132388",
+      "source_git_blob_sha": "04e92a3e50f97d30f489b9fdadd3a01d9b268be5",
+      "source_git_mode": "100644",
+      "bytes": 17878
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/scripts/run_experiment.py",
+      "sha256": "d6e8e3ec90f53b2c935ed0484f43dc396dadbb340829185b02b18f716896d480",
+      "source_git_blob_sha": "098eaa502547ef44df66fa5dbebb97e61d404583",
+      "source_git_mode": "100644",
+      "bytes": 19390
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/scripts/session_tracker.py",
+      "sha256": "d005bff813697c89660248edb1dfb68f797e09b18e66c6b8be6ce9a8e29e8dc6",
+      "source_git_blob_sha": "693e81d510d3b6146ed4670cf8d3f4b302619ff6",
+      "source_git_mode": "100644",
+      "bytes": 7462
+    },
+    {
+      "source_path": "DianJin-SKILLS/financial-engineering-expert/auto-experiment/scripts/significance.py",
+      "sha256": "278f38993369c6ee4e3bc9db129beac6e23ea57cbafc1bbe45cc47c035e0ba00",
+      "source_git_blob_sha": "85a78807efbd7fd2b1457ef81b77ba267b3e9674",
+      "source_git_mode": "100644",
+      "bytes": 452
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

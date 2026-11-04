@@ -1,0 +1,184 @@
+{
+  "id": "odoochain/legal-skills@8613d9fb510cb40438fdfa5cef63630917456e5f:skills/legal-ocr/SKILL.md",
+  "repository": "odoochain/legal-skills",
+  "source_url": "https://github.com/odoochain/legal-skills/blob/8613d9fb510cb40438fdfa5cef63630917456e5f/skills/legal-ocr/SKILL.md",
+  "source_path": "skills/legal-ocr/SKILL.md",
+  "source_commit": "8613d9fb510cb40438fdfa5cef63630917456e5f",
+  "retrieved_at": "2026-11-04T16:37:57.491538+00:00",
+  "source_git_blob_sha": "fd8f9c702b027ba034ce58a03080929123430428",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "legal-ocr",
+  "description": "本技能应在用户需要 OCR、扫描识别、图片文字识别、文档识别，或将 PDF、图片、Office 文档、URL 转换为 Markdown 时使用。检测到法律材料时可进行保守的法律术语与文书结构优化。不要用于法律事实判断、补写缺失内容、语义改写、印章深度识别或图表实体分析。",
+  "sha256": "3bf5831105601bebddb757dde55638f91c04f22e7345209761282360586876bd",
+  "candidate_categories": [
+    "application_writing",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/legal-ocr/LICENSE.txt",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/odoochain/legal-skills/8613d9fb510c/skills/legal-ocr/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/legal-ocr/CHANGELOG.md",
+      "sha256": "dd823fc80e8d89efa35f2d6850767f76918b11850fafaf9e1fad1d152bd7155f",
+      "source_git_blob_sha": "cfe780d0d399da736a291cc96c9ce6e0026e0747",
+      "source_git_mode": "100644",
+      "bytes": 5891
+    },
+    {
+      "source_path": "skills/legal-ocr/DECISIONS.md",
+      "sha256": "1dab865d1c91f9e4f8105da8c17b11272280cbb6f7d4bd61f3793c96fbe90c01",
+      "source_git_blob_sha": "309e34c5f5120fc1b465b45910582ae20ebc3d50",
+      "source_git_mode": "100644",
+      "bytes": 6910
+    },
+    {
+      "source_path": "skills/legal-ocr/LICENSE.txt",
+      "sha256": "ed4ff28c587cd8943f7198f3b14282bb0712b9775fcd3d82a699995318fe28de",
+      "source_git_blob_sha": "072ca2f4d45e104c7b26bea851941320f8394054",
+      "source_git_mode": "100644",
+      "bytes": 1090
+    },
+    {
+      "source_path": "skills/legal-ocr/TASKS.md",
+      "sha256": "31a038373a2ea3c2325c9a947e8b5e029916a902b1a8293081d9a1276e273de8",
+      "source_git_blob_sha": "e2d990ea90f2745bc5446fd429a50aff41196491",
+      "source_git_mode": "100644",
+      "bytes": 1894
+    },
+    {
+      "source_path": "skills/legal-ocr/archive/.gitkeep",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "source_git_blob_sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "source_git_mode": "100644",
+      "bytes": 1
+    },
+    {
+      "source_path": "skills/legal-ocr/config/.env.example",
+      "sha256": "716b8aea2e87dc0260ba8698ef8c0d51716c3782f582c1d39a4274eb3faa0ea5",
+      "source_git_blob_sha": "a7cb32cc66ce3352f0fe48bf7dbc6a7c0eeac185",
+      "source_git_mode": "100644",
+      "bytes": 1693
+    },
+    {
+      "source_path": "skills/legal-ocr/config/legal_terms.example.json",
+      "sha256": "0c8e27d416ff48a9da3ebd9331eae8ce202d39ae125e4e70b7f00738bbce050e",
+      "source_git_blob_sha": "569cea7c5e0d0b2db8405d0fa7ee1a1813a7431f",
+      "source_git_mode": "100644",
+      "bytes": 343
+    },
+    {
+      "source_path": "skills/legal-ocr/references/legal_terms.md",
+      "sha256": "860d6c30ba6a661c5685e45409586ad6a28f648fc2d659a022001ac20b7081ce",
+      "source_git_blob_sha": "1990416f8af81159770ab8036697038f76de6e4f",
+      "source_git_mode": "100644",
+      "bytes": 3630
+    },
+    {
+      "source_path": "skills/legal-ocr/references/output_schema.md",
+      "sha256": "52e363b6cc6f52b10fd32b70c6581696dd4a39a7d5c107919263348d9e98266a",
+      "source_git_blob_sha": "f700eebe6c656a545293beaeada87738ddb116c2",
+      "source_git_mode": "100644",
+      "bytes": 5914
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/base.py",
+      "sha256": "c5571852d2e9f5b62d104bc5e6a0d8c0d910eb3f0290a36b6ba115fcaa7f4f49",
+      "source_git_blob_sha": "13ca97bc38815e3d43ca917fe21a7cc47fbb9f40",
+      "source_git_mode": "100644",
+      "bytes": 878
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/basic_postprocess.py",
+      "sha256": "c24da4f1e42baab1782fb94e647df8e10fc5258cda0c529a6a7f6f75a90606be",
+      "source_git_blob_sha": "62fa69e732c74a094fdd59cc3fa0b9c90efc08dc",
+      "source_git_mode": "100644",
+      "bytes": 1991
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/common.py",
+      "sha256": "b3a8a679e36fe1fe882a78c5c542e2cd95cd0fc6692ec6f7ef0c208f01d02194",
+      "source_git_blob_sha": "807d3080f79786bcf88c276f87503bca7ec0706a",
+      "source_git_mode": "100644",
+      "bytes": 7949
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/convert.js",
+      "sha256": "2c2dd573f2c55c7480b6470fb863983f9aad52cf11c1dd188625d75f5172cadf",
+      "source_git_blob_sha": "f86686c179a2de43eb3f9c54520f31650ea2534a",
+      "source_git_mode": "100644",
+      "bytes": 1624
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/convert.py",
+      "sha256": "08f56b3b2cdc0629840402b954a9b7ac507140a845e305c41129284f0b4d59da",
+      "source_git_blob_sha": "3189708642621b6e2dba4b8878ffde70a1640fd6",
+      "source_git_mode": "100755",
+      "bytes": 19918
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/legal_terms.py",
+      "sha256": "3063f42d2bb72c84be9d6d3316dc02c1e72e124472181f46a30952584b778638",
+      "source_git_blob_sha": "72d0057535c7a70d0ca0a32f9aec1941d87b299a",
+      "source_git_mode": "100644",
+      "bytes": 10181
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/linebreaks.py",
+      "sha256": "0b97eee06fd16f235deb0bf2d6ab8d7d8145a957f53ca35824daab9370d01af3",
+      "source_git_blob_sha": "855ae56c1e89b9a3517307668981825d6a3cba79",
+      "source_git_mode": "100644",
+      "bytes": 4593
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/mineru_ocr.py",
+      "sha256": "b31d570b6fc688420151bc1bc3e483b006163bfd0f39d18c149f68659674f877",
+      "source_git_blob_sha": "0e3fc9554e53fdd5ee2e9256a92090338c77c482",
+      "source_git_mode": "100644",
+      "bytes": 28792
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/paddle_ocr.py",
+      "sha256": "f4ccd682f7c6a00fa203ab1e764573953248abec9d6add84f444c45a259c55a7",
+      "source_git_blob_sha": "c8beae3fedd56e39f92aa6e563d1091033b86122",
+      "source_git_mode": "100644",
+      "bytes": 30496
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/pdf_tools.py",
+      "sha256": "af07c7ea3196de03b94453a2fa4598d6ad9651e75038b7830399fc666e120f9e",
+      "source_git_blob_sha": "fcc0529dee08762b037b5f346e143c216af3d56e",
+      "source_git_mode": "100644",
+      "bytes": 3795
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/router.py",
+      "sha256": "ab0802fc4ef22149fe2adb903c328d89ce8babeb69c1931325c4891d8f472121",
+      "source_git_blob_sha": "63b6f6d322d97924376b599c38b1ddb29d7b817c",
+      "source_git_mode": "100644",
+      "bytes": 6291
+    },
+    {
+      "source_path": "skills/legal-ocr/scripts/smoke_test.py",
+      "sha256": "0c8ee740e05b58c869460e95d0076063dc68ec6a31c31cd19e686f5d3f129550",
+      "source_git_blob_sha": "57f1ba7371252debc4492c445c1b8c115f95498e",
+      "source_git_mode": "100755",
+      "bytes": 2975
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

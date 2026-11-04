@@ -1,0 +1,122 @@
+{
+  "id": "CuiMuxuan/academic-codex-skills@b3b5fa531aaf1c06b7bc018f60c32dd8e17d72dd:skills/pdf-docx-parsing-workflow/SKILL.md",
+  "repository": "CuiMuxuan/academic-codex-skills",
+  "source_url": "https://github.com/CuiMuxuan/academic-codex-skills/blob/b3b5fa531aaf1c06b7bc018f60c32dd8e17d72dd/skills/pdf-docx-parsing-workflow/SKILL.md",
+  "source_path": "skills/pdf-docx-parsing-workflow/SKILL.md",
+  "source_commit": "b3b5fa531aaf1c06b7bc018f60c32dd8e17d72dd",
+  "retrieved_at": "2026-11-04T15:40:40.179223+00:00",
+  "source_git_blob_sha": "19d49a198dc53ada6aaf83fcbdeb2df369caaae8",
+  "source_git_mode": "100644",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-docx-parsing-workflow",
+  "description": "Parse, inspect, and structure academic PDF and DOCX files for papers, theses, dissertations, review articles, supervisor comments, formatting templates, and evidence extraction. Use when the user needs PDF text/table extraction, DOCX heading inventory, comments, tracked changes, style inspection, bibliography extraction, evidence CSVs, or conversion of documents into reusable structured notes. Chinese triggers: 解析PDF, 解析DOCX, 提取论文证据, Word批注, 修订痕迹, 文档结构化, PDF文献解析.",
+  "sha256": "19661c1688bb0b408e04dd9d6b726fc8fc44eceacbb73e954906eb1829dfdc2d",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/CuiMuxuan/academic-codex-skills/b3b5fa531aaf/skills/pdf-docx-parsing-workflow/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "shared/reviewer-comment-action-plan-gate.md",
+      "sha256": "a415027331f6476fcdcb618ae85ddd9cc46a1a8396a979d173619d68941f25ad",
+      "source_git_blob_sha": "bdd90e94c3a5fcc509ae357d7a5fe5f9e32ef4bf",
+      "source_git_mode": "100644",
+      "bytes": 2151
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/agents/openai.yaml",
+      "sha256": "cf1f8228b4db3dd04306dab5b10200451bc16786c69bf954cc107fbe67424f69",
+      "source_git_blob_sha": "e96176588c180cbdbf9e62a8f58da3739b228391",
+      "source_git_mode": "100644",
+      "bytes": 316
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/references/docx-extraction-playbook.md",
+      "sha256": "8794b77fabf5d5dc8684991e43350c2977db8ecaa250df87f3807494214b2a9c",
+      "source_git_blob_sha": "33623170ff3a106cf3c5050f46da5969188ffbe1",
+      "source_git_mode": "100644",
+      "bytes": 1143
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/references/handoff-quality-gates.md",
+      "sha256": "6a3e5bf5d553ccc92839827bcb06837d6666599b469cd004b5890b7341107c36",
+      "source_git_blob_sha": "1ee6178a80046eacb753938a406b2d42bea6d991",
+      "source_git_mode": "100644",
+      "bytes": 1616
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/references/parser-selection.md",
+      "sha256": "70461f41bc041cd1dc2287c5f1d4f90daa2e158487be5e11e4d548dae620041c",
+      "source_git_blob_sha": "70859ba6b681331f7fdb40e9096ee123878bc02f",
+      "source_git_mode": "100644",
+      "bytes": 1182
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/references/pdf-extraction-playbook.md",
+      "sha256": "e1c531ea4c41026c93090060cb32c4eea0eca7029e2a7cc1fc33c3d0dd8f265c",
+      "source_git_blob_sha": "275ed275cc3c2948762ef98a2fccf0888c761e63",
+      "source_git_mode": "100644",
+      "bytes": 1001
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/references/structured-output-schema.md",
+      "sha256": "f6df64a868acb0ef3d80a29bfe514e01d497d6bb83df1dd62a7e2ce1ef2caafb",
+      "source_git_blob_sha": "43c5af83d839312ec6bf558e9297886df0857f03",
+      "source_git_mode": "100644",
+      "bytes": 2916
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/scripts/docx_inventory.py",
+      "sha256": "5bc6c7315fee50523bab7d70aa217a965204b8edbf46da8199469c1b27051142",
+      "source_git_blob_sha": "236ef08f62de9b7aa98b21477b981cffeaa79b19",
+      "source_git_mode": "100644",
+      "bytes": 4326
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/scripts/make_evidence_register.py",
+      "sha256": "b11ea348d637076d0d7562917784166f75ba52d5b1fd77935f772ef258789e50",
+      "source_git_blob_sha": "4a24162b45fd93072bd15a3a2383049127c275c0",
+      "source_git_mode": "100644",
+      "bytes": 1240
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/scripts/pdf_table_ocr_inventory.py",
+      "sha256": "087d1d18a49444642b0a7b1cab3990f8d873f71bab26a468a886386ca4293604",
+      "source_git_blob_sha": "2c5138b435aedf431f18db88ca08789de33e5dbc",
+      "source_git_mode": "100644",
+      "bytes": 9860
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/scripts/pdf_text_inventory.py",
+      "sha256": "b282fb7b012242184364f38c3201677638c23334dbad5e8737593fcc1cb2d8a4",
+      "source_git_blob_sha": "9fdc84ae53c714a6afd73323a90fe1fc53baccd9",
+      "source_git_mode": "100644",
+      "bytes": 2378
+    },
+    {
+      "source_path": "skills/pdf-docx-parsing-workflow/test-prompts.json",
+      "sha256": "b4c94db4ceb2ed34a07ea355bd3012c5e8eed5908eb1f1fb4fd7e9b8f0d22f1d",
+      "source_git_blob_sha": "059615ad256bc3b47c8133bef03a645b805667d2",
+      "source_git_mode": "100644",
+      "bytes": 1511
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

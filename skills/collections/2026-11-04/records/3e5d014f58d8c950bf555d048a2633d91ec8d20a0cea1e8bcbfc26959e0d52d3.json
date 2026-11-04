@@ -1,0 +1,45 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:font-features/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/font-features/SKILL.md",
+  "source_path": "font-features/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:23:02.625394+00:00",
+  "source_git_blob_sha": "fa4401f68c7fec98b73232c266dc144b7511d439",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "font-features",
+  "description": "This skill should be used when inspecting or applying advanced OpenType features of a font (woff2/otf/ttf) — ligatures, stylistic sets (ss01–ss20), character variants (cvXX), texture healing, slashed zero, tabular/oldstyle figures, fractions, small caps, case-sensitive forms — and generating the CSS to enable them. Interviews the user via cenno to pick features. Triggers on \"OpenType features\", \"font features\", \"stylistic sets\", \"ligatures\", \"texture healing\", \"tabular figures\", \"what can this font do\".",
+  "sha256": "7d11594ced445bcaa945fe4d7016651f5558f9292cc403469ac581b80f89b916",
+  "candidate_categories": [
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/font-features/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "font-features/scripts/otfeat.py",
+      "sha256": "eabbcb9783a57c2a1aa6405ea46ebf8152d56a89638c7f4c9a70f9424f48592e",
+      "source_git_blob_sha": "58223a09474f605221f9e800e22b2d736b8bb1e5",
+      "source_git_mode": "100755",
+      "bytes": 5373
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

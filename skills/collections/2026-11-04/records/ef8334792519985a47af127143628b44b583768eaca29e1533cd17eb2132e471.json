@@ -1,0 +1,53 @@
+{
+  "id": "rampstackco/claude-skills@9b90db257f7395fab76ff9bfcb808456709f6af3:dist/codex/.agents/skills/incident-response/SKILL.md",
+  "repository": "rampstackco/claude-skills",
+  "source_url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/dist/codex/.agents/skills/incident-response/SKILL.md",
+  "source_path": "dist/codex/.agents/skills/incident-response/SKILL.md",
+  "source_commit": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+  "retrieved_at": "2026-11-04T16:37:32.035999+00:00",
+  "source_git_blob_sha": "e1830dc3dbf4819c6964bcad66cd7327b3d13f4a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1032,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "incident-response",
+  "description": "Manage active production incidents through detection, triage, mitigation, communication, and resolution with structured roles and decision-making. Use this skill whenever the user has an active incident, a production issue, a service outage, a security incident, or needs to plan incident response procedures. Triggers on incident response, production incident, outage, service down, site down, P0, P1, severity, downtime, on-call, incident commander, status page, postmortem prep. Also triggers when something is actively broken in production and the user is figuring out what to do.",
+  "sha256": "d1bfd5b37583a1d0b0f8951f754a623abac35182210394b1540467a755e26269",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/rampstackco/claude-skills/9b90db257f73/dist/codex/.agents/skills/incident-response/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dist/codex/.agents/skills/incident-response/references/_claude-frontmatter-extras.yaml",
+      "sha256": "99e00fba58794503ead359c3acc4fc2f45009d59cdff95688e9efce509056587",
+      "source_git_blob_sha": "d53361ca2c737ee75fed070bbdef8ed83caa0175",
+      "source_git_mode": "100644",
+      "bytes": 381
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/incident-response/references/incident-playbook.md",
+      "sha256": "52615b122a79dfdf3f57258048f726f1ebe4588b58b2aaad56b169b8ad339c1c",
+      "source_git_blob_sha": "b960f45a4b9f5e508a05ec8d3fe78be5981f45e9",
+      "source_git_mode": "100644",
+      "bytes": 9180
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

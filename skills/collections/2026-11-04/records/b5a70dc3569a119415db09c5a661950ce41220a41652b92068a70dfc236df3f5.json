@@ -1,0 +1,46 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:confide/skills/anon/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/confide/skills/anon/SKILL.md",
+  "source_path": "confide/skills/anon/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:22:32.823758+00:00",
+  "source_git_blob_sha": "bf428cbbbc9845bef0c21e2800c1fcf27c66ec1b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "anon",
+  "description": "De-identify a session transcript (file or folder) by redacting PII LOCALLY before any sharing or cloud use. Produces a redacted GREEN copy with unique reserved-sentinel placeholders ([CONFIDE_PERSON_0001], [CONFIDE_EMAIL_0001], [CONFIDE_DATE_0002]...) plus a counts-only stats summary, and a local secret <name>.map.json (0600, gitignored) that enables confide:rehydrate to restore real values after a cloud analysis. Use when the user says \"anonymize this transcript\", \"redact PII\", \"de-identify session\", \"make safe to share\", \"strip personal data\", \"anonymize notes before sending to an LLM\", or points at a transcript/folder that should be scrubbed. Local-only by default — raw text never leaves the machine; the map is the only artifact with originals and stays local; nothing printed is PII; human review is still required before sharing.",
+  "sha256": "840e9f4302a81a540a2a46b9fe95412f4a7937fd13d1077c94fdcafb8021b622",
+  "candidate_categories": [
+    "profile",
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/confide/skills/anon/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "confide/skills/anon/scripts/anon.py",
+      "sha256": "2e482fb02d6cbbcc28a91315d53951490f9f59fdc16beb8d3a19a85fa2e17f51",
+      "source_git_blob_sha": "e7347fde6b1106d6403fa40d50defa6523b24ef2",
+      "source_git_mode": "100644",
+      "bytes": 12489
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

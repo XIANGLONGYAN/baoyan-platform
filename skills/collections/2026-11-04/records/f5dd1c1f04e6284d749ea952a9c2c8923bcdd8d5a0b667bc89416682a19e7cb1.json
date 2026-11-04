@@ -1,0 +1,97 @@
+{
+  "id": "lijigang/ljg-skills@76b5fb9b657f420287a421737a3a9778c9e53379:skills/ljg-paper/SKILL.md",
+  "repository": "lijigang/ljg-skills",
+  "source_url": "https://github.com/lijigang/ljg-skills/blob/76b5fb9b657f420287a421737a3a9778c9e53379/skills/ljg-paper/SKILL.md",
+  "source_path": "skills/ljg-paper/SKILL.md",
+  "source_commit": "76b5fb9b657f420287a421737a3a9778c9e53379",
+  "retrieved_at": "2026-11-04T16:10:06.692210+00:00",
+  "source_git_blob_sha": "0adb9e3267baf2425f09c3f6be9472253c5af911",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 7624,
+  "discovery_origins": [
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:research:论文阅读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ljg-paper",
+  "description": "Explain research papers to readers without a specialist background: what the paper studies, what the authors contribute, how the findings follow, and what the evidence does not establish. USE WHEN the user shares an arXiv link, paper URL, PDF, local paper, or paper title, or asks to read, explain, analyze, or understand a paper. Defaults to a saved Markdown note. NOT FOR reproduction, formal peer review, benchmark tables, or literature surveys.",
+  "sha256": "64f389643e711d0ef12ea7e490841c1d3cd0a7ad9ec8c067e9c98dcfc3b38986",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/lijigang/ljg-skills/76b5fb9b657f/skills/ljg-paper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ljg-paper/ReadingGuide.md",
+      "sha256": "cfadcb64e98daebbde7a03fbfd9cb6529bf8dda14815be564d5b46d3a4276c74",
+      "source_git_blob_sha": "0add31ca6d489a6be6e9164c6a3a217e5f8fd102",
+      "source_git_mode": "100644",
+      "bytes": 18083
+    },
+    {
+      "source_path": "skills/ljg-paper/evals/evals.json",
+      "sha256": "f482b2966860edd55131ec8f8c94c9c77845b6169e30198056433c37f06d3f6e",
+      "source_git_blob_sha": "d8aa3b335e863960591ffd44e167952b36c56fda",
+      "source_git_mode": "100644",
+      "bytes": 11972
+    },
+    {
+      "source_path": "skills/ljg-paper/evals/plain-language-pair.json",
+      "sha256": "450c211ac58e471b7d3aa1abb1d89c1be0c4cb8532354e9b9deaf8509d69422b",
+      "source_git_blob_sha": "523d778cca516a81310d69425739b1d0a79d1de5",
+      "source_git_mode": "100644",
+      "bytes": 23853
+    },
+    {
+      "source_path": "skills/ljg-paper/references/paper-map.md",
+      "sha256": "66bd044b26ae3cfd340055abc91f57da0bb2b25b2649889578900a927dd5539a",
+      "source_git_blob_sha": "0b4d3c2533b131c5ff18fd8c9e605ddc893e00ff",
+      "source_git_mode": "100644",
+      "bytes": 8945
+    },
+    {
+      "source_path": "skills/ljg-paper/references/template.org",
+      "sha256": "a5a5872fae845e95ade0836f523dfd56f43e91c3002f154dacaac569a69548a0",
+      "source_git_blob_sha": "4446301da2a56bd322074f4aa3a33b3cf3b5fa2c",
+      "source_git_mode": "100644",
+      "bytes": 2925
+    },
+    {
+      "source_path": "skills/ljg-paper/scripts/paper_map_compat.ts",
+      "sha256": "ca4ee070d4a2a8934adc32a89e388bbca3021763501b1294b698a9f5c522cb6c",
+      "source_git_blob_sha": "851e7e4a57496a9b2ee03f5405c52e0b9d3a1083",
+      "source_git_mode": "100644",
+      "bytes": 4414
+    },
+    {
+      "source_path": "skills/ljg-paper/scripts/validate_note.test.ts",
+      "sha256": "c4551535fb110cd945c8ba102b53beb98b28349e190cafcd01d5159d0bcc0a20",
+      "source_git_blob_sha": "97a69cfe52e5421a6b123fcb71500ffe3a4f6aa8",
+      "source_git_mode": "100644",
+      "bytes": 28481
+    },
+    {
+      "source_path": "skills/ljg-paper/scripts/validate_note.ts",
+      "sha256": "fbad7415aba4813f3f4e618508c46b6c61005efe33268f129fb2fbe09de9fcfb",
+      "source_git_blob_sha": "ee7c966291c964f70a30a3d105cf0000778d1cca",
+      "source_git_mode": "100644",
+      "bytes": 25306
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

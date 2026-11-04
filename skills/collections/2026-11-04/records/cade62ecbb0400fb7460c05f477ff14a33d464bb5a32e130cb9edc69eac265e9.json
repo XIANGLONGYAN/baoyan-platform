@@ -1,0 +1,102 @@
+{
+  "id": "fancyboi999/ai-engineering-from-scratch-zh@65c81837d6768d4036a3833f7494822fbb02d8f7:skills/lesson-screen/SKILL.md",
+  "repository": "fancyboi999/ai-engineering-from-scratch-zh",
+  "source_url": "https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/65c81837d6768d4036a3833f7494822fbb02d8f7/skills/lesson-screen/SKILL.md",
+  "source_path": "skills/lesson-screen/SKILL.md",
+  "source_commit": "65c81837d6768d4036a3833f7494822fbb02d8f7",
+  "retrieved_at": "2026-11-04T16:35:19.462735+00:00",
+  "source_git_blob_sha": "fef9b104408feec104a35a76eab852634bd7f671",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1315,
+  "discovery_origins": [
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lesson-screen",
+  "description": "课程导师在终端教学时，在旁边打开浏览器学习屏幕。展示课程已注册的图表、带真实数值的 代码执行过程和可点击的预测题。也可结合课程与宿主已安装的图表技能，为当前课程制作 蓝图、机制图、等距机器或 3D 模型。点击以事件形式返回导师。 触发短语：“打开学习屏幕”、“用图展示”、“用 3D 展示”、“画出架构”、“为这节课制作图表”， 或 \"open the lesson screen\", \"show me this visually\", \"show this in 3D\", \"draw the architecture\", \"visualize this lesson\", \"build a figure for this lesson\", \"lesson screen\"。",
+  "sha256": "cf3c3f764582421038fecf69daffc27da6ff6adaa37902f918c94c8d52606102",
+  "candidate_categories": [
+    "mentor",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/fancyboi999/ai-engineering-from-scratch-zh/65c81837d676/skills/lesson-screen/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lesson-screen/agents/openai.yaml",
+      "sha256": "c36f64c8734b08c4e1283b17d9ab27a6bc519d4d0e2be1de22862dad29951789",
+      "source_git_blob_sha": "fcc0e5df54556544e536761293029384c979d075",
+      "source_git_mode": "100644",
+      "bytes": 243
+    },
+    {
+      "source_path": "skills/lesson-screen/references/build.md",
+      "sha256": "05646b894006d43c613177049863afe7bf72ce99f4cf0875309febd38347b58c",
+      "source_git_blob_sha": "ead7763b3afac7f2e2cc4e8e63ae407ca9039971",
+      "source_git_mode": "100644",
+      "bytes": 6124
+    },
+    {
+      "source_path": "skills/lesson-screen/references/hosts.md",
+      "sha256": "342318cce7b91364b5e450b59c5d178688727339af372b8c96edaa03b076075e",
+      "source_git_blob_sha": "ad1dcb09e733bac738f0031fcc173e53dd5cf74e",
+      "source_git_mode": "100644",
+      "bytes": 2456
+    },
+    {
+      "source_path": "skills/lesson-screen/references/screens.md",
+      "sha256": "ca926891201df41c3fc3d82fe9cbbf72fa50d5c3d2fcce40f7ac3270daa7072e",
+      "source_git_blob_sha": "220ab4a9a33fdc801c80b9d5077002f56c4c92e2",
+      "source_git_mode": "100644",
+      "bytes": 6659
+    },
+    {
+      "source_path": "skills/lesson-screen/scripts/lesson-screen.mjs",
+      "sha256": "dc4309ba26a522dfa3cab20e049a8dd1f908fa19388f1fed832ba9feb50a433b",
+      "source_git_blob_sha": "a642800cbbff338812867498270bf8445d2733ac",
+      "source_git_mode": "100644",
+      "bytes": 50512
+    },
+    {
+      "source_path": "skills/lesson-screen/templates/frame.html",
+      "sha256": "845701749e91de750ce13932508bbe2f1c04fc7881700b6cfba907af2068cb17",
+      "source_git_blob_sha": "50b2ce84fa528b9a0de58557294c3cfd6f1fbb8b",
+      "source_git_mode": "100644",
+      "bytes": 11763
+    },
+    {
+      "source_path": "skills/lesson-screen/templates/helper.js",
+      "sha256": "e20d45775cd891a36f1e4baf4c38daa27aea89607c8e11bb2d41d26873111c4e",
+      "source_git_blob_sha": "4dd0fbac849d5de8d5707f774ffc91bd9ef58626",
+      "source_git_mode": "100644",
+      "bytes": 2507
+    },
+    {
+      "source_path": "skills/lesson-screen/templates/practice.html",
+      "sha256": "3f1ba2f3c1cb0fa8bd3e36c26ac3195fb49a2efa7f58b5369b706e15e58859bb",
+      "source_git_blob_sha": "5f00d926ab4eb3096a6093ce6eef5177c016d0a1",
+      "source_git_mode": "100644",
+      "bytes": 38779
+    },
+    {
+      "source_path": "skills/lesson-screen/templates/shell.html",
+      "sha256": "b1aa32378d3a959ccc00a955a4ba1dbbb854c32a8d91ab05be84f8762a67f8c3",
+      "source_git_blob_sha": "dbbbdd42987bfdbe01d003cd2eb8f17a4bf64c4b",
+      "source_git_mode": "100644",
+      "bytes": 11725
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

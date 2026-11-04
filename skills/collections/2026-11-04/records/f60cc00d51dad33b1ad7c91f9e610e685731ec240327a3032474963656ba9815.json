@@ -1,0 +1,192 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering-team/skills/incident-commander/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering-team/skills/incident-commander/SKILL.md",
+  "source_path": "engineering-team/skills/incident-commander/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:37:28.283637+00:00",
+  "source_git_blob_sha": "ca1d2ca53be9b3e9b6c4e3c8c0d279c026178ac5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "incident-commander",
+  "description": "Use when declaring or running a production incident or outage, or writing its post-incident review. Classifies severity with incident_classifier.py, rebuilds the timeline with timeline_reconstructor.py and drafts the PIR with pir_generator.py. Security incidents: incident-response.",
+  "sha256": "787488f09821732ec636e7e916e4809b39a53113e4e0f308cdd695ae8d4b50ea",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering-team/skills/incident-commander/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering-team/skills/incident-commander/README.md",
+      "sha256": "063366eee36c7a7943aa951e1289d257434c382a35bc66e3cabd83b961740fdd",
+      "source_git_blob_sha": "27fde44c735b9b880c7bfba5eb5917d5746d78fb",
+      "source_git_mode": "100644",
+      "bytes": 7541
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/assets/incident_report_template.md",
+      "sha256": "04e51d53ba2241e8df8514565bfc357ce8607215c1ea2ff7ed827d42a308c436",
+      "source_git_blob_sha": "6104d5d1568add0e70be7a86bebecdebbb54078c",
+      "source_git_mode": "100644",
+      "bytes": 4649
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/assets/runbook_template.md",
+      "sha256": "9a507ea76d9b4ad790a2693a2702cf718c7ad8f0ab424bd070cdca24c8997653",
+      "source_git_blob_sha": "8aa005df034608ee355d42e5c33445760319b3e7",
+      "source_git_mode": "100644",
+      "bytes": 9709
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/assets/sample_incident_classification.json",
+      "sha256": "94cb59201f0916eadb09528fd5a7ef020e26b3068526f6710e0f9bac958790e8",
+      "source_git_blob_sha": "00a767725d0e6ef4fb09d901078495ee67ab1345",
+      "source_git_mode": "100644",
+      "bytes": 610
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/assets/sample_incident_data.json",
+      "sha256": "85219460c0f7f0c92ba66b75e51ce3d78edc06d952a70df95dc8cc3ad510786e",
+      "source_git_blob_sha": "7dc667df72becb00ad8d7edca033a53b3c3bd969",
+      "source_git_mode": "100644",
+      "bytes": 11233
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/assets/sample_incident_pir_data.json",
+      "sha256": "a5c553fbeeb08d80de018b6a01b665778a810e9e8b2b072eda4c78244c3179ad",
+      "source_git_blob_sha": "c04749d870d27a53158d41d0fda8950592f4553e",
+      "source_git_mode": "100644",
+      "bytes": 3253
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/assets/sample_timeline_events.json",
+      "sha256": "1220c7dadccdb06869dd44e9ed96acc4e8e01221c15c5b7d55d49f2452a0e847",
+      "source_git_blob_sha": "18438daa995526e5110986cf3d4592586426d1b2",
+      "source_git_mode": "100644",
+      "bytes": 7766
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/assets/simple_incident.json",
+      "sha256": "387cddacb46aa73846a6201dfa858acdc3e84c250d0f601a134defacdbf08005",
+      "source_git_blob_sha": "b1af6a31cad545826bbd17a855bdf85f34d08fee",
+      "source_git_mode": "100644",
+      "bytes": 161
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/assets/simple_timeline_events.json",
+      "sha256": "c1245823b6de01900c25d4599c3c12e9d2d7d8d5b0eb853f415318735f67f7b0",
+      "source_git_blob_sha": "75b11260c00754c44433f56ed11c0e5d188c971d",
+      "source_git_mode": "100644",
+      "bytes": 734
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/expected_outputs/incident_classification_text_output.txt",
+      "sha256": "4c6699d2570dbf8e917466434410ad2e31347d28318803b701c7110f7f94bd17",
+      "source_git_blob_sha": "0182b8e4bdc7905e66b666dcd77abf76ced5031c",
+      "source_git_mode": "100644",
+      "bytes": 1557
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/expected_outputs/pir_markdown_output.md",
+      "sha256": "152824fa3d0b7a5fc0e6b2d55a6229e7bc3734d6fa74ea65616c6289edf482df",
+      "source_git_blob_sha": "c9f46ac31146e2302a171f2cfe7b037cd5683a3c",
+      "source_git_mode": "100644",
+      "bytes": 3302
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/expected_outputs/simple_incident_classification.txt",
+      "sha256": "52d1535ea77a2c1d5b817e1b64b6bc5856eced0f1682f48c152da2cd13394c9e",
+      "source_git_blob_sha": "75d747dfd611f6a80c46a84d27a2bcc694ca94fc",
+      "source_git_mode": "100644",
+      "bytes": 1373
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/expected_outputs/timeline_reconstruction_text_output.txt",
+      "sha256": "e57f7eaa732fa9e1351e6fd325b6cac70f786722d25e5de0caf5c58f8f582fc9",
+      "source_git_blob_sha": "f77240922edad3646fa5cb3a023085f21b06858c",
+      "source_git_mode": "100644",
+      "bytes": 3235
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/references/communication_templates.md",
+      "sha256": "330c38f4123f54ca9134b1e4256020642457158d7acecf852cbe34b323ecf815",
+      "source_git_blob_sha": "c3b370f4e1bea2378cb24e991b898f304f61b1f4",
+      "source_git_mode": "100644",
+      "bytes": 14928
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/references/incident-response-framework.md",
+      "sha256": "17331fc4e97da8fa4e42894505a10275f1f1e8b2f53d0b3e02d7ade696ac7c59",
+      "source_git_blob_sha": "45fe3b949b793c50e6d6dc3eaaa8b84300df9d74",
+      "source_git_mode": "100644",
+      "bytes": 26142
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/references/incident_severity_matrix.md",
+      "sha256": "6d2a809f678f7eaa2838e4b61873e1ef9f9c4edc5d40658a9fe5a6f1369561ae",
+      "source_git_blob_sha": "7ab12654849e936693d7f20b6aac0f534f1700c2",
+      "source_git_mode": "100644",
+      "bytes": 8952
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/references/rca_frameworks_guide.md",
+      "sha256": "3dc1ace4c047e996594853f8bfceb29416e883515ce15445690352a32ba2398e",
+      "source_git_blob_sha": "4c62fc86084c2cb459bc818a36b2abc5ad24a27f",
+      "source_git_mode": "100644",
+      "bytes": 15641
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/references/reference-information.md",
+      "sha256": "cde39119c79b44b6f15627efdf6226b8b939e45463fc5ac4e728814e2cc7b890",
+      "source_git_blob_sha": "b66a813fb5ca4636986163b99cd7f4aacc8c0948",
+      "source_git_mode": "100644",
+      "bytes": 6905
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/references/sla-management-guide.md",
+      "sha256": "2ad4c714b39ce72af695f7d6fff55bbf60df2619469532d9d6ab0f7160041136",
+      "source_git_blob_sha": "0b082cb7d51d834b1d8f6d4ca531c96fca57da0f",
+      "source_git_mode": "100644",
+      "bytes": 23537
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/scripts/incident_classifier.py",
+      "sha256": "d94bf849a3c68f7f59b872e4436221743f4be31c9dac3c1a0ebe0d9447edbbbd",
+      "source_git_blob_sha": "8814e99191776deeab16d78487c5a738f95507db",
+      "source_git_mode": "100644",
+      "bytes": 34889
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/scripts/pir_generator.py",
+      "sha256": "3b42b0051bf88f3b5e2a54cae37b796bec7db23c875ffdde2f6393aa4ffcb949",
+      "source_git_blob_sha": "ee31b9582eb54a32334e83a6addf6eb8b51f9fb4",
+      "source_git_mode": "100644",
+      "bytes": 69566
+    },
+    {
+      "source_path": "engineering-team/skills/incident-commander/scripts/timeline_reconstructor.py",
+      "sha256": "85537391a3fce47e5db96fb45fe4e50e2e97cf26cdcd8b1b12b6b7de7f9b4d24",
+      "source_git_blob_sha": "ec60c5bf9801a5fc6cd8d5d8a4efb04309d50bb2",
+      "source_git_mode": "100644",
+      "bytes": 40229
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

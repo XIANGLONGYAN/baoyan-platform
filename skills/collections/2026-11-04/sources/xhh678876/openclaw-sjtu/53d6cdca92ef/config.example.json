@@ -1,0 +1,55 @@
+{
+  "canvas_token": "YOUR_CANVAS_API_TOKEN",
+  "base_url": "https://oc.sjtu.edu.cn",
+  "canvas_default_profile": "student",
+  "canvas_profiles": {
+    "student": {
+      "token": "YOUR_STUDENT_CANVAS_TOKEN",
+      "base_url": "https://oc.sjtu.edu.cn"
+    },
+    "teacher": {
+      "token": "YOUR_TEACHER_CANVAS_TOKEN",
+      "base_url": "https://oc.sjtu.edu.cn"
+    }
+  },
+  "save_dir": "~/Downloads/Canvas课件",
+  "calendar_name": "Canvas作业",
+
+  "sjtu_username": "YOUR_JACCOUNT_USERNAME",
+  "sjtu_password": "YOUR_JACCOUNT_PASSWORD",
+
+  "_comment_jcourse": "选课社区(jCourse)开放API Key。登录 course.sjtu.plus → 个人中心 → API 密钥",
+  "jcourse_api_key": "YOUR_JCOURSE_API_KEY",
+
+  "_comment_dyweb": "传承交大(beta.share.dyweb.sjtu.cn) token。jAccount 登录后抓: python3 scripts/save_sjtu_cookies.py legacy",
+  "dyweb_token": "",
+
+  "course_sjtu_cookie": "",
+
+  "shuiyuan_user_api_key": "",
+  "shuiyuan_user_api_client_id": "",
+
+  "_comment_platforms": "以下字段由 scripts/auth/jaccount.py 自动登录后写入，不要手填",
+  "jaccount_username": "",
+  "jaccount_password": "",
+  "jaccount_cookies": {},
+  "phycai_cookies": {},
+  "i_sjtu_cookies": {},
+  "calendar_cookies": {},
+  "lcme_cookies": {},
+  "icourse_cookies": {},
+
+  "_comment_lcme": "lcme.sjtu.edu.cn/openlab 用独立账号（非 jAccount SSO）。如果密码同 jAccount 可以留空，会自动 fallback。否则填这里：",
+  "lcme_username": "",
+  "lcme_password": "",
+
+
+  "_comment_icourse_courses": "中国大学MOOC 课程列表。term_id 在课程 URL ?tid= 后",
+  "icourse_courses": [
+    {
+      "name": "示例课程",
+      "term_id": 1476751568,
+      "course_id": "SJTU-1449794172"
+    }
+  ]
+}

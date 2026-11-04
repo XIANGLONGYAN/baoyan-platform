@@ -4,7 +4,10 @@
   "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/writing-tools/alterlab-citation-mgmt/SKILL.md",
   "source_path": "skills/writing-tools/alterlab-citation-mgmt/SKILL.md",
   "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
-  "retrieved_at": "2026-11-04T14:23:36.093006+00:00",
+  "retrieved_at": "2026-11-04T15:27:39.150127+00:00",
+  "source_git_blob_sha": "93ec084e90233223bc132934998aa9b2ecd44f23",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 84,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -16,14 +19,15 @@
     "skills.sh:initial:resume:academic cv"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "skills/writing-tools/alterlab-citation-mgmt/scripts/format_bibtex.py",
-      "reason": "source_curl_exit_35"
+      "retrieved_at": "2026-11-04T14:23:36.093006+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "alterlab-citation-mgmt",
   "description": "Manages citations for academic research — searches Google Scholar and PubMed for papers, extracts complete metadata from DOIs, PMIDs, and arXiv IDs (CrossRef, doi.org content negotiation, NCBI E-utilities, arXiv API), validates BibTeX entries for required fields, format, and duplicates, and generates or cleans properly formatted BibTeX. Use when finding papers, converting DOIs to BibTeX, cleaning or deduplicating a .bib file, checking reference metadata in scientific writing, or building a bibliography. To prove that cited references actually exist or to flag fabricated or retracted citations prefer alterlab-citation-verifier; for Zotero library operations use alterlab-pyzotero. Part of the AlterLab Academic Skills suite.",
   "sha256": "7fb57a54dc87c749f4efb884377d7c40df7e6c92fbdc01ad903ce15f44b24442",
@@ -43,75 +47,139 @@
   "resource_files": [
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/assets/bibtex_template.bib",
-      "sha256": "bf03cc646e6bc6aaba85d632b8e25b26c2830419892f3c17a7d844805d3a721e"
+      "sha256": "bf03cc646e6bc6aaba85d632b8e25b26c2830419892f3c17a7d844805d3a721e",
+      "source_git_blob_sha": "fb6464f72e91a631ac1f54513843040c2013a6f0",
+      "source_git_mode": "100644",
+      "bytes": 9201
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/assets/citation_checklist.md",
-      "sha256": "305ff79e25b2654f1a5dc2163c03e7ab14e6c9578b1ea0f2d30f97195578d2c6"
+      "sha256": "305ff79e25b2654f1a5dc2163c03e7ab14e6c9578b1ea0f2d30f97195578d2c6",
+      "source_git_blob_sha": "f5a735cbf446f6b18c2ce10b9708690ec585591e",
+      "source_git_mode": "100644",
+      "bytes": 10348
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/evals/evals.json",
-      "sha256": "e20f33c1bfa03cb1698d7aafe0580d7e8bdcb08bbd44e4d75a7f44ddae327d5d"
+      "sha256": "e20f33c1bfa03cb1698d7aafe0580d7e8bdcb08bbd44e4d75a7f44ddae327d5d",
+      "source_git_blob_sha": "0f5f360f3ffe619ce140e2f8cb785914584c3dd9",
+      "source_git_mode": "100644",
+      "bytes": 5890
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/evals/fixtures/messy.bib",
-      "sha256": "5e6fa805fee51df7c0be4c5204b47e055d9f13f0f74e221d8e370cda8488e07c"
+      "sha256": "5e6fa805fee51df7c0be4c5204b47e055d9f13f0f74e221d8e370cda8488e07c",
+      "source_git_blob_sha": "5b8d5553dd75090ebec28c8a2ecf8c659c25c7f5",
+      "source_git_mode": "100644",
+      "bytes": 1199
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/evals/fixtures/references.bib",
-      "sha256": "3fc3c03c224453941850b33f00c9e3c06117425393dcbb34af12effb4a3aa055"
+      "sha256": "3fc3c03c224453941850b33f00c9e3c06117425393dcbb34af12effb4a3aa055",
+      "source_git_blob_sha": "0cb7e8a9ccef9c217e2bd53fee592328ca890ccd",
+      "source_git_mode": "100644",
+      "bytes": 1451
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/bibtex_formatting.md",
-      "sha256": "89fde5b4e04112ee62dcfe086780f000906681ec7b102c094c875c3656eaed6f"
+      "sha256": "89fde5b4e04112ee62dcfe086780f000906681ec7b102c094c875c3656eaed6f",
+      "source_git_blob_sha": "1fd22feb3b873eb3a3e0a2782e224bde0429d8c0",
+      "source_git_mode": "100644",
+      "bytes": 19286
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/citation_validation.md",
-      "sha256": "e6bd1a19834532e35b9dd529e08e00b45c476f4c72e10762c9b0a6ec7189d0cd"
+      "sha256": "e6bd1a19834532e35b9dd529e08e00b45c476f4c72e10762c9b0a6ec7189d0cd",
+      "source_git_blob_sha": "8bce9336850c73370eb8a1c6a40ee611be28b825",
+      "source_git_mode": "100644",
+      "bytes": 16215
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/example_workflows.md",
-      "sha256": "daf21062542fe2a39652f1ec6aa36af5156f65b95f5751c0d5ed503f50ff5b33"
+      "sha256": "daf21062542fe2a39652f1ec6aa36af5156f65b95f5751c0d5ed503f50ff5b33",
+      "source_git_blob_sha": "4ae4b30c088c92cbb67a8f44d3e5700cd647887a",
+      "source_git_mode": "100644",
+      "bytes": 4595
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/google_scholar_search.md",
-      "sha256": "494df9be29bebca6aa4d64ebc442e945b1aa934a4e58e47ae5422069ee3f86d4"
+      "sha256": "494df9be29bebca6aa4d64ebc442e945b1aa934a4e58e47ae5422069ee3f86d4",
+      "source_git_blob_sha": "d55dd8dd7bc9125925c5017e8b510ec6675960b4",
+      "source_git_mode": "100644",
+      "bytes": 17045
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/metadata_extraction.md",
-      "sha256": "dcff0b5320dffa03f58f2465ce80ed56b5e316cbbfd7d345408bc6aa6ca2791c"
+      "sha256": "dcff0b5320dffa03f58f2465ce80ed56b5e316cbbfd7d345408bc6aa6ca2791c",
+      "source_git_blob_sha": "7a91e0e46ac5be2c26a57477cdcecb425c1d858e",
+      "source_git_mode": "100644",
+      "bytes": 19342
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/pubmed_search.md",
-      "sha256": "f25e7adf200fee05f83e3434e1a08b6ec25d1ee2563a19325b94e443ff7cde59"
+      "sha256": "f25e7adf200fee05f83e3434e1a08b6ec25d1ee2563a19325b94e443ff7cde59",
+      "source_git_blob_sha": "5ea97bd2ec98933519d0825ca282fd365beeb3f9",
+      "source_git_mode": "100644",
+      "bytes": 17735
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/script_cli_reference.md",
-      "sha256": "91da51fc3ca133536e706a7d53e5a1d0eaa05d89673efb474dfcdb1eb96b5105"
+      "sha256": "91da51fc3ca133536e706a7d53e5a1d0eaa05d89673efb474dfcdb1eb96b5105",
+      "source_git_blob_sha": "904cc0334fea8dd1aade98074e67deec13c6f444",
+      "source_git_mode": "100644",
+      "bytes": 5089
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/search_strategy_reference.md",
-      "sha256": "3b29c40d2a7c09db07f289189aad3ba33338e7d0af8646c907b51114f84eeabd"
+      "sha256": "3b29c40d2a7c09db07f289189aad3ba33338e7d0af8646c907b51114f84eeabd",
+      "source_git_blob_sha": "a79b533677ea1b5ae4a4f9449b2d18cf49043b63",
+      "source_git_mode": "100644",
+      "bytes": 4844
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/doi_to_bibtex.py",
-      "sha256": "45dbdbc365e63c65dc7e32945186122dd1cd7cb003ca5fbe103876952b4d9171"
+      "sha256": "45dbdbc365e63c65dc7e32945186122dd1cd7cb003ca5fbe103876952b4d9171",
+      "source_git_blob_sha": "c0294e3dc15fa345782545250c65b23fc2310f7e",
+      "source_git_mode": "100644",
+      "bytes": 6299
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/extract_metadata.py",
-      "sha256": "2d9eb5033441175ddfc9077a0c5f343d4d8de186ed171de7cfbe99e8b3156ce6"
+      "sha256": "2d9eb5033441175ddfc9077a0c5f343d4d8de186ed171de7cfbe99e8b3156ce6",
+      "source_git_blob_sha": "521bb340003b52a29d9ae30826e8dec32df4037e",
+      "source_git_mode": "100644",
+      "bytes": 21426
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/format_bibtex.py",
+      "sha256": "a137c1a8253c1df43cdf4da193258c64bef22312b3ec708eeff6f45f4fae8425",
+      "source_git_blob_sha": "ddaab0919168cfeb722afd69d244c55fa16681c2",
+      "source_git_mode": "100644",
+      "bytes": 13424
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/search_google_scholar.py",
-      "sha256": "4ba851118596e316c809c5a089542112aa48bfe4d105ec5841d7ba528316798b"
+      "sha256": "4ba851118596e316c809c5a089542112aa48bfe4d105ec5841d7ba528316798b",
+      "source_git_blob_sha": "94a4e02b993922289a4148b1dd396f63062b3d8b",
+      "source_git_mode": "100644",
+      "bytes": 8982
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/search_pubmed.py",
-      "sha256": "5533733bc4edd0e203488a83c89c0200c4845f194e215fca0907220402eb6d97"
+      "sha256": "5533733bc4edd0e203488a83c89c0200c4845f194e215fca0907220402eb6d97",
+      "source_git_blob_sha": "3b307bc85fbdb8721f3b6173bc16b7f1e4e38ab6",
+      "source_git_mode": "100644",
+      "bytes": 12832
     },
     {
       "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/validate_citations.py",
-      "sha256": "ed65df0fbc507517664287c8a27d40d48ca314835f91b1fac794914a8a5e4618"
+      "sha256": "ed65df0fbc507517664287c8a27d40d48ca314835f91b1fac794914a8a5e4618",
+      "source_git_blob_sha": "b248f4c436dcef9eba0e803e0e50adba67e3fadf",
+      "source_git_mode": "100644",
+      "bytes": 17482
     }
-  ]
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

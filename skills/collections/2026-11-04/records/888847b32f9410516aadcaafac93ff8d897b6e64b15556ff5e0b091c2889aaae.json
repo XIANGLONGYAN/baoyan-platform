@@ -1,0 +1,52 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/unlimited-ocr/skills/unlimited-ocr-parse-document/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/unlimited-ocr/skills/unlimited-ocr-parse-document/SKILL.md",
+  "source_path": "plugins/unlimited-ocr/skills/unlimited-ocr-parse-document/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:36:40.627051+00:00",
+  "source_git_blob_sha": "588a3f120adc5b81408253bb62b7683903a23d1a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "unlimited-ocr-parse-document",
+  "description": "Parse an image, PDF, or directory into markdown with LaTeX formulas, HTML/markdown tables, and per-block layout bounding boxes, using baidu/Unlimited-OCR locally — free, offline, no API key, no upload quota. Runs on Apple Silicon via MLX (~2.4 s/image, ~5 GB) or an NVIDIA GPU via transformers. Use when transcribing scanned or image-based documents, extracting equations from a paper, converting a PDF to markdown, OCR-ing screenshots, or replacing a paid vision-API OCR call with a local one. TRIGGERS - unlimited-ocr, ocr this, ocr a pdf, extract text from image, transcribe document, pdf to markdown, document parsing, extract formulas, extract equations, latex from image, local ocr, offline ocr, scanned pdf, image to text, layout parsing, bounding boxes from document.",
+  "sha256": "45ccd02b58ff8de35f058ec3472f87abcbaf442b6e5d98bebea466478c50f6fc",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/unlimited-ocr/skills/unlimited-ocr-parse-document/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/unlimited-ocr/references/EMPIRICAL.md",
+      "sha256": "412a6f2bee756fbfc919a91ac240d762f64dd84ff3784d0a2eb74aea6d5ca439",
+      "source_git_blob_sha": "41e7913e8ce15552af004258988170f42fb91782",
+      "source_git_mode": "100644",
+      "bytes": 12696
+    },
+    {
+      "source_path": "plugins/unlimited-ocr/references/PITFALLS.md",
+      "sha256": "5b30f83b8f236f9d24b517b116cea3fec75999b1a6a90f275a5210e0d645cfbd",
+      "source_git_blob_sha": "bf0c539c860267695f91cb680867486a271a4a75",
+      "source_git_mode": "100644",
+      "bytes": 14359
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,61 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Evidence Insight/encori-api/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Evidence Insight/encori-api/SKILL.md",
+  "source_path": "scientific-skills/Evidence Insight/encori-api/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:19:44.444131+00:00",
+  "source_git_blob_sha": "2e6866508366b473740e71d6d33fbcc172c2dde8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "encori-api",
+  "description": "Access ENCORI (StarBase) database for miRNA-target, RNA-RNA, and other regulatory data. Invoke when user asks to search ENCORI or retrieve regulatory interactions.",
+  "sha256": "04657dfeca3319c396b8fef54b339bac351a491a869dd761d49a554506085ac4",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Evidence Insight/encori-api/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Evidence Insight/encori-api/encori-api_audit_result_v2.json",
+      "sha256": "6afd1076d243cd0abb1f905842c791ef93bfc61c1ec21e9d7e363c5bc2deab1b",
+      "source_git_blob_sha": "e8bc988c384291206206a9e67518d94023041d57",
+      "source_git_mode": "100644",
+      "bytes": 12099
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/encori-api/scripts/encori_client.py",
+      "sha256": "13d3c687da74972214174bcbd29f2c7103d634060d9c9fa029f4983b223093bf",
+      "source_git_blob_sha": "4a872c5397ecf2a8687f18a071ff502c7cdbf326",
+      "source_git_mode": "100644",
+      "bytes": 8162
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/encori-api/scripts/validate_skill.py",
+      "sha256": "7d717cda0a1829aff8ec0e62e5e5b7d9efd953686f4cf847791d829b84e255cb",
+      "source_git_blob_sha": "6eaa9aad4bb46ed42c5c0bbaeee7072c9253caa6",
+      "source_git_mode": "100644",
+      "bytes": 679
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

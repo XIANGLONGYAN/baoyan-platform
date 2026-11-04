@@ -1,0 +1,76 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/perplexity-search/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/perplexity-search/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/perplexity-search/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:17:42.184663+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "perplexity-search",
+  "description": "Perform AI-powered web searches with real-time information using Perplexity models via LiteLLM and OpenRouter. This skill should be used when conducting web searches for current information, finding recent scientific literature, getting grounded answers with source citations, or accessing information beyond the model's knowledge cutoff. Provides access to multiple Perplexity models including Sonar Pro, Sonar Pro Search (advanced agentic search), and Sonar Reasoning Pro through a single OpenRouter API key.",
+  "sha256": "ea97eabf22434e39502610b5324cd9215dfb31c2aaba9d890f341dc56e82af26",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/perplexity-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/perplexity-search/assets/.env.example",
+      "sha256": "9fb7596fc3cb834d9f4115d4bd3626d1c951f437f80549520596877f4b3d3c2b"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/perplexity-search/references/model_comparison.md",
+      "sha256": "6460684e6d6eb9d3ee50b837c85494bafce35a56d6cc687d2185d0b7d2ee9237"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/perplexity-search/references/openrouter_setup.md",
+      "sha256": "fc4baf4a7987b857ea6fa61f734a938f995ea7a87d12bd1aa51de7b23d12fa13"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/perplexity-search/references/search_strategies.md",
+      "sha256": "138cc4c440d92ec173aacc1c14da4d71412b39afac16fc57289dc812e61e7099"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/perplexity-search/scripts/perplexity_search.py",
+      "sha256": "83c574ba893d052494483fe78972830d27eff99f80ef192e7831903ceb78c7c8"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/perplexity-search/scripts/setup_env.py",
+      "sha256": "b3f4e9033b2b5cc99bfbfe9b79069bf6ab0e19536002ad03ade2d372b3c4bb2e"
+    }
+  ],
+  "source_git_blob_sha": "f317be197e6acd89d30ab6d57fbd3d6d4fba1db3",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

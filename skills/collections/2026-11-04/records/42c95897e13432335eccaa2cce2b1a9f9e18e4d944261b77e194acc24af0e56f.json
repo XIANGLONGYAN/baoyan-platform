@@ -1,0 +1,320 @@
+{
+  "id": "houjallen/agent-skills@87c8a02a789bf6e1acb04406f69b960e16366bbc:skills/tools/eas-pptx/SKILL.md",
+  "repository": "houjallen/agent-skills",
+  "source_url": "https://github.com/houjallen/agent-skills/blob/87c8a02a789bf6e1acb04406f69b960e16366bbc/skills/tools/eas-pptx/SKILL.md",
+  "source_path": "skills/tools/eas-pptx/SKILL.md",
+  "source_commit": "87c8a02a789bf6e1acb04406f69b960e16366bbc",
+  "retrieved_at": "2026-11-04T15:30:33.529952+00:00",
+  "source_git_blob_sha": "72b175649482224eef653083b71eb691dde4d939",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:profile:简历解析",
+    "skills.sh:initial:research:文献综述",
+    "skills.sh:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "eas-pptx",
+  "description": "该技能应在 Agent 需要生成、编辑或分析 PowerPoint 演示文稿（.pptx）时使用，覆盖三条路径：CREATE（用 PptxGenJS + 18 配色 × 4 风格 × 5 页面类型设计资产生成）、EDIT（XML unpack/edit/pack 修改既有模板）、READ（markitdown 抽取文本分析）；含 Layout QA + Content QA 双层校验与布局安全规则。触发短语：PPT、PPTX、PowerPoint、presentation、slide、deck、slides、演示文稿、幻灯片。不适用：纯数据可视化（走 eas-xlsx + chart）/ 静态设计稿（走 eas-pdf）/ Word 文档（走 eas-docx）。",
+  "sha256": "e5a2e8e0c0809682811d689e936eb3285e202a55ec9acacfb15ffdfc010adac3",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/houjallen/agent-skills/87c8a02a789b/skills/tools/eas-pptx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/charts.csv",
+      "sha256": "77d32cf4d9e78f80795baf391e1cc8f9ee137351aab29ca682938ec9d8ebe7e4",
+      "source_git_blob_sha": "9463c37dc4ce4272b41269f59c8fc768305f3fc5",
+      "source_git_mode": "100644",
+      "bytes": 7628
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/colors.csv",
+      "sha256": "19a74a1fe858f92dc9213553bb6b8326b7f32dc6bfc0857668e2b4da32322f8a",
+      "source_git_blob_sha": "a1878457a496fca8ad3362a505e45c9011ade3df",
+      "source_git_mode": "100644",
+      "bytes": 9616
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/icons.csv",
+      "sha256": "351fe61ba45b8146c66de6ea7d67297654639d79a94f537b4d0bad570058c28f",
+      "source_git_blob_sha": "a85e97f8418783953f86ab13de513e2a5261d1c6",
+      "source_git_mode": "100644",
+      "bytes": 13384
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/landing.csv",
+      "sha256": "51021dbadc40b0305c42f80c270eb515420440afe9f3482dfd048dc2475dbfbd",
+      "source_git_blob_sha": "dd2e775fe1b901aad031301e51742527ea185ca3",
+      "source_git_mode": "100644",
+      "bytes": 14362
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/products.csv",
+      "sha256": "6f9c9be6fdb53a415af273dac6221e87a418d1600da2ee39f974b997e880050e",
+      "source_git_blob_sha": "6ff9ba43322fb952b36e5b47a8a3d90ff1df5316",
+      "source_git_mode": "100644",
+      "bytes": 29694
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/react-performance.csv",
+      "sha256": "904c8afcda229629545912dde0e8ac37503757131f0169f80b016f1f58c4fd3f",
+      "source_git_blob_sha": "671465f29ce8d1b12e1576ab81c7b610161f2f6d",
+      "source_git_mode": "100644",
+      "bytes": 14822
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/astro.csv",
+      "sha256": "ad18dae3ab6d148d37d144592df80dc1825b6c9e86d9d2d68fdda77434206a37",
+      "source_git_blob_sha": "cacba81c96005b527b55bdb56e37d69bd616ca54",
+      "source_git_mode": "100644",
+      "bytes": 11868
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/flutter.csv",
+      "sha256": "fe36d404c799781e8ba6e9a8179b45799ed5126a545528550cd2eb0f2346e8c5",
+      "source_git_blob_sha": "b8dfd0d696bdb885184c271feb0d8722f7d7c655",
+      "source_git_mode": "100644",
+      "bytes": 10416
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/html-tailwind.csv",
+      "sha256": "7aef38e75c53559470afcfa91580a9917ca8b7dbf8b92110389e23e93703ac52",
+      "source_git_blob_sha": "51ff57a6808b199e664eda22fbd7736d827d9a9a",
+      "source_git_mode": "100644",
+      "bytes": 11305
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/jetpack-compose.csv",
+      "sha256": "6c8fd4b0391c342c12b0af15610cd5becbeccaef0bbe8dcfc01d928c3195d93e",
+      "source_git_blob_sha": "971ff9e3074c9a1a414b1a7e69745f286291d3f6",
+      "source_git_mode": "100644",
+      "bytes": 8195
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/nextjs.csv",
+      "sha256": "e828ccc04843742f52f545a068e8a9ab0d2b97c0e771f7e93bf0cef74da05554",
+      "source_git_blob_sha": "8762161a982279b2bdaad86860d10f0afbfeb13f",
+      "source_git_mode": "100644",
+      "bytes": 12493
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/nuxt-ui.csv",
+      "sha256": "05d6e74501b2b6a636faed32450622759f49a5bcafad971f5f4e7eba0eb7be71",
+      "source_git_blob_sha": "7146e84836c504d4374a9b1cace3262b771a2956",
+      "source_git_mode": "100644",
+      "bytes": 14010
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/nuxtjs.csv",
+      "sha256": "f7a3f2d9542856d00199f85c6c023b7c284cc698e2e6e12d61afce2edacb24d6",
+      "source_git_blob_sha": "c275d0de8c6a06a06f8439be017af660fefe91bb",
+      "source_git_mode": "100644",
+      "bytes": 16539
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/react-native.csv",
+      "sha256": "077aefc81d194895ecf7936b3ed298b978e36961f183e3a275f8acda19b5f621",
+      "source_git_blob_sha": "d951315fd326d2078a1c8402c1d8d05eaf6cb5ae",
+      "source_git_mode": "100644",
+      "bytes": 9983
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/react.csv",
+      "sha256": "e5624ab41d33427d88e41d07581ce4eca59b37b36ab72a6ad43a9c8e2d0a1c72",
+      "source_git_blob_sha": "9f891f4ab9cc8362b22f919f1dcae5b9853fc9bf",
+      "source_git_mode": "100644",
+      "bytes": 12962
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/shadcn.csv",
+      "sha256": "395c2e415ef6f48a474acccdc8eb2c7258a6ed751a5037ba171a2d8823e02ded",
+      "source_git_blob_sha": "fb86e8d1c135aa384df284f216c3db9c5187ae57",
+      "source_git_mode": "100644",
+      "bytes": 15921
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/svelte.csv",
+      "sha256": "71af52d64f266c88070b91dbbaa900c2f8074b6baae9f35eaea6ba9cec6fd803",
+      "source_git_blob_sha": "39b6d2e4404cca19d2afe86529597638e6752d2e",
+      "source_git_mode": "100644",
+      "bytes": 11009
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/swiftui.csv",
+      "sha256": "c9c2d2510f8e66281a2514e8dd0125a6b653b9ef53a71281b5e7dfe003d5b569",
+      "source_git_blob_sha": "1009d75ccdac6eb667ee141285908a249e82fb50",
+      "source_git_mode": "100644",
+      "bytes": 10821
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/stacks/vue.csv",
+      "sha256": "c2724915d3c11cd67263f25896cff721f787a0fdd8326002d31e9f5806dfd8f8",
+      "source_git_blob_sha": "86b05cffdcd30abedf357e21ddf0fe51baed541f",
+      "source_git_mode": "100644",
+      "bytes": 11006
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/styles.csv",
+      "sha256": "663ac9775e6f5b874b32d930fa0951591c45e39cde8ac7033278f42a0881c037",
+      "source_git_blob_sha": "1c1114e66160c2fd2bd49999863040289d8152d6",
+      "source_git_mode": "100644",
+      "bytes": 96485
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/typography.csv",
+      "sha256": "64695e05ac335ba534aff396c4ba9241c642f80ea53b424251d2669b71c4772b",
+      "source_git_blob_sha": "e70112102e615cc24688525aefed83ef547bded3",
+      "source_git_mode": "100644",
+      "bytes": 31877
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/ui-reasoning.csv",
+      "sha256": "58fc52fff69f62709f8c7dd460de6f6693699ea820f24287f3301a427c2b554e",
+      "source_git_blob_sha": "4553ddd27f677afcdde3dfb07377f19eadc4a8f4",
+      "source_git_mode": "100644",
+      "bytes": 31071
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/ux-guidelines.csv",
+      "sha256": "e01943c433b2cad3040f19389b3b0455673758a569b7a927b5bedf65c989cb96",
+      "source_git_blob_sha": "49f89c9d0c8b1305b80ac010a36780a8169d65cc",
+      "source_git_mode": "100644",
+      "bytes": 18667
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-data/web-interface.csv",
+      "sha256": "10bfc24e09a6a15db8309e6ef9b6881e1d4af97dffb7c99418aefb8e30df7d54",
+      "source_git_blob_sha": "4713aadc133ff853263f5e598343e35b01c0c78e",
+      "source_git_mode": "100644",
+      "bytes": 7472
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/design-system.md",
+      "sha256": "e2c631f847eb2373527ed0f7d094776f47c1a9011b2ccb3841792ba8d48a2ef6",
+      "source_git_blob_sha": "2905c88969b0649f5f09ae0b6c9afffbd7f0e149",
+      "source_git_mode": "100644",
+      "bytes": 20925
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/editing.md",
+      "sha256": "378c39a3b09c95f44ab37038abdc5ee54979ae2d92d678b27bd134b69289b782",
+      "source_git_blob_sha": "cb5577c8a07db4dc4f8f33cd83f6855e75537506",
+      "source_git_mode": "100644",
+      "bytes": 6631
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/pitfalls.md",
+      "sha256": "71ab24f3165814d0bb59931512e979253122526d145ad0b74393d5266849ddc8",
+      "source_git_blob_sha": "cc7804408220e13b81e6ee5ad4cf6b086df8d4d0",
+      "source_git_mode": "100644",
+      "bytes": 3851
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/pptxgenjs.md",
+      "sha256": "0c2aa4492fc46ab1ad09703f004b42299c4299d614fe16b383accdd86b3c80dd",
+      "source_git_blob_sha": "bd2b1d9d909af42af115731f57dd2e46e980ae99",
+      "source_git_mode": "100644",
+      "bytes": 13502
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/references/slide-types.md",
+      "sha256": "2b426a8d4d8f0e97189ea5479370648b8b3d4c6c2ed12ab17fde3617a6709aff",
+      "source_git_blob_sha": "7c36d18b912e25173adf5a38b6302057ec11e3da",
+      "source_git_mode": "100644",
+      "bytes": 16669
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/add_slide.py",
+      "sha256": "7f43c22b56ddd3099aa1ca82b54d129aecae64b414c41ec8037dfc3038f54ab0",
+      "source_git_blob_sha": "e56d639585f0eec2496db816410ce791d9ff621e",
+      "source_git_mode": "100644",
+      "bytes": 8118
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/clean.py",
+      "sha256": "62b8ac7e53ef09ef5def10927654962ec2d8074e0611f65d809b732c822f7655",
+      "source_git_blob_sha": "068e80eaa2837e8289866cee2502c7fb462b7628",
+      "source_git_mode": "100644",
+      "bytes": 14262
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/design/core.py",
+      "sha256": "f85720a21c94fe5d5e8ae537927d8d3eeac9ed6a6e4b5a9708a395e5501ccdce",
+      "source_git_blob_sha": "784a08d977173b53e3846afbbcdf91f68bd29901",
+      "source_git_mode": "100644",
+      "bytes": 10234
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/design/design_system.py",
+      "sha256": "4da1d341f3c7749df51b51db4a543a48a427c3c746eb0e9882a1ab86acf3bb54",
+      "source_git_blob_sha": "209de207333b58bfe44368d380caa7fe5bf02129",
+      "source_git_mode": "100644",
+      "bytes": 43614
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/design/search.py",
+      "sha256": "066a4ce23a6b65e2a92cff0b9e9c78659a7d04ba285a3ec7726c2c8cff44dc22",
+      "source_git_blob_sha": "5479a46bc9d1f76a4ab3b607d1644225c366d41c",
+      "source_git_mode": "100644",
+      "bytes": 5370
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/fix_pptx.py",
+      "sha256": "d697e120bfe8389123eac5c9c72b60143d486c6bc9c041c21cce6406b7f5bfb6",
+      "source_git_blob_sha": "611c45bbdae82067691fdd51b81f8a138dced43f",
+      "source_git_mode": "100644",
+      "bytes": 1617
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/pack.py",
+      "sha256": "2944da855d5470147d6b81acc4ea9679f3cf65394b80ff5de1d8cb8993f310d9",
+      "source_git_blob_sha": "2be5640906d4796044d8e388055c716a687cdea9",
+      "source_git_mode": "100644",
+      "bytes": 4648
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/test_validate_layout.py",
+      "sha256": "299edfaa3714be98344b208164dd64c74a9113dbb9779db350d98ee4b9ffdbc8",
+      "source_git_blob_sha": "45ac6125b4abaf46e45cfaa2849bc1e28c2b8a3e",
+      "source_git_mode": "100644",
+      "bytes": 134145
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/thumbnail.py",
+      "sha256": "2b8be4420e3c77c95960722430ddd1b03c46693cec7c5033c7ee31319ef99ca8",
+      "source_git_blob_sha": "70f2fda7e8af7f33b8434152c19ec097f8ac075c",
+      "source_git_mode": "100644",
+      "bytes": 9945
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/unpack.py",
+      "sha256": "c0844130fd5216883d4a6967cf2d764b558ef74ff1fd76035c1e1f9705585067",
+      "source_git_blob_sha": "99d6d2e9cf4f543935037f98453ef318622346f2",
+      "source_git_mode": "100644",
+      "bytes": 2591
+    },
+    {
+      "source_path": "skills/tools/eas-pptx/scripts/validate_layout.py",
+      "sha256": "6cf409580e8f88fdc352ad56f3958e7104a01c829fc717a7f40cb87aee724b1e",
+      "source_git_blob_sha": "4382617c5f060556b53b307da7fc38f193b61530",
+      "source_git_mode": "100644",
+      "bytes": 111335
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

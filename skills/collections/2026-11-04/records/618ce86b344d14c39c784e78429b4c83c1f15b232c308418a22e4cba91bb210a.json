@@ -1,0 +1,50 @@
+{
+  "id": "ZLHad/agent-skills@d1af98cecf6ed14a69e402e0ede6fa93681206bb:claude-code-skills/zotero-citation/SKILL.md",
+  "repository": "ZLHad/agent-skills",
+  "source_url": "https://github.com/ZLHad/agent-skills/blob/d1af98cecf6ed14a69e402e0ede6fa93681206bb/claude-code-skills/zotero-citation/SKILL.md",
+  "source_path": "claude-code-skills/zotero-citation/SKILL.md",
+  "source_commit": "d1af98cecf6ed14a69e402e0ede6fa93681206bb",
+  "retrieved_at": "2026-11-04T16:11:51.658060+00:00",
+  "source_git_blob_sha": "de5f76bf7c219247919e2bcc2ca1c2a3d61b06e9",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "zotero-citation",
+  "description": "Zotero 文献引用工作流助手。通过 Zotero 本地 API 读取文献库，为用户指定的文字段落或论文全文自动匹配参考文献，生成规范格式的 Reference。当用户需要\"引用文献\"、\"分配参考文献\"、\"从 Zotero 选文献\"、\"生成 Reference 列表\"、\"匹配引用位置\"、\"添加参考文献\"、\"给这段话配引用\"、\"帮我找合适的参考文献\"时触发。也适用于查询 Zotero 文献库、获取文献元数据、或管理论文 citation 的场景。",
+  "sha256": "505c8de206d3e39ebea67ddde8ed087e9032b060ffb9751c1bee200c73a12955",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ZLHad/agent-skills/d1af98cecf6e/claude-code-skills/zotero-citation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "claude-code-skills/zotero-citation/README.md",
+      "sha256": "3bbd2d26ea0808bc94731f60f03972630fcfb9273a17671e0d9e9005503da1e1",
+      "source_git_blob_sha": "90c5bdc91a9f7489039b541f031ddcca7f02c61c",
+      "source_git_mode": "100644",
+      "bytes": 2253
+    },
+    {
+      "source_path": "claude-code-skills/zotero-citation/references/zotero-api-reference.md",
+      "sha256": "e9d1601cc2f48b651fae59b66aab48aa2d755155edf5c2bde964b980a116a93e",
+      "source_git_blob_sha": "f924b46cea8c729e1fd65ee6b142babd726e54d2",
+      "source_git_mode": "100644",
+      "bytes": 6064
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

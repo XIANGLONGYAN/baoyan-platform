@@ -1,0 +1,60 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-academic-polish/sub-skills/paper-write-zh/references/literature-search/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-academic-polish/sub-skills/paper-write-zh/references/literature-search/SKILL.md",
+  "source_path": "skills/doubao-academic-polish/sub-skills/paper-write-zh/references/literature-search/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T15:09:29.659759+00:00",
+  "source_git_blob_sha": "0965d757619435ffb0f16840b8cc19a96a2a8afa",
+  "source_git_mode": "100644",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-search",
+  "description": "文献检索与真实引用获取参考（中文知网/CNKI 强制门控+英文文献池阈值）。当需要中文文献、知网/CNKI 检索、GB/T 7714 参考文献、中文引用真实性核验或补全导出时优先使用。必须显式触发 browser-task 进知网检索并导出引用，不可用则由用户手动回填；拿到页面可见元数据、来源链接或可核验回填后才能写中文引用，绝不假装打开知网或凭记忆编造文献。英文文献池阈值与获取层级也在此参考。",
+  "sha256": "d9cb1127a6435e5bcc4644b02634721d3d5c2e5a6a6d60eae816efb8ad2d32c4",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/doubao-academic-polish/sub-skills/paper-write-zh/references/literature-review/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-academic-polish/sub-skills/paper-write-zh/references/literature-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-academic-polish/sub-skills/paper-write-zh/references/literature-search/references/citation-formats.md",
+      "sha256": "a633ad83d341bf875cad684e6b4396121c43179d54fda0054c377fff6f5e92f4",
+      "source_git_blob_sha": "c37c1158f259e402c7720b8e94b5cffc845a7678",
+      "source_git_mode": "100644",
+      "bytes": 3396
+    },
+    {
+      "source_path": "skills/doubao-academic-polish/sub-skills/paper-write-zh/references/literature-search/references/cnki-faq.md",
+      "sha256": "fb8fa24de1c9650924b25854c2a38b32751a12d8485e35133a8e020037dadf5c",
+      "source_git_blob_sha": "14811669db236ec6ad095f239439280e095a0b91",
+      "source_git_mode": "100644",
+      "bytes": 5650
+    },
+    {
+      "source_path": "skills/doubao-academic-polish/sub-skills/paper-write-zh/references/literature-search/references/cnki-selectors.md",
+      "sha256": "439818021880a8df6b615841221ed5e7782c531fb00725648b81710a55ef6fcb",
+      "source_git_blob_sha": "3a23220e05e516a2ac841b29b03e9bd1cdd07cf6",
+      "source_git_mode": "100644",
+      "bytes": 3565
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

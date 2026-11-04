@@ -1,0 +1,63 @@
+{
+  "id": "wanshuiyin/Auto-claude-code-research-in-sleep@f76ec8d6b77792e2242cca049e08d0cbb7d54e19:skills/skills-codex/render-html/SKILL.md",
+  "repository": "wanshuiyin/Auto-claude-code-research-in-sleep",
+  "source_url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/f76ec8d6b77792e2242cca049e08d0cbb7d54e19/skills/skills-codex/render-html/SKILL.md",
+  "source_path": "skills/skills-codex/render-html/SKILL.md",
+  "source_commit": "f76ec8d6b77792e2242cca049e08d0cbb7d54e19",
+  "retrieved_at": "2026-11-04T14:48:41.532019+00:00",
+  "stars_at_collection": 18628,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:面试",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "render-html",
+  "description": "Render an ARIS Markdown / JSON artifact (IDEA_REPORT, AUTO_REVIEW, KILL_ARGUMENT, PAPER_PLAN, research-wiki state, etc.) into a single-file HTML view designed for human reading. Use when the user says \\\"渲染 HTML\\\", \\\"出一份 HTML 报告\\\", \\\"render html\\\", \\\"make this readable\\\", \\\"export to html\\\", or wants a polished web-rendered view of a Markdown artifact.",
+  "sha256": "13b96aee8d05acd637d32b6806a83c93392ea198d7eb338419afcb54cd02610b",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/skills-codex/render-html/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/wanshuiyin/Auto-claude-code-research-in-sleep/f76ec8d6b777/skills/skills-codex/render-html/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills-codex/render-html/scripts/render_html.py",
+      "sha256": "25d04ffbb1c2d4de61c4016578390477080168275a093d3569a43e14758e5694"
+    },
+    {
+      "source_path": "skills/skills-codex/render-html/scripts/templates/academic.html",
+      "sha256": "0ce224f68f320252e05696bc865050b3794d8e8c6f7163f17c663b4e6814a545"
+    },
+    {
+      "source_path": "skills/skills-codex/render-html/scripts/templates/dashboard.html",
+      "sha256": "156e0825a131279debe55d1b91d7aa7c5f85e755458414932110687c9c3b3779"
+    },
+    {
+      "source_path": "skills/skills-codex/shared-references/reviewer-backends.md",
+      "sha256": "e0aea16315faaec6ea468272aed7bf9d4a1b1d5261302a8ba357a9dce7bd9c33"
+    },
+    {
+      "source_path": "skills/skills-codex/shared-references/reviewer-routing.md",
+      "sha256": "b0ce923454caf49e22742ae4de0bd9847e6f0a4d3c9ca95a1b48288cc1ea6619"
+    }
+  ],
+  "source_git_blob_sha": "3e733c6c111acd8f6b590f2b522dbab460e5015b",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

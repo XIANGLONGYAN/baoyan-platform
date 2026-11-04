@@ -1,0 +1,47 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/checkpoint/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/checkpoint/SKILL.md",
+  "source_path": ".claude/skills/checkpoint/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:35:34.592181+00:00",
+  "source_git_blob_sha": "d635433e93cae7006ead91c62c5381d3c1af7409",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "checkpoint",
+  "description": "Save a structured state snapshot before stopping or handing off. Captures the active plan, recent decisions, file pointers (with line numbers), open questions, and the next 1–3 actions into a checkpoint file under `quality_reports/checkpoints/`. Optionally proposes `[LEARN]` entries to add to MEMORY.md. Use when user says \"checkpoint\", \"save state\", \"snapshot before I stop\", \"where am I\", \"wrap up the session for handoff\", or before a long break / model switch / collaborator handoff. Companion to (NOT replacement for) the narrative session-log workflow.",
+  "sha256": "3a8bf95080a5f4bdf4dee2b518d3b98d257d3b0d0784b6c00dd28b646670a91b",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/checkpoint/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/hooks/session-handoff.py",
+      "sha256": "b3fd4fb8e27e853465d12b2e9acbd9afb3b2f7f274508595a08d9ce349353ee9",
+      "source_git_blob_sha": "1d14add36472da04d38fd9fcc34f88269105859e",
+      "source_git_mode": "100644",
+      "bytes": 7118
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

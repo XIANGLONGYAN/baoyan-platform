@@ -1,0 +1,54 @@
+{
+  "id": "anthropics/knowledge-work-plugins@d900840716eb262e1feb17c6f4406c9ce0e06bcf:small-business/skills/close-month/SKILL.md",
+  "repository": "anthropics/knowledge-work-plugins",
+  "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/d900840716eb262e1feb17c6f4406c9ce0e06bcf/small-business/skills/close-month/SKILL.md",
+  "source_path": "small-business/skills/close-month/SKILL.md",
+  "source_commit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
+  "retrieved_at": "2026-11-04T15:48:55.943149+00:00",
+  "source_git_blob_sha": "6245b515059a8630e05e36bb3c7445b5e73c1e11",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 34687,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "close-month",
+  "description": "Closes the books and turns them into a decision as a three-link chain — month-end-prep reconciles the ledger against every connected payment processor and writes the P&L narrative, cash-flow-snapshot then refreshes the 30/60/90-day forecast off the newly closed numbers rather than raw ones, and report-builder publishes and distributes the close packet. Requires a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) and uses Gusto, PayPal, Ramp, Shopify, Square, and Stripe when connected, falling back to statement or CSV uploads. Trigger on \"close the month,\" \"month-end,\" \"close the books,\" \"reconcile,\" \"send the close packet to my accountant,\" or when the owner asks why revenue or margin moved last month. An owner who wants only the reconciliation and its flags, with no forecast refresh and no packet distribution, routes to month-end-prep directly.",
+  "sha256": "3a101d7ad1c26336bd18c267896911354f9342fe41996ecbca911b9599509986",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/anthropics/knowledge-work-plugins/d900840716eb/small-business/skills/close-month/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "small-business/shared/artifact-style.md",
+      "sha256": "fd691d1e07b7e77a0fae64f4ff2c628bb9b2f2aae21029b15215e038e58ed0f5",
+      "source_git_blob_sha": "ffc0c2ffa56b416b163634cd8287a994469c2f1d",
+      "source_git_mode": "100644",
+      "bytes": 15320
+    },
+    {
+      "source_path": "small-business/shared/connector-neutrality.md",
+      "sha256": "9d533c0e0f54a20e9b3b650d293dc66f6f51d10bdb523dd700bb61ae34a35cb2",
+      "source_git_blob_sha": "4253240265f8ed7383d2038ea0e4bae64a0f3a69",
+      "source_git_mode": "100644",
+      "bytes": 7534
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

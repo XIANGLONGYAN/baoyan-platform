@@ -1,0 +1,94 @@
+{
+  "id": "rampstackco/claude-skills@9b90db257f7395fab76ff9bfcb808456709f6af3:skills/experimentation-analytics/SKILL.md",
+  "repository": "rampstackco/claude-skills",
+  "source_url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/skills/experimentation-analytics/SKILL.md",
+  "source_path": "skills/experimentation-analytics/SKILL.md",
+  "source_commit": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+  "retrieved_at": "2026-11-04T16:41:37.979110+00:00",
+  "source_git_blob_sha": "16107661c0d1885ab27b0bf48d75257de2348749",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1032,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/experimentation-analytics/references/common-interpretation-failures.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "experimentation-analytics",
+  "description": "How to read experiment results without fooling yourself. Confidence intervals, p-values, multiple testing, sequential testing, CUPED, heterogeneous treatment effects, ratio metrics, network effects, dashboard reconciliation, and the interpretation failures that produce confidently wrong shipping decisions. Use this skill whenever the user is reading a finished experiment result panel and about to make a ship, kill, or iterate decision, or when an experiment number does not match the dashboard number. Triggers on read experiment results, result panel, ship or kill decision, p-value, confidence interval, statistical significance, multiple testing, peeking, sequential testing, CUPED, variance reduction, heterogeneous treatment effects, ratio metric, network effects, inconclusive test, experiment versus dashboard mismatch. Use `experiment-design` instead when the test has not run yet and the question is hypothesis, sample size, duration, or what to test.",
+  "sha256": "6b84055d9897094cff121b16a8acb2286f878a7e98963bd27bb582afb8cf015d",
+  "candidate_categories": [
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/rampstackco/claude-skills/9b90db257f73/skills/experimentation-analytics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experimentation-analytics/README.md",
+      "sha256": "340f2c5bf35784bd2c813700368d3b99c6b42797a93b384c059e41639b48743c",
+      "source_git_blob_sha": "7609e5f9bf64b89cd6293178180b2d61e62268b6",
+      "source_git_mode": "100644",
+      "bytes": 366
+    },
+    {
+      "source_path": "skills/experimentation-analytics/references/analytics-platform-comparison.md",
+      "sha256": "37add0e40f70202abd4ce411cb06f5002027649e706bc379c4637e249fe69992",
+      "source_git_blob_sha": "a8c35049631345e1a703748f72e57cb27bb9efd9",
+      "source_git_mode": "100644",
+      "bytes": 10160
+    },
+    {
+      "source_path": "skills/experimentation-analytics/references/confidence-interval-cheatsheet.md",
+      "sha256": "1230881d5b5a2058197974af63f55dbaf319e012cfbfafc815cc76cf16901351",
+      "source_git_blob_sha": "1f3e1ecb3842532e0a50cd3769be10050eba7ea8",
+      "source_git_mode": "100644",
+      "bytes": 7164
+    },
+    {
+      "source_path": "skills/experimentation-analytics/references/dashboard-vs-experiment-reconciliation.md",
+      "sha256": "05ce85c5d7cba5887facca4f2ddc3cf546bd3cf57d30a19707c6265a2038f7c4",
+      "source_git_blob_sha": "072b959f99c32487724ef121187c5a8e70e34b19",
+      "source_git_mode": "100644",
+      "bytes": 7403
+    },
+    {
+      "source_path": "skills/experimentation-analytics/references/p-value-interpretation-guide.md",
+      "sha256": "36bd0903be32d2e94164a3046051191714b48782309fc06e83286cad481ef4a3",
+      "source_git_blob_sha": "55e87f5b944734208a0f8721feff6400014f79ce",
+      "source_git_mode": "100644",
+      "bytes": 8111
+    },
+    {
+      "source_path": "skills/experimentation-analytics/references/result-presentation-templates.md",
+      "sha256": "7effb28a5262d2ef42b0c355bb44a3469c21ac1594226e9a05f264eb788aa4d4",
+      "source_git_blob_sha": "a89bd8e43043a16c5aa986cc4ef4fabe6f40b0fe",
+      "source_git_mode": "100644",
+      "bytes": 9227
+    },
+    {
+      "source_path": "skills/experimentation-analytics/references/statistical-method-reference.md",
+      "sha256": "a8d10650a2acdbb991dfb61f1bd8d63cc48eb79f7add496fddd5062bba14c464",
+      "source_git_blob_sha": "bb11a4f347c68c39b2dea903518dc5fed0c0780f",
+      "source_git_mode": "100644",
+      "bytes": 11787
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

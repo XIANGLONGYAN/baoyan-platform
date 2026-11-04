@@ -1,0 +1,123 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:transcript-analyzer/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/transcript-analyzer/SKILL.md",
+  "source_path": "transcript-analyzer/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:31:36.186828+00:00",
+  "source_git_blob_sha": "82682955f18089c7cfa6ff2afda56d90f01d85cb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "transcript-analyzer",
+  "description": "This skill analyzes meeting transcripts to extract decisions, action items, opinions, questions, and terminology using Cerebras AI (llama-3.3-70b). Use this skill when the user asks to analyze a transcript, extract action items from meetings, find decisions in conversations, build glossaries from discussions, or summarize key points from recorded meetings.",
+  "sha256": "640b5344d661bfa855633da64ef06c933270f5a00b44e54df1d7f7d47e8d7750",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/transcript-analyzer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "transcript-analyzer/.claude-plugin/plugin.json",
+      "sha256": "f7887ff698e4141e2fc3921a1bd8308731d5663b5892f08740044189930479d5",
+      "source_git_blob_sha": "2955485cda74962b302144547bcfaf213f34990d",
+      "source_git_mode": "100644",
+      "bytes": 301
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/cli.ts",
+      "sha256": "2a38f971e62612c2eefa2f65ad416827c27a8db0e50a67b7255f2cd1f121676e",
+      "source_git_blob_sha": "5df1d4d6b9012f3eeb4c28be24c6652f067060ba",
+      "source_git_mode": "100644",
+      "bytes": 5251
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/data/glossary.json",
+      "sha256": "14c6398ee19a9f7e23d52936ca8364b5fa27e8f7c0dcc0972b5795712f277617",
+      "source_git_blob_sha": "ff6b5c959eda1a7a413a5206adc6d5fe840f5549",
+      "source_git_mode": "100644",
+      "bytes": 9247
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/package-lock.json",
+      "sha256": "0fb5d058b3dce532f5694183ba16b5591df09a1d0086d3f4123678e438b235de",
+      "source_git_blob_sha": "13dfb427bddef2e31f2fc7a01359136582e4eb7c",
+      "source_git_mode": "100644",
+      "bytes": 277271
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/package.json",
+      "sha256": "fdaf33f05073b26157c7df9e1205ee9156294b57f28907f441cce6b3084cff89",
+      "source_git_blob_sha": "9d6688e20949b3acae9f9aa62f01a95776dc354a",
+      "source_git_mode": "100644",
+      "bytes": 1096
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/src/lib/extract-service.ts",
+      "sha256": "ff1119345e6cb1de8bd8af6ae615606bcfa19b8c1f29aff47cfe4729fb99416b",
+      "source_git_blob_sha": "dcbd9035461215cf3be9aa30c6c6496586bf82ff",
+      "source_git_mode": "100644",
+      "bytes": 8832
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/src/lib/markdown.ts",
+      "sha256": "d56b71aad08c1a51dc9cd376d1bb56bf62fccb1632952a60cd1e770f3c945611",
+      "source_git_blob_sha": "9e987c844d3d41a753a957bfe5068960f31daafc",
+      "source_git_mode": "100644",
+      "bytes": 4623
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/src/lib/mockExtractor.ts",
+      "sha256": "0040133c755abc91c905b180a2d6f67b37d6853a75af4170e6b5d85aba7ef6b3",
+      "source_git_blob_sha": "a8593984ccbdafc752604c372a94bf0518f4f809",
+      "source_git_mode": "100644",
+      "bytes": 3904
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/src/lib/term-utils.ts",
+      "sha256": "dc29118ed656ae9f2d8e36af62508456b6742c28ca7042841c500f9f63aa76d9",
+      "source_git_blob_sha": "2226a4623dc9ee3375b3d39d585db1a79a63d953",
+      "source_git_mode": "100644",
+      "bytes": 1069
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/src/lib/utils.ts",
+      "sha256": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d",
+      "source_git_blob_sha": "bd0c391ddd1088e9067844c48835bf4abcd61783",
+      "source_git_mode": "100644",
+      "bytes": 166
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/src/types/index.ts",
+      "sha256": "c8e97bd7da420f77ffc3eada8880ce218c333fd45702354af49f7af97e7fc71f",
+      "source_git_blob_sha": "380d1a2d5fbc2acd9d76e8fc3b6bb5d527acdc23",
+      "source_git_mode": "100644",
+      "bytes": 1001
+    },
+    {
+      "source_path": "transcript-analyzer/scripts/tsconfig.json",
+      "sha256": "5c51df4c59f4510d8c7dadf07a5c32132228826a3b331da5e286207b4df7ef9c",
+      "source_git_blob_sha": "cf9c65d3e0676a0169374d827f7abb97497789ef",
+      "source_git_mode": "100644",
+      "bytes": 670
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

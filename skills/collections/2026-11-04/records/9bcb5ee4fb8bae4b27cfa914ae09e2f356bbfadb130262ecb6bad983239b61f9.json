@@ -1,0 +1,51 @@
+{
+  "id": "zebbern/claude-code-guide@61a8c8cae278950bf69fef2bdc10fe8cce4d2d20:skills/http-load-profiler/SKILL.md",
+  "repository": "zebbern/claude-code-guide",
+  "source_url": "https://github.com/zebbern/claude-code-guide/blob/61a8c8cae278950bf69fef2bdc10fe8cce4d2d20/skills/http-load-profiler/SKILL.md",
+  "source_path": "skills/http-load-profiler/SKILL.md",
+  "source_commit": "61a8c8cae278950bf69fef2bdc10fe8cce4d2d20",
+  "retrieved_at": "2026-11-04T15:27:19.085352+00:00",
+  "source_git_blob_sha": "4c74ff7b7c711c4d68fdccb344bf0b680ddeb1b1",
+  "source_git_mode": "100644",
+  "stars_at_collection": 4696,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "http-load-profiler",
+  "description": "Run stepped HTTP load tests with ab/wrk, ramping concurrency levels to collect p50/p90/p99 latency, detect performance inflection points, and recommend optimal concurrency. Triggered by requests like 'load test this URL', 'benchmark my API', 'find the max concurrency', or mentions of p99 latency, throughput saturation, or capacity planning.",
+  "sha256": "ce4839afdba6b70e2add11c5dcb6fa84c87b77c1c65fefca3b01b5eb603c5c52",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/http-load-profiler/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/zebbern/claude-code-guide/61a8c8cae278/skills/http-load-profiler/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/http-load-profiler/LICENSE",
+      "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+      "source_git_blob_sha": "14fac913ccf80234b1848540089a3bbcb6e5283d",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": "skills/http-load-profiler/scripts/http_benchmark.py",
+      "sha256": "3d5211f08d93d1e6abdcc720a7edd9838f107ff2db5cdcde4a445df9b5637fc9",
+      "source_git_blob_sha": "a90d1bfb4e6610c163c8e029e64a1c146389991e",
+      "source_git_mode": "100644",
+      "bytes": 14673
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

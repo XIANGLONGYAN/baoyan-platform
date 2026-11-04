@@ -1,0 +1,59 @@
+{
+  "id": "ShaishavMaisuria/research-paper-lifecycle-skills@cf30d6452cc6fd0570dd760eb65696f4a3485398:skills/fetch-paper/SKILL.md",
+  "repository": "ShaishavMaisuria/research-paper-lifecycle-skills",
+  "source_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/fetch-paper/SKILL.md",
+  "source_path": "skills/fetch-paper/SKILL.md",
+  "source_commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+  "retrieved_at": "2026-11-04T15:26:19.875776+00:00",
+  "source_git_blob_sha": "65b9e7b64d3fafc602b3c73c3b4028b931a253df",
+  "source_git_mode": "100644",
+  "stars_at_collection": 59,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fetch-paper",
+  "description": "Fetches a legal open-access copy of a paper from its DOI or arXiv ID — resolves through Unpaywall, arXiv PDF/HTML, and the open-access ACM Digital Library. Use when the user wants to fetch, download, read, or get the PDF or full text of a specific paper. Single polite fetch, transient processing only: it never stores paper text in the repo, never bypasses paywalls, and never uses shadow libraries. For finding papers by topic or venue, use find-papers first; this skill starts from an identifier.",
+  "sha256": "309e723a25348519c5bad5f3b8886538e58e94574fca0a817add2a9aa139144b",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShaishavMaisuria/research-paper-lifecycle-skills/cf30d6452cc6/skills/fetch-paper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/fetch-paper/references/copyright-and-politeness.md",
+      "sha256": "04f83d9ab0d2e4801c8d30d1f912a77546ed2793d96974992fd711e9f83553b7",
+      "source_git_blob_sha": "6e9a87befd21224863ea97aa962a85b18b96091b",
+      "source_git_mode": "100644",
+      "bytes": 2992
+    },
+    {
+      "source_path": "skills/fetch-paper/references/oa-sources.md",
+      "sha256": "7b65e2292c2ebe47e1edcdaf22342b5c673fd844b6edd06f37c742339dc2dbdb",
+      "source_git_blob_sha": "197a278ff945e49e3d2f39e3b97055af3dab2118",
+      "source_git_mode": "100644",
+      "bytes": 5978
+    },
+    {
+      "source_path": "skills/fetch-paper/scripts/resolve_oa.py",
+      "sha256": "b7629e86f9f794c6ea3e6703a76f46d151d119dc85081eb252aa9a17835e06a9",
+      "source_git_blob_sha": "c87961a9476d9d279c029448ea27ca14e1454ac0",
+      "source_git_mode": "100644",
+      "bytes": 21163
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

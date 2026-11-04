@@ -1,0 +1,88 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:products/experiments/skills/diagnosing-experiment-health/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/products/experiments/skills/diagnosing-experiment-health/SKILL.md",
+  "source_path": "products/experiments/skills/diagnosing-experiment-health/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:28:36.249228+00:00",
+  "source_git_blob_sha": "8ff1512982a9e6f360cf73e59f3de709f093a0f5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "diagnosing-experiment-health",
+  "description": "Runs diagnostics and a health check on one PostHog experiment: its setup, exposures, results and changes during the run. Covers 0 exposures, sample ratio mismatch, lost or uneven exposures, users in multiple variants, identity faults, who the experiment counts, significance traps (peeking, A/A, 'target reached', Bayesian vs Frequentist, sequential, CUPED), mid-run edits, pause and freeze, and survey follow-up.\\nTRIGGER when: user asks 'is my experiment healthy / set up right / biased?' or 'why 0 exposures?', asks why it counts different people than their insight, mentions the bias or mismatch warning, an uneven split, significance that flips, numbers that disagree with their SQL, results that changed after an edit, or wants user feedback on an experiment.\\nDO NOT TRIGGER when: creating an experiment (use creating-experiments), only configuring rollout (use configuring-experiment-rollout) or metrics (use configuring-experiment-analytics), or only asking lifecycle questions (use managing-experiment-lifecycle).",
+  "sha256": "088d2184e3b8dddaea034e405e63e57a4ffb3c5f48034c050fd6909b1d4ee027",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/products/experiments/skills/diagnosing-experiment-health/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "products/experiments/skills/diagnosing-experiment-health/references/bias-and-skew.md",
+      "sha256": "abb1a5025c0801e19bb2b7b87ada1d69f9e2bbab3eeaed2e8cd87fac2d48bd95",
+      "source_git_blob_sha": "0450e19e9ae489a6c59da01cfb6f78dfacb570a0",
+      "source_git_mode": "100644",
+      "bytes": 51077
+    },
+    {
+      "source_path": "products/experiments/skills/diagnosing-experiment-health/references/diagnostic-snapshot.md",
+      "sha256": "b964f64e593e76ee3a5fde5c0f8d612c395bd0eafd6c4df86afcbdb5c0d21434",
+      "source_git_blob_sha": "f3a3ff18cd3bfec831b2804d903ea6fb7104bf9b",
+      "source_git_mode": "100644",
+      "bytes": 21218
+    },
+    {
+      "source_path": "products/experiments/skills/diagnosing-experiment-health/references/empty-experiment.md",
+      "sha256": "6223b22fcacb35c02dd835d4913ad7fb2a38034f2b02f77e2e975877b7c6abec",
+      "source_git_blob_sha": "f9e4831a7c0911038862f0caa042852e0ebb8161",
+      "source_git_mode": "100644",
+      "bytes": 34295
+    },
+    {
+      "source_path": "products/experiments/skills/diagnosing-experiment-health/references/interpretation.md",
+      "sha256": "8dc263a17b6a556c9adce3220f052cb67e3f0748b1511069afdab79104b03c5f",
+      "source_git_blob_sha": "c20f03253a8932728bac12e2f27b32dbde3bd820",
+      "source_git_mode": "100644",
+      "bytes": 31058
+    },
+    {
+      "source_path": "products/experiments/skills/diagnosing-experiment-health/references/mid-run-changes.md",
+      "sha256": "66b16ced40299036a299f903c77f306854409205c462f5f4be5bbd281c66bf4c",
+      "source_git_blob_sha": "a010f342eeeac3dfb25bc16d0890d88cc091efa5",
+      "source_git_mode": "100644",
+      "bytes": 33178
+    },
+    {
+      "source_path": "products/experiments/skills/diagnosing-experiment-health/references/numbers-vs-sql.md",
+      "sha256": "c902e8f6e5e1261ab4be184313fa9815fdaf90881fe61909b86347c8aaa69e98",
+      "source_git_blob_sha": "8e43ae7f3a541de45d17ebb6d54147143d6319b4",
+      "source_git_mode": "100644",
+      "bytes": 37413
+    },
+    {
+      "source_path": "products/experiments/skills/diagnosing-experiment-health/references/qualitative-feedback.md",
+      "sha256": "e72cae1c14e3f3302d28fad316736ff007454a745a457e7f3466e677af8c58f9",
+      "source_git_blob_sha": "af4ab98a0dbaf453445e51ecf509b64e48c7e329",
+      "source_git_mode": "100644",
+      "bytes": 18247
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

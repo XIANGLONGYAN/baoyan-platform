@@ -1,0 +1,197 @@
+{
+  "id": "EtherealMingo/university-teacher-skills@7770729dae8226637355e78e2d0f5a10c2e52c49:skills/ibook-skills/learning-graph-generator/SKILL.md",
+  "repository": "EtherealMingo/university-teacher-skills",
+  "source_url": "https://github.com/EtherealMingo/university-teacher-skills/blob/7770729dae8226637355e78e2d0f5a10c2e52c49/skills/ibook-skills/learning-graph-generator/SKILL.md",
+  "source_path": "skills/ibook-skills/learning-graph-generator/SKILL.md",
+  "source_commit": "7770729dae8226637355e78e2d0f5a10c2e52c49",
+  "retrieved_at": "2026-11-04T16:32:00.106901+00:00",
+  "source_git_blob_sha": "de0bc24e54af93035c915c4298749d3b67f59907",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only",
+    "skills.sh:expansion-1:application_writing:推荐信"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/ibook-skills/course-description.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/course-description-assessment.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/concept-list.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/learning-graph.csv",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/quality-metrics.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/concept-taxonomy.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/learning-graph.csv",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/learning-graph.json",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/taxonomy-distribution.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/course-description-assessment.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/concept-list.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/learning-graph.csv",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/taxonomy-names.json",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/metadata.json",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/learning-graph.json",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/concept-taxonomy.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/quality-metrics.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/taxonomy-distribution.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/ibook-skills/learning-graph-generator/index.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:52:21.703078+00:00",
+      "status": "partial",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T15:46:10.965842+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "learning-graph-generator",
+  "description": "从课程描述生成完整的学习图谱（learning graph），包含 300–600 个概念及其依赖关系、分类法（taxonomy）归类与质量校验报告。当用户想为教学内容创建结构化知识图谱时使用。Triggers: 「帮我把这门课的知识点整理成一张依赖关系图」「为我的教材生成学习图谱」「把课程大纲拆成几百个概念并标出学习先后顺序」「检查一下我的课程描述够不够格生成学习图谱」。",
+  "sha256": "61691d6ab857095f0ed45de4bed3d41b64d0455ef7c37252e8d341d7d3f5a8c1",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/EtherealMingo/university-teacher-skills/7770729dae82/skills/ibook-skills/learning-graph-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ibook-skills/learning-graph-generator/add-taxonomy.py",
+      "sha256": "7f798d2d1b732f67b9aeef40da9d326e2ca0512299bfc167b79c2456178d37e4",
+      "source_git_blob_sha": "d7a5d36b5a91e8fafb8dd0f3730e66be485421db",
+      "source_git_mode": "100644",
+      "bytes": 4860
+    },
+    {
+      "source_path": "skills/ibook-skills/learning-graph-generator/analyze-graph.py",
+      "sha256": "5aab19dddd8872407d50ed7eb99dcf94f4560e9fa47c886b1e84c9cdcb592383",
+      "source_git_blob_sha": "d1476d3b7a9901cd6173e0886b0b9f416e0434d3",
+      "source_git_mode": "100644",
+      "bytes": 15550
+    },
+    {
+      "source_path": "skills/ibook-skills/learning-graph-generator/csv-to-json.py",
+      "sha256": "62facead08a35fab49599c71db03ea36429edd822f053c3aedd58b535d659d1f",
+      "source_git_blob_sha": "fedf810e09dc7f50b2019c445723471e4c9730ee",
+      "source_git_mode": "100644",
+      "bytes": 21430
+    },
+    {
+      "source_path": "skills/ibook-skills/learning-graph-generator/index-template.md",
+      "sha256": "677eea2c60a4974cbeab358b63079a11f921cb92643dc1f4a152f1014c1557cd",
+      "source_git_blob_sha": "7a8089820e227ce6aa09a27efde22a09502dda01",
+      "source_git_mode": "100644",
+      "bytes": 3558
+    },
+    {
+      "source_path": "skills/ibook-skills/learning-graph-generator/learning-graph-schema.json",
+      "sha256": "d02ed0a87aaa6e76a393f10a454cefb56044eefebea46a4e3e6dda4babde9e4a",
+      "source_git_blob_sha": "4cf179126a94e48f4522baaa9cff7e1417dc33b1",
+      "source_git_mode": "100644",
+      "bytes": 6833
+    },
+    {
+      "source_path": "skills/ibook-skills/learning-graph-generator/taxonomy-distribution.py",
+      "sha256": "1aff2ce4868eb9148dacaee50758be202b5a88eb93a60bff8e731d0195bac4b4",
+      "source_git_blob_sha": "7a33ee1764ddc07e044ba3aa60ac94b79ec936b6",
+      "source_git_mode": "100644",
+      "bytes": 8271
+    },
+    {
+      "source_path": "skills/ibook-skills/learning-graph-generator/test-learning-graph.csv",
+      "sha256": "5ae3ed2d3ddf74a8cc6c5797ee236c83bf23fa622a06319cb3236fabd1a54c7d",
+      "source_git_blob_sha": "923de710df61b2967f18e586a0517734a702c970",
+      "source_git_mode": "100644",
+      "bytes": 192
+    },
+    {
+      "source_path": "skills/ibook-skills/learning-graph-generator/validate-learning-graph.py",
+      "sha256": "d75e2b2621e01e20881b447dd66a7314d725f2c79592c83013a389c8dd8815a0",
+      "source_git_blob_sha": "bbf98ab198837542c734124d6a4d98c026b52a50",
+      "source_git_mode": "100755",
+      "bytes": 5458
+    },
+    {
+      "source_path": "skills/ibook-skills/learning-graph-generator/validate-learning-graph.sh",
+      "sha256": "68c200f793de71c3c4733f6a3a23dab394efa87fa6a918fa82c29322b8a7e88d",
+      "source_git_blob_sha": "4bfdcc1fd113d134908ac1b4cd1027b054d763a1",
+      "source_git_mode": "100755",
+      "bytes": 1544
+    },
+    {
+      "source_path": "skills/ibook-skills/learning-graph-generator/vis-network-json-format.md",
+      "sha256": "a35d68e20798fac63634519dcc8cd9c3a50926d5dda4216d9637f6028fca8b0f",
+      "source_git_blob_sha": "f6a7454cf49a1662a7c24c3dfc25670884eb0689",
+      "source_git_mode": "100644",
+      "bytes": 11811
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

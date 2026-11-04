@@ -4,9 +4,13 @@
   "source_url": "https://github.com/bighardperson/computer-science-skills-collection/blob/e9f99fd7fed597ab4bb6864a5968d29e1db4fb42/skills/PDF 文档生成/SKILL.md",
   "source_path": "skills/PDF 文档生成/SKILL.md",
   "source_commit": "e9f99fd7fed597ab4bb6864a5968d29e1db4fb42",
-  "retrieved_at": "2026-11-04T14:36:30.494588+00:00",
+  "retrieved_at": "2026-11-04T15:33:24.653704+00:00",
+  "source_git_blob_sha": "ca4bbd5c1a3e3a7d3329c1c207c840224a93f0c8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
   "stars_at_collection": 66,
   "discovery_origins": [
+    "license-evidence-review:explicit-skill-frontmatter",
     "skills.sh:initial:documents:幻灯片",
     "skills.sh:initial:documents:文字识别",
     "skills.sh:initial:documents:文档处理",
@@ -14,9 +18,20 @@
     "skills.sh:initial:profile:personal knowledge"
   ],
   "automatic_execution": false,
-  "status": "metadata-only",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:36:30.494588+00:00",
+      "status": "metadata-only",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T15:27:35.334726+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "minimax-pdf",
   "description": "Use this skill when visual quality and design identity matter for a PDF. CREATE (generate from scratch): \"make a PDF\", \"generate a report\", \"write a proposal\", \"create a resume\", \"beautiful PDF\", \"professional document\", \"cover page\", \"polished PDF\", \"client-ready document\". FILL (complete form fields): \"fill in the form\", \"fill out this PDF\", \"complete the form fields\", \"write values into PDF\", \"what fields does this PDF have\". REFORMAT (apply design to an existing doc): \"reformat this document\", \"apply our style\", \"convert this Markdown/text to PDF\", \"make this doc look good\", \"re-style this PDF\". This skill uses a token-based design system: color, typography, and spacing are derived from the document type and flow through every page. The output is print-ready. Prefer this skill when appearance matters, not just when any PDF output is needed.",
   "sha256": "cf4ce6e65958cec2d5cbff998b6f8b43dd8d7acc57f80d4131ac3a9153a4cba4",
@@ -30,5 +45,103 @@
   "license": "MIT",
   "source_license_path": null,
   "declared_skill_license": "MIT",
-  "snapshot_limit": "license_requires_review"
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/bighardperson/computer-science-skills-collection/e9f99fd7fed5/skills/PDF 文档生成/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/PDF 文档生成/README.md",
+      "sha256": "ab7f0ee3ec300c87dee6f652b9bf96003ddd552c23a6c210ae1bb22cdd48396d",
+      "source_git_blob_sha": "b2bc28613ad99c5c482d60ff8cd5f464adb0fcbd",
+      "source_git_mode": "100644",
+      "bytes": 8534
+    },
+    {
+      "source_path": "skills/PDF 文档生成/_skillhub_meta.json",
+      "sha256": "e3d4c5b2781a277f41c585035f0aceb693b89c52fcb56239ff877a26cd058009",
+      "source_git_blob_sha": "40c0b740803e59d81e8f0982dffd51dd091408ee",
+      "source_git_mode": "100644",
+      "bytes": 144
+    },
+    {
+      "source_path": "skills/PDF 文档生成/demo.pdf",
+      "sha256": "dc05950c532cee8a453951a53b4a1331bac5b14484756ff147270369f5c081e0",
+      "source_git_blob_sha": "02355c73fe79255daa24b64041e0aacaa031fb77",
+      "source_git_mode": "100644",
+      "bytes": 217441
+    },
+    {
+      "source_path": "skills/PDF 文档生成/design/design.md",
+      "sha256": "870932013e86371697d88406273f8796830270a9171ac8065b13078acef6ffe2",
+      "source_git_blob_sha": "2f28c5de8be0632f4c58c65086f6ea2d61e32618",
+      "source_git_mode": "100644",
+      "bytes": 17208
+    },
+    {
+      "source_path": "skills/PDF 文档生成/scripts/cover.py",
+      "sha256": "ad6c6b927805c8d189869cd309e260e7a82a75cb809c92d4ca0627de4a724cfa",
+      "source_git_blob_sha": "0b01864a4f689297753700a30946bf9755dd943b",
+      "source_git_mode": "100644",
+      "bytes": 48008
+    },
+    {
+      "source_path": "skills/PDF 文档生成/scripts/fill_inspect.py",
+      "sha256": "f048e44f5cc094c18790c4e8ff194d3ff6fe4018fa63bed148dd9730fff83467",
+      "source_git_blob_sha": "30907156a9f877b2e158f48d9918858d97e18bfd",
+      "source_git_mode": "100644",
+      "bytes": 6402
+    },
+    {
+      "source_path": "skills/PDF 文档生成/scripts/fill_write.py",
+      "sha256": "afece596da883cc3bdfe112b9e46798b313312d93a05037b1bc5c3359502f993",
+      "source_git_blob_sha": "3ce15232fc88ee1fe0069e5bd320a5cfb2254753",
+      "source_git_mode": "100644",
+      "bytes": 8451
+    },
+    {
+      "source_path": "skills/PDF 文档生成/scripts/make.sh",
+      "sha256": "c4f5c5a88be4b69f186f3712a357631dbf91be7233942e16144a864a914e25fb",
+      "source_git_blob_sha": "0b1730b76a1713c1e60857f2743924b58ad1e786",
+      "source_git_mode": "100644",
+      "bytes": 19562
+    },
+    {
+      "source_path": "skills/PDF 文档生成/scripts/merge.py",
+      "sha256": "4e194d8fe6a85a6d1981011c6f495be9a2c25c71bac5446c5386f0c3fb3e5660",
+      "source_git_blob_sha": "7bf68eee49f69eee62dd15931d5d9ce9f493835d",
+      "source_git_mode": "100644",
+      "bytes": 3750
+    },
+    {
+      "source_path": "skills/PDF 文档生成/scripts/palette.py",
+      "sha256": "520a55d4c3134a074fcfa24f1dab6369f489ca0a24b546f283064c3db17e86c1",
+      "source_git_blob_sha": "9988aff04a4cfa8826f5a813da77a539d3aa6737",
+      "source_git_mode": "100644",
+      "bytes": 19662
+    },
+    {
+      "source_path": "skills/PDF 文档生成/scripts/reformat_parse.py",
+      "sha256": "1b5618ae2a423e9c0abb8eb7e1bf3c41d97ef24353b4a886432052170942f974",
+      "source_git_blob_sha": "be125d57b6a01d530599bfa92eaad773e77db125",
+      "source_git_mode": "100644",
+      "bytes": 13295
+    },
+    {
+      "source_path": "skills/PDF 文档生成/scripts/render_body.py",
+      "sha256": "7cdd0ad4cfd845eefabf641c41265c934639f4a43be2290b25c5e23313667c7e",
+      "source_git_blob_sha": "ef81de866f7a108fb1e6759a432ca88409d62096",
+      "source_git_mode": "100644",
+      "bytes": 40661
+    },
+    {
+      "source_path": "skills/PDF 文档生成/scripts/render_cover.js",
+      "sha256": "5511c5b72d1e95e5fd8dc424c360d7ccd16fb70bc15235db327c1317cb875ba7",
+      "source_git_blob_sha": "8a296923c49de280db348428d6e7fd0ae0cbbf02",
+      "source_git_mode": "100644",
+      "bytes": 3844
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

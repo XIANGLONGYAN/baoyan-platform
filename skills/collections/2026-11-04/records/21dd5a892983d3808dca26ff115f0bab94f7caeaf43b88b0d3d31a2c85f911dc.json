@@ -1,0 +1,80 @@
+{
+  "id": "Mathews-Tom/armory@f49c9eafde166af2feda3bec044c111f1003379d:skills/codebase-advisor/SKILL.md",
+  "repository": "Mathews-Tom/armory",
+  "source_url": "https://github.com/Mathews-Tom/armory/blob/f49c9eafde166af2feda3bec044c111f1003379d/skills/codebase-advisor/SKILL.md",
+  "source_path": "skills/codebase-advisor/SKILL.md",
+  "source_commit": "f49c9eafde166af2feda3bec044c111f1003379d",
+  "retrieved_at": "2026-11-04T16:05:49.675799+00:00",
+  "source_git_blob_sha": "ff147bfe1b4855b31d13297f5f72e6842ae39355",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 340,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "codebase-advisor",
+  "description": "Senior codebase advisor that audits a repository, vets findings, and writes self-contained implementation plans for other agents to execute. Triggers on: \"write improvement plans\", \"create an implementation backlog\", \"audit and plan fixes\", \"turn findings into plans\", \"agent-executable plans\", \"reconcile plans\", \"execute this plan\", \"what should we improve next\". Use when the desired output is a prioritized plan backlog, not just an audit report. NOT for report-only quality gates; use codebase-auditor. NOT for interactively finding deepening opportunities or designing one module''s interface, use module-deepening.",
+  "sha256": "a1e28a3ee9c18070df72bdbab9f046099546dc1c07d62157bed96824b3c8d2a7",
+  "candidate_categories": [
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Mathews-Tom/armory/f49c9eafde16/skills/codebase-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/codebase-advisor/CHANGELOG.md",
+      "sha256": "6ae166943a9da0d8aabad5704e613d672444bff2056acef3323989157967405c",
+      "source_git_blob_sha": "e1178a7ef76da55a659d0a397aff267ce1d0932c",
+      "source_git_mode": "100644",
+      "bytes": 163
+    },
+    {
+      "source_path": "skills/codebase-advisor/evals/cases.yaml",
+      "sha256": "b8a05d1a52341a8dad2fa9c0d3a62224eda790335e2064525b21001eb62e3cc1",
+      "source_git_blob_sha": "a14db30146c938a280d9247aba2943b26bd32325",
+      "source_git_mode": "100644",
+      "bytes": 4090
+    },
+    {
+      "source_path": "skills/codebase-advisor/references/audit-playbook.md",
+      "sha256": "cf40c1cb821689e961ddbaa8ba2154b6289f86a9b95579ac9a8ee1feab34eb47",
+      "source_git_blob_sha": "dba8b6ff54728fb5c95f7cf7d711408c8b71bf35",
+      "source_git_mode": "100644",
+      "bytes": 7793
+    },
+    {
+      "source_path": "skills/codebase-advisor/references/closing-the-loop.md",
+      "sha256": "ee617ec497c13249f18cb91f494ef4203277c9570304eeec2a9d8c492fed7124",
+      "source_git_blob_sha": "6842339f8f5c94d76bde3bfbeb370b9988a2d0d7",
+      "source_git_mode": "100644",
+      "bytes": 4543
+    },
+    {
+      "source_path": "skills/codebase-advisor/references/plan-template.md",
+      "sha256": "b2aad6bf35a93318c9293f5984ec7a609763ef76108632ed2b2838e529ab92b9",
+      "source_git_blob_sha": "fa7d217344155ef94f572a41b173a73c3615f0fc",
+      "source_git_mode": "100644",
+      "bytes": 5697
+    },
+    {
+      "source_path": "skills/codebase-advisor/references/upstream/LICENSE",
+      "sha256": "00ff8408e93e2ecc4d90c0edeabdf434100c3aff50acc5d330e17eccd4a3faa5",
+      "source_git_blob_sha": "af4976ce11ba2e6599d815154b165af3e00b83fd",
+      "source_git_mode": "100644",
+      "bytes": 1063
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

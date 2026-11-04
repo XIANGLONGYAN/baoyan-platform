@@ -1,0 +1,85 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/agent-memory/skills/agent-memory/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/agent-memory/skills/agent-memory/SKILL.md",
+  "source_path": "engineering/agent-memory/skills/agent-memory/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:07:34.966814+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-memory",
+  "description": "Use when an agent keeps relearning the same correction, CLAUDE.md has grown unreadable, or you need to trace where a remembered rule came from. Promotes facts through four tiers only on recurrence across sessions and days, with memory_promote.py and a human adopt step.",
+  "sha256": "46e15849d87c5022c775a9e3cbe8bddd04239ca7759e16b9ef5e297af7ed807a",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/agent-memory/skills/agent-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/agent-memory/DESIGN.md",
+      "sha256": "c39b38a54035497ccc2d0466648806051113b4285810fdd1c99830e8821b9404"
+    },
+    {
+      "source_path": "engineering/agent-memory/skills/agent-memory/assets/memory_schema.json",
+      "sha256": "f744d4e87fdb603f44817929e6be9e19b6df454edb5633b61ea7580ad80c839a"
+    },
+    {
+      "source_path": "engineering/agent-memory/skills/agent-memory/references/hook_capture_discipline.md",
+      "sha256": "0d9e6470b456307fca1815e05209d9f68fba23be3e4cf3bb3a42bdcdf4407e54"
+    },
+    {
+      "source_path": "engineering/agent-memory/skills/agent-memory/references/promotion_gate_design.md",
+      "sha256": "ce26f12711054380ba70440e38cdf38a0a401bf8bfad3d657d5f20b5627a42b6"
+    },
+    {
+      "source_path": "engineering/agent-memory/skills/agent-memory/references/tiered_memory_canon.md",
+      "sha256": "3ef8afbee927c1dad72d7581f414cd8430436eed87ac5d4a5126c101bb700cd4"
+    },
+    {
+      "source_path": "engineering/agent-memory/skills/agent-memory/scripts/memory_core.py",
+      "sha256": "f2c750e920f544ceadb902f46732e8570fe097abe56fdc7d1b3da90b5005ae74"
+    },
+    {
+      "source_path": "engineering/agent-memory/skills/agent-memory/scripts/memory_extract.py",
+      "sha256": "32d00fad0b12d08749149436e7a91120fc0720edc885f12ef309b54bf62041a9"
+    },
+    {
+      "source_path": "engineering/agent-memory/skills/agent-memory/scripts/memory_inspect.py",
+      "sha256": "0ac92f2568e0de8027ab3efc0c507ac81e004b93d228d714ca700667a35275c5"
+    },
+    {
+      "source_path": "engineering/agent-memory/skills/agent-memory/scripts/memory_promote.py",
+      "sha256": "b241f8d49573e4ea69c1c283397c4a77b68020f2627fd479095c4ad81435356e"
+    },
+    {
+      "source_path": "engineering/agent-memory/skills/agent-memory/scripts/validate_examples.py",
+      "sha256": "80990ea1d6931b9fee05ecb7b51ed090f3e1af5d59fb35ed7434ccca633b7346"
+    }
+  ],
+  "source_git_blob_sha": "0f584a55e13a14b2c1381054f0110f6405eee30f",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

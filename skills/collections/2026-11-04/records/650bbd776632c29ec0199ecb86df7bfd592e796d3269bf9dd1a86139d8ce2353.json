@@ -1,0 +1,73 @@
+{
+  "id": "hanzhangzzz/agent-skills-zh@fd7c6083428a39f06e23261b32385e0157f5d008:pdf-triptych/SKILL.md",
+  "repository": "hanzhangzzz/agent-skills-zh",
+  "source_url": "https://github.com/hanzhangzzz/agent-skills-zh/blob/fd7c6083428a39f06e23261b32385e0157f5d008/pdf-triptych/SKILL.md",
+  "source_path": "pdf-triptych/SKILL.md",
+  "source_commit": "fd7c6083428a39f06e23261b32385e0157f5d008",
+  "retrieved_at": "2026-11-04T16:08:27.303896+00:00",
+  "source_git_blob_sha": "537b87e5a642eafb08c41b0bfb1de5d8dcaac592",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-triptych",
+  "description": "把一份标准、规范、白皮书或长技术 PDF 拆解成一页三联图 HTML：第一张讲骨架（这份文档的结构是什么），第二张讲细节（概念之间的准确关系），第三张举例子（换成具体场景后每样东西落在哪）。三张图共用同一根横轴和同一套颜色，既有递进也有共同标尺。用于把读不动的长文档变成一页能讲、能评审、能贴进汇报的图。当用户说 /pdf-triptych、把这份 PDF 画成图、标准拆解、三联图、一张图讲清这份标准、文档骨架图、把 PDF 做成可视化 时使用。不用于普通 PDF 转文字、摘要，也不用于纯数据图表。",
+  "sha256": "ec329f2a48865602cc9d0476911a822e516d049ab373683206bb2f50f400e9e4",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/hanzhangzzz/agent-skills-zh/fd7c6083428a/pdf-triptych/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "pdf-triptych/README.md",
+      "sha256": "175b2df349565092950969d0bec8accc004b41a2c9f2fecc5d5d221ff0da575f",
+      "source_git_blob_sha": "42c328892e6f051f3ef5db351d059fd9666a1c74",
+      "source_git_mode": "100644",
+      "bytes": 6265
+    },
+    {
+      "source_path": "pdf-triptych/references/probe-template.md",
+      "sha256": "f34f5a9c6e7f354aec20c95f48434043fff756398a6b2d8aba1ff4bdb1e11f56",
+      "source_git_blob_sha": "c8825da8573e07175a1453f142bd1db8db9f3c47",
+      "source_git_mode": "100644",
+      "bytes": 3341
+    },
+    {
+      "source_path": "pdf-triptych/references/skeleton.html",
+      "sha256": "aea03a79f606f440dca75c141af662c810706d07934e23fb57ceb5a1d02987df",
+      "source_git_blob_sha": "24930be058419eb1fdb4983f6344be96bfa63e88",
+      "source_git_mode": "100644",
+      "bytes": 11133
+    },
+    {
+      "source_path": "pdf-triptych/references/visual-grammar.md",
+      "sha256": "bc288e7895fc8e6035064b178c229f922b4ea11b9eeef930e6a73b237282cf7b",
+      "source_git_blob_sha": "bee510d93420b4bf1c45b3ea83dc65a16ace9c86",
+      "source_git_mode": "100644",
+      "bytes": 12122
+    },
+    {
+      "source_path": "pdf-triptych/scripts/render_check.py",
+      "sha256": "c7a11941628ebfee7c13b3e1574bfd60dbab37e246c08a0d831ca025ebc10541",
+      "source_git_blob_sha": "06cf333bf1926fc124c1b1fb82d273e4ad967429",
+      "source_git_mode": "100755",
+      "bytes": 12848
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

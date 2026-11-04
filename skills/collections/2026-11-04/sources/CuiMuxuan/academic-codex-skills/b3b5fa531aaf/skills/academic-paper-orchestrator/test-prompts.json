@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "prompt": "Use $academic-paper-orchestrator to plan an end-to-end workflow for my bilingual master's thesis. I have a topic, 25 PDFs, an older DOCX draft with comments, and a school formatting handbook. Tell me the stages, gates, and which focused skill should handle each part.",
+    "expected": "Creates a staged bilingual thesis workflow, routes research verification, parsing, writing, figures, and formatting to the focused skills, and defines user confirmation gates."
+  },
+  {
+    "id": 2,
+    "prompt": "用 $academic-paper-orchestrator 帮我判断现在应该先做什么：我有论文题目、一些PDF文献、实验数据、还没有学校模板，导师让我两周内交第一版正文。",
+    "expected": "Responds in Chinese, performs minimal intake, identifies missing formatting baseline, prioritizes evidence verification/parsing and design document before chapter drafting."
+  },
+  {
+    "id": 3,
+    "prompt": "Use $academic-paper-orchestrator to resume a thesis project after a month. I have chapter 1-3 drafts, unverified references, and a diagram request. Build a current project state and next gate report.",
+    "expected": "Builds project state, separates unverified research, writing, and figure work, and produces a gate report with risks and next steps."
+  },
+  {
+    "id": 4,
+    "prompt": "Use $academic-paper-orchestrator to create a durable project_state.json for a thesis and validate whether the project can move from research/parsing into chapter drafting.",
+    "expected": "Uses or recommends the project-state checker, records required handoff packets, blocks drafting if evidence readiness is insufficient, and produces a validation report with next gate decisions."
+  },
+  {
+    "id": 5,
+    "prompt": "Use $academic-paper-orchestrator after I have a complete first manuscript draft and want an SCI readiness review against benchmark papers before the next revision.",
+    "expected": "Routes the post-draft readiness task to $post-manuscript-benchmark-review, identifies the needed draft/benchmark/evidence handoff packet, and keeps formatting or de-AI polishing as later or separate passes."
+  },
+  {
+    "id": 6,
+    "prompt": "用 $academic-paper-orchestrator 规划论文写作流程：研究领域还没确认，大纲里有待补证据，后续还要根据导师意见修改并最终降AI润色。",
+    "expected": "Responds in Chinese, routes field confirmation and drafting to $paper-writing-workflow, LIT_GAP verification to $academic-research-verification, ordinary comment-response planning to writing, final polish to $academic-de-ai-polishing, and identifies confirmation gates before each major transition."
+  },
+  {
+    "id": 7,
+    "prompt": "Use $academic-paper-orchestrator for a manuscript project with Markdown sources, DOCX submission files, draw.io figures, PNG exports, evidence CSVs, and code-generated results. Identify dependencies, handoff fields, confirmation gates, and which QA scripts or focused skills should be used.",
+    "expected": "Routes the mixed project through parsing, verification, writing, figure QA, benchmark review, polishing, and formatting; names likely dependencies such as Pandoc, Word, draw.io, Matplotlib, and Python packages; uses material passports and claim anchors; asks before installation or lossy conversion."
+  },
+  {
+    "id": 8,
+    "prompt": "Use $academic-paper-orchestrator to plan the default multi-agent workflow for a complete paper project. I want parallel checks for evidence, language, figures, formatting, and reviewer-comment actions before revision.",
+    "expected": "Reads the multi-agent academic workflow gate, proposes parallel sub-agent check scopes, states confirmation requirements before launching sub-agents, keeps final decisions with the main agent, and routes each check to the owning academic skill."
+  }
+]

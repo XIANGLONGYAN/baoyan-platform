@@ -1,0 +1,61 @@
+{
+  "id": "TencentCloud/Octop@a40f54a8099b1faebc89c680ec1e1ece8b97a4e6:src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/medical-source-failover/SKILL.md",
+  "repository": "TencentCloud/Octop",
+  "source_url": "https://github.com/TencentCloud/Octop/blob/a40f54a8099b1faebc89c680ec1e1ece8b97a4e6/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/medical-source-failover/SKILL.md",
+  "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/medical-source-failover/SKILL.md",
+  "source_commit": "a40f54a8099b1faebc89c680ec1e1ece8b97a4e6",
+  "retrieved_at": "2026-11-04T15:40:48.198258+00:00",
+  "source_git_blob_sha": "b25d1e51ede9a9818c8b65329d081fe52ab742d5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 11628,
+  "discovery_origins": [
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "medical-source-failover",
+  "description": "Route retrieval of Chinese medical guidelines, consensus statements, regulatory documents, drug information, safety notices, standards, and public-health materials through authoritative originals and verified fallback copies. Use when a canonical medical source is blocked, slow, unavailable, moved, paywalled, or difficult to parse, or when designing and auditing domestic medical-source fallback rules. Do not treat secondary summaries or reposts as independent clinical evidence.",
+  "sha256": "fe0ab6e8f87a01948b41cc3633bbfb9a49e4e28eda4cce61317fcef1a730b1d6",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "src/octop/infra/agents/experts/library/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TencentCloud/Octop/a40f54a8099b/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/medical-source-failover/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/medical-source-failover/references/document-identity.md",
+      "sha256": "815a3189f8abeed44db502ecb042946594389dc2b32533a271e8736c868b190e",
+      "source_git_blob_sha": "4b08dca769e623e42291335590d44b5837efc29c",
+      "source_git_mode": "100644",
+      "bytes": 3813
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/medical-source-failover/references/domestic-source-registry.md",
+      "sha256": "b94ee5ae2e818de7aece4feb81850aef9a01fb8200b6d20158dc1f4104ad8bb0",
+      "source_git_blob_sha": "901a64d053e766a796880a5301e07d195f516317",
+      "source_git_mode": "100644",
+      "bytes": 9999
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/medical-source-failover/references/failover-policy.md",
+      "sha256": "639d06a581a5655e245c0c61fa15a7ae41692c9c6553dcfcde17cc0825c990a3",
+      "source_git_blob_sha": "2fd15511660f6932cf40fce7f7420c5171692c79",
+      "source_git_mode": "100644",
+      "bytes": 5060
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

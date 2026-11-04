@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "criminology-close-read-card/1.5",
+  "protocolVersion": "CRIM-30J-v1",
+  "articleId": "__CANONICAL_ARTICLE_ID__",
+  "journalSegmentId": "__SEGMENT_ID__",
+  "sourceIntegrity": {
+    "manifestSourceSha256": "__64_LOWERCASE_HEX__",
+    "fullTextSha256": "__64_LOWERCASE_HEX__",
+    "pageCount": 0,
+    "bodyCharCount": 0,
+    "sourceExtent": {
+      "unit": "page",
+      "count": 0
+    },
+    "documentCompleteness": {
+      "status": "pending",
+      "extent": {"unit": "page", "count": 0},
+      "documentNonWhitespaceChars": 0,
+      "frontMatterLocated": false,
+      "tailMatterLocated": false
+    },
+    "articleBody": {
+      "status": "pending",
+      "extent": {"unit": "page", "start": 0, "end": 0},
+      "startLineIndex": 0,
+      "bodyNonWhitespaceChars": 0,
+      "conclusionStart": null,
+      "tailStart": null,
+      "frontMatterExcluded": false,
+      "tailMatterExcluded": false
+    },
+    "textIntegrity": {
+      "algorithmVersion": "crim-article-body/5",
+      "documentNonWhitespaceChars": 0,
+      "bodyNonWhitespaceChars": 0,
+      "segmentationStatus": "pending",
+      "segmentationReasonCode": null,
+      "titleMatchStatus": "pass",
+      "openingStatus": "pass",
+      "middleStatus": "pass",
+      "endingStatus": "pass",
+      "conclusionOrTerminalStatus": "pass",
+      "referencesOrTailStatus": "pass",
+      "articleBodyBoundaryReview": {
+        "status": "not_required",
+        "start": null,
+        "reviewedBy": null,
+        "reviewedAt": null
+      },
+      "articleBodyStartProcessing": {
+        "status": "pending",
+        "sourceUnit": null,
+        "firstIncludedLineIndex": null,
+        "manualBoundaryUsed": false
+      },
+      "pageNoteBoundaryReview": {
+        "status": "not_required",
+        "boundaries": [],
+        "keepSourceUnits": [],
+        "reviewedBy": null,
+        "reviewedAt": null
+      },
+      "pageNoteProcessing": {
+        "status": "pending",
+        "pageNotesExcluded": false,
+        "pageNoteUnits": [],
+        "automaticPageNoteUnits": [],
+        "manualPageNoteUnits": [],
+        "reviewedKeepSourceUnits": [],
+        "manualPageNoteBoundariesUsed": false
+      },
+      "semanticBodyReview": {
+        "status": "pending",
+        "sourceSha256": null,
+        "coordinateSystemVersion": "crim-source-lines/1",
+        "extractorProfile": "poppler-pdftotext-default-utf8/1",
+        "sourceLineMapSha256": null,
+        "reviewedCategories": [],
+        "preservationChecks": {
+          "bodyCitationAnchorsPreserved": false,
+          "tableValuesAndSignificancePreserved": false,
+          "substantiveTableNotesPreserved": false
+        },
+        "manualExclusions": [],
+        "reviewedBy": null,
+        "reviewedAt": null
+      },
+      "semanticPurityStatus": "manual_review",
+      "semanticExclusionSummary": {
+        "rangeCount": 0,
+        "excludedLineCount": 0,
+        "excludedVisibleCharCount": 0
+      },
+      "articleBodySha256": null
+    },
+    "titleQaStatus": "pass",
+    "bodyCompletenessStatus": "pass",
+    "ocrStatus": "native_text",
+    "supplementStatus": "not_applicable"
+  },
+  "reading": {
+    "readingStatus": "close_read",
+    "readerId": "__CODER_ID__",
+    "startedAt": "__ISO_8601_TIMESTAMP__",
+    "completedAt": "__ISO_8601_TIMESTAMP__",
+    "coveragePass": {
+      "startedAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__",
+      "completedAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__",
+      "completed": false,
+      "documentCoverage": [
+        {
+          "page": "__START_PAGE_POSITIVE_INTEGER__",
+          "pageEnd": "__END_PAGE_POSITIVE_INTEGER__",
+          "anchor": "__OPTIONAL_SECTION_LABEL__"
+        }
+      ],
+      "titleAndAbstractRead": false,
+      "bodyRead": false,
+      "tablesAndFigures": "unreadable",
+      "notes": "unreadable",
+      "appendices": "unreadable",
+      "conclusionRead": false,
+      "missingOrUnreadableParts": []
+    },
+    "analyticPass": {
+      "startedAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__",
+      "completedAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__",
+      "completed": false,
+      "analysisScope": "article_body_only",
+      "excludedMaterialCategories": [
+        "title_and_byline",
+        "abstract_and_keywords",
+        "author_biography",
+        "running_headers_and_footers",
+        "notes_and_references",
+        "separately_hosted_supporting_information"
+      ],
+      "articleBodyCoverage": [],
+      "allSubstantiveNotesHaveLocators": false,
+      "automaticSummaryUsedAsSubstitute": false,
+      "locatorReview": {
+        "articleBodySha256": null,
+        "locatedEntryCount": 0,
+        "locatorCount": 0,
+        "numericSourceUnitLocatorsChecked": false,
+        "semanticAnchorsChecked": false,
+        "reviewedBy": null,
+        "reviewedAt": null
+      }
+    }
+  },
+  "evidenceAssessment": {
+    "evidenceMode": "empirical_quantitative",
+    "evidenceModeTags": [],
+    "empiricalInferenceLevel": "description",
+    "normativeClaimStatus": "none",
+    "fieldGuidance": {
+      "pathIdentification": "按正文经验材料对作用路径的识别程度填写：未提出需要经验识别的路径填 not_applicable；提出路径但未提供路径证据填 not_identified；仅识别部分环节或只有有限过程证据填 partially_identified；关键中间环节均有可定位的经验材料，并且足以区分主要竞争性路径时，方可填 identified。",
+      "alternativeMechanismHandling": "按文章对竞争性机制的处理程度填写：研究问题无需比较机制填 not_applicable；未提及填 not_addressed；只列出可能机制填 listed；使用部分材料或检验作初步区分填 partially_tested；依据与研究设计相适配的经验比较，排除足以改变结论的主要竞争性机制后，方可填 distinguished。"
+    },
+    "mechanismEvidence": {
+      "level": "none",
+      "totalEffectIdentification": "not_applicable",
+      "pathIdentification": "not_applicable",
+      "alternativeMechanismHandling": "not_applicable"
+    }
+  },
+  "researchContract": {
+    "researchQuestion": {
+      "paraphrase": "__ORIGINAL_PARAPHRASE__",
+      "locators": [
+        {
+          "page": "__POSITIVE_INTEGER__",
+          "anchor": "__OPTIONAL_SECTION_LABEL__"
+        }
+      ]
+    },
+    "researchObjectAndDefinition": {
+      "paraphrase": "__ORIGINAL_PARAPHRASE__",
+      "locators": [
+        {
+          "page": "__POSITIVE_INTEGER__",
+          "anchor": "__OPTIONAL_SECTION_LABEL__"
+        }
+      ]
+    },
+    "jurisdiction": "__JURISDICTION_OR_NOT_STATED__",
+    "timeBoundary": "__TIME_BOUNDARY_OR_NOT_STATED__",
+    "spatialBoundary": "__SPATIAL_BOUNDARY_OR_NOT_STATED__",
+    "unitOfAnalysis": "__UNIT_OR_NOT_STATED__",
+    "targetPopulation": "__POPULATION_OR_NOT_STATED__",
+    "claimLevel": "description",
+    "normativeCriteria": [],
+    "unstatedRequiredPremises": []
+  },
+  "conceptsAndTheory": {
+    "coreConcepts": [
+      {
+        "concept": "__CONCEPT_LABEL__",
+        "workingDefinition": "__ORIGINAL_PARAPHRASE__",
+        "observableMeaning": "__MEASURE_OR_INDICATOR__",
+        "locators": [
+          {
+            "page": "__POSITIVE_INTEGER__",
+            "anchor": "__OPTIONAL_SECTION_LABEL__"
+          }
+        ]
+      }
+    ],
+    "theoreticalFramework": {
+      "paraphrase": "__FRAMEWORK_OR_NONE__",
+      "locators": [
+        {
+          "page": "__POSITIVE_INTEGER__",
+          "anchor": "__OPTIONAL_SECTION_LABEL__"
+        }
+      ]
+    },
+    "conceptualBoundaryProblems": []
+  },
+  "dataAndSelection": {
+    "sourceTypes": [],
+    "materialFamilyCodes": [
+      "__MATERIAL_FAMILY_CODE__"
+    ],
+    "materialFamilyOther": null,
+    "dataGeneratingProcess": {
+      "paraphrase": "__HOW_EVENTS_BECAME_OBSERVATIONS__",
+      "locators": [
+        {
+          "page": "__POSITIVE_INTEGER__",
+          "anchor": "__OPTIONAL_SECTION_LABEL__"
+        }
+      ]
+    },
+    "samplingFrame": "__FRAME_OR_NOT_STATED__",
+    "sampleSizeAndDenominator": "__SIZE_DENOMINATOR_OR_NOT_STATED__",
+    "inclusionRules": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"rule": "__纳入规则的正文转述__", "origin": "article_body", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "exclusionRules": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"rule": "__排除规则的正文转述__", "origin": "article_body", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "missingDataTreatment": "__TREATMENT_OR_NOT_STATED__",
+    "measurementErrorRisks": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"risk": "__编码者对测量误差风险的审慎判断__", "origin": "coder_assessment", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "selectionBiasRisks": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"risk": "__编码者对选择偏差风险的审慎判断__", "origin": "coder_assessment", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "accessAndAuthorization": "__BASIS_OR_NOT_STATED__",
+    "ethicsAndConsent": "__BASIS_OR_NOT_STATED__",
+    "sensitivePopulationRisks": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"risk": "__编码者对敏感群体风险的审慎判断__", "origin": "coder_assessment", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    }
+  },
+  "synthesisProtocol": {
+    "status": "not_applicable",
+    "targetLiteraturePopulation": null,
+    "databasesAndOtherSources": [],
+    "searchStrategy": null,
+    "searchCutoffDate": null,
+    "analysisUnit": null,
+    "inclusionRules": [],
+    "exclusionRules": [],
+    "deduplicationAndScreening": null,
+    "includedStudyCount": null,
+    "codingAndCleaning": null,
+    "qualityAppraisal": null,
+    "synthesisMethod": null,
+    "heterogeneityAndConflictingEvidence": [],
+    "coverageLimits": [],
+    "locators": []
+  },
+  "method": {
+    "methodPrimary": "__METHOD_PRIMARY__",
+    "methodTags": [],
+    "analyticOperationCodes": [
+      "__ANALYTIC_OPERATION_CODE__"
+    ],
+    "analyticOperationOther": null,
+    "designSteps": [
+      {
+        "step": "__ORIGINAL_PARAPHRASE__",
+        "locators": [
+          {
+            "page": "__POSITIVE_INTEGER__",
+            "anchor": "__OPTIONAL_SECTION_LABEL__"
+          }
+        ]
+      }
+    ],
+    "comparisonOrCounterfactual": "__COMPARATOR_OR_NONE__",
+    "identificationAssumptions": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"assumption": "__识别假设的正文转述__", "origin": "article_body", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "robustnessOrTriangulation": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"strategy": "__稳健性检验或三角互证的正文转述__", "origin": "article_body", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "methodCanSupport": [],
+    "methodCannotSupport": [],
+    "reportingOmissions": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"omission": "__报告遗漏的审慎说明__", "origin": "coder_assessment", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    }
+  },
+  "findings": {
+    "centralFindings": [
+      {
+        "claim": "__ORIGINAL_PARAPHRASE__",
+        "evidenceType": "__EVIDENCE_TYPE__",
+        "locators": [
+          {
+            "page": "__POSITIVE_INTEGER__",
+            "anchor": "__TABLE_FIGURE_OR_SECTION_LABEL__"
+          }
+        ],
+        "supportedClaimLevel": "description",
+        "confidenceNote": "__CALIBRATION_NOTE__"
+      }
+    ],
+    "nullOrUnexpectedFindings": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"finding": "__不显著或意外发现的正文转述__", "origin": "article_body", "locators": [{"page": "__正整数页码__", "anchor": "__可选表图或章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "negativeCasesOrCounterexamples": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"case": "__负例或反例的正文转述__", "origin": "article_body", "locators": [{"page": "__正整数页码__", "anchor": "__可选表图或章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "mechanismTrace": []
+  },
+  "interpretation": {
+    "authorsInterpretation": {
+      "paraphrase": "__ORIGINAL_PARAPHRASE__",
+      "locators": [
+        {
+          "page": "__POSITIVE_INTEGER__",
+          "anchor": "__OPTIONAL_SECTION_LABEL__"
+        }
+      ]
+    },
+    "strongestCompetingExplanations": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"explanation": "__编码者判定的最强竞争性解释__", "origin": "coder_assessment", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "articleResponsesToAlternatives": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"response": "__文章回应竞争性解释的正文转述__", "origin": "article_body", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "remainingUncertainty": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"uncertainty": "__编码者对尚存不确定性的审慎判断__", "origin": "coder_assessment", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "scopeConditions": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"condition": "__编码者对适用范围条件的审慎判断__", "origin": "coder_assessment", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "externalValidityLimits": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"limit": "__编码者对外部效度限制的审慎判断__", "origin": "coder_assessment", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    },
+    "policyChain": null
+  },
+  "argumentMap": {
+    "argumentFunctionPrimary": "__ARGUMENT_FUNCTION_PRIMARY__",
+    "argumentFunctionTags": [
+      "__OPTIONAL_DISTINCT_SECONDARY_CODE_FROM_SAME_SIX_VALUE_VOCABULARY_EXCLUDING_PRIMARY_REMOVE_IF_NONE__"
+    ],
+    "oneSentenceContribution": "__ORIGINAL_PARAPHRASE__",
+    "logicChain": [
+      "__PROBLEM__",
+      "__GAP__",
+      "__CONCEPT_OR_MECHANISM__",
+      "__MATERIAL_AND_DESIGN__",
+      "__FINDING__",
+      "__LIMIT_AND_CONTRIBUTION__"
+    ],
+    "sections": [
+      {
+        "sectionLabel": "__SECTION_LABEL__",
+        "sectionFunction": "__QUESTION_OR_ARGUMENT_FUNCTION__",
+        "sectionFunctionCode": "__SECTION_FUNCTION_CODE__",
+        "sectionFunctionOther": null,
+        "localClaim": "__ORIGINAL_PARAPHRASE__",
+        "evidenceRole": "__ROLE__",
+        "locators": [
+          {
+            "page": "__POSITIVE_INTEGER__",
+            "anchor": "__OPTIONAL_SECTION_LABEL__"
+          }
+        ]
+      }
+    ],
+    "claimEvidenceGaps": {
+      "reviewStatus": "complete", "absenceCode": null, "absenceReason": null,
+      "items": [{"gap": "__主张与证据之间缺口的审慎说明__", "origin": "coder_assessment", "locators": [{"page": "__正整数页码__", "anchor": "__可选章节标识__"}]}],
+      "absenceBasisLocators": []
+    }
+  },
+  "writingActions": {
+    "transferableHighLevelMoves": [
+      {
+        "move": "__FUNCTIONAL_MOVE_IN_ORIGINAL_WORDING__",
+        "writingMoveCode": "__WRITING_MOVE_CODE__",
+        "writingMoveOther": null,
+        "whyItWorks": "__REASON__",
+        "safeReuseInstruction": "__ABSTRACT_GENERATION_RULE__",
+        "locators": [
+          {
+            "page": "__POSITIVE_INTEGER__",
+            "anchor": "__OPTIONAL_SECTION_LABEL__"
+          }
+        ]
+      }
+    ],
+    "toneCalibration": [],
+    "paragraphFunctions": [],
+    "nonTransferableFingerprintsObserved": false,
+    "fingerprintsStored": false,
+    "longQuotationsStored": false
+  },
+  "review": {
+    "selectedForSecondReview": false,
+    "primaryCodingSnapshot": {
+      "coderId": null,
+      "completedAt": null,
+      "codes": {
+        "eligibility": null,
+        "argumentFunctionPrimary": null,
+        "methodPrimary": null,
+        "claimLevel": null,
+        "sourceCompleteness": null
+      }
+    },
+    "independentCoding": {
+      "coderId": null,
+      "completedAt": null,
+      "codes": {
+        "eligibility": null,
+        "argumentFunctionPrimary": null,
+        "methodPrimary": null,
+        "claimLevel": null,
+        "sourceCompleteness": null
+      }
+    },
+    "adjudicatedCoding": null,
+    "disagreements": [],
+    "agreementStatus": "not_selected",
+    "reconciledBy": null,
+    "reconciledAt": null
+  },
+  "qualityChecklist": {
+    "wholeTextRead": true,
+    "allClaimsPageLocated": true,
+    "recordedDataGenerationAndSelection": true,
+    "separatedDescriptionAssociationMechanismCausalityNormativity": true,
+    "recordedCompetingExplanations": true,
+    "recordedLimitationsAndExternalValidity": true,
+    "checkedEthicsAndReidentificationRisk": true,
+    "didNotInferMethodFromTitleAlone": true,
+    "didNotTreatPolicyIssuanceAsEffect": true,
+    "didNotTreatRecordedCrimeAsTotalCrime": true,
+    "containsNoLongSourceExcerpt": true,
+    "containsNoIdentifiableAuthorStyleFingerprint": true
+  },
+  "cardCompleted": true,
+  "exceptions": []
+}

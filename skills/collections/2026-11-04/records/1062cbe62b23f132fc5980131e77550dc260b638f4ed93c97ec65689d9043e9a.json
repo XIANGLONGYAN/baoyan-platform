@@ -1,0 +1,45 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:confide/skills/view/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/confide/skills/view/SKILL.md",
+  "source_path": "confide/skills/view/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:22:39.641132+00:00",
+  "source_git_blob_sha": "24249256c5aea12b905f4793c38ec99ff391974e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "view",
+  "description": "Build a self-contained interactive HTML that lets you SEE de-identification and restoration — original ↔ redacted ↔ rehydrated, with color-coded PII spans and All/None/Selected toggles. Use when the user says \"show me what was redacted\", \"visualize the de-id\", \"compare original and redacted\", \"highlight the PII\", \"view redaction diff\", \"see what rehydrate restored\", or wants to inspect exactly which spans each type/layer removes. LOCAL only — the HTML embeds REAL values (like a vault artifact): written locally, gitignored, banner-marked private, never shipped or committed.",
+  "sha256": "5bfda1b684e6b8e3a314de8849e6ca997b062f817a5e83ab62ad88782be9fac5",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/confide/skills/view/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "confide/skills/view/scripts/view.py",
+      "sha256": "f33902f6cbfbd160c2dc472bbdfa1d328d05d4ae4920e1fd9e5bbca9a5a32590",
+      "source_git_blob_sha": "7b21e44c5d1dbbc44d0b0629585a720ac8ea9a89",
+      "source_git_mode": "100644",
+      "bytes": 15062
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

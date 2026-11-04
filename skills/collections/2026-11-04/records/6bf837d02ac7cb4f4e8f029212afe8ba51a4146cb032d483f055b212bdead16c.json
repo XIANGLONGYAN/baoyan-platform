@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/learning-and-metacognition/professor-critic/SKILL.md",
   "source_path": "skills/learning-and-metacognition/professor-critic/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:25.680246+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.180624+00:00",
+  "source_git_blob_sha": "90161182c321b4a6081876491c98fdd7298d80ab",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,16 +20,21 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:25.680246+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "professor-critic",
-  "description": "Critique a FINISHED artifact the way the specific person who will judge it actually would — a strict-professor teardown with a verdict, not encouragement. Use when the user has something done and wants to know if it survives contact with its real reader: \"tear this apart\", \"would a reviewer reject this\", \"be brutal, don't be nice\", \"how will my advisor read this proof step\", \"will a professor reply to this cold email\", \"grade this like an admissions committee\", \"poke holes in my abstract\". Requires a named reader and an acceptance bar; refuses to grade blind. Distinct from peer-review-writer (there the user is the REVIEWER of someone ELSE's paper; here it is the user's OWN artifact); from submission-readiness-audit (a paper-only, whole-paper author checklist, not a named-reader verdict on any artifact); and from knowledge-debt-audit (which probes the user's UNDERSTANDING, not the artifact). Do NOT use on mid-draft or thinking-stage work — a REJECT verdict on something unfinished only demoralizes.",
+  "description": "Critique a FINISHED artifact the way the specific person who will judge it actually would — a",
   "sha256": "ad4f0f8594dfe669d8fc0233f9740f81d170d095c35d9843cea2cad726299852",
   "candidate_categories": [
     "profile",
     "mentor",
     "outreach",
-    "research",
-    "planning"
+    "research"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -34,5 +42,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

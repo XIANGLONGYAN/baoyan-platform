@@ -1,0 +1,411 @@
+{
+  "id": "brycewang-stanford/Auto-Empirical-Research-Skills@bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba:SKILL.md",
+  "repository": "brycewang-stanford/Auto-Empirical-Research-Skills",
+  "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba",
+  "retrieved_at": "2026-11-04T15:32:09.467306+00:00",
+  "source_git_blob_sha": "8c2ae63fd2fa1da20149cd974eeb0b87866c631a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 4920,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "auto-empirical-research-skills",
+  "description": "Route empirical-research requests through the Auto-Empirical Research Skills catalog when this whole repository is installed as one skill in Codex, CodeBuddy, Claude Code, or another IDE. Use to choose and load the right vendored AERS skill for causal inference, econometrics, replication, data acquisition, manuscript writing, peer review and referee responses, citation checking, de-AIGC editing, or full empirical-paper workflows, or an end-to-end run from raw data all the way to a finished Word (.docx) manuscript, without reading the entire repository at once.",
+  "sha256": "471e4a17ec22e9adb670085ff431f3ff70d03fccfd28294e1c61d32756a15223",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "SKILL.md"
+  ],
+  "license": "CC-BY-SA-4.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "CC-BY-SA-4.0",
+  "path": "skills/collections/2026-11-04/sources/brycewang-stanford/Auto-Empirical-Research-Skills/bfa0a6e5a843/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "INSTALL.md",
+      "sha256": "c22828f7af02cee2ef7f2334d748a5fc808a7356fe253012af81174d8589148b",
+      "source_git_blob_sha": "5bf9fe63657783f97ac784d6a85cb6fc338b7e45",
+      "source_git_mode": "100644",
+      "bytes": 16175
+    },
+    {
+      "source_path": "LICENSE",
+      "sha256": "22401c14e67fc2f4b5bc4987a5ee367e52e833066901b94ad798d46eaf7917f8",
+      "source_git_blob_sha": "7cd17a191e34124982f4df9173f9737140186fe3",
+      "source_git_mode": "100644",
+      "bytes": 620
+    },
+    {
+      "source_path": "README-zh-CN.md",
+      "sha256": "0bd0c82b0400152911bcfc4ad8ed55b5f741311d0fa3c567034a6f18731a1946",
+      "source_git_blob_sha": "862a49cd678670118c4e7b357bf5c2554197833d",
+      "source_git_mode": "100644",
+      "bytes": 5827
+    },
+    {
+      "source_path": "agents/README.md",
+      "sha256": "33b8871b721f6f0b7e41a5a66ec3482fa75647136da3b5ef8042e76fadf9288f",
+      "source_git_blob_sha": "3b1177edff2727fdd569e91525ef325dfa9a8855",
+      "source_git_mode": "100644",
+      "bytes": 5497
+    },
+    {
+      "source_path": "agents/aider.yaml",
+      "sha256": "3cb9459a703f0f4750398408922a3b313eefe1f29c363b4cf4b2645245d35b70",
+      "source_git_blob_sha": "a01dbd269c9d403383a3c6a307fd14f122a98cb9",
+      "source_git_mode": "100644",
+      "bytes": 3731
+    },
+    {
+      "source_path": "agents/anthropic.yaml",
+      "sha256": "7b1c3a019108c88179ea1d5cc8f2a4f67ffac24f548963e9665a0d361295530c",
+      "source_git_blob_sha": "d713291d77a24786320c45daad33e9ea92d58fc3",
+      "source_git_mode": "100644",
+      "bytes": 4572
+    },
+    {
+      "source_path": "agents/codebuddy.yaml",
+      "sha256": "2ccc20145b0f03b0019ec3ec18aa416fa9aedd73c9e3f871313371a8d9aed9ce",
+      "source_git_blob_sha": "c4fa89aac4e11ef6ca9022e7ce9ac923a644bf02",
+      "source_git_mode": "100644",
+      "bytes": 3326
+    },
+    {
+      "source_path": "agents/cursor.yaml",
+      "sha256": "1154151ba5907aa996554e19dba5ec865d96ad746cbaccddf34d0eae4060818a",
+      "source_git_blob_sha": "6f9f4379f7bead9bac7d4bdcae55a74e5e1bc85c",
+      "source_git_mode": "100644",
+      "bytes": 4952
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "2f5d00c95b1b64b7d29b49bda866acea179cdb03926ca1d7042d1194f83edc79",
+      "source_git_blob_sha": "f5059b286d98b3eb247bcbdfd1d720733677ac69",
+      "source_git_mode": "100644",
+      "bytes": 228
+    },
+    {
+      "source_path": "catalog/curation.json",
+      "sha256": "39f1a123c2c0a75c821586866a1f68633823227422312907f75245800e50ed5f",
+      "source_git_blob_sha": "d88f872af29a2829dee593122c4992f7031eab96",
+      "source_git_mode": "100644",
+      "bytes": 8140
+    },
+    {
+      "source_path": "catalog/skills-enriched.json",
+      "sha256": "f90ea347a346df73e708ae4f2587621258e7802a9ba348b4010fac4e7381cbdb",
+      "source_git_blob_sha": "7555dda44299ad4c5bcec3f6d66fbe66fb2ea8ee",
+      "source_git_mode": "100644",
+      "bytes": 1069743
+    },
+    {
+      "source_path": "catalog/skills.json",
+      "sha256": "4b11d9818dc400bb858f94244482d9770ef654bded119df37bb44c99ae5faed3",
+      "source_git_blob_sha": "38345c3f64030b197ff5788fc6a953e2f05e4c96",
+      "source_git_mode": "100644",
+      "bytes": 942537
+    },
+    {
+      "source_path": "docs/CONTENT_ZH.md",
+      "sha256": "71a3d3cfe6406eeee8706165296a39ab2e77f41379c1b196d3c6a5ad212a4ae2",
+      "source_git_blob_sha": "ece27d5bc390558c8f6f67fd1d61acefe70ac26f",
+      "source_git_mode": "100644",
+      "bytes": 74415
+    },
+    {
+      "source_path": "docs/GOLDEN_WORKFLOWS.md",
+      "sha256": "df49f7d1fe18c9586417694723bf00f985b1744471cfcfe4027192d7829e5c8c",
+      "source_git_blob_sha": "9c7e2dd9d365fcb051df59cb2d867683eef491f4",
+      "source_git_mode": "100644",
+      "bytes": 6705
+    },
+    {
+      "source_path": "docs/INSTALL.md",
+      "sha256": "11eff5ee37064c53a83b482ec0653eed1f40f14acf874ef9bc13e77134939e3b",
+      "source_git_blob_sha": "3189a31810f1710149c86d2882644cce7a046882",
+      "source_git_mode": "100644",
+      "bytes": 4344
+    },
+    {
+      "source_path": "docs/SKILL_CATALOG.md",
+      "sha256": "ce056c876c5722f042e62e0a496d91429ebf8ab1e9f7d7b16f8b1c2cc425ee23",
+      "source_git_blob_sha": "459c8139cd1d71fb160c2da2684dd923caaf59f6",
+      "source_git_mode": "100644",
+      "bytes": 342259
+    },
+    {
+      "source_path": "docs/TAXONOMY.md",
+      "sha256": "14b5f334c0f756f8e2f07f6a6b6fd61b804dcb7efb982c92e6aace1bb62bb43f",
+      "source_git_blob_sha": "cc42ca5752874940f15df28c585278b6bb6804c1",
+      "source_git_mode": "100644",
+      "bytes": 30326
+    },
+    {
+      "source_path": "evals/routing-cases.json",
+      "sha256": "c94a772886c327c5ac2ab1e6811c5bf1b16de169922e686748428f110fd229c6",
+      "source_git_blob_sha": "5a145f9374c823388bd3091d8e921b1627a0aa02",
+      "source_git_mode": "100644",
+      "bytes": 24000
+    },
+    {
+      "source_path": "scripts/build-benchmark-scoreboard.py",
+      "sha256": "3c3f5fb1b2bbcc7c8ed668936ce2b094c0d37a899737d48a25d146018dab4973",
+      "source_git_blob_sha": "75e6c8a34aa9306d6ccc10f8214a4ea938c366cd",
+      "source_git_mode": "100644",
+      "bytes": 13834
+    },
+    {
+      "source_path": "scripts/build-catalog-enrich.py",
+      "sha256": "27af948571801b0c530ad9890ab3dc54c186e121ed8be53f15b3e788ba29c9ed",
+      "source_git_blob_sha": "c96ff33370afe0151164e20df87d87e63734833d",
+      "source_git_mode": "100644",
+      "bytes": 28486
+    },
+    {
+      "source_path": "scripts/build-catalog.py",
+      "sha256": "4aa365f958912afbe4f985af33e9b05fe687ce3dad58dc67307ee9247a5da156",
+      "source_git_blob_sha": "62bb6b7f95de19fbee45ccf3a10281a327804152",
+      "source_git_mode": "100755",
+      "bytes": 16389
+    },
+    {
+      "source_path": "scripts/build-coverage-map.py",
+      "sha256": "05dd988e2e71b0435736e659d4bc89b68afd6098c7d14e4b4c48237f496d6833",
+      "source_git_blob_sha": "8f6e540063c1d0c5811bd24742ff1d0804de28a6",
+      "source_git_mode": "100644",
+      "bytes": 14971
+    },
+    {
+      "source_path": "scripts/build-evals.py",
+      "sha256": "5b6320b77ab69e7819e81549dac8c9fcf5a8383348448b1f3354a9006b69d395",
+      "source_git_blob_sha": "02609366ace438c4d86082846daf061ff3f8f4f9",
+      "source_git_mode": "100644",
+      "bytes": 8134
+    },
+    {
+      "source_path": "scripts/build-external-scoreboard.py",
+      "sha256": "6941063e067bd7d0725033d695d55a07cbac4027f0e7ae3fd3ecffb511f5ba27",
+      "source_git_blob_sha": "71cbc0fada0e2e7ded3df8ec44bf4dbf29dfd219",
+      "source_git_mode": "100644",
+      "bytes": 18434
+    },
+    {
+      "source_path": "scripts/build-link-triage.py",
+      "sha256": "38c50b53aaca4bf219219bb8c8a3ccfa0abe4b85fa0192c23115d24af5f31c81",
+      "source_git_blob_sha": "ad7c69155654f1421171564ecd6b3874b8cf9495",
+      "source_git_mode": "100644",
+      "bytes": 3640
+    },
+    {
+      "source_path": "scripts/build-provenance.py",
+      "sha256": "e1ddb9acde5a7113a761ee105e1e12db82c3658f5bdccbb337045bf9d3223983",
+      "source_git_blob_sha": "ec224cc91d8c777926cc16c939f2ce4fd113a2bd",
+      "source_git_mode": "100755",
+      "bytes": 35867
+    },
+    {
+      "source_path": "scripts/build-release-notes.py",
+      "sha256": "2827672a733c2d5e508eb39e6693697a42438961e9fcd83ae471d6f592d5de2b",
+      "source_git_blob_sha": "25cff410995bd7f423a942afd0c443c1b74406d3",
+      "source_git_mode": "100644",
+      "bytes": 22305
+    },
+    {
+      "source_path": "scripts/build-skill-audit.py",
+      "sha256": "a3c7d8b7e07fa9a6eabfb6e8d01521dd5db0ba83ffb52e1b171071fabc87a83f",
+      "source_git_blob_sha": "4482a463325e1342297a7a093a59725cd6e534a8",
+      "source_git_mode": "100755",
+      "bytes": 8621
+    },
+    {
+      "source_path": "scripts/build-star-history.py",
+      "sha256": "2dccdf25f37ae09c015cdc08b37ab0a1d0b6bc5c22c27a65a3c281e09fd836bf",
+      "source_git_blob_sha": "8b576ea6b96e1036e81ab19178d85720aca8a66c",
+      "source_git_mode": "100644",
+      "bytes": 9240
+    },
+    {
+      "source_path": "scripts/build-tools-catalog.py",
+      "sha256": "258f747fb468f45424feb33acdc0a94216fa3f061a0c4919a9f3a9a0e72d35a1",
+      "source_git_blob_sha": "3a9e355761548aee881bb58449889353c760791c",
+      "source_git_mode": "100644",
+      "bytes": 13029
+    },
+    {
+      "source_path": "scripts/check-catalog-coverage.py",
+      "sha256": "7e977a5f2af5047205d629d7e4ab605d39f17f36f137b4b434d5e7d0146cee28",
+      "source_git_blob_sha": "b28d3918c2bbb2dfc46cc39cb59b3d46af88b621",
+      "source_git_mode": "100644",
+      "bytes": 4132
+    },
+    {
+      "source_path": "scripts/check-ecosystem.py",
+      "sha256": "b5c768db31715dff3cef94cdb1a2d9e7fe14b879477c16c67295ea3f0fdae3a6",
+      "source_git_blob_sha": "211d267b769165364ca14d036e695ca690fc4f59",
+      "source_git_mode": "100644",
+      "bytes": 7345
+    },
+    {
+      "source_path": "scripts/check-links.py",
+      "sha256": "3a20690a11f6858ee3c9d90b6b48565cf5524b1f0a3a35897eb3465e32937930",
+      "source_git_blob_sha": "db8a336e1e63f616597c83b951663ec1686f9caa",
+      "source_git_mode": "100755",
+      "bytes": 7671
+    },
+    {
+      "source_path": "scripts/check-mirror-sync.py",
+      "sha256": "c5e07c98d44c28d7ebad976f6b89a9841e8a5993094202d03953cfac0a5a713f",
+      "source_git_blob_sha": "c7408deaf2e909a8a3ee5219fb1d6e3efcfcca68",
+      "source_git_mode": "100644",
+      "bytes": 4244
+    },
+    {
+      "source_path": "scripts/check-plugin-source-location.py",
+      "sha256": "1b3acbde130efd29b748055c9a786774aab9b5f15e7c1b49cc084c93adbf5c41",
+      "source_git_blob_sha": "a3c66c6461b6d07d0d7c93da0ad2a9aab58356cb",
+      "source_git_mode": "100644",
+      "bytes": 3328
+    },
+    {
+      "source_path": "scripts/check-readme-stats.py",
+      "sha256": "d8f0f7c62c3b635d8fc8a6a481d2a22f002d1066326e4010037debadf053e925",
+      "source_git_blob_sha": "944faf307bc6b6dc7e72a4e551593c211d29c0ec",
+      "source_git_mode": "100644",
+      "bytes": 14973
+    },
+    {
+      "source_path": "scripts/check-repo-hygiene.py",
+      "sha256": "22dc3df3b982120f1e2f9f67409366236855e1cf80565b894e56f9ab07a2f200",
+      "source_git_blob_sha": "1f1357acfe113b69682313037c3ce71f9c463bbf",
+      "source_git_mode": "100755",
+      "bytes": 2919
+    },
+    {
+      "source_path": "scripts/check-routing.py",
+      "sha256": "6ed2bd85bc689b334eb6f25c0e40272294c647f0dab9f6a1006f32f795c56d4d",
+      "source_git_blob_sha": "55f7fd2d81715e0d8456e353df1dbdcc566fdf74",
+      "source_git_mode": "100644",
+      "bytes": 4842
+    },
+    {
+      "source_path": "scripts/check-tools-links.py",
+      "sha256": "ce783795187afdd86854a76741bb08bf4675588e1bda52422152342a3a7c4ab6",
+      "source_git_blob_sha": "d94f4cdc8fa8554e9640a42ec7d51baf466d91ac",
+      "source_git_mode": "100644",
+      "bytes": 6703
+    },
+    {
+      "source_path": "scripts/doctor.py",
+      "sha256": "b703a21bb9d9b86f9e769f57b3e7f91679eccfe56d79b12eca813c7abeb42851",
+      "source_git_blob_sha": "431ff4b99baa7c8e95654b630875ad07bb077d18",
+      "source_git_mode": "100644",
+      "bytes": 9074
+    },
+    {
+      "source_path": "scripts/find-skill.py",
+      "sha256": "d70870cbb360ba1f405e8eee1c6887c96f7d967dced0ee333a933ed0ffb4cf4e",
+      "source_git_blob_sha": "244bcb282e21c5a62f3322d0096f0038b8cb3c72",
+      "source_git_mode": "100644",
+      "bytes": 10130
+    },
+    {
+      "source_path": "scripts/quickstart.py",
+      "sha256": "1ecfc069e7f415e7f3b608f1e24ba2b411efade4c5b03f0713418b62531cfdd7",
+      "source_git_blob_sha": "d41c2f8ff16db99789a0c2abbd3b22067ce583ef",
+      "source_git_mode": "100755",
+      "bytes": 17265
+    },
+    {
+      "source_path": "scripts/render_readme_causal_posters.py",
+      "sha256": "84d4f35b7fa5c22db56bc214b1205ee9872db62d1292de3d279b0cf76eb3bfab",
+      "source_git_blob_sha": "6b558e6a717f40e942e5d0b8d35f7b199ad041d0",
+      "source_git_mode": "100644",
+      "bytes": 13731
+    },
+    {
+      "source_path": "scripts/scan-collections.py",
+      "sha256": "daeb544d5ada7bcaf58998f293720d0c36e6c8a1ba23905450d95b96063597fd",
+      "source_git_blob_sha": "64fcc244d3bfa419b875ca8cfd35bdc3a093d74c",
+      "source_git_mode": "100644",
+      "bytes": 18590
+    },
+    {
+      "source_path": "scripts/skill_discovery.py",
+      "sha256": "565aa6717e8a4c46accd7ce55cd921c6e9b8752e74f2aff553a302c7174bc332",
+      "source_git_blob_sha": "a9fdf3effa9dbc9c48503315f6926a0e3cde61e1",
+      "source_git_mode": "100644",
+      "bytes": 1269
+    },
+    {
+      "source_path": "scripts/split-skill.py",
+      "sha256": "3fdfaf407f577a193233a56224e627ec1fd981d4bef3f1de5ce30572c86468d5",
+      "source_git_blob_sha": "621dccb58dfc0edb48acaf71c9369114e56b6a7a",
+      "source_git_mode": "100644",
+      "bytes": 5440
+    },
+    {
+      "source_path": "scripts/sync-aer-skills.sh",
+      "sha256": "056cfdf3bb23ac1482bc83b85f2573db84c26a2f791a86b793f34898c44f9393",
+      "source_git_blob_sha": "362b2ff1b1e4cc5859fb402a1ea3c549aabcf3f1",
+      "source_git_mode": "100755",
+      "bytes": 2248
+    },
+    {
+      "source_path": "scripts/sync-statspai-skill.sh",
+      "sha256": "9a50a2d7260bc08fdd47b9f2d019ac2a09952efc9faf5eec19a07ce568d8533c",
+      "source_git_blob_sha": "80790cf0498a6d24ce97ba5c71f50da7f340f199",
+      "source_git_mode": "100755",
+      "bytes": 2081
+    },
+    {
+      "source_path": "scripts/sync-vendored-commit.py",
+      "sha256": "8c05b21494a227d4aa2414391d9563d8b9dc6efc7b6919da35a933b4ac41033f",
+      "source_git_blob_sha": "e3662cc2f70a85ed7b5f6463c91c7c57a8023f46",
+      "source_git_mode": "100755",
+      "bytes": 9845
+    },
+    {
+      "source_path": "scripts/toml_compat.py",
+      "sha256": "037bb28905a90566475b4f225b9b163af03d73588886b17d02e4a203cc28361c",
+      "source_git_blob_sha": "686967070c0b9e8dbdb2af7266720d392198521d",
+      "source_git_mode": "100644",
+      "bytes": 7623
+    },
+    {
+      "source_path": "scripts/validate-repo.py",
+      "sha256": "78621c0431825fcb60e22a1b48d34e2c618bd0af830142bbea97dcd00091def1",
+      "source_git_blob_sha": "eaf3acd2d113f57e41bf73a2569707914ae9f10c",
+      "source_git_mode": "100755",
+      "bytes": 22791
+    },
+    {
+      "source_path": "scripts/validate-workflows.py",
+      "sha256": "212a7ef69c05902a4b8ca7de77df1bdd221e240577e6cab4263da7871d1dff87",
+      "source_git_blob_sha": "631a495f34a8d028963e5400dd59f845eb7d6e8d",
+      "source_git_mode": "100644",
+      "bytes": 6929
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

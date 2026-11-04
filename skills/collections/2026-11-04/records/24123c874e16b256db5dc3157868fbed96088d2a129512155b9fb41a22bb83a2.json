@@ -1,0 +1,67 @@
+{
+  "id": "wanshuiyin/Auto-claude-code-research-in-sleep@f76ec8d6b77792e2242cca049e08d0cbb7d54e19:skills/render-html/SKILL.md",
+  "repository": "wanshuiyin/Auto-claude-code-research-in-sleep",
+  "source_url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/f76ec8d6b77792e2242cca049e08d0cbb7d54e19/skills/render-html/SKILL.md",
+  "source_path": "skills/render-html/SKILL.md",
+  "source_commit": "f76ec8d6b77792e2242cca049e08d0cbb7d54e19",
+  "retrieved_at": "2026-11-04T14:46:02.163082+00:00",
+  "stars_at_collection": 18628,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:面试",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "render-html",
+  "description": "Render an ARIS Markdown / JSON artifact (IDEA_REPORT, AUTO_REVIEW, KILL_ARGUMENT, PAPER_PLAN, research-wiki state, etc.) into a single-file HTML view designed for human reading. Use when the user says \\\"渲染 HTML\\\", \\\"出一份 HTML 报告\\\", \\\"render html\\\", \\\"make this readable\\\", \\\"export to html\\\", or wants a polished web-rendered view of a Markdown artifact.",
+  "sha256": "83d2608faaa09c1faf135c4c4a26415fcf9f96e98ed1d1884b207b6c1f1514d3",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/render-html/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/wanshuiyin/Auto-claude-code-research-in-sleep/f76ec8d6b777/skills/render-html/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/render-html/scripts/render_html.py",
+      "sha256": "f563872737d1fafbc38ea6a6de85451063daa196b219e163dcb32c3abeb6d58f"
+    },
+    {
+      "source_path": "skills/render-html/scripts/templates/academic.html",
+      "sha256": "af3a2f998091edd2804b9e64eab21bf77b6caa57349fcfbbe767b1a8d16380cc"
+    },
+    {
+      "source_path": "skills/render-html/scripts/templates/dashboard.html",
+      "sha256": "156e0825a131279debe55d1b91d7aa7c5f85e755458414932110687c9c3b3779"
+    },
+    {
+      "source_path": "skills/shared-references/integration-contract.md",
+      "sha256": "2a182e6ab3cd8e035b92874bcd8173b421ed6d403b280b3df3a49fa5d488e0f3"
+    },
+    {
+      "source_path": "skills/shared-references/reviewer-backends.md",
+      "sha256": "e0aea16315faaec6ea468272aed7bf9d4a1b1d5261302a8ba357a9dce7bd9c33"
+    },
+    {
+      "source_path": "skills/shared-references/reviewer-routing.md",
+      "sha256": "9668f548d6ed5ecbbf3d9f350e370dfc6623ad0567e9e7050ccc01b69d3b29d1"
+    }
+  ],
+  "source_git_blob_sha": "136498ab81f5061a4ae557f1e08ca89b0913558f",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

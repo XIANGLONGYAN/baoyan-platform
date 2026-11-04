@@ -1,0 +1,142 @@
+{
+  "id": "curiositech/port-daddy@ab50e228e16cbb974797044802c1e82b51cb2a85:docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/SKILL.md",
+  "repository": "curiositech/port-daddy",
+  "source_url": "https://github.com/curiositech/port-daddy/blob/ab50e228e16cbb974797044802c1e82b51cb2a85/docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/SKILL.md",
+  "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/SKILL.md",
+  "source_commit": "ab50e228e16cbb974797044802c1e82b51cb2a85",
+  "retrieved_at": "2026-11-04T16:37:19.074323+00:00",
+  "source_git_blob_sha": "2812af5dff8d4e4dda1aa4d6d83a610e610feebc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sqlite-durable-agent-state",
+  "description": "Design durable local SQLite state for multi-agent developer tooling that survives package upgrades, concurrent writers, and crashes: canonical env-pinned paths, WAL/busy_timeout discipline, idempotent verified migrations, and safe writer topology. Use when a daemon, CLI, or agent fleet needs a persistent local DB, when reviewing a schema/path change before it ships, or when diagnosing an already-fragmented multi-.db mess. NOT for relational schema/query design (use daemon-development for the daemon's broader lifecycle), server-based Postgres/MySQL durability, or deciding whether SQLite is the right engine at all.",
+  "sha256": "ffda0766d1ee5bddaa2cdd4e81ba8fb2c98cbc1606e75939a0ff6aee05587c3f",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/curiositech/port-daddy/ab50e228e16c/docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/CHANGELOG.md",
+      "sha256": "6e075728036fda6f092b1fa1296cf3c1b0446d062b4311809b24102b9580a91c",
+      "source_git_blob_sha": "ea82571d84ed488d85e17285ed63485adc322021",
+      "source_git_mode": "100644",
+      "bytes": 183
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/README.md",
+      "sha256": "a052c312671399d50813de8a35d3b929a2a6107bcee9b7b14112dafc87ed3d03",
+      "source_git_blob_sha": "6027ce7730bfd88690e215e4239d0b8a0058150f",
+      "source_git_mode": "100644",
+      "bytes": 968
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/agents/openai.yaml",
+      "sha256": "3bf9ec595824c0679eee31294e3547931e74d44e7ab3f357b9ec071049e4301c",
+      "source_git_blob_sha": "4bc76f5da564230a715dbff146c47be7d1681c12",
+      "source_git_mode": "100644",
+      "bytes": 681
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/diagrams/INDEX.md",
+      "sha256": "27de2dcabe5184e027d0836cdd8a769e5984dbc5ce7ee2320c7d10fb19374fc2",
+      "source_git_blob_sha": "7124a9b802d202ae15ca3c2bc129e7e72741e8ad",
+      "source_git_mode": "100644",
+      "bytes": 221
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/diagrams/research-sql01-wal-reader-writer-schedule-and-safe-retry.md",
+      "sha256": "d7780e907e6f4b85b0de99f28ad8a35aa2fd9bb7685c9b8c1ac1a7d975cb2045",
+      "source_git_blob_sha": "786264159894772c9f0133d71ed401cc6d0cd7a0",
+      "source_git_mode": "100644",
+      "bytes": 594
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/diagrams/research-sql02-migration-verification-and-history-separation.md",
+      "sha256": "8a7d5c43e24c08f5c3f8b974f9e95f10150532452980cba3eb0e1837a2c6efd3",
+      "source_git_blob_sha": "bf6070222fdf365c619df3c6bf39efde114a5acd",
+      "source_git_mode": "100644",
+      "bytes": 561
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/examples/expected-output.md",
+      "sha256": "e7cab3e1e6856225e28c4c05bc6162f398d2907ef702b97c7e919433ba181315",
+      "source_git_blob_sha": "0b392662bbc5e5fb21bfc9c43f973c54c80b8bbd",
+      "source_git_mode": "100644",
+      "bytes": 6335
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/examples/sample-input.json",
+      "sha256": "35a0e406d4afc1c2cf09531c3e7a197d530ac278fe37270328fe683692d4cc97",
+      "source_git_blob_sha": "82fbbd5e641ca3fab6135176813f37119591d311",
+      "source_git_mode": "100644",
+      "bytes": 607
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/references/INDEX.md",
+      "sha256": "4c18f4b9276de8783b8ca24e7dc2a814ea702c16f14ffa2d6019590911713553",
+      "source_git_blob_sha": "331134fd5fdaf1d5734d70e4b6575fe68f72c387",
+      "source_git_mode": "100644",
+      "bytes": 229
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/references/durable-path-and-wal-discipline.md",
+      "sha256": "27cc1b23127af24c9d5ff18332736bde3f3242d1cdcc1e73b49b2d6223b7b5e4",
+      "source_git_blob_sha": "c75d2abe40979ca6d2c1105eaca57d0676efc621",
+      "source_git_mode": "100644",
+      "bytes": 7429
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/references/fragmented-multidb-recovery.md",
+      "sha256": "a1c40e6d6f66617392049cc2ad1e1676fe3408cf601f4dc845a03bbe97a6cf07",
+      "source_git_blob_sha": "ff0f10909f97f2e0bd9d52d03beb092a217e51cb",
+      "source_git_mode": "100644",
+      "bytes": 6371
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/references/retry-and-migration-recovery.md",
+      "sha256": "a05b2e21fff912456dbef1ef786436831a3901818d2055a2522227b17689b631",
+      "source_git_blob_sha": "19c60ec34c7b75937747f048107f707f6878b3d8",
+      "source_git_mode": "100644",
+      "bytes": 1433
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/schemas/db-plan.schema.json",
+      "sha256": "62cf83f4657db213cbcc2f2396b590b2039fcac7dea3528958578b3595043ab7",
+      "source_git_blob_sha": "9144e35a767e37149c1cb759d4eaf3632b9d7c2e",
+      "source_git_mode": "100644",
+      "bytes": 4773
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/scripts/db_path_audit.mjs",
+      "sha256": "6cdbd6646c23b744f9d5f2926fa32d7efae30e95ff1a9b0c6106157d239e54fc",
+      "source_git_blob_sha": "1bff00cbb6d71961eef7f4cc42719eaee6e9b729",
+      "source_git_mode": "100644",
+      "bytes": 12429
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sqlite-durable-agent-state/templates/output-template.md",
+      "sha256": "d04ba2c1a04393b611eae3a9b73780d6396e1dad1cd1b9dfffbc2eb7d7c5cb46",
+      "source_git_blob_sha": "9bddb41a6454f827b1863b9f0f87a7581aca8587",
+      "source_git_mode": "100644",
+      "bytes": 1489
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

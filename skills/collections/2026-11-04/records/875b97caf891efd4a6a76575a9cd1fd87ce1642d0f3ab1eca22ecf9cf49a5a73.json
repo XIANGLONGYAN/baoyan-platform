@@ -1,0 +1,151 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-medical-literature-search/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-medical-literature-search/SKILL.md",
+  "source_path": "skills/doubao-medical-literature-search/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:32:06.558983+00:00",
+  "source_git_blob_sha": "b37a7cbd10b9b04260402066f4860386f1be0a0d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/doubao-medical-literature-search/shturl.cc/...",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:11:30.187076+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "doubao-medical-literature-search",
+  "description": "医学文献循证检索分析 Skill。用于查找指南、共识和研究，或围绕医学主题、疾病、药物、干预及课题开展文献清单、证据脉络、最新进展、资讯跟踪、综述与课题论证。普通用户主动选择时也可使用；patient 未要求查阅文献或循证分析，以及短答、限字、不要文档、仅查单篇论文/指南或单一年份时用 quick_answer，其余用 full_report，默认飞书文档。具体病例决策改用 doubao-clinical-decision-support，报告解读改用 doubao-medical-report；不用于医学文书或文本处理。",
+  "sha256": "ef25d165a55fe9173dceec4f8e356d9f1a83e824ab3703d85e5098c5689aa3c3",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-medical-literature-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-medical-literature-search/agents/doubao.yaml",
+      "sha256": "2ad0eb4d51d11bc544802d0497c6899c9dac639dc50b1db03396ef57f6c016c0",
+      "source_git_blob_sha": "26ceb16609bb9d8c29b4311d739422a58dcc40ce",
+      "source_git_mode": "100644",
+      "bytes": 6871
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/assets/feishu-doc-template.xml",
+      "sha256": "e333950277cba05e7dcbb9c3295f74a5c77abbe4f71ba1333de87d8d5d22608c",
+      "source_git_blob_sha": "cd348b826364e62c16b7c9fa8728ba9adb6f3b3e",
+      "source_git_mode": "100644",
+      "bytes": 19680
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/assets/literature-log-template.csv",
+      "sha256": "85cc00eac184faf0f003d212da893a4baeb6c1026cf2a4907d8d56716529ce86",
+      "source_git_blob_sha": "1a7f5b6bf7a9a1724f290488e182efa96e0a29cc",
+      "source_git_mode": "100644",
+      "bytes": 147
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/assets/ppt-deck-template.xml",
+      "sha256": "760f264324a5ca831f259db7d143527735f68865e0e1858c29a3f9f3081b0218",
+      "source_git_blob_sha": "b5237b934eea4215bee7683370ca73fd14d42e00",
+      "source_git_mode": "100644",
+      "bytes": 19283
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/assets/word-report-template.md",
+      "sha256": "d067d19e643db603fc559f0e3af59c83939b5ab42eaf1d52aef5705a5fd528c9",
+      "source_git_blob_sha": "b8a688cded6e25ea3e12203fb88acdc67ab11a33",
+      "source_git_mode": "100644",
+      "bytes": 15079
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/references/core-workflow.md",
+      "sha256": "c3590359deeadfb829f5e5d5d5e2f154983434482a03addc40fa24faa3281a64",
+      "source_git_blob_sha": "757d4362487b83ae614632f11677cb1a7722db79",
+      "source_git_mode": "100644",
+      "bytes": 21964
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/references/evidence-sources-and-appraisal.md",
+      "sha256": "57ad4e91eadd9fa15bb4b6e166b13d651e913d254abc79d8182b12e290534adf",
+      "source_git_blob_sha": "022dc7af3c1de2802ce00d72e0f729d6fc48a9ea",
+      "source_git_mode": "100644",
+      "bytes": 19707
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/references/lark-doc-delivery-reliability.md",
+      "sha256": "5508161f70f994e9ea5857132fc2594f08ccdc86819d6994a5e39fe0485f38ec",
+      "source_git_blob_sha": "2d529c5a2d4fe8d43f64b78c5078b0e5f29091c7",
+      "source_git_mode": "100644",
+      "bytes": 6757
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/references/output-and-qa.md",
+      "sha256": "19fa36612de38adefe0ad34639c285a6cd3eab7ee8865b52cd2588956b4a5b28",
+      "source_git_blob_sha": "c249e615d2fd367c3374faf3889cb866d88ac32c",
+      "source_git_mode": "100644",
+      "bytes": 29973
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/references/output-format-routing.md",
+      "sha256": "45573d923c23893aed328901f970f08579e248c573b6ceab1121fd617c543a6e",
+      "source_git_blob_sha": "d7f2f3cfe08d20a4dd6d36c1f2726662b43dc56b",
+      "source_git_mode": "100644",
+      "bytes": 15167
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/references/synthesis-and-visualization.md",
+      "sha256": "b41dde2e951d184edaf348bf67d9a147a813c67c393a09e6de326c0528860daf",
+      "source_git_blob_sha": "683baba6383b5d726735b01a6a72984f60ff8f4f",
+      "source_git_mode": "100644",
+      "bytes": 25509
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/scripts/sanitize-feishu-report.js",
+      "sha256": "c8af88493236db570d920bfa48274273c4488cdfa6c0786f06c4c6db664e2764",
+      "source_git_blob_sha": "9ef1c513519eb3ca39ddcea3c1f8f9bce1cec9fc",
+      "source_git_mode": "100644",
+      "bytes": 2831
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/scripts/validate-lark-doc-result.js",
+      "sha256": "22149813578386ea74c55f312536e15f0f92a9cc5e668b71c33e73a4a38fac81",
+      "source_git_blob_sha": "e1b0b0deae57e4ee2736ed5d7dd305d9cfbcf147",
+      "source_git_mode": "100755",
+      "bytes": 5338
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-search/scripts/validate-report-whiteboards.js",
+      "sha256": "de61ee4cc88f26cdaa398b30bca9e9562c4afb1c45529eac47062c036d6fdbcf",
+      "source_git_blob_sha": "bff33b88a700862983fb0dfe6ba3baf7aefd9005",
+      "source_git_mode": "100755",
+      "bytes": 9418
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

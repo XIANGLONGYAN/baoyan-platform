@@ -1,0 +1,69 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/clawhub/web-content-fetcher/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/clawhub/web-content-fetcher/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/web-content-fetcher/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:44:48.024955+00:00",
+  "source_git_blob_sha": "fc93585177cfcd5d332862a7e69696721ee56cb7",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "web-content-fetcher",
+  "description": "网页内容获取工具 | 当常规爬虫被过滤时，使用替代服务获取网页内容。支持：1) r.jina.ai - 最稳定 2) markdown.new - Cloudflare 专用 3) defuddle.md - 备用方案。触发词：获取网页内容、网页转markdown、内容抓取、fetch webpage、bypass cloudflare",
+  "sha256": "9faa4be2a69416475b4b339e3453b11399e9ec5a42bba4cf2761e7d51fdf5183",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/clawhub/web-content-fetcher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/web-content-fetcher/_meta.json",
+      "sha256": "908f09d72e39686421d7047d77decbd1b8365a4f27c9dc0cd7769800d97fb55a",
+      "source_git_blob_sha": "3afdbdf3dfcb32bfb2464454cc20671814cd3756",
+      "source_git_mode": "100755",
+      "bytes": 138
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/web-content-fetcher/fetch.sh",
+      "sha256": "ab73f660b1fba74ad4164ea6b9b0ee2a4fd5b3fbc49cb46263bd4570abf32ecc",
+      "source_git_blob_sha": "35af7ebdf30ef53037f4cb6cea4ef1c42d685338",
+      "source_git_mode": "100755",
+      "bytes": 1300
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/web-content-fetcher/fetch_content.py",
+      "sha256": "51dbd1bd2a0d220f2ce79c2b02460c81df73f38e420bd936cb34bfe085046bac",
+      "source_git_blob_sha": "bfc3def046187d5cb09ea10dec500b67a9cd18c9",
+      "source_git_mode": "100755",
+      "bytes": 3119
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/web-content-fetcher/skill-card.md",
+      "sha256": "d1dd98bbf74dc86257ae8d286d7f1a850213e161fc9774c39e4445efb8b03678",
+      "source_git_blob_sha": "f98883ce5899350a66430955f8cdcefcda1bab01",
+      "source_git_mode": "100755",
+      "bytes": 2212
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

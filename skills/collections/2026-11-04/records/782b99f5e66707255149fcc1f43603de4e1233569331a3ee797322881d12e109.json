@@ -1,0 +1,89 @@
+{
+  "id": "xu-xiang/everything-claude-code-zh@dfbf9467b90dfd29bffa842c4e0a6977112900e2:skills/continuous-learning-v2/SKILL.md",
+  "repository": "xu-xiang/everything-claude-code-zh",
+  "source_url": "https://github.com/xu-xiang/everything-claude-code-zh/blob/dfbf9467b90dfd29bffa842c4e0a6977112900e2/skills/continuous-learning-v2/SKILL.md",
+  "source_path": "skills/continuous-learning-v2/SKILL.md",
+  "source_commit": "dfbf9467b90dfd29bffa842c4e0a6977112900e2",
+  "retrieved_at": "2026-11-04T15:53:32.174283+00:00",
+  "source_git_blob_sha": "f47e45509a84b043d8143bfd0fccc9595d76639f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2019,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "continuous-learning-v2",
+  "description": "基于本能（Instinct）的学习系统，通过钩子（hooks）观察会话，创建带有置信度评分的原子本能，并将其演化为技能（Skills）、命令（Commands）或智能体（Agents）。v2.1 版本增加了项目作用域（project-scoped）的本能，以防止跨项目污染。",
+  "sha256": "9bd7ce75493573e16f7b4a9bd7789d8c7bf4929ef31ca38aa56bafe9bed37cf8",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/xu-xiang/everything-claude-code-zh/dfbf9467b90d/skills/continuous-learning-v2/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/continuous-learning-v2/agents/observer.md",
+      "sha256": "4e3490cd1702aea50790d42740ad5638aab1ab7d43206efbc837641ffd40cc43",
+      "source_git_blob_sha": "a8970ef60444374e51bf210a55b51f89431b4c11",
+      "source_git_mode": "100644",
+      "bytes": 7531
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/agents/start-observer.sh",
+      "sha256": "df2904b9268c41e1f12ad7639ec25148433f28b273b46658bd4763b47c96b416",
+      "source_git_blob_sha": "3197b8bc4e0bab5ba9c06de18ca552b0c52412b1",
+      "source_git_mode": "100755",
+      "bytes": 9400
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/config.json",
+      "sha256": "6f17e7a99aafe252ecd0b9212fb5f606be50b8ce1685f5a6435e46e87ffeb970",
+      "source_git_blob_sha": "84f622095f8c5929b6f41983698268a77b506d47",
+      "source_git_mode": "100644",
+      "bytes": 135
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/hooks/observe.sh",
+      "sha256": "bb276e5c870ca8b2b7d5529e1dd1c05783a842199ea4e79fcca9bf8db30a4a81",
+      "source_git_blob_sha": "7f78f8018c0b0ffcd045bcfa7c855aed85f0681d",
+      "source_git_mode": "100755",
+      "bytes": 6732
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/detect-project.sh",
+      "sha256": "42053af257bd262f2c6c2cbb148b70a67af3d753825974bf43c9eba04de8958c",
+      "source_git_blob_sha": "31703a218d51892eecad18ac591e37519132bb69",
+      "source_git_mode": "100755",
+      "bytes": 4800
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/instinct-cli.py",
+      "sha256": "779256cf6213ae271eef11d606661cd8eb93e2a65347eeb064b239be6814e0e6",
+      "source_git_blob_sha": "0d0192b9ff63aa5980b7d331a2608dacc209cde3",
+      "source_git_mode": "100755",
+      "bytes": 45628
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/test_parse_instinct.py",
+      "sha256": "cab6d2a2da0f940737b998175c11d10cfb26a5f5d17ed822290e5eb864c0a45b",
+      "source_git_blob_sha": "41360ebc36166959393d8289cbb2c17a70a69724",
+      "source_git_mode": "100644",
+      "bytes": 32256
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

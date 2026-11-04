@@ -1,0 +1,360 @@
+{
+  "id": "mk502802788-droid/nature-skills@8d674eb50454d4b49d3e0be625a121ad4863840b:skills/nature-academic-search/SKILL.md",
+  "repository": "mk502802788-droid/nature-skills",
+  "source_url": "https://github.com/mk502802788-droid/nature-skills/blob/8d674eb50454d4b49d3e0be625a121ad4863840b/skills/nature-academic-search/SKILL.md",
+  "source_path": "skills/nature-academic-search/SKILL.md",
+  "source_commit": "8d674eb50454d4b49d3e0be625a121ad4863840b",
+  "retrieved_at": "2026-11-04T16:11:56.107828+00:00",
+  "source_git_blob_sha": "55e3ecfd8b8681c4adc2062768cb8b02f7abcb05",
+  "source_git_mode": "100755",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "nature-academic-search",
+  "description": "Multi-source literature search, citation verification, strict independent other-citation audits, article-level citation metric tables, influential citer profiling with citation-context extraction, MeSH search strategy, citation file management (.nbib/.ris/.bib conversion), and reference management (BibTeX, related articles, ID conversion) via MCP tools (PubMed, CrossRef, arXiv, Scopus, ScienceDirect). Use for coordinated literature workflows beyond one MCP call, including 文献检索、 查文献、找文献、文献综述检索、查论文、引文核对、参考文献管理、文献去重、 严格他引、他引判定、排除自引、谁引用了我的文章、引用我的文章的人有没有大牛、 院士引用、校长引用、院长引用、杰青引用、长江学者引用、Fellow引用、文章引用表、 指定文章引用数、严格他引数、整理成表格.",
+  "sha256": "65f44bb5d31f8b2d26687dcdcbc22d3def3ab2b5a26c810cd5e18a6a98d5e681",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/mk502802788-droid/nature-skills/8d674eb50454/skills/nature-academic-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-academic-search/README.md",
+      "sha256": "4274cb9307a7410a3698d2c81c95c2798f91ea3f62d8542db199034104712c3e",
+      "source_git_blob_sha": "f94380a4f55d516228c7e80c5b0f55c84bd5f7eb",
+      "source_git_mode": "100644",
+      "bytes": 2435
+    },
+    {
+      "source_path": "skills/nature-academic-search/README_EN.md",
+      "sha256": "e39f0aa8968c457722e562520586eedc33cbbbdd3b6e89998fb4a9361a17be09",
+      "source_git_blob_sha": "c3fcb88a8a0ef24eb7e176c7cc364e9182eae030",
+      "source_git_mode": "100644",
+      "bytes": 2762
+    },
+    {
+      "source_path": "skills/nature-academic-search/config/mcp-snippet.json",
+      "sha256": "384af7ec8d64e9c90a2853bc49e30cdca51bfc595fe0a0d2a2c2c607f4fb9ef7",
+      "source_git_blob_sha": "376248e30805598d6a093e2d7a32d5040c400365",
+      "source_git_mode": "100644",
+      "bytes": 502
+    },
+    {
+      "source_path": "skills/nature-academic-search/config/settings-snippet.json",
+      "sha256": "9c1eaadd248ee983a6ae15b44bef8f77236b358e9155b0066607bf8e6fcc543f",
+      "source_git_blob_sha": "fbe2bbeee8312ed87a82e75b5ab26fc4f84c08b8",
+      "source_git_mode": "100644",
+      "bytes": 59
+    },
+    {
+      "source_path": "skills/nature-academic-search/config/triggers-academic-search.toml",
+      "sha256": "5a7756c8b34df67ffcd12c9a01fdbcf1762c011d4ecbcf3f8c7abe361dd6ea24",
+      "source_git_blob_sha": "fe7a9c073dd05e0dc5c74aaf2a6c07edb2540382",
+      "source_git_mode": "100644",
+      "bytes": 978
+    },
+    {
+      "source_path": "skills/nature-academic-search/install.sh",
+      "sha256": "a886a69b2e774aea1953971b6aca44b8dd43b3abdb4687b48241adc42beb3956",
+      "source_git_blob_sha": "1b9c7e85cb964039d23a4583666c0a9e9f50e64f",
+      "source_git_mode": "100755",
+      "bytes": 4442
+    },
+    {
+      "source_path": "skills/nature-academic-search/manifest.yaml",
+      "sha256": "06ed4654398fed269f8ef95b99b867e4718f7a90889f8427484610750b41ff20",
+      "source_git_blob_sha": "12a15b9469c81640ec2989653a50b068f51f8703",
+      "source_git_mode": "100644",
+      "bytes": 3154
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/README.md",
+      "sha256": "a4d037bcebbe5d2ac4dbeef2e56796c294bab871df0e9980505cdb5d078892d7",
+      "source_git_blob_sha": "b2bb1fa178b3ef47783247e076a7169ec3ceb60a",
+      "source_git_mode": "100644",
+      "bytes": 1959
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/academic_search_server.py",
+      "sha256": "1210f735b6768186e197682da70e14fd7f2b2cdd52a6430cf800be8afd969277",
+      "source_git_blob_sha": "d86a6a2cf5766f9a7e2af6a398cc5f9119a89e98",
+      "source_git_mode": "100644",
+      "bytes": 21282
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/config.toml",
+      "sha256": "a5cbbbcd2cc2dacb1b56df7366288e61ca8c655141bc57374bb600d389105fef",
+      "source_git_blob_sha": "83df362e7d51a9f84336e558340147145c921d93",
+      "source_git_mode": "100644",
+      "bytes": 249
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/requirements.txt",
+      "sha256": "08e9f7722a01bb550189b99ab755988c01e9a958e94248e5a6437126082028cc",
+      "source_git_blob_sha": "a29502ce5fb17a36e72861ec3b41989ecc3fe423",
+      "source_git_mode": "100644",
+      "bytes": 109
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/sources/__init__.py",
+      "sha256": "bb42e9a992cd1de6f0634bddc80fab53506c59912a43d2b15548f677a3f15cbf",
+      "source_git_blob_sha": "dc936cb94ee08ba99d11c529c16db002bc3f6fb2",
+      "source_git_mode": "100644",
+      "bytes": 352
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/sources/arxiv.py",
+      "sha256": "2513a435681558decb02d93d76497f41847d7c7ec2c6b80b3cb95839b7f8d096",
+      "source_git_blob_sha": "7c70769f43f00478ec985db45868c4559661bef7",
+      "source_git_mode": "100644",
+      "bytes": 11342
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/sources/crossref.py",
+      "sha256": "7ff6b652398b4a663d1d458f01617ef786493973cbe65d4bbb94a26be9b2e2c2",
+      "source_git_blob_sha": "6b74598c36ab861914585ff6dfbacfdc0f2fe25e",
+      "source_git_mode": "100644",
+      "bytes": 7005
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/sources/elsevier_common.py",
+      "sha256": "bff68da81ee203c336b21a3b83441be4a4f9468c6d29f95e130b6e79ed7611e0",
+      "source_git_blob_sha": "ed9115d4dcf65825bdbf9d10d627a16d5137e99c",
+      "source_git_mode": "100644",
+      "bytes": 2498
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/sources/pubmed.py",
+      "sha256": "c2da9ff79d6cd73f17ac3bbdc6fb402e8688941de4c52bed86c31406cfbdaddf",
+      "source_git_blob_sha": "39e6ef8d8f462d2b18c5c6fe51ae2905f2e50734",
+      "source_git_mode": "100644",
+      "bytes": 11288
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/sources/sciencedirect.py",
+      "sha256": "05c43cf0e1c2e6581ce18dd686d69cead7dba91411d9aa5d9fd2e1c0d860453d",
+      "source_git_blob_sha": "fd35433d0db5a691e5dc2454f57751345b79d231",
+      "source_git_mode": "100644",
+      "bytes": 7057
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/sources/scopus.py",
+      "sha256": "13e52156f96d399ef9ddc11b41d1677069ff1e0ff58a9a6484ff5ff9d2068113",
+      "source_git_blob_sha": "91c95c0d5e6180fcfcc6b7e446c2a45bceaaf82b",
+      "source_git_mode": "100644",
+      "bytes": 19320
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/tests/__init__.py",
+      "sha256": "be5036e0c0559ed641e0cb52698f7ff6f289a1269dfd902f55195b8094066447",
+      "source_git_blob_sha": "44d955a392492098b976c136a9c4cfe44509aec5",
+      "source_git_mode": "100644",
+      "bytes": 40
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/tests/test_elsevier_live.py",
+      "sha256": "9fb3d48e01e5d107193c29175f7541f4e5d8973210259edb7407adc881dc7d4b",
+      "source_git_blob_sha": "3a981c91e20ae77c066df9740dc7e8a440b4b66a",
+      "source_git_mode": "100644",
+      "bytes": 2639
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/tests/test_mcp_tools.py",
+      "sha256": "e5d3cfd6733c6368f5359f16fc5821d1aec3b714e7803d1fed4eb7edab6c3b07",
+      "source_git_blob_sha": "d4bbcc50d3b6e9a4fc98a5ffa41e259be3c34666",
+      "source_git_mode": "100644",
+      "bytes": 2699
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/tests/test_sources.py",
+      "sha256": "3b59e4847ccb7805f07225eebb5f7d712380674bec473439ad06949636c5baa3",
+      "source_git_blob_sha": "dfe6b4559360ad7564d0d414513243aafca45863",
+      "source_git_mode": "100644",
+      "bytes": 26539
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/utils/__init__.py",
+      "sha256": "3fe4a38f8922efc550cc39dcfd16a0771d9ea9ab376ee1e0ac3e1d675b586b6f",
+      "source_git_blob_sha": "bed04dac579b8260dd19e9ca1ce8dd6122219651",
+      "source_git_mode": "100644",
+      "bytes": 359
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/utils/config.py",
+      "sha256": "da1e92409aba06f0a8a3829e042ca4f23685bf9e37d52d861460a4904ec147f2",
+      "source_git_blob_sha": "49f9e0ce59f8debdec5dc5113971cdd91601b2c4",
+      "source_git_mode": "100644",
+      "bytes": 1398
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/utils/errors.py",
+      "sha256": "8e0825f0439d39121642144544fb58fd4c27ed46163bb6a6688592897b8d6206",
+      "source_git_blob_sha": "29f8356b12a5c30aa450171fe9a8ccf6082f9e32",
+      "source_git_mode": "100644",
+      "bytes": 620
+    },
+    {
+      "source_path": "skills/nature-academic-search/mcp-server/utils/logging.py",
+      "sha256": "bd34f60b64f54fc53cd6d8f1244a099623736fbc7790af3d3aebbffb6be12ba4",
+      "source_git_blob_sha": "5ecd9210816d293af7ff907baa98a9744142eb7f",
+      "source_git_mode": "100644",
+      "bytes": 1166
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/citation-parser.md",
+      "sha256": "e5b71f3ee82dcda320d98ac0d85bdea60df6f570bf41183254b8c3d8a8756107",
+      "source_git_blob_sha": "d348fea627c0b433aa4f284973929969318f0de2",
+      "source_git_mode": "100644",
+      "bytes": 2715
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/dedup-engine.md",
+      "sha256": "4f0164c9fd8f542bf5e2d179ac6b5ecf3ae147eff2d787ac2ff68990bab79721",
+      "source_git_blob_sha": "183f044488412b8acde2da63d2f57a7496638e5d",
+      "source_git_mode": "100644",
+      "bytes": 1947
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/pubmed-28344011.bib",
+      "sha256": "476340d7ac4bb4bc850bfb82e3c6fbe33e479f0089663321da0e091987a98ac1",
+      "source_git_blob_sha": "82bf815645ebaa1e52f00483a5576ca890d39a2e",
+      "source_git_mode": "100755",
+      "bytes": 3410
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/pubmed-28344011.nbib",
+      "sha256": "1705f5869235a3486dfc259db66611617045d814dd0c8f2751ec7a9f879a65c4",
+      "source_git_blob_sha": "8cfdfd85f0b4595ae0e84bb5b1558a00ae7f6d52",
+      "source_git_mode": "100755",
+      "bytes": 12205
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/pubmed-28344011.ris",
+      "sha256": "62e55bea966681ef054a96d642ab135501056483b5994023967c3f033f41e2d8",
+      "source_git_blob_sha": "81a35cdaf72360f800d295b239e5bb407d725b04",
+      "source_git_mode": "100755",
+      "bytes": 3513
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/ris-bibtex-format.md",
+      "sha256": "fdd4eaff2a8a070b8a0d3b2562838ba970922adcf07ce18ca282e18ac5e5a298",
+      "source_git_blob_sha": "ef75e626da16457dff80087fc6cf4b9f000b7b1b",
+      "source_git_mode": "100755",
+      "bytes": 4382
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/search-strategy.md",
+      "sha256": "29677b5b9f396a9452e47e4514d58d5139480d630c3b735d599bcbcb2eec7595",
+      "source_git_blob_sha": "746a41ca52be996407febb7a17bf1eeae2134962",
+      "source_git_mode": "100755",
+      "bytes": 2067
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/source-tiers.md",
+      "sha256": "c10b0fe4c2c35c3d73d1a59b2d9557d0568a83607cfe2e1644d8d0d72106af83",
+      "source_git_blob_sha": "3851c858a75b98fe42ca134de5425e7d1052020c",
+      "source_git_mode": "100644",
+      "bytes": 2744
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/workflows/wf1-multi-source-search.md",
+      "sha256": "5fdc6998651430d9d7871800b221e3e324ee237303149d7083784f44461aaccb",
+      "source_git_blob_sha": "f6583b3d0eddc13ebd07eed2b8d82bcbc67a58ad",
+      "source_git_mode": "100644",
+      "bytes": 1913
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/workflows/wf2-citation-verification.md",
+      "sha256": "dd8431a81bb0a731f7e4e9c99ba27332e10cdf9477398897f0f5d29848190962",
+      "source_git_blob_sha": "4ee7681a55872cb1ea2f0a0221501ff2e2dd75da",
+      "source_git_mode": "100644",
+      "bytes": 1650
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/workflows/wf3-mesh-strategy.md",
+      "sha256": "ff84443dd7040fda5daa3236ea6da4ac6f3bcea5121a051fbe7c82c0a749de04",
+      "source_git_blob_sha": "ba20418814b5ffe659f372df69462eaa393a5709",
+      "source_git_mode": "100644",
+      "bytes": 538
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/workflows/wf4-citation-file-mgmt.md",
+      "sha256": "d56a3c5e1bb7750872185f9e0e96b8c0c6818d0c2d21bd4d6e43ff671806abe7",
+      "source_git_blob_sha": "b5034bd4214f8a69f596bdf5a73338de1856617c",
+      "source_git_mode": "100644",
+      "bytes": 1436
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/workflows/wf5-reference-mgmt.md",
+      "sha256": "f2b347a9fe215ea36524fc6fa691624438644fa326e3bea6e8992aad4461ca21",
+      "source_git_blob_sha": "654a1dd2a5b997619eae063555a1aa819394fce1",
+      "source_git_mode": "100644",
+      "bytes": 1333
+    },
+    {
+      "source_path": "skills/nature-academic-search/references/workflows/wf6-strict-other-citation-impact-audit.md",
+      "sha256": "e69b789708d8dd6cadb18928cfba2ecd68518baa866519f8be078304c04e1e64",
+      "source_git_blob_sha": "a14866b528e0a7087699f1c4f2efca7bd2422c09",
+      "source_git_mode": "100644",
+      "bytes": 11124
+    },
+    {
+      "source_path": "skills/nature-academic-search/scripts/academic_search.py",
+      "sha256": "f8306f68ff0a0f0bfdef082189298a0de4f52529a47b0086684298fb2355556b",
+      "source_git_blob_sha": "18f00da52ad5b53d099feeafe7da00c9ffec1c4c",
+      "source_git_mode": "100644",
+      "bytes": 20940
+    },
+    {
+      "source_path": "skills/nature-academic-search/scripts/converters.py",
+      "sha256": "fccc9691df43302d786ec88bcbb88208164b3ac73f88583b032a5c2ba7fde48a",
+      "source_git_blob_sha": "426fb4f7ecb613fbf94ce805096e6256abad6bbd",
+      "source_git_mode": "100644",
+      "bytes": 18506
+    },
+    {
+      "source_path": "skills/nature-academic-search/scripts/format-converter.py",
+      "sha256": "62299022711010abc22b6a1d5c69efa3c16a1fa08e2580a62567e5abd0531db9",
+      "source_git_blob_sha": "f3a2597d0a83f0d27ff4973a7fbf0294b101bb18",
+      "source_git_mode": "100644",
+      "bytes": 19051
+    },
+    {
+      "source_path": "skills/nature-academic-search/scripts/preflight.py",
+      "sha256": "2f33d843666c49c58a64ea0156667f54d25ba443407990b496a40af525e7681e",
+      "source_git_blob_sha": "1137d80ec9cae4099c36502c8b415cd22cd7d324",
+      "source_git_mode": "100644",
+      "bytes": 3780
+    },
+    {
+      "source_path": "skills/nature-academic-search/static/core/routing-and-ops.md",
+      "sha256": "fe81e748aced573e59494b6554355eaa1d048a85ad6efa094bac86005f9bb4f7",
+      "source_git_blob_sha": "6b8a7e533fc349adda406b2ba00a4558d71a8d5a",
+      "source_git_mode": "100644",
+      "bytes": 4990
+    },
+    {
+      "source_path": "skills/nature-academic-search/static/core/tools.md",
+      "sha256": "a279e282a66786ac6b3548058c2f49ebb2562ce753ac4cd88c94f12989abfcf9",
+      "source_git_blob_sha": "954ad9aee227624a1997deb801f1790feb4246aa",
+      "source_git_mode": "100644",
+      "bytes": 3041
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

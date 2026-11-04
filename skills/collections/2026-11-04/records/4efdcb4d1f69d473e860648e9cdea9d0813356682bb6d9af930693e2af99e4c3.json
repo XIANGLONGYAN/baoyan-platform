@@ -1,0 +1,74 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/turkish-academia/alterlab-trdizin/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/turkish-academia/alterlab-trdizin/SKILL.md",
+  "source_path": "skills/turkish-academia/alterlab-trdizin/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:57:35.423607+00:00",
+  "source_git_blob_sha": "4bdc328a11cbf310b4bbb0b3a8fe9c0e21e5a28f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-trdizin",
+  "description": "Searches TR Dizin (TÜBİTAK ULAKBİM national citation index) and verifies a journal's current national-index status through its confirmed unauthenticated REST/Elasticsearch API at https://search.trdizin.gov.tr/api/defaultSearch/{publication|journal|author|institution}/ (params q, order e.g. relevance-DESC, page), parsing hits.hits[]._source plus faceted aggregations, and derives indexing status from a journal record's isActive + journalYear coverage vs rejectYearList. Use when the user wants to search TR Dizin, check if a journal is TR Dizin indexed (TR Dizin'de var mı / taranıyor mu), find Turkish-indexed publications, verify national-index status before submitting, or audit doçentlik-eligible venues. For DergiPark hosting prefer alterlab-dergipark; for doçentlik points prefer alterlab-docentlik-eligibility; for teşvik scoring prefer alterlab-akademik-tesvik. Part of the AlterLab Academic Skills suite.",
+  "sha256": "a946dcdaccebb90e0994f0ea1bb1175a4517a11abce4436c54f95b9241f3d5a6",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/turkish-academia/alterlab-trdizin/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/turkish-academia/alterlab-trdizin/evals/evals.json",
+      "sha256": "54edcf7c3ce56029eab8f3805d1d51a3a1e14b96336ddf6faa4eaa8e3ac5f8a0",
+      "source_git_blob_sha": "a7412263d9f1f4c2244e9dc968f149be07af2cc4",
+      "source_git_mode": "100644",
+      "bytes": 6027
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-trdizin/evals/fixtures/dergilerim.md",
+      "sha256": "2feb90860c157ff842818263d72280afd40427766a19bc3299f95b11b46bc79f",
+      "source_git_blob_sha": "8051c23cec3938be5f522630f75152f5a55f966b",
+      "source_git_mode": "100644",
+      "bytes": 410
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-trdizin/references/api_reference.md",
+      "sha256": "48c6c2e8720e45f0d0e8a4d8cdef641991437fad1fcedd74571f53cdf55ba851",
+      "source_git_blob_sha": "6b5395621de379bb45480fdb43f01b59b875cf94",
+      "source_git_mode": "100644",
+      "bytes": 5028
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-trdizin/references/journal_status.md",
+      "sha256": "3bd628062ee82b7d88a615cf01424fae1a52a4e629fe8bc0a670d903d304c20f",
+      "source_git_blob_sha": "5b494d2323f44ef199f011aa8f3e943a9c8ab665",
+      "source_git_mode": "100644",
+      "bytes": 4109
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-trdizin/scripts/query_trdizin.py",
+      "sha256": "8574470f8308c794443787cdf13bf4a27079a062df2ae96ca05b0d224e188a45",
+      "source_git_blob_sha": "72017de6948df102ff6104526a644103e1f8aed4",
+      "source_git_mode": "100644",
+      "bytes": 13322
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,118 @@
+{
+  "id": "houjallen/agent-skills@87c8a02a789bf6e1acb04406f69b960e16366bbc:skills/tools/eas-pdf/SKILL.md",
+  "repository": "houjallen/agent-skills",
+  "source_url": "https://github.com/houjallen/agent-skills/blob/87c8a02a789bf6e1acb04406f69b960e16366bbc/skills/tools/eas-pdf/SKILL.md",
+  "source_path": "skills/tools/eas-pdf/SKILL.md",
+  "source_commit": "87c8a02a789bf6e1acb04406f69b960e16366bbc",
+  "retrieved_at": "2026-11-04T15:30:14.883563+00:00",
+  "source_git_blob_sha": "c3168914675c1aaaf362cfc50bff91c63ffec869",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:profile:简历解析",
+    "skills.sh:initial:research:文献综述",
+    "skills.sh:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "eas-pdf",
+  "description": "该技能应在 Agent 需要生成 PDF 且视觉品质与设计识别度成为关键诉求时使用，覆盖三条路径：CREATE（从零生成报告 / 提案 / 简历等成品 PDF）、FILL（向既有 PDF 填写表单字段而不改动版式）、REFORMAT（将已有 Markdown / 文本 / PDF 解析后套用设计 token 重新排版）。触发短语：PDF、PDF 生成、设计驱动、报告、提案、简历、作品集、学术文档、模板、make a PDF、beautiful PDF。不适用：纯数据 PDF（走 eas-xlsx 转 CSV）/ Word 文档（走 eas-docx）/ PPT 演示（走 eas-pptx）。",
+  "sha256": "8fe208d940178d523465456ff055689d848d682c0a803721891b966e5864156f",
+  "candidate_categories": [
+    "resume",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/houjallen/agent-skills/87c8a02a789b/skills/tools/eas-pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tools/eas-pdf/references/aesthetic-system.md",
+      "sha256": "5f2b2e5237ec50292f68e671d07332e7a19ea358bfd71f83fa3240398a546c84",
+      "source_git_blob_sha": "481eeb1983db18a64d565f3654b427e8568cae81",
+      "source_git_mode": "100644",
+      "bytes": 7442
+    },
+    {
+      "source_path": "skills/tools/eas-pdf/references/overview.md",
+      "sha256": "dfc495ad3e478e832aee83d86540e222bfa648d46159d17e0cd8e78360566c81",
+      "source_git_blob_sha": "88d171c166d94e6a6231260c02f8b27fc7ae00a3",
+      "source_git_mode": "100644",
+      "bytes": 7356
+    },
+    {
+      "source_path": "skills/tools/eas-pdf/scripts/cover.py",
+      "sha256": "5253307cdef49dabdd354aaa39e9297765a20744f8919f9100a653cfddfbc541",
+      "source_git_blob_sha": "85e8e25e4f4c9e1cd2e8014e1fc8a941045a7772",
+      "source_git_mode": "100644",
+      "bytes": 48011
+    },
+    {
+      "source_path": "skills/tools/eas-pdf/scripts/fill_inspect.py",
+      "sha256": "641b794b4f83de0405a04b3e055197ced0454702fa9085522c5a2e4b132c890c",
+      "source_git_blob_sha": "a444f20ac41298e6f14441a74f67b2c1a8996185",
+      "source_git_mode": "100644",
+      "bytes": 6405
+    },
+    {
+      "source_path": "skills/tools/eas-pdf/scripts/fill_write.py",
+      "sha256": "b5933a02dd13c994f61004873577a68b3f5d564f323cb2bcea9179ce43bc3816",
+      "source_git_blob_sha": "031007e091771ee32b80830a95dff85eb7adea5c",
+      "source_git_mode": "100644",
+      "bytes": 8454
+    },
+    {
+      "source_path": "skills/tools/eas-pdf/scripts/make.sh",
+      "sha256": "ad8f77904776f0bdeb7beb7d4cc01b8894a8de2a18a5e944f7e094afc0db581d",
+      "source_git_blob_sha": "a56862392806a70aff085bd2dfe5ca94b62d574b",
+      "source_git_mode": "100644",
+      "bytes": 19560
+    },
+    {
+      "source_path": "skills/tools/eas-pdf/scripts/merge.py",
+      "sha256": "075d789720a64fd0800fa4d1a79b67482e8e8c561ffd970a8dc4bf739f55eb47",
+      "source_git_blob_sha": "04f0e7875b61a7db4bdeea1bbc0fb6fa3ad5adc1",
+      "source_git_mode": "100644",
+      "bytes": 3753
+    },
+    {
+      "source_path": "skills/tools/eas-pdf/scripts/palette.py",
+      "sha256": "966c306f3309f2b1ce869e1fccbd5e569f87a2f52a61b52e630b520dc1ba68f6",
+      "source_git_blob_sha": "4fbe200118735631163e31a4477c468fc68e976b",
+      "source_git_mode": "100644",
+      "bytes": 19665
+    },
+    {
+      "source_path": "skills/tools/eas-pdf/scripts/reformat_parse.py",
+      "sha256": "67eae713c4392d4592359a9a4b44cbdec321d0c18dcbfd0011f7bcc701d75de0",
+      "source_git_blob_sha": "86398aa3a9dfec667f39d18e95dcf5b7363f0002",
+      "source_git_mode": "100644",
+      "bytes": 13298
+    },
+    {
+      "source_path": "skills/tools/eas-pdf/scripts/render_body.py",
+      "sha256": "54ccacd5f2e8c81c135b9afd09d49367cefcbabcf3fd89b2032ac768f910e66a",
+      "source_git_blob_sha": "6e764f1bdeae22634b346ace2c3751ef1feff99a",
+      "source_git_mode": "100644",
+      "bytes": 40664
+    },
+    {
+      "source_path": "skills/tools/eas-pdf/scripts/render_cover.js",
+      "sha256": "426724c862fd1769ca9e28c2b6473e95b859b64fe976e638365424ea8acb48db",
+      "source_git_blob_sha": "d1ee0310714e241724c1db6fb15a7aae58e459ba",
+      "source_git_mode": "100644",
+      "bytes": 3933
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,186 @@
+{
+  "id": "skillmds/skillmd@1b0ba8642a56d8e14dc879c560158e6f3b4612df:plugins/docs-writing/skills/agent-recall/SKILL.md",
+  "repository": "skillmds/skillmd",
+  "source_url": "https://github.com/skillmds/skillmd/blob/1b0ba8642a56d8e14dc879c560158e6f3b4612df/plugins/docs-writing/skills/agent-recall/SKILL.md",
+  "source_path": "plugins/docs-writing/skills/agent-recall/SKILL.md",
+  "source_commit": "1b0ba8642a56d8e14dc879c560158e6f3b4612df",
+  "retrieved_at": "2026-11-04T16:38:32.105989+00:00",
+  "source_git_blob_sha": "85618da8fd0c77a751963889c9c0dc5f2aa8626d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 192,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-recall",
+  "description": "Persistent compounding memory for AI agents. 5 default MCP tools: session_start, session_end, remember, recall, check. Full surface (18 tools) available with --full flag. Two-verb model: inhale (session_start) and exhale (session_end). Correction-first memory with decision trail tracking, watch_for warnings, palace rooms with salience scoring, cross-project insight matching, same-day journal merging, ambient recall hooks. Local markdown only. Zero cloud, zero telemetry, Obsidian-compatible. Optional Supabase backend: when configured via `ar setup supabase`, recall() uses pgvector cosine similarity on OpenAI/Voyage embeddings instead of keyword search — same API, semantic understanding. Gracefully degrades to local search if not configured.",
+  "sha256": "967b842b342f32f7b721969409bdbf56bc1f5d8f846517b78ed7571c1ffc6f9f",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/docs-writing/skills/agent-recall/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/skillmds/skillmd/1b0ba8642a56/plugins/docs-writing/skills/agent-recall/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/.gitignore",
+      "sha256": "6b162c1512fae9e672112f3daffaa7a824fe79a71e68ed22415f23dd05d59599",
+      "source_git_blob_sha": "0db9161d52c1a9757089487d93eded0c8bd5ea51",
+      "source_git_mode": "100644",
+      "bytes": 536
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/.nvmrc",
+      "sha256": "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3",
+      "source_git_blob_sha": "209e3ef4b6247ce746048d5711befda46206d235",
+      "source_git_mode": "100644",
+      "bytes": 3
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/AGENTS.md",
+      "sha256": "a8bb4e07d6b8641d8a5facfce578a8c203cbf59cc150e17920ff2940d7cf0902",
+      "source_git_blob_sha": "7cfa30e94a4069d0678e474172f449101768196a",
+      "source_git_mode": "100644",
+      "bytes": 8454
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/CHANGELOG.md",
+      "sha256": "6053b0fdd3131f0cafa1d4c53c6200d6fc9a7cf29709ae0710c90cb6d6d23203",
+      "source_git_blob_sha": "63e70bb3599bf9a77c4bd292da946fc627a2712b",
+      "source_git_mode": "100644",
+      "bytes": 28494
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/CONTRIBUTING.md",
+      "sha256": "c1bf77a63b77363a16f94b280b4ae42afa8e18c650829dc5ffc54036df282919",
+      "source_git_blob_sha": "a82f41b0b2933ff0900eb0ed7d03dd3d479978bc",
+      "source_git_mode": "100644",
+      "bytes": 3599
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/CONTRIBUTORS-WANTED.md",
+      "sha256": "f5777fdd62947abe5007c513906a1206e789ce8b3bd9f1e5f6ce197b3e1c2c62",
+      "source_git_blob_sha": "bf108ebad6616e019dc8b08e2018188740cfdd3e",
+      "source_git_mode": "100644",
+      "bytes": 6258
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/Dockerfile",
+      "sha256": "08abf30180f8afe4b91dda54062087f929b28591e2860d65109af961ad582652",
+      "source_git_blob_sha": "a1adc0da53666a427b2a7b478cdfc16d8084209e",
+      "source_git_mode": "100644",
+      "bytes": 385
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/LICENSE",
+      "sha256": "2aacf8067f39df17ee17e2afa0e5f3ca78f23097f9772f5ab57582891349375a",
+      "source_git_blob_sha": "cb90ebab3ce0da0edcf1480f57c8eb48b53420ef",
+      "source_git_mode": "100644",
+      "bytes": 1077
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/ORCHESTRATOR-PROTOCOL.md",
+      "sha256": "e0fbd1e7ccc065ff99d734dfd5705010b4a83935207f6689a6c5c798c967c73b",
+      "source_git_blob_sha": "66fb235292c5494f7b57503b6bb935f5801d4ccf",
+      "source_git_mode": "100644",
+      "bytes": 18962
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/README.full.md",
+      "sha256": "90eacfca5a1345f1ce0ee4fd8d594667e1beef76087865c630375d748d47f2ea",
+      "source_git_blob_sha": "4e6f791da0c1768cb741347791b9dc59e7cdebe8",
+      "source_git_mode": "100644",
+      "bytes": 30992
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/README.md",
+      "sha256": "79a4ea752a68e292b1c164c58045812916616aadc710672e2bfabc9385d94750",
+      "source_git_blob_sha": "c7b9fe62fa6eb35f47bf700bb2e432800c46ff5a",
+      "source_git_mode": "100644",
+      "bytes": 17778
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/README.zh-CN.md",
+      "sha256": "efa8aa6b14c4850fc1325c8f10dc468e450eedccfb409df6d2cf88b7efa2913f",
+      "source_git_blob_sha": "73a8b2b0c5acbf8c10689132b92e51c80993c8f5",
+      "source_git_mode": "100644",
+      "bytes": 18106
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/REPORT-2026-05-30.html",
+      "sha256": "8e0977f618be1d8a95b27487ed6328887a433480aca799bcf9625f49aa512724",
+      "source_git_blob_sha": "31860989582b6106714935fc5ac607ef1eaac8d3",
+      "source_git_mode": "100644",
+      "bytes": 32072
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/UPDATE-LOG.md",
+      "sha256": "2d3e8c933b1082b02518b5f1d1f9f64b8b23e6dcf939fcde00bab5d45337cc4a",
+      "source_git_blob_sha": "170e619401064d81846d27c417c0652e17dfbd90",
+      "source_git_mode": "100644",
+      "bytes": 134432
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/UPGRADE-v3.4.md",
+      "sha256": "de1c75e2cfcb1efa2bb58c99edfee8afacea6b177537f0fb0f1e35951802637d",
+      "source_git_blob_sha": "867f2cf83087c02fd9c95f2718a197c61e1adbc3",
+      "source_git_mode": "100644",
+      "bytes": 1963
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/glama.json",
+      "sha256": "7947d1963e9cbda6950f2366723db1b782b672e1ef3520126bd872d1773d145f",
+      "source_git_blob_sha": "07bc82845cffd086aabbc3c2d2c0d2c66dfc41da",
+      "source_git_mode": "100644",
+      "bytes": 101
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/migration.sql",
+      "sha256": "a13660322999cfb2b0173b633b18ec887c30f0dffda00b45d81f6c5b6dac63be",
+      "source_git_blob_sha": "6352e63adfd87d059fc8eab21751a9187dd21878",
+      "source_git_mode": "100644",
+      "bytes": 3338
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/package-lock.json",
+      "sha256": "caa96ec2aa0896e25c0d1744383a34240a85b8d680c0a121d28056df0ceb80e7",
+      "source_git_blob_sha": "8f002bb38ac6da467293df2005ff8004015967c0",
+      "source_git_mode": "100644",
+      "bytes": 92772
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/package.json",
+      "sha256": "accc6c30eb772adc8b28ec7270c946712f598b08a1b36cc7e40dc9395621d73b",
+      "source_git_blob_sha": "7ec0916dd662093f1c94e73558459233ca121e1a",
+      "source_git_mode": "100644",
+      "bytes": 879
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/smithery.yaml",
+      "sha256": "efad1a186accd26be62436536f40e1a6b3be65c468ff541d8fa9f6eeeb29af3e",
+      "source_git_blob_sha": "d0bf7d340a5e83d873fe406a66e80289a757297a",
+      "source_git_mode": "100644",
+      "bytes": 1124
+    },
+    {
+      "source_path": "plugins/docs-writing/skills/agent-recall/tsconfig.base.json",
+      "sha256": "a55081011398041b9de35457886930c960e21cee4c8c6355e9f6aa1ce4c32a43",
+      "source_git_blob_sha": "27cb141b27e80c714202a2a32a58a4905a108efa",
+      "source_git_mode": "100644",
+      "bytes": 363
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

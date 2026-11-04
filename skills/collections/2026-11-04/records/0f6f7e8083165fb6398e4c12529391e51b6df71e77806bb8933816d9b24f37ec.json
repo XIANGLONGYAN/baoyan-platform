@@ -1,0 +1,53 @@
+{
+  "id": "Nero1688/claude-academic-skills@f05579525cc7d2daaa61608e101499f291a72c1c:skills/citation-verifier/SKILL.md",
+  "repository": "Nero1688/claude-academic-skills",
+  "source_url": "https://github.com/Nero1688/claude-academic-skills/blob/f05579525cc7d2daaa61608e101499f291a72c1c/skills/citation-verifier/SKILL.md",
+  "source_path": "skills/citation-verifier/SKILL.md",
+  "source_commit": "f05579525cc7d2daaa61608e101499f291a72c1c",
+  "retrieved_at": "2026-11-04T15:43:26.014319+00:00",
+  "source_git_blob_sha": "e125422415def96c82774f404284bc50bad263e3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "skills.sh:expansion-2:planning:deadline tracker",
+    "skills.sh:expansion-2:planning:申请时间线"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "citation-verifier",
+  "description": "無網環境的引用『內部一致性稽核＋幻覺風險評估』。做三件事：(1) 內文↔參考文獻清單雙向對帳（孤兒引用、冗餘文獻）；(2) APA 7 格式診斷；(3) 幻覺風險訊號標記（頁碼範圍異常、DOI 格式錯、作者-年份-期刊組合可疑）——只標『疑似、需工具驗證』，不宣稱已查證文獻真實存在。適用中英文論文的引用稽核。觸發詞：引用檢查、參考文獻對帳、孤兒引用、幻覺文獻、假文獻、chimeric、拼接文獻、APA 7 檢查、DOI 檢查、文獻一致性、citation check。與 check-citations 劃界：本 skill 是無網、做內部一致性與風險評估，無法確認文獻真偽；要對接 CrossRef/Semantic Scholar/OpenAlex 做真實性查驗，改用 check-citations（Claude Code 環境須加 anthropic-skills: 前綴）。與 thesis-consistency-audit 劃界：那個做全論文六維度數字對帳，本 skill 專攻引用與參考文獻。",
+  "sha256": "ef2414096a6137bcba5affd7aa1ad41e6a1e796373873af1458eab434dcd4c6d",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Nero1688/claude-academic-skills/f05579525cc7/skills/citation-verifier/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/citation-verifier/references/apa7-rules.md",
+      "sha256": "0b8e1ee33299de1c90060021cb4b5f027b8d662503acf0e9eaa5d6e3de223d8f",
+      "source_git_blob_sha": "3cf2f087aafbc1d496f3ee5a7c69cbdc0367f63b",
+      "source_git_mode": "100644",
+      "bytes": 6992
+    },
+    {
+      "source_path": "skills/citation-verifier/references/hallucination-signals.md",
+      "sha256": "ab7d2ea13957800dcb858aec3b7ba0d58116f20b1fe33bc1fbd97946e73d5694",
+      "source_git_blob_sha": "589d19199f9a110e0ddd96c533c21f31312c7013",
+      "source_git_mode": "100644",
+      "bytes": 9186
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

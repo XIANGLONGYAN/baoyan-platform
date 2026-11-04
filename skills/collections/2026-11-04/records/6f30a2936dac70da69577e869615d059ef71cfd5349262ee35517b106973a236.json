@@ -1,0 +1,73 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:productivity/email/skills/inbox-triage/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/productivity/email/skills/inbox-triage/SKILL.md",
+  "source_path": "productivity/email/skills/inbox-triage/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:12:51.824079+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "inbox-triage",
+  "description": "Use when the user wants their inbox processed ('triage my inbox', 'check my email'). Classifies recent mail with the inbox-setup knowledge base, drafts replies it never sends (checked by draft_safety_validator.py) and reports.",
+  "sha256": "1e1c279099b5c5d223284fd3736ef398fa34d73bfaecf8a0052c4690c3c4d72b",
+  "candidate_categories": [
+    "profile",
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/productivity/email/skills/inbox-triage/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "productivity/email/skills/inbox-setup/references/kb_file_contract.md",
+      "sha256": "e0d05a6d1fa40820ae515ec475a3bb944947b75365acd4658bc460657b76b3d2"
+    },
+    {
+      "source_path": "productivity/email/skills/inbox-triage/references/drafts_only_safety.md",
+      "sha256": "5aa24df352a84b7d7f8d9962fe6419b4be6044a416d8d673d270bfe7a7c86cd1"
+    },
+    {
+      "source_path": "productivity/email/skills/inbox-triage/references/kb_file_contract.md",
+      "sha256": "2ff6a0138443cf8f39fe0560d194f98b4666b52571bf0ed573a864a761d41c75"
+    },
+    {
+      "source_path": "productivity/email/skills/inbox-triage/references/triage_decision_framework.md",
+      "sha256": "834311527e985581d3da93e3c5943e23406ab6be14f7b44ac76f40977bfa0213"
+    },
+    {
+      "source_path": "productivity/email/skills/inbox-triage/scripts/draft_safety_validator.py",
+      "sha256": "87955daf82fa9fc5c247c084e155c89b22fb4912eb2a2d326a9d20ab97d7c558"
+    },
+    {
+      "source_path": "productivity/email/skills/inbox-triage/scripts/kb_reader.py",
+      "sha256": "0bf70f3b10b1ad76cbaaee83e32bb32e81d319f155ead7b4ac4d9eef390e7e8a"
+    },
+    {
+      "source_path": "productivity/email/skills/inbox-triage/scripts/search_window_calculator.py",
+      "sha256": "cae2e994c1dff7d2676c2fb46e4b7b13ee7af8bd71ba5d612cb00b1b658530e1"
+    }
+  ],
+  "source_git_blob_sha": "236b09afc80907c220ab075481068d9a57fdcea9",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,92 @@
+{
+  "id": "huangwb8/ChineseResearchLaTeX@3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1:skills/paper-know-journal/SKILL.md",
+  "repository": "huangwb8/ChineseResearchLaTeX",
+  "source_url": "https://github.com/huangwb8/ChineseResearchLaTeX/blob/3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1/skills/paper-know-journal/SKILL.md",
+  "source_path": "skills/paper-know-journal/SKILL.md",
+  "source_commit": "3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1",
+  "retrieved_at": "2026-11-04T16:13:22.222546+00:00",
+  "source_git_blob_sha": "0376a50bc196880a536d659700a8a39873ac57e5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3012,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:research:文献综述",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-know-journal",
+  "description": "当用户给出期刊/杂志名并希望了解投稿要求、投稿形式/格式清单、期刊官网信息、社区评价、审稿速度、费用、文章类型、格式细节或“这个 journal 怎么投/是否靠谱/投稿指南调研”时必须使用。联网核验期刊官网与社区评测，默认把全部中间文件隔离到当前工作目录的 `.bensz-api/task-{yyyymmdd-hhmm}-{简短描述}/paper-know-journal/`，最终只交付 `KnowJournal-{杂志名}.md`。⚠️ 不适用：用户要根据 manuscript 选择投稿期刊（用 paper-select-journal）、写论文正文、下载全文 PDF，或只问一个无需成稿的简单事实。",
+  "sha256": "d930d88e987e7c7d5152624667864a8b4e90104ee8ee191b05eb2214809f3e5d",
+  "candidate_categories": [
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "license.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/huangwb8/ChineseResearchLaTeX/3022b19f3bcc/skills/paper-know-journal/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-know-journal/CHANGELOG.md",
+      "sha256": "23f772049e6b1207c459ff08bd266f31a54c727013635a51b0da3e44206ad3d5",
+      "source_git_blob_sha": "f1b43dd988f235d1faba20db4c1d88c84ff29869",
+      "source_git_mode": "100644",
+      "bytes": 4498
+    },
+    {
+      "source_path": "skills/paper-know-journal/README.md",
+      "sha256": "0333267dff1a02cb7212549ec8f28c8a156f88d17fc4b492b3cea2ff7f813090",
+      "source_git_blob_sha": "a8bb1823b3a5e9d63be64af173c43bf8f62312b1",
+      "source_git_mode": "100644",
+      "bytes": 3468
+    },
+    {
+      "source_path": "skills/paper-know-journal/config.yaml",
+      "sha256": "8d5424dc28cdb269aefc98ca542f7fce43a701e1e83feb920a9420be1a21015d",
+      "source_git_blob_sha": "94a6966b11a9959d7a3809ac3a583c03ec3246e0",
+      "source_git_mode": "100644",
+      "bytes": 2923
+    },
+    {
+      "source_path": "skills/paper-know-journal/references/report-template.md",
+      "sha256": "5e2e5844c46be3bb5d6149ff25c32a849546986228c3feaf147d8152f51bdc62",
+      "source_git_blob_sha": "ea8e08ecc0f8ad65d4cb128bc4b07918d3c6ac96",
+      "source_git_mode": "100644",
+      "bytes": 3802
+    },
+    {
+      "source_path": "skills/paper-know-journal/references/source-policy.md",
+      "sha256": "b93846edf0a2029405ba24513f5b20bdceca6b67575229133766ad79b620574b",
+      "source_git_blob_sha": "bfeee881cbd7b731c46a6d7cda476c7dea232140",
+      "source_git_mode": "100644",
+      "bytes": 2154
+    },
+    {
+      "source_path": "skills/paper-know-journal/scripts/init_workspace.py",
+      "sha256": "2774d05764aa0576a11b071e1f854d4ee870469deacee4dd86c5cdcedd05a08d",
+      "source_git_blob_sha": "0b86520c19acdde0d8b5d3048218230fb2214814",
+      "source_git_mode": "100755",
+      "bytes": 8786
+    },
+    {
+      "source_path": "skills/paper-know-journal/scripts/validate_report.py",
+      "sha256": "1d1ec30f6d6aee024fcae342bfd481a7a384ea85715f4196b2185c8dd464417f",
+      "source_git_blob_sha": "18c3ff12d5350bc435c1b08da889761302b1208e",
+      "source_git_mode": "100755",
+      "bytes": 9251
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

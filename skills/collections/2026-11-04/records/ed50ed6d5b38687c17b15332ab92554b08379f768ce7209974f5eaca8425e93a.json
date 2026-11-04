@@ -1,0 +1,78 @@
+{
+  "id": "volcengine/ai-app-lab@88c983d70a098110fc839f8cd05e29fa7715e6ce:demohouse/chemistry-research-skills/skills/standardize-chemical-structures/SKILL.md",
+  "repository": "volcengine/ai-app-lab",
+  "source_url": "https://github.com/volcengine/ai-app-lab/blob/88c983d70a098110fc839f8cd05e29fa7715e6ce/demohouse/chemistry-research-skills/skills/standardize-chemical-structures/SKILL.md",
+  "source_path": "demohouse/chemistry-research-skills/skills/standardize-chemical-structures/SKILL.md",
+  "source_commit": "88c983d70a098110fc839f8cd05e29fa7715e6ce",
+  "retrieved_at": "2026-11-04T17:21:36.097344+00:00",
+  "source_git_blob_sha": "dae7c6902cca6b1d9be0371369c8c5b286d572e9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2454,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "standardize-chemical-structures",
+  "description": "离线批量解析、标准化、去盐、提取 parent、检查异常并按原始/标准化/parent 结构分组。用于清洗 SMILES、CSV、SDF、MolBlock，检查价态/立体化学/混合物，或为描述符、相似性检索和建模准备结构数据。",
+  "sha256": "7bb9798ee93278b3454f63367fb6d531cecfcbd3af1ef5ba99fe0b678b38aa0f",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "demohouse/chemistry-research-skills/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/volcengine/ai-app-lab/88c983d70a09/demohouse/chemistry-research-skills/skills/standardize-chemical-structures/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/standardize-chemical-structures/agents/openai.yaml",
+      "sha256": "7d8c33cc65e11426de05dea377e0bb9a5fa8f89466bc9e1862eb89b00641e937",
+      "source_git_blob_sha": "75c6deec8c636027fae0a94c6443dc55681fc5b5",
+      "source_git_mode": "100644",
+      "bytes": 328
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/standardize-chemical-structures/references/输入输出与标准化边界.md",
+      "sha256": "6ce1a014531c7b121f046520c409efb75a8627177289b0f93db9d28ae58cef13",
+      "source_git_blob_sha": "a3e68a8a02be4c1d65d08b709ee53afc190bfb9a",
+      "source_git_mode": "100644",
+      "bytes": 8561
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/standardize-chemical-structures/scripts/requirements.txt",
+      "sha256": "bfef855413d308493ac7ba99e2e3b837fdafd52fa7af7459b94b04296284fc63",
+      "source_git_blob_sha": "b8553eb758f09cf2c036f945eb691f43d48e1615",
+      "source_git_mode": "100644",
+      "bytes": 49
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/standardize-chemical-structures/scripts/standardization_output_contract.py",
+      "sha256": "9cedda47e0c1e45df1ffdaaaca883c4d7d732861c1f73e0f9c7504e5cee87621",
+      "source_git_blob_sha": "46e0eb192b21ae18d21cef4e26977392109acb11",
+      "source_git_mode": "100644",
+      "bytes": 13387
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/standardize-chemical-structures/scripts/standardize_structures.py",
+      "sha256": "ee5bb31ba8c865cc7a185d915590e83c55a2a935c7aeafac8dd68499d5ad9524",
+      "source_git_blob_sha": "aa2a62e409d3810789f0877e4a6b767179a08eba",
+      "source_git_mode": "100644",
+      "bytes": 31650
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/standardize-chemical-structures/scripts/validate_output.py",
+      "sha256": "b9d05a134418eb1bda7551af3de30d2a1bbb600e37409e3bb04e65d211ba1546",
+      "source_git_blob_sha": "19cd39da33451fd767fac65ee548f22de790b3ac",
+      "source_git_mode": "100644",
+      "bytes": 1675
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

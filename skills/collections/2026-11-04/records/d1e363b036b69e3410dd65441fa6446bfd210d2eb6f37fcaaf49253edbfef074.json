@@ -1,0 +1,157 @@
+{
+  "id": "sgl-project/sglang@fd19cfb660f42bd3ceb6df7598bd343572e30d2c:.agents/skills/llm-torch-profiler-analysis/SKILL.md",
+  "repository": "sgl-project/sglang",
+  "source_url": "https://github.com/sgl-project/sglang/blob/fd19cfb660f42bd3ceb6df7598bd343572e30d2c/.agents/skills/llm-torch-profiler-analysis/SKILL.md",
+  "source_path": ".agents/skills/llm-torch-profiler-analysis/SKILL.md",
+  "source_commit": "fd19cfb660f42bd3ceb6df7598bd343572e30d2c",
+  "retrieved_at": "2026-11-04T16:40:00.573143+00:00",
+  "source_git_blob_sha": "ccb722183282c22dda6ec713979159a5ad1eadd7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 38453,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:outreach:professor outreach"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "llm-torch-profiler-analysis",
+  "description": "Unified LLM torch-profiler triage skill for `sglang`, `vllm`, `TensorRT-LLM`, and `TokenSpeed`. Use it to inspect an existing `trace.json(.gz)` or profile directory, or to drive live profiling against a running server when supported and return one three-table report with kernel, overlap-opportunity, and fuse-pattern tables.",
+  "sha256": "90c70c1616e94a229d29cae6c8ce5f9ef433e7f5de6143e40c206ff561a594f7",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/sgl-project/sglang/fd19cfb660f4/.agents/skills/llm-torch-profiler-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/references/fuse-overlap-catalog.md",
+      "sha256": "acc9181bc2e265032b077deaada77f1effb4c6add62e6a707dfd2b3f5f7e6bc7",
+      "source_git_blob_sha": "d6c22866370a204d8d13f2b77703549bac3c13a3",
+      "source_git_mode": "100644",
+      "bytes": 95121
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/references/heuristics.md",
+      "sha256": "10782cfa954be4fdb49d78e066462939857152936db38dc9b65d239a4504e6f9",
+      "source_git_blob_sha": "e0f55ab4a630474aa0c25e616d062e060aaf7ed4",
+      "source_git_mode": "100644",
+      "bytes": 3874
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/references/overlap-catalog.md",
+      "sha256": "c8f1f5b7b68c778e34ead8c779f5bdeba09beeb094da9abdf33cd3fc07010946",
+      "source_git_blob_sha": "e51338020185546c129e8cc0599b2ceaf1b34dcf",
+      "source_git_mode": "100644",
+      "bytes": 24726
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/references/source-map.md",
+      "sha256": "8bf05e9ce7968f4817e1cdaa8945f2a1eb5f8912c3096b9688aa9cb16fe6613e",
+      "source_git_blob_sha": "d89dd9137db54a0d04578f3472818e531e5518a2",
+      "source_git_mode": "100644",
+      "bytes": 1353
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/references/vllm-torch-compile-fusions.md",
+      "sha256": "fce78c45749108c81beabe009e974cdc0cdd46a765f8af7299e1b310b495243e",
+      "source_git_blob_sha": "616c689f77fb9474af1ff342b39da1e71041fc23",
+      "source_git_mode": "100644",
+      "bytes": 7706
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/analyze_llm_torch_profile.py",
+      "sha256": "71742c5a368ee4b432fe3e4ae9c121f63d54d47f2a384dab6255e9a4cfd8f58b",
+      "source_git_blob_sha": "9b2d5aeb562b0f095a489106591a42b4de2c6be0",
+      "source_git_mode": "100644",
+      "bytes": 32183
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/analyze_sglang_torch_profile.py",
+      "sha256": "dd77552750e6c6719845861f31df72e79ce7fddc7033589d3fe4013c85292fa8",
+      "source_git_blob_sha": "caa619640fa141429927595526a26e60ac081225",
+      "source_git_mode": "100644",
+      "bytes": 506
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/make_trtllm_py_executor_override.py",
+      "sha256": "659e656591d14931714137f11c7e18efd7afe3b118ae8d45ae0b353899825ee8",
+      "source_git_blob_sha": "597665d67bc1fa9b681f9244f46f5f56241522ad",
+      "source_git_mode": "100644",
+      "bytes": 4372
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/probe_llm_server.py",
+      "sha256": "e20dc21abac0affac806e867a0addd1dcd6ecb267d5c932573553e88fbf0762a",
+      "source_git_blob_sha": "7fb1b90ea775d437d28f32a07cb35c70491199cf",
+      "source_git_mode": "100755",
+      "bytes": 6953
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/profile_common.py",
+      "sha256": "d49f394fc9221cd1637a6bc5c00bb8d35cbb5a3283f2089cd1ff2809308243ac",
+      "source_git_blob_sha": "6d801382e87f561906c6e0d720a47c595c5bc0f2",
+      "source_git_mode": "100644",
+      "bytes": 40177
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/render_triage_markdown_bundle.py",
+      "sha256": "253d43ebd99b23767bcc25eaf182c08ac0fe55e53d9f0e4a20dc4236d694fff4",
+      "source_git_blob_sha": "c263028efe9cbea3f08885c1e204482f6ff3772e",
+      "source_git_mode": "100644",
+      "bytes": 7833
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/run_llm_single_model_matrix_host.sh",
+      "sha256": "0f08056b5970339aa4e8c6540f6265ccbe9248504dde83c2067a965669573dc5",
+      "source_git_blob_sha": "b80f3fe43147977d3ef2329055bf3970f2856d6d",
+      "source_git_mode": "100755",
+      "bytes": 9647
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/run_sglang_torch_profile_host.sh",
+      "sha256": "fe59112a0d2f49864ca721877734e54c605f24549c2fd005890dbf74f12446b5",
+      "source_git_blob_sha": "c22af0e57f2ec75f7046984e284807e88f179294",
+      "source_git_mode": "100755",
+      "bytes": 7162
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/run_trtllm_pytorch_profile_host.sh",
+      "sha256": "1122f1649d13d53f0b2543e736537cffc337202840a256b9bdcae8ba8894e1a9",
+      "source_git_blob_sha": "1e3b51e1dd7741bc1002393b85783e2194be5dfc",
+      "source_git_mode": "100755",
+      "bytes": 10825
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/run_vllm_torch_profile_host.sh",
+      "sha256": "37edde43fa2001b1b6acfd53b1a0bb796052a627d203d0ea5ba74f9e860c50eb",
+      "source_git_blob_sha": "c21d014ddd47490de9e639bdd954a902c4137e11",
+      "source_git_mode": "100755",
+      "bytes": 9141
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/triage_kernel_helpers.py",
+      "sha256": "bede15c1c4a9559b8c584b131b4578299dc2b13265d95fb81a5a8ccc283474a0",
+      "source_git_blob_sha": "f4a7139badddd57c4146bb9b5e6f40d68d3beea5",
+      "source_git_mode": "100644",
+      "bytes": 93982
+    },
+    {
+      "source_path": ".agents/skills/llm-torch-profiler-analysis/scripts/triage_overlap_helpers.py",
+      "sha256": "87b0863319986ea30246c47f4e384980c3d2afcef9c427fd1c51e6970151ff51",
+      "source_git_blob_sha": "dfc7d6ae4becbed2d32e62739bb689ff4ccd1218",
+      "source_git_mode": "100644",
+      "bytes": 57535
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

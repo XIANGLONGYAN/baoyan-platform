@@ -1,0 +1,73 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:agent-launcher/skills/run-without-you/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/agent-launcher/skills/run-without-you/SKILL.md",
+  "source_path": "agent-launcher/skills/run-without-you/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:33:21.916477+00:00",
+  "source_git_blob_sha": "7ece102b73b2b2837b431b02e7f8d83e54ac8910",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "run-without-you",
+  "description": "Use when a graded managed agent should run on a schedule, on an event trigger or on demand ('run it every morning'). Validates cron with cron_validator.py and builds the deployment with deployment_builder.py.",
+  "sha256": "34ad233b38e51fc6d2b913f971c19d27cefd68020f01a8c36ca4e10c2064a30d",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/agent-launcher/skills/run-without-you/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-launcher/references/loops-and-workflows.md",
+      "sha256": "511c197a3b0ae193f54a9fea3a7da3aa025e10bcadd4643a97edc7fdc120bb7b",
+      "source_git_blob_sha": "16cb5df2f2ac9530b3ce595389f14f99a3abb65d",
+      "source_git_mode": "100644",
+      "bytes": 3551
+    },
+    {
+      "source_path": "agent-launcher/skills/run-without-you/README.md",
+      "sha256": "408c4f0539e3e2ec82afcd92d6168c94684abe3bfff9e34f10bc6bf40118536c",
+      "source_git_blob_sha": "f50a80db68f19e5ec4359a3f2fd7d86688f81d29",
+      "source_git_mode": "100644",
+      "bytes": 1115
+    },
+    {
+      "source_path": "agent-launcher/skills/run-without-you/scripts/cron_validator.py",
+      "sha256": "c1f97493dd0a5e496d2145326cec1cf5295b9e9accd3b534b27686fc8a31c8c5",
+      "source_git_blob_sha": "bcbacf7d14ab682dcf679afc31b71a4908977666",
+      "source_git_mode": "100644",
+      "bytes": 5296
+    },
+    {
+      "source_path": "agent-launcher/skills/run-without-you/scripts/deployment_builder.py",
+      "sha256": "52a466244de7d14ea4914e49bf1ed20ae5d7df47eab50042a0c572e1c9154fe6",
+      "source_git_blob_sha": "7a829fe33fb09fcb18ad61604bd3cd7be3eca1bd",
+      "source_git_mode": "100644",
+      "bytes": 6067
+    },
+    {
+      "source_path": "agent-launcher/skills/run-without-you/scripts/next_directions_writer.py",
+      "sha256": "3367a1be6557f29045e26eb8f1a2d547c92eaa69e0f34df6fb7297fa22287f65",
+      "source_git_blob_sha": "c113dc04562b436f87536ffddd57109224fc802c",
+      "source_git_mode": "100644",
+      "bytes": 3986
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

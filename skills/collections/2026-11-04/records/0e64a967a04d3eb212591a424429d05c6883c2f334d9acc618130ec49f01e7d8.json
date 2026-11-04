@@ -1,0 +1,68 @@
+{
+  "id": "mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57:skills/detecting-model-extraction-attacks/SKILL.md",
+  "repository": "mukul975/Anthropic-Cybersecurity-Skills",
+  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/detecting-model-extraction-attacks/SKILL.md",
+  "source_path": "skills/detecting-model-extraction-attacks/SKILL.md",
+  "source_commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+  "retrieved_at": "2026-11-04T16:12:21.996756+00:00",
+  "source_git_blob_sha": "0dadf3b88d0ebfe42c2126f98353c2a8a1c7e882",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 35562,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "detecting-model-extraction-attacks",
+  "description": "Detect MITRE ATLAS AML.T0024 attacks (model stealing, inversion, membership inference) performed via inference-API abuse, by monitoring per-principal query volume/distribution, rate-limiting and perturbing outputs, and red-teaming your model's extractability. Use for a public or partner inference API needing cloning/inversion/membership-inference detection, or a pre-deployment red-team exercise to measure extraction risk.",
+  "sha256": "f721213e5733b63c2f6f3f26c134a3b8de96d75dc515600c0854fe97d223f4bd",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/detecting-model-extraction-attacks/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/mukul975/Anthropic-Cybersecurity-Skills/54a798831d22/skills/detecting-model-extraction-attacks/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/detecting-model-extraction-attacks/LICENSE",
+      "sha256": "a941b58ef0ba43a31e24ae7ece1b743a585efed9e37792b9ca063e0798be1cbe",
+      "source_git_blob_sha": "d8851182d0218e298f8b852802581c545c60b897",
+      "source_git_mode": "100644",
+      "bytes": 11255
+    },
+    {
+      "source_path": "skills/detecting-model-extraction-attacks/references/api-reference.md",
+      "sha256": "478fb59646944b87df5ce5fdfddbbc3712db58a1c5a9cc88d8056fc518f42dc2",
+      "source_git_blob_sha": "d9c6ce2c2f8a8973908fb756bbdb91126701fa3a",
+      "source_git_mode": "100644",
+      "bytes": 2340
+    },
+    {
+      "source_path": "skills/detecting-model-extraction-attacks/references/standards.md",
+      "sha256": "58b2940cee57e9c149e12939c11ccf75d8fd8a507c68966910459826add0ea88",
+      "source_git_blob_sha": "d970ab6fa497acc927198f3ea916b5c108f7288c",
+      "source_git_mode": "100644",
+      "bytes": 1645
+    },
+    {
+      "source_path": "skills/detecting-model-extraction-attacks/scripts/agent.py",
+      "sha256": "49bfe61b7eaf0e0049a73ff7ab0765e8c8592f1ff6484689e30b65c4720078b9",
+      "source_git_blob_sha": "06fc83e37f932437cd731c567bf4011ab10d5db2",
+      "source_git_mode": "100644",
+      "bytes": 5873
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

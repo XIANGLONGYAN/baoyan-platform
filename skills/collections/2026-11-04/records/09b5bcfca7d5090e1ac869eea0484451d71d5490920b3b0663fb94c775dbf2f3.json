@@ -1,0 +1,60 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/email-automation/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/email-automation/SKILL.md",
+  "source_path": "skills/email-automation/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:36:23.549871+00:00",
+  "source_git_blob_sha": "39d39bcece0ff4aab4db29093c5a68a5c81f6489",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "email-automation",
+  "description": "邮箱自动化：读取、搜索、草拟和发送邮件，支持 Gmail API 以及通用 IMAP/SMTP 流程。",
+  "sha256": "03fab8a6137c83b6b70a4eca520d5e022bffd31751d9c0d87ff00d87082f3f5b",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/email-automation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/email-automation/gmail_auth.py",
+      "sha256": "c30dfee4a31f9914e9cebf6e53f267e48aa2f2983bc1b31e668266d8b5cec699",
+      "source_git_blob_sha": "1f986a522788d42f92d18005b1b215ace870173c",
+      "source_git_mode": "100644",
+      "bytes": 2235
+    },
+    {
+      "source_path": "skills/email-automation/gmail_read.py",
+      "sha256": "5f35e81bf38e35b17165de4f65756510de1d7baf809d9cbb7e6d00b8b35ca86b",
+      "source_git_blob_sha": "54b9cecc0d063d25f28dccd46e2f2e0a8dd8b822",
+      "source_git_mode": "100644",
+      "bytes": 3132
+    },
+    {
+      "source_path": "skills/email-automation/gmail_send.py",
+      "sha256": "d6f7be9ec304ff078b6a2f548b5ee7cc9f9834c583d481b8a243c1243d547373",
+      "source_git_blob_sha": "15c78d2686e61a1b8f1bea910c28ed99a6b8b678",
+      "source_git_mode": "100644",
+      "bytes": 2667
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,393 @@
+{
+  "id": "Alchemist-Jo/html-report@ef8cd0d94bf71dfc1d29d66b3e25341066c1488a:SKILL.md",
+  "repository": "Alchemist-Jo/html-report",
+  "source_url": "https://github.com/Alchemist-Jo/html-report/blob/ef8cd0d94bf71dfc1d29d66b3e25341066c1488a/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "ef8cd0d94bf71dfc1d29d66b3e25341066c1488a",
+  "retrieved_at": "2026-11-04T15:59:33.993645+00:00",
+  "source_git_blob_sha": "12301ea69ea11e1e182f95b87e0e8815adba945d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 6,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "html-report",
+  "description": "Explains one body of material (a paper, a video or lecture series, a document, code, data or a comparison) as one self-contained offline HTML report or lesson. Runs a staged agent workflow with source fallbacks, ledgers, parallel segment subagents for long inputs, a fixed type scale, and a rendered audit at 1440 and 390px with direct screenshot inspection. Use when the user asks to deep-read a paper as a web page, turn a video, course, document, code or data into an HTML explanation or learning page, build an interactive explainer, or fix the layout, fonts, contrast or figures of such a page. Not for a field textbook with prerequisites, exercises and review rounds (textbook-anything), LaTeX notes from a YouTube or Bilibili URL (youtube-render-pdf, bilibili-render-pdf), paper slides (paper-to-html, topic-paper-talk), or project progress reports (research-report). 触发词：论文精读、读论文做成网页、HTML 报告、学习资料、视频讲解、交互讲解、代码讲解、数据报告、网页排版、配色、对比度。",
+  "sha256": "862827b767f9f8fe32b3c596bf112c198906032049b6a18ced8b29b1ba5c441c",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Alchemist-Jo/html-report/ef8cd0d94bf7/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "461444a409416ccf8c9791cad4c8dd070efbdc819ef4d22e75c9d925f37fb755",
+      "source_git_blob_sha": "de1fcc729929f2d925a530d266964dff91b5682b",
+      "source_git_mode": "100644",
+      "bytes": 1069
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "e503193448bfca88e3f0d9a67f8bff85ea4cd16915bbf6848cceb4a09521b43e",
+      "source_git_blob_sha": "0c6d12609627709f3d6b1d2c298aad0269856f23",
+      "source_git_mode": "100644",
+      "bytes": 289
+    },
+    {
+      "source_path": "assets/fonts/Fandol-COPYING.txt",
+      "sha256": "853b586f0d520493390e571431afaf36a5fbb27dcfd239338a7ee9b0505cb004",
+      "source_git_blob_sha": "9ac870dee2c1b2bc99df88dad8f42ffd6a02b35a",
+      "source_git_mode": "100644",
+      "bytes": 35737
+    },
+    {
+      "source_path": "assets/fonts/Fandol-README.txt",
+      "sha256": "32537e063f4c7d4aebf016d5c8279cbce13f34fc8970f24b2578a3c04d0f8ca6",
+      "source_git_blob_sha": "dcccb19d3a0329f0055a50e8092de3090fdbb001",
+      "source_git_mode": "100644",
+      "bytes": 645
+    },
+    {
+      "source_path": "assets/fonts/FandolFang-Regular.woff2",
+      "sha256": "b1c3a78751696b917d1a5c55d482e5a61fbe0869b155e1d6e27d1c92e99b1eaf",
+      "source_git_blob_sha": "72906334a9a6d61de87c790746dd8d3c28d4edbd",
+      "source_git_mode": "100644",
+      "bytes": 4521972
+    },
+    {
+      "source_path": "assets/fonts/FandolHei-Bold.woff2",
+      "sha256": "5e8fa01bc202d78866a5163d2b58ad5a6197c9faf43b959cbcc51fe64371109b",
+      "source_git_blob_sha": "9cd3cf199efa6b78e02bc4c5010809e9289ec769",
+      "source_git_mode": "100644",
+      "bytes": 2493620
+    },
+    {
+      "source_path": "assets/fonts/FandolHei-Regular.woff2",
+      "sha256": "0394dad2a16cf80cc4339d12c6e255c6d5e56c1636a84587ffddb61f266b4c58",
+      "source_git_blob_sha": "fe76cac837e0473f4500f9340ab79079b289665c",
+      "source_git_mode": "100644",
+      "bytes": 3747036
+    },
+    {
+      "source_path": "assets/fonts/FandolSong-Bold.woff2",
+      "sha256": "06c711ffcbbb0c338d4ced19e6752a6519ab6ae348058af6a71b974da75b9325",
+      "source_git_blob_sha": "b6943c74499d6ad11790f8a1dcb0d2851e9ae83a",
+      "source_git_mode": "100644",
+      "bytes": 3565168
+    },
+    {
+      "source_path": "assets/fonts/FandolSong-Regular.woff2",
+      "sha256": "00c9a9c55bb5206f8a40fdf689ceb28fbf839cb38e64eecb76bd97d2a9dafd53",
+      "source_git_blob_sha": "8160ce9f643711687a005b1ce42a7d49786e119e",
+      "source_git_mode": "100644",
+      "bytes": 3332772
+    },
+    {
+      "source_path": "assets/fonts/README.md",
+      "sha256": "979ea3e54d2e68f1c4a31dca1fdd1588f5b92755432609e06c0bddd3c6197a41",
+      "source_git_blob_sha": "e7a9cecd652eccbde433eb1cc255ce01b9ba5360",
+      "source_git_mode": "100644",
+      "bytes": 732
+    },
+    {
+      "source_path": "assets/lesson-template.html",
+      "sha256": "afcaf77059df261d9094d6ab8f8f52cbbbb388029768e774dbaacc8148f3507a",
+      "source_git_blob_sha": "a1992bf91836385e31e247870ac73411fb61830a",
+      "source_git_mode": "100644",
+      "bytes": 2520
+    },
+    {
+      "source_path": "assets/lesson.css",
+      "sha256": "3b434eaf3b159abcc1c30373e066f6927baf9938f43ee06bc500b2816e13f01f",
+      "source_git_blob_sha": "3124525a6e9e3fed94b1f3c5d238604f3e985bc6",
+      "source_git_mode": "100644",
+      "bytes": 26070
+    },
+    {
+      "source_path": "assets/lesson.js",
+      "sha256": "b608b717665f5342e9a1a1d8b9c1095b7b74c9ec1658d14b589b35fb81c6c81f",
+      "source_git_blob_sha": "efa7cf483cb2df74666afd1324cb990e49c9b192",
+      "source_git_mode": "100644",
+      "bytes": 11632
+    },
+    {
+      "source_path": "assets/reading.css",
+      "sha256": "338eaa0a10b62c833135b8f0394f94d8adec3e98b60455a13d71be744e15a18e",
+      "source_git_blob_sha": "f9f41d4c1a0936b8a2fc032246b9ed8fe7f66f05",
+      "source_git_mode": "100644",
+      "bytes": 21556
+    },
+    {
+      "source_path": "assets/report-theme.css",
+      "sha256": "8aba8dd7619b001d8b909093fedbe8ec5dd2aaa3e7c7688c5e2bfb46702a0897",
+      "source_git_blob_sha": "303443041c5526b5ddb09af6282deb162c50b584",
+      "source_git_mode": "100644",
+      "bytes": 1700
+    },
+    {
+      "source_path": "evals/reading-quality.md",
+      "sha256": "73b13f25ba58f790cef2de7df4bf80e1ea074bafe40eae6f8eb40be2e20e15ca",
+      "source_git_blob_sha": "4f99ab433cadc58d99143c8c0f208de86e1a12c2",
+      "source_git_mode": "100644",
+      "bytes": 5454
+    },
+    {
+      "source_path": "examples/retries.source.html",
+      "sha256": "368dc714d300e07ec23f9a11c6307f2d184d451b1ef1cf3c2187152282930b28",
+      "source_git_blob_sha": "51ba45f537339699257ffd2ac9c942b6d572074d",
+      "source_git_mode": "100644",
+      "bytes": 22104
+    },
+    {
+      "source_path": "references/agent-workflow.md",
+      "sha256": "5551f94776cbdc05105aff1e3bde4fc30a1da762903ceb3b6018d6b4e7d2f08a",
+      "source_git_blob_sha": "c4a1ea5262f21fee158d2b98692c02e4b0783ca0",
+      "source_git_mode": "100644",
+      "bytes": 5125
+    },
+    {
+      "source_path": "references/animation.md",
+      "sha256": "751935a88ff1b86a37573bc46aa18bc8649e381c1d322a51d92043fbaf35a4c1",
+      "source_git_blob_sha": "ab71e5beb5c57b500e3d2634269e734993d17d91",
+      "source_git_mode": "100644",
+      "bytes": 7640
+    },
+    {
+      "source_path": "references/critique-matrix.md",
+      "sha256": "736d8920f189372d21fc9b75e9d18af22bb01ff115ae36cd26538207e5713739",
+      "source_git_blob_sha": "72cabdff6393ba10ece07aecc3a4ee2ad90b1e19",
+      "source_git_mode": "100644",
+      "bytes": 3566
+    },
+    {
+      "source_path": "references/evidence-state.md",
+      "sha256": "962be70e601b3012da97a0a027ee14e478c2afb2224977aa35e956c82f22728c",
+      "source_git_blob_sha": "e71c77182f8f8a10f367dbfeb9b81275f5a84689",
+      "source_git_mode": "100644",
+      "bytes": 1942
+    },
+    {
+      "source_path": "references/html-authoring.md",
+      "sha256": "28045cc13b29ba37a261db912b0bcc4b054665e36d3918aa98a00c62a071e995",
+      "source_git_blob_sha": "c0082d5272cd3b29afac7141ca35cc173acdd694",
+      "source_git_mode": "100644",
+      "bytes": 5769
+    },
+    {
+      "source_path": "references/html-basis.md",
+      "sha256": "3abe9fe2440d38c966e6b2cea8e005ca10585f546e986056ce6f17319c94d0f6",
+      "source_git_blob_sha": "ac80bd2e6bf9d6e842a7e2e0c10548a274ecc85d",
+      "source_git_mode": "100644",
+      "bytes": 4073
+    },
+    {
+      "source_path": "references/learning.md",
+      "sha256": "ad46f9c960998d216cf1e83a7062c18c74f4bb50ea9953010196d92989de419c",
+      "source_git_blob_sha": "e4cfbe5ce8c6e19944b35d9f37a8789235daa6c6",
+      "source_git_mode": "100644",
+      "bytes": 4049
+    },
+    {
+      "source_path": "references/markdown-report.md",
+      "sha256": "88a26585c836f0a6ce303f75d52be09edbb11fc69013ed95ce7612b63088c410",
+      "source_git_blob_sha": "e48ce59bc29abdb26ca49e0d05957ae60fa7213a",
+      "source_git_mode": "100644",
+      "bytes": 798
+    },
+    {
+      "source_path": "references/multi-agent.md",
+      "sha256": "67bfac5d15b0c89e18c7969183c9d52255699dd4b822dd208393d8deb7dd80c2",
+      "source_git_blob_sha": "505c4168004d497e5de15297dd10093aea3f1026",
+      "source_git_mode": "100644",
+      "bytes": 1459
+    },
+    {
+      "source_path": "references/paper-deep-read.md",
+      "sha256": "f608ab510bcba6781d8f5fdf6b759a6a00f5ee8b553e549b5dabeb525e749fca",
+      "source_git_blob_sha": "8adcea7750d67926c3ecd3849c944cfce0a0957b",
+      "source_git_mode": "100644",
+      "bytes": 13057
+    },
+    {
+      "source_path": "references/paper-types.md",
+      "sha256": "4f2b11e5c7a0086934fdd7beb168656bdf92d4b290ac15bf79bd419910ea3906",
+      "source_git_blob_sha": "bd2dd397af4911c514ea888b0843aa6a7840f326",
+      "source_git_mode": "100644",
+      "bytes": 1702
+    },
+    {
+      "source_path": "references/reading-modes.md",
+      "sha256": "e8b1073ff98328d1c00a8d8fd2faf7698c4d425f5659a6774e7f43ec287d81e5",
+      "source_git_blob_sha": "cc74b09c3461f92de7bb97c2c830553d12d6e634",
+      "source_git_mode": "100644",
+      "bytes": 2001
+    },
+    {
+      "source_path": "references/research-card.md",
+      "sha256": "cca9d33f4533d1f0af99daa1c21cca291e593aaf2550c5c574244c1cedae563c",
+      "source_git_blob_sha": "ed2d47f0b5390d8bc6be6d81332f61ce3c5c4762",
+      "source_git_mode": "100644",
+      "bytes": 936
+    },
+    {
+      "source_path": "references/technical-explanation.md",
+      "sha256": "086f9ef5655efc50685192c96d16e05e38122c6b7923d6c00e5cca8722c6c41d",
+      "source_git_blob_sha": "6200f23639fcfcb8ca7a8f8bba93b0e92712646c",
+      "source_git_mode": "100644",
+      "bytes": 4581
+    },
+    {
+      "source_path": "references/upstream-CITATION.cff",
+      "sha256": "56f226312eda29b033ecc6261f4bb14053380e8fca9b0ab0f866d03e4111fa64",
+      "source_git_blob_sha": "28a9aa270bc78ae956ae398284cfc3c62837f832",
+      "source_git_mode": "100644",
+      "bytes": 464
+    },
+    {
+      "source_path": "references/upstream-readme.md",
+      "sha256": "801d66303e4d7aa04b624999933db6f8458bafe2c97f75043488bc1b0ffac25d",
+      "source_git_blob_sha": "7c59b678fb1c8b543b7cf552f8f6ffe5c047e37c",
+      "source_git_mode": "100644",
+      "bytes": 14601
+    },
+    {
+      "source_path": "references/upstream-readme.zh-CN.md",
+      "sha256": "1662aea5ea07a1d09d89dbbd736d5e137de29dbdf37daa210087982a48783fa3",
+      "source_git_blob_sha": "77f4cb40e91b00a5e03efde0a1c72c8ca6be76f1",
+      "source_git_mode": "100644",
+      "bytes": 12808
+    },
+    {
+      "source_path": "references/video-learning.md",
+      "sha256": "a83ce132f437cd616d7d33332fcab439d442649d829542ba0c9bd3229fd5fbb8",
+      "source_git_blob_sha": "e61c74d1db20eb743807253feaf8c3d3b5f31a76",
+      "source_git_mode": "100644",
+      "bytes": 4087
+    },
+    {
+      "source_path": "references/visual-design.md",
+      "sha256": "4eef6236e1d3680196141c70df25fe054dabcd76d46092f2880e4aae5db3bd20",
+      "source_git_blob_sha": "6912311368d438d0d3cd6edbcd76b651fb4d2956",
+      "source_git_mode": "100644",
+      "bytes": 13570
+    },
+    {
+      "source_path": "references/visual-reading.md",
+      "sha256": "da7cc28156387b583581c0bb8827a16f336303ae21de59cd9d8e99009a2dd433",
+      "source_git_blob_sha": "a3cfabe74e4de49fe3d66af13a5fb8666990503c",
+      "source_git_mode": "100644",
+      "bytes": 7081
+    },
+    {
+      "source_path": "references/writing-requirements-original.md",
+      "sha256": "17ecd56a5e5ef5ed640ea0d30a00d1f337963f1b3991793e38aaaf62379bbf0d",
+      "source_git_blob_sha": "4531f443fa0cde388eca62a33b73742a1b4bce5e",
+      "source_git_mode": "100644",
+      "bytes": 4108
+    },
+    {
+      "source_path": "scripts/build-html.mjs",
+      "sha256": "d00d2fe9455815c9c17fa9d2491a94bf46339496ca91ca5a9113b52221b31616",
+      "source_git_blob_sha": "43da11f6fb6cdd06b1968c7eaf4cb2a3d24460c0",
+      "source_git_mode": "100644",
+      "bytes": 10104
+    },
+    {
+      "source_path": "scripts/doctor.cjs",
+      "sha256": "3c45685609eb63e6775dff56d622673e1eb5c7c7f54f83066b4f7fb796b649be",
+      "source_git_blob_sha": "5fe0cc3519e47fa10e284d819dd1cec258aaa7f6",
+      "source_git_mode": "100644",
+      "bytes": 1887
+    },
+    {
+      "source_path": "scripts/dom-test.cjs",
+      "sha256": "40009d8f8b30751826a0d4dd09212b7187a751422c8def56a64bdd90c4c51698",
+      "source_git_blob_sha": "ed55b9c3710033113cc98df479890f7220533947",
+      "source_git_mode": "100644",
+      "bytes": 1489
+    },
+    {
+      "source_path": "scripts/embed-fonts.cjs",
+      "sha256": "2a94958f039d12027dd895e04100e0684e02c615630139009f55a028a7c382e0",
+      "source_git_blob_sha": "0b0d9ea9d601bb809714bd234fae691405cfad56",
+      "source_git_mode": "100644",
+      "bytes": 904
+    },
+    {
+      "source_path": "scripts/render-audit.mjs",
+      "sha256": "ce6765f522bc120304ba46c1be6ebbcb5bbee72bdda855d3adcb0185a700c4de",
+      "source_git_blob_sha": "9b019350aee727883d079095cee48e53f2939e6c",
+      "source_git_mode": "100644",
+      "bytes": 19070
+    },
+    {
+      "source_path": "scripts/render-reading.cjs",
+      "sha256": "29636f9014b734ea6c2479a16a4959c22b514e1841b08305b0ae0f838b4ad38d",
+      "source_git_blob_sha": "b11fafb8c7da92d275d0c140fe1ccca986dc19d2",
+      "source_git_mode": "100644",
+      "bytes": 20107
+    },
+    {
+      "source_path": "scripts/render-report.cjs",
+      "sha256": "e0fca837e6334f921a4b6c9640a443da2f9203d34b5ef7201a199dc7201547a7",
+      "source_git_blob_sha": "80c1c57512c9918000b9a497d96155a8bdd09ebf",
+      "source_git_mode": "100644",
+      "bytes": 162
+    },
+    {
+      "source_path": "scripts/subset-font.py",
+      "sha256": "467575b027f1da730ec9f1b08ed863be90d4dc120e878a28bf5f89f87ddf9cac",
+      "source_git_blob_sha": "313ce0f71e14c282531e63dc8569042b046c6e35",
+      "source_git_mode": "100644",
+      "bytes": 667
+    },
+    {
+      "source_path": "scripts/test-doctor.cjs",
+      "sha256": "8a39ed3e8dd6e37682a583c3e4a5a12aedd32aa6ee4fa1ff1dde2f542ebd0b53",
+      "source_git_blob_sha": "98d4b0628ade5c0de28539bb8805f2adaf7ac39b",
+      "source_git_mode": "100644",
+      "bytes": 552
+    },
+    {
+      "source_path": "scripts/test-general-report.cjs",
+      "sha256": "c3065a10c588d18eaedf919032c98ab6e9f8fa702c5c6cca8f6c7c9fa571831b",
+      "source_git_blob_sha": "30d76ee8f93a581363370f1c38562b9f9cec3a21",
+      "source_git_mode": "100644",
+      "bytes": 1388
+    },
+    {
+      "source_path": "scripts/test-html.cjs",
+      "sha256": "49bf369ab696ccd7b67a2b0328d46bf61bef16d8e61e46f6608c43ecaedf0767",
+      "source_git_blob_sha": "bc40df30710edaf33e175f63044e68b16ddb19ef",
+      "source_git_mode": "100644",
+      "bytes": 6314
+    },
+    {
+      "source_path": "scripts/test-render-reading.cjs",
+      "sha256": "3ecb4f8ae3d33e54858ee705d15fe158176b9b337ee66ccff18b3219a2f21fe0",
+      "source_git_blob_sha": "484fe9e12d56cf587e790791cec9cb5e59a93e92",
+      "source_git_mode": "100644",
+      "bytes": 14064
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

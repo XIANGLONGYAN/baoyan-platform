@@ -1,0 +1,52 @@
+{
+  "id": "haomingz/kimi-skills@0ed44c8b4ae17e2967436e7fa82e77f5a97505f3:skills/auto-stat-test/SKILL.md",
+  "repository": "haomingz/kimi-skills",
+  "source_url": "https://github.com/haomingz/kimi-skills/blob/0ed44c8b4ae17e2967436e7fa82e77f5a97505f3/skills/auto-stat-test/SKILL.md",
+  "source_path": "skills/auto-stat-test/SKILL.md",
+  "source_commit": "0ed44c8b4ae17e2967436e7fa82e77f5a97505f3",
+  "retrieved_at": "2026-11-04T18:31:05.215864+00:00",
+  "source_git_blob_sha": "056184f9649b087af862483a89769c65e8195e11",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "auto-stat-test",
+  "description": "自动执行统计检验，根据数据特征（组数、正态性、配对设计）智能选择 t 检验、卡方检验、ANOVA、Mann-Whitney U 等合适方法，并输出包含 p 值、效应量和通俗中文解读的完整报告。当用户需要进行假设检验、组间比较、显著性分析，或提及 t 检验、卡方、方差分析、p 值、配对检验、非参数检验等关键词时触发。",
+  "sha256": "4e32c985d755fec28a5e9c183e4e5ce78e27d577cc4b3f851a0444cb1b6d89bc",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/auto-stat-test/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/haomingz/kimi-skills/0ed44c8b4ae1/skills/auto-stat-test/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/auto-stat-test/LICENSE",
+      "sha256": "75c6334f2ba31aaa4f69c4e58e54bf4b0ccb1149411d782f664be2b875b0f2f4",
+      "source_git_blob_sha": "04a8501036feaf92becee76ebc7a950a167e4ee5",
+      "source_git_mode": "100644",
+      "bytes": 1092
+    },
+    {
+      "source_path": "skills/auto-stat-test/scripts/statistical_test_suite.py",
+      "sha256": "3c0123375c65102de5dcfe0308de852aaa9efb8d4a0da9a9c93997172c71cfa2",
+      "source_git_blob_sha": "a26d54aeea3ca0de1223f0086142fbeb2b373de9",
+      "source_git_mode": "100644",
+      "bytes": 21217
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

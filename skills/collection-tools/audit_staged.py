@@ -41,13 +41,14 @@ for r in records:
     if not expected or staged.get(r["path"]) != expected:
         issues.append({"id": r["id"], "issue": "skill_blob_not_staged_or_not_original"})
     checked_skills += 1
-    unit = r["path"][:-len(r["source_path"])]
+    unit = r.get("source_root") or r["path"][:-len(r["source_path"])]
     license_path = r.get("source_license_path")
     if license_path and unit + license_path not in staged:
         issues.append({"id": r["id"], "issue": "license_not_staged"})
     for resource in r.get("resource_files", []):
         original = resource.get("source_git_blob_sha") or (tree.get(resource["source_path"]) if commit == r["source_commit"] else None)
-        if not original or staged.get(unit + resource["source_path"]) != original:
+        resource_path = resource.get("path") or unit + resource["source_path"]
+        if not original or staged.get(resource_path) != original:
             issues.append({"id": r["id"], "resource": resource["source_path"], "issue": "resource_not_staged_or_not_original"})
         checked_resources += 1
 

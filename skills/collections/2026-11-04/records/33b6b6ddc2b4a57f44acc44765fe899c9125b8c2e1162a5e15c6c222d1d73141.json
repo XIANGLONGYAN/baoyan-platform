@@ -1,0 +1,84 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/biomedical-paper-billing/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/biomedical-paper-billing/SKILL.md",
+  "source_path": "skills/biomedical-paper-billing/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:31:52.282242+00:00",
+  "source_git_blob_sha": "dc407f62303ba218a3c4325351c8f39c8cae9547",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "biomedical-paper",
+  "description": "AI-powered biomedical manuscript generation with docx output. Activates when user provides Chinese draft/outline and requests full English research paper. Includes: Abstract, Introduction, Methods, Results, Discussion, References. Specialized for: GBD epidemiology, cohort studies (CHARLS/NHANES), cross-sectional mediation analyses, pharmacovigilance (FAERS). Also supports: Chinese graduate/doctoral thesis (学位论文) formatting. Features: python-docx generation, Vancouver numbered references, journal-specific formatting. Confidence: High (validated workflow with 30+ successful papers)",
+  "sha256": "29bfb09c08f39c70f9c8e44a22d85d1f3420d4a4d838358183ddfbad430a7de5",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/biomedical-paper-billing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/biomedical-paper-billing/_meta.json",
+      "sha256": "f32bb447bd2fe371eaa56c34107bcd4fce84eee8753c4b16f9b2ecc13515f2cb",
+      "source_git_blob_sha": "b6219a04092d1f414b96e131b7acc969ab5f82a0",
+      "source_git_mode": "100644",
+      "bytes": 309
+    },
+    {
+      "source_path": "skills/biomedical-paper-billing/assets/docx_builder.py",
+      "sha256": "005545b847ff65cd47feccb595f60b897e99359ff782876cde50c8534e3cbb29",
+      "source_git_blob_sha": "7c95ae733c0f721732bd115ac4bf9bdc070d8e46",
+      "source_git_mode": "100644",
+      "bytes": 7137
+    },
+    {
+      "source_path": "skills/biomedical-paper-billing/package.json",
+      "sha256": "2e7b9cce4698964303e0a5b2175c1171928b2260a683f909ea6e5b203afa0a65",
+      "source_git_blob_sha": "4963a5a9496bcb40e42fc6be0be2513a9d7477fa",
+      "source_git_mode": "100644",
+      "bytes": 442
+    },
+    {
+      "source_path": "skills/biomedical-paper-billing/references/section-templates.md",
+      "sha256": "189c82163581da1134122b1cef25d0ec93974c8f88270ba4f11ff9eb5d9f3ac1",
+      "source_git_blob_sha": "ac33d054ad7b60ed29a0ff2e22fad451003307fc",
+      "source_git_mode": "100644",
+      "bytes": 6156
+    },
+    {
+      "source_path": "skills/biomedical-paper-billing/references/style-guide.md",
+      "sha256": "3b0375508c8303f5d189a9f09b913dbce4bb22200c7fb3fef17ace9533c2f629",
+      "source_git_blob_sha": "51da33382fa26fa28695619f518658c421fa60ab",
+      "source_git_mode": "100644",
+      "bytes": 2011
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,134 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/arxivkb/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/arxivkb/SKILL.md",
+  "source_path": "data/arxivkb/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T17:21:21.676020+00:00",
+  "source_git_blob_sha": "057922698f07ebb02b7186725cdb5f7390a5531b",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page1",
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "arxivkb",
+  "description": "Local arXiv paper manager with semantic search. Crawls arXiv categories, downloads PDFs, chunks content, and indexes with FAISS + Ollama embeddings. No cloud API keys required — everything runs locally.",
+  "sha256": "2a6d059c93e5d0e6211ccc7e41b9ef3508f31553f6ac0e48925831e69c209b83",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/arxivkb/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/arxivkb/README.md",
+      "sha256": "d7d4ee941b51c177ca4f95fdf82491800fccc46e24f562af94211ccc562c0837",
+      "source_git_blob_sha": "8e1bc1db4148bba95dfde0ba6ecf9ce562c7b196",
+      "source_git_mode": "100755",
+      "bytes": 2447
+    },
+    {
+      "source_path": "data/arxivkb/scripts/arxiv_crawler.py",
+      "sha256": "8de194ccac7b11ec992f44bfbee837787ad7cac55cc8f93e63c99ecc970cae0d",
+      "source_git_blob_sha": "d86bd2256c0766c59218a34b7477c12b4b4a7ade",
+      "source_git_mode": "100755",
+      "bytes": 6350
+    },
+    {
+      "source_path": "data/arxivkb/scripts/arxiv_taxonomy.py",
+      "sha256": "2ec484cbedc92312cfcdf1638529f7475c04ecae0487eb8fbea40fdb590f3180",
+      "source_git_blob_sha": "5b8d18c46bc3fe183af48e9e9d0769643f5c3a53",
+      "source_git_mode": "100755",
+      "bytes": 8620
+    },
+    {
+      "source_path": "data/arxivkb/scripts/cli.py",
+      "sha256": "5a283e502c48e5f4c8853bd7bb706506e7f68daca6b6c7201805752b5caede8d",
+      "source_git_blob_sha": "97ed292e294c9aa3038f0ad6003b131812217efb",
+      "source_git_mode": "100755",
+      "bytes": 14577
+    },
+    {
+      "source_path": "data/arxivkb/scripts/db.py",
+      "sha256": "81d7847724d86c4523aa52676ce5b94550c287a49d37a91c8a0b1065a28e0a62",
+      "source_git_blob_sha": "62e554e7c36efa0c402cab3ecc7954f90dcd0897",
+      "source_git_mode": "100755",
+      "bytes": 13126
+    },
+    {
+      "source_path": "data/arxivkb/scripts/embed.py",
+      "sha256": "04cb69d523c27746fa48dcbbc008780b68665100b40d263a571680c93538d925",
+      "source_git_blob_sha": "9f3b260876086691ea36a04f85597de6cc436136",
+      "source_git_mode": "100755",
+      "bytes": 2244
+    },
+    {
+      "source_path": "data/arxivkb/scripts/faiss_index.py",
+      "sha256": "8c165fb3f205b1f99a712591a6f4fce81be8a8d87dad7d9aa1efc7a1ad5aea8b",
+      "source_git_blob_sha": "93e235ec00e88aec917b2cbd1c5670f5228408f0",
+      "source_git_mode": "100755",
+      "bytes": 1811
+    },
+    {
+      "source_path": "data/arxivkb/scripts/install.py",
+      "sha256": "d4033b6b29be455514904a2783ffa49f1dae3047ba3d7a1751e5d0827685f89b",
+      "source_git_blob_sha": "1d3acdfad644559a1d500c71afc6f72defc95ef8",
+      "source_git_mode": "100755",
+      "bytes": 8938
+    },
+    {
+      "source_path": "data/arxivkb/scripts/pdf_processor.py",
+      "sha256": "fdd278756517317471d30d541c996aedb3541031a4ba221e68728ab92d49ee2c",
+      "source_git_blob_sha": "d444879d7a7d8c18787ae142b41d67fce1127c02",
+      "source_git_mode": "100755",
+      "bytes": 6112
+    },
+    {
+      "source_path": "data/arxivkb/scripts/search.py",
+      "sha256": "9a611f032cc17fdcd9755124e5f26f514ada4a15dac55f8ede75b7374c292c13",
+      "source_git_blob_sha": "0fb2f0084ffc142b14362369e4c58b30f3c82706",
+      "source_git_mode": "100755",
+      "bytes": 1789
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

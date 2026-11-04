@@ -1,0 +1,87 @@
+{
+  "id": "existential-birds/beagle@d1a74899fbfec74974d1818e4cac7c3d54d44b65:plugins/beagle-analysis/skills/artifact-analysis/SKILL.md",
+  "repository": "existential-birds/beagle",
+  "source_url": "https://github.com/existential-birds/beagle/blob/d1a74899fbfec74974d1818e4cac7c3d54d44b65/plugins/beagle-analysis/skills/artifact-analysis/SKILL.md",
+  "source_path": "plugins/beagle-analysis/skills/artifact-analysis/SKILL.md",
+  "source_commit": "d1a74899fbfec74974d1818e4cac7c3d54d44b65",
+  "retrieved_at": "2026-11-04T16:10:53.861126+00:00",
+  "source_git_blob_sha": "56f02d59b7b8e71b9c3e5f02d4a12536b9213e24",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 85,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "artifact-analysis",
+  "description": "Use when the user wants a cited, structured read of local documents and project knowledge. Triggers on: \\\"analyze these docs\\\", \\\"scan my project for context\\\", \\\"read the docs folder\\\", \\\"summarize what's in .beagle/concepts/\\\", \\\"extract context from docs/\\\", \\\"what's in this folder\\\", \\\"go read everything in X and tell me what's there\\\". Also invoked programmatically by other beagle skills (prfaq-beagle Ignition, brainstorm-beagle reference points, strategy-interview context grounding) via the companion contract. Does NOT trigger on codebase lookups (\\\"find this function\\\", \\\"search the repo\\\"), web research (use web-research), LLM-as-judge evaluation (use llm-judge), or document editing (use humanize-beagle). Produces a written scan plan, parallel-subagent findings, and a cited synthesis report on disk — never inline prose, never unsourced claims.",
+  "sha256": "93655bf571ccffcf49b51b4ea395dcb4b238e26777a4fac419f0aa2256ff4bdb",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "interview",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/beagle-analysis/skills/llm-judge/SKILL.md",
+    "plugins/beagle-analysis/skills/web-research/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/existential-birds/beagle/d1a74899fbfe/plugins/beagle-analysis/skills/artifact-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/beagle-analysis/skills/artifact-analysis/references/citation-schema.md",
+      "sha256": "52c433e4ffee48ac47a0115ae87a5594de90c3822c4ce8f81a088a4b2b8e3319",
+      "source_git_blob_sha": "845db0b503f68fc311517e09dc604295df6f0b16",
+      "source_git_mode": "100644",
+      "bytes": 3427
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/artifact-analysis/references/companion-contract.md",
+      "sha256": "cb096ae1c9544f2da398ac93cf564b9add456c6fb3ce7b8e8f963ce8b4d45b55",
+      "source_git_blob_sha": "3ddac7fecefed3e2fc7b1f360602cdaa57674dd5",
+      "source_git_mode": "100644",
+      "bytes": 6862
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/artifact-analysis/references/failure-modes.md",
+      "sha256": "2082c2a01b50e91e739957212ee0868303a8eb1ef5079c87f8f65530afd4afcd",
+      "source_git_blob_sha": "fd8febe0c6b8e88c0e5d3f5ec2528e30a91236ed",
+      "source_git_mode": "100644",
+      "bytes": 5153
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/artifact-analysis/references/report-template.md",
+      "sha256": "2b556393a5e81f81c28a645848e4aa4f228f97c37b8d4314218d3969291fb9ee",
+      "source_git_blob_sha": "7e49e363a642dc9cbed78e8e3bed36a33322bb11",
+      "source_git_mode": "100644",
+      "bytes": 4814
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/artifact-analysis/references/skip-patterns.md",
+      "sha256": "48ce527b814b455737796de0c26ac62b98353c99fd5f5661b73fcde2306b8eeb",
+      "source_git_blob_sha": "a1dfab6d9621be05377981e63a8d03bd4817da67",
+      "source_git_mode": "100644",
+      "bytes": 2250
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/artifact-analysis/references/subagent-brief.md",
+      "sha256": "99d8bf452b9fc3926e1a917280dac4e4005167a9dc2915fc2276b52d129cecd9",
+      "source_git_blob_sha": "47a9a49f22a1c2a985facaadb31421d684d48ae3",
+      "source_git_mode": "100644",
+      "bytes": 4934
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

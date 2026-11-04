@@ -1,0 +1,59 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/pr-dashboard/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/pr-dashboard/SKILL.md",
+  "source_path": "skills/pr-dashboard/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T18:32:19.054336+00:00",
+  "source_git_blob_sha": "101907e629470af9985c92eaba016950ba92ab57",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pr-dashboard",
+  "description": "Open a GitHub PR dashboard in the browser. Use when the user asks to see their pull requests, open the PR dashboard, show PRs for a date range, or check PR status. Trigger phrases include \"show my PRs\", \"open PR dashboard\", \"pull request dashboard\".",
+  "sha256": "1c5dfa5d5c9b0a849d442b2b34580d49b8f993eebf3402e1eb622d82ca57d3b1",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/pr-dashboard/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pr-dashboard/assets/dashboard.html",
+      "sha256": "7953e027b286e1887f6d874a0f2411e6a3e31b0c3e78f0ee0519a57c0b5deb03",
+      "source_git_blob_sha": "2f4fe922b1107c777d4322d13dce6bcb68005653",
+      "source_git_mode": "100644",
+      "bytes": 7208
+    },
+    {
+      "source_path": "skills/pr-dashboard/scripts/lib/utils.mjs",
+      "sha256": "a8014734be6345fbe9470daf6972585a382df536ebbe2ac585eee9440322e0d2",
+      "source_git_blob_sha": "6024ea82d611dd149e8379286da99ca2017a2984",
+      "source_git_mode": "100644",
+      "bytes": 5122
+    },
+    {
+      "source_path": "skills/pr-dashboard/scripts/pr-dashboard-cli.mjs",
+      "sha256": "a0b5cf88f168a640b4edfd5fee67e6a73a158ba14d3b080731d811e62ad1aceb",
+      "source_git_blob_sha": "00964dd36f1f2d9aaa65144ddd6933b01b6fb7b8",
+      "source_git_mode": "100644",
+      "bytes": 13426
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

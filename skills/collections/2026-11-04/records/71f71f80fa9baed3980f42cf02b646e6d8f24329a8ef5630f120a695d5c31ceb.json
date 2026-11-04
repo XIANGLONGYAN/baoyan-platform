@@ -1,0 +1,54 @@
+{
+  "id": "oaustegard/claude-skills@4884ed18fd6fdea32a1805c42ef7b0619d133634:ocring-pdfs/SKILL.md",
+  "repository": "oaustegard/claude-skills",
+  "source_url": "https://github.com/oaustegard/claude-skills/blob/4884ed18fd6fdea32a1805c42ef7b0619d133634/ocring-pdfs/SKILL.md",
+  "source_path": "ocring-pdfs/SKILL.md",
+  "source_commit": "4884ed18fd6fdea32a1805c42ef7b0619d133634",
+  "retrieved_at": "2026-11-04T16:21:07.153715+00:00",
+  "source_git_blob_sha": "7d607cbf332cb5c518e3023de75cd19fecd9bd6a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 158,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ocring-pdfs",
+  "description": "Adds a searchable text layer to a scanned PDF with ocrmypdf. Installs the toolchain at runtime in ~18s. Use when a PDF's pages are images and the deliverable is a file to keep, grep, or hand to another tool: 'make this PDF searchable', 'OCR this scan', 'I can't select the text in this PDF', 'search across these scanned pages', 'the pdf skill returned nothing'. Handles non-English scans via tesseract language packs. NOT for charts, diagrams, handwriting, or slide layouts. Route those to transcribing-images.",
+  "sha256": "74e8cf721e2c0d5f40ef36b3e5644eacf7f6f66bb38cba9c9564b11f8a129746",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/oaustegard/claude-skills/4884ed18fd6f/ocring-pdfs/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ocring-pdfs/CHANGELOG.md",
+      "sha256": "8447a0747adab7f04e4d97c3616e9843f9dd5457d9fba9afb9b74a8d65585763",
+      "source_git_blob_sha": "d0c45f1fbda91d8acc142c97174a1f227a236349",
+      "source_git_mode": "100644",
+      "bytes": 541
+    },
+    {
+      "source_path": "ocring-pdfs/scripts/ensure_ocr.sh",
+      "sha256": "941d3c1bd0594000b2abf067f58dd5289921a344d16370b218f64ad6b13db19c",
+      "source_git_blob_sha": "ab767ff6189d5fa9a472d1eddced3d4bd6f731d4",
+      "source_git_mode": "100755",
+      "bytes": 1230
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

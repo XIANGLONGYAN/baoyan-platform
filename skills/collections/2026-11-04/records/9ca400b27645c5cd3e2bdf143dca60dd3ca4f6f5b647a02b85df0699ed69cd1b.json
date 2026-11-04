@@ -4,9 +4,10 @@
   "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8_GLM4.7/analyze-invoice-data-for-top-fornecedor-by-processado/SKILL.md",
   "source_path": "AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8_GLM4.7/analyze-invoice-data-for-top-fornecedor-by-processado/SKILL.md",
   "source_commit": "ca3a335628981df10c36e00cb9850df2c247ab9a",
-  "retrieved_at": "2026-11-04T14:35:14.688072+00:00",
+  "retrieved_at": "2026-11-04T15:27:41.646595+00:00",
   "source_git_blob_sha": "ef4b17ee8bc22a8a3dfd471bc50835b6d36aabd3",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 3,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,12 +15,18 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:35:14.688072+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "Analyze Invoice Data for Top Fornecedor by Processado",
-  "description": "Identifies the most expensive supplier (Fornecedor) from invoice data by analyzing the 'Processado' column, including specific data cleaning for currency formats.",
+  "description": "Identifies the most expensive supplier (Fornecedor) from invoice data by analyzing the 'Processado' column, including specific",
   "sha256": "bd844a720ca9bf74ec0999e5a5c59035f6ba9bf920ce5de4cb617a93d91b56b2",
   "candidate_categories": [
-    "language"
+    "research"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -27,5 +34,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/test-prep/gre-quant-coach/SKILL.md",
   "source_path": "skills/test-prep/gre-quant-coach/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:36.360771+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.226305+00:00",
+  "source_git_blob_sha": "100b027b34aa046b4504e512b592c4320d24b3f8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:36.360771+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "gre-quant-coach",
-  "description": "Coach GRE Quantitative Reasoning — quantitative comparison tactics, problem-solving and data-interpretation strategy, content-gap triage, careless-error elimination, and timed drilling. Use this skill whenever the user works on GRE math (\"quantitative comparison\", \"numeric entry\", \"why did I get this quant question wrong\", \"I keep making silly mistakes on quant\", \"GRE geometry/probability/percent review\"), wants GRE-style quant practice sets, or asks how to get from a 160s score to a 168–170. Also use for quant pacing and calculator strategy. This is GRE test math (no calculus, no proofs) — for research-level math or ML theory use the theory-* or professor-mentor skills; for the verbal sections use gre-verbal-reasoning / gre-reading-comprehension.",
+  "description": "Coach GRE Quantitative Reasoning — quantitative comparison tactics, problem-solving and data-interpretation strategy, content-gap triage, careless-error elimination, and",
   "sha256": "0843f01d4f26ef6f41ce66e8ff3012923addaf4ffd80db58602ce61df1be14de",
   "candidate_categories": [
     "information",
@@ -33,5 +42,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

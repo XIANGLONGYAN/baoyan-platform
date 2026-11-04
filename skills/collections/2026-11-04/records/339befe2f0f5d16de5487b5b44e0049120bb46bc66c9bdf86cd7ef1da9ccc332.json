@@ -1,0 +1,65 @@
+{
+  "id": "Boom5426/Nature-Paper-Skills@00ecc183dddc5aba23462c1d547d250836122962:skills/core/citation-verifier/SKILL.md",
+  "repository": "Boom5426/Nature-Paper-Skills",
+  "source_url": "https://github.com/Boom5426/Nature-Paper-Skills/blob/00ecc183dddc5aba23462c1d547d250836122962/skills/core/citation-verifier/SKILL.md",
+  "source_path": "skills/core/citation-verifier/SKILL.md",
+  "source_commit": "00ecc183dddc5aba23462c1d547d250836122962",
+  "retrieved_at": "2026-11-04T17:23:48.675097+00:00",
+  "source_git_blob_sha": "5af2cc4fc0d296e92a6428f54ba205339009fc70",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 656,
+  "discovery_origins": [
+    "skillsmp:initial:language:自我介绍"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "citation-verifier",
+  "description": "Use when checking manuscript citations, bibliography hygiene, DOI or PMID completeness, placeholder references, or BibTeX consistency before submission or revision.",
+  "sha256": "0190f692a1e68d9c1851b89deb0d9cdf0a9271ced946c8c31596e10b7aa23542",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Boom5426/Nature-Paper-Skills/00ecc183dddc/skills/core/citation-verifier/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/core/citation-verifier/references/bibtex-toolchain.md",
+      "sha256": "eff1e0c18582ed4c1de5fc2c27c811b3a292e6c8674fea2da4da304177889608",
+      "source_git_blob_sha": "8893c2139ef4032f476eaca09bb035983bca39ab",
+      "source_git_mode": "100644",
+      "bytes": 9460
+    },
+    {
+      "source_path": "skills/core/citation-verifier/scripts/audit_bib.py",
+      "sha256": "48769b5854441267c424840b8769da9b3604a0578898839900e41cd50e957069",
+      "source_git_blob_sha": "98428c98839d351b428522c467fd76f0ec9cc4b2",
+      "source_git_mode": "100755",
+      "bytes": 16457
+    },
+    {
+      "source_path": "skills/core/citation-verifier/scripts/citation_syntax.py",
+      "sha256": "c5335510a424db7d84fcdd9681f4f9690a58e4d8a01a87d4d5819c181d7aafe1",
+      "source_git_blob_sha": "752011b4bf025d4c709b5d2ca34f7f3cb9ef5f6f",
+      "source_git_mode": "100644",
+      "bytes": 1671
+    },
+    {
+      "source_path": "skills/core/citation-verifier/scripts/scan_citations.py",
+      "sha256": "83b1d5c7114ff036a503ed36f9a1cd7e84b83677daf21df79da75b93fba949ae",
+      "source_git_blob_sha": "08176d571bf209f40c22fe7a45175227557d97a7",
+      "source_git_mode": "100755",
+      "bytes": 5713
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

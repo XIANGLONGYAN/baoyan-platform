@@ -1,0 +1,346 @@
+{
+  "id": "zhubowen-bot/Guncat-Work-for-hmos@c8d772bd634735f3db966367094599332259bfc4:entry/src/main/resources/rawfile/skills/content-writing/SKILL.md",
+  "repository": "zhubowen-bot/Guncat-Work-for-hmos",
+  "source_url": "https://github.com/zhubowen-bot/Guncat-Work-for-hmos/blob/c8d772bd634735f3db966367094599332259bfc4/entry/src/main/resources/rawfile/skills/content-writing/SKILL.md",
+  "source_path": "entry/src/main/resources/rawfile/skills/content-writing/SKILL.md",
+  "source_commit": "c8d772bd634735f3db966367094599332259bfc4",
+  "retrieved_at": "2026-11-04T17:56:23.180624+00:00",
+  "source_git_blob_sha": "2892da709627053a10531505eaaeaf0d5907f242",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "entry/src/main/resources/rawfile/skills/content-writing/khazix-writer/references/content_methodology.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "content-writing",
+  "description": "【新增】主 Skill（路由入口）。用户请求属于内容创作与营销文案——公众号长文、小红书/短视频、多平台改写分发、去 AI 味、营销策划方案——时，先加载本技能做意图判别与分支分流，再 load_skill 对应分支 Skill（khazix-writer/newmedia-writing/content-rewrite/humanizer/marketing-plan）。营销素材合规审核转 legal-ip。",
+  "sha256": "aeefe3b39d24f294100e107d8603eae1b4df17e402b2ea379e8c9f0e868733d6",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "entry/src/main/resources/rawfile/skills/content-writing/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zhubowen-bot/Guncat-Work-for-hmos/c8d772bd6347/entry/src/main/resources/rawfile/skills/content-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/ROUTING.md",
+      "sha256": "d8380cbc1c230124137f70529d3142235041e8a95995c4aa8c1131f0a5068685",
+      "source_git_blob_sha": "9e729f7769b93250b0b4a20dadc70aa5cb2d25cc",
+      "source_git_mode": "100644",
+      "bytes": 2234
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/common/cover-design-methodology.md",
+      "sha256": "80ef7563e332202adde4fdfb43355f8c4f395eedcf1d0a12701b3de90d742d9f",
+      "source_git_blob_sha": "c70a59c59c680e680fa9ed42285db7172865b24b",
+      "source_git_mode": "100644",
+      "bytes": 16269
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/common/distribution-package-format.md",
+      "sha256": "0f6063adbc68eca465235548c886b6bf910e7fb1837b16c287b70f5009ac74ba",
+      "source_git_blob_sha": "f1aa5bd42ee230806054415e7395aac669ac0055",
+      "source_git_mode": "100644",
+      "bytes": 7052
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/common/fact-check-and-compliance.md",
+      "sha256": "1e7552a058dc72f0a718cefc3c695700b39e702afa9d59bb6767a53686d48ed4",
+      "source_git_blob_sha": "055d87d7f76ebe2ced713dda2cf0edd01115c440",
+      "source_git_mode": "100644",
+      "bytes": 1857
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/common/image-generation.md",
+      "sha256": "9a57ec4f8c5ed58077fa17a4d28d99d00c5df45379747a43aec7cac1eec7c35b",
+      "source_git_blob_sha": "ec0f96648a211560d0e49eb595dd212d754d8f9b",
+      "source_git_mode": "100644",
+      "bytes": 5343
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/common/internet-search.md",
+      "sha256": "4b34bce1e39b9aa72e51567aaf4e35aecd8ed553c9125904b93a0a8d7d17e3b7",
+      "source_git_blob_sha": "b18120982469c79232264a2d18a41d4d134df356",
+      "source_git_mode": "100644",
+      "bytes": 2570
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/common/output-standard.md",
+      "sha256": "c7a564ec86b2de2d73acef20cbd779a829cd50ecb6a625c8ba96829acae2ec0a",
+      "source_git_blob_sha": "05f327be2cba96b82397bc65ef2a6da993c92583",
+      "source_git_mode": "100644",
+      "bytes": 12822
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/common/source-analysis.md",
+      "sha256": "183fb761535cac880f18666b892ce9c5aafcf7e0cf57ecc951554f5fea75c48d",
+      "source_git_blob_sha": "72f0f7160531fd02516eaa2a27b8f719f3ddc69f",
+      "source_git_mode": "100644",
+      "bytes": 3054
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/platforms/short-video.md",
+      "sha256": "2d54bb1ad22ea08d472387ecdef2c39bcbbee517866c171db1c20bc9fbdacc3c",
+      "source_git_blob_sha": "9bf52c3960421cf50d12d2469f9deaf34be1ef19",
+      "source_git_mode": "100644",
+      "bytes": 5177
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/platforms/wechat.md",
+      "sha256": "ae335a54178471ff5fad078917f803684b3eec7e003ab11f657a04408d571cb0",
+      "source_git_blob_sha": "72d817267d0e143fbd08e301ab6ed02193431890",
+      "source_git_mode": "100644",
+      "bytes": 7263
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/platforms/weibo.md",
+      "sha256": "dfcdde9c52c6c69feeed15a8ee23d48d4d3d0467f6c183ee67b50483a4d0cc21",
+      "source_git_blob_sha": "04771dc4e0b100f9bb083539dbf08f52df7fc7dd",
+      "source_git_mode": "100644",
+      "bytes": 3770
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/content-rewrite/references/platforms/xhs.md",
+      "sha256": "0ad4c3b8c9fdad5288dec4d772c3a0fb79d9d0320747682331cd61317d62f67d",
+      "source_git_blob_sha": "3258095f5012b82ccb57e4523eff6b766cd6d997",
+      "source_git_mode": "100644",
+      "bytes": 5985
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/humanizer/reference/general-patterns-2.md",
+      "sha256": "79b2c9ccf3617e8e376db82d9cfc52d23dd244aad0640602fe5684a5764949d7",
+      "source_git_blob_sha": "5ad281c1009f0fc4b6937a658531a84d93f2c18b",
+      "source_git_mode": "100644",
+      "bytes": 7147
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/humanizer/reference/readability.md",
+      "sha256": "ee6dbd95f1e6dee909986db0e020c546ff1101e57d50889c2c9b646e3b129950",
+      "source_git_blob_sha": "76275ec6c3ed1d15eb2a467b655c0d6c536f0d57",
+      "source_git_mode": "100644",
+      "bytes": 11038
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/humanizer/reference/social-media.md",
+      "sha256": "1c96edc789429c64bdf158243a361d24954197bae28db9f3be6fed3b03e35896",
+      "source_git_blob_sha": "c0be8e3e0001a1d43bb6eeaefd45168cc20c8c89",
+      "source_git_mode": "100644",
+      "bytes": 6768
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/khazix-writer/references/style_examples.md",
+      "sha256": "6ebf6f03072099c5f705d620fcbd2deeac15a2d4340617b72fa861d7f00cce7f",
+      "source_git_blob_sha": "68bd7ab2f9cbdb0d27f5504b1795fcfea844794d",
+      "source_git_mode": "100644",
+      "bytes": 16790
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/marketing-plan/references/hotspot-guide.md",
+      "sha256": "cc1ee18d9ef052b8499bdcc032cedefd27fae67cf2f4102c9adb8651dbdcd016",
+      "source_git_blob_sha": "203f0ed62b66963cd448cd4aadb63bd65aed787c",
+      "source_git_mode": "100644",
+      "bytes": 6834
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/marketing-plan/references/image-methodology.md",
+      "sha256": "c3dc06acdd70fd2bd277d1d45029f14e705e873c81f88cb5f54ad1a5c54c4565",
+      "source_git_blob_sha": "5fc4991025376b137d42fc70d559fd12bbca4f9d",
+      "source_git_mode": "100644",
+      "bytes": 16760
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/marketing-plan/references/output-format.md",
+      "sha256": "9eb6b6e2fa7aab4af6d7c710717df360cb31ee5c95a43a8a109f8840ee82670b",
+      "source_git_blob_sha": "797d304ea0c79d2e9af5adcdd45460b0148b4d74",
+      "source_git_mode": "100644",
+      "bytes": 4834
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/marketing-plan/references/planning-methodology.md",
+      "sha256": "98a90c3163d9a69f972d887f04268232ed0db4cb9b90337270a354893a56dbf5",
+      "source_git_blob_sha": "703e56aac726529f4a29d11e24a48b049b5751da",
+      "source_git_mode": "100644",
+      "bytes": 12287
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/genre-guide/composite.writing-guide.md",
+      "sha256": "2ef58c2244ba3bb7f266c489d461fdd2027721d66c3cda601211aede453daa83",
+      "source_git_blob_sha": "7dd944bcfff2bd5974f943a5ecafa4c6816efdd3",
+      "source_git_mode": "100644",
+      "bytes": 3092
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/genre-guide/lark-doc.writing-guide.md",
+      "sha256": "651b594f44bbd8d45a5127c2c057b082c6ba542e2cade041a8a1fd9e187f66e3",
+      "source_git_blob_sha": "e5ff35bea8a96171360b84360b5bb448b106b885",
+      "source_git_mode": "100644",
+      "bytes": 9359
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/genre-guide/short-video.writing-guide.md",
+      "sha256": "863d89b84e151d55305693d54495502f9292898244f060af31ccbd59c50a1694",
+      "source_git_blob_sha": "646652880c17c388d18392ca458379510bc4b56a",
+      "source_git_mode": "100644",
+      "bytes": 6390
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/genre-guide/wechat.writing-guide.md",
+      "sha256": "f5b21ce1b1d3d3552d448e598fc1122dfdfce6f9e79204847e1716a0229c8a03",
+      "source_git_blob_sha": "2e031f9559e8316569a1ea381e921407f71dfbe2",
+      "source_git_mode": "100644",
+      "bytes": 19010
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/genre-guide/xhs.writing-guide.md",
+      "sha256": "b9613cb892f729cd84a51e62bd211cf7bb47d0108d3e441b6fd44638869cf510",
+      "source_git_blob_sha": "fc4354d3eff5187aeed4e4c318085b428ba8ee21",
+      "source_git_mode": "100644",
+      "bytes": 9966
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/short-video.samples/creative-playbook.md",
+      "sha256": "78525905a18474e29be1f075c68ebd92c9e58a33300d58a7cc8900ffed18104f",
+      "source_git_blob_sha": "bb1f0d8248c5cbb96f9c2c2dc73087b142740a13",
+      "source_git_mode": "100644",
+      "bytes": 3506
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/short-video.samples/output-format.md",
+      "sha256": "90b3446229a6416897e1c2630528f81b4840e4c67402e6faf055e22f144c2fff",
+      "source_git_blob_sha": "1e00cd4a342a7de27d1db4ee68d113050260bae1",
+      "source_git_mode": "100644",
+      "bytes": 4173
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/short-video.samples/research-workflow.md",
+      "sha256": "4c0b28cd4bbae31aff6e8513755e60ec413e622acd733b526da41bb81aa9744d",
+      "source_git_blob_sha": "74563b33526253bfa0a785859187ffc26d9d06db",
+      "source_git_mode": "100644",
+      "bytes": 2008
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/short-video.samples/visual-storyboard.md",
+      "sha256": "6a9b3fe2bd1ff5176b99fd648752ac5e367ac464d346d91eb31792695454242a",
+      "source_git_blob_sha": "b138473de5ffd9637ebdafedb00db7c7b9802cf0",
+      "source_git_mode": "100644",
+      "bytes": 3607
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/wechat.samples/Internet-search-rules.md",
+      "sha256": "32101a0911727b40ec9a8ff02597ca966dc351e907a306a711730d6dfa13ff1e",
+      "source_git_blob_sha": "49b3e0ffe8975aad76747ded88f6189d103eac2a",
+      "source_git_mode": "100644",
+      "bytes": 23072
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/wechat.samples/Layout-and-illustration-requirements.md",
+      "sha256": "157c540aaa03243cc082953c3c699f9a71650a493ed3939a50b472e78c8d6c23",
+      "source_git_blob_sha": "e448c94264d4af8ac1750457da020084c49fb42f",
+      "source_git_mode": "100644",
+      "bytes": 13995
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/wechat.samples/writing-styles/cognitive-opinion.md",
+      "sha256": "dea3dc19e0e4350126f123f16783b61e583f490d606686b174fcbde62ddbb2a7",
+      "source_git_blob_sha": "4296a4a0dc35a458b3f3e82c7eca71d58e263323",
+      "source_git_mode": "100644",
+      "bytes": 22109
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/wechat.samples/writing-styles/emotional-healing.md",
+      "sha256": "08de982a89a2184fefd45bb34803b86e7745061d7b575cba1902f120ea3ab32b",
+      "source_git_blob_sha": "d42bf647da14b11a6beadb6a68fb97363b3a9a3b",
+      "source_git_mode": "100644",
+      "bytes": 21868
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/wechat.samples/writing-styles/narrative-nonfiction.md",
+      "sha256": "303dd65d6bf6cf32398b57a105dd93e44bba2904ae2c64114a535a500b9edc69",
+      "source_git_blob_sha": "2add8100836bf1c2caff43a645db19623e894646",
+      "source_git_mode": "100644",
+      "bytes": 24259
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/wechat.samples/writing-styles/news-hotspot.md",
+      "sha256": "94dfc2bf68cc543684d1a62cdcaffd120f02a61ba056ae5d9e7bec789ef7ccb3",
+      "source_git_blob_sha": "68a4c8901a07ece8b4917e9281cc8c27544e7d48",
+      "source_git_mode": "100644",
+      "bytes": 24224
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/wechat.samples/writing-styles/professional-explainer.md",
+      "sha256": "65cfa29b6661e7360229c27ab6eb4484db4beff2f630ab29e5726c5310e41035",
+      "source_git_blob_sha": "cf86a5890dee0256c519a5786b8985bc9a97e3af",
+      "source_git_mode": "100644",
+      "bytes": 26645
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/xhs.samples/xhs-note-proposal.samples.creation-methodology.md",
+      "sha256": "06262b89d86ea6fbc8b041a2bb8cee6402ab27c3e33238a82f2960a5030bd3f2",
+      "source_git_blob_sha": "92fe22836501f6e1ba4f90c6510652396d2f7738",
+      "source_git_mode": "100644",
+      "bytes": 2516
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/xhs.samples/xhs-note-proposal.samples.creation-methods.md",
+      "sha256": "e73efa8abdcae796f184cba64f0274aeb93a163c4bcb58254ac89dad086ab5df",
+      "source_git_blob_sha": "b1c4d5ebd7337ebf2d040bc4f3505bc325a7d352",
+      "source_git_mode": "100644",
+      "bytes": 31301
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/xhs.samples/xhs-note-proposal.samples.hotspot-guide.md",
+      "sha256": "ec3904ea30d8aa3a799e8f924b2ff1cdc216e85d0e40d7a1ed0decd7478d3578",
+      "source_git_blob_sha": "b654e59e29da73a51d105846eaa41e8ee2a5f445",
+      "source_git_mode": "100644",
+      "bytes": 6229
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/xhs.samples/xhs-note-proposal.samples.image-cover-methodology.md",
+      "sha256": "8ba98251f6a2bcf60aafe774b8a38a7482fc71e8b1ad754b9ce03eff5eede0a8",
+      "source_git_blob_sha": "efadb8af9c3f7332d463d868c0d385f54acf961f",
+      "source_git_mode": "100644",
+      "bytes": 11698
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/xhs.samples/xhs-note-proposal.samples.image-design-methods-2.md",
+      "sha256": "55c4a2a499dc16ffbc8c74ae4fe8f42e671d055212eddbd3bab5c116f09b5408",
+      "source_git_blob_sha": "fd3a0525e2960374ae4f793c5789d703fbb1a0df",
+      "source_git_mode": "100644",
+      "bytes": 14261
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/xhs.samples/xhs-note-proposal.samples.image-design-methods.md",
+      "sha256": "9826243cd427e4275d4276911d3e536e52700695f6ab334c18fb4bce49757624",
+      "source_git_blob_sha": "f717ae4a2d6c227dfdc7f9dc31472b4395ca2ada",
+      "source_git_mode": "100644",
+      "bytes": 28113
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/content-writing/newmedia-writing/references/xhs.samples/xhs-note-proposal.samples.output-format.md",
+      "sha256": "28b386366e06ff206589a659a3c6bd183ee69b42f4d976e715ee533799686d97",
+      "source_git_blob_sha": "ec5ac2677759b05b3949d6fd1cc7d703598c7f4d",
+      "source_git_mode": "100644",
+      "bytes": 8227
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

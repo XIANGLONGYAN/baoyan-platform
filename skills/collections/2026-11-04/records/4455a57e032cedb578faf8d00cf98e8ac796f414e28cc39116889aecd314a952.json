@@ -1,0 +1,206 @@
+{
+  "id": "bmad-labs/skills@a686daf0c3070af0fd9b5f69a17ef950308a391b:skills/trade-off-analysis/SKILL.md",
+  "repository": "bmad-labs/skills",
+  "source_url": "https://github.com/bmad-labs/skills/blob/a686daf0c3070af0fd9b5f69a17ef950308a391b/skills/trade-off-analysis/SKILL.md",
+  "source_path": "skills/trade-off-analysis/SKILL.md",
+  "source_commit": "a686daf0c3070af0fd9b5f69a17ef950308a391b",
+  "retrieved_at": "2026-11-04T15:51:25.122648+00:00",
+  "source_git_blob_sha": "cbb42a235192615654b96191c237c95a325b9996",
+  "source_git_mode": "100644",
+  "stars_at_collection": 19,
+  "discovery_origins": [
+    "skills.sh:expansion-1:decision:weighted decision matrix"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "trade-off-analysis",
+  "description": "Create structured technology trade-off analysis documents with scored comparison matrices. Use this skill whenever the user wants to compare technologies, evaluate architectural options, analyze build-vs-buy decisions, assess migration strategies, or produce any decision document that compares multiple approaches across weighted dimensions. Triggers on: 'trade-off analysis', 'tradeoff', 'comparison matrix', 'evaluate options', 'which technology should we use', 'compare approaches', 'pros and cons of', 'build vs buy', 'migration analysis', 'consolidation analysis', 'technology selection'. Also use when the user has completed technical research and wants to structure findings into a decision document.",
+  "sha256": "6100d352986a535d5330f8af0d5976a4c510cdcbe8f0ff5a40cabcaf83cbe362",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/bmad-labs/skills/a686daf0c307/skills/trade-off-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/trade-off-analysis/data/config.default.yaml",
+      "sha256": "160a5c1a069719c33f235efe7103137a42d0545ff92b9f52874e5629d7b86ac7",
+      "source_git_blob_sha": "479b45de136efa55071ab08910b39d146d364c98",
+      "source_git_mode": "100644",
+      "bytes": 327
+    },
+    {
+      "source_path": "skills/trade-off-analysis/data/dimension-guidance.csv",
+      "sha256": "5d25b9458fb6e4a607d977f4218fca9e6bafc3da72898ab421e6390c7d53efde",
+      "source_git_blob_sha": "c04b686990735000e91176380dda2bf1fe3e461d",
+      "source_git_mode": "100644",
+      "bytes": 10231
+    },
+    {
+      "source_path": "skills/trade-off-analysis/data/validation-checklist.csv",
+      "sha256": "1b6426acccefdaeaa1c3e5f6d2da06a344bd8937f3794c842ed4a0b4b6fc185d",
+      "source_git_blob_sha": "602de8b0525b3c1408dc11dec1b4f359f1b128c6",
+      "source_git_mode": "100644",
+      "bytes": 4465
+    },
+    {
+      "source_path": "skills/trade-off-analysis/evals/evals.json",
+      "sha256": "756c6c1bf57749d6509fc4dde32ace4a649b89fb72b1445dd610cf3b0dad0334",
+      "source_git_blob_sha": "0707d9817ae126b3e9b4db66591ad895e54306e4",
+      "source_git_mode": "100644",
+      "bytes": 2180
+    },
+    {
+      "source_path": "skills/trade-off-analysis/references/bmad-technical-research/research.template.md",
+      "sha256": "507bb6729476246b1ca2fca4693986d286a33af5529b6cd5cb1b0bb5ea9926ce",
+      "source_git_blob_sha": "1d9952470c03530393a58caeb13f6fdef17ad096",
+      "source_git_mode": "100644",
+      "bytes": 581
+    },
+    {
+      "source_path": "skills/trade-off-analysis/references/bmad-technical-research/technical-steps/step-01-init.md",
+      "sha256": "c9a1627ecd26227e944375eb691e7ee6bc9f5db29a428a5d53e5d6aef8bb9697",
+      "source_git_blob_sha": "b286822dc95b732ad108899e9bec029dce6c15a0",
+      "source_git_mode": "100644",
+      "bytes": 5581
+    },
+    {
+      "source_path": "skills/trade-off-analysis/references/bmad-technical-research/technical-steps/step-02-technical-overview.md",
+      "sha256": "9c7582241038b16280cddce86f2943216541275daf0a935dcab78f362904b305",
+      "source_git_blob_sha": "78151eb0d7d4a13945f0172323d13ba2a9fdf08e",
+      "source_git_mode": "100644",
+      "bytes": 9447
+    },
+    {
+      "source_path": "skills/trade-off-analysis/references/bmad-technical-research/technical-steps/step-03-integration-patterns.md",
+      "sha256": "005d517a2f962e2172e26b23d10d5e6684c7736c0d3982e27b2e72d905814ad9",
+      "source_git_blob_sha": "68e2b70f908040580d562e24aab3c60151024182",
+      "source_git_mode": "100644",
+      "bytes": 9995
+    },
+    {
+      "source_path": "skills/trade-off-analysis/references/bmad-technical-research/technical-steps/step-04-architectural-patterns.md",
+      "sha256": "4636f23e9c585a7a0c90437a660609d913f16362c3557fc2e71d408d6b9f46ce",
+      "source_git_blob_sha": "3d0e66ab33d4a835040db3b3282dc8f35d63612c",
+      "source_git_mode": "100644",
+      "bytes": 7212
+    },
+    {
+      "source_path": "skills/trade-off-analysis/references/bmad-technical-research/technical-steps/step-05-implementation-research.md",
+      "sha256": "e2b8a2c79bcebadc85f3823145980fa47d7e7be8d1c112f686c6223c8c138608",
+      "source_git_blob_sha": "99453735654f3257fc06e22303a5983cad5a9653",
+      "source_git_mode": "100644",
+      "bytes": 7774
+    },
+    {
+      "source_path": "skills/trade-off-analysis/references/bmad-technical-research/technical-steps/step-06-research-synthesis.md",
+      "sha256": "01d94ed48e86317754d1dafb328d57bd1ce8832c1f443bfd62413bbd07dcf3a1",
+      "source_git_blob_sha": "96852cb1b60322a999ca74ed976e16207eb7e69e",
+      "source_git_mode": "100644",
+      "bytes": 21056
+    },
+    {
+      "source_path": "skills/trade-off-analysis/references/bmad-technical-research/workflow.md",
+      "sha256": "8bc0227196faed7c660460e30608b40c1b9a9b7b2d1f7c86513605cce8806460",
+      "source_git_blob_sha": "9bbe47e69ac83fca2e00f23b01c1262eb94a7e56",
+      "source_git_mode": "100644",
+      "bytes": 2618
+    },
+    {
+      "source_path": "skills/trade-off-analysis/references/quality-checklist.md",
+      "sha256": "196ca6efcbdb12476c1acfe8010c7aebf556bf29cb051920c7572796c7ccc9d0",
+      "source_git_blob_sha": "3c74c331a2ff147c7a0a45b789d19042e447737f",
+      "source_git_mode": "100644",
+      "bytes": 2190
+    },
+    {
+      "source_path": "skills/trade-off-analysis/references/scoring-guide.md",
+      "sha256": "bfd01120a4eb2cc8feceaa8211f65eaf99b02f5a5b555db209d87c93cfaa94c1",
+      "source_git_blob_sha": "4d6f5137617af2ab3d876e89b354726ea6487bd6",
+      "source_git_mode": "100644",
+      "bytes": 4833
+    },
+    {
+      "source_path": "skills/trade-off-analysis/steps/step-01-discovery.md",
+      "sha256": "764237ef8849dc54fff85ccdb8c99d930779f9098e941bcac973a4cfe36270bb",
+      "source_git_blob_sha": "17ab6d9f490041aab55fa272be31906e013ea206",
+      "source_git_mode": "100644",
+      "bytes": 4956
+    },
+    {
+      "source_path": "skills/trade-off-analysis/steps/step-02-expectations.md",
+      "sha256": "035f3fad3770e93db8756ac970258a4526f437cc6359e86ec02e5ae31131e3d2",
+      "source_git_blob_sha": "a23c15fa5c7b1339958474f262a2f0633f74cf0f",
+      "source_git_mode": "100644",
+      "bytes": 5458
+    },
+    {
+      "source_path": "skills/trade-off-analysis/steps/step-03-light-research.md",
+      "sha256": "07965483904179c99a238389c5300d80ff5449abd91d647de5853bccc042a9dc",
+      "source_git_blob_sha": "0ac9e31a14644c54dde89a3ecd5d8435da57d719",
+      "source_git_mode": "100644",
+      "bytes": 7143
+    },
+    {
+      "source_path": "skills/trade-off-analysis/steps/step-04-deep-research.md",
+      "sha256": "494b33077df140837eea8c4885d66886082228cad1124bac349e61e87d22c72d",
+      "source_git_blob_sha": "172e04aa87a14db90b8c8325293be02a18287647",
+      "source_git_mode": "100644",
+      "bytes": 7208
+    },
+    {
+      "source_path": "skills/trade-off-analysis/steps/step-05-dimensions.md",
+      "sha256": "30693dea82c477a7f43cd39bbc3c92a7d7f481d4eed63b6245ab413cb1281bac",
+      "source_git_blob_sha": "e70056bb060cce864a5cabd92023c72b259d1349",
+      "source_git_mode": "100644",
+      "bytes": 6402
+    },
+    {
+      "source_path": "skills/trade-off-analysis/steps/step-06-generation.md",
+      "sha256": "94fe5cea6afe971417bdb07a73896060ba7947950183b92575e28ed310d4eb57",
+      "source_git_blob_sha": "d394a6f2cdcbb3882f9fa25cdede2213aeb7931e",
+      "source_git_mode": "100644",
+      "bytes": 13903
+    },
+    {
+      "source_path": "skills/trade-off-analysis/steps/step-07-validation.md",
+      "sha256": "faa7ccb3a4f835b3e20d7288239520697eb350f87cab42d68f70ec57575d3f08",
+      "source_git_blob_sha": "2243bea77928c13f1e468970d095fb3a936e08e3",
+      "source_git_mode": "100644",
+      "bytes": 6437
+    },
+    {
+      "source_path": "skills/trade-off-analysis/steps/step-08-complete.md",
+      "sha256": "05c155a1386e39fe21c5ce1add41d149140acca67211e7cbd24f91e9563bda8a",
+      "source_git_blob_sha": "c1e596efb5092f47b3cfd3d6ed613476204aaeee",
+      "source_git_mode": "100644",
+      "bytes": 4543
+    },
+    {
+      "source_path": "skills/trade-off-analysis/templates/tradeoff-template.md",
+      "sha256": "90d40bdfd65a53b72c17aa12464e9a91846a689deb24b2d8a70b70085186eb3c",
+      "source_git_blob_sha": "bd428fcaf8d456674dd4ef46e866da85f818e2b1",
+      "source_git_mode": "100644",
+      "bytes": 967
+    },
+    {
+      "source_path": "skills/trade-off-analysis/workflow.md",
+      "sha256": "2688c69ab7dd35ceafc688ce9525c8f05248ff0ca396ce080bbefb782c101dbd",
+      "source_git_blob_sha": "c663e0dacc8c9425fe588442a1ec4868fa741d24",
+      "source_git_mode": "100644",
+      "bytes": 3701
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

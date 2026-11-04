@@ -1,0 +1,298 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/gstack/browse/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/gstack/browse/SKILL.md",
+  "source_path": "skills/gstack/browse/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:01:14.556300+00:00",
+  "source_git_blob_sha": "dd473dc0662bc9503d33ae330500670d2648bf37",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browse",
+  "description": "Fast headless browser for QA testing and site dogfooding. Navigate any URL, interact with elements, verify page state, diff before/after actions, take annotated screenshots, check responsive layouts, test forms and uploads, handle dialogs, and assert element states. ~100ms per command. Use when you need to test a feature, verify a deployment, dogfood a user flow, or file a bug with evidence.",
+  "sha256": "d36674999adfc446de6e5aac07ee046f40a90d35ea4ef8fbd72111e2e172f4f5",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/gstack/browse/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/gstack/browse/src/browser-manager.ts",
+      "sha256": "be2c8b4d8ac38346b6c52b7fb061961fc61b1b985d75889bcdde7f72e78d9189",
+      "source_git_blob_sha": "243ed1776668cce790937fe6dbd91cff20e0a93c",
+      "source_git_mode": "100644",
+      "bytes": 15292
+    },
+    {
+      "source_path": "skills/gstack/browse/src/buffers.ts",
+      "sha256": "4bb058655cfe4c9ce7c228356ddfcd85b7a85dad18e22d3100b241424ddac101",
+      "source_git_blob_sha": "27d3796946ef92a32f9d2a188c1653a5f4891648",
+      "source_git_mode": "100644",
+      "bytes": 4276
+    },
+    {
+      "source_path": "skills/gstack/browse/src/cli.ts",
+      "sha256": "ec9306bfa98393775cd39a03099d930723477a531ac739b9e8b7e164fa46cb42",
+      "source_git_blob_sha": "7d6eacdf1d225dad72194563de237e5a7130922a",
+      "source_git_mode": "100644",
+      "bytes": 11046
+    },
+    {
+      "source_path": "skills/gstack/browse/src/commands.ts",
+      "sha256": "f55693872a34458a9ca8033fe58b805b45892e6c8114593ccf1bdd4b1da918e7",
+      "source_git_blob_sha": "aa86d1f1f9bc744c31d01332956d7b3c854b767c",
+      "source_git_mode": "100644",
+      "bytes": 7899
+    },
+    {
+      "source_path": "skills/gstack/browse/src/config.ts",
+      "sha256": "9d4f267d192d70567d4756cf7e624586f4a9cf985f9d1b8021b206d4ba283645",
+      "source_git_blob_sha": "04f166433dbfd87bcc6548928572a3155621129b",
+      "source_git_mode": "100644",
+      "bytes": 4694
+    },
+    {
+      "source_path": "skills/gstack/browse/src/cookie-import-browser.ts",
+      "sha256": "a0042148ec02d57df55b215b15b4d88fe5ad0b7a542768333ce13efc3999956b",
+      "source_git_blob_sha": "29d9db3e331133043cd1828b6012ccfc6539c2bf",
+      "source_git_mode": "100644",
+      "bytes": 15632
+    },
+    {
+      "source_path": "skills/gstack/browse/src/cookie-picker-routes.ts",
+      "sha256": "784d026ae348796b61f8558f6fe2faee54d3212faf465f4cca7b8d90ff028bcc",
+      "source_git_blob_sha": "6a4a43192449141229c61609630ec7119c0250c4",
+      "source_git_mode": "100644",
+      "bytes": 7704
+    },
+    {
+      "source_path": "skills/gstack/browse/src/cookie-picker-ui.ts",
+      "sha256": "19280c6e4885e0b3ef9852c1bfc223c2f64b4703a75df425bf7f5a7b642fd6d4",
+      "source_git_blob_sha": "010c2dd7507e536d34db73b87c0f2c428bd40ffc",
+      "source_git_mode": "100644",
+      "bytes": 16745
+    },
+    {
+      "source_path": "skills/gstack/browse/src/find-browse.ts",
+      "sha256": "25c4045120501c2cefdb3a3d94a99ee5175ecc891345b5ade16d5b712e601d14",
+      "source_git_blob_sha": "44d76b4c87b3c354dfab11623c6b69a428ca6530",
+      "source_git_mode": "100644",
+      "bytes": 1654
+    },
+    {
+      "source_path": "skills/gstack/browse/src/meta-commands.ts",
+      "sha256": "3531aae38eee35031c8b1bbc0aeaf0d500f37965f7786c376d8fd4ee499542aa",
+      "source_git_blob_sha": "c17930b38e4924efe23a435e79d4c896729af662",
+      "source_git_mode": "100644",
+      "bytes": 9888
+    },
+    {
+      "source_path": "skills/gstack/browse/src/read-commands.ts",
+      "sha256": "848e908741ab8314c24cc8f6a372014bba357f4b3e420d5328448300746792bb",
+      "source_git_blob_sha": "a7d7635209f99df7e53c6d92a880dcf9c65b545a",
+      "source_git_mode": "100644",
+      "bytes": 11381
+    },
+    {
+      "source_path": "skills/gstack/browse/src/server.ts",
+      "sha256": "e76d3abf126dbd2193e5ae7530347adf16a07d8d1d00e8763f26be24583f0f51",
+      "source_git_blob_sha": "5e76f4214df06d93fa822d0d7f98258818eb7c90",
+      "source_git_mode": "100644",
+      "bytes": 13585
+    },
+    {
+      "source_path": "skills/gstack/browse/src/snapshot.ts",
+      "sha256": "88b3c350107ceea9185cdbfce7f228123a3b04838fdd1744616267e995646bb0",
+      "source_git_blob_sha": "db1dfc7c1e2e8994d79b3ea7e72acf30ce3091c5",
+      "source_git_mode": "100644",
+      "bytes": 15117
+    },
+    {
+      "source_path": "skills/gstack/browse/src/write-commands.ts",
+      "sha256": "06fcb4e70c3c31ec85034431de7f29b61c5797f4080743c09ca034417b02ef27",
+      "source_git_blob_sha": "87b2fa5d9e23fc46d21501871bf0576f14387af3",
+      "source_git_mode": "100644",
+      "bytes": 11462
+    },
+    {
+      "source_path": "skills/gstack/browse/test/commands.test.ts",
+      "sha256": "734423391c156011d498f4c8c434cfb202185282c28dcb20aa0b907e8c543e94",
+      "source_git_blob_sha": "d8aaeab67f77e9e4b3a689272013a779530d4485",
+      "source_git_mode": "100644",
+      "bytes": 64934
+    },
+    {
+      "source_path": "skills/gstack/browse/test/config.test.ts",
+      "sha256": "ce3934924f3ef1f2e566733489a441cdd2d04950e11109a0e2090149b50231b9",
+      "source_git_blob_sha": "12892ce4ddd4a9b1a7735107c128b87d270332d5",
+      "source_git_mode": "100644",
+      "bytes": 9828
+    },
+    {
+      "source_path": "skills/gstack/browse/test/cookie-import-browser.test.ts",
+      "sha256": "e5e5c898359db0bbd6274b5759fe988a16cb875373795b38e9ca11bda636cee8",
+      "source_git_blob_sha": "1e91cf130125ba2c6b72f64b95e483193f7c4095",
+      "source_git_mode": "100644",
+      "bytes": 16525
+    },
+    {
+      "source_path": "skills/gstack/browse/test/cookie-picker-routes.test.ts",
+      "sha256": "37c76b203dbf7d8a4fbc63491091fa3ab92ee081aab0d55fd3fca04e284d72ef",
+      "source_git_blob_sha": "ca55c473e7872951e334273d8f9d0f4baeb5475c",
+      "source_git_mode": "100644",
+      "bytes": 7556
+    },
+    {
+      "source_path": "skills/gstack/browse/test/find-browse.test.ts",
+      "sha256": "78261f4e2198d9036ac43e471011cbc054df3ee5eda970dd732699770ebbda4f",
+      "source_git_blob_sha": "7ac5a3f7d5ddf9a74c7fde6a4725694e6650cea4",
+      "source_git_mode": "100644",
+      "bytes": 782
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/basic.html",
+      "sha256": "e27dd0b3c5888c3a5a926dcfb7fb7d9279e1da6b5d55cb4ec9d811d7717bcdfa",
+      "source_git_blob_sha": "21904c8b53f1b0a7385c93b87a90d1c4963b83bf",
+      "source_git_mode": "100644",
+      "bytes": 914
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/cursor-interactive.html",
+      "sha256": "b10bcc31f60b38c61ef6ae8edc8701800bde577d9520210cbef5fb7d8290448e",
+      "source_git_blob_sha": "02590812f4b75001be133a77495a396102722ece",
+      "source_git_mode": "100644",
+      "bytes": 883
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/dialog.html",
+      "sha256": "e966bb3cde66d17c90777192bd4c8be733b8740b8abcb6d5f069940eeea4221b",
+      "source_git_blob_sha": "bfc588a193feff3ba7cb7cf2691ec025c0604b4a",
+      "source_git_mode": "100644",
+      "bytes": 603
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/empty.html",
+      "sha256": "49f45ab1766afefa2b5f8b7353f5c30c6fa456f46b5db677cc42d16fd1bb3a75",
+      "source_git_blob_sha": "8ba582f93527b70e445690bc864c77ad31f99600",
+      "source_git_mode": "100644",
+      "bytes": 43
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/forms.html",
+      "sha256": "c86a1d31f83960f3013b764682297c9c1b5fbc4597ee5bdb1c6d937e09997147",
+      "source_git_blob_sha": "8a6b730d3d8b48a1850464d8a680c7a4550c307d",
+      "source_git_mode": "100644",
+      "bytes": 1878
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/qa-eval-checkout.html",
+      "sha256": "668b9e7cd8f8bfff7ecf8e6602e00f2584f29ea4129640aaf6293542aaffb378",
+      "source_git_blob_sha": "f80fac8eb88bd2db54fdbfe2848e2eb7f1972cdf",
+      "source_git_mode": "100644",
+      "bytes": 4271
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/qa-eval-spa.html",
+      "sha256": "2dfe85e1ed717eb44734ed8fb1d03319121434036182a57e723ee37d72686f0c",
+      "source_git_blob_sha": "40cb1a1296836fd7dc18b9e50a1d561048156003",
+      "source_git_mode": "100644",
+      "bytes": 3266
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/qa-eval.html",
+      "sha256": "523c08ba3df0850fe2570b3103525576c7d2aebb05d2f676d181fc6975dd953e",
+      "source_git_blob_sha": "7e0e56ebf99d99567adbb5fdeb141550d62da423",
+      "source_git_mode": "100644",
+      "bytes": 1701
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/responsive.html",
+      "sha256": "0b5320f1705116f543ca988c055cbaf454473c9cca2a4bc64655d32abf65558e",
+      "source_git_blob_sha": "3c7c89d0294b78adfb3df4679ffc42b31a9b1efc",
+      "source_git_mode": "100644",
+      "bytes": 1420
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/snapshot.html",
+      "sha256": "242e7d16ed955d55d13397df46999e6bbb6ecd9eaf2983f4bbd44e767991bc68",
+      "source_git_blob_sha": "3753202da8ecd768eb32cac9362251c21a7ca3d6",
+      "source_git_mode": "100644",
+      "bytes": 1584
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/spa.html",
+      "sha256": "2bba33d1bbff657039e48df16d35148725615fa9a54eb461837936dbd455dbaa",
+      "source_git_blob_sha": "2ea176d666dc7ede95ab30070b397d86ff8a6d1c",
+      "source_git_mode": "100644",
+      "bytes": 638
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/states.html",
+      "sha256": "17e9b3ab0e349791b6e43868e2cee5d6394e50f0385c33ff768f26b73350ee7c",
+      "source_git_blob_sha": "67debbfa249387cc4f7adb9d9342a89dff747a2e",
+      "source_git_mode": "100644",
+      "bytes": 567
+    },
+    {
+      "source_path": "skills/gstack/browse/test/fixtures/upload.html",
+      "sha256": "5019f1755e0d35e88bb7f42e0290ed5f4aa5fd80ec35acb11540485280c2c34e",
+      "source_git_blob_sha": "bb8aca604267751926179b0229d6dcddb4f3b53d",
+      "source_git_mode": "100644",
+      "bytes": 849
+    },
+    {
+      "source_path": "skills/gstack/browse/test/gstack-config.test.ts",
+      "sha256": "ea37edf17844ac86da28a3a6c1bc4fa10c370b3fa13a808db0b2a7bdf73c13a4",
+      "source_git_blob_sha": "8a7b6dea1ed35f6fff9555752409aa8b77d3dfa9",
+      "source_git_mode": "100644",
+      "bytes": 4798
+    },
+    {
+      "source_path": "skills/gstack/browse/test/gstack-update-check.test.ts",
+      "sha256": "9afb5f310e3d0fa4cf859ce44031a30c04885bcaaeab5e62d39c3daea6c11724",
+      "source_git_blob_sha": "66239931ebc370294a59df5c1735b88068bc1e2a",
+      "source_git_mode": "100644",
+      "bytes": 19791
+    },
+    {
+      "source_path": "skills/gstack/browse/test/snapshot.test.ts",
+      "sha256": "efedab9eda0507dae60f55830de024cde9b847e52f0d9eefc0b6fa12f1e54a04",
+      "source_git_blob_sha": "db5e8004287f8dcecdc88c045d8b44aeec3a9b87",
+      "source_git_mode": "100644",
+      "bytes": 20204
+    },
+    {
+      "source_path": "skills/gstack/browse/test/test-server.ts",
+      "sha256": "01e8dda095e873d670bab86b39c7f807a687e5e5c266c6454cbe5075ecb3e6db",
+      "source_git_blob_sha": "377588259b1ffb1129b87de6ddaaa6083ac26146",
+      "source_git_mode": "100644",
+      "bytes": 1751
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

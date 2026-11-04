@@ -1,0 +1,52 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/article-to-podcast-script/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/article-to-podcast-script/SKILL.md",
+  "source_path": "skills/article-to-podcast-script/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:34:38.890667+00:00",
+  "source_git_blob_sha": "ec6038e0fce89f49d5930e55f2d309aaceef6b3a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "article-to-podcast-script",
+  "description": "Convert a Markdown article into a natural first-person podcast script for 1 to 4 speakers and save it as a .txt file under the current project's markdown directory. Default to Chinese output unless the user explicitly specifies another language, while preserving English terms that appear in the article. Use when the user provides an article Markdown file and a podcast speaker count, asks for a VibeVoice-style podcast script, dialogue rewrite, narrated audio script, multi-host conversation, solo podcast monologue, or personal-viewpoint audio script based on an article.",
+  "sha256": "adeeee7b18a27fd604e9a946281683f904e081f153c596db08d40ef594ba6bd9",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/article-to-podcast-script/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/article-to-podcast-script/agents/openai.yaml",
+      "sha256": "8bac77e705aba8eecdb96b0b78bb1c13a48ca363b0b94ca773f393c630f1b5dc",
+      "source_git_blob_sha": "541b1cb6a79e2fad26f73acfdb4f6b3cbecb1106",
+      "source_git_mode": "100644",
+      "bytes": 436
+    },
+    {
+      "source_path": "skills/article-to-podcast-script/scripts/save_podcast_script.py",
+      "sha256": "4c63fb888fed39bdb3e0c07bb98b4877fb7f5b147617f4ef3fc6f2c64885c647",
+      "source_git_blob_sha": "a3dbfd3c99e1b1aa5153582e1e7ed36d246b710b",
+      "source_git_mode": "100755",
+      "bytes": 1400
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

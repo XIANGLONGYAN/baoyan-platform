@@ -1,0 +1,88 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/markdown-html-orchestrator/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/markdown-html-orchestrator/SKILL.md",
+  "source_path": "skills/markdown-html-orchestrator/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:16:13.925422+00:00",
+  "source_git_blob_sha": "abc807e073cf23c21c2439a82e5ca533f9a12f21",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "markdown-html-orchestrator",
+  "description": "Use when the user wants a markdown file turned into a single-file interactive HTML page (document, code review or slide deck). Classifies it with doctype_classifier.py and routes to md-document, md-review or md-slides.",
+  "sha256": "a063be36f3e00ae28233901917b23fb5ae8eb2863fa754b444ccec93d9833c14",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/markdown-html-orchestrator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/markdown-html-orchestrator/references/information_density_canon.md",
+      "sha256": "d4e4ab97db469b3948602fcebe9a8440694a3e3998e9097a1cc3cd9dee8adf34",
+      "source_git_blob_sha": "4b62e23495b168fc4d3c50b0129a3005b1a964e1",
+      "source_git_mode": "100644",
+      "bytes": 4072
+    },
+    {
+      "source_path": "skills/markdown-html-orchestrator/references/orchestrator_routing_patterns.md",
+      "sha256": "a9ffa52c4b78d46b539c4885fe64af88dd9738bcdc32482f8a1ff0edc2446ecb",
+      "source_git_blob_sha": "41d33105e274f679512e386c8aa7a27591a2eafc",
+      "source_git_mode": "100644",
+      "bytes": 4058
+    },
+    {
+      "source_path": "skills/markdown-html-orchestrator/references/single_file_html_discipline.md",
+      "sha256": "7bae6302c977580e9769e4df75450f067fb3817cdf9553472e6613a3e3d989d1",
+      "source_git_blob_sha": "edbb0d1e5882a6eb7b74110e1548f3cf487a11ae",
+      "source_git_mode": "100644",
+      "bytes": 5286
+    },
+    {
+      "source_path": "skills/markdown-html-orchestrator/scripts/doctype_classifier.py",
+      "sha256": "871296a9dde9b0c678541c7a212a1834af88121956a32373bbefc08a0411b1d6",
+      "source_git_blob_sha": "2afcebbf81859501718e240aa679550fc1a65143",
+      "source_git_mode": "100644",
+      "bytes": 9478
+    },
+    {
+      "source_path": "skills/markdown-html-orchestrator/scripts/output_path_resolver.py",
+      "sha256": "a1199fa699da4e0ce925424596d893ae437f7b6bfd7cb773d9b93c8ee4a95a8c",
+      "source_git_blob_sha": "51f22bd8d7643a475af6f8cf169a3b650b0718f2",
+      "source_git_mode": "100644",
+      "bytes": 6480
+    },
+    {
+      "source_path": "skills/markdown-html-orchestrator/scripts/route_explainer.py",
+      "sha256": "6b664756c8ff8433baeca45598ae9322a1e64a9bda07b106bc14f7b3376b2698",
+      "source_git_blob_sha": "1902dab1676313c828945f7027f8fc8586435dff",
+      "source_git_mode": "100644",
+      "bytes": 6281
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

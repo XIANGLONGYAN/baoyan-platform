@@ -1,0 +1,601 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/deepsearch-mpro/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/deepsearch-mpro/SKILL.md",
+  "source_path": "skills/deepsearch-mpro/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:46:57.924602+00:00",
+  "source_git_blob_sha": "7658e7cd0db5a7c50e7babd9a863055d0073d50f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "deepsearch-mpro",
+  "description": "专业深度研究与报告生成技能。支持企业竞争分析、产品竞争分析、行业分析、市场规模/竞争格局、AI大模型厂商、AI工具学习指南等领域。整合17个搜索引擎，三阶段工作流（主题确认→框架生成→报告输出），运用PESTEL、SWOT、波特五力、商业模式画布等经典咨询研究模型，输出精美的深蓝色政务风格HTML与Markdown双格式咨询级报告。",
+  "sha256": "2185f60da44dd0a6c4a9a5c67d84d13cc5880763ff34b57cb7816c31be5dad8a",
+  "candidate_categories": [
+    "information",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/deepsearch-mpro/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/deepsearch-mpro/.github/ISSUE_TEMPLATE/bug_report.md",
+      "sha256": "018ddfa2ac6c0fb4a2f5a3052453e4fd79687875ba1a3ff0c2e4c1c4041039b9",
+      "source_git_blob_sha": "2ccb206f6d9efe90a1ccbff33afbfb048e6d8f9a",
+      "source_git_mode": "100644",
+      "bytes": 765
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/.github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "f08b32de21e90dbb77db499b738911094e4cf8ee3d5333ce195ddcdd1c21b3b3",
+      "source_git_blob_sha": "4ca889032febb1b2a7a6a8dcd61962bfd6f445fa",
+      "source_git_mode": "100644",
+      "bytes": 385
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/.github/ISSUE_TEMPLATE/feature_request.md",
+      "sha256": "6d8e9878890bf41b0d1db681f04dac288512b34c12d26606cfa08e47645a3e12",
+      "source_git_blob_sha": "6c89fc2705e48fbc05a11ab5a2ae6f28757c62ba",
+      "source_git_mode": "100644",
+      "bytes": 815
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/.github/pull_request_template.md",
+      "sha256": "b125787ef97d05a9c6ca879af096005e27f598c3f067c097abf1dcfa854d1ead",
+      "source_git_blob_sha": "166d8f03f190384e849fd33eacf965b2e171402c",
+      "source_git_mode": "100644",
+      "bytes": 1190
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/CHANGELOG.md",
+      "sha256": "5e9f50e22a7d5eb9c6f7416da1134289d78c968577e87c58dc553036930db4a0",
+      "source_git_blob_sha": "e5db12df0ac83ea6de7e88e582860e043cb537bb",
+      "source_git_mode": "100644",
+      "bytes": 1001
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/CONTRIBUTING.md",
+      "sha256": "d09d1cfb2a05599a32e142463f5174388ef994f8f6acb3dce53e000fb230ab38",
+      "source_git_blob_sha": "172cfd862f98657c690a6b5a25135f992fe9e21f",
+      "source_git_mode": "100644",
+      "bytes": 2792
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/README.md",
+      "sha256": "2946bc00830052fa6afdb3707144af7207683e1c53c9ac055246c7c8c0a5faad",
+      "source_git_blob_sha": "ce875965ef4e3ae21cb42b8085cc196a3f2cb628",
+      "source_git_mode": "100644",
+      "bytes": 4815
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/_meta.json",
+      "sha256": "6e2ae5b19b9205707fec9ee595cb24982794c917e76c6241ac45c6c1be2aad0c",
+      "source_git_blob_sha": "1c9ddc782abbd87343f2579c363a5f42a7b1bc1b",
+      "source_git_mode": "100644",
+      "bytes": 291
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/analysis-framework-template.md",
+      "sha256": "47c24fb40d9133452e2812919da4a848517790ea5b94e40ad44433fb9d48cd41",
+      "source_git_blob_sha": "70929e1c64e69ec4f54d8673475404b976f931f0",
+      "source_git_mode": "100644",
+      "bytes": 2600
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/html-generation-guide.md",
+      "sha256": "1a01f5ec65118982b2c17e8c5bb4ed5824eb3ac2f840a68df09a893a30035e03",
+      "source_git_blob_sha": "e40736a708acab5bde506f65b7f8ecb46526464a",
+      "source_git_mode": "100644",
+      "bytes": 5686
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/html-template.html",
+      "sha256": "8ab6110eb4b1ed6686d72ec94ee8898acae831c6afbebe6d1de425995bca58e6",
+      "source_git_blob_sha": "5dafa1440b75d71862679e0498cac984716d3398",
+      "source_git_mode": "100644",
+      "bytes": 24897
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/report-template.md",
+      "sha256": "4f892fd644649228251dd420682527821562ec1a422a8abb034ce34bab3973d5",
+      "source_git_blob_sha": "ea35e7746ece0b6fb4d63a05c3093d94defbf469",
+      "source_git_mode": "100644",
+      "bytes": 1735
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/README.md",
+      "sha256": "b63c4e113490d144a9af1a91d5b97772f77483952ca69535388daf91ad76a346",
+      "source_git_blob_sha": "7b30cfda79752fa860fcebae77dd5d5866a944f0",
+      "source_git_mode": "100644",
+      "bytes": 4510
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/business-model-canvas-template.html",
+      "sha256": "9e5e4aa1edef3c432992f5d33423df42c041973f39cf2484ef242ce575a6a59b",
+      "source_git_blob_sha": "c5237261b1323e7791992e5d147a317bd71ca0a2",
+      "source_git_mode": "100644",
+      "bytes": 3886
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/competitor-matrix-template.html",
+      "sha256": "8fcd21cbd18f4b7a50c28ef38fb1562a2f4a174fab774e063700858ad2064037",
+      "source_git_blob_sha": "0c5043857bc6de9ed38ac47472ade4d4adc73cae",
+      "source_git_mode": "100644",
+      "bytes": 5280
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/core-features-template.html",
+      "sha256": "27a2d8cb1d643c14d676a36db1aeb29b977455a4adcd61acdd9dd71be24a6f3e",
+      "source_git_blob_sha": "29554087081e1b168fab07a9a7fc86defa62491e",
+      "source_git_mode": "100644",
+      "bytes": 2022
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/key-metrics-template.html",
+      "sha256": "a49d8b21092a0fc5b1c6f646cab97fdc6d2c6f14b4237f34f20ac2bdc9157d03",
+      "source_git_blob_sha": "59871aa5d84ddf93652473df3218f4904e2461f6",
+      "source_git_mode": "100644",
+      "bytes": 2735
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/pestel-analysis-template.html",
+      "sha256": "8e66e4fb56ac5942d454284fa6e0295d708837d80d8019a9ad119fc1aee9c2e1",
+      "source_git_blob_sha": "5ec731a5866bf7a9fe3290e9926a74c9baee1fde",
+      "source_git_mode": "100644",
+      "bytes": 2417
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/porter-five-forces-template.html",
+      "sha256": "cd3b814085c769c57b4d221e973e53563d1ee3d88adec0900608482be2dadb6e",
+      "source_git_blob_sha": "2b5bd74e726688bddedadac367e54474c99a7408",
+      "source_git_mode": "100644",
+      "bytes": 3203
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/product-overview-template.html",
+      "sha256": "c5dccd352b580d41cc3ed50c0969e316e1144620979086358142bf5a17c6fe9d",
+      "source_git_blob_sha": "223c8589c5132b1b2a34f397ef8dc79ab7cb06ad",
+      "source_git_mode": "100644",
+      "bytes": 2205
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/swot-analysis-template.html",
+      "sha256": "6532608ee504ce220fab452283cbb8c374a0f996d919909880ce62bcafd09048",
+      "source_git_blob_sha": "1e4362f038f0faa0bc8733a6e1df07e522d97f1a",
+      "source_git_mode": "100644",
+      "bytes": 2352
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/target-users-template.html",
+      "sha256": "811f4ab53adf069365cff4acdd7a10a19fe45584d762b270d6938e31396e5348",
+      "source_git_blob_sha": "50dc181413a8fa7552f8f4650d449fa515e9e872",
+      "source_git_mode": "100644",
+      "bytes": 3414
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/templates/timeline-template.html",
+      "sha256": "e450fd921b9760b2ae2c2f03a914716ec1f9b4978629876363550112db1d63d3",
+      "source_git_blob_sha": "cc58b7621b755530e598d555eef23952477e6659",
+      "source_git_mode": "100644",
+      "bytes": 2086
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/assets/yonyou-network-competitive-analysis-20260318.html",
+      "sha256": "cad8a46d9912da34f410b9800555d82c164bd35e55d141a7d4d28142dbe20771",
+      "source_git_blob_sha": "ba361e1f6093367438b5e8805203126a1da11bb1",
+      "source_git_mode": "100644",
+      "bytes": 49192
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/domains/ai-tool-learning-guide-framework.md",
+      "sha256": "7890073e951318e4f01da0c88139f899971ad7a331adf0bd3d7a0549cccdff13",
+      "source_git_blob_sha": "3a5238e2b8dffdfdb7b34be283d5fa4e939e5389",
+      "source_git_mode": "100644",
+      "bytes": 9108
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/domains/ai-tools-analysis.md",
+      "sha256": "c0d31b2fa591d2318b798b2dbd58c4fa5436da68d29cb609dd018c125ec1f746",
+      "source_git_blob_sha": "4d19616930ebe95adfa68c755c6c6c1c0a30b541",
+      "source_git_mode": "100644",
+      "bytes": 5223
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/domains/ai-vendor-analysis.md",
+      "sha256": "f5430ab18cebc8abcff676f14e75c25814ae4eb79986b6ebcdc7f65ffa9c5600",
+      "source_git_blob_sha": "d7cdb72146789225e2d0d255bfce5d9c7453fcdf",
+      "source_git_mode": "100644",
+      "bytes": 4732
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/domains/company-analysis.md",
+      "sha256": "57c492a277b49a86e907dff452ae6a6d2cd59d89b67716c540e3fb212e49b88d",
+      "source_git_blob_sha": "a83f3c9b947674d80e296f5973942a2b5c372105",
+      "source_git_mode": "100644",
+      "bytes": 10428
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/domains/hotspot-analysis.md",
+      "sha256": "56002c9dc061acada620419109bf889b59da2c12567317dd90d72557154ef561",
+      "source_git_blob_sha": "7bac42f84c3485047193c92744e7e343ffd6ed51",
+      "source_git_mode": "100644",
+      "bytes": 8273
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/domains/industry-analysis.md",
+      "sha256": "ec3468e103e237c6d083ba2711fe02fa9a35a76a226eb9ba65d153d433de687b",
+      "source_git_blob_sha": "53109a9cf7b048eb793eba810f577c3c7e9b427b",
+      "source_git_mode": "100644",
+      "bytes": 6880
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/domains/market-analysis.md",
+      "sha256": "124e988d7d85ee839f1a931e7895d826cdca51fd9060f36b5c4f1aebd6e0f9d2",
+      "source_git_blob_sha": "e3513ddd8a66e01e5fa7b0e534fffdf54fb89d98",
+      "source_git_mode": "100644",
+      "bytes": 3843
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/domains/product-analysis.md",
+      "sha256": "1c26c66f1db0ac1684e597b59ef908dbceaaf1d3e95d9da8780e4ed2a37ad2e4",
+      "source_git_blob_sha": "18801d90d4c0e98bf6c23fa3e55dbacbfe535801",
+      "source_git_mode": "100644",
+      "bytes": 10346
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/methodology/analysis-frameworks.md",
+      "sha256": "14cf1b37594eaa978552bbb8abfb57165e6f019dd76154d89d8b8de900318152",
+      "source_git_blob_sha": "27f79a59f4084668abe94ca4201dcc0882c7b841",
+      "source_git_mode": "100644",
+      "bytes": 34504
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/methodology/deep-research-methodology.md",
+      "sha256": "5287a4f3f8656d64cfa66888c6966c53a51837e1fed1de24fbb6cda8c997da71",
+      "source_git_blob_sha": "b96597306ca0e3a4097f0468cedaeb80659bd604",
+      "source_git_mode": "100644",
+      "bytes": 6570
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/methodology/report-writing-guide.md",
+      "sha256": "13cf7972d7b8841ece1527b1f4a4cac0e3868787988715755ee6f6574375a3a0",
+      "source_git_blob_sha": "abd996181f14a6d0b7c5a9388ed665bc4fb683c9",
+      "source_git_mode": "100644",
+      "bytes": 9151
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/README.md",
+      "sha256": "d97d8dc90d4b09ee4a61187bd0592addfcaa132628227f385bdcdf77f7df0bc8",
+      "source_git_blob_sha": "f7e65d94273156bd7103fc08725c46b0a12badf5",
+      "source_git_mode": "100644",
+      "bytes": 5716
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/competitive/benchmarking.md",
+      "sha256": "6fd434d55b489578083b55598dc6ff05fc82c2d8c9f5c8feb3b86ad3e6989d56",
+      "source_git_blob_sha": "50eaa1bd663f4f66c0d821acbd5af4b35933be1c",
+      "source_git_mode": "100644",
+      "bytes": 2408
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/competitive/blue-ocean.md",
+      "sha256": "557ec5fc139a99e9707b1adcfc5ba54ead91851ec04b2c3c21c675204b96215f",
+      "source_git_blob_sha": "6397e229556d78df0ce2b622894c7c03a71f068b",
+      "source_git_mode": "100644",
+      "bytes": 3194
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/competitive/business-model-canvas.md",
+      "sha256": "b7183c9eadec70b98451ad2857030da78df0780e503184cce80eac06114b9d07",
+      "source_git_blob_sha": "90f4aa90a86d5e9a9dcc3d875707cba2c0c7b3b1",
+      "source_git_mode": "100644",
+      "bytes": 5526
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/competitive/competitor-matrix.md",
+      "sha256": "86689cd6351f3dd626f5e8dd5c852cd89b81f970554b1a4c565ed00002394cda",
+      "source_git_blob_sha": "fb2a5cc11cb7feb6dcdc0f8757c94df998b7ad4f",
+      "source_git_mode": "100644",
+      "bytes": 4784
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/competitive/strategic-groups.md",
+      "sha256": "7e0ab8f44799a18162386283483fede5c7b74830257e7720d54b79f31f5128b7",
+      "source_git_blob_sha": "3894f6069c399d1f20c226ebd15c7d6c027eca25",
+      "source_git_mode": "100644",
+      "bytes": 2339
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/competitive/value-chain.md",
+      "sha256": "16927dd7b0441ab60245ec6d2ffd4f528bc62b01c8c5be3e9f8d95d273230a74",
+      "source_git_blob_sha": "e516cbb1aaee3db6d4c6cc29619c553d47f8075d",
+      "source_git_mode": "100644",
+      "bytes": 4092
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/consumer/aarrr-funnel.md",
+      "sha256": "77419caaecb6bf7cdbd09d262d864c5b4fc9021306149f1c3f34f63926191223",
+      "source_git_blob_sha": "35520b07d383c2ef735615c1ee4aae72067cd64c",
+      "source_git_mode": "100644",
+      "bytes": 3708
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/consumer/decision-journey.md",
+      "sha256": "197ce1b83fad21e2e0faf1fb66e4186e26ae9c5e7c3d329789116b47ba6f141a",
+      "source_git_blob_sha": "6d4ac6f1cf812a90727b8bb6f85744be75934306",
+      "source_git_mode": "100644",
+      "bytes": 3489
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/consumer/jtbd.md",
+      "sha256": "bc79f35424fd9ae2b76b519c1259a6039b4cfa9ecb1efdc032db7da771e82da3",
+      "source_git_blob_sha": "ccc9825f4ddf57813cb0dd8b4b2a6950e89df5c6",
+      "source_git_mode": "100644",
+      "bytes": 2446
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/consumer/maslow-hierarchy.md",
+      "sha256": "823c1bc14868edca2c9ceb8b8c2fe9b99844ab99d2f117d97d5c567e1b9b9cf6",
+      "source_git_blob_sha": "10cf6432397dac6be359a679a22e2e4fb64dba9b",
+      "source_git_mode": "100644",
+      "bytes": 4122
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/consumer/rfm-model.md",
+      "sha256": "773d317fc73c4d1e6f858b8a5491f913937e17bf3483a6ce6a7694f63c728421",
+      "source_git_blob_sha": "2030f4c58659b51225d8e1fa03d7b9c55878392d",
+      "source_git_mode": "100644",
+      "bytes": 2432
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/financial/comparable-analysis.md",
+      "sha256": "83ec9fda21c9a4b3cbdc775996ffe3fd042d94c01c09dbc5bbe534f71c33760f",
+      "source_git_blob_sha": "7910f78ba086ea43d948db6858861c9d130139fa",
+      "source_git_mode": "100644",
+      "bytes": 2477
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/financial/dcf-valuation.md",
+      "sha256": "5e5ad559194bb81b8e4e341d1562b5931086e41869446ae61e2d4a2b11203275",
+      "source_git_blob_sha": "86cc7a5c90e6ac6e6dbca66ccf18947c4caa757e",
+      "source_git_mode": "100644",
+      "bytes": 1556
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/financial/dupont-analysis.md",
+      "sha256": "ac6a437dec620cf2519a37d8fc70414f3da30d42310df15ebb095d90409de2ac",
+      "source_git_blob_sha": "d989b92176beb8ed9991e8884bb613d4cb9697b1",
+      "source_git_mode": "100644",
+      "bytes": 3838
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/financial/eva.md",
+      "sha256": "81a42d5cd920ade6d6a32ad24c3b2bbf7d48d9ceaaf2f4b23ccd01a9c23cf7e5",
+      "source_git_blob_sha": "36d67e85a41d43bf91a955e8bb4a8168983da9af",
+      "source_git_mode": "100644",
+      "bytes": 2757
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/industry/gartner-hype-cycle.md",
+      "sha256": "c809b43caec55daa3fb56ae17030eb8cae5287460cddf22da729da7ed2c840b4",
+      "source_git_blob_sha": "ae6ea046ab492f14877937b8785f60a53092b3c3",
+      "source_git_mode": "100644",
+      "bytes": 2608
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/industry/ge-mckinsey-matrix.md",
+      "sha256": "9bb890f555bcc8286c8d31a66225e0fe157564f9e7288f241275b07c14c42c59",
+      "source_git_blob_sha": "c06b68f88c706b7156e69af13757e79b74962849",
+      "source_git_mode": "100644",
+      "bytes": 2440
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/industry/industry-value-chain.md",
+      "sha256": "1f50c1b07202584093c1cfba588c258147f466951d478a223597a226f95a1edb",
+      "source_git_blob_sha": "f714b93245cd4c07e95823c248ccab4bcff4ad3c",
+      "source_git_mode": "100644",
+      "bytes": 2796
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/market/ansoff-matrix.md",
+      "sha256": "32ab72778ea5173c677282d7ef851e3143a8da0d35601ee490e39374a0eb1947",
+      "source_git_blob_sha": "8fe03dbaf68a560d37f25cf6ac87b08b80efbacb",
+      "source_git_mode": "100644",
+      "bytes": 2091
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/market/bcg-matrix.md",
+      "sha256": "568dd587a717b287b170539aeee8cec05847678f131d87a46fa18d025e6c48c9",
+      "source_git_blob_sha": "4178d992b9e859c53c1719fe80720c2aee0e9628",
+      "source_git_mode": "100644",
+      "bytes": 2931
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/market/product-lifecycle.md",
+      "sha256": "6e73a39edabfa96d3a08cff2c4a7821ec5a7662675ae30c9e4b52d1a4e1cc095",
+      "source_git_blob_sha": "8bce2beaeee0afc12eb79cb09b5bc527e96a02fd",
+      "source_git_mode": "100644",
+      "bytes": 2076
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/market/stp.md",
+      "sha256": "d6675fb2efdfbb12884cf5839be424975caaf47ddf8c19de760662e941ee653d",
+      "source_git_blob_sha": "e6059c95f0dbc5eab5026ce8e9d92f68ebbe66e9",
+      "source_git_mode": "100644",
+      "bytes": 3533
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/market/tam-sam-som.md",
+      "sha256": "7c2e97f9c95873bded9008e1df6b4ce90d1e66e3894a48ea0cf9644eb6130dde",
+      "source_git_blob_sha": "855a7106857823136bfba65bef6d8be291c935fd",
+      "source_git_mode": "100644",
+      "bytes": 3402
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/market/technology-adoption.md",
+      "sha256": "ebc554de5e6862c40b739eee330e32a3a72c64e8a110c22d473b4792bdb41746",
+      "source_git_blob_sha": "31f8f5826f2e75ebcd3c4521dceb50bbeba428c0",
+      "source_git_mode": "100644",
+      "bytes": 2669
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/strategic/pestel.md",
+      "sha256": "db0b7a7ffe49ec1ec3fab156808cf3313f8d1f690a3ac6e995ff69b0b0b43311",
+      "source_git_blob_sha": "e3fa220af77fb915d25dbc391bdb99a933fa4191",
+      "source_git_mode": "100644",
+      "bytes": 4891
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/strategic/porter-diamond.md",
+      "sha256": "e80d0eb73fe8947ef823b2fd59ef0e70913e78873c6a067390d849d778468db7",
+      "source_git_blob_sha": "2ddf40b5a03e5127a44edf8d7911cf1daaba007a",
+      "source_git_mode": "100644",
+      "bytes": 4059
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/strategic/porter-five-forces.md",
+      "sha256": "8b3f6e8e1f092fb7a80bbb72b33bddde896cdcefaae25adbf8ffd9aa89ca89a4",
+      "source_git_blob_sha": "65cf80ef9750aa50d17d20dc12a8313e621eb17a",
+      "source_git_mode": "100644",
+      "bytes": 4952
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/strategic/swot.md",
+      "sha256": "1f514a71057e468283d9f6ced2466940a374939ef213957b4ff2d6018f641476",
+      "source_git_blob_sha": "dcbceb5769cc1c81504ac206521b9d93572c9dc8",
+      "source_git_mode": "100644",
+      "bytes": 3350
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/models/strategic/vrio.md",
+      "sha256": "d0557c82827312c4bb29d9528e57ae90791c16dcb3039a3ee461bc24e80aec8c",
+      "source_git_blob_sha": "b1a5398a5a9ea57c3da5e2704de86825542102de",
+      "source_git_mode": "100644",
+      "bytes": 3625
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/technical/ai-saas-data-sources.md",
+      "sha256": "86291fe4bce9985c2230b72a3cd6c393d16ad48292935940a7a1cf50f5b628dc",
+      "source_git_blob_sha": "b239a5f42066f2c823b5104b8f68f82c37bd9df3",
+      "source_git_mode": "100644",
+      "bytes": 16125
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/technical/data-quality-guidelines.md",
+      "sha256": "a2d3f39ff50a66bc56ec7e13533f16510b7d44e88511c482ce3f1159423f71e5",
+      "source_git_blob_sha": "80b93065db0a5e2652f46369a0fb3b387952697e",
+      "source_git_mode": "100644",
+      "bytes": 6528
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/technical/format-conversion.md",
+      "sha256": "067ddcd3dd621324775f74a82eaa660f27cc250419903fba13a511b0cf9a3737",
+      "source_git_blob_sha": "b574e1359767d703ae5d64412247517de4fd030a",
+      "source_git_mode": "100644",
+      "bytes": 5731
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/technical/integration-guide.md",
+      "sha256": "26200e0a45a966ce3d8a046a3aac4ef7c080552412baf047ac473b69ce0d7c0d",
+      "source_git_blob_sha": "b37bbc3465c3291d1eb1dc4f25e556b383a0a9d6",
+      "source_git_mode": "100644",
+      "bytes": 13023
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/technical/multi-layer-search-strategy.md",
+      "sha256": "f7e7feb0efb58c9ba4c5351fe3218bb845983c221e7559644c61dac8cbc24331",
+      "source_git_blob_sha": "ee61022f154e639cbf20d0efb7c4aa9339a6ce40",
+      "source_git_mode": "100644",
+      "bytes": 10092
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/technical/search-engines.md",
+      "sha256": "4e764e439a73fa52b7f451dac136a6ff3c5121829bc871d39e6d7f3037e8fca6",
+      "source_git_blob_sha": "138765a802d7068c5a42b8dfec198af55a060e39",
+      "source_git_mode": "100644",
+      "bytes": 8407
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/workflow/examples-complete.md",
+      "sha256": "d0ba20fdf07064a4b6d8d6c520c741ec72dd6851fd901d8c51d4c7be01babe00",
+      "source_git_blob_sha": "bbf79770211c7dbf20035e31ef50135ec6b55cba",
+      "source_git_mode": "100644",
+      "bytes": 15016
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/workflow/phase0-details.md",
+      "sha256": "f629b6ac51ec6563ccaee959c2f831c18a72610649f01197afbc58ccde6ffc19",
+      "source_git_blob_sha": "f1b064950c90010375c3e0498e949a334e3ec8b7",
+      "source_git_mode": "100644",
+      "bytes": 13510
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/workflow/phase1-details.md",
+      "sha256": "b149b06f2b168892a7ed1412d9ace64c6d151f14153c6537f6e8e15584d3b2fb",
+      "source_git_blob_sha": "cdd6030de202cc66162323eb2f5ef748ba945c2f",
+      "source_git_mode": "100644",
+      "bytes": 18769
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/references/workflow/phase2-details.md",
+      "sha256": "f867b88b3e4f6f7d936542e6cb594969f924e5feba6870254055d0e2683bf400",
+      "source_git_blob_sha": "b56da14993a6f0fd04c129e05fc4832d11946b39",
+      "source_git_mode": "100644",
+      "bytes": 11610
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/scripts/README.md",
+      "sha256": "400fddf8afaa982336e5e667eacc88f839c7a67eeb54e55363c6f34ce936fd24",
+      "source_git_blob_sha": "e159cf6de0a47c4f3c6f607a664db25eaa45b6f3",
+      "source_git_mode": "100644",
+      "bytes": 2448
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/scripts/check_dependencies.sh",
+      "sha256": "213f137de2c94b7ed7ae75610ddaab083796bc8ca2723be9c89a58f68f3f0e4c",
+      "source_git_blob_sha": "84f00d4d77e18cdaa137c09d611c8f935f4af55a",
+      "source_git_mode": "100644",
+      "bytes": 1897
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/scripts/data_collection_template.py",
+      "sha256": "908656de67f1befd400fb346dab434d294801910ff1e86b1a2fb139d63686a28",
+      "source_git_blob_sha": "2c70c22d6f96ec89cb35b0b82d80bca4c3e5ab80",
+      "source_git_mode": "100644",
+      "bytes": 11460
+    },
+    {
+      "source_path": "skills/deepsearch-mpro/scripts/data_collector.py",
+      "sha256": "daf8c7fb89ddc9719ce4f99400d7e8555efef6ee06b5869e22201d192c69fbf1",
+      "source_git_blob_sha": "949cdfe310b45fe78baa19251850ce33d5b1a93b",
+      "source_git_mode": "100644",
+      "bytes": 7140
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

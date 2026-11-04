@@ -1,0 +1,364 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/lark-doc/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/lark-doc/SKILL.md",
+  "source_path": "skills/lark-doc/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:32:07.909468+00:00",
+  "source_git_blob_sha": "62531cf951ed6f243cca4a9b0ed58f15d79fef66",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/lark-slides/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:21:09.404128+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "lark-doc",
+  "description": "Lark Doc 文档统一入口：处理在线 Docx/Wiki 与本地 Word/PDF 文档任务。在线文档 URL/token、读取、创建、编辑、总结等任务路由到 online-doc；本地 .docx/.doc/.pdf 文件、明确要求 Word/PDF 交付或格式保留处理的任务路由到 office-word。不处理 Sheet、Slide、Excel、PowerPoint、Base 表内操作。",
+  "sha256": "6106aaa49b61f1a6991dca0f7772ab1e36cb4dbf7335b0cfb7a823e6848496b7",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/lark-doc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lark-doc/office-word/office-word-skill.md",
+      "sha256": "f46fe8eac63e6ee827c9ea06b6ecb80d0d1406e835a1adaffaa41708d4684582",
+      "source_git_blob_sha": "b018f8323e39b8644a35b3eae1dae5494840faab",
+      "source_git_mode": "100644",
+      "bytes": 7534
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/official-document/official-document-skill.md",
+      "sha256": "5c68b6740d44ffd8030642d478060fb9c43115b6126974ca46435d0988ddc656",
+      "source_git_blob_sha": "5ffaa074324c25ad44b1377bf59118ba7e231cfd",
+      "source_git_mode": "100644",
+      "bytes": 9717
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/official-document/references/litigation-templates.md",
+      "sha256": "2c73359b906dbf987332ce95f22055a83ab07495e947713f3f4d3e79251b0f7c",
+      "source_git_blob_sha": "e0c7d176344f60e17587a3d7453a971d418bb9c6",
+      "source_git_mode": "100644",
+      "bytes": 3908
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/patent-writing/patent-writing-skill.md",
+      "sha256": "07ec2bb73a7480f089d15401dc0d9af0e22b38e5ff763bb251da7e905fd366c0",
+      "source_git_blob_sha": "20e5258be472a7ff6b7d68fc8ffc5e82dfe56380",
+      "source_git_mode": "100644",
+      "bytes": 7458
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/patent-writing/references/drafting-workflow.md",
+      "sha256": "15f9ca76531104e657faa40ca974f291482634549dce1953b75d8651aa5b8568",
+      "source_git_blob_sha": "2270cd9da748267b94cc497f2c5eb11d57685e34",
+      "source_git_mode": "100644",
+      "bytes": 10709
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/patent-writing/references/oa-response.md",
+      "sha256": "96dc98a20ec68037ad9d6fed9473289181afa1d36d7c953e57de47d5b49b90ef",
+      "source_git_blob_sha": "e63414303933bf8ef6c34762005f452f711cfd77",
+      "source_git_mode": "100644",
+      "bytes": 11407
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/patent-writing/references/patent-strategy.md",
+      "sha256": "d64f136a722a709baf4734eebcc5db85652a8755acc45e972a6e54a9e2ecbeb3",
+      "source_git_blob_sha": "1b98e4da996b57b5f31f93cd7a09cb5592c1ad26",
+      "source_git_mode": "100644",
+      "bytes": 8867
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/patent-writing/references/review-checklist.md",
+      "sha256": "aa6530395e1d262edf1c43019dbaa22a3d9cddee74290d4aae3fb6052492d49e",
+      "source_git_blob_sha": "3582c0d9e43dd05661b9f7ba51b1a05f6af4fff0",
+      "source_git_mode": "100644",
+      "bytes": 7848
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/references/docx-creation-guide.md",
+      "sha256": "6a1c8a4c7f859b44ad714f032c0cce9853ae06b7412341e21c30d971bd391f5f",
+      "source_git_blob_sha": "a4cd420db8ffa541076d12858f708da15a461fc1",
+      "source_git_mode": "100644",
+      "bytes": 6565
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/references/docx-editing-guide.md",
+      "sha256": "62a197dc3ae35bc719cadb2086326005c792992737b1ffb6c88e2f515564059c",
+      "source_git_blob_sha": "2d84d02d1063d393b9113e84791365fc9ea3e686",
+      "source_git_mode": "100644",
+      "bytes": 4415
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/resume-writing/references/优化简历.md",
+      "sha256": "b27ea0f48fe456b27d97d81e9e6cec2a24a251363c957cc3582e54aa6257ab53",
+      "source_git_blob_sha": "c96fd576b34c7caa1bc38ff8e43cb41938f63e7f",
+      "source_git_mode": "100644",
+      "bytes": 6295
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/resume-writing/references/构建简历.md",
+      "sha256": "089560a1936afe44e5383aff0d0017d30803818a0a858d6467a2fe97709a953a",
+      "source_git_blob_sha": "f2d28d0bb2fc01874dec2e828eb8de1d7cc72d7a",
+      "source_git_mode": "100644",
+      "bytes": 5575
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/resume-writing/references/格式检查.md",
+      "sha256": "54280b049395cc93be3af4ca4fe1025761e6eb2a6e1e9b04aa239161c86bfaac",
+      "source_git_blob_sha": "da06be3e8b4c6d20fe7267bd1860b50e5083ce21",
+      "source_git_mode": "100644",
+      "bytes": 7810
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/resume-writing/references/简历辅导.md",
+      "sha256": "afefaf04dd1ebf3433082c54209404faae876f6d823e5981893b1a5ae9d4f75a",
+      "source_git_blob_sha": "7bb5af2d3cb73fb178865459b680ce84d2589454",
+      "source_git_mode": "100644",
+      "bytes": 7030
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/resume-writing/resume-writing-skill.md",
+      "sha256": "f2da7b5e682f4397323caa90f8152848716262a061ac832d85d90eb03a49042b",
+      "source_git_blob_sha": "40161911b4d36ae91c49cdf8114107e797ae251a",
+      "source_git_mode": "100644",
+      "bytes": 4575
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/resume-writing/scripts/docx_edit.py",
+      "sha256": "08114add7e2a3f1a4be3510161374c1c777c3e7f7671a559c5d24b2f36535304",
+      "source_git_blob_sha": "feedef8f0cf018cf6ee60b26feddbd30d216eadb",
+      "source_git_mode": "100644",
+      "bytes": 4008
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/scripts/create_docx.py",
+      "sha256": "864ee3fb6b540771a1711b4b5b94e4f61c2d2e25a5a79c2974f2dedd12bc0ea1",
+      "source_git_blob_sha": "d4ce57d21d7a57653ad459181d9059fa0bd643ef",
+      "source_git_mode": "100644",
+      "bytes": 7013
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/scripts/docx_edit.py",
+      "sha256": "5f2c1066d0ade25fcb0befd30d6958d12e5fcab2b4509c7d6793b527bdef601e",
+      "source_git_blob_sha": "83772cb99c252cfeaa1b4aa8672129a6f80e2a3b",
+      "source_git_mode": "100644",
+      "bytes": 11654
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/scripts/extract_docx.py",
+      "sha256": "943f7c10def07879a1b64a61defb422bf27bb87f5a5ab32db433915a839f40bd",
+      "source_git_blob_sha": "3c6037ce1da2baec54754ad0f911c4e956b1a6ff",
+      "source_git_mode": "100644",
+      "bytes": 9515
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/scripts/extract_pdf.py",
+      "sha256": "d9a329b6f7009c3e6c5779df6d820d4cb1251566aeb7a1284595bc0a192056a4",
+      "source_git_blob_sha": "b0e0e60d201ea3c75068f65969e6ce753e055386",
+      "source_git_mode": "100644",
+      "bytes": 6612
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/scripts/extract_text.py",
+      "sha256": "e51eac322d81c096dfa9d4acef5767ab928a677c3cfd59e418aa7c16a07e0540",
+      "source_git_blob_sha": "390622387dcfb1d9cff2588d2c5c4f6fd2161f59",
+      "source_git_mode": "100644",
+      "bytes": 4602
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/visa-doc-filler/references/common-visa-docs.md",
+      "sha256": "6e0b6a7de438f5446e591b5dbd47a0842ae110209965ce52e428539a8c6357df",
+      "source_git_blob_sha": "dc3163bcc50bc1c037ad110432756caeecdf6a42",
+      "source_git_mode": "100644",
+      "bytes": 8079
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/visa-doc-filler/references/field-mappings.md",
+      "sha256": "297f2402a36625cf4f04709ea9f32d7d2d7f714b719603fea811a87360ede296",
+      "source_git_blob_sha": "1a6a2561100f0fe4ae7a151e8c138730e6c55108",
+      "source_git_mode": "100644",
+      "bytes": 6605
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/visa-doc-filler/scripts/docx_edit.py",
+      "sha256": "6003a5ae51e50763fd2b5daf1b2e78968c0671af23cc9878a5730f68d726f651",
+      "source_git_blob_sha": "c659864ac0704b3729dfccea81e58b2c6cf401d4",
+      "source_git_mode": "100644",
+      "bytes": 10129
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/visa-doc-filler/scripts/extract_docx.py",
+      "sha256": "0c2997a1dc7d8abad81bada05dd76668036c957177925663097d4636371081b9",
+      "source_git_blob_sha": "05d25d0a77093035a027dbff979b2982bc7950f2",
+      "source_git_mode": "100644",
+      "bytes": 5112
+    },
+    {
+      "source_path": "skills/lark-doc/office-word/visa-doc-filler/visa-doc-filler-skill.md",
+      "sha256": "982dfea83e0285988ee5ae45bceab20443c234f4a1912bda01da0049f7089e68",
+      "source_git_blob_sha": "82044c4940d4f41375558d01b9781acc9f378cf2",
+      "source_git_mode": "100644",
+      "bytes": 6369
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/lark-doc-skill.md",
+      "sha256": "f6475d148f13e0b4b353bf68ff8ec17efd51294a5635707a37d5a22926cdfd50",
+      "source_git_blob_sha": "c9b1da3f4831bf342d43963243f12a62f85616d4",
+      "source_git_mode": "100644",
+      "bytes": 8355
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-create.md",
+      "sha256": "d38c8afa2ca7e362688a4fbb916367bd883b909f232606913989f71cf61776b7",
+      "source_git_blob_sha": "3fe5427926c3883ea07fa77a21f214df5a450195",
+      "source_git_mode": "100644",
+      "bytes": 5109
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-fetch.md",
+      "sha256": "4ac897a9ccd1c5471fc9951a5b88271570ca4ff2dc173bad8a7fecdc92ce7b6d",
+      "source_git_blob_sha": "cba0a938a1536cfcbc12eee6b5ea3e1847a3cce5",
+      "source_git_mode": "100644",
+      "bytes": 9475
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-history.md",
+      "sha256": "e8df75ec32048618a73b2f393a5a4c64571c2b436e1f55b5e430a8bbe0652bc7",
+      "source_git_blob_sha": "bf35cbdac68b95f3236e9d3deb75b329156c523a",
+      "source_git_mode": "100644",
+      "bytes": 5314
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-md.md",
+      "sha256": "60cfaccd97aeecf436503948f271e173e7dd5bf1908fbb0854af1f383892bd6c",
+      "source_git_blob_sha": "b8ae2d0a321bca0bfb1095621d76d0ad8161af08",
+      "source_git_mode": "100644",
+      "bytes": 5473
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-media-download.md",
+      "sha256": "5bf2b48d80964c55f6ca40c34736c87077494145658cd0713f1544d063c17d04",
+      "source_git_blob_sha": "5f16b07a84a7d82b5b159212e46a067688c98e2d",
+      "source_git_mode": "100644",
+      "bytes": 1960
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-media-insert.md",
+      "sha256": "ddd297ea73b5d29dc2a1cd1bda580985d5e7e415b424fba84721e835e4cefdb8",
+      "source_git_blob_sha": "7bc2610f11b17e954530cc01593ae44c4b38900b",
+      "source_git_mode": "100644",
+      "bytes": 6722
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-media-preview.md",
+      "sha256": "3377712386dabff9f41eec2427d7fa36a7f582d6386fb50f97c84ec15a20bede",
+      "source_git_blob_sha": "c3039e31b33cd0a22f92ef0b0ae9d3e28bffc342",
+      "source_git_mode": "100644",
+      "bytes": 1438
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-mindnote.md",
+      "sha256": "8568379ebbf72bd37c3428e36d323f340f4215d819104e7b491f2db5caa3b7a8",
+      "source_git_blob_sha": "1ed459f1fdd4ff6240cef52da6a5e134ea503d9d",
+      "source_git_mode": "100644",
+      "bytes": 5308
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-resource-cover.md",
+      "sha256": "d05a9d6b596dc37a28fc165b295134e2379ab96eba82b5e80aa60f9c6cf3fe88",
+      "source_git_blob_sha": "314bfaa3110404599504f5d127044faee675cc1d",
+      "source_git_mode": "100644",
+      "bytes": 3976
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-update.md",
+      "sha256": "ec3dd6a572a4c587472e949a312e914405a2580975560fd92533a1dc4ec5bca0",
+      "source_git_blob_sha": "f83b82e6360c68c74be604723c65000cec499e69",
+      "source_git_mode": "100644",
+      "bytes": 13203
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-whiteboard.md",
+      "sha256": "9adaa96438a2b1eaa70f5b0d77004ca87df0bcf3db010bf60d5fe0eba3a6d7bc",
+      "source_git_blob_sha": "e44caea6c2e61dfc56f49de0456c7f417ec0be35",
+      "source_git_mode": "100644",
+      "bytes": 8960
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-word-stat.md",
+      "sha256": "3bba0f1449aa67856272e92d639568460068cdce8c3a0b1b79b19fc5030c478f",
+      "source_git_blob_sha": "a503eb3a9eb27b67aacb1f7a03a937612eba4097",
+      "source_git_mode": "100644",
+      "bytes": 4236
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-xml-extended-blocks.md",
+      "sha256": "65716934fa4a956a68791baaa8861fd347c87864ec0036c37bb9182df00fb02a",
+      "source_git_blob_sha": "2ed76ab370514892d22035589c6a9e7780b9006a",
+      "source_git_mode": "100644",
+      "bytes": 3875
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/lark-doc-xml.md",
+      "sha256": "7316f201f44a0cbca8e236459ba9d86c31a8e43c85fb2cd195281135364939f6",
+      "source_git_blob_sha": "2ce5b91ed25f8b9a2cf9272c2088bfe9eab69fe1",
+      "source_git_mode": "100644",
+      "bytes": 9338
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/style/lark-doc-create-workflow.md",
+      "sha256": "c3610b1a6cb6e7ae418a7147cbf34a72b7db2aa9b9e725a7845784dafab27fef",
+      "source_git_blob_sha": "607fa663cc42f14b1bfcd5d9c0e25c6df59b3125",
+      "source_git_mode": "100644",
+      "bytes": 4826
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/style/lark-doc-style.md",
+      "sha256": "c355c6d3d0e8f66621ee00af70b0043227a00c6bfc813f74fded7918e9b9c24d",
+      "source_git_blob_sha": "71ba1bd974ba832add0d1f656964b189a381f75c",
+      "source_git_mode": "100644",
+      "bytes": 6137
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/references/style/lark-doc-update-workflow.md",
+      "sha256": "dca48bf7830e9455c45dc349a784ffeb1433052638a05ad8289887f9e2a26f91",
+      "source_git_blob_sha": "31ed974776c532629c1d85b198f008be42356221",
+      "source_git_mode": "100644",
+      "bytes": 4371
+    },
+    {
+      "source_path": "skills/lark-doc/online-doc/scripts/doc_word_stat.py",
+      "sha256": "22ca68d64c07a48ccaa6bcd999dee2f03f056e36d3664b78960952f82fc7a201",
+      "source_git_blob_sha": "46fe1ff86a4ed1f9dfad4f93a1a4fde07c0a1417",
+      "source_git_mode": "100755",
+      "bytes": 39937
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

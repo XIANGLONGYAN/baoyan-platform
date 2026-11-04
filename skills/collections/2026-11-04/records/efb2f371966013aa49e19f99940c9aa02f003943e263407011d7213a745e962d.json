@@ -1,0 +1,307 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/tech-news-digest/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/tech-news-digest/SKILL.md",
+  "source_path": "skills/tech-news-digest/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T17:23:26.911437+00:00",
+  "source_git_blob_sha": "4a840f1531c56d7b28863cbd0a8429a5c7c58966",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tech-news-digest",
+  "description": "Generate tech news digests with unified source model, quality scoring, and multi-format output. Six-source data collection from RSS feeds, Twitter/X KOLs, GitHub releases, GitHub Trending, Reddit, and web search. Pipeline-based scripts with retry mechanisms and deduplication. Supports Discord, email, and markdown templates.",
+  "sha256": "08006997c6f2a805fc7a9cc4da3caf471a2ac8016e86e5ddbcd0542ec1076a56",
+  "candidate_categories": [
+    "information",
+    "outreach",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/tech-news-digest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tech-news-digest/CHANGELOG.md",
+      "sha256": "08a568fbcf959237ec6cbf8c911a3ec0288d1f9916ec7db1e140ed59e95000a2",
+      "source_git_blob_sha": "be330cee95fa3f233b50bd4def36629650fcef6d",
+      "source_git_mode": "100644",
+      "bytes": 21947
+    },
+    {
+      "source_path": "skills/tech-news-digest/CONTRIBUTING.md",
+      "sha256": "ba84d0a07164fc30a8be6318ee6bdf0ea9f86921e9d1181017816a9b27aafb0a",
+      "source_git_blob_sha": "f493b64b108e3eead209f77cf0d930ba36ba7783",
+      "source_git_mode": "100644",
+      "bytes": 2283
+    },
+    {
+      "source_path": "skills/tech-news-digest/README.md",
+      "sha256": "8689e7384d92690f5bc874300fc5d228ad636638916a2d47f2662a662dbea6fa",
+      "source_git_blob_sha": "53b51f83f070116edaf21ab3f3cc6a02ed8b99d3",
+      "source_git_mode": "100644",
+      "bytes": 5410
+    },
+    {
+      "source_path": "skills/tech-news-digest/README_CN.md",
+      "sha256": "541abc59346d83bc21dd9d669f608eb3be39345b6f3ee706756e7b56e06f28b0",
+      "source_git_blob_sha": "5c9de20bb7e9214b483b847809464d1eeabff57b",
+      "source_git_mode": "100644",
+      "bytes": 5003
+    },
+    {
+      "source_path": "skills/tech-news-digest/_meta.json",
+      "sha256": "009af0d8e43ad8b4805293bd672e27db208f46144410dd3b823e7297f56d0f9b",
+      "source_git_blob_sha": "5614324741a53707c75509359a78e427b7b4cce7",
+      "source_git_mode": "100644",
+      "bytes": 2758
+    },
+    {
+      "source_path": "skills/tech-news-digest/config/defaults/sources.json",
+      "sha256": "d86978208789cd1741c08ea8705132015a926dac56c397963bede2f7bc8a3ba5",
+      "source_git_blob_sha": "31dd08e4595c94588df5283473e21727f229bb4e",
+      "source_git_mode": "100644",
+      "bytes": 46691
+    },
+    {
+      "source_path": "skills/tech-news-digest/config/defaults/topics.json",
+      "sha256": "864555086157539223c80b296b51d4b675a20cab55c21f60722beabdcbb80a5a",
+      "source_git_blob_sha": "e9052196d314ee1e0a3ac68b0d568d7804e790bc",
+      "source_git_mode": "100644",
+      "bytes": 2951
+    },
+    {
+      "source_path": "skills/tech-news-digest/config/schema.json",
+      "sha256": "27a2a29cedcf2fbb4a68a9e7eed4ca700e498af6f6511a30c1e98e4d2b4867f5",
+      "source_git_blob_sha": "03903c084a0951737a5a61ac0d38e4a63a689394",
+      "source_git_mode": "100644",
+      "bytes": 4561
+    },
+    {
+      "source_path": "skills/tech-news-digest/references/digest-prompt.md",
+      "sha256": "60631f062a5775b7af8d082ebb93ecb180ea835aeba336433321618ae01f8f0d",
+      "source_git_blob_sha": "d7be4d17fde5e9899cedfbfaced61e69f07351eb",
+      "source_git_mode": "100644",
+      "bytes": 7711
+    },
+    {
+      "source_path": "skills/tech-news-digest/references/templates/discord.md",
+      "sha256": "891519084ab51d5625dbfacd79bd5cf8de7b2e9fc9af1bc568a6d988559e57b1",
+      "source_git_blob_sha": "af7ba58e74466f9ec342fba36ca1e79403ddc238",
+      "source_git_mode": "100644",
+      "bytes": 3055
+    },
+    {
+      "source_path": "skills/tech-news-digest/references/templates/email.md",
+      "sha256": "2844c05a91abf4fe35bf8bafd9cd17b414bc94f3f4f41c7eb1760d358fdcfde2",
+      "source_git_blob_sha": "a32a039959ab916e25266aa40bfe8f8820c3ff66",
+      "source_git_mode": "100644",
+      "bytes": 5805
+    },
+    {
+      "source_path": "skills/tech-news-digest/references/templates/pdf.md",
+      "sha256": "39153c6d5358558587913a55f2c23ad9a36a11fefae48c10ad8ebfaea3d7147c",
+      "source_git_blob_sha": "549f1203af1a378487231f8b097ab65bc1aa2a31",
+      "source_git_mode": "100644",
+      "bytes": 2119
+    },
+    {
+      "source_path": "skills/tech-news-digest/requirements.txt",
+      "sha256": "5555caee7a4784c6a850c55f8d650ea1bd1c31233e7c008b1c9df9afcde9de32",
+      "source_git_blob_sha": "299eaa774a29ccb65054d13675679ad5ce5a0e1b",
+      "source_git_mode": "100644",
+      "bytes": 606
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/config_loader.py",
+      "sha256": "36431632a19380c923d28a58ef6dce5750c88118a87b498d56c914e7c9025446",
+      "source_git_blob_sha": "a94a70361df8596a236ca81d22522c10a79ee4c9",
+      "source_git_mode": "100644",
+      "bytes": 8490
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/enrich-articles.py",
+      "sha256": "207bdd821b1a0cd21c5e9043df090af3a032c566c3aed09e48a83239ba0ebbcd",
+      "source_git_blob_sha": "1010c104f148325ec93433cbd13c48ca2496f25f",
+      "source_git_mode": "100644",
+      "bytes": 9381
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/fetch-github.py",
+      "sha256": "74a37cb1511afa95a3f437b4f11fbe47880b4bf762ed93a5ed131d4b269aaa5e",
+      "source_git_blob_sha": "48377bf460927885a5c32dd809d4ec5465289e69",
+      "source_git_mode": "100644",
+      "bytes": 25462
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/fetch-reddit.py",
+      "sha256": "9c7c4633a8deca0264eda21af14ae803286377d52b7f9b977c855c3c7b034018",
+      "source_git_blob_sha": "596dced4bca16ec02d4015072dc54733d758bbfc",
+      "source_git_mode": "100644",
+      "bytes": 12211
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/fetch-rss.py",
+      "sha256": "387fe2e40b20e362c4e55cac2fc923d54140e915807e6931f71d527d65e43455",
+      "source_git_blob_sha": "25de25eed98794e301d65bdd87cb189429c627c0",
+      "source_git_mode": "100644",
+      "bytes": 19850
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/fetch-twitter.py",
+      "sha256": "f73510b676bb400eff9fd28de411f3c57e07bf7a5caaecceb4753021f39464a8",
+      "source_git_blob_sha": "c3ba68d5f1d7074f70fddf6f021662cdb4ebba14",
+      "source_git_mode": "100644",
+      "bytes": 36799
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/fetch-web.py",
+      "sha256": "a0b6b5eeb6e4f11eac358e5513698fb62e04e89a7fde27b601f2d129bc57a60e",
+      "source_git_blob_sha": "ca07386dd01cb82c9ab056658500ac81e97e4d8a",
+      "source_git_mode": "100644",
+      "bytes": 27949
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/generate-pdf.py",
+      "sha256": "7713c64e7adc22df7d418af57e641a7df1fe43008eb4ce03bdcfbdcee7acb643",
+      "source_git_blob_sha": "42699f8abeb47d98791035bb2181b4f828375c17",
+      "source_git_mode": "100644",
+      "bytes": 9751
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/merge-sources.py",
+      "sha256": "092a825d078097338b6e458b0dc788aea14b235fcf516d8e471ac300bdccb2c2",
+      "source_git_blob_sha": "839b979c8f89cffcd76f7261f07bf0e68579ca8d",
+      "source_git_mode": "100644",
+      "bytes": 27414
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/run-pipeline.py",
+      "sha256": "0298fc913acc175d72a156d69bea18a072a1a7030fb7e8d13c6bbb82450d294b",
+      "source_git_blob_sha": "5ac1ddb974a2f01a55aaedff2fc3eb8652fc10a5",
+      "source_git_mode": "100644",
+      "bytes": 12520
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/sanitize-html.py",
+      "sha256": "664ba5e929d5155b73cbf456e7f16ca853076ac7744c9105e75262a7bb92b8ce",
+      "source_git_blob_sha": "0e09c5878ad7a280dd29782b89e11cc5da394d02",
+      "source_git_mode": "100644",
+      "bytes": 7357
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/send-email.py",
+      "sha256": "f0cd105565181b25fbed27644a8ef6df000da71501fdd1fdd91bda94ccb53ec0",
+      "source_git_blob_sha": "89020b12afbfa675436b21e669dfef656b352579",
+      "source_git_mode": "100644",
+      "bytes": 5199
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/source-health.py",
+      "sha256": "eb4f84d9e102ae04b75e00248bd4ee5c0c887f8173d4bf50f0b831f82d730bbc",
+      "source_git_blob_sha": "cae7d55395dc97ccbeeba83348439ae71986ab8f",
+      "source_git_mode": "100644",
+      "bytes": 4931
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/summarize-merged.py",
+      "sha256": "4a650e0836c6ddae1690353b6cb7ddf3b8da6817d72d429754ed65b8808c7182",
+      "source_git_blob_sha": "cded64bba06b91f843382587d7af00a186cd5bdc",
+      "source_git_mode": "100644",
+      "bytes": 3526
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/test-pipeline.sh",
+      "sha256": "3c155dde10b6ac033d39cc96cba20b46c1c49402d2a4160acff2bcd4ebb9c308",
+      "source_git_blob_sha": "01fb2ab4a991c537384074fa1740652193efcc68",
+      "source_git_mode": "100644",
+      "bytes": 10975
+    },
+    {
+      "source_path": "skills/tech-news-digest/scripts/validate-config.py",
+      "sha256": "73f594b8525f5ebf6858b415ed3dc232064020c1bcae3ed8a61ea92fefbc38dc",
+      "source_git_blob_sha": "8071045f9f9b483bffa82cffdebd160250b74fa3",
+      "source_git_mode": "100644",
+      "bytes": 9659
+    },
+    {
+      "source_path": "skills/tech-news-digest/tests/fixtures/github.json",
+      "sha256": "c6d212d6f47f5df8343a28859f358924834a45034944f240d372b6b432ceda1a",
+      "source_git_blob_sha": "116c61da43c6cc0e94b3216fcf9841f9b86dd105",
+      "source_git_mode": "100644",
+      "bytes": 3488
+    },
+    {
+      "source_path": "skills/tech-news-digest/tests/fixtures/merged.json",
+      "sha256": "29efbefb8724b3fef4f29e9503580da940f1d16d89150cbbcbd87823e7f86464",
+      "source_git_blob_sha": "2350e1475436e87008e52c7e0513cc9f5de332df",
+      "source_git_mode": "100644",
+      "bytes": 13075
+    },
+    {
+      "source_path": "skills/tech-news-digest/tests/fixtures/reddit.json",
+      "sha256": "5020c46dcdbcd9887060794accc32aaf1fcbeefe3604fef95012e35b45404ca9",
+      "source_git_blob_sha": "da74370248272109469435b46a085e3b80ce721d",
+      "source_git_mode": "100644",
+      "bytes": 6097
+    },
+    {
+      "source_path": "skills/tech-news-digest/tests/fixtures/rss.json",
+      "sha256": "572e99456dee99280e535d3526baea6b78ec682ff5c82b8794985cac7fc2bf44",
+      "source_git_blob_sha": "b3f294ae7c9a66862b451af981e1cc839975c6a9",
+      "source_git_mode": "100644",
+      "bytes": 3374
+    },
+    {
+      "source_path": "skills/tech-news-digest/tests/fixtures/twitter.json",
+      "sha256": "c0a32e15bebaf0739bc1a26750f83304778054b24c1134204b2830db0d8126d8",
+      "source_git_blob_sha": "3e43c5023561a8905a92b15ba9c874bbd24234eb",
+      "source_git_mode": "100644",
+      "bytes": 5039
+    },
+    {
+      "source_path": "skills/tech-news-digest/tests/fixtures/web.json",
+      "sha256": "1d871ebbbb8e9cbda9b1c3e4d714bb74193b8bfd378a43f19d285bf7a1a9b5a1",
+      "source_git_blob_sha": "b48656214e77bdb759ba4210506da0af886acab2",
+      "source_git_mode": "100644",
+      "bytes": 4138
+    },
+    {
+      "source_path": "skills/tech-news-digest/tests/test_config.py",
+      "sha256": "4a5146933e7e31498e54afee4e0d72cacb4d0cbfea2f5b4ed1ccdd1b1e61343f",
+      "source_git_blob_sha": "d33cfb9709e4c9dfa2298a9c6675c9441427d16e",
+      "source_git_mode": "100644",
+      "bytes": 4606
+    },
+    {
+      "source_path": "skills/tech-news-digest/tests/test_merge.py",
+      "sha256": "f2b5f2d8298d61ca576f8cc24bb76b4584d44953cfdef9cfba9b56a3b7af74e0",
+      "source_git_blob_sha": "a22fb805f0b659a67bb93c72060ce667908e6a6f",
+      "source_git_mode": "100644",
+      "bytes": 11240
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

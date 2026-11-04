@@ -1,0 +1,90 @@
+{
+  "id": "Aperivue/medsci-skills@cc462bc2069064b557c2fea12a1f83ed1fe67f66:skills/find-cohort-gap/SKILL.md",
+  "repository": "Aperivue/medsci-skills",
+  "source_url": "https://github.com/Aperivue/medsci-skills/blob/cc462bc2069064b557c2fea12a1f83ed1fe67f66/skills/find-cohort-gap/SKILL.md",
+  "source_path": "skills/find-cohort-gap/SKILL.md",
+  "source_commit": "cc462bc2069064b557c2fea12a1f83ed1fe67f66",
+  "retrieved_at": "2026-11-04T15:36:08.577940+00:00",
+  "source_git_blob_sha": "37af85eb90a3f5493fd7c379f1b9dc24e60f926a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 365,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "find-cohort-gap",
+  "description": "Use when looking for research topics a longitudinal cohort database can answer (NHIS, UK Biobank, an institutional EMR or registry). Profiles the cohort, matches PI expertise, scans literature saturation and returns ranked topic proposals with gap evidence.",
+  "sha256": "9d8fc26827ac134f7af68101c07eba6b2cfe1d86624e186dae9d455991769856",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Aperivue/medsci-skills/cc462bc20690/skills/find-cohort-gap/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/find-cohort-gap/references/cohort_profile_template.md",
+      "sha256": "a370ea69d1c71a7f2546de396c189aab63f4b566b3950a8bc37951f05128711b",
+      "source_git_blob_sha": "8576a5596b676ccf6817884e3dbc018868cb7996",
+      "source_git_mode": "100644",
+      "bytes": 4219
+    },
+    {
+      "source_path": "skills/find-cohort-gap/references/onepager_template.md",
+      "sha256": "c92fbf4674580f33064eaa1a21e76f96bba0396be677ee4cb6c67999b5254c38",
+      "source_git_blob_sha": "7e6c261436dd86eb865d29699c967ee069467a82",
+      "source_git_mode": "100644",
+      "bytes": 2809
+    },
+    {
+      "source_path": "skills/find-cohort-gap/references/pattern_scoring_rubric.md",
+      "sha256": "7f9194e71af7f4a78eafd67105d71d6aeaffa85c1282a4434e8b3e2ae4748de3",
+      "source_git_blob_sha": "bc3ad5a01b55446c25cb391d15f9fca2dc94e97f",
+      "source_git_mode": "100644",
+      "bytes": 6603
+    },
+    {
+      "source_path": "skills/find-cohort-gap/references/saturation_query_templates.md",
+      "sha256": "46cc874b925e6087dcec4f9b3e75d3439c46fb82b6d73fb506d355972f029993",
+      "source_git_blob_sha": "03d348014fde28f03b255607b6ae421da98433b7",
+      "source_git_mode": "100644",
+      "bytes": 4294
+    },
+    {
+      "source_path": "skills/find-cohort-gap/scripts/build_cohort_profile.py",
+      "sha256": "97205a7c2058c9eefe49098d093319c65af12599c7d43bccff66a919410f441b",
+      "source_git_blob_sha": "b985c635fcc4328b88dffcadc82c35e02c8c6935",
+      "source_git_mode": "100755",
+      "bytes": 27759
+    },
+    {
+      "source_path": "skills/find-cohort-gap/skill.yml",
+      "sha256": "ba9d514645ce4f3036b8b8ccdfa09cc7fdc3fafea761685e61f427fed3fdfa5c",
+      "source_git_blob_sha": "6b090719569a9ea6523b144e613183aac272278e",
+      "source_git_mode": "100644",
+      "bytes": 2147
+    },
+    {
+      "source_path": "skills/find-cohort-gap/tests/test_cohort_profile.sh",
+      "sha256": "8ba877f285ea34b465ab56997993b2b097e6dd219f2ea2bf37097942df5ee2ba",
+      "source_git_blob_sha": "3e08cbbefe8fba7fbb25edc17e62043882f2cd09",
+      "source_git_mode": "100755",
+      "bytes": 12253
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

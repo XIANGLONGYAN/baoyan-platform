@@ -1,0 +1,88 @@
+{
+  "id": "infometa/workbuddyskills@cd40ba108b8eee5e164a3d0a89a03055f52dde71:experts/lazy-travel-planner/skills/search-orchestrator/SKILL.md",
+  "repository": "infometa/workbuddyskills",
+  "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/experts/lazy-travel-planner/skills/search-orchestrator/SKILL.md",
+  "source_path": "experts/lazy-travel-planner/skills/search-orchestrator/SKILL.md",
+  "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
+  "retrieved_at": "2026-11-04T16:35:04.447758+00:00",
+  "source_git_blob_sha": "af34a91391d83dbea4e39a617f8103e63f46482d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 416,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "search-orchestrator",
+  "description": "搜索编排底座 · 把\"江西附近游玩\"这类模糊地理意图转成结构化查询矩阵，调度online-search / 美团连接器 / xhs-explore skill 做 fan-out → fan-in 多源混合检索，输出带置信度的候选地点 + 内容证据池。是 03/04/06/09 的共用底座。",
+  "sha256": "2c170663da6e4c6d425de40e40fa8936587b2a27ff4de9320d140683d43b1efa",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/experts/lazy-travel-planner/skills/search-orchestrator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "experts/lazy-travel-planner/skills/search-orchestrator/scripts/dedupe_rank.py",
+      "sha256": "f1b5a74fa560ff81a8856755e624740293e5afdc5a0f61c41cfb3f010ff387c8",
+      "source_git_blob_sha": "b60a167d2d2ca4eff9504799c23241dec0d7a402",
+      "source_git_mode": "100644",
+      "bytes": 2069
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/search-orchestrator/scripts/deep_read.py",
+      "sha256": "f9018061ab50b8b92cf6785f66c8b3508391eda7fc5deeb18e591cb543c1fe0b",
+      "source_git_blob_sha": "278306581b9b2185968e12c70db1cd642ebf70a7",
+      "source_git_mode": "100644",
+      "bytes": 2326
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/search-orchestrator/scripts/geo_fanout.py",
+      "sha256": "20bb6ab80f1e5b88e0468c3ba08abefe24b35ec23e5422026172345214057f61",
+      "source_git_blob_sha": "87a7d0e17b91117e10325558290ec366a9669b9d",
+      "source_git_mode": "100644",
+      "bytes": 4414
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/search-orchestrator/scripts/orchestrate.py",
+      "sha256": "7d356bea5730006939ac6868bf8ea33cecc8fe414afc9c87176f69f1ac5e70a8",
+      "source_git_blob_sha": "b088974154feac447cb895fa357819c518132b3f",
+      "source_git_mode": "100644",
+      "bytes": 6837
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/search-orchestrator/scripts/query_expand.py",
+      "sha256": "43dc0b745a3ed5d642bdcc7b75fc97f99a7024b8b95cd7e27e5b0e5a34dc2b6f",
+      "source_git_blob_sha": "6212da89d11d50a3c17ab0858a8186f7aaf34c14",
+      "source_git_mode": "100644",
+      "bytes": 3888
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/search-orchestrator/scripts/query_templates.json",
+      "sha256": "a655f3b02286a10c58b3c2fd01f92981c3a98694109d3a1715a949f9bdb67e93",
+      "source_git_blob_sha": "abf0b513beb504b3c3b6eb7ff855a8a13ede86bb",
+      "source_git_mode": "100644",
+      "bytes": 1794
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/search-orchestrator/scripts/xhs_batch_search.py",
+      "sha256": "371c28e32c9e5a11de71341c11b9f1d3040ef9ff0308e0119a907d1e6b03cd0e",
+      "source_git_blob_sha": "a20e49d39d7522d296d32c38f152b8813a436cb9",
+      "source_git_mode": "100644",
+      "bytes": 5350
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

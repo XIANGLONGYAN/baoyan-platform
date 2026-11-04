@@ -1,0 +1,76 @@
+{
+  "id": "samber/cc-skills@50a33836b20f690c668af557bd9ef9d07a8c7ef2:skills/training-report/SKILL.md",
+  "repository": "samber/cc-skills",
+  "source_url": "https://github.com/samber/cc-skills/blob/50a33836b20f690c668af557bd9ef9d07a8c7ef2/skills/training-report/SKILL.md",
+  "source_path": "skills/training-report/SKILL.md",
+  "source_commit": "50a33836b20f690c668af557bd9ef9d07a8c7ef2",
+  "retrieved_at": "2026-11-04T15:27:38.879339+00:00",
+  "source_git_blob_sha": "008113c6374c7f60cdf67c8e33347b46aa0d6423",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 242,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:45:13.673064+00:00",
+      "status": "acquisition-failed",
+      "error": "source_curl_exit_35"
+    }
+  ],
+  "name": "training-report",
+  "description": "Produce a professional training/workshop report as a .docx file. Use this skill whenever the user mentions \"training report\", \"workshop report\", \"compte rendu\", \"compte rendu de formation\", \"formation report\", \"debriefing a workshop\", \"write up a training session\", \"résumé de formation\", or any request to document a training session, workshop, or onboarding event with individual participant feedback and recommendations. Also trigger when the user says things like \"I just ran a workshop and need to write it up\", \"help me summarize what happened in my training session\", or \"I need to report back to management about a session I ran\". Always use this skill — for short or long sessions, across any discipline (technical, soft skills, creative, compliance, onboarding, etc.) — whenever a structured written deliverable about a training event is needed.",
+  "sha256": "658ed2aecc664d736b94194709c3c11b7129729631bc6134b71d33c5f684109d",
+  "candidate_categories": [
+    "application_writing",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/samber/cc-skills/50a33836b20f/skills/training-report/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/training-report/evals/evals.json",
+      "sha256": "61ea6824d528bf4506762bee395e335519af247e7df2d343e1cf1c4c22e0a919",
+      "source_git_blob_sha": "384f62d2aa184115957b8d544c8550eb55a10e9f",
+      "source_git_mode": "100644",
+      "bytes": 20005
+    },
+    {
+      "source_path": "skills/training-report/references/docx-generation.md",
+      "sha256": "36ac680b430c2b335e6d73956f7c6c72c7111be33cbc006cab8ec9a274e76790",
+      "source_git_blob_sha": "0880160d7ba18ce4510868ef0e5a61cf94da2965",
+      "source_git_mode": "100644",
+      "bytes": 3588
+    },
+    {
+      "source_path": "skills/training-report/references/markdown-draft.md",
+      "sha256": "2fe9fe98252ecf9bc8af3cd9a77ef0c58dd90c636aa225280110888f92094302",
+      "source_git_blob_sha": "53d36d8eafbf7553711d85d490f317f07f74a09b",
+      "source_git_mode": "100644",
+      "bytes": 10312
+    },
+    {
+      "source_path": "skills/training-report/references/tone-of-voice.md",
+      "sha256": "eeea714312dfec3923c42f0746056c56b478cfc9e86b1f5aa64539116bcb07f2",
+      "source_git_blob_sha": "373ece52898ac89fa6839adb0d5288b48246ff0e",
+      "source_git_mode": "100644",
+      "bytes": 9720
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

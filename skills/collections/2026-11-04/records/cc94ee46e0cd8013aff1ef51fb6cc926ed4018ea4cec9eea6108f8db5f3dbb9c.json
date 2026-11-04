@@ -1,0 +1,79 @@
+{
+  "id": "lijigang/ljg-skills@76b5fb9b657f420287a421737a3a9778c9e53379:skills/ljg-push/SKILL.md",
+  "repository": "lijigang/ljg-skills",
+  "source_url": "https://github.com/lijigang/ljg-skills/blob/76b5fb9b657f420287a421737a3a9778c9e53379/skills/ljg-push/SKILL.md",
+  "source_path": "skills/ljg-push/SKILL.md",
+  "source_commit": "76b5fb9b657f420287a421737a3a9778c9e53379",
+  "retrieved_at": "2026-11-04T16:10:16.241251+00:00",
+  "source_git_blob_sha": "43c19122da7e5e0738bd794154e97669629c4efa",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 7624,
+  "discovery_origins": [
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:research:论文阅读"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/ljg-push/x",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "ljg-push",
+  "description": "把 ~/.agents/skills/ljg-* 里所有更新过的 skills 同步到 github repo (ljg-skills)，先推 master 分支（org-mode 输出风格），再切 md 分支（markdown 输出风格）做基础 markdown 化后推。Use when user says '/ljg-push', 'push skills', '推送 skills', '同步 skills', 'sync ljg', or whenever ljg-* skills get updated and need shipping. NOT FOR pushing non-ljg skills or arbitrary git repos.",
+  "sha256": "9673d2c07f7faa566134227c21848811a128884a262d27d4bbb643a09e1f3d92",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/lijigang/ljg-skills/76b5fb9b657f/skills/ljg-push/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ljg-push/Tools/MdizeEmbeddedOrg.test.ts",
+      "sha256": "bc2e9bc2be6039e4b748f39879a682bf34948e2f2e46e668536ef33d9e0d8b67",
+      "source_git_blob_sha": "4bfd48e3d139241ebde6634760ad3c8d19d7f127",
+      "source_git_mode": "100644",
+      "bytes": 2873
+    },
+    {
+      "source_path": "skills/ljg-push/Tools/MdizeEmbeddedOrg.ts",
+      "sha256": "8741317e0146f8b1b6eebcac6b3d0356582619307f74e19ea0e45aaf451fd6ba",
+      "source_git_blob_sha": "54eaa3a3ecb896ed5f7d2a669c98a815af29fc5c",
+      "source_git_mode": "100644",
+      "bytes": 3739
+    },
+    {
+      "source_path": "skills/ljg-push/Tools/Push.sh",
+      "sha256": "d3b1f1b91f7f6526824a913e877c7450096f88ff491b2d48dc4460b2953a770b",
+      "source_git_blob_sha": "b4ec207d2496e2f0ecff926c27e8cb2d1edd4715",
+      "source_git_mode": "100644",
+      "bytes": 32665
+    },
+    {
+      "source_path": "skills/ljg-push/Tools/Push.test.ts",
+      "sha256": "f7eaa3e3d2af74e0669466f777871bc909c1a3a3cd2e647044aa47c072ba477e",
+      "source_git_blob_sha": "fab8291754f9a71ebbe5e2c80884d999b4c7e679",
+      "source_git_mode": "100644",
+      "bytes": 15973
+    },
+    {
+      "source_path": "skills/ljg-push/Workflows/Push.md",
+      "sha256": "97b89f9a33b88bf5069f014eab2e25772c9d85070bc97fced37ede969e1595e1",
+      "source_git_blob_sha": "6bfc6bcd95f8b9c8e19077c924ac11556891ee60",
+      "source_git_mode": "100644",
+      "bytes": 4832
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

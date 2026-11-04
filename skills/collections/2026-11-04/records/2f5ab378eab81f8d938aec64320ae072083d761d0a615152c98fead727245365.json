@@ -1,0 +1,398 @@
+{
+  "id": "thedotmack/claude-mem@d8bf121ae98063e5e3158befff33a9d635c0246b:cowork/skills/agent-cost-report/SKILL.md",
+  "repository": "thedotmack/claude-mem",
+  "source_url": "https://github.com/thedotmack/claude-mem/blob/d8bf121ae98063e5e3158befff33a9d635c0246b/cowork/skills/agent-cost-report/SKILL.md",
+  "source_path": "cowork/skills/agent-cost-report/SKILL.md",
+  "source_commit": "d8bf121ae98063e5e3158befff33a9d635c0246b",
+  "retrieved_at": "2026-11-04T16:20:29.775492+00:00",
+  "source_git_blob_sha": "0a4411be5d0d8ae42589e7a209f1df8d088e7d4a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 112537,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:profile:resume extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Agent Cost Report",
+  "description": "Believable agent cost report for any period, default the last 7 full days PT, not counting today. Measured tokens from Claude Code transcripts priced at OpenRouter list prices (ESTIMATED), measured provider spend when a sanctioned source exists, note-taker cost separate, Timing-style HTML/PDF plus report.json, line-items.csv, evidence.json.",
+  "sha256": "40b6e0045dbe7343d649bfddc313afc7f11f3ee5b44036ddebc73832635f0a8c",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "cowork/skills/agent-cost-report/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/thedotmack/claude-mem/d8bf121ae980/cowork/skills/agent-cost-report/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cowork/skills/agent-cost-report/.gitignore",
+      "sha256": "a5a9e1522055d46e1e91e0cfbeecf449c2aad5d24fd865832eff3ebf44b7eed0",
+      "source_git_blob_sha": "1936c7ba798d843151d30cdce9eb347f56f9fa97",
+      "source_git_mode": "100644",
+      "bytes": 100
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/CHECKSUMS.txt",
+      "sha256": "b895cb59dce71c919b6acc8c04b308edae5da6af7d09f4750bfc62f7fac3e94c",
+      "source_git_blob_sha": "8769672b0301a53a02d9f06090a3d357f8d2f28a",
+      "source_git_mode": "100644",
+      "bytes": 4813
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr.py",
+      "sha256": "355d152df9cb889dc9b81544341e7ac52032016c0106f67aae42176ef8ab5b1e",
+      "source_git_blob_sha": "a7b93636b46ca30ac667f4f2a195e5b41021e2d5",
+      "source_git_mode": "100644",
+      "bytes": 12285
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/__init__.py",
+      "sha256": "bc4fc2a17a1b2bd38422000c907ec07bf1deb1008c7b1bfcf45b2e41364da3e4",
+      "source_git_blob_sha": "0d4148f9ed51ec3b32ed135805164339eefd7f9c",
+      "source_git_mode": "100644",
+      "bytes": 105
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/behavior.py",
+      "sha256": "7b91c59398687b47c7c057d3e1d2da49ff83f081a075e0542e95b2b6f053fc90",
+      "source_git_blob_sha": "f704a1bb46003f2761b08d0b1d8ed6156fdca1d7",
+      "source_git_mode": "100644",
+      "bytes": 16776
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/classify.py",
+      "sha256": "f72d82461e2c02584bcc3f4d7a05fd18165e5b3d255c0333c7763599daa5adaa",
+      "source_git_blob_sha": "62bee7dbca3b4204817e6a8a8662773a25c81b76",
+      "source_git_mode": "100644",
+      "bytes": 5615
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/costs.py",
+      "sha256": "15ff8f31e778d80c0436876f7c28a0bfd25660dec44ab8dbeaa334ec8ecb41b2",
+      "source_git_blob_sha": "d3cbddcb50e3f9243618ff4699e92f503e622841",
+      "source_git_mode": "100644",
+      "bytes": 6410
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/devices.py",
+      "sha256": "cb349b0707b09eeaaeb8bd72794b1b423be80cb56a473c8904b2182c9b586998",
+      "source_git_blob_sha": "3b68b5b0fd59c2319c0c8ab3584e37a1a501bedd",
+      "source_git_mode": "100644",
+      "bytes": 5496
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/evidence.py",
+      "sha256": "8240ac9f6444ef0ab5e83e5533b8aa641922bde6ca82ce4de7b19c1ca2622ea3",
+      "source_git_blob_sha": "6aa8e3e6c94fc9241f095cf281879d5444dce369",
+      "source_git_mode": "100644",
+      "bytes": 9411
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/labels.py",
+      "sha256": "99d8f47cf0de122425c59ae072a6c121436d86d48e1a47184b8df91841ec7ba1",
+      "source_git_blob_sha": "4b5dafa2d135ced546dad34b9fe4a643a0678730",
+      "source_git_mode": "100644",
+      "bytes": 7130
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/measure.py",
+      "sha256": "8084ff9e633fd3a1b2bc66d4744653560fab464df1d33054f51b94d7b0c57b89",
+      "source_git_blob_sha": "76a720da9b09140800de9263ef0ddc2d62fd5d09",
+      "source_git_mode": "100644",
+      "bytes": 5752
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/mistakes.py",
+      "sha256": "f617e2c75cd65f4415a7ae6107d03681bc85365684ebf777b594f074c87e231c",
+      "source_git_blob_sha": "84d84664182265f7b854cdf9d3baadeb00e33b1f",
+      "source_git_mode": "100644",
+      "bytes": 23681
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/patterns.py",
+      "sha256": "3ae9141248b97d27a87c7ac9526db0a663f90924448126e4b2cab5c090a4f3a3",
+      "source_git_blob_sha": "7adf1441d5aa1f48072fd811522ac271fa5a29c1",
+      "source_git_mode": "100644",
+      "bytes": 25630
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/period.py",
+      "sha256": "9bc988081b4e48f252a9b47ddd6f26bf05766bd5e41495736d1f29c3db833b6f",
+      "source_git_blob_sha": "2fdfba8feb7529666be169e3424d9440ba38ad51",
+      "source_git_mode": "100644",
+      "bytes": 3941
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/prices.py",
+      "sha256": "e0354cfe45e4c9058ee2bd787783d15543000af78799fb3bc76cda5703a71abc",
+      "source_git_blob_sha": "3f01dabf2816699b5a72c3abe3af3ed42c921bbf",
+      "source_git_mode": "100644",
+      "bytes": 5171
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/render.py",
+      "sha256": "2b30ef851db7eca5f9c0b370331e98778253cb84474c45674c43ee08f6dee7fa",
+      "source_git_blob_sha": "e89c44624f5c0c42d09f06c6c1ca2bd7b88a48df",
+      "source_git_mode": "100644",
+      "bytes": 53998
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/rollup.py",
+      "sha256": "26e3075ad5681be97789003ccaa6a1d7040d683227959531ee0a4b74e6288d94",
+      "source_git_blob_sha": "46888f0100f580f8710f4190231ea07e64dbf614",
+      "source_git_mode": "100644",
+      "bytes": 32217
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/rules.json",
+      "sha256": "6637b40b8171127a9d76cf9a971412f6e0ee351246e1944070cd63d36d2bd3fb",
+      "source_git_blob_sha": "0c47d1892c93ec12be31d01906a44f15113bfa81",
+      "source_git_mode": "100644",
+      "bytes": 3613
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/rules.py",
+      "sha256": "76cf3ec0ccb4be64a050c34d2c51b3387fa55d90e4d3e9d34d4f7aad0381106a",
+      "source_git_blob_sha": "6a115785dec0f00a9eb51533a289222df37b4ffe",
+      "source_git_mode": "100644",
+      "bytes": 4550
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/sample.py",
+      "sha256": "11d8da12ef882827fa47c7b37f37d84053790f25c8ead2a756db9672a8883a5e",
+      "source_git_blob_sha": "4a6f96f9e4c1d15e46caad3a6a2a83376535d5db",
+      "source_git_mode": "100644",
+      "bytes": 3648
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/snapshot.py",
+      "sha256": "d329883df29e52e66312ef0829a17521adb832c4d267a69957aba10235b34679",
+      "source_git_blob_sha": "f8bffa28fd98ef985734aec4f033403d78153b50",
+      "source_git_mode": "100644",
+      "bytes": 2072
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/sync.py",
+      "sha256": "679f8633656dd18aa2abb64b0648f567767f23f2c6a0d2be26fc18b07a93c361",
+      "source_git_blob_sha": "146be7a6af3fbc8ba118276c620c0016d86a905f",
+      "source_git_mode": "100644",
+      "bytes": 3489
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/transcripts.py",
+      "sha256": "bb09676487e0dc84f741ad481a07b6de3597bc2ba97cf42851e976b071f19947",
+      "source_git_blob_sha": "e03eb5e611a7d11b4a0026b7b9ad90ed1f93463b",
+      "source_git_mode": "100644",
+      "bytes": 7588
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/acr/wins.py",
+      "sha256": "de0c8a84c2acfc3b9c8291f89c793bdf6c7ac6d41e8b30af0995f7a57ab5f5b5",
+      "source_git_blob_sha": "5597d42d8bea584b8671d545a382782045a0b57b",
+      "source_git_mode": "100644",
+      "bytes": 21567
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/_db.py",
+      "sha256": "34f188a792da085d50a0fd608836ca03395a01978229aad90fb7901be753e655",
+      "source_git_blob_sha": "bd91fd8ffebabc01750784761b7ed3f0dbaa78cc",
+      "source_git_mode": "100644",
+      "bytes": 3648
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/_paths.py",
+      "sha256": "1baa143bea04326b7096a0654f91c22255d1f131ed23af454395b9d3c959f78d",
+      "source_git_blob_sha": "998daf8dacb410eed86300dd17ed5c3ddaa201a9",
+      "source_git_mode": "100644",
+      "bytes": 337
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/fixtures/codex/sessions/2026/09/18/rollout-codex-1.jsonl",
+      "sha256": "9ed8ae28c7bb8dd86be98617819abfc8b4557af7c8efa4ee36a339efd0cb62b5",
+      "source_git_blob_sha": "6e091d92d5c9ff66a4e1230e45706cd9ba1cdf0c",
+      "source_git_mode": "100644",
+      "bytes": 664
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/fixtures/make_report_fixtures.py",
+      "sha256": "e18dd87adc7439dbc3485328eb39bdf8c72231713412a7d34f095007e939576f",
+      "source_git_blob_sha": "0e49af53a53f88f07387bf4f8fe39ffbcbbfcd52",
+      "source_git_mode": "100644",
+      "bytes": 2049
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/fixtures/prices_sample.json",
+      "sha256": "f89b3a779a195670f381c40ec2fcda56b049e14c3cefa0483d583fc11209ab06",
+      "source_git_blob_sha": "007af7e79672666696433283e65452cdbd27e092",
+      "source_git_mode": "100644",
+      "bytes": 611
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/fixtures/projects/-workspace-proj-a/sess-aaaa.jsonl",
+      "sha256": "d3285c6a012ff622f104fd0ab8452e0d586233aec1f4562a0f0655cbadf004b9",
+      "source_git_blob_sha": "bba29fe420b4ec9d6e3c18dab39375ffdd759f53",
+      "source_git_mode": "100644",
+      "bytes": 2919
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/fixtures/projects/-workspace-proj-b/sess-bbbb.jsonl",
+      "sha256": "cd0219f1b8e202d04c7c07ce7c2dd52fc5ec78f30ae8254defe4cae2880bb000",
+      "source_git_blob_sha": "6a4b81ddf36bdfba77836dccbaae78020fad0019",
+      "source_git_mode": "100644",
+      "bytes": 537
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/fixtures/report-1day.json",
+      "sha256": "2763df8beaebc33e037f0c618b3e1d0e95747f277fa41f139cd5630cf9901226",
+      "source_git_blob_sha": "07f68ecbfe3b7fb5933c4b31b8f9a5ddaf530f55",
+      "source_git_mode": "100644",
+      "bytes": 20587
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/fixtures/report-30day.json",
+      "sha256": "2191f096c71c5f5144bd831503114a8f8cc889b5b60e1243a704b9335032aed1",
+      "source_git_blob_sha": "d9d7befb401e71a0e83e6caac89171e508eb1e88",
+      "source_git_mode": "100644",
+      "bytes": 49220
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/fixtures/report-7day.json",
+      "sha256": "5f2079b73c4474d36bf2d369ee783220dac786ce702a68ca4748d0f95133f6a2",
+      "source_git_blob_sha": "b0c982977e09f5aebba0cce847ef73247cf6648a",
+      "source_git_mode": "100644",
+      "bytes": 29794
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/fixtures/report-empty.json",
+      "sha256": "38568fd8b682b168187f404843af2ac95290bfec8ac27e24ad0a770f689bcd82",
+      "source_git_blob_sha": "e73b729634f120217e3823bb7bfc5b4d2bbcd2df",
+      "source_git_mode": "100644",
+      "bytes": 14087
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/fixtures/report-session.json",
+      "sha256": "af27b7684dfa734437c9922e1c8a81172f278a7560b232c2ead3fc16629823ae",
+      "source_git_blob_sha": "0c394fa48932f525998fca612c9d8a88f52774b2",
+      "source_git_mode": "100644",
+      "bytes": 17035
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_behavior.py",
+      "sha256": "a2cc21046a1e79c3977e5bf22ca75f67c0c77d4e725ef33663ac62b289688e7e",
+      "source_git_blob_sha": "1c8ecd410cd412650ede1dcd1cb5e5b6394d9529",
+      "source_git_mode": "100644",
+      "bytes": 19202
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_devices.py",
+      "sha256": "ccbb9887b02d145359a42cfb3919850d4e4b7b538b9017caa7cc4312a94b85cd",
+      "source_git_blob_sha": "2468f0ad64812e6df5538cd0685049f54d6c4bdf",
+      "source_git_mode": "100644",
+      "bytes": 6624
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_labels.py",
+      "sha256": "d7610574aec6f45979b4696bfac4d37ffb2ac733b69ccfd2a9a98826d88f60d4",
+      "source_git_blob_sha": "a99d59292cbf56c0120f9f46efb4dca095aabdb0",
+      "source_git_mode": "100644",
+      "bytes": 6233
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_measure.py",
+      "sha256": "2ac92bb696c5ed13bcae9e88e1d3b8598af38f46a764fc17d146357db3820bda",
+      "source_git_blob_sha": "a88d17487bb976ae5ee85e4adbf64d0e2dfef2d2",
+      "source_git_mode": "100644",
+      "bytes": 6964
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_pdf_windows.py",
+      "sha256": "fb00297709c4ccb0c29d5728508cb060007e1cefb7752f056f84ef2f35bcd439",
+      "source_git_blob_sha": "e7d65c2f95a127e1d8af7f0a9dcccfd3667de4ff",
+      "source_git_mode": "100644",
+      "bytes": 2697
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_period.py",
+      "sha256": "c4b9b88868a3513ae4884ee58e3532695ed0c7a57f7f71e9d19ceb71ac7e9b30",
+      "source_git_blob_sha": "c9237d2529f6b18732a374e2b6c57b10b13e6cd1",
+      "source_git_mode": "100644",
+      "bytes": 7200
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_prices.py",
+      "sha256": "77a16deda2df742acb5c5405fb014584d270b686fc3d2e38e5e1d7e25eb3f3a7",
+      "source_git_blob_sha": "196212b298e2a9d92965c2e4bb5afe2d807612d7",
+      "source_git_mode": "100644",
+      "bytes": 5381
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_render.py",
+      "sha256": "a66bdbb07c21a77e7097cace0529bec6d2c1bda050bdec54e192074178ba0c5f",
+      "source_git_blob_sha": "b40e038a7f2889846b50c1ad935e75971ccd64a6",
+      "source_git_mode": "100644",
+      "bytes": 12664
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_render_encoding.py",
+      "sha256": "0143a3d34b86dd67c0c0af444258625798ebfe71d83494d12b0837245ef350a4",
+      "source_git_blob_sha": "55a758876fba75f49f16e74dce8dd5a9ca6f2c10",
+      "source_git_mode": "100644",
+      "bytes": 3402
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_rollup.py",
+      "sha256": "9ca3e43df448955189e686eac7229c6e5de59458fb30278b3d923ca160c67b6d",
+      "source_git_blob_sha": "3daf7c2a4dd8c821b181a3260e6a01233888e6a6",
+      "source_git_mode": "100644",
+      "bytes": 19245
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_snapshot.py",
+      "sha256": "323379622ffc8984d3bf2d3710fb1cc8284fd7174ed7e6725dbf5613bea5cdd4",
+      "source_git_blob_sha": "a3ec65fb3db884b27d7a491a0f4ffe19b3a3a690",
+      "source_git_mode": "100644",
+      "bytes": 2584
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_sync.py",
+      "sha256": "ca1b30d767ddf668bf9ace78e76aa4592eb299a09c1f5f9049e089f610d1ba11",
+      "source_git_blob_sha": "8c95458a7bd381d5f45f44337fce23e73a9a2394",
+      "source_git_mode": "100644",
+      "bytes": 2909
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_transcript_encoding.py",
+      "sha256": "a44687638f13da7dd413e2b2cd62a9bbaacdd81c98600ddc287d51ba995ee841",
+      "source_git_blob_sha": "e96a6e76e8000e04dc220dcafdcd167630e5660c",
+      "source_git_mode": "100644",
+      "bytes": 6313
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_transcripts.py",
+      "sha256": "2c39ce509e7293e95ffa81f766f46792c76a0497f491806d797e9ec76a822d52",
+      "source_git_blob_sha": "aebcf9158652371abcfa82197faf07c262773d55",
+      "source_git_mode": "100644",
+      "bytes": 8630
+    },
+    {
+      "source_path": "cowork/skills/agent-cost-report/scripts/tests/test_wins.py",
+      "sha256": "f0d9bd9b031876277addd413b05efb5ec762932254b24975e2bc16b93562dbc7",
+      "source_git_blob_sha": "b3652cd904f0165ed8c1a2393f62e4732be6d9d6",
+      "source_git_mode": "100644",
+      "bytes": 16229
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

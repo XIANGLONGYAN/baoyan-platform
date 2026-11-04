@@ -1,0 +1,172 @@
+{
+  "id": "wangyendt/wayne-skills@072d00f36c1216c1151b753bde19481e93a631f1:tutor-math-geometry/SKILL.md",
+  "repository": "wangyendt/wayne-skills",
+  "source_url": "https://github.com/wangyendt/wayne-skills/blob/072d00f36c1216c1151b753bde19481e93a631f1/tutor-math-geometry/SKILL.md",
+  "source_path": "tutor-math-geometry/SKILL.md",
+  "source_commit": "072d00f36c1216c1151b753bde19481e93a631f1",
+  "retrieved_at": "2026-11-04T15:54:05.367547+00:00",
+  "source_git_blob_sha": "601bdd2e24307064489585560ad45584b2179acd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tutor-math-geometry",
+  "description": "一对一辅导老师技能，用于解答数学题，生成HTML讲解文档和带配音的Manim动画视频。 核心工作流：数学分析 → HTML可视化 → 分镜脚本 → TTS音频 → 验证更新 → 脚手架 → Manim代码 → 渲染验证 触发条件：学生粘贴数学题图片、需要教学视频、需要HTML讲解资料 【重要】生成的视频必须带 TTS 配音，这是强制要求，不可跳过",
+  "sha256": "78396d2c4d3cc29181f3da2c46e2da2b436ac1614f658675f310da892d89ebb5",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wangyendt/wayne-skills/072d00f36c12/tutor-math-geometry/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "tutor-math-geometry/README.md",
+      "sha256": "b3d56558473c4c12050439c27268f8d3ee1a4ee4f1626123979fdafa2688fa04",
+      "source_git_blob_sha": "5bf889884012515daab7fbebed62d9d9bb05df6a",
+      "source_git_mode": "100644",
+      "bytes": 1887
+    },
+    {
+      "source_path": "tutor-math-geometry/init.py",
+      "sha256": "f600ecab6b3d1dd94c63263ef7201d378f9bc9e6768fe935cc22e4026e363616",
+      "source_git_blob_sha": "c0216534d17845b7f85fe0d25d3d058ce1033f8a",
+      "source_git_mode": "100644",
+      "bytes": 6948
+    },
+    {
+      "source_path": "tutor-math-geometry/references/storyboard_sample.md",
+      "sha256": "2241ae73812357a35ea7490a4134c0fbc7358bdc9b8ae61c31defe0b5f1d2c99",
+      "source_git_blob_sha": "dd816dd916682c5a443a886155fa68b52f5555de",
+      "source_git_mode": "100644",
+      "bytes": 9219
+    },
+    {
+      "source_path": "tutor-math-geometry/requirements.txt",
+      "sha256": "f336461f40255cb75fd51b9b808f0790ed79378788a3993af78aff1b74a57e35",
+      "source_git_blob_sha": "5543809636d3d0175a2312e2ad9264541d31a4fd",
+      "source_git_mode": "100644",
+      "bytes": 216
+    },
+    {
+      "source_path": "tutor-math-geometry/sample/geometry_proof/README.md",
+      "sha256": "23d8d74958162a8857e9ae4ec5ff276b0ddeb722b455d23e1fd3aaf949cd7466",
+      "source_git_blob_sha": "8450b017db54965101563ef3f515af4596b9ac59",
+      "source_git_mode": "100644",
+      "bytes": 4068
+    },
+    {
+      "source_path": "tutor-math-geometry/sample/geometry_proof/audio_list.txt",
+      "sha256": "087080b4a1ec4ed5405129e4a391b7efdd876b5f05330ec542b06aca955bce43",
+      "source_git_blob_sha": "ea09f1e534be1678089797767f2619232e948fde",
+      "source_git_mode": "100644",
+      "bytes": 271
+    },
+    {
+      "source_path": "tutor-math-geometry/sample/geometry_proof/generate_edge_tts.py",
+      "sha256": "7fc9abc499953fad27a9038c402afc20c4c90fcd3986442b9d829f0dde87ab26",
+      "source_git_blob_sha": "31845869721292a5e8a0ab282cf53fa2df398722",
+      "source_git_mode": "100644",
+      "bytes": 10689
+    },
+    {
+      "source_path": "tutor-math-geometry/sample/geometry_proof/render.sh",
+      "sha256": "befbc47b67e0c7da8e1d85c8f6337a77af79473d1a8ed7288d5e199b08c74388",
+      "source_git_blob_sha": "1e0d2f32752505671a7a5c2db6248725b24ab306",
+      "source_git_mode": "100755",
+      "bytes": 7169
+    },
+    {
+      "source_path": "tutor-math-geometry/sample/geometry_proof/requirements.txt",
+      "sha256": "237fdcb2b143bf4b6c0997f8ece93523264894264ad45879f0d5cba3c970cea5",
+      "source_git_blob_sha": "a94a73d69312a172cca3956bd299a994a03459bf",
+      "source_git_mode": "100644",
+      "bytes": 145
+    },
+    {
+      "source_path": "tutor-math-geometry/sample/geometry_proof/scene.py",
+      "sha256": "bcf0a6072b890702b4314b51945bb76190800e4b04b96cc09ef62f1d024fc28b",
+      "source_git_blob_sha": "baa2f72031304829c36819b35f183b1808c0c1f7",
+      "source_git_mode": "100644",
+      "bytes": 24082
+    },
+    {
+      "source_path": "tutor-math-geometry/sample/geometry_proof/storyboard.md",
+      "sha256": "f05227852b740d9cd2e6d176c77e94c4d2a4f5f2164bd5dacaa8ba89be634f92",
+      "source_git_blob_sha": "11f055cc65dbb7a65ba7da522d5f6728fcc3f0f0",
+      "source_git_mode": "100644",
+      "bytes": 3460
+    },
+    {
+      "source_path": "tutor-math-geometry/sample/geometry_proof/几何_20260218_四点共圆证明_分镜.md",
+      "sha256": "ab9d2d55ee5e5d58bdd050df63fcfe01e2daabea0e43b43c6d618b9ea63bfcb5",
+      "source_git_blob_sha": "8184a55ed24a4c80069990c05343f05635270d59",
+      "source_git_mode": "100644",
+      "bytes": 8344
+    },
+    {
+      "source_path": "tutor-math-geometry/scripts/audio_list.example.csv",
+      "sha256": "bfb8039665a867b2135a70a89f9aefb78ecf2122589a66e92d11200f62402a18",
+      "source_git_blob_sha": "d9b982284aead1ed91c99e28eab9e8a0819c2d4b",
+      "source_git_mode": "100644",
+      "bytes": 476
+    },
+    {
+      "source_path": "tutor-math-geometry/scripts/check.py",
+      "sha256": "92ae520c7e51738ab2baa3743d9f9b0a56f22da7f499438c5ac9ca6246875233",
+      "source_git_blob_sha": "8a6a8dcb22000be0be911144a7553dbdb53b8cff",
+      "source_git_mode": "100644",
+      "bytes": 8551
+    },
+    {
+      "source_path": "tutor-math-geometry/scripts/generate_tts.py",
+      "sha256": "9280bd22d0daa2ca85f5dad76a5d604a547af536590bd6784e93df6fbdb189d9",
+      "source_git_blob_sha": "19586c21b7e5595595ae54083f635b5716540cc2",
+      "source_git_mode": "100644",
+      "bytes": 8028
+    },
+    {
+      "source_path": "tutor-math-geometry/scripts/render.py",
+      "sha256": "e2afa718ba600b70cb8e9d1a4b4ce46d42c4e2afae5dd9b8191ca9865af68950",
+      "source_git_blob_sha": "c4b3abe8053b64111460950b2593eced7bae9e67",
+      "source_git_mode": "100644",
+      "bytes": 7541
+    },
+    {
+      "source_path": "tutor-math-geometry/scripts/validate_audio.py",
+      "sha256": "2b962ad74af209311b5b8437a5412c498e854e4d09404dce4a62c6b4431d6821",
+      "source_git_blob_sha": "7d44d843e3ff8629fbc33d0d6822401b2e862e5f",
+      "source_git_mode": "100644",
+      "bytes": 9606
+    },
+    {
+      "source_path": "tutor-math-geometry/templates/script_example.py",
+      "sha256": "ed88185bd3e0d6af6903167b6be94df5933892ab84a7fb9d531ab3527f60f19a",
+      "source_git_blob_sha": "8b8c1ea999002011e1f6d56d26e0864951c6f173",
+      "source_git_mode": "100644",
+      "bytes": 15872
+    },
+    {
+      "source_path": "tutor-math-geometry/templates/script_scaffold.py",
+      "sha256": "e9d03bb9593e71bda9561275f7d1a066769dfe792623077e879c9708db091937",
+      "source_git_blob_sha": "7affb782e1eb1404979f2a8a5c82c50c8780c230",
+      "source_git_mode": "100644",
+      "bytes": 12938
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

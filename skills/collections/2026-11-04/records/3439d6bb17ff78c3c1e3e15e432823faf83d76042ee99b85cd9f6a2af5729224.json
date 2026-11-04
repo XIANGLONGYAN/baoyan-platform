@@ -1,0 +1,459 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/healthcare-monitor/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/healthcare-monitor/SKILL.md",
+  "source_path": "skills/healthcare-monitor/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:37:07.262277+00:00",
+  "source_git_blob_sha": "6f3433278173b2ad938830f9e9de5331c4574eab",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "healthcare-monitor",
+  "description": "医疗行业企业融资监控系统。实时监控医疗健康企业的工商变更，识别融资信号，自动推送告警。支持天眼查/企查查数据采集、AI融资判断、多渠道推送。",
+  "sha256": "03672e6ae3b86629ba684a6283ef885fe72b0d9283a9a11740a2bb94388e8147",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/healthcare-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/healthcare-monitor/config/companies.json",
+      "sha256": "b9cfc782c68728c8b624f5f88e02aba9e3cb33d1a6aeef4d202b37646ecf62f4",
+      "source_git_blob_sha": "6e6fa13db5ad9da36e391e1a0cb4a2677e6697d9",
+      "source_git_mode": "100644",
+      "bytes": 932
+    },
+    {
+      "source_path": "skills/healthcare-monitor/config/settings.json",
+      "sha256": "0429ddc6288534069348012ef77b86d85859de6e2e8918f42109d59ea2e712f3",
+      "source_git_blob_sha": "aa49ae5092d6594d60f674b54b8525e1591fb6fc",
+      "source_git_mode": "100644",
+      "bytes": 379
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/changes/信达生物_changes.jsonl",
+      "sha256": "26b60b6c0a7aadbeb708f4de8c59e68761b5893fd8665c05c2c9197a4e7797c6",
+      "source_git_blob_sha": "f335d31369283fc2c089b1ee3575bc4fcd26cff1",
+      "source_git_mode": "100644",
+      "bytes": 393
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/changes/推想医疗_changes.jsonl",
+      "sha256": "7ea6dc3bedccc347918ec39052d6c4b9fc3c1d275266c019ed8eadf861df16eb",
+      "source_git_blob_sha": "c2d3061172c691d04a3c1eed0c068eb8393211e0",
+      "source_git_mode": "100644",
+      "bytes": 393
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/changes/百济神州_changes.jsonl",
+      "sha256": "1c52ddb3ca67dd05fe06e34162a21d73fee95cde98c0437bc726457028d1a93f",
+      "source_git_blob_sha": "4ca91fb0d545d20c6c79643e870acc31ba57efe4",
+      "source_git_mode": "100644",
+      "bytes": 393
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/changes/联影医疗_changes.jsonl",
+      "sha256": "39b7ab0312ab7da28046878727800ce716b92f07db2ba14f7a5d025de6037775",
+      "source_git_blob_sha": "751ec4a207e15e2fd0c26bab3becd05aeed28bbb",
+      "source_git_mode": "100644",
+      "bytes": 393
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/changes/迈瑞医疗_changes.jsonl",
+      "sha256": "c61ec82a5fdd42c3338192dcbbadf8c22ff0f0ec4cde4f01eef803627e3b32b1",
+      "source_git_blob_sha": "184e3245c25b210b8e5e6fb93c5e916067ecbe43",
+      "source_git_mode": "100644",
+      "bytes": 393
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/funding_checks/check_2026-02-06.json",
+      "sha256": "95fbad890c1db10796716c88474401ee80f58dce7402780e5f36f2632e127c02",
+      "source_git_blob_sha": "3e69b4e65ae9d89b602a03e997d306f2b0b00e35",
+      "source_git_mode": "100644",
+      "bytes": 43329
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/funding_checks/check_2026-02-07.json",
+      "sha256": "58dee68606c3d429469b61a92bd671eca1bcf05649c9ba97b813f386080a7419",
+      "source_git_blob_sha": "dad5a5d845d910cbaff27157ed738c25d47e313a",
+      "source_git_mode": "100644",
+      "bytes": 44171
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/daily_2026-02-05.json",
+      "sha256": "95f1557a2b6eb73cbe501a540dc6c350307df69810544f18929c62ebb90335e9",
+      "source_git_blob_sha": "13e5e28c3a9ef4d52564b8fc8414da1f2bda7e01",
+      "source_git_mode": "100644",
+      "bytes": 1882
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/daily_2026-02-05.md",
+      "sha256": "11756a163555ce7dad3a0e0f60bd3d7acf82c995591473e437fbdb43af9a2c2b",
+      "source_git_blob_sha": "4ef8feb1e036d6536c127309b5ed7da725aad05d",
+      "source_git_mode": "100644",
+      "bytes": 1225
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/daily_2026-02-06.json",
+      "sha256": "9cccb75e34fa39eff4fcffdc8f54a042f58f5bab1647c6fd9dc86b5cd06cdf59",
+      "source_git_blob_sha": "91222de3517460ebcd673a824be943923f1b2f54",
+      "source_git_mode": "100644",
+      "bytes": 1882
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/daily_2026-02-06.md",
+      "sha256": "64e5afb04aaa599d282444579c6a6b0aca4626028d7aa16d05f974f71193db58",
+      "source_git_blob_sha": "af6c7f7dfe28d018f5037752750609662c6aaf89",
+      "source_git_mode": "100644",
+      "bytes": 1225
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/daily_2026-02-09.json",
+      "sha256": "9eb1c530cac5a26e8a84c3b48fd5d1997c7abf77825d18b768da7a79f26bdca7",
+      "source_git_blob_sha": "42fd97d32a4077d8f42009fb8eedbf3fad1d2e90",
+      "source_git_mode": "100644",
+      "bytes": 237
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/daily_2026-02-09.md",
+      "sha256": "ebe33fb5bfe756f66f8a148e3f27486ae8a18a283a747b26f9957c7c9ebd8214",
+      "source_git_blob_sha": "2e93f5e7303e32e5f419461636e509e98da3f553",
+      "source_git_mode": "100644",
+      "bytes": 1740
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/daily_report_20260213.json",
+      "sha256": "f3504e5790ae2604d6c8fcb1627bc8703b65908864d6223a071bb6a6ab83eb86",
+      "source_git_blob_sha": "e786e879b407e1ce5f94d63341fd370c837b2626",
+      "source_git_mode": "100644",
+      "bytes": 3200
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/daily_report_20260214.json",
+      "sha256": "c08a5bcf3fcb917cb259a4fbea60b818b293891e0ea783d817fddccc78ba1b85",
+      "source_git_blob_sha": "4a5b676d22da1814183875c6a17567c01665a2ab",
+      "source_git_mode": "100644",
+      "bytes": 3200
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/daily_report_20260215.json",
+      "sha256": "19401487452d06fd5b8436c72776cf348023108cdb7e431fb5adc334922feea8",
+      "source_git_blob_sha": "689a959510c3237cd1181c1627f0c1c54019f87d",
+      "source_git_mode": "100644",
+      "bytes": 3200
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/daily_report_20260216.json",
+      "sha256": "283b50f6dff0e2565a0f1f996a5ac11f2d18aa801740395623a9e7becf98168e",
+      "source_git_blob_sha": "424da49ade193c5722afff0694a8b2a47548260b",
+      "source_git_mode": "100644",
+      "bytes": 3200
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/multi_source_20260207.json",
+      "sha256": "1fb334a177176438ab3f62429ba3bf7f8a852db481be7faf51cdf29175ed8e1b",
+      "source_git_blob_sha": "b30ba9cee9dbc7b8c0034670ba7e594b0d619fc6",
+      "source_git_mode": "100644",
+      "bytes": 1073
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/multi_source_20260213.json",
+      "sha256": "2b8545e92c3abf9f3b238a149e77f28c17446d132f362c015becaadaf7a835b8",
+      "source_git_blob_sha": "282683c79a3dc25aaa2fe762eefe6ee18e80c1d5",
+      "source_git_mode": "100644",
+      "bytes": 1073
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/report_20260219_0903.md",
+      "sha256": "70f42fbcc97e7c88329a34341b10f757d160417aeb109f0aec80a322b5dfb1fd",
+      "source_git_blob_sha": "cc95e8d3aa841107ce6d596ba1080e4340de814e",
+      "source_git_mode": "100644",
+      "bytes": 652
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/report_20260220_0902.md",
+      "sha256": "c2f6cc89cadc79f52c9068b928328327217058b207be6a09de304231af0bfe4b",
+      "source_git_blob_sha": "58272377db725d0075126aa8e5acaae3c59bf0e5",
+      "source_git_mode": "100644",
+      "bytes": 154
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/report_20260221_0901.md",
+      "sha256": "f03abc598d49294b8c82807319ef29d5f8353d694a6d9e699762f31afc4b9e7c",
+      "source_git_blob_sha": "3adfc6bac375282120234bb430266fd583e46f38",
+      "source_git_mode": "100644",
+      "bytes": 154
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/reports/report_20260222_0915.md",
+      "sha256": "f8f4f656ce5cb539908877cabf144e2e68bb35ae1185d3d37026dc4b2090617d",
+      "source_git_blob_sha": "a6709b437f927ff4bc9bf861ddc13c4bf787c148",
+      "source_git_mode": "100644",
+      "bytes": 154
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/aiqicha_search.png",
+      "sha256": "3cfca0e630e51917427fac2c41838ce4c423863e476a03fc03b9494c3df52944",
+      "source_git_blob_sha": "b8abe9daedd90b86b0cd4f0c3ed5c6b2f3d8b332",
+      "source_git_mode": "100644",
+      "bytes": 68380
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/gsxt.png",
+      "sha256": "27abb4affaed83ae85739b62b71e5e860d2e6ee7b4fa91c915f5a3c26227b944",
+      "source_git_blob_sha": "6d360f6bba60307ddce12a4bda5ae0e2ff9278b8",
+      "source_git_mode": "100644",
+      "bytes": 4253
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/qichacha_search.png",
+      "sha256": "2b02c0e4207b24d632837fb8454e4f7cacc23502f9d4b029cb35ec817f58820a",
+      "source_git_blob_sha": "9464d931a7fdc01c5099906200b026f2d686cba4",
+      "source_git_mode": "100644",
+      "bytes": 169422
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/tianyancha_search.png",
+      "sha256": "e08e3233398c97fb6f01fda96719334d31648426ca5ba110723e9750e1f1c9b5",
+      "source_git_blob_sha": "1a67c9cbe98a8925fa461acf587756943f18ae18",
+      "source_git_mode": "100644",
+      "bytes": 222914
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/信达生物.json",
+      "sha256": "ae68e7e0dc3056a144f4452dc128eaf62ddd2c4620ed50056b515df1e741a5fe",
+      "source_git_blob_sha": "7b004315ef40eeda77fe243e972a4712ae60b572",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/再鼎医药.json",
+      "sha256": "23ca3b4dc540cb851d8039917f3799390091e0f62586fca3661222f7a2116512",
+      "source_git_blob_sha": "5f3a32247241344232b20bf7a12c188fcd66e7a2",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/君实生物.json",
+      "sha256": "d0f99606142538141b17b223fec2eb633cf308b611df74856ce845cdb9a474d3",
+      "source_git_blob_sha": "ebe05369a4f088144bfce1cd084339ce277e1c7c",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/和黄医药.json",
+      "sha256": "cf371f959aaa742a0e22e826fff9f59d68b161577a19f94e5237910d841b0508",
+      "source_git_blob_sha": "a5dd0eb8da5880f80d50427cac22dc392360dde7",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/推想医疗.json",
+      "sha256": "f40ae2a3d4bffd093aab0b920be7d8e11675d362decbcc8c7ce6aa39160a98e9",
+      "source_git_blob_sha": "98d52145d55b3a5ab6eb01584f7339d1643e15dc",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/推想医疗_detail.png",
+      "sha256": "aa0b0293d6b6bbb17f7039a2103f21c1d2087a31ceddb248915875b6c7378035",
+      "source_git_blob_sha": "85116bbdd1374a07d73158872da3bff006197548",
+      "source_git_mode": "100644",
+      "bytes": 56931
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/数坤科技.json",
+      "sha256": "483a2277e286e274e5451759b914b32c127796a7c935a57ba704fc9be7d2d929",
+      "source_git_blob_sha": "e6eabcbff907546dd9ea4d4e2deff2f658230ef6",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/深睿医疗.json",
+      "sha256": "23b6c28a43a8def3ca08b3df96fd46f1c1fad7a95e8d478b41b2a679fdef1501",
+      "source_git_blob_sha": "54a47a29584470c3a576dd1983a238c39635536b",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/百济神州.json",
+      "sha256": "c187e204d26ea8ba29d32f9686969110422b1ae47edba88676afe5370eeb621a",
+      "source_git_blob_sha": "fa14473829758bc989e5197ca40f4ea366022680",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/联影医疗.json",
+      "sha256": "0d55e5a3224777f7ef2cf0ec749e29fd97c6b504a9e683e8e9657b1c5e9daf7f",
+      "source_git_blob_sha": "608da6041b783ef320093f5ede82285f1f712d7e",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/snapshots/迈瑞医疗.json",
+      "sha256": "89633864dbf094ffdeaa61080caa4387a75d3746b57968fcd971e2f690f9c305",
+      "source_git_blob_sha": "a4e3fdb4872d40d715e7be78d10560e49fc658ed",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/healthcare-monitor/data/usage_stats.json",
+      "sha256": "a22636623769ab696cdf88a0c5996ad617d4848604c09ccb0ac1b55fd45c6cf9",
+      "source_git_blob_sha": "c9ebfe2128e3d39d845abcc185231af12e356c2b",
+      "source_git_mode": "100644",
+      "bytes": 87
+    },
+    {
+      "source_path": "skills/healthcare-monitor/docs/FREE_SCRAPER_GUIDE.md",
+      "sha256": "fb4c88188b7960319188159e3067abb5da2bad7a1ba79d99bdd498efb4cb82d1",
+      "source_git_blob_sha": "ffce80a6eaa8e0f24441781068594fafb1100b65",
+      "source_git_mode": "100644",
+      "bytes": 5898
+    },
+    {
+      "source_path": "skills/healthcare-monitor/docs/PRD.md",
+      "sha256": "2e6ed8cc060a22de675d865c168eaee0c6129a3dd59a8c7e8262f1a9ac5f390b",
+      "source_git_blob_sha": "837d321ccb1e6aae5c4b0f65af429a79a9ca0a06",
+      "source_git_mode": "100644",
+      "bytes": 12330
+    },
+    {
+      "source_path": "skills/healthcare-monitor/docs/SYSTEM_DESIGN.md",
+      "sha256": "2002a126ecde6755293ebb441d3c5f2a6f86879dca69aad0afdf84fd7d07b7eb",
+      "source_git_blob_sha": "01b99077107a3e4951da56ae273a6996caf54d8e",
+      "source_git_mode": "100644",
+      "bytes": 14863
+    },
+    {
+      "source_path": "skills/healthcare-monitor/docs/data-sources-analysis.md",
+      "sha256": "0a61f3fa6d99aa653258d4ab8b614817ccd812334acfcff1a3eebb3de66da29f",
+      "source_git_blob_sha": "a445bb5baefff3ae456a289ac4faefc8536c1361",
+      "source_git_mode": "100644",
+      "bytes": 9820
+    },
+    {
+      "source_path": "skills/healthcare-monitor/docs/verification-checklist.md",
+      "sha256": "0cef4d846b7e90c9869e4bb19d23a505ff43a69591aa72b82e240c512f37e62f",
+      "source_git_blob_sha": "e3bf3b24c54a773fb97888de69987d19f40dbd1f",
+      "source_git_mode": "100644",
+      "bytes": 5057
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/analyzer.py",
+      "sha256": "1d229e17bde93a196016b0bb6faee2683a53143cfe27b8e58fdded0cdd2d0c35",
+      "source_git_blob_sha": "70e7ccb6978ff0ae55332c53a9bca1e8a9d08525",
+      "source_git_mode": "100644",
+      "bytes": 9395
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/daily_check.py",
+      "sha256": "d1ca27f53b2888a56dff9677bab784e91e8ba664383a4f0c3ed827120ca19e6b",
+      "source_git_blob_sha": "76fbc18675cb86bd13d72de64d66f3c71b9c18b0",
+      "source_git_mode": "100755",
+      "bytes": 4328
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/daily_funding_check.py",
+      "sha256": "9f5b66f23aefeca43e57f225b0374b0666645973b266251949f74a0b5ffc1173",
+      "source_git_blob_sha": "a199b7379de9d973c4dd136e74f1ba8fe97f0847",
+      "source_git_mode": "100644",
+      "bytes": 6311
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/funding_detector.py",
+      "sha256": "bcb757cce8ef8c153d539c09f14e9588e9108110ad2fb4da314a39fbc9d5e2c5",
+      "source_git_blob_sha": "cc20b9bfbdfca418ac97e70a54885b033892c5d0",
+      "source_git_mode": "100755",
+      "bytes": 11121
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/funding_detector_v2.py",
+      "sha256": "2e5e07cde4b7332453bfad497d7e4e6da10fabc1077e7a848ca3f5066c1844c8",
+      "source_git_blob_sha": "7bb96713bf4cd028852d23545601ba7175236b2e",
+      "source_git_mode": "100755",
+      "bytes": 25148
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/monitor.py",
+      "sha256": "4da10920856f3d98b51022d26c9e7de5e7331932b34fd13603fca6c3b1475e3a",
+      "source_git_blob_sha": "cf887841fe7e3c79bb6fcfa45d8cbcdf22b975f9",
+      "source_git_mode": "100755",
+      "bytes": 9589
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/multi_source_monitor.py",
+      "sha256": "8ac22b284bd4596d8283fa0343daa4504691e884feb46596720cf846fd2c8c1f",
+      "source_git_blob_sha": "8a72ca7b4657284d0bef9e8d036e2faedf5e017e",
+      "source_git_mode": "100755",
+      "bytes": 10490
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/notifier.py",
+      "sha256": "838f22ba1540d251ffb32681f1064533f20fffd8fbad8b93b164bb59fe06c77f",
+      "source_git_blob_sha": "fa553eb158b9bbf7f3cbb2793e8de36dc73d039d",
+      "source_git_mode": "100644",
+      "bytes": 5208
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/quick_monitor.py",
+      "sha256": "ac5b2061a6397b7d241f18772b97cd19f29d9adbb84fc3ab38c06ddcb05c8ae0",
+      "source_git_blob_sha": "0e7f3418a853ca0dbd620c8a0459eef74415bc07",
+      "source_git_mode": "100755",
+      "bytes": 7668
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/scraper.py",
+      "sha256": "2888c3a8d825a72c12d5dec85d714348dbfefd8ea1ec17d844847069f6ab7d3c",
+      "source_git_blob_sha": "e710a91e26e29029702c53cc3b006ab6d4e49299",
+      "source_git_mode": "100644",
+      "bytes": 7554
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/scraper_free.py",
+      "sha256": "e1673b564d118cb5765d303c927b648abb98176e68e67f083f4cf22edf955609",
+      "source_git_blob_sha": "7ce84a179a7bc2b13b9a26c9aec74032ea1f143e",
+      "source_git_mode": "100755",
+      "bytes": 13846
+    },
+    {
+      "source_path": "skills/healthcare-monitor/scripts/simple_monitor.py",
+      "sha256": "9e24ac83724eb2d403fe8fd83c2c346861281919bdd7dc5d85290909b30ad2c0",
+      "source_git_blob_sha": "3fbdecfdb5ae1b0867ff85ea933eb64890149db7",
+      "source_git_mode": "100755",
+      "bytes": 3709
+    },
+    {
+      "source_path": "skills/healthcare-monitor/templates/alert.md",
+      "sha256": "056a7ab41355d0bc7e1d98349750687907f54f7934511b3763157deaa7f34e99",
+      "source_git_blob_sha": "16e1f3594d2f4706fe3c71be374d075fe5c7f42e",
+      "source_git_mode": "100644",
+      "bytes": 768
+    },
+    {
+      "source_path": "skills/healthcare-monitor/templates/daily_report.md",
+      "sha256": "cbf5512da79646f4070fff37ec11731f7787dc5c059c780da23c5b9cfb80a3b2",
+      "source_git_blob_sha": "6d87a3539cda9bf0ef517d4cae1da7f65b218ca0",
+      "source_git_mode": "100644",
+      "bytes": 1330
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

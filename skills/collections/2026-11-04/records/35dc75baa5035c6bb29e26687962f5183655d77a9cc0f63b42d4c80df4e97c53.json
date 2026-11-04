@@ -4,22 +4,24 @@
   "source_url": "https://github.com/luwill/research-skills/blob/2b6f5bc19d44faa59e06f99418af69abfe58200a/lit-search/SKILL.md",
   "source_path": "lit-search/SKILL.md",
   "source_commit": "2b6f5bc19d44faa59e06f99418af69abfe58200a",
-  "retrieved_at": "2026-11-04T14:11:07.138152+00:00",
+  "retrieved_at": "2026-11-04T15:27:32.070617+00:00",
   "source_git_blob_sha": "b65dc480c856b6478cb6badca4e3d73d61714974",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 880,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "lit-search/uv.lock",
-      "reason": "source_curl_exit_35"
+      "retrieved_at": "2026-11-04T14:11:07.138152+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "lit-search",
   "description": "Runs an exhaustive time-windowed literature search over a research topic and delivers a quality-tiered DOI list plus a matching formatted reference list, with measurable recall (gold-set recall, PRISMA counts, citation-closure saturation). Use for systematic reviews / SLR, the literature-retrieval half of 开题报告 (the writing half is the research-proposal skill, which consumes this skill's dois.md / references), 挑战赛调研, or any \"把某方向近 N 年文献检索全/理一遍/梳理一遍/查全\" request. Builds the corpus — not for reading or summarizing the papers themselves, and not for writing the review text. Not for casual \"find me a few papers\" lookups.",
   "sha256": "6e73145e50f102176779b5ada3d3772f83bbcbd35c4bdd20c7cbceee424296ca",
@@ -952,6 +954,16 @@
       "source_git_blob_sha": "83724ee0cdf3564c667b406bab78c964f3a710d9",
       "source_git_mode": "100644",
       "bytes": 4865
+    },
+    {
+      "source_path": "lit-search/uv.lock",
+      "sha256": "976c8d51e26ef285166031544e6558d986f590270917ad2203f5d079ba938445",
+      "source_git_blob_sha": "2be71ae76f91a9892c07f8d7125b08bade47335c",
+      "source_git_mode": "100644",
+      "bytes": 179522
     }
-  ]
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

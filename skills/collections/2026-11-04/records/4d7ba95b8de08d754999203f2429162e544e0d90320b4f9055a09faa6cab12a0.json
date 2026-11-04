@@ -1,0 +1,51 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/tickdb-market-data/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/tickdb-market-data/SKILL.md",
+  "source_path": "skills/tickdb-market-data/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T17:39:58.380320+00:00",
+  "source_git_blob_sha": "005825278ffef13a1260c53059614560a73da9e6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tickdb-market-data",
+  "description": "TickDB 统一实时行情数据 API。使用此 skill 获取外汇、贵金属、指数、美股、港股、A股、加密货币的实时和历史行情数据。 触发场景： - 实时行情查询（\"BTC现在多少钱\"、\"黄金价格\"、\"特斯拉股价\"、\"美元兑日元汇率\"） - K线与技术分析（\"帮我查K线\"、\"BTC小时线\"、\"AAPL日K\"、\"画个蜡烛图\"） - 市场深度与成交（\"买卖盘\"、\"订单簿\"、\"最近成交记录\"） - 股票基本面（\"腾讯市值多少\"、\"苹果市盈率\"、\"茅台股息率\"、\"公司信息\"） - 资金流向（\"主力资金流入\"、\"大单流向\"、\"北向资金\"） - 市场指标（\"换手率\"、\"振幅\"、\"量比\"、\"年初至今涨幅\"） - 分时走势（\"今天分时图\"、\"当日走势\"、\"盘中分钟数据\"） - 产品搜索（\"支持哪些币种\"、\"有哪些港股\"、\"能查什么外汇\"） - API Key 相关（\"API Key怎么申请\"、\"在哪里注册\"、\"怎么获取key\"、\"我没有key\"） - 用户返回401或1001错误时，提示检查或重新申请API Key 常用查询快捷入口： - 📈 实时价格：BTCUSDT / XAUUSD / AAPL.US / 700.HK / 000001.SZ - 📊 K线数据：任意品种 + 周期（1m/5m/15m/1h/4h/1d/1w） - 💰 资金流向：港股/美股/A股个股资金流入流出 - 📋 股票信息：美股/港股/A股基本面数据",
+  "sha256": "d35c99eb6c70b8ab734a89be580a5af795b21ebc25c8976d46d359f2d1580f08",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/tickdb-market-data/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tickdb-market-data/_meta.json",
+      "sha256": "52b8d656e8d7792c3b80acb5cbd2e7dc783b67ad938a7ef283f7bc620cca8705",
+      "source_git_blob_sha": "3804652545839d5f3523434643348b30ae10c97c",
+      "source_git_mode": "100644",
+      "bytes": 302
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

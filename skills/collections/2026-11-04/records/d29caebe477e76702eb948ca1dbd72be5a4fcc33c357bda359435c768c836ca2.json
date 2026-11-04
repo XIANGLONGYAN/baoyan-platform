@@ -1,0 +1,59 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/issue-fields-migration/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/issue-fields-migration/SKILL.md",
+  "source_path": "skills/issue-fields-migration/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T18:12:32.294784+00:00",
+  "source_git_blob_sha": "8a41b8f8e4f8b0d167cbc63ce93ba1670b3aa10e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "issue-fields-migration",
+  "description": "Bulk-migrate metadata to GitHub issue fields from two sources: repo labels (e.g. priority labels to a Priority field) and Project V2 fields. Use when users say \"migrate my labels to issue fields\", \"migrate project fields to issue fields\", \"convert labels to issue fields\", \"copy project field values to issue fields\", or ask about adopting issue fields. Issue fields are org-level typed metadata (single select, text, number, date) that replace label-based workarounds with structured, searchable, cross-repo fields.",
+  "sha256": "a1538bbbb18f528fe3655534984a3be110c3411b4c10786507365982d8f5d950",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/issue-fields-migration/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/issue-fields-migration/references/issue-fields-api.md",
+      "sha256": "8180ec9e51e65ac054b539f35648feeb1c9dbdfd6e2a312e1a3e16476a7dc5f5",
+      "source_git_blob_sha": "c9a9a093b89192747a56f3b37d090a1610dbed3f",
+      "source_git_mode": "100644",
+      "bytes": 3333
+    },
+    {
+      "source_path": "skills/issue-fields-migration/references/labels-api.md",
+      "sha256": "f3cc6afe3df9e5cf036dd4b869c4ae66c66541c77835d1d0d16838b49563e4dc",
+      "source_git_blob_sha": "433a3bceed078e1695b9de35638f5ac6f033be23",
+      "source_git_mode": "100644",
+      "bytes": 2164
+    },
+    {
+      "source_path": "skills/issue-fields-migration/references/projects-api.md",
+      "sha256": "743bf2cff4130f105636fbfc9392cc4ee858159714cd3d497feadf97e2cbc2d8",
+      "source_git_blob_sha": "a00b80477e3ef11a8d0afa8f60e0706830d940d1",
+      "source_git_mode": "100644",
+      "bytes": 3443
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,95 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/tencent-survey/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/tencent-survey/SKILL.md",
+  "source_path": "skills/tencent-survey/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:34:56.222364+00:00",
+  "source_git_blob_sha": "6484cd6950f84d6bbfc4273d23f794fa5c0f363f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openakita/skills@tencent-survey",
+  "description": "Tencent Survey (wj.qq.com) online survey platform skill. Supports survey creation, question management, answer collection, and data export. Use when user mentions surveys, questionnaires, forms, polls, exams, or assessments.",
+  "sha256": "e793e732333223f31a093c95b1417709084dcd0584b532c768a4bbbb1e013817",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/tencent-survey/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tencent-survey/agents/openai.yaml",
+      "sha256": "0bea9c1e0e20ffe77be5cef1072cd3dc0965b789d27a423c8fd846149d17b804",
+      "source_git_blob_sha": "41e3a6c3d60f0a34cc6a5f08508fdfea6d01714b",
+      "source_git_mode": "100644",
+      "bytes": 403
+    },
+    {
+      "source_path": "skills/tencent-survey/references/auth.md",
+      "sha256": "cf8aeed357653a887c8aacb4e86c9805e4b498e8f9bea1e4232c0a4a543b7d18",
+      "source_git_blob_sha": "8a2b4e7e42d16ef11d48f2c26a1de469d9b46f7e",
+      "source_git_mode": "100644",
+      "bytes": 3626
+    },
+    {
+      "source_path": "skills/tencent-survey/references/create_survey.md",
+      "sha256": "f19c3b5ff49b232e2e08badb6053c3bd14ee62539c76d0e1caf09f43dbf723fe",
+      "source_git_blob_sha": "f80c832bfad5ed75b95f53c1702b8ce82edd1cd7",
+      "source_git_mode": "100644",
+      "bytes": 13549
+    },
+    {
+      "source_path": "skills/tencent-survey/references/get_survey.md",
+      "sha256": "13b401920b65dcc03f3b9a93ffd0c54a5d112f19d05925d45dfe44eabb7b3f89",
+      "source_git_blob_sha": "1c568ea0e170fe8c7045343454b110b8d716ee5d",
+      "source_git_mode": "100644",
+      "bytes": 7437
+    },
+    {
+      "source_path": "skills/tencent-survey/references/list_answers.md",
+      "sha256": "db7d96661d5f2c62b709ee2c2a752b0da3b8585acf32d1d74ad90d9633dc62d0",
+      "source_git_blob_sha": "73b3801a089ff97d3b3bc8eeb370bcdcac29de82",
+      "source_git_mode": "100644",
+      "bytes": 8554
+    },
+    {
+      "source_path": "skills/tencent-survey/references/update_question.md",
+      "sha256": "8694b7020e92897e5951ca9711b55eef0e88bcd16be11caf5fddc3811fcb1424",
+      "source_git_blob_sha": "94f1e40685713f2df4116419ce54bdfcc726571c",
+      "source_git_mode": "100644",
+      "bytes": 5971
+    },
+    {
+      "source_path": "skills/tencent-survey/scripts/setup.sh",
+      "sha256": "901fd596d8a55bf6d5f3e0415366cbc58acaba04b8fa5d64b5193896fb2b0722",
+      "source_git_blob_sha": "34c7a25b895f7bd687a37a82dfd4ecfe9a1ca113",
+      "source_git_mode": "100644",
+      "bytes": 23130
+    },
+    {
+      "source_path": "skills/tencent-survey/scripts/survey_auth.py",
+      "sha256": "e519d2932dccf52c8b1fd45723f5ced9e77761c179ea67389f54ade0402a3daf",
+      "source_git_blob_sha": "9bdccf9fa4ea459917eab3c58da23e5a08ddb49c",
+      "source_git_mode": "100644",
+      "bytes": 3544
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

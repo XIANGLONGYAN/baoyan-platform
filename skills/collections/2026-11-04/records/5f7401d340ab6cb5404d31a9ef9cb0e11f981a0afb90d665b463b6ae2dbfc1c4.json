@@ -1,0 +1,150 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-medical-report/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-medical-report/SKILL.md",
+  "source_path": "skills/doubao-medical-report/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:17:52.161049+00:00",
+  "source_git_blob_sha": "6c19a7e61769737058771f2b5201be15d90ff854",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "doubao-medical-report",
+  "description": "必须在用户需要医学报告解读时使用。包括：用户上传体检报告、检验报告、检查单、化验单、血常规/尿常规/生化/肝肾功能/血脂血糖等检验检查图片、照片、截图、PDF、文档、表格或文件；用户只发报告图片/附件且没有文字说明；用户说“帮我看看”“看下这个报告”“这个结果正常吗”“有什么问题”“报告怎么解读”；用户表达体检报告解读、医院报告解读、影像/超声/CT/MRI/内镜/病理报告解读等需求。用于梳理报告内容，解释异常指标和检查发现，识别需要关注的风险信号，并给出就医沟通、复查随访、观察监测和生活方式管理建议。",
+  "sha256": "2d552ef47c6e070c1c8194d74b68847e944cc9f6d7f26febec3334cf9062cf27",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-medical-report/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-medical-report/agents/doubao.yaml",
+      "sha256": "856a14eccc20c9ef032998620fe3675856fd4da030efb1fb668274724d346fc8",
+      "source_git_blob_sha": "70856410d5e0b1b6d21516804a8c80b828a4a720",
+      "source_git_mode": "100644",
+      "bytes": 388
+    },
+    {
+      "source_path": "skills/doubao-medical-report/assets/feishu-doc-template.xml",
+      "sha256": "133bed535f69bf67e96ebb54373adfc36980d8b41dc6ed09da588cced081d8a7",
+      "source_git_blob_sha": "0c6c7f7fa20d9dd7c0c4918550fc978591985370",
+      "source_git_mode": "100644",
+      "bytes": 3524
+    },
+    {
+      "source_path": "skills/doubao-medical-report/references/core-workflow.md",
+      "sha256": "05af5986069bb8158e5b930b1c5634b19d408e1140ff88e98f8ea63dd60c21e8",
+      "source_git_blob_sha": "edc09b5cdfc73b2610c8fd17b97f33cca1f7a9e7",
+      "source_git_mode": "100644",
+      "bytes": 13419
+    },
+    {
+      "source_path": "skills/doubao-medical-report/references/data-contract.md",
+      "sha256": "256a041891cbba14351d52218d6336778409a1afe7e1a37c8a89db7a767cd7f1",
+      "source_git_blob_sha": "20be0bd6c4ce81f37bb8ddb5da89d3e384ded0bf",
+      "source_git_mode": "100644",
+      "bytes": 5124
+    },
+    {
+      "source_path": "skills/doubao-medical-report/references/management-plan.md",
+      "sha256": "d39fe66d889ddd28ad440d9eef3281bdea1f89f6cc92dc20cc4a18c535bc0743",
+      "source_git_blob_sha": "687996f5118fa3136fe754811242503985af50e4",
+      "source_git_mode": "100644",
+      "bytes": 3589
+    },
+    {
+      "source_path": "skills/doubao-medical-report/references/medical-reasoning.md",
+      "sha256": "ff69b26eb0e7a459f4e7be8484ec34a6da4b5f1b9ba769e25d83ead399140105",
+      "source_git_blob_sha": "db2ffaaf036527660de4e55b457c037c008db7e8",
+      "source_git_mode": "100644",
+      "bytes": 5988
+    },
+    {
+      "source_path": "skills/doubao-medical-report/references/qa-checklist.md",
+      "sha256": "8ed409660aac363a66204a7f228dc27b1d3f9094b4b8410ea14fb168d82106a6",
+      "source_git_blob_sha": "f00902bab9e2d427469e8f0d6bfe7fa45a7089b8",
+      "source_git_mode": "100644",
+      "bytes": 7610
+    },
+    {
+      "source_path": "skills/doubao-medical-report/references/report-structure.md",
+      "sha256": "91bcf62abf1842cb1308ca55059397d6d044bd8127003f66d4695405b3c76eca",
+      "source_git_blob_sha": "70803105142259461402d2630d8d067ca751208f",
+      "source_git_mode": "100644",
+      "bytes": 15576
+    },
+    {
+      "source_path": "skills/doubao-medical-report/references/source-quality-and-links.md",
+      "sha256": "acb26554324feeafef8d70ee932bf8ba83d08ed80dfbd00b7f22a8a9b773536c",
+      "source_git_blob_sha": "fc9ea79081e5db7089711501aa8f73fcae437008",
+      "source_git_mode": "100644",
+      "bytes": 2762
+    },
+    {
+      "source_path": "skills/doubao-medical-report/references/trend-analysis.md",
+      "sha256": "fd9c2bd3564d1487553841cfcba0f65c8ab4ebcb1dabf1e88cf5be9af441dc3d",
+      "source_git_blob_sha": "0ab1ead51fab4e03ff9b51d3f2bbcf6cd238c7f8",
+      "source_git_mode": "100644",
+      "bytes": 2139
+    },
+    {
+      "source_path": "skills/doubao-medical-report/references/visualization-and-charts.md",
+      "sha256": "7d1a6fd8f63a100dea943fafac49645852af013eb09e8191aae9feb217f3ca38",
+      "source_git_blob_sha": "4f7e799a676371d0496d26fa348130a875242cbf",
+      "source_git_mode": "100644",
+      "bytes": 7046
+    },
+    {
+      "source_path": "skills/doubao-medical-report/scripts/build-health-chart-blocks.js",
+      "sha256": "129ef8ca04bc78000e10e5a43b67378d3e9e78c983f77462af871c0da0917686",
+      "source_git_blob_sha": "1edad10099a60474bfe8fe23541af3cb72536f16",
+      "source_git_mode": "100644",
+      "bytes": 2308
+    },
+    {
+      "source_path": "skills/doubao-medical-report/scripts/check-reference-links.js",
+      "sha256": "cf68a9f6100e26dd3fbdb9b4e030fcc162763a040270bdac55b7b00c675c4287",
+      "source_git_blob_sha": "9e573bae48fb5f75020dfede92195c80cf6f9656",
+      "source_git_mode": "100644",
+      "bytes": 2407
+    },
+    {
+      "source_path": "skills/doubao-medical-report/scripts/prepare-health-chart-blocks.js",
+      "sha256": "229e69ea73a8b6a0435dd031bf15cc64a5912c40709849a29aa597fdb072c63f",
+      "source_git_blob_sha": "d8ea16598063062da7bf2ebd2944f2a2323e908e",
+      "source_git_mode": "100644",
+      "bytes": 7908
+    },
+    {
+      "source_path": "skills/doubao-medical-report/scripts/trend-utils.js",
+      "sha256": "ad9562e446a81683f218f9e7fea20d857ec52ef81fd4670709df494f4e6fb45d",
+      "source_git_blob_sha": "884e444f19eb5fb6d2536379c6ebd2b1ca6e79ef",
+      "source_git_mode": "100644",
+      "bytes": 1723
+    },
+    {
+      "source_path": "skills/doubao-medical-report/scripts/validate-feishu-doc-draft.js",
+      "sha256": "d696016d76a11ff224df5cb7b56e3db2ccab3318f80c985dc7097cd48629aded",
+      "source_git_blob_sha": "098e5f510e64c39fb55d924cb352e37f08fbbe2a",
+      "source_git_mode": "100644",
+      "bytes": 7449
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

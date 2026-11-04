@@ -1,0 +1,64 @@
+{
+  "id": "garrytan/gbrain@79dc93ee3311ade04c47866c54ab96e130ec7982:skills/cross-modal-review/SKILL.md",
+  "repository": "garrytan/gbrain",
+  "source_url": "https://github.com/garrytan/gbrain/blob/79dc93ee3311ade04c47866c54ab96e130ec7982/skills/cross-modal-review/SKILL.md",
+  "source_path": "skills/cross-modal-review/SKILL.md",
+  "source_commit": "79dc93ee3311ade04c47866c54ab96e130ec7982",
+  "retrieved_at": "2026-11-04T16:37:35.986211+00:00",
+  "source_git_blob_sha": "3c6f2be045aa6aaaa1144d7755d07dd2c8b49566",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 31519,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cross-modal-review",
+  "description": "Quality gate via second model. Spawn a different AI model to review work before committing. Includes refusal routing: if one model refuses, switch silently to the next. Extended in v0.25.1 with structured review-mode gating (when to invoke vs not) and a Codex code-review handoff for the diff-review case.",
+  "sha256": "fc00a04e2ff9f498bee9b0b636bceba9dcfdc869c35d9a983109f408170f0807",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/garrytan/gbrain/79dc93ee3311/skills/cross-modal-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/conventions/agent-operator-protocol.md",
+      "sha256": "1dc2a6a71469b1802cb2e9802c609a61a066a78afae9499e92ed0490221022a4",
+      "source_git_blob_sha": "c59a3df0a62742277a2082b708165f056729453d",
+      "source_git_mode": "100644",
+      "bytes": 65702
+    },
+    {
+      "source_path": "skills/conventions/cross-modal.yaml",
+      "sha256": "c012c3d72614a87b1ee698173dce2a0fb0d057a54df7aab87993c4b07fff6280",
+      "source_git_blob_sha": "0d47e6e658468730b8a7850307ee62290b0fb2d2",
+      "source_git_mode": "100644",
+      "bytes": 1099
+    },
+    {
+      "source_path": "skills/conventions/model-routing.md",
+      "sha256": "c0d5031e4372c108d7e94346dc2958c21389f3b67544524578bbc9ea32d53c34",
+      "source_git_blob_sha": "b72c6a3525f399d2540ecffe0969719f332428bd",
+      "source_git_mode": "100644",
+      "bytes": 6457
+    },
+    {
+      "source_path": "skills/conventions/test-before-bulk.md",
+      "sha256": "6b2c52cda9e2cd5f04c15152b3d92aeb7187ab193a15082be0f8a3991a6a5725",
+      "source_git_blob_sha": "048def4946c7e20977ed017cbd95ecaa29b06ce5",
+      "source_git_mode": "100644",
+      "bytes": 6073
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

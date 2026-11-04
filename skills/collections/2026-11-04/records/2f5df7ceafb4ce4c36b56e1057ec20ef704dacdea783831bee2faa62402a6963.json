@@ -1,0 +1,68 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/social-science-workflow/alterlab-ssci-orchestrator/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/social-science-workflow/alterlab-ssci-orchestrator/SKILL.md",
+  "source_path": "skills/social-science-workflow/alterlab-ssci-orchestrator/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:55:58.611363+00:00",
+  "source_git_blob_sha": "1c1a4bc70f75cad31fe85c973007efd7d3b59914",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-ssci-orchestrator",
+  "description": "Coordinates a social-science study through the stage-gated methods pipeline — question then design-gate then measurement-gate then sampling-gate then the right analysis module then inference-gate then reporting — holding a single YAML Design Passport that each gate reads and appends, and enforcing gate order with PASS / WARN / BLOCK semantics (design-gate and inference-gate are fail-closed). It is thin: it routes and holds the artifact, it does not run analysis itself. Use when a researcher describes a whole social-science study end to end, asks to run the methods pipeline or a full methodology review, or wants the design-to-inference workflow coordinated rather than a single step. For a single stage trigger that gate directly (alterlab-ssci-design-gate, -measurement-gate, -sampling-gate, -inference-gate); for multi-agent execution mechanics see alterlab-workflow-orchestration. Part of the AlterLab Academic Skills suite.",
+  "sha256": "93b563c0c30bf60caf3d01f153686c0114e4fe3ab9fbc111e977481fb9e61430",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/social-science-workflow/alterlab-ssci-orchestrator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/social-science-workflow/alterlab-ssci-orchestrator/evals/evals.json",
+      "sha256": "8853876acaddf3c48c76e00636fe29c370085a788f43d24fa2e64d34f0c06d9b",
+      "source_git_blob_sha": "e76f3c5b18e6a2cee2b8022ae4ff601c33f8ea5f",
+      "source_git_mode": "100644",
+      "bytes": 3659
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-ssci-orchestrator/evals/fixtures/study_protocol.md",
+      "sha256": "3b03d6b0d5706abf89012234196fa8d454b2fcee6e76cbd25e09d078a85b8aa5",
+      "source_git_blob_sha": "23b4e9b093db698dc6c4c8b38932a7547424267a",
+      "source_git_mode": "100644",
+      "bytes": 1115
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-ssci-orchestrator/references/pipeline_contract.md",
+      "sha256": "5a06c3435461201e560b4f08cfc7499c555599f63c2f41b8dfb73c5898d13f2d",
+      "source_git_blob_sha": "bea979394324f50cc858c6bc608e90389e75d434",
+      "source_git_mode": "100644",
+      "bytes": 6344
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-ssci-orchestrator/scripts/passport.py",
+      "sha256": "3456c96d5e54ca75d7e7ff998f33faca34644d990f31a02036b6a1ad203b019f",
+      "source_git_blob_sha": "c7745b6b14807ae2a129f75c0737dee53934330f",
+      "source_git_mode": "100644",
+      "bytes": 4623
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

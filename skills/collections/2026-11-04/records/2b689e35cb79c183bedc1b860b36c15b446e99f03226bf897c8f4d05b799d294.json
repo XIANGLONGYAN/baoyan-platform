@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-communication/results-writeup/SKILL.md",
   "source_path": "skills/research-communication/results-writeup/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:44.409895+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.192215+00:00",
+  "source_git_blob_sha": "618557b4ba41d596361be8a77237065910ffb89c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:44.409895+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "results-writeup",
-  "description": "Turn verified research findings into clear, calibrated scientific writing — paper sections (Results, Experiments, Discussion), lab notes, technical reports, and grant progress reports. Use this skill whenever the user has run experiments or analysis and wants help writing them up, including casual phrasings like \"draft the results section\", \"write up these numbers\", \"turn my notebook into a paper section\", or \"summarize what we found\". Also use when the user shares logs, tables, or a notebook and asks for prose. For reviewer-by-reviewer rebuttal strategy, use reviewer-response-strategist instead. The skill's main job is preventing confident-sounding overclaims and hallucinated numbers in scientific text.",
+  "description": "Turn verified research findings into clear, calibrated scientific writing — paper sections (Results, Experiments, Discussion), lab notes",
   "sha256": "0d5aa0bb2177e35048709c1f4708cd5ca5f4e60978c0386f0a75c44307f84fc2",
   "candidate_categories": [
     "information",
@@ -33,5 +42,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

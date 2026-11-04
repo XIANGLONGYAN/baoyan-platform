@@ -1,0 +1,194 @@
+{
+  "id": "alibaba-quark-scanking/alibaba-quark-scanking-skills@2855bebe4da7457feb8f403b60eb0ded20c9d5f5:skills/yescan-transoffice-universal/SKILL.md",
+  "repository": "alibaba-quark-scanking/alibaba-quark-scanking-skills",
+  "source_url": "https://github.com/alibaba-quark-scanking/alibaba-quark-scanking-skills/blob/2855bebe4da7457feb8f403b60eb0ded20c9d5f5/skills/yescan-transoffice-universal/SKILL.md",
+  "source_path": "skills/yescan-transoffice-universal/SKILL.md",
+  "source_commit": "2855bebe4da7457feb8f403b60eb0ded20c9d5f5",
+  "retrieved_at": "2026-11-04T18:32:24.389985+00:00",
+  "source_git_blob_sha": "4a05bfb7c3c32eb6602908ed53f27e59593e6d78",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "yescan-transoffice-universal",
+  "description": "当用户需要将图片、截图或扫描件转换为 Office 文档（Word/Excel）或 PDF 时，使用此技能。适用于包含复杂表格、合同或图文混排内容的图片或扫描件，可尽量还原原始版式并生成可编辑文档。本技能由夸克扫描王提供转换支持。即使用户未明确提到格式转换，只要用户的需求涉及将图片内容转换为可编辑文档（如 .docx、.xlsx 或 .pdf），也应触发此技能。请勿用于提取纯文本或识别文字内容、图像增强处理或从零创建文档",
+  "sha256": "fb37bf7e328b8cb29ab14f536555dbd2ae59b046fbcbe2e1f4452e2db0031a4d",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/yescan-transoffice-universal/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "skills/yescan-transoffice-universal/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alibaba-quark-scanking/alibaba-quark-scanking-skills/2855bebe4da7/skills/yescan-transoffice-universal/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/yescan-transoffice-universal/LICENSE",
+      "sha256": "bdf2922e0279317dfbe3137ed3f8d473f7892428b5f7963c76b419b9d7852f86",
+      "source_git_blob_sha": "6edf27704711fbc6335e32b782376b6b26871960",
+      "source_git_mode": "100644",
+      "bytes": 1079
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/README.md",
+      "sha256": "b9c6b3904bff9b5210eca17e0129cccbc6d4b2d6705164df2bef09c4b83e3ed0",
+      "source_git_blob_sha": "90a985865ecbdbb042778a6b23b93f039ff067d8",
+      "source_git_mode": "100644",
+      "bytes": 2797
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/README.zh-CN.md",
+      "sha256": "5ace265f7c486829f761c3a2535d3b7c784fe360d427d90016997315290a895b",
+      "source_git_blob_sha": "b93901069c3b50bc1535a002204af4f4b7cc552d",
+      "source_git_mode": "100644",
+      "bytes": 3238
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/SECURITY.md",
+      "sha256": "8fdfc434b9589b0409d33efe137a8a4fa8ba7ae2dc1fe98c72522a114c1b18de",
+      "source_git_blob_sha": "aecde2656c9475b0d5f414174a525341bdb03d72",
+      "source_git_mode": "100644",
+      "bytes": 2466
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/assets/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/examples/excel-example.md",
+      "sha256": "d91d76f450b8388ba7550426373695da288a63b623ca30bcbd243e9db01420e7",
+      "source_git_blob_sha": "d9f7e3c8d62a7c58e1194fa21e8d8534a7fde910",
+      "source_git_mode": "100644",
+      "bytes": 1270
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/examples/pdf-example.md",
+      "sha256": "1cf7e9259e83af5220f9563c301ec5ad056f60b1957608d4237b935fa8f49172",
+      "source_git_blob_sha": "5ed658c253bd9a9ab1001ae49296c2186ace84e9",
+      "source_git_mode": "100644",
+      "bytes": 1410
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/examples/word-example.md",
+      "sha256": "443a7dda709be7a9e8a11ebc18f8d46597376176984802f2ed65f2fbfaba2926",
+      "source_git_blob_sha": "d4449658e89539e0cb8eacff2d56ea4e589884a8",
+      "source_git_mode": "100644",
+      "bytes": 1358
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/references/implementation.md",
+      "sha256": "db884334fa159b61c4c488247dae6168e90cd8502953ae8796c7b591aac51e02",
+      "source_git_blob_sha": "6df78a3c4b0399f4aa68f4ede1a7ef59d12ba916",
+      "source_git_mode": "100644",
+      "bytes": 2611
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/references/privacy.md",
+      "sha256": "87bd19b11e1ae9a5104421152407adef9938d95dadbf383b6191d018c09cb81c",
+      "source_git_blob_sha": "5bf702cc9d8346edc120580f08b4565ee6d12c2a",
+      "source_git_mode": "100644",
+      "bytes": 2933
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/references/troubleshooting.md",
+      "sha256": "9d9cb925ec9fb0f5ff9f10d1d11573bc725f6762e3d9e6270831ec09dcab9639",
+      "source_git_blob_sha": "74e2322519b8c728d355db350bc0fe7ae363eee8",
+      "source_git_mode": "100644",
+      "bytes": 1707
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/common/__init__.py",
+      "sha256": "0abca0115f9514102dee0ed4e41bf76fbdf3c118c350e892af396d03d4a7a02e",
+      "source_git_blob_sha": "bf0673c3fba9c15c49f7faff4df5300827eb141a",
+      "source_git_mode": "100644",
+      "bytes": 2348
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/common/constants.py",
+      "sha256": "2c557e1adafc1473a2236f854523d7177fdf37a1a72fa651971a9276f3257923",
+      "source_git_blob_sha": "3fc109d12fe864ff7eeeeccb525f1f76b3756349",
+      "source_git_mode": "100644",
+      "bytes": 447
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/common/file_saver.py",
+      "sha256": "789b8a9d9d0afb8cf92e5441a632b4f9a942ee9f67ef6fdafe53ce745eae5bda",
+      "source_git_blob_sha": "1e8fa85f15701e8d78cfbd378f298e731779b9d4",
+      "source_git_mode": "100644",
+      "bytes": 9618
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/common/messages.py",
+      "sha256": "b1f263836c4c08480e01cff4b5b312860596157c94b084977ab6432fe49ddba6",
+      "source_git_blob_sha": "ba90f7da64d65b3000e1221f62e05d94c6fc9ad0",
+      "source_git_mode": "100644",
+      "bytes": 978
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/common/ocr_client.py",
+      "sha256": "9c44c20f6dfca2ab539fe5b380ed27dabe4ddc70b93f2b45865aabe519c761f2",
+      "source_git_blob_sha": "654679c256d9fba2f0b904cf03d986497b0a732c",
+      "source_git_mode": "100644",
+      "bytes": 8836
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/common/result_handlers.py",
+      "sha256": "5648bd2718394b0c296248181db83e5965504b43e0611fae817d9740cb9c3f2d",
+      "source_git_blob_sha": "ad06cbbe4d64dd46ed61ced8dc7be78e72dc0753",
+      "source_git_mode": "100644",
+      "bytes": 4683
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/common/runner.py",
+      "sha256": "25b85ae8dc1ea573d16a58014b8c07d029bca7fb717c0a6b34b8b7d3300bd9c8",
+      "source_git_blob_sha": "ff421010622147f58dd48006a5d863ac878f7d08",
+      "source_git_mode": "100644",
+      "bytes": 3750
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/common/scene_configs.py",
+      "sha256": "fec3d12facffdcf0b95115bb88da1572de955ada4f958232a3b7a0f0cafc9241",
+      "source_git_blob_sha": "68573f57256924f7b039268f84c58a62f6a96238",
+      "source_git_mode": "100644",
+      "bytes": 3555
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/common/settings.py",
+      "sha256": "b3828e2f2095fc64c9c0e5f59b625b698e819b2de026a540f9c48a487276aa6e",
+      "source_git_blob_sha": "43c85d5bd003476b19790d39605227ef8436edec",
+      "source_git_mode": "100644",
+      "bytes": 876
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/common/validators.py",
+      "sha256": "a900058cfa32953310923474f9b5b8b61e82416400bbb8d1243527f296c59f70",
+      "source_git_blob_sha": "38fbc03c618a9f0751031e1a48deaa203dd6b447",
+      "source_git_mode": "100644",
+      "bytes": 1943
+    },
+    {
+      "source_path": "skills/yescan-transoffice-universal/scripts/scan.py",
+      "sha256": "e4a2becd03a9d41852fd5dc33f36fd652ade466a781c610f4e466947483e8ea0",
+      "source_git_blob_sha": "a8ce85e2bcbc9aebd6c322ed3d65bf02e296ed23",
+      "source_git_mode": "100644",
+      "bytes": 214
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

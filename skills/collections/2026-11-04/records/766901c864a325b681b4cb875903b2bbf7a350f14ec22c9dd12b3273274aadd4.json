@@ -1,0 +1,110 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:research-ops/product-research/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/research-ops/product-research/SKILL.md",
+  "source_path": "research-ops/product-research/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:34:00.786400+00:00",
+  "source_git_blob_sha": "af9379afd4ad736dd0e7a137f58558bc9f20d1db",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "product-research",
+  "description": "Continuous product discovery research operations — picking the method that fits the question, recruiting and screening participants, building interview guides, and scoring evidence into insights. Use when planning or running discovery.",
+  "sha256": "763accbdbc85ce8d194c6ec0138a78b9668f17bec19c716ff1995fb6bb269980",
+  "candidate_categories": [
+    "information",
+    "interview",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/research-ops/product-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "research-ops/product-research/assets/interview-guide-template.md",
+      "sha256": "3bc6ca3fb0990f2621b77583a0ec959982a4a1bd427c8d138f07ef1f6ef6fbe9",
+      "source_git_blob_sha": "aba160e0d944560149b3761836a9800a01e06f5c",
+      "source_git_mode": "100644",
+      "bytes": 4755
+    },
+    {
+      "source_path": "research-ops/product-research/assets/sample_evidence.json",
+      "sha256": "9887f79b0c0221431a892174211f2100d05aa2c69da1bda28cbebba6c4c58bbc",
+      "source_git_blob_sha": "ebb1c9133c6adee95b673ac6a5349b4155599b51",
+      "source_git_mode": "100644",
+      "bytes": 2862
+    },
+    {
+      "source_path": "research-ops/product-research/assets/sample_research_question.json",
+      "sha256": "320d4a0d3c603bee511ef8221d5d101e9cf1ae6950dc5d6869a227810d0dcb39",
+      "source_git_blob_sha": "a9f3160c14b661f933b0e9d5d460fcda79730ba8",
+      "source_git_mode": "100644",
+      "bytes": 394
+    },
+    {
+      "source_path": "research-ops/product-research/assets/sample_screener.json",
+      "sha256": "e187101e8cac978550e92e97462a48849829ab5e916f26ed7d7116bec46ff1db",
+      "source_git_blob_sha": "918a0ccbbe7eaebe7525d0f8c33ce54ad0f1fd3e",
+      "source_git_mode": "100644",
+      "bytes": 2410
+    },
+    {
+      "source_path": "research-ops/product-research/references/interview-craft.md",
+      "sha256": "941cecc50cac0774245a5f74bdbe5bf0bac35659e70f6393d6f4ff6c31201428",
+      "source_git_blob_sha": "9070eae9b140f194f2933c7499d4f0386c3acf79",
+      "source_git_mode": "100644",
+      "bytes": 17533
+    },
+    {
+      "source_path": "research-ops/product-research/references/method-selection-guide.md",
+      "sha256": "8c9c8845590e73761eceee8a0062dd723014931c01a0e6c107a468958747024a",
+      "source_git_blob_sha": "d3d34e36e22713bbd8c0509776b0e6c47dc83e39",
+      "source_git_mode": "100644",
+      "bytes": 17080
+    },
+    {
+      "source_path": "research-ops/product-research/scripts/insight_confidence_scorer.py",
+      "sha256": "73d504f3c8061bf1d1b6b88c06bbf15b254bfb18636757a274b8ed4738df3f03",
+      "source_git_blob_sha": "5b740b4832f203ba7432f42438b1c2306cd7593a",
+      "source_git_mode": "100644",
+      "bytes": 10153
+    },
+    {
+      "source_path": "research-ops/product-research/scripts/method_recommender.py",
+      "sha256": "ac56b6f0715660974f8786bcaf7c81ed6e15c5d9b9060edbecaf1d3ebb5419d2",
+      "source_git_blob_sha": "48ad9e0653de0a81ceec2170187c1d18bb8165b3",
+      "source_git_mode": "100644",
+      "bytes": 11954
+    },
+    {
+      "source_path": "research-ops/product-research/scripts/screener_validator.py",
+      "sha256": "4fc917a0363635a9e234d79023eae6e4e26405e073944f03e11f53be9911eb04",
+      "source_git_blob_sha": "2c5b4b942ad1f59295505c2681eebcae748f32f1",
+      "source_git_mode": "100644",
+      "bytes": 12565
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

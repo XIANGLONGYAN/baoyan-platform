@@ -1,0 +1,64 @@
+{
+  "id": "smartworldarafath/REA_Skill@6642a0c74e0a7c3c98c823e2746d29c9cedbc7d0:.agents/skills/context-and-decisions/SKILL.md",
+  "repository": "smartworldarafath/REA_Skill",
+  "source_url": "https://github.com/smartworldarafath/REA_Skill/blob/6642a0c74e0a7c3c98c823e2746d29c9cedbc7d0/.agents/skills/context-and-decisions/SKILL.md",
+  "source_path": ".agents/skills/context-and-decisions/SKILL.md",
+  "source_commit": "6642a0c74e0a7c3c98c823e2746d29c9cedbc7d0",
+  "retrieved_at": "2026-11-04T16:31:08.515016+00:00",
+  "source_git_blob_sha": "552845e810fd290d712d5074b819bd510223e935",
+  "source_git_mode": "100644",
+  "stars_at_collection": 5,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "context-and-decisions",
+  "description": "Govern stable domain context with a narrowly scoped CONTEXT.md when needed, and route hard-to-reverse decisions to ECC's existing architecture-decision-records skill. Use when domain terms require repeated explanation, one term has multiple meanings, unclear language causes module-boundary mistakes, or domain semantics must remain separate from architecture decisions.",
+  "sha256": "b48edce72b47828fed94d7836237566e1b46f464050a799728b0cb7e41f11267",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": ".agents/skills/context-and-decisions/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/smartworldarafath/REA_Skill/6642a0c74e0a/.agents/skills/context-and-decisions/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/context-and-decisions/LICENSE",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "source_git_blob_sha": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
+      "source_git_mode": "100644",
+      "bytes": 1068
+    },
+    {
+      "source_path": ".agents/skills/context-and-decisions/agents/openai.yaml",
+      "sha256": "6058402767aa7ecd39825c833002d368f9573927e615336378900e30bdb9cc60",
+      "source_git_blob_sha": "e8b650e63f881a6208332ca581a3906491641069",
+      "source_git_mode": "100644",
+      "bytes": 313
+    },
+    {
+      "source_path": ".agents/skills/context-and-decisions/references/source.md",
+      "sha256": "8ccc04835bd5992a9fff2f8a8aa3a06d2d3a1403c510c13883da56c35fd7f06e",
+      "source_git_blob_sha": "70f18267c3d9f1a19191aaf6996ecede8ea4b85a",
+      "source_git_mode": "100644",
+      "bytes": 770
+    },
+    {
+      "source_path": ".agents/skills/context-and-decisions/templates/context.example.md",
+      "sha256": "97218e527f3b86be7423276409dd04c342c47a845df02da78ef4bbae8e02198b",
+      "source_git_blob_sha": "df22552b8f689a9d81e3ca93334ef8743c62b483",
+      "source_git_mode": "100644",
+      "bytes": 1402
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

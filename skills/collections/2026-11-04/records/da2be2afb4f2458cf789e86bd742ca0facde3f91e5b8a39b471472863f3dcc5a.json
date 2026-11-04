@@ -1,0 +1,156 @@
+{
+  "id": "ShZhao27208/Aut_Sci_Write@357766f90bd42f4f982d054be55c687c27202f22:skills/sci-extract/SKILL.md",
+  "repository": "ShZhao27208/Aut_Sci_Write",
+  "source_url": "https://github.com/ShZhao27208/Aut_Sci_Write/blob/357766f90bd42f4f982d054be55c687c27202f22/skills/sci-extract/SKILL.md",
+  "source_path": "skills/sci-extract/SKILL.md",
+  "source_commit": "357766f90bd42f4f982d054be55c687c27202f22",
+  "retrieved_at": "2026-11-04T16:08:59.394050+00:00",
+  "source_git_blob_sha": "981b6c6442f0f24e3668c9957770dace39dcc6b3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 215,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:推免 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/LICENSE",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/LICENSE",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:24:52.136789+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "sci-extract",
+  "description": "Read an academic paper end to end and extract professional research insights, figures, metadata, and critique. Use this skill whenever the user shares a scientific paper, review paper, survey paper, systematic review, meta-analysis, scoping review, arXiv link, DOI, PDF, or pasted paper text and asks to read, summarize, analyze, extract, digest, review, critique, or explain it. For original research papers, produce a modified Heilmeier analysis. For review literature, produce a field-map extraction covering scope, taxonomy, evidence quality, consensus, controversies, gaps, and future directions. Do NOT use this skill for non-academic articles, blog posts, or news.",
+  "sha256": "f0f21b25693a396ee5b97c97e3e97e913caa82419e2d77e67a281f6b13504df4",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/ShZhao27208/Aut_Sci_Write/357766f90bd4/skills/sci-extract/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/sci-extract/README.md",
+      "sha256": "2338d664df31f639de9e52f78bd351626953c87d257ef4ba7a62960ae7caf201",
+      "source_git_blob_sha": "77d066abdbdfa912e06fc451dbf3aa4ae53e5b0d",
+      "source_git_mode": "100644",
+      "bytes": 5271
+    },
+    {
+      "source_path": "skills/sci-extract/_meta.json",
+      "sha256": "6f1381952b94caedff8103f32f5542b8dc98eca22b7938534f2835595312360a",
+      "source_git_blob_sha": "c96222c9c412158b02e805f573af2c648ab0c399",
+      "source_git_mode": "100644",
+      "bytes": 395
+    },
+    {
+      "source_path": "skills/sci-extract/extract_core_insights.py",
+      "sha256": "704dd82d582d2042f0fb6a92b011613072bf23803c4ba3f56ae0163b00584a16",
+      "source_git_blob_sha": "13ffc2bd3786e390f4b1b8e6a5aab585cf575606",
+      "source_git_mode": "100644",
+      "bytes": 37230
+    },
+    {
+      "source_path": "skills/sci-extract/harvest_paper.py",
+      "sha256": "c6339e30bdf69c266a3fcde65bd58949f29f09405824cd4e315080b259e32385",
+      "source_git_blob_sha": "53b3af02ae7857e7db902fe33d170560c7deb6eb",
+      "source_git_mode": "100644",
+      "bytes": 14071
+    },
+    {
+      "source_path": "skills/sci-extract/harvester/__init__.py",
+      "sha256": "37f9f35549e779937645a67c121fdc6f5d0d04fb5e9061df09354389e4df0844",
+      "source_git_blob_sha": "0f72640f9d58421a8d5078944e41ca3c4f1e0a7c",
+      "source_git_mode": "100644",
+      "bytes": 477
+    },
+    {
+      "source_path": "skills/sci-extract/harvester/env.py",
+      "sha256": "bfa8d05ccee4c1c19ed1b3061811a726a6dccd0b6911b2dc3de9cdd33d5569e4",
+      "source_git_blob_sha": "a009f523a8fb798e490384398783b80d9ee0a23b",
+      "source_git_mode": "100644",
+      "bytes": 3124
+    },
+    {
+      "source_path": "skills/sci-extract/harvester/figures.py",
+      "sha256": "b0db5a118f710bde00b35d931d2d9398a4826262e95b488b28cb3fe72c9b75bf",
+      "source_git_blob_sha": "9ff766e0e7b7715ceeb13f5d024ab9455b987535",
+      "source_git_mode": "100644",
+      "bytes": 9466
+    },
+    {
+      "source_path": "skills/sci-extract/harvester/fulltext.py",
+      "sha256": "7f36fee48b57d389a701ea190732d590531a292c9f5a464cd650a27849b9f698",
+      "source_git_blob_sha": "6fcb3e3769c386a3843dc010afb074c621dfc6aa",
+      "source_git_mode": "100644",
+      "bytes": 8287
+    },
+    {
+      "source_path": "skills/sci-extract/harvester/http.py",
+      "sha256": "3d008c7887731425ac60e5ba304e53129864c3c5b41e4ddba3821c50482878ad",
+      "source_git_blob_sha": "89a504ecbb01592966e89f161cedf2072d0d75f5",
+      "source_git_mode": "100644",
+      "bytes": 5464
+    },
+    {
+      "source_path": "skills/sci-extract/harvester/identify.py",
+      "sha256": "2e4252707b784fae701017875a52a95c2f6696bfbd3496050b2d1da6cd4c16c3",
+      "source_git_blob_sha": "e2e87d5bdfb794e8797c4727a82bffe7b7f70096",
+      "source_git_mode": "100644",
+      "bytes": 4436
+    },
+    {
+      "source_path": "skills/sci-extract/harvester/jats.py",
+      "sha256": "093b47d5ce4ae241a8d198fe3b94d10001e1ecaef0669e50691ce33b2d825662",
+      "source_git_blob_sha": "84607ea1985e8aa196e749a7f9ec7d3130a8133c",
+      "source_git_mode": "100644",
+      "bytes": 19397
+    },
+    {
+      "source_path": "skills/sci-extract/harvester/metadata.py",
+      "sha256": "51956a9059faed9edcaece3f43017e4732d1f6fc5eef95c32fd70162c864fb49",
+      "source_git_blob_sha": "e1ff1741e7e2d998cda6e976a3a05fabab4368fd",
+      "source_git_mode": "100644",
+      "bytes": 41649
+    },
+    {
+      "source_path": "skills/sci-extract/harvester/oa_package.py",
+      "sha256": "3eea8ec7633fa8ff44dad6707a319296c841991cdb1e1b454f6efdee3effa17a",
+      "source_git_blob_sha": "51056e7947f88ab160b238847dd952a0383c17e2",
+      "source_git_mode": "100644",
+      "bytes": 6431
+    },
+    {
+      "source_path": "skills/sci-extract/harvester/render.py",
+      "sha256": "a2a06c4289f6ba09d59d1122e2898f86c9aba5888e47dbc29e6dcb44f7241ef8",
+      "source_git_blob_sha": "3ddf094eed03c27461eaff2004ecd2be5d8fac6d",
+      "source_git_mode": "100644",
+      "bytes": 31648
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

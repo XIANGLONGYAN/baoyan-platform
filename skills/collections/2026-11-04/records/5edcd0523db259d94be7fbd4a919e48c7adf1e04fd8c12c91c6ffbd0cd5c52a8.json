@@ -1,0 +1,344 @@
+{
+  "id": "handsomestWei/patent-disclosure-skill@9c1a3a051e867681ac25680eb606cdffd988fc2b:skills/patent-map/SKILL.md",
+  "repository": "handsomestWei/patent-disclosure-skill",
+  "source_url": "https://github.com/handsomestWei/patent-disclosure-skill/blob/9c1a3a051e867681ac25680eb606cdffd988fc2b/skills/patent-map/SKILL.md",
+  "source_path": "skills/patent-map/SKILL.md",
+  "source_commit": "9c1a3a051e867681ac25680eb606cdffd988fc2b",
+  "retrieved_at": "2026-11-04T16:36:20.877002+00:00",
+  "source_git_blob_sha": "6bd263b56d06d025dbd05263e8bd2f85a2b533d6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 12891,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:35:06.426915+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "patent-map",
+  "description": "专利地图：基于通俗解读已入库的 Obsidian 案例，点名后打开五种图。地形按 bge-small-zh 向量摊开。",
+  "sha256": "031e6176cfcddd69a54654c8cc9618e0c47ba1b6313c7f924f3595412abc21ec",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/handsomestWei/patent-disclosure-skill/9c1a3a051e86/skills/patent-map/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/patent-map/README.md",
+      "sha256": "94b2b2f6682a38e50a7d116fbc9ce3a9ddb048d9f457a0fbfbb5a318a0ef2f10",
+      "source_git_blob_sha": "088a0967a0d60bb78223833fd29837a3fc22dc85",
+      "source_git_mode": "100644",
+      "bytes": 1287
+    },
+    {
+      "source_path": "skills/patent-map/data/ipc_subclasses_2026.01.csv",
+      "sha256": "51daf0043f5bdbf6d1b7b2ab438451a7b5840c9ab32075fefc5f2f611372bcdb",
+      "source_git_blob_sha": "66e6cf44c9328256c97f636014dce7b3c16f3751",
+      "source_git_mode": "100644",
+      "bytes": 88101
+    },
+    {
+      "source_path": "skills/patent-map/prompts/guardrails.md",
+      "sha256": "a32e02ed1e92fdefebe58743139510ee0b6a546f92115b99ab8caf2977157b03",
+      "source_git_blob_sha": "97834e8a837f093de961e554f83766f1f5299936",
+      "source_git_mode": "100644",
+      "bytes": 2019
+    },
+    {
+      "source_path": "skills/patent-map/prompts/intake.md",
+      "sha256": "879af5fdbd7af4226b12ea2f01bb3d0e976ae88d49c56fb5c64641f524cc4fbe",
+      "source_git_blob_sha": "85baeec59837bc28c8095c457464da83b1953674",
+      "source_git_mode": "100644",
+      "bytes": 910
+    },
+    {
+      "source_path": "skills/patent-map/tests/test_map.py",
+      "sha256": "73bd69fcf298e356eeebf810d7c3b844f4811382bc6a178013470943add32a91",
+      "source_git_blob_sha": "a73daccbb8c4c705488032e64d19b64eca50eda7",
+      "source_git_mode": "100644",
+      "bytes": 14431
+    },
+    {
+      "source_path": "skills/patent-map/tools/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/patent-map/tools/embed_layout.py",
+      "sha256": "b5e38c747d30b1aa72dacd434d2a7d5f45fafc296cb8d71813872c6379493c76",
+      "source_git_blob_sha": "4e6fb2f89f9642a0c5834c6d242fecdcee6de3c1",
+      "source_git_mode": "100644",
+      "bytes": 7606
+    },
+    {
+      "source_path": "skills/patent-map/tools/ensure_model.py",
+      "sha256": "b014b1eb1c8ac2b002742c316ce571a8bdf64faab24791c63eb33e2ed76a0613",
+      "source_git_blob_sha": "c79915fa53e7a3d2a3790b5d704c6c157d384e80",
+      "source_git_mode": "100644",
+      "bytes": 396
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/README.md",
+      "sha256": "8042fa20cd1810c55b4461c428fbeb5fd0663c9499c1f11a41c0ac4220d682c7",
+      "source_git_blob_sha": "45ccccab78a453b014d79139b7292904ce99b0c7",
+      "source_git_mode": "100644",
+      "bytes": 2253
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/__init__.py",
+      "sha256": "f058b20f8f1624b3a9ad507c20287d68b412b9ccbbdf973b279250efd1edef70",
+      "source_git_blob_sha": "477a90c24ac27ec125339e4095e9b9949a35bc6c",
+      "source_git_mode": "100644",
+      "bytes": 67
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/__main__.py",
+      "sha256": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+      "source_git_blob_sha": "bfdcd0c1158dff4fcc25157b317419f0a89dd33f",
+      "source_git_mode": "100644",
+      "bytes": 79
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/build.py",
+      "sha256": "ac5070b4b4a552190c378d21fc6d9426d51cb9eaaa1f122f2d2d457631a4ddf0",
+      "source_git_blob_sha": "acb2d0ad0a45f1fb772631dddf534f641c77e509",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/cli.py",
+      "sha256": "4218b0275a5d17be73babb5c24ef44a3158465807df50e6ca9a0a8ca2a5a983d",
+      "source_git_blob_sha": "2aa8a1d7b8f8b1ad2bd6144271485520a1dc1658",
+      "source_git_mode": "100644",
+      "bytes": 2031
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/config.py",
+      "sha256": "9f5bb094fa54a3453d1c03adcc0fcd5ca7bdacf0d377556529b722de6cd9118d",
+      "source_git_blob_sha": "b21c1e5649f9a46961698795b35a00e19a2fe1de",
+      "source_git_mode": "100644",
+      "bytes": 2786
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/download.py",
+      "sha256": "063fb61c04932f1433be548c138e175c63529c4ca16cd8378bb42c8ce1c5e480",
+      "source_git_blob_sha": "838ede9de9d39455040c4181683c9b7666c64566",
+      "source_git_mode": "100644",
+      "bytes": 5838
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/emit.py",
+      "sha256": "c0cfdac18df6286430b2f6f475f67cb6f2ffc3b3b4f54f3c807e4ba20a0fcf05",
+      "source_git_blob_sha": "2322f3e65eb65afed184d3cce1df7eaa8c4a7660",
+      "source_git_mode": "100644",
+      "bytes": 860
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/parse.py",
+      "sha256": "6a52929fe9ef1954aee0f046d5b79ed5b08bd942339848fe1457232e011bc2ae",
+      "source_git_blob_sha": "25bfd28dccbd209bc8d3c68382421153384857fc",
+      "source_git_mode": "100644",
+      "bytes": 5617
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/requirements.txt",
+      "sha256": "e9ebd943fb2f1b5c64a97ed96f2b6ea5cda8f4032d04b215a4a8c2d525e5f042",
+      "source_git_blob_sha": "d8562a9214527112d5b377a12fbdc478ca30eb52",
+      "source_git_mode": "100644",
+      "bytes": 110
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/testdata/sample_en_scheme.xml",
+      "sha256": "d0984f86320ce4e9a0da8e5e0ca14d2d543a4d45b5db4eeff8f8598ff1921373",
+      "source_git_blob_sha": "be1d72728f4e362f39ebe3cf09129c1b8a93b23b",
+      "source_git_mode": "100644",
+      "bytes": 756
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_scheme/testdata/sample_ipcpub.json",
+      "sha256": "8e076d1bc4209db84c90986bf21aedfd9c1506dce11806d965efefb95237526c",
+      "source_git_blob_sha": "9aec9c012129b83d205ba6bb5cc86d2c76d6cfe8",
+      "source_git_mode": "100644",
+      "bytes": 122
+    },
+    {
+      "source_path": "skills/patent-map/tools/ipc_titles.py",
+      "sha256": "4a2fff8c6d5f3715d11d7fc61e2cd1643cebb5933df019fc59604a51dadb8af9",
+      "source_git_blob_sha": "fbe1b3f512759ea7b8ad0e0b2f4cf7de7a1a85b7",
+      "source_git_mode": "100644",
+      "bytes": 2085
+    },
+    {
+      "source_path": "skills/patent-map/tools/map_cache.py",
+      "sha256": "91b1912586ccf9f7e262a420a8231705bb158c5f9cc5d74bc234d908afbed6b2",
+      "source_git_blob_sha": "ca380ad8d8768f1115d30b327657bf9931faa29b",
+      "source_git_mode": "100644",
+      "bytes": 6087
+    },
+    {
+      "source_path": "skills/patent-map/tools/model_store.py",
+      "sha256": "ad7d7187ed47249f92a0230bdfcf11fdb7d1659b7a00878c01f4265bdf26d9c4",
+      "source_git_blob_sha": "ad3c6fd6437e48f09b6496307183d64044fce114",
+      "source_git_mode": "100644",
+      "bytes": 15288
+    },
+    {
+      "source_path": "skills/patent-map/tools/requirements.txt",
+      "sha256": "ebba494f735e9a4a488e024b903f5be79626fe4eeca2a6286e1a116fd7655599",
+      "source_git_blob_sha": "28044fde5101e089179f28b7ee2ea5549104c4ed",
+      "source_git_mode": "100644",
+      "bytes": 175
+    },
+    {
+      "source_path": "skills/patent-map/tools/serve_map.py",
+      "sha256": "1e8d3985842dd31022075e0bb0011cbb28b787315b34859e7b672c1f02083324",
+      "source_git_blob_sha": "96652bcabf63af943d87b792f04235c59c3115a7",
+      "source_git_mode": "100644",
+      "bytes": 6781
+    },
+    {
+      "source_path": "skills/patent-map/tools/vault_index.py",
+      "sha256": "21832143397aa6df5d9ba4d5510f0952f620cef005a7a848f3a200d322154ce0",
+      "source_git_blob_sha": "28916d385f6c14f2e7efb8310cba9fdb1a23e09a",
+      "source_git_mode": "100644",
+      "bytes": 15697
+    },
+    {
+      "source_path": "skills/patent-map/web/index.html",
+      "sha256": "85eb1fdd8b83a03803f34b596b3ff24c8bbc7bb95bfe7f09de50616c3cf08abb",
+      "source_git_blob_sha": "2036831544c0881cde931ac6321cfba985aeaebf",
+      "source_git_mode": "100644",
+      "bytes": 5146
+    },
+    {
+      "source_path": "skills/patent-map/web/js/app.js",
+      "sha256": "0b99932b79d990382f62969e3e10a2cf82029eb9b967368f3028d9250afeaf7b",
+      "source_git_blob_sha": "3ebd2bed5091c2effdfdbf654fbf60973dcbafb3",
+      "source_git_mode": "100644",
+      "bytes": 1905
+    },
+    {
+      "source_path": "skills/patent-map/web/js/camera.js",
+      "sha256": "4d310454d70a94e4ebf6573777819463bd7728ce3da276cacf524de2a69c7fdb",
+      "source_git_blob_sha": "b717cef8cf4d035100bfb5d3827c2674845cd7f5",
+      "source_git_mode": "100644",
+      "bytes": 8792
+    },
+    {
+      "source_path": "skills/patent-map/web/js/chrome.js",
+      "sha256": "cd7b00916b3ef2db5836e643c07b325a07b8604539de52102bd34843ece6c068",
+      "source_git_blob_sha": "dec53b423f4c870a29fbe384d1eb3bf07d202593",
+      "source_git_mode": "100644",
+      "bytes": 3331
+    },
+    {
+      "source_path": "skills/patent-map/web/js/core.js",
+      "sha256": "5e7e6282d9f231f9d55e1237abaa5de8cf9e574f149a79e13853f588c490713b",
+      "source_git_blob_sha": "825fd695a9878e4569d2f78f055f623a1693cb35",
+      "source_git_mode": "100644",
+      "bytes": 6348
+    },
+    {
+      "source_path": "skills/patent-map/web/js/detail.js",
+      "sha256": "6a24e56b6667a2fad0f2924a7d71b38ff2022b85cbfbe805c54d4b9d61d89741",
+      "source_git_blob_sha": "189368b17ea49163cdb221228b410c818c3ed338",
+      "source_git_mode": "100644",
+      "bytes": 5457
+    },
+    {
+      "source_path": "skills/patent-map/web/js/layout.js",
+      "sha256": "eb5c26eebb7fe597aab3e6283e3695125c36d720bff2f8d1db384b5510f92556",
+      "source_git_blob_sha": "a31fd492b1d6d3698ec3441611e765f9cd06783a",
+      "source_git_mode": "100644",
+      "bytes": 6770
+    },
+    {
+      "source_path": "skills/patent-map/web/js/view-bubble.js",
+      "sha256": "d4a84546b068a9f4e8000f780ae6ef05dcab124cf33e6eb3344fc3ec8e762f04",
+      "source_git_blob_sha": "e424fbde8a3fd27f3e91aa253e5b762cb71b915e",
+      "source_git_mode": "100644",
+      "bytes": 5853
+    },
+    {
+      "source_path": "skills/patent-map/web/js/view-citation.js",
+      "sha256": "505ca03fda4a61020b1656faa4d275a6e50b6a0dbbc1dfcea01f961f942c4213",
+      "source_git_blob_sha": "06e05381e507d11f4620e0f4c474b8f6413cc64a",
+      "source_git_mode": "100644",
+      "bytes": 2733
+    },
+    {
+      "source_path": "skills/patent-map/web/js/view-dashboard.js",
+      "sha256": "74b0d1623bacf42add9718163f58deb3e85c5678b29d28973788d9f97403be87",
+      "source_git_blob_sha": "064df33e91e963038b38e3f66f1393ffb2ed1083",
+      "source_git_mode": "100644",
+      "bytes": 8318
+    },
+    {
+      "source_path": "skills/patent-map/web/js/view-matrix.js",
+      "sha256": "dd3a09f81db7a84ba5a207a424febe9d1c564d13944655e4d20c7fc7a0e9108d",
+      "source_git_blob_sha": "bcc7597666adcf1affc6cd0f0ab4d280c715b1d7",
+      "source_git_mode": "100644",
+      "bytes": 12932
+    },
+    {
+      "source_path": "skills/patent-map/web/js/view-terrain.js",
+      "sha256": "1d5db63df201467540b787d4ee7f44e318451b8893112a3a4fca1bb8f65e0e0a",
+      "source_git_blob_sha": "b37cf570fec1eadc69884cd4d4b7ae5192e47763",
+      "source_git_mode": "100644",
+      "bytes": 14313
+    },
+    {
+      "source_path": "skills/patent-map/web/styles.css",
+      "sha256": "7647f5881afb575fcb8c1e89912ca2615e38d59e3406207e79cabce0ba8dc074",
+      "source_git_blob_sha": "a876fbd5179f55672f09c2708fbfb63726afcea0",
+      "source_git_mode": "100644",
+      "bytes": 10708
+    },
+    {
+      "source_path": "skills/patent-map/web/terrain3d.js",
+      "sha256": "6c607ae1e00ed8c67e04b1d87339b6f8c59a014842eb78bcd7ea2e697f859913",
+      "source_git_blob_sha": "1a223fa8a4bc8d7642894a0c221c0682055e2fe1",
+      "source_git_mode": "100644",
+      "bytes": 10500
+    },
+    {
+      "source_path": "skills/patent-map/web/vendor/README.txt",
+      "sha256": "ffebc8e91681ead807f9d34f7d7d8e816cd53486aa29ee6a91dedb20363dbcf2",
+      "source_git_blob_sha": "9a0a93fb3d5f86d4c752c2b84b3f8e100ede6e40",
+      "source_git_mode": "100644",
+      "bytes": 129
+    },
+    {
+      "source_path": "skills/patent-map/web/vendor/THREE_LICENSE",
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "source_git_blob_sha": "d33709fbf00f10b928bae20baf72a5c6da92d03a",
+      "source_git_mode": "100644",
+      "bytes": 1081
+    },
+    {
+      "source_path": "skills/patent-map/web/vendor/three.module.min.js",
+      "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "source_git_blob_sha": "282d1087068fab752a7e59b65aaa61c8b0a4be8c",
+      "source_git_mode": "100644",
+      "bytes": 691648
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

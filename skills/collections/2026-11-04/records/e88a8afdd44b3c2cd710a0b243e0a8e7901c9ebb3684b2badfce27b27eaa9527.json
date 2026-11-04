@@ -1,0 +1,116 @@
+{
+  "id": "ZLHad/agent-skills@d1af98cecf6ed14a69e402e0ede6fa93681206bb:claude-code-skills/knowledge-base-manager/SKILL.md",
+  "repository": "ZLHad/agent-skills",
+  "source_url": "https://github.com/ZLHad/agent-skills/blob/d1af98cecf6ed14a69e402e0ede6fa93681206bb/claude-code-skills/knowledge-base-manager/SKILL.md",
+  "source_path": "claude-code-skills/knowledge-base-manager/SKILL.md",
+  "source_commit": "d1af98cecf6ed14a69e402e0ede6fa93681206bb",
+  "retrieved_at": "2026-11-04T16:11:09.495869+00:00",
+  "source_git_blob_sha": "5b0f82909c4b1038ef96b5312e980b570214a61a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge-base-manager",
+  "description": "智能管理和整理本地知识库文档。扫描、分析、整合由conversation-knowledge-extractor生成的知识库文件，生成结构化索引、专题整理报告、进步追踪分析。支持增量/全量整理，按日期范围筛选。重点处理学术写作和学术探讨内容（生成错误手册、模式库、思维框架库），同时支持其他类型文档的基础整理。触发词：\"整理知识库\"、\"管理本地知识\"、\"生成学习报告\"、\"更新知识索引\"等。",
+  "sha256": "6a60fda1773ae7f35e2ad1878697689539aa0e61fff623ac9090aaee41812ffb",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ZLHad/agent-skills/d1af98cecf6e/claude-code-skills/knowledge-base-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/README.md",
+      "sha256": "2dea3d3b900be675d8279285bd3b330cd41ddad77bc1bd658cabc3d590f5a19b",
+      "source_git_blob_sha": "e6b8973c475d42e2e89756f46662e5bbf36a8ba4",
+      "source_git_mode": "100644",
+      "bytes": 2774
+    },
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/references/academic-discussion-analysis.md",
+      "sha256": "fc1215f5196810bc172406577369bcb00b2d8aefcb65f565a8fdc69f964182ee",
+      "source_git_blob_sha": "ca4ec6a7eaa428c4f27cb185bc2ae37a06291a19",
+      "source_git_mode": "100644",
+      "bytes": 10057
+    },
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/references/academic-writing-analysis.md",
+      "sha256": "2ccbeb1b72de56e292e968253ade883c27a1e62a3952672c4a459af1088be3fc",
+      "source_git_blob_sha": "bd3199df5b1cf556f2b5d00dda8becea54b82a22",
+      "source_git_mode": "100644",
+      "bytes": 6524
+    },
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/references/academic-writing-workflow.md",
+      "sha256": "40085a0bb367b42c57cbec05b84feb2ef0c66343e165b2f9c94583f03988dda3",
+      "source_git_blob_sha": "b917b9401cedf86dadbbcb6581cac18ceeb405b3",
+      "source_git_mode": "100644",
+      "bytes": 2210
+    },
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/references/output-file-specs.md",
+      "sha256": "34e642fba5a98f6e762354483d53641f8e9acc35bb43d0b60a92214ed9e306e3",
+      "source_git_blob_sha": "879d099944d30827c017f8da78d4ab8c2ccfc352",
+      "source_git_mode": "100644",
+      "bytes": 1201
+    },
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/references/quality-assurance.md",
+      "sha256": "00a177ee52086cedac8859568da7ec3fb06ec00eb04c2a8181845e386994f513",
+      "source_git_blob_sha": "7ef50fda5c84273c80041723bbd0484d0e695c6a",
+      "source_git_mode": "100644",
+      "bytes": 803
+    },
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/references/smart-features.md",
+      "sha256": "b980ee483cebcb06e1ec0cc93f006d2a5c67e921f1d60d7c7cf3a8148c2faca6",
+      "source_git_blob_sha": "1967cb93299daadc569f00c13de0305132da1453",
+      "source_git_mode": "100644",
+      "bytes": 1058
+    },
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/templates/index-templates.md",
+      "sha256": "b9d29d7fc26e81e2eb49dbb1f9b5fc8fad59c59fbb7df24fa891229fe512892b",
+      "source_git_blob_sha": "d2827c510b6a75fd1cc5c216b68d4699a95a031b",
+      "source_git_mode": "100644",
+      "bytes": 8235
+    },
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/templates/organizing-report-template.md",
+      "sha256": "059b8e9f2499a05662190cc1a701b171bb54bcc2c96c7f93fe664e60545021a4",
+      "source_git_blob_sha": "98eb312592f799d215b6c7b51e229072e0962b46",
+      "source_git_mode": "100644",
+      "bytes": 8240
+    },
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/templates/specialized-docs-templates.md",
+      "sha256": "02fbf7f9a2566106d4653894b59e5e770c5b0d5d0918323612176bc9de9274a7",
+      "source_git_blob_sha": "d3eb0ae95cba37b46643f76d134222a1d50a5c76",
+      "source_git_mode": "100644",
+      "bytes": 12563
+    },
+    {
+      "source_path": "claude-code-skills/knowledge-base-manager/templates/writing-errors-handbook-template.md",
+      "sha256": "5eda340c38fdfe9d823497e8c30dd4fe5456086520675a833a1d463b749e09b2",
+      "source_git_blob_sha": "edce26ace6347768bcd7b1e5d2f129d258f4294b",
+      "source_git_mode": "100644",
+      "bytes": 8438
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

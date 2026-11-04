@@ -1,0 +1,61 @@
+{
+  "id": "anthropics/claude-for-legal@4a6c651889c97cc9140580363c73e0eb17379c2b:corporate-legal/skills/tabular-review/SKILL.md",
+  "repository": "anthropics/claude-for-legal",
+  "source_url": "https://github.com/anthropics/claude-for-legal/blob/4a6c651889c97cc9140580363c73e0eb17379c2b/corporate-legal/skills/tabular-review/SKILL.md",
+  "source_path": "corporate-legal/skills/tabular-review/SKILL.md",
+  "source_commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+  "retrieved_at": "2026-11-04T15:54:45.024897+00:00",
+  "source_git_blob_sha": "4f5c6fc452aa803cb7adc5b1eef9a1f04fdb208a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9893,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tabular-review",
+  "description": "Tabular review — one row per document, one column per data point, every cell cited to source. Built for M&A diligence (\"review these 200 target contracts for change-of-control, assignment, and MAC clauses\") but works for any batch review that needs a spreadsheet out the other end. Use when user says \"tabular review\", \"review grid\", \"build a grid\", \"extract these fields from these contracts\", \"review these documents for X, Y, Z\", \"give me a spreadsheet of\", \"batch review\", or points at a folder of documents and asks to compare them.",
+  "sha256": "529e3745cc982cdd2e55cc988c1c460a1051757e418ce980f29337c578cd3465",
+  "candidate_categories": [
+    "profile",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/anthropics/claude-for-legal/4a6c651889c9/corporate-legal/skills/tabular-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "corporate-legal/skills/tabular-review/references/excel-output.md",
+      "sha256": "f0cb8a224671a61da08f4b5a82c563359cfcf220b1e42707471607f7d0a0caae",
+      "source_git_blob_sha": "1c0e4aebaebbb938229a65ff8488e37e3de5ce94",
+      "source_git_mode": "100644",
+      "bytes": 3285
+    },
+    {
+      "source_path": "corporate-legal/skills/tabular-review/references/gsheets-output.md",
+      "sha256": "301ede954f7e2715cdc0f1a9248c4f16c8ebc3bd652a73ec3e75131f213aecf8",
+      "source_git_blob_sha": "06527c1c35d02be9bcd94505d48e344b416db85c",
+      "source_git_mode": "100644",
+      "bytes": 4915
+    },
+    {
+      "source_path": "corporate-legal/skills/tabular-review/references/ma-diligence-columns.md",
+      "sha256": "fe254ecdd6ccd48040873c44dd6666b03b207cc900de5a83e60a19365a9de97a",
+      "source_git_blob_sha": "6ebf6cfdb00db3fd75de4a308630d43751e11240",
+      "source_git_mode": "100644",
+      "bytes": 5673
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

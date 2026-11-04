@@ -1,0 +1,86 @@
+{
+  "id": "JimLiu/baoyu-skills@5792c7dc8d09a28d6969e8970166c5eb090ce6ad:skills/baoyu-format-markdown/SKILL.md",
+  "repository": "JimLiu/baoyu-skills",
+  "source_url": "https://github.com/JimLiu/baoyu-skills/blob/5792c7dc8d09a28d6969e8970166c5eb090ce6ad/skills/baoyu-format-markdown/SKILL.md",
+  "source_path": "skills/baoyu-format-markdown/SKILL.md",
+  "source_commit": "5792c7dc8d09a28d6969e8970166c5eb090ce6ad",
+  "retrieved_at": "2026-11-04T18:32:50.199240+00:00",
+  "source_git_blob_sha": "919c4d86a0fbc85e4f1d5cf327d42efd1cf58b1f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 27273,
+  "discovery_origins": [
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "baoyu-format-markdown",
+  "description": "Formats plain text or markdown files with frontmatter, titles, summaries, headings, bold, lists, and code blocks. Use when user asks to \"format markdown\", \"beautify article\", \"add formatting\", or improve article layout. Outputs to {filename}-formatted.md.",
+  "sha256": "bb16cc7eee1ff3f70d825bc7b720e6ad99818fb5557413539ec42af0f2354350",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/JimLiu/baoyu-skills/5792c7dc8d09/skills/baoyu-format-markdown/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/baoyu-format-markdown/references/title-formulas.md",
+      "sha256": "a384ca0b247b7b370365975d996375972ef50dbb97c2813a9496f5b17253d2a9",
+      "source_git_blob_sha": "b76b1532ee1ba3567759a20924ffc143922f215b",
+      "source_git_mode": "100644",
+      "bytes": 2756
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/autocorrect.ts",
+      "sha256": "dd26a4547d268d08efc733491e73f72924e61e40b92bc01dc664fc3d3c4d2cb8",
+      "source_git_blob_sha": "bb8a6291ea97f25654bddf8b8abb095abf9b2c66",
+      "source_git_mode": "100644",
+      "bytes": 352
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/bun.lock",
+      "sha256": "a58ac638d12995f767bc061cacbd9459aa8339f2253f81d46bf2e5f082b637c9",
+      "source_git_blob_sha": "4096442b85346b069fed5ee3f68f530d1f3a6923",
+      "source_git_mode": "100644",
+      "bytes": 21258
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/main.ts",
+      "sha256": "56fb2abe0526487b9807f0b82a9bb397ec652fc286cacd5fd18e9e28bac7a46a",
+      "source_git_blob_sha": "a1f95248e21ff2fc592dc73234f8d9a1fd70b42f",
+      "source_git_mode": "100644",
+      "bytes": 4837
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/package-lock.json",
+      "sha256": "82f86c6467ef2fa733e44656f815db0507ed61838ee83eadf2f9df735a7dca6d",
+      "source_git_blob_sha": "90a69d6b68ee6f6fa1b451a1fa5b9db502240e7b",
+      "source_git_mode": "100644",
+      "bytes": 31859
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/package.json",
+      "sha256": "9d96dc9af382bcf88916d5643c1275cca394b8e9b18a436ea88dc5534329facc",
+      "source_git_blob_sha": "cfa5223154517732263ba98ac5bfb2e65db06119",
+      "source_git_mode": "100644",
+      "bytes": 275
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/quotes.ts",
+      "sha256": "4f60e5ab93de91033eac25718c3ed65db1bd6cb4c5aced41c38cebde055b7a42",
+      "source_git_blob_sha": "7b6837dd7dba074d7fdc732945d51651f4509f81",
+      "source_git_mode": "100644",
+      "bytes": 173
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,66 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/skills_for_claude_web/product_feature_tech_implement/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_for_claude_web/product_feature_tech_implement/SKILL.md",
+  "source_path": "skills/skills_for_claude_web/product_feature_tech_implement/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:38:59.366831+00:00",
+  "source_git_blob_sha": "37527dd613e59f1402176539bad4a06c9f278904",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "product-feature-tech-implement",
+  "description": "基于功能设计文档与现有源码，端到端实现一个产品功能：开发、代码 review、测试用例编写与执行， 循环迭代直到测试通过，最终产出用户手册与实现总结文档（保存到当前项目 markdown/ 目录）。 触发条件：用户提供了功能设计文档（PRD/设计文档/需求描述）+ 源码目录（或代码库路径）， 并希望\"实现这个功能\"、\"开发这个功能\"、\"把这个设计文档变成代码\"、\"做这个功能的开发+测试\"、 \"完整实现并测试\"、\"端到端开发\"，或明确要求按\"开发-review-测试\"循环推进直到测试通过。 也适用于需要额外运行环境的开发任务，例如 PostgreSQL/MySQL 等数据库插件开发 （可能需要编译、搭建实例、配置参数、初始化、跑测试）、需要启动服务进程才能测试的后端功能、 需要特定运行时环境的库或框架功能。 即使用户只是说\"帮我把这个功能做出来\"、\"按设计文档实现一下\"、\"这个功能开发完了麻烦测试一下\"， 但同时给出了设计文档和代码路径，也应使用本 skill。 本 skill 的核心是严格的\"开发 ⇄ Review\"循环 + \"测试者不预先看代码\"的盲测试原则， 因此当用户提到\"独立测试\"、\"测试不能看代码\"、\"先写测试用例再看代码\"、\"black-box 测试\"时， 也应优先使用本 skill。 不适用于：只是要求\"写一个脚本\"、\"改一行代码\"、\"快速修一个 bug\"等轻量级、 无需走完整开发-review-测试闭环的任务；也不适用于纯粹的代码评审（无需新开发功能） 或纯粹的测试用例编写（无设计文档、无需开发）这类单一环节请求—— 这些更适合直接处理而非套用本 skill 的完整闭环流程。",
+  "sha256": "1a6681ee95cd19c5084849f7c4789b67559ad82efb247ad30e34d35c55832be7",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_for_claude_web/product_feature_tech_implement/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills_for_claude_web/product_feature_tech_implement/agents/developer.md",
+      "sha256": "a3bfda58058c0be7435c72e5e4d29bb74f704dba5d5214425f7b43014b5393bd",
+      "source_git_blob_sha": "ef883f38ef357c43f769728086ebdbf8e3a83251",
+      "source_git_mode": "100644",
+      "bytes": 2864
+    },
+    {
+      "source_path": "skills/skills_for_claude_web/product_feature_tech_implement/agents/reviewer.md",
+      "sha256": "39210c4ff67a24c96048a1a428925aed0f6f79f91dbdfef5993a26f56af86874",
+      "source_git_blob_sha": "06c786f8f9b577eae74e866d09d3c1a3d895763a",
+      "source_git_mode": "100644",
+      "bytes": 3483
+    },
+    {
+      "source_path": "skills/skills_for_claude_web/product_feature_tech_implement/agents/tester.md",
+      "sha256": "94085f4d0b66053a20897ede697c36bf093e9afa9daca6f922b19c46474d3b77",
+      "source_git_blob_sha": "89e730d5804a10479e39bdff36b7c646ddd5167e",
+      "source_git_mode": "100644",
+      "bytes": 5191
+    },
+    {
+      "source_path": "skills/skills_for_claude_web/product_feature_tech_implement/references/postgres-extension.md",
+      "sha256": "11786a429c1fb1adcdb64b6a7a2f6a1825cc309ea36989701a0a3d77365e6203",
+      "source_git_blob_sha": "75c73ebf06cd9229322549a1e4d46ec3bebe920c",
+      "source_git_mode": "100644",
+      "bytes": 5082
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

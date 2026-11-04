@@ -1,0 +1,104 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/batch-effect-correction/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/batch-effect-correction/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T14:53:25.849194+00:00",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "batch-effect-correction",
+  "description": "Use when correcting batch effects in merged bulk expression matrices with sample-level batch metadata while preserving biological group structure and generating before-and-after QC plots. NOT for: single-cell integration, raw FASTQ processing, differential expression without batch labels, or datasets without biological groups.",
+  "sha256": "a2512af0a086ad222cb57f65a90694563ee7c7bc43400f3b346bc83ad681d25f",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/batch-effect-correction/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/eval_report_batch-effect-correction_result.json",
+      "sha256": "61a7030c5f4d5805d17dda06778aaa1fd0756596792ce228e19ed736fde93910"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/references/algorithm.md",
+      "sha256": "0c5504e4f9042c6bbb404f1e14ae88a6b2330e9818bfefc401efe887b160f6a6"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/references/cli-guide.md",
+      "sha256": "3a5bb68ba7249385e40058aa1f95661384a657d30d4a3f58a8857d8cc935fe47"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/references/troubleshooting.md",
+      "sha256": "64d342ab17cfc0a1f462098d72b80bb2075c30af1acaef36c82cacaf6ff3a553"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/scripts/functions.R",
+      "sha256": "4db4c6959b38a14c35908c4303be49cd7d2c9678d1cd6a662c498917a3f2808f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/scripts/input_functions.R",
+      "sha256": "bfd6c2a80ab102ca89fc608ebe7ae3a4b67c3fdd87cb8436b497e69490530726"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/scripts/main.R",
+      "sha256": "682bd7da780d92842d90b8f2f35da37615a58ed00807f5f96715a485b5a777ea"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/scripts/output_utils.R",
+      "sha256": "319f1a1ab6ef81240adc70bfbf794c67318e63018e57a5d43c806f715bdaa121"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/scripts/plotting.R",
+      "sha256": "4e6511f2fcf4ba7eba6ea39afba93c9ce09ee35340a26ee6da6a2a30a8be5f92"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/scripts/run_analysis.R",
+      "sha256": "de3b8af1d27ccfc9bb1321c9ad880eb9d6d18344b3f27453d7563497611ac74f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/scripts/utils.R",
+      "sha256": "39fa697e8df869023206b126cf1d8d817534291c681fafbe830f69db395c8924"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/tests/data/expression_matrix_merged.csv",
+      "sha256": "db4ef58e0fa4d9628a78f4cfc71ad61140153f095a9c3f2aca1762a223519b40"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/tests/data/sample_info.csv",
+      "sha256": "886e3a1a490f3d48c44fadde5bd13c13449e83a720d266373e0c6bd49822b1a2"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/tests/run_tests.R",
+      "sha256": "7aa128e4227f91d528172c4b1db7ef9ed3a16dd4127609231e223dad2f1365f8"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/tests/testthat/helper-load-scripts.R",
+      "sha256": "1cf017b0ae05c41ca69c71377891f0848b5886fbf6e4d6309d27bd30cae53815"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/tests/testthat/setup.R",
+      "sha256": "7c6d27a695227e7ba395c8d21e21e98a175a83802c8f85abfdf5681826298097"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/batch-effect-correction/tests/testthat/test-batch-correction.R",
+      "sha256": "c11b32ce90f9333b1cce3fbd5dea3209e2fe1c2cc514a2d036b230d8434c5c72"
+    }
+  ],
+  "source_git_blob_sha": "7701704c9482e8aa8df236688bf28432943a4056",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

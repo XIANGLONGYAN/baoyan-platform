@@ -1,0 +1,79 @@
+{
+  "id": "jaechang-hits/SciAgent-Skills@65d6ceb875e20b751ffb3a6d8ee19516558789e1:skills/scientific-computing/neb-irc-activation-energy/SKILL.md",
+  "repository": "jaechang-hits/SciAgent-Skills",
+  "source_url": "https://github.com/jaechang-hits/SciAgent-Skills/blob/65d6ceb875e20b751ffb3a6d8ee19516558789e1/skills/scientific-computing/neb-irc-activation-energy/SKILL.md",
+  "source_path": "skills/scientific-computing/neb-irc-activation-energy/SKILL.md",
+  "source_commit": "65d6ceb875e20b751ffb3a6d8ee19516558789e1",
+  "retrieved_at": "2026-11-04T18:31:49.243492+00:00",
+  "source_git_blob_sha": "b76e7e0d37318787aa2efe0da6d3e31a2a2ab2d0",
+  "source_git_mode": "100644",
+  "stars_at_collection": 385,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:citation management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "neb-irc-activation-energy",
+  "description": "NEB-IRC activation energy pipeline for reaction barriers using GFN2-xTB and pysisyphus. Optimize reactant and product geometries, run CI-NEB path search, optimize the transition state with a Hessian, verify with IRC (one imaginary mode, endpoints matching reactant/product, single NEB maximum), and report the electronic and Gibbs barriers. Use when you need a transition state, reaction barrier, activation energy, minimum energy path, or intrinsic reaction coordinate. Covers reactant/product atom-ordering pitfalls, feasibility sizing for single-core runs, and thermochemistry corrections. Renders an IRC energy-profile plot and an animated TS imaginary-mode HTML viewer. For 2D reaction scheme drawing use rdkit-chemdraw-cdxml.",
+  "sha256": "4e784b70340abb85c0f7a28602b5d5f08ae4fa527a85d06301e06479f758a208",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "CC-BY-4.0",
+  "path": "skills/collections/2026-11-04/sources/jaechang-hits/SciAgent-Skills/65d6ceb875e2/skills/scientific-computing/neb-irc-activation-energy/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scientific-computing/neb-irc-activation-energy/references/energetics.md",
+      "sha256": "9352b086456fb525fb3c016e5ca630d86a816b8e8275aaf950ffd3e45f496b64",
+      "source_git_blob_sha": "af1005e21dc90900009782577365e919c515c706",
+      "source_git_mode": "100644",
+      "bytes": 5557
+    },
+    {
+      "source_path": "skills/scientific-computing/neb-irc-activation-energy/references/feasibility.md",
+      "sha256": "53773d1aa97a8a2f68cd6c0fd761dc9a43ea3879e3e1e55ca2881a5f1c908eb6",
+      "source_git_blob_sha": "bb77e6e7580ce7521bb8d9f3d8443fb79e27584f",
+      "source_git_mode": "100644",
+      "bytes": 3597
+    },
+    {
+      "source_path": "skills/scientific-computing/neb-irc-activation-energy/scripts/check_result.py",
+      "sha256": "7ba6f20becadf6b862bb6e6bf810b77b8636a95697786cbf24faed88e646e1d6",
+      "source_git_blob_sha": "95747ba3a93775db109c6eea064f49468a55e245",
+      "source_git_mode": "100755",
+      "bytes": 6798
+    },
+    {
+      "source_path": "skills/scientific-computing/neb-irc-activation-energy/scripts/pipeline.yaml",
+      "sha256": "15eb8793caee5230b0549f4d2c133593acf35e7d02a13480e61f4a0dfe64c9f7",
+      "source_git_blob_sha": "a4733fc207251860c08dec243007f4c8bb395ca5",
+      "source_git_mode": "100644",
+      "bytes": 1462
+    },
+    {
+      "source_path": "skills/scientific-computing/neb-irc-activation-energy/scripts/plot_irc.py",
+      "sha256": "92b8ca007c2516f6dc1b60c21e5a051ca776d1e7d6348e135651c772c1fbe2f2",
+      "source_git_blob_sha": "cc3626023ad7a4d4f48e5fdd1b3b4192480a235f",
+      "source_git_mode": "100755",
+      "bytes": 7989
+    },
+    {
+      "source_path": "skills/scientific-computing/neb-irc-activation-energy/scripts/setup_env.sh",
+      "sha256": "1c7ee55f6796d170ba861b2cfa07da0c6043ea579c17b6492651ef2be06084d7",
+      "source_git_blob_sha": "fe928ee872b2d94feef49a764f0cb7786895b2e7",
+      "source_git_mode": "100755",
+      "bytes": 1979
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

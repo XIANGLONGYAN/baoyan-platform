@@ -1,0 +1,46 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:skills/specialized-skills/ec2-skills/setting-up-ec2-instance-profiles/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/skills/specialized-skills/ec2-skills/setting-up-ec2-instance-profiles/SKILL.md",
+  "source_path": "skills/specialized-skills/ec2-skills/setting-up-ec2-instance-profiles/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T16:06:10.479043+00:00",
+  "source_git_blob_sha": "ec2393df1dd231c8b2a4f222dccfc2df9898c17b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "setting-up-ec2-instance-profiles",
+  "description": "Configures EC2 instances to securely call AWS services by creating and attaching IAM roles via instance profiles, eliminating hardcoded credentials. Use when an EC2 instance needs permissions to access AWS services like S3, DynamoDB, SQS, or CloudWatch through temporary credentials.",
+  "sha256": "358dc23c545a55e200a4b52e78044646c657d63bd9221db2573924956e82fb3b",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/skills/specialized-skills/ec2-skills/setting-up-ec2-instance-profiles/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/specialized-skills/ec2-skills/setting-up-ec2-instance-profiles/references/ec2-instance-profile-setup.md",
+      "sha256": "2580712de9f720195451b340b0fb9660a90ff2983ba8f95155ca5390b43b7db5",
+      "source_git_blob_sha": "37659c231885ecdc3254d839a9afbf16e61568d3",
+      "source_git_mode": "100644",
+      "bytes": 33785
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

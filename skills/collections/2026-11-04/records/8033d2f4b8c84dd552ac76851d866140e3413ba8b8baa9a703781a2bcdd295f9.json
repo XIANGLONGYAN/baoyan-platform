@@ -1,0 +1,58 @@
+{
+  "id": "iflytek/iFly-Skills@b8f5d7d0bad672c7b12d161ab11cf1de53461e08:skills/iflytek-ocr-invoice/SKILL.md",
+  "repository": "iflytek/iFly-Skills",
+  "source_url": "https://github.com/iflytek/iFly-Skills/blob/b8f5d7d0bad672c7b12d161ab11cf1de53461e08/skills/iflytek-ocr-invoice/SKILL.md",
+  "source_path": "skills/iflytek-ocr-invoice/SKILL.md",
+  "source_commit": "b8f5d7d0bad672c7b12d161ab11cf1de53461e08",
+  "retrieved_at": "2026-11-04T15:45:00.462277+00:00",
+  "source_git_blob_sha": "7681b4055c321eb3dfc5fbee652b016e67902f2b",
+  "source_git_mode": "100644",
+  "stars_at_collection": 213,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:document understanding"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "iflytek-ocr-invoice",
+  "description": "Use when user asks to recognize invoices, extract receipt data, or OCR bills and tickets. Recognize and extract structured data from invoices, receipts, and bills using iFlytek OCR API (科大讯飞票据识别). Supports VAT invoices, taxi receipts, train tickets, toll invoices, medical bills, bank receipts, and more.",
+  "sha256": "784474349843d977b098fa1761dbcebf95b4ae76087a8a995cef6f29b783c1f5",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/iflytek/iFly-Skills/b8f5d7d0bad6/skills/iflytek-ocr-invoice/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/iflytek-ocr-invoice/README.md",
+      "sha256": "2d52704e6930fea7edd7d6d761f60331fb38adb5114d7f2f28353799427907f5",
+      "source_git_blob_sha": "0111d7e1da7cd56346a5aaae45a6440f99e87a6e",
+      "source_git_mode": "100644",
+      "bytes": 1933
+    },
+    {
+      "source_path": "skills/iflytek-ocr-invoice/_meta.json",
+      "sha256": "592a8617a79c69e55b5054a8e27eaabf7f007e454a0dbc5cdc698b184d778839",
+      "source_git_blob_sha": "3f03f2496a36bcac004c4e777ce3d09855fe9ff6",
+      "source_git_mode": "100644",
+      "bytes": 139
+    },
+    {
+      "source_path": "skills/iflytek-ocr-invoice/scripts/invoice.py",
+      "sha256": "4ae16099c3b94b0b9a6a1b5ea801fe7b7ca46d6e699af6258d6ee7cc52e6867e",
+      "source_git_blob_sha": "c7500b0f35d6525bce17de83333c7e55d57cfe2c",
+      "source_git_mode": "100644",
+      "bytes": 8752
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

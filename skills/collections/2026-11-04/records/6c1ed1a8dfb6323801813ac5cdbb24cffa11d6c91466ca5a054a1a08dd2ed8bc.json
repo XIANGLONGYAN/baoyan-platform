@@ -1,0 +1,50 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-scgpt/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-scgpt/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-scgpt/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:24:03.076826+00:00",
+  "source_git_blob_sha": "cb7f68272de86a41cb6d7458008957dd59588727",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-scgpt",
+  "description": "Apply the scGPT single-cell foundation model (Cui 2024) to annotate and embed cells — zero-shot and fine-tuned cell-type annotation, gene/cell embeddings, batch integration, and gene-regulatory / perturbation inference from AnnData. Use when annotating cell types with a pretrained foundation model, generating scGPT embeddings, integrating batches with a transformer, or running zero-shot single-cell inference on an h5ad. For probabilistic latent models (scVI/scANVI) prefer alterlab-scvi-tools; for the standard QC→cluster→UMAP→DE pipeline prefer alterlab-scanpy; for the AnnData data structure itself prefer alterlab-anndata; for protein language models prefer alterlab-esm. Part of the AlterLab Academic Skills suite.",
+  "sha256": "07e12409851c7626c10764d86ba3cca6f2126a105efdd4b8f6155cf0d130c9e1",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-scgpt/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-scgpt/evals/evals.json",
+      "sha256": "5de7103bf676cf86f483658cdba83ac120efc32d9b913659618e3298cf63594c",
+      "source_git_blob_sha": "07b22f556d84f343e3c3e1defd5301673a15e5a0",
+      "source_git_mode": "100644",
+      "bytes": 3047
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-scgpt/references/scgpt_usage.md",
+      "sha256": "fa145392fdd468af1b54bd015de4640d3b4a9e283205adcf5b218022ac0d6e3c",
+      "source_git_blob_sha": "b8e18f6c0252ef7594a5ad90d50dfb598fae9391",
+      "source_git_mode": "100644",
+      "bytes": 2951
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

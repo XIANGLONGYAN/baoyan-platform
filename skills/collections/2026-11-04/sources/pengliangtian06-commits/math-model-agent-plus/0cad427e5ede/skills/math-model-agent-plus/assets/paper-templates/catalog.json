@@ -1,0 +1,485 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "name": "MathModelAgent",
+    "commit": "11f38624cd9128bc2ce22d7b3254106e624490cd"
+  },
+  "templates": [
+    {
+      "id": "en.apmcm.typst",
+      "profile": "en.apmcm",
+      "competition": "apmcm",
+      "display_name": "APMCM (English)",
+      "language": "en",
+      "engine": "typst",
+      "source_dir": "en/apmcm",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "en.apmcm.latex",
+      "profile": "en.apmcm",
+      "competition": "apmcm",
+      "display_name": "APMCM (English)",
+      "language": "en",
+      "engine": "latex",
+      "source_dir": "en/apmcm-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "en.default.typst",
+      "profile": "en.default",
+      "competition": "default",
+      "display_name": "General Mathematical Modeling (English)",
+      "language": "en",
+      "engine": "typst",
+      "source_dir": "en/default",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "en.default.latex",
+      "profile": "en.default",
+      "competition": "default",
+      "display_name": "General Mathematical Modeling (English)",
+      "language": "en",
+      "engine": "latex",
+      "source_dir": "en/default-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "en.mcm.typst",
+      "profile": "en.mcm",
+      "competition": "mcm",
+      "display_name": "MCM/ICM (English)",
+      "language": "en",
+      "engine": "typst",
+      "source_dir": "en/mcm",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "en.mcm.latex",
+      "profile": "en.mcm",
+      "competition": "mcm",
+      "display_name": "MCM/ICM (English)",
+      "language": "en",
+      "engine": "latex",
+      "source_dir": "en/mcm-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.apmcm.typst",
+      "profile": "zh.apmcm",
+      "competition": "apmcm",
+      "display_name": "APMCM 亚太地区大学生数学建模竞赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/apmcm",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.apmcm.latex",
+      "profile": "zh.apmcm",
+      "competition": "apmcm",
+      "display_name": "APMCM 亚太地区大学生数学建模竞赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/apmcm-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.changsanjiao.typst",
+      "profile": "zh.changsanjiao",
+      "competition": "changsanjiao",
+      "display_name": "长三角高校数学建模竞赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/changsanjiao",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.changsanjiao.latex",
+      "profile": "zh.changsanjiao",
+      "competition": "changsanjiao",
+      "display_name": "长三角高校数学建模竞赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/changsanjiao-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.cumcm.typst",
+      "profile": "zh.cumcm",
+      "competition": "cumcm",
+      "display_name": "全国大学生数学建模竞赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/cumcm",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.cumcm.latex",
+      "profile": "zh.cumcm",
+      "competition": "cumcm",
+      "display_name": "全国大学生数学建模竞赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/cumcm-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.default.typst",
+      "profile": "zh.default",
+      "competition": "default",
+      "display_name": "中文通用数学建模",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/default",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.default.latex",
+      "profile": "zh.default",
+      "competition": "default",
+      "display_name": "中文通用数学建模",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/default-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.diangongbei.typst",
+      "profile": "zh.diangongbei",
+      "competition": "diangongbei",
+      "display_name": "电工杯数学建模竞赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/diangongbei",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.diangongbei.latex",
+      "profile": "zh.diangongbei",
+      "competition": "diangongbei",
+      "display_name": "电工杯数学建模竞赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/diangongbei-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.dongsansheng.typst",
+      "profile": "zh.dongsansheng",
+      "competition": "dongsansheng",
+      "display_name": "东北三省数学建模联赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/dongsansheng",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.dongsansheng.latex",
+      "profile": "zh.dongsansheng",
+      "competition": "dongsansheng",
+      "display_name": "东北三省数学建模联赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/dongsansheng-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.huashubei.typst",
+      "profile": "zh.huashubei",
+      "competition": "huashubei",
+      "display_name": "华数杯全国大学生数学建模竞赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/huashubei",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.huashubei.latex",
+      "profile": "zh.huashubei",
+      "competition": "huashubei",
+      "display_name": "华数杯全国大学生数学建模竞赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/huashubei-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.huaweibei.typst",
+      "profile": "zh.huaweibei",
+      "competition": "huaweibei",
+      "display_name": "华为杯中国研究生数学建模竞赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/huaweibei",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.huaweibei.latex",
+      "profile": "zh.huaweibei",
+      "competition": "huaweibei",
+      "display_name": "华为杯中国研究生数学建模竞赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/huaweibei-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.huazhongbei.typst",
+      "profile": "zh.huazhongbei",
+      "competition": "huazhongbei",
+      "display_name": "华中地区大学生数学建模邀请赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/huazhongbei",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.huazhongbei.latex",
+      "profile": "zh.huazhongbei",
+      "competition": "huazhongbei",
+      "display_name": "华中地区大学生数学建模邀请赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/huazhongbei-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.mathorcup.typst",
+      "profile": "zh.mathorcup",
+      "competition": "mathorcup",
+      "display_name": "MathorCup 高校数学建模挑战赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/mathorcup",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.mathorcup.latex",
+      "profile": "zh.mathorcup",
+      "competition": "mathorcup",
+      "display_name": "MathorCup 高校数学建模挑战赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/mathorcup-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.mcm.typst",
+      "profile": "zh.mcm",
+      "competition": "mcm",
+      "display_name": "MCM/ICM 中文写作",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/mcm",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.mcm.latex",
+      "profile": "zh.mcm",
+      "competition": "mcm",
+      "display_name": "MCM/ICM 中文写作",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/mcm-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.shuweibei.typst",
+      "profile": "zh.shuweibei",
+      "competition": "shuweibei",
+      "display_name": "数维杯国际大学生数学建模挑战赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/shuweibei",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.shuweibei.latex",
+      "profile": "zh.shuweibei",
+      "competition": "shuweibei",
+      "display_name": "数维杯国际大学生数学建模挑战赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/shuweibei-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.stats.typst",
+      "profile": "zh.stats",
+      "competition": "stats",
+      "display_name": "全国大学生统计建模大赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/stats",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.stats.latex",
+      "profile": "zh.stats",
+      "competition": "stats",
+      "display_name": "全国大学生统计建模大赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/stats-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    },
+    {
+      "id": "zh.wuyibei.typst",
+      "profile": "zh.wuyibei",
+      "competition": "wuyibei",
+      "display_name": "五一数学建模竞赛",
+      "language": "zh",
+      "engine": "typst",
+      "source_dir": "zh/wuyibei",
+      "entrypoint": "main.typ",
+      "compile": {
+        "program": "typst",
+        "passes": 1
+      }
+    },
+    {
+      "id": "zh.wuyibei.latex",
+      "profile": "zh.wuyibei",
+      "competition": "wuyibei",
+      "display_name": "五一数学建模竞赛",
+      "language": "zh",
+      "engine": "latex",
+      "source_dir": "zh/wuyibei-latex",
+      "entrypoint": "main.tex",
+      "compile": {
+        "program": "xelatex",
+        "passes": 2
+      }
+    }
+  ]
+}

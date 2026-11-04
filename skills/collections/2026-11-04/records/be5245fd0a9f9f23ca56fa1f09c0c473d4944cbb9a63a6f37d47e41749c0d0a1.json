@@ -1,0 +1,63 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:deep-research/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/deep-research/SKILL.md",
+  "source_path": "deep-research/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T15:21:55.011645+00:00",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "deep-research",
+  "description": "This skill should be used when conducting comprehensive research on any topic using the OpenAI Deep Research API. It automates prompt enhancement through interactive clarifying questions, saves research parameters, and executes deep research with web search capabilities. Use when the user asks for in-depth analysis, investigation, research summaries, or topic exploration.",
+  "sha256": "fce5317f21972a357e35d265e7143177397b2c2bcde80647094dce9bbaf91677",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/deep-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "deep-research/.claude-plugin/plugin.json",
+      "sha256": "e07d8c77bbaddb40f735e552c21f005b4e9a1ca037035bd9e35e5b48a3bb0d9e"
+    },
+    {
+      "source_path": "deep-research/.env.example",
+      "sha256": "b9f467fc887924e76af1beb7f425dc8a7b66b6f599425243ecfa78fe2e5ed36f"
+    },
+    {
+      "source_path": "deep-research/CHANGELOG.md",
+      "sha256": "23513d557dd82efff512be52cc716654f3bc6a90ff29d9a2525256e918e5a98d"
+    },
+    {
+      "source_path": "deep-research/assets/deep_research.py",
+      "sha256": "c561a6955463999bade42f7b55fc5c0960b8a70c0cbc2cf7744fe1a2e4c71fc3"
+    },
+    {
+      "source_path": "deep-research/references/workflow.md",
+      "sha256": "bc1f2583ab6185461bc6b869a4c03eb0455d15865316b73d4ab76b180923e182"
+    },
+    {
+      "source_path": "deep-research/scripts/run_deep_research.py",
+      "sha256": "8ec87015e97c4268300eae3f649b8ffc96dd79b27a9fa1e81daf0f63ee4e07c3"
+    }
+  ],
+  "source_git_blob_sha": "8eeef3e39a84636a7c58fa6c795ccb0bfb153cf8",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

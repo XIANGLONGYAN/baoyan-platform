@@ -1,0 +1,78 @@
+{
+  "id": "yemugua/agent-skills@9a117981e3103a31f2c68c8748092c491fc7739a:skills/life-service/adult-gaokao-application-check-tianbao/SKILL.md",
+  "repository": "yemugua/agent-skills",
+  "source_url": "https://github.com/yemugua/agent-skills/blob/9a117981e3103a31f2c68c8748092c491fc7739a/skills/life-service/adult-gaokao-application-check-tianbao/SKILL.md",
+  "source_path": "skills/life-service/adult-gaokao-application-check-tianbao/SKILL.md",
+  "source_commit": "9a117981e3103a31f2c68c8748092c491fc7739a",
+  "retrieved_at": "2026-11-04T16:39:27.897915+00:00",
+  "source_git_blob_sha": "4047dd69cc6ff63b4ecebe808e23965aae2a58ff",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "adult-gaokao-application-check",
+  "description": "判断一个人能不能报成人高考、该报哪个层次、材料齐不齐、加分能不能拿到、志愿怎么填。当用户说\"我能报成人高考吗\"\"专升本报名要什么条件\"\"成人高考什么时候报名\"\"医学类专业我能不能报\"\"异地报考需要居住证吗\"\"成考加分怎么算\"\"志愿怎么填不容易落榜\"\"成考学历能不能考执业医师\"\"包过班是不是骗子\"时使用。内置三层次报考条件、医学类执业资格门槛、异地报考材料、加分免试政策、志愿填报规则与十条避坑清单，输出逐项核查结论、材料补充清单与志愿策略。适用于在职人员、专科升本科考生、医学类在职人员与成人教育招生咨询场景。本技能只做条件核查与材料整理，不代替各省教育考试院的官方口径，不代报名、不承诺录取。",
+  "sha256": "93559faf4454a492a7f48ce7a8bf16ec09207f0e7674bb24b3875d823bc109fe",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/yemugua/agent-skills/9a117981e310/skills/life-service/adult-gaokao-application-check-tianbao/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/life-service/adult-gaokao-application-check-tianbao/icon.svg",
+      "sha256": "027bdca95d325fbc14550f8288119eb771cfe6ccee499d38a21bcb03e1f57c8b",
+      "source_git_blob_sha": "72388d17984b9444b4b37934d831027135ee813d",
+      "source_git_mode": "100644",
+      "bytes": 755
+    },
+    {
+      "source_path": "skills/life-service/adult-gaokao-application-check-tianbao/overview.md",
+      "sha256": "5087a7899ed42b068f703d8eb84757ab600e80b005219b60e76ccf3687db7c88",
+      "source_git_blob_sha": "173d76123af751cef8e900360c17000c0f72cbf7",
+      "source_git_mode": "100644",
+      "bytes": 1827
+    },
+    {
+      "source_path": "skills/life-service/adult-gaokao-application-check-tianbao/rules/application_conditions.md",
+      "sha256": "28017704118740b8207e00376be01730a11448cb5678490b00dd8e672137a592",
+      "source_git_blob_sha": "d32a3810c587fda6ec99a607c46c446076d71d13",
+      "source_git_mode": "100644",
+      "bytes": 7037
+    },
+    {
+      "source_path": "skills/life-service/adult-gaokao-application-check-tianbao/rules/volunteer_and_policy.md",
+      "sha256": "4c07ca20ca692baf4999c458f9306b440500a9bd0c42c3d108e28e63e95bd2bc",
+      "source_git_blob_sha": "9fbd23ba99d8a64bd225fb4c4972bb09fc530397",
+      "source_git_mode": "100644",
+      "bytes": 6539
+    },
+    {
+      "source_path": "skills/life-service/adult-gaokao-application-check-tianbao/scripts/_selftest_result.txt",
+      "sha256": "68edbaaab3b853617587683acc1040939223265f21a7ddb4f988390d246c3520",
+      "source_git_blob_sha": "4bfcb2f02ad4c290e06e53067b3bdccc39954add",
+      "source_git_mode": "100644",
+      "bytes": 124
+    },
+    {
+      "source_path": "skills/life-service/adult-gaokao-application-check-tianbao/scripts/adult_gaokao_check.py",
+      "sha256": "2bbfe78fa867fecc3e6b6d68ecc7b77bfd0fe0ea09765cdf66f57957701e7809",
+      "source_git_blob_sha": "d464c13e00f52300a69815cf877fb3cc63a8fbd8",
+      "source_git_mode": "100644",
+      "bytes": 18699
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,69 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:telegram/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/telegram/SKILL.md",
+  "source_path": "telegram/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:31:19.081862+00:00",
+  "source_git_blob_sha": "ead68d486a672c2f131bebc432a21839a59cac3f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "telegram/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "telegram/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "telegram",
+  "description": "This skill should be used when fetching, searching, downloading, sending, editing, or publishing messages on Telegram. Use for queries like \"show my Telegram messages\", \"search Telegram for...\", \"get unread messages\", \"send a message to...\", \"edit that message\", \"publish this draft to klodkot\", or \"add Telegram messages to my notes\".",
+  "sha256": "f32bc31064ce2bf6a7a68e7de1ccd14a01294ba73d99cb2be2ee0118bae536e0",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/telegram/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "telegram/.claude-plugin/plugin.json",
+      "sha256": "1710f12cd43366464160b9bcdffd1dcdbb299af5693e6a7c2390a9ef3322ca6a",
+      "source_git_blob_sha": "3566ed9c951250c70f229e2a3666ff23878561f2",
+      "source_git_mode": "100644",
+      "bytes": 290
+    },
+    {
+      "source_path": "telegram/scripts/bot_send.py",
+      "sha256": "b9272bc815caf8ae28645a418eae8d9a3c9ea983773061c260fc3c19dba5bf25",
+      "source_git_blob_sha": "e4bcc238430e37726264fc2f39be1491db24a1f0",
+      "source_git_mode": "100755",
+      "bytes": 7802
+    },
+    {
+      "source_path": "telegram/scripts/telegram_fetch.py",
+      "sha256": "ef73e5275e7223388a04bbfa453057f22455e8a30cf3fd078b55d29f8d4f6bd2",
+      "source_git_blob_sha": "5d25c2f896478be84107f5a513d964d566f2e396",
+      "source_git_mode": "100644",
+      "bytes": 55533
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

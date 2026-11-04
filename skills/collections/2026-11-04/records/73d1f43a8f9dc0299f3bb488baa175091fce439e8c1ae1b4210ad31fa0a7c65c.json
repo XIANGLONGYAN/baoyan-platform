@@ -1,0 +1,52 @@
+{
+  "id": "haomingz/kimi-skills@0ed44c8b4ae17e2967436e7fa82e77f5a97505f3:skills/financial-report-reader/SKILL.md",
+  "repository": "haomingz/kimi-skills",
+  "source_url": "https://github.com/haomingz/kimi-skills/blob/0ed44c8b4ae17e2967436e7fa82e77f5a97505f3/skills/financial-report-reader/SKILL.md",
+  "source_path": "skills/financial-report-reader/SKILL.md",
+  "source_commit": "0ed44c8b4ae17e2967436e7fa82e77f5a97505f3",
+  "retrieved_at": "2026-11-04T18:31:29.997650+00:00",
+  "source_git_blob_sha": "b0f47de5822339c83ce7c796a362f612dce87898",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "financial-report-reader",
+  "description": "财报三表（利润表、资产负债表、现金流量表）深度解读，自动进行同比/环比变动分析并执行多维度财务异常检测（如应收账款暴增、经营现金流与净利润背离、存货积压及毛利率突变等）。当用户需要解读财报、分析三表、做同比/环比比较、检测财务异常信号、评估现金流质量或计算关键财务比率时触发，关键词包括财报、三表、同比、环比、异常检测、应收账款、现金流背离、毛利率、financial statements、earnings report。",
+  "sha256": "68ecc63a68f2c35d7f0fdf875ea5343c0d0dbbba9a85c26fcdd3e432c85055f5",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/financial-report-reader/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/haomingz/kimi-skills/0ed44c8b4ae1/skills/financial-report-reader/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/financial-report-reader/LICENSE",
+      "sha256": "3c42f2fb6dfc061c6ceacbcfc5afd4011bf1d7999c0fa2476dec54db898fadb5",
+      "source_git_blob_sha": "d823fe7c1c21baf2087962ce086286e03777eb3e",
+      "source_git_mode": "100644",
+      "bytes": 1092
+    },
+    {
+      "source_path": "skills/financial-report-reader/scripts/analyze_financials.py",
+      "sha256": "3febb56171afae57feb805a34fd8504bbfa462da03f5fa01b8c1e9ccc810ad31",
+      "source_git_blob_sha": "5868147f60b027df3facad3d6a6cb6c6e4e0305d",
+      "source_git_mode": "100644",
+      "bytes": 27737
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

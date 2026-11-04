@@ -14,7 +14,15 @@
     "skills.sh:initial:information:web research",
     "skills.sh:initial:interview:mock interview",
     "skills.sh:initial:planning:task planning",
-    "skills.sh:initial:resume:academic cv"
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -24,10 +32,7 @@
   "description": "Data framework for building LLM applications with RAG. Specializes in document ingestion (300+ connectors), indexing, and querying. Features vector indices, query engines, agents, and multi-modal support. Use for document Q&A, chatbots, knowledge retrieval, or building RAG pipelines. Best for data-centric LLM applications.",
   "sha256": "da9d47467763818a0b9c2bb1fc73d9a8bfe81d90df95739c0bbd4fb657d9b97c",
   "candidate_categories": [
-    "information",
-    "profile",
-    "application_writing",
-    "research"
+    "profile"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -49,5 +54,9 @@
       "source_path": "cli-tool/components/skills/ai-research/agents-llamaindex/references/query_engines.md",
       "sha256": "250298c4c3d7d9a7900d81080d4f5a2ba44747c9add5d9ae2768a85127af6c84"
     }
-  ]
+  ],
+  "source_git_blob_sha": "8deeed51f2aac73b9468a3c7598a9fdcad39001a",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

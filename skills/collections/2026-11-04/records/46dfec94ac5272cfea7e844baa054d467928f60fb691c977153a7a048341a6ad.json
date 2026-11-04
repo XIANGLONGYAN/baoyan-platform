@@ -1,0 +1,92 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:whitepaper-audit/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/whitepaper-audit/SKILL.md",
+  "source_path": "whitepaper-audit/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T15:24:40.300254+00:00",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "whitepaper-audit",
+  "description": "Audit a white paper or long-form technical document against a research-grounded best-practices checklist. Two lanes — deterministic script checks (readability, undefined acronyms, structure blocks, broken links) plus an LLM-judge review (overclaims, inconsistent numbers, buried lede, limitations honesty, audience fit). Produces a prioritized P0–P2 findings report by default; applies fixes on explicit request (TDD for any code changes). Use when the user says \"audit this white paper\", \"review my paper against best practices\", \"check this doc for overclaims\", \"whitepaper QA\", \"is this paper ready to publish\", or wants prioritized recommendations on a technical document.",
+  "sha256": "d269d439eddf1650fc7b28be6008c38f341e5578370178f83a55b60eee01d244",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/whitepaper-audit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "whitepaper-audit/DESIGN.md",
+      "sha256": "cdca9785f3987b1dcbff8c8882f43439ca66694a0febe132c468fdca48a0b2ba"
+    },
+    {
+      "source_path": "whitepaper-audit/evals/README.md",
+      "sha256": "ab096e736018358ad0c4d590ef7e114e0db533a0d9a9af2087956d4be0d5774b"
+    },
+    {
+      "source_path": "whitepaper-audit/evals/RESULTS.md",
+      "sha256": "599f155f56f1c84089932d9581c0417a05a5374c6e9fbe107e3eeb084a5f3962"
+    },
+    {
+      "source_path": "whitepaper-audit/evals/cases/clean-control.md",
+      "sha256": "e859ba75e045e237a0d1b14d8bc8e471e3d26ebb0ef788cdf8175118880e2914"
+    },
+    {
+      "source_path": "whitepaper-audit/evals/cases/missing-limitations.md",
+      "sha256": "26b79b8be8c300c3039c04929d75a8c25b8d721f0250eda86dda687ea1a80051"
+    },
+    {
+      "source_path": "whitepaper-audit/evals/cases/planted-defects.md",
+      "sha256": "7eb54f2296763f939decc8a2195e309a043d708690c85dc2ad66c730871bad65"
+    },
+    {
+      "source_path": "whitepaper-audit/evals/stripped/clean-control.md",
+      "sha256": "e859ba75e045e237a0d1b14d8bc8e471e3d26ebb0ef788cdf8175118880e2914"
+    },
+    {
+      "source_path": "whitepaper-audit/evals/stripped/missing-limitations.md",
+      "sha256": "dea4bfa09210cff91d3d32795835baff13cb71230f907d5f3392ca488a6c65b1"
+    },
+    {
+      "source_path": "whitepaper-audit/evals/stripped/planted-defects.md",
+      "sha256": "84f9c082bddae7cb3f9d71f1e1ef6fe625082c6eaab7430698daeb275f74e17f"
+    },
+    {
+      "source_path": "whitepaper-audit/references/audit-prompt.md",
+      "sha256": "96ced5b6e29dcdd84bcbfdb8a0ca8a2fe6f7baed1a4891f7a366ad38dba8d893"
+    },
+    {
+      "source_path": "whitepaper-audit/references/checklist.md",
+      "sha256": "85a025221ae3079d602ccf89d94cb40804a914b47ed145d31734714f9c874854"
+    },
+    {
+      "source_path": "whitepaper-audit/scripts/check_doc.py",
+      "sha256": "8377c05c4075b37cf0fe562bb7b4a7235d12ddc13a02ad8ab0561417046e9111"
+    },
+    {
+      "source_path": "whitepaper-audit/scripts/tests/test_check_doc.py",
+      "sha256": "9e4e0afbba66d40fab653707959e4eb5bd0e8edd132539d58110027b40f85b96"
+    }
+  ],
+  "source_git_blob_sha": "3e18f8ef283813677e498b3858f7e24efdb9e6ae",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

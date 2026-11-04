@@ -1,0 +1,74 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/turkish-academia/alterlab-akademik-tesvik/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/turkish-academia/alterlab-akademik-tesvik/SKILL.md",
+  "source_path": "skills/turkish-academia/alterlab-akademik-tesvik/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:56:20.989475+00:00",
+  "source_git_blob_sha": "4f5cfc8ed91add8dbf9dea10704360e407694a6a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-akademik-tesvik",
+  "description": "Computes the annual Turkish academic-incentive (akademik teşvik) score for Devlet (state) university öğretim elemanı (academic staff) from a classified activity list, applying the verified Akademik Teşvik Ödeneği Yönetmeliği (2018/11834) Faaliyet Hesaplama Tablosu headline puanları (Proje 20, Araştırma 15, Yayın 30, Patent 30, Atıf 30, Tebliğ 20, Ödül 20) with the k (author-count), p (Q1 1/Q2 0.8/Q3 0.5/Q4 0.25), and r (project-role) coefficients via türü puanı = Σ(faaliyet oranları) × headline (MADDE 8/2), then enforcing the per-type headline ceilings, the 100 cap (MADDE 8/3), and the net-30 payment gate (MADDE 10/3) in a deterministic scripts/tesvik_score.py. Use when the user wants to calculate akademik teşvik puanı, check the en az 30 (net-30) threshold, apply TABLO 4 ceilings, or estimate teşvik eligibility; keeps its coefficients separate from doçentlik scoring. For doçentlik point eligibility prefer alterlab-docentlik-eligibility. Part of the AlterLab Academic Skills suite.",
+  "sha256": "625a7fa9a5db483ebf5051aafd430356e6fc8240a1fde16977a7633339001d46",
+  "candidate_categories": [
+    "mentor",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/turkish-academia/alterlab-akademik-tesvik/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/turkish-academia/alterlab-akademik-tesvik/evals/evals.json",
+      "sha256": "e997eb5a0e355a5a5f459625ac24df9d9621ad88c1d03d5e726c91da26f75b48",
+      "source_git_blob_sha": "32981b01ea63eadb4ddf5f373ce7457e478a2673",
+      "source_git_mode": "100644",
+      "bytes": 5710
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-akademik-tesvik/evals/fixtures/faaliyetler_2026.md",
+      "sha256": "b075925d5bc66cfc22e4973650b948952b1e71e885dbcb4e78a7d5c75798d3c3",
+      "source_git_blob_sha": "b392e3cb8ccbd70cc5a2fbaffbeaeca18da44618",
+      "source_git_mode": "100644",
+      "bytes": 545
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-akademik-tesvik/references/hesaplama.md",
+      "sha256": "18c5fe38464ad10edd926fbf6ea38de983e4c3c8d1a50da16aec782455c55ffe",
+      "source_git_blob_sha": "deb6b588936ed75634f0352c6666680bb898419c",
+      "source_git_mode": "100644",
+      "bytes": 8867
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-akademik-tesvik/references/tablo4.md",
+      "sha256": "59ce26493f15939c7c8d998ad478874364932175994f7be57bead1154f5f448a",
+      "source_git_blob_sha": "b948c04385690aa0940277f4c83ce9dafdec6164",
+      "source_git_mode": "100644",
+      "bytes": 11486
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-akademik-tesvik/scripts/tesvik_score.py",
+      "sha256": "7d6418b22ee8d5fe8802443d220369183be0f70cf11423bdf96058be27aea6d8",
+      "source_git_blob_sha": "dc36f340926007ffeb733eea27351e3ab2e531a8",
+      "source_git_mode": "100644",
+      "bytes": 16019
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

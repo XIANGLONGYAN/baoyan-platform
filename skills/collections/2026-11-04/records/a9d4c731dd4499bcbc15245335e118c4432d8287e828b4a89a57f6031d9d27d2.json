@@ -1,0 +1,54 @@
+{
+  "id": "rampstackco/claude-skills@9b90db257f7395fab76ff9bfcb808456709f6af3:skills/launch-runbook/SKILL.md",
+  "repository": "rampstackco/claude-skills",
+  "source_url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/skills/launch-runbook/SKILL.md",
+  "source_path": "skills/launch-runbook/SKILL.md",
+  "source_commit": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+  "retrieved_at": "2026-11-04T17:03:02.500549+00:00",
+  "source_git_blob_sha": "0fb3e6276970049f58e1e94755449803b5f025ef",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1032,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "launch-runbook",
+  "description": "Plan and execute a launch runbook covering pre-launch verification, go-live procedures, DNS cutover, post-launch monitoring, and rollback procedures. Use this skill whenever the user is preparing to launch a website or product, planning a DNS cutover, building a go-live checklist, or executing a launch day. Triggers on launch runbook, go-live, launch day, DNS cutover, deploy to production, site launch, product launch, cutover plan, launch checklist, deployment procedure. Also triggers when a launch is approaching and the team needs structured coordination, even if 'runbook' is not explicitly stated.",
+  "sha256": "8d1f7b18667dfd507d3bdfb31858f5b5ff48205230060785cff40701e8a21adf",
+  "candidate_categories": [
+    "information",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/rampstackco/claude-skills/9b90db257f73/skills/launch-runbook/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/launch-runbook/README.md",
+      "sha256": "ac3673baba5c8e5ceafcc3231c32b69e53f16cba04435ab49266867e06a3b6e1",
+      "source_git_blob_sha": "8140283da88085e07b08a2e7f6951eac92c623eb",
+      "source_git_mode": "100644",
+      "bytes": 355
+    },
+    {
+      "source_path": "skills/launch-runbook/references/runbook-template.md",
+      "sha256": "3413ba76c18bf4d1852e0145b6b53e31352a3522b65b4cc306b3ebbdb02f4ad8",
+      "source_git_blob_sha": "bd2a9c2372d137e1abf03e3e9fc5aa48934ac415",
+      "source_git_mode": "100644",
+      "bytes": 8785
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,95 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/cheminformatics/alterlab-deepchem/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/cheminformatics/alterlab-deepchem/SKILL.md",
+  "source_path": "skills/cheminformatics/alterlab-deepchem/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:32:01.864399+00:00",
+  "source_git_blob_sha": "4d0794dd312e6ff111a36a2d364475686debf46c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-deepchem",
+  "description": "Runs molecular machine learning with DeepChem — diverse featurizers, pre-built MoleculeNet benchmark datasets, and pre-trained models (ChemBERTa, GROVER) for property prediction (ADMET, toxicity, solubility) via traditional ML or graph neural networks. Use when running end-to-end molecular ML experiments that need MoleculeNet benchmarks, scaffold splitting, or ready-made models with minimal setup; for building custom PyTorch graph architectures prefer alterlab-torch-geometric, and for standalone molecule-to-feature-vector generation prefer alterlab-molfeat. Part of the AlterLab Academic Skills suite.",
+  "sha256": "c9e5a10038b91c33cd8e67c5c55027500dc172d4110538537dc72c9a95e86288",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/cheminformatics/alterlab-deepchem/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cheminformatics/alterlab-deepchem/evals/evals.json",
+      "sha256": "1949e46f4f5ef37b1cc0eacee41c1c22f7501519e088f97866aa6cbb31b0d873",
+      "source_git_blob_sha": "662c182ace21f46f6ae2a71b05b89650900793cf",
+      "source_git_mode": "100644",
+      "bytes": 4885
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-deepchem/references/api_reference.md",
+      "sha256": "597044f033b15d6f2b85954fa8106fbc43b457adc5ea7938756773907add0fe3",
+      "source_git_blob_sha": "0cb7bf5d8b57448538683538e876e00f4a954538",
+      "source_git_mode": "100644",
+      "bytes": 12221
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-deepchem/references/best_practices.md",
+      "sha256": "0b83319103fe3bf7e94a916fb03eb0607439cd8b2afe9140a314fa0f9ca0c314",
+      "source_git_blob_sha": "d7aabe3c7c756994ffb8f4b435c74946f855ed9d",
+      "source_git_mode": "100644",
+      "bytes": 2832
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-deepchem/references/end_to_end_recipes.md",
+      "sha256": "19a70b1a4df149b35568540ecbf5204e468c078e5a550c851f1d6c74b5210b55",
+      "source_git_blob_sha": "0e0f1718c9cdea45e060ccb7507f559f11ee8236",
+      "source_git_mode": "100644",
+      "bytes": 2598
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-deepchem/references/workflows.md",
+      "sha256": "dda79d9ae36d2fd5d13863855fd645d3e14d29e8ef1bfcd33021bbc70b4208ab",
+      "source_git_blob_sha": "6b1bc3a06d1eb98d5d0d99cb17504d4f9d6b651f",
+      "source_git_mode": "100644",
+      "bytes": 13379
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-deepchem/scripts/graph_neural_network.py",
+      "sha256": "d2c739367dab563bcabddc6df06a45b679ce7f4f55c3a47e73f55cdd9c279921",
+      "source_git_blob_sha": "8769496a5cc65f0627d0539b29b229338e299e39",
+      "source_git_mode": "100644",
+      "bytes": 9728
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-deepchem/scripts/predict_solubility.py",
+      "sha256": "1114548fdfd5ae31c9a27fd9988a473215ec6521b099dfc1b9d42610aaa9be73",
+      "source_git_blob_sha": "83ef628c2d7b2df873cf44b59143075014a80a22",
+      "source_git_mode": "100644",
+      "bytes": 6649
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-deepchem/scripts/transfer_learning.py",
+      "sha256": "4b76a9677c62bb4df2a5825ab06c92755dc122563faaa31435c2b65df78f4821",
+      "source_git_blob_sha": "e29d1da262bc2bda4e6efbaf014342b4690ffef0",
+      "source_git_mode": "100644",
+      "bytes": 11039
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,133 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-journal-format/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-journal-format/SKILL.md",
+  "source_path": "skills/doubao-journal-format/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:16:24.920316+00:00",
+  "source_git_blob_sha": "645ee8c03239a9201adbbe7d0696e298dee07413",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "doubao-journal-format",
+  "description": "用于对学术论文类 Word/DOCX 文档进行期刊、学校、会议或课程要求的格式排版与修复。当用户需要把论文原稿套用.docx 模板或明确格式规则、或提到论文排版、期刊投稿格式、学位论文格式、会议论文模板、时使用；如果同一请求同时包含论文 Word 排版和任何非排版任务，必须先停止并询问用户选择“只做格式排版”还是“作为复合任务拆分处理”，在用户明确选择前不得执行排版。不用于论文写作、润色、降重、翻译、代写、文献检索、补引用、验证引用、伪造数据/引用，或普通非论文 Word 文档套模板；",
+  "sha256": "f3e781741ab49df20aba81333a6c764ea397b7e816ad083e2e70fb277d8e84a2",
+  "candidate_categories": [
+    "application_writing",
+    "language",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-journal-format/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-journal-format/assets/fallback_ooxml_spec.json",
+      "sha256": "483fc0ac88be07911b0a467545be6508b467388cfa013bd4a5a50c0f3d92a37f",
+      "source_git_blob_sha": "779c3b6dde62c7972942aaa11f977892fbee2f9d",
+      "source_git_mode": "100644",
+      "bytes": 143742
+    },
+    {
+      "source_path": "skills/doubao-journal-format/references/equations-tables-sections.md",
+      "sha256": "8454c1cdf815aefd1a0293eb9d033ec3744a686727412422890b2824dc616a4d",
+      "source_git_blob_sha": "e5434c3895c697dfed6fb826182979bc9919bf77",
+      "source_git_mode": "100644",
+      "bytes": 30000
+    },
+    {
+      "source_path": "skills/doubao-journal-format/references/explicit-postprocess.md",
+      "sha256": "840f3a00624ab6ec770dcbf9032fa8f570aaa110abeeef6a9aab5fd021a30562",
+      "source_git_blob_sha": "fab045f08488344223bf0a0fb72eb1960ccfe37c",
+      "source_git_mode": "100644",
+      "bytes": 8382
+    },
+    {
+      "source_path": "skills/doubao-journal-format/references/preservation-rules.md",
+      "sha256": "6bc95c388c5cadf7f0623a9845b252ce0dbc4cdd9208ba02efbd74821bbf2e02",
+      "source_git_blob_sha": "aacacc085b3cee8c7c554939cc5fc12762630b30",
+      "source_git_mode": "100644",
+      "bytes": 34926
+    },
+    {
+      "source_path": "skills/doubao-journal-format/references/references-numbering-superscript.md",
+      "sha256": "7f4bddb75b657313b12b2cfb78155ba24eb1c23f086f75cc7bdca1a97757ff2a",
+      "source_git_blob_sha": "56ec39d3f8982eed6a7b6f0154337580ec90bb0c",
+      "source_git_mode": "100644",
+      "bytes": 12992
+    },
+    {
+      "source_path": "skills/doubao-journal-format/references/style-routing.md",
+      "sha256": "39d3bf0bd7dab8903a1f660fe8f5c267eeb4886c022bde7bbd81ae1e9a4411d0",
+      "source_git_blob_sha": "4a9fc2f84d88338e58d06f8f6eb9913af14df230",
+      "source_git_mode": "100644",
+      "bytes": 49712
+    },
+    {
+      "source_path": "skills/doubao-journal-format/references/template-distill-render-qa.md",
+      "sha256": "2d835e5c38661c64c225c9eddf7e7fc374b4a892c9acbf6927e9be5fc07ca0f0",
+      "source_git_blob_sha": "872b7893de94848b24c78434b194de192112c583",
+      "source_git_mode": "100644",
+      "bytes": 29034
+    },
+    {
+      "source_path": "skills/doubao-journal-format/render_docx.py",
+      "sha256": "f6d0aa1ef463d710035b44c550c2f2dd51d74db95503a2b29a4b98d7082c2e50",
+      "source_git_blob_sha": "761f5460787ef7824780fed920f807c5fff3711b",
+      "source_git_mode": "100755",
+      "bytes": 21299
+    },
+    {
+      "source_path": "skills/doubao-journal-format/scripts/explicit_postprocess.py",
+      "sha256": "7b9d317a492a17fec72c5edb06c4e481ff274435a1047873c19d725d09856a9d",
+      "source_git_blob_sha": "33a3933d1aed9c489a8542c4747c54c40ac62f71",
+      "source_git_mode": "100644",
+      "bytes": 26746
+    },
+    {
+      "source_path": "skills/doubao-journal-format/scripts/extract_pdf_format.py",
+      "sha256": "0d3adfc1a01344ab96f6c60520f2ebeee30ef2816c7a1ab6c6df3db417c845d2",
+      "source_git_blob_sha": "d9de642c287f71bb321030b73f8d95e6303cedf9",
+      "source_git_mode": "100644",
+      "bytes": 69026
+    },
+    {
+      "source_path": "skills/doubao-journal-format/scripts/format_docx.py",
+      "sha256": "e46cd7f24c899389dd04fff630742055b8655cf7ea41b1c19d7cc4a0aeaaa84d",
+      "source_git_blob_sha": "02936b4ae6a492de2a7d9faf6a16eed21dea7efb",
+      "source_git_mode": "100644",
+      "bytes": 495004
+    },
+    {
+      "source_path": "skills/doubao-journal-format/scripts/qa_audit.py",
+      "sha256": "078ace5a1dadd50ad660e8b29dad87be5e5d67d23fe88f66dd6859ce5386b9ae",
+      "source_git_blob_sha": "aa3787f02c58b8512a018df590f6df7a7eb713c6",
+      "source_git_mode": "100644",
+      "bytes": 39199
+    },
+    {
+      "source_path": "skills/doubao-journal-format/scripts/render_and_diff.py",
+      "sha256": "5d81154584a0e49b17ecb2e40b1abbdd95576aefefeb70cab7fe9d1e771666a0",
+      "source_git_blob_sha": "47cf4011df4a0ddda52e06b743e3aa04d8a70a35",
+      "source_git_mode": "100755",
+      "bytes": 4806
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

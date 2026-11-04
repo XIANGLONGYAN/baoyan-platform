@@ -1,0 +1,45 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:products/mcp_analytics/skills/exploring-mcp-tool-usage/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/products/mcp_analytics/skills/exploring-mcp-tool-usage/SKILL.md",
+  "source_path": "products/mcp_analytics/skills/exploring-mcp-tool-usage/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:28:45.225993+00:00",
+  "source_git_blob_sha": "e067b382225c6bc7991b13c1498137ef46bcadad",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "exploring-mcp-tool-usage",
+  "description": "Starting point for exploring how a PostHog MCP server's tools are used — routes a broad question to the typed tool that answers it. Use when the user asks \"how is my MCP doing?\", \"what should I look at?\", \"explore my tool calls\", \"who uses my MCP tools?\", \"what are agents doing with the MCP?\", or pastes an MCP analytics URL without a specific question. Offers a menu of questions, each backed by a query tool, then hands off to the focused skill.",
+  "sha256": "c24583b145147de91c92733bbc6d6023edbd9aa9b164b57756da713e58462389",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/products/mcp_analytics/skills/exploring-mcp-tool-usage/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "products/posthog_ai/skills/querying-posthog-data/references/models-mcp.md",
+      "sha256": "02057d5b18b266b79fbfd398306c1308cb587d0b260c330151e6f749826c489f",
+      "source_git_blob_sha": "7ebc271e6c8f1ffc27ffea12c4fef97b34d5623e",
+      "source_git_mode": "100644",
+      "bytes": 37847
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

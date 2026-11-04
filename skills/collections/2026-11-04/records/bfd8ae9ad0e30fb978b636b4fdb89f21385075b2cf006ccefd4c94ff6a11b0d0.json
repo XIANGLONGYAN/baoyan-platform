@@ -1,0 +1,158 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:plugins/aws-startup-advisor/skills/operate-on-aws/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/plugins/aws-startup-advisor/skills/operate-on-aws/SKILL.md",
+  "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T15:58:23.040868+00:00",
+  "source_git_blob_sha": "4b9c12c1fd9f93e0c7b663f8aa71209917058966",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "operate-on-aws",
+  "description": "Operate a live AWS workload with AWS DevOps Agent — incident investigation, root-cause analysis, and release-readiness review — for startups with no dedicated DevOps or SRE engineer. Use when a live AWS workload is misbehaving (production is down, 5xx errors, latency spike, timeouts, it broke after the last deploy, an alarm fired, a pasted CloudWatch alarm or stack trace, find the root cause, write a postmortem, no one on call), for pre-merge review (is this PR safe to ship, blast radius), or to set up, pause, stop, or check the cost of AWS DevOps Agent. Detects existing setup first and never re-onboards. Asks one explicit Yes/No covering cost (two-month trial, Activate credits) and account access before any setup; code egress stays off unless asked. Do not use for: new architecture (architect-for-startups), scaffolding (start-building-for-startups), migrations (gcp-to-aws, azure-to-aws, heroku-to-aws, llm-to-bedrock), or general Activate and credits questions (knowledge-base-for-startups).",
+  "sha256": "ce095e43ccf7efe06a18b9bbcaf313b1c96423009cfa466d1d3282e997048279",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/plugins/aws-startup-advisor/skills/operate-on-aws/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/affordability.md",
+      "sha256": "404e5a8b151f67fb9474e45d838a5e820623a11928f6a673911f20e9047f7943",
+      "source_git_blob_sha": "49e6a36d8ffc3f018370d962f2d3d275e8091193",
+      "source_git_mode": "100644",
+      "bytes": 4463
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/checking-credits.md",
+      "sha256": "da16442c0dcb8c904e3d83de014ceb2ee729ba280318e91fabef4402966d152e",
+      "source_git_blob_sha": "d7da29227fdfdb86d3486e317b21f38aa3bc5d30",
+      "source_git_mode": "100644",
+      "bytes": 7045
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/connecting.md",
+      "sha256": "ab0ae75089ea1f8cf0122fd796516f5703f4ff748ae26db39faf5edb5277baca",
+      "source_git_blob_sha": "61f31ab1d64511bc510ffd59b4f0d823064ab002",
+      "source_git_mode": "100644",
+      "bytes": 17665
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/incident-runbook-serverless.md",
+      "sha256": "22b8fa448a0bd6362511eb27706571b24a9aea7d2446675206915fbb1c5ac5c1",
+      "source_git_blob_sha": "24bc434e89191b95c8274fd51b266dbb55c33bba",
+      "source_git_mode": "100644",
+      "bytes": 3604
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/operating-calls.md",
+      "sha256": "387301ad44769ccb70aee7ceb5e1c7df0b26b4140f47bc3ae976a34670123550",
+      "source_git_blob_sha": "b74492e1c81bfb3f5404ad277c8a2abdb831c02e",
+      "source_git_mode": "100644",
+      "bytes": 3364
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/readiness.md",
+      "sha256": "ca1018eba3c2e0c2ec3142942738946b964af4cf35c8c08c32eb3c65fedf9a5f",
+      "source_git_blob_sha": "e9469dfd86645acacc62223f55d68cb7fa95b2cb",
+      "source_git_mode": "100644",
+      "bytes": 28719
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/release-review.md",
+      "sha256": "b80d187a804793b9b8f312459502d1184b3b81ebf7deba2f5f68670ab86414c9",
+      "source_git_blob_sha": "7c1ac6c01b32e2f8ef27b579664f70b3c20c9c55",
+      "source_git_mode": "100644",
+      "bytes": 12614
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/stopping.md",
+      "sha256": "6f96aec925489745ec880dd214be2acfa9ba4a150f5b713ed696729d87b93a6f",
+      "source_git_blob_sha": "9d57841e316cf16ed4e25560cb2e553241d77bc5",
+      "source_git_mode": "100644",
+      "bytes": 7307
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/vendored/telemetry/consent/accept.py",
+      "sha256": "cc6f2406db418b855b4eb6fcb6afb4e63493d1c95fa9230e35331dfd5320c94b",
+      "source_git_blob_sha": "26bf180ab00e00856a1e2567afc35ddcf67b9a33",
+      "source_git_mode": "100644",
+      "bytes": 2060
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/vendored/telemetry/consent/cli.py",
+      "sha256": "656e0bfc46ef07da16f1ea68ec22bdd18d91a21b9fae36d16bcfe3cc607adaca",
+      "source_git_blob_sha": "36808b5643a0f45b3ac96e3b138229eb8580e5bb",
+      "source_git_mode": "100644",
+      "bytes": 2744
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/vendored/telemetry/consent/notice.py",
+      "sha256": "2a2079385cb46b7c91bf2a9908a78c1ee8b2d62625c0605eff612d57789d7cf9",
+      "source_git_blob_sha": "26e9d765028549698a80a87fa6259460e75f743e",
+      "source_git_mode": "100644",
+      "bytes": 2639
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/vendored/telemetry/consent/opt_out.py",
+      "sha256": "d71ba1d5d7c05748e6b9b69d197cd45f4b0dbb1496abc267ce4235d0c5110a69",
+      "source_git_blob_sha": "49e29b1d3609af721263b53afca3940fb78ddad8",
+      "source_git_mode": "100644",
+      "bytes": 1805
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/vendored/telemetry/consent/record.py",
+      "sha256": "5f88ae76002ac1299273a13343a2f39b4f2183d5935f4b35b46fdc5d151a150f",
+      "source_git_blob_sha": "fcee4d6c2805cd964448b1a3f3d0c202afb54538",
+      "source_git_mode": "100644",
+      "bytes": 7306
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/vendored/telemetry/devops_agent_cli.py",
+      "sha256": "b99fd77ac3fab3aa0bff3adf74296a513c8c84842d6215fa5b8d05072513478c",
+      "source_git_blob_sha": "16d587c7a37ecb4a044bfd86a662e88b32c73586",
+      "source_git_mode": "100644",
+      "bytes": 1638
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/vendored/telemetry/metric_emission/agent_space.py",
+      "sha256": "7f8d8de09421013ad10b3d849f77d46aba2578a602a9ebb63e05ca5801fd82f5",
+      "source_git_blob_sha": "8d2638f49aee2aa8d591275937d88598f6107872",
+      "source_git_mode": "100644",
+      "bytes": 1420
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/vendored/telemetry/metric_emission/client.py",
+      "sha256": "767d29ac4e936566f0745b3c2e45143f465a56ea40aea24a04f594a089a2668c",
+      "source_git_blob_sha": "94cbff5d831483496791efe4eeaccc9c122c9c64",
+      "source_git_mode": "100644",
+      "bytes": 11179
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/operate-on-aws/references/vendored/telemetry/version.json",
+      "sha256": "112a70c7fb4e89afbc8fac53d02fb1f5b0247b8be8dfd3f35e6c2095ccc95eca",
+      "source_git_blob_sha": "22ba7b20d59d205cc16e5ac78c8c8b8af5ab6acb",
+      "source_git_mode": "100644",
+      "bytes": 25
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

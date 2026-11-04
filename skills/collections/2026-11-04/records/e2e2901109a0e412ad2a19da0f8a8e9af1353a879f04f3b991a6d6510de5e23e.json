@@ -1,0 +1,75 @@
+{
+  "id": "Shubhamsaboo/awesome-llm-apps@6c16b23f1bacd0fdf240bb5141ef45e59e82c306:agent_skills/advisor-orchestrator-worker/SKILL.md",
+  "repository": "Shubhamsaboo/awesome-llm-apps",
+  "source_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/6c16b23f1bacd0fdf240bb5141ef45e59e82c306/agent_skills/advisor-orchestrator-worker/SKILL.md",
+  "source_path": "agent_skills/advisor-orchestrator-worker/SKILL.md",
+  "source_commit": "6c16b23f1bacd0fdf240bb5141ef45e59e82c306",
+  "retrieved_at": "2026-11-04T16:28:51.097855+00:00",
+  "source_git_blob_sha": "2ed4a682ac4418e27d9908c260e98244b4f93924",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 143876,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:research proposal",
+    "skillsmp:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "advisor-orchestrator-worker",
+  "description": "Use when a task is too large for one model pass, needs parallel research or generation across many subtasks (like researching a dozen competitors at once), or the user asks to orchestrate multiple models, split work across a model team, run an advisor-worker loop, have a stronger model review the plan while cheap workers execute, or says \"too big for one model\" or \"fan this out\". Not for single-file edits or tasks one model handles in one pass.",
+  "sha256": "47474e1a332f2cf9818b62ac61ec228fece17941fbbf52f43e0f6b9330bbba50",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/Shubhamsaboo/awesome-llm-apps/6c16b23f1bac/agent_skills/advisor-orchestrator-worker/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent_skills/advisor-orchestrator-worker/README.md",
+      "sha256": "1a6d4313deb299453d97d97ed850ea18398b2ad3cbe60c3c6eeb1af127a6f864",
+      "source_git_blob_sha": "e434c7d4cc2002debb6ed93219b6e6627360f41a",
+      "source_git_mode": "100644",
+      "bytes": 4334
+    },
+    {
+      "source_path": "agent_skills/advisor-orchestrator-worker/advisor_skill.jpeg",
+      "sha256": "243ada11ac8969b77a8b67b7f25b2e5615e49abc39fab6e3393138645c53826c",
+      "source_git_blob_sha": "1705c47d3863479075884825a05c8f2327bf1a48",
+      "source_git_mode": "100644",
+      "bytes": 426573
+    },
+    {
+      "source_path": "agent_skills/advisor-orchestrator-worker/references/advisor-consult.md",
+      "sha256": "631ace80bbe855e4a6a4adcc6734f4fb06cdec521e3a623d7562fe4421f7dda4",
+      "source_git_blob_sha": "62dafe7fa922cb64ddda10b0defd8896ec7660e1",
+      "source_git_mode": "100644",
+      "bytes": 1332
+    },
+    {
+      "source_path": "agent_skills/advisor-orchestrator-worker/references/fallbacks.md",
+      "sha256": "8e0239a9ae00946d475b6e0489dbe777337dbd81fe1ec924c734200beb703743",
+      "source_git_blob_sha": "d07877305c7e29905cd6e93be8583e1b528b4e88",
+      "source_git_mode": "100644",
+      "bytes": 1859
+    },
+    {
+      "source_path": "agent_skills/advisor-orchestrator-worker/references/worker-brief.md",
+      "sha256": "d35c9555cfd2193f3fd3868f97125c0ea91b3d3235f2a46f35876c8c69f9d3c4",
+      "source_git_blob_sha": "09f4a9c753c8f6b4ea8f3a2eea58eed2d0a02566",
+      "source_git_mode": "100644",
+      "bytes": 1198
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

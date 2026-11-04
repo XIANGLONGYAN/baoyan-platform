@@ -7,7 +7,15 @@
   "retrieved_at": "2026-11-04T14:00:56.998382+00:00",
   "stars_at_collection": 34687,
   "discovery_origins": [
-    "existing-catalog-2026-11-04"
+    "existing-catalog-2026-11-04",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:research:literature review"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -23,8 +31,6 @@
   "description": "Convert laboratory instrument output files (PDF, CSV, Excel, TXT) to Allotrope Simple Model (ASM) JSON format or flattened 2D CSV. Use this skill when scientists need to standardize instrument data for LIMS systems, data lakes, or downstream analysis. Supports auto-detection of instrument types. Outputs include full ASM JSON, flattened CSV for easy import, and exportable Python code for data engineers. Common triggers include converting instrument files, standardizing lab data, preparing data for upload to LIMS/ELN systems, or generating parser code for production pipelines.",
   "sha256": "6167bf1731e568b63110a8f27e987cfe386f44e64cd2d78d9080d5d7628a79c5",
   "candidate_categories": [
-    "information",
-    "research",
     "documents"
   ],
   "relevance_review": "preliminary_task_mapping",
@@ -75,5 +81,9 @@
       "source_path": "bio-research/skills/instrument-data-to-allotrope/scripts/validate_asm.py",
       "sha256": "bb06708d3d2376fdd5fcca1b189440d0d7a4044b4ac949f85aab69644386ccf7"
     }
-  ]
+  ],
+  "source_git_blob_sha": "ea24b77741ce9a5ada324f3921dc83824ceebea2",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

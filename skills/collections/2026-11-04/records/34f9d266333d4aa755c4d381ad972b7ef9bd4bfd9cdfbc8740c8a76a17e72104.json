@@ -1,0 +1,82 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/market-news-analyst/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/market-news-analyst/SKILL.md",
+  "source_path": "skills/market-news-analyst/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:18:06.277792+00:00",
+  "source_git_blob_sha": "51ae75f44ac735d2197631b7e1f60e9cdeec5887",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "market-news-analyst",
+  "description": "This skill should be used when analyzing recent market-moving news events and their impact on equity markets and commodities. Use this skill when the user requests analysis of major financial news from the past 10 days, wants to understand market reactions to monetary policy decisions (FOMC, ECB, BOJ), needs assessment of geopolitical events' impact on commodities, or requires comprehensive review of earnings announcements from mega-cap stocks. The skill automatically collects news using WebSearch/WebFetch tools and produces impact-ranked analysis reports. All analysis thinking and output are conducted in English.",
+  "sha256": "a66b8073a7489189f949586fd2de35f47107cd649aeeee49c5d86be33728867b",
+  "candidate_categories": [
+    "information",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/market-news-analyst/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/market-news-analyst/_meta.json",
+      "sha256": "6dc04c4d518933494dbe89f411ca9f36e52e083147bd240e654431eae18ddb4a",
+      "source_git_blob_sha": "7957b5895911333bd6aa32328682c73e77ee1ff3",
+      "source_git_mode": "100644",
+      "bytes": 302
+    },
+    {
+      "source_path": "skills/market-news-analyst/references/corporate_news_impact.md",
+      "sha256": "e2d0c3727c7072efeebb68e20b7968b58a54419c6d189cef49b59f9aa6c8e569",
+      "source_git_blob_sha": "adffb28b2271535db4a906dc6acac1f40cbaa3ed",
+      "source_git_mode": "100644",
+      "bytes": 12420
+    },
+    {
+      "source_path": "skills/market-news-analyst/references/geopolitical_commodity_correlations.md",
+      "sha256": "b404fb71fffec998a1df04aa5dedd9e88d7e5cbebc44766fb43207f45ec16d67",
+      "source_git_blob_sha": "713d97347a4054cc8a321704182a05bb85650ebd",
+      "source_git_mode": "100644",
+      "bytes": 13476
+    },
+    {
+      "source_path": "skills/market-news-analyst/references/market_event_patterns.md",
+      "sha256": "9b835e76407cbd847c96c6744a65f2a1e7836094e74e95f15d2f0a8b29cccbb6",
+      "source_git_blob_sha": "cc3d3cce443106ccfbc54304d306fb9ef6e4f01d",
+      "source_git_mode": "100644",
+      "bytes": 11547
+    },
+    {
+      "source_path": "skills/market-news-analyst/references/trusted_news_sources.md",
+      "sha256": "49e1cc93c8f7c2d2a6eb14a1f8797a88b7f790724cadf872a856ddc9737a03af",
+      "source_git_blob_sha": "9e004e73823d0e1e1f9b22a8d8a47eca6bd7d6b4",
+      "source_git_mode": "100644",
+      "bytes": 11375
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

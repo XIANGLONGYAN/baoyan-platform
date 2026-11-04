@@ -1,0 +1,61 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/c-level-advisor/cs-onboard/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/c-level-advisor/cs-onboard/SKILL.md",
+  "source_path": "skills/c-level-advisor/cs-onboard/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:38:14.550721+00:00",
+  "source_git_blob_sha": "3ad0c7faab1990f38adfefd4426a574e9ee94de4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cs-onboard",
+  "description": "Founder onboarding interview that captures company context across 7 dimensions. Invoke with /cs:setup for initial interview or /cs:update for quarterly refresh. Generates ~/.claude/company-context.md used by all C-suite advisor skills.",
+  "sha256": "56d2878d152286d5b502da87f06f82464165c20413d4b3c82cc552e55ddccf68",
+  "candidate_categories": [
+    "mentor",
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/c-level-advisor/cs-onboard/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/c-level-advisor/cs-onboard/references/interview-guide.md",
+      "sha256": "9f585d97e010a08cf67e414a3a8769e66909e5fccc24bf092fa7befd9692caca",
+      "source_git_blob_sha": "b81bf5425cf37c67232760dc9e262c43adc1ae56",
+      "source_git_mode": "100644",
+      "bytes": 7739
+    },
+    {
+      "source_path": "skills/c-level-advisor/cs-onboard/templates/company-context-template.md",
+      "sha256": "6b75c487a3082f43531ef6b9911d88808d3bd60c6ea2b16193da817dd3950bf0",
+      "source_git_blob_sha": "d16db58805cf8fe8ff9f14da933ed1e3f883d4f4",
+      "source_git_mode": "100644",
+      "bytes": 3100
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,151 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/lark-wiki/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/lark-wiki/SKILL.md",
+  "source_path": "skills/lark-wiki/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:33:48.126724+00:00",
+  "source_git_blob_sha": "92098abadd32b6368301fa7ade4d13f2d08082f5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-wiki",
+  "description": "飞书知识库：管理知识空间、空间成员和文档节点。创建和查询知识空间、查看和管理空间成员、管理节点层级结构、在知识库中组织文档和快捷方式。当用户需要在知识库中查找或创建文档、浏览知识空间结构、查看或管理空间成员、移动或复制节点时使用。当用户给出 doubao.com 的 /wiki/ URL/token 时，也应直接使用本 skill，不要因为域名不是飞书而回退到 WebFetch；路由依据是 URL 路径模式和 token，而不是域名。不负责：上传文件到知识库节点下（走 lark-drive）、编辑文档/表格/Base 内容（走 lark-doc / lark-sheets / lark-base）。",
+  "sha256": "4c5b71a43c6d061ee0886583280b37ad6a72c5d9fd9d15481bcb3beea639b45c",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/lark-wiki/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-knowledge-organize.md",
+      "sha256": "288376ca121e13826755405d2cee3877909e33c6360d131af028b81b803aee2c",
+      "source_git_blob_sha": "8ff8ab015498b26b9d3db5f59f15d19e47a2fd73",
+      "source_git_mode": "100644",
+      "bytes": 19920
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow-topic-move-collector.md",
+      "sha256": "4769d65234b17b7187cddc13a2f6eb3a9103cee97919c0a4a2e3e2ab075a8df9",
+      "source_git_blob_sha": "754b2e29b74a4cf27d90e0b8a6401ef8d0af739b",
+      "source_git_mode": "100644",
+      "bytes": 15903
+    },
+    {
+      "source_path": "skills/lark-drive/references/lark-drive-workflow.md",
+      "sha256": "b12450c404143757786b7f04e06d6dacb12447ca805319047e5b6aad495832ec",
+      "source_git_blob_sha": "7f75ab231ac7c632cdc1ac24364c6f4e89f16aaa",
+      "source_git_mode": "100644",
+      "bytes": 8378
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-delete-space.md",
+      "sha256": "6f22a09b41cebc03025ab1b2ed77c187a52e0fe462aba778b775980e3e4e3eff",
+      "source_git_blob_sha": "f25f148f7bb7916ad78d0f7f3b41074fd848c33c",
+      "source_git_mode": "100644",
+      "bytes": 8239
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-member-add.md",
+      "sha256": "ccc5216a08f231b260214926e672a4013868f6edeb543a0d033f6e9be006dfc0",
+      "source_git_blob_sha": "8eb255747509f96bd9e5579cfb625a48451ed86b",
+      "source_git_mode": "100644",
+      "bytes": 3178
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-member-list.md",
+      "sha256": "059d24a3b7b92d43c978743c98d885cdc2bee352a4d7a3e9205672c3d2dfa7e2",
+      "source_git_blob_sha": "8d176a5d568d0e83c8e6c7712f5beccbdca5be0d",
+      "source_git_mode": "100644",
+      "bytes": 2680
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-member-remove.md",
+      "sha256": "ea0f779cdbdb3c07332f48fa12ec511dc38b66834bcc1f8497c9411d0f7be3d0",
+      "source_git_blob_sha": "6cfdc0deb537695512efcea25725b66abb8b7be5",
+      "source_git_mode": "100644",
+      "bytes": 2672
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-move-to-drive.md",
+      "sha256": "a65596485089563573a71e3e569e55fc47c5e9231c2067ff91bed6049abec607",
+      "source_git_blob_sha": "020a2acf8d5059f4fe424a3f02ae035f9ea2533f",
+      "source_git_mode": "100644",
+      "bytes": 4304
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-move.md",
+      "sha256": "fdf8fefc54234b45cd25b64068d167f0b5a366e659cd4645607cd341438fa11b",
+      "source_git_blob_sha": "c9ffa667f53a05e98566c8a5edacf27d6d65f29e",
+      "source_git_mode": "100644",
+      "bytes": 9886
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-node-copy.md",
+      "sha256": "6ad630562f00a2dac2e757fd848b305cef05eaa5afd3073e44881f1cb7853b6c",
+      "source_git_blob_sha": "fcf026d6589b7f9ec95db8c5c322aa072213e510",
+      "source_git_mode": "100644",
+      "bytes": 2277
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-node-create.md",
+      "sha256": "97f8b25c7c91961ea4cfde9691af6d7eeee72ef70102ada36478394ff5de6d55",
+      "source_git_blob_sha": "faf0864a30c42fe5a3fe198c1e32f6ab88699bc4",
+      "source_git_mode": "100644",
+      "bytes": 5084
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-node-delete.md",
+      "sha256": "125260407200ba026872f31bfc3c90f121fee91ae6d0c974721a82ff1c345c01",
+      "source_git_blob_sha": "aa12feaf6e4a331bd454cef40932b429382682d3",
+      "source_git_mode": "100644",
+      "bytes": 2877
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-node-get.md",
+      "sha256": "66e7b0167ebddebd4fa73e998d74b0ac36f4a27b54b9f848b73d1aba2c2e6ac5",
+      "source_git_blob_sha": "31d3a5b0a7d4766f29b8517806a73b811b603575",
+      "source_git_mode": "100644",
+      "bytes": 2503
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-node-list.md",
+      "sha256": "6d5009fcffacbc4be2b049b4d1f1ee173e46b4a7ee5c904f88ebb9ff1c8ae449",
+      "source_git_blob_sha": "6830e5290b6889f97d54848baa83ae791a9b0d21",
+      "source_git_mode": "100644",
+      "bytes": 3907
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-space-create.md",
+      "sha256": "ea726999568a6ec5f89c0c3d34bbc4d0948df45370f494219b0544c2812fb338",
+      "source_git_blob_sha": "8b8c1806dfc3f7c5126d000853cdbcea8ffea69a",
+      "source_git_mode": "100644",
+      "bytes": 1361
+    },
+    {
+      "source_path": "skills/lark-wiki/references/lark-wiki-space-list.md",
+      "sha256": "1ade484892359a483d14a53ec9692923298300a8c2713d2cae515bee17723d2f",
+      "source_git_blob_sha": "7ba6016bdbb3ab9ea5e1c8f688d2e856ad065eab",
+      "source_git_mode": "100644",
+      "bytes": 2141
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

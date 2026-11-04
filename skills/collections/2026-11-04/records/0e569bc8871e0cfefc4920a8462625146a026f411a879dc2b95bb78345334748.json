@@ -1,0 +1,102 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/baoyu-format-markdown/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/baoyu-format-markdown/SKILL.md",
+  "source_path": "skills/baoyu-format-markdown/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:29:24.995131+00:00",
+  "source_git_blob_sha": "5d618a5d6c9ef63fead1460766a24304f257cbaa",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "baoyu-format-markdown",
+  "description": "Formats plain text or markdown files with frontmatter, titles, summaries, headings, bold, lists, and code blocks. Use when user asks to \"format markdown\", \"beautify article\", \"add formatting\", or improve article layout. Outputs to {filename}-formatted.md.",
+  "sha256": "b5f0b17f04a5daf2d12408f5c71daa2b9ac5bcfb824adfaf6f880be063864f2b",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/baoyu-format-markdown/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/baoyu-format-markdown/_meta.json",
+      "sha256": "840092013f30e0bafb22ab1b1b28b36eb4daf73e491c843ba26147f2346eadfc",
+      "source_git_blob_sha": "a82927429ba669fae87d4257e955788dd15b15d7",
+      "source_git_mode": "100644",
+      "bytes": 1004
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/references/title-formulas.md",
+      "sha256": "7c7da8ff605d35a15ef7fc5bae27a26c96bd6cb6c8e2e216774665d44f98233f",
+      "source_git_blob_sha": "ebabab7cf8fdb67d387aa8e5b54a0081efd9d70b",
+      "source_git_mode": "100644",
+      "bytes": 2929
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/autocorrect.ts",
+      "sha256": "dd26a4547d268d08efc733491e73f72924e61e40b92bc01dc664fc3d3c4d2cb8",
+      "source_git_blob_sha": "bb8a6291ea97f25654bddf8b8abb095abf9b2c66",
+      "source_git_mode": "100644",
+      "bytes": 352
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/bun.lock",
+      "sha256": "a58ac638d12995f767bc061cacbd9459aa8339f2253f81d46bf2e5f082b637c9",
+      "source_git_blob_sha": "4096442b85346b069fed5ee3f68f530d1f3a6923",
+      "source_git_mode": "100644",
+      "bytes": 21258
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/main.ts",
+      "sha256": "56fb2abe0526487b9807f0b82a9bb397ec652fc286cacd5fd18e9e28bac7a46a",
+      "source_git_blob_sha": "a1f95248e21ff2fc592dc73234f8d9a1fd70b42f",
+      "source_git_mode": "100644",
+      "bytes": 4837
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/package-lock.json",
+      "sha256": "82f86c6467ef2fa733e44656f815db0507ed61838ee83eadf2f9df735a7dca6d",
+      "source_git_blob_sha": "90a69d6b68ee6f6fa1b451a1fa5b9db502240e7b",
+      "source_git_mode": "100644",
+      "bytes": 31859
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/package.json",
+      "sha256": "9d96dc9af382bcf88916d5643c1275cca394b8e9b18a436ea88dc5534329facc",
+      "source_git_blob_sha": "cfa5223154517732263ba98ac5bfb2e65db06119",
+      "source_git_mode": "100644",
+      "bytes": 275
+    },
+    {
+      "source_path": "skills/baoyu-format-markdown/scripts/quotes.ts",
+      "sha256": "4f60e5ab93de91033eac25718c3ed65db1bd6cb4c5aced41c38cebde055b7a42",
+      "source_git_blob_sha": "7b6837dd7dba074d7fdc732945d51651f4509f81",
+      "source_git_mode": "100644",
+      "bytes": 173
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

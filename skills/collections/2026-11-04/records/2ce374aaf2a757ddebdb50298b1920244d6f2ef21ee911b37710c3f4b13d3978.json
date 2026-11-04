@@ -1,0 +1,69 @@
+{
+  "id": "Lucaswangzcx/read-paper@60b83a776351a90d289e2b2f2e407e62c68eaf4c:SKILL.md",
+  "repository": "Lucaswangzcx/read-paper",
+  "source_url": "https://github.com/Lucaswangzcx/read-paper/blob/60b83a776351a90d289e2b2f2e407e62c68eaf4c/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "60b83a776351a90d289e2b2f2e407e62c68eaf4c",
+  "retrieved_at": "2026-11-04T15:59:23.742584+00:00",
+  "source_git_blob_sha": "1de269521349f6d77472ca58c9d43719f5a000c8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "read-paper",
+  "description": "Read academic papers from a provided PDF, URL, text, DOI, title, or citation and produce a teaching-first structured interpretation report, usually saved to a user-specified directory as a PDF with a Markdown source copy. Use when the user wants to genuinely understand, learn, summarize, deconstruct, critique, reproduce, compare, apply, or write a report about a scholarly article; especially for Chinese requests such as 读懂论文, 论文精读, 论文学习报告, 三遍阅读法, 逐段精读, 解构论文, 生成论文解读报告, 输出到指定目录, 输出PDF, PDF报告, 分析论文贡献/方法/实验/局限/可复现性.",
+  "sha256": "b2b052cc9534a65aae81095e0f287b054f259dbe353a2b7b1a8939ccb3389206",
+  "candidate_categories": [
+    "research",
+    "documents",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Lucaswangzcx/read-paper/60b83a776351/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "d9f56d2449085a5061f3e3e5be74c702265c0fe6eecdf2cfb34bf4ddf28cc79c",
+      "source_git_blob_sha": "c9c49d7b445e7a85ac395a9716360600cf5cba3c",
+      "source_git_mode": "100644",
+      "bytes": 1081
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "9afc69e8603008d2b382c8ab7d507a25e765f2b183d7110fa77832feafa5b4e2",
+      "source_git_blob_sha": "a643659a1913a587fb635c437f37b556b9342429",
+      "source_git_mode": "100644",
+      "bytes": 255
+    },
+    {
+      "source_path": "references/reading-template.md",
+      "sha256": "eb51d180e7e8a60a347cc8da69d453fc0e064884073d331b0d411bc1fb738a42",
+      "source_git_blob_sha": "8a4d3b8b2e3ddb1a38a1283b77f5413167a8aeef",
+      "source_git_mode": "100644",
+      "bytes": 4581
+    },
+    {
+      "source_path": "scripts/render_learning_pdf.py",
+      "sha256": "999ca40839c9d199761ab90bbebab56f9e39a9a7c86aeb193e96709c5b472fe9",
+      "source_git_blob_sha": "87821b524f68c93792c55283f6d287ca98e96546",
+      "source_git_mode": "100644",
+      "bytes": 12767
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

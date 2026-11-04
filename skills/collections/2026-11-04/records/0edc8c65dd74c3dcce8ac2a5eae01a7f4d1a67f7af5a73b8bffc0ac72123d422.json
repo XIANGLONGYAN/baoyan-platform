@@ -1,0 +1,76 @@
+{
+  "id": "dariia-m/my_claude_skills@8a32ebf8e0ae5a7930621ea561055875d75533cb:lit-review-table/SKILL.md",
+  "repository": "dariia-m/my_claude_skills",
+  "source_url": "https://github.com/dariia-m/my_claude_skills/blob/8a32ebf8e0ae5a7930621ea561055875d75533cb/lit-review-table/SKILL.md",
+  "source_path": "lit-review-table/SKILL.md",
+  "source_commit": "8a32ebf8e0ae5a7930621ea561055875d75533cb",
+  "retrieved_at": "2026-11-04T16:08:51.623288+00:00",
+  "source_git_blob_sha": "1cc434003da8f9563d495bab19fed0f7914d94df",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 36,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lit-review-table",
+  "description": "Build an Excel literature table on a topic. Searches economics journals and working papers (via OpenAlex) and compiles a formatted .xlsx with columns: authors, year, title, journal, full citation (AEA), keywords, abstract, citation count, paper type, OA status, link - plus any custom columns the user asks for in that run. Optionally downloads the papers' PDFs to a folder (open-access/working-paper version, else marks \"not available\"). Use when the user asks to make a literature table or spreadsheet of papers, do a lit search into Excel, build a bibliography table, or collect/download papers on a topic. Complements (does not replace) lit-review-assistant, which is for synthesis prose.",
+  "sha256": "89249852ef3967b4e7f8e59027b61766671b855927e43d8f844ef97f4fb5efc9",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/dariia-m/my_claude_skills/8a32ebf8e0ae/lit-review-table/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "lit-review-table/build_xlsx.py",
+      "sha256": "2b7db4f50a154b6f58ab481c91ee53d0948b492fd1e71cc79351319cd63ce481",
+      "source_git_blob_sha": "ddb975791bec2ce50057c859cb68dc5e96960dad",
+      "source_git_mode": "100644",
+      "bytes": 4544
+    },
+    {
+      "source_path": "lit-review-table/download_papers.py",
+      "sha256": "6470509ea087e8cd7239fe8479d87ddc127c12df1359f5589e3d1eb3e73cd174",
+      "source_git_blob_sha": "d55a63c045bfdc46198fc562ea5a1db143d2107f",
+      "source_git_mode": "100644",
+      "bytes": 3812
+    },
+    {
+      "source_path": "lit-review-table/extract_pdf_text.py",
+      "sha256": "7c95cb95de0198121e20681fe6f22e2021511e279fe6879b5230a14718b285cd",
+      "source_git_blob_sha": "532c13eda55a4f779bad7192bdb22de625eb2097",
+      "source_git_mode": "100644",
+      "bytes": 3123
+    },
+    {
+      "source_path": "lit-review-table/openalex_search.py",
+      "sha256": "461d741a17b1be3599c010cefb120268e833e5b49d8fb67c12c42f448db4be41",
+      "source_git_blob_sha": "05bdebf50813639bf5b0f2b5e5a47540b8e7fd25",
+      "source_git_mode": "100644",
+      "bytes": 6129
+    },
+    {
+      "source_path": "lit-review-table/search_more.py",
+      "sha256": "432041b1b74c7810a6aa88e2ee870c1ba961942680ded434c28119d03c00d00a",
+      "source_git_blob_sha": "15f1433ae6ec92ec5e55b468fc9aa1d05fb54663",
+      "source_git_mode": "100644",
+      "bytes": 5185
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

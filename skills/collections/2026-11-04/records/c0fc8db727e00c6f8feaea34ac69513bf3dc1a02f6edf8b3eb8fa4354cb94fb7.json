@@ -1,0 +1,58 @@
+{
+  "id": "Research-Equality/RE-paper-writing@4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f:skills/literature-search/SKILL.md",
+  "repository": "Research-Equality/RE-paper-writing",
+  "source_url": "https://github.com/Research-Equality/RE-paper-writing/blob/4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f/skills/literature-search/SKILL.md",
+  "source_path": "skills/literature-search/SKILL.md",
+  "source_commit": "4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f",
+  "retrieved_at": "2026-11-04T18:31:56.772082+00:00",
+  "source_git_blob_sha": "b7f84241f8acba283fd73d56e2c7ba41418bb12a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:citation management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-search",
+  "description": "Search academic literature using Semantic Scholar, arXiv, and OpenAlex APIs. Returns structured JSONL with title, authors, year, venue, abstract, citations, and BibTeX. Use when the user needs to find papers, check related work, or build a bibliography.",
+  "sha256": "a76d92e06cac696b1ee18444b25c43df63f3f01dfa9bcab766c5cbf6d77c718d",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Research-Equality/RE-paper-writing/4aa7e40c5e1b/skills/literature-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/literature-search/scripts/download_arxiv_source.py",
+      "sha256": "9636df2fcb4802db199a2126c1f0e1214325c2e5f848d2cb1f7f16109d50d078",
+      "source_git_blob_sha": "1b29a7663845608c3719136a3bff53a6fb78f48b",
+      "source_git_mode": "100755",
+      "bytes": 8228
+    },
+    {
+      "source_path": "skills/literature-search/scripts/search_crossref.py",
+      "sha256": "d32bb0a0fcade280e31d0c5bdc9141ac4a229081b9ccc0b9439ee27339f0cfdb",
+      "source_git_blob_sha": "56211327935eacea07dcd39bec9358051237b927",
+      "source_git_mode": "100755",
+      "bytes": 8956
+    },
+    {
+      "source_path": "skills/literature-search/scripts/search_openalex.py",
+      "sha256": "285d84488a37a54e77ec2a80b9d12b5e1d9ac37b68e38895ee65166efd7ea02e",
+      "source_git_blob_sha": "46d9ac87bb1a516625d3c1ad5ca138120c10e7d0",
+      "source_git_mode": "100644",
+      "bytes": 6815
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

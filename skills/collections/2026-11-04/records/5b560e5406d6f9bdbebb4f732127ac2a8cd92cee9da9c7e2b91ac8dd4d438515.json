@@ -1,0 +1,82 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/turkish-academia/alterlab-yok-tez/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/turkish-academia/alterlab-yok-tez/SKILL.md",
+  "source_path": "skills/turkish-academia/alterlab-yok-tez/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:58:09.195996+00:00",
+  "source_git_blob_sha": "87511f0b6b238129add5a6c9ca14493b1eb87fe4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-yok-tez",
+  "description": "Searches YÖK Ulusal Tez Merkezi (tez.yok.gov.tr), Turkey's mandatory national graduate-thesis repository, for literature discovery and pre-proposal özgünlük (originality) checks via the saidsurucu/yoktez-mcp connector and YÖK's 2026 search: up to three terms joined by VE/VEYA in one field (Tez Adı, Yazar, Danışman, Konu, Anahtar Kelime, Özet or all), tez türü/year/language filters, İzinli/İzinsiz and Onaylandı/Hazırlanıyor status, anabilim dalı browsing and per-thesis details. Runs paired Turkish+English queries with stems that survive substring matching and emits Türkçe APA-7 citations mapping Tez No to Yayın No. Use when the user wants to search Turkish theses, ara YÖK tez, check thesis novelty before approving a proposal, find dissertations by advisor (danışman) or university, dedupe a topic against existing tezler, or cite a YÖK thesis. For Turkish journal articles use alterlab-dergipark or alterlab-trdizin. Part of the AlterLab Academic Skills suite.",
+  "sha256": "ba5ba88179ee83b425bdd7f35243e4b3de31aaa20e2033c77f6b9ecc4f9af81f",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/turkish-academia/alterlab-yok-tez/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-tez/evals/evals.json",
+      "sha256": "aec1717b1d94bea266d2b723790987698c545d2845232f1766c9e1c8a2d7981b",
+      "source_git_blob_sha": "b45b9eb35e2c2384f13d604d74d8974b71a1ae5e",
+      "source_git_mode": "100644",
+      "bytes": 6655
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-tez/references/access_legal.md",
+      "sha256": "4c14dd851c58fc1e8e899ba73f909723ee55f905aeec19676169e1b80b0a6ae2",
+      "source_git_blob_sha": "5a4823a6c76958da988fe25b0b5c8b60b63c2c6c",
+      "source_git_mode": "100644",
+      "bytes": 2432
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-tez/references/citation_apa7.md",
+      "sha256": "fc9d54b489b872dcd96c0ee42d50bb58384d81835a684b03ad1f2b31ec5a7b36",
+      "source_git_blob_sha": "baaa4c3fa257eec59059f40afe6c9665c64f465a",
+      "source_git_mode": "100644",
+      "bytes": 2505
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-tez/references/endpoints.md",
+      "sha256": "9e74f44f2e92dfd3394c4d3c74f8131ae54ed21a795f84f1a6c224cf31f22200",
+      "source_git_blob_sha": "9c65de2ac5466445be969a04c9c5e880d37fcb06",
+      "source_git_mode": "100644",
+      "bytes": 5643
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-tez/references/search_syntax.md",
+      "sha256": "651bd0e116509c55e39ec57b487b746f43227c0224d23b9982cbde4eab98638f",
+      "source_git_blob_sha": "2416c1a9f02bdc5b882f4a2d95f34fffd7c4060b",
+      "source_git_mode": "100644",
+      "bytes": 4002
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yok-tez/scripts/yok_tez_query.py",
+      "sha256": "1f4452bbe9628b0eecdd8f7cccfd13d9405b83d23b536f28d9a70287654600fa",
+      "source_git_blob_sha": "a7938b2f830211212ac3591e01b2b4acb5293b15",
+      "source_git_mode": "100644",
+      "bytes": 14151
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

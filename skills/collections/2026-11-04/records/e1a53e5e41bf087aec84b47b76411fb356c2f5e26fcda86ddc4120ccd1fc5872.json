@@ -1,0 +1,207 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:18:12.853856+00:00",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tf-target-gene-regulatory-network",
+  "description": "Use when analyzing transcription factor (TF) regulatory networks using Dorothea database. Input gene list, identify regulating transcription factors, generate TF-Target network visualization. For: transcription factor enrichment analysis, gene regulatory network research.",
+  "sha256": "442cb287a94cd74e4fdf4815a83f684a68abb414c318b3cc6db0f3974b97e856",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/DESCRIPTION",
+      "sha256": "ab749f9823f3961876c85cf3c44a42ebab66718e5180f024f515633eb5f2bb30"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/database/database-get.R",
+      "sha256": "ead2d5436183ce20d27746a4eaf6f85a5632fe57cbe9fd689619f068b465585a"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/database/dorothea_hs.rds",
+      "sha256": "3075a6c831ab3f783f0b153f412c189075048da41a4c3e2229f1dcf3fcab4882"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/database/dorothea_mm.rds",
+      "sha256": "714388e8bae407b98050c90d38a6f3c3d46a095197aba9d6aafc2b76a61c46aa"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/eval_report_tf-target-gene-regulatory-network_result.json",
+      "sha256": "0d76f11ca0558c18f8011cc28486f876d3f99f59cd39f06e3203c198605149d3"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/references/algorithm.md",
+      "sha256": "f290f634baa80b2ff460dfa23ed1ee2d8d7d879f1c7390f70bf8783150e4ed7d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/references/cli-guide.md",
+      "sha256": "c5ffd32708965c37580e90598f287fa618453c01b1bb3cb9fb39c99481bad298"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/references/troubleshooting.md",
+      "sha256": "a1bb8a5235466441eeea733a52e4f418a5d426dc236d811f5d26187c1ad35f01"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/references/visualization-parameters.md",
+      "sha256": "b8f397114a94d598a61e1641fc634a6c2e0f3ddcbd68f729bbfcf160845fd5fc"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/scripts/functions.R",
+      "sha256": "ea8f782b9fc1cff409f32124e65113ca95981f3bba33f510d08b89987697b217"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/scripts/main.R",
+      "sha256": "e6ffb308b71cd04626dfe68c0ed9f25554eab5269945e6ce08849ef4b291cd5f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/scripts/run_analysis.R",
+      "sha256": "a5d6e4ead6d35bb66c3328957be4f438322d8c0df2bb646ff2cbc918c550d470"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/scripts/utils.R",
+      "sha256": "accc2027f0451522fea9925e2e0ac3047095027490e3606cd2b7e2d9e96de69e"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/scripts/visualization.R",
+      "sha256": "fd9878f3d9532f445c2b4af30ac8d5f00cf9db5562a11051493616d3eb5c4ebd"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_aliases/data/tf.Rdata",
+      "sha256": "2dfd4e3a4344fc6251852aa33883cedf300e7da7cf92ee181a46ac8c8fc66e1d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_aliases/session_info.txt",
+      "sha256": "abd2f303e9d064e93a06dd219503eb1cb41fd3d9db81f048739acb59e6c0af43"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_aliases/table/TF_Target_Filtered_Core_human.xlsx",
+      "sha256": "729e1e5e68f16653253489cb3f1faa3a887f0aa4a65eedc5505633321a1689ea"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_aliases/table/tf_network.xlsx",
+      "sha256": "8542a170721c21f1845f17b90d1ad68b8b70b8ae14db294907dbb4512a35ed2d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_canonical/data/tf.Rdata",
+      "sha256": "51556879d08f48aa68f503fcf3d26f63271f2e6eb73e78bcfa7a45de57613cd8"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_canonical/session_info.txt",
+      "sha256": "abd2f303e9d064e93a06dd219503eb1cb41fd3d9db81f048739acb59e6c0af43"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_canonical/table/TF_Target_Filtered_Core_human.xlsx",
+      "sha256": "9393309d544eefdf9d3a8abda31706d89a1472dc5165f87fa61b19736f06fc05"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_canonical/table/tf_network.xlsx",
+      "sha256": "b5ae9c7be51f9c5e799ff3a609b9c94792c34ddc6dc294e520bdce2f4967efd9"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_custom/data/tf.Rdata",
+      "sha256": "f642b584c4802f5a00e665db184bb45a4debbdd1d62bc1490eacabde1f448959"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_custom/session_info.txt",
+      "sha256": "abd2f303e9d064e93a06dd219503eb1cb41fd3d9db81f048739acb59e6c0af43"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_custom/table/TF_Target_Filtered_Core_human.xlsx",
+      "sha256": "169c05d622f62dbeaceb3be82d86614cac7d9537bf64895685e2376d954ff894"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_custom/table/tf_network.xlsx",
+      "sha256": "a091401ffd50d2d4fc4dbdc3d646609078aaa62895fc5a9cbde5d418361bfa3d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_file/data/tf.Rdata",
+      "sha256": "0cffbe43146b5c6a484c52ea21d9a7e45f3ca33e40dc86260ab952333406b2cf"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_file/session_info.txt",
+      "sha256": "abd2f303e9d064e93a06dd219503eb1cb41fd3d9db81f048739acb59e6c0af43"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_file/table/TF_Target_Filtered_Core_human.xlsx",
+      "sha256": "39a9d90537d4e9587fad36747b9a815796f9acb70e8abc86c329acf56eb35e9d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_file/table/tf_network.xlsx",
+      "sha256": "750e9b9754c0d8c2728e67d1a19f504aa08a2e06ce23a034cf2414105fbb0850"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_mouse/data/tf.Rdata",
+      "sha256": "92483b2fa5819283b8cc10ff9cddc4e477f1e1f6fa54031b57670e78f224ac6b"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_mouse/session_info.txt",
+      "sha256": "abd2f303e9d064e93a06dd219503eb1cb41fd3d9db81f048739acb59e6c0af43"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_mouse/table/TF_Target_Filtered_Core_mouse.xlsx",
+      "sha256": "5ba52f3ac343eee310ae8f254b7b080aec3ec6628a318a58ab541e11731ec33f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/audit_v2_case_mouse/table/tf_network.xlsx",
+      "sha256": "f9167774fca15d5fd5be45d1011bf30d4a2c059d469e63461ab72f7b150a7a94"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/data/human_genes.csv",
+      "sha256": "f50571ddcf55a5a0af6cdd226d815f214f20f7bfa681b47f69953796d6adae12"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/data/human_genes.txt",
+      "sha256": "5a07112a24a6dc460f6413b4e9e86438db3c386a31120a3edd69c45cbadbabd6"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/data/mouse_genes.txt",
+      "sha256": "5f691b12fe7d80d5e3550b0accf680ab3e23f44856c21f2389b9b0ef94d5fbfb"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/test.R",
+      "sha256": "2f9d19eaa1ac0e2fc7186d31c58eeabc5b0dd0bc9934daca39142d038baa8e97"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/verify_legacy_aliases/data/tf.Rdata",
+      "sha256": "37fc149e49d3bc03893253a7e4ce78cb4a193f8d73af27378d0e17e6c2ff133b"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/verify_legacy_aliases/session_info.txt",
+      "sha256": "abd2f303e9d064e93a06dd219503eb1cb41fd3d9db81f048739acb59e6c0af43"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/verify_legacy_aliases/table/TF_Target_Filtered_Core_human.xlsx",
+      "sha256": "b9718835aa7dd2572a0bdeff03ccf3951de5446062c5d12ed2650c83faa5d7cc"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/tf-target-gene-regulatory-network/tests/verify_legacy_aliases/table/tf_network.xlsx",
+      "sha256": "dd36eb2f5cf7793dcf73211b0e5ec39b7970a43cd861a07cb00fe742a7b0e273"
+    }
+  ],
+  "source_git_blob_sha": "8f2aead21ecd3bd0eade82052c2677c8f30c21d1",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

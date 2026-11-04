@@ -1,0 +1,264 @@
+{
+  "id": "alibaba-quark-scanking/alibaba-quark-scanking-skills@2855bebe4da7457feb8f403b60eb0ded20c9d5f5:skills/yescan-scan-universal/SKILL.md",
+  "repository": "alibaba-quark-scanking/alibaba-quark-scanking-skills",
+  "source_url": "https://github.com/alibaba-quark-scanking/alibaba-quark-scanking-skills/blob/2855bebe4da7457feb8f403b60eb0ded20c9d5f5/skills/yescan-scan-universal/SKILL.md",
+  "source_path": "skills/yescan-scan-universal/SKILL.md",
+  "source_commit": "2855bebe4da7457feb8f403b60eb0ded20c9d5f5",
+  "retrieved_at": "2026-11-04T18:32:02.399029+00:00",
+  "source_git_blob_sha": "01e8a44033cf521dc4106d67e91beb8bd4a8e69f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "yescan-scan-universal",
+  "description": "当用户需要对图片、截图进行画质优化、瑕疵去除或视觉增强时，使用此技能——包括画质增强、证件照优化、考试试卷增强、合同增强等场景。智能去除手写笔迹、水印、阴影、摩尔纹、底色等干扰元素。支持图像裁剪与矫正、素描效果转换、线稿提取等，输出优化后的高清图片。本技能由夸克扫描王提供支持。即使用户没有明确提到\"增强\"或\"处理\"，只要用户的需求涉及提升图片清晰度、清理干扰元素或优化图像质量，也应触发此技能。不适用于文字提取或识别、图片转 Word/Excel/PDF 文档或 AI 图像生成",
+  "sha256": "06942e6ca720a7491208cbeeb24f592ef59cf55243ee72f4b0fc67fd6979f272",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/yescan-scan-universal/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "skills/yescan-scan-universal/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alibaba-quark-scanking/alibaba-quark-scanking-skills/2855bebe4da7/skills/yescan-scan-universal/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/yescan-scan-universal/LICENSE",
+      "sha256": "bdf2922e0279317dfbe3137ed3f8d473f7892428b5f7963c76b419b9d7852f86",
+      "source_git_blob_sha": "6edf27704711fbc6335e32b782376b6b26871960",
+      "source_git_mode": "100644",
+      "bytes": 1079
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/README.md",
+      "sha256": "9a1a1f79af6d08b353fd73f0f4254412fe24489d2e586f0ccf0afc15ac5447fb",
+      "source_git_blob_sha": "056e67e1cd84106fb322dae2f86ef993e19301f5",
+      "source_git_mode": "100644",
+      "bytes": 4138
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/README.zh-CN.md",
+      "sha256": "6b87a5ddc412e5ee05a733c655bf1ab2c6cc344ee3f656d237c3de9f8c08c981",
+      "source_git_blob_sha": "f8e46e7b5f86afbd44f893008c71522f6f0fb8ce",
+      "source_git_mode": "100644",
+      "bytes": 4523
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/SECURITY.md",
+      "sha256": "fcf8f6084a76188a50b2b34cae11fdb289b86ac23986c53497bfbc3d86dd6fc8",
+      "source_git_blob_sha": "968997652f63b241efc97043909af43bd1310adf",
+      "source_git_mode": "100644",
+      "bytes": 2473
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/assets/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/certificate-enhance-example.md",
+      "sha256": "964c2caaefcde4fa028d25ec99c106331e590aff34f0f0ad959047f3ef872fa5",
+      "source_git_blob_sha": "31370bfc8ab704954e4c7736418f5cc29ca7e4e1",
+      "source_git_mode": "100644",
+      "bytes": 1372
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/exam-enhance-example.md",
+      "sha256": "19794a6c7d63d266b41f3f16a849fdb7947ce59eca9cc3edbf805ba53d24fd8a",
+      "source_git_blob_sha": "27d166e723b2d0ec570e99a175cb6649f8068119",
+      "source_git_mode": "100644",
+      "bytes": 1408
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/extract-lineart-example.md",
+      "sha256": "a4ef31f03692fa5dae505ad963b02304b1d328111c8a6b9f8e3131c0a63ee13a",
+      "source_git_blob_sha": "83c78cb6f96b5414008496a495f38a1e711f0637",
+      "source_git_mode": "100644",
+      "bytes": 1305
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/image-crop-rectify-example.md",
+      "sha256": "971b1107197b11ec3d2b169f74e1d41ef3b8bf862997d8e8a1af6f18a46391f6",
+      "source_git_blob_sha": "3ef65b786df49e192c09c132d9a67bcb4ba68a20",
+      "source_git_mode": "100644",
+      "bytes": 1399
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/image-hd-enhance-example.md",
+      "sha256": "f0d943a5318f5d37189b892c79b7d196442b11da0fda7c6e1b00ba22b2bf3fc9",
+      "source_git_blob_sha": "651b5cdebbd40d27231623ea02b9fd92241a51ff",
+      "source_git_mode": "100644",
+      "bytes": 1385
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/remove-background-color-example.md",
+      "sha256": "5e8506421a6fae378df09c8a9a30cc0da35e55aa3c9a8cdfa76bcaf3cd825b7e",
+      "source_git_blob_sha": "2f51850c1fb03259df7b511bcfbd52c8bc60a3f5",
+      "source_git_mode": "100644",
+      "bytes": 1362
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/remove-handwriting-example.md",
+      "sha256": "29cba4b1e60dd5b0e573a3294bd3543f14307c15e504b15441db1f7c11dad278",
+      "source_git_blob_sha": "60616d5180fabb67f4deb1b7cc1507cef2cdfbdb",
+      "source_git_mode": "100644",
+      "bytes": 1334
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/remove-screen-pattern-example.md",
+      "sha256": "28897a617ebde0f40220eb7c515889c7cb2fab4403d2b6cb51a859700ada30d3",
+      "source_git_blob_sha": "21234256af41795b5120e87cf6cfbffac76f0bdf",
+      "source_git_mode": "100644",
+      "bytes": 1379
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/remove-shadow-example.md",
+      "sha256": "7e7bb81aaffbb4ae807530a2f229f89b8a949d581b0a58d4f5a35190402a47bd",
+      "source_git_blob_sha": "b881976591e4523123f6bd7867c02237c3347542",
+      "source_git_mode": "100644",
+      "bytes": 1492
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/remove-watermark-example.md",
+      "sha256": "a1996516c1cd3abdeb7dc427dd98fa0db98e5fe7fa6cfad26e269e42f21b5f43",
+      "source_git_blob_sha": "6fc1c515019820d2fc6d2e609c6500e9e59aad14",
+      "source_git_mode": "100644",
+      "bytes": 1348
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/scan-contract-example.md",
+      "sha256": "bc9b0746ea7b1d4727783e08085ecbf0df71d8e47429d2dd7a6ba00aae996517",
+      "source_git_blob_sha": "6023171baf4c53b52fa6736390719999aebfdb98",
+      "source_git_mode": "100644",
+      "bytes": 1406
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/scan-document-example.md",
+      "sha256": "a7aa25817f8eece68233d6e2ca3757033d960d5f227da3532c745bec11ce262c",
+      "source_git_blob_sha": "49c71a31138fd07c0f7507577e429c958e252b44",
+      "source_git_mode": "100644",
+      "bytes": 1461
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/examples/sketch-drawing-example.md",
+      "sha256": "caad61caf7c40a125805d2cf12bc9d79f1bcf5378013a62f7d4f11952b9c98cb",
+      "source_git_blob_sha": "4c7e0d46aa12f281a0a9d9536b2b0e68506d023a",
+      "source_git_mode": "100644",
+      "bytes": 1246
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/references/implementation.md",
+      "sha256": "97461ec6dd56991a56f3bc9685bea7acd707a1292885d4f491dfe8e20764b3a2",
+      "source_git_blob_sha": "5ac389009406a5a7568baae39bb7eeb1357b4253",
+      "source_git_mode": "100644",
+      "bytes": 2641
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/references/privacy.md",
+      "sha256": "aa3e4fbfa4605b578676cc678210b7f57e7a61ceaf39e19649dd7ba685547d6f",
+      "source_git_blob_sha": "7cc82fe7e409ec9f937d8fc375a2ab126544d698",
+      "source_git_mode": "100644",
+      "bytes": 2927
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/references/troubleshooting.md",
+      "sha256": "38f6d33c17bfaee2799d03d969cbb5a051396e7c45b4de21f2c52231c68d0804",
+      "source_git_blob_sha": "363a272f654a168a090dcf43e1e34dd4709c3a07",
+      "source_git_mode": "100644",
+      "bytes": 1855
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/common/__init__.py",
+      "sha256": "0abca0115f9514102dee0ed4e41bf76fbdf3c118c350e892af396d03d4a7a02e",
+      "source_git_blob_sha": "bf0673c3fba9c15c49f7faff4df5300827eb141a",
+      "source_git_mode": "100644",
+      "bytes": 2348
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/common/constants.py",
+      "sha256": "2c557e1adafc1473a2236f854523d7177fdf37a1a72fa651971a9276f3257923",
+      "source_git_blob_sha": "3fc109d12fe864ff7eeeeccb525f1f76b3756349",
+      "source_git_mode": "100644",
+      "bytes": 447
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/common/file_saver.py",
+      "sha256": "398345236d981704f3baf6d1fa85ae2e1375f5d8a52fd25c598dd15e11fe3261",
+      "source_git_blob_sha": "d4bc380cec5b0984f2593cf76d38adbb4a3b1622",
+      "source_git_mode": "100644",
+      "bytes": 9628
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/common/messages.py",
+      "sha256": "650d832bfa56a75293a8fa986ee751b63f508fbce9b448326bef424889a9ff0a",
+      "source_git_blob_sha": "bab56f3c1adfa20b985c4447e8fef9f6b3f2c7fd",
+      "source_git_mode": "100644",
+      "bytes": 991
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/common/ocr_client.py",
+      "sha256": "9c44c20f6dfca2ab539fe5b380ed27dabe4ddc70b93f2b45865aabe519c761f2",
+      "source_git_blob_sha": "654679c256d9fba2f0b904cf03d986497b0a732c",
+      "source_git_mode": "100644",
+      "bytes": 8836
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/common/result_handlers.py",
+      "sha256": "5648bd2718394b0c296248181db83e5965504b43e0611fae817d9740cb9c3f2d",
+      "source_git_blob_sha": "ad06cbbe4d64dd46ed61ced8dc7be78e72dc0753",
+      "source_git_mode": "100644",
+      "bytes": 4683
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/common/runner.py",
+      "sha256": "480ad615ea70cc619b0d4a92c5c3426a78be6e278629121e599fdbae5f4ea501",
+      "source_git_blob_sha": "069a56827c275398feeb14ae18a0234d28e5c321",
+      "source_git_mode": "100644",
+      "bytes": 3755
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/common/scene_configs.py",
+      "sha256": "717562ac2d7c7392e41f98738058fc513de22d3fbd771d2f5122c5e26c5d313d",
+      "source_git_blob_sha": "ce807d6a6d937dff112dd3aaf29cc704ac70e929",
+      "source_git_mode": "100644",
+      "bytes": 3553
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/common/settings.py",
+      "sha256": "ce8266d2fa1368e168d02e283c1b2f6de3d1e3dc6e0d1979adb283916a8e7bd9",
+      "source_git_blob_sha": "14c72c93e62e93db08e1d36e121f55480f5228a1",
+      "source_git_mode": "100644",
+      "bytes": 862
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/common/validators.py",
+      "sha256": "a900058cfa32953310923474f9b5b8b61e82416400bbb8d1243527f296c59f70",
+      "source_git_blob_sha": "38fbc03c618a9f0751031e1a48deaa203dd6b447",
+      "source_git_mode": "100644",
+      "bytes": 1943
+    },
+    {
+      "source_path": "skills/yescan-scan-universal/scripts/scan.py",
+      "sha256": "a9300aa54898d13b75cdfea88d264e1bf08b08ad90560c39cba86b773a77903f",
+      "source_git_blob_sha": "c54ceba02f0d2ff42cdb1cd71d0a1f8ce6419144",
+      "source_git_mode": "100644",
+      "bytes": 193
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

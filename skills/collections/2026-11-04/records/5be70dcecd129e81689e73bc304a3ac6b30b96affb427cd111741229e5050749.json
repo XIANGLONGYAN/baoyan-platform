@@ -1,0 +1,116 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/x-tweet-fetcher/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/x-tweet-fetcher/SKILL.md",
+  "source_path": "skills/x-tweet-fetcher/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:43:51.892738+00:00",
+  "source_git_blob_sha": "12b2b41ce458e9d7dc876797143dc5ce4751632e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "x-tweet-fetcher",
+  "description": "Fetch tweets, replies, and user timelines from X/Twitter without login or API keys. Also supports Chinese platforms (Weibo, Bilibili, CSDN, WeChat). Includes camofox_search() for zero-cost Google search without API keys. Basic tweet fetching: zero dependencies. Replies/timelines/search: requires Camofox.",
+  "sha256": "df6ca129847ee303bfbc1bab5398e290354f27d7ee5c888fecdde71ca06ff2a6",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/x-tweet-fetcher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/x-tweet-fetcher/CHANGELOG.md",
+      "sha256": "a81e45ebcec6d66c0caceccd8f32b32b5561ba88b614eccaffb26064e8e06901",
+      "source_git_blob_sha": "540ed2f14dbc1fe7c4a66b92377b98955d47b879",
+      "source_git_mode": "100644",
+      "bytes": 2783
+    },
+    {
+      "source_path": "skills/x-tweet-fetcher/README.md",
+      "sha256": "c365bbb5f955a18ab4e940950d90960a79b71fe775ee8e59cc7dbd664045fec2",
+      "source_git_blob_sha": "c5bbc933dfaae41e9b2e810189c532246ab2581f",
+      "source_git_mode": "100644",
+      "bytes": 5990
+    },
+    {
+      "source_path": "skills/x-tweet-fetcher/VERSION",
+      "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+      "source_git_blob_sha": "88c5fb891dcf1d1647d2b84bac0630cf9570d213",
+      "source_git_mode": "100644",
+      "bytes": 6
+    },
+    {
+      "source_path": "skills/x-tweet-fetcher/scripts/__init__.py",
+      "sha256": "278ae056c52296b6dc778a66c3b32ac9b76b10ddfb9ab91e4f3755a31845ebeb",
+      "source_git_blob_sha": "05a2dea7ed8522f5110cc6b07837403cf0f364b0",
+      "source_git_mode": "100644",
+      "bytes": 46
+    },
+    {
+      "source_path": "skills/x-tweet-fetcher/scripts/camofox_client.py",
+      "sha256": "8dfc3e9dc7a66afe159acc33699100d9e7a0deb0a931ac3121ba03c3e83b8796",
+      "source_git_blob_sha": "d923bc28659c058ac190cbab65732d2c536b1b97",
+      "source_git_mode": "100644",
+      "bytes": 8526
+    },
+    {
+      "source_path": "skills/x-tweet-fetcher/scripts/fetch_china.py",
+      "sha256": "d0654a5a8e50c1857dbb410f25fbe8cd6fec90223d54bacb299946504dee45d6",
+      "source_git_blob_sha": "a8e84b491bb506d23abcd1dccfbf9c57d5643095",
+      "source_git_mode": "100644",
+      "bytes": 70616
+    },
+    {
+      "source_path": "skills/x-tweet-fetcher/scripts/fetch_tweet.py",
+      "sha256": "fb38acf89e475aa6f23fac8c4ae21aaf726308f37b15679079c7f2550bb7d8ec",
+      "source_git_blob_sha": "e93fe66298a14d11994fc8338d1378167e9867e9",
+      "source_git_mode": "100755",
+      "bytes": 73002
+    },
+    {
+      "source_path": "skills/x-tweet-fetcher/scripts/sogou_wechat.py",
+      "sha256": "c3ab28a15c7e9433a2d8ee68147b9beab0323ea46f79243a0664f2d52c93549f",
+      "source_git_blob_sha": "0a61d13c890240d01bac665ba4668a2050aa3405",
+      "source_git_mode": "100644",
+      "bytes": 14114
+    },
+    {
+      "source_path": "skills/x-tweet-fetcher/scripts/version_check.py",
+      "sha256": "81ff024669eb3d42176e4f48987e491649c425aae1d9e7c35115195caa753f2f",
+      "source_git_blob_sha": "3ee9761428cf0ef1236a552574c3a9cb59e49b38",
+      "source_git_mode": "100644",
+      "bytes": 3258
+    },
+    {
+      "source_path": "skills/x-tweet-fetcher/scripts/x_discover.py",
+      "sha256": "6c2d2a1ed6295207e9872cd86b86641e6871ba7a18477e9aa85b12d622e11371",
+      "source_git_blob_sha": "db159046245924adc46cf7b1dfde40d31e5310d5",
+      "source_git_mode": "100644",
+      "bytes": 4276
+    },
+    {
+      "source_path": "skills/x-tweet-fetcher/scripts/x_mentions_nitter.py",
+      "sha256": "cbee102fcc12ec4c9d1c657167b713498d69266e3f7ee93ccd64664d8899530f",
+      "source_git_blob_sha": "007892e38cdd060692036f0a54f63fab2f27b69c",
+      "source_git_mode": "100644",
+      "bytes": 3560
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

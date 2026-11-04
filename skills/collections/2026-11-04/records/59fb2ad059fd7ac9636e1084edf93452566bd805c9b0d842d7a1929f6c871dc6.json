@@ -1,0 +1,49 @@
+{
+  "id": "InternLM/xtuner@5f959cee7fad64cc69517ee2f4221f85276a6ab8:.claude/skills/add-chat-template/SKILL.md",
+  "repository": "InternLM/xtuner",
+  "source_url": "https://github.com/InternLM/xtuner/blob/5f959cee7fad64cc69517ee2f4221f85276a6ab8/.claude/skills/add-chat-template/SKILL.md",
+  "source_path": ".claude/skills/add-chat-template/SKILL.md",
+  "source_commit": "5f959cee7fad64cc69517ee2f4221f85276a6ab8",
+  "retrieved_at": "2026-11-04T18:32:25.506902+00:00",
+  "source_git_blob_sha": "0a8a3ecb4204b937fe4441f0ac1fe9a877b7604a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 5223,
+  "discovery_origins": [
+    "skillsmp:initial:outreach:professor outreach"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "add-chat-template",
+  "description": "Add or audit an XTuner chat-template implementation and its loss mask from an official Hugging Face model repository or local model directory. Use when supporting a new model under xtuner/v1/data_proto/messages, checking an existing implementation against tokenizer or processor apply_chat_template, deciding which assistant output and stop/EOS tokens receive loss, adding regression tests, or validating that exported training behavior matches vLLM and SGLang inference.",
+  "sha256": "9c48cf21079def6f5a6fa2a911b2f467c1fa470336fe340ca3c3b5b66eb29313",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/InternLM/xtuner/5f959cee7fad/.claude/skills/add-chat-template/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/add-chat-template/agents/openai.yaml",
+      "sha256": "2501373a4dee4b6ed2d45171db3569446e16b8bcd10ea624ef317db259924a48",
+      "source_git_blob_sha": "4873cfae0429b958168b1c02c43eb69b8de9bdcf",
+      "source_git_mode": "100644",
+      "bytes": 272
+    },
+    {
+      "source_path": ".claude/skills/add-chat-template/scripts/audit_hf_chat_template.py",
+      "sha256": "c5de2929bf23466d1dcd9e628b61e6ef6774d2d6d642716a0ba2f962e46cc640",
+      "source_git_blob_sha": "779ffa4059b062a3a4e50222a2d20d0e4f3a4bd0",
+      "source_git_mode": "100644",
+      "bytes": 8468
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

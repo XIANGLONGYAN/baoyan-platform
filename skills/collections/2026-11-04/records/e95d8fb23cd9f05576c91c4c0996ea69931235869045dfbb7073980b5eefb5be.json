@@ -1,0 +1,103 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/document-tools/alterlab-markitdown/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/document-tools/alterlab-markitdown/SKILL.md",
+  "source_path": "skills/document-tools/alterlab-markitdown/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:46:48.793628+00:00",
+  "source_git_blob_sha": "a6995dc9a3c0e470673bc3ce2e47000c197041e5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-markitdown",
+  "description": "Converts files and Office documents to clean, LLM-friendly Markdown with Microsoft MarkItDown (markitdown CLI, Python API, and markitdown-mcp server), supporting PDF, DOCX, PPTX, XLSX/XLS, images (EXIF metadata, descriptions), audio (transcription), HTML, CSV, JSON, XML, ZIP archives, EPUB e-books, Outlook MSG, Jupyter notebooks, and YouTube transcript URLs. No API key needed — embedded images are extracted for Claude to describe and transcribe itself; an OpenRouter/OpenAI vision model, the markitdown-ocr plugin, or Azure Document Intelligence are optional. Use when converting a document, PDF, slide deck, spreadsheet, scanned image, audio file, web page, or e-book into Markdown text for ingestion or LLM processing, extracting text from scans via OCR, transcribing audio, or batch-converting mixed file formats to token-efficient Markdown. Part of the AlterLab Academic Skills suite.",
+  "sha256": "2fd36d3c7fefd2c9056352c197814eb72dc6869bc910782c5aef84d45e578749",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/document-tools/alterlab-markitdown/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/document-tools/alterlab-markitdown/assets/example_usage.md",
+      "sha256": "ef2b6e7d8b3454f95b5c06c4c44d95b6f2ef8e139db4787e9098f229a80a91ba",
+      "source_git_blob_sha": "972e6c8ea453fc69759bc0bdb51dc9f379926a75",
+      "source_git_mode": "100644",
+      "bytes": 10972
+    },
+    {
+      "source_path": "skills/document-tools/alterlab-markitdown/evals/evals.json",
+      "sha256": "3d2da0c9bf64023035c3ad2972ca3208f4a925b7bc027cba4ff8063022d7e1e0",
+      "source_git_blob_sha": "69955e19d4c991f4d8cb974560bcfd95bc79858e",
+      "source_git_mode": "100644",
+      "bytes": 6878
+    },
+    {
+      "source_path": "skills/document-tools/alterlab-markitdown/evals/fixtures/pilot_results.pptx",
+      "sha256": "dfaf10e68ffacc289d5132d5cc6ab1848332a766476a9684c044079b10e0d6ba",
+      "source_git_blob_sha": "f0e0b455f620a9a6e7f0938eb8da8b11165c11b8",
+      "source_git_mode": "100644",
+      "bytes": 58717
+    },
+    {
+      "source_path": "skills/document-tools/alterlab-markitdown/references/api_reference.md",
+      "sha256": "3311c06d63081698e90d4146ee9f681f4b70bd1c54b0bd1aee5a9b31304e3f23",
+      "source_git_blob_sha": "1666d387eb3808c351e0d4edeb6a4c8534f1ec9b",
+      "source_git_mode": "100644",
+      "bytes": 12104
+    },
+    {
+      "source_path": "skills/document-tools/alterlab-markitdown/references/file_formats.md",
+      "sha256": "6592ee4ece6d64aab21d4adb72338f4791aa1aaec4e5d150d21b64d56220162a",
+      "source_git_blob_sha": "44525105b6c6e5529d5d783749dec09cf0a7f8c8",
+      "source_git_mode": "100644",
+      "bytes": 11064
+    },
+    {
+      "source_path": "skills/document-tools/alterlab-markitdown/scripts/batch_convert.py",
+      "sha256": "3409effe9aae9611fd5249d2b4c09150a945ee1181d1519f59a4811cbf7ba0a3",
+      "source_git_blob_sha": "e763210bb2c1da32d0e3cb150722a8892eb63531",
+      "source_git_mode": "100644",
+      "bytes": 6650
+    },
+    {
+      "source_path": "skills/document-tools/alterlab-markitdown/scripts/convert_literature.py",
+      "sha256": "b08543fea7e9b781aba19b2203ba79774bfef008f23cbe73fb70453e0d4558a1",
+      "source_git_blob_sha": "9dffd5086da8c2318bbb59b7e10b6ef6640123ef",
+      "source_git_mode": "100644",
+      "bytes": 8905
+    },
+    {
+      "source_path": "skills/document-tools/alterlab-markitdown/scripts/convert_with_ai.py",
+      "sha256": "bc35a5adec4cc66db180f4fd72b457c5f9afe145932b019a9c5fdf879404ff85",
+      "source_git_blob_sha": "ec8a30864973c13947fb52fff30cc3fd4c8b6e1d",
+      "source_git_mode": "100644",
+      "bytes": 16379
+    },
+    {
+      "source_path": "skills/document-tools/alterlab-markitdown/shared/model_env.md",
+      "sha256": "22e3cd4c50cef5e651281ce2250c77adb27f2ecbc54ce5cb09453dce5dba7aa6",
+      "source_git_blob_sha": "fd319722c891c4c9f4d063350435748ace8ef541",
+      "source_git_mode": "100644",
+      "bytes": 8357
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

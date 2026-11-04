@@ -1,0 +1,73 @@
+{
+  "id": "dataelement/bisheng@9fe40a4f21753f792a363ad1294eb79b405747ca:src/backend/bisheng/linsight/builtin_skills/bisheng-xlsx/SKILL.md",
+  "repository": "dataelement/bisheng",
+  "source_url": "https://github.com/dataelement/bisheng/blob/9fe40a4f21753f792a363ad1294eb79b405747ca/src/backend/bisheng/linsight/builtin_skills/bisheng-xlsx/SKILL.md",
+  "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-xlsx/SKILL.md",
+  "source_commit": "9fe40a4f21753f792a363ad1294eb79b405747ca",
+  "retrieved_at": "2026-11-04T16:34:13.782081+00:00",
+  "source_git_blob_sha": "5daf8bd8bb0455945374cce3f9b3ee4076aac63e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 12111,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bisheng-xlsx",
+  "description": "制作或修改 Excel 表格（.xlsx）时使用：从零搭建数据表、明细表、汇总表、预算表、财务模型、 测算表、报价单、台账、看板底表；把整理好的数据导出成带公式和格式的工作簿；读取、清洗、 改写用户上传的 .xlsx/.xls/.csv。当用户说到「Excel」「表格」「工作簿」「xlsx」「报表」「台账」 「预算表」「测算」「明细表」「数据透视」「导出成表」，或提出「把这些数据做成 Excel」 「按这个模板填一张表」「帮我算一下并出个表」时触发。本技能给出当前代码执行器里 唯一可行的 openpyxl 路径（该环境没有 markitdown，公式必须用 LibreOffice 重算才有值）， 以及中文表格规范、审计配色、公式禁用清单、交付前的重算与体检脚本。 如果用户要的是图表图片、Word 文档或 PPT，不要用本技能。",
+  "sha256": "e239333e6b16530cd2935261346e2842221ba9bb39b8f5779bdd035262cf8bde",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/dataelement/bisheng/9fe40a4f2175/src/backend/bisheng/linsight/builtin_skills/bisheng-xlsx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-xlsx/references/design-zh.md",
+      "sha256": "c5d676a69dac2957e9cbfaac9addd824e34542f1b81f36ed6b1201c731ec57cc",
+      "source_git_blob_sha": "bf2a0b8d9bc154873aa15f6c1896cdbc8487eab0",
+      "source_git_mode": "100644",
+      "bytes": 4965
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-xlsx/references/openpyxl-cookbook.md",
+      "sha256": "6360a4f475a03abcb395ef787bdab0c7537c617cbe5c24b93b57dfa7df97c67a",
+      "source_git_blob_sha": "be54393174e99274f1c99ac2087adc05313a07b0",
+      "source_git_mode": "100644",
+      "bytes": 8689
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-xlsx/scripts/inspect_workbook.py",
+      "sha256": "38e6e3f4533bccd2199c9b558ef029d5f1f24c075ed2d6f6a13561e54b5c7f9a",
+      "source_git_blob_sha": "0fecffc6f2196f819cf01f238138c4233ea7e3fc",
+      "source_git_mode": "100644",
+      "bytes": 27781
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-xlsx/scripts/recalc_check.py",
+      "sha256": "dc1bed5d119e08250d34ccaf51f01aaff1d560abb948239fcec8540f59ad14c7",
+      "source_git_blob_sha": "d3eb3f5651e6dc821f87438f76327f8ab3bb9b6b",
+      "source_git_mode": "100644",
+      "bytes": 13022
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-xlsx/scripts/xlsx_helpers.py",
+      "sha256": "8b491aa9b14e8b9e6adbc1326b8f900d4f5771ebb590d6be049a94b346803d0a",
+      "source_git_blob_sha": "aa301eb4f9411aa31d83b4b25189adcfef04f747",
+      "source_git_mode": "100644",
+      "bytes": 7896
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

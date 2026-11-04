@@ -1,0 +1,86 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:engineering/performance-profiler/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/engineering/performance-profiler/SKILL.md",
+  "source_path": "engineering/performance-profiler/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:10:26.016402+00:00",
+  "source_git_blob_sha": "52443051d6c265e7ab57e1ff291c7041172c1812",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "performance-profiler",
+  "description": "Performance profiling for Node.js, Python, and Go: CPU flamegraphs, memory leak detection, bundle analysis, query optimization, and k6 load testing. Use when diagnosing slow endpoints, memory growth, large bundles, or traffic spikes.",
+  "sha256": "437376fc880ff05c5ce1a401b6611bb2148b1c906a1f0bc67809fff43508e0a7",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/engineering/performance-profiler/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/performance-profiler/references/cpu-and-memory-profiling.md",
+      "sha256": "d643c72cdca7a7a1c82648eae57062ca79ec4826c87f9907591c1abcf176a847",
+      "source_git_blob_sha": "ee560867b8552eb8a2fda6c4d429f53f370f085c",
+      "source_git_mode": "100644",
+      "bytes": 3083
+    },
+    {
+      "source_path": "engineering/performance-profiler/references/database-and-bundle.md",
+      "sha256": "e8245a0e9f63a70aa83dab3391edbb40e9ab704a6a6cee2c2f1fd59310fdcd1c",
+      "source_git_blob_sha": "e573ea4c89ecc1e6051ad75473d6e854e5f4715a",
+      "source_git_mode": "100644",
+      "bytes": 3353
+    },
+    {
+      "source_path": "engineering/performance-profiler/references/load-testing-and-methodology.md",
+      "sha256": "092d5a9182d5b207f01a6547be6123a49fbbe72ab32a383d9091930d5785fb50",
+      "source_git_blob_sha": "0223ae492caa51fd54491aefe6c4bbabee436c58",
+      "source_git_mode": "100644",
+      "bytes": 7214
+    },
+    {
+      "source_path": "engineering/performance-profiler/scripts/benchmark_reporter.py",
+      "sha256": "573df95aae6b68de1a474091482d9c48d479d431ff1f0a6be1b0352dcc15a991",
+      "source_git_blob_sha": "f3a67a9707e850b41e24b6ef9a322ee5c668ab42",
+      "source_git_mode": "100755",
+      "bytes": 12931
+    },
+    {
+      "source_path": "engineering/performance-profiler/scripts/bottleneck_detector.py",
+      "sha256": "c67e3015ae0b7ff73fa6cb46b76434d2cb21e56b9cc00ae865a4fc6897b36dff",
+      "source_git_blob_sha": "6b92f89fbd41d496d254e3769e2c934c9b7fa256",
+      "source_git_mode": "100755",
+      "bytes": 12839
+    },
+    {
+      "source_path": "engineering/performance-profiler/scripts/resource_analyzer.py",
+      "sha256": "8c56247d59c7bfcc73d2099a65dd16e33f6d5f8f8b74890ef5cd8eac0eb3b3d4",
+      "source_git_blob_sha": "e319a56753aeb58aeb2e4bf85a3cfee76ad11c3a",
+      "source_git_mode": "100755",
+      "bytes": 16504
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

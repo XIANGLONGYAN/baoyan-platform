@@ -1,0 +1,68 @@
+{
+  "id": "deepseek-ai/deepseek-harness@fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159:.agents/skills/dsh-create-upgrade-guide/SKILL.md",
+  "repository": "deepseek-ai/deepseek-harness",
+  "source_url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/skills/dsh-create-upgrade-guide/SKILL.md",
+  "source_path": ".agents/skills/dsh-create-upgrade-guide/SKILL.md",
+  "source_commit": "fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159",
+  "retrieved_at": "2026-11-04T16:35:26.433731+00:00",
+  "source_git_blob_sha": "9723537e22b096b856a51398cb1485c7e1d0f3d0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 272191,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dsh-create-upgrade-guide",
+  "description": "Use when a deepseek-harness change breaks an externally perceptible surface (CLI, profiles, cordis.yml or settings keys, persisted user data, SDK or wire APIs, published package entry points), or when changing a surface that an unreleased upgrade guide already covers, to write or update docs/upgrade-guide/v<version>/<item>/guide.md.",
+  "sha256": "0ee972372b3fa02c92736e39179940dfe3e8ff1141a95dceefd4fd864ff8963a",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/dsh-prose-standard/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/deepseek-ai/deepseek-harness/fcc0ad462172/.agents/skills/dsh-create-upgrade-guide/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/notes/README.md",
+      "sha256": "089a84df7751fa993630302cb0ea1bf3ac10bf3f4bcca70ee95e55208b071f37",
+      "source_git_blob_sha": "518851d6723f83866ac46375d5cd7e89c7efeef1",
+      "source_git_mode": "100644",
+      "bytes": 12818
+    },
+    {
+      "source_path": ".agents/skills/dsh-doc/templates/upgrade-guide.md",
+      "sha256": "06ba6b63e6ccff6aad68f4aa11467cbc7786db880729a5eaf84c0fdf6d0c818f",
+      "source_git_blob_sha": "d47f7dc4aea33a272d76c1af012bdc2a01ad0dda",
+      "source_git_mode": "100644",
+      "bytes": 909
+    },
+    {
+      "source_path": "docs/AGENTS.md",
+      "sha256": "b2ad3d4512a470413500fe52ed85784ca7314ee9622514b2d5aeb641081bbe11",
+      "source_git_blob_sha": "d1766b9e8098c63ae6bd1abb6a7ec750d8673283",
+      "source_git_mode": "100644",
+      "bytes": 11165
+    },
+    {
+      "source_path": "docs/cookbook/reviewing-persistence-type-changes.md",
+      "sha256": "5a2d26995bbe60b0e87588fa91984b0cf9a89a8b49428c626cc9ccc919feae2f",
+      "source_git_blob_sha": "c2498599cf4de0556978999f3fa31640042efa81",
+      "source_git_mode": "100644",
+      "bytes": 9121
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

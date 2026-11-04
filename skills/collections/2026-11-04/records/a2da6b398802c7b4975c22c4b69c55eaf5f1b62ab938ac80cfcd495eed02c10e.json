@@ -1,0 +1,60 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/productivity/devil/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/productivity/devil/SKILL.md",
+  "source_path": "cli-tool/components/skills/productivity/devil/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T14:49:20.716003+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "devil",
+  "description": "Reviews a product document (PRD, spec, design brief) BEFORE implementation to surface holes — undefined edge cases, missing states, policy gaps — by attacking what the document is SILENT about (things unwritten, and things written only for the happy path). Acts as a strict \"sign-off manager,\" ruling Approve / Conditional / Reject and producing a polite, forwardable question list. Works for planners/PMs (self-review before sharing), engineers (blocking questions before coding), and designers (screen states with no mockup). Use whenever the user wants a spec/PRD/plan/brief checked for readiness or gaps, or says \"review this spec\", \"find holes in this PRD\", \"poke holes in this\", \"is this plan good to build?\", \"can I start implementing this?\", \"what states/edge cases am I missing?\", \"what should I ask the PM before coding?\", \"run devil\", or pastes/links a planning document and asks whether it's ready to act on. Do NOT use it to: write or draft a new spec, summarize or translate a document, estimate/break down tickets, generate test cases, review or debug code, or compare already-built code against a doc — this skill runs on the DOCUMENT stage, before code exists.",
+  "sha256": "1a192bdcb8cad36adfdac71ea6b8c948e3f9e2ba2e0309457d0b721fa9f080cd",
+  "candidate_categories": [
+    "language",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/productivity/devil/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/productivity/devil/references/checklist.md",
+      "sha256": "0acba29ea188becc4bf2e60ca2bab4f24b623aa26790e08e1e1393d9bdc1b9ef"
+    },
+    {
+      "source_path": "cli-tool/components/skills/productivity/devil/references/examples.md",
+      "sha256": "8140aba9a6ee42c155b723d3de43c5b1682265e7a35c6acf40fe6aaf57876e45"
+    }
+  ],
+  "source_git_blob_sha": "eb9b4d5db3687ec0a4efcc00202f74997762e5ed",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

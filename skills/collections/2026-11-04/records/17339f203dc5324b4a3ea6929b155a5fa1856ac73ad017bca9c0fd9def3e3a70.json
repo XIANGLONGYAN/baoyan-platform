@@ -1,0 +1,44 @@
+{
+  "id": "jakkaj/tools@08bab2064eaf07c89a7a8d899ff6f135ff65071b:skills/general/perplexity-deep-research/SKILL.md",
+  "repository": "jakkaj/tools",
+  "source_url": "https://github.com/jakkaj/tools/blob/08bab2064eaf07c89a7a8d899ff6f135ff65071b/skills/general/perplexity-deep-research/SKILL.md",
+  "source_path": "skills/general/perplexity-deep-research/SKILL.md",
+  "source_commit": "08bab2064eaf07c89a7a8d899ff6f135ff65071b",
+  "retrieved_at": "2026-11-04T15:41:50.179100+00:00",
+  "source_git_blob_sha": "5530f142143e47480eaa507dc41b808bd6afe2be",
+  "source_git_mode": "100644",
+  "stars_at_collection": 5,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:document understanding"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "perplexity-deep-research",
+  "description": "Run long, deep web research via the Perplexity API directly (bypassing the perplexity MCP server, which times out at ~5 minutes). Use this when a research question needs the slow `sonar-deep-research` model — multi-source investigation, literature sweeps, \"find everything about X\" — or any Perplexity call you expect to run longer than a few minutes. For quick factual lookups, the perplexity MCP is still fine; reach for this skill when the MCP times out or the job is deep.",
+  "sha256": "9d61434dc7c1242c6474144a1d2bfe938ef08b2d7fc3486444af436801dfbfe6",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/jakkaj/tools/08bab2064eaf/skills/general/perplexity-deep-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/general/perplexity-deep-research/pplx_research.py",
+      "sha256": "a1f47b51cc2df230c5b48da945df7981d5205be6d5780d1facec0d114c7f0167",
+      "source_git_blob_sha": "e0f8fe6ba4930cf43a33b0f08ba642dc1e90eeca",
+      "source_git_mode": "100755",
+      "bytes": 4468
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

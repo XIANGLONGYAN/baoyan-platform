@@ -1,0 +1,176 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/development/render-deploy/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/development/render-deploy/SKILL.md",
+  "source_path": "cli-tool/components/skills/development/render-deploy/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T16:40:01.558990+00:00",
+  "source_git_blob_sha": "3753103918c31ac8b272a145eb41a3be9f7b31bc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "render-deploy",
+  "description": "Deploy applications to Render by analyzing codebases, generating render.yaml Blueprints, and providing Dashboard deeplinks. Use when the user wants to deploy, host, publish, or set up their application on Render's cloud platform.",
+  "sha256": "4be98928467d78e590414726893f0fa666a6605a1b16a7c4faa33fb8a742d022",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "cli-tool/components/skills/development/render-deploy/LICENSE.txt",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/development/render-deploy/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/LICENSE.txt",
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "source_git_blob_sha": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+      "source_git_mode": "100644",
+      "bytes": 10776
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/agents/openai.yaml",
+      "sha256": "9d14eae8aad5f2e02112f1003e823df2da2b5b5df626fae4439f44349f59d291",
+      "source_git_blob_sha": "8d287b70154ed6b2d32d2e5a3e3fedc7180ad24e",
+      "source_git_mode": "100644",
+      "bytes": 480
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/assets/docker.yaml",
+      "sha256": "3fd98d72fc490df5c2a57ee5ddb3997347d31ea72ac68035f6442e787a19e091",
+      "source_git_blob_sha": "c3f9d3a66ade17a84fcf9e70c5f1acdf222e9260",
+      "source_git_mode": "100644",
+      "bytes": 1398
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/assets/go-api.yaml",
+      "sha256": "fed7f5f2f59dc98cfc505533177d7b35dd3a993e6a93d0a6be1fae59a676af0b",
+      "source_git_blob_sha": "dd24eb744c1646032a80613af025cc83b2af6f5d",
+      "source_git_mode": "100644",
+      "bytes": 848
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/assets/nextjs-postgres.yaml",
+      "sha256": "0c3d482632b88c0e5f3dc620d32b06216b356205b1fd988f69b6fc69ee41d2d3",
+      "source_git_blob_sha": "ef70b758a433879ab4c13bd78989200a64dfb62a",
+      "source_git_mode": "100644",
+      "bytes": 870
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/assets/node-express.yaml",
+      "sha256": "1785a380074f7439e983f0cd50381559fd804a76c56f8d2da7d988a30ac8b519",
+      "source_git_blob_sha": "04facaf2b4d872ca229063455cde7961ad58a855",
+      "source_git_mode": "100644",
+      "bytes": 619
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/assets/python-django.yaml",
+      "sha256": "ce9e540e8cff7171557223044f61a83a058f0012831d07f99750cac70a4e236c",
+      "source_git_blob_sha": "2be69d28199776447b248d06d6f5b415b664e10d",
+      "source_git_mode": "100644",
+      "bytes": 2538
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/assets/render-small.svg",
+      "sha256": "27cc74f766850724ac4a01bda8fb4a765a997522cdf5b93748e2e0c546193623",
+      "source_git_blob_sha": "c921c7431af3c1ae0a7261c8736144478a76bfe5",
+      "source_git_mode": "100644",
+      "bytes": 553
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/assets/render.png",
+      "sha256": "becffed2fbc78e10cf25fb7837299b30bed33764bdd1ba521d7b6bd4e9167693",
+      "source_git_blob_sha": "f3410b0d6318b201aea515291b3d969dfa84c5a4",
+      "source_git_mode": "100644",
+      "bytes": 911
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/assets/static-site.yaml",
+      "sha256": "d0a7df7c7a987049ec3609c28f1fdeef8e2e01f534c64372c6079746df286ac1",
+      "source_git_blob_sha": "0f5ff612627b16b5233248e8faabbcbec02e8f62",
+      "source_git_mode": "100644",
+      "bytes": 1352
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/references/blueprint-spec.md",
+      "sha256": "52cdb41c930c22ec5578c2e56cef33ffbba910ef6c72de57965908be7ec54139",
+      "source_git_blob_sha": "01c29b24f676b7ff1e5afb696962e53c0bb35494",
+      "source_git_mode": "100644",
+      "bytes": 16013
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/references/codebase-analysis.md",
+      "sha256": "54c4fe84ae50a4b358f7c9048dfcd68f9eddd88ddfbe24c50b4be7949dc9f6a7",
+      "source_git_blob_sha": "a258295baffefba29565c5ba5f128813274a1a7d",
+      "source_git_mode": "100644",
+      "bytes": 2300
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/references/configuration-guide.md",
+      "sha256": "f0bdee2c78db76066e797139b1ee1230cf277192e8fbe9c42d277e82bef2ec40",
+      "source_git_blob_sha": "ebd1558a2a641331e420bbd588093898d1b6841e",
+      "source_git_mode": "100644",
+      "bytes": 11735
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/references/deployment-details.md",
+      "sha256": "fa6aa90a707494fcc9438b65829ef4891b9ed03c1cf69d6323fbd997b1f6782a",
+      "source_git_blob_sha": "e17bbeade6b6d6db373b9544143297a48b22a578",
+      "source_git_mode": "100644",
+      "bytes": 5345
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/references/direct-creation.md",
+      "sha256": "3b148def3c12061582229599616b680f57972c86a8782e22a765cf261ec80adc",
+      "source_git_blob_sha": "6187245b19f0dc3c34ef71ccf30af0e84aa06afa",
+      "source_git_mode": "100644",
+      "bytes": 2786
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/references/error-patterns.md",
+      "sha256": "b5556cdd3ba832e8f33602cf207cd80872df9c89ed17fe92129a56903176675b",
+      "source_git_blob_sha": "228f2348a938f9bf24b1f6540652538ffcdab3b9",
+      "source_git_mode": "100644",
+      "bytes": 833
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/references/post-deploy-checks.md",
+      "sha256": "bd1e3e24abe6c9eb63164ac8ada9b285ceaffbd1722f58bbc1d3d94af4c59911",
+      "source_git_blob_sha": "a14e8e4180f46378401b163971ef644e23778402",
+      "source_git_mode": "100644",
+      "bytes": 1025
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/references/runtimes.md",
+      "sha256": "285b66f9fbb7b20195be80d3bc91bdfc82944c779debbffad85f08ba338b414f",
+      "source_git_blob_sha": "9e1175794b3d69b032f406052a27906ddd3c9bff",
+      "source_git_mode": "100644",
+      "bytes": 9849
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/references/service-types.md",
+      "sha256": "459590bed5b5600f155f8a9d39c7ca3a32e307270e58d636b30e7b25e6ca4e64",
+      "source_git_blob_sha": "5eff82b71273373623d736cb2df0c6df70463411",
+      "source_git_mode": "100644",
+      "bytes": 11338
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/render-deploy/references/troubleshooting-basics.md",
+      "sha256": "f999b13fc56ff62ccf6eec593d0e4cee94e52dec27a815e40d68532bf558a4ca",
+      "source_git_blob_sha": "54fa0749e0c68aa4853c14824ce4b921b659d478",
+      "source_git_mode": "100644",
+      "bytes": 1361
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

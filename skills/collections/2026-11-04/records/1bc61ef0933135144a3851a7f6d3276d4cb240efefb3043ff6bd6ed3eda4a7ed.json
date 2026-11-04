@@ -1,0 +1,144 @@
+{
+  "id": "lovstudio/skills@4abe08f86068d13b3c7af7159565d6defaaf1fa5:skills/search-project/SKILL.md",
+  "repository": "lovstudio/skills",
+  "source_url": "https://github.com/lovstudio/skills/blob/4abe08f86068d13b3c7af7159565d6defaaf1fa5/skills/search-project/SKILL.md",
+  "source_path": "skills/search-project/SKILL.md",
+  "source_commit": "4abe08f86068d13b3c7af7159565d6defaaf1fa5",
+  "retrieved_at": "2026-11-04T16:33:25.862054+00:00",
+  "source_git_blob_sha": "438a56e0794f725fb4b07fe360e3aaf9de4df979",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 72,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lov-search-project",
+  "description": "分层定位本机项目/源码目录：项目根优先，其次当前文件夹、AI 聊天记录，最后全盘 兜底，返回候选路径与证据。Use when locating a project on this machine: \"找到 xxx 项目\"、\"这个项目在哪\"、\"where is the X project\"、\"find the source for X\".",
+  "sha256": "bb4b2185acf9829abdd696bd89c7e3883c56eea4ac4aa3c862f3abc8779b0bcd",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/search-project/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/lovstudio/skills/4abe08f86068/skills/search-project/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/search-project/.gitignore",
+      "sha256": "0ee39de8cd941bdd57ed5d06c882ab7f5db378a762718ccd4e3fc023751d4df4",
+      "source_git_blob_sha": "0d389cebca99d1c76fae3cf172976ee3efee1747",
+      "source_git_mode": "100644",
+      "bytes": 84
+    },
+    {
+      "source_path": "skills/search-project/CHANGELOG.md",
+      "sha256": "01ec97ca1b4a5b1b16786159c04dbf2002ccd6be6d91df9b3bda05f50247d172",
+      "source_git_blob_sha": "f9f8159151ab52e5e75ea21ab8f86e3fea5e2c0f",
+      "source_git_mode": "100644",
+      "bytes": 765
+    },
+    {
+      "source_path": "skills/search-project/LICENSE",
+      "sha256": "3577ef5e65c0dc01bb54c3059f1e76f99c121cdec08bfc95d18bb7715ec9a64d",
+      "source_git_blob_sha": "96fe3d14f5094ba07cbfc83bd09921a70668477f",
+      "source_git_mode": "100644",
+      "bytes": 1072
+    },
+    {
+      "source_path": "skills/search-project/README.md",
+      "sha256": "7681a05dc3dfa72ffd63b88b3caf2d93926494fd2c0abb7f2ab0f20b18823fe4",
+      "source_git_blob_sha": "1fec1b0d3df0bbeb52774175de4a896bbd720f32",
+      "source_git_mode": "100644",
+      "bytes": 2557
+    },
+    {
+      "source_path": "skills/search-project/cases/cases.json",
+      "sha256": "2a33be15b570f86ac3574c1108c8a57206117e2496af167743b94ba1d7f9adfa",
+      "source_git_blob_sha": "d231ea8df2fb4d771176b980b49dcc563719617e",
+      "source_git_mode": "100644",
+      "bytes": 1662
+    },
+    {
+      "source_path": "skills/search-project/pricing-card.yaml",
+      "sha256": "2c62dbc062a40a56c1a8c564aa92e24bcf70d2696f0541477d10d7ed5161c657",
+      "source_git_blob_sha": "67d247431fe8c899ec05c42a485b33209dab0f66",
+      "source_git_mode": "100644",
+      "bytes": 792
+    },
+    {
+      "source_path": "skills/search-project/references/skill-card-standard.md",
+      "sha256": "bf07e7e49921707b89c8e9b562d49669b710839fcba99be1729767a2daba9a26",
+      "source_git_blob_sha": "668e30a8f5cefb779651ff75d23bd75c122dee7c",
+      "source_git_mode": "100644",
+      "bytes": 660
+    },
+    {
+      "source_path": "skills/search-project/references/skill-composition.md",
+      "sha256": "2b7fa825356f663dc87a70ac4d810171ed5af8e491a18f5e04dc34d9200d25e4",
+      "source_git_blob_sha": "e62b1cfb9a2c71ffee7eb401cb88ee1afc6e205a",
+      "source_git_mode": "100644",
+      "bytes": 2024
+    },
+    {
+      "source_path": "skills/search-project/references/user-profile.md",
+      "sha256": "3ab709fb52874cfb4e6a6ac73ed8a11ce8e52d732d11aeaa4439c6cab2546308",
+      "source_git_blob_sha": "5a224b1da8d2e8d9955088957b9fe75076f8510e",
+      "source_git_mode": "100644",
+      "bytes": 3598
+    },
+    {
+      "source_path": "skills/search-project/scripts/find_project.py",
+      "sha256": "4439899e5aa4ec50b0c9c41bffcbc7739541d0b56b32241f1696e3cac795b383",
+      "source_git_blob_sha": "0e8aa2ad12d12b6344bd36d5a0974395da9dae1f",
+      "source_git_mode": "100644",
+      "bytes": 13231
+    },
+    {
+      "source_path": "skills/search-project/scripts/profile_store.py",
+      "sha256": "f1184f9ac4630691b5d8f6af90ed3c4171d1a2bb14769642249e8ea73658fb0e",
+      "source_git_blob_sha": "a8aede299fc4a4fbeed75f723f198cb21371e410",
+      "source_git_mode": "100644",
+      "bytes": 8521
+    },
+    {
+      "source_path": "skills/search-project/scripts/validate_skill.py",
+      "sha256": "e0096bb0942da05831d580c41b96d6ca797457cf5b09786d3f1bdfd2753feb6f",
+      "source_git_blob_sha": "f8af6db44eb817368fc6738e13d2a4f450f620f6",
+      "source_git_mode": "100755",
+      "bytes": 25181
+    },
+    {
+      "source_path": "skills/search-project/skill-card.md",
+      "sha256": "860f6bffb05f63b7cd74d9bc9a844c0b8e2df7f4271d04ab17082b7a36c4a334",
+      "source_git_blob_sha": "a227252bd856e6d42f9cc5f0e9467bf62638b6ca",
+      "source_git_mode": "100644",
+      "bytes": 3077
+    },
+    {
+      "source_path": "skills/search-project/skill-card.yaml",
+      "sha256": "142b30a317112ea921cc90f5e781986175f8427ff09d7a8b6310686903a4ec23",
+      "source_git_blob_sha": "df68e6734b86a2e6368dfc5e47e6849c8d9ec8fa",
+      "source_git_mode": "100644",
+      "bytes": 3185
+    },
+    {
+      "source_path": "skills/search-project/skill.yaml",
+      "sha256": "c492e60b2bb62c751bcd2c3eaf50458093a0ce5c6a2a7c28a221bb8669cd2923",
+      "source_git_blob_sha": "cb4eb32189958635321f36f66b2613d8cfef43db",
+      "source_git_mode": "100644",
+      "bytes": 1629
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

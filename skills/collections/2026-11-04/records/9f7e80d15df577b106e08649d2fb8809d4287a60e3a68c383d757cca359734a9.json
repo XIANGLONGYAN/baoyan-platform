@@ -1,0 +1,37 @@
+{
+  "id": "Hylouis233/workbuddy-skills@477988705e392f08eb9356efaf021744bac7384e:catalog/hpc-slurm/SKILL.md",
+  "repository": "Hylouis233/workbuddy-skills",
+  "source_url": "https://github.com/Hylouis233/workbuddy-skills/blob/477988705e392f08eb9356efaf021744bac7384e/catalog/hpc-slurm/SKILL.md",
+  "source_path": "catalog/hpc-slurm/SKILL.md",
+  "source_commit": "477988705e392f08eb9356efaf021744bac7384e",
+  "retrieved_at": "2026-11-04T18:33:01.453268+00:00",
+  "source_git_blob_sha": "c6ddc7eb0881083285e97146d6045a814975bfc0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "hpc-slurm",
+  "description": "当用户需要向 Slurm 集群提交计算作业，说\"提交集群任务\"\"写个 sbatch 脚本\"\"作业还在排队吗\"\"批量跑一组参数\"\"作业超时被杀了\"\"GPU 作业怎么交\"时使用。本技能规定 Slurm 集群的统一操作规程：sbatch 脚本模板（分区/时长/内存/GPU 指令 + set -euo pipefail + 环境导出 + 结束自动 rsync 产物）、squeue/sacct 状态查询口径、数组任务批量提交、超时与重排队策略、产物抓回与 record_run 登记。同义触发场景：Slurm、HPC、集群、超算、排队、批处理、job array、机时。连接与主机认知纪律沿用 remote-compute（别名、画像合同），本技能只规定作业生命周期。",
+  "sha256": "50b2772a14138eaf05c775d43661ffdfe1fb0bd659dddbd94a6ea012e6f6f4c7",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Hylouis233/workbuddy-skills/477988705e39/catalog/hpc-slurm/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,81 @@
+{
+  "id": "SipengXie2024/superpower-writing@cb503ce81b6b0d7daef4ee987c2be0d8ab884b96:skills/citations/SKILL.md",
+  "repository": "SipengXie2024/superpower-writing",
+  "source_url": "https://github.com/SipengXie2024/superpower-writing/blob/cb503ce81b6b0d7daef4ee987c2be0d8ab884b96/skills/citations/SKILL.md",
+  "source_path": "skills/citations/SKILL.md",
+  "source_commit": "cb503ce81b6b0d7daef4ee987c2be0d8ab884b96",
+  "retrieved_at": "2026-11-04T18:31:35.515598+00:00",
+  "source_git_blob_sha": "b96b778f5fb0e45e3f074ea92cc0d56bbc65b93a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:citation management"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/citations/scripts/fetch_fulltext.py",
+      "reason": "source_curl_exit_35"
+    },
+    {
+      "path": "skills/citations/scripts/format_bibtex.py",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "citations",
+  "description": "Generate and verify BibTeX from a DOI or arXiv id through Zotero. Checks authors, title, venue and year against the real record, quotes the passage in the cited paper's full text that supports the citing sentence, and audits a .bib for missing fields and duplicates. Use when managing citations, generating BibTeX, verifying references, or cleaning a .bib. 中文触发：管理引用、生成 BibTeX、核验参考文献、读原文确认引用相关、整理 bib。Asking you to fill the fields from memory and leave a missing DOI blank is still this skill.",
+  "sha256": "59c68da05db187554d3b74f816d5ba71f510c03be34f4449be3e3964f311a482",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/SipengXie2024/superpower-writing/cb503ce81b6b/skills/citations/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/citations/assets/bibtex_template.bib",
+      "sha256": "371d97b592ebc70fe47690335b0ce907c73b2a2f0808822a3af951cb6d9d8f83",
+      "source_git_blob_sha": "92f44ac27e638f835206ed4d7109f32171230e92",
+      "source_git_mode": "100644",
+      "bytes": 8728
+    },
+    {
+      "source_path": "skills/citations/references/fulltext-relevance.md",
+      "sha256": "8f8ed4216d724ece134e1e3df00c7dbf2e8c7ae0a0fa2a0871e59d77c22a097d",
+      "source_git_blob_sha": "3553f518a1d9a0cb2e3709393adb6b89d8ec39d0",
+      "source_git_mode": "100644",
+      "bytes": 6332
+    },
+    {
+      "source_path": "skills/citations/scripts/extract_metadata.py",
+      "sha256": "6f4d930ec285ea277d3448e10361d0b2efd02a0d1d10c4dd36b5ae58f98a2698",
+      "source_git_blob_sha": "60ab251b6e2b605e2f04403e4fdabbc52c4dd17a",
+      "source_git_mode": "100755",
+      "bytes": 15660
+    },
+    {
+      "source_path": "skills/citations/scripts/find_passages.py",
+      "sha256": "10c2923f6663602a5d6ad3fff6f17752cf63e4c73fbca6e2e981b48e34770d1c",
+      "source_git_blob_sha": "c29bcf986aa198997c1faf33448d1f779b2d59bd",
+      "source_git_mode": "100644",
+      "bytes": 6864
+    },
+    {
+      "source_path": "skills/citations/scripts/validate_citations.py",
+      "sha256": "ed65df0fbc507517664287c8a27d40d48ca314835f91b1fac794914a8a5e4618",
+      "source_git_blob_sha": "b248f4c436dcef9eba0e803e0e50adba67e3fadf",
+      "source_git_mode": "100755",
+      "bytes": 17482
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,78 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/product-review-report/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/product-review-report/SKILL.md",
+  "source_path": "skills/product-review-report/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T15:27:37.560018+00:00",
+  "source_git_blob_sha": "c0412e3a7709ef01e81033acd64a7ac2cdcbd13b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/product-review-report/svg/xxx.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:17:51.666167+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "product-review-report",
+  "description": "编写产品评测报告的 skill。流程：询问被评测产品名、资料/链接、评测功能点、目标使用场景、竞品 → 网络核实最新状态 → 站在决策者（买不买）和使用者（好不好用）双视角 → 输出图文并茂的 markdown 评测报告到当前项目的 markdown/ 目录。报告包含：TL;DR、双视角结论、维度评分、竞品对比、选型决策树、实操指南、依据与参考。适用于\"评测 XX 产品\"、\"对比 X 和 Y\"、\"XX 工具选型\"等需求。",
+  "sha256": "505e4a8440a77022b698399ceb20177450ea5387156c7290a6654644db532418",
+  "candidate_categories": [
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/product-review-report/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/product-review-report/agents/openai.yaml",
+      "sha256": "232a6a9345d568ca716fb858bc03a450125203ce30833679866f2a7ec60d3165",
+      "source_git_blob_sha": "ca03bd9658fe31e21d50d48bfd8c78a560d8afdb",
+      "source_git_mode": "100644",
+      "bytes": 422
+    },
+    {
+      "source_path": "skills/product-review-report/assets/report-skeleton.md",
+      "sha256": "5cf7f5c83d1930aa026e9d8e2a7265e97a6bc836645c5df0b49ce5b792447e07",
+      "source_git_blob_sha": "ebe35d7778033949389fa72a3576b347e4249846",
+      "source_git_mode": "100644",
+      "bytes": 2325
+    },
+    {
+      "source_path": "skills/product-review-report/references/evaluation-framework.md",
+      "sha256": "f6c65c0b8c96a4932d0faf48e09fdc1cf1385139391cc1e628eeb2c49f2b8739",
+      "source_git_blob_sha": "e1da13f99352aed640188de96a3e7d21dd1dbb33",
+      "source_git_mode": "100644",
+      "bytes": 3902
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

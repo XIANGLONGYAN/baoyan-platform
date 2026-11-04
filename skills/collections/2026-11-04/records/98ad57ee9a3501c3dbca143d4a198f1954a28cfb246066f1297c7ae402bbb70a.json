@@ -1,0 +1,100 @@
+{
+  "id": "Taosheng777/taosheng-skills@2dcc878443df603632bb1bb46c721223bc2b980d:plugins/taosheng-environment/skills/human-writing/SKILL.md",
+  "repository": "Taosheng777/taosheng-skills",
+  "source_url": "https://github.com/Taosheng777/taosheng-skills/blob/2dcc878443df603632bb1bb46c721223bc2b980d/plugins/taosheng-environment/skills/human-writing/SKILL.md",
+  "source_path": "plugins/taosheng-environment/skills/human-writing/SKILL.md",
+  "source_commit": "2dcc878443df603632bb1bb46c721223bc2b980d",
+  "retrieved_at": "2026-11-04T16:11:48.789562+00:00",
+  "source_git_blob_sha": "df2faad3d4a8f76d8e6a20d466ff46768c0353cb",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "human-writing",
+  "description": "只在两种情况使用。一是写或改中文科普文章（公众号科普、给家长或大众看的健康科普稿）；二是用户点名要用 human-writing 或活人感写作。其余中文写作一律不触发，用模型原生写法，包括口播、视频旁白、演讲稿、人物档案、个人叙事、故事小说、知乎回答、评论、报告、正式文书和终端对话；这些场景只有用户点名时才用。本 skill 要求材料不足时研究或缩短而不灌字数，成稿正文禁冒号、破折号、“不是……而是……”类翻案句和商业黑话。",
+  "sha256": "44ecb28368ff03b8c2b34abe27bed1467e00bd12b2c970701f0c474db1beedd4",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Taosheng777/taosheng-skills/2dcc878443df/plugins/taosheng-environment/skills/human-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/taosheng-environment/skills/human-writing/VERSION",
+      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+      "source_git_blob_sha": "9084fa2f716a7117829f3f32a5f4cef400e02903",
+      "source_git_mode": "100644",
+      "bytes": 6
+    },
+    {
+      "source_path": "plugins/taosheng-environment/skills/human-writing/agents/openai.yaml",
+      "sha256": "02b92cde5b47d90df37863f1cde3ababdec09a5406b1eb757a1d02a2f8ba8a3a",
+      "source_git_blob_sha": "1031172e8d77775803a4aeb265fbe903aff79b92",
+      "source_git_mode": "100644",
+      "bytes": 306
+    },
+    {
+      "source_path": "plugins/taosheng-environment/skills/human-writing/dist/human-writing-lite.md",
+      "sha256": "52ba7c2fe1591d742a780e2d6ca2d6aa51dc430d88e2946fc4308470fa0bf884",
+      "source_git_blob_sha": "9b29490d63a172ca20498afd7801f7256ec25196",
+      "source_git_mode": "100644",
+      "bytes": 2665
+    },
+    {
+      "source_path": "plugins/taosheng-environment/skills/human-writing/references/fiction.md",
+      "sha256": "6efea0c16f28b7ae2d3531a7e2413577e2f6e3c1945912b087c28a0da6d0ad83",
+      "source_git_blob_sha": "ab688ab9a7ceba73ffcecc28b009f26a900c7744",
+      "source_git_mode": "100644",
+      "bytes": 4797
+    },
+    {
+      "source_path": "plugins/taosheng-environment/skills/human-writing/references/formats.md",
+      "sha256": "dd63704550574cd562b55f24307815e9172a63320dcfcc6006b3eab0ccc406bb",
+      "source_git_blob_sha": "a93f9e0fe1d94abb0f373954419f8c3447e08bdd",
+      "source_git_mode": "100644",
+      "bytes": 4574
+    },
+    {
+      "source_path": "plugins/taosheng-environment/skills/human-writing/references/forum-prose.md",
+      "sha256": "20c22ad9c5c5c3f43ebae6bb7d258cfc42916413a82c2f95a0de9239541641dd",
+      "source_git_blob_sha": "8bbc5fc0e7dccc1a6fa13dd457166e7eded303d4",
+      "source_git_mode": "100644",
+      "bytes": 23623
+    },
+    {
+      "source_path": "plugins/taosheng-environment/skills/human-writing/references/reality.md",
+      "sha256": "02004e1fd4dba40d8d50260982ecead81ce3788c7269922b8311514fe8edd0e6",
+      "source_git_blob_sha": "844e9c9236826cf29de9ccd9c7248eb970a15e02",
+      "source_git_mode": "100644",
+      "bytes": 5911
+    },
+    {
+      "source_path": "plugins/taosheng-environment/skills/human-writing/references/revision.md",
+      "sha256": "2e7d8f74ace9d90e4805b6061b8015c91e6088166e5d224be185aba5a94e6592",
+      "source_git_blob_sha": "2a884689c52b42a23df757ae7060b1fbaa50ae4f",
+      "source_git_mode": "100644",
+      "bytes": 12785
+    },
+    {
+      "source_path": "plugins/taosheng-environment/skills/human-writing/scripts/check_prose.py",
+      "sha256": "13110461036c25477963e19ce35c4a34df2a2d24a7132c909394370803822eea",
+      "source_git_blob_sha": "c2bb595282c3399bb231bed1e1bd3c56890c5eb7",
+      "source_git_mode": "100644",
+      "bytes": 21598
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

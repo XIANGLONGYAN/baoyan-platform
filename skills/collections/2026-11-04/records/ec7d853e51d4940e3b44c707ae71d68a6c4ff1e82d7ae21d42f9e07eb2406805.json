@@ -1,0 +1,107 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/credit-review-expert/ai_risk_planning/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/credit-review-expert/ai_risk_planning/SKILL.md",
+  "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:34:07.188683+00:00",
+  "source_git_blob_sha": "9f9a20182284953646c1cc1ac578bad2ed57b12b",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ai-risk-planning",
+  "description": "信贷风控任务规划技能。基于贷款申请信息、输入材料(企业基本信息/尽调报告/年报)及宏观信贷策略,以8大风险筛查维度(固定项)为基础框架,叠加行业风险规则(行业项)和动态专项分析建议(针对项),自顶向下规划风险分析任务和数据采集任务,输出结构化JSON任务规划清单。当用户提供贷款申请信息并要求规划风控审查任务、生成尽调清单、制定信贷审查方案时使用此技能。触发词包括:\"风控任务规划\"、\"risk planning\"、\"尽调清单生成\"、\"信贷审查方案\"、\"风险分析任务\"、\"风控规划\"、\"审查任务规划\"。不适用于:贷后管理、风险分类调整、不良资产处置、授信审批决策、或无具体贷款申请背景的一般风控咨询。",
+  "sha256": "1d787c34cca0892ab95bb475a3e77dbd9f974a36666d38fc157dd8ee1444ba69",
+  "candidate_categories": [
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/credit-review-expert/ai_risk_planning/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/PROVENANCE.md",
+      "sha256": "fd2ef3ce63582ea59fbc454a8489594545be165893a32700a8a9a2c33c2fb1c9",
+      "source_git_blob_sha": "d89e9408cf9dcbcd3c71fd5e7b840e818afa309c",
+      "source_git_mode": "100644",
+      "bytes": 10129
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/provenance/01-framework-design/README.md",
+      "sha256": "5b32b851c0a015971a0df657fb8148505bec0dec69bbcc3f58c55fe476045c85",
+      "source_git_blob_sha": "46e21771e088dfe8144c6b46de0246eef162c786",
+      "source_git_mode": "100644",
+      "bytes": 1963
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/provenance/02-expert-interview/README.md",
+      "sha256": "b805955cce23321d11a91d72c562533a0599adbf2c01c9a9da17a090f15b8540",
+      "source_git_blob_sha": "5ec0f1f7d183e897e30e30bfdedf25da6ee4af4d",
+      "source_git_mode": "100644",
+      "bytes": 2431
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/provenance/03-regulatory-analysis/README.md",
+      "sha256": "ac9ac86ff975280f815d976f9a3e60fb98a3c49a75fa30dccf54a65d18ea806d",
+      "source_git_blob_sha": "afa6856d8d614d779eb72d8a73527b3a4ed1d4d4",
+      "source_git_mode": "100644",
+      "bytes": 1533
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/provenance/04-skill-synthesis/README.md",
+      "sha256": "85c270fdb7fb456785474223e2a5f5c15915157b5e353fd6b5c7dc8ebaf6d921",
+      "source_git_blob_sha": "535a7c9455506c1ac881d5d2933e274287721eb8",
+      "source_git_mode": "100644",
+      "bytes": 3045
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/scripts/requirements.txt",
+      "sha256": "dbba212db8d897ed6fe2fdeeeca477857a877ce5b1f947362fd28affbf9dec4e",
+      "source_git_blob_sha": "d530ac8cb1c2f2037536d8043b06c17931b45484",
+      "source_git_mode": "100644",
+      "bytes": 243
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/scripts/validate_risk_plan.py",
+      "sha256": "ad3b800e411e24007ec6373c54f30cc6a7e7508dc277989744bd384f43013dbf",
+      "source_git_blob_sha": "5babf93ac1a726b25d3c51a0f94b7910fa3c629a",
+      "source_git_mode": "100644",
+      "bytes": 8478
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/tests/golden/TC001_standard_manufacturing.md",
+      "sha256": "1f396688b6f799ec2be3f88fcfceeb42dec2b820b25f334141f70782a19c3568",
+      "source_git_blob_sha": "00e8e32b58e5bb644182188e0cca02d7c5cd213d",
+      "source_git_mode": "100644",
+      "bytes": 6093
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/tests/golden/TC002_tech_enterprise.md",
+      "sha256": "ccace6da9078752daeb90a19bdb163e6662dbbf5465801476d930cc6c088fdf0",
+      "source_git_blob_sha": "2076164b303f48eb86baa54f22c0a3979acf62b5",
+      "source_git_mode": "100644",
+      "bytes": 6754
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-review-expert/ai_risk_planning/tests/test_cases.yaml",
+      "sha256": "aa850ba1bf35dfc60f74ec2fa80f03c2f6086433436ab7035d819b8614730af4",
+      "source_git_blob_sha": "1b770ca5b2c51463785350107aa7e4fae2ebee15",
+      "source_git_mode": "100644",
+      "bytes": 7473
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

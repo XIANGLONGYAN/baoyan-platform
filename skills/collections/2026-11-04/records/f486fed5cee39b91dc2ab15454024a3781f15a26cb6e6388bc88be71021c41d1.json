@@ -4,7 +4,10 @@
   "source_url": "https://github.com/sickn33/agentic-awesome-skills/blob/48de968b4615c294de601f72268aa7be88dde863/plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/SKILL.md",
   "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/SKILL.md",
   "source_commit": "48de968b4615c294de601f72268aa7be88dde863",
-  "retrieved_at": "2026-11-04T14:25:01.375383+00:00",
+  "retrieved_at": "2026-11-04T15:27:33.736042+00:00",
+  "source_git_blob_sha": "2ac9e904ab11f7b57b679f3d9dac662bbe167dee",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 49132,
   "discovery_origins": [
     "skills.sh:initial:decision:decision making",
@@ -18,8 +21,131 @@
     "skills.sh:initial:profile:personal knowledge"
   ],
   "automatic_execution": false,
-  "status": "acquisition-failed",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
-  "error": "source_curl_exit_35"
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:25:01.375383+00:00",
+      "status": "acquisition-failed",
+      "error": "source_curl_exit_35"
+    }
+  ],
+  "name": "xvary-stock-research",
+  "description": "Thesis-driven equity analysis from public SEC EDGAR and market data; /analyze, /score, /compare workflows with bundled Python tools (Claude Code, Cursor, Codex).",
+  "sha256": "68aaedcc7e2577062bdb3bd2f41391ed1acc6ba4d5e9d035545ca72c29b93a4c",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/sickn33/agentic-awesome-skills/48de968b4615/plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/.gitignore",
+      "sha256": "61052ec35b811c8b2ad4b71d1084cbc924ee3369ef1bdf849d08a97a6391d312",
+      "source_git_blob_sha": "ff96f4ecdbe61cd2240462e4382a469bef7c2790",
+      "source_git_mode": "100644",
+      "bytes": 27
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/LICENSE",
+      "sha256": "af861bf6c918f07f6c23f60ee228274c5fdbc4ba64ac673629403fb04b31e9cc",
+      "source_git_blob_sha": "f099c90c70c9af68df27019636c5abe6df9ae86c",
+      "source_git_mode": "100644",
+      "bytes": 1071
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/assets/nvda-deep-dive-hero.png",
+      "sha256": "4161b9d0963d65195bac791488c535eb9d316786152c84e748b70fb2f186f249",
+      "source_git_blob_sha": "4852da25191f57f66e611b054bde1907523bacd6",
+      "source_git_mode": "100644",
+      "bytes": 418706
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/assets/nvda-deep-dive-scenarios.png",
+      "sha256": "7500c6a66bfa26ec66805a1b82bde7f48738ccaed11f134256105bd8518aa002",
+      "source_git_blob_sha": "7b97eb8f14b68e32db6da5131f22a9478075207d",
+      "source_git_mode": "100644",
+      "bytes": 501245
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/assets/nvda-deep-dive-thesis.png",
+      "sha256": "34cee8a9303fbf1dac2d14ad8c96c08c5cc4d4cbae7dc7c7a3cde4a9598b8193",
+      "source_git_blob_sha": "1215817174591192b2d827dce77bb7091b3bd4cf",
+      "source_git_mode": "100644",
+      "bytes": 504946
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/assets/social-preview.png",
+      "sha256": "830ab5a65b1fd8dac49b3dd6b1177558517950291111dd61c1672c95cd3abfc5",
+      "source_git_blob_sha": "02c27a064edaa035f660309da1efc9315ee588ac",
+      "source_git_mode": "100644",
+      "bytes": 51450
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/examples/nvda-analysis.md",
+      "sha256": "a02b518c538bf7c51fb6d2c1aacf46448db36378d35b13453cc28b2aff9acdad",
+      "source_git_blob_sha": "8c300951bd09ba0d973b447a05f6358149a71e68",
+      "source_git_mode": "100644",
+      "bytes": 2817
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/references/edgar-guide.md",
+      "sha256": "ef940df02ba7082d2e05f8eff7e0d2d419531d0d46605fbae08d8c0c51c406a5",
+      "source_git_blob_sha": "e7715b91f632f2808391dc7742aa1afcac5ee526",
+      "source_git_mode": "100644",
+      "bytes": 2170
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/references/methodology.md",
+      "sha256": "eb289ec3fbd387d3d86f6f9f92a8a95077f4f8781e7feaf5e23995709257a74b",
+      "source_git_blob_sha": "e7ed3e81e8e36ed676fcfe9f6c6e5d7034a5d8e6",
+      "source_git_mode": "100644",
+      "bytes": 6996
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/references/scoring.md",
+      "sha256": "a2420685ae9579cd31c0ff69b6151d08fe37719e702a89795d2c556c63293f80",
+      "source_git_blob_sha": "a96ee1820f39a234f123d8da29c5fd47c8457888",
+      "source_git_mode": "100644",
+      "bytes": 3583
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/tests/test_edgar.py",
+      "sha256": "e31c04df823c016ba88b2e6b92c5415ab6f722e9e0324fd5ef83cff23f412e12",
+      "source_git_blob_sha": "c5ee647bd35cd927fa45fd4f11c1ac7d7c902c02",
+      "source_git_mode": "100644",
+      "bytes": 3034
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/tests/test_market.py",
+      "sha256": "c0d2f938383fab17b7373d2a626aa525e9ae255920e784935fc2dba540d15543",
+      "source_git_blob_sha": "b1dcf78a371d2d99eeb71b91b84d4df30a0b0d8c",
+      "source_git_mode": "100644",
+      "bytes": 3503
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/tools/edgar.py",
+      "sha256": "9947030a6477a7938e033730911263883d53782bbe31087aa759c434e35388f7",
+      "source_git_blob_sha": "84fd12bb0a65a26e02e77f3a55e387ae3cf45338",
+      "source_git_mode": "100644",
+      "bytes": 16801
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/xvary-stock-research/tools/market.py",
+      "sha256": "73af6be90a5476356c2536c73424675f753f2b12d655ee818b7cbc3d1068470c",
+      "source_git_blob_sha": "70d6769033fe5701598495153232aacbea4d112f",
+      "source_git_mode": "100644",
+      "bytes": 8992
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

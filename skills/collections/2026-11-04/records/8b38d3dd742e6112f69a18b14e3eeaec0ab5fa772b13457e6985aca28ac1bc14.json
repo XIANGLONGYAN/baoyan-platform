@@ -1,0 +1,91 @@
+{
+  "id": "beita6969/ScienceClaw@6a9907dc27b67b2e743395a4cc90a670704bf310:skills/perplexity-search/SKILL.md",
+  "repository": "beita6969/ScienceClaw",
+  "source_url": "https://github.com/beita6969/ScienceClaw/blob/6a9907dc27b67b2e743395a4cc90a670704bf310/skills/perplexity-search/SKILL.md",
+  "source_path": "skills/perplexity-search/SKILL.md",
+  "source_commit": "6a9907dc27b67b2e743395a4cc90a670704bf310",
+  "retrieved_at": "2026-11-04T15:45:03.246535+00:00",
+  "source_git_blob_sha": "dc1a890e35226f0ee06f69acedb366faddfd4a9e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1025,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "perplexity-search",
+  "description": "Perform AI-powered web searches with real-time information using Perplexity models via LiteLLM and OpenRouter. This skill should be used when conducting web searches for current information, finding recent scientific literature, getting grounded answers with source citations, or accessing information beyond the model knowledge cutoff. Provides access to multiple Perplexity models including Sonar Pro, Sonar Pro Search (advanced agentic search), and Sonar Reasoning Pro through a single OpenRouter API key.",
+  "sha256": "c91fed42a0d8c37f65cc13560fed5bc60be0a3191df6c2a4f4d92a177c734991",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/beita6969/ScienceClaw/6a9907dc27b6/skills/perplexity-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/perplexity-search/assets/.env.example",
+      "sha256": "9fb7596fc3cb834d9f4115d4bd3626d1c951f437f80549520596877f4b3d3c2b",
+      "source_git_blob_sha": "0bf0d5a677c156ff0f3faf8e0a994bc8df378bb9",
+      "source_git_mode": "100644",
+      "bytes": 506
+    },
+    {
+      "source_path": "skills/perplexity-search/references/model_comparison.md",
+      "sha256": "6460684e6d6eb9d3ee50b837c85494bafce35a56d6cc687d2185d0b7d2ee9237",
+      "source_git_blob_sha": "4c79cc0ee6cd8103a1f9e0f509fdf2d80f079f04",
+      "source_git_mode": "100644",
+      "bytes": 10378
+    },
+    {
+      "source_path": "skills/perplexity-search/references/openrouter_setup.md",
+      "sha256": "fc4baf4a7987b857ea6fa61f734a938f995ea7a87d12bd1aa51de7b23d12fa13",
+      "source_git_blob_sha": "f0023a042b498c6b945805e46a7f180462f35b40",
+      "source_git_mode": "100644",
+      "bytes": 11522
+    },
+    {
+      "source_path": "skills/perplexity-search/references/search_strategies.md",
+      "sha256": "138cc4c440d92ec173aacc1c14da4d71412b39afac16fc57289dc812e61e7099",
+      "source_git_blob_sha": "573204e1b1650f45d1941c90ce0d6028ed4c6835",
+      "source_git_mode": "100644",
+      "bytes": 10021
+    },
+    {
+      "source_path": "skills/perplexity-search/scripts/perplexity_search.py",
+      "sha256": "83c574ba893d052494483fe78972830d27eff99f80ef192e7831903ceb78c7c8",
+      "source_git_blob_sha": "05a7f581615c549975be7f784d6dfd2c508bb6f3",
+      "source_git_mode": "100755",
+      "bytes": 8068
+    },
+    {
+      "source_path": "skills/perplexity-search/scripts/setup_env.py",
+      "sha256": "b3f4e9033b2b5cc99bfbfe9b79069bf6ab0e19536002ad03ade2d372b3c4bb2e",
+      "source_git_blob_sha": "9fefb5960a9634bfbb65dc81fbec559f0f6eed55",
+      "source_git_mode": "100755",
+      "bytes": 4656
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

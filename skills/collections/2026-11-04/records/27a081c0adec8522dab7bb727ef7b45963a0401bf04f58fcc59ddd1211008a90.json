@@ -1,0 +1,76 @@
+{
+  "id": "laithalsaadoon/erpaval@9160b83bd801f340dd4764677fb9bfd9c451eb0b:skills/research/SKILL.md",
+  "repository": "laithalsaadoon/erpaval",
+  "source_url": "https://github.com/laithalsaadoon/erpaval/blob/9160b83bd801f340dd4764677fb9bfd9c451eb0b/skills/research/SKILL.md",
+  "source_path": "skills/research/SKILL.md",
+  "source_commit": "9160b83bd801f340dd4764677fb9bfd9c451eb0b",
+  "retrieved_at": "2026-11-04T16:28:09.148965+00:00",
+  "source_git_blob_sha": "e977a3cc3b1ed5bf7e5ee7fb18780865ae945295",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research",
+  "description": "Multi-agent research skill. Decomposes a question into 2–4 parallel Opus 4.7 research agents that write findings to per-agent Markdown files in real time, then runs a synthesis agent to merge by theme. Use when the user wants to research a topic, investigate something, find comparisons, compare options, learn about a technology, do a literature review, or understand a domain.",
+  "sha256": "17fd1d91159690f1191a2c1b49f22ccef624b2648b9a8d662882664c21dae443",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/laithalsaadoon/erpaval/9160b83bd801/skills/research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research/references/orchestrator.md",
+      "sha256": "822cc5369f0ddf634819895ce517f3f4670323e0005448846dd3c2002ef59a36",
+      "source_git_blob_sha": "104ccddc2af6f43535a00dc9ffca7254b1c43d86",
+      "source_git_mode": "100644",
+      "bytes": 9466
+    },
+    {
+      "source_path": "skills/research/references/search-strategies.md",
+      "sha256": "9997cba99c1941e2d4867658d1028186846ea1fc5fb9532c6f2c035f7008919c",
+      "source_git_blob_sha": "0baf379aeb1d94135515f07e0a6912050940785d",
+      "source_git_mode": "100644",
+      "bytes": 4630
+    },
+    {
+      "source_path": "skills/research/references/write-protocol.md",
+      "sha256": "4041ccca265f0ab36b71a48d2eade2ff8e31bebe44dbd61f9fd9dfccda54a8b7",
+      "source_git_blob_sha": "cf72673c1eab4879febb66c3028332b5a37a2570",
+      "source_git_mode": "100644",
+      "bytes": 2086
+    },
+    {
+      "source_path": "skills/research/templates/agent-skeleton.md",
+      "sha256": "48a4ab26f30e4b454252e9995a1cb29eb42183baf174ee6c6c78593cca10789d",
+      "source_git_blob_sha": "fb329d5ef181c5d38a08005b0b1d3d4e80847641",
+      "source_git_mode": "100644",
+      "bytes": 2150
+    },
+    {
+      "source_path": "skills/research/templates/synthesis-skeleton.md",
+      "sha256": "f1e1edff86abb27d7c07e48e91aed6b099eed22854bfa88b063fafcae0e01e4d",
+      "source_git_blob_sha": "b590a382961370a0f83476b5e7d911de0ac291c0",
+      "source_git_mode": "100644",
+      "bytes": 1922
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/social-science-workflow/alterlab-text-as-data/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/social-science-workflow/alterlab-text-as-data/SKILL.md",
+  "source_path": "skills/social-science-workflow/alterlab-text-as-data/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:56:17.199496+00:00",
+  "source_git_blob_sha": "b970721ff05a37905d246e076409d0675084f6c7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-text-as-data",
+  "description": "Analyzes text as social-science data — topic modeling (BERTopic with embeddings + class-based TF-IDF, LDA/NMF via scikit-learn or gensim), document embeddings (sentence-transformers), dictionary/lexicon methods, and supervised text classification — choosing the method that matches the inferential goal (discovery vs measurement vs prediction) and validating topic reliability rather than trusting one stochastic run. It uses the verified stack (BERTopic, scikit-learn, gensim CoherenceModel, spaCy, sentence-transformers) with pinned patterns. Use when the request mentions topic modeling, text as data, computational text analysis, document embeddings, dictionary/sentiment lexicons, or classifying a corpus. For training or fine-tuning transformer models prefer alterlab-transformers; for humanities close-reading corpora prefer alterlab-digital-humanities. Part of the AlterLab Academic Skills suite.",
+  "sha256": "f2b3ad08d628328c357d0d52a1ab49b145f67dd393054aa8d99e77ff95553f05",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/social-science-workflow/alterlab-text-as-data/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/social-science-workflow/alterlab-text-as-data/evals/evals.json",
+      "sha256": "903e521a3b9cfe3682f82094c72683a158593f423c81ef14689b2fd596823bff",
+      "source_git_blob_sha": "6bcd1c41e6b198948c36d1b3a2e517097b4fac11",
+      "source_git_mode": "100644",
+      "bytes": 2874
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-text-as-data/references/text_stack.md",
+      "sha256": "c59f36a15d53cb9fb5fd2245aacd434c4e79e35893221596df6969aba6039651",
+      "source_git_blob_sha": "06f133bae9262216535ebb43f29233da2bc44740",
+      "source_git_mode": "100644",
+      "bytes": 4019
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-text-as-data/scripts/text_method_router.py",
+      "sha256": "468fb7a914c8109f31cb1e62a0f7fbe859256ff53ea695f0e5663bc01527111b",
+      "source_git_blob_sha": "a70bf4813ff64bee276252fbc09e5bf08b55d5f6",
+      "source_git_mode": "100644",
+      "bytes": 3402
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

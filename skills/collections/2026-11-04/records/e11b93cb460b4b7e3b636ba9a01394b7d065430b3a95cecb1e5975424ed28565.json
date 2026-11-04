@@ -1,0 +1,60 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:youtube-transcript/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/youtube-transcript/SKILL.md",
+  "source_path": "youtube-transcript/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:32:27.022281+00:00",
+  "source_git_blob_sha": "711da1c878f96d0eb0194f9a2a4e57bea2dab492",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "youtube-transcript",
+  "description": "Extract YouTube video transcripts with metadata and save as Markdown to Obsidian vault. Use this skill when the user requests downloading YouTube transcripts, converting YouTube videos to text, or extracting video subtitles. Does not download video/audio files, only metadata and subtitles.",
+  "sha256": "b7ea7c71257029315f955be932dd4ef2774bfa6d46ceb1711a1a8465bac3a81f",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/youtube-transcript/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "youtube-transcript/.claude-plugin/plugin.json",
+      "sha256": "14d61f32f1617838cbef467f65534222dec023b51d2d630ffd7fd991b2e75482",
+      "source_git_blob_sha": "e55e7eee85c8cc2db1bf21b1571a9150a024b330",
+      "source_git_mode": "100644",
+      "bytes": 301
+    },
+    {
+      "source_path": "youtube-transcript/scripts/deduplicate_transcript.py",
+      "sha256": "364d2b899071dd971077ac2131d43282fcfaf8d10dff6613b08d16e4e63d1bf0",
+      "source_git_blob_sha": "8b25a3498e544215ac44d7cb8cb1a973f4b1012f",
+      "source_git_mode": "100644",
+      "bytes": 2656
+    },
+    {
+      "source_path": "youtube-transcript/scripts/extract_transcript.py",
+      "sha256": "2cc9b95461b7f326822dd6eec994adf9112182c4786d8aada3b3cb7e10ec5439",
+      "source_git_blob_sha": "3b3ee2be96aaa6c1dde60f93ad450df20b640899",
+      "source_git_mode": "100644",
+      "bytes": 8269
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

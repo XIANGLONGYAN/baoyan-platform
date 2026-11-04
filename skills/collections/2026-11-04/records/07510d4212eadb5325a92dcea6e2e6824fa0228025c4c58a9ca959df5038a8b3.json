@@ -1,0 +1,416 @@
+{
+  "id": "tristan-mcinnis/pptx-from-layouts-skill@46e7c6638305bcb424f257b5c49dcd2603dc71ea:.claude/skills/pptx-from-layouts/SKILL.md",
+  "repository": "tristan-mcinnis/pptx-from-layouts-skill",
+  "source_url": "https://github.com/tristan-mcinnis/pptx-from-layouts-skill/blob/46e7c6638305bcb424f257b5c49dcd2603dc71ea/.claude/skills/pptx-from-layouts/SKILL.md",
+  "source_path": ".claude/skills/pptx-from-layouts/SKILL.md",
+  "source_commit": "46e7c6638305bcb424f257b5c49dcd2603dc71ea",
+  "retrieved_at": "2026-11-04T15:39:43.367842+00:00",
+  "source_git_blob_sha": "7a5941c4f65e7077158c5e42b58dbde6ea5c4e6f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx-from-layouts",
+  "description": "Generate and edit consultant-grade PowerPoint decks from markdown outlines using a template's real slide-master layouts (not text overlays). Use when the user wants to create slides/a deck/a presentation from an outline or brief, modify an existing .pptx, turn their own PowerPoint into a reusable template, or check a deck's quality. Triggers: \"make a deck\", \"build a presentation\", \"slides for…\", \"use my company template\", \"fix slide N\".",
+  "sha256": "5a3538253d29f654620e06d22aaf53a8a47b66efcc8576eba97e9a7d8da13ead",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/tristan-mcinnis/pptx-from-layouts-skill/46e7c6638305/.claude/skills/pptx-from-layouts/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/agents/pptx-deck-qa.md",
+      "sha256": "c96a220e20d305656069d9910d61fe0606f70dc363c3c54c99a347190133fa28",
+      "source_git_blob_sha": "7ab09951b8dc0ddc41b3a542eb44409973a27a8e",
+      "source_git_mode": "100644",
+      "bytes": 3053
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/agents/pptx-outline-architect.md",
+      "sha256": "6952bec2e48113cf5c5bc6dc518b1c9d1979d116255e5a188629867db45f9ab1",
+      "source_git_blob_sha": "e2b7a50ad3b4a34944c201f49d50af9871ec279a",
+      "source_git_mode": "100644",
+      "bytes": 3630
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/agents/pptx-template-onboarder.md",
+      "sha256": "d7b02485cb855a54c93f6262b981aa77317c461986cc4d026e989e7146eb7dc2",
+      "source_git_blob_sha": "4a0f92acbeb32665fe8d3e79a848cf508b3e4765",
+      "source_git_mode": "100644",
+      "bytes": 4284
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/confidence.py",
+      "sha256": "8dc3e6a76ca60e11c0183dd1f56fea3e5cb0e88ec0bab099f74cf78bdcd364e8",
+      "source_git_blob_sha": "4a7a737fac40438b8bc4df1e47a5239e8b672762",
+      "source_git_mode": "100644",
+      "bytes": 4260
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/font_fallback.py",
+      "sha256": "56e649917cef09f6ff5658c2763a080787d74798e8d016d7dad82f62b2c23181",
+      "source_git_blob_sha": "40c527b7e99d03665aa348d7328ef4a7d05711c6",
+      "source_git_mode": "100644",
+      "bytes": 13450
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/graceful_degradation.py",
+      "sha256": "5dc2354437ba9305859257be8ef54c35ec14266461df2fae7f87a0efd4f3b595",
+      "source_git_blob_sha": "48b9f070b6ba980d948ef441e645d136783550f1",
+      "source_git_mode": "100644",
+      "bytes": 19148
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/inventory.py",
+      "sha256": "70adf37066f87d8207044b48ed2146a14730d1560c190c33d8e249a2111a70af",
+      "source_git_blob_sha": "79e05001d5eccdf5656265cb777371baaa0e304e",
+      "source_git_mode": "100644",
+      "bytes": 38555
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/margins.py",
+      "sha256": "5bb2ac869c8922fd010fd1afcea9f2335f7c5004e1540c99a3793c46606acb13",
+      "source_git_blob_sha": "8b0fadb0c734d68bbe8cd8e7f6ba57adbc32bbb1",
+      "source_git_mode": "100644",
+      "bytes": 12461
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/performance.py",
+      "sha256": "37a294621511f5550dd76c11950534a9aee3ba5109610a4a5fd2ae3be9641199",
+      "source_git_blob_sha": "17145ee98a32e4412b41c17ef613f0ef9c615fdb",
+      "source_git_mode": "100644",
+      "bytes": 18564
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/pptx_compat.py",
+      "sha256": "93c8accd7780647b5ea554fd12d04bf2108bef88a2d5b3aa759c000483f040c2",
+      "source_git_blob_sha": "486e4b032209e83754a090d2cdbf8a2df6545dab",
+      "source_git_mode": "100644",
+      "bytes": 9351
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/rearrange.py",
+      "sha256": "89bc4874dbdb94d8ff88b63502933351c97485027112e7ccb17bc37466ab4225",
+      "source_git_blob_sha": "2df4301d6adc7877bb2c34069c16fd496eed58ef",
+      "source_git_mode": "100644",
+      "bytes": 8755
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/replace.py",
+      "sha256": "c43051bf132b2f9b1b1ebea7c2f063705785ce50b8032e4fce25ded126efa96d",
+      "source_git_blob_sha": "9fd21eb77499e4d9494cfed0863b98cb64a2678b",
+      "source_git_mode": "100644",
+      "bytes": 15046
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/lib/thumbnail.py",
+      "sha256": "c21fd950b6ada7bd2f029885d3e56bc66b7ff061cc8404c492eb301664aa9e5d",
+      "source_git_blob_sha": "5c7fdf1977e6496cbb9ea83729e7b1df1a36c310",
+      "source_git_mode": "100644",
+      "bytes": 15484
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/references/layouts.md",
+      "sha256": "923d3759db49b3a9676e8fb9747d24e0b2c39e6b0a8362c6a8d307259bbd62b7",
+      "source_git_blob_sha": "8f9a40f5f6931e1dbfc945f5b21e07febf36fc3b",
+      "source_git_mode": "100644",
+      "bytes": 4234
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/rules/bring-your-own-template.md",
+      "sha256": "51a245bf0466b32601fa61e11be079f58353b69f929d1fd355daec0aaa50d494",
+      "source_git_blob_sha": "e282871116ba59e2de55ab3a4c0481d54be2a9d2",
+      "source_git_mode": "100644",
+      "bytes": 3744
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/rules/columns.md",
+      "sha256": "c209c494601a0a47ff1419632bf6fb4931f017131c0fe85ffa38239da16a3a3e",
+      "source_git_blob_sha": "7a33eebe8c3767d99d8180be92c0e17f2829de92",
+      "source_git_mode": "100644",
+      "bytes": 1916
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/rules/decisions.md",
+      "sha256": "71aa8e2dc8b1310ab5befd469d1ccdba54ebd2356c8ea72e0483fd7055b9b996",
+      "source_git_blob_sha": "07bdfc04e7480ddf581bcfcbc9214e388f6dfe07",
+      "source_git_mode": "100644",
+      "bytes": 2403
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/rules/editing.md",
+      "sha256": "b9e1e8ac248c74485f427796ee7f3598fa13dcf3cf4dbc5d0fec6122006a41da",
+      "source_git_blob_sha": "9609edc3baded37d2229e76dd564d20d7f5c9dae",
+      "source_git_mode": "100644",
+      "bytes": 2947
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/rules/outline-format.md",
+      "sha256": "0933d6e936c8327b07c1a792ceecb8d39ceff3dd0296ada99fbca152620ea576",
+      "source_git_blob_sha": "313b4723a340d93232a43244807c89507161a59a",
+      "source_git_mode": "100644",
+      "bytes": 2271
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/rules/tables.md",
+      "sha256": "6794603e667c84ccd8593a753fb616a04575746729e9a6e4aebcaab8486e330a",
+      "source_git_blob_sha": "4a0d235e4c9b58fd228eea186f941356a1b374ed",
+      "source_git_mode": "100644",
+      "bytes": 2762
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/rules/typography.md",
+      "sha256": "96bf237dfe6a6a217f71929f99bed3cdcaeee3011ba6f84b65115edc939871d8",
+      "source_git_blob_sha": "9a3c31e794f8d0fce60d7784620788a070a18062",
+      "source_git_mode": "100644",
+      "bytes": 2651
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/rules/visual-types.md",
+      "sha256": "ba4c5024806fa3c1a40de85b06594307e547fe5b39f546deb910dbac3638bb73",
+      "source_git_blob_sha": "2bd46b53b5bf04cca7f857588ef8dc0a63beab10",
+      "source_git_mode": "100644",
+      "bytes": 4342
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/__init__.py",
+      "sha256": "6da860f7c9516aaad6476c5471b95eee2f7607c41ec4b7a2b886438e26f41bc9",
+      "source_git_blob_sha": "90f92b4b074b4d80518d8236ec627c86f92541c5",
+      "source_git_mode": "100644",
+      "bytes": 2077
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/brand_config.py",
+      "sha256": "f33e5802b2dd18e9fd96d7f8d6f04a015537313f6e19e1f49c100b344cd3ae18",
+      "source_git_blob_sha": "c209e2676bc511d520a7dfc404884b9e6ff03b36",
+      "source_git_mode": "100644",
+      "bytes": 18712
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/checklist.py",
+      "sha256": "05f9d3aea3c6834c70b5662498b5e6cbb65ab101b92e79b74ad3aee302427fdc",
+      "source_git_blob_sha": "c3421ade91ce7258821a18545a16b158376f5726",
+      "source_git_mode": "100644",
+      "bytes": 13505
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/common.py",
+      "sha256": "aebd579d3a485f886380b2241bb0b0f486f128c9f6ab7a2ee719dd761c016782",
+      "source_git_blob_sha": "d2ba380a76759a31293d1287c19af0c2a404bc05",
+      "source_git_mode": "100644",
+      "bytes": 978
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/enhanced_quality_report.py",
+      "sha256": "56af49b956554ea9a41a43e5e8f3b4a0094d8f21a12910af8d055dc2c9520a4d",
+      "source_git_blob_sha": "3a8bd6a27fe8c00b092da1699aeee9e97634038f",
+      "source_git_mode": "100644",
+      "bytes": 25099
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/error_threshold_monitor.py",
+      "sha256": "6d08503df200c4ea4391093b4d2c3f9d849a339c499ae14cfee75eeacc3d370c",
+      "source_git_blob_sha": "c2f1f8aba3688af3d68503600c675da36091ef94",
+      "source_git_mode": "100644",
+      "bytes": 27124
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/generation_result.py",
+      "sha256": "90b02d6f05f71241010605c2d90fb95c0747bcb12b022e4af44d45efc35d1bf0",
+      "source_git_blob_sha": "4a115f75a7d81bfbe6d7b4b16259ea245b7a213c",
+      "source_git_mode": "100644",
+      "bytes": 3068
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/layout_plan.py",
+      "sha256": "8eaf921d3a8f58d495b1d7a6d8b8d673087905b6ace6119030e25d412f341e17",
+      "source_git_blob_sha": "ae6548cf0543b1e0b13a33019096bfa0bb5d3936",
+      "source_git_mode": "100644",
+      "bytes": 5813
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/outcome_tracking.py",
+      "sha256": "59a35cf953788524e101276653bb62c7efc2a9784d0951e8a3ce2858bb80b911",
+      "source_git_blob_sha": "d99924c6f2f25143d040d48fe81dce4943db2999",
+      "source_git_mode": "100644",
+      "bytes": 12787
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/performance.py",
+      "sha256": "c08d1f8273dbc21249eee4e0426c466668e05fda0a55c74d56c16822fc9a239c",
+      "source_git_blob_sha": "ecc919a56b782f7e8ddfd66bfee501508224fa2f",
+      "source_git_mode": "100644",
+      "bytes": 3648
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/pipeline_state.py",
+      "sha256": "7a646a6ea3db5600cdc48e3fb1e040d8b58d8864598e8ec4c798ce9a9c62600f",
+      "source_git_blob_sha": "003926d868f734376b312d8f71ab7ed28aa1373e",
+      "source_git_mode": "100644",
+      "bytes": 3185
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/schemas/template_config.py",
+      "sha256": "ab36731e759258188e353f3d239f58020f8fe8f34dfea87309a0e3d1c6a679b9",
+      "source_git_blob_sha": "399a459bacd581fd95f657ed68ad061f76639cb7",
+      "source_git_mode": "100644",
+      "bytes": 13117
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/content_fitter.py",
+      "sha256": "4c780b5ca461e8634b9094e45a96b49cd16ed8cd936802e0838fb7c1ac3e841d",
+      "source_git_blob_sha": "6d5f7a743e1dda930a4aaae2ac9379327dbd2766",
+      "source_git_mode": "100644",
+      "bytes": 35768
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/content_recovery.py",
+      "sha256": "55e98c623a6920e4dcdcfda2d3c92432a1a811c478a33df0050d8ca6bce32dc0",
+      "source_git_blob_sha": "531d9c9834f7fd32a02feef34a2610a8f3df272f",
+      "source_git_mode": "100644",
+      "bytes": 26023
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/content_splitter.py",
+      "sha256": "fd16c63aebab9d83624721a5e068f1bccd8fd6a0f9447915c18b2908b6b5ac3e",
+      "source_git_blob_sha": "bcf66ad7a6a3a2e41d909765d517916df6045a44",
+      "source_git_mode": "100644",
+      "bytes": 21056
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/diff_pptx.py",
+      "sha256": "b1aedcecc7899526d1734ffb91c7957860842a6829bf3bcd5e4581f500dec746",
+      "source_git_blob_sha": "4bd384a1bd91aa722953ec29eb9b4ac465c0aa18",
+      "source_git_mode": "100644",
+      "bytes": 16871
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/edit.py",
+      "sha256": "a3d21de4472fe795a24d018036f5c91a28929e1646ed2e49d58f35712bef996f",
+      "source_git_blob_sha": "df5d56ddb2f65a201c46beb42b56b172f0d66905",
+      "source_git_mode": "100644",
+      "bytes": 7713
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/gantt_renderer.py",
+      "sha256": "6669d922a9e8b5f07e330eaeacd951015b0916fcbb7745991e18ded16da65504",
+      "source_git_blob_sha": "1b190dfaf15a409b9928122dceb47f86ab1d8669",
+      "source_git_mode": "100644",
+      "bytes": 17227
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/generate.py",
+      "sha256": "7a15e3ec6078c9e81341dcd9d6d01c07316a9138370e213e70e93f7546357d59",
+      "source_git_blob_sha": "bf3d0a3eb52b0afef70d59ea12b2a31eeb05cdc9",
+      "source_git_mode": "100644",
+      "bytes": 8838
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/generate_config.py",
+      "sha256": "54999c0c11797a3e642f6ccbcf4268dc3a9d912c5effdfda7192c5b48848e9aa",
+      "source_git_blob_sha": "ee116a09dbc0f8fbd1c5219bdb74e1d556aacd91",
+      "source_git_mode": "100644",
+      "bytes": 25266
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/generate_pptx.py",
+      "sha256": "3548239a6c8a89b79fd51835dd3cedeb3d3b227b98fc0b7dd31f08959342b89c",
+      "source_git_blob_sha": "41afaa1e12c5c053aa8de3ceeadd0cc5cff52cf0",
+      "source_git_mode": "100644",
+      "bytes": 265493
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/ingest.py",
+      "sha256": "5ff1e6b92822ca3f4d136a09ee20546f74740ea9b19627b98fd0186b22d26bdb",
+      "source_git_blob_sha": "58dd2ded4c9043ea61a2dc133716974b972c54c4",
+      "source_git_mode": "100644",
+      "bytes": 162677
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/preview_layout.py",
+      "sha256": "fdea91bb405d51fc76a3bac13ba6ef453ecdf862bb9193688b8b96f09ccd1859",
+      "source_git_blob_sha": "ab21a8da263e43d305f7d30da0a5787fc20c7726",
+      "source_git_mode": "100644",
+      "bytes": 7877
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/profile.py",
+      "sha256": "09895e3ea2524bd87d0de9162cdaee217de658e9b13af2ae7aa94c347e789138",
+      "source_git_blob_sha": "23f863f550f88a97b5fe95319ff5e084691fffef",
+      "source_git_mode": "100644",
+      "bytes": 5280
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/profile_template.py",
+      "sha256": "302f4307cb284abfc2f97e551e6d9ca743a2f2f50d70546134451c934bd14031",
+      "source_git_blob_sha": "6db867299f8af5faae0ec2b8aff237481a3d88bb",
+      "source_git_mode": "100644",
+      "bytes": 24552
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/quality_check.py",
+      "sha256": "7d980010973df211a5b70a6ace4f7e035e497e679c4c6fa5ff713bf5b36388ae",
+      "source_git_blob_sha": "627c05abade4ca17017c50cc435bda3241234e10",
+      "source_git_mode": "100644",
+      "bytes": 91192
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/validate.py",
+      "sha256": "dc1914fcc03a14fd8757feedd4fc71b5379b839f053a8c980267d76826aeb007",
+      "source_git_blob_sha": "1e68a67f5dc2cac1b8e9503359709860e6935f8f",
+      "source_git_mode": "100644",
+      "bytes": 6583
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/validate_pptx.py",
+      "sha256": "9c9844cdbf6a568675d50d99309d73ecd9717e2d0d9e07b8221dc91ea86d635f",
+      "source_git_blob_sha": "347bd36c370e0bec21f5b3b149c864fea1675245",
+      "source_git_mode": "100644",
+      "bytes": 37030
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/validation_orchestrator.py",
+      "sha256": "73bb6bc33cd0fefb79d66dc9c64b6e5cbf93d224f5348a006860337f95d66254",
+      "source_git_blob_sha": "711db7f0348f0af71a51efbbef12b621e0a3ec14",
+      "source_git_mode": "100644",
+      "bytes": 13763
+    },
+    {
+      "source_path": ".claude/skills/pptx-from-layouts/scripts/visual_validator.py",
+      "sha256": "c42c13d97d5a2c0df5d14bb84a8a974abf14c33d64bc3673b1c0fd821d856ae1",
+      "source_git_blob_sha": "50134f87ac20ed48342ca21e65d4cb3d29f4c6af",
+      "source_git_mode": "100644",
+      "bytes": 19217
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

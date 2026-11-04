@@ -1,0 +1,220 @@
+{
+  "id": "carnot-tech/jinba-consulting-pptx-skill@5e781b492ff4e4204cf0005388b91d33a0f51275:SKILL.md",
+  "repository": "carnot-tech/jinba-consulting-pptx-skill",
+  "source_url": "https://github.com/carnot-tech/jinba-consulting-pptx-skill/blob/5e781b492ff4e4204cf0005388b91d33a0f51275/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "5e781b492ff4e4204cf0005388b91d33a0f51275",
+  "retrieved_at": "2026-11-04T15:39:49.361911+00:00",
+  "source_git_blob_sha": "2923a9beeec432d7296c2489828577b5abfde160",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1466,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "consulting-pptx-skill",
+  "description": "スライド設計規約 slide-rules.md を核に、経営会議品質のスライドを作るスキル。規約は工程ごとに必要な節だけを scripts/rules.py で引き、規約を満たすことを確かめた部品（new_deck.py --list の20種類）で組み、check_deck.py・check_layout.mjs の機械チェック FAIL 0 で仕上げる。既存の PowerPoint 資料を渡され、そこへ差し込むページを PPTX で求められたときだけ、その資料のマスターの上に直接組む（slide-rules §8.7）。トリガー例:「コンサル品質のスライドを作って」「規約に沿ったデッキで」「この pptx に足すページを同じ書式で」。",
+  "sha256": "d609f1954092a65c03700b27b619a0d4727c679dc32b3c414a11b384632f55de",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/carnot-tech/jinba-consulting-pptx-skill/5e781b492ff4/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "CONTRIBUTING.md",
+      "sha256": "3112fd1e27fbbe152b9251aef07fca4d83d8f028d9fdcbbe3ae90d03176d94d8",
+      "source_git_blob_sha": "ba608e552439da85a2e8fc4b9c579381913511f8",
+      "source_git_mode": "100644",
+      "bytes": 7629
+    },
+    {
+      "source_path": "LICENSE",
+      "sha256": "e3657574eb820fc722c7a1dd41a7a02afcd72974abf16c0dc2b58fe124b2aa19",
+      "source_git_blob_sha": "3769cea589ee40f23c6430a0fb5c0493df074500",
+      "source_git_mode": "100644",
+      "bytes": 1071
+    },
+    {
+      "source_path": "assets/SlideCatalog_16x9.pdf",
+      "sha256": "4cd8916f67946d4df519b285728323135b6f736ef7971c904ffcd5c6c50f4b96",
+      "source_git_blob_sha": "3451eeccbab786487671f165ad02bc0a1074798c",
+      "source_git_mode": "100644",
+      "bytes": 2252349
+    },
+    {
+      "source_path": "assets/SuperTemplate_62type.pptx",
+      "sha256": "4c0f5adf88b7530cd7408d0caafae88ee1591ac5c3f8638edf4d791fbe40fbd9",
+      "source_git_blob_sha": "b4ef1290c1c15f25a4de0c8bc5de8b2295ba2802",
+      "source_git_mode": "100644",
+      "bytes": 286852
+    },
+    {
+      "source_path": "examples/house_deck_example.py",
+      "sha256": "26158610a9357804b46e7bdc97f3a3b5fed460669fef057653c8b57706c162fb",
+      "source_git_blob_sha": "a55fbb6eb098e51aff6d019eb1080622d2b6b387",
+      "source_git_mode": "100644",
+      "bytes": 4460
+    },
+    {
+      "source_path": "references/ai-smell-lexicon.md",
+      "sha256": "61c326ba09c796abe73b3dbcee9cd904ed847b953c8383328536a9c3d8749ad2",
+      "source_git_blob_sha": "55bfaeea04d2ebd5a279b3fb01967552cacf4bf7",
+      "source_git_mode": "100644",
+      "bytes": 6565
+    },
+    {
+      "source_path": "references/archetype-catalog.md",
+      "sha256": "3735308492480b505f2607bf78869ebf5451f2121ce3402a0e298f81f3bd59c3",
+      "source_git_blob_sha": "bf3a5c7010187df3ce86a602646a6e9f80c52a78",
+      "source_git_mode": "100644",
+      "bytes": 10464
+    },
+    {
+      "source_path": "references/content-review-prompt.md",
+      "sha256": "48b27034c5c1c86b51ec116aee5354c2bab1da11a7846e70ae5f97eb86c4a35a",
+      "source_git_blob_sha": "4f3252ab852b6a740d3d7308742fcc73ecbcb821",
+      "source_git_mode": "100644",
+      "bytes": 9001
+    },
+    {
+      "source_path": "references/jinba-context.md",
+      "sha256": "9750f3d6476710ea651d28d2532302eaeffe0d8f38de4356795d0d13b6092498",
+      "source_git_blob_sha": "2c89ba0729d89472e0c55907e6bde71d8a1650b1",
+      "source_git_mode": "100644",
+      "bytes": 6088
+    },
+    {
+      "source_path": "references/rules-digest.md",
+      "sha256": "902c15568bafc5b368b0f9d39ad8044292cd4edf532086f593af82f87fed0859",
+      "source_git_blob_sha": "0cb1528836e8fa08d13d824e5cc5bff658860b14",
+      "source_git_mode": "100644",
+      "bytes": 15994
+    },
+    {
+      "source_path": "references/slide-rules.md",
+      "sha256": "d60b314127c48a73ae1fc7cb46455568c11d161ed404724546a8b1dd14b72023",
+      "source_git_blob_sha": "d70f218636fdb96e566286c041a8977b8360deb1",
+      "source_git_mode": "100644",
+      "bytes": 165965
+    },
+    {
+      "source_path": "scripts/check_all.py",
+      "sha256": "b2cc59a260c95e0d2b078f5ff23aa7ea42b4490a24eb91995a9088b1b2fca05f",
+      "source_git_blob_sha": "a91f661227961f78c5ede0adb73b5713aacc913b",
+      "source_git_mode": "100644",
+      "bytes": 4254
+    },
+    {
+      "source_path": "scripts/check_deck.py",
+      "sha256": "b522a5c229268fbd8037e0f8d2a85421d99fab2cc93c8017d3ab303eed8785fa",
+      "source_git_blob_sha": "c0343721294ed32d7fcc0fdd555d0507a053f5c1",
+      "source_git_mode": "100644",
+      "bytes": 80465
+    },
+    {
+      "source_path": "scripts/check_deck_layout.py",
+      "sha256": "bd89b34df28f515ddd5029e071b9d1f35bc36425dbfba862c6cbbff1000033a2",
+      "source_git_blob_sha": "df19caa8a6c0af68f6cfc2d99fa092efe7949eb1",
+      "source_git_mode": "100644",
+      "bytes": 7190
+    },
+    {
+      "source_path": "scripts/check_layout.mjs",
+      "sha256": "2c231f1fcff3482df99f49b59b5f6d2deb3c84a9432f920b7a5e558cdd5ba982",
+      "source_git_blob_sha": "ea291c899efbf60923f14a2d6b75d874a3dcefff",
+      "source_git_mode": "100644",
+      "bytes": 77058
+    },
+    {
+      "source_path": "scripts/deck_pptx.py",
+      "sha256": "f30f16dffdb205f42ab6486d98297e73dce88b934c6b5136953e1d4e5280410e",
+      "source_git_blob_sha": "1b16cef5ad798eef67b6a2fb0d1ee2c8769d0997",
+      "source_git_mode": "100644",
+      "bytes": 22763
+    },
+    {
+      "source_path": "scripts/find_browser.py",
+      "sha256": "68b115b088a911d12e8c398498fec6d4a03a40ec8f4c837beac8be14cf39c39e",
+      "source_git_blob_sha": "dc76be7bdb20e7b463d185fb97c9c3a069422a8b",
+      "source_git_mode": "100644",
+      "bytes": 2435
+    },
+    {
+      "source_path": "scripts/html_dump.mjs",
+      "sha256": "31605ec4c8fd778876d1667a9fa3dfab0a10dbe15cdc8ef3a2f71b2634985625",
+      "source_git_blob_sha": "c75a36deffaf130b7e510c4dfb1477592afd74d6",
+      "source_git_mode": "100644",
+      "bytes": 23687
+    },
+    {
+      "source_path": "scripts/html_to_pptx.py",
+      "sha256": "b8a1199bbaeacdd3b852bb576f3bf469f5b74681e29b855c6bb206044633f039",
+      "source_git_blob_sha": "a904526c2779a8995cef6748c88a383e404ec3e1",
+      "source_git_mode": "100644",
+      "bytes": 17582
+    },
+    {
+      "source_path": "scripts/lib_cdp.mjs",
+      "sha256": "641149bf706a0d396910caeff2b7f06950aa33f91e4910f79792e8503ff63913",
+      "source_git_blob_sha": "0e69ea750096963eed57dbb51c6ad5cde37a6533",
+      "source_git_mode": "100644",
+      "bytes": 5824
+    },
+    {
+      "source_path": "scripts/measure_deck.py",
+      "sha256": "6eab4f83079df6eefb2a20c21b4db1e752674c37fe5f0421800c4665823a5388",
+      "source_git_blob_sha": "5c1cc31970904db7c70429091601fb4dd9eebf95",
+      "source_git_mode": "100644",
+      "bytes": 19623
+    },
+    {
+      "source_path": "scripts/new_deck.py",
+      "sha256": "4aac23ab2427ddd1ec60e78c0668bb5b9d2c2d5862b554c2f6c2b67e6a0d6b03",
+      "source_git_blob_sha": "f465eefc355e2646fb2dde681423fc8ff8d774b2",
+      "source_git_mode": "100644",
+      "bytes": 18673
+    },
+    {
+      "source_path": "scripts/pptx_open.py",
+      "sha256": "fe5d3fdde92b08e5c9ad610be97844553b572ea7883c7421902322d2d740329a",
+      "source_git_blob_sha": "813a9bc4b97bebf0b0d6c66f49f9a422d60e8ff0",
+      "source_git_mode": "100644",
+      "bytes": 1577
+    },
+    {
+      "source_path": "scripts/rules.py",
+      "sha256": "5f7ac0bb3bf56bf051e68025acfce586b4592490011cd47c7edd4a0082a9b81a",
+      "source_git_blob_sha": "2b31a1cd114151a9ed9e45dc625d89a8c9ab6dd3",
+      "source_git_mode": "100644",
+      "bytes": 5975
+    },
+    {
+      "source_path": "scripts/snapshot.py",
+      "sha256": "dc23908a5ac15674144145f424931ddbe1a547aaf5f5d8e0c5c9873551f100c4",
+      "source_git_blob_sha": "e42de1b29d4f2d7234237bb1ea8670aafb960679",
+      "source_git_mode": "100644",
+      "bytes": 3779
+    },
+    {
+      "source_path": "tests/test_checks.py",
+      "sha256": "620bf6ac38fb42f6ef0bbda58783691952803319c93543b4b4806a5aed487bbe",
+      "source_git_blob_sha": "8dddbdcc1ed7cece19fd11e87a2ccfca8e21d17b",
+      "source_git_mode": "100644",
+      "bytes": 108556
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

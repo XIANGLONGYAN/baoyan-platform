@@ -1,0 +1,79 @@
+{
+  "id": "Aidenwu0209/PaddleOCR-Skills@e73477d877a726b8233d02d0b3a8638f95cd6e96:skills/paddleocr-doc-parsing/SKILL.md",
+  "repository": "Aidenwu0209/PaddleOCR-Skills",
+  "source_url": "https://github.com/Aidenwu0209/PaddleOCR-Skills/blob/e73477d877a726b8233d02d0b3a8638f95cd6e96/skills/paddleocr-doc-parsing/SKILL.md",
+  "source_path": "skills/paddleocr-doc-parsing/SKILL.md",
+  "source_commit": "e73477d877a726b8233d02d0b3a8638f95cd6e96",
+  "retrieved_at": "2026-11-04T16:27:57.702575+00:00",
+  "source_git_blob_sha": "6d2e8ed06ae2665a4d0cb75211c644cf5650b832",
+  "source_git_mode": "100644",
+  "stars_at_collection": 35,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paddleocr-doc-parsing",
+  "description": "Use this skill to extract structured Markdown/JSON from PDFs and document images—tables with cell-level precision, formulas as LaTeX, figures, seals, charts, headers/footers, multi-column layout and correct reading order. Trigger terms: 文档解析, 版面分析, 版面还原, 表格提取, 公式识别, 多栏排版, 扫描件结构化, 发票, 财报, 复杂 PDF, PDF转Markdown, 图表, 阅读顺序; reading order, formula, LaTeX, layout parsing, structure extraction, PP-StructureV3, PaddleOCR-VL.",
+  "sha256": "10e4e3cd479a8540c6afd055d3179859f7427f75ffe7900ac069286c9311b550",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/Aidenwu0209/PaddleOCR-Skills/e73477d877a7/skills/paddleocr-doc-parsing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paddleocr-doc-parsing/references/output_schema.md",
+      "sha256": "7ff8f281bd4325cab404e776e0f4b232434e39b493b06fb8aff20793bd112d8c",
+      "source_git_blob_sha": "e19019b2c11355c31498587177651860fcd19acd",
+      "source_git_mode": "100644",
+      "bytes": 3069
+    },
+    {
+      "source_path": "skills/paddleocr-doc-parsing/scripts/layout_caller.py",
+      "sha256": "1d13fd59eec3d7cb85959b6b675e4e09a0e0c2cafa3d57bfe1a9bc614a2ca4ee",
+      "source_git_blob_sha": "4049dd2e947c4a7aa98214e1201cb48ea0c4a00e",
+      "source_git_mode": "100644",
+      "bytes": 4586
+    },
+    {
+      "source_path": "skills/paddleocr-doc-parsing/scripts/lib.py",
+      "sha256": "47a5f1e639678e681250e5e87c6e1347683502c229fd4c2339db5ddeb4f75da5",
+      "source_git_blob_sha": "bd88e54e1c92d00564697112f8973058e5a60b8d",
+      "source_git_mode": "100644",
+      "bytes": 12073
+    },
+    {
+      "source_path": "skills/paddleocr-doc-parsing/scripts/optimize_file.py",
+      "sha256": "5d978dba555b49adb4e8dce902d836b49eb0d751cd0d271c104f40dc2ac678fb",
+      "source_git_blob_sha": "789bf2ef2f90c82f69bb286948bef7c7cfeb1803",
+      "source_git_mode": "100644",
+      "bytes": 5319
+    },
+    {
+      "source_path": "skills/paddleocr-doc-parsing/scripts/smoke_test.py",
+      "sha256": "f38bff5a8ea4d4f4882886289ba9560f4f4f75066647b1eb8c3504e9bdbe1d03",
+      "source_git_blob_sha": "5dc050eceba405eaa264b9c2e3018b53bd8773e4",
+      "source_git_mode": "100644",
+      "bytes": 4277
+    },
+    {
+      "source_path": "skills/paddleocr-doc-parsing/scripts/split_pdf.py",
+      "sha256": "e181d704d64558d071c524c2e88a19084f13feaaa69191b1c5a67c806ab0a45e",
+      "source_git_blob_sha": "48b36a73afda57917e06969674b2ec963337930a",
+      "source_git_mode": "100644",
+      "bytes": 3733
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

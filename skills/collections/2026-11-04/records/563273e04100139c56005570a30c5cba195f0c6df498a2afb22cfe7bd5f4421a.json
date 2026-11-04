@@ -1,0 +1,55 @@
+{
+  "id": "rampstackco/claude-skills@9b90db257f7395fab76ff9bfcb808456709f6af3:dist/codex/.agents/skills/email-deliverability/SKILL.md",
+  "repository": "rampstackco/claude-skills",
+  "source_url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/dist/codex/.agents/skills/email-deliverability/SKILL.md",
+  "source_path": "dist/codex/.agents/skills/email-deliverability/SKILL.md",
+  "source_commit": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+  "retrieved_at": "2026-11-04T16:36:53.853417+00:00",
+  "source_git_blob_sha": "69357e79cbaeb89cffc6208dac7bb3b96c7bf596",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1032,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "email-deliverability",
+  "description": "Make sure email actually reaches inboxes. Use this skill when setting up email authentication (SPF, DKIM, DMARC), diagnosing emails landing in spam, planning a domain reputation strategy, monitoring sender reputation, or hardening against email spoofing. Triggers on email deliverability, SPF, DKIM, DMARC, spam folder, sender reputation, mailbox provider, soft bounces, bounce rate, BIMI, MTA-STS, deliverability audit. Also triggers when a marketing or transactional email isn't reaching users.",
+  "sha256": "00625709b76747810c6650992775d743dfd135c44809210082db5c797e10a5c8",
+  "candidate_categories": [
+    "information",
+    "outreach",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/rampstackco/claude-skills/9b90db257f73/dist/codex/.agents/skills/email-deliverability/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dist/codex/.agents/skills/email-deliverability/references/_claude-frontmatter-extras.yaml",
+      "sha256": "ef49e2a7079b18bcf6dca9cea95749a18873866e4b495a97b7b6f8ab714963fa",
+      "source_git_blob_sha": "6e946b57593419d11a4cb6f1312cc7fae592f35c",
+      "source_git_mode": "100644",
+      "bytes": 400
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/email-deliverability/references/dmarc-rollout-playbook.md",
+      "sha256": "da50d90b6fbc7be52f046e077d6be659b36fcbacf7e9c56484c8df8a9e0ed7f5",
+      "source_git_blob_sha": "bc3d31925b820376eebfd0f460d7651249894b12",
+      "source_git_mode": "100644",
+      "bytes": 9199
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -19,8 +19,7 @@
   "description": "Use this skill whenever the user asks to test, validate, UAT, regression-check, or investigate the behaviour of a browser-based application — including Copilot Studio agents, Power Platform apps and flows, Dataverse, Dynamics 365, Microsoft 365 admin centres, Teams web, and custom web apps. Covers test charter design, Playwright-driven execution, screenshot evidence capture, expected-vs-observed analysis, and stakeholder reporting. Use it BEFORE claiming any UI behaviour works or is broken. Do NOT use this skill for unit tests, API-only contract tests, or load testing.",
   "sha256": "5941684a743833b43ae759511901fbdc6ab089dad043060d7036f642f2f7c7e3",
   "candidate_categories": [
-    "information",
-    "application_writing"
+    "information"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -44,5 +43,8 @@
       "source_git_mode": "100644",
       "bytes": 657
     }
-  ]
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

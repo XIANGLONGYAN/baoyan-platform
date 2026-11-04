@@ -1,0 +1,760 @@
+{
+  "id": "nexu-io/open-design@e7a18df64d0e5e1161903e93bb5a302229dbeb96:plugins/community/hallmark/SKILL.md",
+  "repository": "nexu-io/open-design",
+  "source_url": "https://github.com/nexu-io/open-design/blob/e7a18df64d0e5e1161903e93bb5a302229dbeb96/plugins/community/hallmark/SKILL.md",
+  "source_path": "plugins/community/hallmark/SKILL.md",
+  "source_commit": "e7a18df64d0e5e1161903e93bb5a302229dbeb96",
+  "retrieved_at": "2026-11-04T15:27:34.307210+00:00",
+  "source_git_blob_sha": "28661d5fef2d452d47a6c7df587ced38d443e89c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 105870,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:research proposal",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/site/css/tokens.css",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/docs/recipes.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugins/docs/study-examples.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:19:04.363547+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "hallmark",
+  "description": "Anti-AI-slop design skill for greenfield pages, audits, redesigns, and design extraction from URLs or screenshots. Use when the user asks to build a new app or landing page, wants to redesign something, invokes Hallmark by name, or uses audit/redesign/study.",
+  "sha256": "60bf009af68223395e55ce36586d8d5430752a1f8b62ac5ce6b873f4a11bdb86",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/community/hallmark/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexu-io/open-design/e7a18df64d0e/plugins/community/hallmark/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/community/hallmark/LICENSE",
+      "sha256": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d",
+      "source_git_blob_sha": "f4bfc53d8d773d3b10d95c2d58a5773dd4e2f3aa",
+      "source_git_mode": "100644",
+      "bytes": 1078
+    },
+    {
+      "source_path": "plugins/community/hallmark/open-design.json",
+      "sha256": "08c1696a554f171a3c1329a1caf8478b69e65831ce8b9a01eedcd118b7056257",
+      "source_git_blob_sha": "ed2e728310d51f661d1783f1596f791ee3c715c2",
+      "source_git_mode": "100644",
+      "bytes": 1473
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/anti-patterns.md",
+      "sha256": "8f982a3b3ceffd69f4c360eaea652e67994bd0855a1cac0bf93fcc734d00bf5a",
+      "source_git_blob_sha": "d056ba5b17ab7c3e4533afe23a34c080e2784c25",
+      "source_git_mode": "100644",
+      "bytes": 25144
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/assets.md",
+      "sha256": "60929b3dc2258b69caf3012d99d174e1ad73da9645263db81a9b271cd6fd7d61",
+      "source_git_blob_sha": "e1d7d93c8befe4ffca9564f66b12176cf2db2c12",
+      "source_git_mode": "100644",
+      "bytes": 25332
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/color.md",
+      "sha256": "31c470d16ceb17ccce290cbdd00b9e9a88f2094df8eaaefb67c86ec1e1cdb876",
+      "source_git_blob_sha": "6bf19cab4e535456ee8c8f6f6f16fef58f653810",
+      "source_git_mode": "100644",
+      "bytes": 4339
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/component-cookbook.md",
+      "sha256": "20cceb074efe113fa87ffca440b97c1dd06a629adedb7e2f6b65589903ca627a",
+      "source_git_blob_sha": "34f797c2b268c76ce9c7f47305033d39881aa519",
+      "source_git_mode": "100644",
+      "bytes": 28586
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/c1-outlined-chip.md",
+      "sha256": "bfc3bcef6e23062710845dd8986dbf98574c6c46ffade1db255dbe13a3203262",
+      "source_git_blob_sha": "9319f53617c3d002a4e1f74914d13b5fcd5eea17",
+      "source_git_mode": "100644",
+      "bytes": 464
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/c2-inline-form-as-cta.md",
+      "sha256": "1a6e3d564f49a1d3345117bf2f8af5aea46938c6974bf7eb86cf890e5068bc95",
+      "source_git_blob_sha": "9600223fb45a8a76b13eeacd5bc9f6375668b12d",
+      "source_git_mode": "100644",
+      "bytes": 672
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/c3-typographic-link.md",
+      "sha256": "59362c6d9f683ec15c3e09862f2ea6cd8e2a84574738ece98e479c58607d0d69",
+      "source_git_blob_sha": "68ce77fc2ba2d03cab940c2971d99e6c13aa3975",
+      "source_git_mode": "100644",
+      "bytes": 280
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/c4-sticky-bottom-bar.md",
+      "sha256": "67234a8d8722bf0685d00a64ac737748c82af7e0c25271d0c50f418739bd03c6",
+      "source_git_blob_sha": "8f8c05b305a15bec8ae95dbfcad8fafd321c9b61",
+      "source_git_mode": "100644",
+      "bytes": 671
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/f1-bento-grid.md",
+      "sha256": "d696a5ab7d6258cff0d2d9527fe07651bfbda6a725a4dfd8de00f678e1fb2bbc",
+      "source_git_blob_sha": "fab987ee8aaf6680790a256415865543a4b7bba9",
+      "source_git_mode": "100644",
+      "bytes": 782
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/f2-sticky-scroll-stack.md",
+      "sha256": "2876c7f60effe2283b537b48e7eff3c6796505e97f9e0d9363c5f5033004d584",
+      "source_git_blob_sha": "321653b9b3ab080eab0155e34a6358f73468d282",
+      "source_git_mode": "100644",
+      "bytes": 899
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/f3-tabular-spec-sheet.md",
+      "sha256": "16331628cf441c7b570055c8edd60693d0aa793d1bc5eb2bfd145da700d9f072",
+      "source_git_blob_sha": "4007334f81b6551332d7f4a945f95d86083b6c4b",
+      "source_git_mode": "100644",
+      "bytes": 419
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/f4-step-sequence.md",
+      "sha256": "d3ca2aa99f7e639b8ccda20f5e263f3a33b03830f8c93d666f469b8e629975e2",
+      "source_git_blob_sha": "ac82a1829b6f51de25f2c731f1853f7c0185288f",
+      "source_git_mode": "100644",
+      "bytes": 448
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/f5-annotated-screenshot.md",
+      "sha256": "58f9f4811ea60f923b2f44e0f3e9bac95c40929f8b1af4fdeedd1eae424051ec",
+      "source_git_blob_sha": "014aefdff6619107526d9c3d4ed78ff63780034c",
+      "source_git_mode": "100644",
+      "bytes": 410
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/f6-product-card-grid.md",
+      "sha256": "22ebc07b00d71c950be8d1a0fdad2cc0e7340cfbbf2cd62c43804bfcfaaf106a",
+      "source_git_blob_sha": "1521921a2dce8acf30d974abd5aba3669672c3dd",
+      "source_git_mode": "100644",
+      "bytes": 2729
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/ft1-mast-headed.md",
+      "sha256": "7f5671b583e9991f9a4671c223d6c15efdee5c1161dc616cbe2b398eb8d1b6db",
+      "source_git_blob_sha": "92972ccc302a63af2bfdc3e01ff9d6331fa80454",
+      "source_git_mode": "100644",
+      "bytes": 501
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/ft2-inline-rule-single-line.md",
+      "sha256": "de13bf7d9bfaddb42a84fc8584646e914f2273abdb34aa98ea9bd2f5d7ff0493",
+      "source_git_blob_sha": "f994f8b79311afef44950d457b47d09ed5c9788f",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/ft3-index-style-category-list.md",
+      "sha256": "9f70608d62872be05af910a6168017c872ee1c17b2dbb8329128569231aa3cce",
+      "source_git_blob_sha": "a02f8d29f9e68ad99bb91eeaf1e79561b5ddf941",
+      "source_git_mode": "100644",
+      "bytes": 483
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/ft4-dense-typographic.md",
+      "sha256": "b8d087773614698036e63474a8546024d874bb6da2b575e64fcaacc2fba0ad60",
+      "source_git_blob_sha": "7d2b2502be364793554aebe35fc098ff9609d235",
+      "source_git_mode": "100644",
+      "bytes": 501
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/ft5-statement.md",
+      "sha256": "71be63a51def6a3b59badcd481e49d4d5c5d9f3d63a3b4a5b9c05482110f4000",
+      "source_git_blob_sha": "e0d88a74e7e8a321def67bb7654a4e4a9593fb78",
+      "source_git_mode": "100644",
+      "bytes": 1303
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/ft6-letter-close.md",
+      "sha256": "c2ef3d4d65a5e371b846113c2ee3c620d014d24f51bc9ee7e4b3525d05b386e6",
+      "source_git_blob_sha": "e41465dd49a98a305aa236285760f01087c1fafc",
+      "source_git_mode": "100644",
+      "bytes": 1126
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/ft7-newsletter-first.md",
+      "sha256": "2cd766761a8e18bff7bc473b3303392b806a15e461187ac325138f77a308dd48",
+      "source_git_blob_sha": "df67edc72c859dd32c8fbe4b7bd4552e5cdbc133",
+      "source_git_mode": "100644",
+      "bytes": 1755
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/ft8-marquee-scroll.md",
+      "sha256": "32b8d38df984b0db385e9ce2251bbf6bb8df279e3933c441b97a0b703961e9f0",
+      "source_git_blob_sha": "e5a0f295475751264ee343fa9f84f9d23d35af1c",
+      "source_git_mode": "100644",
+      "bytes": 1500
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/h1-marquee.md",
+      "sha256": "8258b25e27232994126701a4f72bf05267fc9c5dfdc14bcf186efaf96a7dbb10",
+      "source_git_blob_sha": "b15087c5b746bc7f7fc3e6c3cc86879f5403e3a0",
+      "source_git_mode": "100644",
+      "bytes": 507
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/h2-split-diptych.md",
+      "sha256": "f6077864f5c58414d7a10648aa8a3162767f2e356d0701d01953181a83cf3364",
+      "source_git_blob_sha": "f5c8cae8999dff7657597522814d828156bc9f3f",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/h3-quote-led.md",
+      "sha256": "4b1427750c5041ab9201cd18fcdd3dd7a93622644eff518d9ad300339f9a46b7",
+      "source_git_blob_sha": "e2bb4558140d636e60e4e28fe3e0ac4b87b72023",
+      "source_git_mode": "100644",
+      "bytes": 420
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/h4-stat-led.md",
+      "sha256": "9ada00461ea12be83dec2fba58e19fffd2c559925e68eb72ec18e0ec434f6cec",
+      "source_git_blob_sha": "414815a015da7e06f092a4584efec8693754c303",
+      "source_git_mode": "100644",
+      "bytes": 509
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/h5-letter-hero.md",
+      "sha256": "afcd7bb6b4c888d7e8460e7af5e86dc50149ca253419757bed2834bf66083321",
+      "source_git_blob_sha": "19a7e743805e2ddfac9c2d2d4cf472d8501d4701",
+      "source_git_mode": "100644",
+      "bytes": 361
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/h6-photographic-fold.md",
+      "sha256": "59e046afd5648bfe2737966f1203c0212e7311fbf0e1edee448e3f68f45aa0d0",
+      "source_git_blob_sha": "4aaf01d8bcd02f2bd79bf7e636aadbcfd26b91e7",
+      "source_git_mode": "100644",
+      "bytes": 586
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/h7-demo-video-clipped-by-viewport-edge.md",
+      "sha256": "480ebf2154c7b0875c393ac6b143d6c71625e8ece9cccc0c3db16b0d70558074",
+      "source_git_blob_sha": "5cc9ad6e7265a726baf671413ff71303d4d7437a",
+      "source_git_mode": "100644",
+      "bytes": 1610
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/h8-mockup-split-browser-framed.md",
+      "sha256": "954b0a3aebfe6de8a3be70fedda669099125dd2ebc9c07948fbdb457fd8dc166",
+      "source_git_blob_sha": "7159f778ad2bc54a3026a6ffdd6bb193fff82a78",
+      "source_git_mode": "100644",
+      "bytes": 1309
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/h9-custom-illustration-centerpiece.md",
+      "sha256": "e48fbfc174b35fad7c8cccc303842cf99c1ba05111b9c21b686e56162c12fd8d",
+      "source_git_blob_sha": "8a1dfdb4d10717399b98abcb9be13ff69a8ce106",
+      "source_git_mode": "100644",
+      "bytes": 1476
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/n1-wordmark-2-links.md",
+      "sha256": "8504774127e33f24a09844eb4c678e91b09ed513690fce51f7863d7cf3fdeab1",
+      "source_git_blob_sha": "f74a5b0b128e73211ab92864ca5c75ea403d17f2",
+      "source_git_mode": "100644",
+      "bytes": 388
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/n10-floating-on-scroll-morph.md",
+      "sha256": "98a925df929168cfd9873f5ee82dc7ed8527070e63f51108f26b1c45396afc3e",
+      "source_git_blob_sha": "b0116b4aeafde2c919c1c34bf82d7c65850cd853",
+      "source_git_mode": "100644",
+      "bytes": 1384
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/n2-floating-chip.md",
+      "sha256": "70ea848537c5fe29be30f5e4b7478ecc39f86d0089f207549dc98a873b6c8fc1",
+      "source_git_blob_sha": "b4dcc97ab8587fce14d332ef4da83fc6fce69ca0",
+      "source_git_mode": "100644",
+      "bytes": 617
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/n3-side-rail.md",
+      "sha256": "20ed8a06a599d73190502a4801a3be2933b8e06874371167196b7d32dae66111",
+      "source_git_blob_sha": "a31ddfbb8ff150eb1da19ad437b249c362574880",
+      "source_git_mode": "100644",
+      "bytes": 536
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/n4-hidden-behind-k.md",
+      "sha256": "bccddb3a25a6afd457163b71e09de07ac23bf5d922fdeb9561e25d825bb97dcf",
+      "source_git_blob_sha": "24a4f3f216dc66d638ce358c3ac8d5fed09b5426",
+      "source_git_mode": "100644",
+      "bytes": 373
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/n5-floating-pill.md",
+      "sha256": "6dc8ffb9628fd7ee3669208091e11497864cecea69becc6b513ebdc1f3a737a3",
+      "source_git_blob_sha": "b6170f354f2b816ebec51c5ac65877547183b15d",
+      "source_git_mode": "100644",
+      "bytes": 1418
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/n6-newspaper-masthead.md",
+      "sha256": "243a28d1165328c3479a1b75a3ae05dbfe2a6b8c9f867df8e35873b391f8edd5",
+      "source_git_blob_sha": "24f055a05abfa0dbac0250ccd81d92af816598b6",
+      "source_git_mode": "100644",
+      "bytes": 1619
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/n7-brutal-slab.md",
+      "sha256": "6c58d29129f7fd89b9fc755143648397749cdd06043ae0c0b51e6f07e7e6dcb5",
+      "source_git_blob_sha": "24d0f0f0938a6a2ff54d4771d30f9b99311ee14e",
+      "source_git_mode": "100644",
+      "bytes": 1380
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/n8-terminal-command.md",
+      "sha256": "c88d787bd2e5cf8bf6fb2c4121602dc0289760b41235d437468322821ee4334b",
+      "source_git_blob_sha": "17c23a72a6678ac46f76e3d4f44c485b28deb299",
+      "source_git_mode": "100644",
+      "bytes": 1651
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/n9-edge-aligned-minimal.md",
+      "sha256": "7bb653b47206128a3f16d52880384fb38be1514b7c1e3bf1d6462c9af1c0e2b5",
+      "source_git_blob_sha": "e9a11f0b5839a608599ba6205ee2f21b768f5c92",
+      "source_git_mode": "100644",
+      "bytes": 867
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/s1-left-margin-numbered.md",
+      "sha256": "074ed68eafb03ca775b0593d0599fe20c7891356f473f04996f42425e6586585",
+      "source_git_blob_sha": "14a59389c6661f38cafedac63ece9f865e65307e",
+      "source_git_mode": "100644",
+      "bytes": 495
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/s2-hanging.md",
+      "sha256": "7b6d04cb896051006fe41b041a67ed77d25010edb579c60b03d88f68ae471462",
+      "source_git_blob_sha": "57531f39905fa23c3c57bc08e3561b32c4857bcc",
+      "source_git_mode": "100644",
+      "bytes": 357
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/s3-sticky-pinned.md",
+      "sha256": "ddc1a51a2119dd6d36f7a8bc76d1a4c0c765073996dd0cc6d7f8bf54c177a404",
+      "source_git_blob_sha": "faf02a7d2c6708a03944203f06644633e925219f",
+      "source_git_mode": "100644",
+      "bytes": 1179
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/s4-inline-no-break.md",
+      "sha256": "4b6d36da05383df1b29afe17b96645b816de07373016deb667efca340bb61ac6",
+      "source_git_blob_sha": "6d6d03f8f0fbcf37d327d5622cb4a7cecc0cf3ae",
+      "source_git_mode": "100644",
+      "bytes": 438
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/s5-bottom-anchored.md",
+      "sha256": "55c159e2d8299501f14ac97468404dc8cad35695c2b7eaad2e972d314620eca0",
+      "source_git_blob_sha": "1f84a975e8e342b36f52edf105c262b3e345625d",
+      "source_git_mode": "100644",
+      "bytes": 358
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/t1-pull-quote-with-marginalia.md",
+      "sha256": "c7139796972c5f47d723742cbff02916a1ee0f2496456b86ac05d8839542be38",
+      "source_git_blob_sha": "95c92072f76a6ca7394384d309350004f67d047f",
+      "source_git_mode": "100644",
+      "bytes": 465
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/t2-logo-wall-hairline.md",
+      "sha256": "942121342a61bb4650722f7ba1b605347c6178d69ebeb740139b0bfb5c810e7f",
+      "source_git_blob_sha": "1ac2a14e3df67b969c8dee8f19efc04e66de140d",
+      "source_git_mode": "100644",
+      "bytes": 733
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/t3-single-huge-quote.md",
+      "sha256": "7bca56e2cd630da3669f7cf8befd1bd654a5b249cf38b6d9af5a7c62e33b9239",
+      "source_git_blob_sha": "71011d49deb0237602959398dab386f2f6ddec2a",
+      "source_git_mode": "100644",
+      "bytes": 490
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/components/t4-numbered-stat-strip.md",
+      "sha256": "a5fb5615902f9c4026f4ae7b0c96b536bb3cbb2fb4259031342d1cd190dab729",
+      "source_git_blob_sha": "e534b423f0fdcf5042cd74dcede495e2c4432b5e",
+      "source_git_mode": "100644",
+      "bytes": 470
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/contract.md",
+      "sha256": "c2480bc9c4382e7544d51d69513471757c9df60856a44ea7b81933c6acd09778",
+      "source_git_blob_sha": "233273fe0dfc8ce79e82825368a4b00c8b4d5869",
+      "source_git_mode": "100644",
+      "bytes": 1310
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/copy.md",
+      "sha256": "c5d5fea1ce22e3f4a5eae9e813b35d09e0ba5e321972441a8bcf586ca30006cb",
+      "source_git_blob_sha": "799e619aacaa848a387eeb618d1b0a2fbd43aa61",
+      "source_git_mode": "100644",
+      "bytes": 12258
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/custom-craft.md",
+      "sha256": "d0f00a543f6097f4b614a0701bcec5a8380440002691701e27a0a1d35330f0d0",
+      "source_git_blob_sha": "bc108b4f21e987d8e9b9d261a358e26f38a40fca",
+      "source_git_mode": "100644",
+      "bytes": 34129
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/custom-theme.md",
+      "sha256": "a4155de58ef22b42ac1b813b4773028bd01be2939593ada2c8cea0889bd4f6fc",
+      "source_git_blob_sha": "fa708735b99c4a98789888c132c5a5114ed14180",
+      "source_git_mode": "100644",
+      "bytes": 20049
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/design-md.md",
+      "sha256": "a9368b64dd9b6e53e8c707830ce28fd8601d3195a81647ea46b6995aa3556b3c",
+      "source_git_blob_sha": "b8f39a703d7c2bea2a2095d0867ced5901fc9a42",
+      "source_git_mode": "100644",
+      "bytes": 6846
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/export-formats.md",
+      "sha256": "8996f13f19697fea77071f2ff5b248f1a24ccf7d3f0fc0cc2b9faa034b8c0086",
+      "source_git_blob_sha": "82c775987f3fea728cd47c18119d9e287e0d883d",
+      "source_git_mode": "100644",
+      "bytes": 13662
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/floating-nav.md",
+      "sha256": "c8c80f6560700bf6ee6baf28b81ec1539e9ff920d885624707de5fe8803c25d1",
+      "source_git_blob_sha": "a4c00338fc3251b7ca302ae5b71cda386832a6d5",
+      "source_git_mode": "100644",
+      "bytes": 5266
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/genres/atmospheric.md",
+      "sha256": "2f8ed73dc98773fedeae6ee216818a11da56cf1568f013dd94532f1406481c39",
+      "source_git_blob_sha": "10521f70347874f5ab38db61a7cdd7fc6385e033",
+      "source_git_mode": "100644",
+      "bytes": 4037
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/genres/editorial.md",
+      "sha256": "31ba7c51f166fba62a4763f6fe396e90ad66616ad5a9abbd85b2eb3719ac6f21",
+      "source_git_blob_sha": "ce33db48074d39883b70dc04ae9617e922e81c71",
+      "source_git_mode": "100644",
+      "bytes": 3771
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/genres/modern-minimal.md",
+      "sha256": "bb8682a44d5de5aba2723f36d4a94f8dcd5b2b3f6adaab24f0fc4781809686eb",
+      "source_git_blob_sha": "e6f9b5ff5f930bc4efb5a797476ce3a5de8bf3c8",
+      "source_git_mode": "100644",
+      "bytes": 4036
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/genres/playful.md",
+      "sha256": "4e5229a03fa61a7bb0be5f4460f001ecee3ac56c6e60729281e73ca49f87a904",
+      "source_git_blob_sha": "0240af0e63c6fa2186917f86b8a90b05fdaf3219",
+      "source_git_mode": "100644",
+      "bytes": 3853
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/hero-enrichment.md",
+      "sha256": "ffcd9a633ded74e11d2b81619dcdd47a3e5703c8f91caa25282061de40b91dd8",
+      "source_git_blob_sha": "613034976da098c92d7ddedb731802f6a6d8caa1",
+      "source_git_mode": "100644",
+      "bytes": 31487
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/imagery-kit.md",
+      "sha256": "39d71df8dd6186b27f174fd8ab8ffd379553be3917cff50810c72365f6d6cb53",
+      "source_git_blob_sha": "48efb96f502af1636c2c41155aba314cadbb4d65",
+      "source_git_mode": "100644",
+      "bytes": 8544
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/interaction-and-states.md",
+      "sha256": "8e6004435aaab1916100bdfae7fda71cd5d4d4ff4887bcd5b562cc8791119179",
+      "source_git_blob_sha": "3b8a2a848befdc38f6d3c315adbf130d19db015f",
+      "source_git_mode": "100644",
+      "bytes": 13023
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/layout-and-space.md",
+      "sha256": "c35c6fc6660363d854b08ca59a6b056ca77f86080ae4ccd2d1edd07731a120dc",
+      "source_git_blob_sha": "534253bebed65bd405a336f6fbfdeecfcd998ac1",
+      "source_git_mode": "100644",
+      "bytes": 6135
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures.md",
+      "sha256": "cdd4a3e00645a898752dafb2c560f0dd44a8cbe0c7e8c7e7770146c6109cde97",
+      "source_git_blob_sha": "1f51c2494a2016cf5915d5ac7529d81f6f12723c",
+      "source_git_mode": "100644",
+      "bytes": 11595
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/01-bento-grid.md",
+      "sha256": "aa268415862188414f8db94715e20ae7d29df3dc7c494083683378705f3f8493",
+      "source_git_blob_sha": "ab6f035cc8a7b9039bd3ab340b413ae9ad7d93a4",
+      "source_git_mode": "100644",
+      "bytes": 1836
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/02-long-document.md",
+      "sha256": "8ca81106396f2bd00eb9ef5d5d1f00c3aab0500394e706d6a2b3221a6c0d910f",
+      "source_git_blob_sha": "225ac77ca7b8bd2a3bb05c1e3484f5f70704cc54",
+      "source_git_mode": "100644",
+      "bytes": 1722
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/03-marquee-hero.md",
+      "sha256": "2b7c35860086da6232cb3725c059bead9a31a91872d464266ce6e07a5a75f755",
+      "source_git_blob_sha": "b88f72913f6802113173147e94f91f4b11a57ef4",
+      "source_git_mode": "100644",
+      "bytes": 1645
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/04-stat-led.md",
+      "sha256": "dd12f1d8d76abb5b82e031263fb7eb1d430c8c2febc1949df1fa5a898c37cbb1",
+      "source_git_blob_sha": "b2a75017534304f5e6b072b08cc9d34af5f9d809",
+      "source_git_mode": "100644",
+      "bytes": 1629
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/05-workbench.md",
+      "sha256": "0cbe92772c7b2ffd9b24b9e446b1e1cd9ed22930b39030ef5a6e9cba5512d31f",
+      "source_git_blob_sha": "1e14ed64f737bd937e0fef9a0f015f4760070084",
+      "source_git_mode": "100644",
+      "bytes": 1690
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/06-conversational-faq.md",
+      "sha256": "373473bed23d055164edc04b16344fcd3861c1ab39ff73f3c75dc1719663d488",
+      "source_git_blob_sha": "8ee3437277fed4e7b8c87c9952ec33b3a7ddb4cf",
+      "source_git_mode": "100644",
+      "bytes": 1621
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/07-manifesto.md",
+      "sha256": "dc1327bad300179c1b233d02d20137776dc98c9affcfd3942b9f3f796ca67b93",
+      "source_git_blob_sha": "0b89da31d717f99b0b74a3fd88b753342e8dea50",
+      "source_git_mode": "100644",
+      "bytes": 1711
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/08-photographic.md",
+      "sha256": "e5c77bb6ca6d82616c9c63bb6e68ee17c6af7bbca935f9ff29481294d7d1f74c",
+      "source_git_blob_sha": "17ba98a1b75ecbd45bd4f791bf2f664bbfe51910",
+      "source_git_mode": "100644",
+      "bytes": 1491
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/09-quote-led.md",
+      "sha256": "39069a564d9ebd76daf26f46ec7776828dc45fc6a72ae712b3bf7a4fd012f650",
+      "source_git_blob_sha": "36c1965e1442090d4155322b6ca59a2de9c1262b",
+      "source_git_mode": "100644",
+      "bytes": 1817
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/10-specimen.md",
+      "sha256": "7f23cead7f91c2ee2335eb2c87fb0aa1e7826f4573748d549756523085ed6ad4",
+      "source_git_blob_sha": "ab343b42e7a35b25443143237a27faf0902c77c7",
+      "source_git_mode": "100644",
+      "bytes": 1614
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/11-catalogue.md",
+      "sha256": "99ff614600f18cfc80dfa3b9a2158dbea3b3674f76f40b70e721b9255796c265",
+      "source_git_blob_sha": "c4fd2a33253d99be260301c88f6535bd80a965bc",
+      "source_git_mode": "100644",
+      "bytes": 1186
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/12-letter.md",
+      "sha256": "2b212b41939432be7160ca4d4b217b55e4b68acb7c7db6978a0bddb95b777ebe",
+      "source_git_blob_sha": "bb31f6f941687f542aa896d31ece2a8f51dce189",
+      "source_git_mode": "100644",
+      "bytes": 1255
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/13-index-first.md",
+      "sha256": "25c832844a1b5e6ce17a335ac98e81d98d9e3372f514d83dc26ac299cc077865",
+      "source_git_blob_sha": "7527d8b7a70adb5306f5e033c4c6df570302d304",
+      "source_git_mode": "100644",
+      "bytes": 1208
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/14-narrative-workflow.md",
+      "sha256": "e604a1106131fe3a65721066a304922e757a78c997c197227840931079c780fd",
+      "source_git_blob_sha": "cfe0a784be257812d2fc92f0136acfa51b4e760a",
+      "source_git_mode": "100644",
+      "bytes": 1428
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/15-split-studio.md",
+      "sha256": "400effa4de50d5f2fabd88be37447aa845deb3b67810ed4f2b995df458c852e4",
+      "source_git_blob_sha": "bf05bda7ce422e30d8fb0b178f9a0155706ca7a3",
+      "source_git_mode": "100644",
+      "bytes": 1336
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/16-feature-stack.md",
+      "sha256": "a389fae7fe39550352bdf1ce68cdaa3965a434fa1154f67d3c276e550d1d165a",
+      "source_git_blob_sha": "e693e6ca9aa0759252718fd50cbce0fa1cbbbbb5",
+      "source_git_mode": "100644",
+      "bytes": 1386
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/17-type-specimen.md",
+      "sha256": "a1487fde891f73bf34a2ca38a631a2cb5c71d3a7b2ccd940114354e291ea8034",
+      "source_git_blob_sha": "dea1ae8c0cd2e55bd6e6c16b4d5c32eb0170c538",
+      "source_git_mode": "100644",
+      "bytes": 1271
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/18-portfolio-grid.md",
+      "sha256": "af5d0f34a7ef7b81d6f4c8c845497ae553d44f418526d7e503346c9243b034e3",
+      "source_git_blob_sha": "968ae6ddd9674f51fe12625fa6cf09284db4c939",
+      "source_git_mode": "100644",
+      "bytes": 1057
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/19-map-diagram.md",
+      "sha256": "5a576f25f4c8d58c14f574e3413560118343df9a9669db80c6c452daf509c3c3",
+      "source_git_blob_sha": "f2a035b5e745767920b8922e83b930634efb6df1",
+      "source_git_mode": "100644",
+      "bytes": 1269
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/20-ecosystem-index.md",
+      "sha256": "fe206580a39ffc4b3534f3a7414155aa626fe16b82b608a0b8b415c1510f17ad",
+      "source_git_blob_sha": "5dfee944d4217cff1c1a44f9582195029da92bd2",
+      "source_git_mode": "100644",
+      "bytes": 1209
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/macrostructures/21-component-playground.md",
+      "sha256": "ad3cbdbe9181e9472cb7b7fffbbe35021dc9b5b99ea86adc026f34d6b2c2f01f",
+      "source_git_blob_sha": "c6f65c6c0bf3dd23d58635957e4d782e740e48c0",
+      "source_git_mode": "100644",
+      "bytes": 1171
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/microinteractions.md",
+      "sha256": "67382ff365e3e1649d66a9187fe8c87797aacd7d3b4952b8a7fbd96862374d80",
+      "source_git_blob_sha": "6287bcf422cc2331e4e506150ff0b81fff87c601",
+      "source_git_mode": "100644",
+      "bytes": 20123
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/motion.md",
+      "sha256": "330d056810315f65819579f8207afe402703a9192bc76a2009558a59b7c84ccf",
+      "source_git_blob_sha": "e3207a1db5f8b234d618406250f8e39f3819871e",
+      "source_git_mode": "100644",
+      "bytes": 4340
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/preview-examples.md",
+      "sha256": "c5de05b4304f1a40241a0278ee8006affc88ab8e8c35315555e976e20a09227d",
+      "source_git_blob_sha": "7de789ac400c4ffc46310037af4451155f6283df",
+      "source_git_mode": "100644",
+      "bytes": 2818
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/responsive.md",
+      "sha256": "7e442edb085a512dfd79bef71a6f6cd720c70123a8a92a40e75629bba697958d",
+      "source_git_blob_sha": "937a1d13c836682cc8e9db0a0c412606ff131759",
+      "source_git_mode": "100644",
+      "bytes": 5918
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/slop-test.md",
+      "sha256": "2dc33b6a23b7bfd6b6037cfb1b4f82c13fe8ffbcb73918905196eb0eedae9764",
+      "source_git_blob_sha": "4419a67c562c377ff282f2753134971f03fc248f",
+      "source_git_mode": "100644",
+      "bytes": 30763
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/structure.md",
+      "sha256": "ca51f871f50a3b8607be69ced6fe8ec2e3cc4d576c030ef9a83aa19c0457074d",
+      "source_git_blob_sha": "3e458515029b9128b73d38219be31b7824db88d9",
+      "source_git_mode": "100644",
+      "bytes": 16044
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/study.md",
+      "sha256": "c964883e9da03b2224ddc7650f7b7f1ed0659010e58594c9ad61ccc49c4c8bb5",
+      "source_git_blob_sha": "893777c9e7aab8613fa537adbb6c8113ed083e35",
+      "source_git_mode": "100644",
+      "bytes": 42843
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/typography.md",
+      "sha256": "3fbf2a87ea9ef78bb07d2be1e242386a05585134193dab43a6723b49ec06fd14",
+      "source_git_blob_sha": "d9d7c8743316b7d68f0b3b8569777bf8d0055fd2",
+      "source_git_mode": "100644",
+      "bytes": 18399
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/verbs/audit.md",
+      "sha256": "0a5b484453f1697a8675a7020df9159d0b4ce22f059b873501bfd82c26d6a31a",
+      "source_git_blob_sha": "855ed5cf11985a34e94e1b6162f0f1dc64ec0da4",
+      "source_git_mode": "100644",
+      "bytes": 2803
+    },
+    {
+      "source_path": "plugins/community/hallmark/references/verbs/redesign.md",
+      "sha256": "d4d8d022d165cdc52e03a5ceb0e83fdee74451d448ccc7f09234c26a11c48850",
+      "source_git_blob_sha": "968b5126aaa4f290054fb92cc793afbd447501f2",
+      "source_git_mode": "100644",
+      "bytes": 13849
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

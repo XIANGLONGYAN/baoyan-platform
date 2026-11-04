@@ -1,0 +1,123 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/lab-integrations/alterlab-dnanexus/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/lab-integrations/alterlab-dnanexus/SKILL.md",
+  "source_path": "skills/lab-integrations/alterlab-dnanexus/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:53:12.329935+00:00",
+  "source_git_blob_sha": "db26445e05dc9a19a4f080cee72e3089f90b7d6f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-dnanexus",
+  "description": "Develops genomics apps, applets and workflows for the DNAnexus platform with the dxpy Python SDK and dx CLI — writes dxapp.json and entry-point code, lints the spec offline, runs entry points locally in dxpy's debug harness, and checks WDL for dxCompiler with miniwdl, all without an account; building, uploading data and running jobs on the platform is an optional step with the user's own DNAnexus login. Use when building or running a DNAnexus app, applet, or workflow, writing dxapp.json, using dx-app-wizard or dx build, calling dxpy (find_data_objects, DXApplet.run, upload_local_file), or uploading/downloading sequencing data on DNAnexus. For LatchBio (Latch SDK @workflow/@task, LatchFile) use alterlab-latchbio instead; for Benchling LIMS use alterlab-benchling. Part of the AlterLab Academic Skills suite.",
+  "sha256": "494c74ab579c7ec3b5b998970f1b827120b9ff22c00f2e9bb9d79673c6ceca8b",
+  "candidate_categories": [
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/lab-integrations/alterlab-dnanexus/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/evals/evals.json",
+      "sha256": "5219a77ce618075a44ab3277e7dc92f7cc08f9b06551aeea6273913c69b4662a",
+      "source_git_blob_sha": "a9eb4bc38d685fd87a491383fc5f5b7b95cd4104",
+      "source_git_mode": "100644",
+      "bytes": 7839
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/evals/fixtures/align_and_sort.wdl",
+      "sha256": "34201f185cfeeed28074d7912e6d057af8710fdff7d42b223ec8192497959c21",
+      "source_git_blob_sha": "02d1d06edbe8e050a454c867531785972ca69dd4",
+      "source_git_mode": "100644",
+      "bytes": 652
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/evals/fixtures/qfilter_applet/dxapp.json",
+      "sha256": "939ed013645a90d0a8d802acf40b60e81722b670cdb349e36bbffc34dce179e5",
+      "source_git_blob_sha": "3046dbac8da0589d53340d70ec34fbcc2067fd6f",
+      "source_git_mode": "100644",
+      "bytes": 514
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/evals/fixtures/qfilter_applet/src/qfilter.py",
+      "sha256": "84e2b3c8020c8e313adce5fce2e2089adc596d73daa6a0ea3255057e515dd4b1",
+      "source_git_blob_sha": "eea58dc7e234df3e5b637162ed0659b97d805101",
+      "source_git_mode": "100644",
+      "bytes": 766
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/evals/fixtures/reads.fastq",
+      "sha256": "f0c860ace6656dd1054018749af4101f41df01d1972384149f0ff53aff4c560c",
+      "source_git_blob_sha": "1a249f27f2ff205796a3fb8249fc4794c5fe588f",
+      "source_git_mode": "100644",
+      "bytes": 186
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/evals/fixtures/sample.fastq",
+      "sha256": "b7c7a1c6d5b6b5f0887c03951d8cdd9edd0d0fe4aa0cecb1797f04620659b06d",
+      "source_git_blob_sha": "c59571f15337ea68abf6d63629e93863312d292e",
+      "source_git_mode": "100644",
+      "bytes": 2720
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/references/app-development.md",
+      "sha256": "94f5db3d585d97fed30d96d8e9f008e18291ef9687897fc01a18e3d05b5efab5",
+      "source_git_blob_sha": "c426f1128601d5348592abec1d8abdd0173334d0",
+      "source_git_mode": "100644",
+      "bytes": 5291
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/references/configuration.md",
+      "sha256": "98624a295cd5d13d40f7b3b4ab4df739a0da9e0e2b907781f67ddd0682777d76",
+      "source_git_blob_sha": "54682126c6ed5ed8aef25cb816ac13d1d4d8edf3",
+      "source_git_mode": "100644",
+      "bytes": 13172
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/references/data-operations.md",
+      "sha256": "e7067830ff2d5dd0268900d03c519aea636569539b698cbea0080743b79cb816",
+      "source_git_blob_sha": "d2fd46b2fdb54c374a96bb466652903e2fd4cc23",
+      "source_git_mode": "100644",
+      "bytes": 8274
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/references/job-execution.md",
+      "sha256": "bcbf4d892c510bf60e31228b1f342a25223510422fa27a053e86f57591aa8670",
+      "source_git_blob_sha": "bc39dfbd03bd2ebcf72b2b9d8811d3a11faa84e3",
+      "source_git_mode": "100644",
+      "bytes": 8858
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/references/python-sdk.md",
+      "sha256": "4fe4baf88f6a6bce9b5e06f69aaa80050a760fa693a2d2f315cba4a23e4209bf",
+      "source_git_blob_sha": "c1cccbf2fde25ee9cea0a4a8e7acceaec616aefd",
+      "source_git_mode": "100644",
+      "bytes": 10063
+    },
+    {
+      "source_path": "skills/lab-integrations/alterlab-dnanexus/scripts/lint_dxapp.py",
+      "sha256": "0503e0e31436887935ca19e94276741f3c2bf05cbed9c7caad11df19756dbde3",
+      "source_git_blob_sha": "e726803b6e8e2a7981c82ce44b0c7de968ef1dbc",
+      "source_git_mode": "100644",
+      "bytes": 6276
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

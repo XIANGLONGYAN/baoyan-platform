@@ -1,0 +1,201 @@
+# 字段映射词典 · field-dictionary
+# =============================================================
+# 自动填表的「通用脑」：表单字段长什么样(中英同义词) → 对应哪个标准键 → 怎么取值/格式化。
+# 本文件不含任何个人数值，纯通用规则；具体值一律从数据层 profile.yaml 按 source 取。
+# 同学克隆后无需改这里，只改自己的 profile.yaml。新增 ATS/字段别名 → 在这里加一条，全员 git pull 共享。
+#
+# 字段说明：
+#   key       标准键（与 profile.yaml 结构对应，点号分层）
+#   labels    表单上可能出现的字段名（中英同义词；匹配 label/name/placeholder/aria，大小写/空格不敏感）
+#   source    取值来自 profile.yaml 的哪个路径
+#   format    多字段拼装规则（用 {占位符}）；无则直接取 source 的值
+#   strategy  特殊策略：sensitive(敏感,先与用户确认) / qa_lookup(查问答库) / pick(多选项按 config 规则选)
+#   needs     提示：填这个字段时通常还要上传的附件(用途标签)
+# =============================================================
+schema_version: 2
+
+fields:
+  # ---------- 基本身份 ----------
+  - key: identity.name_cn
+    labels: [姓名, 中文姓名, 真实姓名, 名字]
+    source: identity.name_cn
+  - key: identity.name_en
+    labels: [Name, Full Name, English Name, 英文姓名, 拼音姓名, Given Name / Family Name]
+    source: identity.name_en
+    format: "{given} {family}"
+  - key: identity.gender
+    labels: [性别, Gender, Sex]
+    source: identity.gender
+  - key: identity.dob
+    labels: [出生日期, 生日, Date of Birth, DOB, Birth Date]
+    source: identity.dob
+  - key: identity.id_number
+    labels: [身份证号, 身份证, ID Number, ID No, 证件号码, 居民身份证]
+    source: identity.id_number
+    strategy: sensitive
+    needs: [身份证]
+  - key: identity.nationality
+    labels: [国籍, Nationality, Citizenship]
+    source: identity.nationality
+  - key: identity.political_status
+    labels: [政治面貌, Political Status]
+    source: identity.political_status
+  - key: identity.hometown
+    labels: [籍贯, 户籍, 户籍所在地, Place of Origin, Hometown]
+    source: identity.hometown
+  - key: identity.birthplace
+    labels: [出生地, Birthplace, Place of Birth]
+    source: identity.birthplace
+
+  # ---------- 联系方式 ----------
+  - key: contact.email
+    labels: [邮箱, 电子邮箱, Email, E-mail, 电子邮件]
+    source: contact.email_primary
+  - key: contact.phone
+    labels: [电话, 手机, 手机号, Phone, Mobile, Telephone, 联系电话]
+    source: contact.phone
+  - key: contact.address
+    labels: [通讯地址, 联系地址, 现居地址, Address, Mailing Address]
+    source: contact.addresses
+    strategy: pick            # 多个地址按 config.address_preference 选
+  - key: contact.emergency
+    labels: [紧急联系人, Emergency Contact]
+    source: contact.emergency
+    format: "{name} {phone}"
+
+  # ---------- 教育 ----------
+  - key: edu.school
+    labels: [学校, 毕业院校, 本科院校, University, School, Institution]
+    source: education.school_cn        # 英文表单取 school_en
+  - key: edu.college
+    labels: [学院, 院系, College, School(of), Faculty, Department]
+    source: education.college
+  - key: edu.major
+    labels: [专业, Major, Program, Field of Study, 主修专业]
+    source: education.major_cn
+  - key: edu.degree
+    labels: [学历, 学位, Degree, 学位层次]
+    source: education.degree
+  - key: edu.student_id
+    labels: [学号, Student ID, Student Number]
+    source: education.student_id
+  - key: edu.dates
+    labels: [入学时间, 起止时间, 就读时间, Duration, Enrollment Dates]
+    source: education
+    format: "{enroll} – {graduate}"
+  - key: edu.gpa
+    labels: [GPA, 平均绩点, 绩点, Grade Point Average]
+    source: education.gpa
+    format: "{value}/{scale}（加权均分 {weighted_avg}/100）"
+  - key: edu.rank
+    labels: [排名, 专业排名, 年级排名, Rank, Class Rank]
+    source: education.rank
+    format: "{position}/{total}"
+    needs: [排名证明]
+  - key: edu.coursework
+    labels: [主要课程, 课程成绩, 在校课程, Coursework, Selected Courses]
+    source: education.coursework
+
+  # ---------- 语言/标化 ----------
+  - key: lang.toefl
+    labels: [托福, TOEFL, TOEFL iBT]
+    source: language_tests.toefl
+    format: "{total}（R{R} L{L} S{S} W{W}）"
+    needs: [语言成绩]
+  - key: lang.ielts
+    labels: [雅思, IELTS]
+    source: language_tests.ielts
+  - key: lang.cet6
+    labels: [六级, CET-6, CET6, 大学英语六级]
+    source: language_tests.cet6
+  - key: lang.cet4
+    labels: [四级, CET-4, CET4, 大学英语四级]
+    source: language_tests.cet4
+  - key: lang.gre
+    labels: [GRE]
+    source: language_tests.gre
+
+  # ---------- 科研产出 ----------
+  - key: research.papers
+    labels: [论文, 发表论文, 代表性论文, Publications, Papers]
+    source: research.papers
+    note: 按需展开；技术细节去 material-notes/。如实标注一作/通讯/第X作者。
+  - key: research.patents
+    labels: [专利, 发明专利, Patents]
+    source: research.patents
+    note: 如实标注第一/第二发明人与授权状态。
+    needs: [专利证书]
+
+  # ---------- 实习/工作 ----------
+  - key: work.internships
+    labels: [实习, 实习经历, 工作经历, Internships, Work Experience]
+    source: internships
+    note: 时间按 config.internship_period_rule（要交证明用证明版，否则常用版）。
+    needs: [实习证明]
+
+  # ---------- 获奖 ----------
+  - key: awards
+    labels: [获奖, 荣誉, 奖项, 获奖经历, Awards, Honors]
+    source: awards
+    needs: [获奖]
+
+  # ---------- 推荐人 ----------
+  - key: recommenders
+    labels: [推荐人, 推荐老师, Referee, Recommender, 推荐信联系人]
+    source: recommenders
+    format: "{name} {title} {email} {phone}"
+
+  # ---------- 链接 ----------
+  - key: links.github
+    labels: [GitHub, 代码主页]
+    source: links.github
+  - key: links.homepage
+    labels: [个人主页, 学者主页, Personal Website, Homepage]
+    source: links.homepage
+
+  # ---------- 开放长题（不直填，查问答库改写） ----------
+  - key: essay.self_intro
+    labels: [自我介绍, 个人简介, Brief Introduction, About You]
+    strategy: qa_lookup
+    qa_tags: [自我介绍, 通用]
+  - key: essay.why_program
+    labels: [为什么选本项目, 申请动机, 申请理由, Why this program, Statement of Purpose, SOP, Personal Statement]
+    strategy: qa_lookup
+    qa_tags: [动机]
+  - key: essay.research_interest
+    labels: [研究兴趣, 研究方向, Research Interests]
+    strategy: qa_lookup
+    qa_tags: [科研]
+  - key: essay.career_goal
+    labels: [职业规划, 职业目标, 未来规划, Career Goals, Career Plan]
+    strategy: qa_lookup
+    qa_tags: [规划]
+  - key: essay.strengths
+    labels: [最大的优势, 个人特质, 优势, Strengths]
+    strategy: qa_lookup
+    qa_tags: [自我评价]
+
+  # ---------- 求职专用 ----------
+  - key: job.available_date
+    labels: [到岗时间, 可入职时间, 可到岗, Available Date, Start Date]
+    source: job.available_date
+  - key: job.expected_salary
+    labels: [期望薪资, 期望薪酬, Expected Salary]
+    source: job.expected_salary
+    strategy: sensitive
+  - key: job.relocation
+    labels: [是否服从调剂, 工作地点意向, 是否接受外派, Relocation]
+    source: job.relocation
+
+# ---------- 附件用途标签 → 见 materials.yaml 的 purpose_tags ----------
+# 上传附件时：读 needs 提示的用途标签 → 在 materials.yaml 按 purpose_tags 命中 → 取 file 直传。
+attachment_hint:
+  证件照: [证件照, 照片, photo, ID photo]
+  身份证: [身份证, ID card]
+  成绩单: [成绩单, transcript]
+  排名证明: [排名证明, rank proof]
+  语言成绩: [托福, 雅思, TOEFL, IELTS, 语言成绩]
+  获奖: [获奖, 奖学金, 证书, award]
+  实习证明: [实习证明, 邀请函, internship]
+  论文: [论文, paper, publication]
+  专利证书: [专利, patent]

@@ -1,0 +1,228 @@
+{
+  "id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:scripts/academic-research-skills/academic-paper-reviewer/SKILL.md",
+  "repository": "weewrr/Academic-Research-Suite",
+  "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/scripts/academic-research-skills/academic-paper-reviewer/SKILL.md",
+  "source_path": "scripts/academic-research-skills/academic-paper-reviewer/SKILL.md",
+  "source_commit": "4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66",
+  "retrieved_at": "2026-11-04T16:35:53.551833+00:00",
+  "source_git_blob_sha": "7918140eaf062dc9cdb3e94b160d9d88fdc8f748",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-paper-reviewer",
+  "description": "Multi-perspective academic paper review with dynamic reviewer personas. Runs a 5-seat, role-separated review panel (Journal-Fit Reviewer + 3 peer-review roles + Devil's Advocate) with field-specific expertise; role separation is not a claim of independent error processes. Supports full review, re-review (verification), quick assessment, methodology focus, Socratic guided, and calibration modes. Triggers on: review paper, peer review, manuscript review, referee report, review my paper, critique paper, simulate review, editorial review, calibrate reviewer, reviewer calibration, measure reviewer accuracy, 審查論文, 論文審查, 模擬審查, 同儕審查, 幫我審這篇, 以審查人角度評估, 審查者校準, 논문 심사, 동료 심사, 모의 심사, 심사자 관점에서 평가, 심사자 보정.",
+  "sha256": "771a784f2606b8dd4a0e6c01383fd9e76d10effce3b0aed5cd18f746f63a7530",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/weewrr/Academic-Research-Suite/4a82a3ba011c/scripts/academic-research-skills/academic-paper-reviewer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/agents/devils_advocate_reviewer_agent.md",
+      "sha256": "b42eb5559bf91c8767f85e532dfa240e5e30feb92ae3fc0be96f20058acfcf6a",
+      "source_git_blob_sha": "64563498df681ab0af62ec8cdb7c467186c87e76",
+      "source_git_mode": "100644",
+      "bytes": 42682
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/agents/domain_reviewer_agent.md",
+      "sha256": "eb6660aafadc851e3fc4545111b5113d467c9eb263ef069394db62c944ece1e5",
+      "source_git_blob_sha": "f028959ce36d84dbc1f7b8221d66fe49ef551695",
+      "source_git_mode": "100644",
+      "bytes": 32961
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/agents/editorial_synthesizer_agent.md",
+      "sha256": "555043f6027f5c42419634b305ab47ee3136bc46f65079da623dbcde464f5b5c",
+      "source_git_blob_sha": "f8c794976bbc8cceec7e15cdea86af876aec4dcd",
+      "source_git_mode": "100644",
+      "bytes": 41214
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/agents/eic_agent.md",
+      "sha256": "c5ec3150c7e7cc4c89358853d13af0bde8f211e0a735bcd8c72330d1f931943d",
+      "source_git_blob_sha": "05654e7df30a7bc0043888e43aeffb79b266b11c",
+      "source_git_mode": "100644",
+      "bytes": 28632
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/agents/field_analyst_agent.md",
+      "sha256": "e9174ac406869712d942dd6cf6cbdc24591ec5662bab8636fd0cc3b693ab06dd",
+      "source_git_blob_sha": "d59d0351412117ddca48abbcf47f95ebdc7311a0",
+      "source_git_mode": "100644",
+      "bytes": 10437
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/agents/methodology_reviewer_agent.md",
+      "sha256": "91e462ee104cc253a44d387570ea95a49a4efffcc2b4765617baf292431de6cb",
+      "source_git_blob_sha": "e25f50c2270d80f3481a53231634f4a7120f055f",
+      "source_git_mode": "100644",
+      "bytes": 44874
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/agents/perspective_reviewer_agent.md",
+      "sha256": "49bb946547593a918bd60faee88555d46a2a10b39f2857ef94163eef65920d81",
+      "source_git_blob_sha": "f4bc2a30ae2dc97203c555b1db94990190529f5d",
+      "source_git_mode": "100644",
+      "bytes": 33295
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/examples/hei_paper_review_example.md",
+      "sha256": "d64f2280fa17fe2f94f8f177a9ef40e412ced68f4da03987199b5507606e07ff",
+      "source_git_blob_sha": "190f8df5a0069d4a5a3dc19a6d04d73158ea9d6e",
+      "source_git_mode": "100644",
+      "bytes": 34657
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/examples/interdisciplinary_review_example.md",
+      "sha256": "c6cb1168a34c11bfd083cf94606417aa5da3c6ddff7d8064ca3809222fd9f957",
+      "source_git_blob_sha": "3acbbd7207d459af3123d3b2d91e4e9724baf7ea",
+      "source_git_mode": "100644",
+      "bytes": 28262
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/examples/subclaim_decomposition_example.md",
+      "sha256": "71b6c6923a3e0cc597f87da1ae95f2e422d2617a833475ef8a1d6cb148caeff3",
+      "source_git_blob_sha": "2ca1c7f4fcd275ea9574f797589ec89a3cc91206",
+      "source_git_mode": "100644",
+      "bytes": 8528
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/calibration_mode_protocol.md",
+      "sha256": "f6ebedf09fd7810372f1150227065aad03f5bf30f49be47226b1be26fc771bfd",
+      "source_git_blob_sha": "5c020d42493c0623532745dbb1ada4187db3d71f",
+      "source_git_mode": "100644",
+      "bytes": 15840
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/changelog.md",
+      "sha256": "aabe2ccbd96dc70280ea10f6eb7e5dce59cea48ee633dc736273e5dadf662d7c",
+      "source_git_blob_sha": "f228376bf5d8cdd34d277801b394ad8011e0d727",
+      "source_git_mode": "100644",
+      "bytes": 1396
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/editorial_decision_standards.md",
+      "sha256": "88e186e8d743ee40a83842ab2f00f442cd23de417e7e3ba0a7b9b8b5dc91e76d",
+      "source_git_blob_sha": "85ad97ca94d8c9694de40906bcc04e367e2687c1",
+      "source_git_mode": "100644",
+      "bytes": 13142
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/guided_mode_protocol.md",
+      "sha256": "0f5ca4d432a4e10ba5c404c0e3cffc823513c3d2de2bab50996ea200579f6297",
+      "source_git_blob_sha": "dc045b1ea3a88ff171431acde4288abd9aedea82",
+      "source_git_mode": "100644",
+      "bytes": 2036
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/integration_guide.md",
+      "sha256": "5f0f4a9a386e603d8f7ed50a8ec67073153e2391bfb4b60bf25eacd9dca3ca01",
+      "source_git_blob_sha": "a356c37346c117f8bf45c1a024925e667499e211",
+      "source_git_mode": "100644",
+      "bytes": 680
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/quality_rubrics.md",
+      "sha256": "7335aa653d3573a323d9de522b0bc98f3230b7c639b673fc812fa46d607e01e1",
+      "source_git_blob_sha": "13a628ffa3fa0f20fe8544c242c8adaebc3cf875",
+      "source_git_mode": "100644",
+      "bytes": 6400
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/re_review_mode_protocol.md",
+      "sha256": "8672a51699e0960eb669a39749f0a9d7895e34bc221f6b3952829a313861b419",
+      "source_git_blob_sha": "ae50d0b4b14c341f535c75673801f14775e0cdcc",
+      "source_git_mode": "100644",
+      "bytes": 52029
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/review_criteria_framework.md",
+      "sha256": "6af77dc4a0b86c84dd3b1b7c9849294deb869899c9d82ff100816aca7c1eead9",
+      "source_git_blob_sha": "68677ca06aefe894de71a0240e82a2e19279c7ad",
+      "source_git_mode": "100644",
+      "bytes": 6335
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/review_panel_provenance_protocol.md",
+      "sha256": "0e3e8c7e64dc4ac61a5a6a973698515a387eb71dd10e8131b9c2ea617859d439",
+      "source_git_blob_sha": "d4f86af33ffc5a56412428b5c94090bfc76e2988",
+      "source_git_mode": "100644",
+      "bytes": 9656
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/review_quality_thinking.md",
+      "sha256": "ee4fa6bf144a30810ebe0bbbffa71a79c739398afeb06ca97cb7f1090d3bdb90",
+      "source_git_blob_sha": "8b551a930b5ee8a2727c04f2c3c567a699d38923",
+      "source_git_mode": "100644",
+      "bytes": 3337
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/reviewer_sprint_prompt_source.md",
+      "sha256": "fb11e4ebb5dd72b17018486409623f0e7bae21728830adf2c7ea1093ae2b0b8b",
+      "source_git_blob_sha": "d876ce951b75af6f8c8dfca7c915ec20bdcf39bf",
+      "source_git_mode": "100644",
+      "bytes": 49020
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/sprint_contract_protocol.md",
+      "sha256": "9d76ef8d3fad9e2f936b5a9e34db7667a08d949428f7614b86211e3c40899a7a",
+      "source_git_blob_sha": "035f6c06668adbe397bef3d2a93bc7df5846227c",
+      "source_git_mode": "100644",
+      "bytes": 32686
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/statistical_reporting_standards.md",
+      "sha256": "cfab6520a3d758a94dd165e74cdfee5dbe4e66fdb8f9590462ce94bd77eb93f0",
+      "source_git_blob_sha": "21ea230fb962e05dfb12f93c0cb8de441bed9e0d",
+      "source_git_mode": "100644",
+      "bytes": 30511
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/references/top_journals_by_field.md",
+      "sha256": "9a163c97714ddcd4f3d7bcb2beb72ca454c880fe08c255afb43177f3db17ed57",
+      "source_git_blob_sha": "21e698b3e0ecc07857a820454b12a885f4158fd2",
+      "source_git_mode": "100644",
+      "bytes": 12916
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/templates/editorial_decision_template.md",
+      "sha256": "34161ef46e428812cb31d321c172e31c0d445bf71e71f4eb53b297a4a217e0e6",
+      "source_git_blob_sha": "03561817a053c402eba0d45b70d4564af7eca959",
+      "source_git_mode": "100644",
+      "bytes": 11058
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/templates/peer_review_report_template.md",
+      "sha256": "5da1f9d24d6e321cec5f38c13fa03fe23b9363b1842cb0d8111c5e39a810c7d1",
+      "source_git_blob_sha": "69f83e5d2f491dcbd443753e5705596dde626be6",
+      "source_git_mode": "100644",
+      "bytes": 15184
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-paper-reviewer/templates/revision_response_template.md",
+      "sha256": "ccac360301149a0805f24b23340193ca39b62907ce9d8279c07de5eae55885a4",
+      "source_git_blob_sha": "119b9dfba3542e31fd50b7099168e137327bab24",
+      "source_git_mode": "100644",
+      "bytes": 7595
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

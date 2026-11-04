@@ -1,0 +1,57 @@
+{
+  "id": "asgeirtj/system_prompts_leaks@79447393f49792cf0b77ccd9ec03af302d0c8eb2:Meta/muse-agent/skills/shopify/SKILL.md",
+  "repository": "asgeirtj/system_prompts_leaks",
+  "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/Meta/muse-agent/skills/shopify/SKILL.md",
+  "source_path": "Meta/muse-agent/skills/shopify/SKILL.md",
+  "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
+  "retrieved_at": "2026-11-04T15:31:37.521146+00:00",
+  "source_git_blob_sha": "05c8a9b190717227fddd793d95fb2752e5ac034f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 70752,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "shopify",
+  "description": "Set up and operate a Shopify store with Shopify's official MCP server (the installed `shopify` command, NOT the npm Shopify CLI). Use when someone wants to sell online, start a store or business, or manage a Shopify store — even if they do not say \"Shopify\": \"sell candles online\", \"open my first store\", \"add products\", \"check my orders\", \"set inventory\", \"make a discount\", \"show my sales\". Before connection it can show relevant mock.shop sample catalogs, suggest business names, check domains, search shopify.dev, and validate GraphQL. The connect flow can create an account and store for a new user. Keywords: Shopify MCP, ecommerce, sample products, starter catalog, ShopifyQL, first store, create product.",
+  "sha256": "076a908c1a2055ee7836dfd04cce049b865b8a63aa5121563db2b2bb34fa906e",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "CC0-1.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/Meta/muse-agent/skills/shopify/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Meta/muse-agent/skills/shopify/connector_auth_config.yaml",
+      "sha256": "13b1bff80ff3334a7c5a88aff8f07eec6031474aa9bf5c478f1312b72d503891",
+      "source_git_blob_sha": "95c13a8ce8b5826a0ccec24434f438c16b4f1813",
+      "source_git_mode": "100644",
+      "bytes": 205
+    },
+    {
+      "source_path": "Meta/muse-agent/skills/shopify/manifest.yaml",
+      "sha256": "febd340cdf5d9aa9fa052c64f2df6e18fb81a5b77cb8817da95cb97786902d33",
+      "source_git_blob_sha": "9a3479a1429ba728b3b9c03e7f135d77f75ab99b",
+      "source_git_mode": "100644",
+      "bytes": 3883
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

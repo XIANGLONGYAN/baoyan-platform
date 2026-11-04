@@ -1,0 +1,342 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/arxiv-reader/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/arxiv-reader/SKILL.md",
+  "source_path": "data/arxiv-reader/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T17:03:24.946985+00:00",
+  "source_git_blob_sha": "242738ce29868f35d9ebcc21ce72618013c77a10",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:decision:\"offer comparison\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"pdf ocr\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page10",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:interview:模拟面试 filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page1",
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Arxiv Paper Reader",
+  "description": "利用python，指定某个arxiv_id/url， 基于 LLM Agent 对这篇arxiv论文进行分类与深度阅读，直接print打印阅读笔记",
+  "sha256": "7fdd2c4f909f4f085e42adfc0b3c9ab4a0901dd8f82e5afe53c99abecc290835",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/arxiv-reader/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/arxiv-reader/.env",
+      "sha256": "80dac929fca783243f91ede442e321c6b985c3c04de6f0ac7a02b65d04e0e44e",
+      "source_git_blob_sha": "c6a2bad772630ff44bf9fa0b8f22c6d459c9eec2",
+      "source_git_mode": "100755",
+      "bytes": 407
+    },
+    {
+      "source_path": "data/arxiv-reader/agents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100755",
+      "bytes": 0
+    },
+    {
+      "source_path": "data/arxiv-reader/agents/base_agent.py",
+      "sha256": "7ee4f0982c6056fb413dadf8ed4103f9c954a38e34ef0a30217d3ebc9191000e",
+      "source_git_blob_sha": "172ff15bf6bc88574a8b2d3a6b6d0e863708fd0e",
+      "source_git_mode": "100755",
+      "bytes": 1887
+    },
+    {
+      "source_path": "data/arxiv-reader/agents/classifier_agent.py",
+      "sha256": "4300e543f52b3d50644dff5f71b898a843c5d9a40eb9aa1350faafc371537ef4",
+      "source_git_blob_sha": "bbeb1e54dc194182d32ddfaa58cac9c2638442ac",
+      "source_git_mode": "100755",
+      "bytes": 3232
+    },
+    {
+      "source_path": "data/arxiv-reader/agents/reader_agent.py",
+      "sha256": "1cebad2f9f594c332908f554310e0a271a37b0267504330fc1fb5aedcb2e2e15",
+      "source_git_blob_sha": "22d8182c46584fb08b495ea18e463792edbdf94a",
+      "source_git_mode": "100755",
+      "bytes": 5836
+    },
+    {
+      "source_path": "data/arxiv-reader/agents/summary_agent.py",
+      "sha256": "2ad6316af029c3e2b0dfaab2f7e40b5d3946e1a7eef7a3ba238c697f3d5aec3e",
+      "source_git_blob_sha": "7a4e3a4f632f4f794b761dd889420d9a1fa70a9a",
+      "source_git_mode": "100755",
+      "bytes": 2618
+    },
+    {
+      "source_path": "data/arxiv-reader/arxiv_fetcher/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100755",
+      "bytes": 0
+    },
+    {
+      "source_path": "data/arxiv-reader/arxiv_fetcher/fetcher.py",
+      "sha256": "f8e4c1c2af5b1b59847d22321e20f905e18178f163786f3cf9381ffc59d58aed",
+      "source_git_blob_sha": "31da5838a7a84aa8f7ac2a0e06ee5bb363a8311b",
+      "source_git_mode": "100755",
+      "bytes": 14539
+    },
+    {
+      "source_path": "data/arxiv-reader/config.py",
+      "sha256": "ba65162e5a6061d86d555b0df358cd302d7254de6ad31cb41ca474231f734373",
+      "source_git_blob_sha": "6a19d39d72dbb1410fa5fbcc7d6a39b4d6b3c246",
+      "source_git_mode": "100755",
+      "bytes": 1084
+    },
+    {
+      "source_path": "data/arxiv-reader/main.py",
+      "sha256": "92bd90aa7371386435ca19bef7256115e933e8704f149eb731ad994de9d20de0",
+      "source_git_blob_sha": "fa8e95ddcad2960264e19b45ae93335cb8e3bbf7",
+      "source_git_mode": "100755",
+      "bytes": 4480
+    },
+    {
+      "source_path": "data/arxiv-reader/paper_reader/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100755",
+      "bytes": 0
+    },
+    {
+      "source_path": "data/arxiv-reader/paper_reader/latex_parser.py",
+      "sha256": "f0dff775ae4322ef2f429b29a47121efc9117e43e4e42a88d61d9c969b7270d4",
+      "source_git_blob_sha": "8625bcfd44b6dc5f069b1d1ed0c5e2e27f4ac23b",
+      "source_git_mode": "100755",
+      "bytes": 5751
+    },
+    {
+      "source_path": "data/arxiv-reader/prompts/classifier_system.md",
+      "sha256": "25900fa72c5448bab2e9b01b681e17962dd344b3d936246ba8ba6c5693095707",
+      "source_git_blob_sha": "08d7f4ea17c6bb9e8ee8544ae2c9fdf14be72d27",
+      "source_git_mode": "100755",
+      "bytes": 645
+    },
+    {
+      "source_path": "data/arxiv-reader/prompts/reader_appendix_pass_user.md",
+      "sha256": "982fe48704f1a26c272e8ccaa22da4a501ec25f5e4294554e2ff1c9767278424",
+      "source_git_blob_sha": "4d2c105d65b0d71d6e7c476746d3752bc70096df",
+      "source_git_mode": "100755",
+      "bytes": 596
+    },
+    {
+      "source_path": "data/arxiv-reader/prompts/reader_first_pass_user.md",
+      "sha256": "a8f0004c9ed48a7743b55fe8f3ee76c1facddf3d740e4e98bba9b039af279851",
+      "source_git_blob_sha": "3646bc655fb2709c122cdf11cd2c26ce894f57a2",
+      "source_git_mode": "100755",
+      "bytes": 455
+    },
+    {
+      "source_path": "data/arxiv-reader/prompts/reader_second_pass_user.md",
+      "sha256": "20ae63c598a306ca89f2e3a96fa8e9611de7617ed340e5f58ee7fbda3b119fab",
+      "source_git_blob_sha": "7386345aef6d7a8655738dc92f7718707f0a287b",
+      "source_git_mode": "100755",
+      "bytes": 688
+    },
+    {
+      "source_path": "data/arxiv-reader/prompts/reader_system.md",
+      "sha256": "ee3a28613e54dc3ad9cda4f949a1597351ed05ec28bc2bb090e3ba69234d82f5",
+      "source_git_blob_sha": "903e2a549f1698e82472b7479bdaf23a3bb42aec",
+      "source_git_mode": "100755",
+      "bytes": 392
+    },
+    {
+      "source_path": "data/arxiv-reader/prompts/summary_system.md",
+      "sha256": "4f43e1d9a4e3b2b1d972ea358187e47c194ea5d434758da218ea1a41d16df46e",
+      "source_git_blob_sha": "2f445d584b12bae36cd939776bb55cf1d217b4b9",
+      "source_git_mode": "100755",
+      "bytes": 274
+    },
+    {
+      "source_path": "data/arxiv-reader/requirements.txt",
+      "sha256": "a40064152fb4038a0cd81b0f0565abd83d793044cdd6924680eb6f22ddf4969c",
+      "source_git_blob_sha": "ff8620bc670eb4e102e5dd163a53fa1f604562b4",
+      "source_git_mode": "100755",
+      "bytes": 114
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100755",
+      "bytes": 0
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/agent_systems/_metadata.md",
+      "sha256": "cf162439755db154060d560a2523f326e03ec0a0d667cc65f6ab568e8b7751a6",
+      "source_git_blob_sha": "b416dc34cd42cee5610060fe399c4fa240122661",
+      "source_git_mode": "100755",
+      "bytes": 666
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/agent_systems/reading_prompt.md",
+      "sha256": "efa981bafbfc6f7514d64411b56f308c724bc0dbc64f6645aa6f0a50a159a4a2",
+      "source_git_blob_sha": "c4a2cde2683a490859b5e21594eb20633c79758b",
+      "source_git_mode": "100755",
+      "bytes": 1215
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/benchmark/_metadata.md",
+      "sha256": "fcd66aa295c3e02e768cb99fccd4a905c2acb70ec0be6cb0f4cd08094d74a70f",
+      "source_git_blob_sha": "fabee0d2b9042bb5f796cbe4b3b4d3e546875b43",
+      "source_git_mode": "100755",
+      "bytes": 677
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/benchmark/reading_prompt.md",
+      "sha256": "63d051f41c0972199b1ff4b5a959cb4fa6d87a500107a97b10a5b9b1e733b9cb",
+      "source_git_blob_sha": "565d6a74bc93b827f907c05b04992c555fce7030",
+      "source_git_mode": "100755",
+      "bytes": 1511
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/general/_metadata.md",
+      "sha256": "7c196a1fcd4ce6f598512cbfea4b25667108765af9c65efaeb39d6429a20490b",
+      "source_git_blob_sha": "28e21b952b3610405766143c69a546a078c34c0d",
+      "source_git_mode": "100755",
+      "bytes": 307
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/general/reading_prompt.md",
+      "sha256": "3ef68a3bb2ab19225513c87e7667ecc92b60f9f5c14364e9a4df1a6b15c1659c",
+      "source_git_blob_sha": "28bd6f8ef37eafbf030cb480d2679f8747cdaa89",
+      "source_git_mode": "100755",
+      "bytes": 558
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/inference_accelerate/_metadata.md",
+      "sha256": "fa867aacda6af2a1513defff064e7c340d7b9533742a1f257f468c9530e3b60c",
+      "source_git_blob_sha": "b77a091576345842f9d47c95c69502514b13b65d",
+      "source_git_mode": "100755",
+      "bytes": 1180
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/inference_accelerate/reading_prompt.md",
+      "sha256": "0297e0dd4347039e7e769aa75e243dc3791ccf9a9d40cc77c6094b3b8e59ecb3",
+      "source_git_blob_sha": "90baae6608d008eb23bf71d809eb1b48b43def0c",
+      "source_git_mode": "100755",
+      "bytes": 2778
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/llm_training/_metadata.md",
+      "sha256": "68d0edd83fc7362ac7430246740946d361f2d4f5ac9a96934a9cf41abd76e4dc",
+      "source_git_blob_sha": "e733e88e415b0a5ddb949938022106107de2647b",
+      "source_git_mode": "100755",
+      "bytes": 673
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/llm_training/reading_prompt.md",
+      "sha256": "3bb31fec02439977cc2b319e660811d9c35ddc5b5b2c2288741b03716a2fe3b3",
+      "source_git_blob_sha": "4de4234274f7e53796e40b5c32d874aa8b544042",
+      "source_git_mode": "100755",
+      "bytes": 3692
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/loader.py",
+      "sha256": "247fba6fcecdfb8f07579e314ec88b476f9100e4c037011a86c214ee638b6f94",
+      "source_git_blob_sha": "927a9a45474dfe420b38402567ba09a3e6dfd93c",
+      "source_git_mode": "100755",
+      "bytes": 2279
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/multimodal/_metadata.md",
+      "sha256": "26e09dc1cc3f1196540edea6d29fa127533654f0eb7057b31ec6a910cc77366a",
+      "source_git_blob_sha": "a4db75d584b21be130ac0e0c0b64e9fbb5206510",
+      "source_git_mode": "100755",
+      "bytes": 475
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/multimodal/reading_prompt.md",
+      "sha256": "8de022a19f761d0011e33081a4db53ef337fab78e0ab90340b04ae401ba60430",
+      "source_git_blob_sha": "a4afc38c978db1187b97b8d1c34ac8d3bd9ee893",
+      "source_git_mode": "100755",
+      "bytes": 950
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/rag_and_retrieval/_metadata.md",
+      "sha256": "f81107a09a29af0b26657ca1a83ebe56b216b67d7e2c098cfbfab6f4b0cfefb7",
+      "source_git_blob_sha": "f6bf430f74630d56820727b76258224bdeaa1f1a",
+      "source_git_mode": "100755",
+      "bytes": 529
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/rag_and_retrieval/reading_prompt.md",
+      "sha256": "dd0e82645b29b8d9850427bdb1dc03bd0d4cde6632f998975247066aa12af2f4",
+      "source_git_blob_sha": "bca170e9ed7472380fc79768787a12bd14478ebe",
+      "source_git_mode": "100755",
+      "bytes": 987
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/technique_report/_metadata.md",
+      "sha256": "075b91b642ee3f25317be6906402a3d43dc3717dc33351a624f5ff59f4e933ea",
+      "source_git_blob_sha": "4b105d6c5d4a29e68edb9ad75c89226be953c9e9",
+      "source_git_mode": "100755",
+      "bytes": 998
+    },
+    {
+      "source_path": "data/arxiv-reader/skills/technique_report/reading_prompt.md",
+      "sha256": "1ce7662409518cbc1f38c60d2b1c66e962459336a7e466b0fab30b26dfc1c553",
+      "source_git_blob_sha": "cd26cdad0cbf347a9d2435a7d58a9debea6bf7af",
+      "source_git_mode": "100755",
+      "bytes": 4579
+    },
+    {
+      "source_path": "data/arxiv-reader/utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100755",
+      "bytes": 0
+    },
+    {
+      "source_path": "data/arxiv-reader/utils/helpers.py",
+      "sha256": "dd5a5ac82db09f2dc5d6be0a032b1005876874b73288308c1f84a570304782d7",
+      "source_git_blob_sha": "d6834914f6f7124cb6c90eecde5612dc7879614a",
+      "source_git_mode": "100755",
+      "bytes": 1102
+    },
+    {
+      "source_path": "data/arxiv-reader/utils/logger.py",
+      "sha256": "ce70897e6905358d4c37cf82f221e4dedb96009e388820199e5cb9e41a4fd2f6",
+      "source_git_blob_sha": "ad56474fbd2bcbade57dd41dddcc06c6353cfe9c",
+      "source_git_mode": "100755",
+      "bytes": 629
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

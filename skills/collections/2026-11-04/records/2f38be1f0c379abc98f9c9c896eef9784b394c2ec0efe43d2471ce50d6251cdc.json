@@ -1,0 +1,496 @@
+{
+  "id": "EtherealMingo/university-teacher-skills@7770729dae8226637355e78e2d0f5a10c2e52c49:skills/learning-education/study-skill/SKILL.md",
+  "repository": "EtherealMingo/university-teacher-skills",
+  "source_url": "https://github.com/EtherealMingo/university-teacher-skills/blob/7770729dae8226637355e78e2d0f5a10c2e52c49/skills/learning-education/study-skill/SKILL.md",
+  "source_path": "skills/learning-education/study-skill/SKILL.md",
+  "source_commit": "7770729dae8226637355e78e2d0f5a10c2e52c49",
+  "retrieved_at": "2026-11-04T14:53:00.253263+00:00",
+  "source_git_blob_sha": "327d7740abfe4a5a4a895158cbc99cceb283c2c5",
+  "source_git_mode": "100644",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only",
+    "skills.sh:expansion-1:application_writing:推荐信"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "study-skill",
+  "description": "交互式学习导师：基于 FSRS 间隔重复、研究助手与可安全重启的学习工作区。当用户想学习新事物时使用：教教我、我想学习、帮我学、学习 X、创建某主题的课程、某主题的教程、带我入门。也适用于 study init、study start、study status、study review、study break 等命令，以及书籍目录的构建与检索。兼容 Claude Code、Codex、Hermes、Cline、OpenCode 及其他 Agent Skills 兼容客户端，适用于编程、数学、物理、科学、工程等结构化学习场景。Triggers: 教我学 Go 并发；帮我制定一个量子力学的学习计划；我想系统学习 Rust，带练习那种；陪我刷题复习之前学过的内容；帮我用这本 PDF 教材学习操作系统。",
+  "sha256": "f7beaf4c7b26218c82459cc295d8e23ee57d24e04e5d69d120a6a6d0728167c3",
+  "candidate_categories": [
+    "mentor",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/learning-education/study-skill/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EtherealMingo/university-teacher-skills/7770729dae82/skills/learning-education/study-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/learning-education/study-skill/.gitignore",
+      "sha256": "3b68dd25b5f1440df0c35ade1a358d0ebabceb1c0fc3f8809d4e9c0d2eae9de1",
+      "source_git_blob_sha": "09d0cb803165bc7a400192fb691820ed2ac77368",
+      "source_git_mode": "100644",
+      "bytes": 246
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/Makefile",
+      "sha256": "9890db58f8bcc4987db817c2608c84dbd6a4ffef4fd2bf009d9a0b8301988fe2",
+      "source_git_blob_sha": "df99b582c69dd318496065d36e1038f521801fe8",
+      "source_git_mode": "100644",
+      "bytes": 1605
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/docs/adr/0001-repository-structure.md",
+      "sha256": "6b908e5162b13847bded3b2dfdaa8fd5aa1cb70f9621e4e9343f102f9473515e",
+      "source_git_blob_sha": "56cd645282fb381059b57a98307b1ea6203a381a",
+      "source_git_mode": "100644",
+      "bytes": 854
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/docs/adr/0002-workspace-independent-fsrs.md",
+      "sha256": "de11ff75d1a26a49c2e6aa5a87fd031a7e382a64444d9f294033493bee33b5ab",
+      "source_git_blob_sha": "b932c9429dcd9fba583af8be2fc507d6faa81f11",
+      "source_git_mode": "100644",
+      "bytes": 692
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/docs/adr/0003-catalog-extension-normalization.md",
+      "sha256": "d17d9521f91a0c032bc86fe217364101859ce5fed4922ac378e5340e41af9500",
+      "source_git_blob_sha": "c4a0b530bf67c2a3e539a3738c0e8fb12e1d33d4",
+      "source_git_mode": "100644",
+      "bytes": 736
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/docs/adr/template.md",
+      "sha256": "6380b8b11c13bd784c904e8d3a3169e57587dc6332f2fc022b1c04700c75695e",
+      "source_git_blob_sha": "e2c24ab369e450521ff6f40f196698d03a9d619a",
+      "source_git_mode": "100644",
+      "bytes": 312
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/pyrightconfig.json",
+      "sha256": "b461530a9011960eeb9669ecd5d3bea203d2fe6ad3b49b3379de67a432273791",
+      "source_git_blob_sha": "757d6c487ccdbfc4ebf191d605f65fb34c5048fd",
+      "source_git_mode": "100644",
+      "bytes": 187
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/references/agent-adapters.md",
+      "sha256": "1e4c1d1811bd1b68044d63f93fb0aa22c027a5eb1d5d6673dd07896afefaa2f3",
+      "source_git_blob_sha": "3e848a05db8b98b68569badcda6107388eee5883",
+      "source_git_mode": "100644",
+      "bytes": 5119
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/references/difficulty-adaptation.md",
+      "sha256": "12876849aca868107422e4f512a470dd84907a3d094b9b5a4c512b8e61742af6",
+      "source_git_blob_sha": "67ab413350c3206f1d58fa2f58ab48f0fe1db63d",
+      "source_git_mode": "100644",
+      "bytes": 5961
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/references/fsrs-spaced-repetition.md",
+      "sha256": "b83c5baddee058d601bbfdb6d525da7646f2103ae1d342867827bb766f4c6fa8",
+      "source_git_blob_sha": "c2acdf94c9709b13f9feed1a0f76b4562fd354c7",
+      "source_git_mode": "100644",
+      "bytes": 3858
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/references/research-agents.md",
+      "sha256": "7a9022a3a23d8ff3b9a24bf50749444dc61a92aecd52d1016a9e73f6d496e087",
+      "source_git_blob_sha": "b9d9c7bdddbc63e69827c04d590e817014ae330c",
+      "source_git_mode": "100644",
+      "bytes": 7273
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/references/template-resolution.md",
+      "sha256": "4fcc36102abe6ed5d3258308ee4f753e2d5206ad8a336a841504259a5f45006f",
+      "source_git_blob_sha": "e33e4232a08daa5c2212fa25522c684e781e2a2c",
+      "source_git_mode": "100644",
+      "bytes": 5963
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/references/visual-libraries.md",
+      "sha256": "8fa308543a12b83af80358585203d0b549cca1454ea60d559d5ffb1cae8833b8",
+      "source_git_blob_sha": "fbafc37abca86b6810b6346f70dba3e24d1f3d70",
+      "source_git_mode": "100644",
+      "bytes": 7503
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/references/workspace-lifecycle.md",
+      "sha256": "7fb07a79697bd8024c987f9e6ea1c5e8bff93968c3113f2d0465a53b8c69ed87",
+      "source_git_blob_sha": "e210a9a239fc1d6bf2e02d3683774204126dcc8e",
+      "source_git_mode": "100644",
+      "bytes": 3909
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/pyproject.toml",
+      "sha256": "4bf2a3b3a6ad10961b2c104b3e4dbd211fdf51c58083bd5225b582cbddbf4b71",
+      "source_git_blob_sha": "782906adbec69d5587a8bfde48283764dac4ecad",
+      "source_git_mode": "100644",
+      "bytes": 763
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/src/catalog/__init__.py",
+      "sha256": "d74206f992df7bc9948b06e6172ee22cb86d17db0dd70744ff224f55345a2a2d",
+      "source_git_blob_sha": "1d1eca42a72c47931733bdb451b70d9d1e751a62",
+      "source_git_mode": "100644",
+      "bytes": 71
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/src/catalog/cli.py",
+      "sha256": "30bf7b38a18e226b2069f6b04f9091027ea4bfcfcd796b7abda6ca9a55490e3f",
+      "source_git_blob_sha": "cfccb2e0108bd7f16ffc461a1beae77fa82c1fd3",
+      "source_git_mode": "100644",
+      "bytes": 3111
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/src/catalog/converter.py",
+      "sha256": "88e4d119c18a7237b7a449c18e6b03afe44c00ac42814ed79dd02d21188ad82c",
+      "source_git_blob_sha": "2fd5d878e033d2c49b592f1c8b8a1e4ed2fe158d",
+      "source_git_mode": "100644",
+      "bytes": 4970
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/src/catalog/matcher.py",
+      "sha256": "13f28745b1fbc675b29c0fd19671972ea371de755411ea8faec2a9107beffde4",
+      "source_git_blob_sha": "3ebdc85f8f994ad5dafd673ae290a70d65454e89",
+      "source_git_mode": "100644",
+      "bytes": 2428
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/src/catalog/models.py",
+      "sha256": "04d6dcec1ae493c047c56eb4d08d59f343805260c6ec2d2cde32d43d16de87d1",
+      "source_git_blob_sha": "ff3d409bb138d7a1d01f508771e2a2180f192b3b",
+      "source_git_mode": "100644",
+      "bytes": 1675
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/src/catalog/scanner.py",
+      "sha256": "2070bb4c23b99804d65bd5fa3b371a9745f9e9aab4a2285bd6eca818e20b943d",
+      "source_git_blob_sha": "a9ac3592c17d66eaab6c46a64d45955fc94dda9b",
+      "source_git_mode": "100644",
+      "bytes": 7306
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/tests/test_cli.py",
+      "sha256": "0ed783973062862e046729992fcc27d611dfb62b51d94ab244d8b98c54224288",
+      "source_git_blob_sha": "c3227356537d9467c36bbf2cc3097121a5b26f4b",
+      "source_git_mode": "100644",
+      "bytes": 2391
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/tests/test_converter.py",
+      "sha256": "fbe85f8d2691679712c25cfb783025ff85923f61955a904c5a81a919d86fe979",
+      "source_git_blob_sha": "55f8e2896706e4e89a2987907ea0ff26e4120239",
+      "source_git_mode": "100644",
+      "bytes": 6073
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/tests/test_matcher.py",
+      "sha256": "1e53d7e7cf3d713392bd503a5eac6ce563f936ef15d1c5b53a2b4910b05bf4de",
+      "source_git_blob_sha": "d0d22633c2aa5505def1e9af8525c30159bf4097",
+      "source_git_mode": "100644",
+      "bytes": 5788
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/tests/test_models.py",
+      "sha256": "1b482b88a95b25bb54ae163d58f5436115453ee607ab231f231cd08856464cd6",
+      "source_git_blob_sha": "54d4e51551a4c460ab717a2db07a8e75d6fde1d9",
+      "source_git_mode": "100644",
+      "bytes": 3347
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/tests/test_scanner.py",
+      "sha256": "f61755a3d015fd2c8d58d1371c6fca20cf27313e349ae25826159fc16621817d",
+      "source_git_blob_sha": "6f026c206602041ca1c7d76ff9d5e4eb2cf92e9f",
+      "source_git_mode": "100644",
+      "bytes": 8447
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/tests/test_validate_skill.py",
+      "sha256": "eab02ac98e52fa5188acfa17faf87589e0935554b8cac47b1001cc54bc1104df",
+      "source_git_blob_sha": "106108aaecf6aadec6775d1922d40ce9dfb965a7",
+      "source_git_mode": "100644",
+      "bytes": 1756
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/catalog/uv.lock",
+      "sha256": "cb65a0335790774805feabfe42d71778997bad58c67c2d327803a4d0255d77ad",
+      "source_git_blob_sha": "e7d777f5472cccd7a276c00428344a343cc22647",
+      "source_git_mode": "100644",
+      "bytes": 204007
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/e2e/study-lifecycle-smoke.sh",
+      "sha256": "2e55786f9bbb6221e3f4a050792c74e2f5d09c79be98ed609e8545364652e855",
+      "source_git_blob_sha": "f509f94ba0f269eb0d6311b59970336803f666bb",
+      "source_git_mode": "100755",
+      "bytes": 3425
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/e2e/validate-skill.py",
+      "sha256": "3b70f116c3d7da303b1b0f6fbdbfc076938d98bd4379366c131309ac52b4b57b",
+      "source_git_blob_sha": "c9757712d55478f1a56f068c7cee1cc90066cd0e",
+      "source_git_mode": "100644",
+      "bytes": 2070
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/.gitignore",
+      "sha256": "4eba6468e7cbf7136fdf20a535c6a6b052836b6675cd35ea09edc438e2393120",
+      "source_git_blob_sha": "74ffe583386e5083d1951f1c6c28db8d72b9e8da",
+      "source_git_mode": "100644",
+      "bytes": 12
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/cmd/fsrs/main.go",
+      "sha256": "f0b25a8b126341d0e38b6290392e1e9fd599fd02b1bcf6a701d5b069ecd3e03e",
+      "source_git_blob_sha": "4e478e72acee9cda6d7495fdc488a9e953f22266",
+      "source_git_mode": "100644",
+      "bytes": 3663
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/cmd/fsrs/main_test.go",
+      "sha256": "fe5a531cd15a83914865915209c1dba8e9ea7981cfe5241e8c648a57ac90cb2c",
+      "source_git_blob_sha": "9e6c2478c3e5f994cef55e0e28f5ac1a1391168d",
+      "source_git_mode": "100644",
+      "bytes": 10408
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/go.mod",
+      "sha256": "47800d904c0986301ca394f8016064bd41d3a4140776fa94426f77bfdc9b3963",
+      "source_git_blob_sha": "a97277945a555bf068737de69cb13c5b4554fbdf",
+      "source_git_mode": "100644",
+      "bytes": 65
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/internal/algorithm.go",
+      "sha256": "27375e854944c695d7912f494259d751d3ef9a2de3f279344529f184057fc078",
+      "source_git_blob_sha": "c784b7c25aba5437e58803fdc6ecdfea99fd400d",
+      "source_git_mode": "100644",
+      "bytes": 5816
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/internal/algorithm_test.go",
+      "sha256": "4ae6667cab9f281cb710aba7bd36ded25f77aa64c2d03e05b826b6f4a70bb3d6",
+      "source_git_blob_sha": "915045aa3dc017bc20bee76f3facf8c576cf6ee3",
+      "source_git_mode": "100644",
+      "bytes": 9569
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/internal/card.go",
+      "sha256": "d224416c1033491308ced943d1ed7877474f53e0fb2b3422939381c61e936e5f",
+      "source_git_blob_sha": "585b89bbc30f9b1a68e0048ea5f47731958453e5",
+      "source_git_mode": "100644",
+      "bytes": 2026
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/internal/card_test.go",
+      "sha256": "8d3b6e290c280f49833ca7009237870c92b307553c22e963ee4a0788e1c3881d",
+      "source_git_blob_sha": "99102785fd0184b8b67aa4663aa2fdecd86b2b40",
+      "source_git_mode": "100644",
+      "bytes": 2555
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/internal/store.go",
+      "sha256": "5015d9ccfe6f3c968c2c164055d1a7975b902277a7ee8a1b0267d7023ef08afd",
+      "source_git_blob_sha": "54a927651ec221883e40e3f4c39ca1f7ba74131d",
+      "source_git_mode": "100644",
+      "bytes": 2660
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/internal/store_test.go",
+      "sha256": "e6a96b8b852c1bb1d255339126beb60d6690d5afea383482f29ce17b99453210",
+      "source_git_blob_sha": "da0bed83aa9e54c4235132a03f79293e45c13702",
+      "source_git_mode": "100644",
+      "bytes": 5688
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/scripts/fsrs/testdata/sample_cards.json",
+      "sha256": "412e7a00f6ffddbba6e2f267c7eab4038635247ad042a6f6da40b661aed29012",
+      "source_git_blob_sha": "08d93e5289932119f124297f2c335cf1f92cb926",
+      "source_git_mode": "100644",
+      "bytes": 848
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/c/.clang-format",
+      "sha256": "b8efedaba7ee5683d47ed9ed8774ef5a472f5db6bbb3ea450e88611de2597c38",
+      "source_git_blob_sha": "efd1a9bc08f2f28b8e0b1233fbff3c3f5b605a86",
+      "source_git_mode": "100644",
+      "bytes": 116
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/c/.gitignore",
+      "sha256": "b210fbdd1bb3fd7d9c7b7a6e1b1547c9599298d3657ae47d204debfe5b765f65",
+      "source_git_blob_sha": "93fbc2bb6b447dc84874afb25d54933143efce05",
+      "source_git_mode": "100644",
+      "bytes": 10
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/c/Makefile",
+      "sha256": "8c3ef98b61babf9e917f2b2d54bcebfb79d0d3ede7253db657880371b0398c1e",
+      "source_git_blob_sha": "b4b016c2b22e7d97ce008545556f3a4cd4682b2c",
+      "source_git_mode": "100644",
+      "bytes": 293
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/c/src/main.c",
+      "sha256": "253f0294e7b57c77c29ee0abc22f0cf8b3b444ee3277a6e5a139dd15bf52a71a",
+      "source_git_blob_sha": "1e27c193be3739871a18da5aff9453c3442a9163",
+      "source_git_mode": "100644",
+      "bytes": 98
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/go-flat/.gitignore",
+      "sha256": "a5270f91138fc2bb5470ecb521dab043140d7e0fd8cb33bb0644ac13efb60fe7",
+      "source_git_blob_sha": "b883f1fdc6d69146f477bba77c117fbbd33714af",
+      "source_git_mode": "100644",
+      "bytes": 6
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/go-flat/go.mod",
+      "sha256": "9bd66182016cca3e24d174e62bfeebd7d2ad3d131ce712ab86f04c7e26430851",
+      "source_git_blob_sha": "20bddccf715faedadd75414bd0b52c69c36ad363",
+      "source_git_mode": "100644",
+      "bytes": 32
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/go-flat/main.go",
+      "sha256": "1f1db880f63854bce5a963aff9c7cb35bab79dc1d0590388ce692779bd54e229",
+      "source_git_blob_sha": "3c0683832999e15c6ec8534d1408e4ca5c19257a",
+      "source_git_mode": "100644",
+      "bytes": 88
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/go-idiomatic/.gitignore",
+      "sha256": "65f8fbe1742dd9c09f2f7111660c4597d01832ff9d89e8735077d5ee43148b76",
+      "source_git_blob_sha": "e71a3d087bc99e425e93d2fb4389a4d19116b2cf",
+      "source_git_mode": "100644",
+      "bytes": 88
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/go-idiomatic/Makefile",
+      "sha256": "a8f3b860b415993e85325eb6568d4c0fb3bd6ff0febf0544a017319cf86338c1",
+      "source_git_blob_sha": "796c48c3035073f6292629f3241851716ef95a90",
+      "source_git_mode": "100644",
+      "bytes": 769
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/go-idiomatic/cmd/study/main.go",
+      "sha256": "1f1db880f63854bce5a963aff9c7cb35bab79dc1d0590388ce692779bd54e229",
+      "source_git_blob_sha": "3c0683832999e15c6ec8534d1408e4ca5c19257a",
+      "source_git_mode": "100644",
+      "bytes": 88
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/go-idiomatic/go.mod",
+      "sha256": "9bd66182016cca3e24d174e62bfeebd7d2ad3d131ce712ab86f04c7e26430851",
+      "source_git_blob_sha": "20bddccf715faedadd75414bd0b52c69c36ad363",
+      "source_git_mode": "100644",
+      "bytes": 32
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/go-idiomatic/internal/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/plain/README.md",
+      "sha256": "185cbd3a5678fb0775ae8c6e1d3535fc6a7c6e70fc6dfbfb2478849a4fd41ec2",
+      "source_git_blob_sha": "278b3a582d4a1705b4d0c25f7c1d09b91908abfb",
+      "source_git_mode": "100644",
+      "bytes": 198
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/python/.gitignore",
+      "sha256": "007e460618e43dd1fa7763edcdfcbf8afdfdd6ee0675542cd6a3872f16494b7b",
+      "source_git_blob_sha": "1e079baefdc09c94cb80d49f82d6673a38a24938",
+      "source_git_mode": "100644",
+      "bytes": 66
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/python/requirements.txt",
+      "sha256": "59aa534bf56d84bc278577d8e6f729612495cb31ebe8454327f2ac9e588f2a60",
+      "source_git_blob_sha": "34203836bdbb53396439a6512947460404624675",
+      "source_git_mode": "100644",
+      "bytes": 75
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/python/src/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/rust/.gitignore",
+      "sha256": "12cc0f91b51fedf41ae1670d1624ee1d78a284bdb101645b60a06a12de16c069",
+      "source_git_blob_sha": "2c96eb1b6517f2617f9ddeae9f07f5fd7bd7ddef",
+      "source_git_mode": "100644",
+      "bytes": 19
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/rust/Cargo.toml",
+      "sha256": "a913e317b19e2f734409e93d8c0f9a7d80d455cdb644b43bfd591472bbd3d156",
+      "source_git_blob_sha": "6997bb935c6bd24dfce5998ff8daf7c27b793ae2",
+      "source_git_mode": "100644",
+      "bytes": 70
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/rust/src/main.rs",
+      "sha256": "a1b8506e944b733df6b69b17e40a1569f13377bb5d6db1c9cfc63254805bccc1",
+      "source_git_blob_sha": "81de4aef7fd5cdc0bd1e9fa79e07552b83fe0f90",
+      "source_git_mode": "100644",
+      "bytes": 59
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/typescript/.gitignore",
+      "sha256": "0b06697710f89eae5f33a855ead68288d7f0cf6309b05a0113730aea3c02337a",
+      "source_git_blob_sha": "5e9eee0a8c1acd66ccb5e0804d2d0d5ba462c21d",
+      "source_git_mode": "100644",
+      "bytes": 29
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/typescript/package.json",
+      "sha256": "0c09c646bed6699e63ca97619785f01baa80f4fd420c7b8a107b05c866b25790",
+      "source_git_blob_sha": "45ad8e0d810f82a84ed768202857332bac266b52",
+      "source_git_mode": "100644",
+      "bytes": 290
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/typescript/src/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/learning-education/study-skill/templates/typescript/tsconfig.json",
+      "sha256": "4edfa6979e9ebee46d1cc461b0dd8f2287467ffba7681a3b77a8b50a08d9ea71",
+      "source_git_blob_sha": "410012497e2ac94c8f8a2430905473fb2c508907",
+      "source_git_mode": "100644",
+      "bytes": 401
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

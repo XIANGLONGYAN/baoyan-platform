@@ -1,0 +1,66 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/ai-news-aggregator-sl/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/ai-news-aggregator-sl/SKILL.md",
+  "source_path": "skills/ai-news-aggregator-sl/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:22:13.570275+00:00",
+  "source_git_blob_sha": "f9f17023b333599d35c2a35fc4ace08ec68790ad",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ai-news-aggregator-sl",
+  "description": "Fetches AI & tech news (default) or any custom topic (crypto, geopolitics, etc.) from RSS feeds, Tavily search, Twitter/X, and YouTube. Writes an English editorial digest using OpenAI by default (or DeepSeek / Claude), then posts it to Discord. Supports any time range (today, last 3 days, last week). Trigger when user asks for news, a digest, trending topics, or YouTube updates on any subject.",
+  "sha256": "5b63e1a08f93428e8bc95823bdbd962c4ec00f91b5c87579ff9dc709c89f4928",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/ai-news-aggregator-sl/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ai-news-aggregator-sl/.clawhub/origin.json",
+      "sha256": "5e1cb04f46820c5407ffbef6046ae09921b971ea1000069fd1fceaff55040ff1",
+      "source_git_blob_sha": "90fbfee0ad956280a8d1999f53064df9a0affc50",
+      "source_git_mode": "100644",
+      "bytes": 153
+    },
+    {
+      "source_path": "skills/ai-news-aggregator-sl/_meta.json",
+      "sha256": "48eabff8279eae6a8a19bdb0ee4580869638f232dc464cde31d9fc86ca478546",
+      "source_git_blob_sha": "a8057e81e2b9bdc3f5f7ebfa5176c0ff7fd2edcf",
+      "source_git_mode": "100644",
+      "bytes": 140
+    },
+    {
+      "source_path": "skills/ai-news-aggregator-sl/news_aggregator.py",
+      "sha256": "47ec74b1d7c11452a7b2b9855735a28a9037d6048b97577f015e8af209d5f326",
+      "source_git_blob_sha": "03da97078debefc89b86c43b9f08291430603509",
+      "source_git_mode": "100644",
+      "bytes": 27891
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

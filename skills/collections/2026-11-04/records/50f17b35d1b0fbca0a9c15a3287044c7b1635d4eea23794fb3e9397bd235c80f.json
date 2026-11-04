@@ -1,0 +1,239 @@
+{
+  "id": "Anchorite-no/dsh-zju-assistant@d816107ae37c97d7289229994c59a9c0e340e4ec:core/wechat/SKILL.md",
+  "repository": "Anchorite-no/dsh-zju-assistant",
+  "source_url": "https://github.com/Anchorite-no/dsh-zju-assistant/blob/d816107ae37c97d7289229994c59a9c0e340e4ec/core/wechat/SKILL.md",
+  "source_path": "core/wechat/SKILL.md",
+  "source_commit": "d816107ae37c97d7289229994c59a9c0e340e4ec",
+  "retrieved_at": "2026-11-04T15:23:36.201988+00:00",
+  "source_git_blob_sha": "419e333cb8a5af05910c70439c8265cfd86f507f",
+  "source_git_mode": "100644",
+  "stars_at_collection": 71,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "wechat",
+  "description": "只读查询本机微信的个人与群聊、联系人、群成员和聊天记录，按关键词、时间、发送者或类型检索，提取已缓存的图片、语音、视频与文件。用于微信聊天；公众号文章使用 weread。",
+  "sha256": "6363dd3825b5bfb6bd9dcf0751710443cfdc65bf47ed376a15a46bcd9b04514e",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Anchorite-no/dsh-zju-assistant/d816107ae37c/core/wechat/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "core/wechat/THIRD_PARTY_NOTICES.txt",
+      "sha256": "ddb10961c9ccfc0751fb0cf066c1b31745e5a27fa0fcf594deb4b8941f550c18",
+      "source_git_blob_sha": "dac6f73f7449ea78c7a82d783a3e5d17bf89672e",
+      "source_git_mode": "100644",
+      "bytes": 2453
+    },
+    {
+      "source_path": "core/wechat/lib/chat-media.ts",
+      "sha256": "942360ea48339fff283659b3cd7a4be097aa7d702a683c06ded4404fdea5bb73",
+      "source_git_blob_sha": "a46fb32aa7512ccf29dfb78b0b834163f7456582",
+      "source_git_mode": "100644",
+      "bytes": 6869
+    },
+    {
+      "source_path": "core/wechat/lib/content.mjs",
+      "sha256": "6a91d4dfbd0a6f7a51ced4b798e25bf252f86febebb5613dd695caec0295ca25",
+      "source_git_blob_sha": "a97bbfed7bc5a5bdb477b02ad2fbf66c86e4d352",
+      "source_git_mode": "100644",
+      "bytes": 9573
+    },
+    {
+      "source_path": "core/wechat/lib/content.ts",
+      "sha256": "6263890ada0b92fe0bfe79499324f2bbd3c9a4150598ff9bdcacd34576ecebb0",
+      "source_git_blob_sha": "69293be1a70e8674dc027ae5e4164a71ff3e39fc",
+      "source_git_mode": "100644",
+      "bytes": 14580
+    },
+    {
+      "source_path": "core/wechat/lib/macos.mjs",
+      "sha256": "9896e6786d561a12b5d169558bd4e726374150b32076c025403b468ce1ca35ff",
+      "source_git_blob_sha": "3b5d97350b92b367e4f935033ead80a2b787bd4e",
+      "source_git_mode": "100644",
+      "bytes": 23076
+    },
+    {
+      "source_path": "core/wechat/lib/media-index.mjs",
+      "sha256": "22c8464bb33fc34f21263163692df55ba1b5abab14290fd5e4fbdd92f99fbda8",
+      "source_git_blob_sha": "a24e25cb8896df98519d175ada5ede709ba385b0",
+      "source_git_mode": "100644",
+      "bytes": 4066
+    },
+    {
+      "source_path": "core/wechat/lib/media-index.ts",
+      "sha256": "d299c8637661cf47b4fa60b3e11ada1a0d7dc5c5efe3f20c636a3a63016374d9",
+      "source_git_blob_sha": "cd8c59dc19abd493b1605abd423b95a9cd821473",
+      "source_git_mode": "100644",
+      "bytes": 7356
+    },
+    {
+      "source_path": "core/wechat/lib/query.mjs",
+      "sha256": "ec98a51750a8fc4926ffcee6c942eb2fe4c36ef6c5a31fce1e105fb2eefa7e69",
+      "source_git_blob_sha": "cb343f968e12b6bc3e8b0e9f82448c9a14792f8a",
+      "source_git_mode": "100644",
+      "bytes": 13264
+    },
+    {
+      "source_path": "core/wechat/lib/values.ts",
+      "sha256": "d485e34d9f034b93290525914b5972d7f3fbe1c46fec2703a5763442ed209a9a",
+      "source_git_blob_sha": "1ad3a95b2d0cbc0ddbedac2c3669358aca873580",
+      "source_git_mode": "100644",
+      "bytes": 10149
+    },
+    {
+      "source_path": "core/wechat/lib/xml.ts",
+      "sha256": "62ffdbbc4595eb45fe660535b8a168200184a4b11dfce822ab14688582da3de0",
+      "source_git_blob_sha": "5142ead73caf6a4eb7fc8c2c7458dfbba4edd3ed",
+      "source_git_mode": "100644",
+      "bytes": 16256
+    },
+    {
+      "source_path": "core/wechat/package-lock.json",
+      "sha256": "c5a2519b84b9d9517cd5080296a9018b3de22df0243150e1f2b1bc3bf47f92bb",
+      "source_git_blob_sha": "bea6f9e95dc1f2476dd28d1ec5dbbca01250d400",
+      "source_git_mode": "100644",
+      "bytes": 4162
+    },
+    {
+      "source_path": "core/wechat/package.json",
+      "sha256": "ea1a80e970eb864e28c89844ac2338d6091922321220cba3f621e98e45018467",
+      "source_git_blob_sha": "43b76e77ecfd62b1f30700732255d38745744f79",
+      "source_git_mode": "100644",
+      "bytes": 167
+    },
+    {
+      "source_path": "core/wechat/references/chat.md",
+      "sha256": "6fca3192f10e5e3c704ba015b6cd742cb4979293613287df3efd0d27cbb836d3",
+      "source_git_blob_sha": "5ff0a072d29af8311832b97870dc237ee5bcfe1a",
+      "source_git_mode": "100644",
+      "bytes": 9726
+    },
+    {
+      "source_path": "core/wechat/scripts/local/chat-key-cache.cs",
+      "sha256": "62d6c94e95018a126cb194c760d77d541ac78de4c4cc4f61ea325d182024472b",
+      "source_git_blob_sha": "de94f9dd9cc1706a6f5b24231871de069e5f0dd8",
+      "source_git_mode": "100644",
+      "bytes": 4015
+    },
+    {
+      "source_path": "core/wechat/scripts/local/chat-snapshot.cs",
+      "sha256": "41fec41e1c4fcbfd4dcef69fc1a5395bd526b5297a5dcd13d3a6fd6a784d6743",
+      "source_git_blob_sha": "f4ba5ae8026393691417ab4528b9fc1bf63d9be6",
+      "source_git_mode": "100644",
+      "bytes": 3375
+    },
+    {
+      "source_path": "core/wechat/scripts/local/chat.mjs",
+      "sha256": "d48c01b9a424a59fbe3bc0b3a0485653a00af859912f8bf76087cf74d73bb2ce",
+      "source_git_blob_sha": "64c9d8a0a0809f9e13a432a45bf7daf5131dc684",
+      "source_git_mode": "100644",
+      "bytes": 1999
+    },
+    {
+      "source_path": "core/wechat/scripts/local/image-key.cs",
+      "sha256": "1f7b035b87cbb087a446a4dc1381da01b913c50fd041866842a1f6ffbcb9dbab",
+      "source_git_blob_sha": "6bff57f7e7e49c0bee7cd60f5004cce92184f5d1",
+      "source_git_mode": "100644",
+      "bytes": 6459
+    },
+    {
+      "source_path": "core/wechat/scripts/local/macos-debugger.plist",
+      "sha256": "4890e51c39c937036a85737fa5dedd2a1a59145a33b3f286a7c58cad8cce9837",
+      "source_git_blob_sha": "09fe269645535491b0e3819e4e939c5b521c710d",
+      "source_git_mode": "100644",
+      "bytes": 242
+    },
+    {
+      "source_path": "core/wechat/scripts/local/macos-memory.c",
+      "sha256": "694daad4004a658c2c3dcfbac2e7de6604f5fde0271c09f16eed2df1108f4ff3",
+      "source_git_blob_sha": "e355dee161e373afd7c978e22d5332a5892be59f",
+      "source_git_mode": "100644",
+      "bytes": 17505
+    },
+    {
+      "source_path": "core/wechat/scripts/local/read-chat.ps1",
+      "sha256": "c82d7d68995bba644fa21f2b514d59931f0dae5f411e546ad27721365bb19dba",
+      "source_git_blob_sha": "c158e9b24b2bfd683f919e729fdb77c76c1844d4",
+      "source_git_mode": "100644",
+      "bytes": 6473
+    },
+    {
+      "source_path": "core/wechat/scripts/local/read-image.ps1",
+      "sha256": "ad6ebad9c3aa1df31c1695a46e2f2f29282cb9eaf146eea001eb3219d6573c0e",
+      "source_git_blob_sha": "f5dafad85a668db4027e611e959e4e3be654f980",
+      "source_git_mode": "100644",
+      "bytes": 1295
+    },
+    {
+      "source_path": "core/wechat/scripts/local/runtime-key.cs",
+      "sha256": "17f3f8b2717f3b1f893e06ff302cd6766651dd47fc07ecba9954f6024418f5d0",
+      "source_git_blob_sha": "1a5d6f200d02a466786238d421ad6f95e0c0bba8",
+      "source_git_mode": "100644",
+      "bytes": 9527
+    },
+    {
+      "source_path": "core/wechat/scripts/local/snapshot.cs",
+      "sha256": "0c3d2e67e50c552e1fce501aedb8ccc55a4e0d27f9b3ff3eccdff7e8969163df",
+      "source_git_blob_sha": "25536b08bd645e81e9019f16c47df7ac8ebdf2af",
+      "source_git_mode": "100644",
+      "bytes": 7095
+    },
+    {
+      "source_path": "core/wechat/scripts/wechat.mjs",
+      "sha256": "1d8402eeffdca8c1a99c939b85eee000c215dcd129e3c417d744f86bf81452e5",
+      "source_git_blob_sha": "d4b15c3440cae9890bacf63592e505af2430880f",
+      "source_git_mode": "100644",
+      "bytes": 6042
+    },
+    {
+      "source_path": "core/wechat/tests/macos.test.mjs",
+      "sha256": "834be623bfb883eccbf5c01492cf4c8894ff3bb09b80f384f6d04c49cae1d10c",
+      "source_git_blob_sha": "dacc5a858acbf01097f9622006e14d00b7c1ee73",
+      "source_git_mode": "100644",
+      "bytes": 9589
+    },
+    {
+      "source_path": "core/wechat/tests/media.test.mjs",
+      "sha256": "a8c51a13544535bc99cb118be769a882e079d7cc104bc50a6bc0aa5de679d501",
+      "source_git_blob_sha": "0b3b5b7eff604a8165e470f57f696dbd017554e5",
+      "source_git_mode": "100644",
+      "bytes": 4566
+    },
+    {
+      "source_path": "core/wechat/tests/profiles.test.mjs",
+      "sha256": "03bbba852a2dc687afd42eb16a29e580302254d986ab788bf792d0077df2e25d",
+      "source_git_blob_sha": "c130b28245cc071110ec4ba49f552f70df2f2b10",
+      "source_git_mode": "100644",
+      "bytes": 3491
+    },
+    {
+      "source_path": "core/wechat/tests/query.test.mjs",
+      "sha256": "b9e3107210c1e9d8b9d7e521eab20963ec875470c79d02f3f54c4f58cb7e7dee",
+      "source_git_blob_sha": "090811ddf0b9c83ef49549f4606d19ee2a795ebe",
+      "source_git_mode": "100644",
+      "bytes": 5522
+    },
+    {
+      "source_path": "core/wechat/tests/snapshot.test.mjs",
+      "sha256": "30e4969f4f94fa3043ae1e4da12a69b046e4ba3a7ef9bcbe56aba1923997a490",
+      "source_git_blob_sha": "a6328fbe213e48eac34e5aa6b4cc6495153d3965",
+      "source_git_mode": "100644",
+      "bytes": 3836
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

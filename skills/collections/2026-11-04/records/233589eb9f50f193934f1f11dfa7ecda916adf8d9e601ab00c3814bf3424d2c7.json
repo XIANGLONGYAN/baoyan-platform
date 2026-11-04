@@ -1,0 +1,46 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:session-anonymizer/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/session-anonymizer/SKILL.md",
+  "source_path": "session-anonymizer/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:56:14.287719+00:00",
+  "source_git_blob_sha": "6e622568f01fee83c6cef7a527216c6296293e8c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "session-anonymizer",
+  "description": "Three-layer PII anonymization for session transcripts (therapy, coaching, consulting, mentoring). Runs Natasha (Russian NER), OpenAI Privacy Filter, and local LLM (Ollama) in sequence for maximum coverage. Fully local by default. This skill should be used when anonymizing session transcripts, notes, or any text containing client PII before AI analysis. Triggers on \"anonymize\", \"redact PII\", \"anonymize session\", \"protect client data\", \"strip personal data\", \"anonymize transcript\".",
+  "sha256": "cfe1247e9cfad53f47007c9cfd2818c49e56f682b217602a9ebc3878cb48c96b",
+  "candidate_categories": [
+    "profile",
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/session-anonymizer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "session-anonymizer/scripts/anonymize.py",
+      "sha256": "325817b3c69c584dd04a051202c151f3e737005600f959ac055bf7b479cb7083",
+      "source_git_blob_sha": "c321162dcf9f52057fd1d5a9f01ab45ee387614e",
+      "source_git_mode": "100755",
+      "bytes": 13154
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

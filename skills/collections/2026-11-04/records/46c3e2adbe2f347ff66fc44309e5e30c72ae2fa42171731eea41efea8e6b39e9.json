@@ -1,0 +1,90 @@
+{
+  "id": "gqy20/cc_plugins@aaf2ffc57119473cc662af9b52bee6c2bc2b8b0d:.claude/skills/literature-explorer/SKILL.md",
+  "repository": "gqy20/cc_plugins",
+  "source_url": "https://github.com/gqy20/cc_plugins/blob/aaf2ffc57119473cc662af9b52bee6c2bc2b8b0d/.claude/skills/literature-explorer/SKILL.md",
+  "source_path": ".claude/skills/literature-explorer/SKILL.md",
+  "source_commit": "aaf2ffc57119473cc662af9b52bee6c2bc2b8b0d",
+  "retrieved_at": "2026-11-04T15:38:48.172728+00:00",
+  "source_git_blob_sha": "9ed8ed7b599a686ba0d222a3ca13dc614ec70654",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".claude/skills/literature-explorer/.gitignore",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "literature-explorer",
+  "description": "生命科学领域学术文献探索与可视化；基于 Europe PMC 数据源；支持高级检索、PMC过滤、并行多检索；支持 PMCID/PMID/DOI 混合批量提取；生成美化的 HTML 可视化报告",
+  "sha256": "1bc747097b6c78ac0b2d27fec533026cf3e7a58ede152c235895b4705a286b9e",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/gqy20/cc_plugins/aaf2ffc57119/.claude/skills/literature-explorer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/literature-explorer/assets/html-templates/academic.css",
+      "sha256": "2c17cec43652b36b0080ea0d6d31e9eecdeb8f81d561e702991c423cc39f063d",
+      "source_git_blob_sha": "679be8ff4704a714e98422d39564514a9ee18dbc",
+      "source_git_mode": "100644",
+      "bytes": 3450
+    },
+    {
+      "source_path": ".claude/skills/literature-explorer/assets/html-templates/dark.css",
+      "sha256": "2f6cbfbc9e74ae5c4e73cfa07f19ac2b2e174fefb97be3c9ffc83dc3a87077f7",
+      "source_git_blob_sha": "ef4bfc9c4ae7871d06705aeb6909b300924a650f",
+      "source_git_mode": "100644",
+      "bytes": 13874
+    },
+    {
+      "source_path": ".claude/skills/literature-explorer/assets/html-templates/modern.css",
+      "sha256": "cae7d4e4525aedb514977ea8e7ff27fea93ea93a67c0ee6361960372fa382861",
+      "source_git_blob_sha": "b3b3e76e008ab487f7b7754472f6d3cf7b810e82",
+      "source_git_mode": "100644",
+      "bytes": 13653
+    },
+    {
+      "source_path": ".claude/skills/literature-explorer/references/literature-usage.md",
+      "sha256": "575691951ee8db79aa0bd1ddcdf6fc7c52ceeec653e91d9a068b2ba3f0d401a2",
+      "source_git_blob_sha": "51d47312eec90aef3ef50d07ea71c4266edcd690",
+      "source_git_mode": "100644",
+      "bytes": 18614
+    },
+    {
+      "source_path": ".claude/skills/literature-explorer/scripts/extract_pdf_links.py",
+      "sha256": "814dc995360cf5d1fc939198e3d6b1ddfbdd4f5ba836e43cc29a660d75d9cea6",
+      "source_git_blob_sha": "d1ac9f13c9aba2eecda63b5a7b35cf39439c2d3d",
+      "source_git_mode": "100644",
+      "bytes": 8769
+    },
+    {
+      "source_path": ".claude/skills/literature-explorer/scripts/generate_html_report.py",
+      "sha256": "c443d687c0bfbc1ed94fe8b411624dd7ae341bf602e915dac0dca0f4d1c97786",
+      "source_git_blob_sha": "42d96dfaffbd120163d5ae7bc5de7329f6561c0b",
+      "source_git_mode": "100644",
+      "bytes": 11828
+    },
+    {
+      "source_path": ".claude/skills/literature-explorer/scripts/get_pdf_links.py",
+      "sha256": "ebf285873b9b60780aa22a09ca8d7989590305d9bdce30c069daf69ff5ad9d16",
+      "source_git_blob_sha": "38a7e06177a5707ef2ba427a6c6b688861d4a20b",
+      "source_git_mode": "100644",
+      "bytes": 30451
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

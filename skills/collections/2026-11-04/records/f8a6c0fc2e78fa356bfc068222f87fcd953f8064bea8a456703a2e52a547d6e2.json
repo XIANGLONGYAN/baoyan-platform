@@ -4,9 +4,10 @@
   "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8_GLM4.7/c-get_digit_at_position-function-with-while-loop/SKILL.md",
   "source_path": "AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8_GLM4.7/c-get_digit_at_position-function-with-while-loop/SKILL.md",
   "source_commit": "ca3a335628981df10c36e00cb9850df2c247ab9a",
-  "retrieved_at": "2026-11-04T14:36:33.316754+00:00",
+  "retrieved_at": "2026-11-04T15:27:42.459696+00:00",
   "source_git_blob_sha": "ada94949e2b1a18036588ff32d70985d4d7cd0a9",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 3,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,13 +15,18 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:36:33.316754+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "C get_digit_at_position function with while loop",
-  "description": "Write a C function named get_digit_at_position that extracts a digit from a number at a specific position using a while loop.",
+  "description": "Write a C function named get_digit_at_position that extracts a digit from a number",
   "sha256": "e47db2094ad1390f8f602f2204e12453010447c092e823a9ad33b81d1fbcea88",
   "candidate_categories": [
-    "profile",
-    "language"
+    "profile"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -28,5 +34,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

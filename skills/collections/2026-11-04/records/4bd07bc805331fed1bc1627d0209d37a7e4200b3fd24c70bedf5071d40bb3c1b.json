@@ -1,0 +1,74 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:legal/tabular-document-review/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/legal/tabular-document-review/SKILL.md",
+  "source_path": "legal/tabular-document-review/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:11:01.503076+00:00",
+  "source_git_blob_sha": "60c878ad104eeb498c7a62dd5cd494633fc76a66",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tabular-document-review",
+  "description": "Extract structured data from multiple documents into comparison matrix with citations. Use for bulk document review.",
+  "sha256": "7ce45485d5056f3c515752bdb09b7683ed722e7dd468338abb3381dcc617755c",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/legal/tabular-document-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "legal/tabular-document-review/references/common_extraction_columns.md",
+      "sha256": "6dd21fc4be45d5abe41828b19f11eadb08af037a94fcb6592fb9ed4234eb087c",
+      "source_git_blob_sha": "69091b651a99353c1bdc874cb40fe543ba0c9eaa",
+      "source_git_mode": "100644",
+      "bytes": 12483
+    },
+    {
+      "source_path": "legal/tabular-document-review/references/extraction_methodology.md",
+      "sha256": "c3e1170d86900d76089a77e3319d4e45cbba03f4dea58f66f7587264d8e0b977",
+      "source_git_blob_sha": "d4efef7701a28fe3053f9e33c2bcb35f020291d1",
+      "source_git_mode": "100644",
+      "bytes": 12048
+    },
+    {
+      "source_path": "legal/tabular-document-review/scripts/document_discovery.py",
+      "sha256": "0edbd74a84eb4718d1b2b5c2a7334fe95559bb1eacdac131f482578d05cf7bd3",
+      "source_git_blob_sha": "4d9334582b9db5c7118134bac783e2c6175dc7b4",
+      "source_git_mode": "100644",
+      "bytes": 11608
+    },
+    {
+      "source_path": "legal/tabular-document-review/scripts/extraction_aggregator.py",
+      "sha256": "4050c1b772695a827881b4007018b989f3467e772562171f77a4c365a01a5edc",
+      "source_git_blob_sha": "f81eb7f3ec4dab96e3db3d6d365a2afea498cc86",
+      "source_git_mode": "100644",
+      "bytes": 15416
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

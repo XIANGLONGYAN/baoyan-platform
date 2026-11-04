@@ -1,0 +1,112 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/scientific-brainstorming/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/scientific-brainstorming/SKILL.md",
+  "source_path": "skills/scientific-brainstorming/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:39:24.192744+00:00",
+  "source_git_blob_sha": "487a1a0e31c6bf270b3e80818798bab9b4ebc0b9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scientific-brainstorming",
+  "description": "Facilitates evidence-aware scientific ideation with independent generation, structured discussion, explicit assumptions, transparent evaluation, adversarial review, and decision logs. Use for early-stage research brainstorming or prioritizing candidate directions; hand off empirical validation, study design, ethics or regulatory review, and clinical questions to appropriate experts or skills.",
+  "sha256": "06f73b71556356a7f488c369b9445d7943543a3f14d159b2168fd3f621d6f8a9",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/scientific-brainstorming/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scientific-brainstorming/references/brainstorming_methods.md",
+      "sha256": "2c3749f38c4a9ba0f310b04679b870cbf603d923aa30b82dd92720a7d2977632",
+      "source_git_blob_sha": "df9621cf92d9dd980c0c3b8282cf083d1b82fe9e",
+      "source_git_mode": "100644",
+      "bytes": 12505
+    },
+    {
+      "source_path": "skills/scientific-brainstorming/references/facilitation_workflows.md",
+      "sha256": "bfb2acc43472f4649b10f2c3db02180fa9c86636f375f82d8bc36b28075a5ccc",
+      "source_git_blob_sha": "a36945c809b2a1a4fe3646da9078e8f6c54e232d",
+      "source_git_mode": "100644",
+      "bytes": 10016
+    },
+    {
+      "source_path": "skills/scientific-brainstorming/references/idea_evaluation.md",
+      "sha256": "5a5fcb319cdcc151a9acd17e0e501d270e55f7a9fb6a829c87c43af5b5705d14",
+      "source_git_blob_sha": "c451c93900c9933b89d8fa5d11a3beb50333d9d3",
+      "source_git_mode": "100644",
+      "bytes": 12165
+    },
+    {
+      "source_path": "skills/scientific-brainstorming/references/responsible_ai.md",
+      "sha256": "d5b61b2555b72914d1e2cfb6e84496ce80fc2d24a3001c9eefa04cca336b9830",
+      "source_git_blob_sha": "0dd4c4e64a982e5f68fe0751268f20b9a30f97e8",
+      "source_git_mode": "100644",
+      "bytes": 10584
+    },
+    {
+      "source_path": "skills/scientific-brainstorming/references/sources.md",
+      "sha256": "ab4ab107ea4f94b21ce85aec6e63d3701e56a546c4840ccfd8dab5f2cdd52210",
+      "source_git_blob_sha": "0391482bca0607e520261e1d96ceee9a4c329029",
+      "source_git_mode": "100644",
+      "bytes": 17660
+    },
+    {
+      "source_path": "skills/scientific-brainstorming/scripts/_common.py",
+      "sha256": "271bc1a013d83dc1bab41dc3fd3d70bae3d6f7549db70c678debfc50251efe19",
+      "source_git_blob_sha": "dec0b1008ca40472841738fad3bb505d6382a8fb",
+      "source_git_mode": "100644",
+      "bytes": 9933
+    },
+    {
+      "source_path": "skills/scientific-brainstorming/scripts/evaluate_matrix.py",
+      "sha256": "ed38f33a7b35045217fe40b6b57ebb370c584891392899b74f4e4530e72f2215",
+      "source_git_blob_sha": "2dae159650c70a90a084b0639fa36319bdf8af59",
+      "source_git_mode": "100644",
+      "bytes": 20137
+    },
+    {
+      "source_path": "skills/scientific-brainstorming/scripts/session_scaffold.py",
+      "sha256": "0af7b297a8f92f1c7456b7e14c717a017315b4a71b603ca5402434dee98db5ba",
+      "source_git_blob_sha": "6da33f5b291bcf39de0c95cd7d6e67b74fc2cd9a",
+      "source_git_mode": "100644",
+      "bytes": 7930
+    },
+    {
+      "source_path": "skills/scientific-brainstorming/scripts/validate_register.py",
+      "sha256": "765e57854efe9e28b4965d23b073eb67ffdc8cc0c7ac0b47d9240e4cc8ea1bd5",
+      "source_git_blob_sha": "7d1f9dbf0c27f2b382780a7cbf02b4b5bbc7d1f0",
+      "source_git_mode": "100644",
+      "bytes": 20872
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

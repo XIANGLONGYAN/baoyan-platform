@@ -1,0 +1,45 @@
+{
+  "id": "iwanhe/pandawa@8d80feaf0cd9b77aea0719296df6be6c1800cd2f:skills/c-level-advisor/context-engine/SKILL.md",
+  "repository": "iwanhe/pandawa",
+  "source_url": "https://github.com/iwanhe/pandawa/blob/8d80feaf0cd9b77aea0719296df6be6c1800cd2f/skills/c-level-advisor/context-engine/SKILL.md",
+  "source_path": "skills/c-level-advisor/context-engine/SKILL.md",
+  "source_commit": "8d80feaf0cd9b77aea0719296df6be6c1800cd2f",
+  "retrieved_at": "2026-11-04T16:30:14.515083+00:00",
+  "source_git_blob_sha": "4d99a5100247cc8065c36f9152f460cdb21e44a6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "context-engine",
+  "description": "Loads and manages company context for all C-suite advisor skills. Reads ~/.claude/company-context.md, detects stale context (>90 days), enriches context during conversations, and enforces privacy/anonymization rules before external API calls.",
+  "sha256": "1a1660d0c0b7c4f4f71c8e6a2d0a8ccfb5b1e9dcdaa69a4ed27133537b47909c",
+  "candidate_categories": [
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/iwanhe/pandawa/8d80feaf0cd9/skills/c-level-advisor/context-engine/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/c-level-advisor/context-engine/references/anonymization-protocol.md",
+      "sha256": "bc94559523c268be4d1b0aff43f4c1825bc3ceb9a47205860be78068fb84afa7",
+      "source_git_blob_sha": "e020be35a763403f8ae7439366b3737d3eac1c98",
+      "source_git_mode": "100644",
+      "bytes": 5766
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

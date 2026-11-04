@@ -1,0 +1,61 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/react18-lifecycle-patterns/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/react18-lifecycle-patterns/SKILL.md",
+  "source_path": "skills/react18-lifecycle-patterns/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T18:32:57.749161+00:00",
+  "source_git_blob_sha": "3e0b109924157bac7b8fccea6f76602a6ed2f7d5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "react18-lifecycle-patterns",
+  "description": "Provides exact before/after migration patterns for the three unsafe class component lifecycle methods - componentWillMount, componentWillReceiveProps, and componentWillUpdate - targeting React 18.3.1. Use this skill whenever a class component needs its lifecycle methods migrated, when deciding between getDerivedStateFromProps vs componentDidUpdate, when adding getSnapshotBeforeUpdate, or when fixing React 18 UNSAFE_ lifecycle warnings. Always use this skill before writing any lifecycle migration code - do not guess the pattern from memory, the decision trees here prevent the most common migration mistakes.",
+  "sha256": "5d2a1220ef18d5344f18de537877ff2a192260142ae3e40810967d5047745470",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/react18-lifecycle-patterns/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/react18-lifecycle-patterns/references/componentWillMount.md",
+      "sha256": "dbd30aaf928f65b65531a14fe48a7d04a5642c39550c515c391eecf5f2af0892",
+      "source_git_blob_sha": "0c8c99625e6f69382c419627124effdd666ae4a4",
+      "source_git_mode": "100644",
+      "bytes": 3776
+    },
+    {
+      "source_path": "skills/react18-lifecycle-patterns/references/componentWillReceiveProps.md",
+      "sha256": "0cc1290a65ce1a446ba7042998d8270090be86cd9deb739e0998966577230f66",
+      "source_git_blob_sha": "3d50b3d94015a86a3df14dc261238dd53842bbe4",
+      "source_git_mode": "100644",
+      "bytes": 5085
+    },
+    {
+      "source_path": "skills/react18-lifecycle-patterns/references/componentWillUpdate.md",
+      "sha256": "19300aee0326731a3b3e7366bc4bb8146ac17a52b91ce17cb55dd807eedfd994",
+      "source_git_blob_sha": "452364bbed1f5333f4bb5cb677fef5c78ce99a4a",
+      "source_git_mode": "100644",
+      "bytes": 4789
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

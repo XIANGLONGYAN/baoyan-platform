@@ -1,0 +1,46 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/system/schedule-task/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/system/schedule-task/SKILL.md",
+  "source_path": "skills/system/schedule-task/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:34:28.532435+00:00",
+  "source_git_blob_sha": "534a5efd3f905409cd1bd20a77a766d41bf9ae50",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "schedule-task",
+  "description": "Create scheduled task or reminder. IMPORTANT - must actually call this tool to create task. Just saying 'OK I will remind you' does NOT create the task. Task types - (1) reminder for simple messages, (2) task for AI operations.",
+  "sha256": "77bdc69c38294e10bcfabfe705a6f7d32ceb7ccf752d299c1e035ce628070962",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/system/schedule-task/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/system/schedule-task/agents/openai.yaml",
+      "sha256": "7f3f5aff309f468e90ba55384f0c5bedc334133ade51c0e6efd9582208e3876f",
+      "source_git_blob_sha": "ef7ffbfc60dd4ab3e34a544b322dc1351db0402a",
+      "source_git_mode": "100644",
+      "bytes": 271
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

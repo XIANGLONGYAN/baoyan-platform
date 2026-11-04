@@ -1,0 +1,73 @@
+schema_version: "2"
+profile: thesis_zh
+backend: drawio
+figure:
+  id: fig_publisher_bilingual
+  kind: workflow
+  claim_anchor_id: GALLERY_BILINGUAL
+  caption: "中英文混排的可复现分析流程，保留短标签并以形状与箭头表达语义。"
+diagram:
+  page_name: 中英文分析流程
+  node_budget: 10
+  layout:
+    topology: linear
+    direction: vertical
+    mode: auto
+    engine: builtin
+    padding_mm: 6
+    node_gap_mm: 10
+    rank_gap_mm: 7
+  nodes:
+    - id: input
+      label: |
+        样本数据
+        Sample data
+      role: external
+      shape: document
+      emphasis: terminal
+    - id: qc
+      label: |
+        质量控制
+        Quality control
+      role: risk
+      shape: decision
+    - id: embed
+      label: |
+        特征表示
+        Feature embedding
+      role: data
+      shape: data
+    - id: model
+      label: |
+        模型推断
+        Model inference
+      role: model
+      shape: process
+      emphasis: primary
+    - id: result
+      label: |
+        结果报告
+        Result report
+      role: external
+      shape: document
+      emphasis: terminal
+  edges:
+    - source: input
+      target: qc
+      kind: data
+    - source: qc
+      target: embed
+      kind: control
+    - source: embed
+      target: model
+      kind: data
+    - source: model
+      target: result
+      kind: success
+visual_review:
+  status: approved
+  reviewer: publisher-gallery-review
+  passes: 2
+  evidence: exports/fig_publisher_bilingual-preview.png
+  checks: [cjk-font, bilingual-wrap, branch-clarity, final-size-readability, accessibility]
+  remaining_defects: []

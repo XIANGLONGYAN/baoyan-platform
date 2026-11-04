@@ -1,0 +1,184 @@
+{
+  "id": "hyl-ailab/scholar-forge@350e382c2840ae8fc8f055d49b8dc38851285582:SKILL.md",
+  "repository": "hyl-ailab/scholar-forge",
+  "source_url": "https://github.com/hyl-ailab/scholar-forge/blob/350e382c2840ae8fc8f055d49b8dc38851285582/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "350e382c2840ae8fc8f055d49b8dc38851285582",
+  "retrieved_at": "2026-11-04T16:04:46.357560+00:00",
+  "source_git_blob_sha": "8ef13c710d05b494a9a51d40f4670bcec8953bfa",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:文献综述 filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "citation-formats.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "chinese-academic.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "scholar-forge",
+  "description": "End-to-end academic research and writing skill with citation integrity, venue-aware formatting, bilingual CN/EN support (GB/T 7714), and full lifecycle workflows (literature review, IMRaD, thesis, grant, peer review, rebuttal). Fetches live journal guidelines before writing. Use when writing papers, theses, proposals, LaTeX manuscripts, citations, literature reviews, reviewer responses, or any scholarly document. Triggers on 论文, 文献综述, 学位论文, arXiv, BibTeX, IMRaD, PRISMA, rebuttal, grant proposal.",
+  "sha256": "993ebcf58bc0ba2586665a3ab769def2ced0e785323ce983169b9e724069dc2d",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/hyl-ailab/scholar-forge/350e382c2840/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "ffb2e97fdb1967cd14a2852b75d6a4b499ae6ef44253956eaf917c8794e5f63e",
+      "source_git_blob_sha": "0e4a67bde96056fdabed9b06d67cad9fc6d8f01c",
+      "source_git_mode": "100644",
+      "bytes": 1083
+    },
+    {
+      "source_path": "references/chinese-academic.md",
+      "sha256": "082e5d7f7fb1a63976be073bce356faa1cf9f721c2c50ea541b92455d01f1545",
+      "source_git_blob_sha": "206ce4ec528070e6af0eecb10376bc631e257844",
+      "source_git_mode": "100644",
+      "bytes": 2312
+    },
+    {
+      "source_path": "references/citation-formats.md",
+      "sha256": "1e40920e32f88b2b5fa74bfc7fe63e2f7d3a6ddc29178628a4a471b4a5c4d200",
+      "source_git_blob_sha": "cbe13e0bea7ab405f50d3a5dd3d92b4417a80294",
+      "source_git_mode": "100644",
+      "bytes": 1319
+    },
+    {
+      "source_path": "references/integrity-protocol.md",
+      "sha256": "0243563ad4a43393357d5f9a26fc3b318b4eef3ef86aede15508965d3d9d23e0",
+      "source_git_blob_sha": "8139add8a4e099d5e1140a477ef14c0ad8491b4a",
+      "source_git_mode": "100644",
+      "bytes": 1574
+    },
+    {
+      "source_path": "references/reporting-guidelines.md",
+      "sha256": "a11c9c99b71cbf9fee9133c1556b40a2dd63457f420b3b1bcc235f061eeb8213",
+      "source_git_blob_sha": "b65ba3e47ed56bb54f658ac0864cd3ab170bc7fd",
+      "source_git_mode": "100644",
+      "bytes": 1185
+    },
+    {
+      "source_path": "references/venue-intelligence.md",
+      "sha256": "994b86c383f6a629415a105960e0d020fac552a365d3628683e92a75869bd389",
+      "source_git_blob_sha": "2e977dda47ed8db3fe484a4ac77a6daf7f73d737",
+      "source_git_mode": "100644",
+      "bytes": 1713
+    },
+    {
+      "source_path": "references/writing-quality.md",
+      "sha256": "26db20f882a76e244350e6d05f133c75e5f799599e2eddd71dee3e84bb28c0ee",
+      "source_git_blob_sha": "66e72f893029a8e55c38aa106e04e1da4172c90a",
+      "source_git_mode": "100644",
+      "bytes": 1432
+    },
+    {
+      "source_path": "scripts/check_citations.py",
+      "sha256": "7abef223c2f0a742dfb3cb422f82a9faa96340a52cff5813ef67a60985ded035",
+      "source_git_blob_sha": "9183c5c5f87b6deb927048c39035e4cd5f90904f",
+      "source_git_mode": "100644",
+      "bytes": 1595
+    },
+    {
+      "source_path": "scripts/validate_bib.py",
+      "sha256": "5eb8cb10a8d8fa0e5f45f1ed294d5d18341fa572da6868df47c1f48a2a760117",
+      "source_git_blob_sha": "b2babc554192dd4eb35c05f687fe100d396c3c36",
+      "source_git_mode": "100644",
+      "bytes": 2363
+    },
+    {
+      "source_path": "tasks/grant-proposal.md",
+      "sha256": "0dca3e06b8b9ef7691ce9ca16ae27ed9dcf74538dd8655bf028c0bcc8f1bd09c",
+      "source_git_blob_sha": "94336bf4ee81529e047f3ca18d2d6170c319d38b",
+      "source_git_mode": "100644",
+      "bytes": 1274
+    },
+    {
+      "source_path": "tasks/imrad-paper.md",
+      "sha256": "ce1e0d4f75d604ba837083afa127c540047ec4dee11646d358edebdc5ece49ea",
+      "source_git_blob_sha": "b4dc5c26a2f5c82270589527fee90a0eb148af57",
+      "source_git_mode": "100644",
+      "bytes": 1566
+    },
+    {
+      "source_path": "tasks/literature-review.md",
+      "sha256": "8decc1fc82b6d26b01ee698d955f9c34aae67d3e79313473e78c499f875d428e",
+      "source_git_blob_sha": "46c606b94849fa00cedd53de4e7cb232eb3fdfcf",
+      "source_git_mode": "100644",
+      "bytes": 1469
+    },
+    {
+      "source_path": "tasks/material-integration.md",
+      "sha256": "268aa2ed268e42fb5b8d969043eec48caf05a06a0fe700d34e19db7fcec24126",
+      "source_git_blob_sha": "d637f5973204ec7fa51c7a28d6062a955f46004f",
+      "source_git_mode": "100644",
+      "bytes": 1247
+    },
+    {
+      "source_path": "tasks/peer-review.md",
+      "sha256": "e304eca0c3c74cf046528a7acaaf519df9101c9ecafaa23c14bb16ce2ff45688",
+      "source_git_blob_sha": "bee2f0de0998c3757473e6dca715d57456c3e622",
+      "source_git_mode": "100644",
+      "bytes": 1089
+    },
+    {
+      "source_path": "tasks/revision-rebuttal.md",
+      "sha256": "d51fab8a424dfdf062d3dd746631120e83713edea8c9e33038422b7befe23e78",
+      "source_git_blob_sha": "e841143feb6be1b1fb0de117396fae7798f950e3",
+      "source_git_mode": "100644",
+      "bytes": 1174
+    },
+    {
+      "source_path": "tasks/thesis.md",
+      "sha256": "c14061b4b237d3e721a1c69c4839220ced3f20b1ecf9f0ccfd4f011dc40be1f5",
+      "source_git_blob_sha": "e00cf3996eba0a22a5e261a65904f0dc40f6a76b",
+      "source_git_mode": "100644",
+      "bytes": 1375
+    },
+    {
+      "source_path": "templates/claim-evidence-map.md",
+      "sha256": "b735b8142360c4533378d7ca130966d89ffecf81b9f3c970b529c390b6ef8627",
+      "source_git_blob_sha": "15f1d6875f6806e05ae5fd573faef2109e36771e",
+      "source_git_mode": "100644",
+      "bytes": 687
+    },
+    {
+      "source_path": "templates/gb7714-thesis.tex",
+      "sha256": "6f2c0cd353b8d0e63042c0d2500d66f2a60696fd9d0234ef0647dfd35bf91347",
+      "source_git_blob_sha": "750dab14ee418aa81495e994d11304309cc3d681",
+      "source_git_mode": "100644",
+      "bytes": 1205
+    },
+    {
+      "source_path": "templates/ieee-conference.tex",
+      "sha256": "de4fcfb1cfe649e2002bdab868b579344976bef25d5b33a1f9e15e4eedb28c94",
+      "source_git_blob_sha": "3b09e23ad55936eb9051f3f295ff7444e99756d8",
+      "source_git_mode": "100644",
+      "bytes": 933
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

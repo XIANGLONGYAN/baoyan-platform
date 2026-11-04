@@ -1,0 +1,136 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/workflow-builder/skills/workflow-builder/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/workflow-builder/skills/workflow-builder/SKILL.md",
+  "source_path": "engineering/workflow-builder/skills/workflow-builder/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:49:04.578806+00:00",
+  "source_git_blob_sha": "a6c17ba45f4e0afcf78e84ef31a910ffc3f8201b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "workflow-builder",
+  "description": "Use when writing or running a Claude Code Workflow-tool script (.js in .claude/workflows/) for fan-out, pipeline, loop or judge-panel sub-agents. Gathers intent with workflow_intake.py, scaffolds with scaffold_workflow.py and validates with validate_workflow.py.",
+  "sha256": "85a36aed1235128e7fc035872b18586b1e6712480bd9a8065432779bb261a2fa",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/workflow-builder/skills/workflow-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/README.md",
+      "sha256": "5a9a7d711f99fe6440270f4e6b0381f4b57a1aa9eb1e9b443fc6948bb6756a33",
+      "source_git_blob_sha": "ac66030a79b9cbba3ad7639f562e47929a07d85a",
+      "source_git_mode": "100644",
+      "bytes": 1468
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/assets/examples/pr-triage.js",
+      "sha256": "1d6d42be7bc379a21322cb390eb46bc579c1cdc0ab00d0106146ea3a706ddb15",
+      "source_git_blob_sha": "23eb189bbda8b972400d26405a834425d857df85",
+      "source_git_mode": "100644",
+      "bytes": 3610
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/assets/templates/fan-out.js",
+      "sha256": "bc7b93ae54b0342d92a36eb253175e14ad87cb8fbbc0efebf62638b1936ad48b",
+      "source_git_blob_sha": "2d0730601c9ffd62b365404bec50589a7040e2f1",
+      "source_git_mode": "100644",
+      "bytes": 1127
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/assets/templates/loop-until-budget.js",
+      "sha256": "7b3eb2ac96b298d5bd859c9ae6112f35ac24db2911e259b87561752b67cf5cf1",
+      "source_git_blob_sha": "63e1761ec2ea7cf3e7d77491d811b8920e4ff927",
+      "source_git_mode": "100644",
+      "bytes": 1203
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/assets/templates/pipeline.js",
+      "sha256": "a5ed9ce0358235dd254fd7b0633139790f3491076bc540c11898c45ab0d63810",
+      "source_git_blob_sha": "7d0e7b0abf6427d45b0be951ed6669a0cddb9466",
+      "source_git_mode": "100644",
+      "bytes": 1250
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/expected_outputs/intake_pr_review.json",
+      "sha256": "57fca8290a7023b2c2d9c80066274e76371f31eb02a067a707c199612c4f02fe",
+      "source_git_blob_sha": "2a32f4f31bfa8bfb73731ba3bc0cbf98e1e3a8e3",
+      "source_git_mode": "100644",
+      "bytes": 1206
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/expected_outputs/scaffold_pipeline.js",
+      "sha256": "5e966a18a37013ba6b11c270b3f0c9370f5e36367908632719a11225cf157381",
+      "source_git_blob_sha": "66db1cf4f690920f5d9509562d94e40f1bf4f6d3",
+      "source_git_mode": "100644",
+      "bytes": 1233
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/expected_outputs/validate_sample.txt",
+      "sha256": "dcfc79dae476a526e0744e92116f9cd768c1c9b8620c1660decefec1fbd272f9",
+      "source_git_blob_sha": "77078ecf70307e9d307a0e032b0a4fb350c3c05a",
+      "source_git_mode": "100644",
+      "bytes": 555
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/references/api_reference.md",
+      "sha256": "d82207d0f7d39a62ad5b5e5238d5e9753246beb5a16f08aca8dd973547ca87e8",
+      "source_git_blob_sha": "2c6d5b3fd6e3d808537015fd5d8fa42d42086609",
+      "source_git_mode": "100644",
+      "bytes": 6413
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/references/decision_and_intake_guide.md",
+      "sha256": "2892ef768fc0cf9b988bca7aa6ed4b9589d4b5caeb9b0330716f8f5425706f9a",
+      "source_git_blob_sha": "88419f44bfd9c51809fb2b58e489cc61244fa7a3",
+      "source_git_mode": "100644",
+      "bytes": 5948
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/references/orchestration_patterns.md",
+      "sha256": "02bfcd3c1f0fbb5f565e40f3c0a1594f98104fe38fae899603aab494ded42fed",
+      "source_git_blob_sha": "c085713e515aee95f79beccc76ad4c7d43a7fa5c",
+      "source_git_mode": "100644",
+      "bytes": 5522
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/scripts/scaffold_workflow.py",
+      "sha256": "add0ab9759348a35838cf5e23a12de43ad487ca01a0afdb6e6d030427e323165",
+      "source_git_blob_sha": "3d67781500f63c44224eaf7e8fb482058b517df1",
+      "source_git_mode": "100644",
+      "bytes": 6816
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/scripts/validate_workflow.py",
+      "sha256": "feb8c8d226e48b6da4c6328cd223838696a2b8e0e4326bb77a0cde80044ba613",
+      "source_git_blob_sha": "772b6582a19d190f51cf56abec1d8672176cb9b9",
+      "source_git_mode": "100644",
+      "bytes": 10940
+    },
+    {
+      "source_path": "engineering/workflow-builder/skills/workflow-builder/scripts/workflow_intake.py",
+      "sha256": "2b2de2051870973e2cb424afe799d72e6cafe94f92d5db5f625784d9dac94c4a",
+      "source_git_blob_sha": "a0116f681740b1d427801407deef5c2ce80050c9",
+      "source_git_mode": "100644",
+      "bytes": 10485
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

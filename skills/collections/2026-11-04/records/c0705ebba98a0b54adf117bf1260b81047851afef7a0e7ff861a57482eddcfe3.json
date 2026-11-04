@@ -1,0 +1,629 @@
+{
+  "id": "MiniMax-AI/minimax-code@3c21163c85a9684030cb147bfef48c6284fa3c46:packages/local-runtime/assets/skills/pdf/SKILL.md",
+  "repository": "MiniMax-AI/minimax-code",
+  "source_url": "https://github.com/MiniMax-AI/minimax-code/blob/3c21163c85a9684030cb147bfef48c6284fa3c46/packages/local-runtime/assets/skills/pdf/SKILL.md",
+  "source_path": "packages/local-runtime/assets/skills/pdf/SKILL.md",
+  "source_commit": "3c21163c85a9684030cb147bfef48c6284fa3c46",
+  "retrieved_at": "2026-11-04T15:59:36.645946+00:00",
+  "source_git_blob_sha": "cff3d8c1da91fb13a478627ee6c43e9f53faecc8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2172,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf",
+  "description": "Unified PDF skill — generate, reformat, fill, and read PDFs. Covers: text-to-PDF (reports, resumes, proposals, 可视化报告), LaTeX thesis, Markdown→PDF conversion, PDF form filling, and PDF reading/extraction/OCR. Trigger on any task with PDF as primary input or output. Not for DOCX or PPT.",
+  "sha256": "3ce4de4609d405b1f8aeb3047359524319a0e6740bbd72f7810617259b8aeae1",
+  "candidate_categories": [
+    "profile",
+    "resume",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/MiniMax-AI/minimax-code/3c21163c85a9/packages/local-runtime/assets/skills/pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/.gitignore",
+      "sha256": "ac2de72f51a815d5d4c3b2c16f8aa800a4c817c4b4f5e054218e300c661b47fa",
+      "source_git_blob_sha": "3bbe7b6f921890134bd22373cfdd89e91d5e788f",
+      "source_git_mode": "100644",
+      "bytes": 25
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/advanced-reference.md",
+      "sha256": "79c7e20eabf41aebe31a64c8a032861d14b878a9a6224e7329e5676b001f3ce9",
+      "source_git_blob_sha": "17fb9066b3c01b6b93742617d82c8b457b2c8448",
+      "source_git_mode": "100644",
+      "bytes": 22016
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/ai-voice-cloning-regulatory-report-case.md",
+      "sha256": "255df2c269df0f28a305bc517e412220f766f11332410c650f13a48ecd75ef24",
+      "source_git_blob_sha": "8ec8e9d74d1c2e6821fcb7b5f0d6dd6ae641ce72",
+      "source_git_mode": "100644",
+      "bytes": 15398
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/annual-report-financial-digest-latex-case.md",
+      "sha256": "b2b6df8d179cdb9bc1caff3fc28d9abc034da23ca0b1b81696bce28c5ce82f4b",
+      "source_git_blob_sha": "1a5e4ca021e6cdfb9b08cde489e85733952ceab6",
+      "source_git_mode": "100644",
+      "bytes": 10674
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/create-guide.md",
+      "sha256": "63d5815eba8aaa3f3566d6d5407ac93f04aeed9fc8a66ac8de49eaad03e68e07",
+      "source_git_blob_sha": "23254ebbff9ad8244ccf8a6f4f890f3f0ab55b4f",
+      "source_git_mode": "100644",
+      "bytes": 15903
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/design-guide.md",
+      "sha256": "9fede09ba61f9dc5529cdf51c4e199d5cbefd20da15a31c8e7fd99b418c1e48c",
+      "source_git_blob_sha": "c6bdfdd87a60c85b9ea4a30966ab9ccedc00ca39",
+      "source_git_mode": "100644",
+      "bytes": 9589
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/docx-contract-roundtrip-professional-case.md",
+      "sha256": "ea94d9c209ac4d92f4677a33b23725a4fe541dce616d48cc165131340c26fe32",
+      "source_git_blob_sha": "6ca50eff2b9bdbe7f9e31dd8ff917f6475d32c9f",
+      "source_git_mode": "100644",
+      "bytes": 17206
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/email-translation-goldman-two-sessions-case.md",
+      "sha256": "c56c59c98fc1701cc086e0dfcd6d00ceedc112e676eedc705377b813eaff5325",
+      "source_git_blob_sha": "b015bbc63f97138864c0b5e8b5613b75f8b3f071",
+      "source_git_mode": "100644",
+      "bytes": 14183
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/forms-guide.md",
+      "sha256": "154076abda96d12c442765e55d0ab94886a4d7eacfa6e285206c659beffdf8de",
+      "source_git_blob_sha": "e2de4afa05abb93f1e5db4c8276de9c50870302a",
+      "source_git_mode": "100644",
+      "bytes": 15883
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/html-pdf-spec.md",
+      "sha256": "533d2b46aaa2a40ee30cc742e44afc30a5229bfccc7cee823c58cb7ad1ea8187",
+      "source_git_blob_sha": "897084142c4a28a1e2791a19ed9afac09c3ac1d0",
+      "source_git_mode": "100644",
+      "bytes": 23245
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/italy-schengen-visa-acroform-case.md",
+      "sha256": "fe4e366d9ba617041086331b741040927edb44fa122f0773d0004ee0738192cb",
+      "source_git_blob_sha": "55891d5c663fb5e24ec342c41c7143313787b44a",
+      "source_git_mode": "100644",
+      "bytes": 1854
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/latex-academic-thesis-guide.md",
+      "sha256": "1baa3aebb913d3a9831cbfa3c895ddccebdf97a5918fcb8f5b6c9249cdba623b",
+      "source_git_blob_sha": "8611b4bd67370cc2658ce5c89fdd626772559f5a",
+      "source_git_mode": "100644",
+      "bytes": 9408
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/latex-technical-book-guide.md",
+      "sha256": "db1cbad472258ea2a43935a24ae03785a0fc0a7a0cf93249a9ab8cd2e6b399e0",
+      "source_git_blob_sha": "68990546ca9dd36b48330af44c81520375907d39",
+      "source_git_mode": "100644",
+      "bytes": 4558
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/markdown-static-academic-data-viz-case.md",
+      "sha256": "a7cdcdb110b3fa6dab7217344e294fe312369ba686f441967885ea0861a63469",
+      "source_git_blob_sha": "c4deabc941480c6e7728f770ca7a311c1ae9af4d",
+      "source_git_mode": "100644",
+      "bytes": 12993
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/pitfalls-index.md",
+      "sha256": "facbdf70a5bcac02bcc38dc1d7494e562300097faae73e1b9b4291abf6097fad",
+      "source_git_blob_sha": "184d7f6c06524d6237e2f30558deff3cfdc08c5d",
+      "source_git_mode": "100644",
+      "bytes": 34702
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/read-guide.md",
+      "sha256": "621612d6849032ec8c1beb391df34f7e90495305336e775394b40d072a3a77f5",
+      "source_git_blob_sha": "cd45b672be8cd2106acab6af7951292613d3bc0f",
+      "source_git_mode": "100644",
+      "bytes": 26402
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/reformat-guide.md",
+      "sha256": "af2357e2ed79e466d6f8df21949d6b8ee4b146611861051c799c104d50437b2d",
+      "source_git_blob_sha": "dfec169a9ce258951af366b61e5303b61118741a",
+      "source_git_mode": "100644",
+      "bytes": 9197
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/skill-readme-archive.md",
+      "sha256": "8ba7c75900b5a848bc2a18f45af53ed11bb715bc6dbd3d09265206ea6a1e522c",
+      "source_git_blob_sha": "b19211cd5ce0f5756e26c76a2faa3a577024bf17",
+      "source_git_mode": "100644",
+      "bytes": 8420
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/troubleshooting.md",
+      "sha256": "f8b72be22c2ceeb704f616b59b220a8f25f9ad58b418028ea66c9a9e7df5ac26",
+      "source_git_blob_sha": "314dd8f988f751f61398ec67cb78efcc1994e6da",
+      "source_git_mode": "100644",
+      "bytes": 7769
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/docs/vision-guide.md",
+      "sha256": "ed697b9b0939cb915c7e4381b43f59bfb76aee7ed63e1b44a1d48ebedb88541d",
+      "source_git_blob_sha": "ec032630e8a0dea67bf072837e6e8e290a9cc45b",
+      "source_git_mode": "100644",
+      "bytes": 10413
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/_pdf_read_lib.py",
+      "sha256": "c1c447f3e7db8ac3df39577ec29d53dfe488da9cf18b399e2201c93ba835d311",
+      "source_git_blob_sha": "a5f956d298524e03dfb258856dee6339b9baef57",
+      "source_git_mode": "100644",
+      "bytes": 9163
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/fill/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/fill/acroform_apply.py",
+      "sha256": "30f347feac06af7e492a9d9af809b6ebcdaefb5d5f365255604c11f70cc80027",
+      "source_git_blob_sha": "8b95e69720ff4811c2cedaf200d2e06eb63f42b6",
+      "source_git_mode": "100644",
+      "bytes": 4558
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/fill/overlay_apply.py",
+      "sha256": "f557315b2555352d2e65893f4d7ad9c0b6ded89fb0fb07af43207177272edc3f",
+      "source_git_blob_sha": "1b4f390f108208ed1d42492212c17e7b853e180f",
+      "source_git_mode": "100644",
+      "bytes": 3342
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/lib/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/lib/acroform_io.py",
+      "sha256": "f5fe971d3d7a6ee0cf70910a5c54db25c0ba260c9840a42b8de518d54cfc1c44",
+      "source_git_blob_sha": "dd813caa3f4f2a593e05de5b3dcc7ae92f517df0",
+      "source_git_mode": "100644",
+      "bytes": 6376
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/lib/cli_utils.py",
+      "sha256": "3a8e4b4a548b6f1013836e544910dce3607fd891639faa4796c4c873f36f4648",
+      "source_git_blob_sha": "998ccabe362689a921e9ca4c27490734240ea54c",
+      "source_git_mode": "100644",
+      "bytes": 1339
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/lib/geometry.py",
+      "sha256": "0c7f815537aea3fc832598d5b77b75bb715343aa1cfec60fcdb197f80b32ce61",
+      "source_git_blob_sha": "f10655b7b1f22bf7800d0fe2b46c112310ea31da",
+      "source_git_mode": "100644",
+      "bytes": 2488
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/make.sh",
+      "sha256": "b35802d22d3497e9a80f1b56fc261a019d34071932a2e7956be68854ae48520a",
+      "source_git_blob_sha": "9046dabb84961d5161a00e458f1c0dde0739c911",
+      "source_git_mode": "100644",
+      "bytes": 16066
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/merge.py",
+      "sha256": "fa9348007a40382e4e20d0864e702d25dc5671ba2d2716b10868b39a524de614",
+      "source_git_blob_sha": "1df19e788c42ca91ef758cf0633673b64310e6e0",
+      "source_git_mode": "100644",
+      "bytes": 3742
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/pdf_inspect/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/pdf_inspect/acroform_inspect.py",
+      "sha256": "0da0ec1189a4a27ffb9c5c639186ef2ccb3de72573a4942223cc7f42018742f4",
+      "source_git_blob_sha": "0a8e2e64aa6265b6059c851d8429bee306532163",
+      "source_git_mode": "100644",
+      "bytes": 1584
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/pdf_inspect/acroform_probe.py",
+      "sha256": "2953eba80df8f08a6fc8a0bb64a0dc13004f41345d4ff6eaf737b2edc4cce961",
+      "source_git_blob_sha": "da26a29895616552527a0be2f0b2f691f1a27e77",
+      "source_git_mode": "100644",
+      "bytes": 1733
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/pdf_inspect/layout_scan.py",
+      "sha256": "e8bde17719410769370944c15f7c26507d0a965b6557fac9763b501dbbdce086",
+      "source_git_blob_sha": "8c834f85678b7083ab33b98e92e26b4a37218672",
+      "source_git_mode": "100644",
+      "bytes": 5690
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/read_pdf_vision.py",
+      "sha256": "2e4cc12952f345c7d73fa48d30707f81b2e4a66af7c720ea272c0c44080fa530",
+      "source_git_blob_sha": "817e1093f6851f578d3b908dc09a6ae5df0313d6",
+      "source_git_mode": "100755",
+      "bytes": 16896
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/reformat_parse.py",
+      "sha256": "805c1452d7bc66f934512e63a0b30c683b59036485b2bfb8fa5e600e3112054d",
+      "source_git_blob_sha": "27aa2f9dd8b7c694a07f5e4541d106a8529018f0",
+      "source_git_mode": "100644",
+      "bytes": 7127
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/render/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/render/overlay_preview.py",
+      "sha256": "320cd502203a846236a17d8a4508786dc7b387dc1f308988e569c1fda5e36dfb",
+      "source_git_blob_sha": "1b1ea7db01e54361f1c2235ffda292133f8bcd6f",
+      "source_git_mode": "100644",
+      "bytes": 2427
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/render/page_rasterize.py",
+      "sha256": "ead468d88686b0d0220363f83026bd1cf3872882cdc894a43e822c60520520b6",
+      "source_git_blob_sha": "d7afe4a11fa5284397703610c0f0576e0e6b6c18",
+      "source_git_mode": "100644",
+      "bytes": 2442
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/render_html.cjs",
+      "sha256": "720c73bad28d3389f5ab879a62a81d1e45bcff0ff3c00a4694b8776bf547ad70",
+      "source_git_blob_sha": "28dd72b9e044fa28bf4a09bde50f52b4d2bb2c94",
+      "source_git_mode": "100644",
+      "bytes": 7220
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/validate/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/scripts/validate/geometry_lint.py",
+      "sha256": "222654bc4dd9c637805febd6461d1b5a8d93c4bfe17e7bf7579bacad6ae55524",
+      "source_git_blob_sha": "c2fcb46a22a0833c54f5c59d9e933e7e97860f14",
+      "source_git_mode": "100644",
+      "bytes": 3989
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/INDEX.md",
+      "sha256": "678a3b13ac1a65ff944ff33f9242d698129a3c008d38200e4f90f401ca8fc07c",
+      "source_git_blob_sha": "e0a0138322d51d1d451fb5fa25a0b4c024d81797",
+      "source_git_mode": "100644",
+      "bytes": 11192
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/bilingual-menu-premium/README.md",
+      "sha256": "1a915b71fb6d436586a53bab63d4320c197df70ec315ba8b3516f1549b8ec219",
+      "source_git_blob_sha": "c8a8d29e07198c98b243ceca6766fe42e92e1c90",
+      "source_git_mode": "100644",
+      "bytes": 8503
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/bilingual-menu-premium/skeleton.html",
+      "sha256": "a801dd4703e3bcfbc645062586023473051645bb1d86b5307cb8fa5e6833eadc",
+      "source_git_blob_sha": "aaea3792cf0f0a1279b5001e887402decd3f1759",
+      "source_git_mode": "100644",
+      "bytes": 13256
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/brand-guide-2page/README.md",
+      "sha256": "c327a3cb0c2f8505bb4f86059b3419a596c3b202e5370d283094e0fb51e1733f",
+      "source_git_blob_sha": "489cdca8aed6d388e5fe62cf8847df85e1bf9a32",
+      "source_git_mode": "100644",
+      "bytes": 6739
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/brand-guide-2page/cases/minimax-web-brand-guide/README.md",
+      "sha256": "88dabcc5b07d787e8493ea9a4a2404446796556295b15c7aa2aeaef2713b3c72",
+      "source_git_blob_sha": "00a6710edc1358455af15fa9a6663aefdc6e9666",
+      "source_git_mode": "100644",
+      "bytes": 8345
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/brand-guide-2page/cases/minimax-web-brand-guide/source.html",
+      "sha256": "69b7597bbdcc19976b66c1b6b3a0730902c5ae281e168dfa1543f02ed0441f1f",
+      "source_git_blob_sha": "9aed660bc0c48a9ef22376c789cfbe630e7c221c",
+      "source_git_mode": "100644",
+      "bytes": 28076
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/brand-guide-2page/skeleton.html",
+      "sha256": "8c78e6224912ac0267c7bb0429a80d582259287280773ee7d6cfd9dfd2a1cb2d",
+      "source_git_blob_sha": "fc957b45f93e64ebbc1ee729094c7d0753dfc2ac",
+      "source_git_mode": "100644",
+      "bytes": 10586
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/data-viz-report/README.md",
+      "sha256": "827e04fba772d49215f58de4194d18118927291c485af8ed6874756c663b002f",
+      "source_git_blob_sha": "42e87046218b40b7493ce0a8521c5f45c26aa54f",
+      "source_git_mode": "100644",
+      "bytes": 11701
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/data-viz-report/cases/annual-report-financial-digest-latex/README.md",
+      "sha256": "aabc5c21c645a80de49c42b8e1fe535d9614cce904634047c7487724722b07d7",
+      "source_git_blob_sha": "7556c2e05e75db6b9e49707b4f3d92f2b7519e1f",
+      "source_git_mode": "100644",
+      "bytes": 471
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/data-viz-report/cases/annual-report-financial-digest-latex/build_charts.py",
+      "sha256": "de72ef613c1b0732a640d4a0e7a44e39091e7b83119feb1900df03b8218d2fbd",
+      "source_git_blob_sha": "3d081aa0e8ebb81f1d973fb4d051bfe8d188cc6c",
+      "source_git_mode": "100644",
+      "bytes": 25083
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/data-viz-report/cases/annual-report-financial-digest-latex/source.tex",
+      "sha256": "6b8bb0a5d4005e1b5a1a523d41e2ae8782d92ef9381914800e0993ef8a51f131",
+      "source_git_blob_sha": "094bf56d92b37fe14085660dca1386ee99934309",
+      "source_git_mode": "100644",
+      "bytes": 8518
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/data-viz-report/cases/apple-m-ai-static-academic/assets/fig_1_1_table_1_1_specs.png",
+      "sha256": "edd0e1f19fadd2872bf37cf306e27c9c97955956208f06063f17525532215c4f",
+      "source_git_blob_sha": "864cab3859d238700645e21c46ea4a1e3918e09f",
+      "source_git_mode": "100644",
+      "bytes": 241196
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/data-viz-report/cases/apple-m-ai-static-academic/assets/fig_1_2_table_1_2_geekbench.png",
+      "sha256": "ea45c711e401d0be88d6c60a14c27a3404f91a058ab65cdb3b30d629425c49a3",
+      "source_git_blob_sha": "c6cb4125794cb1ca7849b960acd794476c30720d",
+      "source_git_mode": "100644",
+      "bytes": 178044
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/data-viz-report/cases/apple-m-ai-static-academic/assets/fig_1_3_mmax_generation.png",
+      "sha256": "b723158e3580ca43eb45101926f5f1e8e03d1d8b2409c6beee9bcddbb1261567",
+      "source_git_blob_sha": "a793d6224e9ee4d92bc8baac89233a69e5e64bbe",
+      "source_git_mode": "100644",
+      "bytes": 157777
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/data-viz-report/cases/apple-m-ai-static-academic/source.html",
+      "sha256": "4ed72226b8fca7cceb0747f5c5c3def4b960986d63354bac1ede80722eb24441",
+      "source_git_blob_sha": "28e684044c51f31dbdcf148573a67bac7eadc6be",
+      "source_git_mode": "100644",
+      "bytes": 39109
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/data-viz-report/skeleton.html",
+      "sha256": "a59a2d34330df75e9aac61d49afdf925d221bda80b420821d27ad6a03ec206c5",
+      "source_git_blob_sha": "b8f80b3b0bdeb86a327b27776eb11ad309b8a399",
+      "source_git_mode": "100644",
+      "bytes": 39468
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/form-fill-acroform/README.md",
+      "sha256": "cc46cd89fab390abbffa48653f1f6bbe67b3b755bb19b2ee031c6dbd01ee32af",
+      "source_git_blob_sha": "92429bfdd06de54ce3f6e859d4da78bba725fad1",
+      "source_git_mode": "100644",
+      "bytes": 10412
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/form-fill-acroform/cases/italy-schengen-visa-example/USER-FINAL-SUMMARY.template.md",
+      "sha256": "06b53ddbfdabfea970c0a5a9f4eb8aaf0543eb0161df970105150d1231f68d51",
+      "source_git_blob_sha": "1ec4a874b9ff84d1e18bc4a6679c97a498ac6a97",
+      "source_git_mode": "100644",
+      "bytes": 2070
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/form-fill-acroform/cases/italy-schengen-visa-example/extract_pdfs_key_info.py",
+      "sha256": "66573bb6c7f89cff52584340c3036d04f8596c2de0befdf1b2b4d3e123d35dac",
+      "source_git_blob_sha": "e26dddca64e73320fd102665cce66d41c9ef03d2",
+      "source_git_mode": "100755",
+      "bytes": 2987
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/form-fill-acroform/cases/italy-schengen-visa-example/field_values.case.json",
+      "sha256": "3dfa744a2f898de9462a890f50792fa4b7d77dd9f395c29b4de0f8920b7989a0",
+      "source_git_blob_sha": "b6260ef7343207e73f61cc8f9a525095070ca01c",
+      "source_git_mode": "100644",
+      "bytes": 7591
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/form-fill-acroform/field_values.template.json",
+      "sha256": "22cd44f4931e587d392bb596f942d6783fdddf965b23b37975096fd4a9f84810",
+      "source_git_blob_sha": "959d6aecc2029d141ab4a572c57f3e33a9b75c80",
+      "source_git_mode": "100644",
+      "bytes": 4437
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/latex-academic-thesis/README.md",
+      "sha256": "52f2a0d36dbaed4be6f22cf9d568dd48c6c7ccf10be522c68049c6fb4837bc1e",
+      "source_git_blob_sha": "c6889d1a8a8c04e62f8bb5512609c3ae28cc1c63",
+      "source_git_mode": "100644",
+      "bytes": 4853
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/latex-academic-thesis/source.tex",
+      "sha256": "16b6f74a0e32d71f4c5c5aab0d652e67246e1aecc9fd4ddb4e46bf6a0e4e1028",
+      "source_git_blob_sha": "2e6b27bd648ea18e954764b9559d1b5a708bbc62",
+      "source_git_mode": "100644",
+      "bytes": 11527
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/latex-technical-book/README.md",
+      "sha256": "feb8d6e86c8342557a5d484fb1ebf21fdda2d7e7adf8073225d441a3d9879177",
+      "source_git_blob_sha": "85b5636c9ced080c87f53634dca0575aafcffea4",
+      "source_git_mode": "100644",
+      "bytes": 5241
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/latex-technical-book/README.template-source.md",
+      "sha256": "f89e9756f3d420b620158f417b864559165e173bc3c3fb2e9ff8740df74600a1",
+      "source_git_blob_sha": "9353c5a5b3f729df91870dc62c5d298f63742be7",
+      "source_git_mode": "100644",
+      "bytes": 2051
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/latex-technical-book/source.tex",
+      "sha256": "20e7dc52f00e8dde0d30d4203647cd09f5fe83d76064b9c5c8333c3869c57f5a",
+      "source_git_blob_sha": "0eae6246f9c3d0c86704b390dd38b88da9b9805e",
+      "source_git_mode": "100644",
+      "bytes": 17073
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/multi-article-aggregator/README.md",
+      "sha256": "6e8ec78e52f291e1d1a2544b64aeb90dfa6e3a34c43d29d2fd9ee2700d1c1c6d",
+      "source_git_blob_sha": "7eefccd5c5c1680ac2ad9a75cb5b337ae4e54eae",
+      "source_git_mode": "100644",
+      "bytes": 6930
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/multi-article-aggregator/pipeline.md",
+      "sha256": "0bc5aa3adb4160c069a03934485f9fdeb4d9bb37d036dbb2551e01b53b0b0feb",
+      "source_git_blob_sha": "67644067a8d3a0bd4c69c213c982d657f791a271",
+      "source_git_mode": "100644",
+      "bytes": 6687
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/multilang-research-report/README.md",
+      "sha256": "88dbe73c3c76572e71481861b647a34c3d4ab0aeb18467f925c36baffb16d1d9",
+      "source_git_blob_sha": "85ce263358fe464055041ce80f3c00f8fc2bd7f2",
+      "source_git_mode": "100644",
+      "bytes": 6746
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/multilang-research-report/cases/ai-voice-cloning-regulatory/source.html",
+      "sha256": "02bc18f9dd084b8d97b31bd12de11e727bd685d07dba2fab66fde1b1e5f977a1",
+      "source_git_blob_sha": "fb5bd38e8b84ef5eb2ffd7fbdc068ddd66b592bd",
+      "source_git_mode": "100644",
+      "bytes": 45786
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/multilang-research-report/skeleton.html",
+      "sha256": "81a48d79733255e829ccf55ace40982e6f97f6866486fafc124cec54c7822dc7",
+      "source_git_blob_sha": "5909d5e8a651fe54698f9afff0c5570bd5a272a1",
+      "source_git_mode": "100644",
+      "bytes": 7962
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/reformat-default/README.md",
+      "sha256": "c498d46a8962835fc08fa8a0ad5eb2cb8f2d72b3e029edfec470344e755a75e1",
+      "source_git_blob_sha": "12cdeeee41828f60be51e6511049ef0ec82525bd",
+      "source_git_mode": "100644",
+      "bytes": 5605
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/reformat-default/cases/pku-contract-roundtrip/docx_engine.py",
+      "sha256": "cb7d025ce169f5fe06489c57ef5f261928d5613ef1fbb29659ed209b2e37c3c5",
+      "source_git_blob_sha": "e2759f828f1e17eaa15e538eb6b00aa04e2083be",
+      "source_git_mode": "100755",
+      "bytes": 3727
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/reformat-default/cases/pku-contract-roundtrip/source.html",
+      "sha256": "cc305735e96ca19cf793b762038a36d23b5da5bcacf471bf646be6902249045f",
+      "source_git_blob_sha": "f31feab9b0f10081f68dedd9e1603199f32a036b",
+      "source_git_mode": "100644",
+      "bytes": 17518
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/reformat-default/cases/pku-contract-roundtrip/source.md",
+      "sha256": "080aba53e3ddc23b14f66366610db2887ce2dd078741e21c8316ff24ba504e40",
+      "source_git_blob_sha": "cad387824f15c67c7d68db5df7ceeb8255963288",
+      "source_git_mode": "100644",
+      "bytes": 14790
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/reformat-default/skeleton.html",
+      "sha256": "1fa4725aa5bbb38a76b7ac7b03c9e7f4df4f5b48c6b1bec5236f9f8fbb6fe5be",
+      "source_git_blob_sha": "c2c4af0580bbd287c3b666b55656c6d4e9456cce",
+      "source_git_mode": "100644",
+      "bytes": 7710
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/translate-preserve-layout/README.md",
+      "sha256": "260373946d16ef2c2a3e27825490bbb5f7586b219cf8565bf1ea3208966ddcf2",
+      "source_git_blob_sha": "4bb8fe44e1205e1ca3be63afdf5637a2b4d40203",
+      "source_git_mode": "100644",
+      "bytes": 7757
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/translate-preserve-layout/cases/goldman-china-two-sessions-cn.html",
+      "sha256": "dc2b5772302a86ffb76a7f8a53d4f1b367cd8f0a27345f634907698b225d6f98",
+      "source_git_blob_sha": "f8cfb09308a7369d55b8c2b74d0cbde0d5771624",
+      "source_git_mode": "100644",
+      "bytes": 85525
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/translate-preserve-layout/skeleton.html",
+      "sha256": "38f4a92811b6baca2932f101993680341adc576797ee9b78ec7baa9d2a81ea1a",
+      "source_git_blob_sha": "6b52c45bc56a7e2b3ac0fc2d3f265c6b096655e2",
+      "source_git_mode": "100644",
+      "bytes": 4498
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/pdf/templates/translate-preserve-layout/terminology.template.json",
+      "sha256": "71ec83e653cea9fcc65dbad396a886d61eb7a50f011a63d9b943bcaa78ce28e8",
+      "source_git_blob_sha": "e4a2d4bb7f004ee5a35ec8852a183b76ab46645a",
+      "source_git_mode": "100644",
+      "bytes": 2008
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/docs/superstore-multiformat-conversion-case.md",
+      "sha256": "b7606b3f540a46dfd5a605e5b09689a96c580f6caf5ce5faab05867883d9300a",
+      "source_git_blob_sha": "555f268204821a5652b5d23f5c6ec4c31be3a01d",
+      "source_git_mode": "100644",
+      "bytes": 18099
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

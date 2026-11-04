@@ -1,0 +1,89 @@
+{
+  "id": "Nero1688/claude-academic-skills@f05579525cc7d2daaa61608e101499f291a72c1c:skills/academic-deck-animator/SKILL.md",
+  "repository": "Nero1688/claude-academic-skills",
+  "source_url": "https://github.com/Nero1688/claude-academic-skills/blob/f05579525cc7d2daaa61608e101499f291a72c1c/skills/academic-deck-animator/SKILL.md",
+  "source_path": "skills/academic-deck-animator/SKILL.md",
+  "source_commit": "f05579525cc7d2daaa61608e101499f291a72c1c",
+  "retrieved_at": "2026-11-04T15:42:24.919145+00:00",
+  "source_git_blob_sha": "3642fbe27d093643cea7da89d77d7b518fa1e861",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "skills.sh:expansion-2:planning:deadline tracker",
+    "skills.sh:expansion-2:planning:申请时间线"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-deck-animator",
+  "description": "學術簡報動畫引擎:以 slides_content.json 統一規格驅動的雙引擎動態簡報產生器。引擎A html-canvas 產出自包含 HTML 簡報+Canvas 粒子特效(particle-burst、drift-field、network-lines,僅限封面/章節頁);引擎B native-pptx 產出原生 PowerPoint 檔+真正的物件進場動畫(appear/fade/wipe/fly-in,依 entry_order 與 delay_ms 排時序),另有 split 拆頁模式把逐步動畫拆成連續頁面、轉 PDF 排版不重疊。內建學術動畫克制原則(動畫服務論證,不做裝飾)。何時用:口試簡報、研討會報告、演講簡報要加動畫或動態效果、要粒子特效開場、要逐步揭示研究架構/模型/論證、要把動畫簡報轉成 PDF 講義時。觸發詞:PPT動畫、簡報動畫、動態簡報、動效、粒子特效、particle、canvas 簡報、進場動畫、飛入、淡入、逐步顯示、逐條出現、動畫拆頁、slides_content.json、簡報轉場。與 academic-pptx 劃界:那個管簡報「內容與結構」的學術決策(說什麼、怎麼編排),本 skill 管「動效實作」(怎麼動起來);先用那個定內容,再用本 skill 上動畫。與 academic-slides 劃界:那個做 Beamer 風靜態 HTML 主題與數學排版,本 skill 做動畫層與粒子特效;純靜態學術 HTML 簡報找那個。與 pptx 劃界:那個是通用 .pptx 檔案讀寫機制,本 skill 是學術動畫規格+雙引擎產生器。",
+  "sha256": "060d6e0d349ddc363811f2ab5329034f0bbc93a30d1ec498cedb15deb58e54f1",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Nero1688/claude-academic-skills/f05579525cc7/skills/academic-deck-animator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/academic-deck-animator/ATTRIBUTION.md",
+      "sha256": "f4e598e5af7b7c7e28feeb25402a4f6d178a3ef6cbba2a7c12c8ac88622c03f4",
+      "source_git_blob_sha": "1044e0e40217a9b379f8c01a0af0db1793a65f76",
+      "source_git_mode": "100644",
+      "bytes": 2741
+    },
+    {
+      "source_path": "skills/academic-deck-animator/assets/canvas-fx.js",
+      "sha256": "a2440fcdcdce0845caf8baf7aed236273fb44be1bbabdcb1da1e625b8a7e37eb",
+      "source_git_blob_sha": "d0de9ee8bb37632cacdf1e5d799747b7a7bc4be8",
+      "source_git_mode": "100644",
+      "bytes": 6180
+    },
+    {
+      "source_path": "skills/academic-deck-animator/references/animation-principles.md",
+      "sha256": "b67098b895ed6d1365c382046b8ed5fc9081b895d38d5812c80554a05672911c",
+      "source_git_blob_sha": "cb205cd7641a807e76f8e71573180cec8d04c2db",
+      "source_git_mode": "100644",
+      "bytes": 3249
+    },
+    {
+      "source_path": "skills/academic-deck-animator/references/revision-loop.md",
+      "sha256": "5dc13a28a38ff2ef105682e34eee6a8051cccc9e744ca54ee9844d54e538c129",
+      "source_git_blob_sha": "6561ffb388f52f85d2b3d5cdbabb3945ec7cd03d",
+      "source_git_mode": "100644",
+      "bytes": 6618
+    },
+    {
+      "source_path": "skills/academic-deck-animator/references/slides-content-schema.md",
+      "sha256": "a80b02f27d47b9235b78fb2cd46d04dd331b51ebb7f4c7e5acbb079886d51686",
+      "source_git_blob_sha": "bae01928d005e10ca6ea85f9e7b44dfd32738a66",
+      "source_git_mode": "100644",
+      "bytes": 6630
+    },
+    {
+      "source_path": "skills/academic-deck-animator/scripts/build_html_deck.py",
+      "sha256": "cc172f71d13788f7fbbe3adc7ad967781417791633fbea5b42732ca623caa67c",
+      "source_git_blob_sha": "2a2036cce600439392be1c2d7faf5e0af3e998f6",
+      "source_git_mode": "100644",
+      "bytes": 18463
+    },
+    {
+      "source_path": "skills/academic-deck-animator/scripts/build_native_pptx.py",
+      "sha256": "cf0ef9799585c0872146326c22b4e1d2af7b6e4be1f427475f39fa551788341b",
+      "source_git_blob_sha": "9f6cab522a7d40332e2b500c2721ebd2a2b7d71a",
+      "source_git_mode": "100644",
+      "bytes": 23357
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,166 @@
+{
+  "id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:scripts/claude-scientific-writer/scholar-evaluation/SKILL.md",
+  "repository": "weewrr/Academic-Research-Suite",
+  "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/scripts/claude-scientific-writer/scholar-evaluation/SKILL.md",
+  "source_path": "scripts/claude-scientific-writer/scholar-evaluation/SKILL.md",
+  "source_commit": "4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66",
+  "retrieved_at": "2026-11-04T16:36:21.628384+00:00",
+  "source_git_blob_sha": "eb9695e75652dd60acb13fa2154992aaa6593948",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scholar-evaluation",
+  "description": "Provide qualitative-first, evidence-traceable developmental review of scholarly works and audit low-stakes research-assessment rubrics with optional local quality controls. Never use for ranking people or consequential decisions.",
+  "sha256": "902c41a08cb574ea802cd3d0f03d37e4f7913b83ec988a313db8eb53841669d2",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/weewrr/Academic-Research-Suite/4a82a3ba011c/scripts/claude-scientific-writer/scholar-evaluation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/assets/evaluation_template.json",
+      "sha256": "8b77953138471a80b2f2a6d20ab5b5a2dc7670afa492a74d92975e9f86ec4ce0",
+      "source_git_blob_sha": "e5371ee2b3219683f9590fbc99d09113206c92bc",
+      "source_git_mode": "100644",
+      "bytes": 1344
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/assets/evidence_manifest_template.json",
+      "sha256": "51512b9f307db9fb451c03f90be399e42d3216dcaecc22e67e037ceda3e5b0cb",
+      "source_git_blob_sha": "4c49e153ae35934d4433015c90407ce3c8941231",
+      "source_git_mode": "100644",
+      "bytes": 1841
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/assets/process_checklist_template.json",
+      "sha256": "de0897b2404f6fd32a0a9aa22406d7830f912f6ab39f3cac4dc34bdce5af8ac3",
+      "source_git_blob_sha": "2e2559bf24b0623ee399193830ea9965f8e028e3",
+      "source_git_mode": "100644",
+      "bytes": 2130
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/assets/ratings_template.csv",
+      "sha256": "0c518d16760d551a28ae474f65c79ded02b4a97b8121b0ef3d907201b65b1ba6",
+      "source_git_blob_sha": "c97c1c8e0adcf70dd030ed9664c42b0139f40dcb",
+      "source_git_mode": "100644",
+      "bytes": 1762
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/assets/rubric_template.json",
+      "sha256": "3d596eb5186692c82487a338ba5f1bb151fb6f0e487f68ac303beadf44baba84",
+      "source_git_blob_sha": "38b281ab8aac37ed10e74552bb89dac23af8b790",
+      "source_git_mode": "100644",
+      "bytes": 12111
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/references/evaluation_framework.md",
+      "sha256": "b1d2a381f60bbdaad0ec85e909a77fbcf5d31594bb2261ca7630f1533726c506",
+      "source_git_blob_sha": "1fbbd82f5b2d3c3244b69ca271b1cbeac7c597d6",
+      "source_git_mode": "100644",
+      "bytes": 9735
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/references/local_tooling.md",
+      "sha256": "3490ea8227bc83644856779518524f6ad82d63b9c509619be2a7e5a3e84b1969",
+      "source_git_blob_sha": "9ced3895049fd24b5f8fad151680bcffd645252f",
+      "source_git_mode": "100644",
+      "bytes": 7908
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/references/responsible_assessment.md",
+      "sha256": "f87e3da8624475bb8e0e8a697affcf9b872bc412c10aa14cbda0aa894bc38e1c",
+      "source_git_blob_sha": "a725c1d68a8dc80c41a2ff22caad4c96ba0ef057",
+      "source_git_mode": "100644",
+      "bytes": 9134
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/references/security_validation.md",
+      "sha256": "ffbe10c98411a2a769e448f656d7d09210f468ad63b2775e1044ea1389b12115",
+      "source_git_blob_sha": "65be38cccfbd07be244a92b0667999c8eae21436",
+      "source_git_mode": "100644",
+      "bytes": 3897
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/references/source_ledger.md",
+      "sha256": "400dfa4999fba55d143b6d357c8f7f03396c54f7da629871743260ac7a69f592",
+      "source_git_blob_sha": "0a536f457cc560e21e758696c0b0bb4fb563133d",
+      "source_git_mode": "100644",
+      "bytes": 12567
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/scripts/_common.py",
+      "sha256": "77f2c1776edf1ac4d464d00bd634e275da3c1125009bb6971b72a385e7dee177",
+      "source_git_blob_sha": "eb0d80344f4cd42d17a0cbc4d0245d2b027a8925",
+      "source_git_mode": "100644",
+      "bytes": 35590
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/scripts/calculate_scores.py",
+      "sha256": "07a1cd73cca097edd15acebe65531d9254e6e9f316b4a30e1eca5fd252cb697b",
+      "source_git_blob_sha": "d6eb5d6ed100fc148c999459e4ee0b47a8b1172f",
+      "source_git_mode": "100644",
+      "bytes": 1885
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/scripts/check_process.py",
+      "sha256": "a296cf1eeb3e1df2fa4d26e399e3c4d350ac1e83846c849cdea7e8e43e528ecb",
+      "source_git_blob_sha": "b9c2819ef13bcadf52236a53dff9e11b152c4665",
+      "source_git_mode": "100644",
+      "bytes": 8289
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/scripts/check_traceability.py",
+      "sha256": "29f68f2f842981b3ade8ebbe1c83c73cbcb2c8a23c68653b2114e8336ba7b88a",
+      "source_git_blob_sha": "3bc4c3e4ff309d93423102ea80c9b14b58a1e62f",
+      "source_git_mode": "100644",
+      "bytes": 9071
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/scripts/generate_report_scaffold.py",
+      "sha256": "4231b29d4b71968e2d62704c4323a563ece0c7615b618afa2acf4b98ccb8328e",
+      "source_git_blob_sha": "4f5db9f178830b491251e410d8815a16f088278b",
+      "source_git_mode": "100644",
+      "bytes": 8986
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/scripts/summarize_agreement.py",
+      "sha256": "82e0e36c78758357aabf3dd35d4c4a5475147e169b47bb6b3fae5b6ca6f5b5a0",
+      "source_git_blob_sha": "e5242e4cd995ace65b56e61096fca9399c4db5bd",
+      "source_git_mode": "100644",
+      "bytes": 8916
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/scripts/validate_rubric.py",
+      "sha256": "843244f4728b93b07e1c7d51ca2f22e7a6d9215af0f83247afe181920e120821",
+      "source_git_blob_sha": "51b03bd4f704624e8de1d20fe8037fd4355eba32",
+      "source_git_mode": "100644",
+      "bytes": 1729
+    },
+    {
+      "source_path": "scripts/claude-scientific-writer/scholar-evaluation/scripts/weight_sensitivity.py",
+      "sha256": "4a5ecd515e6a296ab32830d86290dde79f0a02f67d1da081e618fe8ddb82d9a9",
+      "source_git_blob_sha": "428681847bbd601f63f7e9eddee11ca7c6e7c893",
+      "source_git_mode": "100644",
+      "bytes": 9231
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

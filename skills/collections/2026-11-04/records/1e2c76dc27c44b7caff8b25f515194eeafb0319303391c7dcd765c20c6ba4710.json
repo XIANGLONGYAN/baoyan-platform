@@ -1,0 +1,79 @@
+{
+  "id": "TokenRhythm/opensquilla@c8fdb272d8e1fb9b8c321e397b80bba38460bd00:src/opensquilla/skills/bundled/deep-research/SKILL.md",
+  "repository": "TokenRhythm/opensquilla",
+  "source_url": "https://github.com/TokenRhythm/opensquilla/blob/c8fdb272d8e1fb9b8c321e397b80bba38460bd00/src/opensquilla/skills/bundled/deep-research/SKILL.md",
+  "source_path": "src/opensquilla/skills/bundled/deep-research/SKILL.md",
+  "source_commit": "c8fdb272d8e1fb9b8c321e397b80bba38460bd00",
+  "retrieved_at": "2026-11-04T16:29:37.396975+00:00",
+  "source_git_blob_sha": "23adae05d9dacd4664a2472f993bf793ad485fb9",
+  "source_git_mode": "100644",
+  "stars_at_collection": 7102,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "deep-research",
+  "description": "Multi-round research with explicit methodology, evidence tracking, and citation-tagged synthesis. Trigger on 'deep dive', 'research report', 'literature review', 'investigate X across sources', 'multi-round investigation'. Distinct from the `summarize` skill, which is a single-pass condensation; this skill maintains a state file across iterations, tracks coverage, and produces a long-form report with per-claim citations. Three execution stages: plan (scope into sub-questions), iterate (record evidence per round), compile (synthesize report). The skill itself does not fetch the web — it tells the host agent which fetches to perform via OpenSquilla's existing web tools, and records what comes back.",
+  "sha256": "48f984ce41665c189cba814eb22ea54f9a7784128aa07283d53e56933d563cc7",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TokenRhythm/opensquilla/c8fdb272d8e1/src/opensquilla/skills/bundled/deep-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/opensquilla/skills/bundled/deep-research/THIRD_PARTY_NOTICES.md",
+      "sha256": "30b8656c3db1a5c5fae055cf999e328d6f8cf76e07e428985050ba3f590d244b",
+      "source_git_blob_sha": "44b818b2e8256e3c4dbe217a1a818793af295f3b",
+      "source_git_mode": "100644",
+      "bytes": 378
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/deep-research/references/methodology.md",
+      "sha256": "53648c75344b80d8ba619db8a2dda768099d2e769be0964574ecefe430dfb7fb",
+      "source_git_blob_sha": "650f73a95333a2eb5c2c5b7ccdd2b5f516fb274d",
+      "source_git_mode": "100644",
+      "bytes": 3380
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/deep-research/references/sources.md",
+      "sha256": "673a9f7f4cbf2ef1145ef263bbfe814d9ba7d1dd9baf2de1ef2d2e7342a349e2",
+      "source_git_blob_sha": "23af10c077125eb0a48aec9d538923d3c5475c5c",
+      "source_git_mode": "100644",
+      "bytes": 3107
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/deep-research/scripts/compile.py",
+      "sha256": "20327e0d97014c2fb846cb9c54e01d82c86d938168140d9f988bd9a2293faa3e",
+      "source_git_blob_sha": "9b40b4f09c98ae08935beea7a853978cc48182d2",
+      "source_git_mode": "100644",
+      "bytes": 3325
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/deep-research/scripts/iterate.py",
+      "sha256": "23a95a4ba8d40ff217869147c39529f73f9e3ed7a05b78c1202725bb81320773",
+      "source_git_blob_sha": "5ece50fd6ac31d5d2aeb314f2adb2a6df064ea7e",
+      "source_git_mode": "100644",
+      "bytes": 4144
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/deep-research/scripts/plan.py",
+      "sha256": "07f60cbe1beabdf85ae096891aaf88aaa41f44108e0761fdeb1a934d8abc9a2b",
+      "source_git_blob_sha": "955d0d257dab3cd27400419f77ab72e5f1cac6c7",
+      "source_git_mode": "100644",
+      "bytes": 2929
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

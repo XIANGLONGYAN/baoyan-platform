@@ -7,7 +7,15 @@
   "retrieved_at": "2026-11-04T14:02:51.201649+00:00",
   "stars_at_collection": 34687,
   "discovery_origins": [
-    "existing-catalog-2026-11-04"
+    "existing-catalog-2026-11-04",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:research:literature review"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -23,7 +31,8 @@
   "description": "Generate or improve a company-specific data analysis skill by extracting tribal knowledge from analysts.",
   "sha256": "6d05dec52ac3667b551898b9eb943f5ee08141bc8d2fabb69a8e39bb9ce7c754",
   "candidate_categories": [
-    "profile"
+    "profile",
+    "research"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -53,5 +62,9 @@
       "source_path": "data/skills/data-context-extractor/scripts/package_data_skill.py",
       "sha256": "ce79da32ea049db99c91fff0dfcc8ba1ece91940bbbf992de9283cdebe5a4d64"
     }
-  ]
+  ],
+  "source_git_blob_sha": "1e065695c4f896f542c641ebeac3a80ccad952b6",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

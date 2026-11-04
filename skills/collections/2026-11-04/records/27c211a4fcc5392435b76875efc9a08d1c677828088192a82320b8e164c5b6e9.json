@@ -1,0 +1,274 @@
+{
+  "id": "Anchorite-no/dsh-zju-assistant@d816107ae37c97d7289229994c59a9c0e340e4ec:core/weread/SKILL.md",
+  "repository": "Anchorite-no/dsh-zju-assistant",
+  "source_url": "https://github.com/Anchorite-no/dsh-zju-assistant/blob/d816107ae37c97d7289229994c59a9c0e340e4ec/core/weread/SKILL.md",
+  "source_path": "core/weread/SKILL.md",
+  "source_commit": "d816107ae37c97d7289229994c59a9c0e340e4ec",
+  "retrieved_at": "2026-11-04T15:24:17.507284+00:00",
+  "source_git_blob_sha": "5fd07d3e5779fcfcce2be8bc39fec7063188b437",
+  "source_git_mode": "100644",
+  "stars_at_collection": 71,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "weread",
+  "description": "读微信公众号的文章。给一个 mp.weixin.qq.com 的文章链接就能读到全文，也能连图片存成 Markdown；还能查某个公众号最近发了什么、跟踪的号有没有新文章。公众号文章的链接直接用 curl 或网页提取会被验证拦住，一律先用本技能。",
+  "sha256": "dc1523cf70fd390e91d6146474ae2b67ecb5688581a899f02bcd510b5e3e23aa",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Anchorite-no/dsh-zju-assistant/d816107ae37c/core/weread/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "core/weread/LICENSE-Tencent",
+      "sha256": "2adb350587985260a7e775086aded4612775fce6d053e6de61f65f9fab1a9778",
+      "source_git_blob_sha": "61829f591c39abc5c9241e69334bb5bf833bb94e",
+      "source_git_mode": "100644",
+      "bytes": 9522
+    },
+    {
+      "source_path": "core/weread/THIRD_PARTY_NOTICES.txt",
+      "sha256": "27e9f261d2ac3b6e465ba4cdbdadc3e26818bb8944c444a0feff58e928310bff",
+      "source_git_blob_sha": "e77bb4823400a3ff68b9bbc703fcbb173bff880b",
+      "source_git_mode": "100644",
+      "bytes": 1379
+    },
+    {
+      "source_path": "core/weread/lib/article.ts",
+      "sha256": "8d49049e641d69305684a1b67747247664fafd3069aa05f6170d43d2327995fb",
+      "source_git_blob_sha": "74ba335d4d2f1f66170b19d458ee647667036510",
+      "source_git_mode": "100644",
+      "bytes": 6477
+    },
+    {
+      "source_path": "core/weread/lib/article/page.mjs",
+      "sha256": "20f4501a4be03d3c41b00b9d4f1be98d800ae1bf5e3cc797c8fc675db12f1e08",
+      "source_git_blob_sha": "07d5e284fd192291772924bd6034ca4f7bef1407",
+      "source_git_mode": "100644",
+      "bytes": 5223
+    },
+    {
+      "source_path": "core/weread/lib/browser/host.cjs",
+      "sha256": "e3ec01113b9ebdee2150000e71f7194ec547aa2c89618aab7ad883396668653c",
+      "source_git_blob_sha": "d8dc3e01205de2a103670f336d67f96c1e019447",
+      "source_git_mode": "100644",
+      "bytes": 1145
+    },
+    {
+      "source_path": "core/weread/lib/browser/preload.cjs",
+      "sha256": "88df7cdc2c5bf9fdd066059856449c938aa81ad904bd5e7b56704f4dedd2ba08",
+      "source_git_blob_sha": "e8f204b458e3e1fb193a7a7890007aaff7386d6d",
+      "source_git_mode": "100644",
+      "bytes": 284
+    },
+    {
+      "source_path": "core/weread/lib/browser/runtime.ts",
+      "sha256": "5131941358627e52a853447b6ad6b6130f6874ed6ae57b24a8cea004be995b2c",
+      "source_git_blob_sha": "f64d9aeefba0d1ab01d9578f84fd8e8781ea0254",
+      "source_git_mode": "100644",
+      "bytes": 6784
+    },
+    {
+      "source_path": "core/weread/lib/browser/service.cjs",
+      "sha256": "01e8e434cd5a4ab7ee0ad86957544e7c161a240312dffa89690a96d75894aacc",
+      "source_git_blob_sha": "a79daa871e0f446d00879dc0c8b835ff8a44d830",
+      "source_git_mode": "100644",
+      "bytes": 8386
+    },
+    {
+      "source_path": "core/weread/lib/captcha/electron.mjs",
+      "sha256": "64dfa962f499607d13c48e23b1f10780b99a43ec1f8c8af974f786e9656d6d4e",
+      "source_git_blob_sha": "9b25bc2080f32d77941ff63973673a56160ae8e1",
+      "source_git_mode": "100644",
+      "bytes": 21887
+    },
+    {
+      "source_path": "core/weread/lib/captcha/index.mjs",
+      "sha256": "91c913d09d9167374068b67c2a5b21d884eef3bb3dc4bb9a54d8e2260ba38d1c",
+      "source_git_blob_sha": "43a54919d1be166fdb4e85bf4b6ae76130a22080",
+      "source_git_mode": "100644",
+      "bytes": 4124
+    },
+    {
+      "source_path": "core/weread/lib/captcha/pta.mjs",
+      "sha256": "94563805c4162fbeb238a99fc55a7df377cf2d43f784cb7ce61f782cb00684f0",
+      "source_git_blob_sha": "27e8dce308d9b93cb9ee7aa31272d3f591174f0d",
+      "source_git_mode": "100644",
+      "bytes": 4851
+    },
+    {
+      "source_path": "core/weread/lib/captcha/recognizer.mjs",
+      "sha256": "ec37083899730c73f773e36223b2053ffb0d2438d686eccadd820099e0c0a102",
+      "source_git_blob_sha": "22c18d6ee85f22342215e148260900df18bc44c2",
+      "source_git_mode": "100644",
+      "bytes": 5056
+    },
+    {
+      "source_path": "core/weread/lib/cli.ts",
+      "sha256": "ed6ffaa000ea44de9bb5d8c93437c7be68e2cba33539fbe1fc2669e95a87aa15",
+      "source_git_blob_sha": "776675b3acdef31af4d4bad68f8c00608fc769d9",
+      "source_git_mode": "100644",
+      "bytes": 3104
+    },
+    {
+      "source_path": "core/weread/lib/config.ts",
+      "sha256": "0a90bea510ed19c3ce6a9291125fa31327043e790c1f7d9abe38dbb939ccc429",
+      "source_git_blob_sha": "3af3523077076c4e9d95d5da9c7419c6885cef81",
+      "source_git_mode": "100644",
+      "bytes": 2373
+    },
+    {
+      "source_path": "core/weread/lib/errors.mjs",
+      "sha256": "e5cea6e54ba7fbffbdde4190a87512c64d8e102236c07ff89e98103855b68865",
+      "source_git_blob_sha": "af3b8072fd065799b50d176e2bef7f21c937f7c9",
+      "source_git_mode": "100644",
+      "bytes": 272
+    },
+    {
+      "source_path": "core/weread/lib/sources.ts",
+      "sha256": "92ac34218cf71516c24cc9575b31d6796487bcc22651817cdd3159ea5bc50a4b",
+      "source_git_blob_sha": "ea15e17310084d0d7c63d9c8a9028b014b80c4e4",
+      "source_git_mode": "100644",
+      "bytes": 7975
+    },
+    {
+      "source_path": "core/weread/lib/web.ts",
+      "sha256": "10174956078701962bb61363b7b0ecc91e03233a228c579f3fff1254c557f49e",
+      "source_git_blob_sha": "4b78498a836fbef644486734d40a3e977614e48f",
+      "source_git_mode": "100644",
+      "bytes": 6748
+    },
+    {
+      "source_path": "core/weread/package-lock.json",
+      "sha256": "312213d30095b3b8f911b94ac82a92413c028ceaf97a7cd71c10c8c00a360645",
+      "source_git_blob_sha": "46d5c4b03f78b3416e1edd3224f49ebd9136e357",
+      "source_git_mode": "100644",
+      "bytes": 18414
+    },
+    {
+      "source_path": "core/weread/package.json",
+      "sha256": "59e6f9238c39ee4e51167134ac69a4f97cd4af5ee9bc2eb331588a7b54cf21b4",
+      "source_git_blob_sha": "46ec20c950f8045f0f3eea7d05ef3bd8406a723a",
+      "source_git_mode": "100644",
+      "bytes": 797
+    },
+    {
+      "source_path": "core/weread/references/runtime.md",
+      "sha256": "2615069c2923ada4fe870e0019ba5c79f132a78dba97e85e47333831df2460b1",
+      "source_git_blob_sha": "4aa53d866e47e4d7e1d3443f008bfbf3378d4515",
+      "source_git_mode": "100644",
+      "bytes": 4968
+    },
+    {
+      "source_path": "core/weread/scripts/weread.ts",
+      "sha256": "33de368d443fa6c89383cefbbd2591e0e3de602c374efae17e04119b4b711f51",
+      "source_git_blob_sha": "cda9bd625396c9eaa5477ce8747885bb7c7ce99a",
+      "source_git_mode": "100644",
+      "bytes": 664
+    },
+    {
+      "source_path": "core/weread/tests/article.test.ts",
+      "sha256": "6063a3719a4721ad9ea1b7be0f7416e47f32ae0614203d287125643018e44c4b",
+      "source_git_blob_sha": "1b1f4dafc8b004215387e743c75b3d22e92427b9",
+      "source_git_mode": "100644",
+      "bytes": 4011
+    },
+    {
+      "source_path": "core/weread/tests/browser-runtime.test.ts",
+      "sha256": "8511b87ba96c217bf625f493d21e2fcdf09be0913d3b48760863457ee1be0400",
+      "source_git_blob_sha": "ec99ac8349d914e613a22f07af12b20e3c2216e2",
+      "source_git_mode": "100644",
+      "bytes": 8965
+    },
+    {
+      "source_path": "core/weread/tests/captcha-electron.test.mjs",
+      "sha256": "7ecc5956f34056624212e57ef97f9a17917378e0d984e077f085d0edb107118a",
+      "source_git_blob_sha": "be2b6e1d1bdea997a4b3fbc81c066096846bb249",
+      "source_git_mode": "100644",
+      "bytes": 9755
+    },
+    {
+      "source_path": "core/weread/tests/captcha-pta.test.mjs",
+      "sha256": "f05a7e129ffcab60abfdd2048325cf87dd60345cbe7499038dd82db5c8cd11e7",
+      "source_git_blob_sha": "fd69d9fba6ff6966d3e861ba8a934165bce00ce5",
+      "source_git_mode": "100644",
+      "bytes": 2366
+    },
+    {
+      "source_path": "core/weread/tests/captcha-recognizer.test.mjs",
+      "sha256": "2ed99be2ecc1b84eb002335f7b17ca9449e2637ec6a7ada28add10572a031599",
+      "source_git_blob_sha": "a09b94711a2a78d3003d11b81700929fc88c98ad",
+      "source_git_mode": "100644",
+      "bytes": 4529
+    },
+    {
+      "source_path": "core/weread/tests/cli.test.ts",
+      "sha256": "83a12af64b5a1bec53001463257a5caf6d90b8488666e5d52caeecd1ecd4caa0",
+      "source_git_blob_sha": "ce403fe1c763b8fc7100daac38c3e34a02716fab",
+      "source_git_mode": "100644",
+      "bytes": 4543
+    },
+    {
+      "source_path": "core/weread/tests/fixtures/article-page.cjs",
+      "sha256": "ad6c8ca6623a1794b59d4774c0e9b37b73a5f003a0b68d161d35cdea5f84812f",
+      "source_git_blob_sha": "7ff3c84ec3389c2b492d1b0d6c6ea12ffd8c2d3d",
+      "source_git_mode": "100644",
+      "bytes": 6005
+    },
+    {
+      "source_path": "core/weread/tests/fixtures/captcha-frame.cjs",
+      "sha256": "255b203c9b26148fea74c832b2cde428850a75c7f97e4b426d12f2f06606b619",
+      "source_git_blob_sha": "a5493dae647f3eb5a0d77a7c61df73b75cbfbd6a",
+      "source_git_mode": "100644",
+      "bytes": 16169
+    },
+    {
+      "source_path": "core/weread/tests/fixtures/hosted.cjs",
+      "sha256": "15208659f41e9b65e3a2d09edc60bc41b7157bad0802c136c67415d88a126188",
+      "source_git_blob_sha": "ebe9628c9c33847191f07d5bd66798977780a7f8",
+      "source_git_mode": "100644",
+      "bytes": 1044
+    },
+    {
+      "source_path": "core/weread/tests/fixtures/pta-slider.mjs",
+      "sha256": "13f449e11a12953eea91b762672e8f777a8e11a35b1e5e87e427bc8bcf36962d",
+      "source_git_blob_sha": "11874199b9ccfa328b75d44f93d4d9e32a3f37fd",
+      "source_git_mode": "100644",
+      "bytes": 1785
+    },
+    {
+      "source_path": "core/weread/tests/sources.test.ts",
+      "sha256": "cf7657a337ed55291bcf49f110b8e678f861e6ea6f54c3925b6392307e427b03",
+      "source_git_blob_sha": "61c25c09ab21ed033596fdb0b65a1a97941d57b0",
+      "source_git_mode": "100644",
+      "bytes": 4374
+    },
+    {
+      "source_path": "core/weread/tests/web.test.ts",
+      "sha256": "16eacbc88011e3ba78689e1f45941c75abc9f5e61ce8f2356926abc5a5dc84dc",
+      "source_git_blob_sha": "1cba33ea13cf57bb9591ddbf4423ce32bc46bf4a",
+      "source_git_mode": "100644",
+      "bytes": 6199
+    },
+    {
+      "source_path": "core/weread/tsconfig.json",
+      "sha256": "57ea6d43b9b5ca0948c9055d47f21698734bfbc346be5da172f7347e3ad224a0",
+      "source_git_blob_sha": "2aebc644aba0ae24cee5397a4c529a61f72ee394",
+      "source_git_mode": "100644",
+      "bytes": 336
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -16,11 +16,12 @@
   "missing_resources": [],
   "prior_attempts": [],
   "name": "agency-specialized-sales-data-extraction-agent",
-  "description": "Use when tasks match the Agency agent \\\"Sales Data Extraction Agent\\\", especially for: AI agent specialized in monitoring Excel files and extracting key sales metrics (MTD, YTD, Year End) for internal live reporting",
+  "description": "Use when tasks match the Agency agent \\\"Sales Data Extraction Agent\\\", especially for: AI agent specialized",
   "sha256": "6d21a27677348997bbb78500ff3b48679bfa3b9eed50967bcdc90bf85e958c3d",
   "candidate_categories": [
     "information",
-    "profile"
+    "profile",
+    "documents"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -28,5 +29,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

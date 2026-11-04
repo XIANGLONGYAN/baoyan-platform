@@ -1,0 +1,114 @@
+{
+  "id": "opendataloader-project/opendataloader-pdf@ddbb9dad07fe7860ea8af129c0eff8f3c5c27df3:skills/odl-pdf/SKILL.md",
+  "repository": "opendataloader-project/opendataloader-pdf",
+  "source_url": "https://github.com/opendataloader-project/opendataloader-pdf/blob/ddbb9dad07fe7860ea8af129c0eff8f3c5c27df3/skills/odl-pdf/SKILL.md",
+  "source_path": "skills/odl-pdf/SKILL.md",
+  "source_commit": "ddbb9dad07fe7860ea8af129c0eff8f3c5c27df3",
+  "retrieved_at": "2026-11-04T16:30:44.029708+00:00",
+  "source_git_blob_sha": "b4944c208160e0e2b116ddb70e4a60844ba27ebc",
+  "source_git_mode": "100644",
+  "stars_at_collection": 30163,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "odl-pdf",
+  "description": "Procedure for extracting structured data from PDFs with opendataloader-pdf (ODL) correctly: read the installed tool's own help to discover its current options, build the minimal command for the user's goal, verify the extraction actually succeeded, and diagnose silent failures the tool does not report. Use when the user is using, evaluating, or considering opendataloader-pdf/ODL to extract, parse, or convert PDF content to text, markdown, JSON, or HTML — including scanned-PDF OCR, tables, bounding boxes, or a RAG pipeline over PDFs. Do NOT use for PDF merge/split/rotate, Office-format conversion, form filling, or PDF/UA accessibility-compliance tagging.",
+  "sha256": "b5d0644007c8badcb918e8456e601457bd0731f10db8173b4b78b77d92abfaba",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/opendataloader-project/opendataloader-pdf/ddbb9dad07fe/skills/odl-pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/odl-pdf/README.md",
+      "sha256": "2898b259d9f7e5403d61485d14daef63d2c0aa2e1d86dd440cf8025b4aafdbc7",
+      "source_git_blob_sha": "e518af5efc61da265ad8f29284b4ba27d167deaf",
+      "source_git_mode": "100644",
+      "bytes": 4259
+    },
+    {
+      "source_path": "skills/odl-pdf/references/eval-metrics.md",
+      "sha256": "999b308539645d1892f50afe575d258e77538af9cfcba8ae1eb08fec8f192240",
+      "source_git_blob_sha": "8c13e4922ba869795e3c583dddb09482db5be36d",
+      "source_git_mode": "100644",
+      "bytes": 6790
+    },
+    {
+      "source_path": "skills/odl-pdf/references/format-guide.md",
+      "sha256": "1b1e8206329a6f73ee01a393e1078211efd95948016f4184364ef7aa0d49c25a",
+      "source_git_blob_sha": "e5cf702d9e92bf3efef285b1cf32fab37f5a70ae",
+      "source_git_mode": "100644",
+      "bytes": 4030
+    },
+    {
+      "source_path": "skills/odl-pdf/references/hybrid-guide.md",
+      "sha256": "659db118c2809b24f696274a12bb29b97686a2f151ed4fc685ab330f54d501fe",
+      "source_git_blob_sha": "b1a0dd03e4fdaba54b3cb8a5aafe66819ae54b5d",
+      "source_git_mode": "100644",
+      "bytes": 6713
+    },
+    {
+      "source_path": "skills/odl-pdf/references/installation-matrix.md",
+      "sha256": "5bc6bd9d8a392dc37538a2c01019e4957ba498dfa3f4faf3d49f1f7ad57df6d7",
+      "source_git_blob_sha": "33fb92b64a2c640fcdef2b7d622f03b29420f2ae",
+      "source_git_mode": "100644",
+      "bytes": 6368
+    },
+    {
+      "source_path": "skills/odl-pdf/references/integration-examples.md",
+      "sha256": "5c671b54c8cb44a71d948a3327d5676624ca476a2cf0c8c37189925041c75f35",
+      "source_git_blob_sha": "289020a1fbfd64cdbdb4c4fe730da234fd381c6a",
+      "source_git_mode": "100644",
+      "bytes": 10368
+    },
+    {
+      "source_path": "skills/odl-pdf/references/option-interactions.md",
+      "sha256": "3a982049ca18311d6db81a2c1d5cdd2bdeefe31ec9477c2d3ef0aa62cd5e7b28",
+      "source_git_blob_sha": "deca84271a19c5a2e9c5ec5169663e3b5fae2542",
+      "source_git_mode": "100644",
+      "bytes": 7236
+    },
+    {
+      "source_path": "skills/odl-pdf/scripts/detect-env.sh",
+      "sha256": "25a749fe23d97f784a38045e8c72bdf5ff27002c4ef5a3d35f508ea7e269e264",
+      "source_git_blob_sha": "de341a63205031908c0ca7df39519e0b83d4ebe1",
+      "source_git_mode": "100755",
+      "bytes": 7576
+    },
+    {
+      "source_path": "skills/odl-pdf/scripts/hybrid-health.sh",
+      "sha256": "9613194850b449715328e58586d9442bfae7994cfb125944b737bfff83822a5a",
+      "source_git_blob_sha": "6714daab8b1fbb86c9314e2e3ac4365d3537f9dd",
+      "source_git_mode": "100755",
+      "bytes": 3190
+    },
+    {
+      "source_path": "skills/odl-pdf/scripts/quick-eval.py",
+      "sha256": "81ac6c78c70a4618a67295744bfd301b5df373d95e80c7379e09b743bcbaad36",
+      "source_git_blob_sha": "9c33f0a8ef0fcb10c8f0d3325e24460dd2979863",
+      "source_git_mode": "100644",
+      "bytes": 10848
+    },
+    {
+      "source_path": "skills/odl-pdf/scripts/verify-json.py",
+      "sha256": "f2c622c93f584ba656d50d7b46cb587fad1edaaefea5b99e80065f80b5b8b43f",
+      "source_git_blob_sha": "74c6decaafb09b79bb0d401d15155c991b4f7853",
+      "source_git_mode": "100644",
+      "bytes": 4257
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

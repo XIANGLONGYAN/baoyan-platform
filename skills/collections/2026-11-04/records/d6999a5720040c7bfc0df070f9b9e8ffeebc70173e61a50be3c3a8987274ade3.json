@@ -1,0 +1,158 @@
+{
+  "id": "lovstudio/skills@4abe08f86068d13b3c7af7159565d6defaaf1fa5:skills/dsh-search-or-create-plugin/SKILL.md",
+  "repository": "lovstudio/skills",
+  "source_url": "https://github.com/lovstudio/skills/blob/4abe08f86068d13b3c7af7159565d6defaaf1fa5/skills/dsh-search-or-create-plugin/SKILL.md",
+  "source_path": "skills/dsh-search-or-create-plugin/SKILL.md",
+  "source_commit": "4abe08f86068d13b3c7af7159565d6defaaf1fa5",
+  "retrieved_at": "2026-11-04T16:28:21.258878+00:00",
+  "source_git_blob_sha": "baae29880a75fd07bbeda1c2b9a6cab19b99db9c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 72,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dsh-search-or-create-plugin",
+  "description": "Search the plugin gateway, analyze which DSH plugin best fits a goal, then use it or design a new plugin from the closest open source. 触发：选插件还是新建 / 插件够用吗 / pick or create a plugin.",
+  "sha256": "b815227734967d3c88482f08de80cef4d65741016d7070e2d9d9cbbdc8859d0f",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/dsh-search-or-create-plugin/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/lovstudio/skills/4abe08f86068/skills/dsh-search-or-create-plugin/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/.gitignore",
+      "sha256": "0ee39de8cd941bdd57ed5d06c882ab7f5db378a762718ccd4e3fc023751d4df4",
+      "source_git_blob_sha": "0d389cebca99d1c76fae3cf172976ee3efee1747",
+      "source_git_mode": "100644",
+      "bytes": 84
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/CHANGELOG.md",
+      "sha256": "1f6c9b9e04e59e684be43af517fba86b245c481fca7b51e2c528b70852aeac0e",
+      "source_git_blob_sha": "3e3d267eb7e69014dbec893b5368c0937d158fcf",
+      "source_git_mode": "100644",
+      "bytes": 621
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/LICENSE",
+      "sha256": "970b19943189eb8b9b834a56c7ec84cf286479d213a4f7d7f70f60f57fa42a63",
+      "source_git_blob_sha": "9340ea2971b998de01efae1e23806991cdd8a692",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/README.md",
+      "sha256": "82e13f0629db545b8d6594ef54d634b741d282e86a7d3264c9ee0578acfb1045",
+      "source_git_blob_sha": "ad33a76837a48d36e90eeddea0943601380df691",
+      "source_git_mode": "100644",
+      "bytes": 2923
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/cases/cases.json",
+      "sha256": "e4566c65e3bbe6e3db23c5f7a81a5abbd117080641f5c64b76830198ae4b1eb7",
+      "source_git_blob_sha": "575ba86f17734d2b6d05642dc5b8e73ec80b4971",
+      "source_git_mode": "100644",
+      "bytes": 2184
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/pricing-card.yaml",
+      "sha256": "d90c7ae167f8b44cd9114ad4348403e726468fa786bdfc0e0211ff8d5a773cbf",
+      "source_git_blob_sha": "d05401ddd72f4c9cfa036e9285f99a7970d05b84",
+      "source_git_mode": "100644",
+      "bytes": 725
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/references/fit-analysis.md",
+      "sha256": "93a941275f7fc8572c2ea56cdb69812a82e0396a6ba3238e34895ba9a55a7036",
+      "source_git_blob_sha": "8843e2fbf8132154a56b09c3a99df25975d1376a",
+      "source_git_mode": "100644",
+      "bytes": 3389
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/references/gateway-api.md",
+      "sha256": "972e7590f4ce7088a38601a6b06604570281f7e1cd1f612a7d3ee1a95633adee",
+      "source_git_blob_sha": "86d469f4707f680e7e7bf8c2fb3b9f356c3ec637",
+      "source_git_mode": "100644",
+      "bytes": 4798
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/references/skill-card-standard.md",
+      "sha256": "bf07e7e49921707b89c8e9b562d49669b710839fcba99be1729767a2daba9a26",
+      "source_git_blob_sha": "668e30a8f5cefb779651ff75d23bd75c122dee7c",
+      "source_git_mode": "100644",
+      "bytes": 660
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/references/skill-composition.md",
+      "sha256": "1b246b6f1710abcc6c5d9b0fcefe23549194b80f1a6bb2a6b81db748017666fb",
+      "source_git_blob_sha": "e2ef7a6982146da9892fecaf43c0162ed2b9f0e7",
+      "source_git_mode": "100644",
+      "bytes": 2825
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/references/user-profile.md",
+      "sha256": "763b6558feae12fd90cc59917938b8e9c57a8aa161173e7249da82209362904c",
+      "source_git_blob_sha": "5d4d9d282f4f90cf1fdb350a9d5c7ff99656b771",
+      "source_git_mode": "100644",
+      "bytes": 2779
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/scripts/profile_store.py",
+      "sha256": "f1184f9ac4630691b5d8f6af90ed3c4171d1a2bb14769642249e8ea73658fb0e",
+      "source_git_blob_sha": "a8aede299fc4a4fbeed75f723f198cb21371e410",
+      "source_git_mode": "100644",
+      "bytes": 8521
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/scripts/search_plugin.py",
+      "sha256": "80e0c7cb5a8b4b11d3296a2d339814b621ffd86edc26ae4c774de9f4dbee23f0",
+      "source_git_blob_sha": "cc59ff9fee2a3b1e53c835ade7023ebb9118a98d",
+      "source_git_mode": "100644",
+      "bytes": 5759
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/scripts/validate_skill.py",
+      "sha256": "e0096bb0942da05831d580c41b96d6ca797457cf5b09786d3f1bdfd2753feb6f",
+      "source_git_blob_sha": "f8af6db44eb817368fc6738e13d2a4f450f620f6",
+      "source_git_mode": "100755",
+      "bytes": 25181
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/skill-card.md",
+      "sha256": "d16285b7543c7f046327719c6138f863e06b690ac2d1389d6911af7706b288fe",
+      "source_git_blob_sha": "6b4faffc6003f600030ae962888684d3bc3a07f8",
+      "source_git_mode": "100644",
+      "bytes": 3138
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/skill-card.yaml",
+      "sha256": "1c00b12d3554cc0e8cba993873176f32eeedeed00e4c48e0ade3375cae5a1f11",
+      "source_git_blob_sha": "ccd658b0e6f77f48e8e7d4467bcd51194c793acb",
+      "source_git_mode": "100644",
+      "bytes": 4253
+    },
+    {
+      "source_path": "skills/dsh-search-or-create-plugin/skill.yaml",
+      "sha256": "7695bc528bd4b0ae41e8fed3978b2653e9ec557e7128853ba6e9da18997ee2b1",
+      "source_git_blob_sha": "3f5ee368a5c0bb1cfb3f112bba9cb5b1f00c3b33",
+      "source_git_mode": "100644",
+      "bytes": 2001
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

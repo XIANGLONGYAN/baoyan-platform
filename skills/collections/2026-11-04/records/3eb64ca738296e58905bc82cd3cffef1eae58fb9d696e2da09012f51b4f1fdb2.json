@@ -1,0 +1,53 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:products/surveys/skills/debugging-surveys/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/products/surveys/skills/debugging-surveys/SKILL.md",
+  "source_path": "products/surveys/skills/debugging-surveys/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:29:08.048230+00:00",
+  "source_git_blob_sha": "fd3d79b1abe98404209aed8ffc3edda18d162345",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "debugging-surveys",
+  "description": "Diagnose PostHog Surveys configuration and responses across all five SDKs (web/posthog-js, iOS, Android, Flutter, React Native). Use whenever a Surveys support ticket is pasted (\"survey not showing\", \"fewer responses than expected\", \"responses disappeared\", \"responses are incomplete\", \"only the first question was answered\", \"the user says they didn't mean to submit\", \"survey shows on wrong platform\"), or when diagnosing why a survey does or doesn't display. Covers the eligibility pipeline, how a response actually gets stored (partial responses, branching, optional questions, auto-submit), cross-SDK feature parity, the known-cause catalog, read-only diagnostic queries, staff access, and the customer-reply style guide.",
+  "sha256": "e49480b2994c74ceff17ad99b32b25c31589599a157857bb9178965d9adfa145",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/products/surveys/skills/debugging-surveys/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "products/surveys/skills/debugging-surveys/references/diagnostic-queries.md",
+      "sha256": "b0dfb55d70143920503fb490544a3f0615def9464dc25866c65494cdda0758f0",
+      "source_git_blob_sha": "ce23b118b3f55f9d4145bb68f4b803c16ea7a6cc",
+      "source_git_mode": "100644",
+      "bytes": 11940
+    },
+    {
+      "source_path": "products/surveys/skills/debugging-surveys/references/reading-responses.md",
+      "sha256": "7efdbd4e9a2d4b24bf7c96f8fa2edd7af6fd41d9d59355a91bbca38e2d596c7c",
+      "source_git_blob_sha": "203d9c7d172520d42b22468356e8b26a19d2960d",
+      "source_git_mode": "100644",
+      "bytes": 4066
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

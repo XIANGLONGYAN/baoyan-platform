@@ -1,0 +1,91 @@
+{
+  "id": "forcedotcom/sf-skills@a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e:skills/education-cloud-academic-calendar-generate/SKILL.md",
+  "repository": "forcedotcom/sf-skills",
+  "source_url": "https://github.com/forcedotcom/sf-skills/blob/a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e/skills/education-cloud-academic-calendar-generate/SKILL.md",
+  "source_path": "skills/education-cloud-academic-calendar-generate/SKILL.md",
+  "source_commit": "a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e",
+  "retrieved_at": "2026-11-04T16:14:35.403537+00:00",
+  "source_git_blob_sha": "c706774f1b568d4840fcc6265507de4c77c01d92",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1141,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "education-cloud-academic-calendar-generate",
+  "description": "Use this skill to set up, create, or generate an academic calendar for Education Cloud orgs. Creates Academic Year, Academic Terms (semester/quarter/trimester), Academic Sessions, registration windows, and add/drop deadlines from natural language or documents. Validates date ranges and handles overlapping sessions, linking terms to the year and sessions to their term. TRIGGER when: user asks to \\\"create an academic calendar\\\", \\\"set up semester dates\\\", \\\"generate the academic year\\\", \\\"add terms and sessions\\\", \\\"configure registration windows\\\", or \\\"add/drop deadlines\\\" — or uploads a calendar document (PDF, CSV, XLSX) containing term or session dates. DO NOT TRIGGER for querying or updating existing calendar records, scheduling courses, or configuring course offerings.",
+  "sha256": "b83a92478f28635b5afd8c4feaea836c1b027fec185b4ee73f77065206bfbe47",
+  "candidate_categories": [
+    "research",
+    "documents",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/forcedotcom/sf-skills/a8a18ce1e4ba/skills/education-cloud-academic-calendar-generate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/education-cloud-academic-calendar-generate/examples/quarter-calendar.json",
+      "sha256": "6f1b3df36ecb9956fe3cf64397199bc1ea8aa5f88e29e4a9641925e5cae51fb2",
+      "source_git_blob_sha": "a2e476f4135e6f047a8ed4a26d68c37089c7297b",
+      "source_git_mode": "100644",
+      "bytes": 1614
+    },
+    {
+      "source_path": "skills/education-cloud-academic-calendar-generate/examples/sample-output.md",
+      "sha256": "229416bee47a9fb8aee74eacbc0a0b86e2ac3483905621a89893aad76bb1716f",
+      "source_git_blob_sha": "6189eb4a70aea7970d275916d5319ee76463cc6c",
+      "source_git_mode": "100644",
+      "bytes": 2226
+    },
+    {
+      "source_path": "skills/education-cloud-academic-calendar-generate/examples/semester-calendar.json",
+      "sha256": "ed057d6b4dff892982839bb71467695651e77149799a74d8bd9c7ea4c9b92a8b",
+      "source_git_blob_sha": "e05cbe2aa02b1401d606b76492aee181a09386ca",
+      "source_git_mode": "100644",
+      "bytes": 1805
+    },
+    {
+      "source_path": "skills/education-cloud-academic-calendar-generate/references/calendar-systems.md",
+      "sha256": "d9f590dd5defe530672aae76c2c9df9ebb87457aae2479e3d3ff782c67594fde",
+      "source_git_blob_sha": "630ac712587d42fbf03281f59c65cabf7bd62032",
+      "source_git_mode": "100644",
+      "bytes": 4050
+    },
+    {
+      "source_path": "skills/education-cloud-academic-calendar-generate/references/date-validation.md",
+      "sha256": "7c629d8d7e3f9e7f98cf8c19021ce84ff07e723bb4926dcb3e79d7540ce92868",
+      "source_git_blob_sha": "ca91e2290ab2121ac03b2a1be1cd77c512b5ba47",
+      "source_git_mode": "100644",
+      "bytes": 7712
+    },
+    {
+      "source_path": "skills/education-cloud-academic-calendar-generate/references/foundation_prerequisites.md",
+      "sha256": "16b544e26256249cdf0634ab1065f9d6571d9768ab7f02af30591ce9319b0500",
+      "source_git_blob_sha": "7bd8f96531e88ede1e7b267cdb143c2a6d510a29",
+      "source_git_mode": "100644",
+      "bytes": 3345
+    },
+    {
+      "source_path": "skills/education-cloud-academic-calendar-generate/scripts/validate_calendar_dates.py",
+      "sha256": "a7b7ba79b5819cce072e2d1074d35c8dc360ceaff02d45374f83a336f4d8486e",
+      "source_git_blob_sha": "4b67a6c1ad4d8488ea1745ca0793ebb7e2ed13b2",
+      "source_git_mode": "100644",
+      "bytes": 5553
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

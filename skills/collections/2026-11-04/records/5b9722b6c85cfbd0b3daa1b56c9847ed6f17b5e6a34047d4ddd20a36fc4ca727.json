@@ -4,7 +4,10 @@
   "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/core/alterlab-research-pipeline/SKILL.md",
   "source_path": "skills/core/alterlab-research-pipeline/SKILL.md",
   "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
-  "retrieved_at": "2026-11-04T14:16:30.532216+00:00",
+  "retrieved_at": "2026-11-04T15:27:36.815621+00:00",
+  "source_git_blob_sha": "05cb523d01f5fa8519e7bf37da3bbde859926fd3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 84,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -16,14 +19,15 @@
     "skills.sh:initial:resume:academic cv"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "skills/core/alterlab-research-pipeline/commands/research-pipeline.md",
-      "reason": "source_curl_exit_35"
+      "retrieved_at": "2026-11-04T14:16:30.532216+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "alterlab-research-pipeline",
   "description": "Orchestrates the full academic research pipeline (research, write, integrity check, review, revise, re-review, re-revise, final integrity check, finalize), coordinating alterlab-deep-research, alterlab-paper-writer, and alterlab-paper-reviewer into a seamless 10-stage workflow with mandatory integrity verification, two-stage peer review, and reproducible quality gates. Use when the request mentions academic pipeline, research to paper, full paper workflow, paper pipeline, end-to-end paper, research-to-publication, or complete paper workflow. Part of the AlterLab Academic Skills suite.",
   "sha256": "3e30693b438bdaa14ec874ca49027c16c63038c03762aba83ce7667991b6630d",
@@ -41,83 +45,153 @@
   "resource_files": [
     {
       "source_path": "skills/core/alterlab-research-pipeline/agents/integrity_verification_agent.md",
-      "sha256": "17471855992920d91412ced03b22355873482deccc67ca34789f8e8b3fda1fc9"
+      "sha256": "17471855992920d91412ced03b22355873482deccc67ca34789f8e8b3fda1fc9",
+      "source_git_blob_sha": "97bafb614bb1980ebb0af59b89321bd7395fb764",
+      "source_git_mode": "100644",
+      "bytes": 31872
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/agents/pipeline_orchestrator_agent.md",
-      "sha256": "b51acf98195c02ca95fc60c571ffd7b2d9732fcfb78d987f76bcad5c3f636a52"
+      "sha256": "b51acf98195c02ca95fc60c571ffd7b2d9732fcfb78d987f76bcad5c3f636a52",
+      "source_git_blob_sha": "41f0a7c74dd57245678c312aeaf1fb2509a1ed84",
+      "source_git_mode": "100644",
+      "bytes": 22198
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/agents/state_tracker_agent.md",
-      "sha256": "b0b67a331f0036be4fe3aebd191a70323fdef0b6d470bd0a0251bd6a954529d8"
+      "sha256": "b0b67a331f0036be4fe3aebd191a70323fdef0b6d470bd0a0251bd6a954529d8",
+      "source_git_blob_sha": "53f32bf75d8e3f688b6befb897c35f6c17fd8a2b",
+      "source_git_mode": "100644",
+      "bytes": 16258
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/commands/research-pipeline.md",
+      "sha256": "873f481a2d3e2e0105a59610d30b80fac70ea9195ed9fb8b38c028fa2677c3c6",
+      "source_git_blob_sha": "7502ae8783a02cecc0444a08aa9d9e586f86e734",
+      "source_git_mode": "100644",
+      "bytes": 1858
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/evals/evals.json",
-      "sha256": "444685aa31e6d6b2ca587ffc312a69520ad0d5757b5d8cb16382dff0bc420a50"
+      "sha256": "444685aa31e6d6b2ca587ffc312a69520ad0d5757b5d8cb16382dff0bc420a50",
+      "source_git_blob_sha": "655bd87d0a6d748522e093950ba169e091bbb064",
+      "source_git_mode": "100644",
+      "bytes": 4197
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/examples/full_pipeline_example.md",
-      "sha256": "2c200fbbe3197aa4eb47057b6d883e0c304a028a5b9f6574ec3cb8acdc7601ef"
+      "sha256": "2c200fbbe3197aa4eb47057b6d883e0c304a028a5b9f6574ec3cb8acdc7601ef",
+      "source_git_blob_sha": "d447715a54090acaa0f2d59404b5c6f4bf13bfb2",
+      "source_git_mode": "100644",
+      "bytes": 17266
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/examples/integrity_failure_recovery.md",
-      "sha256": "4891ba9b5f2def3d0d90587ca9d37717b6fd625ebd32f39dad12b1849a15e289"
+      "sha256": "4891ba9b5f2def3d0d90587ca9d37717b6fd625ebd32f39dad12b1849a15e289",
+      "source_git_blob_sha": "07f1224b10228e648606e44b0c9bb9f46f027d2a",
+      "source_git_mode": "100644",
+      "bytes": 27029
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/examples/mid_entry_example.md",
-      "sha256": "06ad506c6bd83a303cdfc395f97ebbc7bb0de48ed770d74ced71bde3300d7d21"
+      "sha256": "06ad506c6bd83a303cdfc395f97ebbc7bb0de48ed770d74ced71bde3300d7d21",
+      "source_git_blob_sha": "698f2cc6f7729831904dc1a195ec784724c9b05d",
+      "source_git_mode": "100644",
+      "bytes": 12654
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/changelog.md",
-      "sha256": "cec9e1766ff49696e61011ae7b2b928a068f837bc11dd687be87698a93ca1196"
+      "sha256": "cec9e1766ff49696e61011ae7b2b928a068f837bc11dd687be87698a93ca1196",
+      "source_git_blob_sha": "fb67715447d56555fe0e5c82fc77fb030b9ae906",
+      "source_git_mode": "100644",
+      "bytes": 4973
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/claim_verification_protocol.md",
-      "sha256": "50517675fade20345fd207ad0d83a74ba162196af1fab4d6d74bdfee41005d5d"
+      "sha256": "50517675fade20345fd207ad0d83a74ba162196af1fab4d6d74bdfee41005d5d",
+      "source_git_blob_sha": "be4bc5d1f1d2fc1f017b9befd2922226d54dd91b",
+      "source_git_mode": "100644",
+      "bytes": 2784
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/external_review_protocol.md",
-      "sha256": "d9cc498118f19f0d4696a7f9f5c147f7f0ea8d0cdebd34038cc729e2d23f7538"
+      "sha256": "d9cc498118f19f0d4696a7f9f5c147f7f0ea8d0cdebd34038cc729e2d23f7538",
+      "source_git_blob_sha": "59a77bc6064417f1ca7830f6a36a97a5dce7d70d",
+      "source_git_mode": "100644",
+      "bytes": 6581
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/integrity_and_review_protocols.md",
-      "sha256": "542128e49b0e8aab4a7b5b5311cc625aeae6d41a616c37f1b035090dd021cbf8"
+      "sha256": "542128e49b0e8aab4a7b5b5311cc625aeae6d41a616c37f1b035090dd021cbf8",
+      "source_git_blob_sha": "5664db45167e310e8f4ce19bf80b3845b0b24695",
+      "source_git_mode": "100644",
+      "bytes": 3690
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/mode_advisor.md",
-      "sha256": "61dcb0881eacd79ab4af6da087d89bbe51e8a96fa2b0b590fbd335455e5534c9"
+      "sha256": "61dcb0881eacd79ab4af6da087d89bbe51e8a96fa2b0b590fbd335455e5534c9",
+      "source_git_blob_sha": "89b9e7b730eb42ddea8c951651c7c6b3816102ff",
+      "source_git_mode": "100644",
+      "bytes": 8446
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/orchestrator_workflow.md",
-      "sha256": "6175b49fc52724dfcf2a73d4e3089e879417e0481269aa61bec46fb9a86df23f"
+      "sha256": "6175b49fc52724dfcf2a73d4e3089e879417e0481269aa61bec46fb9a86df23f",
+      "source_git_blob_sha": "8ab0970f1234e8a3127526e0ed464adecfa302fb",
+      "source_git_mode": "100644",
+      "bytes": 2676
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/pipeline_state_machine.md",
-      "sha256": "75eecf74fa01b86033b4dd8cb69128ab9132b6eba8f000fd919ec05ba91b2b32"
+      "sha256": "75eecf74fa01b86033b4dd8cb69128ab9132b6eba8f000fd919ec05ba91b2b32",
+      "source_git_blob_sha": "d6ec2edd739e42cdd5ea9219b79e13fb496d3861",
+      "source_git_mode": "100644",
+      "bytes": 13413
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/plagiarism_detection_protocol.md",
-      "sha256": "6a89d385300c4a41306b9bebc75c5d5ea480133fe79b0a4431ba3fa26bc448ec"
+      "sha256": "6a89d385300c4a41306b9bebc75c5d5ea480133fe79b0a4431ba3fa26bc448ec",
+      "source_git_blob_sha": "e94dc1dbd3b5c09914c1f4540fe74c8be1bcce02",
+      "source_git_mode": "100644",
+      "bytes": 13795
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/process_summary_protocol.md",
-      "sha256": "be5beea65fac7fbfabc1b57867a985a635b92996c2eb6a292539fed0e514c6f2"
+      "sha256": "be5beea65fac7fbfabc1b57867a985a635b92996c2eb6a292539fed0e514c6f2",
+      "source_git_blob_sha": "ec3b85e661e603e97123bb32e9ac8aff533bd07e",
+      "source_git_mode": "100644",
+      "bytes": 6542
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/reproducibility_and_audit.md",
-      "sha256": "30c1a8e8c8e34a595de04598a6eb65200d61f39b379f6ccd73736c8e1468c51f"
+      "sha256": "30c1a8e8c8e34a595de04598a6eb65200d61f39b379f6ccd73736c8e1468c51f",
+      "source_git_blob_sha": "756a91dbe8fc49b7673c9dfa3a6fe81c8e2cf081",
+      "source_git_mode": "100644",
+      "bytes": 1881
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/references/team_collaboration_protocol.md",
-      "sha256": "a2781c22ebd2f9178ffae2b0897279645f0df8f23b8096141e2e52a4525f0a51"
+      "sha256": "a2781c22ebd2f9178ffae2b0897279645f0df8f23b8096141e2e52a4525f0a51",
+      "source_git_blob_sha": "9b8b6e0e0b26c428cf53c49d523e44d1a6aa0836",
+      "source_git_mode": "100644",
+      "bytes": 9127
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/shared/handoff_schemas.md",
-      "sha256": "038515cd6bd916c2f3621b2424004db7fcefb7b2e62f59318cf336409ef83941"
+      "sha256": "038515cd6bd916c2f3621b2424004db7fcefb7b2e62f59318cf336409ef83941",
+      "source_git_blob_sha": "a037091f81d73ef045dd552651718d1d65c14f7c",
+      "source_git_mode": "100644",
+      "bytes": 23241
     },
     {
       "source_path": "skills/core/alterlab-research-pipeline/templates/pipeline_status_template.md",
-      "sha256": "2823fcbac061eee22bc503e667b5447b84af5b36d88c48d4cd34f8cebd56a533"
+      "sha256": "2823fcbac061eee22bc503e667b5447b84af5b36d88c48d4cd34f8cebd56a533",
+      "source_git_blob_sha": "6503d2787a557bc09545a71cfa29b4c353f15f05",
+      "source_git_mode": "100644",
+      "bytes": 4561
     }
-  ]
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

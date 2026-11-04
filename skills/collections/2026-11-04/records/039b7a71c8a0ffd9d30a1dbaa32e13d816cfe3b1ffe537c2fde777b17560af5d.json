@@ -1,0 +1,54 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/baidu-paddleocr-text/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/baidu-paddleocr-text/SKILL.md",
+  "source_path": "skills/baidu-paddleocr-text/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:33:04.093561+00:00",
+  "source_git_blob_sha": "46236c9bc886bf98da7bde5646499ec50b70140e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openakita/skills@baidu-paddleocr-text",
+  "description": "PaddleOCR text recognition skill using PP-OCRv5 lightweight model. Supports natural scene and complex document text detection and recognition. Use when user needs OCR text extraction from images.",
+  "sha256": "bcb8fb86302993d30091a820a55c4de58830211520359171f462e2d1447bc1d3",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/baidu-paddleocr-text/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/baidu-paddleocr-text/agents/openai.yaml",
+      "sha256": "1b5d542682c8eac9bcdd100ad387a96f960d4e368a408ad9a0f5c6a6bef0d4e7",
+      "source_git_blob_sha": "63b0e17db788f4c1fa68efba2eadf3f7bdaf187d",
+      "source_git_mode": "100644",
+      "bytes": 355
+    },
+    {
+      "source_path": "skills/baidu-paddleocr-text/scripts/baidu_ocr_text.py",
+      "sha256": "6cb9e79be24f71736ec4285ddbb9fc176f6a2b20ee4d59599c50ff6074d3d055",
+      "source_git_blob_sha": "ad1f9b5d032dec5e959f7b01b093e7dc63910d0b",
+      "source_git_mode": "100644",
+      "bytes": 4476
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

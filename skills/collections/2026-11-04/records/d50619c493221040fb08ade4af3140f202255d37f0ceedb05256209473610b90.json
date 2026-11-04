@@ -1,0 +1,67 @@
+{
+  "id": "existential-birds/beagle@d1a74899fbfec74974d1818e4cac7c3d54d44b65:plugins/beagle-core/skills/llm-artifacts-detection/SKILL.md",
+  "repository": "existential-birds/beagle",
+  "source_url": "https://github.com/existential-birds/beagle/blob/d1a74899fbfec74974d1818e4cac7c3d54d44b65/plugins/beagle-core/skills/llm-artifacts-detection/SKILL.md",
+  "source_path": "plugins/beagle-core/skills/llm-artifacts-detection/SKILL.md",
+  "source_commit": "d1a74899fbfec74974d1818e4cac7c3d54d44b65",
+  "retrieved_at": "2026-11-04T16:11:14.505477+00:00",
+  "source_git_blob_sha": "f3c195bb0aa4880ba3059a75be5cd84076bdf5d1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 85,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "llm-artifacts-detection",
+  "description": "Detects common LLM coding agent artifacts in codebases. Identifies test quality issues, dead code, over-abstraction, and verbose LLM style patterns. Use when cleaning up AI-generated code or reviewing for agent-introduced cruft.",
+  "sha256": "1d6fe0068b05895c8d2d610d65bee044050c846b66e031e5c497b6a96e4f926a",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/beagle-core/skills/review-verification-protocol/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/existential-birds/beagle/d1a74899fbfe/plugins/beagle-core/skills/llm-artifacts-detection/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/beagle-core/skills/llm-artifacts-detection/references/abstraction-criteria.md",
+      "sha256": "83d6cff04b1f42d81cc68b51b3b9dd634a5451660897250a69c6b04391f22e75",
+      "source_git_blob_sha": "5bc9d0604ffac9ebfc48516f704593b9b1ea2c0f",
+      "source_git_mode": "100644",
+      "bytes": 7717
+    },
+    {
+      "source_path": "plugins/beagle-core/skills/llm-artifacts-detection/references/dead-code-criteria.md",
+      "sha256": "2a42c82af1e8bcce118fe1bdf42edac81277227b3ff8c7ff6b2012f859aa80f7",
+      "source_git_blob_sha": "ef8abb12f4e2e3ffc0a378f8ccf64a355499d70f",
+      "source_git_mode": "100644",
+      "bytes": 5450
+    },
+    {
+      "source_path": "plugins/beagle-core/skills/llm-artifacts-detection/references/style-criteria.md",
+      "sha256": "009db56b93156e7609249126eb51f40439417b859e7fdc7aae9e3a68d6e13c52",
+      "source_git_blob_sha": "8b04271c85f9f03a6438167f628adeb60876331d",
+      "source_git_mode": "100644",
+      "bytes": 6512
+    },
+    {
+      "source_path": "plugins/beagle-core/skills/llm-artifacts-detection/references/tests-criteria.md",
+      "sha256": "53a7271290790b7b4b6bb29c03b9caec6fb33df4445990bee3a57c60399ae46a",
+      "source_git_blob_sha": "cdac292e432a6d648922c313336bfea81c5a5547",
+      "source_git_mode": "100644",
+      "bytes": 5998
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

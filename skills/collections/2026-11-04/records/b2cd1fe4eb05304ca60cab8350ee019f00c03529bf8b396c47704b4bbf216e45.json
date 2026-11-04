@@ -1,0 +1,838 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-finance-model-builder/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-finance-model-builder/SKILL.md",
+  "source_path": "skills/doubao-finance-model-builder/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:13:09.325220+00:00",
+  "source_git_blob_sha": "a2deb13a52ef2515bc695fa7b5aeee5fda4adcfb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "doubao-finance-model-builder",
+  "description": "对 A 股、港股和美股上市公司执行中文、可审计且带机器阻断质量门的三表预测、DCF、LBO或可比公司估值。支持最新公告增量检索、除权除息和送转股等公司行动证据冻结、收入增速和多产品量价预测、三表勾稽、FCFF/WACC/终值、分层债务与回报、同行筛选和相对估值。用于财务预测、预算、目标价、杠杆回报或交易可比分析；不要用于自动下单、纯信用评级或并购法律意见。",
+  "sha256": "719bd130bc6907fa2342b02060c29980231390ed4f248d10c10720b00ec29648",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/doubao-finance-model-builder/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-finance-model-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/equity-evidence-example/equity-evidence.json",
+      "sha256": "31246564abdf39466ccb794ebea0d65e267457248b3b0c8719e9c1699d90feb9",
+      "source_git_blob_sha": "4e1f3258dd952851297074ae20e9ffb3bfffca09",
+      "source_git_mode": "100644",
+      "bytes": 3570
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/equity-evidence-example/evidence/action.html",
+      "sha256": "cb3685e0025fe288f2004d5d48aec4bae11713d95bb0df35746a8ef09e8ab7d8",
+      "source_git_blob_sha": "302eccbdb15c0f85e390261f9413471e4e920d43",
+      "source_git_mode": "100644",
+      "bytes": 245
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/equity-evidence-example/evidence/action.txt",
+      "sha256": "5e8487b924bc4eb3b4de2a704458f1743131e17380a784d2b349b009774891b2",
+      "source_git_blob_sha": "b456cfc5b55e2556ba3560dd20ad71126ba85f89",
+      "source_git_mode": "100644",
+      "bytes": 206
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/equity-evidence-example/evidence/baseline.html",
+      "sha256": "404009fe56338b867f1b25dbf8002e344d62775bf0722d09d87bc4c90f601e90",
+      "source_git_blob_sha": "39069ca23c2b45fd29d741960814b3ddd519daed",
+      "source_git_mode": "100644",
+      "bytes": 276
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/equity-evidence-example/evidence/baseline.txt",
+      "sha256": "725bd7ee6265c5b2b2cbcf8426a35f841a63caf5cfd88166a9cd6c6852cca325",
+      "source_git_blob_sha": "efad4a83115b834d8883911dceec0235d9dedcbc",
+      "source_git_mode": "100644",
+      "bytes": 237
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/equity-evidence-example/evidence/search-result.html",
+      "sha256": "7a4d311b1c8bc1376e81f78984396bf3f8bf821e98e580f110196d5bd047802d",
+      "source_git_blob_sha": "5d6a8f192d95b2127616ff0e409f125df90eb6d7",
+      "source_git_mode": "100644",
+      "bytes": 248
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/equity-evidence-example/evidence/search-result.txt",
+      "sha256": "361bd30150f454c28217be3083c4126d113083eeb49f2ac435bee4f8d6cba7cd",
+      "source_git_blob_sha": "f7c9b087bb6d83bb00c06f5ed3d52057d7d67fc2",
+      "source_git_mode": "100644",
+      "bytes": 209
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/execution-plan-example.json",
+      "sha256": "2c469e6f5150b81b514130935b56820e772cb2a15516e5bed3f6b3b852f0b388",
+      "source_git_blob_sha": "dd2858ea620f4950363a245143f69a219166d9db",
+      "source_git_mode": "100644",
+      "bytes": 3863
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/formula-contract-example.json",
+      "sha256": "803ce923df69b58c5384fb76f95ebee97760873a62182efbc5435e3540cf52ea",
+      "source_git_blob_sha": "5ae2e3b701173045f80f627afeed7d18e43a7bb2",
+      "source_git_mode": "100644",
+      "bytes": 1342
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/model-contract-example.json",
+      "sha256": "bf4a015f335d954d0819d12fe457b91a9d7fb5ea81ebce595cd1de80e672492c",
+      "source_git_blob_sha": "3cfff48d61392a8d205c4b3bb3d3f0860284a81e",
+      "source_git_mode": "100644",
+      "bytes": 1859
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/common/workbook-contract-example.json",
+      "sha256": "b6e6fe869d52aed99811d3238f14f07bfde9bdbcff1f89ab175b52ad59f89b65",
+      "source_git_blob_sha": "a3a40cf318ea4d46b159b2291c1f09a917c35719",
+      "source_git_mode": "100644",
+      "bytes": 588
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/comps/comps-model-template.xlsx",
+      "sha256": "eff5fc5bcb7897824669ffcd5204a930332c2940f88b8d082642475f43cf6780",
+      "source_git_blob_sha": "9520f9e0ad519e6d0b4f553cea7f114fa8541526",
+      "source_git_mode": "100644",
+      "bytes": 29534
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/comps/example-input.json",
+      "sha256": "9ac554802684eb0972ad307ecc3b59bbcc532ea8372e3220e851aa5f0a4a7a07",
+      "source_git_blob_sha": "4591355df66d5dffcef4b01c1024816630871a7a",
+      "source_git_mode": "100644",
+      "bytes": 7446
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/comps/workbook-contract-example.json",
+      "sha256": "7345d89d94a651906edd5568839d5705dc6442f8a918bc407cb4ab0d2ff3cece",
+      "source_git_blob_sha": "ce705fd22196d073b2fb2368ea26ffa40d1cf52e",
+      "source_git_mode": "100644",
+      "bytes": 41755
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/dcf/dcf-model-template.xlsx",
+      "sha256": "9e7d531a94e69b5b976adfbfbcbb98062d0c0d34bbbd61c380ae5f2b6c2b6682",
+      "source_git_blob_sha": "badf1d91ecfba89499ce5e1166f73c10d2726985",
+      "source_git_mode": "100644",
+      "bytes": 34912
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/dcf/example-normalized-dcf.json",
+      "sha256": "198dfb8c9094644f9c742e8cb97127dfe9a9268e15aab21dffac6bf0d4cfa2d7",
+      "source_git_blob_sha": "5e2d6e7a171a7dcef019e074685fb593f03aed16",
+      "source_git_mode": "100644",
+      "bytes": 5711
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/lbo/example-case.json",
+      "sha256": "5a3af5ecb46e4cc40559571877147b98855d682400e03cd0e68edca90a4aa6fe",
+      "source_git_blob_sha": "896da5cc801276f139b1c2122bbd0694bf03e4bd",
+      "source_git_mode": "100644",
+      "bytes": 3286
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/lbo/lbo-model-template.xlsx",
+      "sha256": "c6e8c64e1df8a92c4e23f2a2c134c32699e5f3708d9ae519ce3803b1dd523714",
+      "source_git_blob_sha": "aa052b94dfcc1ce92c24f1589801a05bb9f579a8",
+      "source_git_mode": "100644",
+      "bytes": 34305
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/lbo/workbook-contract-example.json",
+      "sha256": "39ce5eaa89799a77825d96c698277c1ef9913cb9f04f1c76d7c22073296ee30b",
+      "source_git_blob_sha": "0f9a2420cecd1e2e2ee475d61e657b2c2424f5be",
+      "source_git_mode": "100644",
+      "bytes": 106875
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/three-statements/example-delivery-audit.json",
+      "sha256": "a527e87f270363b472a5bc3a79f519b521845da9cee096de463e389c60c4dd22",
+      "source_git_blob_sha": "bebb168680a7e613915b95865642f6d1f98103fb",
+      "source_git_mode": "100644",
+      "bytes": 210
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/three-statements/example-input.json",
+      "sha256": "6fa1b0e9f63fe5aca7c27740873420f7ce40538ffe457eecbff70f1d7e3ae65d",
+      "source_git_blob_sha": "e80b2cce896ef874af789265aa57132942a1605c",
+      "source_git_mode": "100644",
+      "bytes": 4493
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/three-statements/example-volume-price-input.json",
+      "sha256": "b4b2248d7d1e3738eba055577b422f62edc665c31ccc8ebea01323a7498600a4",
+      "source_git_blob_sha": "c868083f3ad81674442643b75d9fc7764968515a",
+      "source_git_mode": "100644",
+      "bytes": 7963
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/assets/three-statements/three-statements-model-template.xlsx",
+      "sha256": "2e092649e89ce380f01c98ba6ca1fade22f503075d847b586d4dd4ac28a48f3e",
+      "source_git_blob_sha": "108da9833ead463ac02fe54a567eb196fc3f0394",
+      "source_git_mode": "100644",
+      "bytes": 17801
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/comps-finance-search-and-data.md",
+      "sha256": "033383e3506e2a6529710e5219aad151397047ed041d821843e8d570d6008a96",
+      "source_git_blob_sha": "68e1c9daa337438d53419308ef7bb53a5bbed79c",
+      "source_git_mode": "100644",
+      "bytes": 11398
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/comps-industry-and-stage-routing.md",
+      "sha256": "6c4fc21d4347b0228a4977c0f65c0ed7b95b09e6ccde9aa41349d2cf4817ca6e",
+      "source_git_blob_sha": "e2ad72f7879ff948717aa0675729fe621f9068d3",
+      "source_git_mode": "100644",
+      "bytes": 8013
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/comps-industry-biotech.md",
+      "sha256": "220d0055bd3c257ba8902863d74b9ea51d2176167680fa386562a871e0a76d8c",
+      "source_git_blob_sha": "d85e48ce63b8dba5fc6325c225a128485a198e22",
+      "source_git_mode": "100644",
+      "bytes": 6412
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/comps-normalization-and-valuation.md",
+      "sha256": "cf0e28013e3a7007fcc1f4d1ed37a6caf173b8d89d5aa5cb5823aa892a987666",
+      "source_git_blob_sha": "96518f8524a827a779b4ec4b3d379f7e6c1708b3",
+      "source_git_mode": "100644",
+      "bytes": 18582
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/comps-output-modes.md",
+      "sha256": "aa3f6c57ef5bd1117a174ffe0467c15e5f6c25df4dfb7d29550aade1c485d3a3",
+      "source_git_blob_sha": "5264569de465d7e809e9a68fcd3b6291b8932236",
+      "source_git_mode": "100644",
+      "bytes": 8584
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/comps-peer-selection.md",
+      "sha256": "6fdad328d55f5ab1c4bf5a9c2f37829a141cb471782612392d5fbef1424daee5",
+      "source_git_blob_sha": "f85a7b46c2cb9020c8d141bab6b4e62456c2780c",
+      "source_git_mode": "100644",
+      "bytes": 8128
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/comps-report-schema.md",
+      "sha256": "9370e9c2093613692d3c308be555859eea96f532329b44ec474ceb98e8fa4d48",
+      "source_git_blob_sha": "2c790fcc3d56b93b97bef652a70f1e77011dd9f4",
+      "source_git_mode": "100644",
+      "bytes": 9775
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/data-source-disclosure.md",
+      "sha256": "576d715848a9f42211724f76beaf563132df9f0a79ec9f44461fdae28fb85154",
+      "source_git_blob_sha": "abc925e626bd3431417abe964991b9e203f3fc5b",
+      "source_git_mode": "100644",
+      "bytes": 3165
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/dcf-accounting-normalization.md",
+      "sha256": "f526a16a6958fea14c50451027ae7eabbb6026bd5d3448570108f541b3dc56ae",
+      "source_git_blob_sha": "c9c33aaaa5a785de1660612f995e308c935a0455",
+      "source_git_mode": "100644",
+      "bytes": 4047
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/dcf-delivery-audit-schema.md",
+      "sha256": "3d10365beed2484a0caea7e210129caf0739bca0d63838154de6051950f0c0b5",
+      "source_git_blob_sha": "2dd7ef77ea258a50e138055172a97ce5c22a7cdb",
+      "source_git_mode": "100644",
+      "bytes": 2965
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/dcf-finance-search-and-sources.md",
+      "sha256": "01e1d5ad0d6571ed316c69ac0d74dbe199260b3c93f3564a4cac54fa66f35959",
+      "source_git_blob_sha": "b58354ccc5fd7405b34ed3c3dd2cf12df701046c",
+      "source_git_mode": "100644",
+      "bytes": 5574
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/dcf-forecast-framework.md",
+      "sha256": "cab0b1c81ab4268a535acbc36c272c3e35a1c4d32cedb29555d1782717f297c4",
+      "source_git_blob_sha": "033406fdb27258fe1455d5020d6b787200b14201",
+      "source_git_mode": "100644",
+      "bytes": 3242
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/dcf-input-schema.md",
+      "sha256": "a5e076e25c81bb8fc505f145ed1e833f711365f1b2647288243b514cbdb5a271",
+      "source_git_blob_sha": "57f6e124905ae22e367f6a58299f049d821cb981",
+      "source_git_mode": "100644",
+      "bytes": 9961
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/dcf-methodology.md",
+      "sha256": "39adedd5db7f5a7b61af6dbff0efa26d730f8a6c4ef7523f0d58964046db5204",
+      "source_git_blob_sha": "7cc874145f4ede5b8b86e0581a44089ef4507631",
+      "source_git_mode": "100644",
+      "bytes": 3992
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/dcf-output-schema.md",
+      "sha256": "a9d6c54b7f55f3ed545eb1467771809ac38d0cf2ca79573cee271ceb18df54a5",
+      "source_git_blob_sha": "492ba2f14d12d73485a877d2b400827a08295e64",
+      "source_git_mode": "100644",
+      "bytes": 4079
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/dcf-terminology-zh.md",
+      "sha256": "88f80d59ebf267c39cc944334beff714997d35f401096563240b61f9a3129a58",
+      "source_git_blob_sha": "35c982e1e0e3be610ee772eb32fe85776cc3adab",
+      "source_git_mode": "100644",
+      "bytes": 5738
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/dcf-wacc-and-terminal-value.md",
+      "sha256": "9208e38d8f9a21815bd7003f0b0094baeabb0becf7b3e41ca9bc74f59dce25a2",
+      "source_git_blob_sha": "076392490a38a420b309658eb6d1eba54f0ef856",
+      "source_git_mode": "100644",
+      "bytes": 2984
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/delivery-package-contract.md",
+      "sha256": "3e0c18775835fbcdc852dcb0bab83633dd45bcd445e78c7c693518effdfd4a7b",
+      "source_git_blob_sha": "34ecd9eddf5eec0bc03b419b15377e9dd4960f44",
+      "source_git_mode": "100644",
+      "bytes": 4624
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/equity-evidence-acquisition.md",
+      "sha256": "0a3bce49a69d9f78031350980b55a5e572ac3adcba254c39631194db7c593e95",
+      "source_git_blob_sha": "1aef8e28605a68982805a16bb032f6106f783440",
+      "source_git_mode": "100644",
+      "bytes": 4253
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/execution-plan-schema.md",
+      "sha256": "62f38b2caf432c42de31279be9daed258524bf937fe4096b1c5e297bfedf3321",
+      "source_git_blob_sha": "7af664d75020ae6dcf35bd157a6a8c4b14a6ac60",
+      "source_git_mode": "100644",
+      "bytes": 7488
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/latest-announcement-sweep.md",
+      "sha256": "aafaa3b119a8efe2daa36cc4cbc326f64a9682e2fd67e69f3b2030ffd379f5c6",
+      "source_git_blob_sha": "ddedefe1aa89b4f429b899cc8c308fba2895db27",
+      "source_git_mode": "100644",
+      "bytes": 3839
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/lbo-accounting-normalization.md",
+      "sha256": "867117d15735fc28418a68215759dc805f3a7dae266105cee04cfd063e0e52b7",
+      "source_git_blob_sha": "ef395d4e1ca5333453ce570c29a5eca80954022e",
+      "source_git_mode": "100644",
+      "bytes": 1697
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/lbo-calculation-rules.md",
+      "sha256": "3809a1309f5e7cbef6c26121b55054e1fade1c9f45e3c802e76014f23c0b4904",
+      "source_git_blob_sha": "586eb36248bcc8387bb574b8c817ed692a99ea90",
+      "source_git_mode": "100644",
+      "bytes": 3501
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/lbo-chinese-output-style.md",
+      "sha256": "193b8f29ad26dde9cc0048bab49d5c31db33a25ee9c0f9a655346de45e25c218",
+      "source_git_blob_sha": "7f661e0399e43041a9d6cb77fd3b17c3ade10afc",
+      "source_git_mode": "100644",
+      "bytes": 2092
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/lbo-data-source-policy.md",
+      "sha256": "0a7bd9135f0906c0f54983a29134f3f3b80a7d5caec817930db0264937cb5643",
+      "source_git_blob_sha": "4ba3039dad498fde2d25f30a7d7a3615ba37c395",
+      "source_git_mode": "100644",
+      "bytes": 2228
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/lbo-market-a-share.md",
+      "sha256": "89c7a70e3e50d932ad0fb1d588b2f008d0cba6a686ba80b5c4e574bcc1671a3b",
+      "source_git_blob_sha": "2fd91cdd86e4585cf33bca6f9009fe9ed2fe6313",
+      "source_git_mode": "100644",
+      "bytes": 1439
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/lbo-market-hong-kong.md",
+      "sha256": "c3e965805d60cdcb9d434b166a83131a441550e67c5501df3825075e4f07d783",
+      "source_git_blob_sha": "84b1a1b81f091d8c125344b4764146fc16bf19dc",
+      "source_git_mode": "100644",
+      "bytes": 1103
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/lbo-market-us.md",
+      "sha256": "4a648898253a4a0791f647eee399ab8347c0fb3c9561db4494d99ae8db61620a",
+      "source_git_blob_sha": "0a7cc4e72e39cfc3da6681d64edfb2b87f1e1ed9",
+      "source_git_mode": "100644",
+      "bytes": 1222
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/lbo-output-schema.md",
+      "sha256": "48d0e1fd01f198c967e4a013dca32bd1cf2b09d7921aa0248a016d9e12bfaa23",
+      "source_git_blob_sha": "68fc9744003b44c6528207def909f80b4eedc3d0",
+      "source_git_mode": "100644",
+      "bytes": 4799
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/lbo-sector-gates.md",
+      "sha256": "59277dfb05eb3fa77e304836a825d50bc5e19036c03d8b22931f3b382fa50a0b",
+      "source_git_blob_sha": "8d2990acc9f14e2c6251990f870431834c4552c0",
+      "source_git_mode": "100644",
+      "bytes": 1163
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/model-and-artifact-controls.md",
+      "sha256": "08a49a068bf27e6f629fcfc78fdbdd2eb302ae140d788c75788e8ed0ebe6c1d4",
+      "source_git_blob_sha": "b3af9e5d2bec5114014fc56b5884d5d344c38462",
+      "source_git_mode": "100644",
+      "bytes": 9324
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/reading-manifest.json",
+      "sha256": "ec594af6ca376c08878cf87ec0ec02e0132e098b1350a5a672a76a81fecb4aa2",
+      "source_git_blob_sha": "0079c619baa196302014d1bc0a0593e9b430d4e8",
+      "source_git_mode": "100644",
+      "bytes": 2473
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/source-tool-priority.md",
+      "sha256": "114b8aed830ec338abaf2d83f50b2a142768e320cc8da89b2915f300895673e1",
+      "source_git_blob_sha": "21716c92e5e73530133ec44c076d43038f9c1f87",
+      "source_git_mode": "100644",
+      "bytes": 3609
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/three-statements-market-data-sources.md",
+      "sha256": "37b2e0ed66aacefbd2f6e40d67071a194e5bce671c09546ef3caaa6a70edafea",
+      "source_git_blob_sha": "4977507a55719e554c35350e50699e2ab9f3dabb",
+      "source_git_mode": "100644",
+      "bytes": 4735
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/three-statements-methodology.md",
+      "sha256": "18aa628cb8b69f197262f90cac18c24c74974967cfcf1804e7522678973f3f31",
+      "source_git_blob_sha": "a64ba35d985e904d369e975c649ae9fb461f8e8a",
+      "source_git_mode": "100644",
+      "bytes": 5415
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/three-statements-model-spec.md",
+      "sha256": "aed3dbe1c13c7f9ac4d27849c45757c46365e710103bc2040e0538aec70e7adf",
+      "source_git_blob_sha": "e21dce0b991354d9b22ec6fc9ab73c3bc8088f4e",
+      "source_git_mode": "100644",
+      "bytes": 6317
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/three-statements-sector-drivers.md",
+      "sha256": "712bb9fcf31cb34485be72d74cbf9af388d2e801876d0114c6eda38fe6207a7b",
+      "source_git_blob_sha": "476af9885fa277cab62cdccf6e48f4acd511ceba",
+      "source_git_mode": "100644",
+      "bytes": 3342
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/workflow-comps.md",
+      "sha256": "a298f6918d27b8858b3cec6f503909a9269ad9df96cd439755c33b12c336868e",
+      "source_git_blob_sha": "66ca9b19f14626bccf936f33658af4d867762060",
+      "source_git_mode": "100644",
+      "bytes": 17237
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/workflow-dcf.md",
+      "sha256": "a472d54e780476826707b1fe739a6b209fc1994bf2a58fc499fa7d4c6980a146",
+      "source_git_blob_sha": "8f60e71678ad8a17acb5be033c6d26471c5cea4a",
+      "source_git_mode": "100644",
+      "bytes": 17860
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/workflow-lbo.md",
+      "sha256": "e41683d2700603a51e8a988a3050ce275a8cf875b02584496a34da66c2d8f982",
+      "source_git_blob_sha": "52642388050f42ff825de3b5de5c60b9dab09686",
+      "source_git_mode": "100644",
+      "bytes": 10854
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/references/workflow-three-statements.md",
+      "sha256": "ce4f3fde7b3d73e5e669127b14a6143a211af946595d2e9073768658f1f69700",
+      "source_git_blob_sha": "d515f6d2f9e27b67f3e1bc3f090d492543772779",
+      "source_git_mode": "100644",
+      "bytes": 15519
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/audit_formula_semantics.py",
+      "sha256": "4aedfd580dff041222ef92990802c83029d647c91a9614c966a64707f1c2d63f",
+      "source_git_blob_sha": "8e433c824ec6b0aed16a3b0d64dc80913517bc72",
+      "source_git_mode": "100644",
+      "bytes": 10139
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/audit_formula_workbook.py",
+      "sha256": "b4a82a1d6ca7044690dec2354223e9543c277885708084c65a6535215a16211f",
+      "source_git_blob_sha": "91d817ee37d9da47caf1f4674fbf13e6950e25a7",
+      "source_git_mode": "100644",
+      "bytes": 1249
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/audit_report_artifact.py",
+      "sha256": "c49ca5236584c03863bfef1ba6b636fff1c337a334efb0b5f19881fef07db0f3",
+      "source_git_blob_sha": "cdd94d64d65d15929ffbd3ef9a2181601cb9fd2b",
+      "source_git_mode": "100644",
+      "bytes": 2304
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/detect_workbook_engines.py",
+      "sha256": "6b707d03d422a3de0a256249a1eb9f29b3837c7fb0801bb1f2d61a0944ec4cad",
+      "source_git_blob_sha": "14ef72af3e59a889cc843cb38f41e615d6c493bc",
+      "source_git_mode": "100644",
+      "bytes": 1515
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/deterministic_excel.py",
+      "sha256": "f5d7c06715720b25526ad1f2d75fcb0e1c0499b5be463f9b15c8b350c1577bfc",
+      "source_git_blob_sha": "4e880288cde058179e969165a8031bcc84c64f2f",
+      "source_git_mode": "100644",
+      "bytes": 7775
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/finalize_delivery_package.py",
+      "sha256": "980618039a56b3d1dcde93a903518a2935f12bdf8245ab710f69c89e2497f121",
+      "source_git_blob_sha": "abbac5667440d5b22e87e48f5e491ce68ac009b1",
+      "source_git_mode": "100644",
+      "bytes": 9059
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/inspect_finance_workbook.py",
+      "sha256": "75f42b5828fbca5b5249dbb89c3eb3ca1cc19220eda796954909f003d433bfd6",
+      "source_git_blob_sha": "f57f2b250dff0bb43b5a565ec973bb3bef6aec36",
+      "source_git_mode": "100644",
+      "bytes": 644
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/materialize_formula_contract.py",
+      "sha256": "4d628a3dd8d5484a0a1bde5366cfdcb0fbb64ab3eb0086b33e5d467b544bab35",
+      "source_git_blob_sha": "f0e56dd17fd3e4714f34dae1d01e0e2dd15be4e0",
+      "source_git_mode": "100644",
+      "bytes": 3707
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/portable_workbook_audit.py",
+      "sha256": "33cc9c809e782ab490c3a3025fa849f223e8c958a1f12e3421b2af4e2587baa6",
+      "source_git_blob_sha": "bff6ef09790b4e05c0cc067b5b67e91f26b66b9a",
+      "source_git_mode": "100644",
+      "bytes": 24620
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/test_announcement_sweep.py",
+      "sha256": "c96986580869b92319e9e0ca72b88a38ceb996cd95d21da0a05b556d14974a52",
+      "source_git_blob_sha": "482233a3ccf4614dee4b9bf85e2de7854de3a7ec",
+      "source_git_mode": "100644",
+      "bytes": 4379
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/test_artifact_audit.py",
+      "sha256": "e63de68fe0d330d3a6022dfb61cdb3d779881db4d0bb9beaee4f1adb3b7b91fa",
+      "source_git_blob_sha": "0b240356297be15646819062df0aeb2c85d5c84e",
+      "source_git_mode": "100644",
+      "bytes": 2071
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/test_delivery_package.py",
+      "sha256": "216ec4ea146bc3fc0b85198d928afbb2b7903d0dd2c8adeb14b1278293898437",
+      "source_git_blob_sha": "d5fecbccdd6e2bef7780bd5903c3b9af83211b01",
+      "source_git_mode": "100644",
+      "bytes": 6617
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/test_equity_evidence.py",
+      "sha256": "17e88da6b548d91cbb33396aa1d4ba8e4c096c8c5541ac87b6e4bed04027d98c",
+      "source_git_blob_sha": "1607ff808b30bd7da19b0752297732700d520dd5",
+      "source_git_mode": "100644",
+      "bytes": 3173
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/test_excel_validation.py",
+      "sha256": "d9688afe56c6dc5f3e57309060b2f3dbfc351e96f8bf441629b3f95ce47bf107",
+      "source_git_blob_sha": "1e87419892506c8808345274460edfb142082847",
+      "source_git_mode": "100644",
+      "bytes": 2329
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/test_execution_plan.py",
+      "sha256": "ae352fc6157006e13db4dfb5fc52fa344bf8e90934eeb14f569f9f81f715a275",
+      "source_git_blob_sha": "f5da1ba58f9827a297b6dc15a8ec46d8f2ba7e70",
+      "source_git_mode": "100644",
+      "bytes": 4590
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/test_formula_semantics.py",
+      "sha256": "ab741acd08632fadc304978063bed40c98fbdded98cf74ea5d15183ba88213ad",
+      "source_git_blob_sha": "810e090ae05ae8d88a6e9106c3a0c6f718a55c6c",
+      "source_git_mode": "100644",
+      "bytes": 5154
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/validate_announcement_sweep.py",
+      "sha256": "29674055c760770f8ce815a02675c216549cba1af681aa068400610cbcdd6f8e",
+      "source_git_blob_sha": "dd1dbb619ac37b6b9bb35cc629d6bf9e6c2a73f7",
+      "source_git_mode": "100644",
+      "bytes": 10417
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/validate_equity_evidence.py",
+      "sha256": "96eee4a1de9ca40cb010509b60cfcd6114dd908a14a08b604849c3513670190f",
+      "source_git_blob_sha": "ff4cf3cd4bfcb1bedc9f42358218b50b1a0802fc",
+      "source_git_mode": "100644",
+      "bytes": 18859
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/validate_execution_plan.py",
+      "sha256": "e353e5d5f5315ab6aecb3f3944df99fffbb7a8fdd5e079823544992573077fd3",
+      "source_git_blob_sha": "36205bd14596520b05ebccedb92022b607443722",
+      "source_git_mode": "100644",
+      "bytes": 13500
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/common/validate_reading_integrity.py",
+      "sha256": "e62bf4e822ca4b60c5bd2e058468c79ff9a412e4dec90943024dd2db214b30fc",
+      "source_git_blob_sha": "6672a5e9d569405935c65931ffbc688ac8d22959",
+      "source_git_mode": "100644",
+      "bytes": 2655
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/comps/audit_comps_workbook.py",
+      "sha256": "9298f675646736e22263a005a077c560e79c781b5ed180a8387d965a77d46bf3",
+      "source_git_blob_sha": "93a6c1ea04726d592113a7c7f6810e02f86c0b02",
+      "source_git_mode": "100644",
+      "bytes": 822
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/comps/build_comps_workbook.py",
+      "sha256": "fb969acf00930b075dba0c3a3a02913f9e18fb41eeae3b64f8494d6b9758a4fa",
+      "source_git_blob_sha": "3cc1a07e8e5109b50efc7779d2eb5103b1205ccc",
+      "source_git_mode": "100644",
+      "bytes": 32793
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/comps/calculate_comps.py",
+      "sha256": "875b2d12fdd3749157f975bf1a49b4033fb5bef38b63f6ae23307a25626c0cf6",
+      "source_git_blob_sha": "809789470a1ad8caeea89999fe2d70e31cf5ab9f",
+      "source_git_mode": "100755",
+      "bytes": 63937
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/comps/render_comps_report.py",
+      "sha256": "34b4de06882802ed2d287116677f2a47f75dd260a0d59e2f9be711268b0efaf2",
+      "source_git_blob_sha": "d1620b779c38e705f91cc8d752a2b8ec5f707f39",
+      "source_git_mode": "100644",
+      "bytes": 28573
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/comps/test_comps_quality.py",
+      "sha256": "1ff6ebf194654d330b7c12146ca8f6d424b230d6baedc406d838835ad2e4702b",
+      "source_git_blob_sha": "42b4514e50453c869ba7fbbebe5b7d8ca0d9471a",
+      "source_git_mode": "100644",
+      "bytes": 8076
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/comps/test_comps_workbook.py",
+      "sha256": "62027a981a84571650ee36d0f03785acb753c3358ebe848667545f1edd1ea097",
+      "source_git_blob_sha": "44ddc7736136dbd6a98e9d6207ccd320871dd8de",
+      "source_git_mode": "100644",
+      "bytes": 3958
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/dcf/build_dcf_workbook.py",
+      "sha256": "9f173a7f8129027a260826a7b68eb9b39f0a08c10dd80b1d5e0142cfc224802b",
+      "source_git_blob_sha": "a514ad40f3dd4e717f32e03cb5f2c63fcfb606f6",
+      "source_git_mode": "100644",
+      "bytes": 31326
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/dcf/calculate_dcf.py",
+      "sha256": "c9994955d7abc8bc51b5b6e441fdf019a93ff087236fc1eb511824a7379ac7b6",
+      "source_git_blob_sha": "0c1a7a8e335a4fe7bc4ffe148c506d770949f928",
+      "source_git_mode": "100755",
+      "bytes": 26560
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/dcf/render_dcf_report.py",
+      "sha256": "8ad80abbd3652d35a271eb0cf34109266c45133f4618b51fe54b9d0b0a1e1cc0",
+      "source_git_blob_sha": "6cd18b213213524ceb41e681f5d84530174cbb1f",
+      "source_git_mode": "100755",
+      "bytes": 9472
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/dcf/test_dcf_quality.py",
+      "sha256": "f4b9621b7c4f928cbaa9d297a47129c7168d8bd7155b93e6db47f7a03c8b3094",
+      "source_git_blob_sha": "dbf5334c19ef87cc386ae9cd5de20284f35f72ed",
+      "source_git_mode": "100644",
+      "bytes": 15842
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/dcf/validate_dcf.py",
+      "sha256": "2d62811e0fe908b72d28203fd135e269b8358735dfebc54f88fcdc0a588a78ea",
+      "source_git_blob_sha": "82a7c4ff51e23269a12290c1a48548c2fb144ffe",
+      "source_git_mode": "100755",
+      "bytes": 20204
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/dcf/validate_delivery.py",
+      "sha256": "ed3c3f528c3df66ac837a87f5f7eb63d5c91134d75e09535796aa50c195e7eeb",
+      "source_git_blob_sha": "128c021177a8f52c00c34e1fc600593e9a939bee",
+      "source_git_mode": "100644",
+      "bytes": 8666
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/lbo/audit_lbo_workbook.py",
+      "sha256": "1bfd9fbdb203e155094e97ecaef3eda8659ec77a99cbafa4e26bed754e33bd98",
+      "source_git_blob_sha": "c472c3131f3621e512acf762e6683c4f98753c87",
+      "source_git_mode": "100644",
+      "bytes": 811
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/lbo/build_lbo_workbook.py",
+      "sha256": "9cf97dca81c5a5cb8b05946dcb71ecf6cec93295ea2bc9c7e3480d4ad0357907",
+      "source_git_blob_sha": "45164c536c94752e4aeee1ad88f1edd3a1f7f9e1",
+      "source_git_mode": "100644",
+      "bytes": 31786
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/lbo/lbo_engine.py",
+      "sha256": "fc5b35cd1b9bdc79c2f7ab4e2c913526787aed0f42e6aabbf137e72206f31783",
+      "source_git_blob_sha": "e47f0637dbe5efd0528b66ac7b39b9c1816e7cb9",
+      "source_git_mode": "100644",
+      "bytes": 43769
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/lbo/render_lbo_report.py",
+      "sha256": "fb02cb8dbc745e9f749b90e73b331ec1e6e9c9a539c223f700ec06cb9cf43dd7",
+      "source_git_blob_sha": "270d9f4dedd3f0840de9372fbbf5d0619763767f",
+      "source_git_mode": "100644",
+      "bytes": 9868
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/lbo/test_lbo_engine.py",
+      "sha256": "e59889695fb115ebf0e5f34f4f23b0b8f43ac75e8e04805dd79e4e6da2fada53",
+      "source_git_blob_sha": "2ee5a680e531b20bb57f14ea3f67836832e6043e",
+      "source_git_mode": "100644",
+      "bytes": 6040
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/lbo/test_lbo_workbook.py",
+      "sha256": "a12d6be57ac815fcbdfd70d4313ec022e6ef560f784d1fdd7b6d685e42a51fcc",
+      "source_git_blob_sha": "02b1550a14a9fdc9423a4b761dc5146b140103b3",
+      "source_git_mode": "100644",
+      "bytes": 3867
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/lbo/validate_case.py",
+      "sha256": "ddeac34d94aa27b52c11e100823e2723a910e825f91449e940ce06dbdec8dd4e",
+      "source_git_blob_sha": "b013bbb6d0e2b98b75f51557419578aadb5fbe9c",
+      "source_git_mode": "100644",
+      "bytes": 5070
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/quality/audit_model.py",
+      "sha256": "5cf33f93aa01f4bef1d013d101231dba568495a46e4db17f08228c9851bce869",
+      "source_git_blob_sha": "24556febc44b01d50e2684b9be1dba55da854ba4",
+      "source_git_mode": "100644",
+      "bytes": 13957
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/quality/release_model_conclusion.py",
+      "sha256": "e4a0f423261cf7486a3f1d33e9f07f2c81f975a20a2245908788f73ecf0f76fd",
+      "source_git_blob_sha": "7b56c978a1f4f9537f98283593b0474ca19de0a7",
+      "source_git_mode": "100644",
+      "bytes": 1213
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/quality/run_quality_gates.py",
+      "sha256": "26971ff7665cb9d364009942204457df4281ffc45dd57c4257b7f5b6f3c1a282",
+      "source_git_blob_sha": "673c796f3f3e4e3493a6c9d0f7872985fa5eb0f2",
+      "source_git_mode": "100644",
+      "bytes": 10945
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/quality/test_model_audit.py",
+      "sha256": "9f6d98dce828e8f26b1426407ba886122a6a2200d3dcdd952bfd838c36e6e6e6",
+      "source_git_blob_sha": "adb6ff8dbdf7f6f264bc655af7942e51b99cc0d9",
+      "source_git_mode": "100644",
+      "bytes": 4982
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/quality/test_quality_gates.py",
+      "sha256": "6cd8bf7fceaa366d89abd7a1b3155ca66efc26de5e83e6cce9fc011d3dcc996f",
+      "source_git_blob_sha": "4fc9b5977af2d1464bfb1f646fd6c6267c95053d",
+      "source_git_mode": "100644",
+      "bytes": 4463
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/three-statements/audit_three_statements_workbook.py",
+      "sha256": "86979f7eec68051735ad4c2ac522e38f35d2727251b1f268fa50b05400721315",
+      "source_git_blob_sha": "3cc3c3f68aabb7288bfa778db637520b119adbf8",
+      "source_git_mode": "100644",
+      "bytes": 9911
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/three-statements/build_model.py",
+      "sha256": "a52126077d32b53f4246d98face7d24fd1996a8ea512a524c8e667f3a5781fe6",
+      "source_git_blob_sha": "2c668eea69a0dfc60f40a523131896478aa3eafd",
+      "source_git_mode": "100644",
+      "bytes": 35541
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/three-statements/build_volume_price_model.py",
+      "sha256": "11fed3240c5e5fe3c5c43ac8922bd57313291fc46e3457fb3372661b855f9a30",
+      "source_git_blob_sha": "b2d81a4d112f532dff5941c3e1cd135dedfe6057",
+      "source_git_mode": "100644",
+      "bytes": 49012
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/three-statements/test_delivery_quality.py",
+      "sha256": "79177904d6e429a5ca2448c678bb1961fcb5c0e4ff82b09e985513c0a721c30e",
+      "source_git_blob_sha": "73aba836e893c69c9592cd113be52ae8f5120c0a",
+      "source_git_mode": "100644",
+      "bytes": 2604
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/three-statements/test_template_workbook.py",
+      "sha256": "c9febae0f2542fb9b165dcd87c8f846393d325f9fa3322f7e819f99ec2972503",
+      "source_git_blob_sha": "d0ea8fdebc738d7d2839205292909cd9104eaaea",
+      "source_git_mode": "100644",
+      "bytes": 1535
+    },
+    {
+      "source_path": "skills/doubao-finance-model-builder/scripts/three-statements/validate_delivery.py",
+      "sha256": "f7f1dcab779751886eb473c61e4c15a13cd3ba422d7e27d5037939859b3a8e4a",
+      "source_git_blob_sha": "ac9513a2a9c726bc14ab4d92ef2073a1962f2cbc",
+      "source_git_mode": "100644",
+      "bytes": 7527
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

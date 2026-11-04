@@ -1,0 +1,83 @@
+{
+  "id": "openJiuwen-ai/jiuwenswarm@26acdaddae1fa0daf0f888f8012f0284a2548204:jiuwenswarm/resources/agent/workspace/skills/openJiuwen-DeepSearch/SKILL.md",
+  "repository": "openJiuwen-ai/jiuwenswarm",
+  "source_url": "https://github.com/openJiuwen-ai/jiuwenswarm/blob/26acdaddae1fa0daf0f888f8012f0284a2548204/jiuwenswarm/resources/agent/workspace/skills/openJiuwen-DeepSearch/SKILL.md",
+  "source_path": "jiuwenswarm/resources/agent/workspace/skills/openJiuwen-DeepSearch/SKILL.md",
+  "source_commit": "26acdaddae1fa0daf0f888f8012f0284a2548204",
+  "retrieved_at": "2026-11-04T16:10:59.405013+00:00",
+  "source_git_blob_sha": "da21c1c30bf4562edec0d238ff619f78802dd71c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 8559,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openJiuwen-DeepSearch",
+  "description": "知识增强型深度检索与深度研究，支持查询规划、信息收集、理解反思、研究报告生成等多 Agent 协同。使用场景：金融分析研报、学术与政策研究、企业级深度搜索等复杂推理任务，可以生成Markdown、Doc和Html格式的研究报告。**每次使用该技能之前都先完整阅读一遍SKILL.md学习技能。**",
+  "sha256": "f6705e758155957a11a9be93c9ecd0d847c6a20844dd6bb4a716009190341ce1",
+  "candidate_categories": [
+    "information",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/openJiuwen-ai/jiuwenswarm/26acdaddae1f/jiuwenswarm/resources/agent/workspace/skills/openJiuwen-DeepSearch/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/openJiuwen-DeepSearch/.env.example",
+      "sha256": "480276c885adff57c99df19c1bec4f72cf4008f12a321e29d24b3bb9948e9297",
+      "source_git_blob_sha": "768149ef193bed3308282ba3afc765ea51f7efa4",
+      "source_git_mode": "100644",
+      "bytes": 1798
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/openJiuwen-DeepSearch/scripts/convert_docx.py",
+      "sha256": "cf63aa93a0521372907d215efb39b8fafd86983fa230b5d9c050e60fd2a78db9",
+      "source_git_blob_sha": "de1a9fcaa104930369be42fcbf6e831bfa8aa1a3",
+      "source_git_mode": "100644",
+      "bytes": 12960
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/openJiuwen-DeepSearch/scripts/convert_html.py",
+      "sha256": "f46de2d01a1f3b610ec2f7af7f525b7db6b1f37b233019d3a6433fcf60451bca",
+      "source_git_blob_sha": "763d1f793471ede729ae04850af1524c3914f26d",
+      "source_git_mode": "100644",
+      "bytes": 17239
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/openJiuwen-DeepSearch/scripts/main.py",
+      "sha256": "208fb66f59a3068f51657140c30f64bd3fb3ede2e798405c1be005a6308f7689",
+      "source_git_blob_sha": "35ff199449c54979c566838847d765b04f26bed5",
+      "source_git_mode": "100644",
+      "bytes": 10073
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/openJiuwen-DeepSearch/scripts/validate_environment.py",
+      "sha256": "0b7d59545c77ca6fbdf28ce7eeb8a6c8ef0097fe108bf1a51b95bac527abc08c",
+      "source_git_blob_sha": "3e5cef58be4dbb9cf69ff7283026f8f1baa6dca1",
+      "source_git_mode": "100644",
+      "bytes": 2070
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/openJiuwen-DeepSearch/scripts/verify_skill_structure.py",
+      "sha256": "0310336ca36a831dfa178600dc46dad0e38e22d4fa8bba7b6b6a40061b3545d2",
+      "source_git_blob_sha": "ca522705248481a1bfe73743fc19d4897569838b",
+      "source_git_mode": "100644",
+      "bytes": 5305
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

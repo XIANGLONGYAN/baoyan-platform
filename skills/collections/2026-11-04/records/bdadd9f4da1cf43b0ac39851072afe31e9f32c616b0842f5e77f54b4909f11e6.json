@@ -1,0 +1,87 @@
+{
+  "id": "lovstudio/skills@4abe08f86068d13b3c7af7159565d6defaaf1fa5:skills/any2docx/SKILL.md",
+  "repository": "lovstudio/skills",
+  "source_url": "https://github.com/lovstudio/skills/blob/4abe08f86068d13b3c7af7159565d6defaaf1fa5/skills/any2docx/SKILL.md",
+  "source_path": "skills/any2docx/SKILL.md",
+  "source_commit": "4abe08f86068d13b3c7af7159565d6defaaf1fa5",
+  "retrieved_at": "2026-11-04T16:23:16.344980+00:00",
+  "source_git_blob_sha": "2fbfe2fe496c6f2c360c351b88ba9f904d705714",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 72,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/any2docx/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "lov-any2docx",
+  "description": "Convert Markdown documents to professionally styled DOCX (Word) files with python-docx. Handles CJK/Latin mixed text, fenced code blocks, tables, blockquotes, cover pages, TOC field, watermarks, and page numbers. Supports multiple color themes matching any2pdf (Configurable Academic, Nord, GitHub Light, etc.) and is battle-tested for Chinese technical reports. Use this skill whenever the user wants to turn a .md file into a styled Word document, generate an editable report from markdown, or create a DOCX from markdown content — especially if CJK characters, code blocks, or tables are involved. Also trigger when the user mentions \"markdown to docx\", \"md2docx\", \"any2docx\", \"md转word\", \"md转docx\", \"生成word\", or asks for an \"editable document\" from markdown source.",
+  "sha256": "1de61e74865d2180d0506ac3169467492fd7384c514f43e42f2c8b25bc298aad",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/lovstudio/skills/4abe08f86068/skills/any2docx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/any2docx/CHANGELOG.md",
+      "sha256": "24d855d081b3c8b58de62c9d40fbbfc1620da919f937fc89621b7209bbfb4c7b",
+      "source_git_blob_sha": "2dc64b5a476c6c46cabf42dbe1a1d296cb6a0ea6",
+      "source_git_mode": "100644",
+      "bytes": 1272
+    },
+    {
+      "source_path": "skills/any2docx/README.md",
+      "sha256": "7ca10d129344cfb243d15e997140804c2a13c7c8c65bea41e7d2aa98381385e5",
+      "source_git_blob_sha": "1ec3bc468614ad741cfa48d59231b3c10e1c7198",
+      "source_git_mode": "100644",
+      "bytes": 2269
+    },
+    {
+      "source_path": "skills/any2docx/examples/投资报告/投资报告模板v3-20210822.docx",
+      "sha256": "40638e66f63a77200508ba8d258e65115e0dd94a90be646768bd93e989a0b654",
+      "source_git_blob_sha": "e1af537b371849f208424cb9c798e6d9b830fafa",
+      "source_git_mode": "100644",
+      "bytes": 33305
+    },
+    {
+      "source_path": "skills/any2docx/scripts/md2docx.py",
+      "sha256": "83f6f9c0c86da85d157826aa5e1c65673a0f0825ae0315eee7c8b02bce0dd093",
+      "source_git_blob_sha": "c34959e74ff2c98f01b768cc921f9414e476d9df",
+      "source_git_mode": "100644",
+      "bytes": 36484
+    },
+    {
+      "source_path": "skills/any2docx/skill.yaml",
+      "sha256": "6bf3bf03f2db1e7753a42ff0bdef3f55a449954ea2453956eb1d235930840b2d",
+      "source_git_blob_sha": "d0fc4a6eade294726376e64f8b2d368834e933a7",
+      "source_git_mode": "100644",
+      "bytes": 830
+    },
+    {
+      "source_path": "skills/any2docx/tests/test_warm_academic_accent.py",
+      "sha256": "c1cfab06a6d44ff8970c5b8f1cf0d86a0ba6b6e92c8b9708f58865808a18a84d",
+      "source_git_blob_sha": "dba6222ef55a2d6507f6d596a2985fa2537a447a",
+      "source_git_mode": "100644",
+      "bytes": 1054
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

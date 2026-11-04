@@ -1,0 +1,65 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/write-mrd/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/write-mrd/SKILL.md",
+  "source_path": "skills/write-mrd/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:39:42.090571+00:00",
+  "source_git_blob_sha": "338f68eccb0a3f05dc9d17692a7ffb10e43d639c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/write-mrd/filename.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "write-mrd",
+  "description": "Generate a market requirements document (MRD) from a product idea and save it as Markdown under the current project's markdown/ directory. Use when the user asks to write, draft, create, produce, or refine an MRD, market requirements document, product opportunity document, market demand analysis, product idea validation document, or asks for \"写 MRD\", \"市场需求文档\", \"产品立项文档\", \"产品机会分析\", especially when input is only an idea and the output should be structured, visual, and decision-oriented.",
+  "sha256": "3513dd64032ccf94e2b60e4d24b1601a3b607e08647236f48756ac450153a389",
+  "candidate_categories": [
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/write-mrd/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/write-mrd/agents/openai.yaml",
+      "sha256": "cd46132378ea9e4559b7cb161f152840be283e051d713c6036a6ff786c9c0e89",
+      "source_git_blob_sha": "8c9d396ee347177bcdf0e86950cbc192597e99c2",
+      "source_git_mode": "100644",
+      "bytes": 265
+    },
+    {
+      "source_path": "skills/write-mrd/assets/mrd-template.md",
+      "sha256": "e0845f923d59bb96c9142c1ddc9bc1025b216aca4c8fffc5472679582a8bf443",
+      "source_git_blob_sha": "b236841455e976ba68bbe90e3b04b211d61a3680",
+      "source_git_mode": "100644",
+      "bytes": 2815
+    },
+    {
+      "source_path": "skills/write-mrd/references/mrd-playbook.md",
+      "sha256": "c0a92bd92a7aaf37867da2218fc6ea07fe3757c08672b7463ccb728a9754c58e",
+      "source_git_blob_sha": "32c7a7e9ad2d7e10bbc1f9e2a13e497f4f2b6611",
+      "source_git_mode": "100644",
+      "bytes": 5491
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

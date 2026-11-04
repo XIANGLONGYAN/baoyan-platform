@@ -1,0 +1,73 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Data Analysis/meta-funnel-plot/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Data Analysis/meta-funnel-plot/SKILL.md",
+  "source_path": "scientific-skills/Data Analysis/meta-funnel-plot/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:08:07.725511+00:00",
+  "source_git_blob_sha": "77a32c71afbfe6f4646b0950fdcb6a141444be13",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "meta-funnel-plot",
+  "description": "Generate Meta-analysis funnel plots and perform publication bias testing. Takes CSV file with Meta-analysis data as input, outputs funnel plot PNG, Egger test and Begg test results.",
+  "sha256": "8b8b26931a83289e30d6f9359d623e9520cc379164abe460c83a3842b4f1ebc4",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Data Analysis/meta-funnel-plot/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-funnel-plot/meta-funnel-plot_audit_result_v2.json",
+      "sha256": "c8af0f40dcd507fbae55c2e96bce3c936d59147bb888bbc689a2a6156382528f",
+      "source_git_blob_sha": "af35e067c531e3250195c9d739b2c642d8bcdfa4",
+      "source_git_mode": "100644",
+      "bytes": 11930
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-funnel-plot/scripts/convert_and_plot.R",
+      "sha256": "04ea28fc3c254e871c8cd42452dd4ac61f4f0ccea214cdfc330c8d3c374e6eba",
+      "source_git_blob_sha": "956eab18ddc5e953941db4290f92a3d863e6b969",
+      "source_git_mode": "100644",
+      "bytes": 627
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-funnel-plot/scripts/funnel_plot.R",
+      "sha256": "698b4a9caaae5e1de016aae5c188616ab600ca4eb48f5e9d797c03f8ac8208dd",
+      "source_git_blob_sha": "822026893a8d7fc381d60900cc048d29bd12f0b5",
+      "source_git_mode": "100644",
+      "bytes": 9439
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-funnel-plot/scripts/funnel_plot.py",
+      "sha256": "845e533117dd50f1727a6b48d49f47db4ba5396faf3f859eb67c6ae9e32bb3da",
+      "source_git_blob_sha": "5d210d880002dab12e67dae1756762dd3a00181a",
+      "source_git_mode": "100644",
+      "bytes": 13177
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-funnel-plot/scripts/run_funnel_plot.py",
+      "sha256": "9e297cd3bcbcd17589b2e0e2781c3544db8712c724e667b8615d041c66694b07",
+      "source_git_blob_sha": "ddda147711fafc7d8dae1ee52d494775c8697cf1",
+      "source_git_mode": "100644",
+      "bytes": 3667
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,67 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/mechanism-skills/feature-dictionary-learning/ica-lens/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/mechanism-skills/feature-dictionary-learning/ica-lens/SKILL.md",
+  "source_path": "skills/mechanism-skills/feature-dictionary-learning/ica-lens/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:17:57.898447+00:00",
+  "source_git_blob_sha": "56ab71883c722a7e1301e211c767a590d30638aa",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ica-lens",
+  "description": "Use this skill when applying Independent Component Analysis as a training-free interpretability lens — decomposing a target activation site (residual stream, MLP output, attention-head output, or any cached hook point) into maximally non-Gaussian directions and treating each direction as a candidate monosemantic component for sparse-probing, targeted perturbation, annotation, and cross-comparison against trained SAE / transcoder / crosscoder features.",
+  "sha256": "79a92441d4f454a8521fbec5689887b6ce7a9b896cc1a5eec1c2335bf4e896c4",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/mechanism-skills/feature-dictionary-learning/ica-lens/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/ica-lens/article_references.md",
+      "sha256": "365f136440a2c382b8d8840df8aff1bd603de8ba7000eb04d10dfc7db3e7205e",
+      "source_git_blob_sha": "5c870c868bfef9b76d1cfa730b21b06487ec2d56",
+      "source_git_mode": "100644",
+      "bytes": 154
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/ica-lens/references/api_reference.md",
+      "sha256": "16dbcb13124f6150e5c826eb9507f275da7a7bc11e23302a28aa1d89581bdb75",
+      "source_git_blob_sha": "cc00962fa8b327821633328ad9a6cc0a5aafddfd",
+      "source_git_mode": "100644",
+      "bytes": 9156
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/ica-lens/scripts/artifact_variant_example.py",
+      "sha256": "6732457dfcdc8732250ce22623a8fa537dc10297ddd03322c68185607d613b7e",
+      "source_git_blob_sha": "bd3452c6a4b35ae8215dee83bb11371bf0b3f553",
+      "source_git_mode": "100644",
+      "bytes": 3615
+    },
+    {
+      "source_path": "skills/mechanism-skills/feature-dictionary-learning/ica-lens/scripts/explorer_app_usage.py",
+      "sha256": "8cb1bee98a06f1504e9f0a9c1920cf4c6a4342d22beb990c9a566bb5683b5b70",
+      "source_git_blob_sha": "a7a698a0e29aa9846403963b3160a205f4ae6738",
+      "source_git_mode": "100644",
+      "bytes": 4342
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

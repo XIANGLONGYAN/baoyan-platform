@@ -1,0 +1,67 @@
+{
+  "id": "lovstudio/skills@4abe08f86068d13b3c7af7159565d6defaaf1fa5:skills/pdf2png/SKILL.md",
+  "repository": "lovstudio/skills",
+  "source_url": "https://github.com/lovstudio/skills/blob/4abe08f86068d13b3c7af7159565d6defaaf1fa5/skills/pdf2png/SKILL.md",
+  "source_path": "skills/pdf2png/SKILL.md",
+  "source_commit": "4abe08f86068d13b3c7af7159565d6defaaf1fa5",
+  "retrieved_at": "2026-11-04T16:32:24.738761+00:00",
+  "source_git_blob_sha": "a9c8d3ad1aad21d733877696cce47d0e5bf01047",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 72,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lov-pdf2png",
+  "description": "Convert PDF files to a single vertically concatenated PNG image using macOS native CoreGraphics. Each page is rendered at 2x scale and stitched top-to-bottom. ~20x faster than pdftoppm+ImageMagick, zero external dependencies on macOS. Trigger when the user mentions \"pdf to png\", \"pdf转png\", \"PDF转图片\", \"pdf拼接\", \"pdf截图\", \"convert pdf to image\", or wants to turn a multi-page PDF into one long PNG.",
+  "sha256": "8dc134b50eeb1290bda000675b715987e462bc6c93698402f49f5478d41e2487",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/lovstudio/skills/4abe08f86068/skills/pdf2png/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pdf2png/CHANGELOG.md",
+      "sha256": "76f3d077a67fb5a33f765a18a56197cee9d3216d5ad0f45f416e747791ef8bb0",
+      "source_git_blob_sha": "005a0035b8ea86ae03a08577f5c1fc9dbe71f25d",
+      "source_git_mode": "100644",
+      "bytes": 691
+    },
+    {
+      "source_path": "skills/pdf2png/README.md",
+      "sha256": "660271fa89bbd81cb3377d797761347b4d37a014778ef5fbe3a438ce39c18906",
+      "source_git_blob_sha": "0683f5bbb1311d9f17caed42f0f6bedc1975d32a",
+      "source_git_mode": "100644",
+      "bytes": 1714
+    },
+    {
+      "source_path": "skills/pdf2png/scripts/pdf2png.sh",
+      "sha256": "c553c08300dfd12491c443f7f3ff6c0007c24d631a368f4ff83ed684d2faa5bb",
+      "source_git_blob_sha": "d5ad36857d1aca73595d3ad094924ae3c69cbe73",
+      "source_git_mode": "100755",
+      "bytes": 1921
+    },
+    {
+      "source_path": "skills/pdf2png/skill.yaml",
+      "sha256": "f5b7fa067a5693cb743e7d0f03d5e6a0953fc1e165f0a4a7d1ac48f62953ea80",
+      "source_git_blob_sha": "f629811eb0cd399d838a029bb32c0038124c2584",
+      "source_git_mode": "100644",
+      "bytes": 828
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

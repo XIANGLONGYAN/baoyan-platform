@@ -1,0 +1,66 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:c-level-advisor/decision-logger/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/c-level-advisor/decision-logger/SKILL.md",
+  "source_path": "c-level-advisor/decision-logger/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:07:53.908397+00:00",
+  "source_git_blob_sha": "fdbb00ff1fbacc79d61a9fa979619bf8c01e8409",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "decision-logger",
+  "description": "Two-layer memory for executive decisions, separating raw deliberation from approved decisions to prevent hallucinated consensus. Use when logging decisions, reviewing past decisions, or checking overdue action items.",
+  "sha256": "2866aedcb44d1a722cb3005c406268526ebb6ae845c02a50c3528d5c3e6e6d75",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/c-level-advisor/decision-logger/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "c-level-advisor/decision-logger/scripts/decision_quality_scorer.py",
+      "sha256": "e3174ad8cd7eb793920415f661ecc998de537fe1ce74dcdcfbdc4ad7d93589bf",
+      "source_git_blob_sha": "183ada9d4a38d5525b5ad01d2b1bf43b36192035",
+      "source_git_mode": "100644",
+      "bytes": 11765
+    },
+    {
+      "source_path": "c-level-advisor/decision-logger/scripts/decision_tracker.py",
+      "sha256": "2495dc1d41c7da7def9de3bdcf8794750f66b98e31af097660973740e91f695f",
+      "source_git_blob_sha": "d21b76b0ea78f2d5694bf3c9318aafabf4b5aaae",
+      "source_git_mode": "100644",
+      "bytes": 11414
+    },
+    {
+      "source_path": "c-level-advisor/decision-logger/scripts/decision_tree_builder.py",
+      "sha256": "e7837912197514d456a0ab5ab08ea21c9f13e828ef8b02408a009eefbd31b43f",
+      "source_git_blob_sha": "55320250a4fa202fe127e9cd45d1f5980dde567b",
+      "source_git_mode": "100644",
+      "bytes": 10598
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,116 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:finance/month-end-close/skills/month-end-close/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/finance/month-end-close/skills/month-end-close/SKILL.md",
+  "source_path": "finance/month-end-close/skills/month-end-close/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:49:28.377259+00:00",
+  "source_git_blob_sha": "5378d1397938d5529534e453b848b75dc2e7f18f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "month-end-close",
+  "description": "Use when running, planning or speeding up a month-end (or quarter-end) close — building or reviewing the close checklist and calendar, reconciling a bank statement or sub-ledger to the general ledger, writing or reviewing flux (variance) explanations, or finding why the close takes too many days. Orders close tasks by dependency and finds the critical path, proves each reconciliation and ages what is left, and refuses to sign off material fluctuations explained with boilerplate.",
+  "sha256": "ce425f80cdee95798e1f7960581cf21096b4b93d4cfa7e2cc3edc1f2cf436730",
+  "candidate_categories": [
+    "application_writing",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/finance/month-end-close/skills/month-end-close/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/assets/bank_statement.example.csv",
+      "sha256": "220a3ba132f433b65d51d47c278f8620515ec68fbe49d9c7078966217faf4e7f",
+      "source_git_blob_sha": "224eb344eebd4577f20719499007bb35013ba560",
+      "source_git_mode": "100644",
+      "bytes": 213
+    },
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/assets/close_plan.example.json",
+      "sha256": "6d05ecc451c8e5ce6bce5bb9501a0367387ba247d1cfd03b23d994352fdd944a",
+      "source_git_blob_sha": "f6889d4bad01c808401d88c7d62086190f5b56df",
+      "source_git_mode": "100644",
+      "bytes": 2070
+    },
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/assets/flux_input.example.csv",
+      "sha256": "915994c2e7c9512488a47213b94738d3cb0258c7b85fc4de749c3c09c49693e2",
+      "source_git_blob_sha": "f998d37093a6a4d6c47f9ea0c80efb90bce1d400",
+      "source_git_mode": "100644",
+      "bytes": 654
+    },
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/assets/gl_cash.example.csv",
+      "sha256": "f85278dd57296b0c5940ed6613e5bbc83a3c8e04a6dc4fe39dd49707184f3fa0",
+      "source_git_blob_sha": "28ebe6ba488a76cd23ef86631722bc9a24abd08b",
+      "source_git_mode": "100644",
+      "bytes": 308
+    },
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/assets/reconciliation_signoff.md",
+      "sha256": "710d24dc8b2597de623b749da2241f9efc9dea49b7a49b3ee8d14f5bf82263b4",
+      "source_git_blob_sha": "adfb202cc8f06ee7e581e1fbd836f539a6513c94",
+      "source_git_mode": "100644",
+      "bytes": 1267
+    },
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/references/close_calendar_and_benchmarks.md",
+      "sha256": "041077bea9286fe4557541e3ebdf0f03a5583633ee63669b9aab7b859cc2c062",
+      "source_git_blob_sha": "3d1b185881d603573c18c16f09ec093a741da424",
+      "source_git_mode": "100644",
+      "bytes": 4454
+    },
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/references/flux_analysis_and_materiality.md",
+      "sha256": "5fc96ab9693b147f5398fa119da5601e5b0f4fd38efe0532d5d6924756ed4a47",
+      "source_git_blob_sha": "d89043534bd2c3fad531da01591539247951a988",
+      "source_git_mode": "100644",
+      "bytes": 4106
+    },
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/references/reconciliation_standards.md",
+      "sha256": "94357577c70e33564bdf73ae4ffad6fc583fd3ec314c3e01a30ac32131740d84",
+      "source_git_blob_sha": "2fc9012b71b6521c8e609b420ad7939a4394b9bc",
+      "source_git_mode": "100644",
+      "bytes": 4304
+    },
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/scripts/close_calendar_planner.py",
+      "sha256": "05657e7aacd7f6030d8f6f799b1d8fcbd68373e62c84e91b2b8f73536ce55b88",
+      "source_git_blob_sha": "33eb87aab5ac7817a8be8f5d1533d52968ace605",
+      "source_git_mode": "100644",
+      "bytes": 11226
+    },
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/scripts/flux_analyzer.py",
+      "sha256": "20fca4a92fc29e5209e9162955374dd32a236342598d214da49737bfb9455081",
+      "source_git_blob_sha": "06dc467cf8377f530a4598338c33a52eac4e9ee9",
+      "source_git_mode": "100644",
+      "bytes": 9167
+    },
+    {
+      "source_path": "finance/month-end-close/skills/month-end-close/scripts/reconciliation_matcher.py",
+      "sha256": "c46d0787d3aae06bbebc4a2ae19dc78a5493fdbdd5915b23164bc4474553a124",
+      "source_git_blob_sha": "df62615813d8001c8ad2370dbdfdd865ee0a1eae",
+      "source_git_mode": "100644",
+      "bytes": 16973
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,83 @@
+{
+  "id": "KIDPhantom1412/pdf-skills@408f77336beb0a715537499a3aa6c346b56fa352:skills/add-pdf-toc/SKILL.md",
+  "repository": "KIDPhantom1412/pdf-skills",
+  "source_url": "https://github.com/KIDPhantom1412/pdf-skills/blob/408f77336beb0a715537499a3aa6c346b56fa352/skills/add-pdf-toc/SKILL.md",
+  "source_path": "skills/add-pdf-toc/SKILL.md",
+  "source_commit": "408f77336beb0a715537499a3aa6c346b56fa352",
+  "retrieved_at": "2026-11-04T16:08:03.956936+00:00",
+  "source_git_blob_sha": "058e912aea7235e9796fc1dc0965f96491e0742d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "add-pdf-toc",
+  "description": "Add a hierarchical PDF bookmark outline (sidebar TOC) to a searchable or scanned PDF. Default depth is the printed TOC; deeper body headings are opt-in. Use when the user asks to add a table of contents, bookmarks, or outline to a PDF, including a scanned PDF.",
+  "sha256": "656f11b82a491e7a0557c0d5287ddca4d89fe43ec8ea8b3f46d70b52fb17a942",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/add-pdf-toc/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/KIDPhantom1412/pdf-skills/408f77336beb/skills/add-pdf-toc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/add-pdf-toc/references/artifacts.md",
+      "sha256": "fc3d7a6a8cc3eb9252ff1c4f44d403e5a680334ff2a8f094898219ab881380f2",
+      "source_git_blob_sha": "e120f601b9faf4905a94f0246012b6ab527b0955",
+      "source_git_mode": "100644",
+      "bytes": 4351
+    },
+    {
+      "source_path": "skills/add-pdf-toc/references/language.md",
+      "sha256": "122491d0ababf3e8fe681e191938bd5cbf660c82c8ccea4478f55fba16313ebf",
+      "source_git_blob_sha": "5534312ffc9628fa5a2e7021674532fcca748a00",
+      "source_git_mode": "100644",
+      "bytes": 1572
+    },
+    {
+      "source_path": "skills/add-pdf-toc/references/subagents.md",
+      "sha256": "410ea92ec6b3d7b23c77d34ebd39143a4e51e73bc34388bf6fa777bf81cd32de",
+      "source_git_blob_sha": "d71c0abf3a7283d9614fcff1d22617d7722f71af",
+      "source_git_mode": "100644",
+      "bytes": 5898
+    },
+    {
+      "source_path": "skills/add-pdf-toc/scripts/addpdftoc.py",
+      "sha256": "be675fb80294fb3f0b323ec580d1c1ae321bf5535355b0be0f7f177380a0829c",
+      "source_git_blob_sha": "fd0aa0917ee10147910af8418c49b08892db9441",
+      "source_git_mode": "100644",
+      "bytes": 12948
+    },
+    {
+      "source_path": "skills/add-pdf-toc/scripts/ocr_engine.py",
+      "sha256": "617b5276beca414c61ab6a484a62e58483b6ad21662e912a03a24469b90c99f0",
+      "source_git_blob_sha": "d97b6b19b115381ea16f96a7dab3f93e29addf61",
+      "source_git_mode": "100644",
+      "bytes": 20643
+    },
+    {
+      "source_path": "skills/add-pdf-toc/scripts/requirements.txt",
+      "sha256": "e410c261ca6cdd593d19da0486e2f72a3df48b42543d02be9f3158562ce682c5",
+      "source_git_blob_sha": "59c4ce4b1df8b86b0100047e7e1c859c3d00daf9",
+      "source_git_mode": "100644",
+      "bytes": 52
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

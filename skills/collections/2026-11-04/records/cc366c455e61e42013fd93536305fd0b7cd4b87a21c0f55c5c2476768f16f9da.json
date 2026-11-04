@@ -1,0 +1,59 @@
+{
+  "id": "EtherealMingo/university-teacher-skills@7770729dae8226637355e78e2d0f5a10c2e52c49:skills/teaching-ops/SKILL.md",
+  "repository": "EtherealMingo/university-teacher-skills",
+  "source_url": "https://github.com/EtherealMingo/university-teacher-skills/blob/7770729dae8226637355e78e2d0f5a10c2e52c49/skills/teaching-ops/SKILL.md",
+  "source_path": "skills/teaching-ops/SKILL.md",
+  "source_commit": "7770729dae8226637355e78e2d0f5a10c2e52c49",
+  "retrieved_at": "2026-11-04T17:21:31.006189+00:00",
+  "source_git_blob_sha": "220b96cb7ab5e94fa21837b5523d4946a7267f5e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "teaching-ops",
+  "description": "高校教师教学运行事务辅助：调课/停课/补课申请材料、监考安排与监考表、期末考试排期与教室协调、教材申报与选用、开学与期末教学准备清单。核心方法是「用检查代替记忆」——把 人 × 时间 × 空间 三个维度交叉核对，冲突显式报错而不静默通过。当教师说「写个调课申请」「安排监考表」「排期末考试时间」「申报教材」「补课怎么安排」「下周出差这课怎么调」「监考撞车了怎么办」「下学期教材什么时候报」「开学要交哪些材料」时使用。Triggers: 写个调课申请、安排监考表、排期末考试时间、申报教材、补课怎么安排、监考怎么排、监考撞车了、教室冲突怎么办、教材选用怎么填、教材什么时候报、开学要交什么材料、期末教学材料清单、调课审批流程、监考须知怎么写。",
+  "sha256": "ecdbd02752e9b9dee7fee4c641d3b26b4bb76a36764fb3678b894a9efee21589",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/EtherealMingo/university-teacher-skills/7770729dae82/skills/teaching-ops/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/teaching-ops/scripts/conflict_check.py",
+      "sha256": "98a698bdf8b7d005aceb9fa2989ab4373e5b801ef9bfe450e6a5fcfccc884f93",
+      "source_git_blob_sha": "a52b3e0f7e53964c4a8ba7015255eada8723a74a",
+      "source_git_mode": "100644",
+      "bytes": 34880
+    },
+    {
+      "source_path": "skills/teaching-ops/scripts/invigilation_plan.py",
+      "sha256": "d9af166dd9e3db6ebbd722635b6744f0cd45544f381a33764d3ac5e2589814ce",
+      "source_git_blob_sha": "5a49bb4fab656272c844311d6cfc10ebedb14062",
+      "source_git_mode": "100644",
+      "bytes": 14915
+    },
+    {
+      "source_path": "skills/teaching-ops/scripts/term_calendar.py",
+      "sha256": "f36cae790ca12f3d7f9795bbb0fa98e91868aa4acd5274ceda2a3ffb4566eca9",
+      "source_git_blob_sha": "f749a5740ec7bbe05a0613faa5041d1ad81d2744",
+      "source_git_mode": "100644",
+      "bytes": 8938
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/social-science-workflow/alterlab-ssci-design-gate/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/social-science-workflow/alterlab-ssci-design-gate/SKILL.md",
+  "source_path": "skills/social-science-workflow/alterlab-ssci-design-gate/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:55:46.114846+00:00",
+  "source_git_blob_sha": "6f2d4accb55713f4d55b1bacb9da74c6359042c3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-ssci-design-gate",
+  "description": "Routes a social-science study to its research design — true experiment, quasi-experiment (difference-in-differences, instrumental variables, regression discontinuity, interrupted time series, fixed effects), observational/correlational, qualitative, or mixed — by walking the random-selection and random-assignment decisions, then PINS the identifying assumption the causal claim will rest on (parallel trends, exclusion restriction, continuity at the cutoff, selection-on-observables, or qualitative saturation logic) before any analysis begins. Use when choosing a study design, asking what design to use, framing a causal question from observational data, or deciding experiment vs quasi-experiment vs observational. For executing the analysis prefer alterlab-statistical-analysis; for qualitative design depth prefer alterlab-qualitative-methods; for choosing the statistical test downstream prefer alterlab-test-selection-guard. Part of the AlterLab Academic Skills suite.",
+  "sha256": "5ab42c26258c39ca6b185dc22ced21c9d539f16b10f2f05a57d642e84c30cbab",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/social-science-workflow/alterlab-ssci-design-gate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/social-science-workflow/alterlab-ssci-design-gate/evals/evals.json",
+      "sha256": "16465abe07723cf242e188d21b6c2ddf59e53a10dc1825f26a581e4612bfae35",
+      "source_git_blob_sha": "e4b96119b00ca9133241625cf3862e39a0f2b92e",
+      "source_git_mode": "100644",
+      "bytes": 4177
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-ssci-design-gate/references/design_decision_tree.md",
+      "sha256": "5e9e27ba613d8aaea1c230262ecdf50f5de67260b4bf91efc591c3549d9ab470",
+      "source_git_blob_sha": "bdb408d7d6741a936fca2ed25c844815b2974908",
+      "source_git_mode": "100644",
+      "bytes": 3818
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-ssci-design-gate/scripts/design_router.py",
+      "sha256": "db350d4e74247948d9b1da1e09f918bc4bf7da3664cb66ef33650f53b078ee0e",
+      "source_git_blob_sha": "f454768eac4ca65695e44c2354a3e830b62cfbb9",
+      "source_git_mode": "100644",
+      "bytes": 3416
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

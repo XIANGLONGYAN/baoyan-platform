@@ -1,0 +1,95 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/universal-scraping-architect/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/universal-scraping-architect/SKILL.md",
+  "source_path": "skills/universal-scraping-architect/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T17:40:34.606233+00:00",
+  "source_git_blob_sha": "96ac87c46c0e967f3529b271a220d5d3afa512a8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/universal-scraping-architect/references/local-extraction-patterns.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "universal-scraping-architect",
+  "description": "Scrape websites, crawl pages, extract documents or parse APIs, and validate what was extracted, via Firecrawl or local Python. Use whenever the user wants data pulled from a site, PDF or API, or a scraper breaks.",
+  "sha256": "28b127d5bb7ac90c19a91c0ee337697dab7e4ef874a3cae8149d365838030b95",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/universal-scraping-architect/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/universal-scraping-architect/references/firecrawl-technical-guide.md",
+      "sha256": "665dfd0e970613498b006b14845500f0a32f35b7be093fb7c73e99b6faaa44d8",
+      "source_git_blob_sha": "f4e3b2463fd9b248fca77fd7ce5008aa4629f217",
+      "source_git_mode": "100644",
+      "bytes": 2809
+    },
+    {
+      "source_path": "skills/universal-scraping-architect/references/scraping-ethics-security.md",
+      "sha256": "0d5261c6a0f4facc8c5b87a47d38958fe232c90494f69a0644312c53e968852c",
+      "source_git_blob_sha": "bd6cfa9968adefaac945fd83385b8f2f0212481c",
+      "source_git_mode": "100644",
+      "bytes": 2573
+    },
+    {
+      "source_path": "skills/universal-scraping-architect/requirements.txt",
+      "sha256": "d794ddb2800e1e7bdf95495e1548de99b6aa5cc6a325cdc76d10012421270660",
+      "source_git_blob_sha": "441a0a87719810442ce95d2efa333869feaf948f",
+      "source_git_mode": "100644",
+      "bytes": 300
+    },
+    {
+      "source_path": "skills/universal-scraping-architect/scripts/firecrawl_example.py",
+      "sha256": "1e8d0d38d4c87fa7fc35706c92f1529025d4544ab30e2a95370dac47354d772c",
+      "source_git_blob_sha": "087bba329e58d45b1c2bb1054759821c51336ffe",
+      "source_git_mode": "100644",
+      "bytes": 7836
+    },
+    {
+      "source_path": "skills/universal-scraping-architect/scripts/local_bs4_example.py",
+      "sha256": "952f58527a1c196f2a3ffb9cfd4e5a11a14f559b0db16259650815cd0d114414",
+      "source_git_blob_sha": "8526d065d87e3a6f14e3ea93be3e686a5391a764",
+      "source_git_mode": "100644",
+      "bytes": 10228
+    },
+    {
+      "source_path": "skills/universal-scraping-architect/scripts/validate_extraction.py",
+      "sha256": "82fe72d5cf8881bf7991a619c792ac7bcd12c876d8def63ed76160a2703f339f",
+      "source_git_blob_sha": "d42659bcbc7e2d3d0ee64e544af66d6f81339133",
+      "source_git_mode": "100644",
+      "bytes": 1339
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

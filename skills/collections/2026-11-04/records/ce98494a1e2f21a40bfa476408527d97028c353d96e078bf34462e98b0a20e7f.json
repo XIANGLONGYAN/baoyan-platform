@@ -1,0 +1,150 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-clinical-decision-support/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-clinical-decision-support/SKILL.md",
+  "source_path": "skills/doubao-clinical-decision-support/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:32:06.535826+00:00",
+  "source_git_blob_sha": "967e4654839d56214dd3decae379b6ce83f19afc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/doubao-clinical-decision-support/shturl.cc/...",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:10:32.077427+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "doubao-clinical-decision-support",
+  "description": "循证医学临床辅助决策 Skill。默认面向医疗从业者，围绕具体患者或临床问题，结合病例资料、指南与研究，分析诊断鉴别、检查路径、用药安全、治疗比较、预后和风险。普通用户主动选择本 Skill，或明确要求循证、查文献回答医疗问题时也可使用；患者自我问诊未要求循证或查文献时默认快速回答，并询问是否生成完整循证分析报告。病例丰富、问题复杂或需详细分析时生成完整报告。文献资料调研改用 doubao-medical-literature-search，单纯报告解读改用 doubao-medical-report；不用于文本处理或病历文书写作。",
+  "sha256": "c16d4f69f499a8041ac216a9cb1b563bb2476b710dd1acbee3612a06d105997c",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-clinical-decision-support/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-clinical-decision-support/agents/doubao.yaml",
+      "sha256": "d8f76bb3463a5007fb1b10f9f41eaa9b551c5463217c9f723ac6ecb77f90ea98",
+      "source_git_blob_sha": "9de2189817abeeee81ca5e98940263ffc8badaa9",
+      "source_git_mode": "100644",
+      "bytes": 5176
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/assets/feishu-doc-template.xml",
+      "sha256": "f523997e08403d66a014852bfdadcd1a9e33f28a54185c1b537faac115abc043",
+      "source_git_blob_sha": "cac24a880e17f878276e1750cff1c9a7dc97606f",
+      "source_git_mode": "100644",
+      "bytes": 7796
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/assets/final-response-template.md",
+      "sha256": "446ebedd8db28ff5c7da954e46d3c367e20cb4ab06fff74b1d390c2f8ddc425f",
+      "source_git_blob_sha": "b8a3281f3f4f8b2c2d103d248be68eceffa17ff8",
+      "source_git_mode": "100644",
+      "bytes": 6730
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/assets/literature-log-template.csv",
+      "sha256": "0d957218667f30057b7a307d97e6e4e6b7ba2eaa52c6e08202fb68fb9cd4cc13",
+      "source_git_blob_sha": "bc2014b6112063e7dd63db89908be98c9640cb9c",
+      "source_git_mode": "100644",
+      "bytes": 131
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/assets/ppt-deck-template.xml",
+      "sha256": "a7e2a679f225f7571e953750da71da796c2ea489c746eb3319d7821ba242740a",
+      "source_git_blob_sha": "e75b03c1137f1f1a7e0682f5834e152d04c13505",
+      "source_git_mode": "100644",
+      "bytes": 37783
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/assets/word-report-template.md",
+      "sha256": "dbe5df89015ecf2775fd35c302e29d3f030e7a0bd2cbe492c79b429738862e8d",
+      "source_git_blob_sha": "5c8504bde5b5b7fa2f3389807d1323e14fa9d4fc",
+      "source_git_mode": "100644",
+      "bytes": 9934
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/references/clinical-diagrams.md",
+      "sha256": "a8b6d092c4c5d5f2a32eb3d4375d868fa2c30996fc9f52bbba790d959482a200",
+      "source_git_blob_sha": "582f28524a98b4276f43141d98bd48ff152ce117",
+      "source_git_mode": "100644",
+      "bytes": 7758
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/references/core-workflow.md",
+      "sha256": "ef98abaa8f832f4b1d3df83027fb0bfdebbf3651c57391c197e8961066d32890",
+      "source_git_blob_sha": "52fd5a5f78e2197ac157d60bdb00714d1d62199e",
+      "source_git_mode": "100644",
+      "bytes": 16432
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/references/evidence-standards.md",
+      "sha256": "97b6dd9a5fb1bf568843849554c03327fc2070d6998dc00f88dca5c7ac333da5",
+      "source_git_blob_sha": "92034863c784f243290ce77f93520901d62db196",
+      "source_git_mode": "100644",
+      "bytes": 14171
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/references/output-and-qa.md",
+      "sha256": "483ce21dbbc00e3d5ec58a3bb8ca6d117ea38784b5c67368e735f320833f48f1",
+      "source_git_blob_sha": "e4b47e322f68b9879da6497a95a7eacb51ad179a",
+      "source_git_mode": "100644",
+      "bytes": 18618
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/references/patient-upload-analysis.md",
+      "sha256": "f93c032e86d180c71b6b38ed9005d23a85f61f518d9e96b15f8d4c053ba7b378",
+      "source_git_blob_sha": "0b38be2bb51ec8eab442f1b83113e4d2ebadf8fa",
+      "source_git_mode": "100644",
+      "bytes": 5657
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/references/word-docx-generation.md",
+      "sha256": "624e8a56c863025c3146b6ac4baf0168e15aeed78696992d1007478c9b6e14ca",
+      "source_git_blob_sha": "4f761457439b45d264162206c5c7d9d03e06bb01",
+      "source_git_mode": "100644",
+      "bytes": 6345
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/scripts/validate-lark-doc-result.js",
+      "sha256": "22149813578386ea74c55f312536e15f0f92a9cc5e668b71c33e73a4a38fac81",
+      "source_git_blob_sha": "e1b0b0deae57e4ee2736ed5d7dd305d9cfbcf147",
+      "source_git_mode": "100755",
+      "bytes": 5338
+    },
+    {
+      "source_path": "skills/doubao-clinical-decision-support/scripts/validate-report-whiteboards.js",
+      "sha256": "8fcddf7802abacaa192be24962d637a7c1c68015c6362abacbc1508183da412a",
+      "source_git_blob_sha": "764348f8d5764021187daec235342c1a35386606",
+      "source_git_mode": "100755",
+      "bytes": 23226
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

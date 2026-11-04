@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {"id": "Q1", "dimension": "reach", "title": "学习能力", "desc": "理解和掌握新知识的能力",
+     "options": [
+       {"key": "A", "label": "强", "effect": "reach +1.0"},
+       {"key": "B", "label": "中上", "effect": "reach +0.5"},
+       {"key": "C", "label": "中下", "effect": "reach -0.3"},
+       {"key": "D", "label": "弱", "effect": "reach -0.8"}
+     ]},
+    {"id": "Q2", "dimension": "reach", "title": "学习难度承受", "desc": "面对高难度内容时的承受和持续能力",
+     "options": [
+       {"key": "A", "label": "强", "effect": "reach +0.8"},
+       {"key": "B", "label": "中上", "effect": "reach +0.3"},
+       {"key": "C", "label": "中下", "effect": "reach -0.3"},
+       {"key": "D", "label": "弱", "effect": "reach -0.8"}
+     ]},
+    {"id": "Q3", "dimension": "correct", "title": "试错能力", "desc": "方法失败后是否还能继续尝试",
+     "options": [
+       {"key": "A", "label": "强", "effect": "correct +1.0"},
+       {"key": "B", "label": "中上", "effect": "correct +0.5"},
+       {"key": "C", "label": "中下", "effect": "correct -0.3"},
+       {"key": "D", "label": "弱", "effect": "correct -0.8"}
+     ]},
+    {"id": "Q4", "dimension": "correct", "title": "调整能力", "desc": "能否复盘并改进做法",
+     "options": [
+       {"key": "A", "label": "强", "effect": "correct +0.8"},
+       {"key": "B", "label": "中上", "effect": "correct +0.3"},
+       {"key": "C", "label": "中下", "effect": "correct -0.3"},
+       {"key": "D", "label": "弱", "effect": "correct -0.8"}
+     ]},
+    {"id": "Q5", "dimension": "recover", "title": "家庭支持", "desc": "经济、信息、选择建议、风险兜底的整体支持",
+     "options": [
+       {"key": "A", "label": "明显支持", "effect": "recover +1.0"},
+       {"key": "B", "label": "一定支持", "effect": "recover +0.5"},
+       {"key": "C", "label": "基本支持", "effect": "recover -0.2"},
+       {"key": "D", "label": "几乎无", "effect": "recover -0.8"}
+     ]},
+    {"id": "Q6", "dimension": "reach+paths", "title": "长期投入意愿", "desc": "是否接受多年高投入、回报来得较慢的路径",
+     "options": [
+       {"key": "A", "label": "强", "effect": "reach +0.5, paths +0.5"},
+       {"key": "B", "label": "中上", "effect": "reach +0.2, paths +0.2"},
+       {"key": "C", "label": "中下", "effect": "reach -0.2, paths -0.2"},
+       {"key": "D", "label": "弱", "effect": "reach -0.5, paths -0.5"}
+     ]},
+    {"id": "Q7", "dimension": "paths", "title": "能力拓展习惯", "desc": "是否会主动学习专业之外的额外技能",
+     "options": [
+       {"key": "A", "label": "持续主动", "effect": "paths +1.0"},
+       {"key": "B", "label": "一定拓展", "effect": "paths +0.5"},
+       {"key": "C", "label": "偶尔", "effect": "paths -0.2"},
+       {"key": "D", "label": "不主动", "effect": "paths -0.5"}
+     ]},
+    {"id": "Q8", "dimension": "global", "title": "学习状态趋势", "desc": "最近整体学习状态",
+     "options": [
+       {"key": "A", "label": "上升", "effect": "global +5%"},
+       {"key": "B", "label": "稳定", "effect": "global 0%"},
+       {"key": "C", "label": "下降", "effect": "global -5%"}
+     ]}
+  ],
+  "resource_levels": {
+    "A": {"label": "明显有", "desc": "直系亲属/直接资源", "recover_bonus": 1.0},
+    "B": {"label": "有一些", "desc": "间接资源/人脉", "recover_bonus": 0.5},
+    "C": {"label": "基本没有", "desc": "", "recover_bonus": 0.0}
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:products/experiments/skills/scanning-experiments-with-replay-vision/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/products/experiments/skills/scanning-experiments-with-replay-vision/SKILL.md",
+  "source_path": "products/experiments/skills/scanning-experiments-with-replay-vision/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:28:44.072180+00:00",
+  "source_git_blob_sha": "87da86c630098a76624cbac4f78cea0290f50c83",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scanning-experiments-with-replay-vision",
+  "description": "Provisions a Replay Vision `experiment` scanner, which watches one experiment's exposed sessions, records each session's variant, samples the variants evenly, and stops when the experiment ends. Covers status guards, a prompt that stays comparable across variants, sizing credit spend against the experiment's own population, creating it disabled so its prompt can be previewed on real sessions, and reading the results per variant.\\nTRIGGER when: user wants Replay Vision to watch an experiment, asks to scan or analyze an experiment's recordings with AI, asks \\\"what are users actually doing in the test variant\\\", or wants a scanner scoped to an experiment's exposed sessions.\\nDO NOT TRIGGER when: creating a general-purpose scanner not tied to an experiment (use creating-replay-vision-scanners), reading observations a scanner already produced (use exploring-replay-vision-observations), or manually browsing an experiment's recordings without AI analysis (use analyzing-experiment-session-replays).",
+  "sha256": "004e4b0b457998b642c7d37fda8a4ad97e8ad1be8f8d3d2769ca093b66cf0fc5",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/products/experiments/skills/scanning-experiments-with-replay-vision/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "products/experiments/skills/diagnosing-experiment-health/references/qualitative-feedback.md",
+      "sha256": "e72cae1c14e3f3302d28fad316736ff007454a745a457e7f3466e677af8c58f9",
+      "source_git_blob_sha": "af4ab98a0dbaf453445e51ecf509b64e48c7e329",
+      "source_git_mode": "100644",
+      "bytes": 18247
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

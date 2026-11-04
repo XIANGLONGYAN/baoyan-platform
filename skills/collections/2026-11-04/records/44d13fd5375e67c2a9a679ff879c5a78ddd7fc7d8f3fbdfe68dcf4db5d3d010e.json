@@ -1,0 +1,49 @@
+{
+  "id": "existential-birds/beagle@d1a74899fbfec74974d1818e4cac7c3d54d44b65:plugins/beagle-core/skills/verify-llm-artifacts/SKILL.md",
+  "repository": "existential-birds/beagle",
+  "source_url": "https://github.com/existential-birds/beagle/blob/d1a74899fbfec74974d1818e4cac7c3d54d44b65/plugins/beagle-core/skills/verify-llm-artifacts/SKILL.md",
+  "source_path": "plugins/beagle-core/skills/verify-llm-artifacts/SKILL.md",
+  "source_commit": "d1a74899fbfec74974d1818e4cac7c3d54d44b65",
+  "retrieved_at": "2026-11-04T16:11:22.934253+00:00",
+  "source_git_blob_sha": "29c3f0c0a4190237664c9a6e3d5302eb545a22d7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 85,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "verify-llm-artifacts",
+  "description": "Confirms or rejects findings from review-llm-artifacts before deletes or risky refactors. Loads review-verification-protocol-style checks per finding. Use after a review run, when the user wants to reduce false positives, before fix-llm-artifacts on dead code, or when validating a full-project scan.",
+  "sha256": "34a8be5c21f287468f42ba4ea18ea78e2a94229e67aa983e978620853b7f10cb",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/beagle-core/skills/fix-llm-artifacts/SKILL.md",
+    "plugins/beagle-core/skills/llm-artifacts-detection/SKILL.md",
+    "plugins/beagle-core/skills/review-llm-artifacts/SKILL.md",
+    "plugins/beagle-core/skills/review-verification-protocol/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/existential-birds/beagle/d1a74899fbfe/plugins/beagle-core/skills/verify-llm-artifacts/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/beagle-core/skills/verify-llm-artifacts/references/verification-checklist.md",
+      "sha256": "37910a50622765ce6073858bfc94a7c2b0752a8cfe956fb8e1bbe415f0891297",
+      "source_git_blob_sha": "46146e09fb7b63d128213c76a1004dbc1ffa0955",
+      "source_git_mode": "100644",
+      "bytes": 4192
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,101 @@
+{
+  "id": "ellmos-ai/skills@65b7592fdaaef5eaec42e71e893f5259778f730f:skills/infrastructure/workflow-extract/SKILL.md",
+  "repository": "ellmos-ai/skills",
+  "source_url": "https://github.com/ellmos-ai/skills/blob/65b7592fdaaef5eaec42e71e893f5259778f730f/skills/infrastructure/workflow-extract/SKILL.md",
+  "source_path": "skills/infrastructure/workflow-extract/SKILL.md",
+  "source_commit": "65b7592fdaaef5eaec42e71e893f5259778f730f",
+  "retrieved_at": "2026-11-04T15:54:19.120706+00:00",
+  "source_git_blob_sha": "9dc1fbab3823eed326410c3bebc6dbb388e933cb",
+  "source_git_mode": "100644",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-1:decision:weighted decision matrix"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "workflow-extract",
+  "description": "Baut aus einem Chatverlauf oder aus bestehenden Automatisierungs-Prompts (z. B. eines anderen Agenten-Systems) eine selbstlaufende, user-neutrale Workflow-Automatisierung: einen wiederkehrenden Prompt bzw. Automations-Skill für Cron/Schedule/Loop. Alias: automations-extractor. Nutze diesen Skill bei „mach daraus eine Automatisierung\", „das soll regelmäßig/nächtlich laufen\", „extrahiere Workflows aus diesen Chatverläufen/Automationen\", „Automation aus dieser Session bauen\", oder bei `/workflow-extract`. Ergänzt fehlende Automations-Bausteine (Rotations-Auswahl, Check-Registry, Idempotenz, Log-Hygiene, Freigabe-Gate, Eskalations-Handoff, Monitor-Meldedisziplin) systematisch. Enthält auch den Fleet-Audit-Modus: bestehende Automations-Flotten auf Silent-Failures, Redundanz, Drift und Lücken prüfen („prüfe meine Automatisierungen/Scheduled Tasks/Cron-Jobs\"). Soll stattdessen ein abrufbarer Skill (Fähigkeit auf Zuruf) entstehen, den Schwester-Skill skill-extractor nutzen.",
+  "sha256": "cbe4ff5879ea4348b27573d76c7464270a88ce752959a7681bc20e2bf90bf8df",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ellmos-ai/skills/65b7592fdaae/skills/infrastructure/workflow-extract/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/infrastructure/skill-extractor/neutralisierung.md",
+      "sha256": "fc350c041efd85e4330b69153a75694fc397719008a18eca1958dbcf42c40d03",
+      "source_git_blob_sha": "377d3d912df5bc1a351bb4143bbaa5a1fc512bba",
+      "source_git_mode": "100644",
+      "bytes": 3139
+    },
+    {
+      "source_path": "skills/infrastructure/skill-extractor/transcript-quellen.md",
+      "sha256": "b6cb829c0b82a0d0f7beab2169c0d52bfd6690b24396906c744a73c3d4f3487f",
+      "source_git_blob_sha": "bf6358c73a486c62e45427b55a0cd2aab7cd1c55",
+      "source_git_mode": "100644",
+      "bytes": 6535
+    },
+    {
+      "source_path": "skills/infrastructure/workflow-extract/SKILL.en.md",
+      "sha256": "e52b6baa22660937b8b636d88e28afeeb7b7d5980b65c7b4c25be31b1c5ffb2b",
+      "source_git_blob_sha": "acf0cb565bcd564d1bbc1494a24be2430d880222",
+      "source_git_mode": "100644",
+      "bytes": 10035
+    },
+    {
+      "source_path": "skills/infrastructure/workflow-extract/SKILL.es.md",
+      "sha256": "31ba7e9182f40e42eaab41e58a9e9211f195db60f0e541159215e1cd93e363f7",
+      "source_git_blob_sha": "30bb13fc3bbea3f6893c7ca29c71d1d3d485dc66",
+      "source_git_mode": "100644",
+      "bytes": 12361
+    },
+    {
+      "source_path": "skills/infrastructure/workflow-extract/SKILL.ja.md",
+      "sha256": "96bfed3a88fb4074ada89c35d0430a63f215939dce2fc4f88ba6003cda09f8d0",
+      "source_git_blob_sha": "b7b6ac69b4b4eba4370e8a2e00b64b03b0620882",
+      "source_git_mode": "100644",
+      "bytes": 14118
+    },
+    {
+      "source_path": "skills/infrastructure/workflow-extract/SKILL.ru.md",
+      "sha256": "6fd33a5a637a99a32ffa1c60ddd3a9649be9b285984d1411be7a5bbec6c59259",
+      "source_git_blob_sha": "36272c37379ea95778bf1df6a8ffbf3ecac97a15",
+      "source_git_mode": "100644",
+      "bytes": 19050
+    },
+    {
+      "source_path": "skills/infrastructure/workflow-extract/SKILL.zh.md",
+      "sha256": "d09e9ea61276fdc23f46b61574bbae42de3384d3b407d5770a503e1c179acfec",
+      "source_git_blob_sha": "e2d0aabba4da864691555d4a2a2bafb2ffcddcd3",
+      "source_git_mode": "100644",
+      "bytes": 10281
+    },
+    {
+      "source_path": "skills/infrastructure/workflow-extract/automation-bausteine.md",
+      "sha256": "f338b5ec923dfa2205849222c7820c806e1711fc9d520d81671215ab2e995efa",
+      "source_git_blob_sha": "b4dd3827c8d38aab45791e081462407112050271",
+      "source_git_mode": "100644",
+      "bytes": 6834
+    },
+    {
+      "source_path": "skills/infrastructure/workflow-extract/banner.png",
+      "sha256": "f63da84c815c7fa2b2e16aa450dce2ba11f08a2bbaa3ec6a7a0b396439b59674",
+      "source_git_blob_sha": "f578a85cc09058dab25f8e9cf3fb755dca856e77",
+      "source_git_mode": "100644",
+      "bytes": 158912
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,94 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/uspto-database/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/uspto-database/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/uspto-database/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:28:37.534808+00:00",
+  "source_git_blob_sha": "9e036d5f2385a21f95c03355748a606ad761a6bc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "uspto-database",
+  "description": "Access USPTO APIs for patent/trademark searches, examination history (PEDS), assignments, citations, office actions, TSDR, for IP analysis and prior art searches.",
+  "sha256": "7e0048fb5808f34f3074764eef24f8e2dd92afd58a8ff5ca111a30329b340b32",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/uspto-database/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/uspto-database/references/additional_apis.md",
+      "sha256": "63e273ce28c06abf671957ceb19695766cfe22fdd554bf244cd4203d3e42c4a6",
+      "source_git_blob_sha": "3089d8cd810757c8345e061ece9523f139bebe17",
+      "source_git_mode": "100644",
+      "bytes": 9773
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/uspto-database/references/patentsearch_api.md",
+      "sha256": "a2237320c7ad016ddd49c602aa9841237afca32e28c80e13ed0939f4fec28e68",
+      "source_git_blob_sha": "e2e623eee4cd9a07408076724dd836a4fe6bf2ca",
+      "source_git_mode": "100644",
+      "bytes": 7435
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/uspto-database/references/peds_api.md",
+      "sha256": "ee9b7d95bc058dbbfb00cd454eba7b363fe3be29870f0ae4fbc543e0acb7bd1b",
+      "source_git_blob_sha": "96465c6259894f70df98306bc03fc3dec7b14e7a",
+      "source_git_mode": "100644",
+      "bytes": 6546
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/uspto-database/references/trademark_api.md",
+      "sha256": "1777b67815614049dbfd5a32be18db173e8efda8c7afd9f070ab4fce41f52350",
+      "source_git_blob_sha": "22f84fcaf5f54ff4b9f63421d356036f320c5ad0",
+      "source_git_mode": "100644",
+      "bytes": 9754
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/uspto-database/scripts/patent_search.py",
+      "sha256": "821a917c3ceed5563dbbc10421c8a34e6261c6e3a9c65f8897f6d77a1152126b",
+      "source_git_blob_sha": "3b29b1fd3c66bc85724b4d1e2ba8e89df52f8039",
+      "source_git_mode": "100644",
+      "bytes": 9072
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/uspto-database/scripts/peds_client.py",
+      "sha256": "c3dbef61fb2585fb474f58b433702ec593364ad082f47872e2fcd078b59c1a46",
+      "source_git_blob_sha": "ab575d541095c7d3c2aacb73c18e9f87b94e625b",
+      "source_git_mode": "100644",
+      "bytes": 9602
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/uspto-database/scripts/trademark_client.py",
+      "sha256": "a8eb02cb5e374907019f2c2e350471a3f8b9dd3c7978617270a8e4ff5230cb86",
+      "source_git_blob_sha": "88910b7b8540dec1042bcd8180cfd6087984ba11",
+      "source_git_mode": "100644",
+      "bytes": 10564
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

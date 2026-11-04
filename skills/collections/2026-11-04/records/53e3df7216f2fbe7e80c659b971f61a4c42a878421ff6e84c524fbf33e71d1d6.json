@@ -1,0 +1,59 @@
+{
+  "id": "yang0/handraw-style@2858062fd4f56fa04fbc4122d8ea5438a501bf5e:skills/release-illustration-planner/SKILL.md",
+  "repository": "yang0/handraw-style",
+  "source_url": "https://github.com/yang0/handraw-style/blob/2858062fd4f56fa04fbc4122d8ea5438a501bf5e/skills/release-illustration-planner/SKILL.md",
+  "source_path": "skills/release-illustration-planner/SKILL.md",
+  "source_commit": "2858062fd4f56fa04fbc4122d8ea5438a501bf5e",
+  "retrieved_at": "2026-11-04T17:22:28.177581+00:00",
+  "source_git_blob_sha": "8f671a16081edd1f3877659f37df7c0a7386b9b1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 7057,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/release-illustration-planner/references/colors.json",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "release-illustration-planner",
+  "description": "专为 HandRaw 新【画风 (Style)】或新【图型 (Layout)】发布专栏文章量身定制的实测配图规划与批量生图 Skill。因为发布的本质是实测手绘 Skill 的画风与图型在商业场景中的表现边界，所以必须将商业主题与手绘 Skill 中的图型/画风深度咬合：当适合的商业主题推导出来后，强制为每个主题严密搭配契合的 HandRaw 排版图型（或跨流派画风）；随后严格执行【五维实体异构与零雷同铁律】，5 组案例必须横跨建筑交通、餐饮流体、室内器物、文房平铺与宏大天象，彻底杜绝单一体裁与模板化女孩背影；调用手绘 Skill 官方解析器装配提示词并驱动 VirtualBrowser b1 Plus (ChatGPT Plus) 完成高质量无损实测批量出图，输出标准化 cases_manifest。",
+  "sha256": "459ca2eafd203132dbe3a445773200ac0eefe5c65ddaf5c772a9e7a99d938c36",
+  "candidate_categories": [
+    "information",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/yang0/handraw-style/2858062fd4f5/skills/release-illustration-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/release-illustration-planner/references/domain_layout_matrix.json",
+      "sha256": "94270e3601fdbfd238cb744556702100f0cbb57e37b7d0693b0886d2b87f65cd",
+      "source_git_blob_sha": "78d9e1987b470fcf826fbf383ce18e8afbf17731",
+      "source_git_mode": "100644",
+      "bytes": 9997
+    },
+    {
+      "source_path": "skills/release-illustration-planner/scripts/planner.py",
+      "sha256": "541c250dc2e0b285d88c2aa1a38966c1d1595269e406ce8f59e7b2c9d837a19e",
+      "source_git_blob_sha": "e041b1242aa58b874891473e85bb7a37b2f361be",
+      "source_git_mode": "100644",
+      "bytes": 45778
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

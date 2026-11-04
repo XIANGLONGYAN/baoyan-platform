@@ -1,0 +1,101 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-deeptools/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-deeptools/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-deeptools/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:20:24.940499+00:00",
+  "source_git_blob_sha": "3377f8db795ada1ed38c762849f17c9d6465e463",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-deeptools",
+  "description": "Process and visualize deep-sequencing coverage with the deepTools CLI — convert BAM to bigWig (bamCoverage), build log2 ratio tracks (bamCompare), run QC (multiBamSummary correlation, PCA, plotFingerprint), apply the ATAC-seq Tn5 shift (alignmentSieve --ATACshift), and make TSS/peak heatmaps and profiles (computeMatrix, plotHeatmap, plotProfile). Use for coverage tracks, signal heatmaps/profiles, normalization (RPGC/CPM/RPKM), and effective-genome-size lookups for ChIP-seq, ATAC-seq, MNase-seq, or RNA-seq. NOT for per-read/CIGAR/MAPQ BAM record access — that is pysam. Part of the AlterLab Academic Skills suite.",
+  "sha256": "caf0c574d5c2ce1c7733281f6a7039172589417b77e0472988d27f07dbf635ef",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-deeptools/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-deeptools/assets/quick_reference.md",
+      "sha256": "879ce94280160a8197871cbe64bfde41591cd716300b569e50151980ea807274",
+      "source_git_blob_sha": "31ce31dc1dec8832beae5616172ade44d1d3bcdc",
+      "source_git_mode": "100644",
+      "bytes": 1520
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-deeptools/evals/evals.json",
+      "sha256": "b76d7e195f60491b5cd4d4593794d8d85a13d40602312c9605149dc40ba00820",
+      "source_git_blob_sha": "a8abaaf8ceb8916fb693ca027a50a508b28eb052",
+      "source_git_mode": "100644",
+      "bytes": 4378
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-deeptools/references/effective_genome_sizes.md",
+      "sha256": "f4ceb608a4372579ff70749ee7789e95ccedde2c297ed2303847ab28bc5bc1ba",
+      "source_git_blob_sha": "7bfcab10b786b3b901e1d747c640717ea6a99342",
+      "source_git_mode": "100644",
+      "bytes": 3935
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-deeptools/references/normalization_methods.md",
+      "sha256": "3d19fd47607a086e7684f0841b5b3ef66989cdfc6198165b1c6e737f15f7ba5f",
+      "source_git_blob_sha": "115d9fd4c0dd5e5127784f626ae2bd47aceb5ff2",
+      "source_git_mode": "100644",
+      "bytes": 11284
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-deeptools/references/tools_reference.md",
+      "sha256": "915e9e3f835d8f93379c0b738d9cd04624c89ade88df7df1573f4e166aa8e15d",
+      "source_git_blob_sha": "4fedc66ceea409568eb7111783ee3c06683c324f",
+      "source_git_mode": "100644",
+      "bytes": 19246
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-deeptools/references/usage_playbook.md",
+      "sha256": "eabe07c6a083c46e853fb4a9dd30869c4ff4ac1735e6e3bbeee805ed8c9af768",
+      "source_git_blob_sha": "527d15bf3698b8306c7ce66008fea871e9c590be",
+      "source_git_mode": "100644",
+      "bytes": 5315
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-deeptools/references/workflows.md",
+      "sha256": "eaf9ef9ab8633dd1a94ca52200bb72bdaf53146548283ab574801bf0075fbd49",
+      "source_git_blob_sha": "3a44c11b3bdff7d02741452a57f04a7d8ceb91aa",
+      "source_git_mode": "100644",
+      "bytes": 11075
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-deeptools/scripts/validate_files.py",
+      "sha256": "7ef782b74af453bd02a9f134cc6c6ffe3bed1218279949c4f3dee2cca36f5c03",
+      "source_git_blob_sha": "ca7a6d7e516600bdfc968ad1dd8b1a676512d014",
+      "source_git_mode": "100644",
+      "bytes": 6178
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-deeptools/scripts/workflow_generator.py",
+      "sha256": "7f5931497d141c64cbf24622662a96f82e03871f8c98d89447d1b8f2874d24fd",
+      "source_git_blob_sha": "845d326f5cef0cad0ec9f856901be62938e36c0a",
+      "source_git_mode": "100644",
+      "bytes": 14458
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

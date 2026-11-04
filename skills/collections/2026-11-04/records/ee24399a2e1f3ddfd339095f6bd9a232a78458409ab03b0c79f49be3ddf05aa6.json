@@ -1,0 +1,54 @@
+{
+  "id": "openJiuwen-ai/jiuwenswarm@26acdaddae1fa0daf0f888f8012f0284a2548204:jiuwenswarm/resources/agent/workspace/skills/financial-document-parser/SKILL.md",
+  "repository": "openJiuwen-ai/jiuwenswarm",
+  "source_url": "https://github.com/openJiuwen-ai/jiuwenswarm/blob/26acdaddae1fa0daf0f888f8012f0284a2548204/jiuwenswarm/resources/agent/workspace/skills/financial-document-parser/SKILL.md",
+  "source_path": "jiuwenswarm/resources/agent/workspace/skills/financial-document-parser/SKILL.md",
+  "source_commit": "26acdaddae1fa0daf0f888f8012f0284a2548204",
+  "retrieved_at": "2026-11-04T16:10:44.533374+00:00",
+  "source_git_blob_sha": "b82bbf73b4072663739a5ae68d57f3c8fba716ae",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 8559,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "financial-document-parser",
+  "description": "Extract and analyze data from invoices, receipts, bank statements, and financial documents. Categorize expenses, track recurring charges, and generate expense reports. Use when user provides financial PDFs or images.",
+  "sha256": "307f657557ae97ff7e439ac176f126f2a33f5f2f686442452273739692b073eb",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/openJiuwen-ai/jiuwenswarm/26acdaddae1f/jiuwenswarm/resources/agent/workspace/skills/financial-document-parser/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/financial-document-parser/financial_parser.py",
+      "sha256": "6f044c524b9d44e0986259e15f602d26568d663816a0d4080f56e22888e82ee7",
+      "source_git_blob_sha": "33ac909fec8697b15087da22e07daaa3f6feedba",
+      "source_git_mode": "100644",
+      "bytes": 19827
+    },
+    {
+      "source_path": "jiuwenswarm/resources/agent/workspace/skills/financial-document-parser/skill_display.md",
+      "sha256": "1c07106a94d2b67f6db9d05c1b723d7ab56e0309c120dffd42c65fdfc63a5203",
+      "source_git_blob_sha": "be9ef58b4f6db8e19ec9fc21f690ad20c3735048",
+      "source_git_mode": "100644",
+      "bytes": 432
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

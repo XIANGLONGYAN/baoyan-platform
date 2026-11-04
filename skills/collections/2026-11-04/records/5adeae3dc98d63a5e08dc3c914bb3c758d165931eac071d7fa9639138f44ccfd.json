@@ -1,0 +1,67 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/smtp-email-sender/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/smtp-email-sender/SKILL.md",
+  "source_path": "skills/smtp-email-sender/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:33:45.665803+00:00",
+  "source_git_blob_sha": "27037140adb8b2164dd8fea139f0a9e10533c48a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "smtp-email-sender",
+  "description": "Send emails via SMTP (Gmail, Outlook, etc.). Supports attachments, HTML content, and multiple recipients. Use when user asks to send email, compose email, or email someone.",
+  "sha256": "97ed881ae1456f37b1ae3f27df21a13f50cd00f1759bff65988bd02a9bcbe496",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/smtp-email-sender/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/smtp-email-sender/.openakita-i18n.json",
+      "sha256": "8f8898841149e97421df1f344ab283ffb56571d0fcaaaf8f3aa891a468be5c9b",
+      "source_git_blob_sha": "b77bfdb157c3bc3568a46184c7a743f305c8d132",
+      "source_git_mode": "100644",
+      "bytes": 180
+    },
+    {
+      "source_path": "skills/smtp-email-sender/scripts/configure_smtp.py",
+      "sha256": "f3d8ccecb418725d7e5d33b595f8809e97b7e49da99bc18d757f105fa77d8051",
+      "source_git_blob_sha": "167a1c81d5254cca1ebc55e4b1cceaf90795d742",
+      "source_git_mode": "100644",
+      "bytes": 5378
+    },
+    {
+      "source_path": "skills/smtp-email-sender/scripts/send_email.py",
+      "sha256": "40f0d2da4c6754bb62fb2ce445d0b544757c09ec185f1e7ac0f1f03ca607e12d",
+      "source_git_blob_sha": "aa2a4f37e4e95a010ae29ca627d8495a0689ab8b",
+      "source_git_mode": "100644",
+      "bytes": 5932
+    },
+    {
+      "source_path": "skills/smtp-email-sender/scripts/test_smtp.py",
+      "sha256": "77ba37f0564675515597c0a24dc09b7bdbdcdf988d5e17ab293b6e39f5fc2941",
+      "source_git_blob_sha": "1d7accb04b5bd87b362600d2bb3d094bcd635eb8",
+      "source_git_mode": "100644",
+      "bytes": 4339
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,91 @@
+{
+  "id": "MiniMax-AI/minimax-code@3c21163c85a9684030cb147bfef48c6284fa3c46:packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/SKILL.md",
+  "repository": "MiniMax-AI/minimax-code",
+  "source_url": "https://github.com/MiniMax-AI/minimax-code/blob/3c21163c85a9684030cb147bfef48c6284fa3c46/packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/SKILL.md",
+  "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/SKILL.md",
+  "source_commit": "3c21163c85a9684030cb147bfef48c6284fa3c46",
+  "retrieved_at": "2026-11-04T15:58:31.853264+00:00",
+  "source_git_blob_sha": "13b571d7726d94e314cee9af1302c03751a1e3b6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2172,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-calendar",
+  "description": "飞书日历（calendar）：提供日历与日程（会议）的全面管理能力。核心场景包括：查看/搜索日程、创建/更新日程、管理参会人、查询忙闲状态及推荐空闲时段、查询/搜索与预定会议室。注意：涉及【预约日程/会议】或【查询/预定会议室】时，必须先读取 references/lark-calendar-schedule-meeting.md 工作流！高频操作请优先使用 Shortcuts：+agenda（快速概览今日/近期行程）、+create（创建日程并按需邀请参会人及预定会议室）、+freebusy（查询用户主日历的忙闲信息和rsvp的状态）、+rsvp（回复日程邀请）",
+  "sha256": "f03745613de0bc32681ca31700a6b49450224a28814b9208125ca336b987570a",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-shared/SKILL.md",
+    "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-vc/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/MiniMax-AI/minimax-code/3c21163c85a9/packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/references/lark-calendar-agenda.md",
+      "sha256": "810713427524da397939ff95e3f5bcfd870fba1fcc8b2c7546f2253969d57d65",
+      "source_git_blob_sha": "86405ba8b6d1c3fae763ab9e96e0881cd9973d0b",
+      "source_git_mode": "100644",
+      "bytes": 2313
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/references/lark-calendar-create.md",
+      "sha256": "23433c243fc3bb1dcd6fc1cd6d31633f3740b126fb32ecb53587408368421b59",
+      "source_git_blob_sha": "e0aab9c9cc052f8192a8d398b1a9dada95e996d8",
+      "source_git_mode": "100644",
+      "bytes": 5155
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/references/lark-calendar-freebusy.md",
+      "sha256": "ff3b79ae776e4fb7b37f58f41c1826056b717f0d57087c6fcd30833fc20bcbea",
+      "source_git_blob_sha": "bd59f933ea03127653b410aa7579f72dd3115d26",
+      "source_git_mode": "100644",
+      "bytes": 3855
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/references/lark-calendar-room-find.md",
+      "sha256": "956435ef0a3eddb7394edd1aa15ac30d16a6830cfbc28f95a7ae4979d8124011",
+      "source_git_blob_sha": "44028e6d3286ef77724ecc30e815a5a31f84a263",
+      "source_git_mode": "100644",
+      "bytes": 7652
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/references/lark-calendar-rsvp.md",
+      "sha256": "1ec25ef0827c5a0f5823b42c86e3e2dc9dde55fadcfad73b8daf2e845a729369",
+      "source_git_blob_sha": "c632805606e2bc55654f624ba697a5b7d8eac1a9",
+      "source_git_mode": "100644",
+      "bytes": 1358
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/references/lark-calendar-schedule-meeting.md",
+      "sha256": "93a1e788bbf626ae1f05d588d5a26259d75dfce1475a75c8afe58382b765dc46",
+      "source_git_blob_sha": "c2686eede48d0232ea41cd108ab7b993797173aa",
+      "source_git_mode": "100644",
+      "bytes": 11346
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/references/lark-calendar-suggestion.md",
+      "sha256": "6398e2172951919e94e299f0d95ae41d9b0e70d91d106978e47646cdb35257c6",
+      "source_git_blob_sha": "1606ebd4c33dbd5271713ecb1b83424adf397348",
+      "source_git_mode": "100644",
+      "bytes": 7196
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "haibo3434358/ScareAISec@9560f9092c9f87025be56371d14b0712eab80291:skills_my/discovery/builtin/_core/information-disclosure-methodology/SKILL.md",
+  "repository": "haibo3434358/ScareAISec",
+  "source_url": "https://github.com/haibo3434358/ScareAISec/blob/9560f9092c9f87025be56371d14b0712eab80291/skills_my/discovery/builtin/_core/information-disclosure-methodology/SKILL.md",
+  "source_path": "skills_my/discovery/builtin/_core/information-disclosure-methodology/SKILL.md",
+  "source_commit": "9560f9092c9f87025be56371d14b0712eab80291",
+  "retrieved_at": "2026-11-04T16:09:46.197355+00:00",
+  "source_git_blob_sha": "e4ac0ac66ef7e32be96c8bd7b3bf26106a7a7b6c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 61,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "information-disclosure-methodology",
+  "description": "Web 应用敏感信息泄露检测与利用。当发现 .git/.svn 目录、备份文件路径(.bak/.zip/.tar.gz)、.env 配置文件、Swagger/OpenAPI 文档、debug 页面等信息泄露点时使用。也适用于发现源码泄露后的深入利用：git 历史审计（git log -p -S 搜索已删除的密码和 flag）、svn wc.db 文件列表提取、.DS_Store 目录枚举。优先于漏洞利用——信息泄露可直接提供凭据和攻击路径，往往比直接挖漏洞更快进入系统",
+  "sha256": "1250093ad47c15cd1a51aa52fe8086212407865651f72df2245c587d83a62a0f",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/haibo3434358/ScareAISec/9560f9092c9f/skills_my/discovery/builtin/_core/information-disclosure-methodology/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

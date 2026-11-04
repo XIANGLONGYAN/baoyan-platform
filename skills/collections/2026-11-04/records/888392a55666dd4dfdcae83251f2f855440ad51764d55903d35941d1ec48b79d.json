@@ -1,0 +1,58 @@
+{
+  "id": "RisorseArtificiali/skills@690f9721bf909b10ad3ab8c9144cad660c976ea1:skills/slides/SKILL.md",
+  "repository": "RisorseArtificiali/skills",
+  "source_url": "https://github.com/RisorseArtificiali/skills/blob/690f9721bf909b10ad3ab8c9144cad660c976ea1/skills/slides/SKILL.md",
+  "source_path": "skills/slides/SKILL.md",
+  "source_commit": "690f9721bf909b10ad3ab8c9144cad660c976ea1",
+  "retrieved_at": "2026-11-04T15:45:54.399230+00:00",
+  "source_git_blob_sha": "936eec19ea99eb1b6e00e7cf8b41617d3973a9fe",
+  "source_git_mode": "100644",
+  "stars_at_collection": 16,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:document understanding"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "slides",
+  "description": "Build a presentation as a pair of artifacts — a slides markdown (source of truth with speaker notes) plus a fully-local reveal.js deck (vendored assets, no CDN, custom token-based theme). Use this whenever the user asks for slides, a deck, a presentation, a talk, a keynote, \"una presentazione\", or wants to present/explain something to an audience — even if they only say \"I need to present X to the team\" or \"prepare a talk on Y\" without the word \"slides\".",
+  "sha256": "cd44c1a9cbf6a422cd34f50892fe8dc8b3a32fca72c111c49a16ce7f14fe7cde",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/RisorseArtificiali/skills/690f9721bf90/skills/slides/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/slides/assets/index-template.html",
+      "sha256": "4125c883414abb8f474d3e68af39c58719b3a1c1e69bf6ede515f04721f518f6",
+      "source_git_blob_sha": "78904cebe3f0f0bc8eaeec82d4a45624625cfb85",
+      "source_git_mode": "100644",
+      "bytes": 2331
+    },
+    {
+      "source_path": "skills/slides/assets/theme-template.css",
+      "sha256": "8175a5a4b4e34191b7eb4cb67ef06838dd37362bb6e557d84e037a709e9a35f2",
+      "source_git_blob_sha": "b20f5b47c5c5afd13873141e8846cbc3672e42f8",
+      "source_git_mode": "100644",
+      "bytes": 5199
+    },
+    {
+      "source_path": "skills/slides/scripts/fetch-reveal.sh",
+      "sha256": "e02656dab10c447431509fbeb737bf9bc6cac99e3c2283f32713204888c2b2cb",
+      "source_git_blob_sha": "c748d43fccf82f17a11e383d9f3e6495d1856272",
+      "source_git_mode": "100755",
+      "bytes": 1172
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

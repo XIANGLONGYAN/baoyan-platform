@@ -1,0 +1,57 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-chai/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-chai/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-chai/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:20:14.883365+00:00",
+  "source_git_blob_sha": "378071476fb06fde6fbea6c074dc46c248bf485f",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-chai",
+  "description": "Predict biomolecular complexes with Chai-1, an open AlphaFold3-style model that folds multi-entity assemblies (proteins, ligands, nucleic acids) from a single typed FASTA — strong on antibody–antigen and protein–ligand complexes, with optional MSA and restraint inputs. Use when predicting an antibody–antigen complex, folding a mixed protein/ligand/nucleic-acid assembly described in one FASTA, or generating a complex with experimental restraints. For binding-affinity prediction or a ligand-focused co-fold prefer alterlab-boltz; for protein-only or protein–protein folding prefer alterlab-alphafold; to dock into a fixed receptor prefer alterlab-diffdock. Part of the AlterLab Academic Skills suite.",
+  "sha256": "c17ef5fe181b5b3f178a41342dd8328d1c1b51219f5bd10be28970218f3e4d38",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-chai/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-chai/evals/evals.json",
+      "sha256": "5aedcef22290cfdfac97aab5e02f09eb74f77e5de8df93546940a8771b3188ab",
+      "source_git_blob_sha": "52539d8572a1621729910d6e88671c18acc3cbc7",
+      "source_git_mode": "100644",
+      "bytes": 3068
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-chai/evals/fixtures/antibody_antigen.fasta",
+      "sha256": "953efcd0be9e57a9e635b0494e937b2d7900dccdda9b40bd5f07cf36109d1bec",
+      "source_git_blob_sha": "0c182b6087fff2163d850eea50989ef627051923",
+      "source_git_mode": "100644",
+      "bytes": 465
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-chai/references/chai_usage.md",
+      "sha256": "c8b28766c1cbd17d9bb62cea9cab677184231bb800ff31f46a727c1571381873",
+      "source_git_blob_sha": "c0fa106156826923aa9666d476772e9953d5c8ac",
+      "source_git_mode": "100644",
+      "bytes": 4739
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

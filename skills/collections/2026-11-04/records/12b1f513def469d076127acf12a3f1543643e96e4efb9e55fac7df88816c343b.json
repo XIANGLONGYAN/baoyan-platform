@@ -1,0 +1,69 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Data Analysis/study-design-scale-selector/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Data Analysis/study-design-scale-selector/SKILL.md",
+  "source_path": "scientific-skills/Data Analysis/study-design-scale-selector/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:13:03.030841+00:00",
+  "source_git_blob_sha": "3c6315b55eea78234a941efbdfd5e4761763d8f4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "study-design-scale-selector",
+  "description": "Determines the appropriate Risk of Bias assessment scale for a medical study based on its design (RCT, Cohort, etc.), using PubMed metadata lookup or text analysis. Use when the user wants to know which quality assessment tool to use for a specific paper (given PMID or abstract).",
+  "sha256": "a920c8489bcf5d5cb9de5225f3df912970083de11ee6f908534edf288cceccda",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Data Analysis/study-design-scale-selector/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Data Analysis/study-design-scale-selector/references/scale_rules.md",
+      "sha256": "47142b51447183ed885b6d7da1b1ae54b915771b50878ccc1ee9548137e5c3ea",
+      "source_git_blob_sha": "f63e3b9c8c994c421a20eedd913a72d7ee59a2c8",
+      "source_git_mode": "100644",
+      "bytes": 766
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/study-design-scale-selector/scripts/extract_pdf.py",
+      "sha256": "41188bc91f78bf2335dd3463b4dc38ad2d57588ae3ee16a0efdea6f0cf5d8879",
+      "source_git_blob_sha": "dd240b40f1c40664cf1672f805f87e361d2b9230",
+      "source_git_mode": "100644",
+      "bytes": 2705
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/study-design-scale-selector/scripts/selector.py",
+      "sha256": "af691e720a10bfb079d3c48c562335d57296bc608f508b68e6068ac86c00e373",
+      "source_git_blob_sha": "c3e329fd574f47a2ca065778aa4acc9771fc7ae7",
+      "source_git_mode": "100644",
+      "bytes": 1498
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/study-design-scale-selector/study-design-scale-selector_audit_result_v2.json",
+      "sha256": "fc35d511bc4d54e2553815f5f7b9fdb8acef6977f5a03f6c612154bc6ae7f3c1",
+      "source_git_blob_sha": "371ca7d86efcb6ecba4fef657ce078db6d185374",
+      "source_git_mode": "100644",
+      "bytes": 12779
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

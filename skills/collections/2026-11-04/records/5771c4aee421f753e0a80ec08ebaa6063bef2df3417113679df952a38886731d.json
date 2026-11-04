@@ -1,0 +1,51 @@
+{
+  "id": "skillmds/skillmd@1b0ba8642a56d8e14dc879c560158e6f3b4612df:plugins/social-media-scraping/skills/instagram-post-comments/SKILL.md",
+  "repository": "skillmds/skillmd",
+  "source_url": "https://github.com/skillmds/skillmd/blob/1b0ba8642a56d8e14dc879c560158e6f3b4612df/plugins/social-media-scraping/skills/instagram-post-comments/SKILL.md",
+  "source_path": "plugins/social-media-scraping/skills/instagram-post-comments/SKILL.md",
+  "source_commit": "1b0ba8642a56d8e14dc879c560158e6f3b4612df",
+  "retrieved_at": "2026-11-04T17:22:54.872992+00:00",
+  "source_git_blob_sha": "1239b02d7b80e5c217861d14d8e3ce91a87218d1",
+  "source_git_mode": "100644",
+  "stars_at_collection": 192,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "instagram-post-comments",
+  "description": "Fetches comments from an Instagram post including comment text, username, timestamp, like count and reply count. Use when user mentions Instagram comments scraping, get comments from Instagram post, Instagram comment list, pull Instagram comments, read Instagram comments, Instagram post discussion, extract Instagram comments, comment data from Instagram, IG post replies, who commented on Instagram.",
+  "sha256": "1d1736f4e204ac546f8d07a2a2a24fe78978f44cace677ed52f0bc4531d7787b",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/skillmds/skillmd/1b0ba8642a56/plugins/social-media-scraping/skills/instagram-post-comments/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/social-media-scraping/skills/instagram-post-comments/scripts/get-media-id.py",
+      "sha256": "181a1aa6dd529983f35e67e4ed015aee450a7271aaebb20d143935f5709152b2",
+      "source_git_blob_sha": "23b58a86ddc4274281bd7752b475c1dee341591f",
+      "source_git_mode": "100644",
+      "bytes": 1339
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/instagram-post-comments/scripts/get-post-comments.py",
+      "sha256": "d985eb77271facec0035b0942df3093d7f6453ba01eca20ba1cc31d4c90cdaf7",
+      "source_git_blob_sha": "de0ca005e350774f26b3b4a4538c6b82e66f2496",
+      "source_git_mode": "100644",
+      "bytes": 1860
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

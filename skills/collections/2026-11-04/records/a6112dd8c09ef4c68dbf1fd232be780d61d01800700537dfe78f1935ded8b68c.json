@@ -1,0 +1,103 @@
+{
+  "id": "asgard-ai-platform/skills@4e7f4f8e389847757a5a4236c2f1ed9813359179:med-news-reporter/SKILL.md",
+  "repository": "asgard-ai-platform/skills",
+  "source_url": "https://github.com/asgard-ai-platform/skills/blob/4e7f4f8e389847757a5a4236c2f1ed9813359179/med-news-reporter/SKILL.md",
+  "source_path": "med-news-reporter/SKILL.md",
+  "source_commit": "4e7f4f8e389847757a5a4236c2f1ed9813359179",
+  "retrieved_at": "2026-11-04T16:12:02.734475+00:00",
+  "source_git_blob_sha": "a8ec144bc6dab3c0fc81ed1176ea1ea85d9e0dec",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 244,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "med-news-reporter",
+  "description": "Use when the user wants to turn raw material — transcripts, interviews, event notes, data, direct quotes — into a publishable news piece (breaking news, investigative report, feature, or op-ed). Activates the full newsroom workflow: type selection, material audit, fact-checking, balance, media-ethics red lines, and media-literacy self-check. Also triggers on phrases like 'write up this transcript', 'turn into a news article', 'organize into a feature', 'polish into a report', 'draft an op-ed', '幫我寫成新聞稿', '潤成一篇報導', '整理成專訪', '寫一篇關於 X 的評論', '把逐字稿做成 feature' — even when the user does not say the word 'news'. Do NOT use for press releases (use pr-press-release) or marketing copy (use mkt-*).",
+  "sha256": "f2e7b0dccf18010f08d03b2dc24312c8662831875a7d2f7b124f810594abbec9",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/asgard-ai-platform/skills/4e7f4f8e3898/med-news-reporter/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "med-news-reporter/examples/sample_input.md",
+      "sha256": "cee9d9e405b102af6cb105e2a9f60eea01f9b57ced3423446778c34e50b26b21",
+      "source_git_blob_sha": "fa3d90d06befc7eb5ec23231ef335936ff5ae5f5",
+      "source_git_mode": "100644",
+      "bytes": 4132
+    },
+    {
+      "source_path": "med-news-reporter/examples/sample_output.md",
+      "sha256": "a3b56c32f949a8b8687c728bf4ba2f1bbc11bf96e5ef3d51bde1c3c224249037",
+      "source_git_blob_sha": "62b452f9e987ff1f201a3f182b523d902f0cbdaa",
+      "source_git_mode": "100644",
+      "bytes": 4041
+    },
+    {
+      "source_path": "med-news-reporter/references/fact_checking.md",
+      "sha256": "8b5e07cc43783dc1b1f3441d22bbe7b83070f608e1ee7993c59b9a727f74cbf3",
+      "source_git_blob_sha": "8e1b835e19845038424eccd23e9a1df97db92a79",
+      "source_git_mode": "100644",
+      "bytes": 7152
+    },
+    {
+      "source_path": "med-news-reporter/references/media_ethics.md",
+      "sha256": "3bd3f9a17f1af38da86f394552f9f22c233740c3fc84842235a834bdffba01b3",
+      "source_git_blob_sha": "c24dcd51c479c60a0b0df396539b992a61381bd1",
+      "source_git_mode": "100644",
+      "bytes": 9854
+    },
+    {
+      "source_path": "med-news-reporter/references/media_literacy.md",
+      "sha256": "fbbb8dc0f63b9deb78080859e0b2608dc94b94df18183ca2a030f7be84175626",
+      "source_git_blob_sha": "f95c6d687f4856de935db9b2a6b9fcf98637313b",
+      "source_git_mode": "100644",
+      "bytes": 6516
+    },
+    {
+      "source_path": "med-news-reporter/references/type_breaking_news.md",
+      "sha256": "bddc578a694a273475d897fbc76e20791198e0606c911b596074eec9462c114b",
+      "source_git_blob_sha": "063db22d9a5279571820aac323cd785f91de4c29",
+      "source_git_mode": "100644",
+      "bytes": 5469
+    },
+    {
+      "source_path": "med-news-reporter/references/type_feature.md",
+      "sha256": "524949bb3d2d0f79eafe8e22e8b20e08df8c3c0b5c1fbd63039f3cf4903d76ce",
+      "source_git_blob_sha": "633f3c31a7c3d0ea2d9a24b94a94c1859e95d358",
+      "source_git_mode": "100644",
+      "bytes": 7356
+    },
+    {
+      "source_path": "med-news-reporter/references/type_investigative.md",
+      "sha256": "e17a2641a49b26349f835490565d012c43282eb3c8ceee41fbe3c222c880f9f7",
+      "source_git_blob_sha": "85f450cea1e63ad1ca9b52485f1f08f1d390fc6f",
+      "source_git_mode": "100644",
+      "bytes": 8373
+    },
+    {
+      "source_path": "med-news-reporter/references/type_opinion.md",
+      "sha256": "87ad754660e9853f860bf39ccae9e8b5c0c0c51034f01c3a222e77bc56f26ce7",
+      "source_git_blob_sha": "2cfa62e7fea29604a0492b7baefe6d2befa07769",
+      "source_git_mode": "100644",
+      "bytes": 8004
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

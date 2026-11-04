@@ -1,0 +1,76 @@
+{
+  "id": "huang-sir1/radiology-skills@aaa0fe621c404d3146333e0e1a2a22ed51f415fe:radiology-skills/skills/radiology-citation/SKILL.md",
+  "repository": "huang-sir1/radiology-skills",
+  "source_url": "https://github.com/huang-sir1/radiology-skills/blob/aaa0fe621c404d3146333e0e1a2a22ed51f415fe/radiology-skills/skills/radiology-citation/SKILL.md",
+  "source_path": "radiology-skills/skills/radiology-citation/SKILL.md",
+  "source_commit": "aaa0fe621c404d3146333e0e1a2a22ed51f415fe",
+  "retrieved_at": "2026-11-04T15:33:22.435605+00:00",
+  "source_git_blob_sha": "943fbb7c09a5f3fca81bfd2a1d5d21f566913670",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1977,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "radiology-skills/skills/radiology-citation/agents/openai.yaml",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "radiology-citation",
+  "description": "Verify claim-level sources and DOI/PMID; export checked citations. Not discovery or evidence synthesis.",
+  "sha256": "167422b0a28e91a55a18c1a1c39a171b52ad9bb002677441c8812abd7782d661",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "radiology-skills/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/huang-sir1/radiology-skills/aaa0fe621c40/radiology-skills/skills/radiology-citation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "radiology-skills/skills/radiology-citation/README.md",
+      "sha256": "ee958a1639a87e1205af4950cb3711195abc036bdb1765fcde337dda8295f898",
+      "source_git_blob_sha": "10221437ecd58fc03512fa4b2cfc0dac04fbad4b",
+      "source_git_mode": "100644",
+      "bytes": 1586
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-citation/references/claim-verification-gate.md",
+      "sha256": "6e56b6508f2143d88e632a5630a13cab997362f84a19a1ebb09dcbee6bd35191",
+      "source_git_blob_sha": "df00fa5ae9c15d75338713f0357352701ca8e230",
+      "source_git_mode": "100644",
+      "bytes": 5914
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-citation/references/export-formats.md",
+      "sha256": "1da02a65d45564cc6d120dada11c76cc95d72fd53ebb2e5651ff5e63aba54b3c",
+      "source_git_blob_sha": "c92921dbf1f294d15ababf71141887f5be48c153",
+      "source_git_mode": "100644",
+      "bytes": 2169
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-citation/references/radiology-journal-scope.md",
+      "sha256": "7e61ea3f938c3fa389cb829c62e47dbf772c91015701e16a8ad37ea122491e1c",
+      "source_git_blob_sha": "446a95bfe0f2d4142debaec60143f7d7d63305d0",
+      "source_git_mode": "100644",
+      "bytes": 1851
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-citation/references/reference-integrity-audit.md",
+      "sha256": "07d939ad27356002e379cb28028f53529c44fc30a3d255d87d4b60d6983ecf6d",
+      "source_git_blob_sha": "ced6bd9a1f608e87e0dbcbfe1ead04896442ab0f",
+      "source_git_mode": "100644",
+      "bytes": 2354
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

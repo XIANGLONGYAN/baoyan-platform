@@ -1,0 +1,52 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:i18n-studio/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/i18n-studio/SKILL.md",
+  "source_path": "i18n-studio/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:23:31.665660+00:00",
+  "source_git_blob_sha": "b579539f34ef9f86e736e52f7102d7574a8b9650",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "i18n-studio",
+  "description": "This skill should be used when editing, translating, or reviewing an Astro-style i18n string corpus (files of the form export default { en: {...}, ru: {...} } under src/i18n/strings), or when the user wants to fill in missing translations, audit coverage, accept/review translations, propagate an edit across duplicate strings, get translation candidates, bulk-edit UI microcopy, or open a visual/keyboard translation editor. Drives the standalone i18n Studio tool at ~/ai_projects/i18n-studio (AST-safe minimal-diff saves via ts-morph, acceptance review state, duplicate propagation, hot-reload, and Claude translation suggestions).",
+  "sha256": "5c3f399a529848321a69b7462e92e3e885537e590f4408eb67860a57f702fe0e",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/i18n-studio/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "i18n-studio/references/api.md",
+      "sha256": "976686210050e0eca25777e5345c9a71a1bd87fc967cf3b228c1522bc198287d",
+      "source_git_blob_sha": "f3cd98d014ccf14ca42ae48ac7489085da488ece",
+      "source_git_mode": "100644",
+      "bytes": 4421
+    },
+    {
+      "source_path": "i18n-studio/scripts/i18n.mjs",
+      "sha256": "32cf270378d4d2bb73ddfa4ec5769f1b255424ee9c4f97cbfb8df32f0af78c37",
+      "source_git_blob_sha": "2951e26f08d1feb28feea4c312ebb53e3f5ff9d2",
+      "source_git_mode": "100755",
+      "bytes": 7521
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

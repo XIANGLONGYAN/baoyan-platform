@@ -1,0 +1,94 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/social-science-workflow/alterlab-sem-psychometrics/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/social-science-workflow/alterlab-sem-psychometrics/SKILL.md",
+  "source_path": "skills/social-science-workflow/alterlab-sem-psychometrics/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:55:31.660198+00:00",
+  "source_git_blob_sha": "205c1629affe48008d3f1e339b8c9f1fa41a6545",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-sem-psychometrics",
+  "description": "Fits and evaluates measurement models — confirmatory factor analysis, full structural equation models, exploratory factor analysis, item response theory, and multi-group measurement invariance — using the verified Python stack: semopy (model syntax =~ / ~ / ~~, Model.fit, inspect(std_est=True), calc_stats for CFI/TLI/RMSEA), factor_analyzer (EFA, KMO, Bartlett, ConfirmatoryFactorAnalyzer), and pingouin/girth, computing McDonald's omega from standardized loadings and judging fit against Hu & Bentler cutoffs. Use when the request mentions confirmatory factor analysis, structural equation modeling, a latent variable or construct model, factor loadings, IRT, or measurement invariance across groups. For deciding whether a scale is trustworthy at all prefer alterlab-ssci-measurement-gate; for plain regression prefer alterlab-statistical-analysis. Part of the AlterLab Academic Skills suite.",
+  "sha256": "31bd1ef7b35315a716482a7bf15cad03f83e961b433fc19f94920da56862cca7",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/social-science-workflow/alterlab-sem-psychometrics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sem-psychometrics/evals/evals.json",
+      "sha256": "8c0815261eb9148a7cdcc011a6c7df8b3c2b9515fa8482fe28948c210d8de92d",
+      "source_git_blob_sha": "5eb4920c9bd436e6575822c907a2c86922496177",
+      "source_git_mode": "100644",
+      "bytes": 4089
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sem-psychometrics/evals/fixtures/customer_survey_sem.csv",
+      "sha256": "87e6cb9337cc14adce02fcb64d2618eb958eab530363b750cd6a19a387bb8721",
+      "source_git_blob_sha": "1f8e0cbcaa027b5a2f7731a44123e4dce2e5f8eb",
+      "source_git_mode": "100644",
+      "bytes": 9147
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sem-psychometrics/evals/fixtures/customer_survey_sem_codebook.md",
+      "sha256": "0064f998662b7c481bef1d688b35686b220946b4dcc46731c73be31c66867e77",
+      "source_git_blob_sha": "1d8d1560a626fbafcb4267f160121476274f9e4a",
+      "source_git_mode": "100644",
+      "bytes": 299
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sem-psychometrics/evals/fixtures/survey_cfa.csv",
+      "sha256": "82ccb49cf830f6014bbc1255a5659e12f59d97653910699f2cb59bceeb55bfb1",
+      "source_git_blob_sha": "87893900df21399528b7f7e645ed0ecc3ee67227",
+      "source_git_mode": "100644",
+      "bytes": 7283
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sem-psychometrics/evals/fixtures/survey_cfa_codebook.md",
+      "sha256": "94c37dd24643a754aa74427c7e644df7bbafa09a7e3c866537d0fcb20756f588",
+      "source_git_blob_sha": "09d23dea5811a2dda333c4eb2008086140199f10",
+      "source_git_mode": "100644",
+      "bytes": 275
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sem-psychometrics/evals/fixtures/test_items.csv",
+      "sha256": "45676f6f1658e95e66368e58c92e9a95ed05750e0c38119179733bb35cecdc03",
+      "source_git_blob_sha": "9710f19e8731a82de559d67bc94a4b7d3925b84a",
+      "source_git_mode": "100644",
+      "bytes": 14962
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sem-psychometrics/references/fit_and_invariance.md",
+      "sha256": "7798cafc7c577bec5a9dcf611294edda5f94693c2700c740384a238474c5c319",
+      "source_git_blob_sha": "d03f111b8fbe698909e2ab4036ce37be03218778",
+      "source_git_mode": "100644",
+      "bytes": 4389
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sem-psychometrics/scripts/omega.py",
+      "sha256": "7da6fc7d18abb0eeeb7adddab6b9cadbed548c2c05e151722dc4a7643f7b48ee",
+      "source_git_blob_sha": "e0e738005dd9a18b4dcc18d34094fe647d796faf",
+      "source_git_mode": "100644",
+      "bytes": 5232
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

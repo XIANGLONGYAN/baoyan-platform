@@ -1,0 +1,59 @@
+{
+  "id": "oaustegard/claude-skills@4884ed18fd6fdea32a1805c42ef7b0619d133634:plugins/data-and-visualization/skills/extracting-keywords/SKILL.md",
+  "repository": "oaustegard/claude-skills",
+  "source_url": "https://github.com/oaustegard/claude-skills/blob/4884ed18fd6fdea32a1805c42ef7b0619d133634/plugins/data-and-visualization/skills/extracting-keywords/SKILL.md",
+  "source_path": "plugins/data-and-visualization/skills/extracting-keywords/SKILL.md",
+  "source_commit": "4884ed18fd6fdea32a1805c42ef7b0619d133634",
+  "retrieved_at": "2026-11-04T16:21:52.375894+00:00",
+  "source_git_blob_sha": "95fd03e0fc8a0e53908dfaa4d959e4e6e5968ab9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 158,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "extracting-keywords",
+  "description": "Extract keywords from documents using YAKE algorithm with support for 34 languages (Arabic to Chinese). Use when users request keyword extraction, key terms, topic identification, content summarization, or document analysis. Includes domain-specific stopwords for AI/ML and life sciences. Optional deeper extraction mode (n=2+n=3 combined) for comprehensive coverage.",
+  "sha256": "c6b3166c6e31b506e45db3df9dbe5c920bdde6cd383d06ea0ab5e8409af4d17d",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/oaustegard/claude-skills/4884ed18fd6f/plugins/data-and-visualization/skills/extracting-keywords/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/data-and-visualization/skills/extracting-keywords/README.md",
+      "sha256": "820620fb10e39e3d34666accb3dabe2572d437fcc4f7f711e33b9901198a1a7e",
+      "source_git_blob_sha": "d9854038ca7f8bfb4667689c9f6f2e2e5b65024f",
+      "source_git_mode": "100644",
+      "bytes": 391
+    },
+    {
+      "source_path": "plugins/data-and-visualization/skills/extracting-keywords/assets/stopwords_ai.txt",
+      "sha256": "084f4e3e496a647d10627d48c83a4412af744b7816980c2edeb01577b30d9a0b",
+      "source_git_blob_sha": "36debd09f78b0ee055ddedc786ec0488c63bb0d0",
+      "source_git_mode": "100644",
+      "bytes": 10963
+    },
+    {
+      "source_path": "plugins/data-and-visualization/skills/extracting-keywords/assets/stopwords_ls.txt",
+      "sha256": "c23554f6ff839444b643c4463c2af4cede3d98cfb0985e97a2f1a8e5904be1a4",
+      "source_git_blob_sha": "455bd9b1f46efe2813419893bed7ecf0fcb1e1b7",
+      "source_git_mode": "100644",
+      "bytes": 10255
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

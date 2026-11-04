@@ -1,0 +1,345 @@
+{
+  "id": "Agentchengfeng/chengfeng-videocut-skills@a33b43e08c34fa8beeb5e78498e852f4e80975a5:plugins/chengfeng-videocut/skills/chengfeng-visual/SKILL.md",
+  "repository": "Agentchengfeng/chengfeng-videocut-skills",
+  "source_url": "https://github.com/Agentchengfeng/chengfeng-videocut-skills/blob/a33b43e08c34fa8beeb5e78498e852f4e80975a5/plugins/chengfeng-videocut/skills/chengfeng-visual/SKILL.md",
+  "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/SKILL.md",
+  "source_commit": "a33b43e08c34fa8beeb5e78498e852f4e80975a5",
+  "retrieved_at": "2026-11-04T17:22:48.454769+00:00",
+  "source_git_blob_sha": "281dab113b3fc67a2b6948db774e8a48286dc377",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3182,
+  "discovery_origins": [
+    "skillsmp:initial:information:推免"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "chengfeng-visual",
+  "description": "给剪好的口播配画面：在录屏上盖 HTML 层（圈重点标注 / 小黑整屏动画 / 推近），层绑字幕屏、由播放器逐帧驱动、直接在预览里看。用户说做分镜、配画面、加动画、圈重点、B-roll、做 storyboard 时使用。不要用于删词剪辑、字幕、物理剪切或成片渲染。",
+  "sha256": "d4b88ccc9c70f3a67a3d5362cacdb0f7c914510879c167e7cab3d2a1514d18a0",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/chengfeng-videocut/skills/chengfeng-check-updates/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Agentchengfeng/chengfeng-videocut-skills/a33b43e08c34/plugins/chengfeng-videocut/skills/chengfeng-visual/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/chengfeng-videocut/references/business-workflow-contract.md",
+      "sha256": "0862d30a3b89163f13dae9e51b7fc4de1a9975ca23921760c131dfe7a756eaf3",
+      "source_git_blob_sha": "1a811cde32b64173552a68b7b0c180cb705cb002",
+      "source_git_mode": "100644",
+      "bytes": 4596
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/agents/openai.yaml",
+      "sha256": "b1d5e65c5b4c7979849ee11624c26bbdd130b78716dcbfeee6fb9deac3c17d15",
+      "source_git_blob_sha": "15e8565d44d070418018e094477c47aec4391063",
+      "source_git_mode": "100644",
+      "bytes": 434
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/agents/openai.yaml",
+      "sha256": "5c955b3464607db7ab3402b0e1e08bd278bf3551190b191b2e733900cfd5f372",
+      "source_git_blob_sha": "ff6ec0ba9edf083aaa99a48e32368ae8e957c051",
+      "source_git_mode": "100644",
+      "bytes": 325
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/README.md",
+      "sha256": "25be257980521cd15d43447809ebf76113314cd6c9ceb5ef164ecb01479b95cc",
+      "source_git_blob_sha": "585b344572e5e36d1e9961ff0901790e09e0f8b7",
+      "source_git_mode": "100644",
+      "bytes": 614
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/ai-models/README.md",
+      "sha256": "c6cee423e256e37386e8430cbcf6e664626b022cffdb552138b1919897df8a26",
+      "source_git_blob_sha": "698169617981221400636757f1e7a88eeddfcf87",
+      "source_git_mode": "100644",
+      "bytes": 633
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/ai-models/chatgpt.svg",
+      "sha256": "48bf8e64a64f36a1fad3063fe216a581352ac31cbfb21fe42882a5bf2c6f81e3",
+      "source_git_blob_sha": "11139db1471cbbe594e7fd350220368355510947",
+      "source_git_mode": "100644",
+      "bytes": 6522
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/ai-models/claude.svg",
+      "sha256": "ecfd96c0fdd2ae3a8357ae25fbfaa29a75a65afbe6cfc041e3ed93e962914d35",
+      "source_git_blob_sha": "937b4829a795277ebabbf9a65003384d4172c5f7",
+      "source_git_mode": "100644",
+      "bytes": 2554
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/ai-models/codex-color.png",
+      "sha256": "fcea9ddbaafdca236a8380cef2ecd3342ecd9914a7b080873873cf45f415686d",
+      "source_git_blob_sha": "11155e4d8d043c5f0c64256501150001b1c659aa",
+      "source_git_mode": "100644",
+      "bytes": 7578
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/ai-models/deepseek.svg",
+      "sha256": "deba5f98a5c1796e20fcac3149bcd7eb8a32f0bdd04d048819400b1f28bd1439",
+      "source_git_blob_sha": "3fc2302406e22f064f3efda71d8a7bcf0fc1dd41",
+      "source_git_mode": "100644",
+      "bytes": 2164
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/ai-models/flash-lightning.svg",
+      "sha256": "36c67716e6af22989aa7c54fb5c37b8ba687abe57cc6b2364d543e0c7105da5b",
+      "source_git_blob_sha": "45e6ed939093b45cabb86d357370354a7fdfc0ec",
+      "source_git_mode": "100644",
+      "bytes": 759
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/ai-models/index.json",
+      "sha256": "a86bc554eeea928a2b93593ce0c56989a1f7c0789db3070e17156d9c55ca77c6",
+      "source_git_blob_sha": "e2393406b51f1885ba8e3311150088a94a9bded7",
+      "source_git_mode": "100644",
+      "bytes": 1344
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/ai-models/qwen.svg",
+      "sha256": "77f5768c66d08ce1d3d14e73373975c1bc0454be88c81523ddd0ffd7e2974029",
+      "source_git_blob_sha": "f2d0ada1616a6297ea2919b8b08c116ad2dbd8b5",
+      "source_git_mode": "100644",
+      "bytes": 2044
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/ai-models/stepfun.svg",
+      "sha256": "f55afc0e6004c8854f76bd5bbcc0fce9fc0ed9316691d54fb02d088c24fab40d",
+      "source_git_blob_sha": "920e8a607a09ea8d9e2b10efcefb5fbaf923d388",
+      "source_git_mode": "100644",
+      "bytes": 676
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/brain.svg",
+      "sha256": "0952df83f3365ea1278b8f24b07c1a524bde6d2248b468a377600a7d61fbf903",
+      "source_git_blob_sha": "3dc05b7d5541d9ef3bbb9ee5d3497055b64d4e46",
+      "source_git_mode": "100644",
+      "bytes": 677
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/bug.svg",
+      "sha256": "e2f1fdbb5d02699768c65888699b6f8403479ad1f30fd323f29678994a78f028",
+      "source_git_blob_sha": "7b0d1b05d047ab6968f8cc53ec53ab8388eceae7",
+      "source_git_mode": "100644",
+      "bytes": 689
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/chart-line.svg",
+      "sha256": "7ee1cc77d16b8a4351b8c670a1d6a9333b35f34f4c5e3583c8d3931b797ab9ce",
+      "source_git_blob_sha": "15d1e6e72c7cd5f8c88bc52aae41c6f5702ba150",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/clipboard-list.svg",
+      "sha256": "7d4eb6a8c6f7fe5b0f338a64d9245d66bbb4e1dabed3ee0fb25a015800c5701d",
+      "source_git_blob_sha": "6331a6a4be0b750e340c0e306d05d16d0086bc2f",
+      "source_git_mode": "100644",
+      "bytes": 537
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/code-2.svg",
+      "sha256": "627b49aac782cf90419adc2be83e375d5281623c78e1702161fb9108f8c111c0",
+      "source_git_blob_sha": "ea45e13edadadf549752e2da0306db293c860f36",
+      "source_git_mode": "100644",
+      "bytes": 371
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/copy.svg",
+      "sha256": "21ea3827c68ba3467e536ad6df24c07dcc78be0cb499f12893354b7b16d79be2",
+      "source_git_blob_sha": "f353d6baf1a9c7f8c37057b882863b1560af5f45",
+      "source_git_mode": "100644",
+      "bytes": 414
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/database.svg",
+      "sha256": "7ec80f586afbb582feb9aae69a9efb5b008ab4b8033999987a1577cd2065b4ed",
+      "source_git_blob_sha": "396d48451bd056df57139be4cf1b236c25055d62",
+      "source_git_mode": "100644",
+      "bytes": 408
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/gauge.svg",
+      "sha256": "8bd7facb9736fc92dc35a6108f700273ea4539713ba72030e8119bcb1550edc1",
+      "source_git_blob_sha": "561c57379f06e6224ba7591796f888b6012c1c25",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/globe.svg",
+      "sha256": "edb7d9bb40a8c043de03976b4908e7274cc9b78d7d959f762d22c021e99dca7a",
+      "source_git_blob_sha": "92c7e4e54572be0972bfc88de13e0a98d8a1c101",
+      "source_git_mode": "100644",
+      "bytes": 407
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/image.svg",
+      "sha256": "a45f7fdcf6ea69117c44d6d0cb4afa57211e7b91d63a37b5987d41e6f8123843",
+      "source_git_blob_sha": "f1440e2d97ae308d659bac893034f738377c5500",
+      "source_git_mode": "100644",
+      "bytes": 434
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/table.svg",
+      "sha256": "18f16f1938dbc40d9c479f9aa6c84628ef5646a94e5e0f3f5e33732cba55b5d9",
+      "source_git_blob_sha": "74ebd5b4dabf7f17108d5a0a0ebb8e1111ec9d99",
+      "source_git_mode": "100644",
+      "bytes": 408
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/trending-down.svg",
+      "sha256": "d325355dc5f12ff9176214bf4ec236e8fb238ee31d4b3f1c812b2c72f9da1654",
+      "source_git_blob_sha": "32a95344823326b0b1abebfd0813c13808b3c322",
+      "source_git_mode": "100644",
+      "bytes": 357
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/common/zap.svg",
+      "sha256": "12b1a3c95b289a099cb06edf2d96b6b5a631b5c1156b576876e7728271a0e4d8",
+      "source_git_blob_sha": "2b3782f0ead0cc864d8e3c9a2a785a2e59fe8001",
+      "source_git_mode": "100644",
+      "bytes": 453
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/icons/index.json",
+      "sha256": "68c1348c33d7340d97c8acc09a30ade02f56cbb861b7a9fd750e65d8826cc68b",
+      "source_git_blob_sha": "48943969d4bd7ab43cf87d91d64ae59452db16d0",
+      "source_git_mode": "100644",
+      "bytes": 4275
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-comic-motion/README.md",
+      "sha256": "43586ef1cbe06649ac92c6343fcb649aa81436ee930ad3bf53d123b4dee1f3a8",
+      "source_git_blob_sha": "8902c1dc8f8223a7be6f52bc9ec13ca296a415ae",
+      "source_git_mode": "100644",
+      "bytes": 2506
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-comic-motion/index.html",
+      "sha256": "218d56ac296f470b4ba6144eafeb62e380e84e8b74bf7afb5fc11f6fe989ca26",
+      "source_git_blob_sha": "d8c705d0b015f7fc790dde94a192cae8d99ba7c4",
+      "source_git_mode": "100644",
+      "bytes": 15312
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-comic-motion/preview-mid.png",
+      "sha256": "38e81ac82d78017d2da5a0f8866481a84a2731935fbef1d4d74da482fa330d46",
+      "source_git_blob_sha": "f7b54ec8c1b04e8cbce8b7760bc8be48feb74ae1",
+      "source_git_mode": "100644",
+      "bytes": 192543
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-comic-motion/preview.png",
+      "sha256": "259d02150e47db75df28027a98bf4eb78d24a27765fd7c842cd66911ff9f241b",
+      "source_git_blob_sha": "6ac86145774fcb40af5f80e581489357c68c2872",
+      "source_git_mode": "100644",
+      "bytes": 231597
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-comic-motion/vendor/gsap.min.js",
+      "sha256": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "source_git_blob_sha": "3c73d761a9a7dbd166549451ba7afd62dc7121d0",
+      "source_git_mode": "100644",
+      "bytes": 72927
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-comic-motion/vendor/rough.js",
+      "sha256": "6853af8619532f3939b156cd16824d2e14f31e71d3df306ad5558eeafacab194",
+      "source_git_blob_sha": "8edc5fce571f5b796ccc8eadf1d2b76086378635",
+      "source_git_mode": "100644",
+      "bytes": 27762
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-series-reference/README.md",
+      "sha256": "24363dea1c531e1f04f402f5d8db1748c77389d7b079271de7b2bdf161935589",
+      "source_git_blob_sha": "cfb20510c5fbfbb1f099a529909c006356197b07",
+      "source_git_mode": "100644",
+      "bytes": 1452
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-series-reference/index.html",
+      "sha256": "770ced5461586279079c97912ae14a15792848ebc7ab21627e5a7a86e50222aa",
+      "source_git_blob_sha": "fec5c35056cfd6dfed80c951a5baa8656426e80f",
+      "source_git_mode": "100644",
+      "bytes": 25712
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-series-reference/preview-mid.png",
+      "sha256": "a72633a1e9925fb6405abd3c7b90b78a2e6fa05c520a64a59e73d1c82c4575d5",
+      "source_git_blob_sha": "abc4ebdcb16dcbe0e7a1f8888462cb55afa964a1",
+      "source_git_mode": "100644",
+      "bytes": 464732
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-series-reference/preview.png",
+      "sha256": "28f62157eb961dd7f1e7f8b7f36923b2edaae5e03cbe77052c318911539f1a45",
+      "source_git_blob_sha": "fdb41774755d9f736854f9a52bc27ec100ff2fd4",
+      "source_git_mode": "100644",
+      "bytes": 489379
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/assets/templates/xiaohei-series-reference/vendor/gsap.min.js",
+      "sha256": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "source_git_blob_sha": "3c73d761a9a7dbd166549451ba7afd62dc7121d0",
+      "source_git_mode": "100644",
+      "bytes": 72927
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/references/motion-rules.md",
+      "sha256": "cd17a323842c006353d70ee43f711dac3c37ad8212028e9cc1c3276369c56e59",
+      "source_git_blob_sha": "c0f767614a20fa094a010275dbff7040bd2fd202",
+      "source_git_mode": "100644",
+      "bytes": 4137
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/references/style-rules.md",
+      "sha256": "297a6a9a897a26bb6b2b9a9e4d188f64beaf2efacb4e43035cd20c8d564e3e66",
+      "source_git_blob_sha": "96ffb85d76b37ceffd9c10793c016512e6aaff8c",
+      "source_git_mode": "100644",
+      "bytes": 2345
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/ian-xiaohei-svg-motion/references/svg-layering.md",
+      "sha256": "696b8d19519947146b5e3ec4798c06ca86a25f113433d4b72b276186fd6ee96c",
+      "source_git_blob_sha": "9432aa5cc2c67aeb99c13fb0a22df76aa8675a57",
+      "source_git_mode": "100644",
+      "bytes": 2355
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/animation-styles/styles.json",
+      "sha256": "10f084c0afdc3d6b9ada722d65fd748084118ba06d5f5d1fbd697ea0d8bedcc7",
+      "source_git_blob_sha": "9fdb5885676a7f918778f7c0b554cf0ce7344d29",
+      "source_git_mode": "100644",
+      "bytes": 533
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/references/visual-judgment.md",
+      "sha256": "b3367f3357b8d5cc6453fad04d9c31f29f4c660b113ed7955534f0de978d8b4e",
+      "source_git_blob_sha": "d5d4015275ce7b140ab16de8704f0b75997a812e",
+      "source_git_mode": "100644",
+      "bytes": 1988
+    },
+    {
+      "source_path": "plugins/chengfeng-videocut/skills/chengfeng-visual/references/visual-module-contract.md",
+      "sha256": "a63d4e688599ea44207cd734b1afea518931127f199b4629093dad56af5d665b",
+      "source_git_blob_sha": "5e03a3df7c38c22252afa04a2e59ecad581418e2",
+      "source_git_mode": "100644",
+      "bytes": 3021
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,189 @@
+{
+  "id": "crce-ux/academic-slides@49990fb69c598f53bbde2b012b074d85e02c2cc9:SKILL.md",
+  "repository": "crce-ux/academic-slides",
+  "source_url": "https://github.com/crce-ux/academic-slides/blob/49990fb69c598f53bbde2b012b074d85e02c2cc9/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "49990fb69c598f53bbde2b012b074d85e02c2cc9",
+  "retrieved_at": "2026-11-04T16:09:51.532967+00:00",
+  "source_git_blob_sha": "1bd105187acdd07e99da0d9ce23037b9c8661417",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "scripts/slide_fit.py",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "academic-slides",
+  "description": "做学术汇报 PPT 与上台准备。出片走 ppt-master，用其自带模板；本 skill 负责内容侧与讲者侧——待核清零、理解确认四测试（G3）、制作稿七项、分镜、版面算术、讲稿与备注、上台前演练。不自带骨架、不维护版式配方。当用户说「做PPT」「组会汇报」「汇报PPT」「讲稿」「幻灯片」「PPT怎么排」「汇报准备」「答辩」「这份稿子能讲吗」「演练一遍」「PPT体检」时使用。即使用户只说「下周要汇报」，只要涉及学术 PPT 的制作或讲者准备，就应主动调用。",
+  "sha256": "1824bf8e38422951567d0f8fc8f54fd151b118fd83c2ae9801b3884dd8276508",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/crce-ux/academic-slides/49990fb69c59/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "c2cbac08a1c981b102b8b437fc953107a3dd3b29cc91ac95c259c6c01077e550",
+      "source_git_blob_sha": "7c04966f16ed1157b7e8ad5048aee5d79e4a4f20",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "references/comprehension-gate.md",
+      "sha256": "0b0f14d570f594bedd1fff1841d2784959bb4da562361bfbd0f6911b2bf72c4c",
+      "source_git_blob_sha": "e9575d4505c86e56962fba31f153a305025c5580",
+      "source_git_mode": "100644",
+      "bytes": 3611
+    },
+    {
+      "source_path": "references/confirm-spec.json",
+      "sha256": "fa5d5ec515bac92814e4e339557dd28001a93750a3f1405f1d1dda0b3df8dd7d",
+      "source_git_blob_sha": "69f99cee37876f26ebc8b5cae4569ea06fb663e3",
+      "source_git_mode": "100644",
+      "bytes": 3490
+    },
+    {
+      "source_path": "references/examples.md",
+      "sha256": "52f8248a53dc3469b2d9e10ceb5b01a1ba774c36b30969fb7c4c78b5d583e6fb",
+      "source_git_blob_sha": "3c08281e689342f5bed0187c0955ad4e6dba57b8",
+      "source_git_mode": "100644",
+      "bytes": 3925
+    },
+    {
+      "source_path": "references/script-spec.md",
+      "sha256": "97c3d51975a29953228ff9f4d8836c34abf604a477a20d3b69d7a12bd44c7646",
+      "source_git_blob_sha": "be9b3e6a0f06254481bdac5c36a4ace9512445eb",
+      "source_git_mode": "100644",
+      "bytes": 4331
+    },
+    {
+      "source_path": "scripts/README.md",
+      "sha256": "64b318a4de8fb5461a118192f47ab590ed2b39c8bb59afbbb0129986ae0cf88e",
+      "source_git_blob_sha": "1d34ac7a012cd20091dd7aed340c27dc4260bac1",
+      "source_git_mode": "100644",
+      "bytes": 2873
+    },
+    {
+      "source_path": "scripts/check_skill_structure.py",
+      "sha256": "eb9ad2f2151cc1d5c3a35a0278141b1e4f9a480d41c9402ff5640a555575f04e",
+      "source_git_blob_sha": "2df33c6907c2dd4ead1bacc5bf3c88d97f10104b",
+      "source_git_mode": "100644",
+      "bytes": 10284
+    },
+    {
+      "source_path": "scripts/check_talk.py",
+      "sha256": "41541f8a3d632e7295fa86c0a326da38f2d2e7d6548401b30dc38cab0cfd86f6",
+      "source_git_blob_sha": "60f2129e9118abe4c706472ac626ae1fb81042d1",
+      "source_git_mode": "100644",
+      "bytes": 10552
+    },
+    {
+      "source_path": "scripts/confirm.py",
+      "sha256": "082fc5e3fb51781f32b90ef144bf8ce5695f3bc188a8f51fe049fbdde9c1d9d3",
+      "source_git_blob_sha": "318732048baafe7501845090cc450e80d2db1630",
+      "source_git_mode": "100644",
+      "bytes": 20715
+    },
+    {
+      "source_path": "scripts/make_notes.py",
+      "sha256": "13834611d54a2790099188d39cde395eb53f831035e11e558a554b7e01c31569",
+      "source_git_blob_sha": "0254b5c32da4b2aa469d5aac8f4b819c15ec8e64",
+      "source_git_mode": "100644",
+      "bytes": 5298
+    },
+    {
+      "source_path": "scripts/ppt_build.py",
+      "sha256": "2ff598b58f3411edc20a92b5ce3dd50c195ae3aca8c567193e99b96160a27d56",
+      "source_git_blob_sha": "22725792e6df8875b7f69191a8c33997fafe7b00",
+      "source_git_mode": "100644",
+      "bytes": 12667
+    },
+    {
+      "source_path": "scripts/ppt_check.py",
+      "sha256": "78599479c38fd395141dcb43dbf0e3299141ed07530471ec6db54ce0fc73a174",
+      "source_git_blob_sha": "b2d2af62f799337e804bf7230b15b2a153187930",
+      "source_git_mode": "100644",
+      "bytes": 28810
+    },
+    {
+      "source_path": "scripts/ppt_init.py",
+      "sha256": "bc3d75915a414669162770651321d50e18d6003d3d3f1645f93eee68944e48b0",
+      "source_git_blob_sha": "4887bda2051da8c1b85409ad1b972c7a4dacdfdb",
+      "source_git_mode": "100644",
+      "bytes": 5630
+    },
+    {
+      "source_path": "scripts/ppt_kit.py",
+      "sha256": "0965c8f727c37c9a2bcf592b5db78a852fd9a54906a46d0159d59e8a65ad7ca6",
+      "source_git_blob_sha": "b0f8ab941374f69a1e4e1b953888c6afce04be48",
+      "source_git_mode": "100644",
+      "bytes": 28162
+    },
+    {
+      "source_path": "scripts/ppt_style.py",
+      "sha256": "0bbcf85d50934ac639546989bb8cfee69aba1218123135af936fa3389f00302b",
+      "source_git_blob_sha": "159f988617a6ba8897fa344c624c54efd9dddd8e",
+      "source_git_mode": "100644",
+      "bytes": 15929
+    },
+    {
+      "source_path": "scripts/pptx_shapes.py",
+      "sha256": "3aa875c81bb3a1cfbba99bed45dffe5c51c1ed7802deacc899f152ed05a82290",
+      "source_git_blob_sha": "a13d66fb82d72aa4ad3275bb3307d51739b136f5",
+      "source_git_mode": "100644",
+      "bytes": 42913
+    },
+    {
+      "source_path": "scripts/render_and_qa_pptx.py",
+      "sha256": "912c3311684a25fa9a32083a5fc24f1a5cc2733e35999f4f894c8cd2ccad5a84",
+      "source_git_blob_sha": "ec93135bfceafdaaf9d29c0cbe9d009152f7ecc4",
+      "source_git_mode": "100644",
+      "bytes": 5709
+    },
+    {
+      "source_path": "scripts/render_svg.py",
+      "sha256": "07186dc9efa2d5d7becada6a78a170f8c5893f4d62928a7fa7f77d5015ef825e",
+      "source_git_blob_sha": "17f6b6d2bbfb039b683fa5ae9dd024e99280fe77",
+      "source_git_mode": "100644",
+      "bytes": 9637
+    },
+    {
+      "source_path": "scripts/render_templates.py",
+      "sha256": "4a51c3f1f613f09062e84abe082eaa4ee736fba26fbb5696e4f9a6188dcebc4f",
+      "source_git_blob_sha": "9b40ff28a72790463bf5b962b30915ff9342a792",
+      "source_git_mode": "100644",
+      "bytes": 5275
+    },
+    {
+      "source_path": "scripts/selfcheck.py",
+      "sha256": "32463be55beab4c18ab4aac156a6d55b636f80bcfa1decb353293640235f34fd",
+      "source_git_blob_sha": "6626eb72c7a65fc8184dd086df45e29bf898e2aa",
+      "source_git_mode": "100644",
+      "bytes": 4845
+    },
+    {
+      "source_path": "scripts/setup.sh",
+      "sha256": "83ce97dc67d1c4ddab9a677251b0179c156bf50a388a15bfa9c929a825c8c570",
+      "source_git_blob_sha": "a73f6e42dc45510564ea657306a91be095d024c8",
+      "source_git_mode": "100644",
+      "bytes": 1572
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

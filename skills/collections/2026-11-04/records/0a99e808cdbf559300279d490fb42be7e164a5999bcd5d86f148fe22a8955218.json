@@ -1,0 +1,66 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/data-quality-auditor/skills/data-quality-auditor/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/data-quality-auditor/skills/data-quality-auditor/SKILL.md",
+  "source_path": "engineering/data-quality-auditor/skills/data-quality-auditor/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:41:49.011150+00:00",
+  "source_git_blob_sha": "b3763d49ae73a4836851bec3f29eab8048acc950",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "data-quality-auditor",
+  "description": "Use before analysis or model training on any dataset, or when asked to profile data or hunt missing values and outliers. Profiles it with data_profiler.py, missing_value_analyzer.py and outlier_detector.py and writes a remediation plan.",
+  "sha256": "82ad3222e95c9739bcaa16e0395924cb9cf92fee89e301ee543be74104bc7b02",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/data-quality-auditor/skills/data-quality-auditor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/data-quality-auditor/skills/data-quality-auditor/references/data-quality-concepts.md",
+      "sha256": "f4058a9742ee9de9bf5f1daa03642e9d33fc5f52ec702fcc858a937cb5540756",
+      "source_git_blob_sha": "b07b3035a5ee6efb97f723530645cfea12aa3cca",
+      "source_git_mode": "100644",
+      "bytes": 5607
+    },
+    {
+      "source_path": "engineering/data-quality-auditor/skills/data-quality-auditor/scripts/data_profiler.py",
+      "sha256": "778ad37c7d455ad690e4d3636460c76bbee18fc445125c34faed7682dee188f8",
+      "source_git_blob_sha": "9adef1a17a50bfc4e8659b67564b656cfda24a38",
+      "source_git_mode": "100644",
+      "bytes": 9418
+    },
+    {
+      "source_path": "engineering/data-quality-auditor/skills/data-quality-auditor/scripts/missing_value_analyzer.py",
+      "sha256": "dd709bffad4a6bfc936673845d7bedc78a6fe9bde6b9fc45afbd81ee8f3d0b9b",
+      "source_git_blob_sha": "fcc59e1de9dbef0c4aa2e911dbc4ea78913c057d",
+      "source_git_mode": "100644",
+      "bytes": 8989
+    },
+    {
+      "source_path": "engineering/data-quality-auditor/skills/data-quality-auditor/scripts/outlier_detector.py",
+      "sha256": "bab9d8dbb455a55e794d2dbf461e47371efe66c12a42dadeed425d370fd9cfa6",
+      "source_git_blob_sha": "7049fa9ccbce009c5d09854edf6bd7c467b802ab",
+      "source_git_mode": "100644",
+      "bytes": 9419
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

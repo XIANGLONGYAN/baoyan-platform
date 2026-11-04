@@ -1,0 +1,50 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/doc-tools/skills/markdown-table-validator/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/doc-tools/skills/markdown-table-validator/SKILL.md",
+  "source_path": "plugins/doc-tools/skills/markdown-table-validator/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:32:27.461955+00:00",
+  "source_git_blob_sha": "00b7e5330e64be6fb527cfad186b34d189515734",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "markdown-table-validator",
+  "description": "Detect and fix Markdown (GFM) tables that won't render on GitHub or the VS Code preview — unescaped pipes inside cells, header/separator column-count mismatch, indented (code-block) tables, and misplaced alignment colons. Use when a markdown table renders as raw text, when cleaning LLM-generated docs in bulk, or when auditing a repo's tables before a commit. TRIGGERS - markdown table broken, table not rendering, fix markdown table, escape pipe in table, GFM table, table renders as text, validate markdown tables.",
+  "sha256": "e136f7ee2945470691d59de95cdecae7a2d2a5901aee4cf653fd1bc77869bc09",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/doc-tools/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/doc-tools/skills/markdown-table-validator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/doc-tools/skills/markdown-table-validator/references/algorithm.md",
+      "sha256": "3c25fd3ddd8590be06eeca478e04de683d5957c9382d89600f647048f7047d28",
+      "source_git_blob_sha": "a0d6421ab0a7a4d5e208ec3b815cffcee57f649c",
+      "source_git_mode": "100644",
+      "bytes": 3749
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/markdown-table-validator/scripts/scan_markdown_tables.ts",
+      "sha256": "ee5cb75d58a94cded0328ebe395e11b434f99bc360b730690614303351ddccff",
+      "source_git_blob_sha": "6e21b9901b706a4a74215a59da4b7553b395a19e",
+      "source_git_mode": "100644",
+      "bytes": 12835
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

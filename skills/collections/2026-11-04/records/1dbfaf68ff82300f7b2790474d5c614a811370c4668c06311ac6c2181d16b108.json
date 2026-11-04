@@ -1,0 +1,80 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/skills/secrets-vault-manager/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/skills/secrets-vault-manager/SKILL.md",
+  "source_path": "engineering/skills/secrets-vault-manager/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:47:58.070806+00:00",
+  "source_git_blob_sha": "1b7178d7ddc0e55cec07be2248efdb67df65d988",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "secrets-vault-manager",
+  "description": "Use when setting up HashiCorp Vault, AWS Secrets Manager, Azure Key Vault or GCP Secret Manager, rotating secrets or auditing secret access. Generates config with vault_config_generator.py, plans rotation with rotation_planner.py and analyzes audit logs.",
+  "sha256": "e59bda0e726f7f4a2277ec114fdf6292c0e6a0455b262c74dc6ffb009ebfd494",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/skills/secrets-vault-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/skills/secrets-vault-manager/references/cloud_secret_stores.md",
+      "sha256": "db6525cc155c819bc31cdd5f639d50b97e99cf4087633ddd38b6644c769bc1d5",
+      "source_git_blob_sha": "934ed1e403c3186dace3be2b5c1025f44fbbf4d9",
+      "source_git_mode": "100644",
+      "bytes": 11466
+    },
+    {
+      "source_path": "engineering/skills/secrets-vault-manager/references/emergency_procedures.md",
+      "sha256": "55aae9416b2d495e5f6ae11bb56aa4fa449a59de4c57f7fa00105bdfb3aa9a24",
+      "source_git_blob_sha": "473dea91a90d75bf36efd734dd451acdea2499ad",
+      "source_git_mode": "100644",
+      "bytes": 9939
+    },
+    {
+      "source_path": "engineering/skills/secrets-vault-manager/references/vault_patterns.md",
+      "sha256": "75f91825b4d713eebcd6aabb8e849792590083accf8297946c09d2de31e8d11d",
+      "source_git_blob_sha": "df31599e45a0a4c37fcdf3498e8bd23cf93b2e0a",
+      "source_git_mode": "100644",
+      "bytes": 10496
+    },
+    {
+      "source_path": "engineering/skills/secrets-vault-manager/scripts/audit_log_analyzer.py",
+      "sha256": "f460195566ba32475b50fda6ba323bbc0a4ae71cc5e9993100b33419d4fc434c",
+      "source_git_blob_sha": "34b8068e9fe0a64bcc9d63f691b14c4c088770fc",
+      "source_git_mode": "100644",
+      "bytes": 14177
+    },
+    {
+      "source_path": "engineering/skills/secrets-vault-manager/scripts/rotation_planner.py",
+      "sha256": "57fc9b0df979a531e729e6ed0ebe53bb3a06aadf047a6365324bc8a416bcc789",
+      "source_git_blob_sha": "e981a22a7738b2f13d67c21489baaa0e1465ef40",
+      "source_git_mode": "100644",
+      "bytes": 9101
+    },
+    {
+      "source_path": "engineering/skills/secrets-vault-manager/scripts/vault_config_generator.py",
+      "sha256": "19f3ca31cab1c27bcad489e5216de0b640555c7c2f90d517eb87bbb23000f9ac",
+      "source_git_blob_sha": "97abfc2195f8da9a444cf997b6b4a3b354332f47",
+      "source_git_mode": "100644",
+      "bytes": 10417
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

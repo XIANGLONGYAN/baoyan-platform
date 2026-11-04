@@ -1,0 +1,93 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/biomni/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/biomni/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/biomni/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:21:59.527519+00:00",
+  "source_git_blob_sha": "33a62686f6af8a4676519abe2afecc35bd1650aa",
+  "source_git_mode": "100644",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:53:51.943420+00:00",
+      "status": "acquisition-failed",
+      "error": "source_curl_exit_35"
+    }
+  ],
+  "name": "biomni",
+  "description": "Autonomous biomedical AI agent framework for executing complex research tasks across genomics, drug discovery, molecular biology, and clinical analysis. Use this skill when conducting multi-step biomedical research including CRISPR screening design, single-cell RNA-seq analysis, ADMET prediction, GWAS interpretation, rare disease diagnosis, or lab protocol optimization. Leverages LLM reasoning with code execution and integrated biomedical databases.",
+  "sha256": "4e04b64bf45c8e78d1e426beaeac8e732aa2bafb92561c6d1fc16b3095611a33",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/biomni/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/biomni/references/api_reference.md",
+      "sha256": "aa38f8c6c00fe1f096c14b497aaa447e912610f627d158cf5492a48f24eabc44",
+      "source_git_blob_sha": "96467cbfbadee07299f85ece3dc2ecacae15032d",
+      "source_git_mode": "100644",
+      "bytes": 11422
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/biomni/references/llm_providers.md",
+      "sha256": "3d4f1dbd76188a4039cca2dd47278ec74bb8df21186b315dd1abbe96f28ffe4a",
+      "source_git_blob_sha": "d7ae4cce828080b1df876ff69df48f95b4860d5a",
+      "source_git_mode": "100644",
+      "bytes": 11080
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/biomni/references/use_cases.md",
+      "sha256": "fb56369af15d4257f03992882dcc7dd781776ba9d6b29b2b91e560dca0cd4f60",
+      "source_git_blob_sha": "e017f286e420b861c0e0985d41f0cabcd112fa2d",
+      "source_git_mode": "100644",
+      "bytes": 22619
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/biomni/scripts/generate_report.py",
+      "sha256": "f08b897542e6f203ac2800db057d1bc686fc1251265b44eb585090c3f0a8d1ae",
+      "source_git_blob_sha": "640556e522aa3ee7c3f4b4cbab978fc23b996a59",
+      "source_git_mode": "100755",
+      "bytes": 10810
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/biomni/scripts/setup_environment.py",
+      "sha256": "cf8f49e8a3136a7ac3084ce22ffb63c596eba531d8e6abd9b1dbac927d1f9137",
+      "source_git_blob_sha": "d8dfe2e4273beb6f619c6d258d6413b4666dc8b0",
+      "source_git_mode": "100755",
+      "bytes": 10542
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

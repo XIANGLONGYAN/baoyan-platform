@@ -1,0 +1,68 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:agent-launcher/skills/interview/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/agent-launcher/skills/interview/SKILL.md",
+  "source_path": "agent-launcher/skills/interview/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T14:49:40.673638+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "interview",
+  "description": "Use when someone has an agent idea to scope before launch ('help me scope an agent'). Interviews them about the one job and writes a build sheet with build_sheet_builder.py, checked by primitives_validator.py; no API key needed.",
+  "sha256": "71ea2bf93c9effe1b68fad728b747a1d09f76d83bafde98e6bfe8931833c6ab9",
+  "candidate_categories": [
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/agent-launcher/skills/interview/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "agent-launcher/references/examples-bank.md",
+      "sha256": "4f6272ecc9a966db52918656dee4a52f31a0b7440c8f1ebed99c3fa613d83b04"
+    },
+    {
+      "source_path": "agent-launcher/references/interview-to-config.md",
+      "sha256": "ea1e8ed26f75aa7bec5b774ea1cba44b3c2fa2b9d4e72e13866639601082d9c8"
+    },
+    {
+      "source_path": "agent-launcher/skills/interview/README.md",
+      "sha256": "c50fc90bbf712413b965f6132342eaf838caf6dda6b9912e13a2270840a4603c"
+    },
+    {
+      "source_path": "agent-launcher/skills/interview/scripts/build_sheet_builder.py",
+      "sha256": "7683a1ef293f5f03de7194ad2dc3b2f9436fff7010be52d6933552fb3176e685"
+    },
+    {
+      "source_path": "agent-launcher/skills/interview/scripts/interview_planner.py",
+      "sha256": "8a7a3d3f0f36a039fb3c8f6386021a76856d4793839cc76a9b0fd42c501c65f9"
+    },
+    {
+      "source_path": "agent-launcher/skills/interview/scripts/primitives_validator.py",
+      "sha256": "fdb42c854a7becf61f9b6573c1fe86154ff1c641ba0de3672e552b38f79ba771"
+    }
+  ],
+  "source_git_blob_sha": "a9fc5518308d01fd48d68ecf818ed2fa1b106dd3",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

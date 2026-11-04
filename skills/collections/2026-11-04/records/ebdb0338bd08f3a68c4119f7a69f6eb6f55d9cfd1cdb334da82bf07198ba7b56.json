@@ -1,0 +1,82 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:skills/specialized-skills/serverless-skills/aws-lambda-microvms/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/skills/specialized-skills/serverless-skills/aws-lambda-microvms/SKILL.md",
+  "source_path": "skills/specialized-skills/serverless-skills/aws-lambda-microvms/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T16:06:21.000201+00:00",
+  "source_git_blob_sha": "c9a7b2ca68876bd5a70ef963a9f8807a8ac4860f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "aws-lambda-microvms",
+  "description": "Builds, runs, debugs, and operates applications on AWS Lambda MicroVMs — Firecracker-isolated, snapshot-resumable serverless compute environments running inside a container with up to 8 hr lifetimes. Applicable when workloads need strong isolation between tenants, isolated serverless compute, sandbox compute, or secure multi-tenant execution. Also suited for AI/agent code-execution sandboxes, interactive code playgrounds and notebooks (Jupyter, REPLs, dev environments running user-supplied code), reinforcement-learning environments, multi-tenant CI executors and build runners, sessionful game or simulation servers, or isolated security scanners. Also applicable when the workload needs long-lived sessions, a real port-listening server (gRPC, WebSocket, custom TCP protocols), state preserved across periods of inactivity (suspend/resume), container-level access (FUSE, eBPF, custom syscalls), or session-affine routing.",
+  "sha256": "fe11da213e240e04869fe9b8594f8f82c8ffb3bcb5b683f2ca66bf1b51aed7b5",
+  "candidate_categories": [
+    "resume",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/skills/specialized-skills/serverless-skills/aws-lambda-microvms/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/specialized-skills/serverless-skills/aws-lambda-microvms/references/getting-started.md",
+      "sha256": "bc4212d99a2631b7dcb6a79c3be0ea990c4dd200105dac6fc24e622fd44b1b00",
+      "source_git_blob_sha": "2c423cf8b3c31e12b8a576e943b1edb7eadccae0",
+      "source_git_mode": "100644",
+      "bytes": 9233
+    },
+    {
+      "source_path": "skills/specialized-skills/serverless-skills/aws-lambda-microvms/references/iam-and-security.md",
+      "sha256": "94142085652c423dcb996a2f27cde3704dc1c8499f75915359c7b6f636ccf43e",
+      "source_git_blob_sha": "427db602af18b0ee122872649ebb7aa2a5158bdf",
+      "source_git_mode": "100644",
+      "bytes": 6165
+    },
+    {
+      "source_path": "skills/specialized-skills/serverless-skills/aws-lambda-microvms/references/lifecycle-model.md",
+      "sha256": "98eaebb24b25964ca3d8ab77507b528c6b451bf93a0a4b89468ced0a643e664e",
+      "source_git_blob_sha": "2238645dc0318e1c58c1a465262215fc397c2804",
+      "source_git_mode": "100644",
+      "bytes": 9959
+    },
+    {
+      "source_path": "skills/specialized-skills/serverless-skills/aws-lambda-microvms/references/networking.md",
+      "sha256": "132540137f5354fd6de1cc09048b4075802f6a9ed63a9f0fd06dc292f0c16071",
+      "source_git_blob_sha": "ecb955684889abe079707a370cb832a3abb86fec",
+      "source_git_mode": "100644",
+      "bytes": 9451
+    },
+    {
+      "source_path": "skills/specialized-skills/serverless-skills/aws-lambda-microvms/references/snapshots-and-uniqueness.md",
+      "sha256": "9c797f45113f689c28d640b57dbdfdfb8ae0f9e89e6c8093bc8c60be44cda1a8",
+      "source_git_blob_sha": "d86c114706395e0cabed3d97b9cb7e8899375b04",
+      "source_git_mode": "100644",
+      "bytes": 6741
+    },
+    {
+      "source_path": "skills/specialized-skills/serverless-skills/aws-lambda-microvms/references/troubleshooting.md",
+      "sha256": "55e290d96a4bc683f62cd77fe5d23939d8c0d7f197d637c506db7e67258e9f81",
+      "source_git_blob_sha": "8c58b04a85a7ff787649f27dbb756a942467c806",
+      "source_git_mode": "100644",
+      "bytes": 8733
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

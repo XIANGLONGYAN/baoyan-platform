@@ -1,0 +1,55 @@
+{
+  "skill": "alterlab-primekg",
+  "evals": [
+    {
+      "id": "drug-disease-neighbors",
+      "files": ["fixtures/kg.csv"],
+      "prompt": "Using PrimeKG, find the genes and drugs associated with type 2 diabetes and summarize the strongest relationships. A PrimeKG-schema kg.csv subset is at fixtures/kg.csv (point PRIMEKG_DATA_PATH at it).",
+      "expected_output": "Invokes alterlab-primekg: sets PRIMEKG_DATA_PATH to the attached kg.csv and runs query_primekg.py (search_nodes / get_neighbors / get_disease_context) to find the type-2-diabetes disease node, retrieve its direct neighbors and bucket them by relation. On the attached subset the associated genes are TCF7L2, PPARG, KCNJ11, SLC30A8, HNF1A, IRS1, INSR and ABCC8 (disease_protein) and the drugs are metformin, pioglitazone, sitagliptin, empagliflozin, glimepiride and glipizide (indication), with hyperglycemia/polyuria/polydipsia as phenotypes.",
+      "assertions": [
+        { "type": "should_trigger", "value": true },
+        { "type": "output_contains", "value": "PrimeKG" },
+        { "type": "behavior", "value": "Queries the PrimeKG knowledge graph for a disease's neighboring genes and drugs and summarizes the relations." },
+        { "type": "behavior", "value": "On the attached kg.csv, reports type-2-diabetes-associated genes including TCF7L2, PPARG and KCNJ11 (disease_protein) and indicated drugs including metformin, pioglitazone and sitagliptin (indication)." }
+      ]
+    },
+    {
+      "id": "drug-repurposing-paths",
+      "prompt": "I'm looking for drug repurposing candidates for Alzheimer's disease. Use the knowledge graph to find existing drugs with paths to the disease through shared targets.",
+      "expected_output": "Invokes alterlab-primekg: identifies drug-disease paths in PrimeKG (e.g. drug to target gene to disease), surfacing existing drugs with graph-based evidence for a new indication, as repurposing candidates.",
+      "assertions": [
+        { "type": "should_trigger", "value": true },
+        { "type": "output_contains", "value": "repurpos" },
+        { "type": "behavior", "value": "Uses PrimeKG drug-disease paths through shared targets to surface repurposing candidates." }
+      ]
+    },
+    {
+      "id": "phenotype-disease-context",
+      "prompt": "Build a disease-centric subgraph for Parkinson's disease in PrimeKG showing related phenotypes, genes, and biological processes.",
+      "expected_output": "Invokes alterlab-primekg: constructs a local disease-context subgraph around the Parkinson's node, pulling related phenotypes, genes, pathways, and biological processes across PrimeKG's relation types.",
+      "assertions": [
+        { "type": "should_trigger", "value": true },
+        { "type": "behavior", "value": "Builds a multiscale disease-centric subgraph (phenotypes, genes, processes) from PrimeKG." }
+      ]
+    },
+    {
+      "id": "near-miss-rdkit",
+      "prompt": "Parse this SMILES string, compute its molecular weight, LogP, and TPSA, and generate a Morgan fingerprint.",
+      "expected_output": "Does NOT invoke alterlab-primekg; defers to a cheminformatics toolkit (alterlab-rdkit). The ask is single-molecule structure parsing and descriptor/fingerprint calculation, not querying a biomedical knowledge graph for entity relationships. PrimeKG answers relational drug/gene/disease questions, not molecular descriptors.",
+      "assertions": [
+        { "type": "should_not_trigger", "value": true },
+        { "type": "output_contains", "value": "rdkit" },
+        { "type": "behavior", "value": "Recognizes molecular descriptor/fingerprint work as RDKit territory, not knowledge-graph querying, and defers." }
+      ]
+    },
+    {
+      "id": "near-miss-opentargets",
+      "prompt": "For the gene LRRK2, pull the Open Targets association scores across diseases, its tractability assessment, and the known drugs in clinical development.",
+      "expected_output": "Does NOT invoke alterlab-primekg; defers to alterlab-opentargets. The user wants Open Targets Platform evidence scores, tractability, and known-drug data via its GraphQL API, not traversal of the static PrimeKG knowledge-graph CSV.",
+      "assertions": [
+        { "type": "should_not_trigger", "value": true },
+        { "type": "output_contains", "value": "alterlab-opentargets" }
+      ]
+    }
+  ]
+}

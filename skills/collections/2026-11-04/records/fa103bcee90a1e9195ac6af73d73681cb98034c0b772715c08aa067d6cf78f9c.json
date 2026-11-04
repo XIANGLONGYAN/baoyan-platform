@@ -1,0 +1,144 @@
+{
+  "id": "lovstudio/skills@4abe08f86068d13b3c7af7159565d6defaaf1fa5:skills/search-chat/SKILL.md",
+  "repository": "lovstudio/skills",
+  "source_url": "https://github.com/lovstudio/skills/blob/4abe08f86068d13b3c7af7159565d6defaaf1fa5/skills/search-chat/SKILL.md",
+  "source_path": "skills/search-chat/SKILL.md",
+  "source_commit": "4abe08f86068d13b3c7af7159565d6defaaf1fa5",
+  "retrieved_at": "2026-11-04T16:32:31.850896+00:00",
+  "source_git_blob_sha": "520bf0e862a5704deccc1669c471ad3dbb0b6d23",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 72,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lov-search-chat",
+  "description": "从本机 Ataru 记忆索引里召回过去的 AI 会话上下文，返回可定位的命中与原文片段。 Use when asked what was discussed, decided, or fixed in an earlier session.",
+  "sha256": "db25304bb1d11116c0c42d3042634cf3c5381be4496256c5ce1df0f5d2dda445",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/search-chat/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/lovstudio/skills/4abe08f86068/skills/search-chat/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/search-chat/.gitignore",
+      "sha256": "0ee39de8cd941bdd57ed5d06c882ab7f5db378a762718ccd4e3fc023751d4df4",
+      "source_git_blob_sha": "0d389cebca99d1c76fae3cf172976ee3efee1747",
+      "source_git_mode": "100644",
+      "bytes": 84
+    },
+    {
+      "source_path": "skills/search-chat/CHANGELOG.md",
+      "sha256": "2e5e88097907f985232b53a684ed5c79c6c0d0c0449ca45ea672f9decf96ebce",
+      "source_git_blob_sha": "1a9b657ac9b0bf078b170ed83d463958bc024e8b",
+      "source_git_mode": "100644",
+      "bytes": 1430
+    },
+    {
+      "source_path": "skills/search-chat/LICENSE",
+      "sha256": "3577ef5e65c0dc01bb54c3059f1e76f99c121cdec08bfc95d18bb7715ec9a64d",
+      "source_git_blob_sha": "96fe3d14f5094ba07cbfc83bd09921a70668477f",
+      "source_git_mode": "100644",
+      "bytes": 1072
+    },
+    {
+      "source_path": "skills/search-chat/README.md",
+      "sha256": "9d9d41cf91b9fdde32c1d5be5ab1912c8d24a48bd0190eb4c1f3ca5755a3b699",
+      "source_git_blob_sha": "629768937e144a104cc43f2b7f84806b22770f85",
+      "source_git_mode": "100644",
+      "bytes": 2618
+    },
+    {
+      "source_path": "skills/search-chat/cases/cases.json",
+      "sha256": "f37b46c00d3734c22c390d8d7b466a3cd4e9cdb83b9c590882bf3124dda58299",
+      "source_git_blob_sha": "3341c190b0e19fd4eaba4a59c3d730eb488c8b53",
+      "source_git_mode": "100644",
+      "bytes": 1278
+    },
+    {
+      "source_path": "skills/search-chat/pricing-card.yaml",
+      "sha256": "288e064a3a531a86e0d959d4134e521471e430e8ce7845b6765895915b7713db",
+      "source_git_blob_sha": "8180f46ae62e303cc7b89efbb6f0b8cefb01067c",
+      "source_git_mode": "100644",
+      "bytes": 717
+    },
+    {
+      "source_path": "skills/search-chat/references/skill-card-standard.md",
+      "sha256": "bf07e7e49921707b89c8e9b562d49669b710839fcba99be1729767a2daba9a26",
+      "source_git_blob_sha": "668e30a8f5cefb779651ff75d23bd75c122dee7c",
+      "source_git_mode": "100644",
+      "bytes": 660
+    },
+    {
+      "source_path": "skills/search-chat/references/skill-composition.md",
+      "sha256": "c92588c7660f684db981cf40bf194f4f2c0a923c9bf83dd65fa8173112eba1fc",
+      "source_git_blob_sha": "fe6a1dd04d63f2a0eb176a3805925674be446247",
+      "source_git_mode": "100644",
+      "bytes": 2238
+    },
+    {
+      "source_path": "skills/search-chat/references/user-profile.md",
+      "sha256": "763b6558feae12fd90cc59917938b8e9c57a8aa161173e7249da82209362904c",
+      "source_git_blob_sha": "5d4d9d282f4f90cf1fdb350a9d5c7ff99656b771",
+      "source_git_mode": "100644",
+      "bytes": 2779
+    },
+    {
+      "source_path": "skills/search-chat/scripts/ataru_recall.py",
+      "sha256": "dcd93d62984755739e9e81c3de2da0e43200e30df61743e295e78ccccfd6a4aa",
+      "source_git_blob_sha": "67aaa2458039bf74fa24e22cbd4839147a2a4f59",
+      "source_git_mode": "100755",
+      "bytes": 19481
+    },
+    {
+      "source_path": "skills/search-chat/scripts/profile_store.py",
+      "sha256": "f1184f9ac4630691b5d8f6af90ed3c4171d1a2bb14769642249e8ea73658fb0e",
+      "source_git_blob_sha": "a8aede299fc4a4fbeed75f723f198cb21371e410",
+      "source_git_mode": "100644",
+      "bytes": 8521
+    },
+    {
+      "source_path": "skills/search-chat/scripts/validate_skill.py",
+      "sha256": "67b141745738ca5af32c75a09f86156820e32cdf052661f37ca420704f1a208b",
+      "source_git_blob_sha": "406a6b79c07814eb66720d692f58f021c42a1e90",
+      "source_git_mode": "100755",
+      "bytes": 25198
+    },
+    {
+      "source_path": "skills/search-chat/skill-card.md",
+      "sha256": "8847bf51b1a40d04e80b58645e9041e8d51aac2574dc8efe764b291d2c9ac983",
+      "source_git_blob_sha": "30d4bcc81923c5cc61800805f7ad119114d08b00",
+      "source_git_mode": "100644",
+      "bytes": 3851
+    },
+    {
+      "source_path": "skills/search-chat/skill-card.yaml",
+      "sha256": "cbcee67d594f9ed8cc77f0aa2692d6c804ae7ebc9dc6cb621bbc09de4f1cca10",
+      "source_git_blob_sha": "8ae63a6a1e2bdfcd3e0de512682192b4fdaa3298",
+      "source_git_mode": "100644",
+      "bytes": 6637
+    },
+    {
+      "source_path": "skills/search-chat/skill.yaml",
+      "sha256": "a7696b5cfe944d8b46c0998ab6eb1e6f08ee75a791c9bda05ec7c89a8166bf8a",
+      "source_git_blob_sha": "461a23f22ffdceac81e907a311bb617b9535ef53",
+      "source_git_mode": "100644",
+      "bytes": 1938
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

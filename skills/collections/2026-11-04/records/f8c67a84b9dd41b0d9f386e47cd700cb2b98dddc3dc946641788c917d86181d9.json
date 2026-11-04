@@ -1,0 +1,62 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Other/fulltext-fetcher/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Other/fulltext-fetcher/SKILL.md",
+  "source_path": "scientific-skills/Other/fulltext-fetcher/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:39:56.013476+00:00",
+  "source_git_blob_sha": "45f5d59b3b42f2f89815e24177e0a09a7c9b64e4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fulltext-fetcher",
+  "description": "Fetch and save the original HTML of scientific literature webpages when given a URL, DOI, or PubMed PMID (triggered when you need archival-grade page HTML for downstream parsing or review).",
+  "sha256": "e4609dce61992c887db05ca91bb993208a9093953f4ff68eba2a3daafaeea0f0",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Other/fulltext-fetcher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Other/fulltext-fetcher/fulltext-fetcher_audit_result_v2.json",
+      "sha256": "8791e783d75b0ad8dbc15e95454f03075aa5b6f28e3e1b09cbd7697eef12cb21",
+      "source_git_blob_sha": "29a8cd5f99b3e669ee508e8a1870d73c8ac92696",
+      "source_git_mode": "100644",
+      "bytes": 12209
+    },
+    {
+      "source_path": "scientific-skills/Other/fulltext-fetcher/scripts/fulltext_fetcher.py",
+      "sha256": "861320ef2cd035b7d4c129fb620ca284ab26054390c0a0bdadf7ca0dc6b5c1e6",
+      "source_git_blob_sha": "4cf89d0550d2eebd7c275e5c0a5f3fb70c5a6c01",
+      "source_git_mode": "100644",
+      "bytes": 4929
+    },
+    {
+      "source_path": "scientific-skills/Other/fulltext-fetcher/scripts/validate_skill.py",
+      "sha256": "7d717cda0a1829aff8ec0e62e5e5b7d9efd953686f4cf847791d829b84e255cb",
+      "source_git_blob_sha": "6eaa9aad4bb46ed42c5c0bbaeee7072c9253caa6",
+      "source_git_mode": "100644",
+      "bytes": 679
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

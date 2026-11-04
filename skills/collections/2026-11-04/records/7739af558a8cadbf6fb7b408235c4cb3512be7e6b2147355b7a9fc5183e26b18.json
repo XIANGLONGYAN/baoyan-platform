@@ -1,0 +1,199 @@
+{
+  "id": "dataelement/bisheng@9fe40a4f21753f792a363ad1294eb79b405747ca:src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/SKILL.md",
+  "repository": "dataelement/bisheng",
+  "source_url": "https://github.com/dataelement/bisheng/blob/9fe40a4f21753f792a363ad1294eb79b405747ca/src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/SKILL.md",
+  "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/SKILL.md",
+  "source_commit": "9fe40a4f21753f792a363ad1294eb79b405747ca",
+  "retrieved_at": "2026-11-04T16:33:44.539211+00:00",
+  "source_git_blob_sha": "d61985888c0cf0291557cbc9d2ec4a7980fdb360",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 12111,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bisheng-pptx",
+  "description": "制作 PowerPoint 演示文稿（.pptx）时使用：企业介绍、工作汇报、项目方案、经营分析、产品发布、培训课件等幻灯片； 按用户提供的模板（.pptx/.potx）套版生成；读取或改写已有 PPT。当用户说到「PPT」「幻灯片」「演示文稿」「汇报材料」 「宣讲材料」「课件」「deck」「slides」「pptx」，或提出「做一个介绍 X 的 PPT」「按这个模板做一版」 「把这份材料做成 PPT」时触发。本技能内置五套场景模板（央国企汇报、项目方案、经营分析、科技发布、培训课件）， 按模板版式填写内容生成可编辑的 .pptx，并附交付前自检脚本。 如果用户明确要的是网页翻页式 HTML 演示而不是 .pptx 文件，不要用本技能。",
+  "sha256": "1162e66d4720e43cdbcd429ee50911df53a4d82893b3cc614802fbfdbea9a247",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/dataelement/bisheng/9fe40a4f2175/src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/references/design-zh.md",
+      "sha256": "7e713f66ed8c7743f8aaf8a7d8d637524d7412b8e145ea0a341cb0e979f61cda",
+      "source_git_blob_sha": "3af344c6c28717e63979d98227f660f7642488b3",
+      "source_git_mode": "100644",
+      "bytes": 9333
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/references/environment.md",
+      "sha256": "d8cbf6c47c90cf570273c335fae55123e84fb133549b927ba5584a0627f41b13",
+      "source_git_blob_sha": "4890aed0a8cfa983f7ffd4edf90ff32c46d840e5",
+      "source_git_mode": "100644",
+      "bytes": 3336
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/references/freeform.md",
+      "sha256": "4eb84f5afa3d2781bb83194fbd4f6c57a4473fdcbb3fc82f56ed058b3dcf5057",
+      "source_git_blob_sha": "16dab6c0a7b7078c7ef92fbd9153e952fcc6880d",
+      "source_git_mode": "100644",
+      "bytes": 1782
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/references/pptx-cookbook.md",
+      "sha256": "d5c026e7fb2d3325def76c954bfab4d3699a3de614844929431d65430748c638",
+      "source_git_blob_sha": "474598d671f612b79f8bf92c093d6a1e63a92957",
+      "source_git_mode": "100644",
+      "bytes": 12841
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/scripts/deck_checks.py",
+      "sha256": "91e9393470f6dbc0b8eaf3eb3f15385f99afc396b03412bd4b6f728e58785e9d",
+      "source_git_blob_sha": "ad8bdd40c50c2d716cb971023f6484b0fc86019e",
+      "source_git_mode": "100644",
+      "bytes": 12313
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/scripts/deck_render.py",
+      "sha256": "e14117a4784d6b9970e0c6f20477000a59326bc6c23338aeb5c294c9e79413ed",
+      "source_git_blob_sha": "b9ffd9138a745da12a97d7f8a6c9771e97c204cf",
+      "source_git_mode": "100644",
+      "bytes": 11335
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/scripts/deck_template.py",
+      "sha256": "241e47c70eb83a20d04f776be506f8b37b416652145d2f570e6737372750fecc",
+      "source_git_blob_sha": "94e3b4ccc02d2f9755d5b4cd295ddcaa98a5fcae",
+      "source_git_mode": "100644",
+      "bytes": 16566
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/scripts/inspect_deck.py",
+      "sha256": "464012f14d4df3e9b46258a0efe628df17efc69368ad6cf9606dcde973eba824",
+      "source_git_blob_sha": "702393046b87e070df84481a4194db0389d4d0ff",
+      "source_git_mode": "100644",
+      "bytes": 25902
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/scripts/list_templates.py",
+      "sha256": "3c47f40a150ddbf3c83b76680f6cd417b3793eeb54351def2e915a02ba9a6c07",
+      "source_git_blob_sha": "7430b58f038f3cb947594a01ed09a1b93c3ba987",
+      "source_git_mode": "100644",
+      "bytes": 3656
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/scripts/pptx_helpers.py",
+      "sha256": "10e84b0bf8248b4c5e416dd4b4d4e5b7dd870f6874a906d873f56ce0215f4f26",
+      "source_git_blob_sha": "d7f83edb19d51307c25581706ed2b45bc7539675",
+      "source_git_mode": "100644",
+      "bytes": 5906
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/scripts/probe_template.py",
+      "sha256": "bc7ec002d76d7f1f4cab7765fe200e7f207b99c231ba4abf6361f18acb4fec5a",
+      "source_git_blob_sha": "409d41cb793b95c63e41b601f625549d49315dcd",
+      "source_git_mode": "100644",
+      "bytes": 7219
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/scripts/render_deck.py",
+      "sha256": "a88bd349e684cda1f54ff0818570e4388674eeda554861a1dc2c72282f8e2922",
+      "source_git_blob_sha": "dbf52584d2e42c6db12d1a4ba23a804bcfe73c77",
+      "source_git_mode": "100644",
+      "bytes": 6583
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/blueprint/layouts.json",
+      "sha256": "2f8f41c78357f1a639f1baeb4a821b05ef02b714a962e74ab32652185ca287e1",
+      "source_git_blob_sha": "41f578e8d698448886ab8d9b62b0128531f04609",
+      "source_git_mode": "100644",
+      "bytes": 51201
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/blueprint/template.pptx",
+      "sha256": "4c588f537dc8a30e2d6817b92443724bbfa58081e2724997e536b499aa47aed9",
+      "source_git_blob_sha": "7ca5010ff67524a4b2ffa59c7d59e9574fb85c46",
+      "source_git_mode": "100644",
+      "bytes": 72466
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/catalog.json",
+      "sha256": "64ed28a84707cf6cee9f8cb0c777130e0146de2969644e7df89d3f6e12ca4f97",
+      "source_git_blob_sha": "856a5d129be84dcf61d1c8c0b3fb9cf47ff1e007",
+      "source_git_mode": "100644",
+      "bytes": 4069
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/classroom/layouts.json",
+      "sha256": "b3879443e09a04809ab7e1319a24a1765e96ee53bcb285d0c610279e77866d25",
+      "source_git_blob_sha": "eff8adfa39a36fe7d3198b94ef3d17657f083c70",
+      "source_git_mode": "100644",
+      "bytes": 47038
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/classroom/template.pptx",
+      "sha256": "8dd03aeeaf59f43dbdb6fb258049a4766f70cb0f00e9a1589bab8ec5c2da8177",
+      "source_git_blob_sha": "29a07470da6975cf7a64528f06acba5905faa496",
+      "source_git_mode": "100644",
+      "bytes": 71359
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/gov-red/layouts.json",
+      "sha256": "a434af93735c1497577dca4c9b6125abb11a792c21ae5617f6cd87b86b2fc143",
+      "source_git_blob_sha": "e4a74b18c0ef3bd11cb3d4c53d733730b6436aa4",
+      "source_git_mode": "100644",
+      "bytes": 45783
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/gov-red/template.pptx",
+      "sha256": "17bcf35798049857b61f710efea782cc7ef91a18e9ce66c49c4602ed167b0aa2",
+      "source_git_blob_sha": "b49edb13bc551e1010c1bc248fd3703c726cba94",
+      "source_git_mode": "100644",
+      "bytes": 68000
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/operating/layouts.json",
+      "sha256": "b4e5b5887ee96af1f4ba851b8377bb64a93fd00be66b742e5443e239ce791be7",
+      "source_git_blob_sha": "c5626ec7810b1a393daff188c8bc920818c79da0",
+      "source_git_mode": "100644",
+      "bytes": 45495
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/operating/template.pptx",
+      "sha256": "902aecba0b075b7b817d045175a78d755d0a92e72ba767e03db3636adf5f4ac3",
+      "source_git_blob_sha": "18478d3c82d5543b88d94ffbeaf4e1f0e70a7e79",
+      "source_git_mode": "100644",
+      "bytes": 77983
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/tech-dark/layouts.json",
+      "sha256": "7e7cb63b921005fc5d662af08b18a7bf3cc92a71170f86e58a3559ada3ffa972",
+      "source_git_blob_sha": "26752d99d77670ac4919e86a2ae76cdce7dab3e0",
+      "source_git_mode": "100644",
+      "bytes": 43195
+    },
+    {
+      "source_path": "src/backend/bisheng/linsight/builtin_skills/bisheng-pptx/templates/tech-dark/template.pptx",
+      "sha256": "74fa341f7a7e3aeaa330db6f0260ec04224f82387b3380d47689f663febcb1e3",
+      "source_git_blob_sha": "a67d04c8cb360f0a788c61e1c10371aefa6271f4",
+      "source_git_mode": "100644",
+      "bytes": 67830
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

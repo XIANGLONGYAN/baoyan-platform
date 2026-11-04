@@ -1,0 +1,58 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/skills_for_claude_web/book-note-writer/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_for_claude_web/book-note-writer/SKILL.md",
+  "source_path": "skills/skills_for_claude_web/book-note-writer/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T15:17:55.604396+00:00",
+  "source_git_blob_sha": "c566329f213ead4d865e308a8a64332052cd5fd4",
+  "source_git_mode": "100644",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "book-note-writer",
+  "description": "生成深度读书笔记的专用 Skill。输入书籍的豆瓣链接（或书名+作者），自动搜索书籍信息、高质量书评、学术评价等素材，结合 Claude 的深度思考，生成图文并茂、观点鲜明、适合分享的读书笔记，以 Markdown 格式保存到项目 markdown/ 目录。触发条件：用户提供豆瓣链接、提到\"读书笔记\"、\"书评\"、\"帮我分析这本书\"、\"写一篇XX书的笔记\"，或任何希望深度理解一本书的场景。即使用户只说\"帮我写一下这本书的感悟\"，也应使用本 skill。",
+  "sha256": "8792c23a04888af44e7ea102a3a9ebc896a90d885826989b1801272fe461bd0d",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_for_claude_web/book-note-writer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills_for_claude_web/book-note-writer/references/high-quality-sources.md",
+      "sha256": "c5365fc0fef455fa4f3483aae310d92f3f47086733e137ca7fffc16d8528faed",
+      "source_git_blob_sha": "39e77b40ba30c7ad7e7be2c3abb8ad63e0dc2d41",
+      "source_git_mode": "100644",
+      "bytes": 1164
+    },
+    {
+      "source_path": "skills/skills_for_claude_web/book-note-writer/test-prompts.json",
+      "sha256": "6497cbdf39d1ac7a2229997efb29323960c4d1cf13f040eb26f916a57ba69777",
+      "source_git_blob_sha": "ee55dfb8aaa94f6569cc62d4171ae4cf1c9affb1",
+      "source_git_mode": "100644",
+      "bytes": 765
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

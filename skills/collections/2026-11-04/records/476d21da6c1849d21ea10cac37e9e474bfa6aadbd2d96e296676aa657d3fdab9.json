@@ -1,0 +1,457 @@
+{
+  "id": "huangwb8/ChineseResearchLaTeX@3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1:skills/make-latex-model/SKILL.md",
+  "repository": "huangwb8/ChineseResearchLaTeX",
+  "source_url": "https://github.com/huangwb8/ChineseResearchLaTeX/blob/3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1/skills/make-latex-model/SKILL.md",
+  "source_path": "skills/make-latex-model/SKILL.md",
+  "source_commit": "3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1",
+  "retrieved_at": "2026-11-04T16:11:27.485584+00:00",
+  "source_git_blob_sha": "51853760a9b8ab9310e0eb72ac63aae3033f6f35",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3012,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:research:文献综述",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "make-latex-model",
+  "description": "当用户明确要求“LaTeX 模板优化”“样式参数对齐”“像素级比对”“make-latex-model”或旧写法“make_latex_model”，或要把 ChineseResearchLaTeX 里的某个项目做成高质量模板时使用。适配 NSFC / paper / thesis / cv 四条产品线；先依据 packages/ 与 projects/ 的真实分层判断改项目层还是公共包，再用各产品线官方构建入口验收。若必须修改 packages 下公共包，需先生成受影响模板回归计划并完成相关回归；NSFC 专项工具仅在明确属于 NSFC 参数对齐场景时按需使用。",
+  "sha256": "a33ee38cc5ad69ef0452aa6ce7b7599d23a4674d53b60bb401fe9ef8c4334417",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "license.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/huangwb8/ChineseResearchLaTeX/3022b19f3bcc/skills/make-latex-model/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/make-latex-model/CHANGELOG.md",
+      "sha256": "20baeca99a058da8a424b1436e43c36e10498c650d7fb4dd2ea125e86c12c7ff",
+      "source_git_blob_sha": "8b17eed82238bfa32f52e26360ca382dd0b74cee",
+      "source_git_mode": "100644",
+      "bytes": 3335
+    },
+    {
+      "source_path": "skills/make-latex-model/README.md",
+      "sha256": "ea6eba75c057822bc9bb4e5b00a5d3a1ab1ec864ed5d1e99b663133aa594ebbc",
+      "source_git_blob_sha": "a767242978719a249515e9a48644ec4112a7df26",
+      "source_git_mode": "100644",
+      "bytes": 5717
+    },
+    {
+      "source_path": "skills/make-latex-model/config.yaml",
+      "sha256": "6cfa9c5bc2c08c33c19b9d0922ca813eb5c9b7e4583e007cca34fca6b82747b6",
+      "source_git_blob_sha": "1cbe6335155c4401e7ca76ac09a98a136b2f9131",
+      "source_git_mode": "100644",
+      "bytes": 9985
+    },
+    {
+      "source_path": "skills/make-latex-model/docs/BASELINE_GUIDE.md",
+      "sha256": "a7df5d41c72f94424be576652b3f4dac1c2fcb82732f91d825c5892232e7c598",
+      "source_git_blob_sha": "29c8f31614eceeb2600554a2222e8db4f3a6b6db",
+      "source_git_mode": "100644",
+      "bytes": 2329
+    },
+    {
+      "source_path": "skills/make-latex-model/docs/FAQ.md",
+      "sha256": "cc4878015facf052c3cd8e854b3abfd0dbb57f9a08ebab839cbb403f2a83adf6",
+      "source_git_blob_sha": "b4d6ebd3d03746a92781a723cf8418edcbf33e3b",
+      "source_git_mode": "100644",
+      "bytes": 3223
+    },
+    {
+      "source_path": "skills/make-latex-model/docs/WORKFLOW.md",
+      "sha256": "5c9381441c2a427d64fbae2ec27c8f4226ef102940eadabc02441982d86b1091",
+      "source_git_blob_sha": "841fcfe851161b43aac00e183b5555ac69190035",
+      "source_git_mode": "100644",
+      "bytes": 4951
+    },
+    {
+      "source_path": "skills/make-latex-model/output/README.md",
+      "sha256": "ab18f171bc99b787c468e31640b7f95bd5340c3cd1b4387f073f0d17711f1f3d",
+      "source_git_blob_sha": "1a44d236c754ed05abe92e846fb51ffd60a86ee1",
+      "source_git_mode": "100644",
+      "bytes": 245
+    },
+    {
+      "source_path": "skills/make-latex-model/prompts/analysis_template.txt",
+      "sha256": "d472423473eb49ce26a94a7ebc14caed2fd0a2a4510c938f0fa5793712479d5b",
+      "source_git_blob_sha": "0253d993d185ed35d58740a32fba03d9741b676b",
+      "source_git_mode": "100644",
+      "bytes": 1128
+    },
+    {
+      "source_path": "skills/make-latex-model/references/PRODUCT_LINE_RULES.md",
+      "sha256": "30c5bf099a2a356a14b75123d6db15a14f59f6b9f965a7ed995a314206494511",
+      "source_git_blob_sha": "fe67f54cfacea92b3e1b4d110cc280d4fa1ffa65",
+      "source_git_mode": "100644",
+      "bytes": 2587
+    },
+    {
+      "source_path": "skills/make-latex-model/references/SCRIPT_SCOPE.md",
+      "sha256": "27a417543eb681c07a4318cea330da0e63a09df35b2a29d18dfe79a4779dce58",
+      "source_git_blob_sha": "466251b27802f1adae6c651aeda503fc800356c0",
+      "source_git_mode": "100644",
+      "bytes": 1789
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/README.md",
+      "sha256": "9b4473a02a8a44745116e126d28c75946112fc0c17a4a0392e2caf52963ed940",
+      "source_git_blob_sha": "021ed95b13ff809eb62ec7f2f2e7c9681e5f1076",
+      "source_git_mode": "100644",
+      "bytes": 3545
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/__init__.py",
+      "sha256": "126d349a04e2501727bfa254261a5ae542f08cc8f4e35fc2828f31dbee4f19de",
+      "source_git_blob_sha": "11b183862f0633167a64cf42b96f5e1082cf7f61",
+      "source_git_mode": "100644",
+      "bytes": 36
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/analyze_pdf.py",
+      "sha256": "6d7357c73cd57919c3566e495ba32c44bda182a832a8912f0160edc209ae0fd9",
+      "source_git_blob_sha": "c7b47a3fbe51c4e0d5d1cd22f19990c3d337dc0a",
+      "source_git_mode": "100644",
+      "bytes": 9438
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/benchmark.bat",
+      "sha256": "a9a1de8004b7c83f917093411e5574842b7ed9a1438db6e453230afd58d437b2",
+      "source_git_blob_sha": "fc885a40dcc6cdf54b28a1fad088adb97f0f5be3",
+      "source_git_mode": "100644",
+      "bytes": 1396
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/benchmark.sh",
+      "sha256": "723a008e26fbf61a0ff71408abe3610f0332a4c259a1316ac2313f7c6ca52cb3",
+      "source_git_blob_sha": "4d9214d6a06ca697e34b6b1b1cee7bc6b56bf889",
+      "source_git_mode": "100755",
+      "bytes": 2518
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/check_state.py",
+      "sha256": "e30e11024c236c5bc834aaf45b8363edd800e38408c3f9bc8edb9de39fb90dbf",
+      "source_git_blob_sha": "4de333aef7a3cab7a2cd83297765a171cc62dc4f",
+      "source_git_mode": "100755",
+      "bytes": 10245
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/compare_headings.py",
+      "sha256": "7346d3e2651ad20c28ceeb5454b84de8acc926d79d127c257b51391a67fdbb9c",
+      "source_git_blob_sha": "f812c2acd0af5ebd56031cb02e48d89c06ed5a2e",
+      "source_git_mode": "100755",
+      "bytes": 49505
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/compare_paragraph_images.py",
+      "sha256": "42d0f1bd7372fc0ad6dda1e0cca015b457f53e4930c0daac3c4051ec105194c9",
+      "source_git_blob_sha": "f4dd0deacb577738000445b74f377ea3ee830215",
+      "source_git_mode": "100644",
+      "bytes": 5723
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/compare_pdf_pixels.py",
+      "sha256": "7ae7170fdd374da7e6d485e014512656ecd9c835696c3207d5b66d7bbb287492",
+      "source_git_blob_sha": "3c5d4fb8bf777257df52ffa15f0f911cecc4a661",
+      "source_git_mode": "100644",
+      "bytes": 20194
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/convergence_detector.py",
+      "sha256": "059704e782fa0fe8b60d9ccca3bc5af91300872631871587d0e1c56eca24aee9",
+      "source_git_blob_sha": "004ac7883fa4a7752357d9c33b736f28fa3a06a6",
+      "source_git_mode": "100644",
+      "bytes": 13985
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/__init__.py",
+      "sha256": "833065731d51d28a69fea56648579397b53057d2549432fe020b75bdb6776f75",
+      "source_git_blob_sha": "e83718d2df031d6874929ab6b8149f4968539f4b",
+      "source_git_mode": "100644",
+      "bytes": 181
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/ai_optimizer.py",
+      "sha256": "754c12a9f66f50aac12d036c4f8c6fd5a2f533c2900494e09c16e4dc54048e2a",
+      "source_git_blob_sha": "74ffc52e7a1bd80658bc86af765b1b0c7d37d278",
+      "source_git_mode": "100644",
+      "bytes": 5523
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/config_loader.py",
+      "sha256": "1f287ba282e6f65505916b33acdb2e9441484b7d7d12431213917346a3c42879",
+      "source_git_blob_sha": "5bf19931e8f15bddd72b0cb84d6e5e576045ee85",
+      "source_git_mode": "100644",
+      "bytes": 6377
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/decision_reasoner.py",
+      "sha256": "3c661210b25ec74d01ba3604171cdd25c950a0d68bd6b92b6035a9b6ce60c714",
+      "source_git_blob_sha": "d40fd5988e396ea10a3bbbc95ada6cc59ef6eec3",
+      "source_git_mode": "100644",
+      "bytes": 10980
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/diff_analyzer.py",
+      "sha256": "ab01aa45fe5fc3b00d558b207f85f52cfc70b4f6635d7ed6e53788a7f9f034a2",
+      "source_git_blob_sha": "b4ca953bd84bdda1f28b1ba7de3dfd86852109a6",
+      "source_git_mode": "100644",
+      "bytes": 9353
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/font_detector.py",
+      "sha256": "3417d19719d3e68b0d2e2c14174e8eb79ffc2826109b8b45f1727cf9406657e1",
+      "source_git_blob_sha": "5def4451f10aca717ad8f23639a419d7696a08bc",
+      "source_git_mode": "100644",
+      "bytes": 7163
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/history_memory.py",
+      "sha256": "6331220f937770a96606e1c8e1348363f1f3990110e477566182800fac60a29f",
+      "source_git_blob_sha": "aaf2bc6e8588fcfcf06757c5f7d87dd25216e90a",
+      "source_git_mode": "100644",
+      "bytes": 1948
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/latex_format_parser.py",
+      "sha256": "f98ce9ef24d0604c631946d8f2ac723bafc755ba383b43fe40c0bacc3ca77538",
+      "source_git_blob_sha": "ee6fb7f150985847d07b19d38e7ca53f6d46b994",
+      "source_git_mode": "100644",
+      "bytes": 9846
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/paragraph_alignment.py",
+      "sha256": "6474074b157b86cdd5793f63693572708bf3f31cdc6ddb45b229da670f9c9e6f",
+      "source_git_blob_sha": "100c723835fe90a69559c71cc35c2de7bf54c190",
+      "source_git_mode": "100644",
+      "bytes": 9204
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/parameter_executor.py",
+      "sha256": "809309ed031b1cc47ac56e53ce1c02b1a8764217b50b810288c3977c1bf88716",
+      "source_git_blob_sha": "dfe9be4fd9a53dcca428b35e48d3822a541c14ad",
+      "source_git_mode": "100644",
+      "bytes": 13723
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/template_base.py",
+      "sha256": "ea3cf6de8ec24743c4c19e41422794281be3927aa3eb560d4b17cf28edf4d0c5",
+      "source_git_blob_sha": "0098c08d13eba8bd2d8708ab6340d0db35fcb1c0",
+      "source_git_mode": "100644",
+      "bytes": 7688
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/template_catalog.py",
+      "sha256": "adb8e11dff535200a1d84d108687e4015acc4b93c4cfa723a0f2490d519c3afb",
+      "source_git_blob_sha": "93b9c54b3db75be1f5f92790dd84732ac2452359",
+      "source_git_mode": "100644",
+      "bytes": 4023
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/validator_base.py",
+      "sha256": "91e1dca1d1933f8c88ca1e0537cf5ef78383fbc48690bc167cc38cd7ab8651dc",
+      "source_git_blob_sha": "52c3b2e1f9f839cc014be154ca75fd26d47b2a58",
+      "source_git_mode": "100644",
+      "bytes": 4238
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/validators/__init__.py",
+      "sha256": "0a4bf97f01b22ad635de8e0752abeac3d518d54e913aa48930f74b4f3b52443a",
+      "source_git_blob_sha": "9f102f67d38c401e6d41049b1a35c6c5ade2553b",
+      "source_git_mode": "100644",
+      "bytes": 414
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/validators/compilation_validator.py",
+      "sha256": "0ee0e7ca659ec6ae6f5b90ed5189e0afccfcbaf27ba794e6c8ca69dba11af1d0",
+      "source_git_blob_sha": "66bbca10a9f66c9d6f6ca02a64b000212443169b",
+      "source_git_mode": "100644",
+      "bytes": 5772
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/validators/heading_validator.py",
+      "sha256": "a30317c5021ccb9e41585ce0d4facc0b9608b6553c5821d2adad83151e169912",
+      "source_git_blob_sha": "b2183d586e7080a29619578791e4f15b476ccb85",
+      "source_git_mode": "100644",
+      "bytes": 6847
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/validators/style_validator.py",
+      "sha256": "fb16f60321a55f2f4e8dc363fcdbcaa9f6694b68dd922391d0d4beccf1a8e67c",
+      "source_git_blob_sha": "e73b826e6bb9a8301891ee5f32d38c8d79c28398",
+      "source_git_mode": "100644",
+      "bytes": 7233
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/validators/visual_validator.py",
+      "sha256": "63c9fe2457e5885bb2581d0c40df78d52cc6c29bd3b27af6a1b269aa69f3d1dd",
+      "source_git_blob_sha": "5758e67644707bcd2b5d6e4a11a6d7560b367b99",
+      "source_git_mode": "100644",
+      "bytes": 5122
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/core/workspace_manager.py",
+      "sha256": "9a67349edf1848dabe98b7a48951f6db81fee9597685317d20e0997ff3810bba",
+      "source_git_blob_sha": "12f444ef971b8a68e7d1e84e912ea8ee7d014eca",
+      "source_git_mode": "100644",
+      "bytes": 17864
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/enhanced_optimize.py",
+      "sha256": "88e344903e2311e8c24be12f636ed6cc505524c7aecfb2e06a1ea4a2f8931385",
+      "source_git_blob_sha": "2296f5a53dfd87846c31c88ef051dea87dff2818",
+      "source_git_mode": "100644",
+      "bytes": 29680
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/extract_headings.py",
+      "sha256": "c360376006293ab5c46069f3354eaac3fc1b1db866dc558f5fd3c6a41b7f9489",
+      "source_git_blob_sha": "80473874cf24e8e7d949a6aaedbd8f170c008934",
+      "source_git_mode": "100755",
+      "bytes": 9900
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/extract_headings_from_pdf.py",
+      "sha256": "01f4704596f16d7122f5768de02da01d32d3d39a96d7ee05416f5d01133bf151",
+      "source_git_blob_sha": "fa67b35c33393f6c7b21893b4411098f6889194b",
+      "source_git_mode": "100644",
+      "bytes": 11295
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/extract_paragraphs.py",
+      "sha256": "796660df098a130abfe619314a0e9bb16e6251159f2d2c20ab560aab5241c35d",
+      "source_git_blob_sha": "9398df083977384f63f1b496482a029a092c9049",
+      "source_git_mode": "100644",
+      "bytes": 2747
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/generate_baseline.py",
+      "sha256": "07664148e476866fc5f803cdb9f515f98a0f55001b29bf49863f914ef3354a4a",
+      "source_git_blob_sha": "b3b372db6877e85babe6af55d952d5a2ba7eb951",
+      "source_git_mode": "100644",
+      "bytes": 17084
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/intelligent_adjust.py",
+      "sha256": "6514bbb629d30d2fdc17df8a5b0896d0440c29813771bec90aba70b72fdc8b77",
+      "source_git_blob_sha": "43377b87b652d492aa248dcbf0f962987dc0fe1f",
+      "source_git_mode": "100644",
+      "bytes": 22947
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/match_paragraphs.py",
+      "sha256": "6bc45f8eb5fce40127afec9f3f5b80addacc4922d98368a6fdf8456885b445a4",
+      "source_git_blob_sha": "988d102d72a6d4ad2011d1e12b73a0805cc98117",
+      "source_git_mode": "100644",
+      "bytes": 3601
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/optimize.bat",
+      "sha256": "ccc323d7f4bc9f72c12ef4d821e506aa0f60db6d51b506c1f9a02153dad30ed3",
+      "source_git_blob_sha": "a70e8613b0fffc92e8cf90ae8d2a4941b0acfd2e",
+      "source_git_mode": "100644",
+      "bytes": 2184
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/optimize.py",
+      "sha256": "e2d822782c90a252400b37bac462eaaf37c0d22c921555cfa581fcf7da4a2da2",
+      "source_git_blob_sha": "c7eeda944bbe85ad2b7f1a1cb0258fcd63aab084",
+      "source_git_mode": "100644",
+      "bytes": 12522
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/optimize.sh",
+      "sha256": "14b4724bd7f646d5191b31ae2a0a885c9ca617794ecf6b42ed2059529191dc87",
+      "source_git_blob_sha": "398b307e8e85f61b34a5de7804b4bc4fff81ae20",
+      "source_git_mode": "100755",
+      "bytes": 3015
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/optimize_heading_linebreaks.py",
+      "sha256": "d7f8254bf15036cd523a3b0713b6baecd4f1cd7b8da8fa51b2403a9d655f9d10",
+      "source_git_blob_sha": "9e37c9fc18449423edc884bfc81d287c8b6727c4",
+      "source_git_mode": "100644",
+      "bytes": 13324
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/plan_package_regression.py",
+      "sha256": "8e34aec2b0fe6ae4c348ac39ce3424d031d6d8b9ab3e8a8b1636ec2cefded2a6",
+      "source_git_blob_sha": "eb56744c116f57e65d1034a075df01e8734fa20f",
+      "source_git_mode": "100644",
+      "bytes": 9839
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/prepare_main.py",
+      "sha256": "dcb65c3398d78a39f0c8867b929e51d1eee6990150e241036997bd83b20e0d6e",
+      "source_git_blob_sha": "7fb18d4d0d2a8b7265d7da333f89683fed6e6f34",
+      "source_git_mode": "100644",
+      "bytes": 9635
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/run_ai_optimizer.py",
+      "sha256": "439a8139513dca1a811f7940a4404f1b5f6ee7e3cebfcc0bac9379e8d8382fc1",
+      "source_git_blob_sha": "e72a623db18fe8522ec311e4d53477b6b26c7a9a",
+      "source_git_mode": "100644",
+      "bytes": 6706
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/run_validators.py",
+      "sha256": "08104ccac71769c10bed7ce17480d01ee735967a7a3f52b262177680029b36ac",
+      "source_git_blob_sha": "2683f0940ff5a5d7766798bf67061c8704d85acc",
+      "source_git_mode": "100644",
+      "bytes": 4613
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/setup_wizard.py",
+      "sha256": "92e52a3649c6273984c9f394774eeefd6964b04d9ba09a7aba47d22389a61eee",
+      "source_git_blob_sha": "054d40e487bfbcb60cbbf062d4815d0162edc4c6",
+      "source_git_mode": "100644",
+      "bytes": 9838
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/sync_config.py",
+      "sha256": "ab9de8ca3a6df59cef151758bf36222fd1d460422fd2c2f621c0fcfb9f815b77",
+      "source_git_blob_sha": "4f2edab9169d5783a8709f62158e9504c0edd52d",
+      "source_git_mode": "100644",
+      "bytes": 12473
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/validate.bat",
+      "sha256": "7e2ff6aa494f84356673aca063a70ec84e73e2e5cc70ff6c0faf761eb8eeafb1",
+      "source_git_blob_sha": "19f548e59fdf4953a26240ea63aaaaf658f37024",
+      "source_git_mode": "100644",
+      "bytes": 5085
+    },
+    {
+      "source_path": "skills/make-latex-model/scripts/validate.sh",
+      "sha256": "3ddc5724cdf67000f874677763f62822313a534afdbbf6070c93747d92b4d4b5",
+      "source_git_blob_sha": "afaf22bcdbeaffd2a4a587338428705294b238f4",
+      "source_git_mode": "100755",
+      "bytes": 14638
+    },
+    {
+      "source_path": "skills/make-latex-model/workspace/NSFC_General/baseline/2026年最新word模板-1.面上项目-正文_analysis.json",
+      "sha256": "78da544bb63f47ff60431050cbda03217adfae843c982e05fe69d29de937e0ad",
+      "source_git_blob_sha": "0a42b2c78db3d99df0280c9452d62705fac5b14e",
+      "source_git_mode": "100644",
+      "bytes": 748
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

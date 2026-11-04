@@ -1,0 +1,46 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:session-search/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/session-search/SKILL.md",
+  "source_path": "session-search/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T15:24:16.966419+00:00",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "session-search",
+  "description": "This skill should be used when searching Claude Code session transcripts with semantic understanding. Triggers on queries like \"find sessions about X\", \"when did I work on Y\", \"search previous conversations\". Supports natural language queries with synonym matching.",
+  "sha256": "079937c864ddea8fec52083b13b6a3a51c7b89370e2b626e46a056c2afb8a2b1",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/session-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "session-search/.claude-plugin/plugin.json",
+      "sha256": "f97215af8974f5346887de936312beb7f0b89b6dea516caf63f2e4c05f02caa7"
+    },
+    {
+      "source_path": "session-search/scripts/search.py",
+      "sha256": "9352e0d58ddf5df741dbda23b104da6f76510a587deef619b449f4e13c291ed8"
+    }
+  ],
+  "source_git_blob_sha": "b7f9c8753b9a7b13b40f7782d4b7387af576a535",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

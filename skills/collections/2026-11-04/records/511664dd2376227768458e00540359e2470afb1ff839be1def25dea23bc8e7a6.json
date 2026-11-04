@@ -1,0 +1,271 @@
+{
+  "id": "Frank-6883/nature-skill@682e9f7853c599a266530a8fc64babe97bd1d478:skills/nature-paper-to-patent/SKILL.md",
+  "repository": "Frank-6883/nature-skill",
+  "source_url": "https://github.com/Frank-6883/nature-skill/blob/682e9f7853c599a266530a8fc64babe97bd1d478/skills/nature-paper-to-patent/SKILL.md",
+  "source_path": "skills/nature-paper-to-patent/SKILL.md",
+  "source_commit": "682e9f7853c599a266530a8fc64babe97bd1d478",
+  "retrieved_at": "2026-11-04T16:18:55.069150+00:00",
+  "source_git_blob_sha": "b545923c6358bacf937e04477626770e083e6d2e",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "nature-paper-to-patent",
+  "description": "Convert scientific papers, theses, technical reports, source code, figures, or research manuscripts into evidence-grounded Chinese invention patent drafts. Use when an AI agent must extract patentable technical contributions, map every claimed feature to source evidence, preserve core formulas as editable Office Math, generate claim-aligned flowcharts and methodology figures, compare a paper with an existing patent, audit support and consistency, or deliver separate Chinese DOCX files for claims, specification, abstract, and abstract figure.",
+  "sha256": "5a35bc54d90fe1db9027b8d7af53f2e9a6c8546a88ba45ae45d417a6417a6b9c",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Frank-6883/nature-skill/682e9f7853c5/skills/nature-paper-to-patent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-paper-to-patent/README.md",
+      "sha256": "9b6b9fece8f5f428f2bc4eb869048a9dfe118d0bbce031f3001381e97c9a54a6",
+      "source_git_blob_sha": "6c4a743a92f97ed3e4829526289185f426ee777f",
+      "source_git_mode": "100644",
+      "bytes": 5199
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/evals/evals.json",
+      "sha256": "7f57328a0734ad0dd7fb0fa3c75eab55f5353b11bd0ab084e4b0cd67ea75cc19",
+      "source_git_blob_sha": "a01fc5ec592f6d92896e1b3078267a36ac97f47c",
+      "source_git_mode": "100644",
+      "bytes": 1579
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/manifest.yaml",
+      "sha256": "e1f76472a7f826e8ae10507b9d55546d2ec11eba0bb856d5cc6d163c5490b4ad",
+      "source_git_blob_sha": "dab758ba8aa86b19539f34dc80ecffd2770f9ab6",
+      "source_git_mode": "100644",
+      "bytes": 2794
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/references/cn-patent-drafting-guide.md",
+      "sha256": "9b79ad9190433c3ce0d3a8281845765459a72add9a8f749f22cc92ca6f84a937",
+      "source_git_blob_sha": "85d07fcf9791f0b1c5aab852271a510af76c542e",
+      "source_git_mode": "100644",
+      "bytes": 8141
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/references/corpus-derived-patterns.md",
+      "sha256": "d33d3d56e4b78fffd939d5a85b0f8046bcdefc521c9bb07b5ac96fed6bea73a0",
+      "source_git_blob_sha": "982a0f8adb880eddacda48afda71dd2a1951991b",
+      "source_git_mode": "100644",
+      "bytes": 3546
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/references/corpus-pair-audit.md",
+      "sha256": "12893e8f4601fc3e716c677762a087304f003a8c25a4273e8aa9806ab1cae3ab",
+      "source_git_blob_sha": "c3f292aa0c2b3a0898a813bbadd6422eb227ddd3",
+      "source_git_mode": "100644",
+      "bytes": 3005
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/references/draft-schema.md",
+      "sha256": "944681dbc89d5a97dc76cd50823da0f6ace17945f698448aa190407e30da2ab6",
+      "source_git_blob_sha": "9ec4a1e0cc04a3615f8e119a7b0fa41cb8a749e3",
+      "source_git_mode": "100644",
+      "bytes": 9182
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/references/patent-figure-guide.md",
+      "sha256": "b35a6929b55523de5f3792bbde9b45d7baf4f5af46158ee0a4142fb12555deb6",
+      "source_git_blob_sha": "c1d7ffe5406d8f62082f054805ad88c0f669ca3e",
+      "source_git_mode": "100644",
+      "bytes": 2935
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/requirements.txt",
+      "sha256": "72e3bd0e502b29f42f5132ba6c7c71405035324c97dee9f421cd1417871a7da0",
+      "source_git_blob_sha": "d3d72d857c52a01ccbb869c060385f8c257b9d8d",
+      "source_git_mode": "100644",
+      "bytes": 68
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/scripts/audit_claims.py",
+      "sha256": "ab1b2eed503f93203b6ac7f4a7ee68751a19c48d8db481a98b6aec60a08816bd",
+      "source_git_blob_sha": "1e87e17ad2dae1299c6adf03b67fefd73563a15b",
+      "source_git_mode": "100644",
+      "bytes": 5732
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/scripts/build_patent_package.py",
+      "sha256": "bc8c07e2ce09acb1202badf87396535a79285404916ff2664151f1222922777c",
+      "source_git_blob_sha": "723542c459de4cab74519c25d3f32306aa6638a7",
+      "source_git_mode": "100644",
+      "bytes": 6624
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/scripts/extract_pdf_text.py",
+      "sha256": "31496a1fce117cb4cbb7bc30290e7e537309a9c70354e73f68f9a463586379e1",
+      "source_git_blob_sha": "fed172cc0561714c79cf373c3227e75ba1520126",
+      "source_git_mode": "100644",
+      "bytes": 2362
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/scripts/init_patent_project.py",
+      "sha256": "903f83b95529a8043543bc5193eb21267133a6bbc7a219589d8face10c60f58b",
+      "source_git_blob_sha": "27adc239614e80879f3fb639677602b71339796e",
+      "source_git_mode": "100644",
+      "bytes": 3179
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/scripts/math_to_omml.py",
+      "sha256": "0ceb792fb976529f603557d704c02fe2707fda930e09d433fff451c0261fe36a",
+      "source_git_blob_sha": "e0b1420011d9812c8400a1d7a2a69d24c5873439",
+      "source_git_mode": "100644",
+      "bytes": 4873
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/scripts/render_flowchart_svg.py",
+      "sha256": "ca4a365aba9b31f10a498bdf050747bfc365a99476552dd5b607b6576cbc98a8",
+      "source_git_blob_sha": "8e95b06aa072d26fb7ef5c026f4d2695a6e477e2",
+      "source_git_mode": "100644",
+      "bytes": 14626
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/scripts/render_patent_docx.py",
+      "sha256": "d2ca47ef0cd077511ee9d1c038cd88f64cde63a334044c94f2cca9d77c0e0f4b",
+      "source_git_blob_sha": "830d3c8eb0724e2f3b041925ed30abfcf69c320f",
+      "source_git_mode": "100644",
+      "bytes": 10589
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/scripts/validate_patent_draft.py",
+      "sha256": "a21459e3b1cc427427866336b67984cc526ac8f33795c6a6d63a5e497e27f7b3",
+      "source_git_blob_sha": "d05a07c266cbd94815a8dddb3e016bf6c1e007e3",
+      "source_git_mode": "100644",
+      "bytes": 14391
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/core/output-contract.md",
+      "sha256": "5e94a9dd4cf1446db23140a865d9cd814b50f5c74fcf147efdffa099b92bf139",
+      "source_git_blob_sha": "c49738be31d2ac4887983afbc209627fe8943693",
+      "source_git_mode": "100644",
+      "bytes": 2007
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/core/principles.md",
+      "sha256": "d2af37192ece5093c401deabe970b68524d7779ccf7dee0f265f2b3be373093c",
+      "source_git_blob_sha": "fbf7edcf13a2ea065b301f2f2bc76f8cf2a11b8f",
+      "source_git_mode": "100644",
+      "bytes": 1016
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/core/workflow.md",
+      "sha256": "1d6daa76607825a08a07354e162d1b81a958ab763522e60c4b3831f5ef72db90",
+      "source_git_blob_sha": "dfbcd2171a387d116cf72bb5bc7206c67995d017",
+      "source_git_mode": "100644",
+      "bytes": 3920
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/invention/algorithm-software.md",
+      "sha256": "d4f3410eaa608a8543bb29a0201e7daf4b9962258720822d6a6c533ed3ecb9ae",
+      "source_git_blob_sha": "ebe020af0979382b31392e9784fff90d38aae53f",
+      "source_git_mode": "100644",
+      "bytes": 366
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/invention/apparatus-system.md",
+      "sha256": "62eb95ee21cdf1366b26ed5db40426edab03e90a318aae2bf5f562f4a0fcb378",
+      "source_git_blob_sha": "f75f0c014e89936935b69cc799411a5e724e61b3",
+      "source_git_mode": "100644",
+      "bytes": 288
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/invention/mixed.md",
+      "sha256": "1465c24f43dfde93d1425a4cd958695f339d606e959c7087ebae572d48e18622",
+      "source_git_blob_sha": "796c824ed1c92cc38e2c772b7b7acc721770dbb3",
+      "source_git_mode": "100644",
+      "bytes": 255
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/invention/process-material.md",
+      "sha256": "418bc2d5fade2092079d8b1afc82f9519e2713a26f29beb40add3e4dd75e3c1a",
+      "source_git_blob_sha": "b10e340d941c5ba62dda0e6360a59d09751547f5",
+      "source_git_mode": "100644",
+      "bytes": 278
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/source/mixed-project.md",
+      "sha256": "c531009c1369a3d0e6d76e93e9aa5fadb7b4e1fa3133d1837043ffdd1e534b11",
+      "source_git_blob_sha": "78d35ea18c64127a3c4519f192eedecfe0ae47ee",
+      "source_git_mode": "100644",
+      "bytes": 369
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/source/pasted-text.md",
+      "sha256": "ecbaddd6cd889eb754e0d7342ba77a3cc702de641d8b20a706f9615d6d13104d",
+      "source_git_blob_sha": "e844354b257e8e0a643985c09825b9ccd4828a95",
+      "source_git_mode": "100644",
+      "bytes": 316
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/source/pdf-text.md",
+      "sha256": "4573f244b4543080a5e0bea96fce9d2ee7fe1a8b44416aa28062a9e81f75a7c9",
+      "source_git_blob_sha": "c9545f668fb431ffe7c60b3aa7a0e578198cbad4",
+      "source_git_mode": "100644",
+      "bytes": 290
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/source/scanned-pdf.md",
+      "sha256": "29c76c3aa9241f015d617d91196f7020e088647f1a2b641c7eefc536d1becae0",
+      "source_git_blob_sha": "69c6472cdda14fee4ce429267d05c754a89b7d92",
+      "source_git_mode": "100644",
+      "bytes": 272
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/task/claim-set.md",
+      "sha256": "fbe24704f13dbd89704a9406c0c3c966455f0a93387250daa952608c83c7513e",
+      "source_git_blob_sha": "45ea5eb2bdfa0d00b6e1f0b7c37edc5e0b3bbf05",
+      "source_git_mode": "100644",
+      "bytes": 249
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/task/disclosure-analysis.md",
+      "sha256": "628eb02506a2e0372805a9af9fcea60b7c8e8889dac6079c141d1d76d934d65f",
+      "source_git_blob_sha": "f69105275f70ed2ad87fcac21d75d4d93159be37",
+      "source_git_mode": "100644",
+      "bytes": 236
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/task/full-draft.md",
+      "sha256": "a4b25a3f26bcfa8a8fc23cc1ce843eaf161ba2fcbddedba468bc03855b15f3bd",
+      "source_git_blob_sha": "a74cc3aeede4141684d4af551d695c3bb3bd8e47",
+      "source_git_mode": "100644",
+      "bytes": 247
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/static/fragments/task/paper-patent-audit.md",
+      "sha256": "4a3f4da6be185bc3dcc154e2b34dfe4685fef463ac3ff6a2cada18610d2f991b",
+      "source_git_blob_sha": "9dfbbcdb696ff91d4d1b37cea94d58a0f8e38947",
+      "source_git_mode": "100644",
+      "bytes": 280
+    },
+    {
+      "source_path": "skills/nature-paper-to-patent/tests/test_validation.py",
+      "sha256": "d65effde0cdb9813357f2c174019e55514036649f4dd4b9382b95a9bb4feffc5",
+      "source_git_blob_sha": "5d4dc9735341a5a6498b357a7377d8c430787121",
+      "source_git_mode": "100644",
+      "bytes": 6104
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

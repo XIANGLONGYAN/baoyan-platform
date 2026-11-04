@@ -1,0 +1,72 @@
+{
+  "id": "Olshansk/agent-skills@a78eb9633fee84ebdafa8d3a348b42256b95c657:skills/cmd-email-md/SKILL.md",
+  "repository": "Olshansk/agent-skills",
+  "source_url": "https://github.com/Olshansk/agent-skills/blob/a78eb9633fee84ebdafa8d3a348b42256b95c657/skills/cmd-email-md/SKILL.md",
+  "source_path": "skills/cmd-email-md/SKILL.md",
+  "source_commit": "a78eb9633fee84ebdafa8d3a348b42256b95c657",
+  "retrieved_at": "2026-11-04T17:40:01.252082+00:00",
+  "source_git_blob_sha": "c4cbff49e726817ab19ffd2fc8b0cc7eebc9e083",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/cmd-email-md/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/cmd-email-md/src",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/cmd-email-md/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/cmd-email-md/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "cmd-email-md",
+  "description": "Convert markdown to email-safe HTML with inline styles and cross-client compatibility. Use when writing newsletters, transactional emails, or any HTML email from markdown source.",
+  "sha256": "e373a8ce9b187992976b79f3a4e3d776af07bbdc826a2f1ecfe8f054df38be22",
+  "candidate_categories": [
+    "information",
+    "outreach",
+    "application_writing",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Olshansk/agent-skills/a78eb9633fee/skills/cmd-email-md/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cmd-email-md/references/email-components.md",
+      "sha256": "2f8fca373fccf226f4cc1fc882c86f1a680e7b5c205cb70ba1aa7874dcdb9830",
+      "source_git_blob_sha": "ebc05fd518f905c68601af24719d39ba7965347f",
+      "source_git_mode": "100644",
+      "bytes": 11113
+    },
+    {
+      "source_path": "skills/cmd-email-md/references/email-html-compatibility.md",
+      "sha256": "1a6c65b08fc4f89c208439167fd37c002e20dd9205d3d3050524a9b4c0505521",
+      "source_git_blob_sha": "06d6899c6d7dd3f59a781bb4077d7dba9fffaaae",
+      "source_git_mode": "100644",
+      "bytes": 12469
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

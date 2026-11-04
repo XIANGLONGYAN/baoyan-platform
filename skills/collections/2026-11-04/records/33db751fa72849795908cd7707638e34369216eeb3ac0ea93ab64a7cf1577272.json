@@ -1,0 +1,58 @@
+{
+  "id": "amgrbi96/amgrbi-skills@199c86fa99bb717824a934d140b9cd913cbc2d31:skills/pdf-tools/SKILL.md",
+  "repository": "amgrbi96/amgrbi-skills",
+  "source_url": "https://github.com/amgrbi96/amgrbi-skills/blob/199c86fa99bb717824a934d140b9cd913cbc2d31/skills/pdf-tools/SKILL.md",
+  "source_path": "skills/pdf-tools/SKILL.md",
+  "source_commit": "199c86fa99bb717824a934d140b9cd913cbc2d31",
+  "retrieved_at": "2026-11-04T16:31:27.462703+00:00",
+  "source_git_blob_sha": "3c80884d5abd96c47c09ddb6a4f9ef9f099e4c69",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-tools",
+  "description": "PDF output-side engineering for what pymupdf cannot do: HTML-to-PDF generation with Puppeteer (print CSS, web fonts, React templates), PDF/A archival compliance via ghostscript and verapdf, PKCS#7 digital signing with @signpdf, and qpdf encryption/repair/linearization. NOT for content extraction — use the parse-docs skill. Routine page edits (merge, split, rotate, crop, watermark, forms, redaction) need no skill — use pymupdf directly.",
+  "sha256": "cbc358176a8981a8160e00e57fa6bb1360e98603632b5a0888b9c04d092b772f",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/amgrbi96/amgrbi-skills/199c86fa99bb/skills/pdf-tools/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pdf-tools/evals/selftest.py",
+      "sha256": "112ba3089ddb46c275588e081367177c7de86d4730e2165fa8b3770291783f50",
+      "source_git_blob_sha": "5bbbaab538c2ebd538eb7f10d16c87f4e5b65eb8",
+      "source_git_mode": "100644",
+      "bytes": 8593
+    },
+    {
+      "source_path": "skills/pdf-tools/references/high-fidelity-generation.md",
+      "sha256": "1af7ed1ac2bd6271293dab403b3b3e41f7c97b656a06b40fcce9d9344f2c4ace",
+      "source_git_blob_sha": "322815846dfb614740b7b993d64530116b757040",
+      "source_git_mode": "100644",
+      "bytes": 4503
+    },
+    {
+      "source_path": "skills/pdf-tools/references/security-and-archival.md",
+      "sha256": "bd6d7bf27b9ba21d00b34beceb015c69d3bf4df43a5f877776bb322e1e344e7d",
+      "source_git_blob_sha": "ab9479fe53e4cd91f292f1e2e091b78a0905e21e",
+      "source_git_mode": "100644",
+      "bytes": 4424
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

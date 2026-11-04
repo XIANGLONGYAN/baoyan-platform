@@ -1,0 +1,107 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:tools/linkedin/linkedin-story-interviewer/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/tools/linkedin/linkedin-story-interviewer/SKILL.md",
+  "source_path": "tools/linkedin/linkedin-story-interviewer/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:35:36.303118+00:00",
+  "source_git_blob_sha": "f32847467304c2c6c74f2f362e95b12a19b31c92",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "linkedin-story-interviewer",
+  "description": "Interviews a person to surface what they actually have to say, and keeps the answers in a local story bank file that later LinkedIn drafts draw on. Use when someone has never posted, when drafts keep coming out generic, or when the story bank is thin or stale.",
+  "sha256": "e4b8917e9bd4770ab9e37b7f4b3f202a062285d994fbd16d7c29833088aca632",
+  "candidate_categories": [
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/tools/linkedin/linkedin-story-interviewer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "tools/linkedin/linkedin-story-interviewer/assets/draft_seed_template.md",
+      "sha256": "f8d38187d1f5e805a74ab397495e06b3270e6ec08ad7dde12b8bcb2906c78e05",
+      "source_git_blob_sha": "3d83f01e2f3f3e5eaa4b0dc726c78e003bc8276f",
+      "source_git_mode": "100644",
+      "bytes": 2792
+    },
+    {
+      "source_path": "tools/linkedin/linkedin-story-interviewer/assets/interview_session_template.md",
+      "sha256": "67ab59985c41da2392a3194f5ab90570d534b6f1b0912b09262d02819f56aa14",
+      "source_git_blob_sha": "d7e98ee5afc3e0f172f0eac058f48b7ea97a3b7d",
+      "source_git_mode": "100644",
+      "bytes": 2960
+    },
+    {
+      "source_path": "tools/linkedin/linkedin-story-interviewer/assets/sample_story_bank.json",
+      "sha256": "e2360f09c2b4db1ec54ef4afc9880ab0a0b71b2cfa3ff4e11e06ee1ac5829aed",
+      "source_git_blob_sha": "984ae3ca7ea96d796f8b85025c3badab353acf3e",
+      "source_git_mode": "100644",
+      "bytes": 5939
+    },
+    {
+      "source_path": "tools/linkedin/linkedin-story-interviewer/assets/story_bank_template.json",
+      "sha256": "011ca9dcbe565ed1f2c053f42104fd02e26cdd77de3fad63248e8b3f206ea5c7",
+      "source_git_blob_sha": "ef4e26b266ef1c3c02d2b5603cd9a016e39c8be5",
+      "source_git_mode": "100644",
+      "bytes": 1878
+    },
+    {
+      "source_path": "tools/linkedin/linkedin-story-interviewer/references/interview-method.md",
+      "sha256": "42f61232d63fc2c3589a495c4984f3687d4b46bd74cae7b69007a7f9fe0365d5",
+      "source_git_blob_sha": "f4d72e8395dee3c8f4ac6e517aec206eb66638f4",
+      "source_git_mode": "100644",
+      "bytes": 10444
+    },
+    {
+      "source_path": "tools/linkedin/linkedin-story-interviewer/references/question-sets.md",
+      "sha256": "3d00766e53bb32721f714a5bdf8423adaf6ec9f52aa593b18f4bbacd61d66438",
+      "source_git_blob_sha": "44f16784f91022ffdacca929421c3ce11f0f9f92",
+      "source_git_mode": "100644",
+      "bytes": 9507
+    },
+    {
+      "source_path": "tools/linkedin/linkedin-story-interviewer/references/story-bank-format.md",
+      "sha256": "0b037321a7be316ee5c3e9a1267076d2f957cf9ca92ae753dfe5047d714d6ee6",
+      "source_git_blob_sha": "ee386ad06a0e50bce8aafd70128fa2b70d0b1144",
+      "source_git_mode": "100644",
+      "bytes": 10265
+    },
+    {
+      "source_path": "tools/linkedin/linkedin-story-interviewer/scripts/story_bank_audit.py",
+      "sha256": "4e6c87d082757abd6faecb8343789100e7c7ae8a2ff475f45c2147bb991ef154",
+      "source_git_blob_sha": "f3b2b201526016da8a5551dc3138c77e4bfa0388",
+      "source_git_mode": "100644",
+      "bytes": 15051
+    },
+    {
+      "source_path": "tools/linkedin/linkedin-story-interviewer/scripts/story_bank_rules.py",
+      "sha256": "0125db2fb2a05d931a765c2a10ffb776d0f19398535140cf6398513bad3c0b9d",
+      "source_git_blob_sha": "9f12d72299acc836cfb2265d4a5cd9a718604945",
+      "source_git_mode": "100644",
+      "bytes": 9329
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

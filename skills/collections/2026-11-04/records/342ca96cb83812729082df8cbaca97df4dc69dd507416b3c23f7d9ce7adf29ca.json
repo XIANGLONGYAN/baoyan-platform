@@ -1,0 +1,75 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/us-stock-prediction/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/us-stock-prediction/SKILL.md",
+  "source_path": "skills/us-stock-prediction/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:39:31.642423+00:00",
+  "source_git_blob_sha": "5dae5f5b22d93bd206d7cdbebbc1dd62b359df98",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "us-stock-prediction",
+  "description": "美股个股次日走势预测 skill。当用户输入美股股票代码(如 AAPL、TSLA)或公司名称(如 \"苹果\"、\"特斯拉\"),并要求预测次日(T+1)走势、给出交易计划、评估盈亏概率时,触发本 skill。skill 会用 mcp__MiniMax__web_search 搜证盘前 90 分钟的关键信息(财报、盘后走势、隔夜期货、期权异动、内部人交易、宏观日历等),按\"五维分析框架\"(基本面/技术面/资金面/情绪面/宏观面)交叉验证,产出可量化的方向预测(涨/跌/横盘 + 概率百分比 + 区间),并写入当前项目 markdown 目录下的 `us-stock-{TICKER}-{YYYY-MM-DD}.md`。输出必须有完整的逻辑推导链(每一维的打分过程与数据来源)、术语通俗解释、mermaid/ascii 流程图或可视化图表。适用场景:盘前/盘中想做次日的方向判断与交易计划;不适用:长线基本面估值(应改用 finance 领域其他 skill)、日内高频交易、加密货币/港股/A股。",
+  "sha256": "fb1ce00ac23598ffbe2728d41ed3c306b6b5bb8caec6f15dd56b4dcbcdac58b5",
+  "candidate_categories": [
+    "information",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/us-stock-prediction/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/us-stock-prediction/agents/openai.yaml",
+      "sha256": "5455b30280bd4bb83cfba12a337df37101c467db9b6618da9eedb7775146bc0d",
+      "source_git_blob_sha": "316a8d2e5f9eb0fd7b9e13ec39b297246bdcfc91",
+      "source_git_mode": "100644",
+      "bytes": 323
+    },
+    {
+      "source_path": "skills/us-stock-prediction/references/five-dimension-framework.md",
+      "sha256": "23f26a596e4b0a8a748f086e0ab0e5ff717d92d895871607db5238af3f9be609",
+      "source_git_blob_sha": "c25c1f7d97441a9dc30d3cbe5b21ee2a5466279b",
+      "source_git_mode": "100644",
+      "bytes": 11363
+    },
+    {
+      "source_path": "skills/us-stock-prediction/references/output-template.md",
+      "sha256": "6ef0f0e12e182e5f01eea8904f377a2ae501ff708b849a0534cd353fff314756",
+      "source_git_blob_sha": "3b01211c8b68403fd82269f8b5ffec8acf3c9d9a",
+      "source_git_mode": "100644",
+      "bytes": 9462
+    },
+    {
+      "source_path": "skills/us-stock-prediction/references/search-queries.md",
+      "sha256": "f94b6632da4ae483a113e9ac4c3177a9c1ca8d70290e502b382d383d8a101aa5",
+      "source_git_blob_sha": "f1920e851e64c74f99f6987d03ee90793c0139a3",
+      "source_git_mode": "100644",
+      "bytes": 6205
+    },
+    {
+      "source_path": "skills/us-stock-prediction/references/terminology.md",
+      "sha256": "db1691c259214cccb4a535d1bd032f32140bc51dafe229ca6e57bbb3c4075d09",
+      "source_git_blob_sha": "b98b9b2a26539e55c578822b86587f96fa8e7592",
+      "source_git_mode": "100644",
+      "bytes": 10466
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,87 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:48:13.475636+00:00",
+  "source_git_blob_sha": "18b70dd391b4f825aae3c93d36907aae8cd3178d",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ontology-core",
+  "description": "操作 知识网络（BKN）— 构建知识网络、查询 Schema/实例、语义搜索、执行 Action。 操作指标（Metric）— 指标定义的 CRUD、搜索、校验、查询数据、试运行。 操作数据源与数据视图 — 数据源连接与查询、原子/自定义视图浏览与 SQL 查询。 操作 Vega 可观测平台 — 查询 Catalog/资源/连接器类型、健康巡检。 当用户提到\"知识网络\"、\"知识图谱\"、\"查询对象类\"、\"执行 Action\"、 \"指标管理\"、\"创建指标\"、\"查询指标\"、\"试运行指标\"、\"校验指标\"、 \"数据源\"、\"数据视图\"、\"原子视图\"、\"Catalog\"、\"Vega\"、 \"健康检查\"、\"巡检\"等意图时自动使用。",
+  "sha256": "7d9bc6c2c0c006d4b3c3efe01f59e578fe762588d1e456a5c0be71b6c9385add",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/references/bkn.md",
+      "sha256": "aac46c2b47c08bd974cae8d7e3a45c4761816d54714bbd67fa9df9bdb37466fe",
+      "source_git_blob_sha": "0807f158ccfdfed7df5d1be8fd990e21c26dd66f",
+      "source_git_mode": "100755",
+      "bytes": 11060
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/references/build-kn-from-db.md",
+      "sha256": "e9cbd316961e9f1fe979283d1f4536abf4fe4171d5d312bfac664ff9b07af9fc",
+      "source_git_blob_sha": "159a96aba128aedfea1f23408c63dd111f3d159b",
+      "source_git_mode": "100755",
+      "bytes": 5630
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/references/call.md",
+      "sha256": "2eae6cca16a6fe2c1886f1637076ef267c0c182333c6a55c3d1626d9ab019565",
+      "source_git_blob_sha": "14d758054a1ad9da1fa697fd46a3bd15c22da76a",
+      "source_git_mode": "100755",
+      "bytes": 1770
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/references/dataview.md",
+      "sha256": "df12e927f57de26c81de7affc3cc68dff6cd0193a877ec2bdc3aa7f005d7b167",
+      "source_git_blob_sha": "87db9a6f522df4c072d7c59c1653dd6911379100",
+      "source_git_mode": "100755",
+      "bytes": 4604
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/references/ds.md",
+      "sha256": "71664c3dcf80d019fbe99fe8a3cd7d456136562cbc796f2306c9b87cd0c9b51b",
+      "source_git_blob_sha": "c9b114271ed13a89b6bd79c99e89ce7a32f8b6b9",
+      "source_git_mode": "100755",
+      "bytes": 1169
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/references/metric.md",
+      "sha256": "1ff72ca49228eff3127b97b21208ae41bde6dfe4639da2579b07dc05193e3eaa",
+      "source_git_blob_sha": "987d3836cbc5ee821e538ca80c69731d6620c8cd",
+      "source_git_mode": "100644",
+      "bytes": 9417
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/references/vega.md",
+      "sha256": "828ca991c83225e9235df0c2b80c36377c42b9d16b66b1fd18418988c7901386",
+      "source_git_blob_sha": "af20d0e0a1abf1bede9c540a2ab73c63fa8b7dea",
+      "source_git_mode": "100755",
+      "bytes": 1856
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

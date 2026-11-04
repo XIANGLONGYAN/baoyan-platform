@@ -14,7 +14,15 @@
     "skills.sh:initial:information:web research",
     "skills.sh:initial:interview:mock interview",
     "skills.sh:initial:planning:task planning",
-    "skills.sh:initial:resume:academic cv"
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -23,10 +31,7 @@
   "name": "infrastructure-skypilot",
   "description": "Multi-cloud orchestration for ML workloads with automatic cost optimization. Use when you need to run training or batch jobs across multiple clouds, leverage spot instances with auto-recovery, or optimize GPU costs across providers.",
   "sha256": "b27545aeeb52cc8751837d7dc63688d02d9859c98871c30fc13f004105ef3452",
-  "candidate_categories": [
-    "information",
-    "research"
-  ],
+  "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
@@ -43,5 +48,9 @@
       "source_path": "cli-tool/components/skills/ai-research/infrastructure-skypilot/references/troubleshooting.md",
       "sha256": "3f7aab77726105a4f636e5defde9c634d13e0e584fda820f5524f68c78c4e93b"
     }
-  ]
+  ],
+  "source_git_blob_sha": "7ef13f66dd9df36eedfe924d70f321ef8d1ae160",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

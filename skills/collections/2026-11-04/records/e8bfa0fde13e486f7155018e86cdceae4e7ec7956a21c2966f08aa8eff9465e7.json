@@ -1,0 +1,52 @@
+{
+  "id": "landing-ai/ade-document-processing-skills@f72208154e5534261a9b12f4190bdc843aee191d:plugins/ade-document-processing/skills/document-extraction/SKILL.md",
+  "repository": "landing-ai/ade-document-processing-skills",
+  "source_url": "https://github.com/landing-ai/ade-document-processing-skills/blob/f72208154e5534261a9b12f4190bdc843aee191d/plugins/ade-document-processing/skills/document-extraction/SKILL.md",
+  "source_path": "plugins/ade-document-processing/skills/document-extraction/SKILL.md",
+  "source_commit": "f72208154e5534261a9b12f4190bdc843aee191d",
+  "retrieved_at": "2026-11-04T16:30:34.227820+00:00",
+  "source_git_blob_sha": "f37f2027020aada1a3ac3b21fbd383158a8ca3c9",
+  "source_git_mode": "100644",
+  "stars_at_collection": 69,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "document-extraction",
+  "description": "Parses documents into structured Markdown, extracts fields with JSON schemas, classifies pages, and splits mixed document batches using LandingAI's Agentic Document Extraction (ADE) REST APIs, with official Python and TypeScript libraries. Builds document pipelines: batch and async processing for large files, classify-then-extract routing, RAG chunking and embeddings, multi-page table stitching, bounding box visualization, cropping, word-level highlighting, and grounding extracted fields to their source citations. Use when processing PDFs, images, scans, Office documents (Word, PowerPoint), invoices, forms, or bank statements, when migrating between ADE API versions, or when the user mentions ADE, parsing, extraction, classification, document splitting, table of contents generation, grounding, bounding boxes, blocks, chunks, ranges, citations, or word confidence scores.",
+  "sha256": "e0fb05936bc00aa6cf1359a95dff3d3c76a432eb2f3b1ddca89956b2839dca52",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/landing-ai/ade-document-processing-skills/f72208154e55/plugins/ade-document-processing/skills/document-extraction/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/ade-document-processing/skills/document-extraction/.env-sample",
+      "sha256": "47c89746b541a87f65f9f0cc0cf780e471af5cc34b10f023f54ddb7d550fb2f7",
+      "source_git_blob_sha": "68e58fd7d5e1ac0ea7bf6189577f6af08bbc97ce",
+      "source_git_mode": "100644",
+      "bytes": 127
+    },
+    {
+      "source_path": "plugins/ade-document-processing/skills/document-extraction/.gitignore",
+      "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f",
+      "source_git_blob_sha": "4c49bd78f1d08f2bc09fa0bd8191ed38b7dce5e3",
+      "source_git_mode": "100644",
+      "bytes": 5
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

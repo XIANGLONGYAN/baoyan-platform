@@ -1,0 +1,94 @@
+{
+  "id": "double6-ai/double6-skills@3c6759e23969bc9a0376d29d8af6eea5f662f42d:skills/double6-deep-research/SKILL.md",
+  "repository": "double6-ai/double6-skills",
+  "source_url": "https://github.com/double6-ai/double6-skills/blob/3c6759e23969bc9a0376d29d8af6eea5f662f42d/skills/double6-deep-research/SKILL.md",
+  "source_path": "skills/double6-deep-research/SKILL.md",
+  "source_commit": "3c6759e23969bc9a0376d29d8af6eea5f662f42d",
+  "retrieved_at": "2026-11-04T16:33:30.562455+00:00",
+  "source_git_blob_sha": "784d1958d0d74880f5a78193728a9398b302e8e3",
+  "source_git_mode": "100644",
+  "stars_at_collection": 38,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "double6-deep-research",
+  "description": "面向开放全景、固定对象比较和有界决策问题，使用宿主已有搜索与网页读取能力完成多来源深度研究并交付完整、可读、可核验的报告。用于用户要求深入调研某一主题、比较多个对象、形成有证据的决策建议、梳理某领域截至当前的研究进展或核验一组复杂事实，也适用于英文 deep research、landscape review、evidence-based comparison 请求；不用于无需多来源综合与证据审计即可完成的轻量请求，例如任务状态查询、简单事实查询或单页内容摘要。",
+  "sha256": "dc14f155d7de34d3f1ed2decedd416dea4ceb11633fc5e310569feea630f4270",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/double6-ai/double6-skills/3c6759e23969/skills/double6-deep-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/double6-deep-research/.clawhubignore",
+      "sha256": "ee9a5e03acace03867b2a1317aa0a3b8923a357a9758d3df22dc30fb25f8d0aa",
+      "source_git_blob_sha": "cba665b014ef857789fb4d49278633f0d5df4826",
+      "source_git_mode": "100644",
+      "bytes": 96
+    },
+    {
+      "source_path": "skills/double6-deep-research/CHANGELOG.md",
+      "sha256": "a096b12ce40d931e488a1669eddbf4a5b931e15828b3e652dfa52316fb158ce3",
+      "source_git_blob_sha": "0b2d21c3a5747d11463970b7c3de4eaaf79e3ee2",
+      "source_git_mode": "100644",
+      "bytes": 3232
+    },
+    {
+      "source_path": "skills/double6-deep-research/references/privacy-and-fail-closed.md",
+      "sha256": "37a4fdda78b31448d8aa94723b507ae372652e890034a1bfc0c2af9df8ec8c4a",
+      "source_git_blob_sha": "0b1a31c54b2884c0dd5fb9bdc2874115ebcb31a0",
+      "source_git_mode": "100644",
+      "bytes": 3760
+    },
+    {
+      "source_path": "skills/double6-deep-research/references/report-quality.md",
+      "sha256": "35db8b2410fc13ebae1839959f056af4a067c231c846417bfad5feb21f074e6d",
+      "source_git_blob_sha": "6e498cdac05dc40f10c9decf32361c19522886e4",
+      "source_git_mode": "100644",
+      "bytes": 23919
+    },
+    {
+      "source_path": "skills/double6-deep-research/scripts/validate_research_bundle.py",
+      "sha256": "98bcab5aabec3a3f0bf5f59bd61056f35b99ca408e6f3899f2a38b659b683602",
+      "source_git_blob_sha": "140bc8f08e2dc8883182db3b396f3872e6deae01",
+      "source_git_mode": "100644",
+      "bytes": 110234
+    },
+    {
+      "source_path": "skills/double6-deep-research/tests/test_open_landscape.py",
+      "sha256": "72151a5d1dea11fdf3beb265b8b1c9beed35dea33b04eb5a30aaac3ce8dcaea0",
+      "source_git_blob_sha": "8ac1abb00a79404908d91d481d112057597de81a",
+      "source_git_mode": "100644",
+      "bytes": 10172
+    },
+    {
+      "source_path": "skills/double6-deep-research/tests/test_plan_headings.py",
+      "sha256": "49607a7abb00454dfacb3b68691013a0db970760d9b36638420703ed22510a9b",
+      "source_git_blob_sha": "0c6b9501950ce76763c40a95ebef0c28f4dcecfc",
+      "source_git_mode": "100644",
+      "bytes": 2592
+    },
+    {
+      "source_path": "skills/double6-deep-research/tests/test_validate_research_bundle.py",
+      "sha256": "b0decddb2862c01ef4e56bb763d0cff15c10764f9e1dd3e9dba7cb17d05d2b09",
+      "source_git_blob_sha": "a0d3713eb73f230ca34ae6e1955d8f4262ae9409",
+      "source_git_mode": "100644",
+      "bytes": 65451
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

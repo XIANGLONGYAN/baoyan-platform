@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-workflows/flow-phd-application/SKILL.md",
   "source_path": "skills/research-workflows/flow-phd-application/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:34.268361+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.224497+00:00",
+  "source_git_blob_sha": "583e7c476fd152a181ec146fad54fe47ff20e498",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,16 +20,21 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:34.268361+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "flow-phd-application",
-  "description": "Orchestrate a complete PhD / research-program application package end-to-end — from reading the applicant's materials through CV, program & faculty fit, SOP, recommender strategy, professor outreach, a final package audit, and interview preparation once shortlists arrive. Use whenever the user wants to drive the whole application rather than one piece: \"help me with my PhD applications\", \"where do I start with my application\", \"manage my application process\", \"I'm applying to PhD programs, what's the plan\", \"get my materials ready\", or hands over a folder of CV/transcripts/notes and asks for the path to submission. This is a ROUTER that sequences existing singleton skills with stage gates; it does not write the SOP, CV, or emails itself. For a single piece, invoke that skill directly (e.g. apply-sop-writer, apply-cv-builder). For driving a research paper use flow-paper-lifecycle.",
+  "description": "Orchestrate a complete PhD / research-program application package end-to-end — from reading the applicant's materials through CV, program",
   "sha256": "90d91af1d10317df927e915b858fdd50a2c253ec2f124e846566f832f60cc0af",
   "candidate_categories": [
     "information",
     "profile",
     "mentor",
     "outreach",
-    "application_writing",
     "interview",
     "research"
   ],
@@ -36,5 +44,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

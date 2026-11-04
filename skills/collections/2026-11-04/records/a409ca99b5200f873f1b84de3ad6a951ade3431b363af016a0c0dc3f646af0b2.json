@@ -1,0 +1,76 @@
+{
+  "id": "Traveler03/ccf-skills@519444bc0375796cb645c3127d0bcd3a58b1b423:ccf-paper-to-exemplar/SKILL.md",
+  "repository": "Traveler03/ccf-skills",
+  "source_url": "https://github.com/Traveler03/ccf-skills/blob/519444bc0375796cb645c3127d0bcd3a58b1b423/ccf-paper-to-exemplar/SKILL.md",
+  "source_path": "ccf-paper-to-exemplar/SKILL.md",
+  "source_commit": "519444bc0375796cb645c3127d0bcd3a58b1b423",
+  "retrieved_at": "2026-11-04T15:54:14.989943+00:00",
+  "source_git_blob_sha": "236de562657626c097f07e7d03684236f0287e88",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ccf-paper-to-exemplar",
+  "description": "Convert user-provided conference paper PDFs into distilled writing exemplar cards for the ccf-paper-writer skill. Extracts full text, analyzes writing patterns by venue, and produces ready-to-use exemplar cards with story patterns, abstract/introduction/method/evidence moves, and citation-style analysis. Use for PDF to writing exemplar, custom writing exemplars, reusable writing templates, or a personal exemplar library for a target venue. Do not render, beautify, or reconstruct visual figures.",
+  "sha256": "13864d6e95267a31b458f8914a968c21b41502a7ea0ccfd68e5033bffa4e4b49",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Traveler03/ccf-skills/519444bc0375/ccf-paper-to-exemplar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ccf-paper-to-exemplar/scripts/convert.py",
+      "sha256": "3c7b25110a6eac4570a4cbf36345964b752eb8b879afb5f825fd7fbb2a3f54f6",
+      "source_git_blob_sha": "e671f0aaf8973e58588b60134b3447dafb11baa5",
+      "source_git_mode": "100644",
+      "bytes": 6520
+    },
+    {
+      "source_path": "ccf-paper-writer/references/custom-format/default-user-format.md",
+      "sha256": "fb586e9c2a46117467a5d8130efa8994d4efd73ff095b8c94d2d41db90d66287",
+      "source_git_blob_sha": "46919efb47f30a5ecd4ec8420eed2851b7d2dfbc",
+      "source_git_mode": "100644",
+      "bytes": 4469
+    },
+    {
+      "source_path": "ccf-paper-writer/references/exemplars/index.md",
+      "sha256": "a77a6b9716d13f86b84ab78855f72d5be334f0eb6ba6c6ca776fa28df702c8bc",
+      "source_git_blob_sha": "4677e4b19e20537f0cbfec3a4cde8cc2f495cec5",
+      "source_git_mode": "100644",
+      "bytes": 8434
+    },
+    {
+      "source_path": "ccf-paper-writer/references/prose-quality-guardrails.md",
+      "sha256": "4c32c4cdf7d27e29461fda9dcd440c20aa1f8238162477df587c7d743f3fc504",
+      "source_git_blob_sha": "940c7955f0fa80387bac158159f5468168576660",
+      "source_git_mode": "100644",
+      "bytes": 7367
+    },
+    {
+      "source_path": "ccf-paper-writer/references/venue-guides/index.md",
+      "sha256": "7f4ab193fa5cda69195851943eab01df5b3bba8a2c486399bd1a1849de24c93b",
+      "source_git_blob_sha": "1eb9bac89ff38aa03ad478a9ba37d68d8ad1ac27",
+      "source_git_mode": "100644",
+      "bytes": 47637
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

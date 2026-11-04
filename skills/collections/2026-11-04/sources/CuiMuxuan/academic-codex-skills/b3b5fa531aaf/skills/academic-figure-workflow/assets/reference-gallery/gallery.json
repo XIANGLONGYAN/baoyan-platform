@@ -1,0 +1,116 @@
+{
+  "schema_version": "1",
+  "purpose": "Bundled, licensed visual and layout references for publication-grade academic figure work.",
+  "policy": {
+    "use": "Inspect composition, hierarchy, spacing, colour roles, and editability patterns. Do not trace, reproduce claims, copy data, or use a reference asset as a submission figure.",
+    "priority": [
+      "user_authorized_local_override_if_present",
+      "licensed_paper_reference",
+      "licensed_template_reference"
+    ],
+    "excluded_sources": [
+      "ChenLiu-1996/figures4papers",
+      "M1n-n9/academic-figures-drawer"
+    ]
+  },
+  "entries": [
+    {
+      "id": "plos_plot_twist_figure_2",
+      "asset": "third-party/papers/plos-plot-twist-figure-2.png",
+      "kind": "licensed_paper_reference",
+      "categories": ["time_series", "event_annotation", "heatmap", "panel_alignment"],
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Goedhart J. PlotTwist: A web app for plotting and annotating continuous data. PLOS Biology 2020. https://doi.org/10.1371/journal.pbio.3000581",
+        "change_note": "Unmodified reference copy."
+      },
+      "source": {
+        "article_url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3000581",
+        "asset_url": "https://journals.plos.org/plosbiology/article/figure/image?size=large&id=10.1371/journal.pbio.3000581.g002",
+        "revision": "DOI:10.1371/journal.pbio.3000581",
+        "retrieved_at": "2026-08-16"
+      },
+      "sha256": "ba45cb2d2aa44a38f91e36674a98fdc37ca3f7b7ad953ebf969c8ebb13b2df28",
+      "usage": ["visual_reference_only"]
+    },
+    {
+      "id": "plos_dna_damage_response_figure_1",
+      "asset": "third-party/papers/plos-dna-damage-response-figure-1.png",
+      "kind": "licensed_paper_reference",
+      "categories": ["multi_panel", "schematic", "volcano_plot", "heatmap", "violin_plot", "trend_ci"],
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Kamat A, Tran NT, Sharda M, Sontakke N, Le TBK, Badrinarayanan A. Widespread prevalence of a methylation-dependent switch to activate an essential DNA damage response in bacteria. PLOS Biology 2024. https://doi.org/10.1371/journal.pbio.3002540",
+        "change_note": "Unmodified reference copy."
+      },
+      "source": {
+        "article_url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002540",
+        "asset_url": "https://journals.plos.org/plosbiology/article/figure/image?size=large&id=10.1371/journal.pbio.3002540.g001",
+        "revision": "DOI:10.1371/journal.pbio.3002540",
+        "retrieved_at": "2026-08-16"
+      },
+      "sha256": "710071112795b050fcdb09828ce25438fe767dfc2f39680db3583667976b013c",
+      "usage": ["visual_reference_only"]
+    },
+    {
+      "id": "turing_way_reusable_ml_pipeline",
+      "asset": "third-party/illustrations/turing-way-ml-pipeline.svg",
+      "kind": "licensed_illustration_reference",
+      "categories": ["graphical_abstract", "workflow", "visual_storytelling", "editable_svg"],
+      "rights": {
+        "license_id": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "license_file": "licenses/the-turing-way-CC-BY-4.0.md",
+        "attribution": "Derived from work Copyright (c) The Turing Way Community, https://the-turing-way.netlify.app/; this bundled copy is unmodified.",
+        "change_note": "Unmodified reference copy."
+      },
+      "source": {
+        "source_url": "https://github.com/the-turing-way/the-turing-way/blob/c98a0e6ca47450456cca7c5eedda2d5ee131d1ce/book/figures/machine-learning-reusable-pipeline.svg",
+        "revision": "c98a0e6ca47450456cca7c5eedda2d5ee131d1ce",
+        "retrieved_at": "2026-08-16"
+      },
+      "sha256": "b2d71cfd8de5446b0ffdc63532e7d04838223709c4901ea0570a0e6b930ddff6",
+      "usage": ["visual_reference_only"]
+    },
+    {
+      "id": "drawio_skills_neural_network_compact_template",
+      "asset": "third-party/templates/drawio-skills-neural-network-architecture-compact.yaml",
+      "kind": "licensed_template_reference",
+      "categories": ["architecture", "node_budget", "module_groups", "compact_legend"],
+      "rights": {
+        "license_id": "MIT",
+        "license_url": "https://opensource.org/license/mit/",
+        "license_file": "licenses/drawio-skills-MIT.txt",
+        "attribution": "Copyright (c) 2026 bahayonghang (Li Yonghang)."
+      },
+      "source": {
+        "source_url": "https://github.com/bahayonghang/drawio-skills/blob/27dac02ce3b4901c844aaa623ad64c3d577c3a72/skills/drawio-academic-skills/references/templates/neural-network-architecture-compact.yaml",
+        "revision": "27dac02ce3b4901c844aaa623ad64c3d577c3a72",
+        "retrieved_at": "2026-08-16"
+      },
+      "sha256": "084aef4d1f633f6ef28bcffa89fea466eead847d9817529be6b443c79f65cef4",
+      "usage": ["reference_only", "upstream_format_not_supported_by_figure_package"]
+    },
+    {
+      "id": "drawio_skills_multi_module_compact_template",
+      "asset": "third-party/templates/drawio-skills-multi-module-system-compact.yaml",
+      "kind": "licensed_template_reference",
+      "categories": ["architecture", "module_groups", "semantic_colours", "compact_layout"],
+      "rights": {
+        "license_id": "MIT",
+        "license_url": "https://opensource.org/license/mit/",
+        "license_file": "licenses/drawio-skills-MIT.txt",
+        "attribution": "Copyright (c) 2026 bahayonghang (Li Yonghang)."
+      },
+      "source": {
+        "source_url": "https://github.com/bahayonghang/drawio-skills/blob/27dac02ce3b4901c844aaa623ad64c3d577c3a72/skills/drawio-academic-skills/references/templates/multi-module-system-compact.yaml",
+        "revision": "27dac02ce3b4901c844aaa623ad64c3d577c3a72",
+        "retrieved_at": "2026-08-16"
+      },
+      "sha256": "04823ea69c19de327c9766e940f561a60b9da299f03542b6b411f9b965e29d3e",
+      "usage": ["reference_only", "upstream_format_not_supported_by_figure_package"]
+    }
+  ]
+}

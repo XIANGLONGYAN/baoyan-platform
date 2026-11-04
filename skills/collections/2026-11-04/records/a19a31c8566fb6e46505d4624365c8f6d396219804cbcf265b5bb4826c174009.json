@@ -1,0 +1,64 @@
+{
+  "id": "Pinvou/pinvou-agent@582ab6d8fdf18960e32cc42f65f62995bc44e91a:pinvou3-app/src-tauri/resources/common/skill-marketplace/government-writing/SKILL.md",
+  "repository": "Pinvou/pinvou-agent",
+  "source_url": "https://github.com/Pinvou/pinvou-agent/blob/582ab6d8fdf18960e32cc42f65f62995bc44e91a/pinvou3-app/src-tauri/resources/common/skill-marketplace/government-writing/SKILL.md",
+  "source_path": "pinvou3-app/src-tauri/resources/common/skill-marketplace/government-writing/SKILL.md",
+  "source_commit": "582ab6d8fdf18960e32cc42f65f62995bc44e91a",
+  "retrieved_at": "2026-11-04T15:45:33.885815+00:00",
+  "source_git_blob_sha": "11d485a81affec33c91936e22380ca552c007d49",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2823,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "government-writing",
+  "description": "撰写规范的党政机关公文。当用户要\"写/起草/拟一份 通知 / 意见 / 公文\"时使用。当前内置文种：通知、意见，印发型主件支持办法/规定（法规体例；请示/报告/函可扩展，在 templates/ 增模板）。按《党政机关公文格式》GB/T 9704-2012 套发文字号、主送机关、层级序号、落款与固定话术，结构化内容经 gongwen MCP 渲染为合规 .docx。",
+  "sha256": "fd92d05d6fb0a65fef9c3f4954643a3775ff4b7268d253a72e595a27cb4ef480",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Pinvou/pinvou-agent/582ab6d8fdf1/pinvou3-app/src-tauri/resources/common/skill-marketplace/government-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/skill-marketplace/government-writing/templates/办法.md",
+      "sha256": "70044a49111f22698314047b79403abe2e57d72a407ae72dd7a841da084b146d",
+      "source_git_blob_sha": "0ebd85afe954d43c9b6eb1dd5502b5dd5ee310d9",
+      "source_git_mode": "100644",
+      "bytes": 3700
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/skill-marketplace/government-writing/templates/意见.md",
+      "sha256": "365720115bfb2415b6342d695d66e07e16de129cdeb115cf6c82461bfe883a78",
+      "source_git_blob_sha": "06cd870e8ff2dea86ca0bfab31af1e771ce5513b",
+      "source_git_mode": "100644",
+      "bytes": 2451
+    },
+    {
+      "source_path": "pinvou3-app/src-tauri/resources/common/skill-marketplace/government-writing/templates/通知.md",
+      "sha256": "3b71b8d56123f91e85132c573a689eb424888dd3769525661c4ee0ad2b7711cc",
+      "source_git_blob_sha": "a4dc7c569a6e2499480962c8675e5b1410ea441c",
+      "source_git_mode": "100644",
+      "bytes": 2680
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

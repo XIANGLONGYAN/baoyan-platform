@@ -1,0 +1,59 @@
+{
+  "id": "affaan-m/ECC@b38be6a7f6350964d59328b52f0624e1d1d552d1:skills/master-agreement-generator/SKILL.md",
+  "repository": "affaan-m/ECC",
+  "source_url": "https://github.com/affaan-m/ECC/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/master-agreement-generator/SKILL.md",
+  "source_path": "skills/master-agreement-generator/SKILL.md",
+  "source_commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+  "retrieved_at": "2026-11-04T15:43:54.104324+00:00",
+  "source_git_blob_sha": "d0c933755c3a24a5ddfde5fe615d66114a577b67",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 296914,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "master-agreement-generator",
+  "description": "Generate review drafts of counterparty master agreements from one template plus a JSON spec, with role-selected clauses and a Schedule A workflow limited to the executed agreement's notice authority. Use when you need reproducible drafting and separately reviewed execution preparation.",
+  "sha256": "46f8c847b3fc406929a52c0064214715abb5412ecabb068730e6d4af50f89ac6",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/affaan-m/ECC/b38be6a7f635/skills/master-agreement-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/master-agreement-generator/references/master-template.example.md",
+      "sha256": "165f3a7b8cffd03dbf2bfb52fdf600be3fd1a16d77f3fa91ab7364ff7fa3203b",
+      "source_git_blob_sha": "0768903afd5d7d2adfd727d8da37db56878c46e4",
+      "source_git_mode": "100644",
+      "bytes": 4256
+    },
+    {
+      "source_path": "skills/master-agreement-generator/references/spec.example.json",
+      "sha256": "66046914a2d257721c101cacfc97f1ca5fe001c80fa7befbf46e81dc9473541e",
+      "source_git_blob_sha": "e3a1463ee691facd2c968f304480599224f861b4",
+      "source_git_mode": "100644",
+      "bytes": 460
+    },
+    {
+      "source_path": "skills/master-agreement-generator/scripts/build-agreement.js",
+      "sha256": "6806f46261f3229857f7d9f3402c3712f9222eafebb412e5b9c524b4c13cab94",
+      "source_git_blob_sha": "546cdfe5f868bb2052b6fa2e92e1747351d6f4f6",
+      "source_git_mode": "100755",
+      "bytes": 9597
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

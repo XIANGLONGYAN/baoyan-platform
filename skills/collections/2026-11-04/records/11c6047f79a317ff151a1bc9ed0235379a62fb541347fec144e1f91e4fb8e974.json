@@ -1,0 +1,1019 @@
+{
+  "id": "anthropics/knowledge-work-plugins@d900840716eb262e1feb17c6f4406c9ce0e06bcf:partner-built/zoom-plugin/skills/video-sdk/SKILL.md",
+  "repository": "anthropics/knowledge-work-plugins",
+  "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/d900840716eb262e1feb17c6f4406c9ce0e06bcf/partner-built/zoom-plugin/skills/video-sdk/SKILL.md",
+  "source_path": "partner-built/zoom-plugin/skills/video-sdk/SKILL.md",
+  "source_commit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
+  "retrieved_at": "2026-11-04T15:28:02.555412+00:00",
+  "source_git_blob_sha": "d6b7542ebd76c4850b93843551d9abeda4f770d2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 34687,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:20:48.473217+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "build-zoom-video-sdk-app",
+  "description": "Reference skill for Zoom Video SDK. Use after routing to a custom-session workflow when the user needs full control over the video experience rather than an actual Zoom meeting.",
+  "sha256": "0c2e140223467b3095fbd659bfea811a0116008233860fd9194f13c02685c847",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "partner-built/zoom-plugin/skills/oauth/SKILL.md",
+    "partner-built/zoom-plugin/skills/probe-sdk/SKILL.md",
+    "partner-built/zoom-plugin/skills/video-sdk/android/SKILL.md",
+    "partner-built/zoom-plugin/skills/video-sdk/flutter/SKILL.md",
+    "partner-built/zoom-plugin/skills/video-sdk/ios/SKILL.md",
+    "partner-built/zoom-plugin/skills/video-sdk/linux/SKILL.md",
+    "partner-built/zoom-plugin/skills/video-sdk/macos/SKILL.md",
+    "partner-built/zoom-plugin/skills/video-sdk/react-native/SKILL.md",
+    "partner-built/zoom-plugin/skills/video-sdk/unity/SKILL.md",
+    "partner-built/zoom-plugin/skills/video-sdk/web/SKILL.md",
+    "partner-built/zoom-plugin/skills/video-sdk/windows/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "partner-built/zoom-plugin/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/anthropics/knowledge-work-plugins/d900840716eb/partner-built/zoom-plugin/skills/video-sdk/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "partner-built/zoom-plugin/skills/general/references/community-repos.md",
+      "sha256": "68674b61fb1bc547978e1fba95bdc63615ee8635b1e57e50520d80f43a94b2c4",
+      "source_git_blob_sha": "7499de83f3de9eb0f3dc9458f61c081614010c07",
+      "source_git_mode": "100644",
+      "bytes": 9472
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/general/use-cases/video-sdk-bring-your-own-storage.md",
+      "sha256": "377af482f76e0870976f768edc6b25d9e7d0240ea051ea69a5576fa5e8ae2b6c",
+      "source_git_blob_sha": "22b419ace36b1e81b133d7ab73140b193df6d492",
+      "source_git_mode": "100644",
+      "bytes": 7084
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/RUNBOOK.md",
+      "sha256": "669e1a54885a1cdf01dc79a39e9df0bc4656d0e3d07c9a66f86aff73c730f3de",
+      "source_git_blob_sha": "852c792008107f8baf46dccd0de8a03636a75f1c",
+      "source_git_mode": "100644",
+      "bytes": 2506
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/android/RUNBOOK.md",
+      "sha256": "066b3866c259b516953bf0af8c599a695436302df2fb8b4e4927175edd411afb",
+      "source_git_blob_sha": "4e7dce4906f7dc10d8302fcd2e9dbac9e917b20f",
+      "source_git_mode": "100644",
+      "bytes": 2342
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/android/android.md",
+      "sha256": "6f79d3ac1b5ce5fe9c8a54f086a41da07a1fa78121db7cf0da95d5f9ec466182",
+      "source_git_blob_sha": "23b2dad9b1d1cfd037b52d8f97f405d0059c4151",
+      "source_git_mode": "100644",
+      "bytes": 1235
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/android/concepts/architecture.md",
+      "sha256": "dc2930c0f54bc0d6a9c2e8f3616b1a2adaea259cad350993264094247785eae1",
+      "source_git_blob_sha": "b022223afec6c7a52febb17d66f98ac32a1f075b",
+      "source_git_mode": "100644",
+      "bytes": 590
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/android/concepts/lifecycle-workflow.md",
+      "sha256": "336bb51adfe7d7415b345c153d372303ba0c80be9fcb8316240a015e2c6e8372",
+      "source_git_blob_sha": "9513a11782930819e21ce23f0abf3c7325fa61c4",
+      "source_git_mode": "100644",
+      "bytes": 689
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/android/examples/session-join-pattern.md",
+      "sha256": "eb64c2ec017fbc463e46c6d4a1b2a42108d2ec072210b442c0224af47fd3a709",
+      "source_git_blob_sha": "6470eec717945c544f4974e28e80484b9abe9d06",
+      "source_git_mode": "100644",
+      "bytes": 660
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/android/references/android-reference-map.md",
+      "sha256": "7415b3dd613593601c8466eb7c7de68b46f32adb1e395fc0b453936830d5c1d2",
+      "source_git_blob_sha": "64179b5e22b6e3fc0a1db87435d8878256e67c2d",
+      "source_git_mode": "100644",
+      "bytes": 496
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/android/references/environment-variables.md",
+      "sha256": "e406b7a609f64bb2a7a34ca8d1a5add42f02066aa2b639e72da77f68a7cbe4b6",
+      "source_git_blob_sha": "6c2993897da1d76fd80725b22ef5188698641e46",
+      "source_git_mode": "100644",
+      "bytes": 728
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/android/references/versioning-and-compatibility.md",
+      "sha256": "19dc6584049a2f7672189caf93bbe9bf83aaccbe8ea3a4331123363e43e9f308",
+      "source_git_blob_sha": "71f785f37f77a094500f9f6ba8b63ab61f52980d",
+      "source_git_mode": "100644",
+      "bytes": 680
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/android/scenarios/high-level-scenarios.md",
+      "sha256": "9cfc3a28591c779f8ad9a39524cc61632c6fed15aab1ce59f4f3e7ee5d749790",
+      "source_git_blob_sha": "ce0018c7f588f732da97462b5175b6e6ad5d5d8b",
+      "source_git_mode": "100644",
+      "bytes": 770
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/android/troubleshooting/common-issues.md",
+      "sha256": "9c8c8c01197ee45379b8535954f768a351a6641f6289f50e47d2f0429423348a",
+      "source_git_blob_sha": "79b47ee6a83f6f3bb1fc74ba31aa32dcf5085a7b",
+      "source_git_mode": "100644",
+      "bytes": 630
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/RUNBOOK.md",
+      "sha256": "0397f1a0787c1992a080724b1e8c82d2e122dceb95ccfe604816bb56a0fc4055",
+      "source_git_blob_sha": "ec4f80212d2d8bd1b96b1402370ba17271f284cd",
+      "source_git_mode": "100644",
+      "bytes": 2304
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/concepts/high-level-scenarios.md",
+      "sha256": "88f212218e9894a3195d17bee3345c33291cdea3a952401e06c17b29726d2ce5",
+      "source_git_blob_sha": "bd2d6d923d5743388e6e3ce1ff8ef9f8d7ebe80f",
+      "source_git_mode": "100644",
+      "bytes": 641
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/concepts/lifecycle-workflow.md",
+      "sha256": "f64512afe23bcd4509a7b6aef4073b0f642dd3af97a6e82ba9c8fc9a2bf31706",
+      "source_git_blob_sha": "8e6ac0d828101045dcc5130883ce758617276152",
+      "source_git_mode": "100644",
+      "bytes": 599
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/concepts/sdk-architecture-pattern.md",
+      "sha256": "12bbe7128774d1a115a17e88017d35c6588be51536644c212c2519873709eafd",
+      "source_git_blob_sha": "6b403f901c6ed48a643ce3aaa5475a704ed8ec33",
+      "source_git_mode": "100644",
+      "bytes": 715
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/examples/event-handling-pattern.md",
+      "sha256": "894b4df5d19a1dd22b7fd047b2999446baa90f31543263a077ec3ac48b5315a7",
+      "source_git_blob_sha": "e1ab865ce7d00c4d266e1fd9ae0778f71dda3c89",
+      "source_git_mode": "100644",
+      "bytes": 1108
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/examples/session-join-pattern.md",
+      "sha256": "b41104b773cb6ebdb15b65deede214209cc8321f053c82980207ed30cb47e598",
+      "source_git_blob_sha": "7c4a5c8ad4cfa1a4be790c911a88adbc5cb24783",
+      "source_git_mode": "100644",
+      "bytes": 466
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/examples/setup-guide.md",
+      "sha256": "d691c9f699ec762085c1bf669a0097a146aecce8c3dd04cbf5695ed327baed68",
+      "source_git_blob_sha": "37f2b579f3d046c77f7dd8e0077465c9aa05fc00",
+      "source_git_mode": "100644",
+      "bytes": 2277
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/references/flutter-reference.md",
+      "sha256": "7a7558f517040ed46cc3d9e4024c764bbffca27d474dbf4fa4d2be8e18bbfb17",
+      "source_git_blob_sha": "293815e1016f595061694d86d90327d777f31371",
+      "source_git_mode": "100644",
+      "bytes": 415
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/references/module-map.md",
+      "sha256": "9d2defe200f1b29faf11b888f7ba32141ff3e2fa0afaa58f3d00d31cbba76f11",
+      "source_git_blob_sha": "8cd98f69ddf68f0d87d60e398b0f29b60a33536c",
+      "source_git_mode": "100644",
+      "bytes": 515
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/references/official-sources.md",
+      "sha256": "1f057e7702aae317c535f2503f05b518ed33a6d4b4ba710471f547988be0a364",
+      "source_git_blob_sha": "c80690de75e46d34cc402ced404e9a3417fe68a5",
+      "source_git_mode": "100644",
+      "bytes": 508
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/troubleshooting/common-issues.md",
+      "sha256": "22fb2a2ab815c5ac4ba539beb375375b976a69fbf7fe1cd242fccd52bf2f2f67",
+      "source_git_blob_sha": "9683007dcdbfb5155c80fd4669a1195b7b548094",
+      "source_git_mode": "100644",
+      "bytes": 1940
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/troubleshooting/deprecated-and-contradictions.md",
+      "sha256": "08fc367cfdacb5084c3a38080aa1889e5fa729af55d170dba216dbc688ede379",
+      "source_git_blob_sha": "792c89c63ca2a8368977d1d31a7a0d7ae6fd1907",
+      "source_git_mode": "100644",
+      "bytes": 1058
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/flutter/troubleshooting/version-drift.md",
+      "sha256": "913da111f0c46bac0f192c171bfd09f60e63c2e7e02a0b006f7955e38c026197",
+      "source_git_blob_sha": "4acfdae1872f54f0bb7c3694734646ab27846863",
+      "source_git_mode": "100644",
+      "bytes": 435
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/ios/RUNBOOK.md",
+      "sha256": "6741b8d074662b0e920403f89c84554f0f5c305d054083665be01f4d98b94fc6",
+      "source_git_blob_sha": "fd1611d735648496f2c741226a982a5ad7fe70e6",
+      "source_git_mode": "100644",
+      "bytes": 2322
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/ios/concepts/architecture.md",
+      "sha256": "7751790adf479738076532f40c6f7d9e99649314a2e9035f1cf92126c19c28a5",
+      "source_git_blob_sha": "5a345df54bc83ff72f64743520f3288ea19f116a",
+      "source_git_mode": "100644",
+      "bytes": 487
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/ios/concepts/lifecycle-workflow.md",
+      "sha256": "fa5084bec60a82175e80ea1b375da7537d05a8dba891b4a6cd73e61c48e8b895",
+      "source_git_blob_sha": "b576a15e5b58e39e926c08e4c2af7e445b9a5c93",
+      "source_git_mode": "100644",
+      "bytes": 578
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/ios/examples/session-join-pattern.md",
+      "sha256": "239d1982cb703e05a8be584931a16c2942b1a22632971db004580da1fa5bb455",
+      "source_git_blob_sha": "772bc3513323032ea2175e2334cc88afee4759ef",
+      "source_git_mode": "100644",
+      "bytes": 604
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/ios/ios.md",
+      "sha256": "878eecf15e29b8eb3d17f0919b48098b00baf9b0f9a25135c515e1e025572d30",
+      "source_git_blob_sha": "acf1dd4bff42d39deae0d71612fd474fe5ac810f",
+      "source_git_mode": "100644",
+      "bytes": 986
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/ios/references/environment-variables.md",
+      "sha256": "0b5b61fea306f14c804c14d771a578066d0ea40de7c2610e590f30d644f044b2",
+      "source_git_blob_sha": "e70703eb38ac5543fc75b562f90e69d77d61c121",
+      "source_git_mode": "100644",
+      "bytes": 753
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/ios/references/ios-reference-map.md",
+      "sha256": "87e75c77bcffa27892dc1e7ff4c500659431fd68a6fd93a3afac2e4cc05fabb2",
+      "source_git_blob_sha": "99afeb382ba2eb3ec60743b167bc8ebc4b250636",
+      "source_git_mode": "100644",
+      "bytes": 478
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/ios/references/versioning-and-compatibility.md",
+      "sha256": "f766614d9b388cf26bd64d865f76ae0a696152902b351d8022d7f03bc4d06b3f",
+      "source_git_blob_sha": "b92f2305ef2f84b0c24ef4a8fe61f59d06f1bb5e",
+      "source_git_mode": "100644",
+      "bytes": 643
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/ios/scenarios/high-level-scenarios.md",
+      "sha256": "8aca0a883aa44382f1c798beae10188127921817708fe4322ea3b9352eb6f00e",
+      "source_git_blob_sha": "7a812a92f7a4a229ee7e46986584f467abbaab1b",
+      "source_git_mode": "100644",
+      "bytes": 756
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/ios/troubleshooting/common-issues.md",
+      "sha256": "169b3f8cfb4e67a6aee615490f5781aab1a2b6f6804b2e5d296faca8d0eac6b3",
+      "source_git_blob_sha": "ebdda76c0177ac4254fbf097fbe3e9d54351beca",
+      "source_git_mode": "100644",
+      "bytes": 650
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/RUNBOOK.md",
+      "sha256": "0804fa2939179401bb2a186d79f86e92d64f77c17dba853e25c321f2d7e834fb",
+      "source_git_blob_sha": "7be05460f3527dba53d20c067d0036a0afede751",
+      "source_git_mode": "100644",
+      "bytes": 2282
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/concepts/raw-data-vs-canvas.md",
+      "sha256": "7b21261b8afd22fdf5c8ecfb62b13b8570894ceb769b7b8589f3503b1e687a9a",
+      "source_git_blob_sha": "424d81b594805cd89451a06917724ee67bd4459e",
+      "source_git_mode": "100644",
+      "bytes": 17200
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/concepts/sdk-architecture-pattern.md",
+      "sha256": "fc82b1b7cb7775f69b8b5012c6678f3ebcca91985539f4eb463aacdc6eca42f6",
+      "source_git_blob_sha": "5657dc17d9118a93803e6f5ddfbe65efef992dc4",
+      "source_git_mode": "100644",
+      "bytes": 15251
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/concepts/singleton-hierarchy.md",
+      "sha256": "5bc37ea0b31311e2e6b06d6711d78d25f1873241f9b29cf742c2ca4e3d1fa192",
+      "source_git_blob_sha": "263e6002ee6b34503993bef5dc484381884ba618",
+      "source_git_mode": "100644",
+      "bytes": 15367
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/examples/chat.md",
+      "sha256": "f3e8c43312fde429bbf69ea631de64c42b50949f4f35d77ff57f0fec088fc37d",
+      "source_git_blob_sha": "bd81f4a7631d30d477535954ce77be10f2255ef0",
+      "source_git_mode": "100644",
+      "bytes": 215
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/examples/cloud-recording.md",
+      "sha256": "6d42769e1994ad7597dd26e4506355d40edbdaab35df4a9a1d6b2bcd6334a99a",
+      "source_git_blob_sha": "e78adc50d646d220375dc6d8b97608483b5589bc",
+      "source_git_mode": "100644",
+      "bytes": 395
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/examples/command-channel.md",
+      "sha256": "00a1c11ec6492496370cdd12f74a16be2411b6c315b21020f1f45f6294c85a17",
+      "source_git_blob_sha": "11ec4496d1460410c1e951944b0d493cb73c3075",
+      "source_git_mode": "100644",
+      "bytes": 9973
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/examples/live-streaming.md",
+      "sha256": "2b1444ab5fae9d72148fadc23bba90dde6367658207a5726b99deb7a306580f5",
+      "source_git_blob_sha": "310d5e8941d0cfe59e96e85a85f321bd0f7773fc",
+      "source_git_mode": "100644",
+      "bytes": 234
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/examples/qt-gtk-integration.md",
+      "sha256": "37fc9433b9a29b2f1348479f7faef5fe4bf8bb22ba936e7c19604ee5f9f79bca",
+      "source_git_blob_sha": "00a3547691d1a6399b7a72632b6472aae929031a",
+      "source_git_mode": "100644",
+      "bytes": 261
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/examples/raw-audio-capture.md",
+      "sha256": "693c846f13c67061fcfed16350462a28416e656fba6cddfb0fa60acaeef4c0ce",
+      "source_git_blob_sha": "95d5106bb47d4dbe1608f10073eb5f39d7bdc862",
+      "source_git_mode": "100644",
+      "bytes": 215
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/examples/raw-video-capture.md",
+      "sha256": "82303b33736752232c4606e7478f1f35818f399fd63b1fed93aea7504f0feca0",
+      "source_git_blob_sha": "93bc000f6c177a23bb8e09ed75d13777b5cada19",
+      "source_git_mode": "100644",
+      "bytes": 251
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/examples/session-join-pattern.md",
+      "sha256": "2dc41f83beea9bb18d3096c35321d014b9b6ecc6ff4d4d27d13a4d9776a36088",
+      "source_git_blob_sha": "1a2e7f28dabf62585fe28a5b892bcc3efcd54ed3",
+      "source_git_mode": "100644",
+      "bytes": 21957
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/examples/transcription.md",
+      "sha256": "61196ce611f5f6ad4902e2aee58e792d8fcd15acf5dc5f12d27d907a24c2428a",
+      "source_git_blob_sha": "436999b18b27a3aa0cbaf51346da27f04b2fea0f",
+      "source_git_mode": "100644",
+      "bytes": 255
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/examples/virtual-audio-video.md",
+      "sha256": "49f592617a085166f057e988b8160074bfaa2ba66d76012ec27d09ded0e08253",
+      "source_git_blob_sha": "4841846730507a42411b61d42f030c3fa33fc226",
+      "source_git_mode": "100644",
+      "bytes": 279
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/linux.md",
+      "sha256": "d434a1b425fd3e7801ee723551b65ddbbb42bf8c1aaab70660dab6bb41311a44",
+      "source_git_blob_sha": "592036d0ca6e116b7782d85a1752d07b525009ac",
+      "source_git_mode": "100644",
+      "bytes": 26405
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/references/linux-reference.md",
+      "sha256": "f680935ebd9b7971730c7ff09e5fcdcf5c2d348094cd3b88fc674ece463c9b98",
+      "source_git_blob_sha": "3d901c0329a9b6e3777e65044630b2d049305543",
+      "source_git_mode": "100644",
+      "bytes": 27480
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/troubleshooting/build-errors.md",
+      "sha256": "61d885503a8ce1291ffdcfc4b0478c1fd0269d4e995adc4157ff82c274e4d0ef",
+      "source_git_blob_sha": "616c87395b2ab43f85b3dc7afd21bd16cf37ab87",
+      "source_git_mode": "100644",
+      "bytes": 2074
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/troubleshooting/common-issues.md",
+      "sha256": "bb826fb8f92d3d23e004dce6fc18f81d334403e4e1f5c600353d3cc5d2bf216e",
+      "source_git_blob_sha": "ffdd644a368e0c5f709c286602b99fc92f4ce9f4",
+      "source_git_mode": "100644",
+      "bytes": 5435
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/troubleshooting/pulseaudio-setup.md",
+      "sha256": "0d849e72c09c873e2eedcb3c3129ac1e807e3f066e8306a19e3d73a7d0b1d1b3",
+      "source_git_blob_sha": "87f9df6aec1d4496e9133fe3071935deecfd0ba3",
+      "source_git_mode": "100644",
+      "bytes": 1782
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/linux/troubleshooting/qt-dependencies.md",
+      "sha256": "2dee655b687dc331d949876ef9d4c8c57072824a89dbb5ebad65d6c9117f97db",
+      "source_git_blob_sha": "a88ee9dfe7f18403d770553d96d3bd8334c02876",
+      "source_git_mode": "100644",
+      "bytes": 1986
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/macos/RUNBOOK.md",
+      "sha256": "5eab4066150920bd177e6f427e9e573cb5589f037b94990f9e1b7dab94febd96",
+      "source_git_blob_sha": "2cc4a51cc47296997b5425cfaeae0b2c9f6250e3",
+      "source_git_mode": "100644",
+      "bytes": 2334
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/macos/concepts/architecture.md",
+      "sha256": "3a0eace83d056d546efe143992700cb7c0e62d973adda1c68d72c54ae5cac72d",
+      "source_git_blob_sha": "9e5f462c6b2a6ea301b194749114596ad8ab0217",
+      "source_git_mode": "100644",
+      "bytes": 480
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/macos/concepts/lifecycle-workflow.md",
+      "sha256": "cbc6faafe381797c7b016ecbbed150257ab48d0c7193ac1f25791390d74418a2",
+      "source_git_blob_sha": "28e786133c0eeb7ee16f07de60c92c54939f8609",
+      "source_git_mode": "100644",
+      "bytes": 586
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/macos/examples/session-join-pattern.md",
+      "sha256": "d4de1c7e9fca4f0354bf138f8075cf3cc49d13b761a775d0879c28475cd2ccd1",
+      "source_git_blob_sha": "5a604658e037187c23e802ca1407fe491784bf3d",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/macos/macos.md",
+      "sha256": "41a57f9b9f65ca59f53019a7bc5e8ec82e28ee50a9b40d60e8a66570e7a77f89",
+      "source_git_blob_sha": "afa852cc51c9a9ab38892b207fa8fdb5886ff786",
+      "source_git_mode": "100644",
+      "bytes": 987
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/macos/references/environment-variables.md",
+      "sha256": "60b5fc0c33d5cc397fd081b9d249151a8e097d7c667abe4c077b8343d3d5bb21",
+      "source_git_blob_sha": "a37dcda000c6a1af608a3e1caa648b8da3a4a896",
+      "source_git_mode": "100644",
+      "bytes": 733
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/macos/references/macos-reference-map.md",
+      "sha256": "5087598a515d477e48f9e3561b27ada6a48e5e01ef828965ec89eef27398dea1",
+      "source_git_blob_sha": "df2910924b1e0e381318f6feef9eea0fd731164c",
+      "source_git_mode": "100644",
+      "bytes": 458
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/macos/references/versioning-and-compatibility.md",
+      "sha256": "ef4ac35f5f6174beb659aa314e53523103a3151c0eff79955bd9acb8a7690a39",
+      "source_git_blob_sha": "0a044da0260dec17f1838d47a7a6a8abb92f9c6b",
+      "source_git_mode": "100644",
+      "bytes": 647
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/macos/scenarios/high-level-scenarios.md",
+      "sha256": "9369edf43e5cd7f945e9a89a0e990529b5d49ac5727c2f7fe830fa09c4375984",
+      "source_git_blob_sha": "69468d663aacb04c632a7deff3e94a6ff3cf127a",
+      "source_git_mode": "100644",
+      "bytes": 791
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/macos/troubleshooting/common-issues.md",
+      "sha256": "4652ff2e51420ec84b832a2da2bea2615b31bc8efb4a5b4048abfca6c6cae2b3",
+      "source_git_blob_sha": "3ff14df7773c3bfc607b021b82b8ece1f968b9db",
+      "source_git_mode": "100644",
+      "bytes": 587
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/RUNBOOK.md",
+      "sha256": "612a475956dd487481842a5ed77b46f1a26c91b73a177e6b66125b2071e3eec6",
+      "source_git_blob_sha": "eda4b971fc22eb594efb2a888afc75340de6ef52",
+      "source_git_mode": "100644",
+      "bytes": 2332
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/concepts/high-level-scenarios.md",
+      "sha256": "f7e40334b7c32de9762937dc294866d00eb8153ae299521276fb659e04e530ea",
+      "source_git_blob_sha": "3adac3cbf649daa8bebbbaf0216a44cb45a28773",
+      "source_git_mode": "100644",
+      "bytes": 629
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/concepts/lifecycle-workflow.md",
+      "sha256": "ba18476e42b05ad3b859a72ad084947ee74f43bac9a228a536e172166227ac9b",
+      "source_git_blob_sha": "52b0b2ef5a71d1689ad501c5c1d6a7a60bb2eacc",
+      "source_git_mode": "100644",
+      "bytes": 498
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/concepts/sdk-architecture-pattern.md",
+      "sha256": "b7321a9a7eaa1801b01df904bb719400d1878204440be499fe88c0e79f73726e",
+      "source_git_blob_sha": "633932ef2a14260e35de4c83aff8e054c0bc49ee",
+      "source_git_mode": "100644",
+      "bytes": 670
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/examples/event-handling-pattern.md",
+      "sha256": "88e49e973a419d057bc4a821728bec916550cf5ab64f1027e7c25b3ea2f97b16",
+      "source_git_blob_sha": "1f3a106482b6e9a928dcc73104326aa2f57a45f8",
+      "source_git_mode": "100644",
+      "bytes": 866
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/examples/session-join-pattern.md",
+      "sha256": "a6cc62703eeed29fbacd3d107ea6fba0e4d608981c7e1b3bd8f2b65233e3a66b",
+      "source_git_blob_sha": "05e1f777e68d6250cd5c05774e46dc8afc5c2984",
+      "source_git_mode": "100644",
+      "bytes": 422
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/examples/setup-guide.md",
+      "sha256": "13b4cc9fbf7b2e1d2fe592c81b03a0d85986da8b370cf5a39c973e85caef2b77",
+      "source_git_blob_sha": "7a1495a75c53a279c6d565706037d3dff564e177",
+      "source_git_mode": "100644",
+      "bytes": 1656
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/references/module-map.md",
+      "sha256": "b21cbf6ad9061590e363c1a2117c20fac11c2b48d8112a39357428cc0525d88b",
+      "source_git_blob_sha": "8f293599db1c6fd2fc2da6702eacca3da6a05f98",
+      "source_git_mode": "100644",
+      "bytes": 459
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/references/official-sources.md",
+      "sha256": "8b004e37691325677cf5afc5abc80e47ef4dd50aef9a6e25eab7912475bd644e",
+      "source_git_blob_sha": "9af3fa3f972c11a586e444bb373af1f50836f21f",
+      "source_git_mode": "100644",
+      "bytes": 515
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/references/react-native-reference.md",
+      "sha256": "640ad855940a27a1b456a9555dbfb796851614293e9737fed433ce7454b28a75",
+      "source_git_blob_sha": "ce8b390d4381ce118322387d29a26dbac5522194",
+      "source_git_mode": "100644",
+      "bytes": 667
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/troubleshooting/common-issues.md",
+      "sha256": "7e466079d7d0ce4968fd8004c86ac167ad3a0e4f7781ee237c021139b7a73784",
+      "source_git_blob_sha": "5b8aa192a6329923391fe44f8d739d793b02697e",
+      "source_git_mode": "100644",
+      "bytes": 1738
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/troubleshooting/deprecated-and-contradictions.md",
+      "sha256": "d9644f5632987e9e2a6f45e9a91623eac7d2932307dbf96a5a5bf87635d8be59",
+      "source_git_blob_sha": "75275a5eb0450d951ad26d94c18c61db437cc0cf",
+      "source_git_mode": "100644",
+      "bytes": 1455
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/react-native/troubleshooting/version-drift.md",
+      "sha256": "deda7cd43d31df1fb2af9c41af17dac41ba5c00aef08062ed7d5b33126c14e5c",
+      "source_git_blob_sha": "74ba2fc8317fbd283ecfe5cd30c9e478be66394f",
+      "source_git_mode": "100644",
+      "bytes": 419
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/references/authorization.md",
+      "sha256": "6653d39d33af82659b2acfe8b5a04ce228871b4c841380f42607d1e122998607",
+      "source_git_blob_sha": "5b9bcb3fdfc01f9d3a319747dc52551066bbfa5b",
+      "source_git_mode": "100644",
+      "bytes": 4024
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/references/environment-variables.md",
+      "sha256": "f44985c31101f2db526b286c4e2bea168a3fe1542dd10465981cfd28ecd114a2",
+      "source_git_blob_sha": "4d25c6ff1a1887f006cabb9f5236194776eee92a",
+      "source_git_mode": "100644",
+      "bytes": 1325
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/references/forum-top-questions.md",
+      "sha256": "d763422e04d58fa0aa147dd269d791dad7543e8661278bda44688372a06b1970",
+      "source_git_blob_sha": "298d7c75d841d52b5d8da73d1db6303ece6a083c",
+      "source_git_mode": "100644",
+      "bytes": 1924
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/references/licensing-and-entitlements.md",
+      "sha256": "45a4e858fe0cd620496f15271c4a66bd77b9eb2220fa494ad9228e5babfb9197",
+      "source_git_blob_sha": "91c92a81b40cb01bff59577097ebf207763e5d68",
+      "source_git_mode": "100644",
+      "bytes": 760
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/references/session-lifecycle.md",
+      "sha256": "70f56db3183e0d3e9096176953adc9ee0b445114fe9a6cc0dc96f42e0217fbf1",
+      "source_git_blob_sha": "891c062c4d61f2b81d15f9d9147b8e1c9b672ca4",
+      "source_git_mode": "100644",
+      "bytes": 959
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/references/token-contract-test-spec.md",
+      "sha256": "d8c107dbe1105ca97120c4cb2104478c13473137aa9cd12492086cfd4e48db4a",
+      "source_git_blob_sha": "55921c52829ccbf49cebf3e4d75e36fedaed1388",
+      "source_git_mode": "100644",
+      "bytes": 1606
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/references/triage-intake.md",
+      "sha256": "222501a8016344bc135b30b5aad27f521ce7dc8769b563ed7d84060969043c23",
+      "source_git_blob_sha": "b4d532167e8c0dce006ff66313ce3010ae9e8a84",
+      "source_git_mode": "100644",
+      "bytes": 1226
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/references/troubleshooting.md",
+      "sha256": "dd4fe494d0336d4c2672f2b168795ac23a3ef51011bfc9ba8cec0d85fd2d8b2a",
+      "source_git_blob_sha": "d43f75ce77ecc3d9674389382f5e9a581b0816de",
+      "source_git_mode": "100644",
+      "bytes": 1847
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/references/ui-toolkit.md",
+      "sha256": "d86a8becd71c450a2d51868fe64e9714d32eed6d3f3df55385634d06589958bf",
+      "source_git_blob_sha": "1a3d8f07600156661025d665e1b373c3228b802e",
+      "source_git_mode": "100644",
+      "bytes": 5727
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/unity/RUNBOOK.md",
+      "sha256": "84dfdcf66fc43fd880d473f96ea8c98cee41e2a6005b0b2b350b43222184d0cb",
+      "source_git_blob_sha": "4301886d20b29a1b1ed5f4471a28a43c79b7243e",
+      "source_git_mode": "100644",
+      "bytes": 2330
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/unity/concepts/architecture.md",
+      "sha256": "121b917625d5de6d997b3c77cf18171d07ae5da3621cd60b61c6c5f3831fcf17",
+      "source_git_blob_sha": "48f6d1011aaecf361c2066f1fcd1924045cce9a8",
+      "source_git_mode": "100644",
+      "bytes": 535
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/unity/concepts/lifecycle-workflow.md",
+      "sha256": "a5998592e50cd48eaf0da6ab7294aa49a2a56badec2d2aa448fc2967897d4624",
+      "source_git_blob_sha": "7310e742d10fa416db52aaeb9c39690396e14f13",
+      "source_git_mode": "100644",
+      "bytes": 639
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/unity/examples/session-join-pattern.md",
+      "sha256": "e614d485d2ca052cb966a4a3fc3e15482ca4f2ddcb9787da9818e5d85cdb1568",
+      "source_git_blob_sha": "d0c5f76668980073e1808d20eb17a7e6f7199130",
+      "source_git_mode": "100644",
+      "bytes": 546
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/unity/references/environment-variables.md",
+      "sha256": "5f6448bbb09b9921c8b443130ca28a0e702f380d4c89d879dedbac921bbf57d8",
+      "source_git_blob_sha": "aed4f384678c633985d1791bc38badc6b177cfed",
+      "source_git_mode": "100644",
+      "bytes": 739
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/unity/references/unity-reference-map.md",
+      "sha256": "aacafe2bbe64f8550b473c1f70ec6ea963666c8313af3fadc2c294bacd54b825",
+      "source_git_blob_sha": "5025bef311a03d47b45f0437ff038b14a8108a19",
+      "source_git_mode": "100644",
+      "bytes": 465
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/unity/references/versioning-and-compatibility.md",
+      "sha256": "49d2bbabc1577e4a677b066fc52dc96ec8e75c46607eea50c45c9500e14c4680",
+      "source_git_blob_sha": "603296987040dfd1037e10303fca523e76d91e00",
+      "source_git_mode": "100644",
+      "bytes": 649
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/unity/scenarios/high-level-scenarios.md",
+      "sha256": "77cafaf3533b3b0779fd2778ebd8952a5ce275ebc18939d4be5b1ce579de2873",
+      "source_git_blob_sha": "bf4b0c5da9d7b9c37f76be59f44789f9332ac0a4",
+      "source_git_mode": "100644",
+      "bytes": 792
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/unity/troubleshooting/common-issues.md",
+      "sha256": "5143a818adeabcf3a7ad2acc822be885d3e0d7adce8b3f71ef0fe4d935418945",
+      "source_git_blob_sha": "5660dde1f7358e0e21afb40d32b10bcd2ebd1b89",
+      "source_git_mode": "100644",
+      "bytes": 646
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/unity/unity.md",
+      "sha256": "76cc3ce06588d55be2afd5089bd5de42b8c2a5a7452038b3cc262da5d54544f0",
+      "source_git_blob_sha": "86205a5de8b164c3da0ade7e55f34ff67fb6bf5c",
+      "source_git_mode": "100644",
+      "bytes": 1039
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/RUNBOOK.md",
+      "sha256": "efbde82fa5dfeedde1592c42c9e2bdda23808428435abceb53ac2a18c26903bb",
+      "source_git_blob_sha": "659e5f393e8e5f6419ab784b91d2712f1e04a78d",
+      "source_git_mode": "100644",
+      "bytes": 2513
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/concepts/sdk-architecture-pattern.md",
+      "sha256": "64f3fd4c20be140072b5c4f9bb5a3e1c8d155d90486c7bafe49f2cd8ce6af1aa",
+      "source_git_blob_sha": "fa994a2abb70d51e7730504d01e045c2bf2b7d12",
+      "source_git_mode": "100644",
+      "bytes": 8547
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/concepts/singleton-hierarchy.md",
+      "sha256": "f06cbfbc2f4e872768e26fe4ae74c8aabb62a14c41e7c02470a3c1ce7484753e",
+      "source_git_blob_sha": "8ba3dd9acd869a97878ea6d1175d3b74ea7acd41",
+      "source_git_mode": "100644",
+      "bytes": 19327
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/examples/chat.md",
+      "sha256": "053ed32fe062376fa26640bd403e45e2d10c6cae7640ad3fb6e9f74ccdcb9c66",
+      "source_git_blob_sha": "52ca38f3019246e4a3e89c0183b27eef36c6f4f9",
+      "source_git_mode": "100644",
+      "bytes": 12278
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/examples/command-channel.md",
+      "sha256": "7c6193683c670545a70882d449d8df3c24f75cffb980ef2ad485ffba8935b47f",
+      "source_git_blob_sha": "8fdd5223608dc95357a531748887180d0a9106e5",
+      "source_git_mode": "100644",
+      "bytes": 7320
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/examples/event-handling.md",
+      "sha256": "f70c0d44924f7abf54897b673528222fd48fb166bce48fe201fe78fef1959256",
+      "source_git_blob_sha": "757d7ca6bc2b846ff2d593c881efc4daf2fd7a97",
+      "source_git_mode": "100644",
+      "bytes": 14408
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/examples/framework-integrations.md",
+      "sha256": "c5c04d855abe5f8a8bf220f327418d5bf1c0f9375adc12cec76eb03a492f87ce",
+      "source_git_blob_sha": "68907aa6045c8e461015b0c8cc7f760d587c959f",
+      "source_git_mode": "100644",
+      "bytes": 11097
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/examples/react-hooks.md",
+      "sha256": "0de01ebec5b64041a442fa4c0ab4d497f4da7b4f570cfcbab316f57e9d0b87b5",
+      "source_git_blob_sha": "f89ae97f9fdead3c8d85d303edd484d8a669400e",
+      "source_git_mode": "100644",
+      "bytes": 10048
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/examples/recording.md",
+      "sha256": "065222bec063182b583ccb1a72ffdf2827737aac013f8775d5278b14b79afc5a",
+      "source_git_blob_sha": "9881b1f538779fb4457e5a4c1f56e10c21396cd7",
+      "source_git_mode": "100644",
+      "bytes": 10599
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/examples/screen-share.md",
+      "sha256": "c9aea0ddad1f03143f0bac735ca3043f5a152448ed89931d598cf81b0664f8dd",
+      "source_git_blob_sha": "c19bcdb7b9c289fe8e769c7565fed3b6a95f6212",
+      "source_git_mode": "100644",
+      "bytes": 12349
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/examples/session-join-pattern.md",
+      "sha256": "e03dd402a7722b9bea34bfe4aa847124387acf7dd9941aac520a801e7da79bef",
+      "source_git_blob_sha": "13f8aaf47789abceca1f082868bce536b2a206a1",
+      "source_git_mode": "100644",
+      "bytes": 10441
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/examples/transcription.md",
+      "sha256": "fce8331c38110e1facccdbd0dbe1a1ea684f6467bffc14b43db47313e1f21c19",
+      "source_git_blob_sha": "08c1a6d38a1f5b1ab75be554a7e18617d0407804",
+      "source_git_mode": "100644",
+      "bytes": 14219
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/examples/video-rendering.md",
+      "sha256": "1b0b337fae242d6b906ab3d83a43670513f0befc98288f097efb9f24a194efe7",
+      "source_git_blob_sha": "9c972306b903f13484cbcfccfc6e963eacbc962e",
+      "source_git_mode": "100644",
+      "bytes": 10229
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/references/events-reference.md",
+      "sha256": "aea82256cbb3f2649cd486d2c5bd3bd62315601605ed25b697c3d99b33e176ff",
+      "source_git_blob_sha": "1b91722adba95e0a00e06f6042f78dabf356a6d4",
+      "source_git_mode": "100644",
+      "bytes": 13158
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/references/web-reference.md",
+      "sha256": "7ecc16827d0f29cf57bd5566492c2ca991cc9d4eb9e6d03dee4b8283e6fac03d",
+      "source_git_blob_sha": "e1c27a3d51db526366558186c7a1c15c6ca16b46",
+      "source_git_mode": "100644",
+      "bytes": 15916
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/references/web.md",
+      "sha256": "6d9271b57719d9f4433f55a6aa82a5b13dd7bdc32eae9673a241957166d5c5b4",
+      "source_git_blob_sha": "e3a6e548c2220734c39bc53c6f8d079dea4514e0",
+      "source_git_mode": "100644",
+      "bytes": 26780
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/web/troubleshooting/common-issues.md",
+      "sha256": "981a3e0c0c70ec87dd3e4fc53d2c8a3cc408aa66f56e829c856b061ebe00f31c",
+      "source_git_blob_sha": "937a89349455428a94cda0e9142f6d2884e3c3b9",
+      "source_git_mode": "100644",
+      "bytes": 11213
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/RUNBOOK.md",
+      "sha256": "3372f0d550406ba5a3423c9d98b7af9ca27f2ae5667813922c010b79cc2b63ee",
+      "source_git_blob_sha": "adbc167d4dd9af25f51c35f505f330d31cb5b196",
+      "source_git_mode": "100644",
+      "bytes": 2294
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/concepts/canvas-vs-raw-data.md",
+      "sha256": "5ec8a7950352799becbdc084dbb3f6eb9d3c645cf2bf151c8d2cdebe9d4af6c4",
+      "source_git_blob_sha": "8db88da781e50874c6c26d9111879efe19ab33e8",
+      "source_git_mode": "100644",
+      "bytes": 10350
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/concepts/sdk-architecture-pattern.md",
+      "sha256": "f745a10005eb1f1f49420e8d9aad450a1df69bbcae38037f16228c4169b32fd0",
+      "source_git_blob_sha": "0e0dfb69527a21fbcfd1083bade01a78ad855880",
+      "source_git_mode": "100644",
+      "bytes": 8797
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/concepts/singleton-hierarchy.md",
+      "sha256": "7fe53face3c5476992992a7dd4891735b6baaa9d50a6b4c94f63c4889b1c6244",
+      "source_git_blob_sha": "d4d827289f745ffbd9e48e89293c2d7bb1dd8526",
+      "source_git_mode": "100644",
+      "bytes": 22703
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/cloud-recording.md",
+      "sha256": "8a5f8c9d235849079d5bfcd5b6a8b26d4ad0e181b404f5ffae2b5b55290844ca",
+      "source_git_blob_sha": "933602689c0e8371721033945d0a38fb78a10a1b",
+      "source_git_mode": "100644",
+      "bytes": 9140
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/command-channel.md",
+      "sha256": "083714a04ea303fe1feedb7fbc8926ce0ef55f15d6f104828692e70c5a16ee42",
+      "source_git_blob_sha": "fb1195bb7b1d2a72c2b7f3f5ee602a1965931b71",
+      "source_git_mode": "100644",
+      "bytes": 9161
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/dotnet-winforms/README.md",
+      "sha256": "a42afd4081b7ea620a193589377b6d7a174c84f9bf35703e8562cad05486c3bf",
+      "source_git_blob_sha": "060a8a60e3bdb0e9904e2938dd752a385a41bd9f",
+      "source_git_mode": "100644",
+      "bytes": 38936
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/raw-audio-capture.md",
+      "sha256": "bfd742a321aead45bf1f090694cf06f8522bbdc064b32787e4624c5d3ddcdc6e",
+      "source_git_blob_sha": "a72572cddbfb235637a396c7498b74548750afb8",
+      "source_git_mode": "100644",
+      "bytes": 7390
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/raw-video-capture.md",
+      "sha256": "d0407bfd3f9fbb1aed772cab3e586caf03b31f29615d0db2c6be702cc5ed3b7c",
+      "source_git_blob_sha": "d71c2dc829390f54108274b57f8d5888c8d856a4",
+      "source_git_mode": "100644",
+      "bytes": 13357
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/screen-share-subscription.md",
+      "sha256": "52df2827c3853ee5267c1fa6e17bba8bd84cb863c7c523dcc4289c51a3914a6e",
+      "source_git_blob_sha": "c86cebc5aa58408912a0e5737be6441d4373354b",
+      "source_git_mode": "100644",
+      "bytes": 18837
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/send-raw-audio.md",
+      "sha256": "d3f05f97bcb7b461aec21ab2137bd714e9bd447f117c700a05eddf56c19a54dc",
+      "source_git_blob_sha": "083132af9fe53c87a44b527d6bee7e308b3accfa",
+      "source_git_mode": "100644",
+      "bytes": 9312
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/send-raw-video.md",
+      "sha256": "6311871dc5a4097dbfd46733a16db552001f5ccdb756ca917a497e769bd1cc75",
+      "source_git_blob_sha": "bde034e2432fa0846411eeca2a196f0895d0716b",
+      "source_git_mode": "100644",
+      "bytes": 10923
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/session-join-pattern.md",
+      "sha256": "89387e08d428b7c998446c8104b09351ec6e93222778f74af03bfdd88e6d294f",
+      "source_git_blob_sha": "e9aae1ff3277abfd36da3ca4355295dc75610215",
+      "source_git_mode": "100644",
+      "bytes": 18188
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/transcription.md",
+      "sha256": "e059eb1cb13e7754108519b7347f261bf4083065058b44ceaf878cb8eecb3bcf",
+      "source_git_blob_sha": "e24421b4c06eaf5a7a51cf8e73c9c08cc86bc124",
+      "source_git_mode": "100644",
+      "bytes": 11941
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/examples/video-rendering.md",
+      "sha256": "f47e8d4bee39f00099d71d319ca9b060bbd02f2a1e113dd5e42f89a8f83140ee",
+      "source_git_blob_sha": "c849a5da0c9b8c98fca399b761b42f22fab43f12",
+      "source_git_mode": "100644",
+      "bytes": 13665
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/references/delegate-methods.md",
+      "sha256": "f5f5ed743f8d06f0f9551d860ac2b35eeff5f5dc8a5ee7aadc1a8353921ea039",
+      "source_git_blob_sha": "3f2df854f68f484d75e6b5ccfa2ad409f69f344b",
+      "source_git_mode": "100644",
+      "bytes": 32875
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/references/samples.md",
+      "sha256": "59a68f992841f2f139de18acc0a9b501cf940730102e1917a328e6b26cadd843",
+      "source_git_blob_sha": "236b2aaa86cd81deb8ddc54ecbc631df296a5d48",
+      "source_git_mode": "100644",
+      "bytes": 7867
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/references/windows-reference.md",
+      "sha256": "b08d370294c187f09ed08a25ef37bdc24b3e0b14fe12ef60e8a4388ffef1b305",
+      "source_git_blob_sha": "910c95a1074554df57919fdc0c0387fd0a4872b2",
+      "source_git_mode": "100644",
+      "bytes": 43706
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/troubleshooting/build-errors.md",
+      "sha256": "438fdd4fa786b27a245213dab639f4cbb1d25013c496e03b0df2bb22613403a9",
+      "source_git_blob_sha": "3ed96007a7da34a4b7e01a86ed5acc0593a2add1",
+      "source_git_mode": "100644",
+      "bytes": 6112
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/troubleshooting/common-issues.md",
+      "sha256": "7ba9516690a144035ac3b74c6a4d3cc6df6cfe83dceb3bb5f1ca480323253d04",
+      "source_git_blob_sha": "7ec336fa12bf888733997e950562c1048fc2fe8c",
+      "source_git_mode": "100644",
+      "bytes": 7382
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/troubleshooting/windows-message-loop.md",
+      "sha256": "d3f13178427876580c42c089205f2f017731987b2405a9e69b9f3d4f31b342fd",
+      "source_git_blob_sha": "7110b0caf4c71404f6e5a30366972cf55fa725e1",
+      "source_git_mode": "100644",
+      "bytes": 7100
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/video-sdk/windows/windows.md",
+      "sha256": "fe6a62a6dc330842001fe2fd1e23e3e6442d3d569d85ef3a870b6c81421ac2a9",
+      "source_git_blob_sha": "396253717b7785a4843a5c4f2c9e4d9309afdf2e",
+      "source_git_mode": "100644",
+      "bytes": 1964
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

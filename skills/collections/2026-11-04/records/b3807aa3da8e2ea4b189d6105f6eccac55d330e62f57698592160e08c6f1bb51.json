@@ -1,0 +1,62 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/clawhub/knowledge/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/clawhub/knowledge/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/knowledge/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:42:42.182572+00:00",
+  "source_git_blob_sha": "e01c2ca1ca273e17d2105d7fb53fa5fe92a27c6c",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge",
+  "description": "本地知识库集成 - 文档检索、投喂、双轨模式切换",
+  "sha256": "6b67c40444c844c3a96ac3db8fc26a89d33f4184fe6a21016d7c6e573e2bfb83",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/clawhub/knowledge/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/knowledge/_meta.json",
+      "sha256": "c11b819b5b5533a6993ea3f7f2ab9d82821a3c15e78370f0711585d3ca5977b7",
+      "source_git_blob_sha": "9f1f1c8bd00d0840ec04f9cb84bf67009774936d",
+      "source_git_mode": "100755",
+      "bytes": 128
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/knowledge/openclaw_skill.py",
+      "sha256": "f9225f76eca829a2778227c865b1de43e6b16a6b3707b22595ebde63209b5a26",
+      "source_git_blob_sha": "101ad2df654159c3b6378ef6b2657e9b7c9d2ce6",
+      "source_git_mode": "100755",
+      "bytes": 7891
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/knowledge/skill-card.md",
+      "sha256": "94829829969b96151e4ec8e838bc354a37d6d833ab966ab38160de087145f9e6",
+      "source_git_blob_sha": "445576a8a44458df43495b5f4e2005a07b10a665",
+      "source_git_mode": "100755",
+      "bytes": 2279
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,60 @@
+{
+  "id": "digoal/skills@ea5e09f18df4842f9aaf42c9596ae26a70d0e81a:postgresql/pg-sql-tuning-advisor/SKILL.md",
+  "repository": "digoal/skills",
+  "source_url": "https://github.com/digoal/skills/blob/ea5e09f18df4842f9aaf42c9596ae26a70d0e81a/postgresql/pg-sql-tuning-advisor/SKILL.md",
+  "source_path": "postgresql/pg-sql-tuning-advisor/SKILL.md",
+  "source_commit": "ea5e09f18df4842f9aaf42c9596ae26a70d0e81a",
+  "retrieved_at": "2026-11-04T15:50:52.269689+00:00",
+  "source_git_blob_sha": "241a69fc0f6abfd2c7e87a39aa4ebfb5fbd9b6dc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 41,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pg-sql-tuning-advisor",
+  "description": "以 PostgreSQL DBA 专家视角，给定一条 SQL 及目标实例的连接串/用户名密码，连接实例分析执行计划（EXPLAIN / EXPLAIN ANALYZE），结合表定义、索引定义、约束、统计信息（pg_stats）与相关 GUC 参数（work_mem、shared_buffers、effective_cache_size、random_page_cost 等），给出可落地的 SQL 优化建议（索引建议、SQL 改写、参数调整、统计信息维护、分区建议）。触发条件：用户提到\\\"SQL 优化\\\"、\\\"执行计划分析\\\"、\\\"这条 SQL 慢\\\"、\\\"帮我看看这个执行计划\\\"、\\\"explain 分析\\\"、\\\"索引建议\\\"、\\\"这个查询怎么优化\\\"、\\\"帮我调优这条 SQL\\\"、\\\"SQL tuning\\\"、\\\"慢查询分析\\\"，并提供了 SQL 语句 + 数据库连接信息（连接串/host+port+dbname+user+password）。即使用户只说\\\"帮我看看这条 SQL 为什么慢\\\"并附上连接串，也应使用本 skill。若 SQL 是 DML（INSERT/UPDATE/DELETE/MERGE），本 skill 强制要求在事务中执行、加语句超时后回滚，绝不提交；若 SQL 含 $1/$2 等绑定变量，本 skill 会主动构造合理示例参数或与用户确认后再取执行计划。",
+  "sha256": "ae9ac0b27ed24e6b5a188fbde615f39c9a0822461265464e564a6dba2969851c",
+  "candidate_categories": [
+    "mentor",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/skills/ea5e09f18df4/postgresql/pg-sql-tuning-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "postgresql/pg-sql-tuning-advisor/references/guc_checklist.md",
+      "sha256": "cecdb47daf57da92b84ad58c67ce3b6b988163de6921edae76b649e83dc07cea",
+      "source_git_blob_sha": "510cd51bef1c7218570483e11bd17a7a0dea531a",
+      "source_git_mode": "100644",
+      "bytes": 3706
+    },
+    {
+      "source_path": "postgresql/pg-sql-tuning-advisor/references/plan_diagnostics.md",
+      "sha256": "8b1e8884f085a3368e0844d577ccf5615b08fe945048b068cf30b2ec20ff7d68",
+      "source_git_blob_sha": "4080a07f230b1a318f16f4f1bb5990cbb2ab8b9d",
+      "source_git_mode": "100644",
+      "bytes": 4094
+    },
+    {
+      "source_path": "postgresql/pg-sql-tuning-advisor/scripts/safe_explain.sh",
+      "sha256": "04d8fc5d79955d9ab5c777d9d2b4328581395bbfdb1cbe0a49b3a6b5f9173ad7",
+      "source_git_blob_sha": "94e1e7cc4e34bf368984cb9ed0629e12d28aa360",
+      "source_git_mode": "100644",
+      "bytes": 2740
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

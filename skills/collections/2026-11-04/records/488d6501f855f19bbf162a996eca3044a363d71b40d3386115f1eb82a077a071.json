@@ -1,0 +1,72 @@
+{
+  "id": "eggjs/egg@2d168f8cc5f759fc57e267065c43fe0e4ebce004:packages/skills/egg-unittest/SKILL.md",
+  "repository": "eggjs/egg",
+  "source_url": "https://github.com/eggjs/egg/blob/2d168f8cc5f759fc57e267065c43fe0e4ebce004/packages/skills/egg-unittest/SKILL.md",
+  "source_path": "packages/skills/egg-unittest/SKILL.md",
+  "source_commit": "2d168f8cc5f759fc57e267065c43fe0e4ebce004",
+  "retrieved_at": "2026-11-04T16:09:56.499271+00:00",
+  "source_git_blob_sha": "7b041893da1a08258630cd102d57b77e07055a20",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 18986,
+  "discovery_origins": [
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:interview:模拟面试"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "egg-unittest",
+  "description": "本技能用于编写 EGG 应用的单元测试。覆盖 HTTP 接口测试、Service/DI 对象测试、Mock 数据模拟、BackgroundTask 和 EventBus 测试。使用 @eggjs/mock、app.httpRequest()、app.getEggObject()、mm() 等 API。",
+  "sha256": "9b219ffc73fbfb23fba2dde30dc0934d27d7973b7a8353eaa42272882c71220c",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/eggjs/egg/2d168f8cc5f7/packages/skills/egg-unittest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/skills/egg-unittest/references/background-task-test.md",
+      "sha256": "6bec30892c4fd0e7d59c11ed8087ad63200430dee8e1a6895fa81d05a3db4534",
+      "source_git_blob_sha": "08fb9084dd8eb876d2a3bf9913ece1361186e441",
+      "source_git_mode": "100644",
+      "bytes": 2670
+    },
+    {
+      "source_path": "packages/skills/egg-unittest/references/eventbus-test.md",
+      "sha256": "9d79b6c09abcd4db10c40f596746929bbbd47f2f24dd3b6bdc3e99cfd19643a5",
+      "source_git_blob_sha": "4bc98b5f702799e6df225992bebe2c6f51d169e0",
+      "source_git_mode": "100644",
+      "bytes": 1801
+    },
+    {
+      "source_path": "packages/skills/egg-unittest/references/http-test.md",
+      "sha256": "df528f2bc0e8d5599c55e34d21c6c94ed7cf2f983d5094050952ce5ea056d343",
+      "source_git_blob_sha": "77d97087543407b33ca1d0cfd6c533ede148cebb",
+      "source_git_mode": "100644",
+      "bytes": 4156
+    },
+    {
+      "source_path": "packages/skills/egg-unittest/references/mock.md",
+      "sha256": "8bde0c3305d17c32844d538e5a58629682e8bf5bb7b2abeff0e37cbbcad77dad",
+      "source_git_blob_sha": "fe500c7062d2e1d62d45186511d6d45e43aac529",
+      "source_git_mode": "100644",
+      "bytes": 3466
+    },
+    {
+      "source_path": "packages/skills/egg-unittest/references/service-test.md",
+      "sha256": "81369faabaa729e95a10a9da14b525db7afec2d8a2b96f693ce6077a5557751d",
+      "source_git_blob_sha": "ebbca4e9b439082fe1adf83a0cac1487e3193cef",
+      "source_git_mode": "100644",
+      "bytes": 2407
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

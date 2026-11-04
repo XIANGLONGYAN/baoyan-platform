@@ -1,0 +1,55 @@
+/* ============================================================
+   字体本地内嵌 — 离线 file:// 安全，零 CDN
+   Inter（英文正文/UI/统计量）· Fraunces（英文展示标题）
+   中文走系统 PingFang（中性载体，不内嵌任何"设计型"中文字体）。
+   所有 woff2 在本目录内，路径相对，断网亦可渲染。
+   ============================================================ */
+
+/* ---------- Inter（latin 子集，现代标准无衬线） ---------- */
+@font-face{
+  font-family:"Inter";
+  font-style:normal; font-weight:400; font-display:swap;
+  src:url("Inter-400.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Inter";
+  font-style:normal; font-weight:500; font-display:swap;
+  src:url("Inter-500.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Inter";
+  font-style:normal; font-weight:600; font-display:swap;
+  src:url("Inter-600.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Inter";
+  font-style:normal; font-weight:700; font-display:swap;
+  src:url("Inter-700.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Inter";
+  font-style:italic; font-weight:400; font-display:swap;
+  src:url("Inter-Italic-400.woff2") format("woff2");
+}
+
+/* ---------- Fraunces（latin，现代高对比衬线，编辑感） ---------- */
+@font-face{
+  font-family:"Fraunces";
+  font-style:normal; font-weight:400; font-display:swap;
+  src:url("Fraunces-400.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-style:normal; font-weight:500; font-display:swap;
+  src:url("Fraunces-500.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-style:normal; font-weight:600; font-display:swap;
+  src:url("Fraunces-600.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Fraunces";
+  font-style:italic; font-weight:400; font-display:swap;
+  src:url("Fraunces-Italic-400.woff2") format("woff2");
+}

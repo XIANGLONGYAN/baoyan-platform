@@ -1,0 +1,61 @@
+{
+  "id": "infometa/workbuddyskills@cd40ba108b8eee5e164a3d0a89a03055f52dde71:experts/lazy-travel-planner/skills/preference-load/SKILL.md",
+  "repository": "infometa/workbuddyskills",
+  "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/experts/lazy-travel-planner/skills/preference-load/SKILL.md",
+  "source_path": "experts/lazy-travel-planner/skills/preference-load/SKILL.md",
+  "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
+  "retrieved_at": "2026-11-04T16:34:38.149566+00:00",
+  "source_git_blob_sha": "c28b5ed08aea92dae7311d2fe2781476f68d7b7b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 416,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "preference-load",
+  "description": "用户偏好画像加载与增量学习 · 加载 user_profile.json / 首次走 BOOTSTRAP 极简 3 题问卷 / 每次对话后从对话内容自动抽取增量 / 顺便做数据源体检。这是 agent 跨次复用的护城河。",
+  "sha256": "4c787201d25f4fcdafb051e553fccf1ef5aaf937b35a60203c4279fbe2a2f994",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/experts/lazy-travel-planner/skills/preference-load/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "experts/lazy-travel-planner/skills/preference-load/scripts/ensure_xhs.py",
+      "sha256": "c9dd894adba6b8e128dfd29129f8c80761452f0cfd2a649d9de2a98622dabeef",
+      "source_git_blob_sha": "c6bc46cbf5283334fed4414aa2972af4d62e25dc",
+      "source_git_mode": "100644",
+      "bytes": 3708
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/preference-load/scripts/load_profile.py",
+      "sha256": "347d363278f5614e78705491789d70a52815a385e8b7541b2ed17fa815e09f1a",
+      "source_git_blob_sha": "4fdfe7e251c42abad46b1249066fb49dd48198a7",
+      "source_git_mode": "100644",
+      "bytes": 1531
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/preference-load/scripts/update_profile.py",
+      "sha256": "c7bc3a781dd5385775509d6fb089db09acc8ed0bec28f8e755282da9b788f67b",
+      "source_git_blob_sha": "7d40a87cf7e00b60130f7220e53d26309efda754",
+      "source_git_mode": "100644",
+      "bytes": 4959
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

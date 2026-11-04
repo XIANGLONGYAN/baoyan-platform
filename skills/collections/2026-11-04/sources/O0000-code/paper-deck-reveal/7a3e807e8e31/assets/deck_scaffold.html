@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* 根因修复：把 ResizeObserver 回调推迟到下一帧，消除 reveal.js 缩放时的同步重排竞态
+       （良性「ResizeObserver loop completed…」告警的来源）；并兜底过滤这一条告警，
+       其余错误照常抛出。本脚本必须在 reveal.js 之前执行。 */
+    (function () {
+      function isRO(m){ return typeof m === 'string' && m.indexOf('ResizeObserver loop') !== -1; }
+      var RO = window.ResizeObserver;
+      if (RO) {
+        window.ResizeObserver = function (cb) {
+          return new RO(function (entries, observer) {
+            window.requestAnimationFrame(function () { try { cb(entries, observer); } catch (e) {} });
+          });
+        };
+        window.ResizeObserver.prototype = RO.prototype;
+      }
+      window.addEventListener('error', function (e) {
+        if (e && isRO(e.message)) { e.stopImmediatePropagation(); e.preventDefault(); }
+      }, true);
+      ['error','warn'].forEach(function (m) {
+        var orig = console[m] ? console[m].bind(console) : null;
+        if (!orig) return;
+        console[m] = function () {
+          var a0 = arguments[0];
+          if (isRO(typeof a0 === 'string' ? a0 : (a0 && a0.message))) return;
+          return orig.apply(null, arguments);
+        };
+      });
+    })();
+  </script>
+  <title>[论文标题] · [场次] 文献精读</title>
+
+  <!-- ★ 离线放映：reveal 与字体全部本地（零 CDN）。下行顺序经渲染验证，勿调换。
+       reset → reveal → fonts → theme（theme.css 内部 @import "tokens.css"）。 -->
+  <link rel="stylesheet" href="reveal/dist/reset.css">
+  <link rel="stylesheet" href="reveal/dist/reveal.css">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ============================================================
+           封面（always）—— 见 assets/section_templates.html「cover」
+           ============================================================ -->
+      <section class="cover" data-template="cover">
+        <div class="cv-kicker">[KICKER · 如 周五组会 · 文献精读]</div>
+        <div class="cv-rule top"></div>
+        <div class="cv-body">
+          <h1>[Paper Title in English — 完整原题，不截断，casing 照原文]</h1>
+          <div class="cv-redrule"></div>
+          <p class="cv-sub">[中文一句话主旨，<b>关键短语</b>近黑加粗]</p>
+        </div>
+        <div class="cv-rule bot"></div>
+        <div class="cv-foot">
+          <div class="cite">[作者 (年份), <em>期刊</em>, 卷(期), 文章号 · DOI]</div>
+          <div class="who">汇报人 [署名]　·　[日期]</div>
+        </div>
+        <aside class="notes"><ul><li>[本页脱稿提示]</li></ul></aside>
+      </section>
+
+      <!-- ============================================================
+           ▼▼▼  正文页：从 assets/section_templates.html 复制对应 data-template
+                 骨架到此处、按 references/pipeline.md 的「MD→section」判定表填充。
+                 交互页用 data-template="interactive" data-state="iframe" 嵌
+                 <iframe src="interactive/<name>.html">（faithful：读材料 / 行为选择，零结果）。
+                 装配靠复制填充，不用 build 脚本（D-⑫）。  ▲▲▲
+           ============================================================ -->
+
+
+      <!-- ============================================================
+           谢谢（always）—— 见 section_templates.html「closing」
+           ============================================================ -->
+      <section class="closing" data-template="closing">
+        <div class="kicker">Thank you</div>
+        <h1>[Paper Title]</h1>
+        <p class="thanks-cn">谢谢　｜　讨论欢迎</p>
+        <div class="meta">
+          <div class="cite">[作者 (年份), <em>期刊</em> · DOI]</div>
+          <div class="who">汇报人：[署名]　｜　[日期 场次]</div>
+        </div>
+        <aside class="notes"><ul><li>讲完了，谢谢，欢迎提问讨论。</li></ul></aside>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- reveal 核心 + notes 插件（本地，零 CDN） -->
+  <script src="reveal/dist/reveal.js"></script>
+  <script src="reveal/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280, height: 720, margin: 0, minScale: 0.2, maxScale: 3.0,
+      hash: true, slideNumber: 'c/t',
+      controls: true, progress: true,
+      center: false,            /* 自定义版式自管垂直对齐 */
+      transition: 'fade', transitionSpeed: 'fast', backgroundTransition: 'fade',
+      plugins: [ RevealNotes ]
+    });
+  </script>
+  <!-- ★ 演讲者双屏层：焦点守卫(self!==top) + 进交互页聚焦 iframe + 边界翻页转发。
+       必须在 Reveal.initialize(...) 之后加载。缺它则演讲者视图方向键串到预览页。 -->
+  <script src="assets/reveal_focus_patch.js"></script>
+</body>
+</html>

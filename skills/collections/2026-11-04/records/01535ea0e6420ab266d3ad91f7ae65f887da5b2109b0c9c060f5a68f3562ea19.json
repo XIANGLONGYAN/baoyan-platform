@@ -1,0 +1,199 @@
+{
+  "id": "microsoft/hve-core@55352bb8e9f0622ff40f5c6afa80363adaf6b07f:.github/skills/experimental/tts-voiceover/SKILL.md",
+  "repository": "microsoft/hve-core",
+  "source_url": "https://github.com/microsoft/hve-core/blob/55352bb8e9f0622ff40f5c6afa80363adaf6b07f/.github/skills/experimental/tts-voiceover/SKILL.md",
+  "source_path": ".github/skills/experimental/tts-voiceover/SKILL.md",
+  "source_commit": "55352bb8e9f0622ff40f5c6afa80363adaf6b07f",
+  "retrieved_at": "2026-11-04T15:49:13.694314+00:00",
+  "source_git_blob_sha": "2284a6be474fe0f2cd41642ea8e2c5c69ab3a7cc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1603,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tts-voiceover",
+  "description": "Text-to-speech voice-over generation from YAML speaker notes using Azure AI Speech neural voices with SSML pronunciation control",
+  "sha256": "2c1a64c68a15deb187a3658eac3d627b3ffeaa3781bb102f97abbdbd58b83e2b",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/microsoft/hve-core/55352bb8e9f0/.github/skills/experimental/tts-voiceover/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/SECURITY.md",
+      "sha256": "29d0c9d65a5699af594d0180ebbb2e178f6203af0d830213db8d49a80c39b71b",
+      "source_git_blob_sha": "65a46d74771dee29f15d4e77f2841cc38edee664",
+      "source_git_mode": "100644",
+      "bytes": 23789
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/pip-audit-known-vulnerabilities.txt",
+      "sha256": "c9666fff20c739bd281afa1103b6217de60ee6b2c46eb74a6dda9cee172e815d",
+      "source_git_blob_sha": "bf543befde8fee2859013e1d47d8e3ba7bcffae7",
+      "source_git_mode": "100644",
+      "bytes": 260
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/pyproject.toml",
+      "sha256": "5764a6aa3c7f6b60445e195c49f03436943c1fa5b30f463c593c5f178d58c5e6",
+      "source_git_blob_sha": "ca7d4749ff82d1f5366928a67c80b87063da404f",
+      "source_git_mode": "100644",
+      "bytes": 1696
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/scripts/Invoke-EmbedAudio.ps1",
+      "sha256": "fe9132bde450041581dd29141a5e8b43d93556c6180b835707dd0de903210734",
+      "source_git_blob_sha": "c46ab0b8dbc4b3d5072beb265952d025f6b369ea",
+      "source_git_mode": "100644",
+      "bytes": 2534
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/scripts/Invoke-GenerateVoiceover.ps1",
+      "sha256": "1c928cb2b686a47ec3465a3950c47982eee035f6664663484ef05258182cb607",
+      "source_git_blob_sha": "2638876706129359e469a487dfd3cf4a51828085",
+      "source_git_mode": "100644",
+      "bytes": 4421
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/scripts/Modules/TtsVoiceoverHelpers.psm1",
+      "sha256": "30464dceb1733a35520a4c0dac418200139daf80ca3399b424a098962dafc772",
+      "source_git_blob_sha": "cc52fd60f3d8db5e3fd67370bab3446b3bccf0f6",
+      "source_git_mode": "100644",
+      "bytes": 2101
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/scripts/embed-audio.sh",
+      "sha256": "a7cb3cf89382b3756010369a8922e83847a978498c37f5e56789fe9f6ddefe37",
+      "source_git_blob_sha": "78d910e9ddbbc198c738485cd6fed99640c88c64",
+      "source_git_mode": "100644",
+      "bytes": 2250
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/scripts/embed_audio.py",
+      "sha256": "a48c6adf3d59d3b29caf40dd51c323b0a657258371011cb156cb3d7f2b3bf139",
+      "source_git_blob_sha": "b3b84df07a83607e0b52d280ec93d069af1d875d",
+      "source_git_mode": "100644",
+      "bytes": 11813
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/scripts/generate-voiceover.sh",
+      "sha256": "d552ff4223d8168266242382b52ab35fe61e005fc6ccf35889d1d47642024404",
+      "source_git_blob_sha": "c4c8897677da84e2abcd719ac0195c07bee0493c",
+      "source_git_mode": "100644",
+      "bytes": 2827
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/scripts/generate_voiceover.py",
+      "sha256": "23d1bdc6d5737716fa486c597068dc881d87e1818f713312d8dcfecdd52897da",
+      "source_git_blob_sha": "c1a789a9080858074128535db8cb525ce8a4590c",
+      "source_git_mode": "100644",
+      "bytes": 17276
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/Invoke-GenerateVoiceover.Tests.ps1",
+      "sha256": "b9e3440fca7a37d8aa4e62b58fef80d37cc51a735b63a08f711708fef66bde21",
+      "source_git_blob_sha": "34fff39d6eabd646b7eeda1c67a1688f246bb9d8",
+      "source_git_mode": "100644",
+      "bytes": 2318
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/TtsVoiceoverHelpers.Tests.ps1",
+      "sha256": "1bce43daed44d130201d345cec245e94f1025b772d07e7ca386eaa1f52a44ac8",
+      "source_git_blob_sha": "ec06d9157a8dc70db25302b15a5b8ace85f9d884",
+      "source_git_mode": "100644",
+      "bytes": 5043
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/conftest.py",
+      "sha256": "164af4433a363c62ceea3d8d36439ca77c4d7648548ad7c43d710d165e5cb997",
+      "source_git_blob_sha": "8abec597d9de0a8cebe71589bda75a586940dc2c",
+      "source_git_mode": "100644",
+      "bytes": 8627
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/corpus/0_acronym_text",
+      "sha256": "f9eee98e48f8c0b53b4f9dcda1645136fbe79e4b5f8a0a4366f039dc8e6eb33e",
+      "source_git_blob_sha": "7a1e47b3b7fe1544059ac9898c38c4a5f4b0c502",
+      "source_git_mode": "100644",
+      "bytes": 19
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/corpus/0_empty",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/corpus/0_ssml_fragment",
+      "sha256": "321f5156cf474643144b82c6b3a50f8cbcec347389c2e5d932929d6272de8c7a",
+      "source_git_blob_sha": "cef598b7820174c72936c2e08a8b99fcee37e407",
+      "source_git_mode": "100644",
+      "bytes": 29
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/corpus/0_valid_yaml",
+      "sha256": "de5f78781571a147f9e2c725ac34641756a6d95ec07e8dd7f27516046c1537c4",
+      "source_git_blob_sha": "392a2a1af0fae6fd30d012a69727d0bb447fb247",
+      "source_git_mode": "100644",
+      "bytes": 25
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/fuzz_harness.py",
+      "sha256": "c91ea40b4fec35b0591e67f1b1e2eddfbb3091efb327c10650b514bf2af58641",
+      "source_git_blob_sha": "e6d4bba85efd53b2f57cf4f8888560be60dcf496",
+      "source_git_mode": "100644",
+      "bytes": 6138
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/test_embed_audio.py",
+      "sha256": "599ed675624eb339ec1f81d6a8415a0ece1ffcf364361b8e4517bd767001e1f9",
+      "source_git_blob_sha": "dd0a1e44f8fa0855d3bfe269c7647e6e2ccc5ca8",
+      "source_git_mode": "100644",
+      "bytes": 6220
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/test_embed_audio_integrity.py",
+      "sha256": "6cc9aa2fc251b8993eaee49f5148bac162d1e9b8971cea62ede475e8ce528211",
+      "source_git_blob_sha": "66754ad4fedbeb13f92da273d5b83456a0f556b3",
+      "source_git_mode": "100644",
+      "bytes": 6161
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/test_generate_voiceover.py",
+      "sha256": "49d8d25ee93f44de9013e12d96df505417e788c8fe77aabb90b3a0462517ac79",
+      "source_git_blob_sha": "7503e354d522e57cc8e69f005e43a10456de3b28",
+      "source_git_mode": "100644",
+      "bytes": 10791
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/tests/test_generate_voiceover_boundaries.py",
+      "sha256": "102a66480c87bb803922d1dcfbb4e9bf28f3e17b3f08634b13d21d814cd9f299",
+      "source_git_blob_sha": "67ba9e46315e1fcbfb679b0ffde58ed4c94e7753",
+      "source_git_mode": "100644",
+      "bytes": 9309
+    },
+    {
+      "source_path": ".github/skills/experimental/tts-voiceover/uv.lock",
+      "sha256": "24cdf2d8f9aa2ea202dad853e208790265320dfd204ef0038104fdd24824fa47",
+      "source_git_blob_sha": "3786e5ab40fee07ae010fae44ce39adaaf5b3677",
+      "source_git_mode": "100644",
+      "bytes": 204521
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

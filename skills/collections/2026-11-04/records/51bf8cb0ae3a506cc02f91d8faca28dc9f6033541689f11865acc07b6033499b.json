@@ -1,0 +1,156 @@
+{
+  "id": "huangwb8/ChineseResearchLaTeX@3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1:skills/paper-select-journal/SKILL.md",
+  "repository": "huangwb8/ChineseResearchLaTeX",
+  "source_url": "https://github.com/huangwb8/ChineseResearchLaTeX/blob/3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1/skills/paper-select-journal/SKILL.md",
+  "source_path": "skills/paper-select-journal/SKILL.md",
+  "source_commit": "3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1",
+  "retrieved_at": "2026-11-04T16:13:32.048226+00:00",
+  "source_git_blob_sha": "cd1e5076ad4f16d7a1a1783cafcfb9eb0077c84c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3012,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:research:文献综述",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-select-journal",
+  "description": "当用户明确要求“推荐投稿期刊”“帮我的论文选 SCI 杂志”“这篇 manuscript 适合投哪些 journal”“期刊匹配/选刊/投稿建议”时必须使用。适用于用户提供全文、摘要、Markdown、LaTeX、PDF、Word 或混合材料的场景；本 skill 会基于 manuscript 与用户偏好，先用内置 `2023IF.xlsx` 做最小硬过滤生成候选池，再由宿主模型自主规划 Set1/Set2/Set3，并联网核验 scope / 质量 / 近 3 个月 PubMed 论文，最后输出 1 份按推荐度排序的 Markdown 选刊报告。⚠️ 不适用：用户只是想润色论文、只想翻译摘要、或只问某个单一期刊的官网信息而不需要系统选刊。",
+  "sha256": "a8d3eac0fc66df4249cdc1c9761eeae2f42a183beb0f3cdcc44948cf95bb8cb5",
+  "candidate_categories": [
+    "application_writing",
+    "language",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "license.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/huangwb8/ChineseResearchLaTeX/3022b19f3bcc/skills/paper-select-journal/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-select-journal/CHANGELOG.md",
+      "sha256": "738711bc40db40705b8d77bdaa3049484a1e6a0605cee8572c4ad84a31a4d2af",
+      "source_git_blob_sha": "af50d811a69f87b5f1410c2c0e024c53d7a2ff5b",
+      "source_git_mode": "100644",
+      "bytes": 5232
+    },
+    {
+      "source_path": "skills/paper-select-journal/README.md",
+      "sha256": "6a81d13b0154e290f6bdb44407019d50368c98d1a14b83a4a3bb1c8d27d8183f",
+      "source_git_blob_sha": "154295cebd3d678ff4de5460bbe8628fe13e9932",
+      "source_git_mode": "100644",
+      "bytes": 6611
+    },
+    {
+      "source_path": "skills/paper-select-journal/assets/journal_catalog/2023IF.xlsx",
+      "sha256": "b95df5305ba2925f97a7db959209157bcfd8cf7413c12633c10f73aa037ce94b",
+      "source_git_blob_sha": "8dcc8ef407cc3119e499db472186428eb6ae3ebf",
+      "source_git_mode": "100644",
+      "bytes": 1583170
+    },
+    {
+      "source_path": "skills/paper-select-journal/config.yaml",
+      "sha256": "1d4ec969ba616e1a1d2756b53e91049e45bfa0d0545b4dc00cf68ac8d8c1ae7c",
+      "source_git_blob_sha": "958ec801f96642b3a8141e5a39c54ccb3c599d1f",
+      "source_git_mode": "100644",
+      "bytes": 2259
+    },
+    {
+      "source_path": "skills/paper-select-journal/references/journal-quality-checklist.md",
+      "sha256": "e08929661b7a37509c2c0635c4e1048a877b382c0acbcfed3f37964973904f7b",
+      "source_git_blob_sha": "c922a299ccfd669b9ee6aa2f4c94cbe104bc2cf8",
+      "source_git_mode": "100644",
+      "bytes": 999
+    },
+    {
+      "source_path": "skills/paper-select-journal/references/manuscript-profile.md",
+      "sha256": "e0815dfdca17635f8dedd5037e9075bd78e7ba2b7edac8d0c21486007d4643da",
+      "source_git_blob_sha": "c614a546e11ceb52b8aff2b3b321b9b3a0587028",
+      "source_git_mode": "100644",
+      "bytes": 908
+    },
+    {
+      "source_path": "skills/paper-select-journal/references/report-schema.md",
+      "sha256": "27fbff872983cdbb9d5f4680773374bf7e7649a954641ef0b48026f6cafffa0b",
+      "source_git_blob_sha": "7f81bce8c960ee4594a811a0aabd00bf9dece334",
+      "source_git_mode": "100644",
+      "bytes": 486
+    },
+    {
+      "source_path": "skills/paper-select-journal/scripts/common.py",
+      "sha256": "feda44ee5174b03556729626fc92b87d36bc8639d3e398d067d7ba462f35c686",
+      "source_git_blob_sha": "1e12f2f1bb0400661098bb95e68580a8004e061e",
+      "source_git_mode": "100644",
+      "bytes": 3588
+    },
+    {
+      "source_path": "skills/paper-select-journal/scripts/fetch_pubmed_recent.py",
+      "sha256": "70e43f244de8b4fccfd5b770408fcc0b1f8d93a437d66529d82bbbfe57f8dea2",
+      "source_git_blob_sha": "708a3ebdbe1ee1bfe33c61a76553b8c17218a1ba",
+      "source_git_mode": "100644",
+      "bytes": 9874
+    },
+    {
+      "source_path": "skills/paper-select-journal/scripts/init_workspace.py",
+      "sha256": "3184314dc70bc92432b684fa9c15e740e23dcdc10808bcf53fb33c0383772052",
+      "source_git_blob_sha": "64f681958bfee67422b1b96444a66446523ba415",
+      "source_git_mode": "100644",
+      "bytes": 4583
+    },
+    {
+      "source_path": "skills/paper-select-journal/scripts/render_report.py",
+      "sha256": "d3a0ce152c0f0d43baad9e884835e68c4a47aa5f4407597b47779f4168a7c3c6",
+      "source_git_blob_sha": "faec35d6e991d2dd9a9b958e50d432ded71a13f1",
+      "source_git_mode": "100644",
+      "bytes": 5031
+    },
+    {
+      "source_path": "skills/paper-select-journal/scripts/shortlist_journals.py",
+      "sha256": "36bfed615abbc2d4483a875bc00c705a7f28c1f6f947411bf7650ec907471185",
+      "source_git_blob_sha": "d88aedb6b1561ceacf46b8507801a59a91d0f56a",
+      "source_git_mode": "100644",
+      "bytes": 9361
+    },
+    {
+      "source_path": "skills/paper-select-journal/templates/final_recommendations.template.json",
+      "sha256": "77c867f371384a2ddb6365896f26a7d620ed242f320c9cb05449a5030587baa0",
+      "source_git_blob_sha": "2a9ceead2f06fe46992f8b7ea980b0a3d5676692",
+      "source_git_mode": "100644",
+      "bytes": 1086
+    },
+    {
+      "source_path": "skills/paper-select-journal/templates/manuscript_profile.template.json",
+      "sha256": "6eee739e09e2987753c3d94080c90e00109768e9c23ee005bf865fb796d0f13e",
+      "source_git_blob_sha": "79aa8eaa0ed82dda7df2ab01b7447674a8aaa4e2",
+      "source_git_mode": "100644",
+      "bytes": 681
+    },
+    {
+      "source_path": "skills/paper-select-journal/templates/scope_review.template.json",
+      "sha256": "d73674e4d8db5d43d4c9625cb98db0f2c888485b0e1bbb047261f6d26cddc669",
+      "source_git_blob_sha": "eb4e4b6b157aafc34b7d09fa3c4248fbe0f78f62",
+      "source_git_mode": "100644",
+      "bytes": 730
+    },
+    {
+      "source_path": "skills/paper-select-journal/templates/set3_similarity_review.template.json",
+      "sha256": "ac783feed19239eb02b977f34e6ccb90e6f1d0a22ee63960a220de900b1c95e1",
+      "source_git_blob_sha": "10e7b9a60b2f4447278ac17a265ecee01fa30160",
+      "source_git_mode": "100644",
+      "bytes": 524
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

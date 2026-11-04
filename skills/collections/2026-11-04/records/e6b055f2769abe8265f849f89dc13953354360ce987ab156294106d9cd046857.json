@@ -1,0 +1,968 @@
+{
+  "id": "Yuan1z0825/nature-skills@d774add241c65e89ed17a4da573b472b0972fd42:skills/nature-figure/SKILL.md",
+  "repository": "Yuan1z0825/nature-skills",
+  "source_url": "https://github.com/Yuan1z0825/nature-skills/blob/d774add241c65e89ed17a4da573b472b0972fd42/skills/nature-figure/SKILL.md",
+  "source_path": "skills/nature-figure/SKILL.md",
+  "source_commit": "d774add241c65e89ed17a4da573b472b0972fd42",
+  "retrieved_at": "2026-11-04T15:27:33.556167+00:00",
+  "source_git_blob_sha": "72a1c90240e74ec4b0690d61bba1d0b73ccbff22",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 52177,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:academic cv",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:17:08.176379+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "nature-figure",
+  "description": "Create, revise, audit, and export manuscript scientific figures in Python or R. Use for 论文配图、科研绘图、多面板图 and submission-ready plots, or explicitly requested AI-generated graphical abstracts and mechanism schematics. Not for interactive dashboards, data cleaning, or statistics-only analysis.",
+  "sha256": "5aefe708a2531c5ddaa8ee74d5155d747e96c0f21a33143d38316b7c5c88ffc4",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Yuan1z0825/nature-skills/d774add241c6/skills/nature-figure/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-figure/.gitignore",
+      "sha256": "cf237c7aff44efbe6e502e645c3e06da03a69d7bdeb43392108ef3348143417e",
+      "source_git_blob_sha": "e43b0f988953ae3a84b00331d0ccf5f7d51cb3cf",
+      "source_git_mode": "100644",
+      "bytes": 10
+    },
+    {
+      "source_path": "skills/nature-figure/README.md",
+      "sha256": "ecfb4230aa2dd65dc5c892534d414a3fc74eb3c7d746ee7e414ee165c749d98c",
+      "source_git_blob_sha": "31c5db2f85dca9848a03e46d4a12cc9183aa0a78",
+      "source_git_mode": "100644",
+      "bytes": 9387
+    },
+    {
+      "source_path": "skills/nature-figure/README_EN.md",
+      "sha256": "6b4674bcd5b949dcca8ebda134739c252e4b0d229eca1d58e1474d4284c49a87",
+      "source_git_blob_sha": "391cc3eb69dfe0b82e919d2c3a28689622693bf5",
+      "source_git_mode": "100644",
+      "bytes": 10581
+    },
+    {
+      "source_path": "skills/nature-figure/agents/openai.yaml",
+      "sha256": "21cb8daa84cf7d9ce6932828128c53c5ef94cd18824a6d641a26e9eb0f75fe03",
+      "source_git_blob_sha": "bc1a6043e989e8eeb819dd28540f3c226e62c711",
+      "source_git_mode": "100644",
+      "bytes": 232
+    },
+    {
+      "source_path": "skills/nature-figure/assets/chart-atlas/atlas-01-bar-charts.png",
+      "sha256": "4a0e3040bbdbfe5ec48b66515f719f83ad7304fadb2e56432cd3e8f7ccbabd65",
+      "source_git_blob_sha": "3ef86d10be6ffc0f7ad91d92cda0d238e41cbe9e",
+      "source_git_mode": "100644",
+      "bytes": 125370
+    },
+    {
+      "source_path": "skills/nature-figure/assets/chart-atlas/atlas-02-line-trends.png",
+      "sha256": "9a8189149180a68679738bc4be152ee40b17d71261d71b3759d315a7169da0d9",
+      "source_git_blob_sha": "cf4b7ef863f14a16b9196f358374a4384db42294",
+      "source_git_mode": "100644",
+      "bytes": 423651
+    },
+    {
+      "source_path": "skills/nature-figure/assets/chart-atlas/atlas-03-heatmaps.png",
+      "sha256": "40dd7c7c14c45b45cc22ee23e19f2dc1901f38b26a1fb4b0f26a30dbd10c0423",
+      "source_git_blob_sha": "00886ec5d177ad39b6e83e94679c202ba721bb3c",
+      "source_git_mode": "100644",
+      "bytes": 159834
+    },
+    {
+      "source_path": "skills/nature-figure/assets/chart-atlas/atlas-04-scatter-bubble.png",
+      "sha256": "1bbfbc38a3f246e4fd7c59b9ed1003ddbc7280ee160b7c38abf8d410b27fe6f8",
+      "source_git_blob_sha": "58f512b9302763f34993a9f89211c1dee8b1e701",
+      "source_git_mode": "100644",
+      "bytes": 485091
+    },
+    {
+      "source_path": "skills/nature-figure/assets/chart-atlas/atlas-05-radar-polar.png",
+      "sha256": "e7fa7d98cd4f5263f5550d7ac8824e60071c20b2927aef52ac6d18d62fd29ffa",
+      "source_git_blob_sha": "02073e8b6761bf8c60b682b7039cf23131f45233",
+      "source_git_mode": "100644",
+      "bytes": 630054
+    },
+    {
+      "source_path": "skills/nature-figure/assets/chart-atlas/atlas-06-distributions.png",
+      "sha256": "a1fe533d07dae36d11c997577ded61adb16bf5d4dd5c0dee2ff92ae570f0f01e",
+      "source_git_blob_sha": "b594674e4783f0a8e95dbfb0500c6563881ce10f",
+      "source_git_mode": "100644",
+      "bytes": 233827
+    },
+    {
+      "source_path": "skills/nature-figure/assets/chart-atlas/atlas-07-forest-interval.png",
+      "sha256": "dc61a5257eae4748348c72c51f2e70e59979c6892f52dadf7bb4ba6f8b98b00b",
+      "source_git_blob_sha": "838ff49e28d1b99224e0d05b6cecb47a6421f5ac",
+      "source_git_mode": "100644",
+      "bytes": 270166
+    },
+    {
+      "source_path": "skills/nature-figure/assets/chart-atlas/atlas-08-area-stacked.png",
+      "sha256": "350c25e427d945dee5fd98316eb6ebe307304b9d187d954a88c05852d664a60b",
+      "source_git_blob_sha": "8bdf630e501a0ab12d1786e0b23e7483325007f3",
+      "source_git_mode": "100644",
+      "bytes": 334735
+    },
+    {
+      "source_path": "skills/nature-figure/assets/chart-atlas/atlas-09-image-plates.png",
+      "sha256": "bbc8c0b8708d42465e57cb7c56b4d2ecfbaa63340a5a6dfefbcb51189cd1a995",
+      "source_git_blob_sha": "aee27f298adcaa300d1ba70dc1283b7bd8bc2505",
+      "source_git_mode": "100644",
+      "bytes": 359027
+    },
+    {
+      "source_path": "skills/nature-figure/assets/chart-atlas/atlas-10-network-matrix.png",
+      "sha256": "cd384abe10aa86bd310c1288a42f33735cb555c267bddae1ecd262905a7a1de5",
+      "source_git_blob_sha": "654ea3eccc10ab14af71cf92f2bfc9feeeda50fd",
+      "source_git_mode": "100644",
+      "bytes": 312125
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/THIRD_PARTY_NOTICES.md",
+      "sha256": "b0ef9d2fe959468fce4f45472b12ff4d4fc9450201caa42d394823cd4a5e20d5",
+      "source_git_blob_sha": "77fc32fbba3d13815562366e1377810591fb948c",
+      "source_git_mode": "100644",
+      "bytes": 982
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/assets/Dispersion_motivation.png",
+      "sha256": "04c2f6ab2bedf8e6a19449f0260ef36f8ab736a93dccf19458cdc80d4b593547",
+      "source_git_blob_sha": "8d31107f0a78e4a921a64fbeb9d92e79f9c513c9",
+      "source_git_mode": "100644",
+      "bytes": 837657
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/assets/Dispersion_observation.png",
+      "sha256": "59846b700abcf89c2779abce27b5d667637f6429cf4a52ca1892c687359f2aa7",
+      "source_git_blob_sha": "5a40be6f2eac6ffda3141baccaf65771bce1b5fe",
+      "source_git_mode": "100644",
+      "bytes": 808992
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/assets/Dispersion_observation_distillation.png",
+      "sha256": "134b0fcb07dbab1baa769854100fc9791b846f6f6c50591485564fc8492b6660",
+      "source_git_blob_sha": "3b3f3759b6b1c261cbe893f6ed349b5110226fde",
+      "source_git_mode": "100644",
+      "bytes": 616612
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/assets/ImmunoStruct_contrastive.png",
+      "sha256": "c2590ba1ecac5e1d0976df3be6e9fa4056dcdd78670201c6db461e3e4f18b0d0",
+      "source_git_blob_sha": "dd52c40280c5305df3226de9fd37ad8d9a7107e0",
+      "source_git_mode": "100644",
+      "bytes": 502211
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/assets/ImmunoStruct_results_CEDAR.png",
+      "sha256": "f1f564e0c7221f24f4bffe14cce5b5df6786c75f7dfcf1b6d2be7566820050ec",
+      "source_git_blob_sha": "337ded0f30ab3843994f5323c3be8234107c5654",
+      "source_git_mode": "100644",
+      "bytes": 1281557
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/assets/ImmunoStruct_results_IEDB.png",
+      "sha256": "2768b1a5ef0c501dc03c53c594a28e028df2cd57b51c4fd80c9a57906f6195c5",
+      "source_git_blob_sha": "6ce7bd3315f535da692418c214d23dc3a4445b79",
+      "source_git_mode": "100644",
+      "bytes": 956273
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/assets/ImmunoStruct_schematic.png",
+      "sha256": "2d3ddf56ae63b34ead168cb95b484881f934e61204a8740c67d6dc1678bbaf7d",
+      "source_git_blob_sha": "730056899aede624dd771b3c40e068b0db68b636",
+      "source_git_mode": "100644",
+      "bytes": 972870
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/assets/RNAGenScape_schematic.png",
+      "sha256": "ef85b974a990b74c230dc1a80d3bb357f4f8a430d13c12c6120927c9fb797287",
+      "source_git_blob_sha": "45b088f9dce52795735cce2241eadc16ee5314fb",
+      "source_git_mode": "100644",
+      "bytes": 1000298
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_CellSpliceNet/figures/ablation.png",
+      "sha256": "3373085ababf07481a352fe542fd79a58701e0e052c5593ca56984008ddad027",
+      "source_git_blob_sha": "dc53411095e587be0770d7f7774bf0e79d6adc7a",
+      "source_git_mode": "100644",
+      "bytes": 355284
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison.png",
+      "sha256": "49d4ebc7d1867918b9d0167d8e821d8ce7845459a9da55a6fefcef87eeb7024d",
+      "source_git_blob_sha": "ff5fdda15223e365531724f0c195924d8ecc6e70",
+      "source_git_mode": "100644",
+      "bytes": 813084
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison_human.png",
+      "sha256": "131654637e894c12f441ad4a9cf5533999939971e3f051f81e46ba802f75d854",
+      "source_git_blob_sha": "0d98cae53386d193e028c2c043cedeecb74cadeb",
+      "source_git_mode": "100644",
+      "bytes": 880800
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_CellSpliceNet/figures/comparison_worm.png",
+      "sha256": "137841e62d5eaa48998a97246849b8ede08d2d165c8bb4ad3fd6a18d6b6c65e2",
+      "source_git_blob_sha": "d1bbd13ca3319cd38ed3fcc3ebc2c2c4b12b0284",
+      "source_git_mode": "100644",
+      "bytes": 925266
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_CellSpliceNet/plot_ablation.py",
+      "sha256": "0d0959102afe26249199a60fb67d5c8bd282a6fdb9c7e024c51a9c42a6a58c7f",
+      "source_git_blob_sha": "79fe51f51918a4ccf350163807eacec4be57fd40",
+      "source_git_mode": "100644",
+      "bytes": 2964
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison.py",
+      "sha256": "4e888489587ca7d345893715cc8f34a9b92cc347ffe5b20291093df1c2f23bd6",
+      "source_git_blob_sha": "7187f1f093b2c3eb19e55412764eefe8af605c8a",
+      "source_git_mode": "100644",
+      "bytes": 3909
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_CellSpliceNet/plot_comparison_cross_species.py",
+      "sha256": "9061cd3476a2923e557e34585803da8e0df31a01f7cb5dd0f468b83458eeae33",
+      "source_git_blob_sha": "962544ed18b3351970b44d9620657ed28c8b1c4f",
+      "source_git_mode": "100644",
+      "bytes": 6532
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/diffusion_swiss_roll.py",
+      "sha256": "2ecd52231b6f095d8471b94bcae58d6c844f14cc8494c6c1636887711cabe592",
+      "source_git_blob_sha": "f03aeea2fd563a825fa5d3d874ce25f09837520c",
+      "source_git_mode": "100644",
+      "bytes": 3545
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/figures/diffusion_swiss_roll.png",
+      "sha256": "9f02fa4603dae748e3745b95b0ed252f2ba386da6101dc1be6c4a2a886c78eb0",
+      "source_git_blob_sha": "df03c75142780a46e5a46650706c6c5d0953f7a5",
+      "source_git_mode": "100644",
+      "bytes": 1794980
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_GeneRegulatory.pdf",
+      "sha256": "30b1efaf3293a240c6646f076a14f702bb3556fd10a1fb791c23deb90d3ff40e",
+      "source_git_blob_sha": "3878326d28db9eda2d7eec8ae40e2906d22c2876",
+      "source_git_mode": "100644",
+      "bytes": 24757
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_GeneRegulatory.png",
+      "sha256": "96075eb70285f4f72869b99398c9a923336fbc3a5188883d9e8415e1cc027a46",
+      "source_git_blob_sha": "8e544d1ff71400a96478b2c7c3d03a0dd1b131c6",
+      "source_git_mode": "100644",
+      "bytes": 287419
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_Trajectory.pdf",
+      "sha256": "465050a8f8c8be85eb3e8d17c16eaef3df50acc41b2bd212d2b6176d97efc78c",
+      "source_git_blob_sha": "e0fda3e40e58bc238524264ed2702b9cdcead535",
+      "source_git_mode": "100644",
+      "bytes": 19791
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/figures/fig2_comparison_Trajectory.png",
+      "sha256": "91b214f745a99f1f2b472ddae7661dfa2d9241791768767180219315b89047ec",
+      "source_git_blob_sha": "b24fe06de28db919d73fe97e6637f6a53a49261f",
+      "source_git_mode": "100644",
+      "bytes": 388293
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/figures/figX_comparison_Ablation.pdf",
+      "sha256": "d4c7b8013a24aa830a0f83b8cf5ffd917a932458e6a265f4b5f29e9a4389960a",
+      "source_git_blob_sha": "7716e452390f71ccb9c860870c026fe8a3ef2a62",
+      "source_git_mode": "100644",
+      "bytes": 19233
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/figures/figX_comparison_Ablation.png",
+      "sha256": "4f7b7b4b01a1b498540850ddabc217fd964eb37142e99a6ee6b5c26cf12aba7f",
+      "source_git_blob_sha": "949b8a8b635cb6c8d9d43bf95bbef36b426f9ea4",
+      "source_git_mode": "100644",
+      "bytes": 328952
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/plot_comparison_Ablation.py",
+      "sha256": "d5ab173adbf5be9486e8325f9904123fe7430c0c937e1eebd88dee38049cd787",
+      "source_git_blob_sha": "ce219ddd6cd53aa2f2ce4515abbe002f07378257",
+      "source_git_mode": "100644",
+      "bytes": 2506
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/plot_comparison_GeneRegulatory.py",
+      "sha256": "8659356aa5b92a7969dd8e46144c4c68fe97850cb58c2da6a5b011b7daf88129",
+      "source_git_blob_sha": "b4bc40e023779740503f7ccdb84217236cdce9f1",
+      "source_git_mode": "100644",
+      "bytes": 3022
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Cflows/plot_comparison_Trajectory.py",
+      "sha256": "bc154c3e99fd4895ceefefeef81298055a8cd42e5795547e1fe1632edabe5b69",
+      "source_git_blob_sha": "a9e981a7b65b1c17b2abd5e28246009bf3ef53ee",
+      "source_git_mode": "100644",
+      "bytes": 2941
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Dispersion/figures/idea.png",
+      "sha256": "e805fb0f7ccdf8aa3ae764e8156cf6b61b6d56ef7dded0fc7556566e316649a3",
+      "source_git_blob_sha": "37e230e803f9a43a9f15f317db9ad6ad7d73c713",
+      "source_git_mode": "100644",
+      "bytes": 384839
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Dispersion/figures/illustration.png",
+      "sha256": "2528309a41ba6edab9c377a2304c144813c0e99565239a849c427ab00a14643b",
+      "source_git_blob_sha": "0796d6987c9917d51fceb9cc714258e9bdbef45f",
+      "source_git_mode": "100644",
+      "bytes": 762950
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Dispersion/plot_idea.py",
+      "sha256": "c540a368c5a60b90fec950da8c5085d2ebfa47c367e3270fa3fb38176cf8134e",
+      "source_git_blob_sha": "a54f4eecc73aa9758a498909fd5ffceee8e2e7bd",
+      "source_git_mode": "100644",
+      "bytes": 2432
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_Dispersion/plot_illustration.py",
+      "sha256": "7f9c451d336f718a2c4287130a45ec4597b9fad43746de314a018655c639ec98",
+      "source_git_blob_sha": "31d9b14315e2cfd54361b69a66083849b3e9a3ca",
+      "source_git_mode": "100644",
+      "bytes": 15472
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_FPGM/figures/freq_prior.png",
+      "sha256": "0f8f77c4de67324cf7ddd7ee370a8ef39f10417b241142b9bacbc830677ff0fe",
+      "source_git_blob_sha": "f00f04d9e3ca8bd835d180e4e95443632ea28f3d",
+      "source_git_mode": "100644",
+      "bytes": 641033
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_FPGM/plot_freq_prior.py",
+      "sha256": "d9c5a53ff6c76e9545ea0d65292841765e849d1076afc6a92f2127041740d8bf",
+      "source_git_blob_sha": "736d02ae484ba70ab8b159360f3c22c5ae9c1a82",
+      "source_git_mode": "100644",
+      "bytes": 6578
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_ablation_Cancer.png",
+      "sha256": "46c9e05df9d7c941628791ac447c5d84a29d942896ce3a13d00432e9f5c720ef",
+      "source_git_blob_sha": "731807066abccb83826b8b8f807fd3db4de8971f",
+      "source_git_mode": "100644",
+      "bytes": 816715
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_ablation_IEDB.png",
+      "sha256": "854fe931bde6ca6c50eda6b147907f00d8f10d74c3b40bad1714b903bf945f00",
+      "source_git_blob_sha": "adbcf1d91bd3fe9c1e006f8ee3823fa541f33239",
+      "source_git_mode": "100644",
+      "bytes": 1160225
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_comparison_Cancer.png",
+      "sha256": "0c35bb8a1fb21d5e30e16be152fc92959af580d9e24f04ccc61444adba8c7aa2",
+      "source_git_blob_sha": "d918acd7c043b25dd834e629957cec40f93ff90f",
+      "source_git_mode": "100644",
+      "bytes": 799770
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_ImmunoStruct/figures/bars_comparison_IEDB.png",
+      "sha256": "18a52f7a910fe9c9ff06015f5a1e63527458a86c847f573eb96ba254d4645ac1",
+      "source_git_blob_sha": "cddcf86491f480793473efd8c6aa459658def9f8",
+      "source_git_mode": "100644",
+      "bytes": 757551
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_ImmunoStruct/plot_bars.py",
+      "sha256": "1d028144e620d1cfac66ea5ab57004dfa286d80214480c76d046d9f346fda408",
+      "source_git_blob_sha": "04c2574326368617780867c58f45ad60c3aee511",
+      "source_git_mode": "100644",
+      "bytes": 7707
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_ImmunoStruct/raw_data.py",
+      "sha256": "837be4150b7419085caa84746734099ccc78e0f3fb4242e91b81ce1bde6009ca",
+      "source_git_blob_sha": "77bcb58e8b706aef9df6780ed2ddc45e6b11a9c6",
+      "source_git_mode": "100644",
+      "bytes": 4459
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/figures/manifold.png",
+      "sha256": "83e55ca23d8aa2fa591a46d3fe4f9d6ac11e17cbc9657e2615d883ea6deb937c",
+      "source_git_blob_sha": "2f3c060e85a111b2a0b2e69a44190a1658885dcf",
+      "source_git_mode": "100644",
+      "bytes": 108276
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/figures/manifold_holes.png",
+      "sha256": "2ad2be6fa9c9165e800dba4d997850c9a426cbe9b441c78b76518335bcc3f948",
+      "source_git_blob_sha": "54bcb8edda4523d403cc6ff857fe52ff843f87ec",
+      "source_git_mode": "100644",
+      "bytes": 1019896
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/figures/results_comparison_optimization.png",
+      "sha256": "4cf8539d0521b7268f0227b56cecddf2f70c1bb4bbcf9b5e3be886e95a54927a",
+      "source_git_blob_sha": "417ee7eba359ec41678cc81f47581b6efea81ee6",
+      "source_git_mode": "100644",
+      "bytes": 850446
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/figures/results_comparison_speed.png",
+      "sha256": "cd1fec84f615a43dbe91cc94bfbb94fe07e086fdd5d8191fbff2ec990e38d4f5",
+      "source_git_blob_sha": "cbca60653949af7837037f08f7082338ffa91f5c",
+      "source_git_mode": "100644",
+      "bytes": 92362
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/figures/results_sweep.png",
+      "sha256": "4db30b32b65e6b7160ebe025993c2ffdaf6e240d836c253419e91649d3da8deb",
+      "source_git_blob_sha": "fc72ba2f9ee61cede00478ac6d0398cdd51d599c",
+      "source_git_mode": "100644",
+      "bytes": 142120
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/plot_comparison.py",
+      "sha256": "b2b30a212d084ae5ba7b82aa1fd830cbfea82a4eef507edfa1757b1734b250e3",
+      "source_git_blob_sha": "403c690d66f479c32413b3547686642f3389b294",
+      "source_git_mode": "100644",
+      "bytes": 11236
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/plot_hole_manifold.py",
+      "sha256": "cc31a470f0364c19f094c1ef32ada4909fb53dab638f56a552fe55d44942ded1",
+      "source_git_blob_sha": "5477113e8a674d13fd0a41724a4e36e1b609af78",
+      "source_git_mode": "100644",
+      "bytes": 2547
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/plot_manifold.py",
+      "sha256": "aa6461c85b1d03b30f7e12824821c1149f1a4beb56394a20304126a592cf8021",
+      "source_git_blob_sha": "edf732b59ddee437b4bf9f9677a3055706aec7fa",
+      "source_git_mode": "100644",
+      "bytes": 1811
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_RNAGenScape/plot_sweep.py",
+      "sha256": "123a14749450ef5895161b6823e7b8d217dbee181f39da954f5a8b2439be2961",
+      "source_git_blob_sha": "d31d30d3f4eeb8803f42cda87cd8e576ced8649f",
+      "source_git_mode": "100644",
+      "bytes": 2873
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_VIGIL/figures/ablation_curves.png",
+      "sha256": "302b8f53795653bf7ebe74ca508319c073325bdda1f106ca9eb3cd7c690da7c7",
+      "source_git_blob_sha": "40df69e6a3251af3f0c94be6517b8e3b3c38c46c",
+      "source_git_mode": "100644",
+      "bytes": 600708
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_VIGIL/figures/comparison_posttraining.png",
+      "sha256": "a6f2e75e7d8361754445d86ce04386b5764a46bf2cbc94e8df0c75ecf1bab142",
+      "source_git_blob_sha": "a9a97f828b6f73b557e79d924cf19b71a0466dbd",
+      "source_git_mode": "100644",
+      "bytes": 249289
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_VIGIL/figures/comparison_radar.png",
+      "sha256": "d6613715d9d4564fb0c7354430b227d43c9df04032e32b346601971381e5ba2d",
+      "source_git_blob_sha": "2b323934f72873b6f89abd45f60b7224f3e28024",
+      "source_git_mode": "100644",
+      "bytes": 809841
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_VIGIL/figures/concept.png",
+      "sha256": "3554b9af671886dfbbe985016440c5ba1633b4e8b08d50539d992982c5cc2bf5",
+      "source_git_blob_sha": "32f0119cd1a80aa059c8373645d47029351ad662",
+      "source_git_mode": "100644",
+      "bytes": 1643817
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_VIGIL/plot_ablation.py",
+      "sha256": "b3c28343cfbb2f16e3e9c60735269d68098bcc7d16d5402f362354466fa272d7",
+      "source_git_blob_sha": "cba7fbf4a337de070418c44aa0267e8a597b82e8",
+      "source_git_mode": "100644",
+      "bytes": 6038
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_VIGIL/plot_comparison_radar.py",
+      "sha256": "d30da4f6a14b33eb7e3350f6f9623caf58d178c099f961270a6e1c17aaaabbee",
+      "source_git_blob_sha": "ff922c0c39f50ec8ee5b730b262f1b4f5eb8041f",
+      "source_git_mode": "100644",
+      "bytes": 7397
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_VIGIL/plot_concept.py",
+      "sha256": "b494343947cb33dd076924522a1a0ed910ded2f72b311525890f0e9e6f4a6030",
+      "source_git_blob_sha": "21593c21bb9f03aed4c71c5c20bd73c23ff7e96e",
+      "source_git_mode": "100644",
+      "bytes": 9205
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_VIGIL/plot_posttraining.py",
+      "sha256": "bb1371ace0f1742eb99019c87e18ecc44588ff063141fed5775429e0e373dc1c",
+      "source_git_blob_sha": "0d8a727968919195fd714faca60e46839176ab08",
+      "source_git_mode": "100644",
+      "bytes": 2948
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_brainteaser/figures/brute_force.png",
+      "sha256": "abb63055b0d49edbe9002e820294a622db1429d31b1d2446340036cf1db92607",
+      "source_git_blob_sha": "eb78c37295def7e00f7e3e4006884a939376f831",
+      "source_git_mode": "100644",
+      "bytes": 1753162
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_brainteaser/figures/correctness_by_category.png",
+      "sha256": "bc2cc547f15430bc9af2ebdfba0b8cf1c73702e8fbea35d8b2953cc960da117b",
+      "source_git_blob_sha": "5ca6c99bf43fb62c0750f6968390a05152b10d11",
+      "source_git_mode": "100644",
+      "bytes": 655498
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_brainteaser/figures/correctness_by_subcategory.png",
+      "sha256": "b6639239da2fa9f2bec3eb096ec0db3942965ed38e57446de4b8a240a77c02c6",
+      "source_git_blob_sha": "e51fd094be72cd7a6594df6df9819bf2ec562fd0",
+      "source_git_mode": "100644",
+      "bytes": 1100554
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_brainteaser/figures/rewriting.png",
+      "sha256": "0460f09210bc23c272602ecb8b3fcf3984f42fc055df3b0e4982eab50303607f",
+      "source_git_blob_sha": "93315ef82307e62bc7aa37d40a0eb86b725b147c",
+      "source_git_mode": "100644",
+      "bytes": 410105
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_brainteaser/figures/selfcorrection_math.png",
+      "sha256": "71133ed59cc16f8c36a4e8b2325575d185f36a8534c29579d2eff177544e9e53",
+      "source_git_blob_sha": "25b2e5d770955422a799ca02669d8137b88eda63",
+      "source_git_mode": "100644",
+      "bytes": 611488
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_brainteaser/plot_brute_force.py",
+      "sha256": "46906a9de2e8a069a2d3022a78087b2933e2cd898a38800242d005ceec40057f",
+      "source_git_blob_sha": "fdc81654e8f5e2df2cdae59eef91eb383f559b4b",
+      "source_git_mode": "100644",
+      "bytes": 10181
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_category.py",
+      "sha256": "e84d87bf9cf8b7d8a184f558c02de91874215754075526aaa54586e68d931c1a",
+      "source_git_blob_sha": "6ef78406179edb6edc581617c3f6a37e2b1ef3e0",
+      "source_git_mode": "100644",
+      "bytes": 6403
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_brainteaser/plot_correctness_by_subcategory.py",
+      "sha256": "fc9c20eaf00c7106b4752ad9638a6593c639721a12bfd42a748a6d439366d4af",
+      "source_git_blob_sha": "7cff65e885f84aeba3d1e5b21915a944afd9602c",
+      "source_git_mode": "100644",
+      "bytes": 6505
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_brainteaser/plot_rewriting.py",
+      "sha256": "01939d1cc3807852ac4751ec143d5472193f1511381eae03bf0c01b33a367501",
+      "source_git_blob_sha": "ec1c40f313c9456822d186fafa370bb26821579d",
+      "source_git_mode": "100644",
+      "bytes": 3694
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_brainteaser/plot_selfcorrection_math.py",
+      "sha256": "7656335018d67ecaaae362e63669f22c709e51644681dc801f298356fb7fef7c",
+      "source_git_blob_sha": "7bd73556580d5b05fcd73307acef37bb80787b3d",
+      "source_git_mode": "100644",
+      "bytes": 4015
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_ophthal_review/figures/composition_heatmap.png",
+      "sha256": "38a9c4e8fd691cbd7dcb4f5b5abb69398b4974d32cad19a4a33819db1cb34f3a",
+      "source_git_blob_sha": "09c41588775ba8bb23c5aebbbd7a2b380fde4034",
+      "source_git_mode": "100644",
+      "bytes": 279533
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_ophthal_review/figures/trend_by_month.png",
+      "sha256": "66fe0f27f44697547b6cb219ff90696f54a6fef48984c9578ace258e0ebce4d4",
+      "source_git_blob_sha": "ddc8aa64488c9b36510069d930a0cecbb5e7c6c0",
+      "source_git_mode": "100644",
+      "bytes": 364102
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_ophthal_review/plot_composition.py",
+      "sha256": "8fb5469cc22f13a68a71ab462abd876856b30c93d1f616fe1bd3569da5aee427",
+      "source_git_blob_sha": "29a3f9b63dee5959228be9225c9272ebb8eadc45",
+      "source_git_mode": "100644",
+      "bytes": 3032
+    },
+    {
+      "source_path": "skills/nature-figure/assets/figures4papers/figure_ophthal_review/plot_trend.py",
+      "sha256": "0a66624628f6e1da4f2da697e86ac79d46576d4bd552f5d585b2ceff05204811",
+      "source_git_blob_sha": "7e52fec38e7fe73d67243cf20da57d98601fa44f",
+      "source_git_mode": "100644",
+      "bytes": 5531
+    },
+    {
+      "source_path": "skills/nature-figure/assets/gallery/fig1-material-mechanism-rich.png",
+      "sha256": "2e0706fae3256e1de2388f8605f35b9b6ac23cfc397161a952f34cc5fa2f2192",
+      "source_git_blob_sha": "0d8477bc5d4ef2f9e462f2b3a092481a22b3f5a7",
+      "source_git_mode": "100644",
+      "bytes": 570018
+    },
+    {
+      "source_path": "skills/nature-figure/assets/gallery/fig2-spatial-imaging-rich.png",
+      "sha256": "90081b3f778b9ede2dba41c60b6abf0c28a239060c69428344539529cd7f3257",
+      "source_git_blob_sha": "0b1828ec0028e74c8fac5ca9ed928b8b5a2885c1",
+      "source_git_mode": "100644",
+      "bytes": 643666
+    },
+    {
+      "source_path": "skills/nature-figure/assets/gallery/fig3-in-vivo-efficacy-rich.png",
+      "sha256": "25d6fc50f5808104a7cb19f4795cea4229fbc6159fa7509f716a94f7c160a033",
+      "source_git_blob_sha": "2eb64f5f9090702a7c8920102c2178425045724f",
+      "source_git_mode": "100644",
+      "bytes": 371419
+    },
+    {
+      "source_path": "skills/nature-figure/assets/gallery/fig4-single-cell-systems-rich.png",
+      "sha256": "999edb06b942f988a51b11f947845e42e4c346b2f9e5d5a6425def9e43bb69d1",
+      "source_git_blob_sha": "ae3cd86af792bdb6290d7b9c8fcc270dd40ff1c4",
+      "source_git_mode": "100644",
+      "bytes": 392735
+    },
+    {
+      "source_path": "skills/nature-figure/assets/gallery/fig5-validation-perturbation-rich.png",
+      "sha256": "245ad31f97b2054628987444e44d6a007f352f65ae6254189f5ed8ba9b0301c6",
+      "source_git_blob_sha": "047a48c167f9f73b4ce491c065ef30c259cecbcc",
+      "source_git_mode": "100644",
+      "bytes": 408275
+    },
+    {
+      "source_path": "skills/nature-figure/evals/evals.json",
+      "sha256": "3d75ea7f279ca45fe0ed6db3f7110f653c94eb01c9626b4d823a2df22029d01c",
+      "source_git_blob_sha": "85420e7becea134757fadc6b6ea97832d89295ad",
+      "source_git_mode": "100644",
+      "bytes": 22195
+    },
+    {
+      "source_path": "skills/nature-figure/manifest.yaml",
+      "sha256": "f6cf1e50f55c74e159134edb8ca5a57fd5097b72b37463c7b2612757e01c24be",
+      "source_git_blob_sha": "f7c35c7b2819cf7856bc2f816561ecc0c0853888",
+      "source_git_mode": "100644",
+      "bytes": 7782
+    },
+    {
+      "source_path": "skills/nature-figure/references/ai-graphical-abstract-workflow.md",
+      "sha256": "258c59085ef3eaf28dcda8bf00bab5d3235f0736be1af652911de1af8aa14c4f",
+      "source_git_blob_sha": "5b57c0657d3be085dfa4784cf7bacf347442fa01",
+      "source_git_mode": "100644",
+      "bytes": 6263
+    },
+    {
+      "source_path": "skills/nature-figure/references/api.md",
+      "sha256": "1ec51840fdc45017735511b1275cada5e09f5d3e7dc44f35b2d8ba052809a4bc",
+      "source_git_blob_sha": "98e520564a2f3f4eedcf1295ef1b6a7221a4a266",
+      "source_git_mode": "100644",
+      "bytes": 20759
+    },
+    {
+      "source_path": "skills/nature-figure/references/asset-adaptation.md",
+      "sha256": "64c4f788962d73beba1bbd919255dffe620de3090579e7ec811e88e557ac4c3d",
+      "source_git_blob_sha": "f8ce788c87836e0b11c457cad8e2a14bdd9b1aa4",
+      "source_git_mode": "100644",
+      "bytes": 5149
+    },
+    {
+      "source_path": "skills/nature-figure/references/backend-selection.md",
+      "sha256": "9ff023b8103da861f2c6e4b8b244a0003120d180ab4fb004c346af5a12343dca",
+      "source_git_blob_sha": "8788ff871b910978beb2ea8617d2032ad6981529",
+      "source_git_mode": "100644",
+      "bytes": 5937
+    },
+    {
+      "source_path": "skills/nature-figure/references/chart-types.md",
+      "sha256": "68008a60e0285e840a34973db5f945e88051280ac4dcad8a7eb97882c5384dfa",
+      "source_git_blob_sha": "e8e05a500f69ec6093910ca70d17905198562092",
+      "source_git_mode": "100644",
+      "bytes": 11883
+    },
+    {
+      "source_path": "skills/nature-figure/references/common-patterns.md",
+      "sha256": "5f176c70bb846744374a27a342d03761ff9c0a0c7844f87867add3a66c448581",
+      "source_git_blob_sha": "68efbd84f625ee12d208e5c8e9c7159c82aa4a0d",
+      "source_git_mode": "100644",
+      "bytes": 11668
+    },
+    {
+      "source_path": "skills/nature-figure/references/demos.md",
+      "sha256": "dc34ab2d1600265f7e03af51afa0d4bda7b235f4cf3d2f73ac791dca8c605cec",
+      "source_git_blob_sha": "71f0cfa0830952e1034a8b6b55cd3f0c5ba5e805",
+      "source_git_mode": "100644",
+      "bytes": 3282
+    },
+    {
+      "source_path": "skills/nature-figure/references/design-theory.md",
+      "sha256": "e8b31da9dec01f552acca6aeffbd06c8dbf53e737d7138075d1f97619c43a47e",
+      "source_git_blob_sha": "4c1e107b31be56c4e322ab984219646818d18863",
+      "source_git_mode": "100644",
+      "bytes": 18102
+    },
+    {
+      "source_path": "skills/nature-figure/references/figure-contract.md",
+      "sha256": "db08b51fb080c5fe37f61140a1b7fd31247f90810f3a80cdcf58429a699879df",
+      "source_git_blob_sha": "98775b359a93e50171c41a549fc77c33490b1685",
+      "source_git_mode": "100644",
+      "bytes": 5703
+    },
+    {
+      "source_path": "skills/nature-figure/references/figure-legend-conventions.md",
+      "sha256": "7d00fc1839d5b152b289c8d892e723549be06c38ea75761763108a5ac34303fd",
+      "source_git_blob_sha": "93ab8b4d31616d2f2f59f1d1befe29a72a272091",
+      "source_git_mode": "100644",
+      "bytes": 5165
+    },
+    {
+      "source_path": "skills/nature-figure/references/multipanel-evidence-architecture.md",
+      "sha256": "79ca617cc05088d6fcfb065140d0ee036eb849738bb79306964eb9aa3a4ed274",
+      "source_git_blob_sha": "c63d21905f06b22a3845d23b82c61461e6f81fd7",
+      "source_git_mode": "100644",
+      "bytes": 12732
+    },
+    {
+      "source_path": "skills/nature-figure/references/nature-2026-observations.md",
+      "sha256": "1af8250733da77f1d82cc370e2e8d61266352517b1d1ab82ed6c834de8c98272",
+      "source_git_blob_sha": "ab8b40ea9c0317872c203a28676569a97eea6103",
+      "source_git_mode": "100644",
+      "bytes": 6270
+    },
+    {
+      "source_path": "skills/nature-figure/references/nature-article-requirements.md",
+      "sha256": "d59ebd80a99b2a91d9b0861529044f6242e1430b37fa4d7c73935a40a6a6be33",
+      "source_git_blob_sha": "1d0e3508d6f43c987da74349aece07d2c98b3cae",
+      "source_git_mode": "100644",
+      "bytes": 5822
+    },
+    {
+      "source_path": "skills/nature-figure/references/openrouter-image-generation.md",
+      "sha256": "52a26512c9eabd040c95c5c97f6fba9b110cd4be5b41d667d372c489d11526c6",
+      "source_git_blob_sha": "e500890e7a82a998dc081e81141c350f082f37cd",
+      "source_git_mode": "100644",
+      "bytes": 5928
+    },
+    {
+      "source_path": "skills/nature-figure/references/qa-contract.md",
+      "sha256": "4f31375cdb614d74eddb8aa7691c0bdfc8a8f20defcca27ce4a36192308748a8",
+      "source_git_blob_sha": "fb4c8d5942a5f3ccd979f4cc0a7f62f1b06759cb",
+      "source_git_mode": "100644",
+      "bytes": 24785
+    },
+    {
+      "source_path": "skills/nature-figure/references/r-template-index.md",
+      "sha256": "0ebbbd4171896b61639d7969a010401d0aa257bafb99783026a1ba32c91ce19e",
+      "source_git_blob_sha": "3119af00d44cc888ab492134c22c31154182dc32",
+      "source_git_mode": "100644",
+      "bytes": 3903
+    },
+    {
+      "source_path": "skills/nature-figure/references/r-workflow.md",
+      "sha256": "ad5403b890801d8e350976d65462babcab2dc1f525351d20bc6136b92900d9d6",
+      "source_git_blob_sha": "fea925dd82eb211dad8ceba3e76ce81d066c6096",
+      "source_git_mode": "100644",
+      "bytes": 8070
+    },
+    {
+      "source_path": "skills/nature-figure/references/template-catalog.md",
+      "sha256": "f3dfe03d7ad6d004d17cb1f576e39020f55d1aa6d26f115a3be9ce6279e7d244",
+      "source_git_blob_sha": "0c6bfb8159f18ead6761b2cde44cbcb826f82a57",
+      "source_git_mode": "100644",
+      "bytes": 2227
+    },
+    {
+      "source_path": "skills/nature-figure/references/tutorials.md",
+      "sha256": "0fbd92cedc8da312ec4b8655127d61ce2ba68f218b70a346d6716977ab4861d6",
+      "source_git_blob_sha": "5e0ef5dca5d7c45e5ab0c1f30cd031ad65e40016",
+      "source_git_mode": "100644",
+      "bytes": 8728
+    },
+    {
+      "source_path": "skills/nature-figure/references/vector-schematic-style-rules.md",
+      "sha256": "fa96f0452b67deded2ce0437dc6bde7bedeae9dd438f18e22525d61953b32ee5",
+      "source_git_blob_sha": "17a9fa6325e60c25bc3626599fa616f3967e1dda",
+      "source_git_mode": "100644",
+      "bytes": 7230
+    },
+    {
+      "source_path": "skills/nature-figure/references/vector-schematic-workflow.md",
+      "sha256": "9f96fa703bbe29581e50ddac9756900553b5617f46b4a0b31e8978278fffa329",
+      "source_git_blob_sha": "749534f8bdb73c5d18bc474333b7bb23b00d18d9",
+      "source_git_mode": "100644",
+      "bytes": 6629
+    },
+    {
+      "source_path": "skills/nature-figure/requirements.txt",
+      "sha256": "e2596dd9f3381fb6280bd18added6c3d0025d954c99a132e3d0bc8d3e8a24d00",
+      "source_git_blob_sha": "ce961fdce6d14c6d37862d0f3a40161a666ce13b",
+      "source_git_mode": "100644",
+      "bytes": 23
+    },
+    {
+      "source_path": "skills/nature-figure/scripts/audit_figure_collisions.py",
+      "sha256": "4bd020238a9f207c8a67c61d7209cef5959f2995a1d9cd95911d6fa93de7aa36",
+      "source_git_blob_sha": "84b87a756c46b30159668112156b3341b324f73e",
+      "source_git_mode": "100644",
+      "bytes": 27709
+    },
+    {
+      "source_path": "skills/nature-figure/scripts/audit_panel_alignment.py",
+      "sha256": "4ed2d6afe9db45aaf6ca26aeb264cfc251ae92b49ee9fbf117d926e1956acf56",
+      "source_git_blob_sha": "ccceac328fce90e4346751e31615f5b0b6e24fca",
+      "source_git_mode": "100644",
+      "bytes": 39469
+    },
+    {
+      "source_path": "skills/nature-figure/scripts/audit_pdf_text.py",
+      "sha256": "0b3d3e30ce9ec7191b8ba6dd053226487ab41594297005afcd127acda3b08281",
+      "source_git_blob_sha": "10830f22870fe00f365df3989e0af56e6481cb21",
+      "source_git_mode": "100644",
+      "bytes": 8586
+    },
+    {
+      "source_path": "skills/nature-figure/scripts/audit_svg_schematic.py",
+      "sha256": "8776cb9da07dc2ef6edf65c1ad23184567172b03685b880c78f3ef74d7241db8",
+      "source_git_blob_sha": "1854aa73c2e56285973ae7af6b0a638e5c675799",
+      "source_git_mode": "100644",
+      "bytes": 12722
+    },
+    {
+      "source_path": "skills/nature-figure/scripts/figure_safety.py",
+      "sha256": "0e3e9601aacdafca32ef5fbf1967bdeec0abbf7f564edfd711875432bd47c212",
+      "source_git_blob_sha": "bcd792b81ba1542da77eb1fe3519046a6fe6d0c0",
+      "source_git_mode": "100644",
+      "bytes": 2216
+    },
+    {
+      "source_path": "skills/nature-figure/scripts/generate_openrouter_schematic.py",
+      "sha256": "0b8a9ac399be326fa1b575e800f5d7541516a7f1d0d7696dcc81096a3f4edb4b",
+      "source_git_blob_sha": "834f5c3e77003340a17034c3ac53d62362fdc8fa",
+      "source_git_mode": "100755",
+      "bytes": 10586
+    },
+    {
+      "source_path": "skills/nature-figure/scripts/nature_figure_backend.py",
+      "sha256": "ae15bc3f19217250edbbb8bfcb33227d185469f67e81071780369224e63d0dca",
+      "source_git_blob_sha": "94b94b102c44b133b016314c12752f3197c4f08d",
+      "source_git_mode": "100755",
+      "bytes": 2737
+    },
+    {
+      "source_path": "skills/nature-figure/scripts/panel_alignment.R",
+      "sha256": "aeb2db8355e2026e2f2640d25bf18edfa57fb0165ec2c7811f97bb75ba53d26b",
+      "source_git_blob_sha": "bef073f7ae41e232b7f652ed2137f12a7508bcd4",
+      "source_git_mode": "100644",
+      "bytes": 6233
+    },
+    {
+      "source_path": "skills/nature-figure/scripts/plot_templates.py",
+      "sha256": "c5c042bc09464d58cc0363bc8542db946acb4c7efb53360a70386e1a6704691a",
+      "source_git_blob_sha": "77d3181221ee320d075b7b4ab018383552d825c0",
+      "source_git_mode": "100644",
+      "bytes": 29761
+    },
+    {
+      "source_path": "skills/nature-figure/scripts/validate_figure.py",
+      "sha256": "b9800e93dfa289eddd2e9438af755fcc6dd4a5f0f1da7778e4f999a91b69b042",
+      "source_git_blob_sha": "a73d0e51a1e40b4462a3715f7393b08c6f40a54f",
+      "source_git_mode": "100644",
+      "bytes": 33447
+    },
+    {
+      "source_path": "skills/nature-figure/static/core/contract.md",
+      "sha256": "a2b6523a48192cf1dff0d194264c5662c832f4d1da6e9e4763ccd98cc0664d4c",
+      "source_git_blob_sha": "22ad7508eb267f3abdfbfbd118bd72f0b1a48c66",
+      "source_git_mode": "100644",
+      "bytes": 6274
+    },
+    {
+      "source_path": "skills/nature-figure/static/core/stance.md",
+      "sha256": "c7e6860e955a2ee9c24a30dbe88e28741da4eef8290c019e849c6b220ea0f07a",
+      "source_git_blob_sha": "a25771fa14da9fae77138334391098d37cd47ccd",
+      "source_git_mode": "100644",
+      "bytes": 4595
+    },
+    {
+      "source_path": "skills/nature-figure/static/fragments/backend/python.md",
+      "sha256": "1d4809e4ec4ed2d40995d74828732012a6a72c941dfec341745a3118e9312865",
+      "source_git_blob_sha": "0f1647fd92f92215320ceb30d5a9a2eb25cc5281",
+      "source_git_mode": "100644",
+      "bytes": 3535
+    },
+    {
+      "source_path": "skills/nature-figure/static/fragments/backend/r.md",
+      "sha256": "4839a77846f0f71a7a44f077ee8fc665460033e7006cb18a884562712d667e2d",
+      "source_git_blob_sha": "57b089472105f2a7892e49460653e7b47fc6d917",
+      "source_git_mode": "100644",
+      "bytes": 3299
+    },
+    {
+      "source_path": "skills/nature-figure/tests/test_figure_safety.py",
+      "sha256": "8d8598b643608fc643cdc2a6a2952f157831d80200a8a1676a12f7c392f3b753",
+      "source_git_blob_sha": "e5525b0b1e534251c8217fc192ce1c1b4bebd64b",
+      "source_git_mode": "100644",
+      "bytes": 8478
+    },
+    {
+      "source_path": "skills/nature-figure/tests/test_schematic_url_safety.py",
+      "sha256": "5ed9221941095b4c80d4494a04212c3afce7f5e8f31fccf20068f77503518d45",
+      "source_git_blob_sha": "497c2bf5030359d9e521499c6c8ededaf7415b68",
+      "source_git_mode": "100644",
+      "bytes": 2439
+    },
+    {
+      "source_path": "skills/nature-shared/core/nature-results-discussion.md",
+      "sha256": "16f1ce1ed6d2aad7853eabf304cdbd661530931747bce4cf3f10b3dfb655adc1",
+      "source_git_blob_sha": "11631fb861f557f9253ed07557f5aa2b2dcaccf9",
+      "source_git_mode": "100644",
+      "bytes": 10288
+    },
+    {
+      "source_path": "skills/nature-shared/journal-formats/nature-machine-intelligence.md",
+      "sha256": "d62a418fbd67841e745f553b98a267b5a01c9445457a07a0121095ce76fad0af",
+      "source_git_blob_sha": "b6273a58d89f6f9032201ef15b11eec665bea084",
+      "source_git_mode": "100644",
+      "bytes": 18975
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,55 @@
+{
+  "id": "lijigang/ljg-skills@76b5fb9b657f420287a421737a3a9778c9e53379:skills/ljg-qa/SKILL.md",
+  "repository": "lijigang/ljg-skills",
+  "source_url": "https://github.com/lijigang/ljg-skills/blob/76b5fb9b657f420287a421737a3a9778c9e53379/skills/ljg-qa/SKILL.md",
+  "source_path": "skills/ljg-qa/SKILL.md",
+  "source_commit": "76b5fb9b657f420287a421737a3a9778c9e53379",
+  "retrieved_at": "2026-11-04T16:10:21.501640+00:00",
+  "source_git_blob_sha": "d2e42e6891020f87cc59a2a8cc323dae5e216d93",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 7624,
+  "discovery_origins": [
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:research:论文阅读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ljg-qa",
+  "description": "信息提问机。给一篇文章/论文/书，把核心观点抽成 Q-A 对——Question 切要害，不教科书；Answer 简洁清晰，有形式化收口，逻辑链完整。读者顺 Q 链走过，每个 A 砸下一枚钉子，复现作者整套推理。Use when user says '问答', 'Q&A', 'QA', '提问', '抽取问题', '/ljg-qa', or shares an article/paper/book and asks for Q-A extraction. Triggers when the user wants ideas extracted not as a summary but as a sequence of incisive questions with answered. NOT FOR FAQ generation, glossary creation, or comprehension quizzes — this is intellectual scaffolding, not study aids.",
+  "sha256": "be264f5aa58718085c6164350c98044d2442a0d44daf95e15b402c8b7c6ebec7",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/lijigang/ljg-skills/76b5fb9b657f/skills/ljg-qa/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ljg-qa/References/QuestionDesign.md",
+      "sha256": "d1e3591e36b5c7e31c99baefb8495a254096c37d3d42b874f894317102f33b6d",
+      "source_git_blob_sha": "a262be2d127b27afad0c8047fcddaf2628f119ab",
+      "source_git_mode": "100644",
+      "bytes": 5826
+    },
+    {
+      "source_path": "skills/ljg-qa/Workflows/Extract.md",
+      "sha256": "7f9eff911e6f0cbc0728b8c027acdfc52ed5046df006e31c94e05045ba2202f9",
+      "source_git_blob_sha": "7e2c1e341d6f5fcb7a6b6f4dbd89d26c44f3a91c",
+      "source_git_mode": "100644",
+      "bytes": 5959
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

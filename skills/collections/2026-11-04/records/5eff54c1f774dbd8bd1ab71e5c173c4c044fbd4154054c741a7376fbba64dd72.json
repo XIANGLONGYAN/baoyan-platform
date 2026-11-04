@@ -1,0 +1,47 @@
+{
+  "id": "Nero1688/claude-academic-skills@f05579525cc7d2daaa61608e101499f291a72c1c:skills/research-method-selector/SKILL.md",
+  "repository": "Nero1688/claude-academic-skills",
+  "source_url": "https://github.com/Nero1688/claude-academic-skills/blob/f05579525cc7d2daaa61608e101499f291a72c1c/skills/research-method-selector/SKILL.md",
+  "source_path": "skills/research-method-selector/SKILL.md",
+  "source_commit": "f05579525cc7d2daaa61608e101499f291a72c1c",
+  "retrieved_at": "2026-11-04T15:45:07.962960+00:00",
+  "source_git_blob_sha": "0f071293710c21f055e760fd0b0fcafe7aac92a6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "skills.sh:expansion-2:planning:deadline tracker",
+    "skills.sh:expansion-2:planning:申请时间线"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-method-selector",
+  "description": "研究方法選擇顧問:判斷一個研究題目適用量化(檔案資料/問卷)、質化(訪談/個案)、實驗、或混合方法,並給出 Q1 期刊等級的完整研究過程套模與 skill 呼叫鏈。核心邏輯:Edmondson & McManus (2007) 方法論適配(methodological fit)——理論成熟度決定方法,新生理論走質化、中介理論走混合、成熟理論走量化;外加資料可得性、因果識別需求、研究者資源三個現實約束。輸出:方法建議(含理由與替代方案)、該方法的 Q1 過程檢查表、對應的家族 skill 串接順序。何時用:題目有了但不知道該用什麼方法、量化質化拿不定、被質疑方法與問題不匹配、想知道頂刊怎麼做這類研究;或者連研究方向都還沒有——內建小白引導模式,從興趣挖掘到代擬可行題目到第一週行動清單,給新手一條明確可走的路。觸發詞:該用什麼方法、量化還是質化、方法選擇、研究設計選擇、混合方法、mixed methods、方法論適配、methodological fit、適合做實驗嗎、適合做訪談嗎、研究方法建議、Q1 怎麼做、頂刊研究流程、不知道要研究什麼、想不到題目、怎麼開始做研究、學術新手、研究小白、給我一個方向、老師叫我自己想題目。與 research-orchestrator 劃界:orchestrator 依『生命週期階段』路由到工具,本 skill 決定『方法論路線』本身——先用本 skill 定方法,orchestrator 再沿該方法排工具鏈。與 phd-researcher 劃界:那個逆向拆解單篇文獻的方法,本 skill 為你的新研究正向選擇方法。",
+  "sha256": "05e6a6fe1d98641416e3629ef66d66f33d553562dfe42e8b5019e6f4f25a0cba",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Nero1688/claude-academic-skills/f05579525cc7/skills/research-method-selector/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-method-selector/references/q1-process-templates.md",
+      "sha256": "da970eef4c3f096fe797249607e4f982ebed9e74f2ec1e6b304315fe5fbce6d2",
+      "source_git_blob_sha": "2fb72e563bb03506dff38873b459728fd5eaeada",
+      "source_git_mode": "100644",
+      "bytes": 5381
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

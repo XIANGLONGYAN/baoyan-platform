@@ -1,0 +1,63 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/clawhub/web-search/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/clawhub/web-search/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/web-search/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:44:54.340238+00:00",
+  "source_git_blob_sha": "dfa534ebbd34fa0c469d110b8fb790b3fdc29c71",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "web-search",
+  "description": "This skill should be used when users need to search the web for information, find current content, look up news articles, search for images, or find videos. It uses DuckDuckGo's search API to return results in clean, formatted output (text, markdown, or JSON). Use for research, fact-checking, finding recent information, or gathering web resources.",
+  "sha256": "c9dc9a11b8a2d3a2ee281952c97a905a4c2e48c1218e285fa455c4a9c97f538d",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/clawhub/web-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/web-search/_meta.json",
+      "sha256": "75a216cab75f9406eeae6ab7a5d117752fd29ace81281e0e27b1049cc403c2f5",
+      "source_git_blob_sha": "8696c92c887ee4c96e75b88a51ff17cfc9d15a26",
+      "source_git_mode": "100755",
+      "bytes": 129
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/web-search/scripts/search.py",
+      "sha256": "2f52e5ad57b7b219b7cbf319e66752866b182ac72cec902944a49cfa8c645e9e",
+      "source_git_blob_sha": "59d01994ffdb6730d1186dfdf1819d4c3262ce98",
+      "source_git_mode": "100755",
+      "bytes": 18342
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/web-search/skill-card.md",
+      "sha256": "19c7be4df8dd520a1a2e7a4778a691586077fa4349960c10e956aac6996019b0",
+      "source_git_blob_sha": "15beea2a904ce27f995c353b2c8071118d4d0012",
+      "source_git_mode": "100755",
+      "bytes": 2394
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

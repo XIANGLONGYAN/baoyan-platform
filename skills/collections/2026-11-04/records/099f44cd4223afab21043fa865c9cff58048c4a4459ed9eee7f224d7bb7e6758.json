@@ -1,0 +1,665 @@
+{
+  "id": "EtherealMingo/university-teacher-skills@7770729dae8226637355e78e2d0f5a10c2e52c49:skills/ibook-skills/book-installer/SKILL.md",
+  "repository": "EtherealMingo/university-teacher-skills",
+  "source_url": "https://github.com/EtherealMingo/university-teacher-skills/blob/7770729dae8226637355e78e2d0f5a10c2e52c49/skills/ibook-skills/book-installer/SKILL.md",
+  "source_path": "skills/ibook-skills/book-installer/SKILL.md",
+  "source_commit": "7770729dae8226637355e78e2d0f5a10c2e52c49",
+  "retrieved_at": "2026-11-04T16:41:20.624957+00:00",
+  "source_git_blob_sha": "8cc7a8061192e348901c7936d413638a440c7705",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/about.md",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/chapters/index.md",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/contact.md",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/course-description.md",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/css/extra.css",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/img/cover.png",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/img/license.png",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/index.md",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/learning-graph/index.md",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/license.md",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/assets/init-textbook/docs/sims/index.md",
+      "reason": "resource_license_requires_review"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/references/assets/js/feedback.js",
+      "reason": "source_curl_exit_28"
+    },
+    {
+      "path": "skills/ibook-skills/book-installer/references/assets/snippets/search-enhanced.yml",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "book-installer",
+  "description": "安装与配置智能教材基础设施：从零搭建全新的 MkDocs Material 教材（init textbook）、安装 41 项功能中的任意项（数学公式、吉祥物、学习图谱查看器、Google Analytics GA4、自定义 404、看板），并生成教材度量报告。按需路由到对应安装指南。Triggers: 「搭建一本新教材」「初始化教材项目」「给教材加数学公式支持」「安装学习图谱查看器」「生成教材统计报告」「给教材加个吉祥物」。",
+  "sha256": "69aad9ecb961f439d2ba5ee6cd6b6094d1c884911dad6e828b02e2ea772a062e",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/EtherealMingo/university-teacher-skills/7770729dae82/skills/ibook-skills/book-installer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ibook-skills/book-installer/README.md",
+      "sha256": "0223454b9556126b1c764f0716ac30392c85b3bf5deb8fe60386ee4667ed2f82",
+      "source_git_blob_sha": "9a2a5317aa8f97b3a0086b3a7c186140c526af86",
+      "source_git_mode": "100644",
+      "bytes": 3799
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/TODO.md",
+      "sha256": "3dc309120f7a7466dfbc206d660816f5834c5103d4748cc16c66a972eeb0bb2f",
+      "source_git_blob_sha": "639c23eb719c1247f41cd6143d8316f83d832a7d",
+      "source_git_mode": "100644",
+      "bytes": 1079
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/assets/init-textbook/.gitignore",
+      "sha256": "85d65934676abad1ce299da66d920932fae7b357c55381f03ec8b25462c357ca",
+      "source_git_blob_sha": "d9358d549e7660b33bf072fe0e15ac6e531237e6",
+      "source_git_mode": "100644",
+      "bytes": 178
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/assets/init-textbook/AGENTS.md.template",
+      "sha256": "09951be99fb17142e3da8139d9b54236ab7b8fcb638da08bf88a641917492eb3",
+      "source_git_blob_sha": "b8edcaad1cff677d5cfc7261384c1458604d4bbd",
+      "source_git_mode": "100644",
+      "bytes": 5787
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/assets/init-textbook/CLAUDE.md.template",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "source_git_blob_sha": "43c994c2d3617f947bcb5adf1933e21dabe46bb5",
+      "source_git_mode": "100644",
+      "bytes": 11
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/assets/init-textbook/CONTENT-GENERATION-GUIDE.md",
+      "sha256": "0d12cba8410961bf7e3881985312d9d2ada537d4ce46e4e25d40e2195ca47e15",
+      "source_git_blob_sha": "e40869cf0f31f969510ae42d57b727102e8894f7",
+      "source_git_mode": "100644",
+      "bytes": 5769
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/assets/init-textbook/mkdocs.yml",
+      "sha256": "a00ca4f9aa01edfb5bb44213c4f41669f6eb3f81044a885aad671af79fa16faf",
+      "source_git_blob_sha": "fc75da0591187ce994530fd24f64c4c4bb00b3f5",
+      "source_git_mode": "100644",
+      "bytes": 6052
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/assets/init-textbook/plugins/social_override.py",
+      "sha256": "ac505a814e8cd90a2dec500922588ba6de6121c97c07fe5937022cd1b26feb55",
+      "source_git_blob_sha": "9ff339cef58a1b395f3e9b05ffd528db9c231daf",
+      "source_git_mode": "100644",
+      "bytes": 2900
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/assets/init-textbook/project.code-workspace",
+      "sha256": "fb61b9fbfa90b43ba94d49ba722ac51beda4b418b1e97a387d4e1ab472a2d0cc",
+      "source_git_blob_sha": "57097327f4a040afba844d3b7e8d5f5875074657",
+      "source_git_mode": "100644",
+      "bytes": 61
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/assets/mkdocs-serve-warning/mkdocs_serve_warning.py",
+      "sha256": "df328f2816820a41948580158ec07a66a44a46a4be672e6202b66cee0790a300",
+      "source_git_blob_sha": "953f3523a554198911886616241d75762a543149",
+      "source_git_mode": "100644",
+      "bytes": 1717
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/about-page.md",
+      "sha256": "0d4acebe4d742ee2cbe250d875dd45692f4239818283a283a666d313b9d34076",
+      "source_git_blob_sha": "b28654844db031f265fb26554286c9e7791e6f45",
+      "source_git_mode": "100644",
+      "bytes": 15204
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/css/custom-admonitions.css",
+      "sha256": "a5ca107bf5cb7ee134a010f19d02e739616c76ed6117b695d220f3f9e28f1e3f",
+      "source_git_blob_sha": "fd910d4ff081e0d1f68d704e4b98b95c3ead8fc7",
+      "source_git_mode": "100644",
+      "bytes": 6738
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/css/feedback.css",
+      "sha256": "2efd314ab1425047c1fa26dc2c941710e52834554543d495c12e2fd5c3b42913",
+      "source_git_blob_sha": "d5bec9986ad0e553e08c84530a78dcc93cbfe469",
+      "source_git_mode": "100644",
+      "bytes": 2766
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/css/glightbox-custom.css",
+      "sha256": "3df6a76782faea5153fc4e02c973a0e0cad1b3123ca62d197a9c6671eefea270",
+      "source_git_blob_sha": "baf0a0c5a765c153c53a7f31b5f21bc67f64d40f",
+      "source_git_mode": "100644",
+      "bytes": 2330
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/css/quiz.css",
+      "sha256": "c74f68b0aaeeab3f0e3038f0592d18c027fb064bb8ea6199b9c8e44cce482529",
+      "source_git_blob_sha": "bd7959f65bef22266fae1e897812410820e8b3f6",
+      "source_git_mode": "100644",
+      "bytes": 3394
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/index.md",
+      "sha256": "5c867e3e7978cb6861bdf390a5e96390e3700f7b86e1cee662bd32600a81a53c",
+      "source_git_blob_sha": "6a808f5906b910b67b2c6a3406dc737a79ca93c3",
+      "source_git_mode": "100644",
+      "bytes": 1385
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/js/copy-admonition.js",
+      "sha256": "de3800f623214f87cc2e96edecb3ab0328cc7da0e6318063e5dd43bae9b820f5",
+      "source_git_blob_sha": "8183b76e63d32738f3114328140b16ea7ddbc6bb",
+      "source_git_mode": "100644",
+      "bytes": 2534
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/js/giscus-loader.js",
+      "sha256": "c4434af7460f83af0c5133189feac193ee0642084890d939438b2e40d3c6ec32",
+      "source_git_blob_sha": "b7a0991a7ed5679af7463f2dc3ab404bb8569c43",
+      "source_git_mode": "100644",
+      "bytes": 4584
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/js/katex-config.js",
+      "sha256": "c644851e86bc263cae93bd91bff843633efac549cd41e5a45a2d3e678da79705",
+      "source_git_blob_sha": "44d7545f1ef570a3ef4c6990dd2647029da4e246",
+      "source_git_mode": "100644",
+      "bytes": 1373
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/js/mathjax-config.js",
+      "sha256": "017a6759f4e93f8492038f38acb97825cec29f4a9de8362c31b24089795348fb",
+      "source_git_blob_sha": "5e4fa2543464d816e0c9ff29d5e41d4654e1b8ed",
+      "source_git_mode": "100644",
+      "bytes": 1211
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/js/quiz.js",
+      "sha256": "0935bce386af38278f755270875a746dba51672010497559cde1d8953f2bb247",
+      "source_git_blob_sha": "069b941387d963667866dc48b9e3eb2e645c0be5",
+      "source_git_mode": "100644",
+      "bytes": 6911
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/local.css",
+      "sha256": "b242f0f0174bec61bcc46e2803f34df7fb7daed559b3d40f52da4d73557fcfea",
+      "source_git_blob_sha": "a952a992770338cf8676c9e1436e6fdba7ec9cc0",
+      "source_git_mode": "100644",
+      "bytes": 4787
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/main.html",
+      "sha256": "13549da795c585cbef85cbcd5cc7c7f6fb3ba15557737b59c9120ecc23247f18",
+      "source_git_blob_sha": "8293b0c466abb88aa606a48c1a665f91bd003831",
+      "source_git_mode": "100644",
+      "bytes": 2146
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/script.js",
+      "sha256": "2150225bab0d2628736ddd4ec259e43da090eb331eeeff2d3977af0cc10d144a",
+      "source_git_blob_sha": "15895c084149353d23fdec0a3e2ea9c6ca49e839",
+      "source_git_mode": "100644",
+      "bytes": 13559
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/slide-viewer/index.md",
+      "sha256": "25e819bd2b01b7c3802a8fedf4a0eee8978cb2d3ef4629f17015349a95f858c6",
+      "source_git_blob_sha": "bdd28b9f9e7ba62df5d8f0200fe1e5532b192ae6",
+      "source_git_mode": "100644",
+      "bytes": 2352
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/slide-viewer/local.css",
+      "sha256": "46a9fae74deadea034511058c924c115b1e37a453ef7ef8d676a6f11c19962a5",
+      "source_git_blob_sha": "611b993923e30a83a5dbaf6d7f884794f5670bba",
+      "source_git_mode": "100644",
+      "bytes": 5950
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/slide-viewer/main.html",
+      "sha256": "362e5668e81729d8b7195f78ad330ff1e7a86a885d513c9429fa25afab09ef19",
+      "source_git_blob_sha": "bcb7679ccc00f244a004622962660616ae787212",
+      "source_git_mode": "100644",
+      "bytes": 2109
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/slide-viewer/script.js",
+      "sha256": "5fb1381902893e104e23f2f2ecad990953a9cd47ce5fed4599d6640ad61d67c1",
+      "source_git_blob_sha": "c069168641568002264880cc46b74c488910b647",
+      "source_git_mode": "100644",
+      "bytes": 7533
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/code-highlighting.yml",
+      "sha256": "7498b89b05f3a3054fb62591f177f52f9f4c9de854f06b620f1664068705ea9d",
+      "source_git_blob_sha": "f3ba007fa19bc85e36a2fe3be27f6aab48b13044",
+      "source_git_mode": "100644",
+      "bytes": 1229
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/cover-image.yml",
+      "sha256": "de0070c0ad0802a27d7b2599ee49b066d2bdfc49fd39db2a7b4b1bc9371a50a2",
+      "source_git_blob_sha": "8a3c2af045e5ac738fe269b7ff82b2e7a3bb1b41",
+      "source_git_mode": "100644",
+      "bytes": 8126
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/custom-admonitions.yml",
+      "sha256": "f6d8ac005b8b9670d0d5d5a549fb8a6d03621f8cf9fd5f2e5c132a6fdbb59ae4",
+      "source_git_blob_sha": "a2d34eee63bd659989dbdf12ba556eb93759e41c",
+      "source_git_mode": "100644",
+      "bytes": 1159
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/favicon.yml",
+      "sha256": "db829be297a626f2446ae507ce297362b0b41e6ab07578a0c53438fc88e0c4d3",
+      "source_git_blob_sha": "2232e601950e0941857a95d5046177f54a07ae10",
+      "source_git_mode": "100644",
+      "bytes": 4966
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/feedback.yml",
+      "sha256": "b9803e37e7af06cd774ef403b684f152ebf9800b9d587b2b0cf1bef495f9c8aa",
+      "source_git_blob_sha": "82d7023565e10ee3aeda9dafd57e3e3b24aaa36b",
+      "source_git_mode": "100644",
+      "bytes": 740
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/giscus-comments.yml",
+      "sha256": "3f89c451595a1b42e06e84a2d0a99612ad49de9cdeb0643133210a2fbdac6967",
+      "source_git_blob_sha": "1c0d8b87718ba716473c57fbbc3ecc1d0c5c532a",
+      "source_git_mode": "100644",
+      "bytes": 1137
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/image-zoom.yml",
+      "sha256": "58587dc42b1de02f5ace6976c3b875cbd5c76d9bf4a46a3090db199d55fe136d",
+      "source_git_blob_sha": "25b654f651f8ee055944355ffda3277658271725",
+      "source_git_mode": "100644",
+      "bytes": 1014
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/logo.yml",
+      "sha256": "18539605da1e2d8c60f02294b5e955769ab455e1f11e863dceefc6f51e9fd022",
+      "source_git_blob_sha": "735c5ba9279374c1cd814ece0081d7ee7c2b5c4d",
+      "source_git_mode": "100644",
+      "bytes": 4637
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/math-katex.yml",
+      "sha256": "7237868c735ca20c2a23463a2e1cd71bd486e9262b433a8c5bd3ffde73409f6f",
+      "source_git_blob_sha": "73cc8ce84bebb5c20d847f385d63acba566850ff",
+      "source_git_mode": "100644",
+      "bytes": 685
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/math-mathjax.yml",
+      "sha256": "7091f15e5b68095514e31328f921bdfb2da58002c2d22ff6a9642de033d0e4f6",
+      "source_git_blob_sha": "0248dce3db16cc35f16b6e303fdc82dc5373b967",
+      "source_git_mode": "100644",
+      "bytes": 527
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/mermaid-diagrams.yml",
+      "sha256": "303483d8c25ce5057aaa03be2c249b050b83429e0208870fe1c0cd803a28bc6b",
+      "source_git_blob_sha": "79a3d8be2c87cf9004f74bf6340a6bf3931e8c12",
+      "source_git_mode": "100644",
+      "bytes": 1178
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/quizzes.yml",
+      "sha256": "fb158476308dbff687c5e57bb71ed50dcec5ec66634df08bb86246fa6b3e1d48",
+      "source_git_blob_sha": "7bc1815e273d072f28f9c5bbdecf7af7649b08b3",
+      "source_git_mode": "100644",
+      "bytes": 1046
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/snippets/social-cards.yml",
+      "sha256": "63f2b3057b6c7aeaa1163de9f9dc1c1f96664af36bc5384bf09cea36cdd859b6",
+      "source_git_blob_sha": "c7e5b32e23a657b1df93027b237f3271ef38b345",
+      "source_git_mode": "100644",
+      "bytes": 753
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/templates/docs/feature-checklist.md",
+      "sha256": "696eba659b9dc89ca725293110a1e50302483194b28152a31a33a200ef7a56b7",
+      "source_git_blob_sha": "ea8464e384ed07b7a57b82d1cee12bf512d1403b",
+      "source_git_mode": "100644",
+      "bytes": 12591
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/assets/templates/docs/learning-graph/mascot-render-test.md",
+      "sha256": "4cfc67f72d4bc733f93ebdb1f5e4a275d6080a3b1278ed14e31ab49407c5478e",
+      "source_git_blob_sha": "0f0166f9c5e34c73eba5f81eced0059857759cba",
+      "source_git_mode": "100644",
+      "bytes": 10898
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/book-metrics.md",
+      "sha256": "2673d202ffc320b52c0060218e89a43512f23dc44534f038333270be800f353b",
+      "source_git_blob_sha": "8cf902c002827271a7e609fde0200233824c0865",
+      "source_git_mode": "100644",
+      "bytes": 10853
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/cover-image-generator.md",
+      "sha256": "4f5b69fcd077b5c33097a7d08597e3fc4187a79f8f1ee5fc80236b9fdb442c9c",
+      "source_git_blob_sha": "abd23fba233a59d7b4427f0ffc6901396ddb96fc",
+      "source_git_mode": "100644",
+      "bytes": 15721
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/custom-404-page.md",
+      "sha256": "2d74c44408bc367aa5eaf7edcedadac94840a83332772a22d3825dffd196f30a",
+      "source_git_blob_sha": "5933b07cf4c975afc2bb3d7b4316141e72db3b9d",
+      "source_git_mode": "100644",
+      "bytes": 7299
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/docs/index.md",
+      "sha256": "610a9ef04333ed9f14e33b24f8a9dd8d4d9e9c8ef56e2ac37efa526ac7f48f80",
+      "source_git_blob_sha": "361cb15bf59c1def46b8f97e49afc1496d0e2208",
+      "source_git_mode": "100644",
+      "bytes": 1370
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/docs/local.css",
+      "sha256": "813c65e1bbd2642e1683327390b869f78f32a95e73a9b07a135034e0b395d2c2",
+      "source_git_blob_sha": "a7f2d48d9ef6cfc2215023e6e1e33f1ec1045f1b",
+      "source_git_mode": "100644",
+      "bytes": 5654
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/docs/main.html",
+      "sha256": "90fec2e225b9cb3b69ab4d119ea1eaab7dcb641de076b7c11b7e90f1c9e52888",
+      "source_git_blob_sha": "27719652780ceaf48fd1140465176c2e1a66e6b9",
+      "source_git_mode": "100644",
+      "bytes": 2097
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/docs/script.js",
+      "sha256": "e6bab6cd8001c7f7e9afe241ac9f6b9813fb9a0fc834c8466a40900bea783156",
+      "source_git_blob_sha": "caf8a0bd686179c3b4ecc8e4c017f646b081ca2c",
+      "source_git_mode": "100644",
+      "bytes": 11750
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/document-status.md",
+      "sha256": "3ba2861ea134c23e2b036cdcb1175fa9cd6f6b564fea1fcd050f91587f8fd430",
+      "source_git_blob_sha": "2d60da8e1ec0364495c73356168210873e811619",
+      "source_git_mode": "100644",
+      "bytes": 7210
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/favicon-generator.md",
+      "sha256": "4cbaef35da9c9585ec88efee7fe95ec163f33772292c6e6c652a8486a621b476",
+      "source_git_blob_sha": "a3d790222896c5d941ed758c6d3c78dfb877d566",
+      "source_git_mode": "100644",
+      "bytes": 5922
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/feature-checklist-generator.md",
+      "sha256": "f90a2702f9572c45721cd8d9ad1dea6aaf561d197023186de4c1e3e202b333dc",
+      "source_git_blob_sha": "164cf7e17f0112027b8e86a6be4fdb1fb6df315c",
+      "source_git_mode": "100644",
+      "bytes": 10960
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/google-analytics.md",
+      "sha256": "5eb29e458297a685ce30ed2129266a0204d27d931f6d06410ba935710cbc88eb",
+      "source_git_blob_sha": "6059b2ebfd233637ceeb6b66043043f04c842a4e",
+      "source_git_mode": "100644",
+      "bytes": 5364
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/home-page-template.md",
+      "sha256": "2737b42a8ea4503196b6d906c3f9d743d3fe479ef0752f781955df807814b0c4",
+      "source_git_blob_sha": "195d7ebdeca1eaf42efaf49ee0a86b7ffa20d378",
+      "source_git_mode": "100644",
+      "bytes": 12716
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/init-textbook.md",
+      "sha256": "74bc3cbfa6cba108fe4c9a31e0baaaec93ba7c6f5ce091b524ca94a3660125ae",
+      "source_git_blob_sha": "84f15a7bbc0e4c68baee7c2d08c520fed95bcb2a",
+      "source_git_mode": "100644",
+      "bytes": 31244
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/instructors-guide.md",
+      "sha256": "a19306ba713898efb377110818cc3f7a84a442fd92d96a4f20610fbbc54513c6",
+      "source_git_blob_sha": "e6d34a8ddd0b058c701900826b59b7721f50efb6",
+      "source_git_mode": "100644",
+      "bytes": 35838
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/kanban-board.md",
+      "sha256": "eb856d65085667a348a761fda8bdf0c4ad9212d3f1546799b4f9ca054670cac8",
+      "source_git_blob_sha": "5c82b08e8a5ab884f7cba87a300bb4769fb54366",
+      "source_git_mode": "100644",
+      "bytes": 10261
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/learning-graph-viewer-templates/index.md",
+      "sha256": "1d937fba90ef1cd66adef87f00990095e1f5338bbc781b6306260ade2b257e96",
+      "source_git_blob_sha": "7acff15aa30fed5eaa8de2b8e1a5a9990710eb6c",
+      "source_git_mode": "100644",
+      "bytes": 1746
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/learning-graph-viewer-templates/local.css",
+      "sha256": "e4d574cbaa008972c04c78102c712b37a7b0908b81813c23983c1503fd9f8c3f",
+      "source_git_blob_sha": "f10d7469aa9273def983a9d6dc02136f5ce1a142",
+      "source_git_mode": "100644",
+      "bytes": 4705
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/learning-graph-viewer-templates/main.html",
+      "sha256": "13549da795c585cbef85cbcd5cc7c7f6fb3ba15557737b59c9120ecc23247f18",
+      "source_git_blob_sha": "8293b0c466abb88aa606a48c1a665f91bd003831",
+      "source_git_mode": "100644",
+      "bytes": 2146
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/learning-graph-viewer-templates/script.js",
+      "sha256": "2150225bab0d2628736ddd4ec259e43da090eb331eeeff2d3977af0cc10d144a",
+      "source_git_blob_sha": "15895c084149353d23fdec0a3e2ea9c6ca49e839",
+      "source_git_mode": "100644",
+      "bytes": 13559
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/learning-graph-viewer.md",
+      "sha256": "8a70f26f2e92bddb5448d71fa1e5ccad1d69be9d8fd429b0137b4a31f7540c4f",
+      "source_git_blob_sha": "d512b471ccbfb992ace8fbf633b1e28f8846d3c2",
+      "source_git_mode": "100644",
+      "bytes": 7989
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/learning-mascot.md",
+      "sha256": "66ea45047f2c4f4ae3fd1fe2c287c33956f77d4305d06628f49782cd7f135bd7",
+      "source_git_blob_sha": "10b9fae563b46b01cce226147d8b0056f530f2f2",
+      "source_git_mode": "100644",
+      "bytes": 41402
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/mascot-chapter-updater.md",
+      "sha256": "7546b5a70181f3f1a75de9ef77122382d35a1e514b0390d889be255f190ac503",
+      "source_git_blob_sha": "57521af80fd183b8cccb016580f65d782298ed8f",
+      "source_git_mode": "100644",
+      "bytes": 9769
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/mascot-placement-rules.md",
+      "sha256": "d52d965cd1e16b98425b350c2a73d8dcebaacc6bd549f4b1684f228359d6de12",
+      "source_git_blob_sha": "effa6493654c987c38b5f78f0705d758a92a86a4",
+      "source_git_mode": "100644",
+      "bytes": 13737
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/mkdocs-features.md",
+      "sha256": "97d26f88a3f27999c65c7e7e19aca6efd73f34c378d9b678565786d09ac2c118",
+      "source_git_blob_sha": "375a57ad8cc5b2799f5b5dbf04e22a403d9c917e",
+      "source_git_mode": "100644",
+      "bytes": 32806
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/mkdocs-nav-editing.md",
+      "sha256": "1e2abfa25ab0e0c5a1eaaa6a16b13dc16bfb5910647638f4f5cdaf92e77fa463",
+      "source_git_blob_sha": "a519df23b219b6c605f01de0be77887ff0613cbd",
+      "source_git_mode": "100644",
+      "bytes": 3714
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/mkdocs-serve-warning.md",
+      "sha256": "3694fb5d867f9fd3d4680faef6d5b4162c07e5539bb5088a6c0d6e449f4e31c3",
+      "source_git_blob_sha": "9bcc55f7ceda55c5c7e94050468c6a97b296de5b",
+      "source_git_mode": "100644",
+      "bytes": 8591
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/reading-level-analysis.md",
+      "sha256": "4761c9daa417adbbf59b2ccf88d1a6d4af06cc41f51a6d82cf1d1db5ae041d14",
+      "source_git_blob_sha": "0282bd34006915775027b7aa2ba32f1492d90079",
+      "source_git_mode": "100644",
+      "bytes": 5137
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/skill-tracker.md",
+      "sha256": "12197bc369bb7490f8f56a9102d1ee324f82826fe29ca23e1962674c488becbb",
+      "source_git_blob_sha": "837e78a2f1b8d019e41935dc8ae2bf9dc8eb0e70",
+      "source_git_mode": "100644",
+      "bytes": 11491
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/slide-generator.md",
+      "sha256": "83cae544adce396ff980fc76515239de9dc74815118ede5a09894452a2b9d033",
+      "source_git_blob_sha": "ec59ed8aba0888c7d5c8747356fd250e8878c98e",
+      "source_git_mode": "100644",
+      "bytes": 19501
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/social-media-preview.md",
+      "sha256": "be9d2b76fa7a497377fe68fcb42f70d8079262b730cadf5b4ff000ca9381ba94",
+      "source_git_blob_sha": "d26bf1c9fabb93a48667453ee403bd28cadb0a25",
+      "source_git_mode": "100644",
+      "bytes": 16009
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/references/supplementary-content-generator.md",
+      "sha256": "c149fb28f25980dbb011b454a5862c8ef15b139ec8e6ecc93ede6befbfdfec31",
+      "source_git_blob_sha": "cec07e020cf5b7cffd2be946d6ca7a513e339c04",
+      "source_git_mode": "100644",
+      "bytes": 13571
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/scripts/analyze-reading-levels.py",
+      "sha256": "d18c6e229911aa4e51667c766e2cacd44d243eaf55cbccc765a3f8f96b2081c3",
+      "source_git_blob_sha": "b868e2c36d058a46936b40587d7a43890eee4f54",
+      "source_git_mode": "100644",
+      "bytes": 11208
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/scripts/detect_features.py",
+      "sha256": "d695fdacd0d295d23db72574108a6a49a1901fc554146ee2ee26aec00fdf3351",
+      "source_git_blob_sha": "b7f3c4a8c62cdf4a0f84fcbdead5d0fd1abde579",
+      "source_git_mode": "100644",
+      "bytes": 13715
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/scripts/generate-favicon.py",
+      "sha256": "c7cad411c514354a3b0c18d2c770a3a58fa07f32a0fdb70cd66e955f8d302e70",
+      "source_git_blob_sha": "23520fd2fb0dcd55dc985b1ff338a3dabb95a0e0",
+      "source_git_mode": "100644",
+      "bytes": 4872
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/scripts/generate-feature-checklist.py",
+      "sha256": "bccfccc17a44f1e6c12a41a78dc316856164384f06c1e7d17e93f8bffad503d1",
+      "source_git_blob_sha": "af7ae9b3090b0cc75e46f85085faee215b7f97d4",
+      "source_git_mode": "100644",
+      "bytes": 10030
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/scripts/render-mascot-guide.py",
+      "sha256": "be8f2d88e97b709bfd3a092d79407ceebe2192f403fd01c51c16c0065ed003c3",
+      "source_git_blob_sha": "21ccb4a56702e62d5feba8e2578dd180db99a81e",
+      "source_git_mode": "100644",
+      "bytes": 8467
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/scripts/render-mascot-test.sh",
+      "sha256": "50b201e6ec4553cd52a5cd5c60c8f101900081d597c4abde6933832e3db7a534",
+      "source_git_blob_sha": "3005bc6c2fda7a67b3b6a4e92b25a01307eaf9cc",
+      "source_git_mode": "100644",
+      "bytes": 916
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/scripts/trim-padding-from-image.py",
+      "sha256": "4f51354d819af1576fddaa26c6dc87d7ba8b63a8ebc5a5368239452b884f7a18",
+      "source_git_blob_sha": "9a3a0ecf198fbb976c2d3a3f7bdebcd1eced64dc",
+      "source_git_mode": "100644",
+      "bytes": 2336
+    },
+    {
+      "source_path": "skills/ibook-skills/book-installer/scripts/validate-chapter-mascots.py",
+      "sha256": "70c67c6b3aa52e596cae9687faf647c2325f9adf8816a544dec066c285919c14",
+      "source_git_blob_sha": "d8c15d1fce71abd0241429aa7a66bfea3b506b1f",
+      "source_git_mode": "100644",
+      "bytes": 10460
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

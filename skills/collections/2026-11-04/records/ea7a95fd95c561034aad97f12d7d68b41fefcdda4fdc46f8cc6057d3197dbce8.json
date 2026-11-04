@@ -1,0 +1,118 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/market-research/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/market-research/SKILL.md",
+  "source_path": "skills/market-research/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:18:37.946882+00:00",
+  "source_git_blob_sha": "e1c2cfdbfe35663a521ad29b7368ab654b13ca20",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "market-research",
+  "description": "Use for market sizing (TAM, SAM, SOM both top-down and bottom-up), survey sample sizes or segment scoring. Runs market_sizer.py, sample_size_planner.py and segmentation_scorer.py and never returns one unsourced number.",
+  "sha256": "b835c54b2681b4ff1768181c3b03108073289f2a07963ad101d72133b84d9657",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/market-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/market-research/assets/market_research_brief_template.md",
+      "sha256": "211dba32d174b62b741b73e08732c5e40170f2dffafd84b8e45aa4d795f1a8da",
+      "source_git_blob_sha": "c411459df6d0bf39e3cce4370630b0c988d4c403",
+      "source_git_mode": "100644",
+      "bytes": 1638
+    },
+    {
+      "source_path": "skills/market-research/references/market_sizing_canon.md",
+      "sha256": "8aaa68b34491317e183f0e3f31d1b3e5494c79831ff0b9f98e5d031a8d8507e5",
+      "source_git_blob_sha": "eecbf4b0f98d40ebebd88532354fda72f76f7d39",
+      "source_git_mode": "100644",
+      "bytes": 2650
+    },
+    {
+      "source_path": "skills/market-research/references/segmentation_and_ci.md",
+      "sha256": "20d318b2632e82de0e156a6f296292a3c3939d7d5e346cc7b88f1d7181999c72",
+      "source_git_blob_sha": "ac73d703700551700471207ffe76785ff058efba",
+      "source_git_mode": "100644",
+      "bytes": 2888
+    },
+    {
+      "source_path": "skills/market-research/references/survey_methodology.md",
+      "sha256": "477d0508ac4d7485850fbe371ecda25c62e2fcd6db483fec994c394075d725f6",
+      "source_git_blob_sha": "6c837291805f0bccddb2a12f226a36ad45da4578",
+      "source_git_mode": "100644",
+      "bytes": 2631
+    },
+    {
+      "source_path": "skills/market-research/scripts/ar_evaluator.py",
+      "sha256": "b58fe25e81dfba36d464f3354e88274fce86b8aa0a4d7b752eefce9e94a92735",
+      "source_git_blob_sha": "e09f9a27c9ec006828b0d8e00fc95e9686a354fd",
+      "source_git_mode": "100644",
+      "bytes": 2716
+    },
+    {
+      "source_path": "skills/market-research/scripts/config_loader.py",
+      "sha256": "12479462255f27eef0cb45eb2a903d205849b35af58bd229e2876d11fa8cc9ae",
+      "source_git_blob_sha": "dc32b7deae19890d7ea72f596b40371fc981b414",
+      "source_git_mode": "100644",
+      "bytes": 3814
+    },
+    {
+      "source_path": "skills/market-research/scripts/market_sizer.py",
+      "sha256": "baad9dc0d2c144f47a24126c0781878b6a41a9e093d99420f605806a936cac6c",
+      "source_git_blob_sha": "ac028ea5583e25494df6c6704989c9a1052ac490",
+      "source_git_mode": "100644",
+      "bytes": 6489
+    },
+    {
+      "source_path": "skills/market-research/scripts/onboard.py",
+      "sha256": "1bdae366637fe6c76bc31942382a4b3222fd2ab2311d0d544a3e0b7f9c758330",
+      "source_git_blob_sha": "e604b321363e19d34ad1680f8e31848888fab88c",
+      "source_git_mode": "100644",
+      "bytes": 4057
+    },
+    {
+      "source_path": "skills/market-research/scripts/sample_size_planner.py",
+      "sha256": "633bb10418b65a3b9923fab465bd3802d232ffbce0ae0f543c510c414efad574",
+      "source_git_blob_sha": "de932645099cae235ed19812d95d44b6193d233a",
+      "source_git_mode": "100644",
+      "bytes": 6835
+    },
+    {
+      "source_path": "skills/market-research/scripts/segmentation_scorer.py",
+      "sha256": "11387bc2d135b90d2de8b55cbd36fd02d983950750160a0dbc8077bc5acd1d56",
+      "source_git_blob_sha": "5f3f997c893dad2f9b009e55df21fdd1ea94da36",
+      "source_git_mode": "100644",
+      "bytes": 5262
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

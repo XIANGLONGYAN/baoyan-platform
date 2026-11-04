@@ -1,0 +1,92 @@
+{
+  "id": "wmy2981/skills@b912cad568c5318302041688b2749d93bc90b734:scanned-pdf-to-epub/SKILL.md",
+  "repository": "wmy2981/skills",
+  "source_url": "https://github.com/wmy2981/skills/blob/b912cad568c5318302041688b2749d93bc90b734/scanned-pdf-to-epub/SKILL.md",
+  "source_path": "scanned-pdf-to-epub/SKILL.md",
+  "source_commit": "b912cad568c5318302041688b2749d93bc90b734",
+  "retrieved_at": "2026-11-04T17:24:18.298121+00:00",
+  "source_git_blob_sha": "b6364492d58d5969f9849ade44559ca80833c8bd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "scanned-pdf-to-epub/.claude-plugin/plugin.json",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "scanned-pdf-to-epub",
+  "description": "将扫描版 PDF 书籍（内页全为图片、无文字层）转换为带完整导航目录、可点击跳转的可读 EPUB。 识别由 Claude 视觉子代理（Sonnet 模型）逐页读图完成，CLI 脚本负责 拆页渲染、标记检查、批次合并、按章节切分打包、EPUB 校验。当用户提到\"扫描 PDF 转电子书 / PDF 转 EPUB / 扫描书转 epub / 把这本书做成 epub / 扫描件转可读格式 / 图片 PDF 生成目录\"时，务必使用本 skill， 即使对方没有明确说出\"skill\"或\"epub\"字样。",
+  "sha256": "d44970cfb8c7a71faa2f5152e8c2d132e80602e0725258ae5cc36f453cff4137",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wmy2981/skills/b912cad568c5/scanned-pdf-to-epub/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scanned-pdf-to-epub/evals/evals.json",
+      "sha256": "818f144378f062b7b050d31b9ac7784838cd71c9a50d0a94969b014e4aa3090b",
+      "source_git_blob_sha": "b100388fed3fec5b9e9f66f611bf0d78c43766a8",
+      "source_git_mode": "100644",
+      "bytes": 1254
+    },
+    {
+      "source_path": "scanned-pdf-to-epub/references/subagent_prompt.md",
+      "sha256": "87cb9827cab950302f18cfa11b561aee0bb1afa038325dd0d01f4de1f5104ea8",
+      "source_git_blob_sha": "8e13869b738bf1942eefde30397310f5895c1244",
+      "source_git_mode": "100644",
+      "bytes": 8114
+    },
+    {
+      "source_path": "scanned-pdf-to-epub/scripts/check_markers.py",
+      "sha256": "c75016f77cf9902b00bdc775e394627b7cc16049808f14e9fd255e2de299e85c",
+      "source_git_blob_sha": "810b02706bb80f8bcd47aa07d1bf629a7981ceef",
+      "source_git_mode": "100644",
+      "bytes": 5468
+    },
+    {
+      "source_path": "scanned-pdf-to-epub/scripts/extract.py",
+      "sha256": "fae9d0aeca28d1dd96c6ac935502c7c82dba8f528bf1de6df9093eaa8d00ab33",
+      "source_git_blob_sha": "e6e6a153ab678e96fdf8da734d3c552b1fe291a3",
+      "source_git_mode": "100644",
+      "bytes": 3608
+    },
+    {
+      "source_path": "scanned-pdf-to-epub/scripts/md_to_epub.py",
+      "sha256": "a0fb303d30eaa8ada9fa67377e48b6089fa1296c08144d04ef071ffdc1cc776d",
+      "source_git_blob_sha": "0e6d112c3cc611b140ccfa7a2b3f0a92eb191430",
+      "source_git_mode": "100644",
+      "bytes": 13055
+    },
+    {
+      "source_path": "scanned-pdf-to-epub/scripts/merge_batches.py",
+      "sha256": "cc09f7019d8d66e4629ce310591f2261bf2dddd472ccf9694d6c45353a8a8c45",
+      "source_git_blob_sha": "ca1f1390cbd4512c6c87d8c2228b3064d58a28df",
+      "source_git_mode": "100644",
+      "bytes": 3345
+    },
+    {
+      "source_path": "scanned-pdf-to-epub/scripts/verify.py",
+      "sha256": "9d7ba6d8c85a9892b24a891b37897bf606b67216ff611f6f1437a7e4bfc7bc7e",
+      "source_git_blob_sha": "b66cae48685fa8321616e667ec3d8eb5859bd0f2",
+      "source_git_mode": "100644",
+      "bytes": 9310
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

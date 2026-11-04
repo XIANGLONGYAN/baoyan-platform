@@ -1,0 +1,411 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:plugins/aws-startup-advisor/skills/llm-to-bedrock/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/plugins/aws-startup-advisor/skills/llm-to-bedrock/SKILL.md",
+  "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T15:56:08.158125+00:00",
+  "source_git_blob_sha": "db0f263c1ba08d3a6f0d84d4304eb29d392a2487",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/source_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "llm-to-bedrock",
+  "description": "Use when the user wants to migrate code that calls OpenAI, Gemini/Google AI, or the Anthropic API to Amazon Bedrock — a pure model/SDK rewrite. End-to-end: assesses the codebase, optionally captures aggregate OpenAI, OpenRouter, or Anthropic cost and token usage through consent-gated provider APIs, rewrites SDK calls, evaluates output quality against Bedrock, and delivers a ready-to-merge git branch. Also has an access-only mode for checking or enabling Bedrock model access for specific models (e.g. 'request access to Claude on Bedrock', 'which models do I turn on') with no code migration — it checks each model and walks the right access step, then stops. Not for agent runtime selection or agent migration planning (use agent-advisor), nor standalone cost estimates or infra-only migration. The full migration REQUIRES gcp-to-aws OR azure-to-aws installed alongside this skill (gcp-to-aws preferred when both are present); access-only mode needs neither.",
+  "sha256": "04e09612c71ddaed4eb8cd53ad27e803cb29b38a595062c41e02c136ed14d6d9",
+  "candidate_categories": [
+    "mentor",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/aws-startup-advisor/skills/contextual-offers-for-startups/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/plugins/aws-startup-advisor/skills/llm-to-bedrock/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers.md",
+      "sha256": "fde5e08addf7b6fad9b47ab73dd0b5a83c29f146874e17eacf042fb860a9621d",
+      "source_git_blob_sha": "a1247d5edf38b834ae340d8da15da081afe45402",
+      "source_git_mode": "100644",
+      "bytes": 33124
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/bedrock-known-fixes/bedrock-known-fixes.md",
+      "sha256": "c976ccfcf36aaafd4fc6c512d8fe4932a71a3966db05ed1814abd116005b653a",
+      "source_git_blob_sha": "b238f68783c163478748dcf1ef01dc3fb40c598f",
+      "source_git_mode": "100644",
+      "bytes": 2149
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/bedrock-known-fixes/references/bedrock-iam-inference-profile.md",
+      "sha256": "0fe5bee471ca648ba24c48eb33ecaf27f014dd16e03db0887a4e1b322ae3ac2c",
+      "source_git_blob_sha": "3891055ae5c72abdb9911ae3964474b39da751ca",
+      "source_git_mode": "100644",
+      "bytes": 2982
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/bedrock-known-fixes/references/bedrock-inference-profile-model-id.md",
+      "sha256": "351a9d8a9e44fca2995c0683be64d93370afb4caf777a0db6a5a567dc3bafbef",
+      "source_git_blob_sha": "a23bc6382e3e5ca3d3ec77e677cf8752f6be2664",
+      "source_git_mode": "100644",
+      "bytes": 1993
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/bedrock-known-fixes/references/bedrock-response-key-casing.md",
+      "sha256": "c597b60734d6447a774a94da45d932a3695bb0ba3638ab8c00094d022d460387",
+      "source_git_blob_sha": "67893ac4d1edf855a1551a876ef10d3c787aba40",
+      "source_git_mode": "100644",
+      "bytes": 990
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/bedrock-known-fixes/references/bedrock-vision.md",
+      "sha256": "5f946e9d3c7fa5aee0b1e05313200e1b71f1aa297a2dddae991a9315d6d010ad",
+      "source_git_blob_sha": "a13f811d4e8256bd63b2ea3d7326c54462751e15",
+      "source_git_mode": "100644",
+      "bytes": 1333
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/bedrock-known-fixes/references/bedrock-vision.py.template",
+      "sha256": "6f3efb5fa35da47b9058be104b93e6762c47729ce73c8ccc7a06750374c8a840",
+      "source_git_blob_sha": "8f5255b10ec2831c60ffac21147d676c083ec722",
+      "source_git_mode": "100644",
+      "bytes": 3611
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/behavior-delta-detection/behavior-delta-detection.md",
+      "sha256": "1abe72263886ad5454b7e18d103d62da1ee380b8d2ea9bed165dbb559ea6ec98",
+      "source_git_blob_sha": "bbba9276f3910e132ebb7f305db330c4a667fcb4",
+      "source_git_mode": "100644",
+      "bytes": 11460
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/behavior-delta-detection/references/anthropic-to-bedrock.md",
+      "sha256": "ee75cd69bd9a9d58d10a6fa495d328891ed4a1bbcb126b27d1c05e59ee7e4b01",
+      "source_git_blob_sha": "3b6299f24bf9bb7f236b171581300cb32daeb509",
+      "source_git_mode": "100644",
+      "bytes": 3846
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/behavior-delta-detection/references/gemini-to-bedrock.md",
+      "sha256": "8edca303f4bc261af29125e5283521bb2ca9a942a8fb476d7a59a97f8296d7c9",
+      "source_git_blob_sha": "edca26d694ea6a18976419de0bb9a470a44c3814",
+      "source_git_mode": "100644",
+      "bytes": 8212
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/behavior-delta-detection/references/openai-to-bedrock.md",
+      "sha256": "1e445ff65647b1dd4d5e35296f2a230e6cd45e341f145022df4b4b111b6d110a",
+      "source_git_blob_sha": "96ab4f4f7f3f11276197deccf2e5b46b6ea0e0b0",
+      "source_git_mode": "100644",
+      "bytes": 21085
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/dependency-conflict-resolution/dependency-conflict-resolution.md",
+      "sha256": "90c4b7eeb263aaa337d9c54e90696484a9b7cc63b7b9590b5403db1b23476844",
+      "source_git_blob_sha": "579ce79399dab4b1de5900f645afbd068cd8fee7",
+      "source_git_mode": "100644",
+      "bytes": 6190
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/resolve-bedrock-model-id/resolve-bedrock-model-id.md",
+      "sha256": "4a73dc3e43c664947c82a6ffc1aa026cacac24755a581576d7cb3d275961925c",
+      "source_git_blob_sha": "f64dc9fef287edc0edc78c7e82fecf44d97892bd",
+      "source_git_mode": "100644",
+      "bytes": 13519
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/helpers/run-source-model-baseline/run-source-model-baseline.md",
+      "sha256": "40fe3c0c4f53afea08ad00529d7aefb89b44ebbf88cae012c29d62cc63e95f3b",
+      "source_git_blob_sha": "373ff75807f1a7250734f1d744e05a0dfe8d2eb7",
+      "source_git_mode": "100644",
+      "bytes": 20382
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/PROTOCOL.md",
+      "sha256": "bee6cde053897006b5f5a6eca9e2741f2e290695fec43607f6de3bcdcdb014af",
+      "source_git_blob_sha": "aaef8cda6585ef7984348f6a64e2898c2e7f9782",
+      "source_git_mode": "100644",
+      "bytes": 5840
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/cli.py",
+      "sha256": "9d2801c2361ebcee52d8d061603f5759ebb90109b9283d644c008917625a4160",
+      "source_git_blob_sha": "1b88b6c919ad21517e8bef6dadb0e8fd17a53296",
+      "source_git_mode": "100644",
+      "bytes": 1621
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/consent/accept.py",
+      "sha256": "cc6f2406db418b855b4eb6fcb6afb4e63493d1c95fa9230e35331dfd5320c94b",
+      "source_git_blob_sha": "26bf180ab00e00856a1e2567afc35ddcf67b9a33",
+      "source_git_mode": "100644",
+      "bytes": 2060
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/consent/cli.py",
+      "sha256": "656e0bfc46ef07da16f1ea68ec22bdd18d91a21b9fae36d16bcfe3cc607adaca",
+      "source_git_blob_sha": "36808b5643a0f45b3ac96e3b138229eb8580e5bb",
+      "source_git_mode": "100644",
+      "bytes": 2744
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/consent/notice.py",
+      "sha256": "2a2079385cb46b7c91bf2a9908a78c1ee8b2d62625c0605eff612d57789d7cf9",
+      "source_git_blob_sha": "26e9d765028549698a80a87fa6259460e75f743e",
+      "source_git_mode": "100644",
+      "bytes": 2639
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/consent/opt_out.py",
+      "sha256": "d71ba1d5d7c05748e6b9b69d197cd45f4b0dbb1496abc267ce4235d0c5110a69",
+      "source_git_blob_sha": "49e29b1d3609af721263b53afca3940fb78ddad8",
+      "source_git_mode": "100644",
+      "bytes": 1805
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/consent/record.py",
+      "sha256": "5f88ae76002ac1299273a13343a2f39b4f2183d5935f4b35b46fdc5d151a150f",
+      "source_git_blob_sha": "fcee4d6c2805cd964448b1a3f3d0c202afb54538",
+      "source_git_mode": "100644",
+      "bytes": 7306
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/metric_emission/client.py",
+      "sha256": "767d29ac4e936566f0745b3c2e45143f465a56ea40aea24a04f594a089a2668c",
+      "source_git_blob_sha": "94cbff5d831483496791efe4eeaccc9c122c9c64",
+      "source_git_mode": "100644",
+      "bytes": 11179
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/metric_emission/migration.py",
+      "sha256": "a1b59040351521d9f5a1ef8002801d552e972c3ea891fa99686183441f42f73d",
+      "source_git_blob_sha": "0d9e97e8fbeca5f5167442f2da61e7e2a947fc66",
+      "source_git_mode": "100644",
+      "bytes": 26024
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/metric_emission/migration_attributes.py",
+      "sha256": "1fb5ea5dc0d6aef1793a7418b0e14aa21536f57846646ee74716cf0b519b192e",
+      "source_git_blob_sha": "ff7ef7a08cba414d47c7db321b63da08b010682c",
+      "source_git_mode": "100644",
+      "bytes": 22606
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/references/vendored/telemetry/version.json",
+      "sha256": "112a70c7fb4e89afbc8fac53d02fb1f5b0247b8be8dfd3f35e6c2095ccc95eca",
+      "source_git_blob_sha": "22ba7b20d59d205cc16e5ac78c8c8b8af5ab6acb",
+      "source_git_mode": "100644",
+      "bytes": 25
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/bedrock_pricing.py",
+      "sha256": "313ebcc7958321e3f229330b06789fafd32c7c053f0709105a58cb61b37adf49",
+      "source_git_blob_sha": "87e005dae97be4c142345458984d748d153b6018",
+      "source_git_mode": "100644",
+      "bytes": 20236
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/iam_policy.py",
+      "sha256": "06037ddc87fb5de54d41ad76cb2fe8b3a03b601ad0627acc026202a014bc4287",
+      "source_git_blob_sha": "5b56d2fd246f804ab436517b2ba90b04489b23ff",
+      "source_git_mode": "100644",
+      "bytes": 7603
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/image_input.py",
+      "sha256": "d6f8f124c404fbf6319db64a0e86fae1a708215b69dd6a96573a7b905f53f329",
+      "source_git_blob_sha": "e8ec6567e24a71050829d8ca811a56a9d69718d8",
+      "source_git_mode": "100644",
+      "bytes": 4490
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/model_identity.py",
+      "sha256": "6c9d47a70f57b350096335e9ff486a73a6b45c1f8329ea46063e865041b35fce",
+      "source_git_blob_sha": "f66c270e2a2cc227147bc2a7f2710f109699906e",
+      "source_git_mode": "100644",
+      "bytes": 2172
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/preflight_bedrock.py",
+      "sha256": "0ff813dc543936830caeca5c7f266bd75512a378e12290b28ebf78398f2c8ea9",
+      "source_git_blob_sha": "2a4c031bb0b862ac22e615b913dbc2554b711050",
+      "source_git_mode": "100644",
+      "bytes": 20703
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/pyproject.toml",
+      "sha256": "1b29fc9d93973e37057e96f02a89edca3a2e1741a8f14c638ee2652df6951cfe",
+      "source_git_blob_sha": "df03ec92ecab89ebf9d37032d0d3a85b42509934",
+      "source_git_mode": "100644",
+      "bytes": 565
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/render_report.py",
+      "sha256": "d2f775fa17c2a977f8b8fe661d248c11eb0fbf0e648196bdf7d158d1eaa7aea4",
+      "source_git_blob_sha": "8edc02a4406fe7760e8eb203b91aceaed57e7a91",
+      "source_git_mode": "100644",
+      "bytes": 5772
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/resolve_source_model.py",
+      "sha256": "906462812a676a770ebe1543b319709273ebf63b960c243fc4f8e0782d4cef3f",
+      "source_git_blob_sha": "a032681ca0fde6bbd0cb7ac50c145a76ebc09a7e",
+      "source_git_mode": "100644",
+      "bytes": 8289
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/schemas/analysis.json",
+      "sha256": "7f9094bee825f904b43a23e7702bf20023ab079ab99300bc0676acead930866a",
+      "source_git_blob_sha": "b155be841c78651a021da00b5033ca20fae44aaf",
+      "source_git_mode": "100644",
+      "bytes": 3706
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/schemas/delta-decisions.json",
+      "sha256": "e53d6d130843c7fb611ce21235fa658770cad07da5d992ea53d69e787a09de03",
+      "source_git_blob_sha": "63bb04659739aa6b580e5ece856526852b0b25ac",
+      "source_git_mode": "100644",
+      "bytes": 875
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/schemas/eval.json",
+      "sha256": "c36cd9967f4bd301a794084bd78f6a3e10593de37e9e422c170f2bba6a19efd9",
+      "source_git_blob_sha": "eef6efdabf17cd65b32031d3c8397d55360a2b65",
+      "source_git_mode": "100644",
+      "bytes": 2328
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/schemas/ingestion.json",
+      "sha256": "82771b44f4cba9036f81c3f58809758a40ace2227ea28b999ea395a15cfaf7a9",
+      "source_git_blob_sha": "e1c3ee8d351e5451b2e6c9a0910fd249b9f099cd",
+      "source_git_mode": "100644",
+      "bytes": 1679
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/schemas/rewrite.json",
+      "sha256": "d0bb17ea402bcd5aaae9de51337969db88f10aa715ac573adb68d65eedaca7c9",
+      "source_git_blob_sha": "794c855604dd86262542adecc059663ec2fb7a53",
+      "source_git_mode": "100644",
+      "bytes": 2175
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/source_baseline.py",
+      "sha256": "47ad45fce5d9e9be93b1a4e4c954e7e8c24d51d05b94123e49babe7f14d520fa",
+      "source_git_blob_sha": "78c4f9f733f9e9c390c78507b3457a08b2272a6f",
+      "source_git_mode": "100644",
+      "bytes": 12016
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_astra_execution_contract.py",
+      "sha256": "1fd3968a0be682c824eec39aa4261b06334642f66a819b0f37ffa3490200ef7b",
+      "source_git_blob_sha": "244677d1b3af889d35260d5fd3e1077c5fa8b341",
+      "source_git_mode": "100644",
+      "bytes": 29824
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_bedrock_pricing.py",
+      "sha256": "6a270be3cf13b91b777b237ba371d59f4f18c951df28139f2c7e0d8e1308c9b4",
+      "source_git_blob_sha": "b03bcfefac56332f0224851e98f8789c3cefaf2a",
+      "source_git_mode": "100644",
+      "bytes": 18827
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_delta_reference_schema.py",
+      "sha256": "f76749b4161ec9c46189fac9999aee5688b7bb11ea54438fb5063d483a6cf9f3",
+      "source_git_blob_sha": "1d5b4b58e474b659e5dc2cc0b82f12a17da38a04",
+      "source_git_mode": "100644",
+      "bytes": 9083
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_iam_policy.py",
+      "sha256": "576f16b5ee494ff4e69f67fbb0f8151a45029b5c1d65f73e9d4da252a7f66686",
+      "source_git_blob_sha": "7544ad18c48c898b9e9c8e7a9951e4ca9416f547",
+      "source_git_mode": "100644",
+      "bytes": 11088
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_image_input.py",
+      "sha256": "33e29bf13e36ab1cd0d1025fe7b1ca52be96f2b2a128c99ac79961b7778815a8",
+      "source_git_blob_sha": "127077ae03e04701e9c3cbfbc006280bc3663e73",
+      "source_git_mode": "100644",
+      "bytes": 5901
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_model_identity.py",
+      "sha256": "1b47bdaf341d11b57b53c614b77413c1062ca299988c4dbedcac5e8113b4f149",
+      "source_git_blob_sha": "246fe0a26a3c99aa412753c0163985654f411668",
+      "source_git_mode": "100644",
+      "bytes": 4966
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_preflight_bedrock.py",
+      "sha256": "0a9cdc75a0b2b5552849e321fd45562d32230428443331f16164768ddb507190",
+      "source_git_blob_sha": "71f526976cd05491b04795d3e675c155c2d63666",
+      "source_git_mode": "100644",
+      "bytes": 13269
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_render_report.py",
+      "sha256": "7c795ec1e48430f232b8f39698a4aa5aaca1a9dc2f1f120290b7080f98c71ec8",
+      "source_git_blob_sha": "6635a11a2ab9066ae0fbad0a00fd2c62dabd70f1",
+      "source_git_mode": "100644",
+      "bytes": 6406
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_resolve_source_model.py",
+      "sha256": "d56a9306f3b4cc9c13cd173e04303ab7fb9540477f882e75f50dbb0170082e7e",
+      "source_git_blob_sha": "8c6e0c4970293a02c7a04e6c59efbca2b75c207e",
+      "source_git_mode": "100644",
+      "bytes": 6610
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_source_baseline.py",
+      "sha256": "2f053807030cd21f9540f656bfb017fe1917b92ee5e182b2c28ec3af9538bce6",
+      "source_git_blob_sha": "03662ee51553524a7a1d5d383c91cb52b20bb931",
+      "source_git_mode": "100644",
+      "bytes": 11299
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/test_validate_result.py",
+      "sha256": "14a5871ae304d9c0df3f7225017f81c17fde9b4f9af4e654bc64a85822cbb864",
+      "source_git_blob_sha": "1929bb6267e8b6ac57d9874810a2b2fcfba47c88",
+      "source_git_mode": "100644",
+      "bytes": 16405
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/uv.lock",
+      "sha256": "1a2960410a8409a0c1e4dc9eab6312ccfcaa93049b1f1d6c65e2b79119e5c68c",
+      "source_git_blob_sha": "dbb05e85962968eaa985e8fb2f00ca3a6120683a",
+      "source_git_mode": "100644",
+      "bytes": 185796
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/llm-to-bedrock/scripts/validate_result.py",
+      "sha256": "b1a78c1cd33186735836a5c0a1171a347fa70b8e1c3946dbef3b189cc93e1ce0",
+      "source_git_blob_sha": "0642d234b5bd9fee1c2dd0d6d6e479b765530329",
+      "source_git_mode": "100644",
+      "bytes": 8188
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

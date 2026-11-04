@@ -1,0 +1,81 @@
+{
+  "id": "DingTalk-Real-AI/dingtalk-workspace-cli@8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea:skills/multi/dingtalk-wiki/SKILL.md",
+  "repository": "DingTalk-Real-AI/dingtalk-workspace-cli",
+  "source_url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/blob/8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea/skills/multi/dingtalk-wiki/SKILL.md",
+  "source_path": "skills/multi/dingtalk-wiki/SKILL.md",
+  "source_commit": "8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea",
+  "retrieved_at": "2026-11-04T15:58:42.809631+00:00",
+  "source_git_blob_sha": "4c36e0139228c5cec0b46aa84fb440daca4e7a38",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3911,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dingtalk-wiki",
+  "description": "钉钉知识库与空间管理。Use when 用户明确说 知识库/wiki/创建、查找或列出知识库/命名的团队知识空间/个人知识库/知识库成员/库内节点创建、列表、搜索、复制、移动、删除或知识库动态。仅说“文档空间/我的文档”不触发：普通存储管理与全局文件搜索走 dingtalk-drive；节点正文读写走 dingtalk-doc。命令前缀：dws wiki。",
+  "sha256": "3cf6079ee074ed4b98a67bba3dd4e0a0ef0d3729935a1c7c910acf6a6462d04f",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DingTalk-Real-AI/dingtalk-workspace-cli/8fc32dbd2ebc/skills/multi/dingtalk-wiki/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/mind.md",
+      "sha256": "2338972b810d2c338584e29952496a94ca3d0914aff55c6424d9a635cc930daf",
+      "source_git_blob_sha": "97cdccb3a8cbc52e7b07c88fcf33871b55fd8b61",
+      "source_git_mode": "100644",
+      "bytes": 7925
+    },
+    {
+      "source_path": "skills/multi/dingtalk-wiki/references/intent-guide.md",
+      "sha256": "a170582a2ae488c47eaba3ef3bc5222290a562bdf9e83417b2af546857ad86d6",
+      "source_git_blob_sha": "1c0ab13352fc1387ab56dc16bf6511659c5ec8c9",
+      "source_git_mode": "100644",
+      "bytes": 2289
+    },
+    {
+      "source_path": "skills/multi/dingtalk-wiki/references/lite-recipes.md",
+      "sha256": "5077ceda91d677ceeafa1e2ec4cd4c796c9343ec7331f490e4177971546ff7e1",
+      "source_git_blob_sha": "c1eee26d2f90be1d658b044887d28be78d478d70",
+      "source_git_mode": "100644",
+      "bytes": 2506
+    },
+    {
+      "source_path": "skills/multi/dingtalk-wiki/references/wiki-members.md",
+      "sha256": "1c6a47eb6bdffe99642b5bdae7ad67b9e6c80afbbdc41415449ee6ec57fdc764",
+      "source_git_blob_sha": "dd094df286b0b07e46093ff6226a4a66c91a5f17",
+      "source_git_mode": "100644",
+      "bytes": 3488
+    },
+    {
+      "source_path": "skills/multi/dingtalk-wiki/references/wiki-node-ops.md",
+      "sha256": "ea0f165bd27e0c980496228ab6e5b498f9196400b96bad673a0a504fca90f089",
+      "source_git_blob_sha": "c265cd16870303c22e1e2efd3cf33ade9a8f3b33",
+      "source_git_mode": "100644",
+      "bytes": 4903
+    },
+    {
+      "source_path": "skills/multi/dingtalk-wiki/references/wiki.md",
+      "sha256": "e50e9ba5849111c8aeccb4e28f13dadd845234045b14c7e4391f3a9b448ddc0a",
+      "source_git_blob_sha": "a8185ae2b747b62574920f4c7dbdfde4fba19d2a",
+      "source_git_mode": "100644",
+      "bytes": 7842
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

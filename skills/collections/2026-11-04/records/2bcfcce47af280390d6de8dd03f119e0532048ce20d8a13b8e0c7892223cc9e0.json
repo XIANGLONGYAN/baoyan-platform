@@ -1,0 +1,95 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/continuous-learning-v2/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/continuous-learning-v2/SKILL.md",
+  "source_path": "skills/continuous-learning-v2/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:35:10.524345+00:00",
+  "source_git_blob_sha": "57d464c94d9e2e2f29bd3dc11e183f583c47da8f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "continuous-learning-v2",
+  "description": "Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents. v2.1 adds project-scoped instincts to prevent cross-project contamination.",
+  "sha256": "7629ed1a18ce078b57f22f407115a41a7f404aee73de17667ec5571b0001a8e4",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/continuous-learning-v2/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/continuous-learning-v2/agents/observer-loop.sh",
+      "sha256": "69b02b45df4aa56cba400921c5d23be3c75852689e297997dcaa9edf40c373b8",
+      "source_git_blob_sha": "bedc7f67b2419063e18fe50e38f83ef6a6eb8d2f",
+      "source_git_mode": "100755",
+      "bytes": 9876
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/agents/observer.md",
+      "sha256": "654f2f0fc9d9ee1ee6e16e56c24cdb7aced277cddf0dd7961e91443291a79187",
+      "source_git_blob_sha": "f00626887cd067976b7258f5cd2542ea2ac95626",
+      "source_git_mode": "100644",
+      "bytes": 7396
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/agents/session-guardian.sh",
+      "sha256": "ee6e4c0990f8d538cae1c85aa194e01e9ca2336e5d993ef68eb608b96cb0d82c",
+      "source_git_blob_sha": "39fd748525d71f6764da9b012368911f9dd04981",
+      "source_git_mode": "100755",
+      "bytes": 6392
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/agents/start-observer.sh",
+      "sha256": "5473d931e29d6906dc65fa41bb285e42c1d1af4d2deac338fb63262d998b0a11",
+      "source_git_blob_sha": "e9418a5c83dfac04cb6b9235dc45c2b87709055f",
+      "source_git_mode": "100755",
+      "bytes": 7522
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/hooks/observe.sh",
+      "sha256": "285c673af5a5f5fcc0839e924ccdb4b7326c593f9198f690c635b2fa7091feb6",
+      "source_git_blob_sha": "67542ad0b5bc8271844a691a9fa94f70e43e5b26",
+      "source_git_mode": "100755",
+      "bytes": 16161
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/detect-project.sh",
+      "sha256": "527917b87d8b35b38baf01ca96c6fc4cbeb91ed9a24c6f9c09e4f4d290555295",
+      "source_git_blob_sha": "47b1e36342cf3ef17cae02b3df3341fa982eb142",
+      "source_git_mode": "100755",
+      "bytes": 7761
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/instinct-cli.py",
+      "sha256": "777193745515c8dce35676b1696c90a85e2610705157205a0b54e8e453b69942",
+      "source_git_blob_sha": "22cfc968edb9f03127e348abc3faa130fa95345e",
+      "source_git_mode": "100755",
+      "bytes": 57750
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/test_parse_instinct.py",
+      "sha256": "9648cb4a24a6fa5b6503a27dbc2d40c3574ade0ba5b67110c12267e5debd2ae0",
+      "source_git_blob_sha": "71734a9af00953b0bff8d259998078abc0913b3d",
+      "source_git_mode": "100644",
+      "bytes": 33106
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

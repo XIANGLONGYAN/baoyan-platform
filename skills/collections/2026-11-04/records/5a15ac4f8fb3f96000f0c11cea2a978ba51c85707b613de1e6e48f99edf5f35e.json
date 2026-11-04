@@ -1,0 +1,75 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/digoal-read-think-writer/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/digoal-read-think-writer/SKILL.md",
+  "source_path": "skills/digoal-read-think-writer/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:35:34.253611+00:00",
+  "source_git_blob_sha": "362b2f0e1c1bc9581227ff2a999264710133a008",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/digoal-read-think-writer/svg/xxx.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/digoal-read-think-writer/svg/xxx.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/digoal-read-think-writer/svg/文件名.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "digoal-read-think-writer",
+  "description": "以 digoal/德哥 的第一人称口吻重写一篇文章。流程是：先吃透原文（必要时用 mcp__MiniMax__web_search 拓展资料库），再用德哥的语气重新讲一遍，输出 markdown 到当前项目的 `markdown/` 目录（SVG 图存到 `markdown/svg/`，文中以 `![描述](svg/xxx.svg)` 引用）。风格有活人感，不要套用标准写作框架；匹配原文挑文体（随想/知识分享/深度洞察/吃瓜/大事件/吐槽）；开头必须有钩子（惊讶/惊喜/反直觉）；句子短，一行一句，适合口播；最多 3 段，能 1 段搞定就 1 段。类比时优先用数据库、AI、PG 内核、向量搜索、RAG、PG 运维这些德哥熟悉的领域。适用于：用德哥风格重写一篇公众号文章 / 把一份英文 paper/digest/blog 改写成中文公众号体 / 用德哥第一人称讲一件行业大事 / 让德哥吐槽某个产品或观点。",
+  "sha256": "f201dbc28ea3ca092ffd6f1bee948248d4692f71e3cceab5532c8341658306ba",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/digoal-read-think-writer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/digoal-read-think-writer/agents/openai.yaml",
+      "sha256": "dd7a70245bf262a8e735496117cdf6620c376a8dd0031992e55d47ad78bfa3c9",
+      "source_git_blob_sha": "0d532b7643c14e0200368e7196ce22bdfa7e5936",
+      "source_git_mode": "100644",
+      "bytes": 118
+    },
+    {
+      "source_path": "skills/digoal-read-think-writer/references/digoal-voice.md",
+      "sha256": "e481edd3a271e59f2a628eb5fee99c60d9ebc38d1fdb4f90d4e7ca6fab046c31",
+      "source_git_blob_sha": "bd77d7894c2b82eb31e6cb721f05cf188f60d1ac",
+      "source_git_mode": "100644",
+      "bytes": 5483
+    },
+    {
+      "source_path": "skills/digoal-read-think-writer/references/style-blueprints.md",
+      "sha256": "68c0058029c611e895ef78bb24bc19fe42cf8e62e3a4c9e0f4b4a0573f3a5bfc",
+      "source_git_blob_sha": "1290a1fff15b022c27b4ad7a47ca6abdcdd7f803",
+      "source_git_mode": "100644",
+      "bytes": 5607
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

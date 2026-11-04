@@ -1,0 +1,73 @@
+{
+  "id": "SeaOf0/dsh-redteam-model@ce24bb25e35df8c8514e00e0d98f1a36d2e2a562:modes/binary-analysis/refs/mobile/dumpapkpack/SKILL.md",
+  "repository": "SeaOf0/dsh-redteam-model",
+  "source_url": "https://github.com/SeaOf0/dsh-redteam-model/blob/ce24bb25e35df8c8514e00e0d98f1a36d2e2a562/modes/binary-analysis/refs/mobile/dumpapkpack/SKILL.md",
+  "source_path": "modes/binary-analysis/refs/mobile/dumpapkpack/SKILL.md",
+  "source_commit": "ce24bb25e35df8c8514e00e0d98f1a36d2e2a562",
+  "retrieved_at": "2026-11-04T16:28:37.650376+00:00",
+  "source_git_blob_sha": "f4f0fb7abc559602a8eaad516e80f214066d1959",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 826,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:outreach:套磁"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dumpapkpack",
+  "description": "APK 加壳保护识别与脱壳方案路由器。支持 360加固保、爱加密、梆梆加固、 腾讯乐固、网易易盾等主流加固方案。根据壳特征指纹自动识别加固类型， 探测运行环境（Root / 模拟器 / Frida 注入能力 / 隐蔽注入能力）， 综合壳的反 Frida / 反调试能力，选择最优脱壳策略。 涵盖 Root 内存直读、标准 Frida dump、隐蔽注入 dump、BlackDex 一键脱壳、 FART 定制 ROM 等多种方法。",
+  "sha256": "5ca23c7934a12c40d8fb15015d669dfecd7ac287a159c2a0a3c597bf2c2bea73",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/SeaOf0/dsh-redteam-model/ce24bb25e35d/modes/binary-analysis/refs/mobile/dumpapkpack/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "modes/binary-analysis/refs/mobile/dumpapkpack/README.md",
+      "sha256": "368b79e49fe6f6a8c6336a2c6a8bf1ec3292d7db08f34ec6592b505c26b20c69",
+      "source_git_blob_sha": "7803f02ec002de5db9a025d051c7b73a032d4fd2",
+      "source_git_mode": "100644",
+      "bytes": 5038
+    },
+    {
+      "source_path": "modes/binary-analysis/refs/mobile/dumpapkpack/packer-360jiagu.md",
+      "sha256": "1a67e687d6b59feeb7b65ed02132d55a79b08582c8d88030046e11bc4058d9e3",
+      "source_git_blob_sha": "f2fa1d8871a9b1f71228a9787608eed4b5956771",
+      "source_git_mode": "100644",
+      "bytes": 11555
+    },
+    {
+      "source_path": "modes/binary-analysis/refs/mobile/dumpapkpack/packer-ijiami.md",
+      "sha256": "4d33952c36c0a0f5d3097a9a2a0cf0f27f47881f43bbcfb3c2ec2225a13a1c23",
+      "source_git_blob_sha": "1625bbe3e30df880f49aef18b4e304149f338577",
+      "source_git_mode": "100644",
+      "bytes": 10113
+    },
+    {
+      "source_path": "modes/binary-analysis/refs/mobile/dumpapkpack/packer-template.md",
+      "sha256": "447a5bead41fbded168e311d527ddda6e9b94aa75752e1311fe7be8748558fae",
+      "source_git_blob_sha": "5db1164c48d3133749e384265b847e7ae857fd2f",
+      "source_git_mode": "100644",
+      "bytes": 3113
+    },
+    {
+      "source_path": "modes/binary-analysis/refs/mobile/dumpapkpack/tools-reference.md",
+      "sha256": "86a2d843a008ef5a9eba89e22289a31f6effd0316fb4fea56e0123dd1e0bf88e",
+      "source_git_blob_sha": "a34cc0ece0c5565ec3d4e541c7296f7241203cd0",
+      "source_git_mode": "100644",
+      "bytes": 5879
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

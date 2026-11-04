@@ -1,0 +1,85 @@
+{
+  "id": "FlorianBruniaux/claude-code-ultimate-guide@ccf9e0f7bd8102b0bf4566ec640f2991a7a64236:examples/skills/release-notes-generator/SKILL.md",
+  "repository": "FlorianBruniaux/claude-code-ultimate-guide",
+  "source_url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/ccf9e0f7bd8102b0bf4566ec640f2991a7a64236/examples/skills/release-notes-generator/SKILL.md",
+  "source_path": "examples/skills/release-notes-generator/SKILL.md",
+  "source_commit": "ccf9e0f7bd8102b0bf4566ec640f2991a7a64236",
+  "retrieved_at": "2026-11-04T15:44:55.733468+00:00",
+  "source_git_blob_sha": "8943df467d62c1478e9664b29d6d8ea84f488826",
+  "source_git_mode": "100644",
+  "stars_at_collection": 6350,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:document understanding"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "release-notes-generator",
+  "description": "Generate release notes in 3 formats (CHANGELOG.md, PR body, Slack announcement) from git commits. Automatically categorizes changes and converts technical language to user-friendly messaging. Use for releases, changelogs, version notes, what's new summaries, or ship announcements.",
+  "sha256": "e25aa1a07a12b63287b48c7599ddee4ff58682c2a29afbb0d4ea6e705c86396b",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "CC-BY-SA-4.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/FlorianBruniaux/claude-code-ultimate-guide/ccf9e0f7bd81/examples/skills/release-notes-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "examples/skills/release-notes-generator/assets/README.md",
+      "sha256": "a663b71269803930b35e3da3635b2ae29ca608bfeba8781205481ae8eb2ed7d4",
+      "source_git_blob_sha": "c0e0b41fc44f5c9f7eb33ad42eab545a93ef301a",
+      "source_git_mode": "100644",
+      "bytes": 459
+    },
+    {
+      "source_path": "examples/skills/release-notes-generator/assets/changelog-template.md",
+      "sha256": "75dbef99a143dee0286d6898c9de7bd1b2d997607be790449698169be15db3bc",
+      "source_git_blob_sha": "809d51cc66ede41599fda8613f9f3a6a2e308722",
+      "source_git_mode": "100644",
+      "bytes": 1960
+    },
+    {
+      "source_path": "examples/skills/release-notes-generator/assets/slack-template.md",
+      "sha256": "bba0443fc167a7f7396c0d8953e3f39fd0d7d806f6ae14b8fc83478fe813f522",
+      "source_git_blob_sha": "122636693d6c96f81597898369f7c34173879487",
+      "source_git_mode": "100644",
+      "bytes": 2025
+    },
+    {
+      "source_path": "examples/skills/release-notes-generator/references/README.md",
+      "sha256": "bc4fb6c2dc3b2ee588c3be1437c8b7247467059bffa4e9229ca38d0b481c1e7c",
+      "source_git_blob_sha": "98bb9c3c6bdb66baad54cb4af0bea8e1a40d64fa",
+      "source_git_mode": "100644",
+      "bytes": 474
+    },
+    {
+      "source_path": "examples/skills/release-notes-generator/references/commit-categories.md",
+      "sha256": "3a54c4ad82580803de652b82bc1feec56cac74b36c43f115c546b6e523829ca5",
+      "source_git_blob_sha": "835efb069df49c8044a8127698bf00e66ef4367d",
+      "source_git_mode": "100644",
+      "bytes": 3283
+    },
+    {
+      "source_path": "examples/skills/release-notes-generator/references/tech-to-product-mappings.md",
+      "sha256": "37a0f5b7cfbf7279a1f0ee6b3d56787dbae90b71fc3375ced0c4800e989afe78",
+      "source_git_blob_sha": "a64d8644217522001e65d9ea5d14956281b851e5",
+      "source_git_mode": "100644",
+      "bytes": 3411
+    },
+    {
+      "source_path": "examples/skills/release-notes-generator/scripts/README.md",
+      "sha256": "5694cadf5234570aa5df041f0eb47f518520f8e3a2ecd2e4d1fc4587b781b260",
+      "source_git_blob_sha": "a5ca780a00fb9ec68a1bbeb35f53fdc9dfa7e453",
+      "source_git_mode": "100644",
+      "bytes": 483
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,184 @@
+{
+  "id": "shaoxing-xie/openclaw-data-china-stock@6361207818a7ef3f07266de304211788325f5478:SKILL.md",
+  "repository": "shaoxing-xie/openclaw-data-china-stock",
+  "source_url": "https://github.com/shaoxing-xie/openclaw-data-china-stock/blob/6361207818a7ef3f07266de304211788325f5478/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "6361207818a7ef3f07266de304211788325f5478",
+  "retrieved_at": "2026-11-04T16:08:14.899091+00:00",
+  "source_git_blob_sha": "e97f5905499ad5e579c021e7a393da0102be83fe",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 53,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openclaw-data-china-stock",
+  "description": "A-share/ETF/Option market data collection plugin for OpenClaw.",
+  "sha256": "f983c7c800d31a770f985abccd983660f4a60f6544b920cd7792cccdd9b624ea",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/china-macro-analyst/SKILL.md",
+    "skills/fund-flow-analyst/SKILL.md",
+    "skills/fundamental-analyst/SKILL.md",
+    "skills/market-scanner/SKILL.md",
+    "skills/market-sentinel/SKILL.md",
+    "skills/strategy-backtester/SKILL.md",
+    "skills/technical-analyst/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/shaoxing-xie/openclaw-data-china-stock/6361207818a7/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "af76310dace407d05f1f84c152d35d7aae7c2832ffef13336abd93de570c888b",
+      "source_git_blob_sha": "92a8690e59976cd2e387a9b40f51b0e3de987d57",
+      "source_git_mode": "100644",
+      "bytes": 1092
+    },
+    {
+      "source_path": "config/sw_industry_level1_mapping.json",
+      "sha256": "dc26c342fbc2fbabcd7eecf0880d08c601c7dc8704513b8049bba24bc2149a8c",
+      "source_git_blob_sha": "239a46aef453217599fea2f14c8c8f97694a5be2",
+      "source_git_mode": "100644",
+      "bytes": 146954
+    },
+    {
+      "source_path": "config/tools_manifest.yaml",
+      "sha256": "fe52e1e1ed812e83c10429a68f111e49a1180f83b699bef918d8e84cde6aff50",
+      "source_git_blob_sha": "e63a241497ffdd03a439907ad6dfc2908df74088",
+      "source_git_mode": "100644",
+      "bytes": 57238
+    },
+    {
+      "source_path": "docs/schemas/tool_screen_equity_factors.schema.json",
+      "sha256": "4327159f8669e7353360f5a60c9cf7f4c7e1193106965666f65b343d352d92b0",
+      "source_git_blob_sha": "189ec1e0b93238d5328d2ebc2b8c4997f6018897",
+      "source_git_mode": "100644",
+      "bytes": 1418
+    },
+    {
+      "source_path": "plugins/analysis/equity_factor_screening.py",
+      "sha256": "72fd1c9aa9297aa9c95f80afe39708f32f1e01023a960054fcdf72b505a709f4",
+      "source_git_blob_sha": "826d3a8f8fc62fbbb9988547e272a8f2302d457d",
+      "source_git_mode": "100644",
+      "bytes": 17287
+    },
+    {
+      "source_path": "plugins/analysis/sw_industry_mapping.py",
+      "sha256": "143fa504ab7ce10a2f095a6ded5320bd3708f87b21ea234bf140630be63e0890",
+      "source_git_blob_sha": "41ac12c2c537dada86d0e5aacaabaea31afe8436",
+      "source_git_mode": "100644",
+      "bytes": 2145
+    },
+    {
+      "source_path": "plugins/merged/tool_batch_fetch.py",
+      "sha256": "43f6ed03b244791181e3b06553c9191d7a7d00e097619d7ecee227a0a2d4ea43",
+      "source_git_blob_sha": "5835366ce85fc458d0c384a1e23c707b0e0e304c",
+      "source_git_mode": "100644",
+      "bytes": 4393
+    },
+    {
+      "source_path": "scripts/compare_tool_reports.py",
+      "sha256": "a58f83a74ae51a522f26df8fee180f21a51956a3ec684215d9f4905c5a6d5ffd",
+      "source_git_blob_sha": "c82dd86c49dcb440f927d54db5636441e520724d",
+      "source_git_mode": "100644",
+      "bytes": 2077
+    },
+    {
+      "source_path": "scripts/install_plugin_to_runtime.sh",
+      "sha256": "f2c47b285b2b0b7c2d0aeb670682258e165f8a540221abd91eb2d132143d2e05",
+      "source_git_blob_sha": "ae43043bfdbc069453f1c4cef50a156bfca478f5",
+      "source_git_mode": "100755",
+      "bytes": 2169
+    },
+    {
+      "source_path": "scripts/preheat_cache.py",
+      "sha256": "ae5d743e03b4b01e2531f53f9d20e3fcbfcce09fae29685871dd94bf9bf079fc",
+      "source_git_blob_sha": "3f6765f7ee2f540fddc35a7ecd98c99cc3da73f8",
+      "source_git_mode": "100644",
+      "bytes": 5182
+    },
+    {
+      "source_path": "scripts/register_openclaw_dev.py",
+      "sha256": "d1375188d9155368dc7d33aaa2239f0180666a60bbafc78fb4f4a28e9ad095de",
+      "source_git_blob_sha": "5993341c14f1e96ef483fcd0bf4a0186e2afa015",
+      "source_git_mode": "100755",
+      "bytes": 4769
+    },
+    {
+      "source_path": "scripts/sentiment/run_akshare_interface_validation.py",
+      "sha256": "8eb8baeaef1b8ef4390e37bdf6a944df0dc18bca7dea91a78e03020b4da56596",
+      "source_git_blob_sha": "ca7a2da7ef8dadb83a91868dfb08620bf60c4862",
+      "source_git_mode": "100644",
+      "bytes": 4346
+    },
+    {
+      "source_path": "scripts/sentiment/stage_gate_check.py",
+      "sha256": "d54869b2759e70333fcd35531eba0d65766af2b70ac146a32e5ad9d9bfae42c3",
+      "source_git_blob_sha": "6a482871ceb276cfb3afb02b4b5e849cfab1a1d5",
+      "source_git_mode": "100644",
+      "bytes": 1137
+    },
+    {
+      "source_path": "scripts/smoke_cni_csindex_daily.py",
+      "sha256": "8390cb161f0511c3c9a955b2792b6ce62715188226cfc5003c3ea50d4875437d",
+      "source_git_blob_sha": "07c61b66158d334e1222e3c6f9f0c76423bf24fc",
+      "source_git_mode": "100644",
+      "bytes": 1531
+    },
+    {
+      "source_path": "scripts/smoke_global_index_proxy_policy.py",
+      "sha256": "90810baac14e3f0bdfa27fbcd99b2aa7e1403c95592421589511cbac1f07eee6",
+      "source_git_blob_sha": "2d36d39d3219234014e5b80f5a3e54531e2948aa",
+      "source_git_mode": "100644",
+      "bytes": 1131
+    },
+    {
+      "source_path": "scripts/smoke_market_sources.py",
+      "sha256": "0d54dd300ae7b2081ae4b235cd080118824dc0d5cca902b8a3ce17b89d05cb72",
+      "source_git_blob_sha": "31e80dd43ecbc3eb519085da2f57738c38a42d59",
+      "source_git_mode": "100644",
+      "bytes": 5827
+    },
+    {
+      "source_path": "scripts/test_all_tools.py",
+      "sha256": "95862a3ff309d1a341be4b92788dd19eab01df54645670082b3d2803a7b08ebb",
+      "source_git_blob_sha": "ec4625c084764ea8a86c4449e7eed195aaaf3dcf",
+      "source_git_mode": "100644",
+      "bytes": 22516
+    },
+    {
+      "source_path": "scripts/update_sw_industry_level1_mapping.py",
+      "sha256": "b07ab749cb7236f0b95b353bad34176d3fdfdfdf9a8a36a97561d268a37b6f35",
+      "source_git_blob_sha": "7d1fa910938de0e9525ae34184981fecfaf320c2",
+      "source_git_mode": "100644",
+      "bytes": 5832
+    },
+    {
+      "source_path": "scripts/validate_sector_etf_mapping.py",
+      "sha256": "70f185e79bd9b828804be599a0a99b3ac84cf1e71fc5d4c3551fdbbccde1f791",
+      "source_git_blob_sha": "0259e5b86442c92bf700e9763f951dc393785308",
+      "source_git_mode": "100644",
+      "bytes": 1695
+    },
+    {
+      "source_path": "tool_runner.py",
+      "sha256": "c7683b02bdf2da1be0c24cea1dc90de8695f831bfbdf5264ce3c4eac3c82a1e7",
+      "source_git_blob_sha": "d0763a46c763b7a0db836ceed279ba1e5fc5dbd2",
+      "source_git_mode": "100644",
+      "bytes": 34903
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

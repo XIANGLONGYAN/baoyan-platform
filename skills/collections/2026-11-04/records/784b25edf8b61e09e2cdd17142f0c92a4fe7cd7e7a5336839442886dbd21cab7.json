@@ -1,0 +1,126 @@
+{
+  "id": "hanssagita/agent-skills@0b4c26596c353991cf240009406b5724715f436e:skills/loop-engineering-generator/SKILL.md",
+  "repository": "hanssagita/agent-skills",
+  "source_url": "https://github.com/hanssagita/agent-skills/blob/0b4c26596c353991cf240009406b5724715f436e/skills/loop-engineering-generator/SKILL.md",
+  "source_path": "skills/loop-engineering-generator/SKILL.md",
+  "source_commit": "0b4c26596c353991cf240009406b5724715f436e",
+  "retrieved_at": "2026-11-04T17:56:02.918687+00:00",
+  "source_git_blob_sha": "b0c030c7ce9a7dc817a3d252dd94461adc694635",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/loop-engineering-generator/references/architecture.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "loop-engineering-generator",
+  "description": "Designs, scaffolds, audits, and executes autonomous closed-loop workflows with objective evidence gates, maker-checker split, bounded iteration budgets, zero comprehension debt, and durable AI context memory (.ai-context/ ADRs & feature notes). Adapts to existing repository standards or conducts a rigorous discovery interview for greenfield projects. Make sure to use this skill whenever the user mentions /loop-engineering, loop engineering, agent loops, feedback loops, iterative development, autonomous coding loops, TDD iteration, eval gates, or wants an agent to work in a loop until tests or verification criteria pass.",
+  "sha256": "bc5bc053c87c96a312360c36043e8d79f0d354bb16c56e32aacbb0e79b86e3a3",
+  "candidate_categories": [
+    "profile",
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/loop-engineering-generator/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/hanssagita/agent-skills/0b4c26596c35/skills/loop-engineering-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/loop-engineering-generator/LICENSE",
+      "sha256": "eda96b641402fc398cc5d79005948fd0c7fb84a0b379a51b5dc692f7548f37c2",
+      "source_git_blob_sha": "0011c682d2a3d909c6e56487ada323bf5e8edcfa",
+      "source_git_mode": "100644",
+      "bytes": 1082
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/assets/AGENTS.template.md",
+      "sha256": "616fc8bcf129a0e2867fcac901c114530f235c82411bc525167ed2501eb32206",
+      "source_git_blob_sha": "6baa83a90456a895f5fb9d11abd54d3d055b2c53",
+      "source_git_mode": "100644",
+      "bytes": 3485
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/assets/LOOP_CONTRACT.template.md",
+      "sha256": "fd9680a894521dad635797a90c8d2900d8e874165395415595939970e8408b24",
+      "source_git_blob_sha": "1628d3a1863054311030af163a69398c875e0085",
+      "source_git_mode": "100644",
+      "bytes": 3652
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/assets/SKILL_LOOP_ENGINEERING.template.md",
+      "sha256": "ff6fbcafcfa3a4587f17fff17e8618c58422cf7e5acee8e93ece962809330c04",
+      "source_git_blob_sha": "f76d6a2f7b407a8082129dbe4f28c3cd3c5a1ee0",
+      "source_git_mode": "100644",
+      "bytes": 4134
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/assets/ai_context/decisions_readme.template.md",
+      "sha256": "4c35c48ca19bdaf25042ccfd51673f91140b75718270462f4046c8b12bc79d01",
+      "source_git_blob_sha": "9d870b77905b08fd6ca0570b586c44da29d1f0bc",
+      "source_git_mode": "100644",
+      "bytes": 829
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/assets/ai_context/features_readme.template.md",
+      "sha256": "7b444bc19525c9cdd903de679eda4f91800099fb01da92f16c3a313f9735c1a7",
+      "source_git_blob_sha": "5b9f61dc22c715e8a87d540ad1a9ccaa15678334",
+      "source_git_mode": "100644",
+      "bytes": 1067
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/assets/ai_context/root_readme.template.md",
+      "sha256": "03a27a20661c90ed4459383a775b39dd6426f46f9751e86c7b43d1984ed17670",
+      "source_git_blob_sha": "999e1c13c1574b42872026c2778fdf9a5e495734",
+      "source_git_mode": "100644",
+      "bytes": 713
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/assets/run_loop.template.sh",
+      "sha256": "46aa317165fc56132ab137ddd914a01c748fef373af74e49139a3b8d205e12de",
+      "source_git_blob_sha": "38c3812258b5a9053faca032179810c35584f91f",
+      "source_git_mode": "100644",
+      "bytes": 1980
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/assets/verify_gate.template.py",
+      "sha256": "c4a29ee056410b65bc7ae0ab22e3d6e8293b7c83e82562bc6ddc5303f160c245",
+      "source_git_blob_sha": "0fbea74f1b159e2967c6db72553f542ae118c9f3",
+      "source_git_mode": "100644",
+      "bytes": 4133
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/evals/evals.json",
+      "sha256": "5a17d7cc0870f85802444d883473305617a166d91f88ae997386240e68566379",
+      "source_git_blob_sha": "9c010c7dd3d894846e9e153a73b9f657fc936a38",
+      "source_git_mode": "100644",
+      "bytes": 5095
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/references/failure-modes.md",
+      "sha256": "5a10d4555b5287a3da72bb0393b06ca2244eac3da190a958177b376ef80aed19",
+      "source_git_blob_sha": "06330147f19aa4ccd4465f932bbe3b77f6442e75",
+      "source_git_mode": "100644",
+      "bytes": 5525
+    },
+    {
+      "source_path": "skills/loop-engineering-generator/scripts/scaffold_loop.py",
+      "sha256": "9f674fe5db16ef36ab43ca475177feaf0eaa9648685f460929d15122dfa86004",
+      "source_git_blob_sha": "5788a364dcfef790954b072733d13ebd265f3ec3",
+      "source_git_mode": "100644",
+      "bytes": 18546
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

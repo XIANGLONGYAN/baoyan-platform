@@ -1,0 +1,68 @@
+{
+  "id": "TencentCloud/Octop@a40f54a8099b1faebc89c680ec1e1ece8b97a4e6:src/octop/infra/agents/experts/library/news-trend/skills/daily-hot-news/SKILL.md",
+  "repository": "TencentCloud/Octop",
+  "source_url": "https://github.com/TencentCloud/Octop/blob/a40f54a8099b1faebc89c680ec1e1ece8b97a4e6/src/octop/infra/agents/experts/library/news-trend/skills/daily-hot-news/SKILL.md",
+  "source_path": "src/octop/infra/agents/experts/library/news-trend/skills/daily-hot-news/SKILL.md",
+  "source_commit": "a40f54a8099b1faebc89c680ec1e1ece8b97a4e6",
+  "retrieved_at": "2026-11-04T15:41:05.423196+00:00",
+  "source_git_blob_sha": "c61d7588759ce86d8cb6c253c1238293fa0d99cd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 11628,
+  "discovery_origins": [
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "daily-hot-news",
+  "description": "获取热点新闻、热搜、早报、金价、汇率，以及论坛帖子、科技资讯等内容。当用户提到热点、热搜、新闻、早报、简报、金价、汇率、论坛、帖子、资讯，或提到微博、知乎、百度、抖音、B站、虎扑、贴吧、豆瓣、HN、GitHub、36氪、IT之家、少数派等平台时触发。即使用户只是随口问\"今天有什么新鲜事\"或\"最近怎么样\"，也应使用此 skill。",
+  "sha256": "3dac38822563feafb5b02ede22088600f384dcc3dd20691d047406f12d17790f",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "src/octop/infra/agents/experts/library/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TencentCloud/Octop/a40f54a8099b/src/octop/infra/agents/experts/library/news-trend/skills/daily-hot-news/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/octop/infra/agents/experts/library/news-trend/skills/daily-hot-news/references/api-formats.md",
+      "sha256": "592ff98f9bcddb4bb36c92950356e0573c5bbefca4d7f9db2ef06c35b529e35f",
+      "source_git_blob_sha": "ea84c0b85e4f7cb7d70edfc9c0695fed89b5ee44",
+      "source_git_mode": "100644",
+      "bytes": 2064
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/news-trend/skills/daily-hot-news/references/dailyhot-api.md",
+      "sha256": "03ed544dc621f4e714f547941ffd5d8c47eb01cb970804d2e0fb3931942d383b",
+      "source_git_blob_sha": "0b87738e030711131933d2029d883735497eb691",
+      "source_git_mode": "100644",
+      "bytes": 6624
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/news-trend/skills/daily-hot-news/references/sources.md",
+      "sha256": "f01c841a09f18bf94373f99f69ea356f02c459cfb0d62b349ae4286f91e87103",
+      "source_git_blob_sha": "4bf4301de97f9b2043cc642b9be3f37576b9f883",
+      "source_git_mode": "100644",
+      "bytes": 20978
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/news-trend/skills/daily-hot-news/scripts/fetch_dailyhot.mjs",
+      "sha256": "9a3a85ff0d66b6cfd2b4bfe0eea3546cc5464616e10850bdcd632d2b1829b114",
+      "source_git_blob_sha": "d1a22f3038cf06ee17a2d10a0ffa6a795591f6f0",
+      "source_git_mode": "100644",
+      "bytes": 1275
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

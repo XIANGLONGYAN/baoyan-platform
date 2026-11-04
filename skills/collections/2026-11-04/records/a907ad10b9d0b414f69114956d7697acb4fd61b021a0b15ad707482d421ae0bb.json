@@ -1,0 +1,74 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/tencent-news/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/tencent-news/SKILL.md",
+  "source_path": "skills/tencent-news/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:34:48.821973+00:00",
+  "source_git_blob_sha": "1b1ac975cd3a4b7cb02f2d33fb05b881be7352df",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openakita/skills@tencent-news",
+  "description": "Tencent News content subscription skill. Provides 7x24 news updates with hot news, morning/evening briefings, real-time feeds, rankings, topic news, and subject queries. Use when user wants news, headlines, briefings, or current events from Chinese sources.",
+  "sha256": "1877da35141284a66a1ede609793c70b15d4108e0019cdae6282bdd078595eef",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/tencent-news/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tencent-news/agents/openai.yaml",
+      "sha256": "5c60ed26bbc0252776b002b170572220bf5abba1e62b29a3ed5faba57ef5fa7a",
+      "source_git_blob_sha": "3e9519b876dab9beb419d53749de85dd2e1478bf",
+      "source_git_mode": "100644",
+      "bytes": 377
+    },
+    {
+      "source_path": "skills/tencent-news/references/env-setup-guide.md",
+      "sha256": "66c8b696f0a7bc421bd557dd7a17c02ec72ae88db4a5e6df508a805df5f712f5",
+      "source_git_blob_sha": "03c648cf2f3329ec9fba0d99fad7c84b945a1163",
+      "source_git_mode": "100644",
+      "bytes": 899
+    },
+    {
+      "source_path": "skills/tencent-news/references/installation-guide.md",
+      "sha256": "38ea50b9ef3961fec094eb2f3a26be039bff719f4e841175f162f589602ed58e",
+      "source_git_blob_sha": "b6e3303e168b5262f28feb654c6ecac801236e2c",
+      "source_git_mode": "100644",
+      "bytes": 1281
+    },
+    {
+      "source_path": "skills/tencent-news/references/update-guide.md",
+      "sha256": "0aed1d0538efb5cde8a4ff0c0f8720669a9b4fb3577dfd7b2bd9cdac29cb6266",
+      "source_git_blob_sha": "47a2f1809391a90794e4ee6206192e46722793c1",
+      "source_git_mode": "100644",
+      "bytes": 1184
+    },
+    {
+      "source_path": "skills/tencent-news/scripts/news_cli_setup.py",
+      "sha256": "b27bdfa7d8933e0311f67265b380c38a1a2dfe14f751764cd2972637c9b93cc6",
+      "source_git_blob_sha": "465683be3de7c7bcbc9405dbcb6bab8353893563",
+      "source_git_mode": "100644",
+      "bytes": 3855
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

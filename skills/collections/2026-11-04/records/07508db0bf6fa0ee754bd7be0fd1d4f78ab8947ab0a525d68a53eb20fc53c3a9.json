@@ -1,0 +1,45 @@
+{
+  "id": "PostHog/skills@dea686f51fe07d8ea14bf2f6d95292558994f442:skills/omnibus/managing-experiment-lifecycle/SKILL.md",
+  "repository": "PostHog/skills",
+  "source_url": "https://github.com/PostHog/skills/blob/dea686f51fe07d8ea14bf2f6d95292558994f442/skills/omnibus/managing-experiment-lifecycle/SKILL.md",
+  "source_path": "skills/omnibus/managing-experiment-lifecycle/SKILL.md",
+  "source_commit": "dea686f51fe07d8ea14bf2f6d95292558994f442",
+  "retrieved_at": "2026-11-04T17:03:07.364815+00:00",
+  "source_git_blob_sha": "fe923dcbdf014752270ae31d7a65f0cbb5c504e2",
+  "source_git_mode": "100644",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "managing-experiment-lifecycle",
+  "description": "Guides experiment state transitions: launching, pausing, resuming, freezing/unfreezing exposure, ending, shipping variants, archiving, resetting, duplicating, copying to another project, and migrating a legacy experiment to the new experiments engine. Covers preconditions, implications for variant assignment and analysis, and the decision framework for when to use each action.\\nTRIGGER when: user asks to launch, pause, resume, end, ship, archive, reset, duplicate, or copy an experiment to another project, to freeze/unfreeze exposure (stop enrolling new users while metrics keep flowing, or reopen enrollment), or to migrate, convert, move or upgrade a legacy experiment to the new engine or the new metric format.\\nDO NOT TRIGGER when: user is creating an experiment (use creating-experiments), configuring rollout (use configuring-experiment-rollout), or setting up metrics (use configuring-experiment-analytics).",
+  "sha256": "902215b545e4d756ce73086d2fe7d9dd89ceda9a0a999b5a66fa356f271e361f",
+  "candidate_categories": [
+    "resume",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/skills/dea686f51fe0/skills/omnibus/managing-experiment-lifecycle/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/omnibus/diagnosing-experiment-health/references/qualitative-feedback.md",
+      "sha256": "e72cae1c14e3f3302d28fad316736ff007454a745a457e7f3466e677af8c58f9",
+      "source_git_blob_sha": "af4ab98a0dbaf453445e51ecf509b64e48c7e329",
+      "source_git_mode": "100644",
+      "bytes": 18247
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,112 @@
+{
+  "id": "huangwb8/ChineseResearchLaTeX@3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1:skills/research-literature-radar/SKILL.md",
+  "repository": "huangwb8/ChineseResearchLaTeX",
+  "source_url": "https://github.com/huangwb8/ChineseResearchLaTeX/blob/3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1/skills/research-literature-radar/SKILL.md",
+  "source_path": "skills/research-literature-radar/SKILL.md",
+  "source_commit": "3022b19f3bcc6b085e1cd636c81aa2f59a6f70e1",
+  "retrieved_at": "2026-11-04T16:15:16.547991+00:00",
+  "source_git_blob_sha": "818efb3f11897b411a0637bae01f4ecf86c290da",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3012,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:research:文献综述",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-literature-radar",
+  "description": "发现、筛选并长期归档重要研究论文；当用户要求按主题寻找经典、rising star、社区精选、热点或顶会/顶刊论文时使用。采用分层发现策略，调用 research-literature-search 完成其中的关键词/数据库检索，再由本 skill 负责多渠道汇总、idea-level 价值判断、论文类型分类、跨轮次跟踪和论文库归档。",
+  "sha256": "df6c8ec5eb5fceece84fa9b971db3b5aaa86113ec99b16597766c07749fb4ce4",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "license.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/huangwb8/ChineseResearchLaTeX/3022b19f3bcc/skills/research-literature-radar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-literature-radar/CHANGELOG.md",
+      "sha256": "8dce6e042e604aab6a9c88bd8f44047ca7cbd04e4c4a28080cc3c9bd2c6e272d",
+      "source_git_blob_sha": "4a50eaba3cbacb825f502b7c27cd65ba178d8654",
+      "source_git_mode": "100644",
+      "bytes": 1221
+    },
+    {
+      "source_path": "skills/research-literature-radar/README.md",
+      "sha256": "d9035d575b6cf6713abcb3e1d214548b375d34f370f12642ee33e0bfdd4d5ef3",
+      "source_git_blob_sha": "3cd9214759a8221675f51b0d0abf19fc73f85af2",
+      "source_git_mode": "100644",
+      "bytes": 1114
+    },
+    {
+      "source_path": "skills/research-literature-radar/agents/openai.yaml",
+      "sha256": "e3523aaf1d9249338cf3c9b64789c84c5c944a601cbdbb31d9ca3fac5a0b3474",
+      "source_git_blob_sha": "f3afefdf21647453144be63cbf963d611bc61ada",
+      "source_git_mode": "100644",
+      "bytes": 257
+    },
+    {
+      "source_path": "skills/research-literature-radar/config.yaml",
+      "sha256": "9d8e2bdc361384f83bc84ca7cf77103ffbb33c2956865ab38b25749a31bc4f79",
+      "source_git_blob_sha": "edec104f498e0cb87dfc28366a63230bcffecd16",
+      "source_git_mode": "100644",
+      "bytes": 1088
+    },
+    {
+      "source_path": "skills/research-literature-radar/scripts/build_landscape.py",
+      "sha256": "3b517eb532f1d3db65be09c9ec49b95839bd93caa6b8728406019378d172b9cc",
+      "source_git_blob_sha": "eeebbfb184ee69675c50ba8aa42a8a7eb6429426",
+      "source_git_mode": "100644",
+      "bytes": 7589
+    },
+    {
+      "source_path": "skills/research-literature-radar/scripts/catalog.py",
+      "sha256": "172a16415c708ff475bc3199b9f6eec4008356319054418274a5ade9e0d3938f",
+      "source_git_blob_sha": "dda6ad9dc9240d20c93ac5b14bdd86522ca9e463",
+      "source_git_mode": "100644",
+      "bytes": 5200
+    },
+    {
+      "source_path": "skills/research-literature-radar/scripts/finalize_corpus.py",
+      "sha256": "7681fb33bc64df7548368b5f98688c59f593eba65691f2cc78b6db922cd66b3a",
+      "source_git_blob_sha": "f9c22aab40a82ea485a350f951108adf8522df73",
+      "source_git_mode": "100644",
+      "bytes": 191
+    },
+    {
+      "source_path": "skills/research-literature-radar/scripts/generate_initial_corpus.py",
+      "sha256": "f877c2cfe1e86e25a8a94080c9622949b807f7fbac3dbfd85edd8d710445e3f9",
+      "source_git_blob_sha": "f2e812ea4be92cba1a9c63b7366c3ba842db3f49",
+      "source_git_mode": "100644",
+      "bytes": 13069
+    },
+    {
+      "source_path": "skills/research-literature-radar/scripts/reconcile_integrity.py",
+      "sha256": "02f78744c0071c7e8d91d325583c0466fc62f3c80f98997093f8889c65caf4b7",
+      "source_git_blob_sha": "504fbb63f24a0e10f92ea230c7ff72394408dc66",
+      "source_git_mode": "100644",
+      "bytes": 7910
+    },
+    {
+      "source_path": "skills/research-literature-radar/scripts/validate_layout.py",
+      "sha256": "5062a4c90c03bd85978f62cff8c81db2609b27587abedff35e53551fa962bba6",
+      "source_git_blob_sha": "5aa8b4e3003de949c4b751e42a399d3f91d20614",
+      "source_git_mode": "100644",
+      "bytes": 1369
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

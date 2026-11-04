@@ -1,0 +1,97 @@
+{
+  "id": "EvoScientist/EvoSkills@4889c2270af5f9a7658bb6a6709bf37040902006:skills/evo-memory/SKILL.md",
+  "repository": "EvoScientist/EvoSkills",
+  "source_url": "https://github.com/EvoScientist/EvoSkills/blob/4889c2270af5f9a7658bb6a6709bf37040902006/skills/evo-memory/SKILL.md",
+  "source_path": "skills/evo-memory/SKILL.md",
+  "source_commit": "4889c2270af5f9a7658bb6a6709bf37040902006",
+  "retrieved_at": "2026-11-04T16:08:40.800546+00:00",
+  "source_git_blob_sha": "ff9625920233c3f60725c5105d397a09ae7d24f1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 483,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:planning:task planning"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "evo-memory",
+  "description": "Manages persistent research memory across ideation and experimentation cycles. Maintains two stores: Ideation Memory M_I (feasible/unsuccessful directions) and Experimentation Memory M_E (reusable strategies for data processing, model training, architecture, debugging). Three evolution mechanisms: IDE (after research-ideation), IVE (after experiment failure — classifies failures as implementation vs fundamental), ESE (after experiment success — extracts reusable strategies). Use when: updating memory after completing research-ideation cycles or experiment pipelines, classifying why a method failed (implementation vs fundamental failure), starting a new research cycle needing prior knowledge, user mentions 'update memory', 'classify failure', 'what worked before', 'research history', 'evolution'. Do NOT use for running experiments (use experiment-pipeline), debugging experiment code (use experiment-craft), or generating ideas (use research-ideation).",
+  "sha256": "43c7b157cea101928fb0fe5a5ef1b35800705153da4b4075bc6b7029ec6d5d43",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EvoScientist/EvoSkills/4889c2270af5/skills/evo-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/evo-memory/assets/evolution-report-template.md",
+      "sha256": "46e15e73db855a12b4d194369873e98fc603e2febdca6777a4033c63b16a36bc",
+      "source_git_blob_sha": "c54e1b7756079b1a0f36970ecb45b36c9374b6d9",
+      "source_git_mode": "100644",
+      "bytes": 1169
+    },
+    {
+      "source_path": "skills/evo-memory/assets/experiment-memory-template.md",
+      "sha256": "eb26450402bdf93da5e3d172b5c65f055fa0c30db7f37d168f9586ee0e6b108c",
+      "source_git_blob_sha": "ad8c5863be8dfa1391c78b44220d773245c433f0",
+      "source_git_mode": "100644",
+      "bytes": 1179
+    },
+    {
+      "source_path": "skills/evo-memory/assets/ideation-memory-template.md",
+      "sha256": "7b41207d2e06f686e13982371bfda2a3ef17de7b3e262a5fb0b3a292e68130b7",
+      "source_git_blob_sha": "6d6deb16a1178feff8e644af298704f2b259fb5a",
+      "source_git_mode": "100644",
+      "bytes": 2061
+    },
+    {
+      "source_path": "skills/evo-memory/references/ese-protocol.md",
+      "sha256": "578b20588e23bfd7a2d478387c860c9db737d59e42e88e979c41af6e4203533e",
+      "source_git_blob_sha": "56da1537cc21343d740b0b1843acd81e4e4c7c88",
+      "source_git_mode": "100644",
+      "bytes": 9613
+    },
+    {
+      "source_path": "skills/evo-memory/references/ide-protocol.md",
+      "sha256": "f8f45be904e7ef6d865caa103b8e6e0a9b4dfde8cc994dcc5efcb023455e7501",
+      "source_git_blob_sha": "22092ee81960ece03207577d516c0c3b8e8e347c",
+      "source_git_mode": "100644",
+      "bytes": 7313
+    },
+    {
+      "source_path": "skills/evo-memory/references/ive-protocol.md",
+      "sha256": "5a71b388609fdd4d47f1eab882c90a248fe303b1532495ddd7070f8b376be946",
+      "source_git_blob_sha": "e9a66379354b0391332838439e9a4b0640fb0f5f",
+      "source_git_mode": "100644",
+      "bytes": 11610
+    },
+    {
+      "source_path": "skills/evo-memory/references/memory-schema.md",
+      "sha256": "73e5bd2da5746a16ccf0795d90fcc178d8234036124986200248d3de224bbc7f",
+      "source_git_blob_sha": "456ff014ea0edc7b12c0fc698239a0a6240b8467",
+      "source_git_mode": "100644",
+      "bytes": 13480
+    },
+    {
+      "source_path": "skills/evo-memory/references/paper-prompts.md",
+      "sha256": "6c0fffd2232e9d8b8c3737ca7b806dc6b9f5ad3a952ebf80aa8f2c42c1e96d30",
+      "source_git_blob_sha": "35624a07f947512a24e57776a3a3771b99482f61",
+      "source_git_mode": "100644",
+      "bytes": 10328
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

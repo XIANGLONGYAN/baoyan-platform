@@ -1,0 +1,127 @@
+{
+  "id": "odoochain/legal-skills@8613d9fb510cb40438fdfa5cef63630917456e5f:skills/paddle-ocr/SKILL.md",
+  "repository": "odoochain/legal-skills",
+  "source_url": "https://github.com/odoochain/legal-skills/blob/8613d9fb510cb40438fdfa5cef63630917456e5f/skills/paddle-ocr/SKILL.md",
+  "source_path": "skills/paddle-ocr/SKILL.md",
+  "source_commit": "8613d9fb510cb40438fdfa5cef63630917456e5f",
+  "retrieved_at": "2026-11-04T16:38:30.408285+00:00",
+  "source_git_blob_sha": "7e87335333b1e360da7949652ba0e103d824ad8f",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paddle-ocr",
+  "description": "面向法律 PDF 与扫描件的 PaddleOCR 结构化解析技能。默认将本地 PDF 或图片转换为 Markdown，并在技能内部保留可追溯 archive 归档。适用于卷宗、病历、证据材料、发票、财报、复杂扫描件、表格密集文档、公式与多栏版面。触发词包括：法律 PDF OCR、卷宗 OCR、病历 OCR、证据扫描件转 Markdown、PaddleOCR、表格识别、公式识别、版面分析、PDF 转 Markdown、复杂 PDF 解析。",
+  "sha256": "f8e3a5d00a9344cb08538657623565cb7af801162be8607381b88ba94c3e73a2",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/paddle-ocr/LICENSE.txt",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/odoochain/legal-skills/8613d9fb510c/skills/paddle-ocr/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paddle-ocr/CHANGELOG.md",
+      "sha256": "9173a077330e7768892e3132394944cb5c6368395ed415495a3607204c15f95d",
+      "source_git_blob_sha": "99c2a4a48948922d312cccbc53ec49eedbad8d63",
+      "source_git_mode": "100644",
+      "bytes": 2835
+    },
+    {
+      "source_path": "skills/paddle-ocr/LICENSE.txt",
+      "sha256": "ed4ff28c587cd8943f7198f3b14282bb0712b9775fcd3d82a699995318fe28de",
+      "source_git_blob_sha": "072ca2f4d45e104c7b26bea851941320f8394054",
+      "source_git_mode": "100644",
+      "bytes": 1090
+    },
+    {
+      "source_path": "skills/paddle-ocr/archive/.gitkeep",
+      "sha256": "2aafac9435542d088f0c7068ae520f19ed94ede65a39a5241d44410bf6ad78df",
+      "source_git_blob_sha": "243f51afb7adfd5705bfc0800f05a91c4d28264c",
+      "source_git_mode": "100644",
+      "bytes": 208
+    },
+    {
+      "source_path": "skills/paddle-ocr/config/.env.example",
+      "sha256": "c3bd542da113cd9298abb66aeee452d064d5749e2050536624be21f06151acbd",
+      "source_git_blob_sha": "9ead785615e2e39fde5cc283c54e9743dbc1d60f",
+      "source_git_mode": "100644",
+      "bytes": 521
+    },
+    {
+      "source_path": "skills/paddle-ocr/docs/ROADMAP_LEGAL_OCR.md",
+      "sha256": "c361eee433e18063cfb4667a7a5f910eeec51de77299b9d681c03fede1f31db1",
+      "source_git_blob_sha": "4ebf753dd2059a49e371bcd6e9bd7cd78141bf25",
+      "source_git_mode": "100644",
+      "bytes": 11360
+    },
+    {
+      "source_path": "skills/paddle-ocr/references/output_schema.md",
+      "sha256": "904d85e0d0d8cd828ed9bb59c381c7a363084f7fb15e104ade08586a841ddcc2",
+      "source_git_blob_sha": "39f4e8d243fdc240a3d17ba3da4ba7e6df2c12fd",
+      "source_git_mode": "100644",
+      "bytes": 2881
+    },
+    {
+      "source_path": "skills/paddle-ocr/scripts/convert.js",
+      "sha256": "c398cb7712197032c86bae7b72e6be6b0bea7b64a17966244bce048557673f07",
+      "source_git_blob_sha": "c5bb7f46cf215527c99037a06281d976c8634ba2",
+      "source_git_mode": "100644",
+      "bytes": 1618
+    },
+    {
+      "source_path": "skills/paddle-ocr/scripts/convert.py",
+      "sha256": "2bbfb8e3f41362a87d4752faa0af1bb282f9f1b5ffb68db5d95599d33b725475",
+      "source_git_blob_sha": "bc51e03a3e891d8a941907d5dbc526f66141bfb3",
+      "source_git_mode": "100644",
+      "bytes": 14169
+    },
+    {
+      "source_path": "skills/paddle-ocr/scripts/layout_caller.py",
+      "sha256": "3c5d3b8f640cafd8d60a614b496bde8cdcc4c2d83ea430f9783bbb7f49d027bf",
+      "source_git_blob_sha": "72be0b8010333ef147b177758606ab51f800913c",
+      "source_git_mode": "100644",
+      "bytes": 2376
+    },
+    {
+      "source_path": "skills/paddle-ocr/scripts/lib.py",
+      "sha256": "28d2e2e94269c8889d1a9c1f0ec8e22b4efea86ad4df76dc8051c7dc39cc197f",
+      "source_git_blob_sha": "c729821d93d98abedcdd8a42f971b52772a54bdb",
+      "source_git_mode": "100644",
+      "bytes": 10886
+    },
+    {
+      "source_path": "skills/paddle-ocr/scripts/optimize_file.py",
+      "sha256": "e80456054ce2ed192b3aabe6f2b806bbfd7c39183c05db8fb670857ca246a56b",
+      "source_git_blob_sha": "7c5eaa867bbf92ab968918f2d1c8a3ed4f1fca0f",
+      "source_git_mode": "100644",
+      "bytes": 3374
+    },
+    {
+      "source_path": "skills/paddle-ocr/scripts/smoke_test.py",
+      "sha256": "925fbdda6ee0a0d017c4e2eca2ae2f57cd277a0ea0d2f1ba6173a7e6365656c9",
+      "source_git_blob_sha": "032e24fd7b51a47d161b0b2a414b401f4de73845",
+      "source_git_mode": "100644",
+      "bytes": 2069
+    },
+    {
+      "source_path": "skills/paddle-ocr/scripts/split_pdf.py",
+      "sha256": "dcef37b5d1c5748f66da4d7779daa45f5a62bb6ddc7c4a9e94ba950aef8cde47",
+      "source_git_blob_sha": "5bc91658892a6f6210f8c5140e3975d0bb988621",
+      "source_git_mode": "100644",
+      "bytes": 4992
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

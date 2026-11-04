@@ -1,0 +1,73 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/replication-package/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/replication-package/SKILL.md",
+  "source_path": ".claude/skills/replication-package/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:35:55.682438+00:00",
+  "source_git_blob_sha": "16d0284926cb1cafde62356228d0211d1086d8c6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "replication-package",
+  "description": "Assemble a submission-ready replication package to the AEA Data and Code Availability Standard (DCAS) / openICPSR / Social Science Reproduction Platform expectations — standard replication README, dataset manifest, computational-requirements capture, a Table/Figure → script:line map, and a confidential-data deposit plan. Use when user says \"build the replication package\", \"prepare the openICPSR deposit\", \"make the AEA data and code package\", \"DCAS compliance\", \"assemble the deposit for the journal\", or after a paper is accepted and the journal's data editor needs the package. NOT a numeric verifier — it calls /audit-reproducibility to confirm claims reproduce before packaging.",
+  "sha256": "941b90db3da8909959f77971957672356e00583a43ffa100be1be3c5179ed451",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/audit-reproducibility/SKILL.md",
+    ".claude/skills/data-analysis/SKILL.md",
+    ".claude/skills/preregister/SKILL.md",
+    ".claude/skills/simulation-study/SKILL.md",
+    ".claude/skills/stata-replication/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/replication-package/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/rules/confidential-data.md",
+      "sha256": "5d00b7ffe675557feb3ebd33c4b40264329d3ed4ae26a4e0f633ff13148502d1",
+      "source_git_blob_sha": "8f310f824586e2129e99638b528b6037e6105b55",
+      "source_git_mode": "100644",
+      "bytes": 6976
+    },
+    {
+      "source_path": ".claude/rules/replication-protocol.md",
+      "sha256": "71f1faeeaffd0657c701e32ce4e307fcdd2d369afb1ba9347b551fd1d61d8d73",
+      "source_git_blob_sha": "fb2c1f67567a4f0a3dd64591672609c269f3ef7b",
+      "source_git_mode": "100644",
+      "bytes": 16924
+    },
+    {
+      "source_path": ".claude/rules/stata-code-conventions.md",
+      "sha256": "7c19003dccd4a43ec5c6e844f9e38bfd51654b8a2b5a0f0fa355e69c799e0d53",
+      "source_git_blob_sha": "f463b72413161fd8f37ee4d0e74d56aa4a3b1fd4",
+      "source_git_mode": "100644",
+      "bytes": 9005
+    },
+    {
+      "source_path": "templates/passport-template.yaml",
+      "sha256": "b6e15c840bfd62f2fd94227cf66009240f7499fd968780c129a6174a589c88ee",
+      "source_git_blob_sha": "4d5f2ba38e649782df0a784f0a68e8d35f8e506d",
+      "source_git_mode": "100644",
+      "bytes": 6395
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

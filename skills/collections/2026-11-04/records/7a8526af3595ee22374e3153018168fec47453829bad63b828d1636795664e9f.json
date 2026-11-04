@@ -1,0 +1,88 @@
+{
+  "id": "LC044/TrailSnap@6413e80d5f55848516438fc77a3a1e512f68f63a:.agents/skills/humanizer-zh-pro/SKILL.md",
+  "repository": "LC044/TrailSnap",
+  "source_url": "https://github.com/LC044/TrailSnap/blob/6413e80d5f55848516438fc77a3a1e512f68f63a/.agents/skills/humanizer-zh-pro/SKILL.md",
+  "source_path": ".agents/skills/humanizer-zh-pro/SKILL.md",
+  "source_commit": "6413e80d5f55848516438fc77a3a1e512f68f63a",
+  "retrieved_at": "2026-11-04T15:12:14.156775+00:00",
+  "source_git_blob_sha": "8210465c583dfd15e0e616bba7dc0ad5ba6d817a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 880,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "humanizer-zh-pro",
+  "description": "中文降 AI —— 去除中文文本中的 AI 生成痕迹，使其更自然、有人味。适用于编辑或审阅中文文本（公文、月报、论文、 宣传稿、汇报材料等）去除\"AI腔\"。基于维基百科\"AI 写作特征\"指南翻译扩充，并针对中文政务/学术 文稿补充专项规则。某日 六次迭代：① 检测器差异首要规则 + 万方实测高信号 Q–T（以知网/万方 标注片段为准）；② BestPaper 投稿版实测 78.55% → 规则 U；③ 据 示例论文一（改写后版） BestPaper 复测 （3.37%，唯一高疑似=参考文献假阳性）纠正规则 U + 新增规则 V；④ 据\"示例论文一（改写前版）)\" BestPaper 复测（54.51%，44 段 High）与 3.37% 版组成**同一文档人性化前后对照**，提炼可操作的 具体改写动作清单（拆解串行动词链、去空泛副词四字标语、展开口语化破对称、数据保留仅拆包裹）； ⑤ 据\"示例论文二\"BestPaper 实测（78.15%，42段High， 数据密度31.7%仍被标）确认**统计分组对称**（优/高/中/低四并列+%、①②③枚举、重点/关注/一般三对称） 是统计型论文的激进档触发器，新增规则 W；并以\"自主检测两口径\"（显式模式扫描≈20% vs 激进档模拟≈78%） 演示\"检测器差异首要规则\"为何成立；⑥ 据同稿**朱雀AI检测**（82.51%疑似+20.96%AI特征）与 BestPaper 78.15% 形成双激进档互证，并校正规则 V：**参考文献假阳性并非所有检测器共有**——朱雀判参考文献 0.0001（未误标）， 而 BestPaper 把 8 条参考文献标 88–98%；同时朱雀\"片段2(0.9966) vs 片段4(0.2560)\"为规则 W 提供最强证据： 统计分组对称才是触发器，单纯数据密度不是。⑦ 据同稿**论文狗AIGC检测**（全文47.63%/正文71.08%，逐段标注）与 BestPaper 78.15%、朱雀 82.51% 形成**三激进档互证**；论文狗逐段疑似率（摘要55.06%、3.2关键制约76.89%、3.4空间分异81.09%、4.2案例剖析**100%×3**、5.0治理响应**100%**、5.2分区施策68.45%）从段落粒度逐段印证规则 W——每一个 100%/80%+ 高分段都精确对应一个\"统计分组对称\"结构（四分类、三对称、案例一二三并列），而数据密集的\"关键制约指标\"因展开为叙述仅 76.89%；论文狗对参考文献/作者简介同样未标高疑似，与朱雀一致、与 BestPaper 相反，进一步坐实规则 V 校正结论。 ⑧ 据 2026 年网上检索到的 **5 份知网 AIGC 检测报告**（人民日报/央视网调研、计算机硕士知网vs万方实测、高校硕士盲审自查、财务管理本科实测、机械硕士手写零",
+  "sha256": "c0b3c04adc88577e5204b065c1340195a263a17ce655a29d021b1cf3543d7de7",
+  "candidate_categories": [
+    "application_writing",
+    "language",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": ".agents/skills/humanizer-zh-pro/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LC044/TrailSnap/6413e80d5f55/.agents/skills/humanizer-zh-pro/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/humanizer-zh-pro/LICENSE",
+      "sha256": "c49e88224b145e44c6b9bb9e7294e5f28182d9f706694a8eb798dd36f3065f0c",
+      "source_git_blob_sha": "022c26f182bbf8e624e1a2fd69569656edbb5590",
+      "source_git_mode": "100644",
+      "bytes": 1082
+    },
+    {
+      "source_path": ".agents/skills/humanizer-zh-pro/README.md",
+      "sha256": "0d6f4518ad87d8ca5bc4869ec67a72ba0def3012ed34752d484385433d667454",
+      "source_git_blob_sha": "1774d12b5586328ddfefd94d5fa5d1c00af589a8",
+      "source_git_mode": "100644",
+      "bytes": 4538
+    },
+    {
+      "source_path": ".agents/skills/humanizer-zh-pro/icon.png",
+      "sha256": "19bec1bfe6b7be0a9e43030ff93a955230d67d3fb2bccad56e884541151cf678",
+      "source_git_blob_sha": "e5d97cd93079d58f572d5a1c19bc08df80f27761",
+      "source_git_mode": "100644",
+      "bytes": 28326
+    },
+    {
+      "source_path": ".agents/skills/humanizer-zh-pro/references/detector-calibration.md",
+      "sha256": "66eb42d6dfb967ef5886a0b8b176d7cde72192a24ad636be121336278e1dc263",
+      "source_git_blob_sha": "34fb0f21ea33b6dd308128de5546fb0341cd7f2c",
+      "source_git_mode": "100644",
+      "bytes": 8399
+    },
+    {
+      "source_path": ".agents/skills/humanizer-zh-pro/requirements.txt",
+      "sha256": "f2afd76d30443a30b20c70546b4e81abb4551874ed90259843213ad06b235aff",
+      "source_git_blob_sha": "50450357a59ce1398fcdbad8d690c59a1ed3a353",
+      "source_git_mode": "100644",
+      "bytes": 455
+    },
+    {
+      "source_path": ".agents/skills/humanizer-zh-pro/示例页.html",
+      "sha256": "b0403e7d9bd98a3e4180f980101930e843d847321b548540ac460f10deb6b856",
+      "source_git_blob_sha": "34e0b6ea026e638f0bee505907cc3e1808487f15",
+      "source_git_mode": "100644",
+      "bytes": 4179
+    },
+    {
+      "source_path": ".agents/skills/humanizer-zh-pro/示例页.svg",
+      "sha256": "c022387b1116937cb553e0bf989f404a33673ccc625e16566d4a09126dce16c8",
+      "source_git_blob_sha": "04f83f0f6edb8288f80c7584e83019ef7124a85a",
+      "source_git_mode": "100644",
+      "bytes": 4307
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

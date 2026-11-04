@@ -1,0 +1,80 @@
+{
+  "id": "haomingz/kimi-skills@0ed44c8b4ae17e2967436e7fa82e77f5a97505f3:skills/retention-manager/SKILL.md",
+  "repository": "haomingz/kimi-skills",
+  "source_url": "https://github.com/haomingz/kimi-skills/blob/0ed44c8b4ae17e2967436e7fa82e77f5a97505f3/skills/retention-manager/SKILL.md",
+  "source_path": "skills/retention-manager/SKILL.md",
+  "source_commit": "0ed44c8b4ae17e2967436e7fa82e77f5a97505f3",
+  "retrieved_at": "2026-11-04T18:32:39.442327+00:00",
+  "source_git_blob_sha": "a3520079de5f6e61a72a55986a50b99a835694fc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "retention-manager",
+  "description": "用户挽留与流失防控助手，帮助设计取消流程、制定挽留方案、搭建催款邮件体系并优化支付失败恢复逻辑，以降低用户流失。当用户提及取消流程优化、挽留策略、降低流失率、催款、支付恢复、退出调查、用户召回或解决支付失败等需求时触发。",
+  "sha256": "022ed2d1bc91261b7c9021c2b2490cc4a56397b095d48236f1aadcdf4e4945ba",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/retention-manager/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/haomingz/kimi-skills/0ed44c8b4ae1/skills/retention-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/retention-manager/LICENSE",
+      "sha256": "6da4fbe22c56aff4b57f3dd6b9a99be684b92e0a946eeddbdf88d60880a33577",
+      "source_git_blob_sha": "0ae76c4e3ce6ff72540708b7b36e8fdfeee6407d",
+      "source_git_mode": "100644",
+      "bytes": 1072
+    },
+    {
+      "source_path": "skills/retention-manager/references/cancel-flow-patterns.md",
+      "sha256": "47341521b78baca3195c1598a243b5f68105e65a5efd378dec7adc8a81b27729",
+      "source_git_blob_sha": "7c3521ecce738909cef5ef6e48c8c953f57a7954",
+      "source_git_mode": "100644",
+      "bytes": 10474
+    },
+    {
+      "source_path": "skills/retention-manager/references/cancel-flow-playbook.md",
+      "sha256": "53a29949dea896c2ba899441725ec56232da3d51a3f990fde19ae936c9222df9",
+      "source_git_blob_sha": "0b85daac633095caabee61578934e0af4d91fd9c",
+      "source_git_mode": "100644",
+      "bytes": 8271
+    },
+    {
+      "source_path": "skills/retention-manager/references/dunning-guide.md",
+      "sha256": "cf61e7e4b72951893a89bfa71dd07e6477f7a869a6f7050737adb98d2f97a79c",
+      "source_git_blob_sha": "6a56f8725fdd379943558c24ae7318762257dd77",
+      "source_git_mode": "100644",
+      "bytes": 8607
+    },
+    {
+      "source_path": "skills/retention-manager/references/dunning-playbook.md",
+      "sha256": "e2be35f6defa05d3246eba3c1257850281e90149226a370ff231dd1cd0d776c4",
+      "source_git_blob_sha": "b80dc5d77ace4deb94c51c0b9ef064417fb68237",
+      "source_git_mode": "100644",
+      "bytes": 12547
+    },
+    {
+      "source_path": "skills/retention-manager/scripts/churn_impact_calculator.py",
+      "sha256": "0cd79b0a403f80f66f25c19a7b730118c8429b8627bd9eed184baa5853ce7938",
+      "source_git_blob_sha": "93ef5d71f4cc6e0e3065934b31c9f318d8c33a4f",
+      "source_git_mode": "100644",
+      "bytes": 8652
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

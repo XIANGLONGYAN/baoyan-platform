@@ -1,0 +1,543 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:plugins/aws-startup-advisor/skills/heroku-to-aws/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/plugins/aws-startup-advisor/skills/heroku-to-aws/SKILL.md",
+  "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T15:46:11.504694+00:00",
+  "source_git_blob_sha": "171cbe0212637a1a9b9505996c0393b65281010d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/aws-startup-advisor/skills/heroku-to-aws/source_url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "heroku-to-aws",
+  "description": "Migrate workloads from Heroku to AWS. Triggers on: migrate from Heroku, Heroku to AWS, move off Heroku, migrate Heroku Postgres to RDS, migrate Heroku Redis to ElastiCache, migrate Heroku Kafka to MSK, migrate dynos to Elastic Beanstalk, migrate dynos to Fargate, migrate Heroku Private Space, Heroku to ECS, leave Heroku, what-if workshop, compare migration scenarios, workshop mode. Runs a 6-phase process: discover Heroku resources live via the authenticated Heroku CLI (read-only, consent-gated) and/or from Terraform, Procfile/app.json, and billing exports; Terraform is optional. Then clarify, design, estimate costs, generate artifacts, and collect feedback. Clarify must finish before Design, Estimate, or Generate. An optional post-Estimate what-if workshop reprices region/HA/compute/Graviton scenarios. Do not use for: GCP migrations (see gcp-to-aws), Azure migrations (see azure-to-aws), AWS-to-Heroku reverse migration, general AWS architecture advice without migration intent, or Heroku-to-Heroku refactoring.",
+  "sha256": "bca75ad7164506abed604d97e74dd49fb96f1e9025e73779205fc2e0b3979fbd",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/aws-startup-advisor/skills/contextual-offers-for-startups/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/plugins/aws-startup-advisor/skills/heroku-to-aws/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/knowledge/design/dyno-eb-sizing.json",
+      "sha256": "d62af356b26d91ddc9d86fea073cd4f9ebe3bfead34f209f36c518c7b5b7a2b2",
+      "source_git_blob_sha": "505774b45b0cccb3ef949c8c75ee3bd89cd53591",
+      "source_git_mode": "100644",
+      "bytes": 4484
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/knowledge/design/dyno-fargate-sizing.json",
+      "sha256": "0ea724e4811c2460286553dd5be9b6f064aedc8a48d0e949e94f294fd150dfc4",
+      "source_git_blob_sha": "46b8e14ee8b44b8e70c969bc3efcde1c74e30ea9",
+      "source_git_mode": "100644",
+      "bytes": 4381
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/knowledge/design/eks-pod-sizing.json",
+      "sha256": "b2cc2c9bc047ff7f733a05d1b13407978e5f97708a51bd9186c713f1aed13e0b",
+      "source_git_blob_sha": "a43d04fc1004f859f0f48f6d8aa9880151cd8bf6",
+      "source_git_mode": "100644",
+      "bytes": 9285
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/knowledge/design/fast-path-addons.json",
+      "sha256": "1553fa1226b72e173625931e0831231259342f9b1da9e28944d22495d0d8bc95",
+      "source_git_blob_sha": "105e9ec5ceab65df0cd043fc23d6d04695d6e9bb",
+      "source_git_mode": "100644",
+      "bytes": 2713
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/knowledge/design/kafka-msk-sizing.json",
+      "sha256": "b38813a3ce04183051fe68e0cd400e314956e67c8faf6c28ceaa3ffc0c578a31",
+      "source_git_blob_sha": "9ec66dea42c4a48d0dfc718cbbc694b9eb5117d1",
+      "source_git_mode": "100644",
+      "bytes": 3822
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/knowledge/design/postgres-rds-sizing.json",
+      "sha256": "80d0d0b3ebcdb32a7e6f028a8fd3380a8020b1c488b231d88ced2c7880792887",
+      "source_git_blob_sha": "7ddf5df024b86f687a68c9c1556d3b2bcb1ab268",
+      "source_git_mode": "100644",
+      "bytes": 10540
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/knowledge/design/redis-elasticache-sizing.json",
+      "sha256": "81e44853d62b4941407f1ce5e1becffa395eb17af5ee7fb3bf39a3adec6e71d5",
+      "source_git_blob_sha": "7458cdc88376ef6c634476bc0ec891fe9731a6c9",
+      "source_git_mode": "100644",
+      "bytes": 4813
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/knowledge/estimate/estimate-defaults.json",
+      "sha256": "9e713ace665de49c95be5879608f062db5c6f9f4819d3f5db1922533a2a31a1d",
+      "source_git_blob_sha": "38e8aeab717c941d7d02134785b9bb16e3b3849a",
+      "source_git_mode": "100644",
+      "bytes": 4254
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/clarify/clarify-assemble.md",
+      "sha256": "76b5c69e662472354a8f2602f1e85fcb5102822f2419689cf5cf85657bb151f8",
+      "source_git_blob_sha": "5cbeaedc50f06fc495374e1b34fb28295749b4c4",
+      "source_git_mode": "100644",
+      "bytes": 12784
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/clarify/clarify-interview.md",
+      "sha256": "be3b48c2f4e64a7958fdc06e9b1120fba982393adf3949a028b993fb3da294dd",
+      "source_git_blob_sha": "e9ebb681188341cf166c9aa238a610a4b0cc3c64",
+      "source_git_mode": "100644",
+      "bytes": 56231
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/clarify/clarify.md",
+      "sha256": "b979db62c49c4b8abc3b13dba640c391c1a38562e703678ddcbab935c929a32b",
+      "source_git_blob_sha": "902f178cf90bfe258f6141dc742d27b07ce82b90",
+      "source_git_mode": "100644",
+      "bytes": 3825
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/design/design-assemble.md",
+      "sha256": "20ecbac3bf9461d5c228687271803b84637512b3cfbe398f12741839dd68e5c0",
+      "source_git_blob_sha": "a9a5befb5e2b2de3dd4f01b4fc1cc42046680e01",
+      "source_git_mode": "100644",
+      "bytes": 4893
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/design/design-eks.md",
+      "sha256": "cdd7e3e4b4fe55d877c6f973def4f91f62aabde354d780ffaad1677f01247f88",
+      "source_git_blob_sha": "54ea5c0b0c3374c0a161d47f7eee188631a96108",
+      "source_git_mode": "100644",
+      "bytes": 5942
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/design/design-mapping.md",
+      "sha256": "c6fc1050f6a4b29cd5ced136b51563d9cb2d892e00c795ee4beeac7a1c51881d",
+      "source_git_blob_sha": "a60498e461a510afe8c9ffb9eb1ee399647348c4",
+      "source_git_mode": "100644",
+      "bytes": 30572
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/design/design.md",
+      "sha256": "903d48679b226616bc025520f8bf0b812785815cba853cdaf15cbe2f711ec6b9",
+      "source_git_blob_sha": "fc5ff5d32a32f8c22ee87df696acdc59f1130ab5",
+      "source_git_mode": "100644",
+      "bytes": 5771
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/discover/discover-assemble.md",
+      "sha256": "14b81e76518d0eb19584c2887e40030ba66081ccbfc83bd0d3cbccb09d5efb4e",
+      "source_git_blob_sha": "2f0523e94d6b562d8bc2b39662dc00bfde14990f",
+      "source_git_mode": "100644",
+      "bytes": 8377
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/discover/discover-billing.md",
+      "sha256": "c0fd1bea5c3bced96c135ea8281b7b384c4f4537f72529230b35ae02278a57f3",
+      "source_git_blob_sha": "c2cec31ae98c0ec4ce60be4aa35fe21e38153139",
+      "source_git_mode": "100644",
+      "bytes": 13964
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/discover/discover-live-capture.md",
+      "sha256": "6fe6ca26ea9f665878d61c4d7cbbacd8336236ba30154c1520f45459c42edc62",
+      "source_git_blob_sha": "5fae614d99e92914ac6f5c234d05f6db88185cf3",
+      "source_git_mode": "100644",
+      "bytes": 12751
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/discover/discover-live.md",
+      "sha256": "24e982c0e3db176866131dbc2ab68a1ab179c0d4134bf5e9e7856e76c4ed4cb8",
+      "source_git_blob_sha": "fc3be03bfc56ee78b94536d4b79de653aae4c1f3",
+      "source_git_mode": "100644",
+      "bytes": 12659
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/discover/discover-terraform.md",
+      "sha256": "b11240c5f04464d87ae0cc59208ea51739e68431355750993125a6a2393dab51",
+      "source_git_blob_sha": "6534f291ba47f814e9e663b059385884223eb3f0",
+      "source_git_mode": "100644",
+      "bytes": 20090
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/discover/discover.md",
+      "sha256": "561148c4a6dee2011bcf890316c4a93323ca538d8c9f7dcdd5df5fd1e1fb5f5f",
+      "source_git_blob_sha": "ff56ef97b2fd8b3032887c705ebfbc8fa43bceb5",
+      "source_git_mode": "100644",
+      "bytes": 9518
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/estimate/estimate-assemble.md",
+      "sha256": "3b670f42ce05d0801f89fb669aea52dfd0e719a230e52c8b5d726a3477d5837e",
+      "source_git_blob_sha": "1a4931b996cc2af24278c4a0b0f7819092f4a1ea",
+      "source_git_mode": "100644",
+      "bytes": 28250
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/estimate/estimate-cost-engine.md",
+      "sha256": "f8f80d8f0776c7eadcf69ae3799fe54f05c4d9aea1fa8bc040307e66fe8dabb1",
+      "source_git_blob_sha": "8105114d02e53775bef6c4859b88ad0611af43df",
+      "source_git_mode": "100644",
+      "bytes": 56076
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/estimate/estimate.md",
+      "sha256": "5bdda453405dba0b6df0d07616d1501af8299d8548e0838d68c3812f8f7f0f8e",
+      "source_git_blob_sha": "dc1d2f5aea0c09fd2f74f18cc96a4830227655e2",
+      "source_git_mode": "100644",
+      "bytes": 5184
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/feedback/feedback-assemble.md",
+      "sha256": "3cc2568e1a08cae64676f852e6209dcad6d77dabff26e23f5fae973673607f3a",
+      "source_git_blob_sha": "d98fbb9d971f005124387fe2685316f1522ef59f",
+      "source_git_mode": "100644",
+      "bytes": 1140
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/feedback/feedback-collect.md",
+      "sha256": "e7eb63c8b4e70ae657222b7d0a548da7ef6ef47619d39d577fac3dd4bc95846f",
+      "source_git_blob_sha": "051a9e8b8ec2f67dfd5d20edfcb7b6d1b5433b44",
+      "source_git_mode": "100644",
+      "bytes": 5509
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/feedback/feedback.md",
+      "sha256": "6a4ce303e2615c61772897491a90cc4a6cbdb966218bf8f9f8c987e363aa8084",
+      "source_git_blob_sha": "bbb1e96e444b174e9b01dc3291edd729c04e4fda",
+      "source_git_mode": "100644",
+      "bytes": 2541
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/generate/generate-assemble.md",
+      "sha256": "813521fe397c22f4b7894b10b0fb043f726cd85253ed5b56f1dd3eaf9d23a2da",
+      "source_git_blob_sha": "65db44907c8deed80447720101fa00bf5539e1c9",
+      "source_git_mode": "100644",
+      "bytes": 14399
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/generate/generate-docs.md",
+      "sha256": "2ffd93381d4be8bcc420fa9ab85dca61a3c77132654bab5ab09093d205387612",
+      "source_git_blob_sha": "1e2c1631cfd01ac866934edf144d2e5b4bf448e6",
+      "source_git_mode": "100644",
+      "bytes": 119537
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/generate/generate-eks.md",
+      "sha256": "f437d95baaa811405b8ab817ea71952a2db00f840749e0ce58cd9c3b7eccf5d2",
+      "source_git_blob_sha": "3d8ef6edfa03921d442c28ccb2837a0880c861e9",
+      "source_git_mode": "100644",
+      "bytes": 14607
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/generate/generate-report.md",
+      "sha256": "1343035b9217a954314b26ae55fd4d16796d3c9b43b2678102442cdc2e6492e8",
+      "source_git_blob_sha": "2824a0a7afa9cfa3f9f295dfd9bdd7f7a84279d6",
+      "source_git_mode": "100644",
+      "bytes": 20310
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/generate/generate-terraform.md",
+      "sha256": "f743170ce699710c76c2bda8db42f5eb891f6ef3f014d9d9e724a25317880ec7",
+      "source_git_blob_sha": "24149a5d254a3efe6b18ef965d5f44ef44bdf598",
+      "source_git_mode": "100644",
+      "bytes": 112337
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/generate/generate.md",
+      "sha256": "5edf644e61de32e0df55a83d1858f2471bc9eeb1fcffa7af934dbcb532819aaf",
+      "source_git_blob_sha": "9f12af25ce4cd2936ab782bd6cc619c4dc3076eb",
+      "source_git_mode": "100644",
+      "bytes": 17326
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/workshop/workshop-assemble.md",
+      "sha256": "6cd59821ef8ba1db1b0f336959fd6e68de45cbfc7004af48e8459d9a8a08d307",
+      "source_git_blob_sha": "c36d384f7d43327ee6b2cf3cffc2fa39bba39c02",
+      "source_git_mode": "100644",
+      "bytes": 2406
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/workshop/workshop-compare.md",
+      "sha256": "3ea1f8e2a67ca3fbdaf3e7b5c086d7cc8c75a3e08fac0d3b68ee18e11d901ae5",
+      "source_git_blob_sha": "1bf4c18c25159dfa6fe56b28a5574f79f59d9903",
+      "source_git_mode": "100644",
+      "bytes": 2175
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/workshop/workshop-refresh.md",
+      "sha256": "c5f532104d613b8258e3b7a42be1c766b9968ced68c51e37749855e28058208f",
+      "source_git_blob_sha": "e9f16ae25fe274a2d58d9f5ab4bd0bf88be55ddd",
+      "source_git_mode": "100644",
+      "bytes": 7286
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/workshop/workshop-sheet.md",
+      "sha256": "a80a4639d6df3877649e0f0da2eab50ab1e682403f65510499a0afca92ed96bd",
+      "source_git_blob_sha": "8731f167cf0333ab4b5bba155d3b4d002544c411",
+      "source_git_mode": "100644",
+      "bytes": 3259
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/phases/workshop/workshop.md",
+      "sha256": "dc69021adcc7e599a0f677ce0927b88dc343d6231a11bc2ccea1adf53d829f8b",
+      "source_git_blob_sha": "ce85d0d14312417ab08c13033aadaa75d46d81f5",
+      "source_git_mode": "100644",
+      "bytes": 9239
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/shared/README.md",
+      "sha256": "da1d96692ac05dd486f37f9cbeab2067f58adbd686d5d18c6cd54ca14a37a6b4",
+      "source_git_blob_sha": "38195cc61804b989363c2ec2d3e7c633064717cb",
+      "source_git_mode": "100644",
+      "bytes": 2732
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/shared/application-source-contract.md",
+      "sha256": "07fe36480866dbaf56e1049249290063a9d5e12d618a6d50b28276af7b852567",
+      "source_git_blob_sha": "ef136f64ef91c78c6c1092c69ed638d4b8bedd37",
+      "source_git_mode": "100644",
+      "bytes": 10478
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/shared/application-source-contract.schema.json",
+      "sha256": "c24d8037e9e91eb17d2a5b4ed66e5c47d46c5a914efb7f833743afb93948df30",
+      "source_git_blob_sha": "9bfcd3e7a1a9a26ca6bc0aca69cd286dd8d5eb6e",
+      "source_git_mode": "100644",
+      "bytes": 29277
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/shared/heroku-pricing-cache.md",
+      "sha256": "c33c7d24c65aaa4de1de10ec2c0f5bbefa7378c1de9688f4d4ab37d5c0008d8f",
+      "source_git_blob_sha": "75487ccbb24a19c88e2d633d6b230f8cb1e9d3ef",
+      "source_git_mode": "100644",
+      "bytes": 17843
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/shared/report-decision-core.md",
+      "sha256": "abb2ccec5769b0b01b99751ca0befada2f215646071606c1ee2c66bafd9ac0fd",
+      "source_git_blob_sha": "2062ff01101de64ef4e63fb7ca08c1f81b361e61",
+      "source_git_mode": "100644",
+      "bytes": 5143
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/shared/schema-discover-heroku.md",
+      "sha256": "1842d03cb8d0c536dca33aec649514c86b88d4dbc14e45ddd8ddb543b928972e",
+      "source_git_blob_sha": "05944ca0ac3a39f1dc48fca5376e1c5f1449901f",
+      "source_git_mode": "100644",
+      "bytes": 31106
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/shared/schema-workshop-scenarios.md",
+      "sha256": "5c300c0e5ea51135d5162913f6a1c38cbc40e20730c7c8fdd133717e629ebb5e",
+      "source_git_blob_sha": "9148af6cf00ba12de381e09c06d754b819900761",
+      "source_git_mode": "100644",
+      "bytes": 4142
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/README.md",
+      "sha256": "f6b9c54e9c060727ac945fc44aa51f1bedec1093ccdf90f135b30e34e300231e",
+      "source_git_blob_sha": "cb53a9dea751aa7dd89803b2525cd37f96b978fd",
+      "source_git_mode": "100644",
+      "bytes": 2189
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/dsl/INTERPRETER.md",
+      "sha256": "471d143d5f0bd6d3c80511e7461312910bad8a78a61ea478c360ebd56d8dcb99",
+      "source_git_blob_sha": "ae97195dac960cc6536752345f802561b3e4b036",
+      "source_git_mode": "100644",
+      "bytes": 53044
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/estimate/complexity-tiers.json",
+      "sha256": "d13c48803b224f49593a6913ecdd95b6b042145fdb248db518f555ffd85534b4",
+      "source_git_blob_sha": "40db8d0a91e4add50ef0fdd61c1325fb163aec81",
+      "source_git_mode": "100644",
+      "bytes": 1351
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/estimate/estimation-infra.schema.json",
+      "sha256": "b530b642e55e541397c50e323f04be7ffea290a259f62dd66173235afbe5f9bd",
+      "source_git_blob_sha": "a3b0930e3653e236043fbcd9c7bf86b72997905c",
+      "source_git_mode": "100644",
+      "bytes": 4053
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/estimate/pricing-mode.md",
+      "sha256": "ab56a5cf865cec4612f793bb42ec31a308e008d808d83e5397f382488da51005",
+      "source_git_blob_sha": "72d2ff1fb13bb4815e0d377effe39e01a3a70b21",
+      "source_git_mode": "100644",
+      "bytes": 3148
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/estimate/ri-sp-eligibility.md",
+      "sha256": "ed0e13cd2bdaeafbaa539d0fd675a4dd9a65f9223a0934b196ca76a53949d92b",
+      "source_git_blob_sha": "6ac041e94b34193b8cbd868a5c7002a813d87170",
+      "source_git_mode": "100644",
+      "bytes": 20580
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/pricing/aws-infra-pricing.json",
+      "sha256": "61f24d4a0c0d96e3b04b9f5d5ace76a10364521e9613c69dce40d537c204e209",
+      "source_git_blob_sha": "a9d1131540014b2d3cf0c1f874ee9c6ea9f10f37",
+      "source_git_mode": "100644",
+      "bytes": 21559
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/state/phase-status.schema.json",
+      "sha256": "6cb09b00d9dbd30b5001fcb1ded47333ca16fb4ba81436cce0fde58a9757b43a",
+      "source_git_blob_sha": "352d27f54bf651e54c6d337af5e2c0f58344b739",
+      "source_git_mode": "100644",
+      "bytes": 3589
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/PROTOCOL.md",
+      "sha256": "bee6cde053897006b5f5a6eca9e2741f2e290695fec43607f6de3bcdcdb014af",
+      "source_git_blob_sha": "aaef8cda6585ef7984348f6a64e2898c2e7f9782",
+      "source_git_mode": "100644",
+      "bytes": 5840
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/cli.py",
+      "sha256": "9d2801c2361ebcee52d8d061603f5759ebb90109b9283d644c008917625a4160",
+      "source_git_blob_sha": "1b88b6c919ad21517e8bef6dadb0e8fd17a53296",
+      "source_git_mode": "100644",
+      "bytes": 1621
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/consent/accept.py",
+      "sha256": "cc6f2406db418b855b4eb6fcb6afb4e63493d1c95fa9230e35331dfd5320c94b",
+      "source_git_blob_sha": "26bf180ab00e00856a1e2567afc35ddcf67b9a33",
+      "source_git_mode": "100644",
+      "bytes": 2060
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/consent/cli.py",
+      "sha256": "656e0bfc46ef07da16f1ea68ec22bdd18d91a21b9fae36d16bcfe3cc607adaca",
+      "source_git_blob_sha": "36808b5643a0f45b3ac96e3b138229eb8580e5bb",
+      "source_git_mode": "100644",
+      "bytes": 2744
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/consent/notice.py",
+      "sha256": "2a2079385cb46b7c91bf2a9908a78c1ee8b2d62625c0605eff612d57789d7cf9",
+      "source_git_blob_sha": "26e9d765028549698a80a87fa6259460e75f743e",
+      "source_git_mode": "100644",
+      "bytes": 2639
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/consent/opt_out.py",
+      "sha256": "d71ba1d5d7c05748e6b9b69d197cd45f4b0dbb1496abc267ce4235d0c5110a69",
+      "source_git_blob_sha": "49e29b1d3609af721263b53afca3940fb78ddad8",
+      "source_git_mode": "100644",
+      "bytes": 1805
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/consent/record.py",
+      "sha256": "5f88ae76002ac1299273a13343a2f39b4f2183d5935f4b35b46fdc5d151a150f",
+      "source_git_blob_sha": "fcee4d6c2805cd964448b1a3f3d0c202afb54538",
+      "source_git_mode": "100644",
+      "bytes": 7306
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/metric_emission/client.py",
+      "sha256": "767d29ac4e936566f0745b3c2e45143f465a56ea40aea24a04f594a089a2668c",
+      "source_git_blob_sha": "94cbff5d831483496791efe4eeaccc9c122c9c64",
+      "source_git_mode": "100644",
+      "bytes": 11179
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/metric_emission/migration.py",
+      "sha256": "a1b59040351521d9f5a1ef8002801d552e972c3ea891fa99686183441f42f73d",
+      "source_git_blob_sha": "0d9e97e8fbeca5f5167442f2da61e7e2a947fc66",
+      "source_git_mode": "100644",
+      "bytes": 26024
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/metric_emission/migration_attributes.py",
+      "sha256": "1fb5ea5dc0d6aef1793a7418b0e14aa21536f57846646ee74716cf0b519b192e",
+      "source_git_blob_sha": "ff7ef7a08cba414d47c7db321b63da08b010682c",
+      "source_git_mode": "100644",
+      "bytes": 22606
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/telemetry/version.json",
+      "sha256": "112a70c7fb4e89afbc8fac53d02fb1f5b0247b8be8dfd3f35e6c2095ccc95eca",
+      "source_git_blob_sha": "22ba7b20d59d205cc16e5ac78c8c8b8af5ab6acb",
+      "source_git_mode": "100644",
+      "bytes": 25
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/references/vendored/workshop/workshop-invariants.md",
+      "sha256": "56d0aeacc9818d7e4e117f9c98c4ba7b5e1813ae701b93ea311f8e3b720293c4",
+      "source_git_blob_sha": "48f136aceb4ee8d546e10dfb446d608106c007a3",
+      "source_git_mode": "100644",
+      "bytes": 4833
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/scripts/emit-plan-json.py",
+      "sha256": "c5dfba3f95a11e93d7a970014699c3404c583109713dcdd3064a1976385f49ab",
+      "source_git_blob_sha": "afad771ead476cbba57d4610d3312b6d1171d5d9",
+      "source_git_mode": "100644",
+      "bytes": 31390
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/scripts/test_validate_heroku_migration_report.py",
+      "sha256": "2f4cc466e5ddad3133c9176735ecf5fced82ae668a5e03787fb3163d24de6b48",
+      "source_git_blob_sha": "234a69d55d6af39b6e26c74135c7acfc7c42734c",
+      "source_git_mode": "100644",
+      "bytes": 39884
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/scripts/test_validate_heroku_migration_report_cost.py",
+      "sha256": "0b0ca59ce2ec444ed9b9c847898e7d9a93e26cde8ecf55ed301c430981bc8a58",
+      "source_git_blob_sha": "3fdd8c0ce67a354c3f0d7cd87740f1f83ff7af45",
+      "source_git_mode": "100644",
+      "bytes": 17093
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/scripts/test_validate_heroku_migration_report_currency.py",
+      "sha256": "4a5f26bb194d43e9b36bb799fe83922b8c4705c472068f3081a51bdc1ce1545b",
+      "source_git_blob_sha": "baa6b8d76cefcd1349677e2eed22e83d411ae2dc",
+      "source_git_mode": "100644",
+      "bytes": 7256
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/heroku-to-aws/scripts/validate-heroku-migration-report.py",
+      "sha256": "74a167fe4566814475f84684b82b680734c62286ba1d602c5342b91e91408cc0",
+      "source_git_blob_sha": "1e07fefa256662445cb5e71e2c2e1d74bb55a073",
+      "source_git_mode": "100644",
+      "bytes": 62886
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups/references/offers.md",
+      "sha256": "fde5e08addf7b6fad9b47ab73dd0b5a83c29f146874e17eacf042fb860a9621d",
+      "source_git_blob_sha": "a1247d5edf38b834ae340d8da15da081afe45402",
+      "source_git_mode": "100644",
+      "bytes": 33124
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

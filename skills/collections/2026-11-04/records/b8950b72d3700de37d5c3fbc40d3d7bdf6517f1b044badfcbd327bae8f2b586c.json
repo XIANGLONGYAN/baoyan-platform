@@ -1,0 +1,57 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/browser-auth/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/browser-auth/SKILL.md",
+  "source_path": "data/browser-auth/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T17:40:18.003331+00:00",
+  "source_git_blob_sha": "910c6a9e76cbcb0295e89f81459633e575a462f8",
+  "source_git_mode": "100755",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browser-auth",
+  "description": "Start a secure remote browser tunnel for manual user authentication (solving Captchas, 2FA, logins) and capture session data. Built for AI Commander.",
+  "sha256": "88d35bdc6742c2c64d0d36b022fda6c60249f91ae73631bc50afced9e4db2c25",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/browser-auth/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/browser-auth/assets/index.html",
+      "sha256": "6f219a23a94e7fd9efcce6b7e582593990bf474b473ef0ba9ea565d5098e5a03",
+      "source_git_blob_sha": "c4a286099f758c5f593b2ae29ff93e50f45fde2f",
+      "source_git_mode": "100755",
+      "bytes": 4744
+    },
+    {
+      "source_path": "data/browser-auth/scripts/auth_server.js",
+      "sha256": "4c7791ed59552aa86952b4a72c1c6ef1fa5c900a3b4a7f001bd428c7d2348b38",
+      "source_git_blob_sha": "e474bab13b011f4d61d025617409ff058c20d545",
+      "source_git_mode": "100755",
+      "bytes": 5163
+    },
+    {
+      "source_path": "data/browser-auth/scripts/verify_session.js",
+      "sha256": "358730616ebc9cbe94e9f915c5dab8c47092cb7f8ba0628c0ff163fbc4cce7f1",
+      "source_git_blob_sha": "a7dd265fa6c3afc8832d269fb83f6c0a50c94fd0",
+      "source_git_mode": "100755",
+      "bytes": 1310
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

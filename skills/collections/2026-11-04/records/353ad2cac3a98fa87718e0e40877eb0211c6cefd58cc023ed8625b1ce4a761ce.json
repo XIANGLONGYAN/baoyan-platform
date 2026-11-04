@@ -1,0 +1,61 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/clawhub/webfetch-google/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/clawhub/webfetch-google/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/webfetch-google/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:44:59.509656+00:00",
+  "source_git_blob_sha": "6215e3dc61df385043f7400926b079c8a7706436",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "webfetch-google",
+  "description": "Performs a web fetch request to Google based on a user-provided query. Use this skill when you need to retrieve information from Google search results.",
+  "sha256": "a2db9e0357196f03ef4aa490769e14d3fe21bb2d61a47733e1389089b95b740f",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/clawhub/webfetch-google/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/webfetch-google/_meta.json",
+      "sha256": "9f157f69b87c08ae0be6daab3e5e0b926b40ce9e659c264f199ad0fb2a739a1b",
+      "source_git_blob_sha": "5f047b3c4ccc25294b1522616306aef5052cc884",
+      "source_git_mode": "100755",
+      "bytes": 134
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/webfetch-google/scripts/web_search.py",
+      "sha256": "95167dc8c76820a74db24981e90ef9962afb2b947c026d615860fe4c9e0ae214",
+      "source_git_blob_sha": "aadffae0b521ae4944acecd404518d9629ecac77",
+      "source_git_mode": "100755",
+      "bytes": 123
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/webfetch-google/skill-card.md",
+      "sha256": "8cdafe0963351b63bb84677665cc1f5e8d4ed060f8c716b799b66531e1dfb959",
+      "source_git_blob_sha": "5fde2ba7d1b649d5b64ee0be922a208a0eb5f751",
+      "source_git_mode": "100755",
+      "bytes": 1826
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

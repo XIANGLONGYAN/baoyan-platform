@@ -1,0 +1,103 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/agenthub/skills/agenthub/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/agenthub/skills/agenthub/SKILL.md",
+  "source_path": "engineering/agenthub/skills/agenthub/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:39:58.881157+00:00",
+  "source_git_blob_sha": "25da273b41a2d181012c766b32224b6881f997fd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agenthub",
+  "description": "Run several agents on one task in parallel and keep the best result: faster code, copy variants, research angles. Use whenever the user wants multiple attempts compared or best of N; spawns agents in git worktrees, ranks and merges the winner.",
+  "sha256": "1ffcdc15137c8b16b3d6c0d8ae7b96b5d47dc6e54e62f710f05dce8e69d6910c",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/agenthub/skills/agenthub/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/agenthub/skills/agenthub/references/agent-templates.md",
+      "sha256": "299f28d15a04a100c7338c06e64b350b1d628248e6480362d225c526f27a9fc2",
+      "source_git_blob_sha": "e447c8594fd031ade5db457bf933a2c4f74fb9f6",
+      "source_git_mode": "100644",
+      "bytes": 7805
+    },
+    {
+      "source_path": "engineering/agenthub/skills/agenthub/references/coordination-strategies.md",
+      "sha256": "168a6eae33bbe05ecd2252e9d4b992934b4503b42b24a2b827c466af783b4e4b",
+      "source_git_blob_sha": "cd94fb71889c88b23283421dac91730920170378",
+      "source_git_mode": "100644",
+      "bytes": 5956
+    },
+    {
+      "source_path": "engineering/agenthub/skills/agenthub/references/dag-patterns.md",
+      "sha256": "30b5719572ef0c57b6a3e7cbc990368c626b1a75a4ea8fb41a4da5b4af54c41a",
+      "source_git_blob_sha": "d6cc5a60f7dc8855e5a8a077bb0f58c679ca7611",
+      "source_git_mode": "100644",
+      "bytes": 4091
+    },
+    {
+      "source_path": "engineering/agenthub/skills/agenthub/scripts/board_manager.py",
+      "sha256": "0d3f3e5000133228a2c511f915dac7def5a7c025a1a7ccecb0084eac2596dee0",
+      "source_git_blob_sha": "528d97240d8c675059bc2401bf5fb1e57c977049",
+      "source_git_mode": "100644",
+      "bytes": 8562
+    },
+    {
+      "source_path": "engineering/agenthub/skills/agenthub/scripts/dag_analyzer.py",
+      "sha256": "32ea7490d5d96b3d5d581d8f9d68b67ac27be4eaa89a51f6bd47b663700b3b56",
+      "source_git_blob_sha": "b8c8f2b3fc5cd8f6b18403d79934eda347b1b9c2",
+      "source_git_mode": "100644",
+      "bytes": 8942
+    },
+    {
+      "source_path": "engineering/agenthub/skills/agenthub/scripts/dry_run.py",
+      "sha256": "ec4819ee6acc1b845f3c6ca996233af7288a84d81bb37108b116d3f367a4f641",
+      "source_git_blob_sha": "3a88bcaa38862867eb3aee5b7df23b58e76dc9ff",
+      "source_git_mode": "100644",
+      "bytes": 11419
+    },
+    {
+      "source_path": "engineering/agenthub/skills/agenthub/scripts/hub_init.py",
+      "sha256": "a4b73b05a59970e31b7d5e47e1f0702f84478553e08df739e187110f4b86356e",
+      "source_git_blob_sha": "f87d71e67fe51fbc27ebac680c7b78e94097b387",
+      "source_git_mode": "100644",
+      "bytes": 8538
+    },
+    {
+      "source_path": "engineering/agenthub/skills/agenthub/scripts/result_ranker.py",
+      "sha256": "821560f2f77ae96ed99623462671a25c3059e8e73fe25e0ae45e34b615456769",
+      "source_git_blob_sha": "0437d2eae6f1045bfd8c385926c26025a236622b",
+      "source_git_mode": "100644",
+      "bytes": 10562
+    },
+    {
+      "source_path": "engineering/agenthub/skills/agenthub/scripts/session_manager.py",
+      "sha256": "b76c1e9c9235e60e38380346217c8af79f9d0a7b9cabc8cba574831df9e6571f",
+      "source_git_blob_sha": "511e727dc6840240626d5f48bdb5bd02a0e3cdaf",
+      "source_git_mode": "100644",
+      "bytes": 9991
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

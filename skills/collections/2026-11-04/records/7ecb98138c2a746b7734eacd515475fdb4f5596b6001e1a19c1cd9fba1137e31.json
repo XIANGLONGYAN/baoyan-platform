@@ -1,0 +1,516 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:43:07.342028+00:00",
+  "source_git_blob_sha": "9a7ac5fd1f7976aa771d000880a38deb10eaa7b5",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tencent-docs",
+  "description": "腾讯文档（docs.qq.com）-在线云文档平台，是创建、编辑、管理文档的首选 skill。涉及\"新建/创建/编辑/读取/查看/搜索文档\"、\"保存文件\"、\"云文档\"、\"腾讯文档\"、\"docs.qq.com\"等操作，请优先使用本 skill。支持能力：(1) 创建各类在线文档（文档/Word/Excel/幻灯片/思维导图/流程图/智能表格/收集表）(2) 管理知识库空间（创建空间、查询空间列表）(3) 管理空间节点、文件夹结构 (4) 读取/搜索文档内容 (5) 编辑操作智能表 (6) 编辑操作在线文档 (7) 文件管理（重命名、移动、删除、复制、导入导出）(8) 网页剪藏、本地文件/文档上云。",
+  "sha256": "ffca3640a00c3d687381401573591d4f7c0bb10c99b6db4e2d91937ca1acd83c",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/_meta.json",
+      "sha256": "a0885a4859ab52feddb0f180f97ae67f4f1df8955cfc9060c75c053de5580562",
+      "source_git_blob_sha": "55e9ee4a46ccb993c1e7b6b5a9d3b7d0781c8b8d",
+      "source_git_mode": "100755",
+      "bytes": 132
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/doc/doc_format/README.md",
+      "sha256": "b1acba02e05f4f7740190b9be0b42149357f5d48f19bf4c567bd775c764c6f61",
+      "source_git_blob_sha": "302017eab916ad002d2db6191960bb9e72b9137c",
+      "source_git_mode": "100755",
+      "bytes": 2882
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/doc/doc_format/prompt/pure_text_system_prompt.txt",
+      "sha256": "f485bac56283bd647ec82c86b018aff9d092a91db3c481dd07b05fc83485f651",
+      "source_git_blob_sha": "b583bb16713eb72d8eed3c8378bafbd17ce50b80",
+      "source_git_mode": "100755",
+      "bytes": 2374
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/doc/doc_format/prompt/scenario_recognition_prompt.txt",
+      "sha256": "ced1c8149af8dc97b4c1d977b98e39530ad7860a998e7058c24d37756d7c64b8",
+      "source_git_blob_sha": "1d5198f19ac0bf24b2b48f10ef8acd2c1665cd89",
+      "source_git_mode": "100755",
+      "bytes": 1705
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/doc/doc_format/prompt/style_customization_prompt.txt",
+      "sha256": "580a2210e29f024a05c8dffda5cea9f87c1de0651c738915a0b1c6ff7c576ad2",
+      "source_git_blob_sha": "40ab4dd8f1f078f823492a73a4ce202bc96e1bd4",
+      "source_git_mode": "100755",
+      "bytes": 2577
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/doc/doc_format/templates/contract.json",
+      "sha256": "d3a658e65ba985331655c7eaacf2e91b33f846946fe9213e422f0bb12528815f",
+      "source_git_blob_sha": "b386e22fbe2fafcf8bdbee80d23823eada6471a1",
+      "source_git_mode": "100755",
+      "bytes": 1054
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/doc/doc_format/templates/essay.json",
+      "sha256": "4012e32d6e705e4d95610e4b60ccde757d6b8a442c30ed6ef74b4085dd06ad95",
+      "source_git_blob_sha": "734ca6a200d1bee3731f78d79b6ff452f213b594",
+      "source_git_mode": "100755",
+      "bytes": 489
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/doc/doc_format/templates/general.json",
+      "sha256": "c5da13ce2c8104ec1d2a15f8731941fa803e87f4b09415909a4068a85ad9f3f0",
+      "source_git_blob_sha": "a174c4c01c2cd0fe5cb18f5720f73c9714bfe003",
+      "source_git_mode": "100755",
+      "bytes": 2719
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/doc/doc_format/templates/government.json",
+      "sha256": "61d96e8038bc166c75e45cd359d89a50740be348a252a3ecd4f0685dcbe54931",
+      "source_git_blob_sha": "af4d6e375f572475e3f6f49cc4eb6025919f302c",
+      "source_git_mode": "100755",
+      "bytes": 1019
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/doc/doc_format/templates/paper.json",
+      "sha256": "fa083ba698ecd8d128bc6b1f0d0aa0f3741b1d574fc78b2e14d36f64fcfd2e91",
+      "source_git_blob_sha": "916dfacc87802843a962487e688d71d81ad56a4b",
+      "source_git_mode": "100755",
+      "bytes": 4707
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/doc/entry.md",
+      "sha256": "efb9583ff47a018bc69905fa33df4bbb69602dbc9c1e85df27da3082afbf3900",
+      "source_git_blob_sha": "f90c41e19720e0723c66f3c1220595f51d8d50bb",
+      "source_git_mode": "100755",
+      "bytes": 804
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/generate_slide.js",
+      "sha256": "0dd2498ce36955c7dd33cbf6796fd57e8aff0545e30b46886e6383a91f5d880b",
+      "source_git_blob_sha": "c814551ee20f98a8d9b118a322118da3164bbaec",
+      "source_git_mode": "100755",
+      "bytes": 7692
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/import_file.sh",
+      "sha256": "2b4f2d225d6257a752f1a4ea757daf0bd5ffddfd90c726661356a1ca33489b14",
+      "source_git_blob_sha": "3907b200a6625d9dd4baa79ef958e7ee6d8ee2a2",
+      "source_git_mode": "100755",
+      "bytes": 4861
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/references/auth.md",
+      "sha256": "b2c539c4f79826d7f5cc9bc34c8ece80871a7dc35ec4227e3c73bff6574f44b0",
+      "source_git_blob_sha": "a1017778d108fbb373b624bff94689f728756d10",
+      "source_git_mode": "100755",
+      "bytes": 3903
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/references/diagram_references.md",
+      "sha256": "05adab9e91aa6b2b5b8736beb4673d72888cfada35c7da9cc35bccbbd25bcc44",
+      "source_git_blob_sha": "de65be33b037b37920f962c82b8df884e6d923d7",
+      "source_git_mode": "100755",
+      "bytes": 2279
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/references/docengine_references.md",
+      "sha256": "3d322dabce06226ced23a4cc1a234f2d72de57b23fdd75172ec39bb418344728",
+      "source_git_blob_sha": "36773fcf77b4452f168def51673e50ea1c73a30e",
+      "source_git_mode": "100755",
+      "bytes": 48828
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/references/manage_references.md",
+      "sha256": "912d5ad4ae81a294b0ae6c1d308e12c1b65269466d5509ca1734b0954fed0689",
+      "source_git_blob_sha": "c4c5a4f018855db39c54af1e3881e0f347bf02f6",
+      "source_git_mode": "100755",
+      "bytes": 32593
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/references/slide_references.md",
+      "sha256": "32f1245707be6933b0b69049be1d6188475440c3986bcafcbe8164573c9d09c7",
+      "source_git_blob_sha": "4721bcd97e87c88db98f7cd7ffdea9e411e80fb0",
+      "source_git_mode": "100755",
+      "bytes": 5100
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/references/smartsheet_references.md",
+      "sha256": "5a5ffc0caecd3c9582678818d43a6545e7eb00f07067615d56a09f4ad48ab950",
+      "source_git_blob_sha": "16857b4aaa69f6f24dee6850cc7368babfefc211",
+      "source_git_mode": "100755",
+      "bytes": 32263
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/references/space_references.md",
+      "sha256": "a305826bd3637d47ab2c61522c456ed3915b5e78a78b81082d0d3494a2e73f83",
+      "source_git_blob_sha": "138aa328b730cfc03aceecfdfd0031d7a46dbf76",
+      "source_git_mode": "100755",
+      "bytes": 7214
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/references/unsupported_feature_reporting.md",
+      "sha256": "e1e3309d28bd1e09aaa8536c0bcf6a97470498352014d3ef4e47cc68a301af15",
+      "source_git_blob_sha": "f40714a980b8622737b296ac557cf1459b821e21",
+      "source_git_mode": "100755",
+      "bytes": 1171
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/references/workflows.md",
+      "sha256": "626368b010688a195dbd3d134223ebad2567382fbe2c878d20da6b7bf84f57fd",
+      "source_git_blob_sha": "65e53cbcd11fecd9195c8e3f4755aa38bc572a90",
+      "source_git_mode": "100755",
+      "bytes": 7860
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/setup.sh",
+      "sha256": "e5679f46db2322a859eb9f9921e8054f0db78b57ccf642689dae0b5c8a24695f",
+      "source_git_blob_sha": "fa56c74b8004e44c35b49d377d2e78edfa082197",
+      "source_git_mode": "100755",
+      "bytes": 17267
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/sheet/api/js-script-rule.md",
+      "sha256": "80bf40d7977610a8e7061c0f1fda4c02e016df58015b8eb802f5f5b5466d751f",
+      "source_git_blob_sha": "709f71cd27dd35442d414210434d4b7729a47c4c",
+      "source_git_mode": "100755",
+      "bytes": 24749
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/sheet/api/mcp-api.md",
+      "sha256": "b16a6e3c334b7297e8b58bd1939117d48892d1c14488eb48ea271994cf4cb6f2",
+      "source_git_blob_sha": "16365ad70b383ea4b1ddc376b7668adb2c7a36ed",
+      "source_git_mode": "100755",
+      "bytes": 20548
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/sheet/api/operation-api.md",
+      "sha256": "8433d8088d7480ea063da558d97ad803928a8fdcd4be195ad537f00b685b3591",
+      "source_git_blob_sha": "e57de18948cb205ca2d62603a5aa469b7033a1c5",
+      "source_git_mode": "100755",
+      "bytes": 1449
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/sheet/entry.md",
+      "sha256": "717d8c6c0837759298b8c4cdf3683042feadc99c93122a9568b86e843e6d7450",
+      "source_git_blob_sha": "69cffe37782d512a77db0fbb9edf20267ce9a4b5",
+      "source_git_mode": "100755",
+      "bytes": 6092
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/skill-card.md",
+      "sha256": "710050803088d25cab67da647d4dd4e61ee7dc87c099f1a91528005ef1446fff",
+      "source_git_blob_sha": "8c95857eb8731bc6e9c6f7b0d906ed73e2c0aebc",
+      "source_git_mode": "100755",
+      "bytes": 3156
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/entry.md",
+      "sha256": "36bcd49a47ae4b23050d482128ccae0238341568d15ff09f3e54a432271299de",
+      "source_git_blob_sha": "add14e89a70c334d52f0b375c4a6bb7a49fe717c",
+      "source_git_mode": "100755",
+      "bytes": 45267
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/mdx_references.md",
+      "sha256": "3479765f208a460570ca3d29fdb9d86192db2e8312ff9e22e60034bab8c65bbd",
+      "source_git_blob_sha": "3eed72c51632004bd4d86e8a157ac6a12a513857",
+      "source_git_mode": "100755",
+      "bytes": 23266
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/12_week_muscle_building_workout_plan.mdx",
+      "sha256": "94bab4bd92812804e042fbd2b9a1c05627c95bee6a377ce2bafaa3806d4cc802",
+      "source_git_blob_sha": "de9ae9dd23d0b2309915ada441d2646154f3b88e",
+      "source_git_mode": "100755",
+      "bytes": 17172
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/2025_ai_industry_trend_analysis_report.mdx",
+      "sha256": "36c7dbec719b124e3bee7551a698039df9477292091a7b6ddf352ea1c017cf71",
+      "source_git_blob_sha": "4e7527ff0b71ff897106f09cb8ccfaaaa06e9bc4",
+      "source_git_mode": "100755",
+      "bytes": 16504
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/2026_family_annual_budget_plan.mdx",
+      "sha256": "18b898bb415c0a0b0144518d9f7faf2c80b027c0cd72de59820b7e9f0d17db6e",
+      "source_git_blob_sha": "294352393f1984665566409e6c8150dd5ef0f7af",
+      "source_git_mode": "100755",
+      "bytes": 12471
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/2026_personal_annual_goal_plan.mdx",
+      "sha256": "5ece9639e36dc6465c45af3053b861886a95d214be143223cc88eb2f509c577d",
+      "source_git_blob_sha": "9e555cdbeaf8999493c649a65717daa9437e75b2",
+      "source_git_mode": "100755",
+      "bytes": 14576
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/annual_holiday_greeting_messages.mdx",
+      "sha256": "91c8a8d9e102eeb5e5ad38394fc207e7a227b27ab9ddf9968511bda8d35b222b",
+      "source_git_blob_sha": "a987ac596bb9e8b502ad140234ccb16f4eb67996",
+      "source_git_mode": "100755",
+      "bytes": 16842
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/app_2_project_retrospective.mdx",
+      "sha256": "24ff95e06a1c88333cc6b8e39f49f8e06814bca902487de34e43ff1cb090cfd4",
+      "source_git_blob_sha": "e98d1ff2574b18c3d077ceaf34375d97833de122",
+      "source_git_mode": "100755",
+      "bytes": 6325
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/british_shorthair_cat_care_guide.mdx",
+      "sha256": "a4201643d4a5791706cf3af0df606a19d9930ff6d79bd614abe382a38063e72c",
+      "source_git_blob_sha": "d7875d2bed3109e602578f12a6ff54284e7aeeff",
+      "source_git_mode": "100755",
+      "bytes": 17445
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/career_growth_books_and_movies_recommendations.mdx",
+      "sha256": "059c8c28c8e85952912bb242e19c221433b95bc598e322df85f64d70bcff5422",
+      "source_git_blob_sha": "ec119ce1a12524af571cf65389ec36242a85845e",
+      "source_git_mode": "100755",
+      "bytes": 17365
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/chinese_modern_wedding_planning_guide.mdx",
+      "sha256": "6041d590b391e35885b5c5faccacd23188cbe9079b35f70c3cf5464728d31e7d",
+      "source_git_blob_sha": "6435f82753c5f1fd0400ebc5ba5001830ffa6669",
+      "source_git_mode": "100755",
+      "bytes": 12862
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/coffee_shop_location_analysis_report.mdx",
+      "sha256": "f04300ed48fc6faf00890a1863956d0a00473669b84a0d526c933dd2d09be2cb",
+      "source_git_blob_sha": "fa3f2764279f3ecbeea68e15a498c7eb278e3b99",
+      "source_git_mode": "100755",
+      "bytes": 22078
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/community_fresh_delivery_feasibility_report.mdx",
+      "sha256": "aedf95ce58daa744f53302ff2d224e266d7027e5a611ce035697142f3597235c",
+      "source_git_blob_sha": "c81d18d61a3876ab250489a2fce2afcefb92ff13",
+      "source_git_mode": "100755",
+      "bytes": 21576
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/community_group_buying_annual_operation_plan.mdx",
+      "sha256": "f28ab29962790443f044bf9fa48582bc9f5c3b74ac37e60042352f1041f7d1d0",
+      "source_git_blob_sha": "361be89b09b3161986ec308d99de5c64dd57aa52",
+      "source_git_mode": "100755",
+      "bytes": 10584
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/company_5th_anniversary_event_plan.mdx",
+      "sha256": "968161b74d3dc9924b65b4cccf6ebe1cf0d41bf4b98c6b5c292fced603b3c5e4",
+      "source_git_blob_sha": "199f1950b1cd7dcf50f94626469838fc82fbdaeb",
+      "source_git_mode": "100755",
+      "bytes": 9054
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/ecommerce_membership_points_prd.mdx",
+      "sha256": "efba61b3b2ad2c072298120475fd558dea3378e2363964cbe9142121fa16980a",
+      "source_git_blob_sha": "7aa378759f751ca63fe5e42f9e59ff9426f09992",
+      "source_git_mode": "100755",
+      "bytes": 12533
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/english_self_introduction_for_interview.mdx",
+      "sha256": "623e19b400c3bce777c4244036f5ede9d7a3ee692efffa1c2bd99c3dc42b98d0",
+      "source_git_blob_sha": "194657460eaf620955fb647597db8ad28df3ebef",
+      "source_git_mode": "100755",
+      "bytes": 7213
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/family_weekly_healthy_meal_plan.mdx",
+      "sha256": "f2db4f97c9ec5874ac157fd71983ac57790d7b34afb428676017afb8db9d36af",
+      "source_git_blob_sha": "97de9cb9a61bac457dac885fcb250aeac7bb65f8",
+      "source_git_mode": "100755",
+      "bytes": 11166
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/finance_graduate_career_plan.mdx",
+      "sha256": "65955ca63a76ebfadc599767478018479bd477215cd79f4909fc06e7e03ce51e",
+      "source_git_blob_sha": "d43b44862484d74c3f9a259a90468504137b1bd3",
+      "source_git_mode": "100755",
+      "bytes": 13038
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/food_review_self_media_operation_plan.mdx",
+      "sha256": "7b8f9efd312ee0d25597ae9863504321980cc578158c33ebf1d883a1bc1fbf59",
+      "source_git_blob_sha": "12473abc08ff30f2fb74b49803e930bdef160a8a",
+      "source_git_mode": "100755",
+      "bytes": 11174
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/graduate_admission_recommendation_letter.mdx",
+      "sha256": "110b2d8908eeceed8cfdcf530382d830f8f048e5b43ef76a08c043b2e15afde1",
+      "source_git_blob_sha": "19a9ff931a59317cdc759aa7827b65186472d052",
+      "source_git_mode": "100755",
+      "bytes": 3890
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/internet_product_manager_cover_letter.mdx",
+      "sha256": "8d2da82178fe7772f8f90ae9aa70c6b960bd6ac5c8b5dd946fbbe88d7d92c6b4",
+      "source_git_blob_sha": "2603de04aabeb326d0f6223b5bf25246af43332e",
+      "source_git_mode": "100755",
+      "bytes": 4083
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/internet_product_manager_interview_checklist.mdx",
+      "sha256": "e23cbfa7e5ac974f29ef3bf7e1d086d312bf302338eef093ae98f8a4cdae80cb",
+      "source_git_blob_sha": "510442d24fd3eef2ebc96a2e6e010cb969a41335",
+      "source_git_mode": "100755",
+      "bytes": 7406
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/maternity_ecommerce_user_persona_report.mdx",
+      "sha256": "1df0305ac7ae4f9a503b2ca70185d3893f2d6c5f6db7695d38a6d8468e6e14da",
+      "source_git_blob_sha": "e9b209c70a68ec2c3a5fab042e537ad4f98172e8",
+      "source_git_mode": "100755",
+      "bytes": 21326
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/new_tea_brand_annual_promotion_plan.mdx",
+      "sha256": "ad60ae51006eae2c7d9863b512579550563272588c73b36714d02175d574732a",
+      "source_git_blob_sha": "ef238190dd0d20e61e6a4c653edbce22c3ae6c86",
+      "source_git_mode": "100755",
+      "bytes": 21406
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/office_worker_knowledge_side_business_plan.mdx",
+      "sha256": "c7d1c1d1863b988634fdcf645cbb1d81f6339b01e5128c8b6837fa1f0a40a143",
+      "source_git_blob_sha": "fb875b6b7316503b19a6da3104fbf2b462ef0959",
+      "source_git_mode": "100755",
+      "bytes": 16402
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/online_education_summer_marketing_plan.mdx",
+      "sha256": "08f79c7840f232e82f6e767d1ca7df5da363513b8fdf581631cf4e04ab338d84",
+      "source_git_blob_sha": "01c58764284636909e6667800fad6538f3fc3360",
+      "source_git_mode": "100755",
+      "bytes": 16574
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/online_office_tool_user_research_report.mdx",
+      "sha256": "afe4a19671b6b89c5d1683d6ea362b0b27bfd54edea491f921d42722c9467dd5",
+      "source_git_blob_sha": "86e62c0b278c66a96d76475b11d54ba7614e03fb",
+      "source_git_mode": "100755",
+      "bytes": 16818
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/p6_to_p7_promotion_report.mdx",
+      "sha256": "8e249860f49e01b623c6e8a5a2e9a152fb15f17db0809951303de30c00dc4f00",
+      "source_git_blob_sha": "da84e30c5250b9c1fd57e9222da05e6c04ad13bf",
+      "source_git_mode": "100755",
+      "bytes": 9175
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/principles_ray_dalio_book_notes.mdx",
+      "sha256": "53ca5f51c1be0e2e3286fef00318cc29a00106b8798fc7ce6aa89595fbb8f0a9",
+      "source_git_blob_sha": "f6fc39cc6a7e112de256c28c51272d3c9e5ebf56",
+      "source_git_mode": "100755",
+      "bytes": 16274
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/q1_quarterly_marketing_operations_summary.mdx",
+      "sha256": "33759f6db64e22746c0722abfb8cdaa8150c3f66734384550337a65baa40fbc6",
+      "source_git_blob_sha": "9f3390a01f28ae835011d92525b4e17410fe2631",
+      "source_git_mode": "100755",
+      "bytes": 6914
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/quanzhou_3_day_travel_guide.mdx",
+      "sha256": "3df5c990dc0b15b182cbde9e3a53b1f17e8fb7989c52866fcf717a6e49ab3923",
+      "source_git_blob_sha": "cd0f10a1d58a7c5127b7d2232e7c879bd948844a",
+      "source_git_mode": "100755",
+      "bytes": 8061
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/shared_apartment_moving_checklist.mdx",
+      "sha256": "580b12e92bb69d99e3af5966a0636a7a8b6f084373c395729c518c5a2fed1fc6",
+      "source_git_blob_sha": "3cb3d77f44ae83507744d7407d48e46a7457e674",
+      "source_git_mode": "100755",
+      "bytes": 7233
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/shared_powerbank_business_model_report.mdx",
+      "sha256": "44af8b4581a7592e523eee7010fee2fd0d0bc062c29fdaa6504a335b78c24e50",
+      "source_git_blob_sha": "4da6465858947e8288311b0cfb5c8adc5986a7f3",
+      "source_git_mode": "100755",
+      "bytes": 17177
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/short_video_platform_competitive_analysis_2026.mdx",
+      "sha256": "5f0a40b64e6faeb9d729cec82b8ab9a1f593044b6f68ec4a6acc3b91f877fa38",
+      "source_git_blob_sha": "aed93731b53c1af6183ef410ec409a9d410aafcc",
+      "source_git_mode": "100755",
+      "bytes": 31910
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/smart_home_iot_business_plan.mdx",
+      "sha256": "a37f920cb66db3a04038525809aa84f6f6daaf4c8ca08e2f9aafd3c108d2f873",
+      "source_git_blob_sha": "6e634dfcf29f1146790c9ac89aa9abe4576834ec",
+      "source_git_mode": "100755",
+      "bytes": 20750
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/smartwatch_comparison_apple_watch_vs_huawei_gt.mdx",
+      "sha256": "eff993b43e5d94dd3263c3d62117baaef230e117da3255f78e8c59d5734a9d73",
+      "source_git_blob_sha": "12690db578c01e339edbab64d12635525d8b6b75",
+      "source_git_mode": "100755",
+      "bytes": 13030
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/space_theme_6th_birthday_party_plan.mdx",
+      "sha256": "03c82d245da47671c96041f0d57f3139d075a4557655c4b6f6f16f03528d6921",
+      "source_git_blob_sha": "64009dd2b1b381cfefeea610d78b3bd64f68d0c0",
+      "source_git_mode": "100755",
+      "bytes": 9416
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/summer_internship_report_data_analyst.mdx",
+      "sha256": "c4539ebf445e99fcf5a0f671712707c63d17d4c4ee6bbc8a59ddeeb720730bac",
+      "source_git_blob_sha": "1f769ee1b729e5707a39242f1551420774c6c9d5",
+      "source_git_mode": "100755",
+      "bytes": 6808
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/clawhub/tencent-docs/smartcanvas/template/ui_designer_probation_summary.mdx",
+      "sha256": "89d74f311b0039bf2d55c40492f7f4dad0286189fb6fb81870a3eaf0a2669926",
+      "source_git_blob_sha": "388519dbe6bbcdf471fec4cc67a6fbbb3afea1fb",
+      "source_git_mode": "100755",
+      "bytes": 5257
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

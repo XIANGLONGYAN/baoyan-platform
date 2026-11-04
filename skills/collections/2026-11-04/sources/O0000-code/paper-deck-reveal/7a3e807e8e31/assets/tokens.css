@@ -1,0 +1,57 @@
+/* ============================================================
+   paper-deck-reveal · 设计 token 单一真源（the ONE source of truth）
+   theme.css 与每个交互 HTML 都 @import 本文件——绝不各自硬抄变量，否则双源漂移
+   （实测教训：交互曾 #FBF2F3 vs deck #FBF0F1）。
+   最终 deck 布局：本文件落 deck 根目录；theme.css @import "tokens.css"；
+   交互在 interactive/ 下 @import "../tokens.css"。
+   ============================================================ */
+
+:root{
+  /* —— 中性 9 色阶（不变量，照搬，任何论文不动）—— */
+  --bg:        #FFFFFF;   /* 纯白页底（~90–95% 面积） */
+  --surface:   #FAFAF9;   /* 极淡浮起面（发丝差，卡片底/表头分组） */
+  --ink:       #1A1A1A;   /* 主文字：近黑（高对比、非纯黑） */
+  --ink-2:     #5C5C5C;   /* 次级文字：中灰 */
+  --ink-3:     #9A9A9A;   /* 三级 / 注释灰 */
+  --line:      #ECECEC;   /* 分隔线 / 表格线：极浅发丝 */
+  --line-2:    #DCDCDC;   /* 稍重发丝（表头下、卡片边） */
+  --canvas:    #EEEEF0;   /* 幻灯之外的画布灰——让白色幻灯成为可见的「页面」卡片 */
+  --card-edge: #E4E4E7;   /* 幻灯卡片细边 */
+
+  /* —— 框架强调色（唯一强调，点睛 <5%）：三槽，换肤只改这三行 ——
+     这三行是「框架强调色」域；论文图表的「数据语义色」（如 正=金/中=蓝/负=绿）
+     是另一色域、属论文语义不可改，绝不写进这里、也不复用 --accent。
+     默认预设 = 深学术红（可换，预设库与机构判定见 references/accent_presets.md）。换机构/论文时只改此三行。
+     中性 quiet-luxury 备选（oxblood，与默认预设视觉极近）：
+        --accent:#7A0C1E; --accent-deep:#5E0916; --accent-tint:#FBF1F2; */
+  --accent:      #8B0012;   /* 深学术红·默认（关键数字 / 焦点 / 主线 / 强调下划线 / 选中态） */
+  --accent-deep: #6E000E;   /* 更深，强调文字 */
+  --accent-tint: #FBF0F1;   /* 极低彩度底，仅 callout / 焦点行，整片至多一两处 */
+
+  /* —— 字体 token（英文承载设计身份；中文走系统体作中性载体，不内嵌设计型中文字体）——
+     display/latin 两槽可换（品味选择）；中文 PingFang 在 macOS 放映必然存在，故不内嵌。 */
+  --font-display:"Fraunces","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",serif;        /* 英文大标题 / 论文名（编辑感衬线） */
+  --font-latin:  "Inter",-apple-system,sans-serif;       /* 英文正文 / UI / 统计量（tabular-nums） */
+  --font-cn:     "PingFang SC","PingFang TC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; /* 中文：干净系统体 */
+  --font-text:   "Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;       /* 中英混排正文 */
+  --serif-read:  "Fraunces","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",serif;         /* 阅读体（刺激正文/引文卡，编辑感衬线） */
+
+  /* —— 字号标度（type scale 单一真源 · 全 em，相对各自父级；基准 .reveal{font-size:25px}）——
+     收敛自参考成片的 ~28 个散值 → 10 档正文 + 1 标题档；频率贴合、按角色分档。
+     纪律：① 正文一律走 var(--ts-*)，绝不再硬写 .73em 这类散值（漂移结构上杜绝）；
+           ② 同角色同档；标题档(--ts-title)不泄漏进正文，正文最高到 --ts-claim。
+     这些确切 em 值是「默认标度 token」（同 --accent，源自参考成片、可整体重定）；
+     绑定为 L1 不变量的是「固定小档位集 + 同角色同档 + 投影下限」这套原则，不是具体数字。
+     显示档（封面 / 分割页数字 / h1 / 统计 hero / arrows 等单次用值）保持字面、不入此表。 */
+  --ts-eyebrow:  .54em;   /* 眉标 / kicker（uppercase letter-spaced） */
+  --ts-micro:    .6em;    /* 小注 / 单位 / 小标签 */
+  --ts-meta:     .66em;   /* 次要说明 / 图注 / 小标签 */
+  --ts-compact:  .72em;   /* 紧凑正文 / 密集表格 / 标签 */
+  --ts-body:     .76em;   /* 正文主档 / 卡片正文（绝大多数文字在这档） */
+  --ts-stat:     .82em;   /* 统计量 / 强调正文 / lead */
+  --ts-lead:     .88em;   /* 引导句 / cn 600 小标 */
+  --ts-sub:      .94em;   /* 小标题 / 表头 / 数值强调 */
+  --ts-cardmain: 1.0em;   /* 卡片主名 / h4 / lead body */
+  --ts-claim:    1.1em;   /* 段首主张 / 强调 */
+  --ts-title:    1.5em;   /* 幻灯标题（.content h2 一族） */
+}

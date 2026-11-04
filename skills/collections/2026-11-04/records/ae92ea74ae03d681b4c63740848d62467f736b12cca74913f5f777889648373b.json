@@ -1,0 +1,1100 @@
+{
+  "id": "bmad-labs/skills@a686daf0c3070af0fd9b5f69a17ef950308a391b:skills/slide-maker/SKILL.md",
+  "repository": "bmad-labs/skills",
+  "source_url": "https://github.com/bmad-labs/skills/blob/a686daf0c3070af0fd9b5f69a17ef950308a391b/skills/slide-maker/SKILL.md",
+  "source_path": "skills/slide-maker/SKILL.md",
+  "source_commit": "a686daf0c3070af0fd9b5f69a17ef950308a391b",
+  "retrieved_at": "2026-11-04T15:46:58.979389+00:00",
+  "source_git_blob_sha": "3470ac7b2d9f74a0a7498d2c7302760cc2059adb",
+  "source_git_mode": "100644",
+  "stars_at_collection": 19,
+  "discovery_origins": [
+    "skills.sh:expansion-1:decision:weighted decision matrix"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "slide-maker",
+  "description": "Make impressive, on-brand presentation slides and decks end-to-end, for ANY design system. Use this skill whenever the user wants to brainstorm, build, design, generate, review, or export a slide, deck, presentation, pitch, or company/product/sales deck. It runs as job-specific WORKFLOWS: brainstorm a deck's structure, generate the HTML deck with a review loop, and export to editable PPTX, image PPTX, standalone HTML, or PDF. It is design-system-agnostic — it uses the user's own design system if they have one, a `nextlevelbuilder/ui-ux-pro-max-skill` suggestion if that's installed, or a bundled neutral default theme — and drives everything from design tokens (never hardcoded colors or fonts). It ships a token-driven brand kit (tokens, fonts, logos, 34 premade layouts), a \"wow\" craft guide, an anti-slop validator, a ready-made React deck template, point-and-comment edit mode, and a validated editable-PPTX pipeline. It can also supply just the design layer (tokens, components, patterns) to another slide generator so its output uses a real design system instead of a generic theme.",
+  "sha256": "440b40267611185da06f54756c377e57cc3470b6587f335611fd63e1ee345804",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/bmad-labs/skills/a686daf0c307/skills/slide-maker/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/slide-maker/README.md",
+      "sha256": "5b5eb2642964b0a3e1d6db149df3800e13d1769ba51cfb63f475d45d5f47eb0e",
+      "source_git_blob_sha": "08e48de25e2a3d50524722b2f4b5157aacf42b89",
+      "source_git_mode": "100644",
+      "bytes": 6289
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/.gitignore",
+      "sha256": "8f88bb340e2a4ebd95d59dc34db80dc94f6bde916219f2acc7ce9801dd2a9826",
+      "source_git_blob_sha": "4e4556eb52f032c7c1329ed8d28d956a32a7024b",
+      "source_git_mode": "100644",
+      "bytes": 72
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/assets/fonts/Inter-Bold.otf",
+      "sha256": "9fc6261e817d0b1b2bf1953d8799bb1c837d11aeebbf83ae352e7b4d6de6425d",
+      "source_git_blob_sha": "07cd5f081094eca107a3a5def0e4fcc8929d9f61",
+      "source_git_mode": "100644",
+      "bytes": 631880
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/assets/fonts/Inter-LICENSE.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "source_git_blob_sha": "9b2ca37b3ffc77391d8b2ebef4a974ef32bf46ea",
+      "source_git_mode": "100644",
+      "bytes": 4380
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/assets/fonts/Inter-Regular.otf",
+      "sha256": "d4f2b9e148059a15f014cb0f0b8fea8cd11bfa447dd483bedf1b0adc0e2ba799",
+      "source_git_blob_sha": "13c3ec48572e2247472fb60bf2b495654f2c2879",
+      "source_git_mode": "100644",
+      "bytes": 609600
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/index.html",
+      "sha256": "e630c5f277acde2bf3df7cd6cccb8eba8b30d96effe8d1b5ac1cc57081dde0f4",
+      "source_git_blob_sha": "585760e474a294d85a8f3006fd324b25e0e6c81a",
+      "source_git_mode": "100644",
+      "bytes": 598
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/package-lock.json",
+      "sha256": "39e2dea6f52df7ba655f976755e3f3315cc1578236a15ceeb705640af7ba961b",
+      "source_git_blob_sha": "501ad95c34d216fc32195084ea5e8c4f344b956a",
+      "source_git_mode": "100644",
+      "bytes": 128362
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/package.json",
+      "sha256": "25dc879d76c971a26c689d477e26c43ccf501e90580238a302482827406db012",
+      "source_git_blob_sha": "6503fec5d8db9378a8f839564f4647dab8dd5c6a",
+      "source_git_mode": "100644",
+      "bytes": 1001
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/postcss.config.js",
+      "sha256": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27",
+      "source_git_blob_sha": "2e7af2b7f1a6f391da1631d93968a9d487ba977d",
+      "source_git_mode": "100644",
+      "bytes": 80
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/public/edit-mode/edit-mode.css",
+      "sha256": "5515f18837f8437c35b968cc82aa3b27bd1be9d5a3432dbe1c9426da55e835c5",
+      "source_git_blob_sha": "22c94a9b4f7f7d2c4b801755386416aaf3e85d94",
+      "source_git_mode": "100644",
+      "bytes": 11544
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/public/edit-mode/edit-mode.js",
+      "sha256": "301968164a15e6b1166f2e1a5ab87ef2f44ccbeafd24fce2918ca9a1f727254b",
+      "source_git_blob_sha": "f0d46e1bd080c64f6098b60a4e6f24a5ef1d0466",
+      "source_git_mode": "100644",
+      "bytes": 51569
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/public/edit-mode/html-to-image.js",
+      "sha256": "a90b42909d80964269ef6d5f3d1e4a5a7e2a4c263a5d2a76a9e7151901343262",
+      "source_git_blob_sha": "b448f79499b1c192e5a8df8809649da8487a9b60",
+      "source_git_mode": "100644",
+      "bytes": 20562
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/check-slop.mjs",
+      "sha256": "841e04de3fd9584425d260da46128cc0c9b7836e7bc801fa6cf7e5182db2e1f9",
+      "source_git_blob_sha": "67492d4aa398d89afd346f69d8b76e9049edad75",
+      "source_git_mode": "100644",
+      "bytes": 17719
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/clean-verify.mjs",
+      "sha256": "be38c5616a7dc4f22bd9c69ae07c3a06fe3df3d10694f0aee7fc3ae717231d1b",
+      "source_git_blob_sha": "ee42012f42153b3c8de4789d897d969e903467e3",
+      "source_git_mode": "100644",
+      "bytes": 1652
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/diff-regions.mjs",
+      "sha256": "946ee043b252c6a726810a0b523190f68fc03e3e59634169a1ac70bde2189ac7",
+      "source_git_blob_sha": "afc0a5c427f97bb727d7e862a68e2983266ea203",
+      "source_git_mode": "100644",
+      "bytes": 9408
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/export-deck.mjs",
+      "sha256": "4b388f21ed171bb2041b51c887a87b30a45864bf1bf8e32127ab70a82a7d54d8",
+      "source_git_blob_sha": "2a0c9ac1a72a3a5fe615de7103dd1936a22b5dde",
+      "source_git_mode": "100644",
+      "bytes": 21178
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/export-pptx-jsx.mjs",
+      "sha256": "11f406fef147617fe891fb8ff89c3f98aa27aee3c5f848316d50bb858bee8278",
+      "source_git_blob_sha": "d99ca0f3a49b236a398b0ca55444ed714f5188b0",
+      "source_git_mode": "100644",
+      "bytes": 12514
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/feedback-bridge.mjs",
+      "sha256": "a5cd4721419f21d1ea359f385c5522a19a56f17f0b9bf78f6efea134423ed1d5",
+      "source_git_blob_sha": "1ba67193ae06817888b39b49660b045f7189c4a3",
+      "source_git_mode": "100644",
+      "bytes": 5237
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/inspect.mjs",
+      "sha256": "52d67ed4b34c85f0b3a10b87806e78657d057c43031828977ebe92e144ce3575",
+      "source_git_blob_sha": "ceb3100c645a7f434e69832a5392cb6d97ffa40d",
+      "source_git_mode": "100644",
+      "bytes": 7269
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/lib/deck-driver.mjs",
+      "sha256": "fa7e4dba65433d21c8f45f6ee3a59b21d5e1857ca40cdbfe8ea7518e04d8574d",
+      "source_git_blob_sha": "2ab760ac0c42272f7f0baecbc41b46fd8bb5d578",
+      "source_git_mode": "100644",
+      "bytes": 8033
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/lib/dom-walk.browser.js",
+      "sha256": "1c41c34d6f91cd81be1e8ac917e31d1976ef0ccab870382d11c6033d2aaa8ed2",
+      "source_git_blob_sha": "278934d124751fb8a6bd74cd5709553cbd409c87",
+      "source_git_mode": "100644",
+      "bytes": 25363
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/lib/pptx-builders.mjs",
+      "sha256": "7076af7047c83e11745d178fc2ab232b3a7f12126be25b7e9ebd26d044c77352",
+      "source_git_blob_sha": "fedd3ea2704496162203992e4dbc9eca2e6376b0",
+      "source_git_mode": "100644",
+      "bytes": 8637
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/lib/svg-to-custgeom.mjs",
+      "sha256": "4189e0e3bd1b38daf812d76d2c88c236a0e0b220c00dfd5364b39c29258a8f0a",
+      "source_git_blob_sha": "8ab6abf720a6031cdd78c472f7d8b6045711cf5e",
+      "source_git_mode": "100644",
+      "bytes": 5706
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/receive-feedback.mjs",
+      "sha256": "2d35a5f028a184d8b2555d6453d7da99a6f542a64d5ee36474e38f310713a9d4",
+      "source_git_blob_sha": "bed530a0268aa4bce42d3cb1636cf8c20203d831",
+      "source_git_mode": "100644",
+      "bytes": 3042
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/serve.mjs",
+      "sha256": "156587a5572b70f810b824b6cd3f0a5f4d8e465047a8aac9cf9c5d692c4723c8",
+      "source_git_blob_sha": "9f164b721e188b53f0b300fedc4b458e76712cae",
+      "source_git_mode": "100644",
+      "bytes": 2722
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/shoot-layouts.mjs",
+      "sha256": "6f74ed0efbce5124e75060ce0eed366ec96ccd12aebed55d46c043ea2d0f3f88",
+      "source_git_blob_sha": "b74818e131f568f2c86db1a0e285dbf3277d4404",
+      "source_git_mode": "100644",
+      "bytes": 3067
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/shoot-slides.mjs",
+      "sha256": "a6e4f6a0a9ae79ed24be37d11fe25c57c9a104ad610c16b4b6e370c2ebcd7263",
+      "source_git_blob_sha": "42ab43c1bee3d455c5681ffd5083a1560d450093",
+      "source_git_mode": "100644",
+      "bytes": 6288
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/validate-pptx.mjs",
+      "sha256": "f742119b4462f2ed1fd57b03f03002d5966dbe5dc3a7262b7a33bdffef546129",
+      "source_git_blob_sha": "b374a9e14dadb6b0194f4cbfaf6f8a7ec7a1b8bf",
+      "source_git_mode": "100644",
+      "bytes": 13565
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/verify-deck.mjs",
+      "sha256": "e552dbb4f2f4d709ee88c1ce66460b38faf731944ed4d02a33825a66f2831dfb",
+      "source_git_blob_sha": "57a3df76e323e23d337bd3b810d5023ccc61aff2",
+      "source_git_mode": "100644",
+      "bytes": 21094
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/verify-export.mjs",
+      "sha256": "45362d643c36c392e5a21e8b4d128ae9cfdcb46f861555ce23f4a347cdf9bf29",
+      "source_git_blob_sha": "9b6f88b01ad6077f948efba37c33ed74c175222e",
+      "source_git_mode": "100644",
+      "bytes": 5397
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/verify-pptx.mjs",
+      "sha256": "f43db0be2575d6530d690059be480056ce6da4e4d874bf7683fe9d9137504d02",
+      "source_git_blob_sha": "17074d8bd18bef1d1040b313da4e5b0234c62e98",
+      "source_git_mode": "100644",
+      "bytes": 8305
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/scripts/verify-text.mjs",
+      "sha256": "e7364a237e3fbced5c2b263fd792a5f7fb882af2181b8a7ec21b5ab233fc5f40",
+      "source_git_blob_sha": "917e504d7bf3d249728858951a40d690d58beac8",
+      "source_git_mode": "100644",
+      "bytes": 6830
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/App.jsx",
+      "sha256": "44f9e931511ad318adf6232b675567a765bc3ce8d77eefe4becfe06170048d82",
+      "source_git_blob_sha": "34e4546cfadc371fb9666efa65d691db92cee045",
+      "source_git_mode": "100644",
+      "bytes": 21682
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/Background.jsx",
+      "sha256": "8980218a76f1f48a4fb66cedd06f815e1f65f6b1aefad995afc60cc1944b5e28",
+      "source_git_blob_sha": "20afb89a063fa09483a06407822cf694c683e2ff",
+      "source_git_mode": "100644",
+      "bytes": 672
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/Diagram.jsx",
+      "sha256": "a41a1b0aedccefa151b746aa0c8475e744c3a00ae5ece32208ae23827fdca5fd",
+      "source_git_blob_sha": "031f9daa3a110bb1bf848ce3f167724ab3be3147",
+      "source_git_mode": "100644",
+      "bytes": 12171
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/ExportMenu.jsx",
+      "sha256": "ee029197ec5b84fdfe778fe98515c6b3be01e004c67b64d860ec97ff77161ac7",
+      "source_git_blob_sha": "2eff70fd41c8bb1550706c0b1a257dd6c249613f",
+      "source_git_mode": "100644",
+      "bytes": 5214
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/GridView.jsx",
+      "sha256": "a8a0431f3c284291a7887e6079a1695df0ad1684154be5d547e95715eb54a2e9",
+      "source_git_blob_sha": "d1b230c0a1c56a455a2837d28a988268ba5d3034",
+      "source_git_mode": "100644",
+      "bytes": 1905
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/NotesPanel.jsx",
+      "sha256": "3f1570934fa599423aa2084bc79965a089e4422d61f78f606dc5e219f58b5720",
+      "source_git_blob_sha": "03cd6748b71b2f804bb0d420e2000d5b37c25ce1",
+      "source_git_mode": "100644",
+      "bytes": 1496
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/PresentBar.jsx",
+      "sha256": "a6e9e67a176938728cea1d115b22efcaab5cc97b4fdf6c49dcf5546a691b31ab",
+      "source_git_blob_sha": "0ecf899eca6747cbd84a5e5134185591e6700cf5",
+      "source_git_mode": "100644",
+      "bytes": 4236
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/PresentMode.jsx",
+      "sha256": "a9a3de3497190de819ca23e1b926dd9b3297aa3def84cc551e84e21ca8143760",
+      "source_git_blob_sha": "eb6a7eee87008aaa54384b15f5cd8c1ed64646c0",
+      "source_git_mode": "100644",
+      "bytes": 5775
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/SlideRail.jsx",
+      "sha256": "52a9c1f2417c2c8ddda0927a391bbd5d351cf2a70c8cf7005820fbcd30b95723",
+      "source_git_blob_sha": "6b2a6bfc4ca0cccfc9ef38675d6812bb32ff6ca3",
+      "source_git_mode": "100644",
+      "bytes": 3131
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/SlideThumb.jsx",
+      "sha256": "1748923b65a16566a76922486721e1f4deed86fa1122e685866e01d3773787ff",
+      "source_git_blob_sha": "e076a28d25858bed828830e3ed130a83223b07e1",
+      "source_git_mode": "100644",
+      "bytes": 1418
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/SlideTransition.jsx",
+      "sha256": "3311e26247af2715410607d787b8febea2daabf8c7b869df8ff3bd9d0a6608be",
+      "source_git_blob_sha": "b22dd93169e9839b7fa93d862267ee573656355f",
+      "source_git_mode": "100644",
+      "bytes": 4139
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/Toast.jsx",
+      "sha256": "43195ce18a72fb3ec04e3ae7f8001b107798be14798368b5c497c721fa2fc587",
+      "source_git_blob_sha": "dd14135fb75b85b929605cc087095e17c9a8cb16",
+      "source_git_mode": "100644",
+      "bytes": 1190
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/TopBar.jsx",
+      "sha256": "62b8c0990ae54714ce0d398ca5a9985853fa1087f0039f52a86a52717aadf76e",
+      "source_git_blob_sha": "ac95e1e93fd83bbacb736160f76f4af867455b61",
+      "source_git_mode": "100644",
+      "bytes": 3009
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/TransitionMenu.jsx",
+      "sha256": "9ae3217742cf816354b2040d5e3c1381753202e218eba0e0300bfff719e2da8f",
+      "source_git_blob_sha": "051ec5c5479727074e65bfd5ffa9ed57824d9ead",
+      "source_git_mode": "100644",
+      "bytes": 2749
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/transitions.js",
+      "sha256": "ea9fb3924c30b425dcdb315c6cbc326f43efc638a0cc8182d43e9b036f8b06c6",
+      "source_git_blob_sha": "1fb9e1d1b1961d75e0645a946022d901c225b02c",
+      "source_git_mode": "100644",
+      "bytes": 3214
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/components/useFullscreen.js",
+      "sha256": "6bd08577249f92bb16f7d5c0c70bc26e2ed892147308841e00f4007bb15f415f",
+      "source_git_blob_sha": "475fc232bc3cbc70f1717807f882899e48b31f09",
+      "source_git_mode": "100644",
+      "bytes": 1692
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/index.css",
+      "sha256": "feb4de46a90deacf9223b9206c7be9126633daf06fe47c712025af5d739deabd",
+      "source_git_blob_sha": "c4e9c5fa218f9d5ebe2a68f20995456931cbdc59",
+      "source_git_mode": "100644",
+      "bytes": 5786
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/main.jsx",
+      "sha256": "acb24feb3540b5ee687f5a65bdbb81fe3644aa19da89256bc24b18d8ee010410",
+      "source_git_blob_sha": "54b39dd1d900e866bb91ee441d372a8924b9d87a",
+      "source_git_mode": "100644",
+      "bytes": 235
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/src/slides/00-EXAMPLE-hero-metrics.jsx",
+      "sha256": "ce87fdda5e2c87bf96509347f1285f106a5fee788340264e18a019b8b97209c0",
+      "source_git_blob_sha": "68363927852a31c7af4877b287d4906d480abb51",
+      "source_git_mode": "100644",
+      "bytes": 4711
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/tailwind.config.js",
+      "sha256": "0b4df08c811a2a3fb37161d45c5ad0d5817e2f68b4ed4a867bff2ae587a90419",
+      "source_git_blob_sha": "8c6a25f18491aa9651856ff64df77d773fa02404",
+      "source_git_mode": "100644",
+      "bytes": 3737
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/vite.config.js",
+      "sha256": "1822abd3410b627dfe009977ba73c4ff3e361c86fe8772d8a6518670b396af01",
+      "source_git_blob_sha": "a416edfff482b59e35e2695006d00b4a1dfd8dbc",
+      "source_git_mode": "100644",
+      "bytes": 707
+    },
+    {
+      "source_path": "skills/slide-maker/deck-template/vite.standalone.config.js",
+      "sha256": "e8da29e981dcad0ef84e7c71522dcc60448705324d2814e12cb47233cc1cd104",
+      "source_git_blob_sha": "5e14b8a7d44f861020a81b994196707c8d059ca8",
+      "source_git_mode": "100644",
+      "bytes": 1684
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/README.md",
+      "sha256": "537f5d02b32a93e8e191f8fd165336729d7298eafbf4ca14d28a1627e36bad86",
+      "source_git_blob_sha": "7299cca0d7b66bd801392382ccaa64b076d9684e",
+      "source_git_mode": "100644",
+      "bytes": 8720
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/assets/deck-media/README.md",
+      "sha256": "4227884834bf1a5acaf40bf825d01a17cb8f8b2ea1dd67c74334a2441b3f5ea9",
+      "source_git_blob_sha": "4cdc650c56d0c491e697855ab179c93cbac1f5e5",
+      "source_git_mode": "100644",
+      "bytes": 580
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/assets/logos/logo-full.svg",
+      "sha256": "cac4788041adbf250c97be8a950365afaac8e4531c51c8a5e46d6bfed3fc24d0",
+      "source_git_blob_sha": "21e905734d715680d0f1a4905e9a76f16f80b411",
+      "source_git_mode": "100644",
+      "bytes": 382
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/assets/logos/mark.svg",
+      "sha256": "5e73c474392841eee2ecd08ba1f42b41f2ee0fcd3a5f96bc26e06de4408fafad",
+      "source_git_blob_sha": "db04328a52662f5e68fa2b0272b594c4450f230f",
+      "source_git_mode": "100644",
+      "bytes": 269
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/01-cover.html",
+      "sha256": "83ae4e881b6ecf56c0c1bb08cf0f9a2ff24bb99d9e8f1a06b681ef143a1c54e0",
+      "source_git_blob_sha": "8aa1c7c8d50f1117f05df8eceba583e1f336c249",
+      "source_git_mode": "100644",
+      "bytes": 3000
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/01-cover.png",
+      "sha256": "fb8de79241e6c2bcb29f9ba8c3785986b37b344fa3ea45318faf0408afce731d",
+      "source_git_blob_sha": "7ed9a825c32702e2413193e33da29e8463643ad2",
+      "source_git_mode": "100644",
+      "bytes": 108178
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/02-section-divider.html",
+      "sha256": "c7cb6ef74066655c66e1f7620cf4620f02c81bf67bfcc9ae5ff3a6179f9b925e",
+      "source_git_blob_sha": "86c312cbb0ba42f33873162d72ad0bb76b0fc82e",
+      "source_git_mode": "100644",
+      "bytes": 2418
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/02-section-divider.png",
+      "sha256": "c30c50c7d6029ef7e15a78bca07e513e48834d51acb0b80eac4347171a47322e",
+      "source_git_blob_sha": "92e2b6d8140d8ebf788619da63c16bde287d80eb",
+      "source_git_mode": "100644",
+      "bytes": 70630
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/03-three-column.html",
+      "sha256": "fb1d4f5f896a3e96a6e491d7ba209e7babce1b86c9f6dc8c33f304dc9c566772",
+      "source_git_blob_sha": "2da7dccf268e11d1f78e275ab2af852bf1d38b52",
+      "source_git_mode": "100644",
+      "bytes": 3245
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/03-three-column.png",
+      "sha256": "b3daa7ac762f1af41a07080ea79d7d9f7466260ac14d55b526f8940d1b6b51bd",
+      "source_git_blob_sha": "ccbdaf65297d3d0461935c0839f26342fd5a6964",
+      "source_git_mode": "100644",
+      "bytes": 111565
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/04-metrics.html",
+      "sha256": "44425940f1c4eea2d325a6cad10e3b0c725ffd02583349acfc6e7a30888f40e3",
+      "source_git_blob_sha": "bbf7c90d7c4bb137a21bfb771e41cc55cb7945c0",
+      "source_git_mode": "100644",
+      "bytes": 3007
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/04-metrics.png",
+      "sha256": "2ac57032eaa0711304d70fe1c08791a24f18874a73be046d0e061fbd5b5fa3d2",
+      "source_git_blob_sha": "dcdd85a16423007f3dabc59852934641536166c1",
+      "source_git_mode": "100644",
+      "bytes": 112966
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/05-agenda.html",
+      "sha256": "4e2a6e4389f4fd6a13b31015bc98d0dd844327d38f6a152d74b7bb29f0e31068",
+      "source_git_blob_sha": "bd8afd044c3ac1806aab1a8732bbecc26782ea48",
+      "source_git_mode": "100644",
+      "bytes": 3048
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/05-agenda.png",
+      "sha256": "8fb54c08021a5f405bb6b30597b5c2bc53533e42f5f80791009ea431902a5db3",
+      "source_git_blob_sha": "ba08267af9d3b98fefea25e6f96a4f9885d284bd",
+      "source_git_mode": "100644",
+      "bytes": 102838
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/06-content-image.html",
+      "sha256": "35f1a8b08ed9fb1dcd76d583a8b7f8643c80c0467a65a1289dd8b7ad5ae19d84",
+      "source_git_blob_sha": "1dd458445565615ff358076844d5bd1c015f94e9",
+      "source_git_mode": "100644",
+      "bytes": 2730
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/06-content-image.png",
+      "sha256": "01f5193bc07837187e96d4c8296f42f26f9a0b9def773d87491705a9bce297b5",
+      "source_git_blob_sha": "b5064581a321eda95cafb8663b9a6c07bca8b0ba",
+      "source_git_mode": "100644",
+      "bytes": 107072
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/07-comparison.html",
+      "sha256": "db026145677cec88ae34228bf14858cf3190a43b582cb135477b557ae420b0bc",
+      "source_git_blob_sha": "5177abd406d9e34ce601d655a6e502fc2b6c1107",
+      "source_git_mode": "100644",
+      "bytes": 3648
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/07-comparison.png",
+      "sha256": "0db95a1d7d543f58544397277679bc1bba5c869a03758a338aa7f5508fbcc0bb",
+      "source_git_blob_sha": "51d301d116854671b51ebff37d3609d9cfd2d187",
+      "source_git_mode": "100644",
+      "bytes": 127032
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/08-persona.html",
+      "sha256": "8f019e87b640edf9a708899dad4b3f04f581819043f08997d48db35a7c2aa59a",
+      "source_git_blob_sha": "92641831d90b7a1696cebeaad5a48db56e501081",
+      "source_git_mode": "100644",
+      "bytes": 3989
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/08-persona.png",
+      "sha256": "a589573df7a657be806387c044505ebfe3baabc76db9c1749956f5aee0968ac9",
+      "source_git_blob_sha": "1d0c0bd139d947baffbf9ace9a4999655ab8ceb7",
+      "source_git_mode": "100644",
+      "bytes": 137201
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/09-quote.html",
+      "sha256": "67fa9c75c37653813cb415e5c5bc68b578249386e5773414f096c2aaa4677ba4",
+      "source_git_blob_sha": "8fd4058c38da912a93165571cd86b253750227b6",
+      "source_git_mode": "100644",
+      "bytes": 1914
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/09-quote.png",
+      "sha256": "d1a5c30a12c17646e93e6cfc9332b52a49339d2dcd195b20a2ff08bda8862895",
+      "source_git_blob_sha": "c161fde8ccb340a38b06734115177201009564f7",
+      "source_git_mode": "100644",
+      "bytes": 84019
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/10-closing.html",
+      "sha256": "b991c4cb20c05cf9af0d7743c033a8c6344072a992e41676f69b2eee3a30bf31",
+      "source_git_blob_sha": "d0783d43f9e611602189b87863e38249323e90e4",
+      "source_git_mode": "100644",
+      "bytes": 2352
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/10-closing.png",
+      "sha256": "fdc4c036d8e20df662a35d7fe854369d1f950faef6c720f38669906dd91ca268",
+      "source_git_blob_sha": "8e102e5d42fd251138e9936a89b68c8f5aebd82c",
+      "source_git_mode": "100644",
+      "bytes": 69294
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/11-hero-metrics.html",
+      "sha256": "7c7256fe7b7457d06ff5ded50b4f605d23f53dc1e8bbb4d466b654cfbceb1742",
+      "source_git_blob_sha": "cfa38a701649dda9d990d20a1f4a45113181b073",
+      "source_git_mode": "100644",
+      "bytes": 7263
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/11-hero-metrics.png",
+      "sha256": "1ccaabaf9742ef815e7b97e88a55139dd6d2c326e1e74172d92e5ce090de001a",
+      "source_git_blob_sha": "5767b405e4b627838df79da677e8c4049c6b6b44",
+      "source_git_mode": "100644",
+      "bytes": 121135
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/12-timeline.html",
+      "sha256": "c95450dcba92926452bcfa71b6706fe4fc047834443b1d20ada84d3d5b133373",
+      "source_git_blob_sha": "2a6a7949d34911c307260dfbd26ff26a2df4faf2",
+      "source_git_mode": "100644",
+      "bytes": 5167
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/12-timeline.png",
+      "sha256": "e6523f27bd616c3f8818b0f49510f710236ae916e97ccf0ba379320928453d7b",
+      "source_git_blob_sha": "62123ba2f798a3d48189f37e0ff6f8ff5bf3f5ff",
+      "source_git_mode": "100644",
+      "bytes": 110224
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/13-process-flow.html",
+      "sha256": "4252aa921f58d840b082a4f42cbddf0542bfb8d19b66778f8f20026cee3b58a8",
+      "source_git_blob_sha": "c50847aa9075ab95992d9386b20ec2f52dc9e3d5",
+      "source_git_mode": "100644",
+      "bytes": 4517
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/13-process-flow.png",
+      "sha256": "aceda2aaf6f27db27a173d07f1713a2552cfd203135643ce679cd015a9a5b836",
+      "source_git_blob_sha": "9e4ae199d7ed99c6b3e2a60d325d269a88e001ed",
+      "source_git_mode": "100644",
+      "bytes": 119141
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/14-comparison-table.html",
+      "sha256": "361f53ebde14e63a3f014583a5ceb7ab790cc7388d3134f2f4206f2c274b1f4a",
+      "source_git_blob_sha": "f33fb9697bd9bfd8e88dae29a4d0eca6ed45aacf",
+      "source_git_mode": "100644",
+      "bytes": 3359
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/14-comparison-table.png",
+      "sha256": "383c0b3aedcfa20fcaa562ae489c366235d7dae07fa7409e35c563d906acfdec",
+      "source_git_blob_sha": "ed37a6974d961ada774ac004f10a7a2ec3b899e7",
+      "source_git_mode": "100644",
+      "bytes": 124252
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/15-statement.html",
+      "sha256": "ccd6d320197cd101e489315d9b3dfa31a10870a38b0184474766ad034b00aadf",
+      "source_git_blob_sha": "13dd5bdef804479180498111984c1a3be83f72f4",
+      "source_git_mode": "100644",
+      "bytes": 2809
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/15-statement.png",
+      "sha256": "7632aa45a8330b130dc78f3627e6b12bf93e4501206cef2bd93f1e838d9060cf",
+      "source_git_blob_sha": "22bdbd95266c406ddb7c43967592670b3067d432",
+      "source_git_mode": "100644",
+      "bytes": 97875
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/16-problem-solution.html",
+      "sha256": "665efdec9664e7e24f1cf7d3e224dc2e2adefe753ed14f3bc131891989b862ee",
+      "source_git_blob_sha": "69a408f69fe63121bc9d1980577cac7733978bd6",
+      "source_git_mode": "100644",
+      "bytes": 4136
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/16-problem-solution.png",
+      "sha256": "9548ca096cfb767a52b4f6e79e91ccd2652319d48461b664b9dbd7af3ff79876",
+      "source_git_blob_sha": "4e839cb8703469ca22dadef9abda9634bc712408",
+      "source_git_mode": "100644",
+      "bytes": 131103
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/17-feature-list.html",
+      "sha256": "f009be58757ff78defa27bbd8fcc8bfe5f76aa87487dc7cea968496855e0a70a",
+      "source_git_blob_sha": "c9002b5ff9da8a782a91136d561308b567a8a1ad",
+      "source_git_mode": "100644",
+      "bytes": 5081
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/17-feature-list.png",
+      "sha256": "d3169c72ccbd1b227352a9cf079876df32e3b1f0b181e827c2a24ee860fc93cb",
+      "source_git_blob_sha": "52b9b1dcc893f547432110b051404be907ef834b",
+      "source_git_mode": "100644",
+      "bytes": 150723
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/18-agenda-rail.html",
+      "sha256": "a23b73544d0dba03b05bae6cf16df411e862c1be46aed54b2ebed1642f44307e",
+      "source_git_blob_sha": "e5655cd37811d5695fe51ff409ebe6db81d39192",
+      "source_git_mode": "100644",
+      "bytes": 3484
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/18-agenda-rail.png",
+      "sha256": "ef52733597dc0b98352a37dbe6b01b8e430f0bd3bd069d93d3073f09658317ae",
+      "source_git_blob_sha": "46e57b03d57e42d895d4004b45f3c7303e816adb",
+      "source_git_mode": "100644",
+      "bytes": 99099
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/19-four-column.html",
+      "sha256": "f7bc17f780293781a007f53743ad83e720344fa19d38ef171e3ba0fc8c879c37",
+      "source_git_blob_sha": "9d9f42ed639a16cef82860a6ca1c2bc98e8aff89",
+      "source_git_mode": "100644",
+      "bytes": 3120
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/19-four-column.png",
+      "sha256": "80f6c41b45d3a2d8cd24dc2ae0fa825eb0d402db2abaf515dfaf0c1f70816974",
+      "source_git_blob_sha": "7cbe62f447381a41c9f5d54250e8089ebec306b6",
+      "source_git_mode": "100644",
+      "bytes": 101577
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/20-single-kpi-hero.html",
+      "sha256": "38562a9c1ae892fbc0b3cff8e8f7f975eec51b52798eff47f9e896f27395067c",
+      "source_git_blob_sha": "d549239c5ed1b682e348c33241bef3982c40e0c6",
+      "source_git_mode": "100644",
+      "bytes": 2833
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/20-single-kpi-hero.png",
+      "sha256": "f580b128104bbd8760c45ab8f65b282107b989c9a128a65a2049d40a65cfbd88",
+      "source_git_blob_sha": "71bc933d2e8ef14e79d1f531490d81a76b7f39ae",
+      "source_git_mode": "100644",
+      "bytes": 72603
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/21-kpi-row.html",
+      "sha256": "7bc9c87080fcab90f322aaaaf4a145e7eb379ac0d1708387f5746f2ca23588f1",
+      "source_git_blob_sha": "0f58c0672168eedf54bc7af80b2eb6d323067c06",
+      "source_git_mode": "100644",
+      "bytes": 2882
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/21-kpi-row.png",
+      "sha256": "cc9348f7fa023c28cfcc1b374f75f075c426c7be527f7193f15710a39e5f124d",
+      "source_git_blob_sha": "2ebc6f9c5c446a98152fe5d3a36a249e8a89ea44",
+      "source_git_mode": "100644",
+      "bytes": 80419
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/22-two-panel-compare.html",
+      "sha256": "b396b3e58f1b93db8610632b21e3e07ac4495db307a86fb085722a3669298f98",
+      "source_git_blob_sha": "682912234f00873f9d6e71c92f111480086a2380",
+      "source_git_mode": "100644",
+      "bytes": 3958
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/22-two-panel-compare.png",
+      "sha256": "aebbf9ee8b8a3e7d233a374403bcb70b707489c2b26cc003e8e9b1cfafe76a36",
+      "source_git_blob_sha": "a528ab5e72d142e21d77e0446207234f8f589328",
+      "source_git_mode": "100644",
+      "bytes": 129907
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/23-before-after.html",
+      "sha256": "8cec46491a36c33527b9062430732e6d0f491de39295083c2758f2d29a27c3b0",
+      "source_git_blob_sha": "ed05eeaba3881c54b92acc4f34aa2d12b53e7897",
+      "source_git_mode": "100644",
+      "bytes": 3815
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/23-before-after.png",
+      "sha256": "b7216648922b8387b38c9bcc1fe5e59170b8de530585a058ec399d77ba5e3dfa",
+      "source_git_blob_sha": "a0f466294ff984776f2a1c83ed212e16c668fdf0",
+      "source_git_mode": "100644",
+      "bytes": 123530
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/24-pull-quote.html",
+      "sha256": "dffae664608f108bbc07f033aeaf0245030fadec6bbd9a44ec2d75ee9cb2d69a",
+      "source_git_blob_sha": "b9f28963169049709258a31e7e8eee399e38ba80",
+      "source_git_mode": "100644",
+      "bytes": 2689
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/24-pull-quote.png",
+      "sha256": "823be48534e305060646c50d0310fa7a34366ed7b70c221dbc93bfb39fb3febd",
+      "source_git_blob_sha": "8ea0fa6f73df7da7e8d24f799c3f609ec0f7f86a",
+      "source_git_mode": "100644",
+      "bytes": 88664
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/25-icon-grid.html",
+      "sha256": "6d21fb28b6743461d3eed5a703ea854a99715fd2ca3c037bf74dcdf6aebf050a",
+      "source_git_blob_sha": "72ff445a6a346a9c2957536636c811460ddc3d10",
+      "source_git_mode": "100644",
+      "bytes": 4681
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/25-icon-grid.png",
+      "sha256": "be562f23fc789e443674fcae09557dc1da71180109e3d927465adef31341a161",
+      "source_git_blob_sha": "c764447152333ab2e928e1f07540288d927b422d",
+      "source_git_mode": "100644",
+      "bytes": 118299
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/26-checklist.html",
+      "sha256": "45eab440c8523354b620527c8b6a4f82f938b91304763c0c19a0494fef76187a",
+      "source_git_blob_sha": "68cbcf6ee1921becd33f610e594f89247b3a57f6",
+      "source_git_mode": "100644",
+      "bytes": 3882
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/26-checklist.png",
+      "sha256": "f0555182b7523e67cce87b0909180fd5aaff3f30bbccb949fc26f18ce4e8f6c1",
+      "source_git_blob_sha": "8061dcdc61066b312daabb7d52b2bfed3347328c",
+      "source_git_mode": "100644",
+      "bytes": 136601
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/27-pillars.html",
+      "sha256": "fb312a44c77a8c7a1e7c63537044ee2c2779bee5b47bf30cb02bec0fe018b7ba",
+      "source_git_blob_sha": "812faf203eeffa65fbfff9b2b3593ec82251bdc0",
+      "source_git_mode": "100644",
+      "bytes": 3498
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/27-pillars.png",
+      "sha256": "77187677567cfa04796e71b59b8d9111de21f20d2f1be43e03043a3799569a6f",
+      "source_git_blob_sha": "f855c0f8eac0291cb8bae1f971e20360a6080068",
+      "source_git_mode": "100644",
+      "bytes": 111676
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/28-numbered-list.html",
+      "sha256": "2be79422b67bada3a28c9f54a40403842bbf7dbf336cea639747849594403bc6",
+      "source_git_blob_sha": "fabbb7a01f07b8b0fe35e342320f7393c26f3cce",
+      "source_git_mode": "100644",
+      "bytes": 3003
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/28-numbered-list.png",
+      "sha256": "c01abd10b76b2c937050f743609b63405bb8ded830ef08a32bc7d2e1b168947e",
+      "source_git_blob_sha": "79564658a75ad373bbba3337904d6f3d21ccf8f5",
+      "source_git_mode": "100644",
+      "bytes": 151285
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/29-roadmap-phases.html",
+      "sha256": "5e9ac58d8379dc5ac283783bc4172f57015681e89a14d21d1b374e9fdcb5b40d",
+      "source_git_blob_sha": "6035b800472f0a19cb57ae8294ca599e7070a4e7",
+      "source_git_mode": "100644",
+      "bytes": 4551
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/29-roadmap-phases.png",
+      "sha256": "47d25389ba4e87dc5a5a55a78d5c614df99718cc6ec4f21455245bd7f176649f",
+      "source_git_blob_sha": "4bf1ffe14515f3ba5153e3368e75da40adabc0e1",
+      "source_git_mode": "100644",
+      "bytes": 100507
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/30-bar-chart.html",
+      "sha256": "50f875f24c37f764e9a8e4c9a829197f22f0c424c0b3289bcfba7fe5f441c290",
+      "source_git_blob_sha": "e3ee9a28a4dedf919f8257bd7e5f081a9e33ba74",
+      "source_git_mode": "100644",
+      "bytes": 4745
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/30-bar-chart.png",
+      "sha256": "b9d8067764533f1e1fa76f271844dc3093fe5a3e91bdd09751816d4f82c100f8",
+      "source_git_blob_sha": "2a3121bc781a038652b56dbf4711521ab0893ca7",
+      "source_git_mode": "100644",
+      "bytes": 73575
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/31-line-chart.html",
+      "sha256": "29d28c56bb5ba4c63c7a87da0a6c980ae6a8a39ae96cb8cca2f989ab53b0f4c6",
+      "source_git_blob_sha": "400d5548d9db3651f7eade1348f8517b675062ee",
+      "source_git_mode": "100644",
+      "bytes": 4894
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/31-line-chart.png",
+      "sha256": "8b219261072422997409d71d8e99c45ae7446a2691f13f986d14fd87117e6d8f",
+      "source_git_blob_sha": "c235f1f8541da9541f8a00fa35f502b6815c42e2",
+      "source_git_mode": "100644",
+      "bytes": 88076
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/32-donut-chart.html",
+      "sha256": "9c06c9815a9f6b53aa7072bd543a77a5849e0874650ebe8092fb1aafc6799282",
+      "source_git_blob_sha": "dcd566b42615b5d7248464ff7ee7bad027092f2f",
+      "source_git_mode": "100644",
+      "bytes": 3947
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/32-donut-chart.png",
+      "sha256": "b83d697d524304599bef0f052ff9fd453ddfb6d8f80f28a930f007014d64789c",
+      "source_git_blob_sha": "f5781e0301d4ca48a2047f55b33208ab4e0b2e32",
+      "source_git_mode": "100644",
+      "bytes": 109809
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/33-stat-callout.html",
+      "sha256": "a946aa81fe0449d08ad3c1f15a7ff3de71d94d7755437592b130037b87318343",
+      "source_git_blob_sha": "d929a63581f3089df3633fabef06ff1bc7036250",
+      "source_git_mode": "100644",
+      "bytes": 3298
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/33-stat-callout.png",
+      "sha256": "e2f2198e01b08ea81fe85bd3330251d78c2039a5302ca3f989f9e2253eff7bb9",
+      "source_git_blob_sha": "8e92d93fcb60e24fb3a2b59b41c3e640e8bfd03e",
+      "source_git_mode": "100644",
+      "bytes": 109541
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/34-matrix-2x2.html",
+      "sha256": "b366ad233fbd44cd93888b5d028123662230a07432dee5cc7c1b7fc24434c374",
+      "source_git_blob_sha": "2f8bef702454d7ef80f535d9972c79e9f0e1e240",
+      "source_git_mode": "100644",
+      "bytes": 4959
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/slides/34-matrix-2x2.png",
+      "sha256": "b21e23e4551ef77c69a796dd7cb840f4b7c3730e2d5b2f746ed2a3a69b971b09",
+      "source_git_blob_sha": "1706eed51cbdb298f13eee8613bcf5ebe4166202",
+      "source_git_mode": "100644",
+      "bytes": 108780
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/styles.css",
+      "sha256": "a57220a13c8642c1841c83d7bd6bc9f8a893c469732846af7390e65e54318f64",
+      "source_git_blob_sha": "df46b7e20c56bdd2f6903116eca2a13423dd6a1e",
+      "source_git_mode": "100644",
+      "bytes": 421
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/themes/clean-light.css",
+      "sha256": "7b2b3c2c2def6f516685222d855ccffaa32e8cad9d56dd855db6817ecd187f4e",
+      "source_git_blob_sha": "41d79465c7ceb23d2375ca913078c55c27eeed04",
+      "source_git_mode": "100644",
+      "bytes": 566
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/tokens/colors.css",
+      "sha256": "aaa5c246302cb83a79c683be79b3c543a98ac5c969ea9bacad743af11c790755",
+      "source_git_blob_sha": "94d10bb5cedf6ff4685e76ab96a8c6d6613f780b",
+      "source_git_mode": "100644",
+      "bytes": 1832
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/tokens/fonts.css",
+      "sha256": "21a00fbafbe4c07c220529cf107404ff4c0d03c6dba0b1d3d4152b57e8370229",
+      "source_git_blob_sha": "16274ef5b09351601e5c2df1b76c574c3708cc92",
+      "source_git_mode": "100644",
+      "bytes": 343
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/tokens/spacing.css",
+      "sha256": "33673c8c9cdc8bd6679360ebb9ab572f87cdc33dc3957e6b370327029a176a2c",
+      "source_git_blob_sha": "aaf36aeb45d65542aa902b00c3c07b12d95e90c9",
+      "source_git_mode": "100644",
+      "bytes": 1193
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/tokens/typography.css",
+      "sha256": "47027d883a3d819c849bd20d7fd76200e2de5c1c97e07beac24da60c76db9688",
+      "source_git_blob_sha": "4baeb73db16a13b4178e76d67a0a70601dc9b634",
+      "source_git_mode": "100644",
+      "bytes": 1358
+    },
+    {
+      "source_path": "skills/slide-maker/design-system/transitions.csv",
+      "sha256": "25522a110ad322d31e7bd868480f9fadd2ab625628629fc5a93e84ca6bb6b3b7",
+      "source_git_blob_sha": "37af0f8be073bdc781eadcdeed9c4e691bcb831c",
+      "source_git_mode": "100644",
+      "bytes": 1777
+    },
+    {
+      "source_path": "skills/slide-maker/evals/evals.json",
+      "sha256": "293842411eebbd052889eddab540466d9bd2396a3f13f88005c599211672b686",
+      "source_git_blob_sha": "27c6cd557e23aafbb825c85b3b56af7f2e1c1862",
+      "source_git_mode": "100644",
+      "bytes": 3678
+    },
+    {
+      "source_path": "skills/slide-maker/references/deck-template.md",
+      "sha256": "ad74c40549d8c3b7e2776c16a0441ad03e66666bc5be44498191585977060f75",
+      "source_git_blob_sha": "87627277a694b8c69fd4de8407bb7cf007e01d0a",
+      "source_git_mode": "100644",
+      "bytes": 15345
+    },
+    {
+      "source_path": "skills/slide-maker/references/diagrams.md",
+      "sha256": "50b50aaa53d6759825539ed856b58f0c1acde83eb411a4db88bf29f5dbf305c1",
+      "source_git_blob_sha": "e88e94577055f5f719e262f39b174b981537066f",
+      "source_git_mode": "100644",
+      "bytes": 13207
+    },
+    {
+      "source_path": "skills/slide-maker/references/edit-mode.md",
+      "sha256": "b70792da7e48b9244db745b6ef097bd8e6e8a0fe50f704e9b9cf1bb366c3c99f",
+      "source_git_blob_sha": "068307253daf9ad5dfa679fdd215a89d19f807e0",
+      "source_git_mode": "100644",
+      "bytes": 14363
+    },
+    {
+      "source_path": "skills/slide-maker/references/house-style.md",
+      "sha256": "346408a9cfc4e57b46e21da312fe2549ed40f179c1c3793741f4b4cb825ed584",
+      "source_git_blob_sha": "39e7014267d1a196b24ba0870f4729ff3a9603a1",
+      "source_git_mode": "100644",
+      "bytes": 9607
+    },
+    {
+      "source_path": "skills/slide-maker/references/pptx-editable.md",
+      "sha256": "b8216a0d63571ea8f62218b8f30ec5cdc094966eb3b6011cc8249ab69fc03876",
+      "source_git_blob_sha": "131611e1a4998d1c311cafbf08198e1329043c3e",
+      "source_git_mode": "100644",
+      "bytes": 28074
+    },
+    {
+      "source_path": "skills/slide-maker/references/tailwind-theme.md",
+      "sha256": "c0ebef0e891ca763d2a1b439ec5061ce9d89a93c12d666c8bd5f8c8c82c08975",
+      "source_git_blob_sha": "8d57cc892dd2f4d07837a15c8460f16953ffebef",
+      "source_git_mode": "100644",
+      "bytes": 7672
+    },
+    {
+      "source_path": "skills/slide-maker/references/validation.md",
+      "sha256": "74de49ae00198522751d7d6cea867fac5ce9b32604a6ea14e88c3504614831e3",
+      "source_git_blob_sha": "48e195ee18400377a67b46aaa8e2316e3b058e8b",
+      "source_git_mode": "100644",
+      "bytes": 5036
+    },
+    {
+      "source_path": "skills/slide-maker/references/visual-review.md",
+      "sha256": "e5788b87f79b376cc7939b00d3797825c28630966be2a979126f4409255dcf54",
+      "source_git_blob_sha": "8e5295e6771d8bdd0c0edc6b779a6fbce22e79b8",
+      "source_git_mode": "100644",
+      "bytes": 19735
+    },
+    {
+      "source_path": "skills/slide-maker/references/workflows/export-editable-pptx.md",
+      "sha256": "64cf3a245f53164244fd71836c23e72e9ee59374eb7d3502aea2a2dc7e30d22e",
+      "source_git_blob_sha": "a47e284e85173c9aa79b359b7c1b04eaeccb631e",
+      "source_git_mode": "100644",
+      "bytes": 11802
+    },
+    {
+      "source_path": "skills/slide-maker/references/workflows/export-image-pptx.md",
+      "sha256": "42bace8fbda2dd5af9a0e018b847f60d32026dbb2571f7f1aa88c762e87b6ed1",
+      "source_git_blob_sha": "ba10ce1ba0cbfc216c99ed4b5c2b3dffda34c417",
+      "source_git_mode": "100644",
+      "bytes": 1948
+    },
+    {
+      "source_path": "skills/slide-maker/references/workflows/export-pdf.md",
+      "sha256": "f56a7025b76db57ada2c844babb6d972c0065d365d73cfddc08d972072aedab7",
+      "source_git_blob_sha": "7723ab3f4b8c144cfcc0b633c1dc2006e9a8c7c0",
+      "source_git_mode": "100644",
+      "bytes": 3143
+    },
+    {
+      "source_path": "skills/slide-maker/references/workflows/export-standalone-html.md",
+      "sha256": "82c4e5e787f1f5207d36fa61a7f932526189f43500a96956b45d36c9d0e81cd3",
+      "source_git_blob_sha": "fe18c759fe2ae73a477a65c7fc53cb12dc3eea96",
+      "source_git_mode": "100644",
+      "bytes": 1952
+    },
+    {
+      "source_path": "skills/slide-maker/references/workflows/slide-brainstorm.md",
+      "sha256": "1005af5e16ec01e9a07d0f12216a09630c9a3cfd37552320ed175a392c585774",
+      "source_git_blob_sha": "5f0986bd739dd01b9344651df5439c9465a0d08b",
+      "source_git_mode": "100644",
+      "bytes": 8375
+    },
+    {
+      "source_path": "skills/slide-maker/references/workflows/slide-generate.md",
+      "sha256": "fa6164ffac38a2643c8e5590be82a714e0c5a00b8c66a4b4a95b2b763bc3d7a0",
+      "source_git_blob_sha": "a8b1e5a151285c49ea5ed3fe8136d22ca72ed58c",
+      "source_git_mode": "100644",
+      "bytes": 10924
+    },
+    {
+      "source_path": "skills/slide-maker/references/wow-guide.md",
+      "sha256": "bce198ca1d8fa1e7b776b138aad234948aa1416257df4a00ba18b885eeea2906",
+      "source_git_blob_sha": "a301f82011deecd86806f0b7dd887412d899c331",
+      "source_git_mode": "100644",
+      "bytes": 17457
+    },
+    {
+      "source_path": "skills/slide-maker/research/README.md",
+      "sha256": "c4a4bb76e00cadcb7209256eef4f01336749b03d7bb0a88d8ba5460f88db8cae",
+      "source_git_blob_sha": "c2afa8313c9f77804377b8ed15f924e2d6f62a73",
+      "source_git_mode": "100644",
+      "bytes": 673
+    },
+    {
+      "source_path": "skills/slide-maker/research/native-lists-shapes-2026-06-20.md",
+      "sha256": "18b290c24585eb86de00c5355b07565edf5e6972f27d8cea3faf637f6c924d15",
+      "source_git_blob_sha": "c64287c5b594fcad4dec6b8c96bb61d24d58fb79",
+      "source_git_mode": "100644",
+      "bytes": 20909
+    },
+    {
+      "source_path": "skills/slide-maker/research/pptx-export-2026-06-20.md",
+      "sha256": "6c47d6468aabd478a42241ce4b587c990717588642fa88e6acd61bd735de3cd4",
+      "source_git_blob_sha": "ffd0b63e94c95b9c6e94f65d9653c432e06b4233",
+      "source_git_mode": "100644",
+      "bytes": 12376
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

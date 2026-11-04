@@ -1,0 +1,433 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/lark-im/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/lark-im/SKILL.md",
+  "source_path": "skills/lark-im/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T15:17:43.711882+00:00",
+  "source_git_blob_sha": "48d09cf189714fce6506b1c8e64289388fe6dd6d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-im",
+  "description": "飞书即时通讯：收发消息和管理群聊。发送和回复消息、搜索聊天记录、管理群聊成员、上传下载图片和文件（支持大文件分片下载）、管理表情回复、发送应用内/短信/电话加急、发送和处理交互卡片（Interactive Card）、监听卡片按钮回调（card.action.trigger）。当用户需要发消息、查看或搜索聊天记录、下载聊天中的文件、查看群成员、搜索群、创建群聊或话题群、管理标记数据、管理 Feed 置顶（添加/移除/查询置顶会话）、管理标签数据、处理卡片回调时使用。",
+  "sha256": "aa40dd45be33dec9f87eb8d23947b171d7faf1b4c0dd483130105f5d5bfd5251",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/lark-im/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lark-im/references/card/card-2.0-schema.md",
+      "sha256": "e552c0771bccbb0ab25477796b88f0fc478edbd98a151e08d9969e37f1a3aedb",
+      "source_git_blob_sha": "cfcd1169e3bf2ac80e32d7aeebb93bf5f682b2cf",
+      "source_git_mode": "100644",
+      "bytes": 6154
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/button.md",
+      "sha256": "ec34429fd8d5ee8c352555448d0d6de7c0a83b690b3e7c378e87cde3141d4e63",
+      "source_git_blob_sha": "3b240cf376ec29c40368a71e06725c754b05b55f",
+      "source_git_mode": "100644",
+      "bytes": 2827
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/chart.md",
+      "sha256": "7ff81baa364b101180e0aa174c433c66634dbceefc3c053a75e320c071a69f89",
+      "source_git_blob_sha": "eb0717d0748149eb087ae4915a3a4c894b717d3a",
+      "source_git_mode": "100644",
+      "bytes": 2264
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/checker.md",
+      "sha256": "48ea8df7f02f185a8a5ce153f37bfa43cf9af90e2266943f1beea84ed24aa03f",
+      "source_git_blob_sha": "e0cf80baf40c394b5f2ef56c3b0bd3da04cf9834",
+      "source_git_mode": "100644",
+      "bytes": 1899
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/collapsible_panel.md",
+      "sha256": "60f7b08e7886704a27798507cef25517db2abba353b244403645dec487f7987b",
+      "source_git_blob_sha": "0abf1d2ae95c76a7b064d872461eec0354fc399b",
+      "source_git_mode": "100644",
+      "bytes": 1797
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/column_set.md",
+      "sha256": "41a4e2c51fcea8b9ebef1d527b151e181e4d17468a0840329024eab074d6b7a5",
+      "source_git_blob_sha": "259bb9e9cd5602090150f71226aa61f7e1be1930",
+      "source_git_mode": "100644",
+      "bytes": 2595
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/date_picker.md",
+      "sha256": "48e7db578409b58f2d353874cbf6dcd29362c3abf8bb707e7fe3e73706a7ab25",
+      "source_git_blob_sha": "44ddcfd7f8ca41effa9ffde2dd1dd8e083dc3f9d",
+      "source_git_mode": "100644",
+      "bytes": 1636
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/div.md",
+      "sha256": "f5c829ca2fb2bd46b84ac1092318af0868297d288b122ef5f21f74d256c4c081",
+      "source_git_blob_sha": "9b1eb77e80d13d4e0bc87951d051d86ae14dd321",
+      "source_git_mode": "100644",
+      "bytes": 1757
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/form.md",
+      "sha256": "75b0cb13c24d93e5fdcb0612e47e93f4abd055d43075bd7d5e8d93384f5453e3",
+      "source_git_blob_sha": "b3bd6c6d8bfc6e33c03e3a6e2e76b7ec16123541",
+      "source_git_mode": "100644",
+      "bytes": 2269
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/header.md",
+      "sha256": "8fb324931353027ce19e113a195b8d5f15f52121ba213c4f97a263a7ccb056df",
+      "source_git_blob_sha": "c6e7ebd2bdc77bbf747a466edd43df04c406b452",
+      "source_git_mode": "100644",
+      "bytes": 1644
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/hr.md",
+      "sha256": "533d80148ed84dcbd1dab9e34f4176e17478df1ce904049c46c9c06f8e1e0033",
+      "source_git_blob_sha": "0dd83fc4606c692ae9aaab8f61d61dd63eeed283",
+      "source_git_mode": "100644",
+      "bytes": 425
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/img.md",
+      "sha256": "d3405c0b07a91c1637c52bd3f247eabb0def4e6221acf07d6b366ee6e74d7c91",
+      "source_git_blob_sha": "afad6a23a5759bb3b5b7a6f820490b84de4a2967",
+      "source_git_mode": "100644",
+      "bytes": 1384
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/img_combination.md",
+      "sha256": "66880e918808f6ae4f5a346844fd5609efe8c607698fda8fa79224c87ce8e474",
+      "source_git_blob_sha": "43a8664cb01e9aee610892cf7bc4d15186666f8c",
+      "source_git_mode": "100644",
+      "bytes": 1046
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/input.md",
+      "sha256": "c4b65daed6b6391adf7a722868cd246ecf4a713096709f37922d0be8213f328f",
+      "source_git_blob_sha": "2a996fd4b553080afc783b6bd53022520d0b6a25",
+      "source_git_mode": "100644",
+      "bytes": 2063
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/interactive_container.md",
+      "sha256": "272f1fca62df25356cdcce2344ac9da826fc74ca717376f812f4d233a1de7191",
+      "source_git_blob_sha": "6920e879cf8d45523e960174a432597e81d2637d",
+      "source_git_mode": "100644",
+      "bytes": 2257
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/markdown.md",
+      "sha256": "4615f5286b8a62e64db58728cd5dcb5856872ae7d0f00c36027f87c4a792a2ae",
+      "source_git_blob_sha": "d6b7e27089e032e7e4b1395374c5595fcd8b91ea",
+      "source_git_mode": "100644",
+      "bytes": 3283
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/multi_select_person.md",
+      "sha256": "d261891eb8eda155c113a83d1c33879baba49e6a442a0c97824869e09480cd36",
+      "source_git_blob_sha": "95430351bdfc4e667cae2caca284255d48b6bf1f",
+      "source_git_mode": "100644",
+      "bytes": 1595
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/multi_select_static.md",
+      "sha256": "964f75e14721525c810b5508723d047de93650568abeaf4c3296f6b39c988ee0",
+      "source_git_blob_sha": "ffc5f2ffb6c32861943ccbb6e1af2d49eb6572b4",
+      "source_git_mode": "100644",
+      "bytes": 1681
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/overflow.md",
+      "sha256": "2ad27bb06e35c9d9a3d33fddd8a6e5560bb099b68c100dc2630af349e65e4375",
+      "source_git_blob_sha": "0ce373b53c25c59ca96ba3748d4aec8bc4f601f8",
+      "source_git_mode": "100644",
+      "bytes": 1530
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/person.md",
+      "sha256": "17aead4bce1b83e5e0f1ece159c2ff47ebe0fe222a87f061cedafac90d18a4af",
+      "source_git_blob_sha": "afcf30a8b989631f3cc5f5ec1db448b4a0f5c1d7",
+      "source_git_mode": "100644",
+      "bytes": 907
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/person_list.md",
+      "sha256": "0528626125daed765a535e2a781f3fef60521ec702086acf048f6aad97ad52c2",
+      "source_git_blob_sha": "bf8c9ac7f513913813bbbf9ba6977f644339020b",
+      "source_git_mode": "100644",
+      "bytes": 1179
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/picker_datetime.md",
+      "sha256": "5d1e8bfae0d50eafd121edba767857701a3ba2afd5fbb12b7a6bcf97fd22f63b",
+      "source_git_blob_sha": "8ee77d8243ed19dcb1819a488d5555dd39a36d75",
+      "source_git_mode": "100644",
+      "bytes": 1583
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/picker_time.md",
+      "sha256": "80bc6d5d3393f45bbc76c51bc01177db8149be9f53c90a5c767087403029e5cd",
+      "source_git_blob_sha": "a56a9580b798bca5d8520face4add9628c9c4eaf",
+      "source_git_mode": "100644",
+      "bytes": 1527
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/recycling_container.md",
+      "sha256": "db843da1ce85abc4d0522ef90378e66f009dc155ae0ba9a416b3918b5c1071f5",
+      "source_git_blob_sha": "40754f474ff90f84a813f4e005a12f9d0800db57",
+      "source_git_mode": "100644",
+      "bytes": 1570
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/select_img.md",
+      "sha256": "282c5dc24b5e9a1d9c3c3459c874836879501c3c5ac2470d48aa2b2f273365c5",
+      "source_git_blob_sha": "50c09632dddb9f202b9fda4c63f0a780bd3c3947",
+      "source_git_mode": "100644",
+      "bytes": 1973
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/select_person.md",
+      "sha256": "3ab2e169f8b997f7731412cc4637a3eec6c75e4fe38da45a095155870f4d90cf",
+      "source_git_blob_sha": "9ba5e261ccecaa9aba92899f946539a83c710935",
+      "source_git_mode": "100644",
+      "bytes": 1518
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/select_static.md",
+      "sha256": "48f62d8efaeb05906f290e03cfe415b2b5e03ac4eeeebab592edf1a587d0596c",
+      "source_git_blob_sha": "d1aeb557ad6b0bc3bfb38fba143685118957a81d",
+      "source_git_mode": "100644",
+      "bytes": 1890
+    },
+    {
+      "source_path": "skills/lark-im/references/card/components/table.md",
+      "sha256": "c778e8797704d4ba7ead75df3de65bc84b63d8fc2f95f19c5a51f3eefad2249e",
+      "source_git_blob_sha": "97734e045fb459a4dcc9119ceeb7fa2765602b61",
+      "source_git_mode": "100644",
+      "bytes": 2138
+    },
+    {
+      "source_path": "skills/lark-im/references/card/lark-im-card-create.md",
+      "sha256": "80685e023f57abf352a4442225de8ff7e1ff86276738b0d5ac35bc7932fbdfed",
+      "source_git_blob_sha": "8dbefadcf91e7a8d2dfaa0a0dc536661289fb249",
+      "source_git_mode": "100644",
+      "bytes": 11047
+    },
+    {
+      "source_path": "skills/lark-im/references/card/lark-im-card-style.md",
+      "sha256": "b4023a8c75766864766edd030cec5d27af2a452d281e905d75218fdc1637fb34",
+      "source_git_blob_sha": "95f5ad8b527cd7cc3803cb5c84c83cf044c3ca17",
+      "source_git_mode": "100644",
+      "bytes": 18707
+    },
+    {
+      "source_path": "skills/lark-im/references/card/resource/colors.md",
+      "sha256": "fb69e337cf4bb48d95bedf2bb8e64c80955f55b78ef5cd5dc7a0f0abf838f885",
+      "source_git_blob_sha": "0fec0f67c64f3513009fc067dc64c8b99799a5fc",
+      "source_git_mode": "100644",
+      "bytes": 1452
+    },
+    {
+      "source_path": "skills/lark-im/references/card/resource/icons.md",
+      "sha256": "4a33658c22cd57c1e621667082e91ff049456c81acb2fae78d80fd1d5172740e",
+      "source_git_blob_sha": "d0e62ce43845aed40e0512b70bfa67fc05a68e7d",
+      "source_git_mode": "100644",
+      "bytes": 2327
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-card-action-reply.md",
+      "sha256": "6e511b58cd50d01e41f375282ba747cb3a1da69bec72e30b8f0da3741497edc0",
+      "source_git_blob_sha": "d89bbbaeb78180110e66f4dd34d03921e8698fe6",
+      "source_git_mode": "100644",
+      "bytes": 8369
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-chat-create.md",
+      "sha256": "1baa47c45d57d65dc27158388ce4693018f3bc9adee3c7a9e7f402140f26503d",
+      "source_git_blob_sha": "2e53e3a648ebcd6571e1f080c60dd4e27ef14e16",
+      "source_git_mode": "100644",
+      "bytes": 5873
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-chat-list.md",
+      "sha256": "7bf0059f94a251d35581eca194f094d84924bcfbd58fd9a7f448df0e34de334a",
+      "source_git_blob_sha": "52c446fe8a94002a86440deb4f5e3ac2e4650782",
+      "source_git_mode": "100644",
+      "bytes": 5899
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-chat-members-list.md",
+      "sha256": "d6676f75ebc85bb22bc4809a7881c7515807f352efbf02154e6c9e4b51132329",
+      "source_git_blob_sha": "88dc1cea614813af26d287eff5383ea27f73100b",
+      "source_git_mode": "100644",
+      "bytes": 5059
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-chat-messages-list.md",
+      "sha256": "bd778755e1e5fcb88ded45af2f96f499ce590373a23794d6701e9bad54ce5b68",
+      "source_git_blob_sha": "8bf6e9e6798e7ae886287137031471bf60d71257",
+      "source_git_mode": "100644",
+      "bytes": 9372
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-chat-search.md",
+      "sha256": "8e6656333286f7a380fed413ef575112320fb026e7f2d6b3865fca1c8ff0edf1",
+      "source_git_blob_sha": "ad43a9daf782d070a68f825f86eed1ceafb618b8",
+      "source_git_mode": "100644",
+      "bytes": 7810
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-chat-update.md",
+      "sha256": "c769ff10c23ed125fe93845f18e1330ec726edcb8d9cca9b60f042c73998d88b",
+      "source_git_blob_sha": "71dbb73c2f8601544183c6d1aff7d4e189b4dbd0",
+      "source_git_mode": "100644",
+      "bytes": 2554
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-feed-group-list-item.md",
+      "sha256": "53cd63de8deacb5ffbef26e36de218acc78c60b0ce6e15577647b1869a736e4f",
+      "source_git_blob_sha": "95b790f4ff12ba23e7a5247e9fd5e0526da8f5d7",
+      "source_git_mode": "100644",
+      "bytes": 3214
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-feed-group-list.md",
+      "sha256": "733bf414d4915d040178a5392a13ee06adb7f619b7701afe76b0da5fb3a55f46",
+      "source_git_blob_sha": "7641b4d5b4f65c2548e5d41aef663594285f14fb",
+      "source_git_mode": "100644",
+      "bytes": 2772
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-feed-group-query-item.md",
+      "sha256": "a2081a85ecfdbd39910f8fb89f57728fca78fb5d4611952baad49e7252a2bc73",
+      "source_git_blob_sha": "61c21d761e101642db4a4d9db2fe64cbac522b90",
+      "source_git_mode": "100644",
+      "bytes": 2391
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-feed-groups.md",
+      "sha256": "0818850c22485420ee25583c843b441fc24630a9c0f3dd81b6cea8a1fefc54cb",
+      "source_git_blob_sha": "4ef930400492b913fa70c43852663d48aadb5098",
+      "source_git_mode": "100644",
+      "bytes": 18444
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-feed-shortcut-create.md",
+      "sha256": "afc4eeff44897c1752f69db3b64d4b7d9d9756f2888a9cc8d08b7adb63e1ceed",
+      "source_git_blob_sha": "ee048fb40c2eec264cb119f440d7ac00f3ae890b",
+      "source_git_mode": "100644",
+      "bytes": 3997
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-feed-shortcut-list.md",
+      "sha256": "79bc0529f5cb1cfe22944d113826ed3e22d1a266affafa99010bc3df816350ce",
+      "source_git_blob_sha": "071eb479de0fd62abdbf7d3e7a802b3e17139186",
+      "source_git_mode": "100644",
+      "bytes": 4962
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-feed-shortcut-remove.md",
+      "sha256": "1394f504260811a47ab00930e7c7055e48e838574ea5b783a358bbe406f9da28",
+      "source_git_blob_sha": "22d092775b440610856b9b3b9c755999461ffb6c",
+      "source_git_mode": "100644",
+      "bytes": 1959
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-flag-cancel.md",
+      "sha256": "bbfe3ec7b9240cddb510d6a11576fc816f95ac822eebcc276430aa0b0818ef42",
+      "source_git_blob_sha": "a90f9c24ce4f6d88a92a439ecd9b64e361bfca6c",
+      "source_git_mode": "100644",
+      "bytes": 2820
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-flag-create.md",
+      "sha256": "c488d876b083c6bf59373704d0bffc7a7cd0b29d065dc6e0677acd4af295d3bc",
+      "source_git_blob_sha": "66ce04369392943b37c470b0f75ab0cd5145082a",
+      "source_git_mode": "100644",
+      "bytes": 2580
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-flag-list.md",
+      "sha256": "18f88441fcfbf5aaf95596c64e02951a8514699c18f1a4954c9a099df6667426",
+      "source_git_blob_sha": "01fb5ee016465d9ef989749acf80da881a3e31f9",
+      "source_git_mode": "100644",
+      "bytes": 4609
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-message-enrichment.md",
+      "sha256": "6978f7e574c500bfd58e94fc97b95232cdd5a02addb59e3a34ec4f9e12f78930",
+      "source_git_blob_sha": "86ae5ab1ecf6575dfd2acae0bf1352718a3eb657",
+      "source_git_mode": "100644",
+      "bytes": 6779
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-messages-mget.md",
+      "sha256": "d4204feba01a57aa712398cdaaa157018fd08579be52cc48526ae7d3b6463acb",
+      "source_git_blob_sha": "9bb2f18299b21558afe513bb25d736a22d521116",
+      "source_git_mode": "100644",
+      "bytes": 4096
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-messages-reply.md",
+      "sha256": "5bbe5ccdb9478dc3336e83641aa627dd61eb1eb7e666507a544bb55f31b7adf3",
+      "source_git_blob_sha": "18bb7defbfbbeeacdbd5c42e8a669a9b54a8d350",
+      "source_git_mode": "100644",
+      "bytes": 16097
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-messages-resources-download.md",
+      "sha256": "439e75eeec757301f32b60f451342671507e47f2c9685fa8cec13ba3ddd0f192",
+      "source_git_blob_sha": "e02a892d7b7a977782f98a3a9e80dbf1856e21ce",
+      "source_git_mode": "100644",
+      "bytes": 4517
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-messages-search.md",
+      "sha256": "7f69555318f55fd06c6af25e692b037c94d3f76b24b0c5d86d6060d40c39aec5",
+      "source_git_blob_sha": "6b9e64e03ae66df4ca19da6148831691b7f8f1b9",
+      "source_git_mode": "100644",
+      "bytes": 13270
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-messages-send.md",
+      "sha256": "0b313bbae78bc1889d2c1b2167c4f236e2487045c313254efc741dccf87990e6",
+      "source_git_blob_sha": "24cd91b30f452d16a44216ab6279e97c95b884ab",
+      "source_git_mode": "100644",
+      "bytes": 17439
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-reactions.md",
+      "sha256": "637fd913f62c987290d7e204057462d796440f757275858c276b19e80b4568d8",
+      "source_git_blob_sha": "be6f53bc7894ba3154279a7ef00a48a6136be844",
+      "source_git_mode": "100644",
+      "bytes": 10318
+    },
+    {
+      "source_path": "skills/lark-im/references/lark-im-threads-messages-list.md",
+      "sha256": "5263e29ce49cb77b9a4aa4ca28643ccc88abf8d26c4cdb6f45ae5b70d0ceebb7",
+      "source_git_blob_sha": "540cc16e0b90e697d322557040d14b3d33f8a1ee",
+      "source_git_mode": "100644",
+      "bytes": 5997
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

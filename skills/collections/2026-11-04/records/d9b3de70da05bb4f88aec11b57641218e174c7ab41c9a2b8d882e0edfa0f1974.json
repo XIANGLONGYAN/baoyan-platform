@@ -1,0 +1,62 @@
+{
+  "id": "Devolutions/UniGetUI@b7c40cd630c64430462557159d5af95a18ddce20:.agents/skills/translation-diff-export/SKILL.md",
+  "repository": "Devolutions/UniGetUI",
+  "source_url": "https://github.com/Devolutions/UniGetUI/blob/b7c40cd630c64430462557159d5af95a18ddce20/.agents/skills/translation-diff-export/SKILL.md",
+  "source_path": ".agents/skills/translation-diff-export/SKILL.md",
+  "source_commit": "b7c40cd630c64430462557159d5af95a18ddce20",
+  "retrieved_at": "2026-11-04T18:12:10.673899+00:00",
+  "source_git_blob_sha": "6268cff2eaf11714bf70504bc90f64f9cd789f0d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 26847,
+  "discovery_origins": [
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "translation-diff-export",
+  "description": "Compares UniGetUI JSON locale files against English, identifies untranslated or source-changed keys, and generates patch, reference, and handoff files for a target language. Use when the user asks to export missing translations, untranslated strings, i18n diffs, or locale-file changes.",
+  "sha256": "5ed5227710629234415f38ec98356ae78f80a5b9b432488b94d0f6c70b8ac27a",
+  "candidate_categories": [
+    "language",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/translation-diff-import/SKILL.md",
+    ".agents/skills/translation-diff-translate/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Devolutions/UniGetUI/b7c40cd630c6/.agents/skills/translation-diff-export/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/translation-diff-export/scripts/TranslationDiff.JsonTools.ps1",
+      "sha256": "f8ad9fb0d378a7dff91925b417c920647e20bccc71e4a9943225f48f96f683ee",
+      "source_git_blob_sha": "00f9d0f081d62a0009080d48dcf96862c8a81e9d",
+      "source_git_mode": "100644",
+      "bytes": 129
+    },
+    {
+      "source_path": ".agents/skills/translation-diff-export/scripts/export-translation-diff.ps1",
+      "sha256": "3ac67cc2614a011e673dea742050d1ab5bc97904e836637eda3339812a5180e3",
+      "source_git_blob_sha": "5f1134c6b1d07c74dc70d6961c651f9f09c3b78e",
+      "source_git_mode": "100644",
+      "bytes": 15668
+    },
+    {
+      "source_path": ".agents/skills/translation-diff-export/scripts/test-translation-diff.ps1",
+      "sha256": "2236cb58c55bfa39aa24fe104fef4660fc01b02797ff49d41c3f2b68eaf7cde7",
+      "source_git_blob_sha": "8d7dfdbbbd0e1b9ed229e5eebb1fc3090525393e",
+      "source_git_mode": "100644",
+      "bytes": 2248
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

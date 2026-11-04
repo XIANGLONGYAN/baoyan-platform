@@ -14,7 +14,15 @@
     "skills.sh:initial:information:web research",
     "skills.sh:initial:interview:mock interview",
     "skills.sh:initial:planning:task planning",
-    "skills.sh:initial:resume:academic cv"
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -24,9 +32,7 @@
   "description": "Runs LLM inference on CPU, Apple Silicon, and consumer GPUs without NVIDIA hardware. Use for edge deployment, M1/M2/M3 Macs, AMD/Intel GPUs, or when CUDA is unavailable. Supports GGUF quantization (1.5-8 bit) for reduced memory and 4-10× speedup vs PyTorch on CPU.",
   "sha256": "64134e9ec31925ac4c83e726076c9abf057fd70030bb4f1499eb3d82a4f8a270",
   "candidate_categories": [
-    "information",
-    "profile",
-    "research"
+    "profile"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -48,5 +54,9 @@
       "source_path": "cli-tool/components/skills/ai-research/inference-serving-llama-cpp/references/server.md",
       "sha256": "181a84ae177f305205cc30d05305fc4237aa255f3fff29299362cb1e0cb6db64"
     }
-  ]
+  ],
+  "source_git_blob_sha": "c04c89ead97eebb1a3b3b4ffcd04c6c47bf0d743",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

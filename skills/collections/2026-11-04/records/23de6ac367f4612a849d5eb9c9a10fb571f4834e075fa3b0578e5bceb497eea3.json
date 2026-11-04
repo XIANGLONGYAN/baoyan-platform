@@ -1,0 +1,89 @@
+{
+  "id": "crazymsn/academic-skills@f9595015b7f717502cc64bf03eb44f5f14b6cd68:academic-skills/research-lookup/SKILL.md",
+  "repository": "crazymsn/academic-skills",
+  "source_url": "https://github.com/crazymsn/academic-skills/blob/f9595015b7f717502cc64bf03eb44f5f14b6cd68/academic-skills/research-lookup/SKILL.md",
+  "source_path": "academic-skills/research-lookup/SKILL.md",
+  "source_commit": "f9595015b7f717502cc64bf03eb44f5f14b6cd68",
+  "retrieved_at": "2026-11-04T16:13:42.921054+00:00",
+  "source_git_blob_sha": "d59a8f5d5eeb8c9593fda9b1cc1bbd9caa703587",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 23,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-lookup",
+  "description": "Look up current research information using parallel-cli search (primary, fast web search), the Parallel Chat API (deep research), or Perplexity sonar-pro-search (academic paper searches). Automatically routes queries to the best backend. Use for finding papers, gathering research data, and verifying scientific information. Note: query text is transmitted to api.parallel.ai (PARALLEL_API_KEY) and, for academic searches, to openrouter.ai (OPENROUTER_API_KEY).",
+  "sha256": "fb681b4f79d36b65a065553223a4f90b286abde3e183dd5ca723de9700f23ddf",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/crazymsn/academic-skills/f9595015b7f7/academic-skills/research-lookup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "academic-skills/research-lookup/README.md",
+      "sha256": "aedac23d8c2e6522c37d51d1bfdf25b325546e2b2b2c10e0e304333feebb5a8b",
+      "source_git_blob_sha": "d1a2a89967c1465cf375933e99afa3bc20f14fe0",
+      "source_git_mode": "100644",
+      "bytes": 5606
+    },
+    {
+      "source_path": "academic-skills/research-lookup/examples.py",
+      "sha256": "6e7c4d43276a1828a6e2a5c979eec14212bc1793e9ef47db7c84942043c885ed",
+      "source_git_blob_sha": "669eaceef626343a5ea503864cebcd4c03c4a0fe",
+      "source_git_mode": "100644",
+      "bytes": 5672
+    },
+    {
+      "source_path": "academic-skills/research-lookup/lookup.py",
+      "sha256": "50c3fb188528b3d3251e7a15db908c471b4814500aed7c32b257179479bd06b3",
+      "source_git_blob_sha": "85452a2a713f71859e0e15cb0a9f307cb60f1459",
+      "source_git_mode": "100755",
+      "bytes": 5957
+    },
+    {
+      "source_path": "academic-skills/research-lookup/research_lookup.py",
+      "sha256": "989c290b434141a31773254bd095474b1a91220825c311d14c4b185f6bb4c2e9",
+      "source_git_blob_sha": "dc86938b4918404af4535543a6f96de4df3d370b",
+      "source_git_mode": "100644",
+      "bytes": 22642
+    },
+    {
+      "source_path": "academic-skills/research-lookup/scripts/generate_schematic.py",
+      "sha256": "a426ae30ed9185f250245f35c868e6f8aae6096e94a4b8392283dc05f089c041",
+      "source_git_blob_sha": "6843e0a198acd8a632da349b6de1665dfc40fe20",
+      "source_git_mode": "100644",
+      "bytes": 5146
+    },
+    {
+      "source_path": "academic-skills/research-lookup/scripts/generate_schematic_ai.py",
+      "sha256": "0e1708bc163eab7e4440ae7d9d61ed1cd123bdc401499d46cb3df30f1b9f349c",
+      "source_git_blob_sha": "5217075320b2a1be2c519578075cd1b257afbf1f",
+      "source_git_mode": "100644",
+      "bytes": 32647
+    },
+    {
+      "source_path": "academic-skills/research-lookup/scripts/research_lookup.py",
+      "sha256": "989c290b434141a31773254bd095474b1a91220825c311d14c4b185f6bb4c2e9",
+      "source_git_blob_sha": "dc86938b4918404af4535543a6f96de4df3d370b",
+      "source_git_mode": "100755",
+      "bytes": 22642
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

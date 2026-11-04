@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/academic-career/apply-cold-email-drafter/SKILL.md",
   "source_path": "skills/academic-career/apply-cold-email-drafter/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:31:52.455482+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.160595+00:00",
+  "source_git_blob_sha": "a24d19f4af832487d56ed454cd1eb7dddf6a2251",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,16 +20,21 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:31:52.455482+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "apply-cold-email-drafter",
-  "description": "Draft, critique, and revise concise cold emails to professors for PhD applications, research internships, RA opportunities, lab rotations, or prospective-supervisor outreach. Use this skill whenever the user wants to contact a professor, ask about PhD openings, request a meeting, introduce their research background, mention a paper, follow up politely, or convert professor-fit notes into an email. This skill should trigger even if the user says \"email a PI\", \"message a potential advisor\", \"reach out to faculty\", or \"cold mail\" rather than \"cold email\".",
+  "description": "Draft, critique, and revise concise cold emails to professors for PhD applications, research internships, RA opportunities",
   "sha256": "273717b484c4c148dbe3f7632272daaf016466be367006d66144453703d05981",
   "candidate_categories": [
     "information",
     "profile",
     "mentor",
     "outreach",
-    "application_writing",
     "research"
   ],
   "relevance_review": "preliminary_task_mapping",
@@ -35,5 +43,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

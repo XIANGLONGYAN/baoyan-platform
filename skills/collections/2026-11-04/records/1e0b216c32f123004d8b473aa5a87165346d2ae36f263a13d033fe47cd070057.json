@@ -1,0 +1,102 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/email-manager/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/email-manager/SKILL.md",
+  "source_path": "skills/email-manager/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:36:27.245120+00:00",
+  "source_git_blob_sha": "33d3892084af21d2bcb38e290d23e8455ca961bf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "email-manager",
+  "description": "多邮箱统一管理与智能助手。支持 Gmail、QQ邮箱等 IMAP 邮箱，定时查看邮件，AI 生成摘要和回复草稿，发送前需用户确认。",
+  "sha256": "ad509e4021b203cf86719f1bd6f4fa407885a5c47af87765533b229f2333432c",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/email-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/email-manager/cache/emails.json",
+      "sha256": "b87465704315d77dad51867d38a5840c1f04409c67a75e1b6a3ae82be02cf47f",
+      "source_git_blob_sha": "fee649d4913b5ed2a5f858553ac32daea95a9c20",
+      "source_git_mode": "100644",
+      "bytes": 3070
+    },
+    {
+      "source_path": "skills/email-manager/cache/last_summary.txt",
+      "sha256": "5bcc744ad18ed47f4e4799273f4eca0a16bd901b9858beb7f2a0072f16d30fb2",
+      "source_git_blob_sha": "d0b19575fee06a6618f670c28060fc494d142902",
+      "source_git_mode": "100644",
+      "bytes": 967
+    },
+    {
+      "source_path": "skills/email-manager/config/accounts.json",
+      "sha256": "1511b43782bd8852560f6d4231832243a610975f55dd519408c58606969bc931",
+      "source_git_blob_sha": "1cb467d5952d09c78c5698ee91c8092130615914",
+      "source_git_mode": "100644",
+      "bytes": 620
+    },
+    {
+      "source_path": "skills/email-manager/config/providers.json",
+      "sha256": "5d4f14ae17026e584e42276f1dfe3704390bc21b421eb474f6f6190f1bc19bbc",
+      "source_git_blob_sha": "92cdbd8c60f26b0f9e7b591fe94d32a5af63f1dd",
+      "source_git_mode": "100644",
+      "bytes": 1454
+    },
+    {
+      "source_path": "skills/email-manager/scripts/check_email.py",
+      "sha256": "99a145d710cb0a695c3448717ee6ae5b3f08be86c9247913ad1870e3a4711b7b",
+      "source_git_blob_sha": "9034868792f77e1f266858951cb243c5afb19c61",
+      "source_git_mode": "100755",
+      "bytes": 4469
+    },
+    {
+      "source_path": "skills/email-manager/scripts/email_client.py",
+      "sha256": "163ea51b2de1ab46fe1cc2273214f5172c012e17a371a6373202bcd118c4a48e",
+      "source_git_blob_sha": "cc51dbdb7d106485d3aa23941bee4627efca32df",
+      "source_git_mode": "100755",
+      "bytes": 14001
+    },
+    {
+      "source_path": "skills/email-manager/scripts/manage.py",
+      "sha256": "db0acdc871687d79ed4875fec679ace8b6f505bac073f06fac2fe03bcc8f315c",
+      "source_git_blob_sha": "5e78bfcb311f28409e10560130746f36ef4e776e",
+      "source_git_mode": "100755",
+      "bytes": 5704
+    },
+    {
+      "source_path": "skills/email-manager/scripts/reply_draft.py",
+      "sha256": "1bd31d12178a99ed20ec05de665ab77f5a787dc940459e264010adfed03db225",
+      "source_git_blob_sha": "50607dfcea15c31a433098190cdd1f88660f997c",
+      "source_git_mode": "100755",
+      "bytes": 3657
+    },
+    {
+      "source_path": "skills/email-manager/scripts/send_email.py",
+      "sha256": "d52f0458db2ebdb22c18469b5b2c3693eef81372627f5e441b1270b429ca436a",
+      "source_git_blob_sha": "8b9620fb0e9efd9b281c0a18006958fb2165ccd5",
+      "source_git_mode": "100755",
+      "bytes": 3135
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

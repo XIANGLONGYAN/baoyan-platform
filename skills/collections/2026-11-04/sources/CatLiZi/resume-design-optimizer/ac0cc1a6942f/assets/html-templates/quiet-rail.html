@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiet Rail Resume Template</title>
+  <style>
+    :root { --ink:#17212b; --muted:#56636f; --accent:#2f6668; --rail:#f1f5f4; --rule:#cad6d4; }
+    @page { size:A4; margin:0; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; padding:0; background:#edf0f1; color:var(--ink); font-family:"Noto Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","Segoe UI",STHeiti,Arial,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body { font-size:9.45pt; line-height:1.42; }
+    .resume-page { width:210mm; height:297mm; margin:10mm auto; padding:10mm 11.5mm 8.5mm; overflow:hidden; background:#fff; box-shadow:0 8px 28px #263b3b22; }
+    header { padding:1mm 1mm 3.5mm; border-bottom:1.2px solid var(--accent); }
+    .header-row { display:grid; grid-template-columns:minmax(0,1fr) auto 25mm; gap:5mm; align-items:center; }
+    h1 { margin:0; font-size:20.5pt; line-height:1.05; }
+    .target { margin-top:1mm; color:var(--accent); font-size:10.4pt; font-weight:800; }
+    .contact { color:var(--muted); font-size:8.65pt; line-height:1.5; text-align:right; }
+    .photo-slot { width:25mm; height:33mm; display:flex; align-items:center; justify-content:center; border:1px solid #9bb2ae; background:var(--rail); color:#5d7774; font-size:7.7pt; line-height:1.45; text-align:center; letter-spacing:.06em; }
+    .content { display:grid; grid-template-columns:50mm minmax(0,1fr); grid-template-areas:"aside main"; gap:7mm; margin-top:4mm; }
+    main { grid-area:main; min-width:0; }
+    aside { grid-area:aside; padding:4.2mm 4mm; background:var(--rail); border-top:2.5px solid var(--accent); }
+    .main-section { margin-bottom:3.7mm; }
+    .side-section { margin-bottom:4.5mm; }
+    .main-title { margin:0 0 1.7mm; padding-bottom:1mm; border-bottom:1px solid var(--rule); color:var(--accent); font-size:11.3pt; line-height:1; }
+    .side-title { margin:0 0 1.5mm; color:var(--accent); font-size:9.7pt; line-height:1.1; letter-spacing:.04em; }
+    .item { margin-bottom:2.8mm; break-inside:avoid; }
+    .head { display:grid; grid-template-columns:1fr auto; gap:4mm; align-items:baseline; }
+    .title { font-size:10.05pt; font-weight:800; }
+    .date,.meta { color:var(--muted); font-size:8.45pt; }
+    main ul { margin:.8mm 0 0; padding-left:4.3mm; }
+    main li { margin:.9mm 0; padding-left:.4mm; }
+    aside p,aside li { margin:1mm 0; font-size:8.8pt; line-height:1.44; }
+    aside ul { margin:0; padding-left:4mm; }
+    .key { color:var(--accent); font-weight:800; }
+    @media print { html,body { width:210mm; height:297mm; background:#fff; } .resume-page { margin:0; box-shadow:none; } }
+  </style>
+</head>
+<body>
+  <article class="resume-page" data-template-id="quiet-rail" data-fictional="true" data-page-size="A4" data-density="compact" data-photo="optional" data-preview-locale="en">
+    <header><div class="header-row"><div><h1>[Candidate Name]</h1><div class="target">[Target Role / Research Direction]</div></div><div class="contact">candidate@example.invalid · +00 000 000 0000<br>[City] · portfolio.example.invalid<br>Graduation 20XX.XX</div><div class="photo-slot">OPTIONAL PHOTO<br>25 × 33 mm</div></div></header>
+    <div class="content">
+      <main>
+        <section class="main-section"><h2 class="main-title">Experience</h2><div class="item"><div class="head"><div class="title">Organization Alpha｜Role Title</div><div class="date">20XX - Present</div></div><div class="meta">[Business Area / Technical Area]</div><ul><li>Owned [scope] across requirements, implementation, validation, review, and delivery.</li><li>Applied [technical mechanism] to solve [problem], producing <span class="key">[verified outcome]</span> under [constraint].</li><li>Documented [system knowledge or operational workflow] and enabled [team reuse, onboarding, or quality control].</li></ul></div><div class="item"><div class="head"><div class="title">Organization Beta｜Role Title</div><div class="date">20XX</div></div><div class="meta">[Team / Platform / Stakeholders]</div><ul><li>Collaborated on [system] while directly implementing [personal module] and resolving [integration issue].</li><li>Completed [tests, data validation, or release support] and recorded [acceptance evidence].</li></ul></div><div class="item"><div class="head"><div class="title">Organization Gamma｜Selected Experience</div><div class="date">20XX</div></div><ul><li>Delivered [artifact or service] across [scope], coordinating with [roles] and preserving [quality or compliance].</li></ul></div></section>
+        <section class="main-section"><h2 class="main-title">Research & Projects</h2><div class="item"><div class="head"><div class="title">Project Atlas｜[System or Research]</div><div class="date">20XX - Present</div></div><div class="meta">[Technology / Dataset / Platform]</div><ul><li>Defined [problem] and designed [method or architecture] under [constraint].</li><li>Built [evaluation or product workflow] and validated <span class="key">[result]</span> across [scale].</li></ul></div><div class="item"><div class="head"><div class="title">Project Vector｜[Selected Project]</div><div class="date">20XX</div></div><div class="meta">[Client / Backend / Data / Model]</div><ul><li>Delivered [end-to-end capability] with [reliability, security, testing, or collaboration evidence].</li><li>Handled [failure mode] through [fallback or validation mechanism], clarifying [deployment boundary].</li></ul></div><div class="item"><div class="head"><div class="title">Project Meridian｜[Secondary Project]</div><div class="date">20XX</div></div><ul><li>Implemented [module], created [documentation or test suite], and supported [review or handoff].</li></ul></div></section>
+        <section class="main-section"><h2 class="main-title">Professional Activities</h2><div class="item"><div class="head"><div class="title">[Teaching / Open Source / Student Leadership]</div><div class="date">20XX - 20XX</div></div><ul><li>Led or supported [activity], translating technical knowledge into [training, documentation, or community outcome].</li></ul></div></section>
+        <section class="main-section"><h2 class="main-title">Additional Evidence</h2><div class="item"><div class="head"><div class="title">[Certification / Technical Report / Public Demonstration]</div><div class="date">20XX</div></div><ul><li>Completed [artifact or assessment] covering [scope] and retained [certificate, report, repository, or demonstration] as reviewable evidence.</li></ul></div></section>
+      </main>
+      <aside>
+        <section class="side-section"><h2 class="side-title">PROFILE</h2><p>[Three concise lines connecting target role, strongest evidence, domain direction, and preferred impact.]</p><p>[Optional regional or research focus.]</p></section>
+        <section class="side-section"><h2 class="side-title">EDUCATION</h2><p><strong>University Name</strong><br>Graduate Degree in Major<br>20XX - 20XX</p><p>[GPA / Rank / Research]</p><p><strong>University Name</strong><br>Bachelor Degree in Major<br>20XX - 20XX</p><p>[Distinction]</p></section>
+        <section class="side-section"><h2 class="side-title">CORE SKILLS</h2><ul><li>[Programming]</li><li>[AI / Data]</li><li>[Client / Backend]</li><li>[Database / Cloud]</li><li>[Evaluation / Testing]</li><li>[Tools / Platforms]</li></ul></section>
+        <section class="side-section"><h2 class="side-title">HONORS</h2><p>[Award Alpha]</p><p>[Award Beta]</p><p>[Scholarship or Distinction]</p></section>
+        <section class="side-section"><h2 class="side-title">CERTIFICATIONS</h2><p>[Professional Qualification]</p><p>[Technical Certificate]</p></section>
+        <section class="side-section"><h2 class="side-title">LANGUAGES</h2><p>[Language / Qualification]</p><p>[Additional Language]</p></section>
+      </aside>
+    </div>
+  </article>
+</body>
+</html>

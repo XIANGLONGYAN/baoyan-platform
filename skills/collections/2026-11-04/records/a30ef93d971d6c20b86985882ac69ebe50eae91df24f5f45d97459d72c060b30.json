@@ -1,0 +1,66 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-gtex/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-gtex/SKILL.md",
+  "source_path": "skills/databases/alterlab-gtex/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:43:59.103547+00:00",
+  "source_git_blob_sha": "38acc158b0a4643aa8cd3febba3d808eaaba2e8b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-gtex",
+  "description": "Query the GTEx (Genotype-Tissue Expression) portal v2 REST API for tissue-specific gene expression (median TPM across 54 human tissues), expression QTLs (eQTLs), and splicing QTLs (sQTLs). Use when checking which tissues express a gene, finding which gene a non-coding/GWAS variant regulates via eQTLs, or interpreting variant regulatory effects across tissues. NOT for curated trait-variant associations (use alterlab-gwas), population allele frequencies or variant constraint (use alterlab-gnomad), or gene/transcript structure and ID mapping (use alterlab-ensembl). Part of the AlterLab Academic Skills suite.",
+  "sha256": "c7ea21aba1edfcd859e6d15b0788d41419dde5d3d7a4d5611d71a43aed272a48",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "CC-BY-4.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-gtex/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-gtex/evals/evals.json",
+      "sha256": "ceb50f4c8ebc61d09e429a781657f9a4cdb112eee3ca065bca2fef200349ba87",
+      "source_git_blob_sha": "a3d0ed46f2ab2ca1c921d4883ab9ef0eebc2df1f",
+      "source_git_mode": "100644",
+      "bytes": 4362
+    },
+    {
+      "source_path": "skills/databases/alterlab-gtex/evals/fixtures/gene_of_interest.txt",
+      "sha256": "77c89e8d2468637b2f8eeef6dfc307376f15d3092f2d67670358fce1aad441bd",
+      "source_git_blob_sha": "96b4724de595c9745d691c6e3d37e9e113adcb93",
+      "source_git_mode": "100644",
+      "bytes": 231
+    },
+    {
+      "source_path": "skills/databases/alterlab-gtex/references/api_reference.md",
+      "sha256": "d79abd597b9a0378321156b6b82c132080d3c9d313cddce21637b1b4b7fc823f",
+      "source_git_blob_sha": "a39289edd785f96e5866846b9aa00b999c245660",
+      "source_git_mode": "100644",
+      "bytes": 6372
+    },
+    {
+      "source_path": "skills/databases/alterlab-gtex/scripts/query_gtex.py",
+      "sha256": "87b9daab372544bc4bcc089f3fcb7e6f2a04a12de8d9543eac3fbbe6c26730c5",
+      "source_git_blob_sha": "f9d3f686bf76d31a750e39266f1c5860fdf41dab",
+      "source_git_mode": "100644",
+      "bytes": 7126
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

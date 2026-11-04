@@ -1,0 +1,271 @@
+{
+  "id": "anbeime/skill@f9f63ba1036587266dda0858d220f9b80ae9276e:skills/qiaomu-x-article-publisher/SKILL.md",
+  "repository": "anbeime/skill",
+  "source_url": "https://github.com/anbeime/skill/blob/f9f63ba1036587266dda0858d220f9b80ae9276e/skills/qiaomu-x-article-publisher/SKILL.md",
+  "source_path": "skills/qiaomu-x-article-publisher/SKILL.md",
+  "source_commit": "f9f63ba1036587266dda0858d220f9b80ae9276e",
+  "retrieved_at": "2026-11-04T15:48:40.843273+00:00",
+  "source_git_blob_sha": "d77d94a63ee804fcfc718148d8d51b10908d16c2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9144,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/qiaomu-x-article-publisher/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/skill-development-guide/technical-lessons.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "x-article-publisher",
+  "description": "自媒体创作者与内容创作者在需要将 Markdown 长文发布到 X (Twitter) Articles 编辑器时使用。技能自动将 Markdown 转换为富文本并完美保留排版，支持持久化免密登录与封面上传，一键完成发布，大幅提升长文分发效率。",
+  "sha256": "6cdabd40330e8345b138f32781cdacc3e79cb39b4cc7c8c421ae2039ff41d8d9",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/qiaomu-x-article-publisher/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/anbeime/skill/f9f63ba10365/skills/qiaomu-x-article-publisher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/.gitignore",
+      "sha256": "3eefcc63bb3e5a215e66faa3ea2e58ee2258e43217a68922af62fd57b96f16c5",
+      "source_git_blob_sha": "ab21f05aa15f1eaed8906af3844b8ad85e49a8f4",
+      "source_git_mode": "100644",
+      "bytes": 736
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/CHANGELOG.md",
+      "sha256": "ea93c330858396793a7d75cb7a20435f9e34ce08ba9a719ba639cdb58d10a67b",
+      "source_git_blob_sha": "e2b783a10d3c89c53783d0a4e6b3507283d2ffab",
+      "source_git_mode": "100644",
+      "bytes": 1574
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/LICENSE",
+      "sha256": "bdeb396b387fc1a86b008a367bb69a439a371beeec414cd42f015778f7297d9c",
+      "source_git_blob_sha": "b6695b0595130e9ff7bf8b225614d1497acb1d45",
+      "source_git_mode": "100644",
+      "bytes": 1072
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/README.md",
+      "sha256": "105b960df25c8783402af5f644c5c9f907e0a2f286fce8740c7e3c6204a6583b",
+      "source_git_blob_sha": "9ead58710e0a595ce6c24c098a9849769d5ed19f",
+      "source_git_mode": "100644",
+      "bytes": 4885
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/data/.gitignore",
+      "sha256": "9fa058cb2337f5b85390fa6da5d4004cdd7470129965fcb840bc9b47ce3f1d68",
+      "source_git_blob_sha": "dc104840f9ed1d88aefd15902a31fc4569401cec",
+      "source_git_mode": "100644",
+      "bytes": 701
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/data/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/data/browser_state/.gitkeep",
+      "sha256": "8ce257903f4276d19a733a28e7ef7254b34b4480f694ca2fbca108b330729114",
+      "source_git_blob_sha": "c82aa21d42f3a0166758a32b717e8a9ad65e051c",
+      "source_git_mode": "100644",
+      "bytes": 53
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/metadata.json",
+      "sha256": "18eaef936ac0c6de3128e475e188795b1f67d84754f6db142085baaadc662e4c",
+      "source_git_blob_sha": "e2f22ea7f339538948342bdd2b08ef2acc3523f5",
+      "source_git_mode": "100644",
+      "bytes": 702
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/.gitignore",
+      "sha256": "ab4afe7aa23c6d8d8e91b1c676d6adca76cc28ebfe2e7bbc14ac4194d825ab5c",
+      "source_git_blob_sha": "eadef94b5bfcf0b619dc6a6f8ed9aff75f992b10",
+      "source_git_mode": "100644",
+      "bytes": 392
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/CHANGELOG.md",
+      "sha256": "b2a122179bfa3bd1d36374d0eb9f464a1777d58798ada59db4626c6129658d70",
+      "source_git_blob_sha": "cd390407a1c30024b18b583b88d8b8b67731373b",
+      "source_git_mode": "100644",
+      "bytes": 1505
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/CONTRIBUTING.md",
+      "sha256": "ca36b3a19189f768806b9e02e2d2dd1381708388e46a512a4d4c75c1edba3f3c",
+      "source_git_blob_sha": "40d371acb6a60c3b9ba9a4a7647439c45d813088",
+      "source_git_mode": "100644",
+      "bytes": 2502
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/LICENSE",
+      "sha256": "6d48a0e65735f2672fc914bab66632af172e08eb499e6fc34fb6fadbeab567e4",
+      "source_git_blob_sha": "c1b61e56658396dd7bc3208e8779662132775f6b",
+      "source_git_mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/README.md",
+      "sha256": "5bc11832f7aa281e3b597e9b53b76c350b50adcda62354bf544b976fecab5dd0",
+      "source_git_blob_sha": "99c574114b2838daa7216634754a57ef7b0467fd",
+      "source_git_mode": "100644",
+      "bytes": 3469
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/README_FULL.md",
+      "sha256": "39e95e6d941d684d93514e7bc67f1a4aab4b44c64c5a61c30067a82a97aa7fb3",
+      "source_git_blob_sha": "96e0fca8f7ed00b9870650bc1eaa4bf589ad62c2",
+      "source_git_mode": "100644",
+      "bytes": 5132
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/data/.gitignore",
+      "sha256": "9fa058cb2337f5b85390fa6da5d4004cdd7470129965fcb840bc9b47ce3f1d68",
+      "source_git_blob_sha": "dc104840f9ed1d88aefd15902a31fc4569401cec",
+      "source_git_mode": "100644",
+      "bytes": 701
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/data/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/data/browser_state/.gitkeep",
+      "sha256": "8ce257903f4276d19a733a28e7ef7254b34b4480f694ca2fbca108b330729114",
+      "source_git_blob_sha": "c82aa21d42f3a0166758a32b717e8a9ad65e051c",
+      "source_git_mode": "100644",
+      "bytes": 53
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/metadata.json",
+      "sha256": "18eaef936ac0c6de3128e475e188795b1f67d84754f6db142085baaadc662e4c",
+      "source_git_blob_sha": "e2f22ea7f339538948342bdd2b08ef2acc3523f5",
+      "source_git_mode": "100644",
+      "bytes": 702
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/scripts/auth_manager.py",
+      "sha256": "cedc78cd6ba0f63e6dd93b9e60970c6dcf3500c327707920867b5c1386549f84",
+      "source_git_blob_sha": "92a2280ed1afb65a3e9d1714a8b53dd60d445d9b",
+      "source_git_mode": "100644",
+      "bytes": 9153
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/scripts/copy_to_clipboard.py",
+      "sha256": "9a45a2996179910e09cce619cbb761624ddb87997112ce3c06dad8ae2cacd152",
+      "source_git_blob_sha": "657695732c0cf46dacbaf8026ae40dcf47732227",
+      "source_git_mode": "100644",
+      "bytes": 6185
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/scripts/debug_editor.py",
+      "sha256": "d3159eb5b1e8d91db2087664b4f9c8be69433c826df889c3ee77c51408c594c9",
+      "source_git_blob_sha": "59ac97dacb2e335309bae346b3c3db566c99a84f",
+      "source_git_mode": "100644",
+      "bytes": 5065
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/scripts/debug_page.py",
+      "sha256": "e06216bf005f3963f377f6a658b441bc4554e2a4955a816768649a6fc8d63130",
+      "source_git_blob_sha": "f1501412d76004ab0175b81f2eb83e1f420f855d",
+      "source_git_mode": "100644",
+      "bytes": 2367
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/scripts/parse_markdown.py",
+      "sha256": "155e020caf5cf421028ac751c89c9904a248a9ea8375f513bd9f1dee05d50f3f",
+      "source_git_blob_sha": "0c4a44770b58d14110ecd354c6c954b023a9b22a",
+      "source_git_mode": "100644",
+      "bytes": 17061
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/scripts/publish_article.py",
+      "sha256": "62ec71ad9a0a097f17ead3e56652fa172876ed843e6d1ceaeaae99c216cfbf9b",
+      "source_git_blob_sha": "e2173e1872cf00d08f630531fa634c3497ee2f58",
+      "source_git_mode": "100644",
+      "bytes": 40414
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/qiaomu-x-article-publisher-github/scripts/site_config.py",
+      "sha256": "88c391dd01680a44357fbafed1c2c13321ad8095561e421a6d1826dee0c48e9d",
+      "source_git_blob_sha": "564fc088fa51d2ec2ac9201e568d1dd54a8ce67e",
+      "source_git_mode": "100644",
+      "bytes": 1743
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/scripts/auth_manager.py",
+      "sha256": "cedc78cd6ba0f63e6dd93b9e60970c6dcf3500c327707920867b5c1386549f84",
+      "source_git_blob_sha": "92a2280ed1afb65a3e9d1714a8b53dd60d445d9b",
+      "source_git_mode": "100644",
+      "bytes": 9153
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/scripts/copy_to_clipboard.py",
+      "sha256": "9a45a2996179910e09cce619cbb761624ddb87997112ce3c06dad8ae2cacd152",
+      "source_git_blob_sha": "657695732c0cf46dacbaf8026ae40dcf47732227",
+      "source_git_mode": "100644",
+      "bytes": 6185
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/scripts/debug_editor.py",
+      "sha256": "d3159eb5b1e8d91db2087664b4f9c8be69433c826df889c3ee77c51408c594c9",
+      "source_git_blob_sha": "59ac97dacb2e335309bae346b3c3db566c99a84f",
+      "source_git_mode": "100644",
+      "bytes": 5065
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/scripts/debug_page.py",
+      "sha256": "e06216bf005f3963f377f6a658b441bc4554e2a4955a816768649a6fc8d63130",
+      "source_git_blob_sha": "f1501412d76004ab0175b81f2eb83e1f420f855d",
+      "source_git_mode": "100644",
+      "bytes": 2367
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/scripts/parse_markdown.py",
+      "sha256": "ca5ddb07cea4e8c9e4fe1b0f323509d06233f80585c6c515175ebfbba678c602",
+      "source_git_blob_sha": "02d4e9fe3b2970b9c7ed62d97c01adadf89c847c",
+      "source_git_mode": "100644",
+      "bytes": 22398
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/scripts/publish_article.py",
+      "sha256": "0420e9ba83e01c3d2c2dee79fd5d45d3f59a54cd4686a3db17b160b3ee7130e8",
+      "source_git_blob_sha": "b19ae8ddeb5a81a08dd66c87b5d5c42bd1b3f95f",
+      "source_git_mode": "100644",
+      "bytes": 42100
+    },
+    {
+      "source_path": "skills/qiaomu-x-article-publisher/scripts/site_config.py",
+      "sha256": "88c391dd01680a44357fbafed1c2c13321ad8095561e421a6d1826dee0c48e9d",
+      "source_git_blob_sha": "564fc088fa51d2ec2ac9201e568d1dd54a8ce67e",
+      "source_git_mode": "100644",
+      "bytes": 1743
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

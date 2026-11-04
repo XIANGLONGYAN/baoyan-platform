@@ -1,0 +1,66 @@
+{
+  "id": "ZJU-REAL/Easel@5c12e42e9019d276368130b52385b770749ffa6f:skills/builtin/skill-profile-builder/SKILL.md",
+  "repository": "ZJU-REAL/Easel",
+  "source_url": "https://github.com/ZJU-REAL/Easel/blob/5c12e42e9019d276368130b52385b770749ffa6f/skills/builtin/skill-profile-builder/SKILL.md",
+  "source_path": "skills/builtin/skill-profile-builder/SKILL.md",
+  "source_commit": "5c12e42e9019d276368130b52385b770749ffa6f",
+  "retrieved_at": "2026-11-04T15:31:27.038870+00:00",
+  "source_git_blob_sha": "7872e8cb2c5017fa94b75bf758259b9683a52e47",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 4406,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "skill-profile-builder",
+  "description": "首次使用引导：从社媒链接分析、从零生成账号画像 Profile。收集社媒链接+运营意图，分析已发内容与收藏喜好，生成 6 维 Profile。当用户说 创建画像/第一次用/帮我建个人设/分析我的账号建画像/从链接生成画像 时使用。与 skill-profile-manager 的区别：本 SKILL 专做首次从零分析生成；已有画像的编辑/记忆更新/导出/对比/切换找 profile-manager。",
+  "sha256": "81b8ad627e499f57cfb31dfcb9ca24f7e1a0bc24eb6233fe1c54114205ca55c4",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/builtin/skill-account-diagnosis/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/Easel/5c12e42e9019/skills/builtin/skill-profile-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/builtin/skill-profile-builder/EASEL-META.md",
+      "sha256": "2e4c065f7337ed1379a2ef577c44b7ac2c7bb6eb314dab78641463cf4cd80ec4",
+      "source_git_blob_sha": "ea17425fa7867e51751df3391f44cba36c4fbbbb",
+      "source_git_mode": "100644",
+      "bytes": 814
+    },
+    {
+      "source_path": "skills/builtin/skill-profile-builder/references/onboarding-questions.md",
+      "sha256": "7ee60f2b3ae278943495c18901bb237c8ee4652eb5fb8a5872b4f56a6db88e76",
+      "source_git_blob_sha": "befdcb6bca916fb96aa9745dbfb7a25803c72117",
+      "source_git_mode": "100644",
+      "bytes": 1978
+    },
+    {
+      "source_path": "skills/builtin/skill-profile-builder/references/social-link-analysis.md",
+      "sha256": "ac408b6c682f3e87b96a97a66a0776a502ce397dd8829d1430fb7921778877b3",
+      "source_git_blob_sha": "3f0f4f952caf97890ecb19d471ce24eb60227a9a",
+      "source_git_mode": "100644",
+      "bytes": 1974
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

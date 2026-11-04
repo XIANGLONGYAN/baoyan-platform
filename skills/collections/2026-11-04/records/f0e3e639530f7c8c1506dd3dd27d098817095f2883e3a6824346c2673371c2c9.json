@@ -1,0 +1,711 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-product-qa/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-product-qa/SKILL.md",
+  "source_path": "skills/doubao-product-qa/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:25:26.355247+00:00",
+  "source_git_blob_sha": "368f94d59e6438023297eb6feb654f4991eb7c93",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "doubao-product-qa",
+  "description": "将 PRD、原型、网页、接口、代码、测试记录和多轮上下文转成可追踪的 QA 基线、风险用例、执行证据、Bug 与发布判断。适用于 Web/API/App/小程序测试、回归、热修复、测试方案、Bug 复核和 QA 收口。用户指定 Markdown、Office、豆包文档/表格/PPT 或飞书载体时严格服从；未指定时默认创建与内容匹配的豆包在线载体。纯开发实现、纯排版和无测试目标的数据分析不触发。",
+  "sha256": "db13f3b05b6e997c12a83eb386a0eff1ad0dd857f81e329089a5e590a024c58c",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-product-qa/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-product-qa/agents/openai.yaml",
+      "sha256": "a09b64f0c4127b31be34552f36b7044f1723dc68e236d954eab99ec34c32a2a2",
+      "source_git_blob_sha": "a38f22ff546c39a4b5544026f3508989886fa8fa",
+      "source_git_mode": "100644",
+      "bytes": 329
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/acceptance-checklist-template.md",
+      "sha256": "0ed00c402e8af0876a58fb14b133da6dd0abb8f812c4192cce72841ea8828a6e",
+      "source_git_blob_sha": "9ad93f687cb5dde338d0766f86f08729156e77e0",
+      "source_git_mode": "100644",
+      "bytes": 408
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/pytest/.env.example",
+      "sha256": "4878b28e3f164b84d4ceb138a59ffabba546ecd563dd9fe7f366d95e951b53ca",
+      "source_git_blob_sha": "93b3ad0a4cb2d56ba609ce18f496349e2ec2ed10",
+      "source_git_mode": "100644",
+      "bytes": 137
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/pytest/README.md",
+      "sha256": "e4bfeb371a5061aa2f5960365c6194c8251ddf84736b118a2b4e3e58fb334e0b",
+      "source_git_blob_sha": "3ae5d692b2accedf9ee8b54117427575908316a3",
+      "source_git_mode": "100644",
+      "bytes": 395
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/pytest/conftest.py",
+      "sha256": "63a716f10b4b8907e02ef54430208bb0c4ef011cbbe8a4f79187a15a75235ea5",
+      "source_git_blob_sha": "6426e3ff24843c2745c1ab425397245ac44c82bc",
+      "source_git_mode": "100644",
+      "bytes": 667
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/pytest/pytest.ini",
+      "sha256": "5a644611333e51b255eb8e93afec23b9e83bee2a9005ff2e031a5be6ee2619ad",
+      "source_git_blob_sha": "8c52257e8d713f4341e7ffcf1b1eeabba4466778",
+      "source_git_mode": "100644",
+      "bytes": 150
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/pytest/requirements.txt",
+      "sha256": "2e561e96f0ba5ace6f2132c4b9a7fb673243c3e63b5cf5c4f7758a0029a88e59",
+      "source_git_blob_sha": "49113c5afaacfdbb18b1b83f434ee057d9447dc4",
+      "source_git_mode": "100644",
+      "bytes": 49
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/pytest/tests/test_api_contract.py",
+      "sha256": "b8e3963d46e8acd9c91f502ae2c4b971c03fa45f48d125642b13857ed056e206",
+      "source_git_blob_sha": "c6327b039b80b3645aa137508aa9087fb4f06b0e",
+      "source_git_mode": "100644",
+      "bytes": 2922
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/restassured/.env.example",
+      "sha256": "08248758297ee50d0e9783abc1c71a645f078f1b5d0a31c38e9d40361a5c1f4d",
+      "source_git_blob_sha": "838c86d5681c0f81fb1691711882c8267d10a7e0",
+      "source_git_mode": "100644",
+      "bytes": 121
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/restassured/README.md",
+      "sha256": "13199171e6ade04dfe0411e8272b80d0bc0c0e67e4d64daa81819a4b50a1b97d",
+      "source_git_blob_sha": "807d8ca990b18c7fc526e40540feaaf529dbad9d",
+      "source_git_mode": "100644",
+      "bytes": 204
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/restassured/pom.xml",
+      "sha256": "337eaf3c76ca583c23ce38ac42efad8f646dc6320890540a8f56d8a7509ccb08",
+      "source_git_blob_sha": "2a634126ce4a2ac49fa32ee930ac19714d9e7485",
+      "source_git_mode": "100644",
+      "bytes": 1632
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/restassured/src/test/java/qa/generated/ApiContractTest.java",
+      "sha256": "f83ed6a7e48a22abfab2c6883ef5299213809764243a94bdf49655fe1d62824d",
+      "source_git_blob_sha": "dd7567d377793f2e21690824713aa4c0a7581e65",
+      "source_git_mode": "100644",
+      "bytes": 4484
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/supertest/.env.example",
+      "sha256": "08248758297ee50d0e9783abc1c71a645f078f1b5d0a31c38e9d40361a5c1f4d",
+      "source_git_blob_sha": "838c86d5681c0f81fb1691711882c8267d10a7e0",
+      "source_git_mode": "100644",
+      "bytes": 121
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/supertest/README.md",
+      "sha256": "fd1e2f37e91cfc723fb0ea5bf1493e761a1eaaa21a4af1c35d8b05b92e2f8de0",
+      "source_git_blob_sha": "0388f5f66b7f6b049661abd5de95070f82ccf5fa",
+      "source_git_mode": "100644",
+      "bytes": 227
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/supertest/package.json",
+      "sha256": "f32e9cffb3c0b544d16330b43483ab1f83109f782b3741dce5bf89ed43f30907",
+      "source_git_blob_sha": "c5479ae17291afeeee440feffcde73d38cfc7a8e",
+      "source_git_mode": "100644",
+      "bytes": 292
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/api-starters/supertest/test/api-contract.test.js",
+      "sha256": "15061bc3d4753c9a69894b1c4e7b9f9b07eb4c9dc6b2b8acd391a493460740aa",
+      "source_git_blob_sha": "092b2165828845c158fd5431117d0ab9f9a3d40d",
+      "source_git_mode": "100644",
+      "bytes": 2783
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/bug-report-template.md",
+      "sha256": "85e3a9b462b89b210f4ae157bba70fdd247710b99e42e962b3a8f6cb56c9f7e5",
+      "source_git_blob_sha": "fc0aab153993d3d13c6b22abea9f6713ecaa6283",
+      "source_git_mode": "100644",
+      "bytes": 846
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/change-impact-mapping-template.json",
+      "sha256": "988abfb28fc67ebad9cdf07aad8b22efa709667e1bd4e079ed9d73e9347b4c58",
+      "source_git_blob_sha": "6716a3ddf9d85a0c7b8be58c0fc94d1a7be01bc0",
+      "source_git_mode": "100644",
+      "bytes": 587
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/device-matrix-template.json",
+      "sha256": "0baa326b40eaa2961eb00ac405a6e29735a2188f3a617ee681ab212bd8d14f79",
+      "source_git_blob_sha": "901ab52f673b9f009d936789bc2cb4821b48f0b6",
+      "source_git_mode": "100644",
+      "bytes": 40
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/hotfix-test-template.md",
+      "sha256": "31e55b5867fbc08543ee779144ed49a04489c6eb4fe39f55b7d0a18f4fe5c907",
+      "source_git_blob_sha": "ac773e1e26b33945f1e1811aec65e9f5e2cc89be",
+      "source_git_mode": "100644",
+      "bytes": 708
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/k6-starter/README.md",
+      "sha256": "f6365992cc2060b080f21e0c9982da2033bb91cfbb763f5b353d09a3de2c236a",
+      "source_git_blob_sha": "b168f4f24f68238d94b9d701a45840e895076693",
+      "source_git_mode": "100644",
+      "bytes": 915
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/k6-starter/config/environment.js",
+      "sha256": "d63fe043c5aff558b7e666fa5e5c84317d6b695abf0f2934de6ad0261d6e024e",
+      "source_git_blob_sha": "029ebef5aa1b8676eb671906bc105a70f380a050",
+      "source_git_mode": "100644",
+      "bytes": 566
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/k6-starter/config/scenarios.js",
+      "sha256": "7bf2650e01bfb126b753873913dc3363fa0c963588d0799d68d2e0e53fce8e83",
+      "source_git_blob_sha": "698209f9e822d4dc4c8044cd954c225024d9665e",
+      "source_git_mode": "100644",
+      "bytes": 1514
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/k6-starter/config/thresholds.js",
+      "sha256": "3ddce0087350bcc6cad11aff276e132dc61aaecd9372a00b531830261db77d91",
+      "source_git_blob_sha": "1bf95ebf24d00b281de9dd523956f0b3cb38ac51",
+      "source_git_mode": "100644",
+      "bytes": 541
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/k6-starter/flows/api-flow.js",
+      "sha256": "2d4299686c343ccc08e73d3a885e95a64cc5e3cf49f6c23efb8146d02e67772a",
+      "source_git_blob_sha": "fb0e45291af3612be2460c8556993959242a2b8e",
+      "source_git_mode": "100644",
+      "bytes": 1106
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/k6-starter/package.json",
+      "sha256": "c26e00dfe13b2f206986fef928d257dd0b376f9f7ce4c4d5cc0cd5070ae865be",
+      "source_git_blob_sha": "4844b2ebd56f5543e0bf6d0cfce0ab2a3757f802",
+      "source_git_mode": "100644",
+      "bytes": 73
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/k6-starter/run.js",
+      "sha256": "536d7d64beecfb11fa56ca27d8d25df21fea83d7a61f79dfd75841a0c5cba8e1",
+      "source_git_blob_sha": "9ad827b86b991ddeaf664a88f656e6366b28dfe5",
+      "source_git_mode": "100644",
+      "bytes": 894
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/k6-starter/utils/summary.js",
+      "sha256": "aa87d198f23224a72170092a1646a8a9cd9e06617dc940bb92a3e0d4028a9fa1",
+      "source_git_blob_sha": "5fba8c65c988535b59ae65ded48aaf5e0971af32",
+      "source_git_mode": "100644",
+      "bytes": 1542
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-examples/README.md",
+      "sha256": "58aabd692a80b87e6096964426c0d0dd029c227c4df7d58db45778a2a0055447",
+      "source_git_blob_sha": "3c9852b4ceb3de4dd1050b0cf6508c065c2e96b3",
+      "source_git_mode": "100644",
+      "bytes": 887
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-examples/android/DashboardToCartTest.java",
+      "sha256": "1d341e2b5eea013e44d8b0af3e84cbf9b2c0fa76b81d8c4bb4e475ffd6287ead",
+      "source_git_blob_sha": "1c4c2d1e3ef6b0399e21b482fe75d228db5103d6",
+      "source_git_mode": "100644",
+      "bytes": 1618
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-examples/ios/ProductToCartUITests.swift",
+      "sha256": "dcdbde3e5d8b09ec94f3f580091c32ca3de602df2fd7029c173e1f2f7c52b4ac",
+      "source_git_blob_sha": "2685437b05da9e89114d91f3827653f17362e63f",
+      "source_git_mode": "100644",
+      "bytes": 873
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-starter/appium-preflight.cjs",
+      "sha256": "95e63e12c85d9c854c4ceaf664330d005a0aaadcb1e620b408c1356f529a9d22",
+      "source_git_blob_sha": "0fdc70683c19bdda960866d6b9eab5595a208c18",
+      "source_git_mode": "100644",
+      "bytes": 5185
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-starter/appium-smoke.cjs",
+      "sha256": "ec30c076b459098ea7b44e5340f5644275b61f003352a55002c619feb474e71d",
+      "source_git_blob_sha": "81416654c205e8c3857cead5254830d88681495c",
+      "source_git_mode": "100644",
+      "bytes": 4136
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-starter/business-flow.cjs",
+      "sha256": "59521b53b4ab95ed399da9033375480048794dcd1930c2c35ffb5884f40bdb92",
+      "source_git_blob_sha": "04210bb1f1bcc162a3deaef7571c5a0670e9fe77",
+      "source_git_mode": "100644",
+      "bytes": 5657
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-starter/fallline-analysis-flow.cjs",
+      "sha256": "4146e7566d8ecf59a5f69abc2d1236645259ca87ab5ed0af5597cca6a2228a83",
+      "source_git_blob_sha": "a5217bd27b44c0913502c28e53a6521d58a36eab",
+      "source_git_mode": "100644",
+      "bytes": 11296
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-starter/miniprogram-smoke.cjs",
+      "sha256": "b4ca840edbf2ff7b524a9ff5bf877cf9c4bf2734c684b1898946cc0acc858d28",
+      "source_git_blob_sha": "2edb183b6909c96067f80f30baae39bf9a1e0509",
+      "source_git_mode": "100644",
+      "bytes": 2211
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-starter/package-lock.json",
+      "sha256": "2eba71f30a85e8952c86c1303d19d24b87135f153baad87e023503421f7d317e",
+      "source_git_blob_sha": "5d5659d471de3c6e48de9d42f05e98a51390d7f3",
+      "source_git_mode": "100644",
+      "bytes": 275096
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-starter/package.json",
+      "sha256": "4c87298244be48dec1f4f81c5c5856134ab6ad9bc7017c11d634fa56d9bceef1",
+      "source_git_blob_sha": "5100bcf06aa4aec4a63217b9bd9295aecfbd6282",
+      "source_git_mode": "100644",
+      "bytes": 656
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/mobile-starter/run-with-appium.cjs",
+      "sha256": "7b6deb01e80e92284b54f4e7bd1ebae7f715d441420488e12209bbbbd77ea231",
+      "source_git_blob_sha": "f1115296f329d7bca91f0e51882664d17a336ca5",
+      "source_git_mode": "100644",
+      "bytes": 4366
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/qa-run.schema.json",
+      "sha256": "991f3c2a3702863b740b0d4c133e1c9428d7ab42742024c5d66be8b51a985990",
+      "source_git_blob_sha": "6013d31a578deaf91e4a0e84016446b775000ec8",
+      "source_git_mode": "100644",
+      "bytes": 14309
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/risks-template.md",
+      "sha256": "c0849f5111faa2ce0f83a3d8bdcfd0ea77ab83f86ed255c88258f6454e578d95",
+      "source_git_blob_sha": "7ced7cb26a2a3bb773f4d7a5d8b681f7b46eaec6",
+      "source_git_mode": "100644",
+      "bytes": 307
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/test-cases-template.csv",
+      "sha256": "c4adeeb9aa10643ddafe8b2be9776dab09622835a8c4d03b5f5b217dd163be6c",
+      "source_git_blob_sha": "55f35decbe957274e3c10382b5dcc2fa47c6c8ab",
+      "source_git_mode": "100644",
+      "bytes": 233
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/test-plan-template.md",
+      "sha256": "cdb8c4b3f976359045bb6f783fb75192188b52cd84e0087849da055ef20f6d8c",
+      "source_git_blob_sha": "57c4bf6e6223e196f9e01be3a563e54b062661ef",
+      "source_git_mode": "100644",
+      "bytes": 350
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/test-report-template.md",
+      "sha256": "a42f98b456da02bb6385cf5aade751c4482815e3402f7f2b923beb075c672916",
+      "source_git_blob_sha": "003f3599772ecaecdf79b1b18daf48e4bec23fc1",
+      "source_git_mode": "100644",
+      "bytes": 1136
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/traceability-template.csv",
+      "sha256": "f8f2dca8f3e8fc677db862b6a481461027fd7ac44b2d3cfb50ec3d1369c8993d",
+      "source_git_blob_sha": "71227c6c1803bd584a3075f86a9dcdd9f3e1a0c0",
+      "source_git_mode": "100644",
+      "bytes": 135
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/web-a11y-starter/README.md",
+      "sha256": "820922128d1917799dcf54db7d6839aaf3711f10efe3627ab0b433ae2cc801f1",
+      "source_git_blob_sha": "d8f06c5222c3beeec767665b51f51932525a68fd",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/web-a11y-starter/a11y-allowlist.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "source_git_blob_sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "source_git_mode": "100644",
+      "bytes": 3
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/web-a11y-starter/package.json",
+      "sha256": "a52c53798bae99ba7f8e2af94d775342a0296b0e1428c3bfed94d7a44377a84d",
+      "source_git_blob_sha": "891c046a7e7c779bc3fdcd9b9bbace2381e8fd2b",
+      "source_git_mode": "100644",
+      "bytes": 341
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/web-a11y-starter/playwright.config.ts",
+      "sha256": "4820356c2003a9ab5000888245c7e56bafa5a9e47c85300745a21b3742672d61",
+      "source_git_blob_sha": "979176fffd8fe79a63367e472d5c3aae76fac2c0",
+      "source_git_mode": "100644",
+      "bytes": 481
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/web-a11y-starter/tests/a11y.spec.ts",
+      "sha256": "0a4240f702174a19f4a469fa6f667eeba0894d3fa4dc880342f20010c21d1b8a",
+      "source_git_blob_sha": "c864c774750241d82d6be4d0d55f207c4b3d119c",
+      "source_git_mode": "100644",
+      "bytes": 3824
+    },
+    {
+      "source_path": "skills/doubao-product-qa/assets/web-session-config-template.json",
+      "sha256": "76b3f2baee41482aac46c7092925b000d1c2dec74017e9e0015d6cf876b6e668",
+      "source_git_blob_sha": "986cf485d029b4f97577306d781c77ed6ce84913",
+      "source_git_mode": "100644",
+      "bytes": 467
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/api-automation.md",
+      "sha256": "749d826ca31e056e61dfc67b4fe1feb9f9ef7cd4e345be20afaac01bfb8f0120",
+      "source_git_blob_sha": "4e834102dd3989b732ae26385202526b1b4a163d",
+      "source_git_mode": "100644",
+      "bytes": 5455
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/beginner-onboarding.md",
+      "sha256": "f50360755589d18aca2d11f4e931c34c1c47fabd6d3043817b1437207b394702",
+      "source_git_blob_sha": "dc0f87e0c35a2df918742032e0481a06bb3eeb01",
+      "source_git_mode": "100644",
+      "bytes": 14349
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/bug-analysis.md",
+      "sha256": "af09652b04eaf9344eb54e7ce1eef1e5e00e23a698f01dfa6c8716003329dd43",
+      "source_git_blob_sha": "47bd87b52c838af5845d8fdd4bdefaa3c3ab25df",
+      "source_git_mode": "100644",
+      "bytes": 7657
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/coverage-model.md",
+      "sha256": "beb6f80471ac7ff0251687d6f160a574f294981cb242231b78f4b5eaf32d2904",
+      "source_git_blob_sha": "929633cfeb05676d80bbc1453ab5c8ec0e1ffd97",
+      "source_git_mode": "100644",
+      "bytes": 9421
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/deliverables.md",
+      "sha256": "0d62d502212ede3a63372b597f5f0f82fb1dc8ca0fdcf87edcc1a16a850ea0af",
+      "source_git_blob_sha": "2b5fa5cdd1c05b632d8af90f49502d9a0b9341bc",
+      "source_git_mode": "100644",
+      "bytes": 15814
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/device-lab.md",
+      "sha256": "90bff524af6945e479b46812f5042917e01c09e6e5db46a7d9bdced4141f6393",
+      "source_git_blob_sha": "1607aac45dffb2254819709a9c5e5478928d8d4f",
+      "source_git_mode": "100644",
+      "bytes": 4186
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/gate-policy.md",
+      "sha256": "7bfda773aa61bf1ea25d65ccda0538b6b1c7df14efce62b1a70559eba17bdc6e",
+      "source_git_blob_sha": "9a4107216450698b34d4252772a927fde21143c0",
+      "source_git_mode": "100644",
+      "bytes": 3489
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/lark-delivery.md",
+      "sha256": "c1890e6b2d8610582070cd812b8c9b91fe4788d546f371b480aba33624c293e7",
+      "source_git_blob_sha": "640a64552de350a23ad6a531c1da512649b6c18e",
+      "source_git_mode": "100644",
+      "bytes": 8454
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/miniprogram-automation.md",
+      "sha256": "89dcea160d3664a9ce498772dea81aeda9bc294923ce19e3fa98745dc2cfd4cb",
+      "source_git_blob_sha": "564731252c99c606ef71315ccb13ee93326de418",
+      "source_git_mode": "100644",
+      "bytes": 7029
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/mobile-automation.md",
+      "sha256": "ad917e27684dabe7ccab8a0fc8d77c7ba55d070d5394d3ce282edad9b3534a4a",
+      "source_git_blob_sha": "c9dc069b1aeef0ea752a73e58044fa9eacabfa02",
+      "source_git_mode": "100644",
+      "bytes": 14508
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/multi-round-control.md",
+      "sha256": "0f1c9a441dd3540db2213e04fa0896cb3b8919495249d24dd1ffeffab455a958",
+      "source_git_blob_sha": "745354e8879d8f5f0b13e860e0ea6caa8d365297",
+      "source_git_mode": "100644",
+      "bytes": 4926
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/platform-compatibility.md",
+      "sha256": "0115aa838348166ae3f0ad80af9cb2020ef9a083ccae7228ba685c20ae95c4f4",
+      "source_git_blob_sha": "66b2758a573ff18ffdb97e39ec4c7f9fa033cd62",
+      "source_git_mode": "100644",
+      "bytes": 5827
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/platform-routing.md",
+      "sha256": "fbac94198152f0868c2af8c027466932add643fb5ebd9bb8c687b8df4c82b247",
+      "source_git_blob_sha": "de36616b04e653e3d6f9716cb38f4209b9163f75",
+      "source_git_mode": "100644",
+      "bytes": 3452
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/qa-gold-regressions.md",
+      "sha256": "8fabc644990a39d33966b62dcb3a9a4cc0b4258ac75ef8b2f6b295da12253377",
+      "source_git_blob_sha": "13c3e806203f42f15c02af98bb3c1df1a9b5113f",
+      "source_git_mode": "100644",
+      "bytes": 6061
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/qa-output-craft.md",
+      "sha256": "b055178d361eec9504ca237cd7f4c3d91de7119ce33dc6cc0869c832e5ee8f34",
+      "source_git_blob_sha": "2788d2718aca86ae9a041e16f3a9cdb9c637800f",
+      "source_git_mode": "100644",
+      "bytes": 18322
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/report-shapes.md",
+      "sha256": "067c4db03575f0570a8fd740582f54b378b46daab604e4625ac7a44e7ba8db98",
+      "source_git_blob_sha": "c40687c78fdb780ace57751bad23679599bbafbf",
+      "source_git_mode": "100644",
+      "bytes": 3377
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/request-delivery-contract.md",
+      "sha256": "8f19e2f5f32aac640dab28e8deb7618d4b312c3482b7e8b9024bf273700f5839",
+      "source_git_blob_sha": "109d5d39bbcb2c136376a832631b885c8adc1260",
+      "source_git_mode": "100644",
+      "bytes": 5825
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/risk-closure.md",
+      "sha256": "42950b5e5e357e2384821c4c1a4b7a51b829c4233ae946f784fe28d6ff2012f3",
+      "source_git_blob_sha": "76cf660d5374f294dc9756d8d4d0f2d9230418ce",
+      "source_git_mode": "100644",
+      "bytes": 6783
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/web-automation.md",
+      "sha256": "1cb172bd95f546d35e71323afdfd4bfd561d13feba32a19a1cd1fcf2c5f731ca",
+      "source_git_blob_sha": "6f99ceafdf1256cfd7b1db9ac3e3dfca95076833",
+      "source_git_mode": "100644",
+      "bytes": 9631
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/web-quality.md",
+      "sha256": "ee37e193c37d0fdb1e2a12616b1e700f50a46ed418428508fbdf3f433027de9a",
+      "source_git_blob_sha": "840d82fdb964f939e6e72abd133cac4a38f864c6",
+      "source_git_mode": "100644",
+      "bytes": 6047
+    },
+    {
+      "source_path": "skills/doubao-product-qa/references/web-runtime.md",
+      "sha256": "1e209ed1fc9aaf4f3b0d27f33927f5936cea3a8240e41f4665f95c1496442d2b",
+      "source_git_blob_sha": "cdcceafd3e6342a7713a271928022da720b50eb4",
+      "source_git_mode": "100644",
+      "bytes": 4644
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/analyze_change_impact.py",
+      "sha256": "24f249b12789f052e16b290d6ed13ad6c7db8bf688eeb5e2beb2b9a049547222",
+      "source_git_blob_sha": "5a8d8f8aff616380f5fa82020d804e1e57ced246",
+      "source_git_mode": "100644",
+      "bytes": 6202
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/collect_mobile_evidence.py",
+      "sha256": "4da5bd1361ce230c0acd9a4c925c358c181fd225df983430401a603508c23173",
+      "source_git_blob_sha": "41f481710741a67a30b05c178e11956e18f96aaa",
+      "source_git_mode": "100644",
+      "bytes": 10377
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/detect_host_environment.py",
+      "sha256": "353931a9f9c76217681a5005723dd90f723005f8f0c0dfa3f642195c38571060",
+      "source_git_blob_sha": "1d291d4611c6b9ca6724888f5f7b075b84186397",
+      "source_git_mode": "100644",
+      "bytes": 5639
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/detect_test_targets.py",
+      "sha256": "0f1810593b4595efa31fbad95e48f3c36453b6e75d6613c112150dbbe1acd037",
+      "source_git_blob_sha": "72e4453a5b3055a6850dda6ea07d866b4a38f6f6",
+      "source_git_mode": "100644",
+      "bytes": 13045
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/gate_policy.py",
+      "sha256": "697ff28350773d0f086e1dff67386a370a071bd3cbe3a20225d2880f61849ece",
+      "source_git_blob_sha": "e968676a55ddece16f87f80194287aca83c09bf9",
+      "source_git_mode": "100644",
+      "bytes": 12964
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/generate_api_manifest.py",
+      "sha256": "9e1dfe8870f71d7d3d82c2d5cbaea138f00125b5b58ef69ca5705d4e5dbe0851",
+      "source_git_blob_sha": "6bf26d93f30c7f5fc5b24302bfc18ddf3664edf4",
+      "source_git_mode": "100644",
+      "bytes": 13987
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/import_manual_results.py",
+      "sha256": "d2ef6f0f4e220b5a741619c88daba5873c3f775a12023e29cbcb44160629b2c1",
+      "source_git_blob_sha": "7d0ee50d25179c500b2e1a353ded7005b525adda",
+      "source_git_mode": "100644",
+      "bytes": 17320
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/init_qa_run.py",
+      "sha256": "16a5a9b98db2f14aaf977d42254ff10f523dd6262ef96f150c55cf39819fa26b",
+      "source_git_blob_sha": "8c1b79b991babd26663e09dc3ae2c8dee456b51a",
+      "source_git_mode": "100644",
+      "bytes": 9972
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/inspect_api_project.py",
+      "sha256": "a62d2cb3b11374c78fd60e87876815baccf37ecfac39178f9fa6da5e508a4ab4",
+      "source_git_blob_sha": "3c21bed81cc2bbcbb4fec4700bfb201df4a9d3e5",
+      "source_git_mode": "100644",
+      "bytes": 5390
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/inspect_web_project.py",
+      "sha256": "74e78c101f84eb7a982545c7bf48fd71ab03caec96a13b36981bfdd9cfd61e92",
+      "source_git_blob_sha": "e5fac46be4a768655cc9d3b9efed07522ba3fdbf",
+      "source_git_mode": "100644",
+      "bytes": 8689
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/platform_process.py",
+      "sha256": "8af6710df4cc5081b633fef1a2001793c9c5798e9a721f010504123b7735971d",
+      "source_git_blob_sha": "3d78473685c6a10545b5897e835ea8844a75ddb4",
+      "source_git_mode": "100644",
+      "bytes": 3092
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/qa_deliver.py",
+      "sha256": "a0f4574d1bdeb52e7b9b0fa36fa3c59d64562826ade63f2edb40247a0bf423fa",
+      "source_git_blob_sha": "deab4c0380a2b8092d15e7f71b2c893226a9152c",
+      "source_git_mode": "100644",
+      "bytes": 15462
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/qa_flow.py",
+      "sha256": "b491e9dcb9cbab716164acb560cc3099e7bf040ea398138b754ef8af32841636",
+      "source_git_blob_sha": "3c0265da8ff36c43c5f1f6363fd467f2dc3c8cfe",
+      "source_git_mode": "100644",
+      "bytes": 38241
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/qa_gate.py",
+      "sha256": "177162597ccd5c13c8d821ca50fd46251541e361c6b3c0d5466d27806aa0ff5e",
+      "source_git_blob_sha": "3991891a136822b33bf8c35820e4f3419fa5b648",
+      "source_git_mode": "100644",
+      "bytes": 15640
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/qa_publish.py",
+      "sha256": "b8c2a7de5e91c4811d2e9ef60bc871d224638045c9fec3718f55c28b39f94f0f",
+      "source_git_blob_sha": "e09ebd410d77d0b6e335e5fe1c81060c356f71c0",
+      "source_git_mode": "100644",
+      "bytes": 13682
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/qa_run_common.py",
+      "sha256": "c430e73861582114d36b73ac44d4a6a8028e6cce750038d9102380caab4b8f9d",
+      "source_git_blob_sha": "c904d66c11b6871a08994ae398904b071e8d4fe4",
+      "source_git_mode": "100644",
+      "bytes": 72076
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/render_qa_artifacts.py",
+      "sha256": "b314c10edf053bdaa0f26973281e2ef3015ef7874160423692acb21f83c7ffca",
+      "source_git_blob_sha": "bc34a0b32623abaddf5c0bc19aacdaba78616cb6",
+      "source_git_mode": "100644",
+      "bytes": 41436
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/report_shape.py",
+      "sha256": "72272bd804877ead14af0809f72c23a76cfea69546a8d1bfee60e862d2b734f8",
+      "source_git_blob_sha": "d409509c2df4a5c3b40066202952b8ebf42dc02f",
+      "source_git_mode": "100644",
+      "bytes": 11468
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/run_device_matrix.py",
+      "sha256": "1918ee6f704974adbdbf40db29eeefbd0a15d13cdde8180d1adc7cec186caf9e",
+      "source_git_blob_sha": "bbddc0e4c044970d40bd19c7472ec19df76e403c",
+      "source_git_mode": "100644",
+      "bytes": 11864
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/run_web_session.py",
+      "sha256": "5285a24b8722814b2376d7fe9e57e07d2824631c506f78f7e2501b0ef5c88c5e",
+      "source_git_blob_sha": "4cf7baa9ed964728431567057fd668a91bc2f9ff",
+      "source_git_mode": "100644",
+      "bytes": 14265
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/scaffold_api_tests.py",
+      "sha256": "f05112121225bc901860f3b41f334b7111f82e8593828f762cdf9db6dc518991",
+      "source_git_blob_sha": "e1a283c6e83bfeeb52d90a287faac46a0ca3c329",
+      "source_git_mode": "100644",
+      "bytes": 3009
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/validate_qa_artifacts.py",
+      "sha256": "99a1a381b2abadaf2496d7606b22ca4c13baf76aeeedf0e3e0abc0e3230361eb",
+      "source_git_blob_sha": "6858c06bf91cb5812cf24ed82926b47ebb669885",
+      "source_git_mode": "100644",
+      "bytes": 26275
+    },
+    {
+      "source_path": "skills/doubao-product-qa/scripts/validate_qa_run.py",
+      "sha256": "60650a00d386d34db6ff86005c998c45225f5e6fea69d40ba476f64b72f2efb6",
+      "source_git_blob_sha": "9b2286920a8d0e3e624cf69aedcfef7cd06347df",
+      "source_git_mode": "100644",
+      "bytes": 2098
+    },
+    {
+      "source_path": "skills/doubao-product-qa/tests/test_skill_regressions.py",
+      "sha256": "0cee88c821a35bb6b48fc8b292cc77d9561c756a4be528fb28a60bb428749e3e",
+      "source_git_blob_sha": "cc057b41173cb7a41d7f187a8b639de9417d1707",
+      "source_git_mode": "100644",
+      "bytes": 49526
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

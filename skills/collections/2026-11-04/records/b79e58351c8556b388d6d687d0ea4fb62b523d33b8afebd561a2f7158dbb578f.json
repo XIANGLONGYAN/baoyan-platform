@@ -1,0 +1,52 @@
+{
+  "id": "TriliumNext/Trilium@cc50d177917f0f0acebd476ef01ffe6719220768:.claude/skills/translating-locales/SKILL.md",
+  "repository": "TriliumNext/Trilium",
+  "source_url": "https://github.com/TriliumNext/Trilium/blob/cc50d177917f0f0acebd476ef01ffe6719220768/.claude/skills/translating-locales/SKILL.md",
+  "source_path": ".claude/skills/translating-locales/SKILL.md",
+  "source_commit": "cc50d177917f0f0acebd476ef01ffe6719220768",
+  "retrieved_at": "2026-11-04T16:29:36.696624+00:00",
+  "source_git_blob_sha": "6c60d8d55367d2dbbe42e7f971c4830c704ce72a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 38699,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "translating-locales",
+  "description": "Use when filling in or improving a lagging UI translation locale in Trilium (e.g. \"Romanian is behind\", \"bring <locale> to 100% coverage\", \"translate the missing strings\"). Covers measuring the gap vs English, drafting translations that preserve i18next placeholders, merging without diff churn, locale grammar rules (Romanian plurals/gender), the source-side pluralization workflow, how Weblate sync actually works (merging is picked up), and validation. Includes locale.mjs — don't hand-roll a JSON walker.",
+  "sha256": "1d5a1b8507282abad2603958ba6eaa1f940e60914b1395d9dcc9a93095c21bd2",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TriliumNext/Trilium/cc50d177917f/.claude/skills/translating-locales/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/translating-locales/locale.mjs",
+      "sha256": "15bbcba0174c193836cca1c07d0b40e462b8c3a15c5472624743995896883020",
+      "source_git_blob_sha": "fd9cc1787ee512e2a978ddb2e7b686aa8ebcebaa",
+      "source_git_mode": "100644",
+      "bytes": 13025
+    },
+    {
+      "source_path": ".claude/skills/translating-locales/romanian.md",
+      "sha256": "9890c280a037fa01a5b7312c373aa4a50d35790e77eb83f1b77371ea2f044e0f",
+      "source_git_blob_sha": "5848c5126ca4e4899bd3d2c2423fd9265981a77d",
+      "source_git_mode": "100644",
+      "bytes": 5166
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

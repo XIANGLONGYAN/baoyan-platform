@@ -1,24 +1,24 @@
 # 当前项目状态与下一步
 
-更新：2026-11-04（Asia/Shanghai）。当前事实以本页、Git和实际服务检查为准；产品决策见[product-context](product-context.md)，规则见[AGENTS](../AGENTS.md)。旧阶段细节保留于Git历史。
+更新：2026-11-05（Asia/Shanghai）。当前事实以本页、Git和实际服务检查为准；产品决策见[product-context](product-context.md)，规则见[AGENTS](../AGENTS.md)。旧阶段细节保留于Git历史。
 
-## 当前活跃Goal：今晚广泛收集现成Skill（2026-11-04晚，Asia/Shanghai）
+## 当前活跃Goal：11月4日晚→11月5日持续收集现成Skill
 
-create_goal状态active，未设token预算，目标见[skill-collection-goal](skill-collection-goal.md)。用户只收现成SKILL.md（含可映射国内保研的通用能力），重复先保留；本轮不开发应用、不执行第三方脚本、不改线上服务。分支research/skills-collection-20261104，工作目录/Users/yanxianglong/Desktop/保研agent/baoyan-platform。
+Goal保持active、未设token预算；目标见[skill-collection-goal](skill-collection-goal.md)。只收现成SKILL.md（含可映射国内保研的通用能力），原始同名/fork/来源/版本保留，后续再去重。本轮没有应用开发、第三方脚本执行或线上服务变更。分支research/skills-collection-20261104。
 
-本轮已从17个种子展开，完成50组skills.sh CLI查询、25次SkillsMP公开API查询、8组Gitee仓库查询，以及公开网页/市场来源核对。检索命中不是原文收集量。市场首轮产生1502个仓库候选，GitHub批量核对来源头信息已完成，采集队列仍在运行；SkillsMP另有350个仓库线索待处理（与已有来源有交叠，发现记录保留）。
+已执行初轮50组、扩展1的24组、扩展2的28组skills.sh查询，25个SkillsMP匿名API页、8组Gitee查询、20组GitHub公开代码查询及分页、7个保研相关父仓库的15个公开fork枚举。仍有大量新增来源需要处理，不能按数量标完成。草稿PR #13已attach且保持draft，资料未合并main。
 
-截至2026-11-04T14:35:23.239820+00:00检查点，记录2952项，保存1895份原文候选（含33项引用资源部分缺失），仅元数据1041项，获取失败16项。相同内容来源分组331组，来源与文件未去重。通用项的适用映射仍为初步标记，不能把全部候选说成已验证适用，更不能视为产品接入。统计随采集增长，实时以逐条文件和重新生成的summary为准。
+当前采用单一执行队列remaining-all-sources-v3.json：7226次来源/版本任务发生记录归入7068个执行任务，保留所有发现来源和不同仓库/路径/版本资料，只避免重复HTTP请求，不做语义去重。已取得原文从未删除。旧多进程采集器已验证身份后终结（工具句柄返回143）并升级，原因及PID记录在operator-actions；不是因观察超时而重启。
 
-原始资料、来源/许可/依赖、查询、缺口与索引位于[夜间集合](../skills/collections/2026-11-04/README.md)。自有收集工具在skills/collection-tools；原始外部脚本只下载不执行，无付费模型调用。Python独立CA缺失曾导致原文获取失败，已切换使用正常校验证书的系统curl并重试；没有关闭TLS校验。已核对一批本地SHA256与Git blob摘要；全量资源/相关性和两轮扩展仍未完成。
+关键修正：包装目录English或application等词不代表Skill用途，改按实际单元名和说明归类；语料库源码只作资料，不触发里面的工具/审批/系统指令。已取得但用途未定的原文仍保留。低星/低安装量不作为淘汰条件。规范允许SKILL.md用标准许可名直接声明许可，已保留该证据恢复一批无独立LICENSE的明确许可项；未知许可仍仅元数据。
 
-采集过程可恢复记录见skills/collections/2026-11-04/progress.json。恢复时先核对工具句柄4020（market）、14162（web）、95011（公开保研代码搜索的固定版本）是否仍活跃；日志在忽略的var/research/2026-11-04。其他种子、初轮市场查询、头信息预取、Gitee、SkillsMP、额外网页来源任务已终结；不要因日志静止或旧PID文件就重复启动活任务。若句柄已终结，再按原文/记录/缓存恢复失败或未处理项。
+6个实际截断的大目录已用bare、blob:none、无检出的公共Git元数据恢复完整清单，最大的目录超过180万项；已固定源版本并记录tree-recovery。不能只用API返回前一段或目录词命中就说查全。只读取Git对象，未运行第三方代码。源码原文和必要资源保存在collections源目录，Git元数据/下载缓存在忽略的var内。
 
-[草稿PR #13](https://github.com/XIANGLONGYAN/baoyan-platform/pull/13)已创建并attach，研究资料留在该分支，未合并main。第一批暂存审计3150条记录中1975份Skill原文、4331个引用资源与原始Git blob一致，审计结果在STAGED-AUDIT.json；这不是全量适用性/资源完备性验收。
+恢复时先轮询实际活句柄：66139为单队列采集（var/research/2026-11-04/all-sources-v3-live.log）。70732（大目录Git恢复）、6127（离线用途标记刷新）、84649（fork补收）已终结。此前4020/14162/95011/63337/98084/47901/89815/80234/68507/40099等旧采集任务均已终结，不能再当活任务或另起重复全量任务。以progress.json和实际工具/进程重新核对为准。
 
-首轮关键词扩展24组查询已执行完，新的来源尚待建队和处理；GitHub直接代码搜索修正legacy不支持的is:public写法后取得100条明确public的结果，已保留观察到的版本并启动61个仓库/版本任务。100条是当前分页范围，不是全部结果。还须补精确requested_paths及截断树展开，避免仅靠目录词匹配漏项。
+可读索引INDEX.csv、JSONL、报告检查点和覆盖表在[夜间集合](../skills/collections/2026-11-04/README.md)。最新数量看REPORT-CHECKPOINT与逐条记录；远端PR会滞后本地工作区，已推送范围以STAGED-AUDIT核对，不能混用数量。最初字节审计为1975份Skill/4331资源，没有宣称它们全部适用或可执行。新一批完整性审计和增量归档正在准备。
 
-下一步：继续发现队列，启动SkillsMP来源队列及处理市场专有/失效来源；完成潜在相关未扫描路径、依赖和失败重试、至少两轮换词/渠道/关联扩展、覆盖与缺口报告、PR。Goal仍active，不得按当前条数标complete；之前5个示例只是基线。
+尚未完成：7068源任务队列及所有新增线索；6项代码检索1000结果上限的按size分区补查；SkillsMP剩余匿名额度内的后续页；市场独有与失效链接（腾讯页面是SPA，360示例403，部分volces/SkillAuth入口404/429）；补读恢复目录后遗漏单元、裸路径/子模块指向的真实Skill和资源；失败重试、索引/原文/许可/引用全量一致性、最终覆盖和缺口报告。第三轮扩展若发现新线索继续处理，不可用已完成两轮关键词查询代替原文收集完成。
 
 ## 最新方向：Skill库与竞品功能覆盖（2026-11-04）
 

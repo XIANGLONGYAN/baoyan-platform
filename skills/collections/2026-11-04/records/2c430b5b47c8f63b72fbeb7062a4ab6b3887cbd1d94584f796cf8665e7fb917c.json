@@ -1,0 +1,60 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/tavily-search/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/tavily-search/SKILL.md",
+  "source_path": "skills/tavily-search/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:41:34.781619+00:00",
+  "source_git_blob_sha": "8f9ea885172cb723c5d65723ea48577e39c7030c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tavily",
+  "description": "AI-optimized web search via Tavily API. Returns concise, relevant results for AI agents.",
+  "sha256": "c1c4f168eb62dc1b3b3da18186963419b5fac7f9e62c098c0ce3ace482060c7d",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/tavily-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tavily-search/_meta.json",
+      "sha256": "ba35afebbdb2aebb0c204c923da17b154d9dd11fd3fd2a02117f2a171086d3b4",
+      "source_git_blob_sha": "4b622bd5b980850646e1934b85cea6e0f3be3de3",
+      "source_git_mode": "100644",
+      "bytes": 132
+    },
+    {
+      "source_path": "skills/tavily-search/scripts/extract.mjs",
+      "sha256": "89c80e4584a623b858c72315a619227b093c2b2b3bac809788b6f9b0a9e2fd31",
+      "source_git_blob_sha": "68af256dda48ad6cf0d012fc103a0546d883e59c",
+      "source_git_mode": "100644",
+      "bytes": 1336
+    },
+    {
+      "source_path": "skills/tavily-search/scripts/search.mjs",
+      "sha256": "226d73a4b9b9a45390f9f7b6be6c7a0b46c8deb1a0cbf3f825b7fadc23259f3f",
+      "source_git_blob_sha": "c6eec78df621e47eb5b518474e4b2182940e55fa",
+      "source_git_mode": "100644",
+      "bytes": 2299
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

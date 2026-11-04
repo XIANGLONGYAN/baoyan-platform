@@ -1,0 +1,83 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/interview/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/interview/SKILL.md",
+  "source_path": "skills/interview/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:12:11.299313+00:00",
+  "source_git_blob_sha": "a9fc5518308d01fd48d68ecf818ed2fa1b106dd3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "references/examples-bank.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "references/interview-to-config.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "interview",
+  "description": "Use when someone has an agent idea to scope before launch ('help me scope an agent'). Interviews them about the one job and writes a build sheet with build_sheet_builder.py, checked by primitives_validator.py; no API key needed.",
+  "sha256": "71ea2bf93c9effe1b68fad728b747a1d09f76d83bafde98e6bfe8931833c6ab9",
+  "candidate_categories": [
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/interview/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/interview/README.md",
+      "sha256": "c50fc90bbf712413b965f6132342eaf838caf6dda6b9912e13a2270840a4603c",
+      "source_git_blob_sha": "e49deb008b2459c833d0e7951143920250851f43",
+      "source_git_mode": "100644",
+      "bytes": 1107
+    },
+    {
+      "source_path": "skills/interview/scripts/build_sheet_builder.py",
+      "sha256": "7683a1ef293f5f03de7194ad2dc3b2f9436fff7010be52d6933552fb3176e685",
+      "source_git_blob_sha": "9e3bda694a3a2ac784ca11d84af303675e79cc16",
+      "source_git_mode": "100644",
+      "bytes": 3700
+    },
+    {
+      "source_path": "skills/interview/scripts/interview_planner.py",
+      "sha256": "8a7a3d3f0f36a039fb3c8f6386021a76856d4793839cc76a9b0fd42c501c65f9",
+      "source_git_blob_sha": "856d9a3435e8b4f675e00db9a84b95485ba08de7",
+      "source_git_mode": "100644",
+      "bytes": 8382
+    },
+    {
+      "source_path": "skills/interview/scripts/primitives_validator.py",
+      "sha256": "fdb42c854a7becf61f9b6573c1fe86154ff1c641ba0de3672e552b38f79ba771",
+      "source_git_blob_sha": "8cdbc77931227e805176c2c8020176eddf9a4caa",
+      "source_git_mode": "100644",
+      "bytes": 6825
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

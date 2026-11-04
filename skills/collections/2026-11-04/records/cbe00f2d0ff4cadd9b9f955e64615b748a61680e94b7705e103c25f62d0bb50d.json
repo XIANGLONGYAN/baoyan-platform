@@ -1,0 +1,44 @@
+{
+  "id": "gqy20/cc_plugins@aaf2ffc57119473cc662af9b52bee6c2bc2b8b0d:.claude/skills/pdf-processor/SKILL.md",
+  "repository": "gqy20/cc_plugins",
+  "source_url": "https://github.com/gqy20/cc_plugins/blob/aaf2ffc57119473cc662af9b52bee6c2bc2b8b0d/.claude/skills/pdf-processor/SKILL.md",
+  "source_path": ".claude/skills/pdf-processor/SKILL.md",
+  "source_commit": "aaf2ffc57119473cc662af9b52bee6c2bc2b8b0d",
+  "retrieved_at": "2026-11-04T15:39:00.318618+00:00",
+  "source_git_blob_sha": "8bfed82b9347eee3bfb4907b2ecbbf5a080d5b6f",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-processor",
+  "description": "PDF 文献自动处理工具。功能：(1) 扫描 01_articles/ 目录中的 PDF 文件，(2) 使用 MinerU API 转换为 Markdown，(3) 使用 LLM API 生成摘要，(4) 状态跟踪和断点续传。",
+  "sha256": "9c04146bc46fb745e6e23be0487c151c4f1f404f148e9017b4ad9912bd5bb034",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/gqy20/cc_plugins/aaf2ffc57119/.claude/skills/pdf-processor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/pdf-processor/scripts/processor.py",
+      "sha256": "afd6500d479c395ad1f59b5e8298ab5868e0006b2a850c4ba277ab8217a4eb0a",
+      "source_git_blob_sha": "38f220ea24739bdbfbcd051bce15f66f474156c5",
+      "source_git_mode": "100644",
+      "bytes": 22850
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

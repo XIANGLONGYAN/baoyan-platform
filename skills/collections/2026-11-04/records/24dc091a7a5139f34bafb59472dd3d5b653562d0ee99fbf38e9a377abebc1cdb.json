@@ -1,0 +1,231 @@
+{
+  "id": "crazymsn/academic-skills@f9595015b7f717502cc64bf03eb44f5f14b6cd68:academic-skills/autoskill/SKILL.md",
+  "repository": "crazymsn/academic-skills",
+  "source_url": "https://github.com/crazymsn/academic-skills/blob/f9595015b7f717502cc64bf03eb44f5f14b6cd68/academic-skills/autoskill/SKILL.md",
+  "source_path": "academic-skills/autoskill/SKILL.md",
+  "source_commit": "f9595015b7f717502cc64bf03eb44f5f14b6cd68",
+  "retrieved_at": "2026-11-04T15:48:30.301838+00:00",
+  "source_git_blob_sha": "bc66369459aa2408f6bfb8f07301c8cf5107f811",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 23,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "autoskill",
+  "description": "Observe the user's screen via screenpipe, detect repeated research workflows, match them against existing academic-skills, and draft new skills (or composition recipes that chain existing ones) for the patterns not yet covered. Use when the user asks to analyze their recent work and propose skills based on what they actually do. Requires the screenpipe daemon (https://github.com/screenpipe/screenpipe) running locally on port 3030 — the skill has no other data source and will refuse to run if screenpipe is unreachable. All detection runs locally; only redacted cluster summaries reach the LLM.",
+  "sha256": "a24cecfb0fa4de8f794b76dc14e88df4d00dcf792e6a875cd427d11ca0e73e5d",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "academic-skills/autoskill/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/crazymsn/academic-skills/f9595015b7f7/academic-skills/autoskill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "academic-skills/autoskill/.gitignore",
+      "sha256": "6f4ff2992c4e2558837e2e09c39ed2bba140658755b22d046aab810ea2c90ca0",
+      "source_git_blob_sha": "75c61823b87164dde85ad0f2c78c300e011cc8a2",
+      "source_git_mode": "100644",
+      "bytes": 34
+    },
+    {
+      "source_path": "academic-skills/autoskill/config.yaml",
+      "sha256": "d6465c8286d05ed11edc45a74cb2cc035305667d913a3f8992d96f0c277eb924",
+      "source_git_blob_sha": "4a020cca44e473f7a713a759ec964a9b8b29e045",
+      "source_git_mode": "100644",
+      "bytes": 2030
+    },
+    {
+      "source_path": "academic-skills/autoskill/references/https-proxy.md",
+      "sha256": "ac48c686ea0f79986787bb3bce66c10a5ab31e8c90d1e59f9e8c89930eaadd73",
+      "source_git_blob_sha": "95266973fa5088ea4a5a662b9968501b6e710767",
+      "source_git_mode": "100644",
+      "bytes": 1518
+    },
+    {
+      "source_path": "academic-skills/autoskill/references/screenpipe-config.yaml",
+      "sha256": "273bf6e93e89508f6f73222ef7afb09d4d12e7f979a5958d959ac4a666f78fc4",
+      "source_git_blob_sha": "5a6c01154c49f757dbea3c1e0656ee8a4efdac8b",
+      "source_git_mode": "100644",
+      "bytes": 1567
+    },
+    {
+      "source_path": "academic-skills/autoskill/scripts/autoskill.py",
+      "sha256": "96576d92458e8b8093f846edd0b9a97841e0d5ce4b3f5d47cc807d0e23f5b06b",
+      "source_git_blob_sha": "670d0ec7989d0cff24154ca4ed8eac67cffbb537",
+      "source_git_mode": "100644",
+      "bytes": 1167
+    },
+    {
+      "source_path": "academic-skills/autoskill/scripts/backends.py",
+      "sha256": "a27669a2e7f660a266d602a6983be20c2bc1aecc5d7e9a52d73ca7eb8d9b4ae6",
+      "source_git_blob_sha": "073529777ef5a0c7c9c8b9a7154da4796d6c9809",
+      "source_git_mode": "100644",
+      "bytes": 2380
+    },
+    {
+      "source_path": "academic-skills/autoskill/scripts/cluster.py",
+      "sha256": "64197a28649734e72ab3f2430afe092595f2214bbc0b4087aac415f2fe2b8024",
+      "source_git_blob_sha": "f01e6375003453fd60c3abc0d65b8c288430a7f5",
+      "source_git_mode": "100644",
+      "bytes": 1723
+    },
+    {
+      "source_path": "academic-skills/autoskill/scripts/doctor.py",
+      "sha256": "132c1ec129187a14c248802a9e0084afe28919532452871a4ad3df05353120c6",
+      "source_git_blob_sha": "579d18a0fea0c9ed16012974d59ba336e6612154",
+      "source_git_mode": "100644",
+      "bytes": 3510
+    },
+    {
+      "source_path": "academic-skills/autoskill/scripts/fetch_window.py",
+      "sha256": "6a0501d36e82665fe728a37ae49017fb9584703fd9f2fa6871f3921f559ca0ef",
+      "source_git_blob_sha": "1d0d6a886d1b87a01f81d53cee2741a25c3b2c74",
+      "source_git_mode": "100644",
+      "bytes": 1172
+    },
+    {
+      "source_path": "academic-skills/autoskill/scripts/match_skills.py",
+      "sha256": "f8f36a013d570adfcbdeeefca4612cbce25127ed4a2d1426ec478eb600c988dd",
+      "source_git_blob_sha": "6bdb255c37c9fdc0b0b8e0e10685d0ed3babe25b",
+      "source_git_mode": "100644",
+      "bytes": 1316
+    },
+    {
+      "source_path": "academic-skills/autoskill/scripts/promote.py",
+      "sha256": "f62a092b8199dab31da0577fd321f4b2151f68294584583072d6707b30e686de",
+      "source_git_blob_sha": "c886760851eb20637caeca161c9916beb698ba1b",
+      "source_git_mode": "100644",
+      "bytes": 1577
+    },
+    {
+      "source_path": "academic-skills/autoskill/scripts/redact.py",
+      "sha256": "660e728af1de713399d7e91311a43ab5e6b7ba3e90a6ac97a177468f3df2d140",
+      "source_git_blob_sha": "3c94043ce833566be6621b0461c982dfac0253a5",
+      "source_git_mode": "100644",
+      "bytes": 1634
+    },
+    {
+      "source_path": "academic-skills/autoskill/scripts/run.py",
+      "sha256": "9eb0dbfec341afb5edd60160b8a0f4daf6628297d308f2c8ae25f5408da727fe",
+      "source_git_blob_sha": "941497c1308abc12d9b947ec9096d8adbd81eee9",
+      "source_git_mode": "100644",
+      "bytes": 7379
+    },
+    {
+      "source_path": "academic-skills/autoskill/scripts/synthesize.py",
+      "sha256": "7bea2dc611241fd8be338fb84ae956296f449b59e2d5a15fae7bc76248505eb0",
+      "source_git_blob_sha": "b7ffae2966ad3907aa82272c5810a9460fa444b1",
+      "source_git_mode": "100644",
+      "bytes": 2378
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/conftest.py",
+      "sha256": "a4d66d2583ecc36d93aea8ad62526230ffb4faaa5f5b7393b411697dfa246be6",
+      "source_git_blob_sha": "ccecaf208ef550ede57e3867dadc012969179a1f",
+      "source_git_mode": "100644",
+      "bytes": 113
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/smoke_lmstudio.py",
+      "sha256": "64a99aeb844ee39ff06c9402af8da036fdc6d4421554097a0f9bd6307917df86",
+      "source_git_blob_sha": "ee2e155480419ede66e6f1cb63d588d19f3187e8",
+      "source_git_mode": "100644",
+      "bytes": 2036
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_backends.py",
+      "sha256": "6d22842de29306ce856346d992683075db3148e379fb7856f27d4ee9d14e6edf",
+      "source_git_blob_sha": "6be37a2b214f81fd4795ecd2ccaa2d0348d95aba",
+      "source_git_mode": "100644",
+      "bytes": 4252
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_cli.py",
+      "sha256": "a5f8725803c040cadf5bbae55e0a07259c5318ef3e5d9ca3f44ea425202f271d",
+      "source_git_blob_sha": "6b620f2480a8677634a250affa2d037daceb5f2d",
+      "source_git_mode": "100644",
+      "bytes": 1566
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_cluster.py",
+      "sha256": "a63ca0c8044810eadb75cc8a209786032ff17ea4e05ba0524ecb6c95f04ce5ee",
+      "source_git_blob_sha": "0a2c9efe3e84607a16e961d3392120355025e04e",
+      "source_git_mode": "100644",
+      "bytes": 2790
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_doctor.py",
+      "sha256": "4ccc4a4215a385e36168ca025aa64774770e669efc376788fa6912807ca8ec0e",
+      "source_git_blob_sha": "eab55cfdd19f4b83c9fa4a277d9c46e88cfb83fa",
+      "source_git_mode": "100644",
+      "bytes": 3041
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_e2e.py",
+      "sha256": "8a45a4bbe266cdc9a70405a9b6789a93b1f491ac028914a37065dc1c27352605",
+      "source_git_blob_sha": "8df94db2fabefac0301853d5f8cb3dc433f5f4f8",
+      "source_git_mode": "100644",
+      "bytes": 12217
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_fetch_window.py",
+      "sha256": "1bcfb488a6f89f6f85f2658236701cb91e11f1b6e69fd69b04d970ef7bb4ae3e",
+      "source_git_blob_sha": "f0205d9b954bffaa67fab815ca31e7343dd252bf",
+      "source_git_mode": "100644",
+      "bytes": 3774
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_match_skills.py",
+      "sha256": "65835c840ff70d8446c69de5ab20a16e6d54d72efacf6d33006cfc90f6a4e1c2",
+      "source_git_blob_sha": "548cd7f807b800c06cd0fdd524f285db4facc1b2",
+      "source_git_mode": "100644",
+      "bytes": 2583
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_promote.py",
+      "sha256": "bf564a28f3fb84d988c976d19c98f8805f308cbf5938fda051f5b55cd9f17e1c",
+      "source_git_blob_sha": "ec20d2f89011079183d46b2ec7738127e689ad87",
+      "source_git_mode": "100644",
+      "bytes": 3615
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_redact.py",
+      "sha256": "c986f41723f1dbd1835e2b56e2993e9aa855f6e73b4a1cce0fae29016092ad9f",
+      "source_git_blob_sha": "ef21e72bf9d23d1f92830c8ae755ef34326389e3",
+      "source_git_mode": "100644",
+      "bytes": 4576
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_run.py",
+      "sha256": "97605a67f48362fc980481869707ca010ac78c33892d4f4649dda9d207a583cd",
+      "source_git_blob_sha": "97ff6ff289abbc3e088da7edcf3851c8a43136b8",
+      "source_git_mode": "100644",
+      "bytes": 8174
+    },
+    {
+      "source_path": "academic-skills/autoskill/tests/test_synthesize.py",
+      "sha256": "cd3901c17236ceca7b42568b58a139501b59acba38c70aa934e0cec457228255",
+      "source_git_blob_sha": "bc2196e5fcd97ed6135573fec7a17b3253202e43",
+      "source_git_mode": "100644",
+      "bytes": 3143
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

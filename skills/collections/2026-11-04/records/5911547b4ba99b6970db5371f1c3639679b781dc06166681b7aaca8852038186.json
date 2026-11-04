@@ -1,0 +1,111 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/visualization/alterlab-infographics/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/visualization/alterlab-infographics/SKILL.md",
+  "source_path": "skills/visualization/alterlab-infographics/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:59:10.251279+00:00",
+  "source_git_blob_sha": "2fcc429f67e67d1b175d95d2710bd6ef10200043",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-infographics",
+  "description": "Creates professional infographics with no API key: Claude lays the graphic out as code (SVG, with charts computed from the numbers), renders it locally to PNG/PDF with every word and figure exact, sources statistics with web search when asked, each tied to a citation, then reviews the render itself against a document-type quality threshold and iterates — 10 infographic types, 8 industry styles, colorblind-safe palettes. Optional AI raster generation (Nano Banana Pro, Gemini review, Perplexity research via OpenRouter) with OPENROUTER_API_KEY. Use when the request is for an infographic, data-story graphic, statistical poster, comparison chart, timeline, process/how-to visual, or list/social graphic that pairs a designed layout with figures. Use alterlab-scientific-schematics instead for technical flowcharts, CONSORT/PRISMA, pathways, or architecture diagrams; alterlab-generate-image for non-infographic illustrations; alterlab-matplotlib for exact plots of a dataset. Part of the AlterLab Academic Skills suite.",
+  "sha256": "fa96d0c0f5b404ded27f2f949011d2059fcbd2dd2db807822a355e67b0e5a67d",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/visualization/alterlab-infographics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/visualization/alterlab-infographics/evals/evals.json",
+      "sha256": "e28187a82a828302eba191710d952a4e7a7a86d4d148193e3033c9fb423d20ae",
+      "source_git_blob_sha": "ac416077d8b988169be10434a74444c20fd07f6b",
+      "source_git_mode": "100644",
+      "bytes": 7332
+    },
+    {
+      "source_path": "skills/visualization/alterlab-infographics/evals/fixtures/lab_milestones.md",
+      "sha256": "173e050d0b8de7079a346f43450cf5da014b979ff4bb929ae5657e7a4099ac4b",
+      "source_git_blob_sha": "62938fd248995191839f98220918c31a7e98b350",
+      "source_git_mode": "100644",
+      "bytes": 895
+    },
+    {
+      "source_path": "skills/visualization/alterlab-infographics/references/cli_and_workflow.md",
+      "sha256": "4a52e51796dfdae0e0c243c9d330dd2af548447e894e4e9ecfea098e040c146c",
+      "source_git_blob_sha": "fac7365f62c1900b6969dc38374d7ff39073fecf",
+      "source_git_mode": "100644",
+      "bytes": 9891
+    },
+    {
+      "source_path": "skills/visualization/alterlab-infographics/references/color_palettes.md",
+      "sha256": "a195e6a32af06d224a0f4057c14804771f6293677365bbd14032e5f90bddef31",
+      "source_git_blob_sha": "c168ac3d6010d9754350866c36a476736d58b9bf",
+      "source_git_mode": "100644",
+      "bytes": 14120
+    },
+    {
+      "source_path": "skills/visualization/alterlab-infographics/references/design_principles.md",
+      "sha256": "8eac51fd0b0493c0968c8abe0716b4c34895d0950f8db8d252c2c74f8196abc9",
+      "source_git_blob_sha": "2e4ad9b38beec29f1955ecb6f626fe04373abfd2",
+      "source_git_mode": "100644",
+      "bytes": 19080
+    },
+    {
+      "source_path": "skills/visualization/alterlab-infographics/references/infographic_types.md",
+      "sha256": "609d83a4cc2202f9d60a47b6c6de7b1fb70de66e1483e7a980c1f6aa1e39d96d",
+      "source_git_blob_sha": "23a2783db2cabe544c2edcf0f78d02097bb33738",
+      "source_git_mode": "100644",
+      "bytes": 29512
+    },
+    {
+      "source_path": "skills/visualization/alterlab-infographics/references/type_catalog.md",
+      "sha256": "548a4624e3cfdd4bde008544f36ba335483a55d2e456373e865156276edafac0",
+      "source_git_blob_sha": "13fbd854b627364222a705308692171001186690",
+      "source_git_mode": "100644",
+      "bytes": 6330
+    },
+    {
+      "source_path": "skills/visualization/alterlab-infographics/scripts/figure_tools.py",
+      "sha256": "d3a42ccf14e68ff0057051bfc6a2c3b33ed32831447c25de4b1d2ee9afdb264b",
+      "source_git_blob_sha": "23b91196395ebe0314600c7976f002aa846e7983",
+      "source_git_mode": "100644",
+      "bytes": 22897
+    },
+    {
+      "source_path": "skills/visualization/alterlab-infographics/scripts/generate_infographic.py",
+      "sha256": "b7a5d04571aec89eb39d959d8c1d5e46769367b502b9a494fb5dd39394f1e50e",
+      "source_git_blob_sha": "fbe10fc08a50ce167a2895404e7df7c906114063",
+      "source_git_mode": "100644",
+      "bytes": 13884
+    },
+    {
+      "source_path": "skills/visualization/alterlab-infographics/scripts/generate_infographic_ai.py",
+      "sha256": "d891d29753f005d01d49137d5e058ac71d76c0bc5bfd1a2a7f3a7a51e36d62eb",
+      "source_git_blob_sha": "028386b70a0c9d41068454892a7c734c12c409d7",
+      "source_git_mode": "100644",
+      "bytes": 53701
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

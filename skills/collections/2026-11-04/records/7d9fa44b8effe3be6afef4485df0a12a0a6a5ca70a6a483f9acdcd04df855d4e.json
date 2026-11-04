@@ -1,0 +1,199 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/find-postgres-bug/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/find-postgres-bug/SKILL.md",
+  "source_path": "skills/find-postgres-bug/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:36:05.531402+00:00",
+  "source_git_blob_sha": "b14d78e912da266027132a640661760a1d06fe12",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "find-postgres-bug",
+  "description": "Find latent bugs in a local PostgreSQL source tree (REL_xx_STABLE branch or HEAD) the way a core hacker does: build a heavily-poisoned debug instance (cassert + cache-discard + -O0/-ggdb3 + core dumps), fuzz it (sqlsmith) until the backend crashes, triage the core into a minimal reproducer (MRE), git-bisect the introducing commit, and render a community-style pgsql-bugs markdown report. The instance never auto-shuts-down. Use when the user says \"find a bug in postgres\", \"fuzz postgres\", \"hunt for a crash\", \"test a recent commit\", \"write a repro\", \"bisect this crash\", \"把 PG 跑起来找 bug\", \"fuzz 一下 postgres\", \"看看这个 commit 会不会出问题\", etc. Triggers whenever the user points at a PG source dir and wants to hunt bugs.",
+  "sha256": "08d091f6e40524802b7f16c83645d4db625dde1d8d03392f4bbca0809f61e35b",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/find-postgres-bug/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/find-postgres-bug/agents/openai.yaml",
+      "sha256": "abc4440fb739d41227d09db45d553a84a7015ff8dd2f641529b5cc45a480ee4b",
+      "source_git_blob_sha": "b4f96183476ad219e686a6861e224adda37d512b",
+      "source_git_mode": "100644",
+      "bytes": 420
+    },
+    {
+      "source_path": "skills/find-postgres-bug/assets/bug_report.md.template",
+      "sha256": "6fcdead6d9bc2c0bebdf3fb9413891ba2d4cd4b47753748862fe36d897aa04db",
+      "source_git_blob_sha": "944115769504d61b99ec7be72e2c4162fd38a51b",
+      "source_git_mode": "100644",
+      "bytes": 1337
+    },
+    {
+      "source_path": "skills/find-postgres-bug/references/already_fixed.md",
+      "sha256": "e9dffbbec72ee639e72c0f229df2da030ab3b3ba41bc879878da4f674a6dda6c",
+      "source_git_blob_sha": "fa4f99e1fda130de449ebcca813e1c8f8f3c855c",
+      "source_git_mode": "100644",
+      "bytes": 4584
+    },
+    {
+      "source_path": "skills/find-postgres-bug/references/bug_report_template.md",
+      "sha256": "bf03b8b060f0eb5382cca0d588ef5ed1a6cf4c616af19c82a4274068b0768eea",
+      "source_git_blob_sha": "7efca08fb06db404f7ccdb774ca96adae7372dbf",
+      "source_git_mode": "100644",
+      "bytes": 3888
+    },
+    {
+      "source_path": "skills/find-postgres-bug/references/commit_risk_indicators.md",
+      "sha256": "97724bfff4f832cd7f6c7450a3f7933733f6ae796b1bc7a918936ab900ae3371",
+      "source_git_blob_sha": "32028404296d011ec82abf12f170bf5fb29d9248",
+      "source_git_mode": "100644",
+      "bytes": 5338
+    },
+    {
+      "source_path": "skills/find-postgres-bug/references/fuzzing.md",
+      "sha256": "b1477f4443dfa0f8fe8382bc1bd535dff0ac174bcb4c1e13c56388d695ce43da",
+      "source_git_blob_sha": "9605aa4e58ad65c2fd79553dca1574d644d25f5a",
+      "source_git_mode": "100644",
+      "bytes": 2616
+    },
+    {
+      "source_path": "skills/find-postgres-bug/references/log_indicators.md",
+      "sha256": "1b2d154d09bf3d2976e948506039ae703fe9b4c7eaab9598e8c10f5dc1a51654",
+      "source_git_blob_sha": "68cf63e7d60f6ca62f17fae1f3fa56a07c88cb54",
+      "source_git_mode": "100644",
+      "bytes": 2950
+    },
+    {
+      "source_path": "skills/find-postgres-bug/references/pg_build_options.md",
+      "sha256": "485c14c7eba3ebcf8dc8d3e9566077b27e62a5a68109586d9e5b15857f999b3c",
+      "source_git_blob_sha": "20a302a57636df9065fcefb0cc79e4b2ccffd337",
+      "source_git_mode": "100644",
+      "bytes": 4651
+    },
+    {
+      "source_path": "skills/find-postgres-bug/references/pg_version_helpers.md",
+      "sha256": "d7dc151937f3b18f954084274571d620613c809124e1e79b8681aea42e1914c4",
+      "source_git_blob_sha": "2c1f738c1bce9f66a3ad9b448ae3e7015295ab0f",
+      "source_git_mode": "100644",
+      "bytes": 1998
+    },
+    {
+      "source_path": "skills/find-postgres-bug/references/repro_patterns.md",
+      "sha256": "34cd7d9604fe01559558b9a5d646c0f6d40bcd5ae55e03f85c97a7824b48e8c0",
+      "source_git_blob_sha": "99b20b139b32491fc991acabf68df2c9f67614ff",
+      "source_git_mode": "100644",
+      "bytes": 4717
+    },
+    {
+      "source_path": "skills/find-postgres-bug/references/triage_and_bisect.md",
+      "sha256": "eaab693e7099ed130dd06ea82c0dcf2518e9c1e194c1187b60e529ab2c12ea7f",
+      "source_git_blob_sha": "15bd0296ae2ad6bf5be3f0ff260161a05d51e548",
+      "source_git_mode": "100644",
+      "bytes": 3372
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/analyze_commit.sh",
+      "sha256": "26e19b63ff38e4a73bfa2fc8357265547236eb57f28a45dd7de09397b91c4b8f",
+      "source_git_blob_sha": "01b10ab4e31ab1505a01dc1e4da098a64fa579df",
+      "source_git_mode": "100755",
+      "bytes": 619
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/bisect_run.sh",
+      "sha256": "f7be7e8bebe370c7945746c7bbe16fb7475b1ace953c28177f5108e0ac4414f3",
+      "source_git_blob_sha": "c547ca62e184241e41cb10085fd9ab36e0832d5f",
+      "source_git_mode": "100755",
+      "bytes": 4079
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/build_and_start_pg.sh",
+      "sha256": "a1ed527dfcd13a5118b517bd93bf146615f1070094ebbeebb295122ee293353b",
+      "source_git_blob_sha": "46bce0448dd4087fb9a313707778715db6a399dc",
+      "source_git_mode": "100755",
+      "bytes": 4288
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/capture_log.sh",
+      "sha256": "f40af90eed3a3c2a6c6780db49a4255253c075e2fbc8dbabf30a615cd77ee5d6",
+      "source_git_blob_sha": "fa98b0a4fa65c50f3dd6b37bcfc5a224c01b09a3",
+      "source_git_mode": "100755",
+      "bytes": 884
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/check_already_fixed.sh",
+      "sha256": "c28f2e6e9216f7eb53cf5e5c2f4d6282c3259f843f122d885c421e3f1a987fe2",
+      "source_git_blob_sha": "23db51d6eece14c4bdb3d9bb13dda8653ae8727b",
+      "source_git_mode": "100755",
+      "bytes": 4340
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/find_suspicious_commits.sh",
+      "sha256": "e9fbb4e5b3b2fe791a254a3432509b7da1a130fc85aee24489489bd70a5dd76d",
+      "source_git_blob_sha": "3983c00048e7b25f41ac9e8f99953f706cdf65ee",
+      "source_git_mode": "100755",
+      "bytes": 1934
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/fuzz_sqlsmith.sh",
+      "sha256": "ad3f93361905c77d7d50aed12b93e6cd5a1b79ef2d007fefb4684642a286e4f0",
+      "source_git_blob_sha": "f2bcc833a15ea27eaf24f4af3021f271a91a0aff",
+      "source_git_mode": "100755",
+      "bytes": 3963
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/gen_bug_report.sh",
+      "sha256": "dea7b5e63a64b6084331d8f6e14be9395462d886b46e3a644b95c4783253e652",
+      "source_git_blob_sha": "bfef92af11e07c6cc672c618d42fd52008aa3885",
+      "source_git_mode": "100755",
+      "bytes": 4413
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/pg_env.sh",
+      "sha256": "cda75638291479c5f0407eddcda6ee95468006c2f2046182bce0fbe4c57db3ea",
+      "source_git_blob_sha": "79f0a3d98f2ce9bdfffde779c2c9424a7bcf9f98",
+      "source_git_mode": "100755",
+      "bytes": 2719
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/run_repro.sh",
+      "sha256": "2be07a26691ac07cbf7f3570f12a29340f748eb3d8f35341deef3735b69eff9f",
+      "source_git_blob_sha": "a92bdd5fe90cd1e27adddac5a367574fed522ee0",
+      "source_git_mode": "100755",
+      "bytes": 2207
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/stop_pg.sh",
+      "sha256": "2dd48cdb0a549e49ac475577aaca4dbd5553b86dddb49455bce409f359185c8e",
+      "source_git_blob_sha": "28010c8738f2de3cc1816cc2b29e338ec039881a",
+      "source_git_mode": "100755",
+      "bytes": 388
+    },
+    {
+      "source_path": "skills/find-postgres-bug/scripts/triage_core.sh",
+      "sha256": "fa77c21045b3cd7f00532f3b7aa0e830a943953104853ce8736969d26102f3e9",
+      "source_git_blob_sha": "eca6e1fed53b670809deb4a46e7fd9104d40687c",
+      "source_git_mode": "100755",
+      "bytes": 2351
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

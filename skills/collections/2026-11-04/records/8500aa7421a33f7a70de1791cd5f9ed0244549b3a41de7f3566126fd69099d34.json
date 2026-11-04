@@ -1,0 +1,88 @@
+{
+  "id": "mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57:skills/hunting-for-suspicious-scheduled-tasks/SKILL.md",
+  "repository": "mukul975/Anthropic-Cybersecurity-Skills",
+  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/hunting-for-suspicious-scheduled-tasks/SKILL.md",
+  "source_path": "skills/hunting-for-suspicious-scheduled-tasks/SKILL.md",
+  "source_commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+  "retrieved_at": "2026-11-04T16:13:50.076450+00:00",
+  "source_git_blob_sha": "fcf8f6ce5238d727bfffdbf132f138bea0f80c9e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 35562,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "hunting-for-suspicious-scheduled-tasks",
+  "description": "Hunts for adversary persistence and execution via Windows scheduled tasks (T1053.005) by analyzing Security Event ID 4698 task-creation events, suspicious task properties, and unusual execution patterns from schtasks.exe/at.exe. Use after detecting schtasks or at.exe in process creation logs, during incident response to enumerate persistence on compromised hosts, or when Event ID 4698 fires for an unusual task.",
+  "sha256": "b46e05f21d3876e085fe7b96cf3d22ceacc140aec86091ddfa5b76c3b5099493",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/hunting-for-suspicious-scheduled-tasks/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/mukul975/Anthropic-Cybersecurity-Skills/54a798831d22/skills/hunting-for-suspicious-scheduled-tasks/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/hunting-for-suspicious-scheduled-tasks/LICENSE",
+      "sha256": "a941b58ef0ba43a31e24ae7ece1b743a585efed9e37792b9ca063e0798be1cbe",
+      "source_git_blob_sha": "d8851182d0218e298f8b852802581c545c60b897",
+      "source_git_mode": "100644",
+      "bytes": 11255
+    },
+    {
+      "source_path": "skills/hunting-for-suspicious-scheduled-tasks/assets/template.md",
+      "sha256": "2da218e3d25d96118be85eafa2cfbd9c6d2ef5bbda8d44a3cae0ff8201d88cd9",
+      "source_git_blob_sha": "aee888bb474e88a66059bdc356f2380c4501e07a",
+      "source_git_mode": "100644",
+      "bytes": 786
+    },
+    {
+      "source_path": "skills/hunting-for-suspicious-scheduled-tasks/references/api-reference.md",
+      "sha256": "c8e8d90f6376e96eac53484dd346911a0bdeaff1b11854cb3b8433f6891fcecd",
+      "source_git_blob_sha": "004ca7b16212e6de04e4c2cea4fc589ee6e9db6b",
+      "source_git_mode": "100644",
+      "bytes": 1931
+    },
+    {
+      "source_path": "skills/hunting-for-suspicious-scheduled-tasks/references/standards.md",
+      "sha256": "ef7837efab69295db9ea4d00b1cb3fcd91f4d7b98ba27f9f92d5b6229240a376",
+      "source_git_blob_sha": "1ac9e590e4281d058803955e9c39281317cda5b6",
+      "source_git_mode": "100644",
+      "bytes": 1418
+    },
+    {
+      "source_path": "skills/hunting-for-suspicious-scheduled-tasks/references/workflows.md",
+      "sha256": "d2488793cf94ac10c1aafaa83e2657398410f48f83c27a461c62e582e0dbd327",
+      "source_git_blob_sha": "da73a538a74d6f9ca91f7896708c7cbc6ad8bfb9",
+      "source_git_mode": "100644",
+      "bytes": 1279
+    },
+    {
+      "source_path": "skills/hunting-for-suspicious-scheduled-tasks/scripts/agent.py",
+      "sha256": "c04bfa81a08bb17bdae50bea82192871b940b5a68de985ccf37045478098b4e4",
+      "source_git_blob_sha": "57cd0768fd563a90abb748809485b2a578029fc7",
+      "source_git_mode": "100644",
+      "bytes": 6998
+    },
+    {
+      "source_path": "skills/hunting-for-suspicious-scheduled-tasks/scripts/process.py",
+      "sha256": "478efee80a1966d50d28fbe1d5394c321ec7b6366c29178cf648a2f87ab9692d",
+      "source_git_blob_sha": "4615d546a5a853d309589f5243dbb8f43c06cc77",
+      "source_git_mode": "100644",
+      "bytes": 4762
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

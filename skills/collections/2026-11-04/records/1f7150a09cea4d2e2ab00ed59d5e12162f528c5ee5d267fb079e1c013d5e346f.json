@@ -1,0 +1,47 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:products/messaging/skills/sending-transactional-emails/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/products/messaging/skills/sending-transactional-emails/SKILL.md",
+  "source_path": "products/messaging/skills/sending-transactional-emails/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:28:48.073936+00:00",
+  "source_git_blob_sha": "cf3bfb2751f8820624fe439e3b5a09db65ed6378",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sending-transactional-emails",
+  "description": "Set up PostHog transactional emails: one-off emails that code sends to one person, such as password resets, sign-in codes, magic links, verification emails, receipts, and invites. Use whenever the user mentions transactional email or one of those emails, or an email provider they send them with (Resend, Postmark, SendGrid, Mailgun, Amazon SES, Mandrill, Loops, Brevo, Customer.io transactional, nodemailer or SMTP). Use it when they set one up, move one, debug one, or only describe what they have now. Covers offering PostHog as the sender, the verified sender, the template, making it transactional, the API key, sending from code with the SDKs, idempotency keys, and checking an email's status.",
+  "sha256": "2c149c019a57d925842e80fcb172e5640fd92575939c4a932a908e883866fc17",
+  "candidate_categories": [
+    "outreach",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/products/messaging/skills/sending-transactional-emails/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "products/messaging/skills/sending-transactional-emails/references/moving-from-other-providers.md",
+      "sha256": "ec0d1b9a5e0172f4a747afe4bc6bc2769ff66aa675ccda6a0e8708dd89cc642b",
+      "source_git_blob_sha": "ec2aa540b873b6b78635923de93b32e80c641bde",
+      "source_git_mode": "100644",
+      "bytes": 4655
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

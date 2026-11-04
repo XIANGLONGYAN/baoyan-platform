@@ -12,7 +12,11 @@
     "skills.sh:initial:documents:DOCX",
     "skills.sh:initial:language:translation",
     "skills.sh:initial:planning:task planning",
-    "skills.sh:initial:profile:document extraction"
+    "skills.sh:initial:profile:document extraction",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:planning:study plan"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -22,7 +26,6 @@
   "description": "Write Quarkus application code: REST with Quarkus REST, validation, exception mappers, OpenAPI, configuration, CDI (ArC), Hibernate ORM with Panache, Mutiny and virtual threads, Reactive Messaging with Kafka, OIDC security, health, metrics, OpenTelemetry, fault tolerance, REST Client, scheduler and cache. Use when implementing or changing features in an existing Quarkus project.",
   "sha256": "16aa261f5e2d44a3d98e6fbd33f20d867c615a786424209598f50b9ecc11aa54",
   "candidate_categories": [
-    "application_writing",
     "planning"
   ],
   "relevance_review": "preliminary_task_mapping",
@@ -57,5 +60,9 @@
       "source_path": "skills/quarkus-application-development/references/security-oidc.md",
       "sha256": "1a5c5623bd77ce17fc9078b9710989d44a00e142dd74833c79f3b7870602bce8"
     }
-  ]
+  ],
+  "source_git_blob_sha": "ea67890a32c3daf0cfb27c69f085407692148f00",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

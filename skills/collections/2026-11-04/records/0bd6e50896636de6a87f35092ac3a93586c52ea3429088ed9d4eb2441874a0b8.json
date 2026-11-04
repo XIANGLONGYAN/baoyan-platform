@@ -1,0 +1,60 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:gmail/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/gmail/SKILL.md",
+  "source_path": "gmail/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:23:05.682342+00:00",
+  "source_git_blob_sha": "95ba581062bd209ef71ebccb672b87f4f2413305",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "gmail",
+  "description": "This skill should be used when searching, fetching, or downloading emails from Gmail. Use for queries like \"search Gmail for...\", \"find emails from John\", \"show unread emails\", \"emails about project X\", or \"download attachment from email\".",
+  "sha256": "f842046dae267bf8143508d26cab6c026220178f62e463b1105fc306e283a654",
+  "candidate_categories": [
+    "information",
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/gmail/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "gmail/.claude-plugin/plugin.json",
+      "sha256": "f5cfc79a7d2724e3f0dd758336113bf055e76cdecc142dab9e5eff105139117d",
+      "source_git_blob_sha": "c110ec26b4ca5112b7a274c0cd41e26eccd52cce",
+      "source_git_mode": "100644",
+      "bytes": 288
+    },
+    {
+      "source_path": "gmail/README.md",
+      "sha256": "0af183a8ee54eaa7c26056bb6c0410bb93825e8716ce626517741f87bccc249e",
+      "source_git_blob_sha": "e26314fc51312e9694a2be08cabac8aad4b999d5",
+      "source_git_mode": "100644",
+      "bytes": 4420
+    },
+    {
+      "source_path": "gmail/scripts/gmail_search.py",
+      "sha256": "508114725f13494b765573aae2919ac79e1155c3698f8ef7a2f7878816b77de1",
+      "source_git_blob_sha": "6a8e64c8b6f25fd9966a79aedc5e78eb90a90a1a",
+      "source_git_mode": "100644",
+      "bytes": 17588
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

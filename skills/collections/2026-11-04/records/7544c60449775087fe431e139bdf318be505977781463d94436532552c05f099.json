@@ -1,0 +1,75 @@
+{
+  "id": "houjallen/agent-skills@87c8a02a789bf6e1acb04406f69b960e16366bbc:skills/builtin/eas-research/SKILL.md",
+  "repository": "houjallen/agent-skills",
+  "source_url": "https://github.com/houjallen/agent-skills/blob/87c8a02a789bf6e1acb04406f69b960e16366bbc/skills/builtin/eas-research/SKILL.md",
+  "source_path": "skills/builtin/eas-research/SKILL.md",
+  "source_commit": "87c8a02a789bf6e1acb04406f69b960e16366bbc",
+  "retrieved_at": "2026-11-04T15:29:31.132294+00:00",
+  "source_git_blob_sha": "62a1c488d146f79b63097363e32128f5321f34a6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:profile:简历解析",
+    "skills.sh:initial:research:文献综述",
+    "skills.sh:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/builtin/decisions/0019-upgrade-eas-dev-research-to-builtin.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "eas-research",
+  "description": "该技能应在 Agent 收到用户调研 / 分析 / 对比 / 查证 / 趋势预测请求时（\"调研 X\" / \"对比 A 和 B\" / \"为什么 Y\" / \"2025 年 Z 趋势\" / \"查一下 W\" / \"技术选型\" / \"竞品分析\" / \"市场调研\" / \"文献综述\" / \"根因调研\"）使用。覆盖商业 / 技术 / 学术 / 政策 / 趋势 / 竞品等多类场景；产出带引用、有置信度、可追溯的研究报告。不适用：实施性活动（写代码 / 修 bug） / 领域专家判断 / 简单事实速答 / 项目级决策 / 元层管理。",
+  "sha256": "07b86f09729c7709e4df963da1c1bed5d5f90ae7f0a55837bd56c330c37ef324",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/houjallen/agent-skills/87c8a02a789b/skills/builtin/eas-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/builtin/eas-research/assets/comparison-analysis-template.md",
+      "sha256": "b8a5d8279d7aedb897cea849217f93eb77c650c47053c95fc63721c0e2f69273",
+      "source_git_blob_sha": "2e60134f15599223e99d305abafe9b340daafad0",
+      "source_git_mode": "100644",
+      "bytes": 11837
+    },
+    {
+      "source_path": "skills/builtin/eas-research/assets/research-report-template.md",
+      "sha256": "ea09460db08dbf5d8701037ea3a278d65f933d8770c38ed637ef3c94100175a9",
+      "source_git_blob_sha": "bcfc8c694b0f7112eaf232ef5e3830d3cc9db4ad",
+      "source_git_mode": "100644",
+      "bytes": 4789
+    },
+    {
+      "source_path": "skills/builtin/eas-research/references/comparison-analysis.md",
+      "sha256": "a465ed7e66dabb0d0423e9283b7a1dd56e062f59e64c2ebadcf96ebf83cdcaf3",
+      "source_git_blob_sha": "f9c8c80e73fe331eab37768affdf29c2f661203e",
+      "source_git_mode": "100644",
+      "bytes": 28953
+    },
+    {
+      "source_path": "skills/builtin/eas-research/references/research-report.md",
+      "sha256": "a425af40fabef255848b3ef7455995e9af8924d0081de5eb0cbfe17296b7c88d",
+      "source_git_blob_sha": "db34123fd8a7969cd8fa8d37cced1d2a6dc5e1ec",
+      "source_git_mode": "100644",
+      "bytes": 20149
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

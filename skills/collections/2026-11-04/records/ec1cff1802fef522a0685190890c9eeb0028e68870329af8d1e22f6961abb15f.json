@@ -1,0 +1,73 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/product-feature-tech-implement/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/product-feature-tech-implement/SKILL.md",
+  "source_path": "skills/product-feature-tech-implement/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:37:46.177113+00:00",
+  "source_git_blob_sha": "465c411ff7904a67ca8c4bfea94c7a728fb69dc5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "product-feature-tech-implement",
+  "description": "基于功能设计文档(由 product-feature-tech-design 产出或等价输入)、源码目录、以及测试所依赖的环境信息(例如 PostgreSQL 插件开发需要的 PG 源码/实例、第三方依赖),编排「开发者 ↔ 评审者 ↔ 测试者」三方隔离的实施循环,直至评审通过、且所有测试(新增 + 已有)通过。三方互不可见,测试者绝对不能看到开发者写的代码。完成后输出 markdown 总结报告到当前项目的 `markdown/` 目录。适用于:实施功能设计文档、按设计稿开发并自验证、闭环式开发流程、PostgreSQL 插件/扩展开发、需要 build + 部署 + 跑测的工程项目、TDD 式实施循环。",
+  "sha256": "a331f42c34c24aa39a892b965dfc249849defbe4fb68009accd08b5e7881d363",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/product-feature-tech-implement/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/product-feature-tech-implement/agents/openai.yaml",
+      "sha256": "7cd53f0f73dcdca40ddf9e9c4b23e704fb87ded36aadf8982b3d1a3702fd70a5",
+      "source_git_blob_sha": "a2454abeeaea0af193008c289b4fe3d7794dd49f",
+      "source_git_mode": "100644",
+      "bytes": 371
+    },
+    {
+      "source_path": "skills/product-feature-tech-implement/references/developer-prompt.md",
+      "sha256": "b939b4e0beb574c0f128beb75dac11f5fd8eab38546283a4d7f9f6af05b91e2c",
+      "source_git_blob_sha": "886109e22d6f21e0e344d5b2a7d4369ae7508eaa",
+      "source_git_mode": "100644",
+      "bytes": 4186
+    },
+    {
+      "source_path": "skills/product-feature-tech-implement/references/reviewer-prompt.md",
+      "sha256": "b86fd476940f279afc7c91b06ff7f53ef9bbf408781815167eb28b42a24aa37f",
+      "source_git_blob_sha": "d448521126044d8ac4b060092ca17c8035aa26b4",
+      "source_git_mode": "100644",
+      "bytes": 4249
+    },
+    {
+      "source_path": "skills/product-feature-tech-implement/references/summary-template.md",
+      "sha256": "006b8d5242d4b76443087a71a8de92c389df6c3a2799d74b3c47eb8d0a59076d",
+      "source_git_blob_sha": "b306f360bf450944f26a9576d2d8e14b731185d9",
+      "source_git_mode": "100644",
+      "bytes": 3884
+    },
+    {
+      "source_path": "skills/product-feature-tech-implement/references/tester-prompt.md",
+      "sha256": "dc5264df031e3c31a852139149b3fb7f0948c51ac1d3e20bc239e476540b4854",
+      "source_git_blob_sha": "d7fa0b76d9bd73fc899dca8604962a878e8efd6d",
+      "source_git_mode": "100644",
+      "bytes": 6247
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

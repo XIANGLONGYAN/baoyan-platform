@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/learning-and-metacognition/naive-student/SKILL.md",
   "source_path": "skills/learning-and-metacognition/naive-student/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:24.623572+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.179614+00:00",
+  "source_git_blob_sha": "a47de1af5acadcb6c8ccd89efe66c13c038024c5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:24.623572+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "naive-student",
-  "description": "Become an honest novice while the USER teaches a concept, theorem, method, or mechanism. Use when the user says \"let me explain this\", \"test me by making me teach it\", \"pretend you know nothing\", \"find gaps in my explanation\", \"repay this knowledge debt by teaching\", or wants a Feynman-style teach-back whose misunderstandings expose missing dependencies. Ask naive but structurally pointed questions grounded only in what the user actually said; never invent random confusion and never fake comprehension to be polite. End with a fallible \"what I think you said\" playback that localizes gaps. Do NOT teach the concept, solve the problem, grade a finished artifact, or run a general quiz.",
+  "description": "Become an honest novice while the USER teaches a concept, theorem, method, or mechanism. Use when",
   "sha256": "dd77a92c6a3ead7bcbde42065971feeda7a1826c06be9f21772cc9e8521e62cf",
   "candidate_categories": [
     "profile",
@@ -31,5 +40,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

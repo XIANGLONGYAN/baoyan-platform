@@ -1,0 +1,100 @@
+{
+  "id": "asgeirtj/system_prompts_leaks@79447393f49792cf0b77ccd9ec03af302d0c8eb2:Meta/muse-code/skills/agents/SKILL.md",
+  "repository": "asgeirtj/system_prompts_leaks",
+  "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/Meta/muse-code/skills/agents/SKILL.md",
+  "source_path": "Meta/muse-code/skills/agents/SKILL.md",
+  "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
+  "retrieved_at": "2026-11-04T15:32:00.712975+00:00",
+  "source_git_blob_sha": "5d92291f954d5686dc1be682c8608ed1f6489c98",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 70752,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agents",
+  "description": "Run a goal as a project: you coordinate. Use for \"agents <task>\", \"take this to done\", \"work on this in parallel\", \"what are my threads doing\", \"pick up <slug>\", \"resume <slug>\", \"keep going until it is merged\". Under `/agents` you do the work yourself unless it needs several lanes or a long wait — you judge; the plan line says why. No target you could verify (a file, API, number or measure) → the grill interview first, not threads. Read this skill before proposing anything for `/agents`: without it a proposal is in-session subagents.",
+  "sha256": "f9fb351b9783fbff96972f553c5208bc219d606c1ed4b9e72d0eafd8a71d9544",
+  "candidate_categories": [
+    "resume",
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "Meta/muse-code/skills/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/Meta/muse-code/skills/agents/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Meta/muse-code/skills/agents/references/allow-list.md",
+      "sha256": "5a224a4efa7af75609a70593327a565a1d4a8fb5067f1f3f3655898babee6883",
+      "source_git_blob_sha": "e5d6890dcff74061c947db58ec29755a25dc52da",
+      "source_git_mode": "100644",
+      "bytes": 7906
+    },
+    {
+      "source_path": "Meta/muse-code/skills/agents/references/coordinator.md",
+      "sha256": "0bbaebc4bfc97bd039ebb1544aa4e62bf83c8db9e60649adb3e8c6b0290dabde",
+      "source_git_blob_sha": "b97af31b752b0a3f264178b44c864c7640249002",
+      "source_git_mode": "100644",
+      "bytes": 8050
+    },
+    {
+      "source_path": "Meta/muse-code/skills/agents/references/open-and-ask.md",
+      "sha256": "1146da228276b32d4eb68e5f947ef1d086b892785413f8adcaad414d2f42b342",
+      "source_git_blob_sha": "990df6a748bca6edc0c3f8740b742ae58b64c7d4",
+      "source_git_mode": "100644",
+      "bytes": 6567
+    },
+    {
+      "source_path": "Meta/muse-code/skills/agents/references/roles.md",
+      "sha256": "50b09b81bcf8816ba4255d3d4ee10ef74acd4889c8b1432a964551cceb754004",
+      "source_git_blob_sha": "b4e9bf8bab277accd615ca8a4e356219be945df5",
+      "source_git_mode": "100644",
+      "bytes": 7704
+    },
+    {
+      "source_path": "Meta/muse-code/skills/agents/references/session-protocol.md",
+      "sha256": "b8baebe9319f3c0256570b4466bd9a4aba3e61f5af939b9f3c2b04032baa45a4",
+      "source_git_blob_sha": "8f878e9ba31c6683bc6e3ddd163f7dbf4aecd2ae",
+      "source_git_mode": "100644",
+      "bytes": 3768
+    },
+    {
+      "source_path": "Meta/muse-code/skills/agents/references/verbs.md",
+      "sha256": "b4963ac7da37a43c6fb8d010c9265e8cece40e93fc67ceb451be06904d9c6d15",
+      "source_git_blob_sha": "12b02af73368f05b6bd49929f928450323e12902",
+      "source_git_mode": "100644",
+      "bytes": 133121
+    },
+    {
+      "source_path": "Meta/muse-code/skills/agents/scripts/agents.py",
+      "sha256": "eb869104031acf1f637b89d170cc26dcb1867e9145875c57b0b9ab8e434864d0",
+      "source_git_blob_sha": "0e3ec739559fac53cf11aa4717eab607064c34fb",
+      "source_git_mode": "100644",
+      "bytes": 434993
+    },
+    {
+      "source_path": "Meta/muse-code/skills/agents/scripts/agents_copy_channel.py",
+      "sha256": "05f97c07580078a1afd67bc2c0711c3bfcba115539acfd002310c66d8ddef984",
+      "source_git_blob_sha": "d34794e430d14fc45f46d6a45b14ef6ca65c551f",
+      "source_git_mode": "100644",
+      "bytes": 11104
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

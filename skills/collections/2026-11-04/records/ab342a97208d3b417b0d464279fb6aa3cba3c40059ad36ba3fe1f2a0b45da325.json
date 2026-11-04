@@ -1,0 +1,1345 @@
+{
+  "id": "DingTalk-Real-AI/dingtalk-workspace-cli@8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea:skills/multi/dingtalk-misc/SKILL.md",
+  "repository": "DingTalk-Real-AI/dingtalk-workspace-cli",
+  "source_url": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/blob/8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea/skills/multi/dingtalk-misc/SKILL.md",
+  "source_path": "skills/multi/dingtalk-misc/SKILL.md",
+  "source_commit": "8fc32dbd2ebc6c9a8702a8d3142e5262dedc0fea",
+  "retrieved_at": "2026-11-04T15:53:40.234119+00:00",
+  "source_git_blob_sha": "16b23213f5c412a0e06e2cb0cb2ae4cfe7ad30a6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3911,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dingtalk-misc",
+  "description": "独立脑图的带内容创建与主题读写使用 dws mind；空白脑图走 wiki，听记内置思维导图走 minutes。 钉钉独立白板（白板文件）的创建、绘图、保存和修改；文档内嵌白板仅在已有承载文档 nodeId 和 partId 时提供图形内容读写（dws whiteboard）。两类目标相互独立，不互相推断或切换；文档内白板卡片容器不属于本 skill。长尾产品集合技能，覆盖低频钉钉产品：OA审批查询与处理/法务智能合同/考勤/直播/DING紧急消息/开放平台应用与MCP开发/Agoal目标管理/日志日报周报/电子表格/开放平台文档搜索与OpenAPI逃生舱/DWS技能市场安装/组织大脑Hrbrain/原生Markdown/原生HTML/PAT行为授权/多组织profile。Use when 用户提到上述任一产品，尤其是 Agoal/目标管理/战略解码/经营合约及字段配置/计分卡/OKR/目标规则与周期/个人目标/目标模板/周月报规则提交统计/按时/迟交/未提交/跟催，或查询/创建合同台账、批量导入合同、按听记起草合同、归档合同、管理合同项目/相对方/账款，或查待审批/同意拒绝转交撤销审批/打卡/排班/日报周报内容填报/独立白板带内容创建/独立白板节点读写/已有 nodeId 和 partId 的文档内嵌白板图形内容读写/单元格读写/搜索安装技能/开发者后台应用/企业内部应用/查应用状态或能否删除/应用管理成员及角色汇总/应用版本历史/企业内部应用机器人配置、消息模式或在线状态/本机机器人连接器/Stream连接/MCP服务或工具/发布或调试MCP/搜索MCP市场/获取或调用已发布MCP/把OpenAPI、Swagger、Postman、curl或HTTP接口做成MCP或给Agent使用/未封装OpenAPI/llms.txt/dws api/人才池/员工档案/职业历程/绩效/原生.md文件/Markdown版本比较/本地草稿diff/Markdown评论/原生.html文件/新建HTML页面/PAT授权/切换组织/跨组织/profile 等相关操作。周报/月报内容填报属于 report；规则级按时、迟交、未提交统计与人员跟催属于 Agoal；带审批人、抄送人或审批流的日报、周报、简报提交属于 OA 审批。未来审批任务或实例变化的实时监听不属于本 skill，应使用 dingtalk-event。命中后由本 skill 的「产品索引表」定位具体子产品和命令前缀，再按对应子产品说明执行。",
+  "sha256": "3f05113b851b336cadedf2fe62264677ee5681965ab8ffd37316e5b33f3d40f6",
+  "candidate_categories": [
+    "profile",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/multi/dingtalk-misc/references/skill.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DingTalk-Real-AI/dingtalk-workspace-cli/8fc32dbd2ebc/skills/multi/dingtalk-misc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/05-reporting.md",
+      "sha256": "ef87344a7cd07de399375ce327acc58ee662f37b75571a31db32c7ca29e86219",
+      "source_git_blob_sha": "747c53bfdda5af5e70ab56cc541a83f697930618",
+      "source_git_mode": "100644",
+      "bytes": 7496
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/agoal.md",
+      "sha256": "a1fd57e4f957b935f6eaff2aa3f1e858c6217fcc2612a51671ffd259c48fd58b",
+      "source_git_blob_sha": "e7f63345247b2063ff046bb3a0265e97cf7892b6",
+      "source_git_mode": "100644",
+      "bytes": 9256
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/attendance-intent-guide.md",
+      "sha256": "d06b7777b43a683850b13250910cf599f862c4b82f2f2fda4d4f61f4cc3b6042",
+      "source_git_blob_sha": "7a6bc6b8f252a5d00bdd8b5951ab66aa0de21fdb",
+      "source_git_mode": "100644",
+      "bytes": 462
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/attendance-report.md",
+      "sha256": "6ff5e24fd3815d3a8894423ad1d0bd9b7935313737dbfee97d690fa654bd8b42",
+      "source_git_blob_sha": "5c36e4c3c71b294ec32e1f51cd0e7682e3b4d34d",
+      "source_git_mode": "100644",
+      "bytes": 6396
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/attendance-schedule.md",
+      "sha256": "b4770d5ad7f2a72bc25405508a11871ca0317af4ae3664399efbf7f26b04a65c",
+      "source_git_blob_sha": "e949725798f8ff431e19e0576561865a82e7d3e5",
+      "source_git_mode": "100644",
+      "bytes": 6333
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/attendance-vacation.md",
+      "sha256": "3a763435bfd2ff583484c155cb1a5bc231f6a8868a6131f1deb24b74331dba1a",
+      "source_git_blob_sha": "ddf19f5372f0c7fb0befdf66a301fe011b5e0e9f",
+      "source_git_mode": "100644",
+      "bytes": 7450
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/attendance.md",
+      "sha256": "8b77eedc8c1fe401517dddb8ddfa0385932e6e0d2131332ba2b306771ae7ecd3",
+      "source_git_blob_sha": "13e599895cc02a66e9f9b93fc30a8b406e1ad3ff",
+      "source_git_mode": "100644",
+      "bytes": 17836
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/contract.md",
+      "sha256": "edc46d52b03978e9fcc901f98fb5ab09fcb2eeb90e16bb20ee2e3c9d12a68bfc",
+      "source_git_blob_sha": "5025edb1c1d797b45c76a88407212e21ac94329a",
+      "source_git_mode": "100644",
+      "bytes": 15521
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/app.md",
+      "sha256": "328951cb2c4dc3832cade537ec24593668491575d0126abc86391c92d4a38c26",
+      "source_git_blob_sha": "8bd0bb1077a0c30f472c489b3a0e249e121be725",
+      "source_git_mode": "100644",
+      "bytes": 4820
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/connect.md",
+      "sha256": "30ec7893c9d1093477d2a9685028009fe0eb477e8311bdc56ab15677d8c937a7",
+      "source_git_blob_sha": "6e9c178be66225fe77a635f6a76950346baea59f",
+      "source_git_mode": "100644",
+      "bytes": 3281
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/credentials.md",
+      "sha256": "e3cdcbe13c1bdc53df23f53e9ca0fe4d8d726d039a39bc927f35cb414425af3f",
+      "source_git_blob_sha": "37aa77c3a8a1b17b632dafc9ce61f977622a36ae",
+      "source_git_mode": "100644",
+      "bytes": 1212
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/dev-index.md",
+      "sha256": "a65c431ff1bf6b35b56da7c8163c62635ae5959b9601695de4575f5c30fabcc0",
+      "source_git_blob_sha": "5d8200f66c27d56c47cedf38ccd6ce14b60821e5",
+      "source_git_mode": "100644",
+      "bytes": 3234
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/event.md",
+      "sha256": "a06af15dbbcec1e2b423c6809679d8728e64e94ca5c1f78f461ccc4eeebe89cc",
+      "source_git_blob_sha": "15de553a262f3416ad929d88e81ec55cacb9529e",
+      "source_git_mode": "100644",
+      "bytes": 2677
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/liteapp-sso.md",
+      "sha256": "d9b3a55d9642fe1619f5d6c3f1e100a149d6016fb78fff2c1872ce5dee5b5bd5",
+      "source_git_blob_sha": "955f829c68ed1274c288eedd3b80a6b59bdfbf2d",
+      "source_git_mode": "100644",
+      "bytes": 14875
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/liteapp.md",
+      "sha256": "98547f5bb48f707997effaf66890edb4e00c7d020db823fb49b54b19a2270e94",
+      "source_git_blob_sha": "c31bad19efd7c7c1af4c81bd9a712dbef446d1d0",
+      "source_git_mode": "100644",
+      "bytes": 11061
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/mcp.md",
+      "sha256": "5f62a9ab0d044e086088a3334ca2bfedd26520d85d4093bd89541d6bb7cfb9b7",
+      "source_git_blob_sha": "fb4273fc2e6be090ee7158490def3ac87be4ca3c",
+      "source_git_mode": "100644",
+      "bytes": 11503
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/mcp/api-to-tool.md",
+      "sha256": "29f9311296560e760ea8e2970da6c4bce9a891fbce74c83ee35a951496ce008b",
+      "source_git_blob_sha": "b98bcb015b3b6f34ffb1db8bab52ab9fc117fb6e",
+      "source_git_mode": "100644",
+      "bytes": 5084
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/mcp/auth-and-credentials.md",
+      "sha256": "8b5f790b3c2e772b30d2a08dc0430a8fec131882273fa172cc1c6a0ab29d9666",
+      "source_git_blob_sha": "30fe5eea16f41dcfdb392acbfbdbe487ea3927fd",
+      "source_git_mode": "100644",
+      "bytes": 4122
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/mcp/expression-functions.md",
+      "sha256": "a97746367b1c762065e7c857c5ead26f3a831857857e49ffcc0b3fbcddb1e38b",
+      "source_git_blob_sha": "6445f72c28b25fa3458843c62f21c5643d949407",
+      "source_git_mode": "100644",
+      "bytes": 6865
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/mcp/mapping-rules.md",
+      "sha256": "9a15fffa32883e8b9db0950e8f7222f7393a147c4947e2e4f0edcc2a89dd930b",
+      "source_git_blob_sha": "4a9bdfda8949e75abe462b020d735f0d6886c602",
+      "source_git_mode": "100644",
+      "bytes": 4985
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/mcp/troubleshooting.md",
+      "sha256": "b14a38d96c4680476e5b625a3f58cd65f6c6b767421c6e5c54ba5293f2b2b286",
+      "source_git_blob_sha": "b25a4e9e7fe9694be3cd00282320123e8712d2ba",
+      "source_git_mode": "100644",
+      "bytes": 5277
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/member.md",
+      "sha256": "a9e5fcdac6ceeb9b80d6a5cf04fc23d136a6a0d1cc698d513c536113ef2ca539",
+      "source_git_blob_sha": "9aef25f011aec20e73c2679582922b1eb6a272a6",
+      "source_git_mode": "100644",
+      "bytes": 1781
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/permission.md",
+      "sha256": "a3000f897c5770d410206e9e20cc6fee6403033fc3398fa8f50c084809bca841",
+      "source_git_blob_sha": "a2fcdbd020d0065c9eb091f26165718eeeba8f30",
+      "source_git_mode": "100644",
+      "bytes": 2611
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/recipes.md",
+      "sha256": "5b94874c399935e20d92cb0fbadc409e1f5f10fa78b2b360cde097ded0ab8ece",
+      "source_git_blob_sha": "6afda119bfa3ec01b4222f42caa4a4b1d201075d",
+      "source_git_mode": "100644",
+      "bytes": 9574
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/robot.md",
+      "sha256": "03d03fdb1495661b5d2c0f8f7eb58f31cdfcda03c692c40d7e03ff71d7ab4d19",
+      "source_git_blob_sha": "b82cffbad160611637d2e2840f132c75c3178c47",
+      "source_git_mode": "100644",
+      "bytes": 3776
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/scope.md",
+      "sha256": "009c439428056896e554321688ab31f595291871a3459497c311be2c6761dc64",
+      "source_git_blob_sha": "699eda6dc8041ea1744bdd005b1340e222ca871b",
+      "source_git_mode": "100644",
+      "bytes": 1818
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/security.md",
+      "sha256": "0fd4eeff5d1c510dc7796e7ef7be857bf6a18f6712bf1a80b5fb38ebef445bb8",
+      "source_git_blob_sha": "8bda2cce8a10e10154e53d3afdb69930d4dd5fa3",
+      "source_git_mode": "100644",
+      "bytes": 1210
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/version.md",
+      "sha256": "1a0e9542a31a69a2c34f3dc4acff792cbe6128c34a31c4e30903ccdfea078969",
+      "source_git_blob_sha": "18c0a6428af5396caa547d07b0513426f13a830f",
+      "source_git_mode": "100644",
+      "bytes": 3563
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/dev/webapp.md",
+      "sha256": "03dd55da9e3b3001e5d00c9e661a149e578ca00c9dcf0b3ca78612780c0e9f3e",
+      "source_git_blob_sha": "9d6e5d5aa949dd0ffddf040c323a06d6494f4dc5",
+      "source_git_mode": "100644",
+      "bytes": 1278
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/devapp.md",
+      "sha256": "cec0c35d02e67554387bae148a1114654638af48af98592ecb61879cef54f29d",
+      "source_git_blob_sha": "4b84a74ab5104d8fa9ee135fe81ede8236957af4",
+      "source_git_mode": "100644",
+      "bytes": 14498
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/devdoc-intent-guide.md",
+      "sha256": "a9302795167065a3d229a97bd806b3d4093d540c0c94d60037e6a544b08bb189",
+      "source_git_blob_sha": "36b1d57bedb673af970dffedb2434485a0322a3c",
+      "source_git_mode": "100644",
+      "bytes": 370
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/devdoc.md",
+      "sha256": "4101cc6e8f346ab0e43e7a47ef04e1b63c4400d23d9ec6e9a2075220d5108d64",
+      "source_git_blob_sha": "23ec9a3071d2cd20e4fe1c281b0da6c5f9337903",
+      "source_git_mode": "100644",
+      "bytes": 2901
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/ding.md",
+      "sha256": "73ecedbdd9b29217f868366a96329b9caad8e2738b59a58d7a832842d23ef127",
+      "source_git_blob_sha": "d752123f3ff8da19aa58c4107e4dadac21a51ed6",
+      "source_git_mode": "100644",
+      "bytes": 11205
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/hrbrain.md",
+      "sha256": "78cad429313c2372196ff90bf7aecab144168bf781dd874ce1bb2108bb95def7",
+      "source_git_blob_sha": "7fb36636fc7bf7ea2b00c46f2a8277564e091817",
+      "source_git_mode": "100644",
+      "bytes": 4510
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/html.md",
+      "sha256": "01185e3ed6019e8cd32eef253ddf2dd2efaaeec723cf9b3670bed20a32c58f4e",
+      "source_git_blob_sha": "ad53026da73d73af9c88f6ffe9635397b7d3de1a",
+      "source_git_mode": "100644",
+      "bytes": 6928
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/live.md",
+      "sha256": "41d3531ef9cae83b888aff4447b0de47f77b79c02a835c6693963a48f7604ed2",
+      "source_git_blob_sha": "91e91c6bf3cada85dcc9848887a3d0affdcdbd55",
+      "source_git_mode": "100644",
+      "bytes": 391
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/markdown.md",
+      "sha256": "f045ddebd91a4900ed23fd5936675f140d1e1e6315e8559ecc5130700c0c58b5",
+      "source_git_blob_sha": "2d40834e3b12419bbedcf241fb3e6be6724daf5b",
+      "source_git_mode": "100644",
+      "bytes": 11070
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/mind.md",
+      "sha256": "2338972b810d2c338584e29952496a94ca3d0914aff55c6424d9a635cc930daf",
+      "source_git_blob_sha": "97cdccb3a8cbc52e7b07c88fcf33871b55fd8b61",
+      "source_git_mode": "100644",
+      "bytes": 7925
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/mind/open-nodes-v1.md",
+      "sha256": "08f1de46449f54f17fd6afc3cbdd6431ef9f0e709c579dc64ca173fec6954e05",
+      "source_git_blob_sha": "6ed2d6595e029425b5373179358d9d7ee58a42c1",
+      "source_git_mode": "100644",
+      "bytes": 3751
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa-attachments.md",
+      "sha256": "8e3561f452811b9fa2ecdefb50d59bb2f5d602db5c58878a44be07e4a2696c23",
+      "source_git_blob_sha": "727aa26acbbe1665700f7ee3df3db237bc705207",
+      "source_git_mode": "100644",
+      "bytes": 4213
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa-create.md",
+      "sha256": "343b77a534af92fd8d7ab09cf37ebedffc012768485bdb2ff223da9062fef807",
+      "source_git_blob_sha": "5cd5dbad5c168b24ab160c4b43cd008ac6011585",
+      "source_git_mode": "100644",
+      "bytes": 25970
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa-template-write.md",
+      "sha256": "ed5f6e6f1871c448987636e5ac15b09f667c596ec89b96daa67510cdcfb44d2a",
+      "source_git_blob_sha": "0ece1263d82f907cdbf7782f5a6b9f3a99a870fc",
+      "source_git_mode": "100644",
+      "bytes": 8314
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa.md",
+      "sha256": "415b57dd8591c74a2188afa90780be3fd4b2030165a1ef5f9f9a8342c7c0280f",
+      "source_git_blob_sha": "03c6b2b9c0d5f8d7967c49c6692a3e9e5100dfc0",
+      "source_git_mode": "100644",
+      "bytes": 14296
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/oa-form-components.md",
+      "sha256": "785842f2c2d4f7e1ac2399fd6d594a90b7fe808cd8cc9b9b3e197db1eb1e3c98",
+      "source_git_blob_sha": "88f5ac4d2b90671136dac85a497cf280dfc0973f",
+      "source_git_mode": "100644",
+      "bytes": 36243
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/oa-goout.md",
+      "sha256": "0ca2fabb4cf9e9b6bd380bc17a98339b7ad47848a075cb91e57c062db67daa68",
+      "source_git_blob_sha": "01a0cca28a48a76b575e77ad6c58a5434e2d1657",
+      "source_git_mode": "100644",
+      "bytes": 7807
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/oa-leave.md",
+      "sha256": "f7201223d7611ebc305f77abf274fabb58300674bfcdc27a57b64e7cd70a4ec2",
+      "source_git_blob_sha": "cd5b4b723044c835fe6b44587a80fae71c770c42",
+      "source_git_mode": "100644",
+      "bytes": 7475
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/oa-overtime.md",
+      "sha256": "4adfb2c9c4f00d1d4f7ee4d2e95e57de7672db243ef15aaec998e0fef766f725",
+      "source_git_blob_sha": "fdef21f9572caca81fd93e9833ded5b8b9aa6534",
+      "source_git_mode": "100644",
+      "bytes": 10440
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/oa-process-nodes.md",
+      "sha256": "6e1d7cb4e2bcf93e868cfcaa13356af1ba5d61afd458653e5b4915bdda9bbc00",
+      "source_git_blob_sha": "fc456f75f590018776b53ef69a15bfef7f013e1f",
+      "source_git_mode": "100644",
+      "bytes": 11576
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/oa-supply.md",
+      "sha256": "cdfc0ef0b110648a47c1aacca553b94830427290a594076687011c7c3042c89b",
+      "source_git_blob_sha": "13d417d82b06f737ab11c9b23515695f4fa9fa49",
+      "source_git_mode": "100644",
+      "bytes": 6585
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/AddressField.md",
+      "sha256": "92ad9e8b02eb4f8b5a5162f60a34e3616751fcfdebb5de15a24be02c537df299",
+      "source_git_blob_sha": "b49a5c5e2892768cf4f18590a5cefec7ac8de41c",
+      "source_git_mode": "100644",
+      "bytes": 718
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/CalculateField.md",
+      "sha256": "f70992e4e7e1c087eab982c6b524930848fe076adc3518e8fcdb1709e95f0ac8",
+      "source_git_blob_sha": "946b2701df279b23207ad7c45315e1b1c590d67c",
+      "source_git_mode": "100644",
+      "bytes": 2026
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/CascadeField.md",
+      "sha256": "4c72c1384136c709d43540cfcfc8ded31be2d884730ca6cf80a34b30958346c4",
+      "source_git_blob_sha": "e47f3c5262dfaba7395c4c791f566d7c655f731e",
+      "source_git_mode": "100644",
+      "bytes": 1134
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/ColumnLayout.md",
+      "sha256": "3f189301ac342e8ce856a296cfb7f637c2b1bc37ce000355c992e44552254265",
+      "source_git_blob_sha": "7c9299efc9f68ef632f2c74b068f481402d845c7",
+      "source_git_mode": "100644",
+      "bytes": 746
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/DDAttachment.md",
+      "sha256": "da1b61a1bef8a6a80e4368451e0f42485c468085d23d259c85f0b48cd50583bd",
+      "source_git_blob_sha": "3e033d3ce871da5c33d8d8110ecc53a39239933a",
+      "source_git_mode": "100644",
+      "bytes": 586
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/DDDateField.md",
+      "sha256": "7cc261d8c734a4f6fbc972be8b66f67e68ceda681ca00afa35d7f8eaa1784c35",
+      "source_git_blob_sha": "27a97d758d40058845062f794f2f40e6292b9e65",
+      "source_git_mode": "100644",
+      "bytes": 857
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/DDDateRangeField.md",
+      "sha256": "4cc8ab72b7dadffb81a3f066cdb46e69395ec804d2958640b1ede0c40d544fa7",
+      "source_git_blob_sha": "888b15beb9507ef854e702bb5bc71fa50ce43b53",
+      "source_git_mode": "100644",
+      "bytes": 1598
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/DDMultiSelectField.md",
+      "sha256": "87643a318cc8274eadfba5c9461073405684b6dfb61782b901b57af361e022aa",
+      "source_git_blob_sha": "a2cf366c5efba8d0139257546796785d8a9201a1",
+      "source_git_mode": "100644",
+      "bytes": 1292
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/DDPhotoField.md",
+      "sha256": "03c123eb7370fa2773a88cedb6ae5fe3696d1d540db02a5c7e17eb293a6b2206",
+      "source_git_blob_sha": "7d3234b21bc29d619d675ca4f406ede961c29d43",
+      "source_git_mode": "100644",
+      "bytes": 699
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/DDSelectField.md",
+      "sha256": "9d3494755a9247009b1eded2a2fe21f9baafe8b9bdc6175270af0235158798e9",
+      "source_git_blob_sha": "49f4d0db4f2b2d5a0f459f2e9c18b42b2bd5dc9e",
+      "source_git_mode": "100644",
+      "bytes": 1267
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/DepartmentField.md",
+      "sha256": "a286e6bcbe3259a71ab1f2704a8eb11e4cef580302c6ffda297742454dbf7d1d",
+      "source_git_blob_sha": "68b06f4173c23a15c3772088c66999b018646b91",
+      "source_git_mode": "100644",
+      "bytes": 789
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/ExternalContactField.md",
+      "sha256": "8499a0157fdcab6b1baa5eb3728d1c7dab96d7c5695b5460d6f7b59ee658bcac",
+      "source_git_blob_sha": "3fe7ffd59866de506da944dd782bf42d4d208973",
+      "source_git_mode": "100644",
+      "bytes": 751
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/FormRelateField.md",
+      "sha256": "73f9291fd2ada236616009320d4ff3f7b5476a1cc3106f490479640b805f7087",
+      "source_git_blob_sha": "5324c239e2a15b8f2708197cee6884485388316e",
+      "source_git_mode": "100644",
+      "bytes": 2198
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/IdCardField.md",
+      "sha256": "e6f3a6611b8f59d952ca6630d3e95da653343ccb7eda4a87d3ca0c3970256a66",
+      "source_git_blob_sha": "bcffb8034d5e1cda6b524464225b3ac9d714eec7",
+      "source_git_mode": "100644",
+      "bytes": 709
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/InnerContactField.md",
+      "sha256": "20eef425eaf4d30ce9ec5f08aa3313de4dd2bf21db4ed312fdd40931e9b77819",
+      "source_git_blob_sha": "929214a667abe63fc0e3087ba571a47bf73b1dc8",
+      "source_git_mode": "100644",
+      "bytes": 819
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/InvoiceField.md",
+      "sha256": "79e01774ee7d6e32c086c5edcbc540e48a7f344dcdfd9d7bd02ec85c78c7f1be",
+      "source_git_blob_sha": "2094cf3cc9912e66969eec44f110cc636310c352",
+      "source_git_mode": "100644",
+      "bytes": 1140
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/MoneyField.md",
+      "sha256": "f122cf8c4412f2c6e48a2b78a9e6cf90bbee0263f456adbaca10d85220da42fb",
+      "source_git_blob_sha": "6e536ee666fdea7dd4e5490acf691b4264076f61",
+      "source_git_mode": "100644",
+      "bytes": 811
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/NumberField.md",
+      "sha256": "e1a89f275cb381699d2469aabb8ccdd2976f99a6216029ef0e3bd68023cd0a03",
+      "source_git_blob_sha": "df95fc14abc4ffe647e1963751499c7834395238",
+      "source_git_mode": "100644",
+      "bytes": 807
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/OcrIdCardField.md",
+      "sha256": "32a0bcd3b35d1bddb018d7ffa4c44362a5f3fc1ba7471dfad0a653ee26725f91",
+      "source_git_blob_sha": "104ee6a255b08090568cc193d2ba96e22db8f802",
+      "source_git_mode": "100644",
+      "bytes": 1738
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/OcrTextField.md",
+      "sha256": "ae7faf65fe1c603fb7f2e4349243b32c3a38bae7ca92364702a8e688be79da46",
+      "source_git_blob_sha": "80ac7642f35516f62639cb0664634299554bdd41",
+      "source_git_mode": "100644",
+      "bytes": 900
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/PhoneField.md",
+      "sha256": "a1586790a47a0df7c4cc608995f6be25bf24abdf5aa06f95b2dff2f94251ab5c",
+      "source_git_blob_sha": "20d5a4634e8c681a8b062adf453360dee6fe33b9",
+      "source_git_mode": "100644",
+      "bytes": 760
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/RecipientAccountField.md",
+      "sha256": "e0740ce6ec4eca2d28640e0a85a013d312161fe58c582390374799aad3cb4962",
+      "source_git_blob_sha": "c20f350ffbfef88a0e22e08b12dc60de7ba77f70",
+      "source_git_mode": "100644",
+      "bytes": 746
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/RelateField.md",
+      "sha256": "9c3a1e0e158f42f41ca9c219d141511ac01ea0de67aa8ded383807010c5a3fbf",
+      "source_git_blob_sha": "5c43866fc86de6a9e7ba80c7c4580831be1f82ee",
+      "source_git_mode": "100644",
+      "bytes": 804
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/SeqNumberField.md",
+      "sha256": "9009edc7c583b19c8ef31783d754d0221b3d3335fa53b506ec96d50f46b973d1",
+      "source_git_blob_sha": "c6ec7ea20d5a763be78f9b5e65919b98b2e3ae90",
+      "source_git_mode": "100644",
+      "bytes": 1155
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/SignatureField.md",
+      "sha256": "f59769b8f8a347a6d45ff28a68d856f5183acaa86ea636915b12bfdeb9edd607",
+      "source_git_blob_sha": "5cb9dadf1921c3a5b3ee3326cbec442d0323156c",
+      "source_git_mode": "100644",
+      "bytes": 722
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/StarRatingField.md",
+      "sha256": "83bda8f6fed761a99d478ab4569e6c81b80e0f4470aab6d339239fc09e91490c",
+      "source_git_blob_sha": "5ea01ae5a6fe8847a5cbfb269c21509d5b0348f7",
+      "source_git_mode": "100644",
+      "bytes": 774
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/TableField.md",
+      "sha256": "0daa63fd5cca7fa7cdf8d4c9c261c43280e67baa6c521f31f74db90618f025c8",
+      "source_git_blob_sha": "9fc696e753bdf5f8bafb99c79b5a1f58df2d54f6",
+      "source_git_mode": "100644",
+      "bytes": 1193
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/TextField.md",
+      "sha256": "2844855cffe2d424c4d4509a697461bf9881c6484d09fb10bb8abad1f456d044",
+      "source_git_blob_sha": "1d56c68311213ab1a699dd612efe8ba5a2c45810",
+      "source_git_mode": "100644",
+      "bytes": 775
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/TextNote.md",
+      "sha256": "b765a3370814b9b35f92fe75ec4a469ad0c0a534820f4d2d0d146b7b0107e191",
+      "source_git_blob_sha": "569d6b7ba94775d7ae076ce04bf95073e290d307",
+      "source_git_mode": "100644",
+      "bytes": 675
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/TextareaField.md",
+      "sha256": "09a0c03ad3934dc73bf1ddf749a740a76c9e5d6656b75e237ddec0c696f4587e",
+      "source_git_blob_sha": "5dcf04960d70da5f5b82ffa7376e804b1bc36345",
+      "source_git_mode": "100644",
+      "bytes": 754
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/components/TimeAndLocationField.md",
+      "sha256": "079bce1487819f1105b37f09e137d5e68d5ff799950695cdb292adf9e1d21ce0",
+      "source_git_blob_sha": "78547eaffc2b138b334bcd8d7b9a3d67b3079253",
+      "source_git_mode": "100644",
+      "bytes": 719
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/example/form_components.json",
+      "sha256": "b320f9965ccd6c72a65bab1aa20c5d4e5dd9807e6b5be6d9a396b5d3b4abaee8",
+      "source_git_blob_sha": "c504c74a91842fce7c59deac91d51265a7c77f9a",
+      "source_git_mode": "100644",
+      "bytes": 7473
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/example/process_config.json",
+      "sha256": "b466ac973d698520759ce8c89e234f551ed5a54ca190b31d3828c9760234638f",
+      "source_git_blob_sha": "dc0c8ce77c351af5ae01dc585425785ff7fa4dd1",
+      "source_git_mode": "100644",
+      "bytes": 23242
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/form-components.md",
+      "sha256": "b06b974144bb5d9eea0c8c00c64a63737c6d621baf83eca7af4ed2c8c06666de",
+      "source_git_blob_sha": "db6810b7e1d7548f995891294b453704c4dfb914",
+      "source_git_mode": "100644",
+      "bytes": 11737
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/nodes/approver.md",
+      "sha256": "2426d5d52b3f2a88eddf79e7c4c2458ac62dc98b10d62da847b4a4cfc516d29f",
+      "source_git_blob_sha": "76f5c115365d4cbdff122dd1197f19e22b7fc654",
+      "source_git_mode": "100644",
+      "bytes": 3587
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/nodes/cc.md",
+      "sha256": "3b45daa4135dd8d1984a0449cd903bdcaf08061e4fd3e40ed6b4610ee6971cda",
+      "source_git_blob_sha": "83fa2ca2557ff6a203bcd15eb239a67790d248d3",
+      "source_git_mode": "100644",
+      "bytes": 2656
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/nodes/condition.md",
+      "sha256": "6f1b6bd73afd8ab35341e700fb9698e2399ec34cdb29b9dd630d3fda87a16dae",
+      "source_git_blob_sha": "fb33dcd44199f26f0f9c88ad5e566622e78c6fec",
+      "source_git_mode": "100644",
+      "bytes": 11069
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/nodes/handler.md",
+      "sha256": "ed9e78b5c82c1ab3fa571a3a12814bd2ddf0856fd86d15328c1a52dca0cf2688",
+      "source_git_blob_sha": "8f2dc081ef1a66879dd4e534af4bc87ff091bab0",
+      "source_git_mode": "100644",
+      "bytes": 2365
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/nodes/originator.md",
+      "sha256": "480a4b5a74e56c57b08f463b83d39bb47500d8fa3d188a95b2dbab4b3a768e92",
+      "source_git_blob_sha": "d480b78c27325332cca74d9b3e8892ce9deeca55",
+      "source_git_mode": "100644",
+      "bytes": 941
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/nodes/parallel.md",
+      "sha256": "1cd2d83fe4546f15f26c10b541938ccba0dcf7605209fb97f4eccdce03c1a15c",
+      "source_git_blob_sha": "5665fab28daff81112890403f7a624de88e55a58",
+      "source_git_mode": "100644",
+      "bytes": 2749
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/nodes/payer.md",
+      "sha256": "1d2fc0090668cd4db8537febe525d9c5387a058a80e4bf4e508651d0a5f4673f",
+      "source_git_blob_sha": "a0dbd5d1f5078735ecfb31f211b5db1cf2136855",
+      "source_git_mode": "100644",
+      "bytes": 1675
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/process-nodes.md",
+      "sha256": "3ab5dc3b0b780e1ce5732aca6de01ceae842a5eac0ac72326170142233adce3f",
+      "source_git_blob_sha": "db5e4e3bbffc2639c22e927551b1dc525b4c4091",
+      "source_git_mode": "100644",
+      "bytes": 9039
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_approval.md",
+      "sha256": "c6ae1c192a8de4eceaf5bedee4f58c1d66745762516a2e382065e37ed18e05c4",
+      "source_git_blob_sha": "ff26bdf00f28da03647bbc785d7504867fd9e293",
+      "source_git_mode": "100644",
+      "bytes": 3342
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_connect_approval.md",
+      "sha256": "b9d10af6554bce8443dc47bb46519433e885d17fb46886b7e147e5972bf65565",
+      "source_git_blob_sha": "8fa3904196fa19bf914b2e92282a9b48bb8bf716",
+      "source_git_mode": "100644",
+      "bytes": 3275
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_formcomponent_approval.md",
+      "sha256": "492fffb9acd978295f0a1d722da1dda41728dd47f5a60b7a24adc9bd0cb41c0e",
+      "source_git_blob_sha": "f5d197c63650f5b154de77193efeceff0e74b64d",
+      "source_git_mode": "100644",
+      "bytes": 1233
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_formula_managerOfDept.md",
+      "sha256": "b711d068cc49c290e5d3a519b5b0f5c60cc04643b66ca854af112d6ca93c3ad9",
+      "source_git_blob_sha": "94fe237a27ceabb365ed7838da636d80d25c520a",
+      "source_git_mode": "100644",
+      "bytes": 1493
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_formula_reportLineManager.md",
+      "sha256": "a72ca2b7b8a2919e2abccf61a6dfb6258b28ac11a7846aa1d4fca2e2c9254fcd",
+      "source_git_blob_sha": "c45866a1450c4c384e2fa1f8e1b2733cfc09e722",
+      "source_git_mode": "100644",
+      "bytes": 1523
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_label.md",
+      "sha256": "8718b6b6cc62a3733113f46f53a5da86afc5dbab870aa9558c4495983f9e96da",
+      "source_git_blob_sha": "5def3572cd5c2ebbea907815d03e04597a550a3b",
+      "source_git_mode": "100644",
+      "bytes": 3987
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_management.md",
+      "sha256": "20e247fedf8922879f9935642036ba9b36b36df8a94a977c6fae6449caf1c60a",
+      "source_git_blob_sha": "6d64ee98ec82419553a51dbdec01b85c5610e857",
+      "source_git_mode": "100644",
+      "bytes": 1313
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_managers_labels.md",
+      "sha256": "8c82ad7e065be7de8a8499cbb2dbd45eee8fec8b96add50cfab5ee6bfa78ea7a",
+      "source_git_blob_sha": "ba9947d369b8ddaffcb716564cacd44f1658bd72",
+      "source_git_mode": "100644",
+      "bytes": 1317
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_matrix_approval.md",
+      "sha256": "ae1034f1b307de4eb487838452e88981f1848d54a443f38172f19489e023fdaf",
+      "source_git_blob_sha": "83341780e44cd9eadf86afaf45b0a8a7ffc147a9",
+      "source_git_mode": "100644",
+      "bytes": 2408
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_originator.md",
+      "sha256": "f5947755444cb814e42446725d0b4043f9905aa7f380d0a41252afc6530e6752",
+      "source_git_blob_sha": "a62dd469904f310d996a91c953fa03aaf5b3caa8",
+      "source_git_mode": "100644",
+      "bytes": 698
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/oa/template/rules/target_select.md",
+      "sha256": "fd9284ac63ae981cf08a5b58cc3c53b873c773151c655f029a34a48fc8a20aa7",
+      "source_git_blob_sha": "1952d41a89f17a4384e841a17f33586fe3d87d23",
+      "source_git_mode": "100644",
+      "bytes": 1645
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/openapi-explorer.md",
+      "sha256": "e4ad98eaa2ab44b3e421529a5aa73858091db58ab946ed52b2fc162236bae723",
+      "source_git_blob_sha": "e96c39b94fa55b73d25f1590b3da28bdff9db091",
+      "source_git_mode": "100644",
+      "bytes": 3946
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/pat.md",
+      "sha256": "14a7b8a43b8e7d5cd01fa1186a3ae1c8520c9236b21aa83dc48d087508f88ea8",
+      "source_git_blob_sha": "d66437d5a31e60767aaa60cdaed3de46c9f638fe",
+      "source_git_mode": "100644",
+      "bytes": 3217
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/profile.md",
+      "sha256": "99a69f45ad5334c1bda16ce504e0c87524d02094f4b9e41888e160c7304cead5",
+      "source_git_blob_sha": "e9a1cc977b4aaafaef666ce4fbc946bee02855a5",
+      "source_git_mode": "100644",
+      "bytes": 3947
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/report-conventions.md",
+      "sha256": "49302c46a5eaec27c40ed44ba836e12029b6cc39399d5f33cb94d67ab9b81d76",
+      "source_git_blob_sha": "48ddde96fe2ffbd47ccda6a8515d2a32a2ec4135",
+      "source_git_mode": "100644",
+      "bytes": 3774
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/report-intent-guide.md",
+      "sha256": "54f74b1fdcc292695e44350c73a1843e54719b584c338deff93d8bd3e9c3d777",
+      "source_git_blob_sha": "4f19e0c66424f3afa375034be7572e95b45fb347",
+      "source_git_mode": "100644",
+      "bytes": 1139
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/report-lite-recipes.md",
+      "sha256": "8328dce0db44f74a298d68ce5dc752d8398d4953406c6973ae4d4696341854ba",
+      "source_git_blob_sha": "ff0cb8649de4878c7a4fcd188317eb08561b30f6",
+      "source_git_mode": "100644",
+      "bytes": 2551
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/report.md",
+      "sha256": "130be807597b5902449f8f8e7f0d760eb2455cd69f500a04c3b00b65e49ebf7a",
+      "source_git_blob_sha": "bbb369eaef00a3ecbe141a23a3a2aeec66d6d07e",
+      "source_git_mode": "100644",
+      "bytes": 11669
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet-conventions.md",
+      "sha256": "ba3b7d98cf729b486831558e0bd6e281b6a72f062b3799828ad2180d1d13dc33",
+      "source_git_blob_sha": "803212b81c73e418d99773df2c14aaef47b94a80",
+      "source_git_mode": "100644",
+      "bytes": 3438
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet-intent-guide.md",
+      "sha256": "ace868cd0fa3202ce16c50398ac2eedb54f50527545e01773355368cf6bdfabc",
+      "source_git_blob_sha": "01c65be7579a4eccb0595b1eed4bd044f93553f4",
+      "source_git_mode": "100644",
+      "bytes": 1585
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet.md",
+      "sha256": "3e444ab19052a63fce97c09900239e23e33c8e6269dea5df6796e0b3602ff89c",
+      "source_git_blob_sha": "8a6ce310290aecba03071dfd424f6bd2166e249f",
+      "source_git_mode": "100644",
+      "bytes": 16402
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-batch-operations.md",
+      "sha256": "7ef62447fb81d5ef5935d9e0790750d304801a1caa3332760f03e13522383357",
+      "source_git_blob_sha": "dd0467e43517d715cb0bae3d9b6a363e1769ed56",
+      "source_git_mode": "100644",
+      "bytes": 7875
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-chart.md",
+      "sha256": "9c0933d84893549c63e70a7c3bdf9d4ceac60683058112fa006ba2a1c51c2e9a",
+      "source_git_blob_sha": "6b2e055b2ee787dab859312da880c5b82ef46a1b",
+      "source_git_mode": "100644",
+      "bytes": 4027
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-comment.md",
+      "sha256": "0b7bded5f86dc2f9151f75b793e4c1ec55ba4f963c501889060f82e70fcf3bfe",
+      "source_git_blob_sha": "b8d5828079a90e08a47f648a548dcf3d2fe1108e",
+      "source_git_mode": "100644",
+      "bytes": 8090
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-conditional-format.md",
+      "sha256": "d86ab2a79151ca7eebb1b113873aae128b1e66f020aff9264423706d31c5e013",
+      "source_git_blob_sha": "af9130bb50eb8e2b4fa654365cabdec9a7175042",
+      "source_git_mode": "100644",
+      "bytes": 4625
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-dimension-operations.md",
+      "sha256": "45ece08ad12dc0e0bbeb8a08da47708a3d3948907470b8ec55ff416f39126c5f",
+      "source_git_blob_sha": "73c2403e214bfb10891c9b67c645c308ddb60d02",
+      "source_git_mode": "100644",
+      "bytes": 3766
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-dropdown.md",
+      "sha256": "9082212d377c4c657487b004e91e317a5f9ddc4e483505932e81f5a3a82cd6eb",
+      "source_git_blob_sha": "07c32d659bbfe48599453140cda4b64b306b7ba6",
+      "source_git_mode": "100644",
+      "bytes": 6875
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-export.md",
+      "sha256": "379fde038b582e7a0a88518ea80574c1193f8945290ef3d7c44373bcec35fee2",
+      "source_git_blob_sha": "8c067affcc6b2a12f9c4690930ec345c5ee0941a",
+      "source_git_mode": "100644",
+      "bytes": 8798
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-filter-view.md",
+      "sha256": "4f3b796d065761ce5a4860e6932733fadc104d6a3630774bd483601d72afb259",
+      "source_git_blob_sha": "9f35e67a6012c4484ab9bfd1f318797dada18d4f",
+      "source_git_mode": "100644",
+      "bytes": 3813
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-filter.md",
+      "sha256": "96f2f163b2a5d27c412d7e7eef6f03cc59298fa0b15640996fdecab83a6b178d",
+      "source_git_blob_sha": "90bfe695cbe6f3737aef4073239c65082bb0ad62",
+      "source_git_mode": "100644",
+      "bytes": 10262
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-formula.md",
+      "sha256": "529895fa937e3dfe9816ac776c04f7af6c2bf60ef2ff3ce124f003f99d483ce2",
+      "source_git_blob_sha": "81f1c74d1cc506e0ddb143885efae647a66cfcae",
+      "source_git_mode": "100644",
+      "bytes": 10260
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-import.md",
+      "sha256": "a8d028671052390b3693f69703cf5624aa05b58191b939656384647d0b192df1",
+      "source_git_blob_sha": "b301e4bfb2034dfcd917afc6320beb350cfea74c",
+      "source_git_mode": "100644",
+      "bytes": 2620
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-media-image.md",
+      "sha256": "f5397cf9bdfc563d22dffe7d43c24c1fea62931d7dfbe54f18d0df698ecde1ba",
+      "source_git_blob_sha": "aeee5e65ac9c6aca19c7b6e582057ef7207baf50",
+      "source_git_mode": "100644",
+      "bytes": 14116
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-pivot-table.md",
+      "sha256": "4e085b6cb328332e10585d2cecb04028dfd5484cef3cfb844423f45746c1c00c",
+      "source_git_blob_sha": "2e451972850526dbac84b9236952d24b48cb8584",
+      "source_git_mode": "100644",
+      "bytes": 12933
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-range-operations.md",
+      "sha256": "6274c151291e69b4227255fb7c6b536ad66386f689711f5fb42f6f9ff565271f",
+      "source_git_blob_sha": "54bc630e3e51b5928d077c9394d64e7165b99a94",
+      "source_git_mode": "100644",
+      "bytes": 8877
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-read-data.md",
+      "sha256": "00d93c5acf5d439dd4648b800cd7697153eecb128629f8c0f8fa2869bd56b24b",
+      "source_git_blob_sha": "5f2739121aea3e51c1e33615cd2606a2c08e4897",
+      "source_git_mode": "100644",
+      "bytes": 4050
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-revision-changeset.md",
+      "sha256": "c22a3cfc8c2bb8eafbd44e5a8a761fb6836fb22280455cfcd0d2831f2cc875b3",
+      "source_git_blob_sha": "3458f6f75df4781c4a0679f7422fb50ef572898a",
+      "source_git_mode": "100644",
+      "bytes": 3247
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-search-replace.md",
+      "sha256": "ef6c448884d4c411a8bdfa43a67511d43684f5fed4dcf224585494bc5d7653a7",
+      "source_git_blob_sha": "9e04f3f457bba0a30dab4c8db6a1c582c0057e0d",
+      "source_git_mode": "100644",
+      "bytes": 6400
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-style-format.md",
+      "sha256": "d630933546b377604e51daeb0500b2c2dcbbf8f903f666912d7c9f5d9b623aee",
+      "source_git_blob_sha": "5c7db579075e607317da364aaf8c5f8aadf656a5",
+      "source_git_mode": "100644",
+      "bytes": 4559
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-version.md",
+      "sha256": "ab577438793150505a08751c734d553f97744bbcd62e6e90dd17cfe00171fcf0",
+      "source_git_blob_sha": "928e9ad4a1d8bc6417520b93c10d5354acece41d",
+      "source_git_mode": "100644",
+      "bytes": 5117
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-workbook.md",
+      "sha256": "6c24fbbf3393f2c1e949ff01498e90ffe0dfdd10ab078ce6e969ddd28a234ca3",
+      "source_git_blob_sha": "904a83cf06296ca7dd091ce15888f4cfa1bee93f",
+      "source_git_mode": "100644",
+      "bytes": 4429
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/sheet/sheet-write-data.md",
+      "sha256": "abc870347a29b318801c771dabe1e324b24df62ece4b2b05e54026387109885a",
+      "source_git_blob_sha": "f8dbaa0ef4c2bc838151593c7cdc67487f1f4e02",
+      "source_git_mode": "100644",
+      "bytes": 7955
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/unsupported-scripts.md",
+      "sha256": "68dda42997abcc5c86869773e903218d8b11ad9d8c19878a97f1312b5186b452",
+      "source_git_blob_sha": "acf7e66d9e509674cf9a1a8b942bf4bafdc56737",
+      "source_git_mode": "100644",
+      "bytes": 2279
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/url-patterns.md",
+      "sha256": "d1ea93d119afaf255164b0e2af8caaf4219aabc0ddfd6a2dba3cce1e89db5604",
+      "source_git_blob_sha": "13ae1e7037e699dedd0f4d056d96568c2a99e978",
+      "source_git_mode": "100644",
+      "bytes": 10951
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard.md",
+      "sha256": "b40932db9e64533feb655be3a9dc465e02841692abe07334b74373d6b2ca0142",
+      "source_git_blob_sha": "d263f294f01e59a1f70e504b6efa0a8e59a69003",
+      "source_git_mode": "100644",
+      "bytes": 20355
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/compose.md",
+      "sha256": "5d197c070c9a7a90ad49f4af2746fe1ffc5a2b3f4ae3eaee2bdd738267deada8",
+      "source_git_blob_sha": "86de290177126a72e14d5dd56369121f385624ca",
+      "source_git_mode": "100644",
+      "bytes": 5787
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/diff.md",
+      "sha256": "1c93c7e71f435c8ee4e6dc8055786a2d8007f3594de6d1dc809f098208463d26",
+      "source_git_blob_sha": "c7a84fa252b2ddd2ea4cbdd72f79412a0d39449a",
+      "source_git_mode": "100644",
+      "bytes": 3838
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/open-nodes-v1.md",
+      "sha256": "9c199a9dd12aaa67c184093872a4fb30ca20f4b382211ab6d6d27024cc738b0d",
+      "source_git_blob_sha": "30a6d993bd62b8554b69277df3ba3e32bea3c323",
+      "source_git_mode": "100644",
+      "bytes": 4087
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/01-overview.md",
+      "sha256": "7db66398061f6ce04839bd82e2fa1f93ee26ba267caf987b9d0dbd8563ccf60b",
+      "source_git_blob_sha": "2762dfd57dd42bd3b48461d36c8889f1335c5d6c",
+      "source_git_mode": "100644",
+      "bytes": 3369
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/02-query.md",
+      "sha256": "60aacae3c88d2d4d51d5e0c491003d0275d105806fa7b2c096b333fde1cbda9c",
+      "source_git_blob_sha": "796645afda80ff6c320e261d4f4b9120472348dc",
+      "source_git_mode": "100644",
+      "bytes": 7512
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/03-update.md",
+      "sha256": "9c12e62d41915084f64f741f2c309a4d1252cb1e0b74a4cd7885cf9c24055961",
+      "source_git_blob_sha": "787a17007b58875c9747934a5e64e15857834ba8",
+      "source_git_mode": "100644",
+      "bytes": 8774
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/04-text-style.md",
+      "sha256": "0c278caa4a624639f91ad92a35fb2da621558d5e2523e64d3ab982d01fe302c9",
+      "source_git_blob_sha": "5937e61b441d3e286a99afc1f4285de9a5fe7013",
+      "source_git_mode": "100644",
+      "bytes": 12096
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/05-shape-frame-group-connector.md",
+      "sha256": "aeb448e373a641c0841c327e63a8c8ee1d51d7c80afc76580d5a351c60aae4a3",
+      "source_git_blob_sha": "5f584c0e0afe40337c58a0a8f19e3896a64536d0",
+      "source_git_mode": "100644",
+      "bytes": 5024
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/06-vector-icon-path.md",
+      "sha256": "0ba9f94ab9d2fdd243f5324b988ac434b82ec5c5c0cfca4db67c4a04c6a12747",
+      "source_git_blob_sha": "0f7b40942dc7eadc37997827c5a7d54c99f80016",
+      "source_git_mode": "100644",
+      "bytes": 9682
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/07-examples-errors-write-support.md",
+      "sha256": "1c30165c4ad27a4c34542a28cf761209cc119ae2f526baa460f997fd1bb1221a",
+      "source_git_blob_sha": "1212068dc99d0da8e8054b5f3b02484cae3bc6f2",
+      "source_git_mode": "100644",
+      "bytes": 9049
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/open-nodes-v1/08-catalogs.md",
+      "sha256": "c5e6afb853296b070582d95e0361557c4a1e22eb804020db2704ebd518c5d24c",
+      "source_git_blob_sha": "cd8b20637c57530edddcbb3894b7dffa0d2662f7",
+      "source_git_mode": "100644",
+      "bytes": 3850
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/render.md",
+      "sha256": "10eef4f33e55ab5f13fa85b896f5812171b93c73ff1da84b0949dd8a68f402c3",
+      "source_git_blob_sha": "948f73848b286f4d3dd4204e81981058a0bfc5dd",
+      "source_git_mode": "100644",
+      "bytes": 3381
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/replace.md",
+      "sha256": "e2b865c8bc88da6493dbb170942e3ae22f6c3a6401c0d2e874f3ffb31fbb4a0c",
+      "source_git_blob_sha": "aa67f11e703bea569f7d244573903350b65cb30a",
+      "source_git_mode": "100644",
+      "bytes": 3352
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/references/whiteboard/vector.md",
+      "sha256": "81f646e9294341a88f92e05d60360237ab1dfc2e422a81aac6c159a84bf3171e",
+      "source_git_blob_sha": "6b72950d05e73c48ef6196643e11513f97d6ac55",
+      "source_git_mode": "100644",
+      "bytes": 1517
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/aiapp_create_and_poll.py",
+      "sha256": "8318e67b851aa9bfd9981e0e08a859a118e469235d617dab8389db3f6ce72098",
+      "source_git_blob_sha": "663184a6a436e4d034df151d4e1a43cbb1669e11",
+      "source_git_mode": "100644",
+      "bytes": 3891
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_my_record.py",
+      "sha256": "de23144ada2bd293388b60d05a56e724fff52d6eb5c66185ce8ae89f094cffe2",
+      "source_git_blob_sha": "89898507da1329cef9d61dc00aade0f59b3732c2",
+      "source_git_mode": "100644",
+      "bytes": 2537
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_report_checkin.py",
+      "sha256": "8073624289330970f4641cc5228516f50c754184761038ce6b0292033ff085bc",
+      "source_git_blob_sha": "7140c57fd8e3065aef98e89126c62a7214d0766a",
+      "source_git_mode": "100644",
+      "bytes": 17127
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_report_common.py",
+      "sha256": "6bdab253502d38b672a437ff6f7aab319b3c93294d3bc275e916efd07b4ad903",
+      "source_git_blob_sha": "1daeaf34f711b8a1795d806c5c4cadbf6b40da7f",
+      "source_git_mode": "100644",
+      "bytes": 69345
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_report_daily.py",
+      "sha256": "ee528d2b26a9ab3698435738d40316fbd42ece96d62485f4aebe8fb7a7345c05",
+      "source_git_blob_sha": "fc07e49e5df117d773d109022a435f2a5bd464a7",
+      "source_git_mode": "100644",
+      "bytes": 22380
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_report_detail.py",
+      "sha256": "3114429f18ab73b1327a90eb719f0d8a8604227738cf5c285edaa88b15ad2626",
+      "source_git_blob_sha": "e6a94cfbcc7ec5e16c5ee2a88ef1482399f2936f",
+      "source_git_mode": "100644",
+      "bytes": 33832
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_report_monthly.py",
+      "sha256": "1a0eca8b4ed89f2f868215d576488d8ad9df17aed47336cb2efbcc2541fe3273",
+      "source_git_blob_sha": "61fdb68428083549a580dba312ae4a5a63f535eb",
+      "source_git_mode": "100644",
+      "bytes": 31877
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_report_record.py",
+      "sha256": "5e542d1115511c45b5b4cd8b7d7f5cd7c10a6087201684aec932d25ae349c202",
+      "source_git_blob_sha": "84c576472605b70c2f0f72b69014f44604fbf4e1",
+      "source_git_mode": "100644",
+      "bytes": 37983
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_schedule_export.py",
+      "sha256": "99f7db7e38ee46dd0d4b47dae415c518318569d3ef528e94ab3054383c617795",
+      "source_git_blob_sha": "098bc92bb86f756abd8186d2947541ff3aadf6e8",
+      "source_git_mode": "100644",
+      "bytes": 13205
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_schedule_import.py",
+      "sha256": "20285caa4039f2f2477029daf17c239ec13a8c3a5f2800a557f7b880703fc014",
+      "source_git_blob_sha": "4153ab8bfb8e01d4023dea0d1f50a7c0e3a9462b",
+      "source_git_mode": "100644",
+      "bytes": 20501
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_team_shift.py",
+      "sha256": "23309b6d0e69216cde257fa86eb456e39a7f461f94da880c43901e6d4418fa32",
+      "source_git_blob_sha": "bf91ad3de61ed931f74b7534f86c9989b1754c8e",
+      "source_git_mode": "100644",
+      "bytes": 2507
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/attendance_vacation_balance.py",
+      "sha256": "3453e1b2a56a60fdecd0011134f3bf3331fe095e524e22f380de94f686e43081",
+      "source_git_blob_sha": "dcb1f1c0919a5839437616066a791a6d51545355",
+      "source_git_mode": "100644",
+      "bytes": 22725
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/finance_daily_cashflow.py",
+      "sha256": "bf4dc292c1ab3ed33f5c589bcca40a85084e9f4c37f4360de42b0f27d7d6140b",
+      "source_git_blob_sha": "1628982bc6dbf0d0af674ce98e422fb7adaa0849",
+      "source_git_mode": "100644",
+      "bytes": 1773
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/finance_expense_flow.py",
+      "sha256": "fdef9d02af5fe8b2282e606a432b19ac566c40f66053e6d58622fcca5197aa38",
+      "source_git_blob_sha": "eff505f3757fa86076537ab3ace7bb07cde9d984",
+      "source_git_mode": "100644",
+      "bytes": 4256
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/generate_form_component_id.py",
+      "sha256": "915a4351b91a812b4c878c0bae1b6d6eca9a6e23c42cdf9ba9656d72c1763275",
+      "source_git_blob_sha": "8fcdcf3d59f65c6e64376670ca3a154b1ee1002c",
+      "source_git_mode": "100644",
+      "bytes": 3314
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/generate_node_id.py",
+      "sha256": "42e65137830437d21a6650be49f1796eac407c14e8fa03bf2f6a63df323b4b30",
+      "source_git_blob_sha": "464bda540abad1683e2dc8917a0984cfba5f4395",
+      "source_git_mode": "100644",
+      "bytes": 980
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/oa_batch_approve.py",
+      "sha256": "f973eed1027645eab9607479951dbdf788f4e65f6e5bd2a0608e4119e2e95e1c",
+      "source_git_blob_sha": "88b5eef7e22bc0367310bffcbffd876e89a459fd",
+      "source_git_mode": "100644",
+      "bytes": 5165
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/oa_create_preflight.py",
+      "sha256": "472a4ce52f4e411e4a2cf4e469f6bdae5bf566041bbfde466259639bb73ef9b7",
+      "source_git_blob_sha": "15e48f3fe0072c10a5fe0e2df824775d184c1a96",
+      "source_git_mode": "100644",
+      "bytes": 15105
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/oa_pending_review.py",
+      "sha256": "1f00c742933decbd2bb2132eb067ce385a8ca95ef6147be0abfb46e84806c86d",
+      "source_git_blob_sha": "aaf745c3f3bcddbd7aafd35d09e95a7f7a308eba",
+      "source_git_mode": "100644",
+      "bytes": 4349
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/report_received_today.py",
+      "sha256": "b1cfaa4fa480e01066c3551a841dbf55a2976cfaeae3e30e7aa1cb5f6d4ffd70",
+      "source_git_blob_sha": "ead48492285e7f062643998867140b471e9ee7f2",
+      "source_git_mode": "100755",
+      "bytes": 11301
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_custom_page_update.py",
+      "sha256": "125ef6949aca5e60c6affac79c858915397037ccd4f07be1766da7ab6c2ea672",
+      "source_git_blob_sha": "1113a0805126806928536a300a4c987fbf51fcc6",
+      "source_git_mode": "100644",
+      "bytes": 17284
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_form_builder.py",
+      "sha256": "2ed4fcecbf8160ade6e34cdf5826c543ee4df99c17d4777bb645ec993f8319e4",
+      "source_git_blob_sha": "4641f5990ba3421bcf74ec4aca7ce811e5aa060f",
+      "source_git_mode": "100644",
+      "bytes": 20451
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_form_fields.py",
+      "sha256": "c65c3785bc0d89a4b50916d28922b3ea1996b3aa866434cd9b2311903087c921",
+      "source_git_blob_sha": "bffa306357902b5f4ac100a0e3c53983cb11969f",
+      "source_git_mode": "100644",
+      "bytes": 9874
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_form_inspector.py",
+      "sha256": "a90c9bbc2cbda1b41aa2467c81d108c2a432ece84a2cde0e70ddb35d2576b04a",
+      "source_git_blob_sha": "4ab65be4f28719d2439cde216d3a2e4e4a8907f2",
+      "source_git_mode": "100644",
+      "bytes": 10830
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_form_update.py",
+      "sha256": "b4c75f05fcd2f5e5b9de201e65f2e5f0c1ce175a2e0712689c9f801686c74cf6",
+      "source_git_blob_sha": "879c0ce8abac82dd91641648b8f5839d9b23a84f",
+      "source_git_mode": "100644",
+      "bytes": 8196
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_jsx_pipeline.py",
+      "sha256": "cba0f269ae24462fc2dcebfc19d79bf66af3fe761aed752c3ea58708bc901c61",
+      "source_git_blob_sha": "da620a8da6b32106b4690857eca334f0970ec186",
+      "source_git_mode": "100644",
+      "bytes": 62172
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_page_compiler.py",
+      "sha256": "6793df2baa9fbfc920da68b907bda1546acfd645ce08878ce1e0c50e3fa485b6",
+      "source_git_blob_sha": "e8698c4a618093500311165c30f8200b6f89a336",
+      "source_git_mode": "100644",
+      "bytes": 47638
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_page_generate.py",
+      "sha256": "6096f1f0f341ddbd12240a76c13bb60001dece54141ced71d41531ad51192866",
+      "source_git_blob_sha": "dd80335423a3e732219c7edaee3f7049e7b29992",
+      "source_git_mode": "100644",
+      "bytes": 19755
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_page_schema.py",
+      "sha256": "455966a6e8193372aeafbe5d83b204143d32f3802a230710598fef280201dcb3",
+      "source_git_blob_sha": "f5b0e144608dcf9b7c892d606635c1b4988812b2",
+      "source_git_mode": "100644",
+      "bytes": 20317
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_page_self_check.py",
+      "sha256": "9a1b077b1b00cee673ff2a348d426a372e3b500e239837ef56cffd61ec002de5",
+      "source_git_blob_sha": "30781cb5d02e50a9224600468fcc70fd25b6c445",
+      "source_git_mode": "100644",
+      "bytes": 15790
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_process_flow.py",
+      "sha256": "fd4e1057b0b4d251201a545d4d42aecb51a7f531495c1161769479e310858afb",
+      "source_git_blob_sha": "04f83ae2cac2441836a39a0d82affaddf171b7a5",
+      "source_git_mode": "100644",
+      "bytes": 60662
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_process_update.py",
+      "sha256": "774c2c7f0a46a1359db861a1a98746846e396eaa994c7a743bdea5bab8e4285a",
+      "source_git_blob_sha": "60f19f08b4a53556bd008d3d70898c4353ab58e4",
+      "source_git_mode": "100644",
+      "bytes": 21961
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_report_builder.py",
+      "sha256": "3f2803356a4a68137980583f50607e4957b477b98345e5025b1bd6d6a34bd773",
+      "source_git_blob_sha": "1c696da50c4d26967353b12b47ad68e3ffc92d27",
+      "source_git_mode": "100644",
+      "bytes": 17943
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_report_charts.py",
+      "sha256": "2f0e272f4c310593970e8eaf9420b6a352abbc13362238fdf21d42301ff87c17",
+      "source_git_blob_sha": "749ceecf6a11685ee54d4985e403cb4cfe0bde2b",
+      "source_git_mode": "100644",
+      "bytes": 54880
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_report_update.py",
+      "sha256": "45d8f940cf46fbdbae0cd53a7ba982ec236d850c7f39ce782a76e91e16c60c09",
+      "source_git_blob_sha": "8065e76ac30c9f79f4c4d8602dfa87013943efcc",
+      "source_git_mode": "100644",
+      "bytes": 9788
+    },
+    {
+      "source_path": "skills/multi/dingtalk-misc/scripts/yida_schema_common.py",
+      "sha256": "ff0bb7286831ede63904053a6b25d5da5061654476093c36915b4ccbe737baf9",
+      "source_git_blob_sha": "3be35eae571f79ff2a4d7a20a59d464db20e7355",
+      "source_git_mode": "100644",
+      "bytes": 11296
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,90 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/pytorch-lightning/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/pytorch-lightning/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:20:36.313145+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pytorch-lightning",
+  "description": "Deep learning framework (PyTorch Lightning). Organize PyTorch code into LightningModules, configure Trainers for multi-GPU/TPU, implement data pipelines, callbacks, logging (W&B, TensorBoard), distributed training (DDP, FSDP, DeepSpeed), for scalable neural network training.",
+  "sha256": "eee01eae6c25e53154a67175887beacea130556ded04c42da5e39c4e2c4bacd0",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/pytorch-lightning/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/references/best_practices.md",
+      "sha256": "dddba5ae2af7c9ea83c872e4d025e14b9cd12299ee9b1900d257a9a63e265e44"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/references/callbacks.md",
+      "sha256": "aa2140e7b684dfe8e3f47752dc4d9b14220a8d4c126f3f38cbbc1b6698466395"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/references/data_module.md",
+      "sha256": "a94cb2aeb0ac6e04d07d05cd8a3f96bb64d0623cfb310dfcc6d2c255b03d86f9"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/references/distributed_training.md",
+      "sha256": "ccceed873c2498a31cb1ca46c6f58ac4f7177659e7a30fc77ae45d5a056bc540"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/references/lightning_module.md",
+      "sha256": "c247b19a5b14e5bc6a37b214c8711c6585b8a5367175792ceaa88ea4276252c3"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/references/logging.md",
+      "sha256": "a0047d00da7f3dc76fba8c5f0d12be78990d8d55e93c945ed8253c2551496935"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/references/trainer.md",
+      "sha256": "d7761218deb392bfac4f373d4238c0595b5094115bd1645ae00bff0940b54887"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/scripts/quick_trainer_setup.py",
+      "sha256": "a2bf7df7ea87d341b6caa282d16a0970a123ed7b17c7bbcaaf6b6b3df77aec4b"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/scripts/template_datamodule.py",
+      "sha256": "82d1601800fa17a80250b640b4df530ebd78bb852316bc75c6441b1d592c80cf"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pytorch-lightning/scripts/template_lightning_module.py",
+      "sha256": "0337c694bc33f2de5bd93af0221b78d0ffcad3841ca1f540b78eb3a309e9d1c2"
+    }
+  ],
+  "source_git_blob_sha": "82b700c9c67e0e607f537ecd69974274a5fedfcf",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

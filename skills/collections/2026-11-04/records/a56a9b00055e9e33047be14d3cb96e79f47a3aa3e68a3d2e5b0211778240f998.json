@@ -1,0 +1,54 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:c-level-advisor/skills/decision-logger/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/c-level-advisor/skills/decision-logger/SKILL.md",
+  "source_path": "c-level-advisor/skills/decision-logger/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T14:54:27.789521+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "decision-logger",
+  "description": "Use when logging a decision after a board meeting, reviewing past decisions or checking overdue actions. Keeps raw transcripts and approved decisions separately with decision_tracker.py.",
+  "sha256": "66a4eb231ec4aba255cbc86fd8fa32aebb46a212de12c276aec168ccb1111a66",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "c-level-advisor/skills/agent-protocol/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/c-level-advisor/skills/decision-logger/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "c-level-advisor/skills/decision-logger/scripts/decision_tracker.py",
+      "sha256": "69d1a06302f8fc03bba32604f6e5c94e5c581ca4f08cf568b0653695cf1c9acd"
+    },
+    {
+      "source_path": "c-level-advisor/skills/decision-logger/templates/decision-entry.md",
+      "sha256": "1370255a68e91bf58e2af4f9442120785a5d26db6f52d2ed64385faa0ecdd713"
+    }
+  ],
+  "source_git_blob_sha": "a6b1cf17f6357a3e0f7fdfa8e6c170668c513dc8",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,242 @@
+{
+  "id": "weewrr/Academic-Research-Suite@4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66:scripts/academic-research-skills/academic-pipeline/SKILL.md",
+  "repository": "weewrr/Academic-Research-Suite",
+  "source_url": "https://github.com/weewrr/Academic-Research-Suite/blob/4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66/scripts/academic-research-skills/academic-pipeline/SKILL.md",
+  "source_path": "scripts/academic-research-skills/academic-pipeline/SKILL.md",
+  "source_commit": "4a82a3ba011c96fda5e2a1729dcf9fbcb93d2f66",
+  "retrieved_at": "2026-11-04T16:35:56.047893+00:00",
+  "source_git_blob_sha": "a990f4ff2ddf925111a7a19b705f752822bb91c4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-pipeline",
+  "description": "Orchestrator for the full academic research pipeline: research -> write -> integrity check -> review -> revise -> re-review -> re-revise -> final integrity check -> finalize. Coordinates deep-research, academic-paper, and academic-paper-reviewer into a seamless 10-stage workflow with mandatory, coverage-bounded integrity checks, two-stage peer review, and auditable quality-assurance artifacts. Triggers on: academic pipeline, research to paper, full paper workflow, paper pipeline, end-to-end paper, research-to-publication, complete paper workflow, 연구부터 논문까지, 연구 주제 설정부터 논문 완성까지, 논문 전체 워크플로.",
+  "sha256": "4643d2510843df8494b24a8266dfbaf112c3cfdd10d7660faa1b394971dc8e91",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/weewrr/Academic-Research-Suite/4a82a3ba011c/scripts/academic-research-skills/academic-pipeline/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/agents/claim_ref_alignment_audit_agent.md",
+      "sha256": "1b78325420b927095b54157385c38db5cc301501963b5a930e1d75821956b3be",
+      "source_git_blob_sha": "c3ea0131c6785809a18a7503a6336113ed06ed79",
+      "source_git_mode": "100644",
+      "bytes": 43058
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/agents/collaboration_depth_agent.md",
+      "sha256": "cb7b351696e5f85e80255f4478db047fa0f8819dc9a2b290a09bd836246fc641",
+      "source_git_blob_sha": "6ddaefb241a503b06c408b4610d089505e299d73",
+      "source_git_mode": "100644",
+      "bytes": 10031
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/agents/integrity_verification_agent.md",
+      "sha256": "cd68f9a9f1470a361cfd0a9fa76e096ad207ea4a0ba4a61f2561711b10b16518",
+      "source_git_blob_sha": "13dc8d8213dcced543e5b97326c4bc1d8dd16e6d",
+      "source_git_mode": "100644",
+      "bytes": 67759
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/agents/pipeline_orchestrator_agent.md",
+      "sha256": "b93427c8ab033d0cb8b396ef86100afdedfd2fe96abfe4522fbd16d311241488",
+      "source_git_blob_sha": "44d7e8f6bf1e333adb4dae746a6bd28a4a43095e",
+      "source_git_mode": "100644",
+      "bytes": 149110
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/agents/state_tracker_agent.md",
+      "sha256": "2716bab5686a6129777f595ad86bf1e1cc01fa5d8d1ec192fa8880018dfe968a",
+      "source_git_blob_sha": "476e878f769cf2fd0bda8f31ee69594a3c6223d8",
+      "source_git_mode": "100644",
+      "bytes": 26633
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/examples/full_pipeline_example.md",
+      "sha256": "9b5614804b32981a0b81425fb0d64f0b6213609c1a5bb2aca1aeedb1b0f8f52e",
+      "source_git_blob_sha": "8fe69b8a3ceeaa358e0c1dd3e09cf9c352afb298",
+      "source_git_mode": "100644",
+      "bytes": 18078
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/examples/integrity_failure_recovery.md",
+      "sha256": "852baf6f6a39b0d54c515fb6978964e480a2d6645e37328391913c032483ff2d",
+      "source_git_blob_sha": "b903131174b376403c80e6e11c1bd27b3eba2513",
+      "source_git_mode": "100644",
+      "bytes": 27485
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/examples/mid_entry_example.md",
+      "sha256": "e93ce4dd1d76ad4041ae3355f9afcd2a95f57f19a8b1a1eb3dd5b2ba820b957a",
+      "source_git_blob_sha": "eedb1fdfb94086fdc5cea842cb4980c0ed538632",
+      "source_git_mode": "100644",
+      "bytes": 13715
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/adapters/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/adapters/overview.md",
+      "sha256": "55ad29c0e8699ff659389b1f1047c6096148ac581e65a92e81f16ea412b40e3f",
+      "source_git_blob_sha": "1915db4ac36bbd2bae255101c0b7c342fee963fd",
+      "source_git_mode": "100644",
+      "bytes": 10193
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/ai_research_failure_modes.md",
+      "sha256": "26240eb1609dd8b574d7134d227059e9be44b1fe4cafc37cff2f1394906ca86e",
+      "source_git_blob_sha": "6ffae2a275a6a168a8fafa1337607ea0617e7cd2",
+      "source_git_mode": "100644",
+      "bytes": 14978
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/changelog.md",
+      "sha256": "ee6506f6d0e05224c3e4c197b8018cf07deb978437e2a4ebc15a04f6ab51d2fc",
+      "source_git_blob_sha": "7b503d2a2518dd5cf5ac81f063e9262a69bfbbb6",
+      "source_git_mode": "100644",
+      "bytes": 5919
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/claim_audit_calibration_protocol.md",
+      "sha256": "30bed6ae419ed7ae5d409f72f0a9d31d317c8cfa0377c6f309189028bd9d3a67",
+      "source_git_blob_sha": "58a8fe65b390ad045cda079748f9d4d54d21bdfa",
+      "source_git_mode": "100644",
+      "bytes": 14557
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/claim_verification_protocol.md",
+      "sha256": "f26d4e0b876f323db5fccc1bbc3120189e69282e45ec6b6cc0cee1e3b1e7a537",
+      "source_git_blob_sha": "11c11dee29f70a53eddf87b6f71b555058aaf00e",
+      "source_git_mode": "100644",
+      "bytes": 27423
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/external_review_protocol.md",
+      "sha256": "23407f60239c6f3f5cf5e481bb8875665df813fadaf8d5a9992721f3bf42d1c7",
+      "source_git_blob_sha": "81935e564c4aec6009aac105a6f99a9c24f06f8e",
+      "source_git_mode": "100644",
+      "bytes": 6329
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/integrity_review_protocol.md",
+      "sha256": "788d14ccf8f634052751698493b5779cdffc9a3f761c7aa6bf6e902a7b5a0b7c",
+      "source_git_blob_sha": "81750ae6eca5534068fc1a8e84bebc797485b330",
+      "source_git_mode": "100644",
+      "bytes": 7315
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/literature_corpus_consumers.md",
+      "sha256": "eea5d0476e01c9bde13a20847c680d7d5bd8adeb415923fc9f588880acac75f6",
+      "source_git_blob_sha": "3160ef90fdb138bca01544b2f93df6f93c732735",
+      "source_git_mode": "100644",
+      "bytes": 11962
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/mode_advisor.md",
+      "sha256": "a67ed054b61b22556241a2904bb742ec9a4c5a5d09a47e4fda9625c39761e1f4",
+      "source_git_blob_sha": "16dfe96f8dcd418d8ed11ae15b98dbd32feec981",
+      "source_git_mode": "100644",
+      "bytes": 8025
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/passport_as_reset_boundary.md",
+      "sha256": "27034846c1d62369168d8f3fc7452768361dfae34d8da2aefdeba6d0ee418aef",
+      "source_git_blob_sha": "b2e64b2279f62845cf1a5f23dd9033f16613629c",
+      "source_git_mode": "100644",
+      "bytes": 17364
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/pipeline_state_machine.md",
+      "sha256": "70872764d04a1cabdc1a342cbaf66ebed98a3764d506136d541c1880759510e7",
+      "source_git_blob_sha": "5d615b223955c091aead4deccd63645301363a02",
+      "source_git_mode": "100644",
+      "bytes": 25650
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/plagiarism_detection_protocol.md",
+      "sha256": "6a89d385300c4a41306b9bebc75c5d5ea480133fe79b0a4431ba3fa26bc448ec",
+      "source_git_blob_sha": "e94dc1dbd3b5c09914c1f4540fe74c8be1bcce02",
+      "source_git_mode": "100644",
+      "bytes": 13795
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/process_summary_protocol.md",
+      "sha256": "1052d8cb8ee00c1cd0fcc70a18aee5a0f92db2ebe0a74930b04d4b05d888cfdf",
+      "source_git_blob_sha": "cdc78d258f4e0ad606fb551eb89ba7b8f9098654",
+      "source_git_mode": "100644",
+      "bytes": 15484
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/progress_dashboard_template.md",
+      "sha256": "be8183983c779fbbebf2e7094d9b44d5370200756bf32d5b290cbe8af375da98",
+      "source_git_blob_sha": "47ede2d7bffe663fa190b158153b5211eb74064a",
+      "source_git_mode": "100644",
+      "bytes": 1524
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/reinforcement_content.md",
+      "sha256": "d849d0c365b9df9d19700982fcca00c5bb9343b443cc297664482f47b561d81b",
+      "source_git_blob_sha": "d20ae0ee53b7226f78ec66e11fc3704a08cfa4cb",
+      "source_git_mode": "100644",
+      "bytes": 1396
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/reproducibility_audit.md",
+      "sha256": "1c6c488ff7710e0ca9500afd49eb6e50181f6eac2e6eb53f93aaf8022c5454d7",
+      "source_git_blob_sha": "c3e40ecb81a671bfc27d5f47f4430e175d9849e1",
+      "source_git_mode": "100644",
+      "bytes": 2667
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/score_trajectory_protocol.md",
+      "sha256": "298b2988e8d6a5b1c8dc4fbf2b801708b99070fde45c6e826bd196628ef3accc",
+      "source_git_blob_sha": "bb279d94ac860e2df5de761539cf83c7a874aa87",
+      "source_git_mode": "100644",
+      "bytes": 3913
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/team_collaboration_protocol.md",
+      "sha256": "377219c39f8b5495a66e73e952c4b625e3a2f416814d85e01d3f739517818d1a",
+      "source_git_blob_sha": "b700ec93e962843b15d7bc08636766fb04e8d477",
+      "source_git_mode": "100644",
+      "bytes": 10312
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/references/two_stage_review_protocol.md",
+      "sha256": "fadae6fd1f42c322e55bb0a99a8c4de90380cf337e4bcccc0eb0dbde6a79a1bf",
+      "source_git_blob_sha": "7add0707bbdf21b9a447c5707799951a43538a7d",
+      "source_git_mode": "100644",
+      "bytes": 2742
+    },
+    {
+      "source_path": "scripts/academic-research-skills/academic-pipeline/templates/pipeline_status_template.md",
+      "sha256": "9837a2a8be21fd0fc9d2abea0f06047eec28eec2cb2fb06e69351c39332d4845",
+      "source_git_blob_sha": "9d845e8bc81937a009bd053e8ab3ea6cfecf3892",
+      "source_git_mode": "100644",
+      "bytes": 3813
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

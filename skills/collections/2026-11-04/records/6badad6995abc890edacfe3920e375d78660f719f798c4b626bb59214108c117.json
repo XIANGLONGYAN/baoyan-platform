@@ -1,0 +1,91 @@
+{
+  "id": "Hisn00w/ASu-skills@d27fd2a3864c48472a5c8ed942410098ba9cd35f:skills/make-resume/SKILL.md",
+  "repository": "Hisn00w/ASu-skills",
+  "source_url": "https://github.com/Hisn00w/ASu-skills/blob/d27fd2a3864c48472a5c8ed942410098ba9cd35f/skills/make-resume/SKILL.md",
+  "source_path": "skills/make-resume/SKILL.md",
+  "source_commit": "d27fd2a3864c48472a5c8ed942410098ba9cd35f",
+  "retrieved_at": "2026-11-04T15:38:35.130853+00:00",
+  "source_git_blob_sha": "4432ce65eea802091b2f02ac34fba7ee038e073a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6216,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "make-resume",
+  "description": "中文可编辑简历制作技能：默认基于 ASu 单栏高密度技术简历模板，根据用户经历制作或复刻可编辑 HTML/PDF；用户也可以指定仓库内其他模板、本地 HTML 或参考截图。用户输入“/make-resume”“我要阿酥同款简历”或要求制作、修改、复刻简历文件时使用；用户要求 LaTeX、`.tex` 或 Overleaf 版本时，在默认 HTML 交付之外附加导出 `.tex` 源文件。",
+  "sha256": "ac5c80abbfbfca405827f0581c8c241be87f2033fa37263a591d8605dafb369b",
+  "candidate_categories": [
+    "resume",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Hisn00w/ASu-skills/d27fd2a3864c/skills/make-resume/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "assets/latex-resume/template.tex",
+      "sha256": "d718235138045e18925ce05e9115d7000a83336f82bace58126f713df7b68e41",
+      "source_git_blob_sha": "c3dcc4f1506d89661c8ea49ce6ae4e09a9a11476",
+      "source_git_mode": "100644",
+      "bytes": 3166
+    },
+    {
+      "source_path": "assets/resume-data-template.json",
+      "sha256": "78f80550d99ee4ca58b9eea8c5862e55914795478f5c3c9853bc3320f308b075",
+      "source_git_blob_sha": "94eba0a28ae60dce672dd4857972c9fe0c8592f1",
+      "source_git_mode": "100644",
+      "bytes": 2996
+    },
+    {
+      "source_path": "scripts/export-resume-pdf.mjs",
+      "sha256": "1fef77b6bdd818e2b8e96a85d8f6a73849eeac0fd7852713193205963f052af2",
+      "source_git_blob_sha": "5cc27db1a61ea7e77983d848d604040ab827b7cb",
+      "source_git_mode": "100644",
+      "bytes": 8311
+    },
+    {
+      "source_path": "skills/great-resume/references/claim-evidence-ledger.md",
+      "sha256": "b478bf362024b910db084e8a238fae82c3af2298316bec98f070ef2647afce33",
+      "source_git_blob_sha": "5bd69aa6bc7c3d2f9f90f4daadbc3ebf83e2b260",
+      "source_git_mode": "100644",
+      "bytes": 5277
+    },
+    {
+      "source_path": "skills/make-resume/agents/openai.yaml",
+      "sha256": "c650d3d51b68733f77212f779f63be3a6abf20e59f40f9a9047c6746e83e7718",
+      "source_git_blob_sha": "eabf080fe892e16da9e5b44da7e95b110465a789",
+      "source_git_mode": "100644",
+      "bytes": 382
+    },
+    {
+      "source_path": "skills/make-resume/references/default-resume-template.md",
+      "sha256": "2cdab64026c27135c29e770555531da20bd731b8874b9575eadbff217c957362",
+      "source_git_blob_sha": "2c25147cc0a0f3c2e1bde084fa75efa88d32c3c1",
+      "source_git_mode": "100644",
+      "bytes": 5843
+    },
+    {
+      "source_path": "skills/make-resume/references/page-balance-qa.md",
+      "sha256": "5bc3c5880f9c6745b3604eb923f406ec00a24c15640022ea04ea0133e0fadb85",
+      "source_git_blob_sha": "88fd1078baf4a9e3c3e14a378da9d150646fbb9e",
+      "source_git_mode": "100644",
+      "bytes": 5305
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

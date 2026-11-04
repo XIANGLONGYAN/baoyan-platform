@@ -1,0 +1,122 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Evidence Insight/clinical-trial-finder/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Evidence Insight/clinical-trial-finder/SKILL.md",
+  "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:15:51.650646+00:00",
+  "source_git_blob_sha": "5cf68bb59204974e87621154dedb5c6d6a41cc8e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "clinical-trial-finder",
+  "description": "Find clinical trials for a gene, variant, or condition from ClinicalTrials.gov + EUCTR, with FHIR R4 output",
+  "sha256": "70bf94c39d5bc72de90b029cf743e14ad4ec41b75601e9f42c5cd39dce947727",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Evidence Insight/clinical-trial-finder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/.gitignore",
+      "sha256": "b8f444de7dd74769c17f7569cbaf273f470a079bb9ac68706ce175cd57ac2f13",
+      "source_git_blob_sha": "fed5f36f8744b72e9d12b760f101357b8a9a43e9",
+      "source_git_mode": "100644",
+      "bytes": 61
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/POLISH_CHANGELOG.md",
+      "sha256": "8acdebbcd30955420359625fb57e985e60e5293c975c5f8ac0a6ea886de90d59",
+      "source_git_blob_sha": "06611f700464282347467c2095de81e47ee5a7d6",
+      "source_git_mode": "100644",
+      "bytes": 599
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/api.py",
+      "sha256": "be9b2d109b2ea6c5cc22b81a9fd7bc76e3e8b3413155c577e78c35b7d2f16d4e",
+      "source_git_blob_sha": "727ccaf8d0ba5a711b6494cb6aff0b2b30666ba0",
+      "source_git_mode": "100644",
+      "bytes": 7933
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/clinical_trial_finder.py",
+      "sha256": "73d7b8995b89f720938f681b1355e9aec1736048743da16f47fd77534f7f8dbc",
+      "source_git_blob_sha": "63fec79c2d9785eb2e5900e30a50d885f9839445",
+      "source_git_mode": "100644",
+      "bytes": 10892
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/constants.py",
+      "sha256": "fd49d51109876ca767d03764b782ee4c4833a16484f746e50ac7067f3b29f32d",
+      "source_git_blob_sha": "185ef5d22b2cf98b0bf92c4450ddb7674c658734",
+      "source_git_mode": "100644",
+      "bytes": 7705
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/demo.sh",
+      "sha256": "c771080b83439d95b9d29007b3df1e534d90344f488051808fce067b3b915149",
+      "source_git_blob_sha": "4e4d4f38bf3e69ad7fdadcf97ff722cf70e6aa82",
+      "source_git_mode": "100644",
+      "bytes": 3508
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/demo_input.txt",
+      "sha256": "c8ce6a9f245273ef8b9255bae663cac9dca4346a269a76d93553e70fe648a33f",
+      "source_git_blob_sha": "c1468a92166c75e767d1d749cee7f3b028002cb3",
+      "source_git_mode": "100644",
+      "bytes": 892
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/euctr.py",
+      "sha256": "942497f65c0493a02f1fa5ae1536a9954aebcb8806982c4cdee92619810e5e0c",
+      "source_git_blob_sha": "113138094e4762b9cccdac07dd2bbaeef67a0a77",
+      "source_git_mode": "100644",
+      "bytes": 4595
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/eval_report_clinical-trial-finder_result.json",
+      "sha256": "89888099b5d62ad3bc1c69fd9c41943261e397c7e74bd16797c0a64a692a8072",
+      "source_git_blob_sha": "e5a01becf312c4d77bee4fa0995f440777b342d4",
+      "source_git_mode": "100644",
+      "bytes": 10749
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/gwas_bridge.py",
+      "sha256": "985ba7fd4b1a66111b899eb6d46a0be9a292dcbe9ad2230d8eac6540fa582435",
+      "source_git_blob_sha": "43c92dda40f827fb5b5c479ede8253223e47f939",
+      "source_git_mode": "100644",
+      "bytes": 6143
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/opentargets.py",
+      "sha256": "c587bd9a8e714f17fa70af63adbd2314c13fdc2a8b9caa771f2db9d2166c6e78",
+      "source_git_blob_sha": "06beb8cf3920455e4248802f977a6fb2221c4ef3",
+      "source_git_mode": "100644",
+      "bytes": 3439
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/clinical-trial-finder/writers.py",
+      "sha256": "3f821ce7530aec3010a62d2a578a33a43b523892a2fa37ad13ed59c6d59c79a4",
+      "source_git_blob_sha": "f01444046961fd4fb0d2793ef59e6a03545780ec",
+      "source_git_mode": "100644",
+      "bytes": 25653
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

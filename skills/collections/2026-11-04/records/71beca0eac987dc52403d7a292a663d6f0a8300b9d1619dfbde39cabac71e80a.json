@@ -1,0 +1,51 @@
+{
+  "id": "JimLiu/baoyu-skills@5792c7dc8d09a28d6969e8970166c5eb090ce6ad:skills/baoyu-electron-extract/SKILL.md",
+  "repository": "JimLiu/baoyu-skills",
+  "source_url": "https://github.com/JimLiu/baoyu-skills/blob/5792c7dc8d09a28d6969e8970166c5eb090ce6ad/skills/baoyu-electron-extract/SKILL.md",
+  "source_path": "skills/baoyu-electron-extract/SKILL.md",
+  "source_commit": "5792c7dc8d09a28d6969e8970166c5eb090ce6ad",
+  "retrieved_at": "2026-11-04T18:32:48.013798+00:00",
+  "source_git_blob_sha": "6831fa44175f5b8c0a359ad94c8152779ebd621b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 27273,
+  "discovery_origins": [
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "baoyu-electron-extract",
+  "description": "Extracts resources and JavaScript from any installed Electron app (`.asar` bundle), restoring original sources from `.js.map` files when available or formatting minified code with Prettier otherwise. Use when user wants to \"extract Electron app\", \"decompile Electron\", \"get the source code of <app>\", \"inspect app.asar\", \"看 Electron 应用源码\", \"提取 .asar\", or asks how a desktop Electron app is built. Skips `node_modules` and supports both macOS and Windows.",
+  "sha256": "5e4190e84f8a3e9c0cd4060125e9f32599a9acf8eccaf94d035e4aa2f93011d8",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/JimLiu/baoyu-skills/5792c7dc8d09/skills/baoyu-electron-extract/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/baoyu-electron-extract/scripts/main.test.ts",
+      "sha256": "d15bd8f9c858de3776a5d21b4135cb6e6d65de2c299c33aba8252fe38ddaf4ba",
+      "source_git_blob_sha": "b58b7dded98494e77483fabed7dadc1927708841",
+      "source_git_mode": "100644",
+      "bytes": 3372
+    },
+    {
+      "source_path": "skills/baoyu-electron-extract/scripts/main.ts",
+      "sha256": "c81fdc92e37ed8685e4e3294c8949a58fdd0bd050538518fd94bf68ecf2eee02",
+      "source_git_blob_sha": "b747ea910f3c3fa7386d32e71c09615428f9c87a",
+      "source_git_mode": "100644",
+      "bytes": 25839
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,76 @@
+{
+  "id": "garrytan/gbrain@79dc93ee3311ade04c47866c54ab96e130ec7982:plugin/skills/perplexity-research/SKILL.md",
+  "repository": "garrytan/gbrain",
+  "source_url": "https://github.com/garrytan/gbrain/blob/79dc93ee3311ade04c47866c54ab96e130ec7982/plugin/skills/perplexity-research/SKILL.md",
+  "source_path": "plugin/skills/perplexity-research/SKILL.md",
+  "source_commit": "79dc93ee3311ade04c47866c54ab96e130ec7982",
+  "retrieved_at": "2026-11-04T16:36:28.278652+00:00",
+  "source_git_blob_sha": "f69b9b377e8e230ddd577e12a6a262e7ab47b4b4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 31519,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugin/skills/perplexity-research/URL",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "plugin/skills/perplexity-research/URL",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "perplexity-research",
+  "description": "Brain-augmented web research. Sends brain context about a topic to Perplexity, which searches the web with citations and returns what is NEW vs what the brain already knows. Use for entity enrichment, current-state checks, deal monitoring, and freshness deltas. NOT for simple URL fetches (use web_fetch) or brain-only queries (use gbrain query).",
+  "sha256": "2ea626055d28e6b0e1e1eed1746707fd1b1563bd0727882aa5297372e917ef48",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/garrytan/gbrain/79dc93ee3311/plugin/skills/perplexity-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugin/skills/conventions/agent-operator-protocol.md",
+      "sha256": "1dc2a6a71469b1802cb2e9802c609a61a066a78afae9499e92ed0490221022a4",
+      "source_git_blob_sha": "c59a3df0a62742277a2082b708165f056729453d",
+      "source_git_mode": "100644",
+      "bytes": 65702
+    },
+    {
+      "source_path": "plugin/skills/conventions/brain-first.md",
+      "sha256": "e0e4d7c4b760213325dffd286baf934720816a0b6aac5338538a0463e8fe77d2",
+      "source_git_blob_sha": "c6348669cfc630ddb0326c421c91a08e55fffee6",
+      "source_git_mode": "100644",
+      "bytes": 9646
+    },
+    {
+      "source_path": "plugin/skills/conventions/quality.md",
+      "sha256": "8aa681001114689d34268ccadaf0e2ff07b8f68aa5987c093a8c4a7a744f12a6",
+      "source_git_blob_sha": "5845cb4c95e0d2a588408806b0221431e015731c",
+      "source_git_mode": "100644",
+      "bytes": 1423
+    },
+    {
+      "source_path": "plugin/skills/perplexity-research/routing-eval.jsonl",
+      "sha256": "f1a40d87e710d5d2acd602a372d83f46c95da022b6e635228fffeaacb3bb2b27",
+      "source_git_blob_sha": "54bc4b6af8ad2c2f2cd877016a20036e5c309c90",
+      "source_git_mode": "100644",
+      "bytes": 760
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

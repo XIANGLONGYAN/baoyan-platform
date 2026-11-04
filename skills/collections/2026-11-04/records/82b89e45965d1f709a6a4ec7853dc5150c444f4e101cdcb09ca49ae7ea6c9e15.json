@@ -1,0 +1,102 @@
+{
+  "id": "volcengine/ai-app-lab@88c983d70a098110fc839f8cd05e29fa7715e6ce:demohouse/chemistry-research-skills/skills/search-reactions/SKILL.md",
+  "repository": "volcengine/ai-app-lab",
+  "source_url": "https://github.com/volcengine/ai-app-lab/blob/88c983d70a098110fc839f8cd05e29fa7715e6ce/demohouse/chemistry-research-skills/skills/search-reactions/SKILL.md",
+  "source_path": "demohouse/chemistry-research-skills/skills/search-reactions/SKILL.md",
+  "source_commit": "88c983d70a098110fc839f8cd05e29fa7715e6ce",
+  "retrieved_at": "2026-11-04T17:21:28.420810+00:00",
+  "source_git_blob_sha": "2ac9d3e446b54855ad67eeda8c47aa7788640703",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2454,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "search-reactions",
+  "description": "检索和比较结构化化学反应先例，保留来源、质量状态、条件和相似度定义。用于按反应 ID、组分、SMARTS 或整体反应相似性查找先例。",
+  "sha256": "6d0ac2f03f357e8645eb7f62187afc9b00107948d1dbf1529ab76abaa5b8673e",
+  "candidate_categories": [
+    "information",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "demohouse/chemistry-research-skills/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/volcengine/ai-app-lab/88c983d70a09/demohouse/chemistry-research-skills/skills/search-reactions/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/search-reactions/agents/openai.yaml",
+      "sha256": "f74f8e93da5a338956fc4f24cd92595bfe9bc6e7c9078df7fc1807a7aa54eb87",
+      "source_git_blob_sha": "c5803f6218886dff828b2976fd789c4c8dfb54b3",
+      "source_git_mode": "100644",
+      "bytes": 332
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/search-reactions/references/CurateArtifact消费合同.md",
+      "sha256": "93fd0bb0574fcc96d09f319ec7d50f6df55ce3ea21346d65dcfb376b4ad54001",
+      "source_git_blob_sha": "2d1d0cef1b90c5f94aeae182a31ec8ac2049c7e0",
+      "source_git_mode": "100644",
+      "bytes": 2512
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/search-reactions/references/输入输出与科学边界.md",
+      "sha256": "6a3355e75e240f9dfaa0659a6dea64c7c5c9da49829ecb28f5b78d3408432d41",
+      "source_git_blob_sha": "19f96957a0b5a077f874e8b870f7245da47371c5",
+      "source_git_mode": "100644",
+      "bytes": 5955
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/search-reactions/scripts/curated_artifact_contract.py",
+      "sha256": "f9cb43f885f7bbad930703e0e42af33615c741be1ad1c05da8396262341e790e",
+      "source_git_blob_sha": "7fce1aee9c8a62fd8dbb5bba5ea9aec12829694b",
+      "source_git_mode": "100644",
+      "bytes": 12951
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/search-reactions/scripts/local_corpus_adapter.py",
+      "sha256": "5299b3f48ca5a2d03d2bcedd92546f581f4ea827bf38cf97b56ee22213eea27b",
+      "source_git_blob_sha": "2a5996f5fcf83024bcbfba2c384c63059bac11f2",
+      "source_git_mode": "100644",
+      "bytes": 6922
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/search-reactions/scripts/requirements.txt",
+      "sha256": "d736b3d0dc69f73c44e63959bd816cb528fd597e482778f1dcc4fcaf4af7706e",
+      "source_git_blob_sha": "4cf2d92ab11b5ee7aeacb314857ae5495478ade5",
+      "source_git_mode": "100644",
+      "bytes": 34
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/search-reactions/scripts/search_output_contract.py",
+      "sha256": "a6845fbef2f0bb9a362695203785cd3394de9e0e76a86146c70ab3e98ab615dd",
+      "source_git_blob_sha": "c008e76ac3a133eacb83c3c42dd323d6fd6c3f2b",
+      "source_git_mode": "100644",
+      "bytes": 5500
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/search-reactions/scripts/search_reactions.py",
+      "sha256": "e3d0b85bd41b0252b6c01c1c47e61fb6398082c4ddeea8c2a0364bd46fd25290",
+      "source_git_blob_sha": "86ee7d9b73a80f1f154d4a66386bee0087485d67",
+      "source_git_mode": "100644",
+      "bytes": 50612
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/search-reactions/scripts/validate_output.py",
+      "sha256": "e03998c2ac1ba012eb763b1606948ae21fb8486e61150d580f426fa36f4a2a79",
+      "source_git_blob_sha": "171cc1a19e714d5b5380ee8a8cbb55e05b8b2376",
+      "source_git_mode": "100644",
+      "bytes": 11985
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

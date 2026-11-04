@@ -1,0 +1,67 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/brenda-database/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/brenda-database/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/brenda-database/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T14:54:23.396578+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "brenda-database",
+  "description": "Access BRENDA enzyme database via SOAP API. Retrieve kinetic parameters (Km, kcat), reaction equations, organism data, and substrate-specific enzyme information for biochemical research and metabolic pathway analysis.",
+  "sha256": "93eb9554ed3d2569d4da9b1f4092bbbc7ac56d019d9fb70127a09203072a33b1",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/brenda-database/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/brenda-database/references/api_reference.md",
+      "sha256": "d13581b618933107350d5199804ed1caf2df5c7dcfd0644fae9c101a2802410d"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/brenda-database/scripts/brenda_queries.py",
+      "sha256": "44a55a7552cb35fc39e57edf8c31baf791818a75e8fb495ed9f17c3ad2dbde8c"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/brenda-database/scripts/brenda_visualization.py",
+      "sha256": "669cb52d2adb8630f35446fb4e6d469ccfa06a37c181a78f334a7eb0ebf1db2d"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/brenda-database/scripts/enzyme_pathway_builder.py",
+      "sha256": "8726be9a7eb0be1d483ec521dd732418b64baf22294beb6adf1ef883d9522bbf"
+    }
+  ],
+  "source_git_blob_sha": "3b7b6a22713a77cdac47c78008de2a8fd60d2889",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

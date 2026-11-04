@@ -1,0 +1,55 @@
+{
+  "id": "ellmos-ai/skills@65b7592fdaaef5eaec42e71e893f5259778f730f:skills/utilities/decision-draw/SKILL.md",
+  "repository": "ellmos-ai/skills",
+  "source_url": "https://github.com/ellmos-ai/skills/blob/65b7592fdaaef5eaec42e71e893f5259778f730f/skills/utilities/decision-draw/SKILL.md",
+  "source_path": "skills/utilities/decision-draw/SKILL.md",
+  "source_commit": "65b7592fdaaef5eaec42e71e893f5259778f730f",
+  "retrieved_at": "2026-11-04T15:56:01.302536+00:00",
+  "source_git_blob_sha": "6d8157cef9a44a3ee4424ec559a015bd69c24ff6",
+  "source_git_mode": "100644",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-1:decision:weighted decision matrix"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "decision-draw",
+  "description": "Verdichtet gebündelte offene Entscheidungen zu EINEM zusammenhängenden, prosa-basierten Gesamtkonzept auf Basis aller empfohlenen Varianten. Zeigt, wie die Teilsysteme nach der Umsetzung konkret ineinandergreifen, statt den Nutzer durch Dutzende isolierte Einzelfragen zu zwingen. Der Nutzer nimmt das Bild als Ganzes ab oder gibt zielgerichtete Korrekturen, die automatisch in Einzelentscheidungen übersetzt und über decision-briefing Phase 4 ins Register zurückgeschrieben werden. Nutze diesen Skill bei \"wie sieht das Ganze aus wenn wir allem zustimmen\", \"zeichne mir das Gesamtbild\", \"Gesamtkonzept der Entscheidungen\", \"decision draw\", /decision-draw, \"wie greifen die Systeme zusammen\". NICHT nutzen, wenn Alternativen pro Einzelpunkt diskutiert werden sollen -- das macht decision-briefing; NICHT für den Abhängigkeitsgraphen -- das macht decision-path; NICHT für strukturierte Einzelblöcke mit Optionen und Pro/Contra (auch bei eng zusammengehörigen Gruppen) -- das macht decision-shot; NICHT zur Herleitung einer einzelnen Entscheidung -- das macht decide.",
+  "sha256": "da661fa325502ab0dfae6d6655d70650457d6ac1ff27ca5f0ce6289c375ef2c8",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/utilities/decide/SKILL.md",
+    "skills/utilities/decision-briefing/SKILL.md",
+    "skills/utilities/decision-path/SKILL.md",
+    "skills/utilities/decision-shot/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ellmos-ai/skills/65b7592fdaae/skills/utilities/decision-draw/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/utilities/decision-draw/SKILL.en.md",
+      "sha256": "ede774936126f358f4b2f987fef28573e19502f779a7f69dedb23610d8fb986e",
+      "source_git_blob_sha": "64ae73e7a8f2f5d395ad2e34278dd54009804e74",
+      "source_git_mode": "100644",
+      "bytes": 21072
+    },
+    {
+      "source_path": "skills/utilities/decision-draw/banner.png",
+      "sha256": "9f2292d11ba5242e7367470ad24855616296711af7f25fa4dc5bee3edd8d0c3a",
+      "source_git_blob_sha": "cf895bcd7d365050d6343213faef2d01fc5dded6",
+      "source_git_mode": "100644",
+      "bytes": 619036
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,95 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-daily-stock/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-daily-stock/SKILL.md",
+  "source_path": "skills/doubao-daily-stock/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:12:38.127542+00:00",
+  "source_git_blob_sha": "b5d808641608cbe485134309a6283e91a2d144f6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "doubao-daily-stock",
+  "description": "用于单一上市股票的个股日报，解释涨跌和异动原因，梳理行情、资金流、新闻公告、板块联动、技术面、预期与风险。适用于“某股今天为什么涨跌”“做个日报”“近期表现”“资金面和消息面”等问题；默认先输出结构完整、观点深入的对话版分析，并询问是否写入飞书文档；不用于长期商业模式/护城河、财报业绩、行业/板块、多股主题、一级市场或大盘事件解读。",
+  "sha256": "362306cf3277e810bfde3c6a30f4b7e530142bbccb33e451d03edd4c586c677d",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-daily-stock/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-daily-stock/agents/openai.yaml",
+      "sha256": "db8e6d3367ee84253627ae4c9a1e528ab07f815da7cb404fc017f63a13daa6e5",
+      "source_git_blob_sha": "c3d97b3953118a83124be4df32e4a26b2457bba7",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "skills/doubao-daily-stock/references/content-rules.md",
+      "sha256": "a23488d5c4af53b63b240bc4f989186f039afa1b73ebcb3b9631bb5775ed7956",
+      "source_git_blob_sha": "43c3e53decd45089ff15c4516637251361820fe8",
+      "source_git_mode": "100644",
+      "bytes": 24370
+    },
+    {
+      "source_path": "skills/doubao-daily-stock/references/core-workflow.md",
+      "sha256": "63e8655dbcb923f056b8f0bdbda2891e449512a827ab44626de4696370ba09d4",
+      "source_git_blob_sha": "1322abc89b07c02e8f1bc1d574ce3ecbb7e37871",
+      "source_git_mode": "100644",
+      "bytes": 26341
+    },
+    {
+      "source_path": "skills/doubao-daily-stock/references/data-contract.md",
+      "sha256": "eda8effe606f65d73e9d7a4d5fb8ec165aa068ded23e7ea90d15fc69b12d5a69",
+      "source_git_blob_sha": "c8c1fe18f47f2759edf6b462d3a03436a0430636",
+      "source_git_mode": "100644",
+      "bytes": 15087
+    },
+    {
+      "source_path": "skills/doubao-daily-stock/references/data-sources.md",
+      "sha256": "04909de32492029441475ec06c206644e4ebd2e2f8fdf504b7e161f31f121bde",
+      "source_git_blob_sha": "6981a61f6d08ac487d9ff55536a58a1772dd0a4f",
+      "source_git_mode": "100644",
+      "bytes": 13318
+    },
+    {
+      "source_path": "skills/doubao-daily-stock/references/dialogue-style.md",
+      "sha256": "e680e144d6cfffc520c7b0817d3f478a8e6dae6443135f89b749699511a106c5",
+      "source_git_blob_sha": "6297e744e8491d58f534cbf8f33efb10440af8d9",
+      "source_git_mode": "100644",
+      "bytes": 3924
+    },
+    {
+      "source_path": "skills/doubao-daily-stock/references/feishu-doc-style.md",
+      "sha256": "e5bdeeb4b77ba63d65d7c73536098f00225e220a457a282d5bc38b48e65f4090",
+      "source_git_blob_sha": "de57a814c72f89a4bfa3fc0ab619a9ef8c736d54",
+      "source_git_mode": "100644",
+      "bytes": 34930
+    },
+    {
+      "source_path": "skills/doubao-daily-stock/references/qa-checklist.md",
+      "sha256": "5b2a030b4e6aef2c59c1c30e3ff4bab7945ff9a60ce98a028c2074624fa42530",
+      "source_git_blob_sha": "ffa9ad0137504111fa4f99d01ded61c3a8397593",
+      "source_git_mode": "100644",
+      "bytes": 23573
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

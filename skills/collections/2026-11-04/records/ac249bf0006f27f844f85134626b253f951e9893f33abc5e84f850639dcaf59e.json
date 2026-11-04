@@ -1,0 +1,92 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:elimination-research/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/elimination-research/SKILL.md",
+  "source_path": "elimination-research/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T15:22:02.019547+00:00",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "elimination-research",
+  "description": "This skill should be used for elimination-style research where the user wants to choose from a shortlist of products, tools, services, vendors, or other options using explicit criteria, numeric evidence, tournament-style comparison, source/domain classification, image-supported consumer reports, raw data tables, and ownership-cost estimates for replaceable parts. Use this skill whenever the user asks to compare options, buy something, shortlist candidates, rank alternatives, generate a \"don't make me think\" report, or produce a full audit report with raw numeric data.",
+  "sha256": "070e19a16d5a794a360f123c7183dcfcf05059f0187ae292ffdd0c3ca5dc578e",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/elimination-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "elimination-research/assets/examples/consumer_goods_dataset.example.json",
+      "sha256": "1cff308012c54c33831829a3ce527fcd01513463ced78c44970498bbf7d7c6f9"
+    },
+    {
+      "source_path": "elimination-research/assets/examples/domain_registry.example.json",
+      "sha256": "1d9e25058a97d2995caeca4c418af7c5e83dce436785ddf69c2cf17f2a21e4e6"
+    },
+    {
+      "source_path": "elimination-research/references/dataset-schema.md",
+      "sha256": "66c986afa340d3e5cba2eba456e8e3fc88a4780a988f82c5b67a2d1b2d700489"
+    },
+    {
+      "source_path": "elimination-research/references/workflow.md",
+      "sha256": "614b760af87d9d882ca9af75566f235b32ee30f1a1fabd1639d91bdee516216a"
+    },
+    {
+      "source_path": "elimination-research/scripts/elimination_research_lib/application/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "source_path": "elimination-research/scripts/elimination_research_lib/application/report_generator.py",
+      "sha256": "1f74a44fd0b8ea4a3247398065f57051cef5a19aadd9e5a72aea876f1fa57701"
+    },
+    {
+      "source_path": "elimination-research/scripts/elimination_research_lib/domain/__init__.py",
+      "sha256": "428c690a0931f294d7ec3aac9cb6ef6544a7be794935c9ffcb11be1aa995e0db"
+    },
+    {
+      "source_path": "elimination-research/scripts/elimination_research_lib/domain/domain_classifier.py",
+      "sha256": "18e158727cc195d8f1384b0a0eef2489a32b2e5320075c698b5738160a24acf9"
+    },
+    {
+      "source_path": "elimination-research/scripts/elimination_research_lib/domain/evidence_normalizer.py",
+      "sha256": "77fd7bf1868628f50af99886749fab67bc2f1697c650b76e0e90613e6219adfa"
+    },
+    {
+      "source_path": "elimination-research/scripts/elimination_research_lib/domain/scoring_engine.py",
+      "sha256": "66e5e08804ddc2cbccae8dce843aeae1b233917df0e433597b8481d220b8437c"
+    },
+    {
+      "source_path": "elimination-research/scripts/elimination_research_lib/infrastructure/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "source_path": "elimination-research/scripts/elimination_research_lib/infrastructure/google_image_search.py",
+      "sha256": "c8ef38e38c4a9284e2477764f917447d071819eb6031f3562c6dab951abfd279"
+    },
+    {
+      "source_path": "elimination-research/scripts/generate_elimination_report.py",
+      "sha256": "ba335012e46e113210ae96df2c3429193e6dbd845500db65be577a88f546c06a"
+    }
+  ],
+  "source_git_blob_sha": "6a00430e4ef921beaa4daa31ddb611f3644b2b5d",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

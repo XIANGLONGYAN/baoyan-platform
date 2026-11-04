@@ -1,0 +1,1498 @@
+{
+  "id": "yang0/handraw-style@2858062fd4f56fa04fbc4122d8ea5438a501bf5e:skills/handdraw-style-prompter/SKILL.md",
+  "repository": "yang0/handraw-style",
+  "source_url": "https://github.com/yang0/handraw-style/blob/2858062fd4f56fa04fbc4122d8ea5438a501bf5e/skills/handdraw-style-prompter/SKILL.md",
+  "source_path": "skills/handdraw-style-prompter/SKILL.md",
+  "source_commit": "2858062fd4f56fa04fbc4122d8ea5438a501bf5e",
+  "retrieved_at": "2026-11-04T17:23:42.685252+00:00",
+  "source_git_blob_sha": "2f52c580de0beadbb622696f98baac698172d0f0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 7057,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/handdraw-style-prompter/references/layouts/IG-007.md",
+      "reason": "source_curl_exit_28"
+    },
+    {
+      "path": "skills/handdraw-style-prompter/references/layouts/SB-028.md",
+      "reason": "source_curl_exit_28"
+    },
+    {
+      "path": "skills/handdraw-style-prompter/references/scenes.json",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "handraw-skill",
+  "description": "内置300多个画风，图型，主题色。支持纯图模式，图文模式，可以给文章做封面，批量制作插图。可以批量制作海报，漫画，小红书组图。信息图，ip设计稿，电商图甚至真人摄影都随意拿捏。",
+  "sha256": "854353c95b84088f505634241fff53d937c0d17b6fdc5e5dcbeeb3ac0606da96",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/yang0/handraw-style/2858062fd4f5/skills/handdraw-style-prompter/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/handdraw-style-prompter/agents/openai.yaml",
+      "sha256": "1b9dff52edfd2a2c8de46c2262dc80cd372c595f88540534d5b8361ff63153c7",
+      "source_git_blob_sha": "d94eafc27f0549d4db4dd3f1d05d1e468fd39660",
+      "source_git_mode": "100644",
+      "bytes": 319
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/gallery/assets.html",
+      "sha256": "0aff86f968e3e10ac06db37d9eb4fbeb1ab64a47087cd5da023c2978e4230a80",
+      "source_git_blob_sha": "8f73ae7856c2c3a3a633bcc3d3164f4592394262",
+      "source_git_mode": "100644",
+      "bytes": 43268
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/gallery/characters.html",
+      "sha256": "1b6212605c8f321f6ba9ce6e4a9dc2077b039e4dc105a364598be70dd41674f9",
+      "source_git_blob_sha": "0ba5ac11b103a911709cf82257139e0f1b7941c6",
+      "source_git_mode": "100644",
+      "bytes": 322
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/gallery/colors.html",
+      "sha256": "b5bab4ff36ca3db08d1b839d9d9b77fb562ea818d576af89bcca689869bd4ea4",
+      "source_git_blob_sha": "71bce4e99063eb4aca7ad5cca978a015f21ab99f",
+      "source_git_mode": "100644",
+      "bytes": 56569
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/gallery/index-thumbnails.js",
+      "sha256": "5ea90482cda4460c6cfb978045244c104b2cda82580e7011a3206debf7bbff85",
+      "source_git_blob_sha": "482da7d790e1c63a4e0a16f5ef6d2cb2a354bd87",
+      "source_git_mode": "100644",
+      "bytes": 2914563
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/gallery/index.html",
+      "sha256": "bdb3f43a0209be03a46746d9b94921cc8d2ada037b1cf82bdebc4ba86a8736a1",
+      "source_git_blob_sha": "f7ed5ac7dfef28c89cdc649f0dde8c34cf37923f",
+      "source_git_mode": "100644",
+      "bytes": 392460
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/gallery/layouts-thumbnails.js",
+      "sha256": "f8ac8dcc98060adc9e17c02c3ba49bfec78b566d53bcb4cc801617321577844a",
+      "source_git_blob_sha": "851e026ffe6ade9746497f9812e25aeb67ec5d5e",
+      "source_git_mode": "100644",
+      "bytes": 1774581
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/gallery/layouts.html",
+      "sha256": "7874807978560699563ec54ede44f4f5370049abde9690a287f95b479cd1fcb9",
+      "source_git_blob_sha": "9ebcd8e17e3e99ae13a8bd38e23810ba77b7b359",
+      "source_git_mode": "100644",
+      "bytes": 384640
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/gallery/local-navigation.js",
+      "sha256": "b43954d9bd416aed6d36d85d649a1828a4fb233c9bce57785d651132ccf4ae3f",
+      "source_git_blob_sha": "3f2a4a449fae4ed03686b118f4c692efa7f55262",
+      "source_git_mode": "100644",
+      "bytes": 741
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/gallery/personal-library.js",
+      "sha256": "a0009c3731406f3bd1131cdca90a5a817b377428fe81011c4f7ddfaf4feac84c",
+      "source_git_blob_sha": "6e3bc002b97a89e933132f333c8050cc2eee612a",
+      "source_git_mode": "100644",
+      "bytes": 4121
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/gallery/tutorials.html",
+      "sha256": "3eba84bd070c826ccc586eb6cfd955bf4a9f50cae096b3c8b9329384fba41dc3",
+      "source_git_blob_sha": "6712fc5c757a1c1f18f274adee60985ff3ad359f",
+      "source_git_mode": "100644",
+      "bytes": 253861
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/attribution.json",
+      "sha256": "d2fe364e0c1846268df71462dbcab580b7d2ad4fc2f390a6aec7942bbaa0780e",
+      "source_git_blob_sha": "048f937af6ad6b56df78d58d70e17e22cfa15ff6",
+      "source_git_mode": "100644",
+      "bytes": 1417
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/characters.json",
+      "sha256": "3d0b009018bb57f8b6f520d677673fed2c9fd6bc9fead28423ab69ebb390bcdf",
+      "source_git_blob_sha": "6f40f0de41fbc96572eeea39972ffc7f6caa7348",
+      "source_git_mode": "100644",
+      "bytes": 265
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/colors.json",
+      "sha256": "eb183fa9086c27ef9b78360b7cee162459f46f02b4dc9de510e257e2fac0db86",
+      "source_git_blob_sha": "16109be291e056e3d4a6fb4e78a951b5af2e35d1",
+      "source_git_mode": "100644",
+      "bytes": 18242
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/contact_sheet_state.json",
+      "sha256": "f8d2802b0dd29e2bbd23e9cc8226bd823dec6f1047f76968d5cad173ff68264e",
+      "source_git_blob_sha": "d6dd9d853ffecce5e8a0ca175bb65c206d1f4b1d",
+      "source_git_mode": "100644",
+      "bytes": 93
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts.json",
+      "sha256": "ba818e976f7558f58ff7ca7d4006846d700f6a3b8459d21bad772882aca60177",
+      "source_git_blob_sha": "906c5c8251adf211d260f4a5ea571731ab0a1033",
+      "source_git_mode": "100644",
+      "bytes": 69367
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-001.md",
+      "sha256": "d12a4571e849be2ada9c5749543c8a16a4ad45f3bd0889142cc964f4b8df301d",
+      "source_git_blob_sha": "1af5358074d2b07b4dd5909e397d72d6cc7ee795",
+      "source_git_mode": "100644",
+      "bytes": 1491
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-002.md",
+      "sha256": "51fb2a07c95620309758e49bc71c95907418f65adc1ffda1280cddeb15109696",
+      "source_git_blob_sha": "54e1cc5912b1ca3cc3deada0b1995b06fdf5f528",
+      "source_git_mode": "100644",
+      "bytes": 1505
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-003.md",
+      "sha256": "d865630b20da1db5d65fd4096d0bd958acc2f0631d2f528017273f8680e33da2",
+      "source_git_blob_sha": "45981a671475a39a2f1b7c9363418aac3890381b",
+      "source_git_mode": "100644",
+      "bytes": 1483
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-004.md",
+      "sha256": "87c630da29e4ba45e17efdc64d094b9f7c5f14281aece610bfbd52a116b2a2e1",
+      "source_git_blob_sha": "5268c21339aef61ff57d80e5789cfbfd05178178",
+      "source_git_mode": "100644",
+      "bytes": 1426
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-005.md",
+      "sha256": "5eedc864af7d87731e624bb70aeb310f4fb24c7112cd6aeb40dcb2365bb2ec0a",
+      "source_git_blob_sha": "f98287d4263003b7ae5a4c7a0e0cb18979e5cca8",
+      "source_git_mode": "100644",
+      "bytes": 1611
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-006.md",
+      "sha256": "0562affd15c855c4a82ebe4f70f9c3545579a9d57feedd4725e44896b20cf381",
+      "source_git_blob_sha": "8f097b02aeb95aa1d6a7a41e6947c5f389122551",
+      "source_git_mode": "100644",
+      "bytes": 1615
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-007.md",
+      "sha256": "15feb7785e90160b958168875b4c1bb65f75be20fdf06571d773162d8a5efbd8",
+      "source_git_blob_sha": "1a8995c3e6ebfe3bbfc5ba4a638b8e90c6c1c44a",
+      "source_git_mode": "100644",
+      "bytes": 1693
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-008.md",
+      "sha256": "20b60af031d05e717f3d224623d0b2fe9f5cc198e6c1732c64b5482d4fd08d1a",
+      "source_git_blob_sha": "ea120dd0b963016811c5b71684510f110c1f5e86",
+      "source_git_mode": "100644",
+      "bytes": 1727
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-009.md",
+      "sha256": "cb69bb40a651e3e244050c54aca4042336172f7587e89a37b4e52a6c8d270fc1",
+      "source_git_blob_sha": "8c0d5a0028ff594f52ed419aa81621592e421c38",
+      "source_git_mode": "100644",
+      "bytes": 1590
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-010.md",
+      "sha256": "f99dd0fab94aca10b69154be535d7731ed83cb380f70394754e07d415a51ffe6",
+      "source_git_blob_sha": "ebf12ddcc48bd0e019b3bced76835a8b7a56e285",
+      "source_git_mode": "100644",
+      "bytes": 1569
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-011.md",
+      "sha256": "23ae98bbb1e213c7bc8c104385322fe0c39f597624ab7e1a34ac5fdc8c2a7ef2",
+      "source_git_blob_sha": "4fb7919e364e5230ad3d486effea2a7b6a231b7d",
+      "source_git_mode": "100644",
+      "bytes": 1583
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-012.md",
+      "sha256": "d3893c9e44fbc84f6d8a14932ab94cec0aa12b6b1eea31b3f6ca3d306899003d",
+      "source_git_blob_sha": "161a67ab7ae2e30f39fd6cde128ab0e2104aeece",
+      "source_git_mode": "100644",
+      "bytes": 1573
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-013.md",
+      "sha256": "9dfd097bce4ffbdf0cd2f07351191fa224097bed3bf08ec2e53482474a46452a",
+      "source_git_blob_sha": "2e1c4e4258399a037296d56321ee08121cfb5436",
+      "source_git_mode": "100644",
+      "bytes": 1716
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-014.md",
+      "sha256": "a1dc035a77b9cab55ebdbeff1bf2687b50186117b1f8ce3ec8f8ad443a4342e7",
+      "source_git_blob_sha": "55d026f5c830a710e2d5556e7244aa6289fe2dbd",
+      "source_git_mode": "100644",
+      "bytes": 1401
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-015.md",
+      "sha256": "7e5cc2a3b97d5e61dace3d57a2d1ed20267dc5374b5d761fefcc8a6927e5959a",
+      "source_git_blob_sha": "bc5104e8bab97517e322dddcc58286432279b697",
+      "source_git_mode": "100644",
+      "bytes": 1706
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-016.md",
+      "sha256": "0ae19c7a6b0d85f0f77cbec9abfdf4500d20c744b8874fda59ed3d4b21a40439",
+      "source_git_blob_sha": "303fda5dc2fc4bff28db2bf90c938a356f08b939",
+      "source_git_mode": "100644",
+      "bytes": 1505
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-017.md",
+      "sha256": "c003f5e148f207777727f60fa72ebe33fed83b2dd039d1605c7ef2bdf71d82b6",
+      "source_git_blob_sha": "d1b68fadd126140685548167bc45b01879074a4a",
+      "source_git_mode": "100644",
+      "bytes": 1543
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-018.md",
+      "sha256": "14c01f69312a7980cbbd065c7af80c7896e9fe716e5dad34401252d3f26efaa9",
+      "source_git_blob_sha": "aed4b05dff09681014368b699fc08e7a748bc4f2",
+      "source_git_mode": "100644",
+      "bytes": 1549
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-019.md",
+      "sha256": "bd44fa566dd9f42f289b55e7145e74d35d98eeebb0c5932f6b722d9063ce94ba",
+      "source_git_blob_sha": "39efbb1c10d8d643eed485aac702314b389ac858",
+      "source_git_mode": "100644",
+      "bytes": 1432
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-020.md",
+      "sha256": "afb99a2de38dd2418f62dec97eb1e24b8316fd021dc8033c6e0dd108b9e74eb7",
+      "source_git_blob_sha": "64c08cb363312dd7653a0b13d757797c18a6c80b",
+      "source_git_mode": "100644",
+      "bytes": 1438
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-021.md",
+      "sha256": "d42861e1c170a0264f75bbb8094238a8d894c2c04246188006f06c17d7c44d28",
+      "source_git_blob_sha": "c9025e05dfc77b9c1430fa08eab27c3ab21aaef8",
+      "source_git_mode": "100644",
+      "bytes": 1618
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-022.md",
+      "sha256": "5465326541749222eea6de65a93eab487b3c889957f461115110bd7f8d6bccc3",
+      "source_git_blob_sha": "7b035ded311802e18ccca3b15ba133fed520908d",
+      "source_git_mode": "100644",
+      "bytes": 1637
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-023.md",
+      "sha256": "47fe7e2cc8a9c73ff34d7514138c2c5b6f13f064747d2b163711cdc865af6da2",
+      "source_git_blob_sha": "8ab6751a10ad514efee380b6cc905d9b3120cac0",
+      "source_git_mode": "100644",
+      "bytes": 1795
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/EC-024.md",
+      "sha256": "2632444c272dc9864fa24d6d792fe9efd899f8ddf513dcd4fecd90c327192a1e",
+      "source_git_blob_sha": "89dbde83bbfda0bae82390bf7b0af325179aa3a9",
+      "source_git_mode": "100644",
+      "bytes": 2154
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-001.md",
+      "sha256": "d9f85e6df042c269eb7c0387d8b8e70cfa94301039719ebaed629521bfeba454",
+      "source_git_blob_sha": "194de5bc648977a516e18c3a9d8c96f0d2f4e68d",
+      "source_git_mode": "100644",
+      "bytes": 455
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-002.md",
+      "sha256": "759f57b3bc27260b2655a2e5ccb9213c3bb72def9fcc310d00587a5c1bb7d675",
+      "source_git_blob_sha": "ca19efa7a25df37e73e4085afe9ac32051e090cf",
+      "source_git_mode": "100644",
+      "bytes": 469
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-003.md",
+      "sha256": "48416a384fa2494d810ee8d43368d6d310b5b18751f0a79e9d5519b9e69e6624",
+      "source_git_blob_sha": "cc5d568b14b0fb8958c1da9fcf0f5e706c519f6f",
+      "source_git_mode": "100644",
+      "bytes": 1551
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-004.md",
+      "sha256": "3b4cff4113366b8b59e4d13f9fd8be92318e4975389ebdd5415867780b92c606",
+      "source_git_blob_sha": "01c58867b083e0f51f29b8c8433c8cf7dcf587d6",
+      "source_git_mode": "100644",
+      "bytes": 539
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-005.md",
+      "sha256": "ba67f94d291b4bc75302e8665ee578b3a5197ce4869e1f958ceaa65af0f84dd9",
+      "source_git_blob_sha": "07d5ea0267b55500db49f90bc651d3a73c69ee97",
+      "source_git_mode": "100644",
+      "bytes": 2410
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-006.md",
+      "sha256": "b1d694a73e9fb5a584d14b5f93267bb6710602b1f3e5ec762217a7ba3980c73f",
+      "source_git_blob_sha": "196259a447ca9570bf47836c887a4406e61d601f",
+      "source_git_mode": "100644",
+      "bytes": 645
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-008.md",
+      "sha256": "86c3f20702b5b1c42cbd7d525ebda5e9fa43d9a91962306412044bc01d317225",
+      "source_git_blob_sha": "ce815491e5b9c09af2e5857b20bebe42e48b387d",
+      "source_git_mode": "100644",
+      "bytes": 781
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-009.md",
+      "sha256": "8e658533a89a66db478c5ad4b969e570352383a4ef4741dcbb4a5fb004743267",
+      "source_git_blob_sha": "82e4317624c859d2a6a9fff9e68dcfe7013edd95",
+      "source_git_mode": "100644",
+      "bytes": 786
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-010.md",
+      "sha256": "bc45128294a0509ec8e1819b57adf45209e9f16e47aa882efc85ccbc4fe1d6e3",
+      "source_git_blob_sha": "1cbda9a7330d6a460d5b6dfda8061fa68be7a45d",
+      "source_git_mode": "100644",
+      "bytes": 1019
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-011.md",
+      "sha256": "1f028fedbd734cfbebfd39cae586cb9742a982ea9940a2268070e918357ceea6",
+      "source_git_blob_sha": "221c9dd0cc408418f19cd4ae60f10acbbf43ee85",
+      "source_git_mode": "100644",
+      "bytes": 1007
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-012.md",
+      "sha256": "3fb9fe952e5c9179a45512e89c6284455bf5f86fee2c5e813bee7898d6d1bcba",
+      "source_git_blob_sha": "28ce970419d516cdd9e6e2cbc39c14676c65c1db",
+      "source_git_mode": "100644",
+      "bytes": 1048
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-013.md",
+      "sha256": "bfcf663b4ef6b7c606cb04595a6b7850b17934af73c905a0fe0eea102aad5946",
+      "source_git_blob_sha": "de6d5e5924e9c3234d3e8b57d62b1d8173bb8d9c",
+      "source_git_mode": "100644",
+      "bytes": 974
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-014.md",
+      "sha256": "4003088727656b0035ab063e374db250180ff1062f4e6b39765ce54144b835a5",
+      "source_git_blob_sha": "a14d3ca3dd38d7ae687f7f72683af929e40f080d",
+      "source_git_mode": "100644",
+      "bytes": 979
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-015.md",
+      "sha256": "4a441f0bee2471eafde4705b1630ab8fa851e39028b56d3dff487e3b29d2aab2",
+      "source_git_blob_sha": "a0de5e68c19ca3bdd00ab942db5a209021fe215a",
+      "source_git_mode": "100644",
+      "bytes": 1040
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-016.md",
+      "sha256": "ef34db82aa176c0c77f3cb2a1e409ec3190f7a9a0a27a4528dbe9c2dccb2d81a",
+      "source_git_blob_sha": "7353d7e151e11741aadad13c93f1d42e572966e2",
+      "source_git_mode": "100644",
+      "bytes": 1089
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-017.md",
+      "sha256": "44a23051626542856f6d3f6f7146fe34250cf157823c98bd76cf1ed78d4ff906",
+      "source_git_blob_sha": "d84616d54cab9f9c3022f1e22289b603a5d3c9f9",
+      "source_git_mode": "100644",
+      "bytes": 752
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-018.md",
+      "sha256": "ec6ff176e34fb892635f3028a2021c106a66f8a88a836d267353975de5094e31",
+      "source_git_blob_sha": "a7f8054062dabac8804ae19b92deabdf4160229d",
+      "source_git_mode": "100644",
+      "bytes": 713
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-019.md",
+      "sha256": "f1866e5a5dae80399bde3c7a218cd1a07e52b031547d0c8e45ce97ca97c7a70b",
+      "source_git_blob_sha": "9c1d58b5b68703cf1f711cbb5d6d7fe12aae8e30",
+      "source_git_mode": "100644",
+      "bytes": 674
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-020.md",
+      "sha256": "0609bf29a2fd53c3e99f02d59000a164f99b93d522e2c954cfc23012a0e63113",
+      "source_git_blob_sha": "6cf033d50b6731634ea5336ba9aed6258de0826b",
+      "source_git_mode": "100644",
+      "bytes": 774
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-021.md",
+      "sha256": "0d1c3cb28245c19d468fa125d89cae81d912c13f7150556f2041f1f3c17e0d78",
+      "source_git_blob_sha": "b68aa7326df0fac15388864d3868d9f8d9fc4eb7",
+      "source_git_mode": "100644",
+      "bytes": 681
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-022.md",
+      "sha256": "276a194949a1690116f658969f1f7a32b0f8ae98b2cfb20eec9df3b98defc074",
+      "source_git_blob_sha": "4ee88f6d798a3fc6ed30fb2066c6f57a41f9778d",
+      "source_git_mode": "100644",
+      "bytes": 645
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-023.md",
+      "sha256": "4189e6e2438a50571168fd9c08aa81fb573fe3194afcfc019bbfe130d92bef6b",
+      "source_git_blob_sha": "67a309ce21d746262b46c751293171c1334735f9",
+      "source_git_mode": "100644",
+      "bytes": 658
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-024.md",
+      "sha256": "84910f6f6c2808aba1ec3442db3356f37dabfb192470f5d9bcf1de9a1f4605a8",
+      "source_git_blob_sha": "fc41f2c08eb700aea3645bbc0b7dd71f649df4c5",
+      "source_git_mode": "100644",
+      "bytes": 651
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-025.md",
+      "sha256": "207fc88635d73bf2f5250743facdc31ab65a185246988ecbbfae4aa5e525183a",
+      "source_git_blob_sha": "004310c2d17f02622c26485d16f8cd836f27563a",
+      "source_git_mode": "100644",
+      "bytes": 717
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-026.md",
+      "sha256": "c47e6512d0925df8fba9ee290ec5716e9aae0ae3772f526a3fdd0cb120279530",
+      "source_git_blob_sha": "4ded5a90c74cf476233385b8f20f77c3e459251e",
+      "source_git_mode": "100644",
+      "bytes": 784
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-027.md",
+      "sha256": "19636772600c5a3e4dc13940b39b7a6317880f0e53b2c45949306e20de2bdf4b",
+      "source_git_blob_sha": "35b02fc40833de6778911ef61031ed2c6111781a",
+      "source_git_mode": "100644",
+      "bytes": 721
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-028.md",
+      "sha256": "2aa346f920b897b85aa140e32c6ef5bddbb0bd1797f1bd313e81d8f2d36ff95c",
+      "source_git_blob_sha": "94771c67c08c7f0c15c6af4c40c417e88fd33dd8",
+      "source_git_mode": "100644",
+      "bytes": 767
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-029.md",
+      "sha256": "a8408670d0220ded768c8d95c7f79647059c822e67d1cb57bb93893a7edd9b3e",
+      "source_git_blob_sha": "3c71b45e76878bf728794618cf16600a27510673",
+      "source_git_mode": "100644",
+      "bytes": 758
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-030.md",
+      "sha256": "38eb1ac190a3e726896dcd193a7b1fb7326e22882280516d12c13e3e932d047f",
+      "source_git_blob_sha": "e5424c19cd7c30bb6c7d3bca009c9d2efd3a428c",
+      "source_git_mode": "100644",
+      "bytes": 1047
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-031.md",
+      "sha256": "27774ccaced35c6d1d4af7a13612c59c04fd29cd0f95f11484bbe3fb45e584a9",
+      "source_git_blob_sha": "44bb2347cba7c2b0bcd1b7894cd9497d43c63e1d",
+      "source_git_mode": "100644",
+      "bytes": 1546
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-032.md",
+      "sha256": "112f813931d4f9e01012dcd6fcce4b91df721adf2ef3cb383215a4b741466dad",
+      "source_git_blob_sha": "c190aeb57e6702225e706757a6f09ae5453330f3",
+      "source_git_mode": "100644",
+      "bytes": 2189
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-033.md",
+      "sha256": "d845732df1b973ad17e5897120c530ad7af22be9582179865edaab9cf4b87494",
+      "source_git_blob_sha": "cbfeeb1eb897db52d427768b55f0794932b0ff66",
+      "source_git_mode": "100644",
+      "bytes": 2072
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-034.md",
+      "sha256": "8a7acbfedba4790f26f3ccf178bf5e0ff908ab4b00e19b9092c4190a2a305655",
+      "source_git_blob_sha": "d62105f5a55e1f50e880a7205465e0dbb2fd3949",
+      "source_git_mode": "100644",
+      "bytes": 4652
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-035.md",
+      "sha256": "c915b95130cb8b573a476413a57fd72dd929d6dc8ae8221700196d4c671ad428",
+      "source_git_blob_sha": "1f79b8a96cdb912eb35e1b3fcc9b724239f9d525",
+      "source_git_mode": "100644",
+      "bytes": 219
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-036.md",
+      "sha256": "8313374fb04a6e51a1aea4d942f7ec905e6603b8e43d0828c710f09e8f949db0",
+      "source_git_blob_sha": "38a09fa428a23a836bd9fc969aa2ef2b4c44c362",
+      "source_git_mode": "100644",
+      "bytes": 4157
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-037.md",
+      "sha256": "c937076b2a7cf01ca168889140d6aae3ad5a5f3d2a50007b8331ac7aad7afcc8",
+      "source_git_blob_sha": "1d89ec4c259f41cb881c09b113e92c85b17fe7e7",
+      "source_git_mode": "100644",
+      "bytes": 699
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IG-038.md",
+      "sha256": "a3539e25d40cfb8c335a6ec0bc0ee9b5a73fbff30cdf74dcac970d900a2c7f8f",
+      "source_git_blob_sha": "31a412d2b0de887d165e8a7327d416ad9bf556ec",
+      "source_git_mode": "100644",
+      "bytes": 229
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-001.md",
+      "sha256": "15fac1a0b4a96bb464ddb759ab7c23eb0531c7e6f9b6ea52a4123865c4115e0b",
+      "source_git_blob_sha": "01ba82300d6e40c49eb38ba688dba5fa1f1195bc",
+      "source_git_mode": "100644",
+      "bytes": 2301
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-002.md",
+      "sha256": "17b3d004ef278509d52775550e5421578c41c155585fcd680cf55c244bece37f",
+      "source_git_blob_sha": "0209370eb212d6634f0e225e4664479782cc4d96",
+      "source_git_mode": "100644",
+      "bytes": 1144
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-003.md",
+      "sha256": "400c2d26ce57d352fb9a46d10d4f5ae5ddb5f7362d59712020aaf6f1dd9d6780",
+      "source_git_blob_sha": "c6f54dcc0eb219d2c35e725031de6c8e3357c8ea",
+      "source_git_mode": "100644",
+      "bytes": 140
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-004.md",
+      "sha256": "9038806b34bec761285fc0a866e80bbe0d96c2a1f77e9488084d8d9b84521109",
+      "source_git_blob_sha": "24fe455822833c9cab50bbb61abe7750b75d7d13",
+      "source_git_mode": "100644",
+      "bytes": 404
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-005.md",
+      "sha256": "6aced1a60a049e0cdbe000c1918a1f445f2de7a9c00001cdb1e219d311e9b860",
+      "source_git_blob_sha": "2b9293f4fa663f96ad3c2ff17a5795f3a564c665",
+      "source_git_mode": "100644",
+      "bytes": 365
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-006.md",
+      "sha256": "39f74ffba2ee2376e9fe210ee806262167eb3f514c5d3848f47ee93a5e0b9316",
+      "source_git_blob_sha": "3994ff2f5603cc352322ecd8038d3d39855c2fa8",
+      "source_git_mode": "100644",
+      "bytes": 291
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-007.md",
+      "sha256": "bd94dd58bca4d933a94fd6cb0410c7811ea65dd95c49ab90605df2101418869f",
+      "source_git_blob_sha": "94caaf46d988d13dc9cec2a16e5925b1ba8a0fec",
+      "source_git_mode": "100644",
+      "bytes": 404
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-008.md",
+      "sha256": "3bb0a6f35a179fc6ab7637fc68559aea13b1753b81b2727592d289796a49455a",
+      "source_git_blob_sha": "876647964b74f2a474720bc3d1698844e6bb7da8",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-009.md",
+      "sha256": "1bc6d3ba6759dcf4a2e0a851602220fc0dee5c8eb687db945076b3af8132a03c",
+      "source_git_blob_sha": "0cc63e1e5058b10dca853ac455e3ef98e7c38e69",
+      "source_git_mode": "100644",
+      "bytes": 358
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-010.md",
+      "sha256": "f944238613cbfe404b43a6ad1bc96f4e0877c83311495946a3f98bd57fb8a4c4",
+      "source_git_blob_sha": "f2d0df42602a72d13927178dbcd4068117fe28e8",
+      "source_git_mode": "100644",
+      "bytes": 327
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-011.md",
+      "sha256": "046571ade238b23d76a85e8296c8ccfe0fac3d3b1cb2c02939785e85103761f7",
+      "source_git_blob_sha": "1127da376a4c87406b95533688ff995484b37518",
+      "source_git_mode": "100644",
+      "bytes": 155
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-012.md",
+      "sha256": "7b36ab019b4b61452c8630404c567940f0ac13d0eba022a9189d703cfc3bff2c",
+      "source_git_blob_sha": "77771f876ee07f9d4b9b59ebc931d951c1e70289",
+      "source_git_mode": "100644",
+      "bytes": 194
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/IP-013.md",
+      "sha256": "54841220cc285ddc4e7da7cc7163f365403751bcabf4c4e13539a279596865db",
+      "source_git_blob_sha": "7eecc4562142af5396f097dd13463519cc3444f0",
+      "source_git_mode": "100644",
+      "bytes": 315
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-001.md",
+      "sha256": "bdf8f6cb457424a22566dad7f0ec82a357e5e0d35e010559c2dc2b82a022d483",
+      "source_git_blob_sha": "6fcedc9a2562eeb6825b1f2447ba3caaefeaaec2",
+      "source_git_mode": "100644",
+      "bytes": 718
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-002.md",
+      "sha256": "1859a57e07dff8759309213bb5e8e173d45ce823323fe2f5466e728765eeca01",
+      "source_git_blob_sha": "5f4e63b03e3bbca8e2268a7ee293d740bc6f6ae4",
+      "source_git_mode": "100644",
+      "bytes": 722
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-003.md",
+      "sha256": "b19e7037cfc3c2eeb9a1ad9a04ad2fe3c43f44c354661c12e929623c1c0fe328",
+      "source_git_blob_sha": "a9b37460b7c202254d16d67e764b76217f679e57",
+      "source_git_mode": "100644",
+      "bytes": 708
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-004.md",
+      "sha256": "902e87ec19d399016f55fc519033ae2d79717da6e88a9f638b304d0dbf5e6007",
+      "source_git_blob_sha": "cbb5ebc02054d76d54d1dc5a2dd31cf961506851",
+      "source_git_mode": "100644",
+      "bytes": 715
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-005.md",
+      "sha256": "9d9beb57f6fb9245f73f2ab80914d4cbadcedbb5075fe9a0aeaf5f8602e6ca5c",
+      "source_git_blob_sha": "2fb72aa3d8d6cc5295ca096c925ed29b9222fb29",
+      "source_git_mode": "100644",
+      "bytes": 706
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-006.md",
+      "sha256": "84a6ce16e87e2de875292af069b3fffd0c38b869d6f21106e644dfde98bcf96e",
+      "source_git_blob_sha": "709bc36f39d22a3b866f2f9bf6d4e8954d719054",
+      "source_git_mode": "100644",
+      "bytes": 675
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-007.md",
+      "sha256": "6380baac954d58e3127155d5b832b3eba373de76db579670e1ade3be9f326051",
+      "source_git_blob_sha": "2cddf03a9362512ef92da7d4a3443ca440565f9c",
+      "source_git_mode": "100644",
+      "bytes": 679
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-008.md",
+      "sha256": "2c477d72f2fdd263a3d72f774ab8b084efa7006bf2044f569ccf04705f14a3eb",
+      "source_git_blob_sha": "d7d8aadd3869f9eab3ede13a29717d2e39e4dcbe",
+      "source_git_mode": "100644",
+      "bytes": 700
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-009.md",
+      "sha256": "3a5501da65dcccd538bfe63309cf00170d1d4c7baa6a1d1f0b174d838b297f93",
+      "source_git_blob_sha": "4dc8b2f3c68a7fbf21fcd7d5b0acf2c3c5681044",
+      "source_git_mode": "100644",
+      "bytes": 701
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-010.md",
+      "sha256": "2c81fa1f1ee5599f5a226ba08e9c460d9656a95143e7e08cb71459478a3bad97",
+      "source_git_blob_sha": "ab57ddade8429aac5a046fa771a30d6b44852df3",
+      "source_git_mode": "100644",
+      "bytes": 652
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-011.md",
+      "sha256": "e9216cbcf22a88ea435ad43d1786688e75d1f1f96f22a417d5dc7614652a6240",
+      "source_git_blob_sha": "dd3049d470043eb21dc9f0e265b584b3fc5a68d9",
+      "source_git_mode": "100644",
+      "bytes": 696
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-012.md",
+      "sha256": "48cf06660cf2b08ce7cc26746b7f39417651820c1b9b1289b2c00f76fd24f5be",
+      "source_git_blob_sha": "4e2429b4ccd6676225487ea49ced07d786bb4333",
+      "source_git_mode": "100644",
+      "bytes": 716
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-013.md",
+      "sha256": "23f4b1973f0ae12646fe1aeb363c30244f7dafdff77752c3315724c50f305b74",
+      "source_git_blob_sha": "ce752ff44ae73ff57b9991f64edad9f7c44b71c4",
+      "source_git_mode": "100644",
+      "bytes": 710
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-014.md",
+      "sha256": "77f702af987413ad69c01a04a61d7c46a432b93ebc958c49772ea084d0fc1ee0",
+      "source_git_blob_sha": "f25b55e37aad52bc910cea08a5f98d156338906a",
+      "source_git_mode": "100644",
+      "bytes": 675
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-015.md",
+      "sha256": "b3d6dd9856a092c3c6779db06ae0e776a2cea47261ff0d3f852375c87f382f95",
+      "source_git_blob_sha": "6aabb660a80776676b74ca057540d5db832ab79e",
+      "source_git_mode": "100644",
+      "bytes": 709
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-016.md",
+      "sha256": "f628c0be35f3981b4d1feb00484eb774d545bb4f034a28d05ccb11feafb7532f",
+      "source_git_blob_sha": "944d988c4437fe033c7956bb7ff7a55ef3ff8cc2",
+      "source_git_mode": "100644",
+      "bytes": 706
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-017.md",
+      "sha256": "98dd93890beef7e6a7ca9197afdb7f5615c9b13b505486e81b07c22951d367b9",
+      "source_git_blob_sha": "007c53f8902a8fdf9f44e491d27c4194d37b011a",
+      "source_git_mode": "100644",
+      "bytes": 680
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-018.md",
+      "sha256": "4b902c3adaade1e4486e10f1d4401dacc90789bd0d32abc7c6ed394f26b161a1",
+      "source_git_blob_sha": "7acc2b65cc2f20de9bb49414f10255ebc67d6ada",
+      "source_git_mode": "100644",
+      "bytes": 699
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-019.md",
+      "sha256": "ab03630b6103cfaf1a505c744faf7ab2942fb12508206d806fbfcc6dc9ab32eb",
+      "source_git_blob_sha": "f1468afd1712e8f6f5d336293a22c2bd0d1e8fc0",
+      "source_git_mode": "100644",
+      "bytes": 701
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-020.md",
+      "sha256": "74d7df3413a295ac3373aa92a0e500ee35e3cd2c0fda4b35c20730f6180a9bd6",
+      "source_git_blob_sha": "0a5ddc4d6432ec0235ec9db3c22f4e5902084c96",
+      "source_git_mode": "100644",
+      "bytes": 698
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-021.md",
+      "sha256": "32f565273276aa1c25ef545a8120ae4351b4c02a3d1f80187f195d3c650cf160",
+      "source_git_blob_sha": "d8c7a47a7ea00780026dad14a219142cb90eb712",
+      "source_git_mode": "100644",
+      "bytes": 670
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-022.md",
+      "sha256": "0b0bdf63664f98887f4bc500edad92afeeaba24cfb794872ecbf4f778299d73e",
+      "source_git_blob_sha": "9f64cf94249113c864e71662922b3f6d32bd88d4",
+      "source_git_mode": "100644",
+      "bytes": 673
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-023.md",
+      "sha256": "df8e5ca6dde17551a16d1ed80b5648c31d72f8147a144de36d8e2ceb3a77ba04",
+      "source_git_blob_sha": "68220b59e785595069db71aa9c53ae8a55ae7a3c",
+      "source_git_mode": "100644",
+      "bytes": 686
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-024.md",
+      "sha256": "cbf1d00f126813bbf1c0338afb453a8ebfe5c844be9f46df5d53af8b36b46e58",
+      "source_git_blob_sha": "57ca00cda73cd9e2b5257e4a42463014bafe22d1",
+      "source_git_mode": "100644",
+      "bytes": 685
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-025.md",
+      "sha256": "c451848d614ed5b24da83ccb0131bb2a7e90017248dce91019ae59711ecb02f7",
+      "source_git_blob_sha": "fda6643bdca3cc27e3af835177d61d62eb25c66c",
+      "source_git_mode": "100644",
+      "bytes": 691
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-026.md",
+      "sha256": "dc3de42b20e8b1727ed5d4b44f40c557883a062abe3ee6825c76ac3313e602e8",
+      "source_git_blob_sha": "015aa5f1e6981b3056cb6c30dc954b95fd1026c3",
+      "source_git_mode": "100644",
+      "bytes": 672
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-027.md",
+      "sha256": "03e4d9f1708324a6773a22f34d56b9b2124b6cb8c8cda866a5f48bfd87f9d8c9",
+      "source_git_blob_sha": "03b1fa72c18f6fbdc046a2f65f0cc95b00a64e42",
+      "source_git_mode": "100644",
+      "bytes": 681
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-029.md",
+      "sha256": "6007edd1968455127257e2238d64c3c0c114a9520d10947ee4bb1ee330f1c4ab",
+      "source_git_blob_sha": "b2c6ba277b7f993137d0b14dac104db9a11c8edb",
+      "source_git_mode": "100644",
+      "bytes": 714
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-030.md",
+      "sha256": "f745f12a219e27661afad3b0207979a25cf2da738431d8804d4730eafcd35376",
+      "source_git_blob_sha": "e7db462bbe95bafc5f2eb91c6df964efc8bc3328",
+      "source_git_mode": "100644",
+      "bytes": 705
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-031.md",
+      "sha256": "1f7dca77108f1c99458b1ef8c9ef8c11b048b397c37c10ea5beac7638ee73855",
+      "source_git_blob_sha": "93ab6b219b75303c0fa5d8ef2958e1651cb058d8",
+      "source_git_mode": "100644",
+      "bytes": 716
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-032.md",
+      "sha256": "d794ba262a8cc44617b8993073cec6bbe0257d43e3330c9621c73bb5fe01d067",
+      "source_git_blob_sha": "cb2fae3b8932f40d494e700d4577f988507cd847",
+      "source_git_mode": "100644",
+      "bytes": 693
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-033.md",
+      "sha256": "065e34bc687575401660861240abb5f9bbab094e218bd6d91c8e9bd9c6a46714",
+      "source_git_blob_sha": "f2f95c67ac03b605c03c6d48f1b04d02e5980671",
+      "source_git_mode": "100644",
+      "bytes": 695
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-034.md",
+      "sha256": "79c34925f2526f222b227a9b8c0d8d64d3f38c741fc06ad402b3a259d9db1763",
+      "source_git_blob_sha": "7f6b644a05a42020f728715cdbd6f2a773eb441d",
+      "source_git_mode": "100644",
+      "bytes": 682
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-035.md",
+      "sha256": "6d631f49e34bbe774fd7d7c18ffa139ae9f55c785a102e47a27ebb1645fd519e",
+      "source_git_blob_sha": "f4daf08828ad0f2374bde8c9a625bb0ab6e433a7",
+      "source_git_mode": "100644",
+      "bytes": 684
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-036.md",
+      "sha256": "29e513b3aba1525353d323ef11d51fedcaaa0a74eb545b8c9fa38b614f8cb77d",
+      "source_git_blob_sha": "81b4acae3f534d09d916ab8d81578387d53847d4",
+      "source_git_mode": "100644",
+      "bytes": 670
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-037.md",
+      "sha256": "9d72a790f8a5b512abb3b21f6874c2c35bdc6bfb323877d566c09ecaff435d37",
+      "source_git_blob_sha": "8b99f50b10fe8dec829f8457e81779c8fa332bc7",
+      "source_git_mode": "100644",
+      "bytes": 695
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-038.md",
+      "sha256": "eba6f9c0602f8a5774f28b85c02f074201e96459f9c31c3229bac0ef8620e39e",
+      "source_git_blob_sha": "88e14f9d1e96c6742a9332028eeb82e8f4e2b9dd",
+      "source_git_mode": "100644",
+      "bytes": 705
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-039.md",
+      "sha256": "c27f7251af82c2288ae99bb963bfe43f144ae39fda90063b78ca64b5bdc9ce5a",
+      "source_git_blob_sha": "72d4cd34501dce497e39ca2f4d5d2d55303f3225",
+      "source_git_mode": "100644",
+      "bytes": 700
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-040.md",
+      "sha256": "af8825ce72a6f64cf0a812f3fdaeb290471ee870f9be00f0f77a07f25046169d",
+      "source_git_blob_sha": "d7f03125f161fae86342439a824c3ece78b0dd0e",
+      "source_git_mode": "100644",
+      "bytes": 711
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-041.md",
+      "sha256": "a9f55865d670b727365a33b8a0865f7295443aef33fd29c21e7f098c6472ae2f",
+      "source_git_blob_sha": "0b07a037e0d77d6c9d10adf4d9b1b7129367da7a",
+      "source_git_mode": "100644",
+      "bytes": 696
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-042.md",
+      "sha256": "aa11cf827901dba1c9ec1704c832ef0349fe8df949ee168bb885b2df7a382a47",
+      "source_git_blob_sha": "5e4ca9267509ee1eaf0aa88e6ac81c051d02ef1d",
+      "source_git_mode": "100644",
+      "bytes": 719
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-043.md",
+      "sha256": "0cc5b20d3a1d7635f809fbc51e7ae0e78931d60ea45516b96aa2399cd4c72999",
+      "source_git_blob_sha": "fec8bdcbf3b426440bfc4dd5049a02d752072ccf",
+      "source_git_mode": "100644",
+      "bytes": 687
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-044.md",
+      "sha256": "42023ea464836694a24c774aba6a0873bb9dd1c4d209d2fd6ae8b25128498d98",
+      "source_git_blob_sha": "a7b138464b3dae2f0a875603fd39e1934d0f0f51",
+      "source_git_mode": "100644",
+      "bytes": 679
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-045.md",
+      "sha256": "20a2edae3b6b277458ba91c7261626f440958b9bc77cd8f5cda07405374b430c",
+      "source_git_blob_sha": "004573da5fd204c90452b25188a65c107902eacd",
+      "source_git_mode": "100644",
+      "bytes": 700
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-046.md",
+      "sha256": "c2c5fd3d62ff38cbbf03af680789cc7392d4f58c0c7946a48a06b2daa00c3144",
+      "source_git_blob_sha": "204e27b6a2950a1b640051d975c5a4acc5d16ade",
+      "source_git_mode": "100644",
+      "bytes": 698
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-047.md",
+      "sha256": "fb18af85d1f3ac76366ed2c1af548b91ba426c10dfb9f843150e618d38bab1f8",
+      "source_git_blob_sha": "34481f8ea5a799359cc110cf84fa9f4954a78391",
+      "source_git_mode": "100644",
+      "bytes": 695
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-048.md",
+      "sha256": "a3343045aee2b0c2b8841559e2ca9672889356c93e173ef0985fd7a51230785e",
+      "source_git_blob_sha": "16a92b7d865c321a2cc2cef674bdadd8547187b9",
+      "source_git_mode": "100644",
+      "bytes": 679
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-049.md",
+      "sha256": "162313425f8b818a324f90ff8eb436cb4709fa4d8541ee397a592dd7aea99ffc",
+      "source_git_blob_sha": "89963e6633f4f8b47d5e7375ae484eda8101ac81",
+      "source_git_mode": "100644",
+      "bytes": 700
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-050.md",
+      "sha256": "446d992159221ac5e412e23dacc1ee3d3fd2e0ab7064b3ea2497d236f8ba173e",
+      "source_git_blob_sha": "056e6d976720fd0ec98d841664ee5e8cdeccee2a",
+      "source_git_mode": "100644",
+      "bytes": 702
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-051.md",
+      "sha256": "7b9721d1871a9750bbe05f6947754211bb4c27494aaae22cf7a91a95a806b3fe",
+      "source_git_blob_sha": "4bf59b344bda8f9ccc7356544b28c1de4c7a7583",
+      "source_git_mode": "100644",
+      "bytes": 695
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-052.md",
+      "sha256": "2637f901ba843b734f89384b89f0705d8184668354983db8bb3c7c99fd030a45",
+      "source_git_blob_sha": "09b071e78bb55d877576a35c5fc9f6a1b1b80c08",
+      "source_git_mode": "100644",
+      "bytes": 705
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-053.md",
+      "sha256": "cad8de3efeca05dca54056bc7fe8e1924f5d785893344290f169eb860664ae68",
+      "source_git_blob_sha": "313d30ef32bc32fc3d624db78839008c51c1241a",
+      "source_git_mode": "100644",
+      "bytes": 717
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-054.md",
+      "sha256": "06993fe2d8f56d574daf93aea3f1bdb9da78cb145261fdcf347dd5e0f796ad4c",
+      "source_git_blob_sha": "c6fdf8da31880f74725de248e854b92ad18f4c1e",
+      "source_git_mode": "100644",
+      "bytes": 712
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-055.md",
+      "sha256": "90df91885a2636122a7208a7938ac74468f27e520b8e2739143174b1a316e972",
+      "source_git_blob_sha": "1f95e07d3e68b4af4fcbbf8baf002584546f63d8",
+      "source_git_mode": "100644",
+      "bytes": 706
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-056.md",
+      "sha256": "06f41c105f64849366a877db052763edb74572a48d2e8fd152cccbc25b54e903",
+      "source_git_blob_sha": "dc52e74fea710f5a97281f0117f78b25260a8e02",
+      "source_git_mode": "100644",
+      "bytes": 710
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-057.md",
+      "sha256": "5f413331ff407de5f451ea3c547426e245ef9fd43f75650160f32ed99048d069",
+      "source_git_blob_sha": "ca93b44c0f7a168e91dda2389e1d786dc36fc00f",
+      "source_git_mode": "100644",
+      "bytes": 675
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-058.md",
+      "sha256": "0712a4638c270a707f7673efd0c53ddd2be15863c7d4773f55a31b4cc8760ca6",
+      "source_git_blob_sha": "75d1564cfd5399156333f533d313bb77d11ef5cd",
+      "source_git_mode": "100644",
+      "bytes": 705
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-059.md",
+      "sha256": "af94afd4bfd6801fde26a217d439834fcbf74a4f54b2ef80c158a3c694fc3cb3",
+      "source_git_blob_sha": "8b968ed38eed744224764313b55523fabbb341ef",
+      "source_git_mode": "100644",
+      "bytes": 710
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-060.md",
+      "sha256": "c47c6795d9f4db233bd0a6357b7d2d17082c8efccd99aba3c94241130b155297",
+      "source_git_blob_sha": "35dabea438a8851284c3b843d8f4e00fef424225",
+      "source_git_mode": "100644",
+      "bytes": 700
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-061.md",
+      "sha256": "a3f3165aa9004e72d26c426d5e3bf458042095e7b5a0fbe46868dbd74609b12b",
+      "source_git_blob_sha": "9cb4dd3f525ed0da6c16f0bbab361558ced6904a",
+      "source_git_mode": "100644",
+      "bytes": 677
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-062.md",
+      "sha256": "d59a5808ab6ddf30cf0bb865472d9a8e0b129cf18cbe596b6c6b8cfba3f6c7b6",
+      "source_git_blob_sha": "a65ed81c7dff8619017ba575c3abaafb702711a0",
+      "source_git_mode": "100644",
+      "bytes": 696
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-063.md",
+      "sha256": "be29f7f2371bcd52bbf636e0a8cddabcc16f7f12919d29348a408f799e183793",
+      "source_git_blob_sha": "ebe7d3a824245c990c1ea54f17671b8fc7e1e1e5",
+      "source_git_mode": "100644",
+      "bytes": 669
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-064.md",
+      "sha256": "112334ae22734db543fabc8e3644599e46f23221330d1d2bf76085abe6bf3753",
+      "source_git_blob_sha": "2c6b4b4e1805c3d673856e07d8b781fb808567f5",
+      "source_git_mode": "100644",
+      "bytes": 700
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-065.md",
+      "sha256": "1593f28a567eef2abfa42f1133588403cdd688466eeb511e999a0e06410317a8",
+      "source_git_blob_sha": "38983faa2d1f1f53dc45337da41e7d8e3498dc30",
+      "source_git_mode": "100644",
+      "bytes": 715
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-066.md",
+      "sha256": "eb26bbe4816ccfdd452663927c3750319cc2cea2dd42aba94e78f4d3a2d15526",
+      "source_git_blob_sha": "0618490aaa081f9c8a36ce5d238e8fbd1ac1206d",
+      "source_git_mode": "100644",
+      "bytes": 675
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-067.md",
+      "sha256": "07b784927e7a584c33925a9b6a74152638478fc81cbd25b42bb7229a8ec9cddd",
+      "source_git_blob_sha": "c37f857474076e78d5ae0afbd9c19615d4702294",
+      "source_git_mode": "100644",
+      "bytes": 702
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-068.md",
+      "sha256": "dd6cc816f6a5a355354d9301bbd20bbc33fdccb04e45bc6e59920c5399161eb9",
+      "source_git_blob_sha": "226d208b0d6367e4bd26568af05acedd178ca027",
+      "source_git_mode": "100644",
+      "bytes": 685
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-069.md",
+      "sha256": "4f1415086deccd16f0f9ec575e4478c572d8328b7801d292ee74a9d2410d0a7b",
+      "source_git_blob_sha": "4217f71fdb5f5a7bee845ecff995d6ccbd6b6caf",
+      "source_git_mode": "100644",
+      "bytes": 1466
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-070.md",
+      "sha256": "a6b63602be5109506cc99f11f9270f43069b5562d36ab9c27d36b3a5dafd7b09",
+      "source_git_blob_sha": "d7c51acb10d21bf52aff8cd14d7aa8ff23657e6e",
+      "source_git_mode": "100644",
+      "bytes": 1468
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SB-071.md",
+      "sha256": "2d05a11b39caaaa394d8931db1b8bb784d91015f8eeab58a924a9b8a3d47b2c6",
+      "source_git_blob_sha": "60e22e48d0a7f08d23f0ecc08a80f3421190c127",
+      "source_git_mode": "100644",
+      "bytes": 1471
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-001.md",
+      "sha256": "51936a20994603693bd60ac4bc51bae96cb60653ad18d26bd6b8a3461925690f",
+      "source_git_blob_sha": "7c54219b9ea27ee3ed01c1a05147313abbe32f97",
+      "source_git_mode": "100644",
+      "bytes": 567
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-002.md",
+      "sha256": "6d15b36e75568216d2d405b5db38c9e1be09b8bf1043a60350c3cbbc1fbf801a",
+      "source_git_blob_sha": "ff605bff1e0904ea02d0ba70cf777cd61ad92e38",
+      "source_git_mode": "100644",
+      "bytes": 445
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-003.md",
+      "sha256": "470b07746e289cf256838092f008c04b41fc78c8ec4189206363582e01298ce8",
+      "source_git_blob_sha": "c6a9eedc6b12c2be09825b018f7d412a3e1ba48d",
+      "source_git_mode": "100644",
+      "bytes": 579
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-004.md",
+      "sha256": "7037039fa0f50c7d8de1bb2868a72207adad660949f444f978d695f99ba6cade",
+      "source_git_blob_sha": "aac3c543cf939d694dbe3887d11689b11baf42b8",
+      "source_git_mode": "100644",
+      "bytes": 724
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-005.md",
+      "sha256": "ef5dd05297276b7ed3eeb4a2cb4a715892d406a4021688f4112edc6687f8f281",
+      "source_git_blob_sha": "f19cfe0b09a8add1fcb43c8794df3b8c96c349f8",
+      "source_git_mode": "100644",
+      "bytes": 452
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-006.md",
+      "sha256": "101fae56f9b3fbe19a6af224ccf729d19652715a7262633fbdf0ebc4a8cff461",
+      "source_git_blob_sha": "05b8ce56fbf392f234e0d5ca34f48a66a196c474",
+      "source_git_mode": "100644",
+      "bytes": 544
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-007.md",
+      "sha256": "d900b83804da237f04a2a43cf82fd0a57fc8501f7aec2488eb0cbee64c9281e6",
+      "source_git_blob_sha": "a588f1a9c3f8c91e7386338919e96ab119c3181a",
+      "source_git_mode": "100644",
+      "bytes": 606
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-008.md",
+      "sha256": "e54628d679d7bce00458d80eb8e534781c1f64ec31cff1679c7eeacb2e3c9f77",
+      "source_git_blob_sha": "0620216bb4b8c6ac4b36e77b43133d8d2b875d2d",
+      "source_git_mode": "100644",
+      "bytes": 611
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-009.md",
+      "sha256": "8e21a05a0797ab6bc298fac538b8ff64876b83fb46a80f0726f7aa9353cb561a",
+      "source_git_blob_sha": "7eea9b01ac0a65000a3d1d754b9bd5196ca34e2e",
+      "source_git_mode": "100644",
+      "bytes": 489
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-010.md",
+      "sha256": "95750b666137cc6d82902c906396def7ade219656cd6f8cca2df0c983fbef2c7",
+      "source_git_blob_sha": "1a449361fece228eecafc479c606d607083bc974",
+      "source_git_mode": "100644",
+      "bytes": 829
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-011.md",
+      "sha256": "f6790e9bf66ea0f95dc402e0d05d17f10d4ee6d9b8e61cf5b4cd86ecc439adcd",
+      "source_git_blob_sha": "aa06fa08c86c3e4bff905b52453327435aa1d030",
+      "source_git_mode": "100644",
+      "bytes": 673
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-012.md",
+      "sha256": "b609df58244e97ffc6a6438c73d31fabdc0a041710e59f8c979a838171bdfc94",
+      "source_git_blob_sha": "bc19be49ebd0a746e3387515532f907258176062",
+      "source_git_mode": "100644",
+      "bytes": 533
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-014.md",
+      "sha256": "229fbdd9cfba6906788121068064fd8ce299da7fdf21dbcfcaebf7529acb3bac",
+      "source_git_blob_sha": "f661bdfe90911091285536aa43d18cdb37ec6b61",
+      "source_git_mode": "100644",
+      "bytes": 2164
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-015.md",
+      "sha256": "f26486fa3d96662cb896da1009909278ff406e270981f6204430a143ff949983",
+      "source_git_blob_sha": "78fefdcd34f0f1c5262f163cdc715625a4910cac",
+      "source_git_mode": "100644",
+      "bytes": 2367
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-016.md",
+      "sha256": "4a66d357c40c5ce710c2f890ef054a667200bc6e2206741dbb06323c5d98467b",
+      "source_git_blob_sha": "9d03493f36c94ce87097f5edf9fd30219c66ba3d",
+      "source_git_mode": "100644",
+      "bytes": 2237
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-017.md",
+      "sha256": "eb1b23de8cbc496714d21bc86c30934d8f1798f23a309fb83c5bd0b9698d6ef9",
+      "source_git_blob_sha": "5354be1dfb83e41ba64e29e1b2693f04486cc0df",
+      "source_git_mode": "100644",
+      "bytes": 739
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-018.md",
+      "sha256": "3eb87fdb8bf8ff32fec8eec154f564a4138d4e6e476e5f747aa29704cdc6c1ef",
+      "source_git_blob_sha": "5fb12bc5327f4e6890527184012fae8c888d444a",
+      "source_git_mode": "100644",
+      "bytes": 1323
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-019.md",
+      "sha256": "1dadb17164d86b5541c8b4f1013d093bd8c09c5285f0b600339ed576959b75f0",
+      "source_git_blob_sha": "c852a4416d8d9ac06a7c33c176efddd51ec4b24f",
+      "source_git_mode": "100644",
+      "bytes": 1780
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-020.md",
+      "sha256": "31b6c61528dbf2f6652d60d73c0de274f66c55a25b10b1bf0e9e15da361ac6ed",
+      "source_git_blob_sha": "1072876b77d5a77de539afb131646a296de16e83",
+      "source_git_mode": "100644",
+      "bytes": 2368
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-021.md",
+      "sha256": "5c21eee5fd14bf9fcf82498c8332a0011e5b7c29b00e5044c10de2ebd4981309",
+      "source_git_blob_sha": "3f52975bfc569a3c54cbd97aef6ac468a627cc25",
+      "source_git_mode": "100644",
+      "bytes": 10968
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-022.md",
+      "sha256": "b4f217d6026bf0127c45604bd3455ce58630a0d99dd44f245afddbafa4f9022a",
+      "source_git_blob_sha": "b25ae661bad1dab7ee75d9a97bfc4651482ca05a",
+      "source_git_mode": "100644",
+      "bytes": 9695
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-023.md",
+      "sha256": "ca73062965e430d5da43ecbe2f22b959544155f6e3244d21287b7f530b3ba71a",
+      "source_git_blob_sha": "8088e4ce9744d3f1f7f76d282fa8f5b0f3eaf397",
+      "source_git_mode": "100644",
+      "bytes": 3095
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-024.md",
+      "sha256": "f1d5c62717b4f333b6343b89714bae0296939343495b24507c2e9458164b1c57",
+      "source_git_blob_sha": "08f52aee25d3112338c2e44203bce2efc2d18ccb",
+      "source_git_mode": "100644",
+      "bytes": 686
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/layouts/SC-025.md",
+      "sha256": "3277ac8b09f4e494bbb4bda1b07c469cacb1f50c59eeb66633419c57cbba5c6e",
+      "source_git_blob_sha": "d5c014c7c02aa7aa6b766935dcb23b10f8933f40",
+      "source_git_mode": "100644",
+      "bytes": 269
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/model_capabilities.json",
+      "sha256": "60b9a052e5ae4e2b8cbcb3ff669801657722f4ee66584eac950ee1e4879286d4",
+      "source_git_blob_sha": "4696bc57aae3aae6611101b16ba48c5f283017ad",
+      "source_git_mode": "100644",
+      "bytes": 21784
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/props.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "source_git_blob_sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "source_git_mode": "100644",
+      "bytes": 3
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/style_alias_map.json",
+      "sha256": "9c772f3b367bd1193a1db5e06be6279f43fa490631d1bf78a9886990c58505bb",
+      "source_git_blob_sha": "edeb311a1ea690f8266a23d94234bc1b80c0131c",
+      "source_git_mode": "100644",
+      "bytes": 15509
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/styles.json",
+      "sha256": "f4d20c59f0f5abab67f8beeb6a543a076bb535e8164dfcfc29c0cf75a5d8d56a",
+      "source_git_blob_sha": "28e6400d0ed1e6d89defaf950a0e5cac41ceed24",
+      "source_git_mode": "100644",
+      "bytes": 146037
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/tones.json",
+      "sha256": "177ca520b2a8d8d42c4bc6c31f530980e3f43cef616afa4ec43f2ade1cd0f7bc",
+      "source_git_blob_sha": "3616ce1ec6b8be4fb08caf057280a6a63048a5d3",
+      "source_git_mode": "100644",
+      "bytes": 6358
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/references/version.json",
+      "sha256": "b0ffbf5faf1c2cfa0370b3cce78a48c3abddd54ba12c5d9c982c15499984f306",
+      "source_git_blob_sha": "6f382e808a6bb5b817a3afab0b48995d5127bde2",
+      "source_git_mode": "100644",
+      "bytes": 25
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/build_assets_gallery.py",
+      "sha256": "b991600a3ec5c938dbf360412170be676f94ff4606a8cac65c4e4adfc0377eb4",
+      "source_git_blob_sha": "cdf9cc583ee445a41c735fc6799242254098c016",
+      "source_git_mode": "100644",
+      "bytes": 47532
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/build_character_gallery.py",
+      "sha256": "7b875a3747736b10035bde424718dfa881ca6cfbba3680f8d649fa2d67a46c04",
+      "source_git_blob_sha": "c68612011f589fc3222e2a58132d3b08acfc5fab",
+      "source_git_mode": "100644",
+      "bytes": 189
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/build_color_gallery.py",
+      "sha256": "706e96918e8d6d4a85d943b7795cadcf274b89872eba9d2435ee824b0b51ac80",
+      "source_git_blob_sha": "f7a633cda001890ab244c1f8289c4b156f32139b",
+      "source_git_mode": "100644",
+      "bytes": 26067
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/build_layout_gallery.py",
+      "sha256": "baeb8105b3a164944c200ebeb8aa892c59e4f4dd6485f32fecafe2fc55ecea80",
+      "source_git_blob_sha": "f13ad2b4f2e6f4136b002ab75181a11087785389",
+      "source_git_mode": "100644",
+      "bytes": 27117
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/build_library.py",
+      "sha256": "51ca1d21d52cdbf57bffdc96dc0c323f5c27608ecc7cfcf03a96ac1eed2d1253",
+      "source_git_blob_sha": "bb3951069de2bbe8ff8c3de7af7a43a0dd4d8378",
+      "source_git_mode": "100644",
+      "bytes": 42998
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/build_tutorial_gallery.py",
+      "sha256": "c06f637d255c7f83828f0db900d2400d9d27b9e2dd450ba72664f1703ef13c2f",
+      "source_git_blob_sha": "8290c58c09b4f476196ca541a70db30b44c84002",
+      "source_git_mode": "100644",
+      "bytes": 130628
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/contact_sheet_registry.py",
+      "sha256": "796d5b911f9188118f215114db5180b1b7edbb0fbe02afa7ad1f1a12c681ad5e",
+      "source_git_blob_sha": "61bc3611bef69a932d9f7cd3e0a5f0912da1250f",
+      "source_git_mode": "100644",
+      "bytes": 1566
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/custom_library_manager.py",
+      "sha256": "6e4a581151a9ac5e2b29bb398448321a906f833bec5176b64ba3bd32adc0a0f4",
+      "source_git_blob_sha": "540402b835add8c0ae8fc6f03a3415855003841a",
+      "source_git_mode": "100644",
+      "bytes": 20529
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/gallery_thumbnails.py",
+      "sha256": "a6dc16095daf7772f80beff2ac1ae39d2b17b5c118c7a38408f73af4e705c919",
+      "source_git_blob_sha": "5f14f85a69cb91ff8858b908aef564884d6230e5",
+      "source_git_mode": "100644",
+      "bytes": 1338
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/import_tweet_style.py",
+      "sha256": "337b836f932e9fc50d16891e9e20d951f89913e3aa73b9ba29f668d99fb2707d",
+      "source_git_blob_sha": "268c4ee1f588d48a2246f89ea2251c6e15fd0784",
+      "source_git_mode": "100644",
+      "bytes": 472
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/layout_library.py",
+      "sha256": "d421e71f4fbadf8884debfbf4e32872591b713fe8a9fb8ed2804fcf1479c1fd0",
+      "source_git_blob_sha": "bf2609f245ace8f0dc23c2f4acf2c843e138d20f",
+      "source_git_mode": "100644",
+      "bytes": 3987
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/prompt_style.py",
+      "sha256": "bdaf5d21469b143c5486c82a470578ccafbbef60df5dd266ed65208b183a2c3d",
+      "source_git_blob_sha": "f6d0f5240d0dcdacaad3b4ee851cc7bc1861f1e5",
+      "source_git_mode": "100644",
+      "bytes": 19812
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/resolve_reference.py",
+      "sha256": "a24764b849c6a576d379e339b633051f5a960a226ec8eec2101484e7093a604e",
+      "source_git_blob_sha": "a54b724e5335ee89f30e7211cc19e267e418323e",
+      "source_git_mode": "100644",
+      "bytes": 5094
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/scrape_tweet.py",
+      "sha256": "887ad8f231ae1d28ed4bbf527371241c99b37965225f619c2b0435d90123c293",
+      "source_git_blob_sha": "ba2577b1b238c34c2705f4b5feaf304786409722",
+      "source_git_mode": "100644",
+      "bytes": 5223
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/split_contact_sheets.py",
+      "sha256": "097f71305d927645630055e8d50d1df7c69f4235d7b05895b50b0b9dde5b88aa",
+      "source_git_blob_sha": "dbe6295e0ed07b8432130bd7664efe4edd06f915",
+      "source_git_mode": "100644",
+      "bytes": 5233
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/style_asset_paths.py",
+      "sha256": "d2430cd91a1d5348da8e3b92f7eb1d7f85f994d64a3f8160b35f10b8ab91903f",
+      "source_git_blob_sha": "a6dfc2173d2e81138c67037ed009ef0331571a00",
+      "source_git_mode": "100644",
+      "bytes": 2634
+    },
+    {
+      "source_path": "skills/handdraw-style-prompter/scripts/validate_library.py",
+      "sha256": "b2987bc46ae547928f619a7228de0869be0eb0a63c5a3b609978d1c7298fed3e",
+      "source_git_blob_sha": "f20c8fd6d815663c8e113d17be69f5c5852758eb",
+      "source_git_mode": "100644",
+      "bytes": 40163
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

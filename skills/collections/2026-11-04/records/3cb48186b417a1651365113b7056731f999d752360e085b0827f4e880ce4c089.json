@@ -1,0 +1,131 @@
+{
+  "id": "anthropics/knowledge-work-plugins@d900840716eb262e1feb17c6f4406c9ce0e06bcf:small-business/skills/month-end-prep/SKILL.md",
+  "repository": "anthropics/knowledge-work-plugins",
+  "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/d900840716eb262e1feb17c6f4406c9ce0e06bcf/small-business/skills/month-end-prep/SKILL.md",
+  "source_path": "small-business/skills/month-end-prep/SKILL.md",
+  "source_commit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
+  "retrieved_at": "2026-11-04T15:49:42.053026+00:00",
+  "source_git_blob_sha": "4dca83c24584192a6670f2a7153e5a80e5960297",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 34687,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "month-end-prep",
+  "description": "Reconciles the accounting ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) against PayPal, Shopify, Square, and Stripe settlements, flags transactions that need attention, suspicious duplicates, and missing receipts, then writes a plain-English P&L narrative and exports a close packet (xlsx + one-page PDF). This is the first link of the /close-month command; a request to close the month or the books routes there, and the command runs this skill before refreshing the forecast and distributing the packet. Use this skill directly only when the owner wants the reconciliation alone, with no forecast refresh and no distribution: \"just reconcile, no packet,\" \"what's missing from the books,\" \"flag the duplicates and missing receipts,\" or \"write the P&L narrative for this month.",
+  "sha256": "b85d71e74a745435139fcec5180e49951e1997e562508d6158ae5c495b3df258",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/anthropics/knowledge-work-plugins/d900840716eb/small-business/skills/month-end-prep/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "small-business/shared/artifact-style.md",
+      "sha256": "fd691d1e07b7e77a0fae64f4ff2c628bb9b2f2aae21029b15215e038e58ed0f5",
+      "source_git_blob_sha": "ffc0c2ffa56b416b163634cd8287a994469c2f1d",
+      "source_git_mode": "100644",
+      "bytes": 15320
+    },
+    {
+      "source_path": "small-business/shared/connector-neutrality.md",
+      "sha256": "9d533c0e0f54a20e9b3b650d293dc66f6f51d10bdb523dd700bb61ae34a35cb2",
+      "source_git_blob_sha": "4253240265f8ed7383d2038ea0e4bae64a0f3a69",
+      "source_git_mode": "100644",
+      "bytes": 7534
+    },
+    {
+      "source_path": "small-business/shared/currency-and-locale.md",
+      "sha256": "8b1fb6326c1de987b2f118a0e3e559083708775eb4c17dd2eacc8d726dbd5dc8",
+      "source_git_blob_sha": "6de302ecac4b68a27233cc27edbb53101ab18804",
+      "source_git_mode": "100644",
+      "bytes": 5460
+    },
+    {
+      "source_path": "small-business/shared/personal-data.md",
+      "sha256": "a4bc201ded084f23b72ffa9147a6ad6ef8e98764ffe27d871ff863ce32483bdc",
+      "source_git_blob_sha": "78961e50bdbe57f243033b41a2c53069942394dd",
+      "source_git_mode": "100644",
+      "bytes": 2569
+    },
+    {
+      "source_path": "small-business/shared/quickbooks-report-traps.md",
+      "sha256": "e7504fb72a3f53f5be19c4cd24dcc8aac42dfc175f9f4c0206f48b9170f62bdc",
+      "source_git_blob_sha": "2d288d31c9d286806833964d74973253a0b423d4",
+      "source_git_mode": "100644",
+      "bytes": 9449
+    },
+    {
+      "source_path": "small-business/skills/month-end-prep/reference/close-packet-format.md",
+      "sha256": "b700b026cbd32a8e688ccd85bc02e9df69769efc9fa4f8c88607218d13f5fbed",
+      "source_git_blob_sha": "a74e38f82c978594a4997d434d8b2721a782a267",
+      "source_git_mode": "100644",
+      "bytes": 4618
+    },
+    {
+      "source_path": "small-business/skills/month-end-prep/reference/examples/pl-narrative.md",
+      "sha256": "61a369e68bb7a7dc47b93a055236eb1451014c88680d5aca120cebb99b74a467",
+      "source_git_blob_sha": "5fedd8698d5a78885672ed8512b8ae7ae36b2796",
+      "source_git_mode": "100644",
+      "bytes": 2089
+    },
+    {
+      "source_path": "small-business/skills/month-end-prep/reference/gotchas.md",
+      "sha256": "085552ab2018be26abf1ffd88eaa7e3499de26734dc3ccc456c491badef7a4f2",
+      "source_git_blob_sha": "986ac7fd1fff32038132a81e8c6f0367a3e3cebd",
+      "source_git_mode": "100644",
+      "bytes": 4004
+    },
+    {
+      "source_path": "small-business/skills/month-end-prep/reference/paypal-settlements.md",
+      "sha256": "403a21197ae8e7aa957c6b9002cad06119c90ecca564c0acd46176e6ff48412a",
+      "source_git_blob_sha": "095db251e1f4721107d7d343862b1db5d862e82c",
+      "source_git_mode": "100644",
+      "bytes": 3822
+    },
+    {
+      "source_path": "small-business/skills/month-end-prep/reference/quickbooks-reconcile.md",
+      "sha256": "c936ae5ed5a4fe1625902df4367ba4f930f15bb62620d2c3198a6ca223906924",
+      "source_git_blob_sha": "dbb35b31d577b84b009f495f9842e8614ebf74c8",
+      "source_git_mode": "100644",
+      "bytes": 2821
+    },
+    {
+      "source_path": "small-business/skills/month-end-prep/reference/v2_sources.md",
+      "sha256": "9f9e057c5de9edbe5c0c0679085ff5af74b6dc519df5aedfdd501739ec93906c",
+      "source_git_blob_sha": "2f5fbb18acd2764178d9d1d1f843f284a62f11d6",
+      "source_git_mode": "100644",
+      "bytes": 6207
+    },
+    {
+      "source_path": "small-business/skills/month-end-prep/reference/xero-reconcile.md",
+      "sha256": "4d1992af50d0aee5e2219a83d2bc01e671467edf30121666d26f61203e1230cc",
+      "source_git_blob_sha": "32eb2c4f5fbf49f7c911ee1ce7c30e0f1ca6e096",
+      "source_git_mode": "100644",
+      "bytes": 7259
+    },
+    {
+      "source_path": "small-business/skills/month-end-prep/reference/zoho-books-reconcile.md",
+      "sha256": "41bc83187ba720b841725c28e0c10e2a188122a6166f4481d9579601f43dfdd6",
+      "source_git_blob_sha": "3782c608e6ef71aae187d7e589dfe25ba6bfd11a",
+      "source_git_mode": "100644",
+      "bytes": 6846
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

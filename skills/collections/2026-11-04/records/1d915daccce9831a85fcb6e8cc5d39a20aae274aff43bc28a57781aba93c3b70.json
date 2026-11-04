@@ -1,0 +1,169 @@
+{
+  "id": "personizeai/personize-skills@973b5e54a81221258332e4f438491b14672cd16b:skills/personize-memory/SKILL.md",
+  "repository": "personizeai/personize-skills",
+  "source_url": "https://github.com/personizeai/personize-skills/blob/973b5e54a81221258332e4f438491b14672cd16b/skills/personize-memory/SKILL.md",
+  "source_path": "skills/personize-memory/SKILL.md",
+  "source_commit": "973b5e54a81221258332e4f438491b14672cd16b",
+  "retrieved_at": "2026-11-04T17:23:10.418157+00:00",
+  "source_git_blob_sha": "e6143acbad1f4a07d92db4734c3dbe463ee37e39",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "signal",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "personize-memory",
+  "description": "Stores and retrieves persistent memory about records — contacts, companies, employees, members, and more. Handles memorization (single and batch with per-property AI extraction), semantic recall, entity digests, and data export. Use this skill whenever the user wants to store data, sync records from a CRM or database, query or search memory, recall what's known about a person or company, assemble context for personalization, import CSV or spreadsheet data, or do anything involving the Personize SDK's memory methods (memorize, recall, smartRecall, smartDigest, search, memorizeBatch). Also use when the user mentions contacts, leads, accounts, customer data, or entity properties.",
+  "sha256": "d990a470dbd055ea1d271c64407caedbf4c87bb9af9e239123698e257277fe17",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/personizeai/personize-skills/973b5e54a812/skills/personize-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/personize-memory/SKILL.web.md",
+      "sha256": "10613bc7096b766641c2881d21a7781bd8cadac5635a9e99ed85950b2dbd9607",
+      "source_git_blob_sha": "e10481e58348395bd94622c3f8c52b64e115847c",
+      "source_git_mode": "100644",
+      "bytes": 18536
+    },
+    {
+      "source_path": "skills/personize-memory/deploy/Dockerfile",
+      "sha256": "6d15296853aabcb48e3a2ae0ad0a418e95e7edb0c010ae8f46e82ad526f33e15",
+      "source_git_blob_sha": "a6154ad210f13c53799151b63a9e5311cc45df5d",
+      "source_git_mode": "100644",
+      "bytes": 262
+    },
+    {
+      "source_path": "skills/personize-memory/deploy/github-action.yml",
+      "sha256": "025faf6980cea9fcd0981dd660e901df8a8746ce58255c6f02255f1b5ad1b680",
+      "source_git_blob_sha": "96efc21a365798b204f9d8c4bf030e0059f5e9ca",
+      "source_git_mode": "100644",
+      "bytes": 792
+    },
+    {
+      "source_path": "skills/personize-memory/deploy/render.yaml",
+      "sha256": "ad5cb8ce0e91201cf3a1791b3cf9b95f2aa599ad87730151aa888e6648695f76",
+      "source_git_blob_sha": "5dc6783b13104340ed80ce8637cc05e1b4a3ed75",
+      "source_git_mode": "100644",
+      "bytes": 450
+    },
+    {
+      "source_path": "skills/personize-memory/recipes/context-assembly.ts",
+      "sha256": "22caf94d675a50b19143ae305138c99bc4db9d40b1af1582a1c12ae7e7d86622",
+      "source_git_blob_sha": "f0be02c50b7d9e6262c27243abd9dfe10c269ac0",
+      "source_git_mode": "100644",
+      "bytes": 6927
+    },
+    {
+      "source_path": "skills/personize-memory/recipes/data-sync.ts",
+      "sha256": "0a2ebd17986db541f7b3bf262a71b7094534e9e5cb1280bff18a1084e15f85e9",
+      "source_git_blob_sha": "0b13abf6e252e8d45f9589ba085e8f049b187042",
+      "source_git_mode": "100644",
+      "bytes": 6591
+    },
+    {
+      "source_path": "skills/personize-memory/reference/crud-operations.md",
+      "sha256": "ad4bef3b15195acf0afa87c270137040566d86a2385122ce84e9950a19009a6b",
+      "source_git_blob_sha": "7e6a2d01031312e7a66b1807fa20997344237883",
+      "source_git_mode": "100644",
+      "bytes": 9457
+    },
+    {
+      "source_path": "skills/personize-memory/reference/identifier-scenarios.md",
+      "sha256": "6e92603a2abff1b8995b8307271527122b11cb0bd0d936dbc5665443aece1274",
+      "source_git_blob_sha": "37ad77b61eec7462b5d292fdd870daf15910b433",
+      "source_git_mode": "100644",
+      "bytes": 12226
+    },
+    {
+      "source_path": "skills/personize-memory/reference/memorize.md",
+      "sha256": "6644e3e1f986bb50d3ac381f55d05fd2efdd74fb55bfb309e1e28366999aaafa",
+      "source_git_blob_sha": "4c3dee0925d7603b8c8e76d12eef69fbeb76ee39",
+      "source_git_mode": "100644",
+      "bytes": 20500
+    },
+    {
+      "source_path": "skills/personize-memory/reference/recall.md",
+      "sha256": "7dd27150c215881c8451a16dd8b9b93dbb29f00a825362153cb9f4473ae7a803",
+      "source_git_blob_sha": "1caf87796db18b053ce8f5226171a7e0282f29b2",
+      "source_git_mode": "100644",
+      "bytes": 37058
+    },
+    {
+      "source_path": "skills/personize-memory/reference/schema-display-types.md",
+      "sha256": "1c10d77c2bb21084906ef5d24e95c020e00ef157272f9ae4ac5cb4bff399ef8f",
+      "source_git_blob_sha": "c7d6b527dc2750fe459ee5d03b1cbdc550eb1ff9",
+      "source_git_mode": "100644",
+      "bytes": 7426
+    },
+    {
+      "source_path": "skills/personize-memory/reference/segment.md",
+      "sha256": "94d814b887ed906a6b9f896e8c9323755bec2a06186b8d7002d1a891a2f28c4a",
+      "source_git_blob_sha": "dc5978abe84d938cf62c7531f36843cfaefa0134",
+      "source_git_mode": "100644",
+      "bytes": 2070
+    },
+    {
+      "source_path": "skills/personize-memory/reference/similar.md",
+      "sha256": "eebf6cfcfebd26e5cfb1f7b131a58e45daaa14360a2e3bb3c93ed8db9409792e",
+      "source_git_blob_sha": "0f1a0ad4ff160f8c88fc034b5000760732faafd6",
+      "source_git_mode": "100644",
+      "bytes": 2355
+    },
+    {
+      "source_path": "skills/personize-memory/reference/sync-advanced-patterns.md",
+      "sha256": "1af58bb45fba76dbe9b5387fae9283eb587b953b853630e180ad0ea4d52b01aa",
+      "source_git_blob_sha": "4e5ad3097270a83838d2a48bc6983a9db97e522b",
+      "source_git_mode": "100644",
+      "bytes": 7819
+    },
+    {
+      "source_path": "skills/personize-memory/templates/hubspot.md",
+      "sha256": "8feefe15cbb12e132f69b8588b43f1f73579a923c0ca999b5e10ae965cf83fe6",
+      "source_git_blob_sha": "0c1f416d13b814705842b032a676a50a46d1973b",
+      "source_git_mode": "100644",
+      "bytes": 4947
+    },
+    {
+      "source_path": "skills/personize-memory/templates/postgres.md",
+      "sha256": "abf4dd4b0869c71dc4a9532b10a6c888bdf44ceda246460570d8fc35c6d5d278",
+      "source_git_blob_sha": "814d5f0b5c6885b5e057a9735887193456359901",
+      "source_git_mode": "100644",
+      "bytes": 4181
+    },
+    {
+      "source_path": "skills/personize-memory/templates/salesforce.md",
+      "sha256": "6aaf2b668925d53ee782ea571a3e92885096a8f63372993e77cdaa9ead804fbc",
+      "source_git_blob_sha": "91ac0e1e344e4083e9b02f37f341b473ceb1b299",
+      "source_git_mode": "100644",
+      "bytes": 4343
+    },
+    {
+      "source_path": "skills/personize-memory/web.config.json",
+      "sha256": "ee4cfb19d9f6e34ad675f670ce6cceaa8381258d5bf75663bd017bb052a76d30",
+      "source_git_blob_sha": "264f1c6da8b0f482a4e6b77638dc982c10e93272",
+      "source_git_mode": "100644",
+      "bytes": 118
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

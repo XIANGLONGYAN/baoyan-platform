@@ -1,0 +1,57 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:vault-fs/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/vault-fs/SKILL.md",
+  "source_path": "vault-fs/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T18:31:56.463938+00:00",
+  "source_git_blob_sha": "dfc611926a88100f473a5b331e3ef06bf07fe6b5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "vault-fs/x.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "vault-fs",
+  "description": "Safely move, rename, or trash notes and attachments in an Obsidian vault while keeping every link working. Use whenever a vault file operation is requested — \"move this note to X\", \"rename note\", \"reorganize folder\", \"bulk move\", \"archive these notes\", \"delete/trash this note\", \"is anything linking to this?\" — instead of mv/rm/git mv, which silently break [[wikilinks]]. Dry-run by default, stdlib only.",
+  "sha256": "7b725b2898f986ac667cde8f41b91aae85e802257fa29c7c9a2d64e8257956cd",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/vault-fs/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "vault-fs/scripts/test_vault_fs.py",
+      "sha256": "a963f1898b8416807146f2b92ce00783c757bcff324055ccb0581032dc95b2ad",
+      "source_git_blob_sha": "6bfa25418464578161890eeef4cb34f8256826c2",
+      "source_git_mode": "100644",
+      "bytes": 3319
+    },
+    {
+      "source_path": "vault-fs/scripts/vault_fs.py",
+      "sha256": "715d6dfa18ee280359ac6ac998bb3d57c4ea52945085fa4d2e639f5bcaa90b59",
+      "source_git_blob_sha": "975c512956a80afd47b21f756d3f418d8eecfbc8",
+      "source_git_mode": "100644",
+      "bytes": 15611
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

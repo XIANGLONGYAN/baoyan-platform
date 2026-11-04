@@ -1,0 +1,53 @@
+{
+  "id": "TriliumNext/Trilium@cc50d177917f0f0acebd476ef01ffe6719220768:.claude/skills/benchmarking-search/SKILL.md",
+  "repository": "TriliumNext/Trilium",
+  "source_url": "https://github.com/TriliumNext/Trilium/blob/cc50d177917f0f0acebd476ef01ffe6719220768/.claude/skills/benchmarking-search/SKILL.md",
+  "source_path": ".claude/skills/benchmarking-search/SKILL.md",
+  "source_commit": "cc50d177917f0f0acebd476ef01ffe6719220768",
+  "retrieved_at": "2026-11-04T16:29:26.691453+00:00",
+  "source_git_blob_sha": "e51aabe347c5eb799d95094a06b3b24316aaee35",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 38699,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "benchmarking-search",
+  "description": "Use when measuring or optimising Trilium's backend search — \"why is autocomplete slow on a big database?\", \"where does a search spend its time?\", \"did this change actually make search faster?\", or any before/after on `packages/trilium-core/src/services/search`. Boots core against a read-only snapshot of a real database, times a query, and attributes a CPU profile by caller or by callee. Includes the measurement discipline that separates a real win from machine noise — several plausible \"wins\" in this area have turned out to be drift. Don't write a new timing harness or profile parser; both live here.",
+  "sha256": "62d733f613441c8ac69a409ebaf1ba957fe80de42409f107b7e0d026b590ae42",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TriliumNext/Trilium/cc50d177917f/.claude/skills/benchmarking-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/benchmarking-search/bench-profile.mts",
+      "sha256": "bceb5a04293fe03281642b04983daeb9a5407b586d3b1a3a3a16f96271c2db85",
+      "source_git_blob_sha": "2e8a7349552fcff00d9ec9ef5da2fb780cbc6e24",
+      "source_git_mode": "100644",
+      "bytes": 6319
+    },
+    {
+      "source_path": ".claude/skills/benchmarking-search/bench-search.mts",
+      "sha256": "1bd6fb25309f1f0fdaf81cbcc0713f05e4bfe3b49966951311d53797f2323f18",
+      "source_git_blob_sha": "fe76344a6572f21099a2dc237ed6b713232fc0b6",
+      "source_git_mode": "100644",
+      "bytes": 6562
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

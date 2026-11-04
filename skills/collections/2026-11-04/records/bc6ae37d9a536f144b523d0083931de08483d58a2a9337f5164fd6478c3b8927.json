@@ -1,0 +1,102 @@
+{
+  "id": "rampstackco/claude-skills@9b90db257f7395fab76ff9bfcb808456709f6af3:dist/codex/.agents/skills/data-warehouse-experimentation/SKILL.md",
+  "repository": "rampstackco/claude-skills",
+  "source_url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/dist/codex/.agents/skills/data-warehouse-experimentation/SKILL.md",
+  "source_path": "dist/codex/.agents/skills/data-warehouse-experimentation/SKILL.md",
+  "source_commit": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+  "retrieved_at": "2026-11-04T16:36:27.528811+00:00",
+  "source_git_blob_sha": "aa39f300018678ea02ff688a8223e6016a3091fb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1032,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "data-warehouse-experimentation",
+  "description": "Running experiments out of the data warehouse instead of via dedicated experiment platforms. SQL-based assignment, exposure logging discipline, metric definitions in dbt models, statistical analysis in SQL or Python, variance reduction with CUPED, sequential testing, and the operational tradeoffs vs platforms like Statsig and Optimizely. Triggers on warehouse-native experimentation, run experiments in BigQuery, run experiments in Snowflake, dbt experiments, SQL t-test, CUPED variance reduction, exposure log, sample ratio mismatch, sequential testing, mSPRT, doubly robust estimation, build vs buy experimentation. Also triggers when the team is choosing between platform and warehouse, building warehouse-native experiment infrastructure, auditing one, or running an experiment with a custom metric the platform cannot handle.",
+  "sha256": "09e77e7ee8c7ba9e03926f79bf97c9c87eadb1bf36f1cc2c88e487bab51d543c",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/rampstackco/claude-skills/9b90db257f73/dist/codex/.agents/skills/data-warehouse-experimentation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dist/codex/.agents/skills/data-warehouse-experimentation/references/_claude-frontmatter-extras.yaml",
+      "sha256": "ab0604246d2aacfa814c37e9211cd3f7692ed6d270a618f0f911548d99d535be",
+      "source_git_blob_sha": "ba99eddfd82632d5f1a0c8ff3ca386b02416a6ed",
+      "source_git_mode": "100644",
+      "bytes": 553
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/data-warehouse-experimentation/references/assignment-and-exposure-patterns.md",
+      "sha256": "23295809ed9f51480511647a9294ccf82e47da70f62ada5f1466b1e6080a75c2",
+      "source_git_blob_sha": "a0434464e497ffc81f4e0707c42a48e430f9c414",
+      "source_git_mode": "100644",
+      "bytes": 8125
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/data-warehouse-experimentation/references/common-pitfalls.md",
+      "sha256": "3bd66b6477c1340b085f68fb42d550809fd931d0af2efc1cb10d686ea0cfc0b4",
+      "source_git_blob_sha": "5e96609d010c75834a555ee81cbfbae9ce481f12",
+      "source_git_mode": "100644",
+      "bytes": 10052
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/data-warehouse-experimentation/references/metric-definitions-in-dbt.md",
+      "sha256": "68d9143d0eccbde123d06517c1b2b8b62304657c1999f7c08c9b7d4bf05c3272",
+      "source_git_blob_sha": "7ecfb763ee3008cda148058972cc84fa99ab5bed",
+      "source_git_mode": "100644",
+      "bytes": 8099
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/data-warehouse-experimentation/references/power-analysis-calculations.md",
+      "sha256": "f53c0eab73db7786826c590f108e17e21feef00cd40436337a8cb35723bdb78a",
+      "source_git_blob_sha": "c7008f5640f52f3c635b6c2081bf4a1056ea14cb",
+      "source_git_mode": "100644",
+      "bytes": 8161
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/data-warehouse-experimentation/references/sequential-testing-patterns.md",
+      "sha256": "428c676539f8a8788840251273266237fc3ce3dc3227926471aad696cf818428",
+      "source_git_blob_sha": "7b7a91a95eff9fb6794846194548d046cbd3c393",
+      "source_git_mode": "100644",
+      "bytes": 7762
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/data-warehouse-experimentation/references/statistical-analysis-templates.md",
+      "sha256": "3a20a29d06a96b79c2e0df7452af0eef40237dc9b874a90587883eaac0abe7a1",
+      "source_git_blob_sha": "c1b1137f1eb20bec5c1275d0a806c1cfc40cf085",
+      "source_git_mode": "100644",
+      "bytes": 7627
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/data-warehouse-experimentation/references/variance-reduction-techniques.md",
+      "sha256": "726539000ebc237f813a763e1655389784c1f32519c9420a1d6bca049c7efe81",
+      "source_git_blob_sha": "daa2693ac3b536b08a786140b7ce5a379f2b2c5a",
+      "source_git_mode": "100644",
+      "bytes": 9091
+    },
+    {
+      "source_path": "dist/codex/.agents/skills/data-warehouse-experimentation/references/warehouse-vs-platform-decision.md",
+      "sha256": "6586a38fb0ca88501f5e5ba912d0effcea381f85159dd86f7c8cc8aa8ffca06a",
+      "source_git_blob_sha": "21e0222417634806d7b6b5b3aed9c39678e61f4d",
+      "source_git_mode": "100644",
+      "bytes": 7976
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

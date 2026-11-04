@@ -1,0 +1,125 @@
+{
+  "id": "lovstudio/skills@4abe08f86068d13b3c7af7159565d6defaaf1fa5:skills/any2pdf/SKILL.md",
+  "repository": "lovstudio/skills",
+  "source_url": "https://github.com/lovstudio/skills/blob/4abe08f86068d13b3c7af7159565d6defaaf1fa5/skills/any2pdf/SKILL.md",
+  "source_path": "skills/any2pdf/SKILL.md",
+  "source_commit": "4abe08f86068d13b3c7af7159565d6defaaf1fa5",
+  "retrieved_at": "2026-11-04T16:24:08.977451+00:00",
+  "source_git_blob_sha": "b90a55cd269cad7ee3c8c79f350e3cea576a6ea5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 72,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/any2pdf/assets/backcover-banner.jpg",
+      "reason": "source_curl_exit_28"
+    },
+    {
+      "path": "skills/any2pdf/assets/fonts/NotoSansSC-SemiBold.ttf",
+      "reason": "large_resource_not_downloaded"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "lov-any2pdf",
+  "description": "Convert Markdown to polished PDF with CJK typography, code, tables, images, covers, TOC, bookmarks, and reading themes. Trigger on md2pdf, Chinese report typesetting, or print-ready PDF requests.",
+  "sha256": "0778804cb597e6f92c77cce01face786f9fba8f97346c067c5ffe610b520d12d",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/lovstudio/skills/4abe08f86068/skills/any2pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/any2pdf/CHANGELOG.md",
+      "sha256": "b31095c5a7bbac3c0d45b18acbd7fe4fb378712d0deb0b59bd7bb5a2fc17d0f0",
+      "source_git_blob_sha": "4bc1ddef5ef384dd86fbdd784b2227c518ef4e17",
+      "source_git_mode": "100644",
+      "bytes": 7012
+    },
+    {
+      "source_path": "skills/any2pdf/README.md",
+      "sha256": "a138b6cd7423db9df1815db8f3381414875aab3262f44e70e51cee0ffcec8e2f",
+      "source_git_blob_sha": "f363ea68551c41ed1b05d56121047509eb3a4186",
+      "source_git_mode": "100644",
+      "bytes": 2689
+    },
+    {
+      "source_path": "skills/any2pdf/assets/fonts/OFL.txt",
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "source_git_blob_sha": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+      "source_git_mode": "100644",
+      "bytes": 4388
+    },
+    {
+      "source_path": "skills/any2pdf/cases/cases.json",
+      "sha256": "334af28fb75c0263100df563557a69f29c04f8178d2dc257774550146168b209",
+      "source_git_blob_sha": "ecffd86fe478191dedff4139d829c3c2cd4e0ac7",
+      "source_git_mode": "100644",
+      "bytes": 1067
+    },
+    {
+      "source_path": "skills/any2pdf/cases/issue-regressions.md",
+      "sha256": "e49687a8d4a4de2ccb71bf905d5a8cd8e3b3e17c1e3f05c83ff467faa3f17c55",
+      "source_git_blob_sha": "e96c3ec93383ac735f77818b9d6a030712a41312",
+      "source_git_mode": "100644",
+      "bytes": 942
+    },
+    {
+      "source_path": "skills/any2pdf/references/themes.md",
+      "sha256": "387426ea1380fb6116763a5a864087aa6d8fa5cb213f53e7b197eae947786f4e",
+      "source_git_blob_sha": "920149a9f9962ab0a1156de64877bab56ac54212",
+      "source_git_mode": "100644",
+      "bytes": 4638
+    },
+    {
+      "source_path": "skills/any2pdf/scripts/md2pdf.py",
+      "sha256": "18fbfe34f1e71690279bf85bb91359c3d0aafd1d698a21776fba56e852606577",
+      "source_git_blob_sha": "40e89c20545dfad02a961c2905225a7c34e7b375",
+      "source_git_mode": "100644",
+      "bytes": 108318
+    },
+    {
+      "source_path": "skills/any2pdf/skill.yaml",
+      "sha256": "acd28e0ae9b03cb7ccbf5cb876f5798d3ce9195e1f65c98b718d2716cb82e109",
+      "source_git_blob_sha": "139d899a918f2f18fcb0dfae5c15e815725748f7",
+      "source_git_mode": "100644",
+      "bytes": 3336
+    },
+    {
+      "source_path": "skills/any2pdf/tests/test_adaptive_theme.py",
+      "sha256": "81d5345247d1f12279bd85bf022dbc7df292aeb33a4717012f76b7c37d3ca1f2",
+      "source_git_blob_sha": "89a0558283b47ab5422adef4aab0c2af62cd94a4",
+      "source_git_mode": "100644",
+      "bytes": 2138
+    },
+    {
+      "source_path": "skills/any2pdf/tests/test_songti_reading.py",
+      "sha256": "91d56d5a8bb91e890bcf78e13d8d674d12be217d0e96c883180199f5fd27f134",
+      "source_git_blob_sha": "3cc5c677a4fabcc508b9070517ed879046dc118b",
+      "source_git_mode": "100644",
+      "bytes": 2992
+    },
+    {
+      "source_path": "skills/any2pdf/tests/test_warm_academic_accent.py",
+      "sha256": "44ad26d5bb3bf6701e0875d7b5a1b3d1b25561cbcfc79aebf4c62ed0e08e8549",
+      "source_git_blob_sha": "0e4d1412825f97da954a54d8bfe3b89d0e28add3",
+      "source_git_mode": "100644",
+      "bytes": 1243
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

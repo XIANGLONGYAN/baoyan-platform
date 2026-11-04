@@ -1,0 +1,101 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/domain-specific/alterlab-hypogenic/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/domain-specific/alterlab-hypogenic/SKILL.md",
+  "source_path": "skills/domain-specific/alterlab-hypogenic/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:49:33.793591+00:00",
+  "source_git_blob_sha": "7cd0e214ed9e16462a6091538c6047f67a6588d4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-hypogenic",
+  "description": "Runs LLM-driven hypothesis generation and testing on labelled datasets with the HypoGeniC method — Claude generates, scores, and refines hypotheses in the conversation (keyless), or drives the HypoGeniC package with an LLM key. Combines literature insights with data-driven testing. Use when systematically exploring hypotheses about patterns in empirical data (for example deception detection or content analysis). For manual hypothesis formulation use alterlab-hypothesis-gen; for open-ended creative ideation use alterlab-scientific-brainstorm. Part of the AlterLab Academic Skills suite.",
+  "sha256": "84d0eccb95dfe40cee3ececbb679339b4e6d03eb9238e45c47376fd1bde736ce",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/domain-specific/alterlab-hypogenic/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/domain-specific/alterlab-hypogenic/evals/evals.json",
+      "sha256": "cc77d984555a3b4c95255f26d2a865650dacae768016a95c876cf10789c93c1d",
+      "source_git_blob_sha": "c47a365a115f134195548957d15ef780e31f9b28",
+      "source_git_mode": "100644",
+      "bytes": 7545
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-hypogenic/evals/fixtures/ai_vs_human_texts.jsonl",
+      "sha256": "d7b23826d8261c8ad90394789d633474b49ef7be52d7535af0017c125a397279",
+      "source_git_blob_sha": "e85c4975bc1a143b847b85920a7384a82cdda107",
+      "source_git_mode": "100644",
+      "bytes": 2827
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-hypogenic/references/config_template.yaml",
+      "sha256": "0c860ace0b1184913591b92242d1eac2959ce926a4fcb51adc151c5d8f117e8d",
+      "source_git_blob_sha": "16d155bc691b95dc7ee41c9b3094f9796e7c9f35",
+      "source_git_mode": "100644",
+      "bytes": 4156
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-hypogenic/references/custom_tasks.md",
+      "sha256": "8a3d0ab7f43c6eae68737f9538c7d34911a25b0f9bd6eeab6951c8d9abbeb78c",
+      "source_git_blob_sha": "8e5c522e345bc158a29713a3adc92336c5473863",
+      "source_git_mode": "100644",
+      "bytes": 2398
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-hypogenic/references/publications.md",
+      "sha256": "8c99a9196224c6fb70961968a98f00bd59c52ab3f372133f26d9066c122d569d",
+      "source_git_blob_sha": "a91cae75ac9552856c8412db9012df23c8c367dc",
+      "source_git_mode": "100644",
+      "bytes": 2520
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-hypogenic/references/python_api.md",
+      "sha256": "ac478a4306e7ea263f409b7632dd40ab8f0f613eedd9cfb4be2d62679c68d8cf",
+      "source_git_blob_sha": "ab4a90017a2c79406060eac49e23a6b3806a770f",
+      "source_git_mode": "100644",
+      "bytes": 3468
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-hypogenic/references/repository_structure.md",
+      "sha256": "27ac35205b439b2483803abffa20e8bad4aa99ce49c2e42e8520a12c28f7beb3",
+      "source_git_blob_sha": "7be656ea91728561e36160411fd75cf1961e653f",
+      "source_git_mode": "100644",
+      "bytes": 1333
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-hypogenic/references/workflow_examples.md",
+      "sha256": "5b71300546d059cc71fbeb05efd7828e346884d9da6b67da1ef9e84d994904df",
+      "source_git_blob_sha": "e744aae7babd04b4664eab817caaab40fe85f479",
+      "source_git_mode": "100644",
+      "bytes": 2371
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-hypogenic/scripts/score_hypotheses.py",
+      "sha256": "518a67bc27f1b110ee223e55ea8ffc0e7936e5fdeb10c0ae5cea8507467ab46c",
+      "source_git_blob_sha": "2dcc9ec4ddab1ac9eb42bc7729eb3e0b8933922b",
+      "source_git_mode": "100644",
+      "bytes": 6578
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

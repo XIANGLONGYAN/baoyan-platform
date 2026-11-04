@@ -1,0 +1,87 @@
+{
+  "id": "4444J99/a-i--skills@df5445878f12d78d81ec48571fa11063f9a5cd46:distributions/claude/skills/multi-agent-workforce-planner/SKILL.md",
+  "repository": "4444J99/a-i--skills",
+  "source_url": "https://github.com/4444J99/a-i--skills/blob/df5445878f12d78d81ec48571fa11063f9a5cd46/distributions/claude/skills/multi-agent-workforce-planner/SKILL.md",
+  "source_path": "distributions/claude/skills/multi-agent-workforce-planner/SKILL.md",
+  "source_commit": "df5445878f12d78d81ec48571fa11063f9a5cd46",
+  "retrieved_at": "2026-11-04T17:21:22.692267+00:00",
+  "source_git_blob_sha": "cfd47d82e54e6007369ca411c30476d845e62c7c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 17,
+  "discovery_origins": [
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "multi-agent-workforce-planner",
+  "description": "Designs parallel agent workstreams for large feature sets by analyzing dependencies, assigning specialized agent types (Explore, Plan, Bash, Edit), maximizing parallelization, and creating execution plans with progress tracking and failure recovery. Use when breaking down large features into parallel agent work.",
+  "sha256": "1af3b4749dcab30b767c6df709e5dca2778d0ec41c92e1461a64d46cf8cd53f5",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/4444J99/a-i--skills/df5445878f12/distributions/claude/skills/multi-agent-workforce-planner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "distributions/claude/skills/multi-agent-workforce-planner/assets/templates/dependency-graph.md",
+      "sha256": "93bf7f2e75b1a3ef5b61cb68e86112033b3260a34b949ee77a5afd6fce234225",
+      "source_git_blob_sha": "d79f89f64ed88687d502a556f54a73b8c51a755e",
+      "source_git_mode": "100644",
+      "bytes": 3723
+    },
+    {
+      "source_path": "distributions/claude/skills/multi-agent-workforce-planner/assets/templates/workstream-plan.md",
+      "sha256": "83ff18fbb244f956306d009a2703b3f055d8cfd060bcbd1a75fed7536513cd7e",
+      "source_git_blob_sha": "71663d4a0f7a559b0ce88ec7a0152bf41af29e6a",
+      "source_git_mode": "100644",
+      "bytes": 3292
+    },
+    {
+      "source_path": "distributions/claude/skills/multi-agent-workforce-planner/references/agent-type-catalog.md",
+      "sha256": "6c0303b18c0ceed33ad9e3495262fe7cab63eac8f137af523623f0a37ee26410",
+      "source_git_blob_sha": "e8a2421c42e59585907098e7a8971c141a013265",
+      "source_git_mode": "100644",
+      "bytes": 6831
+    },
+    {
+      "source_path": "distributions/claude/skills/multi-agent-workforce-planner/references/dependency-analysis.md",
+      "sha256": "4e7df2b530888b23c58fdfad3711329f325ae105fa6cb2362e8c7bfd0718e7eb",
+      "source_git_blob_sha": "d792982542b77318ece548edc61c97cb7ad2c85b",
+      "source_git_mode": "100644",
+      "bytes": 5838
+    },
+    {
+      "source_path": "distributions/claude/skills/multi-agent-workforce-planner/references/failure-recovery-patterns.md",
+      "sha256": "a26c2cdc0f459296fb6ef294f306b529a2bbebfda3287f88f7a579929f5e7fba",
+      "source_git_blob_sha": "c5ab5b6c7bd25712a5bff6ef3e02e0207ce44e9f",
+      "source_git_mode": "100644",
+      "bytes": 6192
+    },
+    {
+      "source_path": "distributions/claude/skills/multi-agent-workforce-planner/references/parallelization-strategies.md",
+      "sha256": "4e9eeb10ac44a4874325000f281893a663915b5cedb4ad00a9da83937033e9cb",
+      "source_git_blob_sha": "ac14e0046adf7f32e79540cc9c9c062005e15a0b",
+      "source_git_mode": "100644",
+      "bytes": 8139
+    },
+    {
+      "source_path": "distributions/claude/skills/multi-agent-workforce-planner/references/workflow-integration.md",
+      "sha256": "84845d9103b64de09bdfa11962021f76601ffe264c47bbcd5f082cec20ed20eb",
+      "source_git_blob_sha": "4b9ab17af7466fa881df986be7f75782cc448609",
+      "source_git_mode": "100644",
+      "bytes": 9120
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

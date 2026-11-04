@@ -1,0 +1,57 @@
+{
+  "id": "asgeirtj/system_prompts_leaks@79447393f49792cf0b77ccd9ec03af302d0c8eb2:Meta/muse-agent/skills/artifacts/spreadsheet/SKILL.md",
+  "repository": "asgeirtj/system_prompts_leaks",
+  "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/Meta/muse-agent/skills/artifacts/spreadsheet/SKILL.md",
+  "source_path": "Meta/muse-agent/skills/artifacts/spreadsheet/SKILL.md",
+  "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
+  "retrieved_at": "2026-11-04T15:31:17.771065+00:00",
+  "source_git_blob_sha": "f1c4f3a48feaf91becd59526e5245a221176d506",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 70752,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "artifact_spreadsheet",
+  "description": "Create, read, edit, fix, or clean spreadsheet files (.xlsx, .xlsm, .csv, .tsv). Use whenever a build task's artifact kind is spreadsheet, or the task names a spreadsheet file and wants something done to it or produced from it, including restructuring messy tabular data into a proper workbook. Covers openpyxl generation, formulas and recalculation, editing existing workbooks, and the validation gates. Not for tasks whose deliverable is a document, report, or web page that merely contains a table.",
+  "sha256": "0f782a0fec9aac90c4b4decd24343ca42e73d2a8d9c9fc7bf2eb470544f21cf3",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "CC0-1.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/Meta/muse-agent/skills/artifacts/spreadsheet/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Meta/muse-agent/skills/artifacts/spreadsheet/references/formulas.md",
+      "sha256": "57cb2fe13225a8c08138ed6581f11cfea8d1ed0194619199395f2035f1df3c93",
+      "source_git_blob_sha": "ecd11479db2becb632f45b48ebff1893476b476e",
+      "source_git_mode": "100644",
+      "bytes": 3480
+    },
+    {
+      "source_path": "Meta/muse-agent/skills/artifacts/spreadsheet/references/visual.md",
+      "sha256": "4ce6031d0a5689a27a0bc51e5c0cf40c6f52f121ab2cf949fe6de7a2d324c5a9",
+      "source_git_blob_sha": "b4527ddc776426f2ec5ebff23ce8d429f412a409",
+      "source_git_mode": "100644",
+      "bytes": 3065
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

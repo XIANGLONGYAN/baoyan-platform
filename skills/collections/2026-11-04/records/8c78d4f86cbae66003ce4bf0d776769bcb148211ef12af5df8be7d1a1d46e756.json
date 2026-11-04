@@ -1,0 +1,74 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/statistical-analyst/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/statistical-analyst/SKILL.md",
+  "source_path": "skills/statistical-analyst/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T17:22:15.063093+00:00",
+  "source_git_blob_sha": "c8b503e1048628ddcb0bbbbe753d0315d2a94071",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "statistical-analyst",
+  "description": "Use when checking whether a difference is real (A/B results, hypothesis tests) or sizing an experiment, before declaring a winner. Runs tests with hypothesis_tester.py, intervals with confidence_interval.py and sample sizes with sample_size_calculator.py.",
+  "sha256": "ec97cb17511948f274be72982cdf8ba757324d1239c4473d9ce9b598dda2f922",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/statistical-analyst/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/statistical-analyst/references/statistical-testing-concepts.md",
+      "sha256": "b62c368742be512f615f70febdff8c74260be8b7d46cb49d92cf223b54a58e8b",
+      "source_git_blob_sha": "8e9e38987c78461e189d2aacbbfaffe51f0b647e",
+      "source_git_mode": "100644",
+      "bytes": 6297
+    },
+    {
+      "source_path": "skills/statistical-analyst/scripts/confidence_interval.py",
+      "sha256": "bd218701dd3c5890f75b3a14e3cb197100dc28f5b81368593e25d614f96fad73",
+      "source_git_blob_sha": "515356d368132b4bd9a360915093f981638df3eb",
+      "source_git_mode": "100644",
+      "bytes": 6997
+    },
+    {
+      "source_path": "skills/statistical-analyst/scripts/hypothesis_tester.py",
+      "sha256": "927eb10243550e8b879851a3a6810f6774c214440e82845ff2741e077faaaf30",
+      "source_git_blob_sha": "dd357397ec44ae4838c0ab5804abc967f488823c",
+      "source_git_mode": "100644",
+      "bytes": 16353
+    },
+    {
+      "source_path": "skills/statistical-analyst/scripts/sample_size_calculator.py",
+      "sha256": "d4ac0454e2cfaabf67a4994bfac15c60f47b26cabb75615f42ca7437b36fbc19",
+      "source_git_blob_sha": "1fc6396c5f834fbcd3b6c1ea7b503dd8246a5b5b",
+      "source_git_mode": "100644",
+      "bytes": 9716
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,80 @@
+{
+  "id": "garrytan/gbrain@79dc93ee3311ade04c47866c54ab96e130ec7982:skills/book-mirror/SKILL.md",
+  "repository": "garrytan/gbrain",
+  "source_url": "https://github.com/garrytan/gbrain/blob/79dc93ee3311ade04c47866c54ab96e130ec7982/skills/book-mirror/SKILL.md",
+  "source_path": "skills/book-mirror/SKILL.md",
+  "source_commit": "79dc93ee3311ade04c47866c54ab96e130ec7982",
+  "retrieved_at": "2026-11-04T16:37:30.540453+00:00",
+  "source_git_blob_sha": "c92498e813d9a8228be8e4eb9865145aec9262e3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 31519,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "book-mirror",
+  "description": "Take any book (EPUB/PDF), produce a personalized chapter-by-chapter analysis. Each chapter is preserved in detail (The Chapter) and mirrored back to the reader's actual life (The Mirror) using brain context. The mirror observes and resonates — a friend pointing out parallels, NOT a consultant rearranging the reader's life, NOT a therapist assigning homework. The reader decides what to do about it. Layout is a top-aligned HTML table or stacked sections, never a bare markdown pipe table (pipe tables center-misalign uneven columns). Output is a single brain page at media/books/<slug>-personalized.md plus an optional PDF via brain-pdf.",
+  "sha256": "a173777133e85483f6e41eb7c5b64bac0ba5a872aba5664dbdd535b658b2c5bf",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/garrytan/gbrain/79dc93ee3311/skills/book-mirror/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/_brain-filing-rules.md",
+      "sha256": "ff42b331bce542d708f97ff0a73ff0fb5664b46ee9b1862a5478b15dc637487e",
+      "source_git_blob_sha": "fd7984d066e219e95330c09855b2195933bc0edd",
+      "source_git_mode": "100644",
+      "bytes": 11124
+    },
+    {
+      "source_path": "skills/book-mirror/routing-eval.jsonl",
+      "sha256": "79fd23642cfa37b1255a799907e71bb2904585cf79dd6a596e3a2f019787e54c",
+      "source_git_blob_sha": "976dfb8e813504e2a9a0dd09f326db81ec3f3d24",
+      "source_git_mode": "100644",
+      "bytes": 1405
+    },
+    {
+      "source_path": "skills/conventions/agent-operator-protocol.md",
+      "sha256": "1dc2a6a71469b1802cb2e9802c609a61a066a78afae9499e92ed0490221022a4",
+      "source_git_blob_sha": "c59a3df0a62742277a2082b708165f056729453d",
+      "source_git_mode": "100644",
+      "bytes": 65702
+    },
+    {
+      "source_path": "skills/conventions/brain-first.md",
+      "sha256": "e0e4d7c4b760213325dffd286baf934720816a0b6aac5338538a0463e8fe77d2",
+      "source_git_blob_sha": "c6348669cfc630ddb0326c421c91a08e55fffee6",
+      "source_git_mode": "100644",
+      "bytes": 9646
+    },
+    {
+      "source_path": "skills/conventions/cross-modal.yaml",
+      "sha256": "c012c3d72614a87b1ee698173dce2a0fb0d057a54df7aab87993c4b07fff6280",
+      "source_git_blob_sha": "0d47e6e658468730b8a7850307ee62290b0fb2d2",
+      "source_git_mode": "100644",
+      "bytes": 1099
+    },
+    {
+      "source_path": "skills/conventions/quality.md",
+      "sha256": "8aa681001114689d34268ccadaf0e2ff07b8f68aa5987c093a8c4a7a744f12a6",
+      "source_git_blob_sha": "5845cb4c95e0d2a588408806b0221431e015731c",
+      "source_git_mode": "100644",
+      "bytes": 1423
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

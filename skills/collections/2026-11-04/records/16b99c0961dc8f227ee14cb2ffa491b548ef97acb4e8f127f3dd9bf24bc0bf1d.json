@@ -1,0 +1,136 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/skills/database-designer/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/skills/database-designer/SKILL.md",
+  "source_path": "engineering/skills/database-designer/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:46:10.954979+00:00",
+  "source_git_blob_sha": "3262332e321dae83ffab82d5b5e39c03c357ddb0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "database-designer",
+  "description": "Design a database schema: tables, relationships, indexes, normalization, SQL vs NoSQL, migration plans. Use whenever the user asks how to structure their data, which database to pick, or before writing DDL.",
+  "sha256": "c88d27da501968ca79df6dfeb385c24735dd1ab71925cfa1a6268008184195a2",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/skills/database-designer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/skills/database-designer/README.md",
+      "sha256": "18264cfce2a0cf29a83902a64909944eac6a6d3ae50d6366f307a6fd97c0bbb5",
+      "source_git_blob_sha": "9d38831973915c2010610a1b8e49b50dba36935e",
+      "source_git_mode": "100644",
+      "bytes": 11966
+    },
+    {
+      "source_path": "engineering/skills/database-designer/assets/sample_query_patterns.json",
+      "sha256": "de9d9fe65e8f8ff9aeac7f055d475e5b742999081caaf50ffdd3ff88aab98d4b",
+      "source_git_blob_sha": "17c21f944d586ff17a6256f98abd956f20e646c7",
+      "source_git_mode": "100644",
+      "bytes": 9244
+    },
+    {
+      "source_path": "engineering/skills/database-designer/assets/sample_schema.json",
+      "sha256": "006d510d7807dc1cf7a23710fcfe4b0cf0f6f37a7fafb559e79f91d6c56ed177",
+      "source_git_blob_sha": "3b53eab8c00d5eab4691ee4dbe7e27213263e757",
+      "source_git_mode": "100644",
+      "bytes": 9365
+    },
+    {
+      "source_path": "engineering/skills/database-designer/assets/sample_schema.sql",
+      "sha256": "8dfa99c27922537d64243a9dfddcee996d29f1c4d4ef23ce21db6f631bf828d5",
+      "source_git_blob_sha": "abc0294a7e173803a1c6a6385c1bbbf240957079",
+      "source_git_mode": "100644",
+      "bytes": 8301
+    },
+    {
+      "source_path": "engineering/skills/database-designer/expected_outputs/index_optimization_sample.txt",
+      "sha256": "a31ac7a8eaccc2b1db5701ec025304b12ea5dc82e81df25eb662ccbc0cc48f67",
+      "source_git_blob_sha": "271f0be6d4d16bda75849226b114008bd114c0b1",
+      "source_git_mode": "100644",
+      "bytes": 2639
+    },
+    {
+      "source_path": "engineering/skills/database-designer/expected_outputs/migration_sample.txt",
+      "sha256": "bb34e3bf0728810756a184c0f1bd4e1ad61ee5adda2efcbce668f6d1dcadeee9",
+      "source_git_blob_sha": "ced079564228034b1c67814a9c638290de19c6dc",
+      "source_git_mode": "100644",
+      "bytes": 4509
+    },
+    {
+      "source_path": "engineering/skills/database-designer/expected_outputs/schema_analysis_sample.txt",
+      "sha256": "97335e832292f3687d9e0f576eee50e8b55dc184376cd457ae56578c4802c987",
+      "source_git_blob_sha": "b5caff580efcb8e6478f93b9fab64187261e3c57",
+      "source_git_mode": "100644",
+      "bytes": 7474
+    },
+    {
+      "source_path": "engineering/skills/database-designer/index_optimizer.py",
+      "sha256": "0c73e6724d02eae6d48a9dd2a626e06e7d551a3fcae3ab5f13a044384b2db485",
+      "source_git_blob_sha": "933c33468547c613336a1a75858a34f56b1f1cc8",
+      "source_git_mode": "100644",
+      "bytes": 38896
+    },
+    {
+      "source_path": "engineering/skills/database-designer/migration_generator.py",
+      "sha256": "420e49cc56fd5a3b1d9ad5983462f539389548dc885142fa0c0b596a44b3ec92",
+      "source_git_blob_sha": "b98c910baad966503764c7455786ca691b9c09e5",
+      "source_git_mode": "100644",
+      "bytes": 50373
+    },
+    {
+      "source_path": "engineering/skills/database-designer/references/database-design-reference.md",
+      "sha256": "b189de7137b7a1acd9408f3324ca5fa0e1a1bbdc53bf82f2eeda0911239f0370",
+      "source_git_blob_sha": "df896314fd1a1fe0c318cf55a40867f4f3b4a658",
+      "source_git_mode": "100644",
+      "bytes": 14014
+    },
+    {
+      "source_path": "engineering/skills/database-designer/references/database_selection_decision_tree.md",
+      "sha256": "18d1a914c6097e6e7e8fd38da4e5847c24191e24063efb3d39f83526079f20ee",
+      "source_git_blob_sha": "8c0913d5de6123ad6747f35f1cf3731fbac4b340",
+      "source_git_mode": "100644",
+      "bytes": 16344
+    },
+    {
+      "source_path": "engineering/skills/database-designer/references/index_strategy_patterns.md",
+      "sha256": "8d85e83b63c7977ac1cbfd70b2d42ac6fbdbfbeb9219d1dee98f0fafdafaabe8",
+      "source_git_blob_sha": "b3e63f9f764533c2d93a3daeb7a8b935c2a3285f",
+      "source_git_mode": "100644",
+      "bytes": 11831
+    },
+    {
+      "source_path": "engineering/skills/database-designer/references/normalization_guide.md",
+      "sha256": "30f05dfb9c474203c3377cbd7814f2d61971bde0bbad0807c332ddf2d27a4c30",
+      "source_git_blob_sha": "f57cc6fbd6794ea00d4eaad43b32af84189df4d0",
+      "source_git_mode": "100644",
+      "bytes": 10672
+    },
+    {
+      "source_path": "engineering/skills/database-designer/schema_analyzer.py",
+      "sha256": "4c44912b055045f278c938e6dc90f8559bded16cf6dfa066860d66a3a7a42e42",
+      "source_git_blob_sha": "391c76b4907ca743c32e137b97d87a55ed191d84",
+      "source_git_mode": "100644",
+      "bytes": 42034
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

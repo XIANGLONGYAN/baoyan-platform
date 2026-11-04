@@ -1,0 +1,110 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/memory-manager/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/memory-manager/SKILL.md",
+  "source_path": "skills/memory-manager/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:25:10.699282+00:00",
+  "source_git_blob_sha": "961ac45151171092bce07396ceb29aac58250469",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "memory-manager",
+  "description": "Local memory management for agents. Compression detection, auto-snapshots, and semantic search. Use when agents need to detect compression risk before memory loss, save context snapshots, search historical memories, or track memory usage patterns. Never lose context again.",
+  "sha256": "0d9c21898ec63b4738b66a55ee41d2e7ac2ce752d5593d4462dab158207c6cb1",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/memory-manager/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/memory-manager/README.md",
+      "sha256": "594b03891034b505eb7f220d41b8b3c8cf6053c8d3438b77e7fe751271cb622d",
+      "source_git_blob_sha": "f69131fe90c407d27eadc82df526c015074723f4",
+      "source_git_mode": "100644",
+      "bytes": 3406
+    },
+    {
+      "source_path": "skills/memory-manager/categorize.sh",
+      "sha256": "55f6149270abe825fa9e2d891c5ff11d5cf8ff69dc79be4b58975b0e1ed2c167",
+      "source_git_blob_sha": "a89dc0c57b92aa4dda6ea672b5a6d139f2f99aa7",
+      "source_git_mode": "100644",
+      "bytes": 1955
+    },
+    {
+      "source_path": "skills/memory-manager/detect.sh",
+      "sha256": "20c3041aa5f11cd3e3d545ae75e056bd4cc39cd943251e2afd6f6c038e830195",
+      "source_git_blob_sha": "107870950d8d034425ccbaf78e40dc1aecb2ef11",
+      "source_git_mode": "100644",
+      "bytes": 3259
+    },
+    {
+      "source_path": "skills/memory-manager/init.sh",
+      "sha256": "5b5b84ca48fd7a0639d9073e8bdef6f5b04ee4e6357e8a8d70f16e58f80c38d3",
+      "source_git_blob_sha": "06b40321d8400a73962a9bce5a121551fdab8ae3",
+      "source_git_mode": "100644",
+      "bytes": 3028
+    },
+    {
+      "source_path": "skills/memory-manager/organize.sh",
+      "sha256": "3364bf021c90e13810221e18389af9ea03e5ef932480aa06e87aaea46573509b",
+      "source_git_blob_sha": "d7989021508ccf9a4a1aec3bc3d7359e39558226",
+      "source_git_mode": "100644",
+      "bytes": 2355
+    },
+    {
+      "source_path": "skills/memory-manager/package.json",
+      "sha256": "932d4701821e25dacad38cc54dc4184817497ece0d03e6750882893da5479818",
+      "source_git_blob_sha": "065db17dbd6a1b7c577aae6eb18d201ba5903a09",
+      "source_git_mode": "100644",
+      "bytes": 423
+    },
+    {
+      "source_path": "skills/memory-manager/search.sh",
+      "sha256": "8c9340b73c38a079bf671735b136d426c9f5e46192f9db488861a76d68c582ca",
+      "source_git_blob_sha": "0ab3dce598581028166eec0308294da84c72b9eb",
+      "source_git_mode": "100644",
+      "bytes": 1863
+    },
+    {
+      "source_path": "skills/memory-manager/snapshot.sh",
+      "sha256": "9a6242e9708d40d52545fda488741727933b3ae0a96f96ee4e936ab3610e250b",
+      "source_git_blob_sha": "66c30045029f117eb61f9a4ff07d3cbf669f390d",
+      "source_git_mode": "100644",
+      "bytes": 2998
+    },
+    {
+      "source_path": "skills/memory-manager/stats.sh",
+      "sha256": "fcf89ebeb45ae496bfd76bd4bba7b573a4530ff175bcbb36d70547bc5d0b112e",
+      "source_git_blob_sha": "3c3d24307c62e0cf82ae20d4b94595e03e6821de",
+      "source_git_mode": "100644",
+      "bytes": 3414
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

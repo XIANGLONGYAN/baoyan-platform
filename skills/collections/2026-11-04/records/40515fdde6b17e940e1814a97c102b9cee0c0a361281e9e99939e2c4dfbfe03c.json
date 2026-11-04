@@ -1,0 +1,124 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/cheminformatics/alterlab-datamol/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/cheminformatics/alterlab-datamol/SKILL.md",
+  "source_path": "skills/cheminformatics/alterlab-datamol/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:31:56.736983+00:00",
+  "source_git_blob_sha": "3596af412da033beb468f712cb8136a82b721cba",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/cheminformatics/alterlab-datamol/=[O:2]",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/cheminformatics/alterlab-datamol/=[O:2]",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "alterlab-datamol",
+  "description": "Wraps RDKit in a high-level, pandas-friendly datamol interface with sensible defaults for everyday drug discovery — SMILES/SDF loading into DataFrames, molecule standardization, descriptors, fingerprints, Butina clustering, 3D conformer generation, scaffold analysis, and parallel batch processing, returning native rdkit.Chem.Mol objects. Use when running standard cheminformatics pipelines on molecule tables with minimal boilerplate; for low-level control, custom sanitization, or specialized algorithms prefer alterlab-rdkit. Part of the AlterLab Academic Skills suite.",
+  "sha256": "a1a3840a9cdc0e92ff2509cd8ef86d911cd927edeba5474bf81694159c7ed3e4",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/cheminformatics/alterlab-datamol/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/evals/evals.json",
+      "sha256": "792758f63d439ed33e466e639e972dd66347af14f2115b2d3a4aa884064da5c3",
+      "source_git_blob_sha": "5e21e4f7e5241838370381681573d02eaf6036f1",
+      "source_git_mode": "100644",
+      "bytes": 7128
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/evals/fixtures/conformer_input.smi",
+      "sha256": "ab20fa83f2a9a0d9dd822f2bfbf596f8c234031e3b2e236c375f89644a74826b",
+      "source_git_blob_sha": "cef9e22278cfc2ed48826c0e6da2055ec6ae20b9",
+      "source_git_mode": "100644",
+      "bytes": 37
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/evals/fixtures/screening_hits.csv",
+      "sha256": "68bf1e49b10d25c853715c4a2316a67e4e8e86191c70e1520df4539d8260fff4",
+      "source_git_blob_sha": "b24f4679f74e018faa622362d57912e42b2954cc",
+      "source_git_mode": "100644",
+      "bytes": 1404
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/evals/fixtures/vendor_compounds.csv",
+      "sha256": "904923e9a283b2af4338a2501c8d79103e709f4a095d85eb22df3ef100a3abfc",
+      "source_git_blob_sha": "d03cf2e9105d51e2942e1321b4a2b6fc85ecfd09",
+      "source_git_mode": "100644",
+      "bytes": 641
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/references/conformers_module.md",
+      "sha256": "6879c666cdca0d7348c3cfb5573737ed437588c8f5a3cfdb37fba1caa8f492c3",
+      "source_git_blob_sha": "fa211e81285c8a602d6c8e580b6639cc46f7a278",
+      "source_git_mode": "100644",
+      "bytes": 5162
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/references/core_api.md",
+      "sha256": "e2a216f1af0e10645ff856caeaa02a9a9af07f2325da36cb5af415cbe4831dd4",
+      "source_git_blob_sha": "fab052b07f5ad34c6d843002656eaef951738261",
+      "source_git_mode": "100644",
+      "bytes": 4806
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/references/descriptors_viz.md",
+      "sha256": "153338a3fa2da5c76e82f3fa8cdac85a0ee738d2799ef91ed27c5650c01e452b",
+      "source_git_blob_sha": "4b5ecdd2e9794a8f593824c239335f199462ced7",
+      "source_git_mode": "100644",
+      "bytes": 8127
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/references/fragments_scaffolds.md",
+      "sha256": "d3ac274289dd0e91ccd68e5a385b913d7270321415a5c19c6750a00950e1eeac",
+      "source_git_blob_sha": "4a7aa89ff4410fe8a925f0cd0a8d7348c2eba4f3",
+      "source_git_mode": "100644",
+      "bytes": 6437
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/references/io_module.md",
+      "sha256": "cd015b97e446a04c93fd1c3d4840c0c68b51c5fdeead467e9cd11f68ebecd862",
+      "source_git_blob_sha": "1d1f5744771fdc0c790125e9b1037f36b8f191fb",
+      "source_git_mode": "100644",
+      "bytes": 4562
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/references/reactions_data.md",
+      "sha256": "ad365c8678ab8bc99f074f596771ffe8143f11c4961c2a7a9b90e17af7f7b2ff",
+      "source_git_blob_sha": "fd36c02cc76678a821be11c7244c10ee90aac687",
+      "source_git_mode": "100644",
+      "bytes": 7391
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-datamol/references/workflow_recipes.md",
+      "sha256": "f936da522f6a0530181e2310b7a4914bd0015d6696ab341339181c877d2cc2a2",
+      "source_git_blob_sha": "7469eb003f070e723cb9145ca35dcfa33b3280d1",
+      "source_git_mode": "100644",
+      "bytes": 6211
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

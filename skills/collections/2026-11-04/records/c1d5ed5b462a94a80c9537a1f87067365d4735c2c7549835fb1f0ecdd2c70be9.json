@@ -1,0 +1,160 @@
+{
+  "id": "forcedotcom/sf-skills@a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e:skills/experience-ui-bundle-localize/SKILL.md",
+  "repository": "forcedotcom/sf-skills",
+  "source_url": "https://github.com/forcedotcom/sf-skills/blob/a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e/skills/experience-ui-bundle-localize/SKILL.md",
+  "source_path": "skills/experience-ui-bundle-localize/SKILL.md",
+  "source_commit": "a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e",
+  "retrieved_at": "2026-11-04T16:14:53.086806+00:00",
+  "source_git_blob_sha": "68432567249c9220a87173e941532f4ed2bcca74",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1141,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experience-ui-bundle-localize",
+  "description": "MUST activate to localize / internationalize a uiBundles/*/src/ project (React or Angular): extract hardcoded user-facing strings into Custom Labels, wire a runtime i18n library over the Platform SDK backend, add labels for another language, or troubleshoot label rendering across locales. Triggers: user-facing string literals in component files, a CustomLabels.labels-meta.xml, a src/i18n/ directory or label-manifest.ts, translation call sites, or requests to 'translate / localize / internationalize / support another language.' Scope: authenticated B2E UI Bundles and B2C site bundles. Use experience-ui-bundle-site-generate instead for site language configuration or sfdc_cms__languageSettings. DO NOT TRIGGER for B2B site bundles, building app shell/UI or styling, reading/writing/refreshing records (use experience-ui-bundle-salesforce-data-access), generating a new bundle (use experience-ui-bundle-frontend-generate), deploying (use experience-ui-bundle-deploy), or authoring translations in Translation Workbench.",
+  "sha256": "97d17d139140747da6b83dd5b5e4ad01d7b0493b1fd0e4a4ae0adfd61af1d785",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/forcedotcom/sf-skills/a8a18ce1e4ba/skills/experience-ui-bundle-localize/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/angular/check-i18n-wired.sh",
+      "sha256": "0067ef5aeea1dd6bdd468bdced4d34462682d4acaed5d7c0ca959fca3f3fb9ab",
+      "source_git_blob_sha": "e27c4df3d1f809a67ebcf1b5bd0be53b8cdd011e",
+      "source_git_mode": "100755",
+      "bytes": 9147
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/angular/i18n-setup.md",
+      "sha256": "00dea53376f9f12a0b7820068cc7bcceec4de306f513eba9fd08ca7027aa8b6d",
+      "source_git_blob_sha": "4b7a6ab69641ad46ad9d7b67a88ac3db4328123e",
+      "source_git_mode": "100644",
+      "bytes": 10489
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/angular/interpolation.md",
+      "sha256": "528eea4923af0540a2241309d2cc19372a8ba0b7c5db00b3ed1db26dccffaee5",
+      "source_git_blob_sha": "c1f0250a2ed30c7d0817ccec904ff19641308ef1",
+      "source_git_mode": "100644",
+      "bytes": 6153
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/angular/localize.md",
+      "sha256": "07e1463f8ab14b6939813c3a8ca5fb0cf9854ba3d1fdbf4252c78544805b8c41",
+      "source_git_blob_sha": "4ce228b0f17d179f54f57eb7855e174c0ce03628",
+      "source_git_mode": "100644",
+      "bytes": 5560
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/common/gotchas.md",
+      "sha256": "f881e1b377a5a584956351adc8a2d757558f75df2ba85e31c9051862cc8381db",
+      "source_git_blob_sha": "a5552a529705821567cc529a4e2d33b4d84ab9fa",
+      "source_git_mode": "100644",
+      "bytes": 14810
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/common/label-xml.md",
+      "sha256": "c7a0f0a2493af9473d4fc55de311e33c454d7ec939be23d3aef09a0a61ecd46c",
+      "source_git_blob_sha": "2dc6aef12b807e855c406526533ca5885a9c698b",
+      "source_git_mode": "100644",
+      "bytes": 12159
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/common/platform-sdk-i18n.md",
+      "sha256": "b4ce476322a2a24a870b44efa0f15c947e32fe9acd359d6f98167870aa820866",
+      "source_git_blob_sha": "76a7ee935caf50d6fbedc8878ab793d8cc69eb29",
+      "source_git_mode": "100644",
+      "bytes": 7803
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/common/verifying.md",
+      "sha256": "6e2fd2e77d1700d6dc979218b275c6e680ea7a14118e5cbfe5f5be6f338dc24e",
+      "source_git_blob_sha": "567bdfc59f9f0cd635706a4f8998ac4146387384",
+      "source_git_mode": "100644",
+      "bytes": 15381
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/react/check-i18n-wired.sh",
+      "sha256": "db6264889b98b279927da94fd7e9634fbf444969f2b13cd9448fa3beeaf186d6",
+      "source_git_blob_sha": "a013ca8240c1fa2e9ecef456f7fee4f2cb37ad3e",
+      "source_git_mode": "100755",
+      "bytes": 11752
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/react/i18n-setup.md",
+      "sha256": "7c8473b78f074caf9deacf48cfee62af0fde9738736d353e0fc1ff3b1ceb8c4e",
+      "source_git_blob_sha": "e2981b15ee59764720af0133f861465126468275",
+      "source_git_mode": "100644",
+      "bytes": 10910
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/react/interpolation.md",
+      "sha256": "b3abe2dba0669171f6fce08b8cd2abd32a5d3501254fd99e31c6076e21a55593",
+      "source_git_blob_sha": "588e5cc0523ecef3ffc46c3c0aedc6f048451829",
+      "source_git_mode": "100644",
+      "bytes": 10484
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/references/react/localize.md",
+      "sha256": "31ab380f35ec3775b8b1a87507daf603851731d8d5f6cdf1a1c77cd1404d15fc",
+      "source_git_blob_sha": "4ae61d1e64f2479dddd2b0062cc0958477b37670",
+      "source_git_mode": "100644",
+      "bytes": 3845
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/scripts/check-manifest-registered.sh",
+      "sha256": "087eef61f116203a1bf60dbc2fb85317db5caad4d0d81401dc23f4fa883cd9de",
+      "source_git_blob_sha": "0183cacc673b8c4381d791d570a8b52941b55517",
+      "source_git_mode": "100755",
+      "bytes": 8359
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/scripts/check-org-api-version.sh",
+      "sha256": "db57fe02a5a4875d8e605ca742b32fb7ce497e1d83752f77cf4c64bb40c7e081",
+      "source_git_blob_sha": "23e41d35031c5f43cc111d1f3bcf98410a27bea9",
+      "source_git_mode": "100755",
+      "bytes": 2150
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/scripts/detect-bundle-type.sh",
+      "sha256": "bce52cd418c9093607b7e592c9c5f2e201e0486346b257548a57f2329c115554",
+      "source_git_blob_sha": "5d250cc63a4d47983474146c8cfecc96331b6780",
+      "source_git_mode": "100755",
+      "bytes": 6591
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/scripts/detect-framework.sh",
+      "sha256": "f9b33fc6555b68093c779ba33c8d96a135d23f7d67ad564c32c1215eaa55d3d3",
+      "source_git_blob_sha": "e66e89c674f954310a0f8ec8f3d558580e35f7c6",
+      "source_git_mode": "100755",
+      "bytes": 2263
+    },
+    {
+      "source_path": "skills/experience-ui-bundle-localize/scripts/tests/test-detect-bundle-type.sh",
+      "sha256": "63121253c07de912ae03b1d3f64b3194d3ceee641e67ea7a1172a6d1ebbd1a40",
+      "source_git_blob_sha": "074e18d47ec76995542cedabc09b49f1312f76d2",
+      "source_git_mode": "100755",
+      "bytes": 9360
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

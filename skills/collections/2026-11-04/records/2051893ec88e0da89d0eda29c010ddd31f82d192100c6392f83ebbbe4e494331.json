@@ -1,0 +1,73 @@
+{
+  "id": "betterlmy/agent-skills@cade6b3bac0e49eef187ad04872515329c9b4fb6:skills/audit-overengineering/SKILL.md",
+  "repository": "betterlmy/agent-skills",
+  "source_url": "https://github.com/betterlmy/agent-skills/blob/cade6b3bac0e49eef187ad04872515329c9b4fb6/skills/audit-overengineering/SKILL.md",
+  "source_path": "skills/audit-overengineering/SKILL.md",
+  "source_commit": "cade6b3bac0e49eef187ad04872515329c9b4fb6",
+  "retrieved_at": "2026-11-04T16:04:53.235048+00:00",
+  "source_git_blob_sha": "5cc2605be6c820edb68e90c101f451e62cac4e26",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "audit-overengineering",
+  "description": "对一个或多个代码仓库进行证据驱动的过度工程审计，识别可删除代码、无必要抽象、重复封装以及可由标准库或平台能力替代的实现。Use when 用户要求扫描整仓复杂度、寻找代码膨胀、盘点可简化或可删除内容、比较多个仓库的精简机会，或明确要求 over-engineering、YAGNI、瘦身审计；默认只输出报告，不直接修改代码。",
+  "sha256": "a632487aa2a934493d382adeb2649db517cd7dd5ac8f4c0c40dfd868c4929437",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/betterlmy/agent-skills/cade6b3bac0e/skills/audit-overengineering/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/audit-overengineering/agents/openai.yaml",
+      "sha256": "4f23d37a34c6e17689e8e6168323a81f8364df11b474166c2d19e6e60fc47d40",
+      "source_git_blob_sha": "3e21f49d4dd1eba949bfda0b19b5e09937e8089b",
+      "source_git_mode": "100644",
+      "bytes": 314
+    },
+    {
+      "source_path": "skills/audit-overengineering/evals/cases.md",
+      "sha256": "c56645a6442d0b73ea4ca0dc155c1b4c0ba0ce6ee1b2e49e77140325419aa3f9",
+      "source_git_blob_sha": "42d869fc3f2dc8e0c986a6077d11c019ff23c51d",
+      "source_git_mode": "100644",
+      "bytes": 3743
+    },
+    {
+      "source_path": "skills/audit-overengineering/evals/results.md",
+      "sha256": "aa827833dcb3854fd6d79a88ef0ca92b475a3eac98374195fc55e5fc1b9ee325",
+      "source_git_blob_sha": "7c6010f6119fc131906df661967922765e62ec35",
+      "source_git_mode": "100644",
+      "bytes": 3381
+    },
+    {
+      "source_path": "skills/audit-overengineering/references/audit-rubric.md",
+      "sha256": "87115fc0295bc62c7c8e82f19ab74dce199d7e23c3ca4da7868c71f3b484e94d",
+      "source_git_blob_sha": "d5bf4bba686137c76d9be34ff9e8b0f0c2b378f1",
+      "source_git_mode": "100644",
+      "bytes": 4065
+    },
+    {
+      "source_path": "skills/audit-overengineering/references/report-template.md",
+      "sha256": "b6301812c478145b126baabdbe1e8a10f3340fc2beac806e2e4e7133ac346277",
+      "source_git_blob_sha": "e3ba9f9dfa9af7c1a6f17103a8a50b3304037a5c",
+      "source_git_mode": "100644",
+      "bytes": 1837
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

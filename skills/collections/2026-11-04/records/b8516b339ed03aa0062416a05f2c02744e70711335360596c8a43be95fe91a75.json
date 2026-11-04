@@ -1,0 +1,70 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:legal/data-breach-response/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/legal/data-breach-response/SKILL.md",
+  "source_path": "legal/data-breach-response/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:10:55.981007+00:00",
+  "source_git_blob_sha": "d30432fbdf4daa48f58da5a2c1b7635fcf95f9d8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "data-breach-response",
+  "description": "Data breach incident response with ENISA severity scoring, notification timelines, and compliance tracking. Use for breach assessment and response.",
+  "sha256": "f18ca02229e5a5b18c4e8b4676db43c61b4039781587ee0eabdad0602fcf1204",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/legal/data-breach-response/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "legal/data-breach-response/references/enisa_methodology.md",
+      "sha256": "2405246a7cf7f723ead8e6c3b164588f889a9f46e56b272ba594023543ac9369",
+      "source_git_blob_sha": "4fee6fb73623723f794d3c40ee6c8d7b803c15df",
+      "source_git_mode": "100644",
+      "bytes": 15158
+    },
+    {
+      "source_path": "legal/data-breach-response/references/notification_obligations.md",
+      "sha256": "75b79853409fed426f1cc71b6658b6b74da69a90d52f32a0c5fc24c7993a3618",
+      "source_git_blob_sha": "cd805af4280123f3e7631e9257009dc7dfe6c74b",
+      "source_git_mode": "100644",
+      "bytes": 18521
+    },
+    {
+      "source_path": "legal/data-breach-response/scripts/breach_severity_calculator.py",
+      "sha256": "89c182b17c00aa32f7bc1ae7bee2c9daa21e27a0d4885a7a1d2821f92ccf03a8",
+      "source_git_blob_sha": "d4e757eac7ca541864f03beb1fe283f13fdda67e",
+      "source_git_mode": "100644",
+      "bytes": 11642
+    },
+    {
+      "source_path": "legal/data-breach-response/scripts/breach_timeline_tracker.py",
+      "sha256": "5097fd9945e87540eb8409ff07f389dae44585d134e344e1704080e28f55b3cb",
+      "source_git_blob_sha": "447ec0070e5c5800652cc0e328c6c415f6c85b59",
+      "source_git_mode": "100644",
+      "bytes": 12210
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

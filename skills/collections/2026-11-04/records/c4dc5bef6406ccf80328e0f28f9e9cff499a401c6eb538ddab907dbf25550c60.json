@@ -1,0 +1,88 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-uniprot/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-uniprot/SKILL.md",
+  "source_path": "skills/databases/alterlab-uniprot/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:46:11.441147+00:00",
+  "source_git_blob_sha": "ee675a0db94ccc0772a12d88f7d6908eff95ed98",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-uniprot",
+  "description": "Provide direct REST API access to UniProt (Swiss-Prot/TrEMBL) for protein sequence searches, FASTA retrieval, functional annotations (GO terms, domains), and cross-database ID mapping. Use when looking up a protein entry, fetching a protein FASTA sequence, or mapping accessions between databases over raw HTTP/REST; for EXPERIMENTAL 3D structures prefer alterlab-pdb, for AI-PREDICTED 3D structures prefer alterlab-alphafold-db, for protein-protein interaction networks prefer alterlab-string-db, and for Python workflows spanning many databases prefer alterlab-bioservices instead. Part of the AlterLab Academic Skills suite.",
+  "sha256": "fce2b6c6716ed81713be4ac8acda16921f0ca6f0e217664d3517baf922f0ac77",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-uniprot/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-uniprot/evals/evals.json",
+      "sha256": "b44a2654575214aa69cf887334c1301a10e42e34cfe8bb9b52f2397ae8b63b8d",
+      "source_git_blob_sha": "1b3d169ae1559de7748b5ff45561744acc06881a",
+      "source_git_mode": "100644",
+      "bytes": 4563
+    },
+    {
+      "source_path": "skills/databases/alterlab-uniprot/evals/fixtures/ensembl_gene_ids.txt",
+      "sha256": "f871a74826051a33b52a867b008deeb6cd292af728167c9d328513f779ceaaee",
+      "source_git_blob_sha": "9efacd71bbc5d4be07ade46ea0d54f450433b57e",
+      "source_git_mode": "100644",
+      "bytes": 212
+    },
+    {
+      "source_path": "skills/databases/alterlab-uniprot/references/api_examples.md",
+      "sha256": "43992c1c1b52fbba8d4699b228d014ec29ac74fdc5bca0f43306ecfcbcb210ca",
+      "source_git_blob_sha": "95908510b17693e898817e04fef47cdb3fdfefa8",
+      "source_git_mode": "100644",
+      "bytes": 11423
+    },
+    {
+      "source_path": "skills/databases/alterlab-uniprot/references/api_fields.md",
+      "sha256": "74552c2d33a0ddebeb6d6246ba7970c43460a4db4a361108a92d88bb5892c288",
+      "source_git_blob_sha": "f20b91e2e7add2e466563567415f67d60f987f47",
+      "source_git_mode": "100644",
+      "bytes": 7729
+    },
+    {
+      "source_path": "skills/databases/alterlab-uniprot/references/id_mapping_databases.md",
+      "sha256": "5dac32f7d67edcc14e9681452a4b83425563ffe89ed7bf80e1fb63c65a300e62",
+      "source_git_blob_sha": "d9005d960954f43049a82086aca2cd03500af665",
+      "source_git_mode": "100644",
+      "bytes": 6682
+    },
+    {
+      "source_path": "skills/databases/alterlab-uniprot/references/query_syntax.md",
+      "sha256": "5b63eb08081c04c16c1aeb4b2622bce87f410a5de0f9c90795c3cdec51e37353",
+      "source_git_blob_sha": "a405ec4bcd7c95eb6bfc07935b8387e647cc40e7",
+      "source_git_mode": "100644",
+      "bytes": 7164
+    },
+    {
+      "source_path": "skills/databases/alterlab-uniprot/scripts/uniprot_client.py",
+      "sha256": "2e330ba53d13e6e7c631aeca7d19820c71a812a10d47bdfc8f614c865cd17514",
+      "source_git_blob_sha": "fa1580aaa5f9a8fa7262280617071f0bb5de6f31",
+      "source_git_mode": "100644",
+      "bytes": 11598
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

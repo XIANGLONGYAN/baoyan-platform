@@ -4,11 +4,16 @@
   "source_url": "https://github.com/anthropics/claude-for-legal/blob/4a6c651889c97cc9140580363c73e0eb17379c2b/employment-legal/skills/cold-start-interview/SKILL.md",
   "source_path": "employment-legal/skills/cold-start-interview/SKILL.md",
   "source_commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
-  "retrieved_at": "2026-11-04T14:24:21.960223+00:00",
+  "retrieved_at": "2026-11-04T18:32:56.400186+00:00",
   "source_git_blob_sha": "2298e3ee2061ee6cb55c4aca385eb804a6c5a134",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 9893,
   "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
     "web-search-initial-documents-study-or-official-handbook-link"
   ],
   "automatic_execution": false,
@@ -23,7 +28,18 @@
       "reason": "linked_resource_absent_in_source_tree"
     }
   ],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:24:21.960223+00:00",
+      "status": "partial",
+      "error": null
+    },
+    {
+      "retrieved_at": "2026-11-04T16:30:31.212282+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
   "name": "cold-start-interview",
   "description": "Cold-start setup — learns your jurisdictional footprint and escalation rules from your handbook and termination memos. Asks which states and countries have employees, reads seed documents, and builds a jurisdiction-aware escalation table. Use on fresh install, when CLAUDE.md still has [PLACEHOLDER] markers, or when re-running with --redo or --check-integrations.",
   "sha256": "5fca685127d98b1db26691acc27a5a8c683ed9552587237cd570dae7effd087b",
@@ -37,5 +53,8 @@
   "source_license_path": "LICENSE",
   "declared_skill_license": "",
   "path": "skills/collections/2026-11-04/sources/anthropics/claude-for-legal/4a6c651889c9/employment-legal/skills/cold-start-interview/SKILL.md",
-  "resource_files": []
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

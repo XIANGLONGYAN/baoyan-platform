@@ -1,0 +1,45 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/diagnose-ci-gate/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/diagnose-ci-gate/SKILL.md",
+  "source_path": "skills/diagnose-ci-gate/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T17:39:54.153873+00:00",
+  "source_git_blob_sha": "2dab16a48f7c7012954b6e2b3fd885f472f5f9c2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "diagnose-ci-gate",
+  "description": "Determine whether a failing CI check was caused by the current change, then recommend exactly one action. Use when a required check fails on a pull request, when asked \"is this failure mine?\", when a job passes locally but fails in CI, or before retrying a red build. Covers fetching the real log, reading the first error instead of the tail, classifying bug / flaky / environment / pipeline, comparing against the base branch and recent runs, reproducing with CI versions, and fixing a flaky test rather than re-running it forever.",
+  "sha256": "3f4b18bbd9c47b93a5b5d9e4c418188eae9e0b1d046fe94754d0189e14ec3ae3",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/diagnose-ci-gate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/diagnose-ci-gate/references/validation.md",
+      "sha256": "405112870cd2364e3714a09c50365720c59976b453640e79b90d1109b9b66abf",
+      "source_git_blob_sha": "5718fac581e4c0adbb37f604b2a4b016fefca32b",
+      "source_git_mode": "100644",
+      "bytes": 6284
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

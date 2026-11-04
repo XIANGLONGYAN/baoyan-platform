@@ -1,0 +1,46 @@
+{
+  "id": "Hylouis233/workbuddy-skills@477988705e392f08eb9356efaf021744bac7384e:catalog/matter-intake/SKILL.md",
+  "repository": "Hylouis233/workbuddy-skills",
+  "source_url": "https://github.com/Hylouis233/workbuddy-skills/blob/477988705e392f08eb9356efaf021744bac7384e/catalog/matter-intake/SKILL.md",
+  "source_path": "catalog/matter-intake/SKILL.md",
+  "source_commit": "477988705e392f08eb9356efaf021744bac7384e",
+  "retrieved_at": "2026-11-04T18:33:09.662761+00:00",
+  "source_git_blob_sha": "98f60828ae4e546d21a5f24b9929d2b063a38a08",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "matter-intake",
+  "description": "诉讼事项立案（事项接收与信息采集）。触发场景：用户考虑起诉、被起诉、收到 律师函/催款函需要应对、想把一桩纠纷登记为正式事项跟进——同义场景词包括 「我要起诉」「想起诉某人」「被起诉了怎么办」「打官司」「立案」「纠纷登记」 「建个诉讼档案」「催款要不回来」「准备诉讼材料」。通过结构化引导采集当事人 及主体资格、案由、关键事实时间线、诉讼时效初筛、管辖初筛、证据清单、对方 财产线索，写入 matters/_log.yaml 登记簿与 matters/<slug>/intake.md 立案 文件；时效或管辖存在明显问题时立即标记 [需复核] 并建议律师介入。",
+  "sha256": "ab64b7186316d9485f68053f187c49c5e37dce0e03bea15c1cdcb30de80ebcc6",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Hylouis233/workbuddy-skills/477988705e39/catalog/matter-intake/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "catalog/matter-intake/references/plugin-context.md",
+      "sha256": "12f2e54d6b6ef026e7363ea9affbbd848e726a6e0c3d2f65e69b923e04974a01",
+      "source_git_blob_sha": "19c9d8f0ae2ccd37ccd58901c7fe3b903050e729",
+      "source_git_mode": "100644",
+      "bytes": 14134
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

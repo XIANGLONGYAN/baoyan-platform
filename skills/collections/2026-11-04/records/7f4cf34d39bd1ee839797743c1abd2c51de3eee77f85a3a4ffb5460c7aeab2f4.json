@@ -1,0 +1,135 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/primer-design/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/primer-design/SKILL.md",
+  "source_path": "skills/primer-design/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:44:16.878963+00:00",
+  "source_git_blob_sha": "f5c795bd29b9918a7d17c3179075e8dab7fe3c4c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "primer-design",
+  "description": "Designs and audits PCR and RT-qPCR primers with Primer3, explicit thermodynamic conditions, reference-based off-target amplification searches, and traceable sequence coordinates. Use for designing primer pairs, checking existing primers, exon-junction or isoform-specific assays, variant masking, cloning tails, multiplex compatibility, and interpreting Primer-BLAST results. Includes bounded local in-silico PCR and BLAST screening; distinguishes computational candidates from experimentally validated assays.",
+  "sha256": "ea8bed0aa340a5f6538c206bb3d9fe503da6759e68a944a2bce564fa115d25e4",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/primer-design/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/primer-design/assets/assay-report-template.md",
+      "sha256": "62f3a9a292b7c176425a4a4c4ee10b45acd7bc1217bea33d6fd492f0cbd7bf1b",
+      "source_git_blob_sha": "54de4f68769920f027f8bcd24a10818b9a105174",
+      "source_git_mode": "100644",
+      "bytes": 2440
+    },
+    {
+      "source_path": "skills/primer-design/assets/demo-template.fasta",
+      "sha256": "a0d8982da90dba6608b40c10d48b4380eae5d815c36583a546b3eeef01dfd40c",
+      "source_git_blob_sha": "22c3473fcbc2343d3b7bd2d58645dc7ab233059a",
+      "source_git_mode": "100644",
+      "bytes": 577
+    },
+    {
+      "source_path": "skills/primer-design/assets/qpcr-config.json",
+      "sha256": "eba6ae9ab645501a429aaa2178d31bb81f6b0890061a6bcc3ea684f6d71bfe0e",
+      "source_git_blob_sha": "3b086acca72f7828897ba9080274eafc4e8ba3e2",
+      "source_git_mode": "100644",
+      "bytes": 233
+    },
+    {
+      "source_path": "skills/primer-design/assets/requirements.txt",
+      "sha256": "869df4503af0601aab43e7c177486df03b249da308934ed4ccc656b611824bdf",
+      "source_git_blob_sha": "5c7df705e969795dd09a8314e6dd4d60994496f9",
+      "source_git_mode": "100644",
+      "bytes": 18
+    },
+    {
+      "source_path": "skills/primer-design/references/design-workflows.md",
+      "sha256": "75057ee4eed7866f530ed342ae2fd8bdc8cf103447e8f618774d8d3ca22b27ba",
+      "source_git_blob_sha": "439c27fde97bc5355b54e96a6eafe44cc736c1b0",
+      "source_git_mode": "100644",
+      "bytes": 10570
+    },
+    {
+      "source_path": "skills/primer-design/references/input-contract.md",
+      "sha256": "de977bfb771a5fe8e56739cbdb86ba63d043d2bcd37cb9d96c64a43aa0dbaa5f",
+      "source_git_blob_sha": "444c39ead5e9692d2731ee285c4e4a2972ab2a96",
+      "source_git_mode": "100644",
+      "bytes": 11910
+    },
+    {
+      "source_path": "skills/primer-design/references/sources.md",
+      "sha256": "4f4eb4d76141732e447c959b76d69f1c6f30ad5d6a77fd67a8467959c60a3268",
+      "source_git_blob_sha": "b9fcf611d4fc9051436374e23cce7c8586cbf91a",
+      "source_git_mode": "100644",
+      "bytes": 4552
+    },
+    {
+      "source_path": "skills/primer-design/references/specificity.md",
+      "sha256": "d081128b1764f40b4616a849701b3ece0f33bbd77e078f0fbeacdcd938139edc",
+      "source_git_blob_sha": "21a2dc4f4a4d4a19c80214e5fd1c1b8991dda6ff",
+      "source_git_mode": "100644",
+      "bytes": 10559
+    },
+    {
+      "source_path": "skills/primer-design/references/thermodynamics.md",
+      "sha256": "6f11bb0a6bffee3e2ba1058fc260567590b542e6e2de0bf7ea5aed03095015c4",
+      "source_git_blob_sha": "095ef14e7d9903a0976538e0ab7b1b0eb5d3e1f6",
+      "source_git_mode": "100644",
+      "bytes": 7172
+    },
+    {
+      "source_path": "skills/primer-design/scripts/_common.py",
+      "sha256": "35d1a9fa5f197e849ae65a69217fa2e337f715e2c6ae52d9fa1189e6a61e14eb",
+      "source_git_blob_sha": "9e4d28d1c71fb1892b79b781b674643e1002739a",
+      "source_git_mode": "100644",
+      "bytes": 5626
+    },
+    {
+      "source_path": "skills/primer-design/scripts/_specificity.py",
+      "sha256": "bb3bba39018038b5c39ef21047cf7504aee01bbb96f3c178b3725638dac6d142",
+      "source_git_blob_sha": "aad886737a8bcba2531c424bf7027b9587107160",
+      "source_git_mode": "100644",
+      "bytes": 20595
+    },
+    {
+      "source_path": "skills/primer-design/scripts/check_thermodynamics.py",
+      "sha256": "901ffe9850638686828408018ba9984bd6d91aaf01f9c6dc978163d849925b49",
+      "source_git_blob_sha": "d1944ec37fe295afbb0f64800f9b5cbd67d05d40",
+      "source_git_mode": "100644",
+      "bytes": 8742
+    },
+    {
+      "source_path": "skills/primer-design/scripts/design_primers.py",
+      "sha256": "c09e7fe81f309d0ae2f3ce30721daf944fdfc976e23aa4ea98313a330f807c98",
+      "source_git_blob_sha": "314f49dea1f6dd63e197db0ca4f3c7e14e826cc7",
+      "source_git_mode": "100644",
+      "bytes": 15676
+    },
+    {
+      "source_path": "skills/primer-design/scripts/screen_specificity.py",
+      "sha256": "3aff33dfd4d0cf6670005469ac29bec66de397b74a354dd092dccbc20900b85f",
+      "source_git_blob_sha": "e8f9bad962f716069143f52aa4063653aaf1934b",
+      "source_git_mode": "100644",
+      "bytes": 11007
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

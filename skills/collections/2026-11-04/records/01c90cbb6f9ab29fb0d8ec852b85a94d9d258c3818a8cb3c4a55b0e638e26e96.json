@@ -1,0 +1,45 @@
+{
+  "id": "symfony/symfony@1ae26375da72da8df58831fe82c3214740c55d2e:.agents/skills/sync-translations/SKILL.md",
+  "repository": "symfony/symfony",
+  "source_url": "https://github.com/symfony/symfony/blob/1ae26375da72da8df58831fe82c3214740c55d2e/.agents/skills/sync-translations/SKILL.md",
+  "source_path": ".agents/skills/sync-translations/SKILL.md",
+  "source_commit": "1ae26375da72da8df58831fe82c3214740c55d2e",
+  "retrieved_at": "2026-11-04T16:41:20.602936+00:00",
+  "source_git_blob_sha": "76441e143af65dad9debe04414611aaa0e94bb81",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 31216,
+  "discovery_origins": [
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sync-translations",
+  "description": "Synchronize translation catalogs across maintained Symfony branches: find messages that newer branches added to the English catalogs but that are still missing from the oldest maintained branch, then add them (with a translation per locale) on that oldest branch so they cascade up via merges. Use when the user says \"synchronize translations\", \"sync new translations\", \"sync the translation catalogs\", \"add the missing translation messages\", or \"propagate new xlf messages\".",
+  "sha256": "74e07a2beebe15efe9f535e571d3469a82f6465fad8d8c0d643dbe8b68c15fb7",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/symfony/symfony/1ae26375da72/.agents/skills/sync-translations/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/sync-translations/scripts/add_message.php",
+      "sha256": "e9c0cf921586a818e34eeaa804985dd161ce26b65f90452ef55d2fa6a33f4fc4",
+      "source_git_blob_sha": "e3169197f98162c44f789fe99423687f6650cea8",
+      "source_git_mode": "100755",
+      "bytes": 5239
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

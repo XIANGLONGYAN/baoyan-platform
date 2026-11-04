@@ -1,0 +1,267 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/venue-templates/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/venue-templates/SKILL.md",
+  "source_path": "skills/venue-templates/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T15:27:51.794246+00:00",
+  "source_git_blob_sha": "74e9d03ff7d3cc4029cbafadf9ab93a27cb66712",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv",
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:06:56.184997+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "venue-templates",
+  "description": "Prepares journal manuscripts, conference papers, research posters, and grant documents using venue-specific formatting guidance and bundled LaTeX scaffolds. Supports selecting an official template, checking current page or anonymity rules, adapting academic writing to a venue, or inspecting a submission PDF.",
+  "sha256": "8607993327f451cc6b9d7ca7502c0e7d5f5060954fec12e2ea779d96841e78b5",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/venue-templates/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/venue-templates/assets/examples/cell_summary_example.md",
+      "sha256": "ec939d99d836d3f4cfd23a74c17fee238d712a42b2de4c613668de492f158b6a",
+      "source_git_blob_sha": "48b6dd72770608051e6d9cc4153b9dc5cee7c3e1",
+      "source_git_mode": "100644",
+      "bytes": 2366
+    },
+    {
+      "source_path": "skills/venue-templates/assets/examples/medical_structured_abstract.md",
+      "sha256": "ace206511ac555421ad43a8adfada7b4fc49546903c3822bc6b89e5f31455697",
+      "source_git_blob_sha": "21c307b6883c137795855b52286d6b368ee3b510",
+      "source_git_mode": "100644",
+      "bytes": 3482
+    },
+    {
+      "source_path": "skills/venue-templates/assets/examples/nature_abstract_examples.md",
+      "sha256": "a612f01502410614472a34adcbcede740fa954a1c0c8cb1921fc423d2b7eec62",
+      "source_git_blob_sha": "f0b74ab2997b9f655a496097518d0f9c646375c4",
+      "source_git_mode": "100644",
+      "bytes": 3167
+    },
+    {
+      "source_path": "skills/venue-templates/assets/examples/neurips_introduction_example.md",
+      "sha256": "c1075000483674576c2685a8ac56b872b84207c4507e4f33112318edc918c910",
+      "source_git_blob_sha": "4e67b227c77888605ba21f4bb3a4999f0667177b",
+      "source_git_mode": "100644",
+      "bytes": 2649
+    },
+    {
+      "source_path": "skills/venue-templates/assets/grants/nih_specific_aims.tex",
+      "sha256": "e6d95aabd8ba9dd709bfeb45b811b7930b6c3678779fc84c86754e356075dd7f",
+      "source_git_blob_sha": "85aa52e942f56c7f9d2323b83b406c07eccc705d",
+      "source_git_mode": "100644",
+      "bytes": 2634
+    },
+    {
+      "source_path": "skills/venue-templates/assets/grants/nsf_proposal_template.tex",
+      "sha256": "5f24239bc977c04a2e2ebe7d4441809430d4576b423b4745ce53f3a09aa97410",
+      "source_git_blob_sha": "36ec749425d1933911c8edc6ff478ea33410065c",
+      "source_git_mode": "100644",
+      "bytes": 14550
+    },
+    {
+      "source_path": "skills/venue-templates/assets/journals/elsarticle-harv.bst",
+      "sha256": "d85a928515628a9526d1d02f076f723a4da25387286a4f656d8943600880a436",
+      "source_git_blob_sha": "d45da999e6e7504bbaaffd3aca7093d75a59468a",
+      "source_git_mode": "100644",
+      "bytes": 30002
+    },
+    {
+      "source_path": "skills/venue-templates/assets/journals/elsarticle-num-names.bst",
+      "sha256": "c6c0d83707463ac6ebed7f43a754e38b7a38b17a8e58897e8057f8af0dc35024",
+      "source_git_blob_sha": "784aa052f757d9a3727149f085fab5c15d3df772",
+      "source_git_mode": "100644",
+      "bytes": 28896
+    },
+    {
+      "source_path": "skills/venue-templates/assets/journals/elsarticle-num.bst",
+      "sha256": "f04dfa2f78d0198ab8e4055b609dc0b91bdb730743cbbd549d84270f20d11394",
+      "source_git_blob_sha": "e43a1d0f603791c770e5e78331873856fa8fbee0",
+      "source_git_mode": "100644",
+      "bytes": 29462
+    },
+    {
+      "source_path": "skills/venue-templates/assets/journals/elsarticle-template-harv.tex",
+      "sha256": "b154487ec96ed096d8c114c074849c42fe91ba111315ccfea6ed2ce9a6143671",
+      "source_git_blob_sha": "a46ddc18eb0f43401651cfa1165358816e1b6268",
+      "source_git_mode": "100644",
+      "bytes": 8518
+    },
+    {
+      "source_path": "skills/venue-templates/assets/journals/elsarticle-template-num-names.tex",
+      "sha256": "06f9a44d39f057b9d4a7285d77176319b79a02fe1aeb08570c39ccae60a1b120",
+      "source_git_blob_sha": "65a4733bfcadd27d28f4b37a174c166b13802992",
+      "source_git_mode": "100644",
+      "bytes": 8428
+    },
+    {
+      "source_path": "skills/venue-templates/assets/journals/elsarticle-template-num.tex",
+      "sha256": "3b02f9b8c80972bda933f281de3c96bb5147969fcebeb23fd8468ff28e33e15d",
+      "source_git_blob_sha": "4e0356999d263c931823e6c9f79d7ee230d13514",
+      "source_git_mode": "100644",
+      "bytes": 8424
+    },
+    {
+      "source_path": "skills/venue-templates/assets/journals/nature_article.tex",
+      "sha256": "57b6f7fc332c1ff596df1440ee8c9f36f9bb24b5257ce39187af9c1f2ed8d0e6",
+      "source_git_blob_sha": "dc878d7fb6f90858030b561cbce56884e4968ea9",
+      "source_git_mode": "100644",
+      "bytes": 6661
+    },
+    {
+      "source_path": "skills/venue-templates/assets/journals/neurips_article.tex",
+      "sha256": "10f5bbc3259ef3a9e56563941ef26253314bccde77adac8f690603e77eca7ea8",
+      "source_git_blob_sha": "b69c47399f5181a51ab7a446945a83480e8e6734",
+      "source_git_mode": "100644",
+      "bytes": 9685
+    },
+    {
+      "source_path": "skills/venue-templates/assets/journals/plos_one.tex",
+      "sha256": "6dbecd4786ae01155e7bb163d416719efaea733a17943a36bb392ce277f11a5e",
+      "source_git_blob_sha": "588bdc52e7052ae686f5976aa42b97e6b2ed9225",
+      "source_git_mode": "100644",
+      "bytes": 12169
+    },
+    {
+      "source_path": "skills/venue-templates/assets/posters/beamerposter_academic.tex",
+      "sha256": "721558f66dd60e6d0711a361b4b5fc3ae141eda989d6b744d008951b8cb15194",
+      "source_git_blob_sha": "ca9c962e56a3c8a9719a4385a73c286dfe08973e",
+      "source_git_mode": "100644",
+      "bytes": 4921
+    },
+    {
+      "source_path": "skills/venue-templates/references/cell_press_style.md",
+      "sha256": "f8f30f312b2c098d9c5fc0b0cc2ab93e44c5d1f511c314171c193bd42ce2905e",
+      "source_git_blob_sha": "976a25634c3315bf546bb07dc8cba4b103bd4a9e",
+      "source_git_mode": "100644",
+      "bytes": 6090
+    },
+    {
+      "source_path": "skills/venue-templates/references/conferences_formatting.md",
+      "sha256": "3babe847025e4d4eb4f469119739031ea9709ad48936150177eb941130d08ae7",
+      "source_git_blob_sha": "842a3005afb69ab7b360a0431010e07f3ccec53a",
+      "source_git_mode": "100644",
+      "bytes": 8879
+    },
+    {
+      "source_path": "skills/venue-templates/references/cs_conference_style.md",
+      "sha256": "5cca948eef8aef571f6c5eb2b3a25b338c60fbac297eec5907e5d6e32d448c96",
+      "source_git_blob_sha": "d61b9a9be0b3a55c2e7f050dee1efcc6a91faf15",
+      "source_git_mode": "100644",
+      "bytes": 6442
+    },
+    {
+      "source_path": "skills/venue-templates/references/current_sources.md",
+      "sha256": "648984f031181a1e5cf431677f2095af5771f6757eb050de00b8c417053922b0",
+      "source_git_blob_sha": "0b162e4e9fe176510820fa360d0c4622131c962e",
+      "source_git_mode": "100644",
+      "bytes": 12121
+    },
+    {
+      "source_path": "skills/venue-templates/references/grants_requirements.md",
+      "sha256": "d08680fdcdd0c122a25b9bdf97169f081f9cdf8a8049fadd69f9c06fce9805c8",
+      "source_git_blob_sha": "4125b82197a92e67e0d453e7d84a93642c2373fb",
+      "source_git_mode": "100644",
+      "bytes": 11765
+    },
+    {
+      "source_path": "skills/venue-templates/references/journals_formatting.md",
+      "sha256": "aa456055e03b90a01d58846939d039221dcd05b134da3a8b48dc5293e22effaf",
+      "source_git_blob_sha": "5c39254a0e4b6086a9361f12bd0f2223a880168b",
+      "source_git_mode": "100644",
+      "bytes": 10086
+    },
+    {
+      "source_path": "skills/venue-templates/references/medical_journal_styles.md",
+      "sha256": "e27800194f8d4ca3428533c9ad20d8934b43eda2214137d6fde8b0b494047a88",
+      "source_git_blob_sha": "48ce6fa0b0b2f311662e189507364f675a695e94",
+      "source_git_mode": "100644",
+      "bytes": 7847
+    },
+    {
+      "source_path": "skills/venue-templates/references/ml_conference_style.md",
+      "sha256": "b8cc82fe8d78e8b96eeabeab99b2e0f964705db1a33337fe645b7ece68c99aef",
+      "source_git_blob_sha": "c156736fe340e2d5f20aa1852970cf2f545e3aae",
+      "source_git_mode": "100644",
+      "bytes": 6573
+    },
+    {
+      "source_path": "skills/venue-templates/references/nature_science_style.md",
+      "sha256": "439c2ee29f44de59c4a1d5fa4fb721e2458a5c51392db61d04f765f96b3b9d1a",
+      "source_git_blob_sha": "fa8e39ca6bf06be9f64c0997a4d74c800a28cd07",
+      "source_git_mode": "100644",
+      "bytes": 5926
+    },
+    {
+      "source_path": "skills/venue-templates/references/posters_guidelines.md",
+      "sha256": "d0f34c6f27917c09368d3cacafdb0f61c189e3d97c0a89393992cd3a26986c11",
+      "source_git_blob_sha": "876156063e1077194d0773da5e4a19a34d13f729",
+      "source_git_mode": "100644",
+      "bytes": 19037
+    },
+    {
+      "source_path": "skills/venue-templates/references/reviewer_expectations.md",
+      "sha256": "67537d2d6e8e9efe112677405fcee119a5d4e84cdbc291002e6dd4b9cb20e6ed",
+      "source_git_blob_sha": "6e49c3aca8eb1efcec4620e440c2790d0fb7266f",
+      "source_git_mode": "100644",
+      "bytes": 5372
+    },
+    {
+      "source_path": "skills/venue-templates/references/venue_writing_styles.md",
+      "sha256": "40da3f71c383d2fcbf1755a5101ef33c0af8a5e03fe39ec58c07daa327bd1faf",
+      "source_git_blob_sha": "ce28254e094831651375b2eda23373f971787db3",
+      "source_git_mode": "100644",
+      "bytes": 4370
+    },
+    {
+      "source_path": "skills/venue-templates/scripts/customize_template.py",
+      "sha256": "4ccb452b44583d48845216da4688c11f436342d81f54ea59bf2c72b8f5e689cb",
+      "source_git_blob_sha": "390eb631c7588f3923a1d28715834b73d21445f1",
+      "source_git_mode": "100755",
+      "bytes": 7446
+    },
+    {
+      "source_path": "skills/venue-templates/scripts/query_template.py",
+      "sha256": "80b6de787685b723d28831fa0271ee56866f2f0e31cb33bab0c1fb484dae7c7a",
+      "source_git_blob_sha": "c1219d854d1d0f05d5ab8fb89fdbb41663f08bad",
+      "source_git_mode": "100755",
+      "bytes": 8048
+    },
+    {
+      "source_path": "skills/venue-templates/scripts/validate_format.py",
+      "sha256": "8909d963c7308f380eee9277ee4652570e736d837505730e77e046dc94e95c91",
+      "source_git_blob_sha": "c78749b3ab26444611a3bc7fe977b7a871981e78",
+      "source_git_mode": "100755",
+      "bytes": 11755
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

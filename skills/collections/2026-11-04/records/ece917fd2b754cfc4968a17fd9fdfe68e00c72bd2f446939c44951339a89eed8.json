@@ -1,0 +1,44 @@
+{
+  "id": "Jcardif/agent-skills@34216b2e68c0cb4530710af687ebc333d823b1e0:skills/markdownlint/SKILL.md",
+  "repository": "Jcardif/agent-skills",
+  "source_url": "https://github.com/Jcardif/agent-skills/blob/34216b2e68c0cb4530710af687ebc333d823b1e0/skills/markdownlint/SKILL.md",
+  "source_path": "skills/markdownlint/SKILL.md",
+  "source_commit": "34216b2e68c0cb4530710af687ebc333d823b1e0",
+  "retrieved_at": "2026-11-04T15:25:19.966823+00:00",
+  "source_git_blob_sha": "a5142199ed461b2f3f2380d46d3d8fc8e7a77154",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "markdownlint",
+  "description": "Ensures style consistency and correctness in Markdown files using markdownlint-cli2. Use whenever creating, updating, editing, or reviewing any Markdown (.md) file. Triggers on any task that creates or modifies .md files, including README.md, CHANGELOG.md, documentation, or any file with a .md extension. Also triggers when the user mentions markdown, linting, markdown formatting, markdown style, or markdownlint. Always run the linter after writing or editing markdown content — do not skip this step.",
+  "sha256": "4ae166b065ef3b90e209de9c686a286805bc8b02528f2f7606e2357425c62049",
+  "candidate_categories": [
+    "application_writing",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Jcardif/agent-skills/34216b2e68c0/skills/markdownlint/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/markdownlint/references/rules.md",
+      "sha256": "c84d5eadabae9d593db8a056e144b925443e2a3d47ecf6a8c32d2600f3a28e75",
+      "source_git_blob_sha": "e468416df764d0106cd70c9254ef023a1c838ed3",
+      "source_git_mode": "100644",
+      "bytes": 10976
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

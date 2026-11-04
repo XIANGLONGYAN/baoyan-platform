@@ -1,0 +1,60 @@
+{
+  "id": "wmy2981/skills@b912cad568c5318302041688b2749d93bc90b734:send-email/SKILL.md",
+  "repository": "wmy2981/skills",
+  "source_url": "https://github.com/wmy2981/skills/blob/b912cad568c5318302041688b2749d93bc90b734/send-email/SKILL.md",
+  "source_path": "send-email/SKILL.md",
+  "source_commit": "b912cad568c5318302041688b2749d93bc90b734",
+  "retrieved_at": "2026-11-04T17:39:54.244140+00:00",
+  "source_git_blob_sha": "f2d675a6f53bf30e2a7992be006be8edbbc4d15c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "send-email",
+  "description": "Use when the user wants to send an email, email a file or document, send a message via email, forward information by email, or use HTML email templates. Trigger on any email-related request — including 'email this to...', 'forward this to...', 'send the report to...', 'attach this file and send'. Do NOT use for non-email communication like Slack or SMS.",
+  "sha256": "da23e46fd2ba75a6edbf1c4a7ffd0493fc112ce064a7b900df69cf82d836e176",
+  "candidate_categories": [
+    "information",
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wmy2981/skills/b912cad568c5/send-email/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "send-email/.claude-plugin/plugin.json",
+      "sha256": "8ffa82bacc5f8b47df89f936e7bdeb11a183d1c07f6acef478181a83d4775241",
+      "source_git_blob_sha": "3bf197136cf390a4eb5baf1cefe68fb028899581",
+      "source_git_mode": "100644",
+      "bytes": 619
+    },
+    {
+      "source_path": "send-email/scripts/.env.example",
+      "sha256": "cb2f6a9ef90f9d5f269cad594508ea1c43288a4cd621a23bbec9e9aa455cb5df",
+      "source_git_blob_sha": "1f458b62f04b6bee570730170cbc84dd2f2492b5",
+      "source_git_mode": "100644",
+      "bytes": 157
+    },
+    {
+      "source_path": "send-email/scripts/send.py",
+      "sha256": "757b5ed65ad1fb5fc5bcac1d0772da2badfd0f04ce03f7c6f13ab3a63377d14e",
+      "source_git_blob_sha": "f9b104860c1992d85f76a2ccffbe4012f0fa9ea9",
+      "source_git_mode": "100644",
+      "bytes": 4664
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

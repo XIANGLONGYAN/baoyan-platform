@@ -1,0 +1,45 @@
+{
+  "id": "Hylouis233/workbuddy-skills@477988705e392f08eb9356efaf021744bac7384e:catalog/contract-review-cn-review/SKILL.md",
+  "repository": "Hylouis233/workbuddy-skills",
+  "source_url": "https://github.com/Hylouis233/workbuddy-skills/blob/477988705e392f08eb9356efaf021744bac7384e/catalog/contract-review-cn-review/SKILL.md",
+  "source_path": "catalog/contract-review-cn-review/SKILL.md",
+  "source_commit": "477988705e392f08eb9356efaf021744bac7384e",
+  "retrieved_at": "2026-11-04T18:32:43.777698+00:00",
+  "source_git_blob_sha": "65c52b97767b3747a7d3ea898f38cde790391627",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "review",
+  "description": "合同审查统一入口。触发场景：用户要求审查、审阅、把关任何合同或协议文本时—— 同义场景词包括「审查合同」「帮我看一份合同」「合同审查」「review 合同」 「看看这份协议有没有问题」「合同风险排查」「这份合同能签吗」「合同把关」 「协议审一下」「NDA 审查」「保密协议审查」「买卖合同审查」「采购合同审查」。 用户给出文件路径或直接粘贴合同文本均可。本技能是路由器：先做执业画像检查， 再识别合同类型并征得用户确认，随后加载对应专项审查技能（nda-review、 sales-contract-review、loan-contract-review、lease-review、 technology-contract-review、service-contract-review）或执行通用审查规程， 输出统一格式的审查 memo。 逐条深度审查由被路由的技能完成，本技能不直接产出审查意见本身。",
+  "sha256": "ad0b8ed3ca4726e314c6883f25103aac75b1972efede2fff53473d3a01ffaa86",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Hylouis233/workbuddy-skills/477988705e39/catalog/contract-review-cn-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "catalog/contract-review-cn-review/references/plugin-context.md",
+      "sha256": "99eb56afca869ca3cb909103387ea1d8c9503f11ac7113398fa16d5684faf6f2",
+      "source_git_blob_sha": "1932b7b05d122fb290af527a42440efd5548df47",
+      "source_git_mode": "100644",
+      "bytes": 12155
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

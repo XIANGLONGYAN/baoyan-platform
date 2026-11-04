@@ -1,0 +1,76 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/bioservices/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/bioservices/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/bioservices/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T14:54:07.631396+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bioservices",
+  "description": "Primary Python tool for 40+ bioinformatics services. Preferred for multi-database workflows: UniProt, KEGG, ChEMBL, PubChem, Reactome, QuickGO. Unified API for queries, ID mapping, pathway analysis. For direct REST control, use individual database skills (uniprot-database, kegg-database).",
+  "sha256": "b0692ca5755e4dfa31107781699a2194fa6e096ad13fbea9f2f281df6be3e0a4",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/bioservices/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/bioservices/references/identifier_mapping.md",
+      "sha256": "02fe1d022d767379e718f717c47d79c23dbfb2e5dd7c84e1abe678d6924b9ba5"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/bioservices/references/services_reference.md",
+      "sha256": "a39c40ef5209f3f2422c88d480af842d9f941c45ef9a2ca3dea0e6f4a5620d7a"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/bioservices/references/workflow_patterns.md",
+      "sha256": "81001fa5d0990b0ed6c60c421125ea324586e3467eaac77839acab6ec9809a07"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/bioservices/scripts/batch_id_converter.py",
+      "sha256": "488b3b95a7b43e5cd97ebd8ccead0be81364efadde7b535bb387ccf28d9cfe4f"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/bioservices/scripts/compound_cross_reference.py",
+      "sha256": "ac5e55866454a33118bddb8b82c6670090101226ed21130412594de1b88956c1"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/bioservices/scripts/pathway_analysis.py",
+      "sha256": "59ed88cbddc01a3c1fab7c1caf04349482c338b0b71d537bae189149a4e50b36"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/bioservices/scripts/protein_analysis_workflow.py",
+      "sha256": "004f5f5ba3ea2ed1821846df4d33af43b7dbfb84db614dfc146bcdd92edfbe89"
+    }
+  ],
+  "source_git_blob_sha": "13bc348d8d0565cefd02354f29508dcbfd5ccbf0",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

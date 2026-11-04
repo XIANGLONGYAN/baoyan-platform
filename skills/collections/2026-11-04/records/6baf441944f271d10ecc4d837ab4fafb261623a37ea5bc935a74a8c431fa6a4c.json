@@ -1,0 +1,79 @@
+{
+  "id": "wentorai/Research-Claw@5015be7a72387098f122cb3e7cc4aae32714d4fa:skills/md2pdf-export/SKILL.md",
+  "repository": "wentorai/Research-Claw",
+  "source_url": "https://github.com/wentorai/Research-Claw/blob/5015be7a72387098f122cb3e7cc4aae32714d4fa/skills/md2pdf-export/SKILL.md",
+  "source_path": "skills/md2pdf-export/SKILL.md",
+  "source_commit": "5015be7a72387098f122cb3e7cc4aae32714d4fa",
+  "retrieved_at": "2026-11-04T15:38:07.125909+00:00",
+  "source_git_blob_sha": "e94208f31d88f4210af4b4b764e2df101181798f",
+  "source_git_mode": "100644",
+  "stars_at_collection": 861,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "md2pdf-export",
+  "description": "Convert Markdown files to PDF, PNG, or JPEG using headless Chrome (Puppeteer), following the same methodology as VS Code's Markdown Preview Enhanced extension. Use this skill whenever the user asks to: export/convert/render markdown to PDF or image, generate a printable document from .md files, create publication-ready PDFs from markdown, set up a markdown-to-PDF pipeline, or install/configure the Node.js + Puppeteer + Chrome environment needed for headless rendering. Also trigger when the user mentions \"md2pdf\", \"markdown export\", \"puppeteer PDF\", \"headless chrome PDF\", \"crossnote\", \"mume\", or wants WYSIWYG-quality PDF output from markdown source files. This skill covers both environment setup AND the actual conversion process.",
+  "sha256": "26de80943b1a35f249ef6d3e10e521e6aab8285bf42d1fad52266ad279f1f18e",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/wentorai/Research-Claw/5015be7a7238/skills/md2pdf-export/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/md2pdf-export/references/puppeteer-config.md",
+      "sha256": "e0e1d3f24b466516dfb605f68f46166b26c424b5998990f6979535207a9cc178",
+      "source_git_blob_sha": "fff1abf7a3a6ac09779e5b177a73c2f1a0bb4366",
+      "source_git_mode": "100644",
+      "bytes": 4895
+    },
+    {
+      "source_path": "skills/md2pdf-export/references/themes.md",
+      "sha256": "900f3644575a6489c0645aeb6f212c9f5fa3342b901a33810d60539affaf78f3",
+      "source_git_blob_sha": "eaf0bf9ce6e4ac3f2ee3e3e544fba1eeafc85c05",
+      "source_git_mode": "100644",
+      "bytes": 2261
+    },
+    {
+      "source_path": "skills/md2pdf-export/scripts/md2pdf.js",
+      "sha256": "3c3217d204d356dc7a1bd2e9a52e56fc99f110711f3c984b651c82f0bd150f27",
+      "source_git_blob_sha": "09f02c8b3972ab9fd32aa31c69ba14f6213edd6e",
+      "source_git_mode": "100755",
+      "bytes": 18130
+    },
+    {
+      "source_path": "skills/md2pdf-export/scripts/package-lock.json",
+      "sha256": "55e8405605571c2a4f3f03440d48a08d7aed578993247e910b51ce6d6ee027ff",
+      "source_git_blob_sha": "1a15ef939095df3bf6c54b10781680a2445988ea",
+      "source_git_mode": "100644",
+      "bytes": 51601
+    },
+    {
+      "source_path": "skills/md2pdf-export/scripts/package.json",
+      "sha256": "72fc6aa150e8b978a2ac6bb10b42376023fecc4a62fe6435c27a4949035f98e5",
+      "source_git_blob_sha": "12b12ac501ca643134a0126d93662668bbfa3293",
+      "source_git_mode": "100644",
+      "bytes": 632
+    },
+    {
+      "source_path": "skills/md2pdf-export/scripts/setup-env.sh",
+      "sha256": "e79bad25e9cad958241d14313a9a97d759ad20584c67bb3ef975499221f64d1f",
+      "source_git_blob_sha": "ef5e83c365c1ca34ea76698921d015b5a953ee0a",
+      "source_git_mode": "100755",
+      "bytes": 12248
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

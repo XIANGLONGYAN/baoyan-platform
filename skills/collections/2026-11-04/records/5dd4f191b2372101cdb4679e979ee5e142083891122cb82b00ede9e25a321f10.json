@@ -1,0 +1,68 @@
+{
+  "id": "nexaforgelab/english-skill@2ac77d16b3449dd8f6ec814b93063b4f0926c6d8:toefl-writing-agent/SKILL.md",
+  "repository": "nexaforgelab/english-skill",
+  "source_url": "https://github.com/nexaforgelab/english-skill/blob/2ac77d16b3449dd8f6ec814b93063b4f0926c6d8/toefl-writing-agent/SKILL.md",
+  "source_path": "toefl-writing-agent/SKILL.md",
+  "source_commit": "2ac77d16b3449dd8f6ec814b93063b4f0926c6d8",
+  "retrieved_at": "2026-11-04T16:31:49.371969+00:00",
+  "source_git_blob_sha": "639d73a558f84e137c38358ba0f9eac06de62d46",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:language:english speaking",
+    "skills.sh:initial:language:英语口语",
+    "skills.sh:initial:planning:学习计划"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "toefl-writing-agent",
+  "description": "托福写作备考助手，提供独立写作和综合写作的训练和反馈，帮助学习者系统备考托福写作",
+  "sha256": "9a6ba70a0aef0f876ca43ca4a2e69cbfe165ccedd3d7e5b407e05edd769ef38b",
+  "candidate_categories": [
+    "application_writing",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexaforgelab/english-skill/2ac77d16b344/toefl-writing-agent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "toefl-writing-agent/agents/openai.yaml",
+      "sha256": "a94905cb5a6216077fe1c7c87239ad99c916ab07d5b8b7799aa90cabf09a0255",
+      "source_git_blob_sha": "97daa4624d2faa7ec9b5d3d91e68be2dcedbf4da",
+      "source_git_mode": "100644",
+      "bytes": 308
+    },
+    {
+      "source_path": "toefl-writing-agent/references/skill_profile.json",
+      "sha256": "5b32229e40f4696c5d7065291bf881720c63a0f8a169cd3237972c509510cc48",
+      "source_git_blob_sha": "98884fa76ac01d2f7540dc851280d7741dfde73d",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "toefl-writing-agent/scripts/run_skill.py",
+      "sha256": "58861fef70a1d9305cdff55caca61ba7752677a8728228a070658ff48a2067a4",
+      "source_git_blob_sha": "6ebb43761e29281204ed561b4fa057cf10d0dd5f",
+      "source_git_mode": "100755",
+      "bytes": 583
+    },
+    {
+      "source_path": "toefl-writing-agent/scripts/validate_skill.py",
+      "sha256": "4ade550bec17214b34f0a6a12dcef46cef7585625a9c65a50646e5de1871c440",
+      "source_git_blob_sha": "794ed2217a4989a856a499fc49182339f3c0450e",
+      "source_git_mode": "100755",
+      "bytes": 601
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,125 @@
+{
+  "id": "Gaoyuan-0423/biomedical-paper-reader@ba636b2b24a7ee185fc12c7a49aeb9246517c108:SKILL.md",
+  "repository": "Gaoyuan-0423/biomedical-paper-reader",
+  "source_url": "https://github.com/Gaoyuan-0423/biomedical-paper-reader/blob/ba636b2b24a7ee185fc12c7a49aeb9246517c108/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "ba636b2b24a7ee185fc12c7a49aeb9246517c108",
+  "retrieved_at": "2026-11-04T16:02:16.964419+00:00",
+  "source_git_blob_sha": "605194ebf9095794537e8a0af6d0322425cc395a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 150,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "biomedical-paper-reader",
+  "description": "为单篇生物医学研究论文生成中文精读报告：逐图解释实验为什么这样设计、方法与结果如何支持结论、证据边界在哪里，并提炼可借鉴的研究设计；支持速读筛选与指定图／方法专题解析，英文或中英双语按需提供。输入可为 PDF、DOI、链接或正文。Deep-read, figure-by-figure analysis, quick screening, or focused figure/method analysis of one biomedical paper (PDF, DOI, link, or full text). 全文翻译、系统综述与多篇比较不是默认任务。",
+  "sha256": "47fbb037cec294968ecacc2c7d5ed01d38b6c90e77b9e9b35e3a059d046fe43b",
+  "candidate_categories": [
+    "language",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Gaoyuan-0423/biomedical-paper-reader/ba636b2b24a7/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "CHANGELOG.md",
+      "sha256": "0c6623702d6fbfcf29a57a7e784245f005a16d5ab76286e2e1776b251fa02578",
+      "source_git_blob_sha": "f0f5f70fa6ebaabd0591ffc17dd6c47bce397437",
+      "source_git_mode": "100644",
+      "bytes": 18783
+    },
+    {
+      "source_path": "LICENSE",
+      "sha256": "bf107c213593c2f8d04680ddfe00e6f9236b435fbe2c7df69417bc1681d1f95f",
+      "source_git_blob_sha": "7e3d3f00b210545258e14b0d7969980394f99c04",
+      "source_git_mode": "100644",
+      "bytes": 1079
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "ff97193816ee00d6d7086ff09cd7fd9646248218684e0ce4c63cf34085a07176",
+      "source_git_blob_sha": "87954c1aa9801d9a640947ddcd2789279756976a",
+      "source_git_mode": "100644",
+      "bytes": 329
+    },
+    {
+      "source_path": "references/evidence-rules.md",
+      "sha256": "452aecdc472ed0fba422d8652b14fbb14db7eecf89274a6fb41d13f5c5c1da72",
+      "source_git_blob_sha": "d899ba77aa23466f076b0276a2f14d61f2ff54cb",
+      "source_git_mode": "100644",
+      "bytes": 14322
+    },
+    {
+      "source_path": "references/material-handling.md",
+      "sha256": "5e5eb9af8c6b5313e4a6bd9349f0291f996206b6765f420cfd5effa27f040d08",
+      "source_git_blob_sha": "d642c303fd1d71dc9bc32eecb6aa51639c37e750",
+      "source_git_mode": "100644",
+      "bytes": 13020
+    },
+    {
+      "source_path": "references/reading-modes.md",
+      "sha256": "fcb85c00e6f99a234ec6d88d9cc5b0ce22b89e4f9887e1db832022056bd1868b",
+      "source_git_blob_sha": "0b214a56c9bea9822fe94e56fa859cc51c67f89d",
+      "source_git_mode": "100644",
+      "bytes": 5556
+    },
+    {
+      "source_path": "references/reading-record.md",
+      "sha256": "d5ae7eefc857b8e9c7c704df630687e4b9b99d41251e51d1598e178ab10611e3",
+      "source_git_blob_sha": "b6edf82ffb274d5b4b6800e148502bd1d148d23d",
+      "source_git_mode": "100644",
+      "bytes": 8778
+    },
+    {
+      "source_path": "references/report-template.md",
+      "sha256": "981a3367e36d48f0d4c4c75ec2b8c0b4216ce4eb191f1bdb76645100f8b03834",
+      "source_git_blob_sha": "2ec96074a9daf9c00765bc47d9af3def2fc3b823",
+      "source_git_mode": "100644",
+      "bytes": 11388
+    },
+    {
+      "source_path": "references/study-checks.md",
+      "sha256": "867200858ea502720f40bd823a26bbe42877d10d4017dc294f9429b4ae219500",
+      "source_git_blob_sha": "e10f938a982e057841d35ecf0269f26dc3f02635",
+      "source_git_mode": "100644",
+      "bytes": 8142
+    },
+    {
+      "source_path": "scripts/check_reading_record.py",
+      "sha256": "1d2053120291fc8de28dddfba576be312f19c8db78909afcc978631fc3a78181",
+      "source_git_blob_sha": "0e3269563ba330740ffd25b534c7aef97f025f45",
+      "source_git_mode": "100644",
+      "bytes": 16383
+    },
+    {
+      "source_path": "scripts/prepare_release.py",
+      "sha256": "45eb82416720a30796c6d36941e506754d7154dc19ff27f938a8d0f79ba8d21a",
+      "source_git_blob_sha": "72f5c67bdaa2f7d3d379851825d67ea86c27e465",
+      "source_git_mode": "100644",
+      "bytes": 3055
+    },
+    {
+      "source_path": "scripts/render_pdf_page.py",
+      "sha256": "4aa1de07264d1600b0475e5822a03b5f7bfdb0589b6423c3d5e6ee0c2764786c",
+      "source_git_blob_sha": "392764c5142239a45638b7557fd5d00207a22932",
+      "source_git_mode": "100644",
+      "bytes": 3294
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

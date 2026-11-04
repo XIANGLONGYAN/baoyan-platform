@@ -1,0 +1,81 @@
+{
+  "id": "OpenSenseNova/SenseNova-Skills@004a2426fa092097d65ac9233ca0bcb2be793f57:skills/sn-search-social-en/SKILL.md",
+  "repository": "OpenSenseNova/SenseNova-Skills",
+  "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills/blob/004a2426fa092097d65ac9233ca0bcb2be793f57/skills/sn-search-social-en/SKILL.md",
+  "source_path": "skills/sn-search-social-en/SKILL.md",
+  "source_commit": "004a2426fa092097d65ac9233ca0bcb2be793f57",
+  "retrieved_at": "2026-11-04T15:28:15.799402+00:00",
+  "source_git_blob_sha": "e7fcb887c4ff4101b7f92342b0f25f9ca3bc14cb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6017,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:profile:简历解析",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sn-search-social-en",
+  "description": "用于搜索英文社交平台，包括 Reddit 帖子、Twitter/X 推文和 YouTube 视频。",
+  "sha256": "53618a001ec22f2ef50333007f79ee02009bf955ebe9614ccf475371c95e8157",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/OpenSenseNova/SenseNova-Skills/004a2426fa09/skills/sn-search-social-en/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/sn-search-social-en/requirements.txt",
+      "sha256": "5e001466b9dac8aea97b90a9fe6a13d696c875ceca9aae7a5722c2f9665e2404",
+      "source_git_blob_sha": "6ecf62066b006f055be7a3f80862a9a2a6e0b8fe",
+      "source_git_mode": "100644",
+      "bytes": 12
+    },
+    {
+      "source_path": "skills/sn-search-social-en/scripts/reddit_search.py",
+      "sha256": "df0ad34cca65dfb71e75a4efd99eaa796938421f5f42249678ccbc4935203003",
+      "source_git_blob_sha": "1c98cea12547af4d6d268779b6fe924029d0a85e",
+      "source_git_mode": "100644",
+      "bytes": 2831
+    },
+    {
+      "source_path": "skills/sn-search-social-en/scripts/search_utils.py",
+      "sha256": "84a27a314942e3204a8f917cb554413f1ccb9b9bda84ea74ea6f5e58a12cdcc4",
+      "source_git_blob_sha": "6a9499265964a8f19332072851ddab6703f565e4",
+      "source_git_mode": "100644",
+      "bytes": 4407
+    },
+    {
+      "source_path": "skills/sn-search-social-en/scripts/twitter_search.py",
+      "sha256": "b4b4d3987c7e3a361dc7fe7959044a08a04bbba4e7b11e09dc44565a01ce6879",
+      "source_git_blob_sha": "14bc5cb7b2873b5f61aca28ff3b848efa2eeaa8e",
+      "source_git_mode": "100644",
+      "bytes": 2525
+    },
+    {
+      "source_path": "skills/sn-search-social-en/scripts/youtube_search.py",
+      "sha256": "026bdba6ae2cd7bec902f687d75287d0c5b282f8704c0a1aa6c9fd1c694fcd45",
+      "source_git_blob_sha": "0a64c5c703ef5747d965b577c9b535eb3de3f5b6",
+      "source_git_mode": "100644",
+      "bytes": 2213
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

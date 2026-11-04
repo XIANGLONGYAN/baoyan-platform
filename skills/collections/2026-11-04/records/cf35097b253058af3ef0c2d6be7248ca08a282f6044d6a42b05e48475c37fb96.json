@@ -1,0 +1,62 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/insurance-agent/application-check/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/insurance-agent/application-check/SKILL.md",
+  "source_path": "DianJin-SKILLS/insurance-agent/application-check/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:36:11.786968+00:00",
+  "source_git_blob_sha": "c871ea08eaacf4be248957eab1ca833f51da1f48",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "insurance-agent-application-check",
+  "description": "为保险代理人提供投保前资料完整性核查与投保单填写辅助的专业技能，帮助代理人在提交投保前自查，避免因材料缺失或填写错误导致退单。当代理人在帮客户投保时需要核查材料是否齐全、投保单填写是否正确、健康告知是否遗漏时触发。适用于投保前自查、标准化交件流程、新人代理人规范化操作指导等场景。 触发词：材料检查、材料齐不齐、投保单核查。",
+  "sha256": "54d87b509ef4813721b595d702d51e06667ed557811f8865fdc5cc826a052807",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/insurance-agent/application-check/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/application-check/.env.example",
+      "sha256": "12ef91f7ef028238e2b19d75cdaf3a261ca774fab57527c3078be0868a99bda3",
+      "source_git_blob_sha": "e795f4cd6a1b9dca9ad2f14909e86b829add6e53",
+      "source_git_mode": "100644",
+      "bytes": 116
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/application-check/config.json",
+      "sha256": "bd90293e7b7c8b8f7a1c9c4785046ff46cea9afc3f6f3393b025eefe5239f59c",
+      "source_git_blob_sha": "c7bfeff55a58c539b4a33be2e1fcc10da83aeccd",
+      "source_git_mode": "100644",
+      "bytes": 377
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/application-check/requirements.txt",
+      "sha256": "21341b8c9a2cd1ce8bd21aae0c713c72b480d67353b48feab236aa493bb51a82",
+      "source_git_blob_sha": "c948ee4f81911302263f21b6c9ad424bbaf5e72f",
+      "source_git_mode": "100644",
+      "bytes": 137
+    },
+    {
+      "source_path": "DianJin-SKILLS/insurance-agent/application-check/scripts/validate_input.py",
+      "sha256": "5fdec6d96c5bcab869ce4417da2b985648714863fe1032f24cf3c2fc16946b18",
+      "source_git_blob_sha": "a83605683cd83f19ab330327f7d7b1e893b7aab6",
+      "source_git_mode": "100644",
+      "bytes": 1946
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

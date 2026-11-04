@@ -1,0 +1,89 @@
+{
+  "id": "forcedotcom/sf-skills@a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e:plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/SKILL.md",
+  "repository": "forcedotcom/sf-skills",
+  "source_url": "https://github.com/forcedotcom/sf-skills/blob/a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e/plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/SKILL.md",
+  "source_path": "plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/SKILL.md",
+  "source_commit": "a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e",
+  "retrieved_at": "2026-11-04T16:11:39.305198+00:00",
+  "source_git_blob_sha": "d5609ba92df5b8079cb6b41f975c40c63c133043",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1141,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "automation-sandbox-post-copy-config-generate",
+  "description": "Generates the JSON config file that the Salesforce sandbox post-copy automation tool consumes, from a customer SOP in any format (PDF, xlsx, csv, JSON, docx, Markdown, plain text, or a screenshot of an endpoint table). Use when the user asks to create, build, generate, produce, or convert a post-copy or post-refresh automation config — turning a sandbox-refresh SOP into a JSON array of OutboundMessages (OBM), RemoteSiteSettings, ScheduledApex, and Flows entries with ConfigurationName, Label, Fields, IsActive, and ExecutionOrder. Also trigger for phrasings like \\\"post-copy config\\\", \\\"post-refresh automation JSON\\\", \\\"update the outbound message (OBM) endpoints after refresh\\\", \\\"convert this SOP to config\\\", \\\"remote site settings JSON\\\", \\\"refresh planner to JSON\\\", or \\\"sandbox refresh config\\\". DO NOT TRIGGER when: user wants to deploy the generated config to an org (use platform-metadata-deploy), or apply/execute/run/dry-run the post-copy automation JSON against a sandbox (use automation-sandbox-post-copy-configure).",
+  "sha256": "1d2cef42459643bb772728b28f8c6e366bac27af674459ca8045a46a9ae8bea2",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/forcedotcom/sf-skills/a8a18ce1e4ba/plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/assets/config_template.json",
+      "sha256": "d29c78b7d903833a23dfbc6303149068880abd7ce7a5d9e3edbcdbf8a9068a03",
+      "source_git_blob_sha": "aeea17c68ee8dacaabbbcc826dd4cbcb91e1bbe3",
+      "source_git_mode": "100644",
+      "bytes": 1404
+    },
+    {
+      "source_path": "plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/assets/json_schema.json",
+      "sha256": "ef5c56f17d142a92202131d5521c2c0a286a26354660fde59d2f36c7e96788a3",
+      "source_git_blob_sha": "79e9ad919ae665f9287f78a3c1fc2f90a53750a7",
+      "source_git_mode": "100644",
+      "bytes": 5619
+    },
+    {
+      "source_path": "plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/examples/sample_sop_excerpt.md",
+      "sha256": "01d754928c1d50bd5a9ab2d737081114b12d6363e3f09282b170d52b5fd730c2",
+      "source_git_blob_sha": "b06500c5e27848db579444a518f55864d32f97cf",
+      "source_git_mode": "100644",
+      "bytes": 1322
+    },
+    {
+      "source_path": "plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/examples/sample_sop_to_config.json",
+      "sha256": "81613d187a0d77f34ae626a8be936fdfa67e8a6bd4cb748a58908ed8dc150556",
+      "source_git_blob_sha": "d4667d7bb73c0fa5fc185974e41f3f20adab17d3",
+      "source_git_mode": "100644",
+      "bytes": 1161
+    },
+    {
+      "source_path": "plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/references/configuration_catalog.md",
+      "sha256": "74ff431c7516571d6fce4a0f33ed07da3532d463077527aac2b209c4eba88d08",
+      "source_git_blob_sha": "72e20542f864085bb69e5f47520b7bf9fd3a4405",
+      "source_git_mode": "100644",
+      "bytes": 7408
+    },
+    {
+      "source_path": "plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/references/sop_parsing_patterns.md",
+      "sha256": "4b55a69a8acfc4fb5918559b2f9eb45942845c09be8c906c450b7619e58d4945",
+      "source_git_blob_sha": "34eb80db4cb1b0e52940a100044a55afefad1e14",
+      "source_git_mode": "100644",
+      "bytes": 6476
+    },
+    {
+      "source_path": "plugins/builder/dx-org-lifecycle/skills/automation-sandbox-post-copy-config-generate/references/source_format_handling.md",
+      "sha256": "47b8448ef5d4c2309c88a71e53e5fb28ce8b66b593d5c88d9f50075063aa95fb",
+      "source_git_blob_sha": "08e7dd816e5ecd14aa3980dfbfd905b4384332bd",
+      "source_git_mode": "100644",
+      "bytes": 8619
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

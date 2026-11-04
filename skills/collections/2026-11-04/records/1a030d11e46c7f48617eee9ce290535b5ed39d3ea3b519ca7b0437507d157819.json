@@ -1,0 +1,61 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/mechanism-skills/causal-attribution/patching/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/mechanism-skills/causal-attribution/patching/SKILL.md",
+  "source_path": "skills/mechanism-skills/causal-attribution/patching/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:17:04.901407+00:00",
+  "source_git_blob_sha": "e03895c31d48158805ca702fe6c0dd38b297aa4c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "rome-model-editing",
+  "description": "Use this skill when you need to edit factual knowledge in large language models like GPT-2 or GPT-J, perform causal tracing to understand model behavior, or implement Rank-One Model Editing (ROME) to modify specific factual associations without retraining",
+  "sha256": "72894ba34368ebca42205af68a4a599d2a5ceca504cd0543ea0efe8ea5f70896",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/mechanism-skills/causal-attribution/patching/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/mechanism-skills/causal-attribution/patching/references/rome_api_reference.md",
+      "sha256": "ca88b1cc93da7d1d62c5da1290bf44224776c609193dafdaaef7d4ae629815f3",
+      "source_git_blob_sha": "1935048edfe7f6929393621d3da9f356a4c19c37",
+      "source_git_mode": "100644",
+      "bytes": 9220
+    },
+    {
+      "source_path": "skills/mechanism-skills/causal-attribution/patching/scripts/causal_tracing_demo.py",
+      "sha256": "49429b1b19d7b6bc1d7ceda79e5a0ec5541fa2c35cf6a6e1d28d598bb48cd798",
+      "source_git_blob_sha": "d3ef1f3c97a13aa274070459ba22deb3babdd713",
+      "source_git_mode": "100644",
+      "bytes": 11062
+    },
+    {
+      "source_path": "skills/mechanism-skills/causal-attribution/patching/scripts/rome_editing_example.py",
+      "sha256": "0a24e822991dea7d5f41df7026162a6158ad1ab4fb00f8af9627dc405e83218d",
+      "source_git_blob_sha": "abb9ba5f385d17ffcc702ce2c03429a5052b4d49",
+      "source_git_mode": "100644",
+      "bytes": 8647
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

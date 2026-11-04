@@ -1,0 +1,54 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:products/surveys/skills/implementing-api-surveys/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/products/surveys/skills/implementing-api-surveys/SKILL.md",
+  "source_path": "products/surveys/skills/implementing-api-surveys/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:29:11.237833+00:00",
+  "source_git_blob_sha": "60dcee1be8d786f008f2a8891af15f41241adce0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "implementing-api-surveys",
+  "description": "Implements a PostHog API (headless) survey inside the user's own codebase so it renders with their UI components and captures the exact events PostHog expects, then verifies the first response arrived. Use when asked to implement a survey, build a headless survey, build a custom survey UI, render a survey in my app, or wire up a survey of type `api` in a browser, server, or custom mobile UI. Covers the posthog-js event contract, server-side SDK capture, and post-implementation verification through MCP. To design or create the survey definition, use creating-surveys instead. For a survey that is implemented but not showing or not recording, use debugging-surveys.",
+  "sha256": "b1a8ec77ecb0d5a15f1f378eeb723ce539d6471d9ec5447f3cefe26fcc344e2f",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/products/surveys/skills/implementing-api-surveys/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "products/surveys/skills/implementing-api-surveys/references/event-contract.md",
+      "sha256": "e84c851f5f9a821ef6d7bebca41e00788a88df460250c63eaa32c093cc191bba",
+      "source_git_blob_sha": "0ee5cc19952772773facd1e5880feb316ef21095",
+      "source_git_mode": "100644",
+      "bytes": 2860
+    },
+    {
+      "source_path": "products/surveys/skills/implementing-api-surveys/references/server-and-mobile.md",
+      "sha256": "2e82694e2efd8fc6695ad6bb24604f79121b0ac8f92f160699c35ae7c8c400f3",
+      "source_git_blob_sha": "eb0fabfd7698f63f27669010e7f551bb5bf0f70d",
+      "source_git_mode": "100644",
+      "bytes": 4432
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

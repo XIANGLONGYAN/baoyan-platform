@@ -1,0 +1,65 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/skills_for_claude_web/state-trend-advisor/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/skills_for_claude_web/state-trend-advisor/SKILL.md",
+  "source_path": "skills/skills_for_claude_web/state-trend-advisor/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T15:27:37.577606+00:00",
+  "source_git_blob_sha": "f2aca3cf47133f7a20f07329748812dc007f0571",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/skills_for_claude_web/state-trend-advisor/trend_heatmap.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:18:19.956412+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "state-trend-advisor",
+  "description": "顺势而为，跟着国家走——抓取并分析国家五年规划、政策文件及重大新闻，结合询问者背景（擅长领域、特长、爱好），围绕\"投资、创业方向、商业思路、产品思路、就业择业、学习规划\"六大维度，生成逻辑严密、图文并茂、有数据支撑的战略分析报告，输出到项目 markdown/ 目录。 触发条件：用户提到\"顺势而为\"、\"跟着国家走\"、\"国家政策方向\"、\"五年规划\"、\"赚政策的钱\"、\"走在趋势上\"、\"政策红利\"、\"国家扶持\"、\"政策风口\"、\"应该往哪个方向走\"、\"未来哪些行业有前途\"、\"政策支持什么方向\"、\"国家在推什么\"，或者用户描述自己的背景/特长并询问未来发展方向时，必须使用本 skill。 即使用户只说\"我擅长XX，应该往哪里走\"或\"现在创业方向怎么选\"，也应使用本 skill。",
+  "sha256": "db32977d015b09855078e83f84471a0365dbf9b25c8276995cd785a82e6ae5bd",
+  "candidate_categories": [
+    "mentor",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/skills_for_claude_web/state-trend-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills_for_claude_web/state-trend-advisor/references/persona_mapping.md",
+      "sha256": "ec9d77f8b4ae6b5d2cb4b08b97e7c033b4b27caa7f0a18f5a8fe097e9c87e34b",
+      "source_git_blob_sha": "2cacf4f70fca18fcb2feb9dab6e3373628179830",
+      "source_git_mode": "100644",
+      "bytes": 6271
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,96 @@
+{
+  "id": "findinfinitelabs/chuuk@5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd:.claude/skills/large-document-processing/SKILL.md",
+  "repository": "findinfinitelabs/chuuk",
+  "source_url": "https://github.com/findinfinitelabs/chuuk/blob/5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd/.claude/skills/large-document-processing/SKILL.md",
+  "source_path": ".claude/skills/large-document-processing/SKILL.md",
+  "source_commit": "5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd",
+  "retrieved_at": "2026-11-04T16:29:42.506299+00:00",
+  "source_git_blob_sha": "6db1a0a21e69c3ed94145db30e8d7ee6980b9136",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "large-document-processing",
+  "description": "Process large documents (200+ pages) with structure preservation, intelligent parsing, and memory-efficient handling. Also covers intelligent text chunking for AI training and RAG systems. Use when working with complex formatted documents, multi-level hierarchies, or when splitting large content for AI pipelines.",
+  "sha256": "f36bebeb2f40fc28232585e62a190df23a35bed69d105ab72caf162b8f9d534d",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/bible-epub-processing/SKILL.md",
+    ".claude/skills/intelligent-text-chunking/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/findinfinitelabs/chuuk/5289d3a4f5ac/.claude/skills/large-document-processing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scripts/setup_large_document_processing.py",
+      "sha256": "cb596a83c222a9c8bdbd6e6ca5081ca67242f2875f58746e28e12b69fa6e237e",
+      "source_git_blob_sha": "9dd3f1114d09df64d2f9627e04db4971b4072a81",
+      "source_git_mode": "100644",
+      "bytes": 12430
+    },
+    {
+      "source_path": "src/ocr/advanced_document_parser.py",
+      "sha256": "352a377c9abd7f635546b6bd25f7c85c547d53b28f0dae4596c4cb7385c9f8e3",
+      "source_git_blob_sha": "519b9cc2365c5aadac6bcb3e7b675230485b5381",
+      "source_git_mode": "100644",
+      "bytes": 19051
+    },
+    {
+      "source_path": "src/ocr/enhanced_ocr_processor.py",
+      "sha256": "240a03fdfa8d7a9490b10b336694e3e77f3b5c94790a95fd86aadeae3633e911",
+      "source_git_blob_sha": "ee11de9f58ebabfbb22100222adc8e94df84040d",
+      "source_git_mode": "100644",
+      "bytes": 12992
+    },
+    {
+      "source_path": "src/pipeline/large_document_processor.py",
+      "sha256": "79d025ebaed0d23587005c18a75c7111990a6e9615552d2a98444f065547b892",
+      "source_git_blob_sha": "7e580469ce3d97d9689a3c4b01c2cd6db18864cc",
+      "source_git_mode": "100644",
+      "bytes": 20078
+    },
+    {
+      "source_path": "src/training/ai_training_generator.py",
+      "sha256": "9b0071c6301db0b7280c9dd5eb6ea2a70f95a8a3517ce71148ea1a801b7e08a7",
+      "source_git_blob_sha": "8d47bace8f3a5c1ac0ab955c74f0a95efab47664",
+      "source_git_mode": "100644",
+      "bytes": 27651
+    },
+    {
+      "source_path": "src/utils/intelligent_chunker.py",
+      "sha256": "12dd3136e56da9e07bb37dcba1589800219f14b046ba9700f1dd83accf584933",
+      "source_git_blob_sha": "a064816ed3edef87963ebc94315aef251204e69e",
+      "source_git_mode": "100644",
+      "bytes": 25361
+    },
+    {
+      "source_path": "src/utils/nwt_epub_parser.py",
+      "sha256": "d6c4f11d72f68c72f66f84eee66d99b266fc281a7a7ecbca8cb9a556ba3d8835",
+      "source_git_blob_sha": "7e9e7e04e6d9949caff823322229488e7941133e",
+      "source_git_mode": "100644",
+      "bytes": 5445
+    },
+    {
+      "source_path": "src/utils/scripture_parser.py",
+      "sha256": "013894bc6e0375fd3ebbad0f7eed440b82625c3e441054798c287d37653fd3a7",
+      "source_git_blob_sha": "4ee0f9ac5fdbba217320e8b35155c2b2df831c6a",
+      "source_git_mode": "100644",
+      "bytes": 8083
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

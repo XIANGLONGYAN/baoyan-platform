@@ -1,0 +1,77 @@
+{
+  "id": "odoochain/legal-skills@8613d9fb510cb40438fdfa5cef63630917456e5f:skills/wechat-article-fetch/SKILL.md",
+  "repository": "odoochain/legal-skills",
+  "source_url": "https://github.com/odoochain/legal-skills/blob/8613d9fb510cb40438fdfa5cef63630917456e5f/skills/wechat-article-fetch/SKILL.md",
+  "source_path": "skills/wechat-article-fetch/SKILL.md",
+  "source_commit": "8613d9fb510cb40438fdfa5cef63630917456e5f",
+  "retrieved_at": "2026-11-04T16:39:38.634354+00:00",
+  "source_git_blob_sha": "3cf00979e1a4847e2dd2663edbc5466330a2cad0",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/wechat-article-fetch/文章标题_assets/image_xxx_0.jpg",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "wechat-article-fetch",
+  "description": "抓取微信公众号文章内容，使用 Playwright headless 模式无弹窗后台抓取，支持动态加载内容，自动提取标题和正文并保存为 Markdown 文件。本技能应在用户需要抓取微信公众号文章内容时使用。检测到法律内容且项目中存在 legal-text-format 时自动链式调用格式化。默认保存到 skill 内部 archive 目录。",
+  "sha256": "6c72f6a44283e665d87c1809ca7a941116b3645c1035a7e3338964af782de882",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/wechat-article-fetch/LICENSE.txt",
+  "declared_skill_license": "Complete terms in LICENSE.txt",
+  "path": "skills/collections/2026-11-04/sources/odoochain/legal-skills/8613d9fb510c/skills/wechat-article-fetch/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/wechat-article-fetch/CHANGELOG.md",
+      "sha256": "b5013e5ea29ccc9fd93043a3c7e277324d99cb5ba8a7c8b038816af3291c708b",
+      "source_git_blob_sha": "cb49638559fd0ee6556f98303191f9f1219c426c",
+      "source_git_mode": "100644",
+      "bytes": 6230
+    },
+    {
+      "source_path": "skills/wechat-article-fetch/LICENSE.txt",
+      "sha256": "ed4ff28c587cd8943f7198f3b14282bb0712b9775fcd3d82a699995318fe28de",
+      "source_git_blob_sha": "072ca2f4d45e104c7b26bea851941320f8394054",
+      "source_git_mode": "100644",
+      "bytes": 1090
+    },
+    {
+      "source_path": "skills/wechat-article-fetch/package-lock.json",
+      "sha256": "1af138491a503ac2e12117a26c201a3ac9ad6ce21ce1e1dd321f2b8729123733",
+      "source_git_blob_sha": "9400d8b20bd0646434e26cb65883859c4e01f3d0",
+      "source_git_mode": "100644",
+      "bytes": 1604
+    },
+    {
+      "source_path": "skills/wechat-article-fetch/package.json",
+      "sha256": "7d74144f65fdb42119dab8a7f6e8c6bc57910668b371de06830e4d798c4f5a25",
+      "source_git_blob_sha": "8a8fbea3d03169deb1cfa65bf3baaa03a02ed674",
+      "source_git_mode": "100644",
+      "bytes": 56
+    },
+    {
+      "source_path": "skills/wechat-article-fetch/scripts/fetch.js",
+      "sha256": "4e6b39226d4b926441c824b587f383c7c8846472e56c4b2f8bbd9448611ea80e",
+      "source_git_blob_sha": "15907574fdc0fd236e95d19a7f62c42f2a2c71c8",
+      "source_git_mode": "100755",
+      "bytes": 18113
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

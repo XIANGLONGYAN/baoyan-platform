@@ -1,0 +1,136 @@
+{
+  "id": "volcengine/ai-app-lab@88c983d70a098110fc839f8cd05e29fa7715e6ce:demohouse/car-decision-assistant/skills/car-decision-assistant/SKILL.md",
+  "repository": "volcengine/ai-app-lab",
+  "source_url": "https://github.com/volcengine/ai-app-lab/blob/88c983d70a098110fc839f8cd05e29fa7715e6ce/demohouse/car-decision-assistant/skills/car-decision-assistant/SKILL.md",
+  "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/SKILL.md",
+  "source_commit": "88c983d70a098110fc839f8cd05e29fa7715e6ce",
+  "retrieved_at": "2026-11-04T16:41:27.218090+00:00",
+  "source_git_blob_sha": "d84dd783fcd7a650ff1134a2eb01f45030016d26",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2454,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "demohouse/car-decision-assistant/skills/car-decision-assistant/scripts/setup-supabase.mjs",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "car-decision-assistant",
+  "description": "中文购车决策助手初始化与验收 Skill。用于安装、配置、启动、恢复或诊断仓库内完整前后端，引导用户选择自己的 AI Native 应用开发底座 Workspace，私密配置 Agent Plan Key，真实调用专业数据集核验 1–3 款候选车型、配置与城市车系月度数据，并完成应用开发底座和浏览器验收。用户提出“初始化购车决策助手”“安装选车网站”“配置汽车专业数据”“启动购车助手”或排查该应用时使用。",
+  "sha256": "07875145cd373df8a784581b8938cda4b50aade310122999ff846fcf084572bf",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "demohouse/car-decision-assistant/skills/car-decision-assistant/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "demohouse/car-decision-assistant/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/volcengine/ai-app-lab/88c983d70a09/demohouse/car-decision-assistant/skills/car-decision-assistant/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/agents/openai.yaml",
+      "sha256": "d9c329e4115300875e2f25d58faa671ca2cc5b6c87fdd61dff427d9ff446407c",
+      "source_git_blob_sha": "5f9ba9185fa3056f6d3cad40cda4a13151ccc0db",
+      "source_git_mode": "100644",
+      "bytes": 238
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/references/acceptance.md",
+      "sha256": "abf1d53326eeb91d58a3e37df27ba77163324414dfc9e15cffaaeb2b22f67c20",
+      "source_git_blob_sha": "70e4d8807fc97d0a5a0d54f15aeccd780d99a3a5",
+      "source_git_mode": "100644",
+      "bytes": 1439
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/references/evidence-policy.md",
+      "sha256": "7a1427a80d7aa834279ee74b6e9727aa28365dfe89800d9baae0339a260ada16",
+      "source_git_blob_sha": "3330adc0ccba2c659d95949ae65334cb5b1553d7",
+      "source_git_mode": "100644",
+      "bytes": 816
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/references/setup.md",
+      "sha256": "a2af845b9aa07ba82af3a7277bc91302bffb96887d78285e725c92e2348ff767",
+      "source_git_blob_sha": "3b308a4bf2d20f0f638d93e3777feb150d73b8b7",
+      "source_git_mode": "100644",
+      "bytes": 1179
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/references/troubleshooting.md",
+      "sha256": "130503c23661c85186def1143d375b13cea567fd13e8f706cae8cfdb5e3ae1b1",
+      "source_git_blob_sha": "49f99cdff69a123c3fad51f994e5987161caef9c",
+      "source_git_mode": "100644",
+      "bytes": 1256
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/scripts/acceptance.mjs",
+      "sha256": "7d869808a4e662ba1bc4fc70696d39ac00b95bde5937803262bfbd6add01855b",
+      "source_git_blob_sha": "c106b3f802c3a97ce3371f8e413a0d60f2bec41b",
+      "source_git_mode": "100644",
+      "bytes": 795
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/scripts/configure.mjs",
+      "sha256": "cfd7b45363600f446b94cc080df5926e6848ef1b1b3292cd0fc492eca6c641c0",
+      "source_git_blob_sha": "6004263b668e14e6852e5699a15cb9281cbf2824",
+      "source_git_mode": "100644",
+      "bytes": 1570
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/scripts/doctor.mjs",
+      "sha256": "702c9055f277afdbf43c0f40a73ff61b383df37d416c87dc0f32fd3bd3ffaed1",
+      "source_git_blob_sha": "0d15b268b4c985f145591fca0b67be7017fd8aaa",
+      "source_git_mode": "100644",
+      "bytes": 1257
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/scripts/install.mjs",
+      "sha256": "2a68741f0ada5691e54021b53c50f49a6f229f5988fc0227820733d55619be35",
+      "source_git_blob_sha": "ae2813136a72c341fac2935891add3ae6eb272f0",
+      "source_git_mode": "100644",
+      "bytes": 247
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/scripts/lib.mjs",
+      "sha256": "dfe9c912fdba56811dd50186aba81867defbc49dd56dca6f776121b878094ab9",
+      "source_git_blob_sha": "cf88e79d4de5c67bfef254d550d7c780f4979488",
+      "source_git_mode": "100644",
+      "bytes": 2825
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/scripts/start.mjs",
+      "sha256": "351fae7772b4daf640cac331373052f029a805a986b0bd498f0d50ec6975c6da",
+      "source_git_blob_sha": "4b9f5e589fa3df5c24ef05f0929f4494de3359e1",
+      "source_git_mode": "100644",
+      "bytes": 1861
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/scripts/status.mjs",
+      "sha256": "97bd1b81bf9bf5f31aa56047e165c05722fe19f13f8a8264107161d11a0068c5",
+      "source_git_blob_sha": "f6ceec8849d9673f0f96af6840069b67948367e5",
+      "source_git_mode": "100644",
+      "bytes": 1259
+    },
+    {
+      "source_path": "demohouse/car-decision-assistant/skills/car-decision-assistant/scripts/stop.mjs",
+      "sha256": "746c856854690102acd3a048e424cbd61b5c431870715317250a6edd0c0287ed",
+      "source_git_blob_sha": "c4282ade670cb79674ec22459a9ee74d6a2f03f9",
+      "source_git_mode": "100644",
+      "bytes": 462
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

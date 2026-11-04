@@ -1,0 +1,237 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/book-to-skill/skills/book-to-skill/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/book-to-skill/skills/book-to-skill/SKILL.md",
+  "source_path": "engineering/book-to-skill/skills/book-to-skill/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:40:23.125569+00:00",
+  "source_git_blob_sha": "a4eaaea27628d3ec5b35bd5511b6ce75f97d5932",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "book-to-skill",
+  "description": "Use when turning a book, docs folder or spec collection (PDF, EPUB, DOCX, HTML, Markdown) into an agent skill, before summarizing it by hand. Extracts with extract_document.py, compiles chapters, glossary and cheatsheet, validates with book_skill_validator.py and enforces a rights gate.",
+  "sha256": "6a721c812b6d9ab8237acd3e89ba39a7ab9d98e194ff4230faa383a29c8a67ef",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "engineering/book-to-skill/skills/book-to-skill/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "engineering/book-to-skill/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/book-to-skill/skills/book-to-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/book-to-skill/README.md",
+      "sha256": "eb8350b8dc52bc8f0a784fd7a2eebd4e448849572751171ef399ab6ad982c502",
+      "source_git_blob_sha": "b33c424f88f468415631b99f0b661d49f1b4d439",
+      "source_git_mode": "100644",
+      "bytes": 22082
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/assets/chapter_template.md",
+      "sha256": "98925dbb9004e73fb5aa6c2fe2cf1be9d07d0f6bca5da56d220e0e4306019652",
+      "source_git_blob_sha": "c753daf2c7692d184748fdad9dcdff2a80eecf34",
+      "source_git_mode": "100644",
+      "bytes": 2879
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/assets/cheatsheet_template.md",
+      "sha256": "0920ad6be15b50735b09b8b05158972d3fd1e9da1093b9d435927a2e44375be9",
+      "source_git_blob_sha": "667cdb8e6235deed6eda8f5110c2f74dc1ce259e",
+      "source_git_mode": "100644",
+      "bytes": 2541
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/assets/master_skill_template.md",
+      "sha256": "bb7b44f225fce808b913e345069c4820ac21795951c4e7ccfa0fcc281de62b2e",
+      "source_git_blob_sha": "4bb9d53545d4fe2e5ccbaea042604f557cfc1fc1",
+      "source_git_mode": "100644",
+      "bytes": 3178
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/references/conversion_workflow.md",
+      "sha256": "55f221db698dd5e029341a179540c83a067613391ba88a715cf5f4de223c6751",
+      "source_git_blob_sha": "eec9a665f7f95faea591c3a1a84202c11a9da3d7",
+      "source_git_mode": "100644",
+      "bytes": 17053
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/references/document_extraction_pipeline.md",
+      "sha256": "04ed1419bb37625d9d788584a5177ec18201a1cd45dc4c053c48f9d906bbec6e",
+      "source_git_blob_sha": "9f50860113dc84f0e989e209e101ef77a44c2a2f",
+      "source_git_mode": "100644",
+      "bytes": 9675
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/references/knowledge_extraction_canon.md",
+      "sha256": "8f897f0043546a99157d7fe09ec380dd3974a53aeb475f52faf9ff1056646d1d",
+      "source_git_blob_sha": "61aca21cae218ec2512a15b1d90de93f787a0321",
+      "source_git_mode": "100644",
+      "bytes": 7609
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/references/progressive_disclosure_budgets.md",
+      "sha256": "ec049ed4d1ed9a7cff9723ab771177602c7ff15dba57c0b8013eb30b0f661e95",
+      "source_git_blob_sha": "beb5e6f660359957352852db347738323685d691",
+      "source_git_mode": "100644",
+      "bytes": 8461
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/references/rights_and_provenance.md",
+      "sha256": "acb24867248018a626a65fd248cf936df1e983ac3d91dad6bb2c2e13793491d1",
+      "source_git_blob_sha": "407a3b5c0816e170771fe7622b10886385074f15",
+      "source_git_mode": "100644",
+      "bytes": 8252
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_skill_validator.py",
+      "sha256": "138295e6cfcc116bbcc1489162a65089fbba881bdde75ec7de3aa3cf89f10afb",
+      "source_git_blob_sha": "f68bf0ae4718f225f554cd9d209f4754bc01e7f0",
+      "source_git_mode": "100644",
+      "bytes": 25516
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/__init__.py",
+      "sha256": "699f90e03a75f0f1002e60bdc3e9cb8f937b30ddb30090b2d5ed8ed6aecbd721",
+      "source_git_blob_sha": "fb433b1d103024741f6c14da8a0f00b3a007302d",
+      "source_git_mode": "100644",
+      "bytes": 937
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/config.py",
+      "sha256": "95a68bf3037c98ecfe82309b5e1836fa73ae49f3b7ed788241953bc72c959302",
+      "source_git_blob_sha": "547a93c956d66ea141ad5ca6f45413b208fd97e6",
+      "source_git_mode": "100644",
+      "bytes": 2982
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/dependencies.py",
+      "sha256": "98d1fc68f8829b9359cb6b4cae38374f0d3252f43823932cf49a3a5b1d05dcb0",
+      "source_git_blob_sha": "ecefa4261afc6ba56044cf34f75b50c36f0a4f58",
+      "source_git_mode": "100644",
+      "bytes": 11501
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/exceptions.py",
+      "sha256": "bf9417993e577cea5130bc34f4241cafccd1dda1f2f1ac22a9e8a198cc9dedc8",
+      "source_git_blob_sha": "14a3f555900954e75409115a3cfb4f0eb34f4640",
+      "source_git_mode": "100644",
+      "bytes": 117
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/parsers/__init__.py",
+      "sha256": "a8f740712820f8729cd3b6adca799d17a23e0b80205a29e511791aafc97723f0",
+      "source_git_blob_sha": "a07ec637c792e18863d86fc5b1aaab465d2b283c",
+      "source_git_mode": "100644",
+      "bytes": 18
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/parsers/calibre.py",
+      "sha256": "6667bebc213d15ef178b3ff5846c7b8dcaf41724708d67752f18efc8e7aec4f4",
+      "source_git_blob_sha": "420d90ea96816eee1bad70c2c47b44465d8bee6b",
+      "source_git_mode": "100644",
+      "bytes": 1486
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/parsers/docx.py",
+      "sha256": "9c8e699fc48f0283a82b0fbc27f5a4e5e6b0430b473d91592093981c28b69dd9",
+      "source_git_blob_sha": "c82ec746d0973a371d2188545b105ca074a876b3",
+      "source_git_mode": "100644",
+      "bytes": 4084
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/parsers/epub.py",
+      "sha256": "2ef86915f2fd9559319f544e73a3b5dd118e0d621fe1b9b4f83ee484c7d01f7c",
+      "source_git_blob_sha": "fe5327e01cd976ee6ea84b0a24f6a819c6873485",
+      "source_git_mode": "100644",
+      "bytes": 6207
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/parsers/html_text.py",
+      "sha256": "5d2cdbc0b8371f4b09af99b75ed0b18b7e2db80d56da33060aefc49add81471f",
+      "source_git_blob_sha": "866806e58eae96cad4ebeea04e14fb188828d89d",
+      "source_git_mode": "100644",
+      "bytes": 4446
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/parsers/pdf.py",
+      "sha256": "1b7735a528b76cc40b06b331c11b2f68dac1280daa4b13891bce87a7f959d262",
+      "source_git_blob_sha": "5671e0558a2ebb1c1709630d918f21d5d65c0132",
+      "source_git_mode": "100644",
+      "bytes": 5060
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/parsers/rtf.py",
+      "sha256": "60255233a6fa98ccb5c48a910e4f8e80eecf252bfd5bd51e24fd797ba89d5d33",
+      "source_git_blob_sha": "c64215dd73c5f527e9dba69e54f1066fe9222957",
+      "source_git_mode": "100644",
+      "bytes": 5824
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/parsers/text.py",
+      "sha256": "d355f499d3184f2b96aa84ea8e55d72b2127c6b91ff9f90d43131c8039e1ee13",
+      "source_git_blob_sha": "4055c5a35c1f4c77cd1025823406d3d05547b665",
+      "source_git_mode": "100644",
+      "bytes": 1201
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/sanitize.py",
+      "sha256": "61d2dbaf3c23bc5f101f20cec6dcb3de214be4b042b9b38d7bcc9c7ec0b78014",
+      "source_git_blob_sha": "2a2e4f55669f1164ebdcf271f004cef70397c676",
+      "source_git_mode": "100644",
+      "bytes": 3728
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/utils.py",
+      "sha256": "753e3f5278e66b59a4a84c2971b6cc244c2e5ad623662896c13bece520a7c935",
+      "source_git_blob_sha": "5145f967b7e254b735d366d9294215f723768c32",
+      "source_git_mode": "100644",
+      "bytes": 25754
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/book_to_skill/zip_safety.py",
+      "sha256": "24de175148c75d582d47173546ff18fcddacce713ab37fcc4f012cadd502799f",
+      "source_git_blob_sha": "3ea51756154a09f4b835401bc01532c1106ef04c",
+      "source_git_mode": "100644",
+      "bytes": 5596
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/extract_document.py",
+      "sha256": "f07d5a357cecebc05710ae9bdb63be96623aa188e1d4845aec8f37ed761508c0",
+      "source_git_blob_sha": "552fb257bff5316c8e58dd7552f6ea454a3def6f",
+      "source_git_mode": "100644",
+      "bytes": 17625
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/skill_plugin_emitter.py",
+      "sha256": "3bf387d1f2366fcef711582b3e7cc5ffa336312ab8f957b7d1e59b074d82dd75",
+      "source_git_blob_sha": "6bf64aca9832798dcaca0b041a36f9de0030b951",
+      "source_git_mode": "100644",
+      "bytes": 28124
+    },
+    {
+      "source_path": "engineering/book-to-skill/skills/book-to-skill/scripts/token_budget_estimator.py",
+      "sha256": "79573274e1b4f1b237e6a2c66a23a58eeeb08e3e535dc3d30cc882a48a253ad4",
+      "source_git_blob_sha": "c360b2a16a29974664f739ccb70103a0d100e08c",
+      "source_git_mode": "100644",
+      "bytes": 16509
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,109 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/doubao-medical-literature-translation/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/doubao-medical-literature-translation/SKILL.md",
+  "source_path": "skills/doubao-medical-literature-translation/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T15:12:02.393850+00:00",
+  "source_git_blob_sha": "c1b818fc1f5624cb3cc33793555a8bcf5322febe",
+  "source_git_mode": "100644",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "doubao-medical-literature-translation",
+  "description": "医学文献翻译 Skill，面向医学领域文献资料翻译。用于英译中或中译英，覆盖论文、摘要、指南、临床试验、药品资料等医学文献的翻译需求；支持文本片段、指定章节、网页、PDF、飞书文件、文章全文的翻译，中译英只在不改变原意下使用常见医学学术表达。全文翻译默认创建飞书文档提供翻译结果，论文片段、短论文使用 quick answer 模式翻译后直接回答。仅做来源内语言转换，检索或综合多篇证据用医学文献检索技能，具体病例诊疗用临床诊疗与循证技能，单篇论文解读用医学文献解读技能，改写、重组论证或适配期刊风格用学术润色技能。",
+  "sha256": "ab9cfae9531cc41ed05039977dd255ae228ae7dd6630f3e4fb6cb4783772ef38",
+  "candidate_categories": [
+    "application_writing",
+    "language",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/doubao-medical-literature-translation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/doubao-medical-literature-translation/agents/doubao.yaml",
+      "sha256": "bcc7b1dc087a8ac40177154c74ef48695afba1d9c804c25c90a5993a7c175db4",
+      "source_git_blob_sha": "0ef14be5dde1f9e11e4e46b8a0fbb04e37376492",
+      "source_git_mode": "100644",
+      "bytes": 3441
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-translation/assets/coverage-ledger-template.json",
+      "sha256": "ccb146db0224ff7923eeed19e6ab7a0f821cfb1da3a8aacf6e9aa2423ada7d34",
+      "source_git_blob_sha": "520d2edfbf219659c06ef1df617f1868374132a0",
+      "source_git_mode": "100644",
+      "bytes": 80
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-translation/assets/feishu-doc-template.xml",
+      "sha256": "c0a5a1545ee6c7e80e5eb6c877724491802fd36ef1f3805974909aa1e106f8fa",
+      "source_git_blob_sha": "a34253f498c5b44926677ee16e624291e41d73f4",
+      "source_git_mode": "100644",
+      "bytes": 1986
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-translation/references/output-and-qa.md",
+      "sha256": "b55cb176f9fa0f986837135d42c1e2a211d921716c7d57726614621ab70ca8eb",
+      "source_git_blob_sha": "7f2d8d492ee45559988c54a0c6cd41ed7ed837ad",
+      "source_git_mode": "100644",
+      "bytes": 13396
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-translation/references/pdf-routing.md",
+      "sha256": "cc5ab200b5f377580ba4e6b5e0eb9dfc1d0e54bf18787fca7e452f01cad4e0b1",
+      "source_git_blob_sha": "490d4aed1ac30f766cb5110d47ef104eec0e1202",
+      "source_git_mode": "100644",
+      "bytes": 4021
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-translation/references/text-type-rules.md",
+      "sha256": "f72814555fab3911ded0516fb9103f3553a1b30544348626880371e5147181c8",
+      "source_git_blob_sha": "f57d804c468c97184b743711d22aa647d6ce5da5",
+      "source_git_mode": "100644",
+      "bytes": 2121
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-translation/references/translation-quality.md",
+      "sha256": "fe744409bc079f353e40b7f6e126387b5acd4eca1f743d006e6bb06bb5bf899b",
+      "source_git_blob_sha": "d72c555dbedf6e3c769ad308b29533318672f314",
+      "source_git_mode": "100644",
+      "bytes": 5137
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-translation/references/zh-en-academic.md",
+      "sha256": "c0a579aca2b260b641253ebac39ac9b609d48f301dca1f2501ad53e1b8ca1336",
+      "source_git_blob_sha": "15bf992de5ceecc071910c578564d705ff5582fa",
+      "source_git_mode": "100644",
+      "bytes": 4659
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-translation/scripts/validate-lark-doc-write-result.js",
+      "sha256": "6ec0753289eecdaff3d917ee9de2ee4f9f2273e3ff7eecb1e68b0e7dcbbaa853",
+      "source_git_blob_sha": "61707ffc66aca9e0401eee1c96eda8bb79fef6dd",
+      "source_git_mode": "100644",
+      "bytes": 9045
+    },
+    {
+      "source_path": "skills/doubao-medical-literature-translation/scripts/validate_translation_fidelity.py",
+      "sha256": "093251dee49dd28fa5d37e5f8c9262b0a50f40c3f0ac35db5ea30d0d5c56d4c5",
+      "source_git_blob_sha": "a721648cb10cc099464b62e18733e5d07fe1c07b",
+      "source_git_mode": "100644",
+      "bytes": 20460
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

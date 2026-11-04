@@ -1,0 +1,20 @@
+{
+  "benchmarks": {
+    "计算机类/软件工程": {"paths": 5, "reach": 4, "correct": 5, "recover": 5, "total": 500, "tier": "低难"},
+    "电气工程/微电子/机械电子": {"paths": 4, "reach": 4, "correct": 3, "recover": 4, "total": 192, "tier": "中等"},
+    "法学": {"paths": 2, "reach": 2, "correct": 1, "recover": 2, "total": 8, "tier": "高难"},
+    "临床医学": {"paths": 1, "reach": 3, "correct": 1, "recover": 1, "total": 3, "tier": "高难"}
+  },
+  "tiers": {
+    "低难": {"min": 300, "max": 625, "desc": "路径可复制，稳定持续推进"},
+    "中等": {"min": 150, "max": 300, "desc": "通过规划与投入可实现，过程会出现分化"},
+    "较难": {"min": 50, "max": 150, "desc": "依赖个体能力或局部条件"},
+    "高难": {"min": 1, "max": 50, "desc": "普通考生难稳定实现，成功依赖难复制条件"}
+  },
+  "dimensions": {
+    "paths": {"name": "路径数量", "desc": "毕业后技能能跨多少行业"},
+    "reach": {"name": "成功可达性", "desc": "普通学生四年后能否拿到体面结果"},
+    "correct": {"name": "纠偏能力", "desc": "发现不适合后能否低成本调整"},
+    "recover": {"name": "损失可控性", "desc": "万一失败，沉没成本能否承受"}
+  }
+}

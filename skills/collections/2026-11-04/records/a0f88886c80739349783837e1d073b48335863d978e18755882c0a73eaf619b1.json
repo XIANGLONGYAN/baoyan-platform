@@ -1,0 +1,73 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:markdown-html/skills/md-document/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/markdown-html/skills/md-document/SKILL.md",
+  "source_path": "markdown-html/skills/md-document/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:10:27.768613+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "md-document",
+  "description": "Use when converting long-form markdown (spec, RFC, report, plan) into a single-file HTML page with sticky TOC, search and code-copy. Parses with markdown_parser.py and renders with html_renderer.py using the design-system brand.",
+  "sha256": "f5092b8235be4ccdff73b9b013bd8be3929b13b1090b6b4fa3b524be571a853c",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/markdown-html/skills/md-document/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "markdown-html/skills/md-document/assets/md_document_template.html",
+      "sha256": "a1c3828f0cfc24e7ebe7261cfe5a0aa184763189fed26b8e44a0f87066733f3e"
+    },
+    {
+      "source_path": "markdown-html/skills/md-document/references/information_density_patterns.md",
+      "sha256": "04da58e28738b30608d1273b43d0eebed79cf8f03384fbeca73c61ea71ffd0ab"
+    },
+    {
+      "source_path": "markdown-html/skills/md-document/references/single_file_html_discipline.md",
+      "sha256": "2697c0daaa78325ff5f9b84df2ac5e471c499b3ddb329171710761fb77285a71"
+    },
+    {
+      "source_path": "markdown-html/skills/md-document/references/toc_and_nav_ux.md",
+      "sha256": "df41c7a092307627ca3d3dc165d92d10051e793f9bc59d864f0858c29d497d10"
+    },
+    {
+      "source_path": "markdown-html/skills/md-document/scripts/html_renderer.py",
+      "sha256": "c600ece5dc61a51ff7b24b9d5d1e072f17b0dabe7c2c85210b0a1a38cf8de789"
+    },
+    {
+      "source_path": "markdown-html/skills/md-document/scripts/interactivity_injector.py",
+      "sha256": "85ef78d347571d85df82a78a406d5eefa2974a506ee50eb378caaf8d8768209e"
+    },
+    {
+      "source_path": "markdown-html/skills/md-document/scripts/markdown_parser.py",
+      "sha256": "94fe74d559a9ceecb59689d17209272b7ccd328f26f0ab6654616313018d2670"
+    }
+  ],
+  "source_git_blob_sha": "7f1ad926d3a69022747ca77e7c6251f7bd23c8ca",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

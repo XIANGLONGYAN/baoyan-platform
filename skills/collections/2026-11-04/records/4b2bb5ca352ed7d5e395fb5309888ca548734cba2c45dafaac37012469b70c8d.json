@@ -1,0 +1,136 @@
+{
+  "id": "handsomestWei/patent-disclosure-skill@9c1a3a051e867681ac25680eb606cdffd988fc2b:skills/patent-chart/SKILL.md",
+  "repository": "handsomestWei/patent-disclosure-skill",
+  "source_url": "https://github.com/handsomestWei/patent-disclosure-skill/blob/9c1a3a051e867681ac25680eb606cdffd988fc2b/skills/patent-chart/SKILL.md",
+  "source_path": "skills/patent-chart/SKILL.md",
+  "source_commit": "9c1a3a051e867681ac25680eb606cdffd988fc2b",
+  "retrieved_at": "2026-11-04T15:29:40.926963+00:00",
+  "source_git_blob_sha": "f02f98fbfd2c631e47d4dd4205f6b7b5ec65ea55",
+  "source_git_mode": "100644",
+  "stars_at_collection": 12891,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "patent-chart",
+  "description": "权利要求对照表：独权拆成技术特征，逐格比对对比文件/产品/标准，附证据与强弱。用于无效对照、FTO 初筛、侵权/EoU、SEP、可专利性底稿。须点名。不出法律意见。",
+  "sha256": "63e126866c7c0ffab2caab302d815f1eae38d372620c113491d4d2fdc6cf0ccc",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/patent-chart/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/handsomestWei/patent-disclosure-skill/9c1a3a051e86/skills/patent-chart/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/patent-chart/README.md",
+      "sha256": "e43f7db1bd14b7c15264e18d466d0ab50fe99e6961c5d4b67f12a8cb1edb9c61",
+      "source_git_blob_sha": "1b6b2bf04b6a219c1b3f4ac371ead4d6a7293348",
+      "source_git_mode": "100644",
+      "bytes": 1631
+    },
+    {
+      "source_path": "skills/patent-chart/examples/example_cgm_implant_chart/README.md",
+      "sha256": "a0523c31f5efb67ca82de2edc263179904bcf6a0e65d56bed8046daf3ee3f5d8",
+      "source_git_blob_sha": "1c098a2f853869d82dd08aaae75818b85f763c97",
+      "source_git_mode": "100644",
+      "bytes": 1701
+    },
+    {
+      "source_path": "skills/patent-chart/prompts/delivery_confirm.md",
+      "sha256": "a5b45645b2dc8a477108c7215e3ce9ceadfd9e7f902fc54dcb6d83f9c4869baf",
+      "source_git_blob_sha": "4274a34c6fa9803c1984e26f99b661ce6dbbccac",
+      "source_git_mode": "100644",
+      "bytes": 833
+    },
+    {
+      "source_path": "skills/patent-chart/prompts/fill_chart.md",
+      "sha256": "d29fd5a2a2d92dc8be1eed32493981138cf0bf26f55da5dc5cd7575db12b0f59",
+      "source_git_blob_sha": "bdb9666fc51a84f711f2f139c5dfba5e02295baa",
+      "source_git_mode": "100644",
+      "bytes": 4488
+    },
+    {
+      "source_path": "skills/patent-chart/prompts/guardrails.md",
+      "sha256": "5c1034682c2218c057a5b7e97cadf3f6acd1aaff17b2be2b9ede8b5cf704a236",
+      "source_git_blob_sha": "078c06cb9f18a15ea205a57404c2494225842d8b",
+      "source_git_mode": "100644",
+      "bytes": 1972
+    },
+    {
+      "source_path": "skills/patent-chart/prompts/intake.md",
+      "sha256": "3452b774457cf5cc3f49c46a5b348b592733b2f8ca29fb8f5140a2af0916cd4d",
+      "source_git_blob_sha": "e00e1a33eaedb956e3403c97f3f24f727449bf98",
+      "source_git_mode": "100644",
+      "bytes": 4379
+    },
+    {
+      "source_path": "skills/patent-chart/references/handoff.md",
+      "sha256": "48132068d326b9f69a1836c7a86eb4096998fb0e75357311e27d340de8940c75",
+      "source_git_blob_sha": "abdbf3c47516cde00e96f989f35577bed49fa42d",
+      "source_git_mode": "100644",
+      "bytes": 1303
+    },
+    {
+      "source_path": "skills/patent-chart/tests/test_emit_chart.py",
+      "sha256": "df4949f53b8771492e5d14d7590b94897662585867c6b5cf8413c6a57c58724f",
+      "source_git_blob_sha": "64ee6b73c7dce8baa606524afcdbcb1700fd6ff6",
+      "source_git_mode": "100644",
+      "bytes": 18399
+    },
+    {
+      "source_path": "skills/patent-chart/tests/test_highlights.py",
+      "sha256": "b97ea9dba26820208ee0f79678d8f8840e0ea2a226d3f7c24d73355cd91b4be9",
+      "source_git_blob_sha": "a89e055c7cf57afa2f3e5e3fa48efa3d5445790a",
+      "source_git_mode": "100644",
+      "bytes": 3749
+    },
+    {
+      "source_path": "skills/patent-chart/tests/test_write_intake.py",
+      "sha256": "9946a265a45b722cb932214177b972e6dcdb1c562a59c576cae3246bb439cd6b",
+      "source_git_blob_sha": "dd30cb54c878fcbd7a066a1ba3421ff2b2091ba2",
+      "source_git_mode": "100644",
+      "bytes": 6640
+    },
+    {
+      "source_path": "skills/patent-chart/tools/emit_chart.py",
+      "sha256": "8b42a88b15db64ffa7c12465a5cc2a806e71db48dc3996bbf83d44437e136216",
+      "source_git_blob_sha": "ded3d24dfebbf8368082a31e80e087e8a3c3afd1",
+      "source_git_mode": "100644",
+      "bytes": 47465
+    },
+    {
+      "source_path": "skills/patent-chart/tools/highlights.py",
+      "sha256": "52304f1e08adb0bae749b2a5209aa3154c817144ea82944250f427e6adf7af87",
+      "source_git_blob_sha": "605058b6e34ee0922c993b3d7bb0c1edf7f4eef4",
+      "source_git_mode": "100644",
+      "bytes": 13314
+    },
+    {
+      "source_path": "skills/patent-chart/tools/write_intake.py",
+      "sha256": "aceaa70316f9f32d006dd5d673fd34d05fd657d59d774d9f41fadeb82b724781",
+      "source_git_blob_sha": "ff3bed15264eda6600a540d13358912510642a04",
+      "source_git_mode": "100644",
+      "bytes": 9614
+    },
+    {
+      "source_path": "skills/patent-chart/tools/xlsx_minimal.py",
+      "sha256": "a18dc526792b5b64780852cfdc17f16c4090595f037e31776610c3a170ae5486",
+      "source_git_blob_sha": "364821b81793144e1a8cf7d3ecb3dfc8f469f299",
+      "source_git_mode": "100644",
+      "bytes": 26008
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

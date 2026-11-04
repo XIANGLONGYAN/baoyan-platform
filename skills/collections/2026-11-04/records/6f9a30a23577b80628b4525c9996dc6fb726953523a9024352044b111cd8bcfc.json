@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/presentation/deck-business-report/SKILL.md",
   "source_path": "skills/presentation/deck-business-report/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:33.203398+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.185559+00:00",
+  "source_git_blob_sha": "fc168840e14025a5a6f82b950f20c6bc8c0d2542",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:33.203398+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "deck-business-report",
-  "description": "Build a business / industrial report deck in PowerPoint or Canva — executive summaries, stakeholder updates, project/pilot results, quarterly business reviews, R&D-to-business reports, client deliverables, and internal decision decks for a non-academic audience. Use when the user wants PowerPoint or Canva (not LaTeX/Beamer) slides aimed at executives, managers, or clients, organized around situation/recommendation/impact rather than a paper's contribution: \"make a PowerPoint report\", \"build a .pptx for the leadership review\", \"executive deck for our pilot results\", \"industrial report slides\", \"QBR deck\", \"Canva slides for the client\". Two phases — slide-spec, then a real .pptx via the python-pptx builder (or import-ready content + a design spec for Canva). For academic talks/lectures use deck-beamer-academic; for proposal/report decks in LaTeX use deck-beamer-proposal-report.",
+  "description": "Build a business / industrial report deck in PowerPoint or Canva — executive summaries, stakeholder updates, project/pilot",
   "sha256": "a223a9865dddcc2f641dc915fef945430e13678eac32fbaaee9fa80449221e15",
   "candidate_categories": [
     "application_writing",
@@ -33,5 +42,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

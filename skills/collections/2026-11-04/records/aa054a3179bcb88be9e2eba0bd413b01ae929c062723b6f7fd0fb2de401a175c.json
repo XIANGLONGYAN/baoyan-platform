@@ -1,0 +1,66 @@
+{
+  "id": "ShaishavMaisuria/research-paper-lifecycle-skills@cf30d6452cc6fd0570dd760eb65696f4a3485398:skills/orchestrate-paper/SKILL.md",
+  "repository": "ShaishavMaisuria/research-paper-lifecycle-skills",
+  "source_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/orchestrate-paper/SKILL.md",
+  "source_path": "skills/orchestrate-paper/SKILL.md",
+  "source_commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+  "retrieved_at": "2026-11-04T15:26:56.995003+00:00",
+  "source_git_blob_sha": "7c4fb232637e8b4cd7d4336ee3881eec04add66c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 59,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "orchestrate-paper",
+  "description": "Goal-driven conductor for the whole idea-to-published-paper lifecycle. Takes a research idea plus experiments and a target (\"submit to NeurIPS 2026\", or \"help me pick a venue\") and runs a goal->plan->execute->verify->reflect loop. It plans the stages, invokes the right lifecycle skills in order (literature-review, write-abstract, preflight-check, simulate-reviewers, and the rest), checkpoints with the author before each stage, and re-verifies the live CFP via parse-cfp rather than trusting a cached profile. Use when a researcher says \"take my idea to a submitted paper\", \"run the whole pipeline\", \"orchestrate the paper for venue X\", \"what's the plan from here\", or \"what's done and what's next\". Copilot, not autonomous author. It stops to ask at every stage gate, never fabricates results or citations, and never submits. Trigger words - orchestrate, pipeline, end to end, whole paper, idea to submission.",
+  "sha256": "bbc2f8c0469b2af2191b3439681aeb0456e4c012cb841adc5da0326275a54dfc",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShaishavMaisuria/research-paper-lifecycle-skills/cf30d6452cc6/skills/orchestrate-paper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/orchestrate-paper/references/pipeline-map.md",
+      "sha256": "575141d170f868f7b8ab3bd52af7cf8af1375e6524ff775541aae515d29d7349",
+      "source_git_blob_sha": "7ef481e942b41a4a33648b661ebda0055c0b5f57",
+      "source_git_mode": "100644",
+      "bytes": 11392
+    },
+    {
+      "source_path": "skills/orchestrate-paper/references/verification-signals.md",
+      "sha256": "8aaa9b3d2f003cd51fe4f938f65dce67e065487790bb39eb34cd890b39a7e597",
+      "source_git_blob_sha": "eb366962dd9671a436440b9a6402f62b8e0acbf1",
+      "source_git_mode": "100644",
+      "bytes": 4747
+    },
+    {
+      "source_path": "skills/orchestrate-paper/scripts/pipeline_state.py",
+      "sha256": "e8c872becd4bee6eed759dc8c40b28f4168311a32f3fd96a5dff45e72a3a7311",
+      "source_git_blob_sha": "3bc0a6fac2a631206701cbebd2703f081fe0678f",
+      "source_git_mode": "100644",
+      "bytes": 17734
+    },
+    {
+      "source_path": "skills/paper-profile/references/paper-memory-convention.md",
+      "sha256": "4623619b3abe6e106ac26c0d133c029b5f7d4dbf16d99a1e7275b501bee9b086",
+      "source_git_blob_sha": "9b0936353417b3fa2b481bc87a9d3d35152c397f",
+      "source_git_mode": "100644",
+      "bytes": 3764
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

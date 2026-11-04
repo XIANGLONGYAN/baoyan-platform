@@ -1,0 +1,72 @@
+{
+  "id": "TokenRhythm/opensquilla@c8fdb272d8e1fb9b8c321e397b80bba38460bd00:src/opensquilla/skills/bundled/xlsx/SKILL.md",
+  "repository": "TokenRhythm/opensquilla",
+  "source_url": "https://github.com/TokenRhythm/opensquilla/blob/c8fdb272d8e1fb9b8c321e397b80bba38460bd00/src/opensquilla/skills/bundled/xlsx/SKILL.md",
+  "source_path": "src/opensquilla/skills/bundled/xlsx/SKILL.md",
+  "source_commit": "c8fdb272d8e1fb9b8c321e397b80bba38460bd00",
+  "retrieved_at": "2026-11-04T16:30:09.261811+00:00",
+  "source_git_blob_sha": "aa9608094b0ccd90d8ac826c9aa356f381aa281d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 7102,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "xlsx",
+  "description": "Read, inspect, edit, or create Microsoft Excel `.xlsx` workbooks, including structured data extraction, formula-aware cell edits, and workbook generation from rows.",
+  "sha256": "355c2819a14181148638afd0e18561a5a97a7ed9fda4ba1a7871734304873019",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TokenRhythm/opensquilla/c8fdb272d8e1/src/opensquilla/skills/bundled/xlsx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/opensquilla/skills/bundled/xlsx/THIRD_PARTY_NOTICES.md",
+      "sha256": "dc8564cf9ca5998f23775e433e721d72b9e32ab6265e7d7fb1a0976db9495091",
+      "source_git_blob_sha": "b4700881c858c9e2363abed4473bf43f1300788e",
+      "source_git_mode": "100644",
+      "bytes": 389
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/xlsx/references/openpyxl.md",
+      "sha256": "b4c180a2137a93c877775eb68310dd9aafe75e75b3bc16ee2ab921fcca30ad81",
+      "source_git_blob_sha": "125b3797a20f6e8e3794dea5c4f96e04ad4dd2c8",
+      "source_git_mode": "100644",
+      "bytes": 4104
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/xlsx/scripts/create_xlsx.py",
+      "sha256": "2b2f715cff625209fd2d39db7f2d1d8f30fc9178ce88f1459d82be2b06b6bf88",
+      "source_git_blob_sha": "d7ecbb20d0dc72049618ca8f67e18969f246a076",
+      "source_git_mode": "100644",
+      "bytes": 2252
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/xlsx/scripts/edit_xlsx.py",
+      "sha256": "5cd4c2216fb334f350bc0307776e78c48d6a0b5d56c164cd570a078d906dbc78",
+      "source_git_blob_sha": "e485aa681d7870367d5dda658a6edba16edec541",
+      "source_git_mode": "100644",
+      "bytes": 3077
+    },
+    {
+      "source_path": "src/opensquilla/skills/bundled/xlsx/scripts/inspect_xlsx.py",
+      "sha256": "28e3f3718754a951952e68c5ba1791bf3fd69ae19b72bef2628d7e536acd8807",
+      "source_git_blob_sha": "a43aed82253522e2e9df393c37190adc894163c0",
+      "source_git_mode": "100644",
+      "bytes": 2668
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

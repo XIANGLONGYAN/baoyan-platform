@@ -1,0 +1,84 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/research-summarizer/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/research-summarizer/SKILL.md",
+  "source_path": "skills/research-summarizer/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:36:22.105654+00:00",
+  "source_git_blob_sha": "158fa53ebb2a657d18433dd7990a314ae62363dc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-summarizer",
+  "description": "Structured research summarization agent skill for non-dev users. Handles academic papers, web articles, reports, and documentation. Extracts key findings, generates comparative analyses, and produces properly formatted citations. Use when: user wants to summarize a research paper, compare multiple sources, extract citations from documents, or create structured research briefs. Plugin for Claude Code, Codex, Gemini CLI, and OpenClaw.",
+  "sha256": "e8acedc76fe60958f4ad1f7421dba754d4c1829e06ec21427b787beca9878915",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/research-summarizer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-summarizer/_meta.json",
+      "sha256": "a9e982e3554243903dec5afa3931dbba6c5fc357ea74fc29fb8f13ae9e8c808e",
+      "source_git_blob_sha": "9f21767775833aac88081dff7e1247b1ff745065",
+      "source_git_mode": "100644",
+      "bytes": 298
+    },
+    {
+      "source_path": "skills/research-summarizer/references/citation-formats.md",
+      "sha256": "8cd7a5d83bd3fabc3c96c4c09ed98fa256b2c9386b696e7f959c92d0565f100d",
+      "source_git_blob_sha": "2f07b7733bf4e347a7fdafcd949b1f724a821d33",
+      "source_git_mode": "100644",
+      "bytes": 3284
+    },
+    {
+      "source_path": "skills/research-summarizer/references/summary-templates.md",
+      "sha256": "fb33626a2352325c4b03ef41f103952cb2c5ebc9802a8e4f543f56bac2bb927d",
+      "source_git_blob_sha": "e2205dba891dce3f786467cf996846772f4a937d",
+      "source_git_mode": "100644",
+      "bytes": 4129
+    },
+    {
+      "source_path": "skills/research-summarizer/scripts/extract_citations.py",
+      "sha256": "4a6c28af504ac8ceaf9b21acf58836d152c199057bc94645caa1f5911a51cf20",
+      "source_git_blob_sha": "ee4de0dd9883099db933e32689aa060093414e15",
+      "source_git_mode": "100644",
+      "bytes": 9704
+    },
+    {
+      "source_path": "skills/research-summarizer/scripts/format_summary.py",
+      "sha256": "a50533a8adbf8732eb8f5c98f05e6b49a3fab9448692d43445fcc4adc4622144",
+      "source_git_blob_sha": "8640a93c9ef2b8bf932550e5188b972494f7641e",
+      "source_git_mode": "100644",
+      "bytes": 10834
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

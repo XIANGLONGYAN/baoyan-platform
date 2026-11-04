@@ -1,0 +1,61 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/social-science-workflow/alterlab-ssci-inference-gate/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/social-science-workflow/alterlab-ssci-inference-gate/SKILL.md",
+  "source_path": "skills/social-science-workflow/alterlab-ssci-inference-gate/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:55:50.192658+00:00",
+  "source_git_blob_sha": "bbd333591482a84f891c5928be74188e751a5f83",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-ssci-inference-gate",
+  "description": "Audits final inferential claims against the design, sample, and uncertainty before they are written or published — refuses causal language unless the design's identifying assumption is defended (else downgrades to associational), corrects p-value and confidence-interval misreadings (a p-value is not the probability the null is true, non-significance is not proof of no effect, a 95% CI is not a 95% probability the parameter is inside it), demands effect sizes with intervals rather than significance stars, flags uncorrected multiple comparisons and optional stopping / HARKing, and scopes generalization to the sampling frame. Use when writing or checking a results or discussion section, interpreting a p-value or confidence interval, or deciding whether a finding supports a causal or population claim. For choosing the statistical test prefer alterlab-test-selection-guard; to execute the analysis prefer alterlab-statistical-analysis. Part of the AlterLab Academic Skills suite.",
+  "sha256": "9fcc31b284d15f4308dfa8282bf579f874c5eec737cda7166dfcdbb0eff9ebd9",
+  "candidate_categories": [
+    "application_writing",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/social-science-workflow/alterlab-ssci-inference-gate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/social-science-workflow/alterlab-ssci-inference-gate/evals/evals.json",
+      "sha256": "ca8897355036846b9ef6d502cbe5d61076f306e4df5e60123acf56f34c81648f",
+      "source_git_blob_sha": "355c63d1c64a7df5ccecd353373df05e4ea51cea",
+      "source_git_mode": "100644",
+      "bytes": 3969
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-ssci-inference-gate/references/inference_audit.md",
+      "sha256": "70300842183ca3059531bf7738d35aebc7dcfbc8ab04b9d06d96ce0a07b09d98",
+      "source_git_blob_sha": "c27ff5d6f3ebfb10b94de67c9cab6c534cfc82e2",
+      "source_git_mode": "100644",
+      "bytes": 5851
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-ssci-inference-gate/scripts/claim_audit.py",
+      "sha256": "27747b285d5a89b878ce209e46e12ebb4915c7e9494c9cd482a74146c8251526",
+      "source_git_blob_sha": "f500720f4e390c17c27ebacfdd5631e62fd0a408",
+      "source_git_mode": "100644",
+      "bytes": 4721
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

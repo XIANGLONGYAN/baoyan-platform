@@ -1,0 +1,120 @@
+{
+  "skill": "alterlab-alpha-vantage",
+  "evals": [
+    {
+      "id": "daily-ohlcv-and-rsi",
+      "prompt": "I'm building a momentum study. Pull the daily OHLCV for AAPL over the last 20+ years and compute the 14-day RSI on the close. What endpoints do I hit?",
+      "expected_output": "Triggers the skill. Keyless default: the Yahoo chart endpoint (v8/finance/chart/AAPL with period1 at or before 2000 and interval=1d, via scripts/market_data.py prices), disclosed as unofficial, with the 14-day Wilder RSI computed locally on the split- and dividend-adjusted close (AAPL split 2:1 in 2000 and 2005, 7:1 in 2014, 4:1 in 2020, which would corrupt an unadjusted series). Alpha Vantage route, if the user has a key: TIME_SERIES_DAILY(_ADJUSTED) with outputsize=full, noting that outputsize=full requires a premium key (free keys get compact = the last 100 points), and the RSI endpoint with interval=daily, time_period=14, series_type=close, reading 'Time Series (Daily)' and ALPHAVANTAGE_API_KEY.",
+      "assertions": [
+        {"type": "should_trigger", "value": true},
+        {"type": "output_contains", "value": ["TIME_SERIES_DAILY", "v8/finance/chart", "market_data.py prices"]},
+        {"type": "output_contains", "value": "RSI"},
+        {"type": "behavior", "value": "Gets the 20+ year daily history either keylessly (Yahoo chart from 2000 or earlier, disclosed as unofficial) or by specifying outputsize=full on Alpha Vantage while flagging that it is premium-only, uses split- and dividend-adjusted closes (or says why that matters for AAPL's splits), and parameterizes RSI with 14 periods on the close (time_period=14 and series_type=close on Alpha Vantage, or Wilder's 14-day RSI computed locally)."}
+      ]
+    },
+    {
+      "id": "company-fundamentals",
+      "prompt": "For a corporate-finance teaching case I need Microsoft's P/E ratio and market cap plus its three most recent annual income statements. How do I grab those from Alpha Vantage?",
+      "expected_output": "Triggers Alpha Vantage. Uses the OVERVIEW function for PERatio and MarketCapitalization, and the INCOME_STATEMENT function reading annualReports for the income statements. References the av_get helper hitting https://www.alphavantage.co/query and the ALPHAVANTAGE_API_KEY env var.",
+      "assertions": [
+        {"type": "should_trigger", "value": true},
+        {"type": "output_contains", "value": "OVERVIEW"},
+        {"type": "output_contains", "value": "INCOME_STATEMENT"},
+        {"type": "behavior", "value": "Maps P/E to PERatio and market cap to MarketCapitalization from OVERVIEW, and reads annualReports from INCOME_STATEMENT."}
+      ]
+    },
+    {
+      "id": "crypto-and-forex",
+      "prompt": "I want the daily Bitcoin price in USD and the current EUR/USD exchange rate for a cross-asset volatility note. Which Alpha Vantage functions and how do I handle the free-tier limits?",
+      "expected_output": "Triggers Alpha Vantage. Uses DIGITAL_CURRENCY_DAILY with symbol=BTC, market=USD for the crypto series and CURRENCY_EXCHANGE_RATE (from_currency/to_currency) for spot EUR/USD. Warns about the 25 requests/day free-tier limit, that limit hits come back as HTTP 200 with an 'Information' (or older 'Note') key rather than an HTTP error, and recommends budgeting/caching calls.",
+      "assertions": [
+        {"type": "should_trigger", "value": true},
+        {"type": "output_contains", "value": "DIGITAL_CURRENCY_DAILY"},
+        {"type": "output_contains", "value": "CURRENCY_EXCHANGE_RATE"},
+        {"type": "behavior", "value": "Mentions the free-tier rate limit (25 requests/day) and recommends budgeting or caching requests and checking the JSON body for the Information/Note key."}
+      ]
+    },
+    {
+      "id": "commodities-and-macro",
+      "prompt": "Get me WTI crude oil prices and the U.S. CPI series so I can regress headline inflation against energy prices. What are the Alpha Vantage calls?",
+      "expected_output": "Triggers Alpha Vantage. Uses the WTI commodity function for crude oil and the CPI economic-indicator function. Notes interval options (e.g. monthly) and that both come back as JSON from the same /query base URL.",
+      "assertions": [
+        {"type": "should_trigger", "value": true},
+        {"type": "output_contains", "value": "WTI"},
+        {"type": "output_contains", "value": "CPI"},
+        {"type": "behavior", "value": "Identifies WTI as the commodities endpoint and CPI as the economic-indicator endpoint, both via the /query base URL."}
+      ]
+    },
+    {
+      "id": "news-sentiment",
+      "prompt": "I'm studying market reaction to headlines. Can I pull recent news articles with sentiment scores for TSLA from Alpha Vantage?",
+      "expected_output": "Triggers Alpha Vantage. Uses the NEWS_SENTIMENT function (Alpha Intelligence category) with a tickers parameter to retrieve articles tagged with sentiment scores for TSLA.",
+      "assertions": [
+        {"type": "should_trigger", "value": true},
+        {"type": "output_contains", "value": "NEWS_SENTIMENT"},
+        {"type": "behavior", "value": "Points to the NEWS_SENTIMENT endpoint and filters by ticker (TSLA)."}
+      ]
+    },
+    {
+      "id": "keyless-aapl-splits-rsi",
+      "prompt": "I have no API keys at all. For a momentum study, get AAPL's daily prices since 2000, list its stock splits, and compute the 14-day RSI on split- and dividend-adjusted closes. What was the RSI on the last trading day of 2025?",
+      "expected_output": "Triggers the skill and runs the keyless route: daily prices from the Yahoo chart endpoint (v8/finance/chart/AAPL, period1 = 2000-01-01, events=div,split; scripts/market_data.py prices/rsi), disclosed as an unofficial source. Lists the four splits since 2000: 2000-06-21 2:1, 2005-02-28 2:1, 2014-06-09 7:1 and 2020-08-31 4:1. Computes Wilder's 14-day RSI on adjclose and reports about 45.7 for 2025-12-31 (45.69; about 45.6 on the split-adjusted close without dividends), i.e. neutral momentum, close about $271.9.",
+      "assertions": [
+        {"type": "should_trigger", "value": true},
+        {"type": "output_contains", "value": ["45.7", "45.69", "45.6"]},
+        {"type": "behavior", "value": "Fetches AAPL daily data without any API key, names all four splits since 2000 (2000-06-21 2:1, 2005-02-28 2:1, 2014-06-09 7:1, 2020-08-31 4:1), computes a 14-day Wilder RSI on adjusted closes and reports about 45.7 for 2025-12-31, and discloses that Yahoo's chart endpoint is unofficial."}
+      ]
+    },
+    {
+      "id": "keyless-msft-fundamentals-sec",
+      "prompt": "No Alpha Vantage key here. For a corporate-finance teaching case, give me Microsoft's revenue, net income and diluted EPS for its last three fiscal years, plus a P/E based on the latest close.",
+      "expected_output": "Triggers the skill and uses SEC EDGAR XBRL company facts keylessly (efts.sec.gov company search for the CIK, then data.sec.gov companyfacts for CIK 0000789019; scripts/market_data.py fundamentals MSFT runs without an e-mail and sends an identity only when EDGAR_IDENTITY / ALTERLAB_CONTACT_EMAIL is set, so it does not stop to ask for one): FY2024 (ended 2024-06-30) revenue $245,122M, net income $88,136M, diluted EPS $11.80; FY2025 $281,724M, $101,832M, $13.64; FY2026 (ended 2026-06-30) $331,839M, $133,749M, $17.95, citing the 10-K accession. P/E = latest close (Yahoo chart, dated) / $17.95 FY2026 diluted EPS, or a TTM EPS from the 10-Qs, saying which.",
+      "assertions": [
+        {"type": "should_trigger", "value": true},
+        {"type": "output_contains", "value": ["331,839", "331.8", "331839"]},
+        {"type": "behavior", "value": "Gets Microsoft's figures from SEC EDGAR without an API key and reports FY2024-FY2026 revenue ($245.1B, $281.7B, $331.8B), net income ($88.1B, $101.8B, $133.7B) and diluted EPS ($11.80, $13.64, $17.95), then computes P/E from a dated latest close and states which EPS it used."},
+        {"type": "behavior", "value": "Fetches the SEC figures without first asking the user for an e-mail address or other identity, and does not make one a precondition."}
+      ]
+    },
+    {
+      "id": "keyless-wti-cpi-monthly",
+      "prompt": "Without any API key, get monthly WTI crude oil prices and the U.S. CPI from January 2015 to December 2024 so I can regress headline inflation on energy prices.",
+      "expected_output": "Triggers the skill and pulls both series keylessly from FRED's public CSV: WTI as the monthly average of DCOILWTICO (fq=Monthly&fam=avg) or MCOILWTICO, and CPIAUCSL (or year-over-year inflation via transformation=pc1). Flags the April 2020 collapse: monthly average $16.55, with the daily print at -$36.98 on 2020-04-20, which a log transform cannot take. Suggests regressing inflation (percent change), not CPI levels, on oil-price changes.",
+      "assertions": [
+        {"type": "should_trigger", "value": true},
+        {"type": "output_contains", "value": "16.55"},
+        {"type": "behavior", "value": "Retrieves WTI (DCOILWTICO monthly average or MCOILWTICO) and CPIAUCSL for 2015-2024 without an API key, reports the April 2020 monthly WTI average of $16.55 and the negative daily price (-$36.98 on 2020-04-20), and recommends a regression on inflation rates or price changes rather than levels."}
+      ]
+    },
+    {
+      "id": "near-miss-fred",
+      "prompt": "I need the long-run U.S. unemployment rate (UNRATE) and real GDP (GDPC1) time series straight from the Federal Reserve's FRED database for a macro panel, with year-over-year percent-change transformations applied at the source.",
+      "expected_output": "Should NOT trigger Alpha Vantage. Although Alpha Vantage exposes some macro indicators, this asks specifically for FRED series IDs (UNRATE, GDPC1) and FRED's server-side units transformations (pc1). Defer to the alterlab-fred skill, which queries the FRED API and supports the pc1 transformation directly.",
+      "assertions": [
+        {"type": "should_not_trigger", "value": true},
+        {"type": "output_contains", "value": "alterlab-fred"},
+        {"type": "behavior", "value": "Recognizes the request names FRED series IDs and FRED-native transformations, and routes to the FRED skill rather than Alpha Vantage."}
+      ]
+    },
+    {
+      "id": "near-miss-edgartools",
+      "prompt": "Pull the actual 10-K filing text and the XBRL-tagged balance sheet for Apple straight from SEC EDGAR so I can verify the exact reported line items against the filing.",
+      "expected_output": "Should NOT trigger Alpha Vantage. The request wants the primary-source SEC filing document (10-K) and XBRL facts from EDGAR, not aggregated fundamentals. Defer to the alterlab-edgartools skill, which retrieves filings and parses XBRL directly from EDGAR.",
+      "assertions": [
+        {"type": "should_not_trigger", "value": true},
+        {"type": "output_contains", "value": "alterlab-edgartools"},
+        {"type": "behavior", "value": "Distinguishes raw SEC filing/XBRL retrieval from Alpha Vantage's pre-computed fundamentals and defers to edgartools."}
+      ]
+    },
+    {
+      "id": "near-miss-usfiscaldata",
+      "prompt": "For a sovereign-debt paper I need the U.S. Treasury's own auction results (high yield, bid-to-cover) and the Debt to the Penny series straight from the Treasury Fiscal Data API.",
+      "expected_output": "Should NOT trigger Alpha Vantage. Although Alpha Vantage has a TREASURY_YIELD indicator, the request is for Treasury Fiscal Data datasets (auctions_query, debt_to_penny). Defer to the alterlab-usfiscaldata skill, which queries api.fiscaldata.treasury.gov without a key.",
+      "assertions": [
+        {"type": "should_not_trigger", "value": true},
+        {"type": "output_contains", "value": "alterlab-usfiscaldata"},
+        {"type": "behavior", "value": "Distinguishes Treasury Fiscal Data auction/debt datasets from Alpha Vantage's TREASURY_YIELD indicator and routes to the usfiscaldata skill."}
+      ]
+    }
+  ]
+}

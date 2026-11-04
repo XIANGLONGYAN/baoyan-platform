@@ -1,0 +1,125 @@
+{
+  "id": "ellmos-ai/skills@65b7592fdaaef5eaec42e71e893f5259778f730f:skills/dev/community-outreach/SKILL.md",
+  "repository": "ellmos-ai/skills",
+  "source_url": "https://github.com/ellmos-ai/skills/blob/65b7592fdaaef5eaec42e71e893f5259778f730f/skills/dev/community-outreach/SKILL.md",
+  "source_path": "skills/dev/community-outreach/SKILL.md",
+  "source_commit": "65b7592fdaaef5eaec42e71e893f5259778f730f",
+  "retrieved_at": "2026-11-04T15:52:36.782588+00:00",
+  "source_git_blob_sha": "0ccabaa765a093d5294608a0dccd7062d3385dac",
+  "source_git_mode": "100644",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-1:decision:weighted decision matrix"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/dev/community-outreach/tests/test_runtime_projection.py",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "community-outreach",
+  "description": "Systemneutrale Automatisierung für lösungsorientierten Community Outreach und Repo-Recommender in Foren, Reddit und Plattformen nach dem Human-in-the-Loop-Prinzip (EU AI Act konform).",
+  "sha256": "608ed3bc7e3aa530b76c3c902a5e3975137699d206a4e48267d0fbfa5e6246d0",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ellmos-ai/skills/65b7592fdaae/skills/dev/community-outreach/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/dev/community-outreach/SKILL.en.md",
+      "sha256": "9b775fcf8ed93396678c20d7dd61edee36a5e390bb6d5f50bfa1622a001cb7c4",
+      "source_git_blob_sha": "9262e8b82dc3e8e249a5622ae93eaae4a83ad27c",
+      "source_git_mode": "100644",
+      "bytes": 4443
+    },
+    {
+      "source_path": "skills/dev/community-outreach/banner.png",
+      "sha256": "3d9ca2770d23a3650871265d36a434355e3af5fbcad84e78000f8e846e51c6df",
+      "source_git_blob_sha": "ed1925569e8f7d24205c9a6e3e164513ea46188f",
+      "source_git_mode": "100644",
+      "bytes": 200186
+    },
+    {
+      "source_path": "skills/dev/community-outreach/config.example.json",
+      "sha256": "9adfbf7f9f49cfb0cdc06525a1eebfd07e864e102de8403f76929e8058043c75",
+      "source_git_blob_sha": "ca91203f10bfe54b67ee5ca5f7a49b1360d0fa41",
+      "source_git_mode": "100644",
+      "bytes": 812
+    },
+    {
+      "source_path": "skills/dev/community-outreach/references/runtime-readme.md",
+      "sha256": "4ff71176dd54835d68eaa158c3003719270a844110e5bfe6d7e4ed9c31e0fede",
+      "source_git_blob_sha": "e3dfc737ead6a95543f9cd7436ccf1c4fd26dbbb",
+      "source_git_mode": "100644",
+      "bytes": 4564
+    },
+    {
+      "source_path": "skills/dev/community-outreach/references/scheduler_prompts.md",
+      "sha256": "bccb9ec6439fd5fb5cc389147050d86ad06bb97963d2babeccafbcc96ce57b4a",
+      "source_git_blob_sha": "223005ace3ba183982de5feb2ac85ac1f86badd1",
+      "source_git_mode": "100644",
+      "bytes": 3344
+    },
+    {
+      "source_path": "skills/dev/community-outreach/scripts/deploy_runtime.py",
+      "sha256": "6ecb6ae157cb16ec43919d2b090dc367500cb8579c8909e5cbc94a820ed32bb7",
+      "source_git_blob_sha": "5b97f69a488fbd83800562ae74ef55630f70b6ad",
+      "source_git_mode": "100644",
+      "bytes": 3583
+    },
+    {
+      "source_path": "skills/dev/community-outreach/scripts/githubbot_bridge.py",
+      "sha256": "7767d16bfc13e7ddc6d511015ba0a150fe909011b34cdbcfaf4a11583701a172",
+      "source_git_blob_sha": "e6330c20237acce466552902002217777590ca20",
+      "source_git_mode": "100644",
+      "bytes": 41366
+    },
+    {
+      "source_path": "skills/dev/community-outreach/scripts/init_outreach_workspace.py",
+      "sha256": "e4d87ccdc75bc1e56230f8356a15bd9e607a566e2b1e695c62ffdddfb637b305",
+      "source_git_blob_sha": "9448fa084c71095e19f0edf5ec893ba63ba5b5c8",
+      "source_git_mode": "100644",
+      "bytes": 5645
+    },
+    {
+      "source_path": "skills/dev/community-outreach/scripts/outreach_engine.py",
+      "sha256": "bb744e291e417fce1ba8bce7e0cb4baa306da04638fa5f3d24bd74e3c0c34bbd",
+      "source_git_blob_sha": "6bcca159a9026212d753b92b733d246a63daf4d2",
+      "source_git_mode": "100644",
+      "bytes": 52299
+    },
+    {
+      "source_path": "skills/dev/community-outreach/scripts/outreach_runner.py",
+      "sha256": "209ba5f28628042957095ef21a91d0aebc8abba56ebb48b99a28ca26ac0e9bf9",
+      "source_git_blob_sha": "3e894c5fe9fda6ac930d0c14083c5c66a26f2a07",
+      "source_git_mode": "100644",
+      "bytes": 256
+    },
+    {
+      "source_path": "skills/dev/community-outreach/scripts/setup_scheduler.py",
+      "sha256": "3976e5d4d8c0da761d01b7e66a4a9cbd1f30a9d10933b3ad8bff7625410a13c5",
+      "source_git_blob_sha": "3c1febe0705ca3315a47a55b2c541981eef5d100",
+      "source_git_mode": "100644",
+      "bytes": 5283
+    },
+    {
+      "source_path": "skills/dev/community-outreach/tests/test_community_outreach.py",
+      "sha256": "eb6bc10abc1a5aaf66fdb7e26435da08d569be0963626acbbd315ec92a344b53",
+      "source_git_blob_sha": "8ec813251d3aee420c4c74759ee979ebd8aa6fcc",
+      "source_git_mode": "100644",
+      "bytes": 72090
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

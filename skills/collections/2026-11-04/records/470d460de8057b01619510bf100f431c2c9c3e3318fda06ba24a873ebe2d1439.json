@@ -1,0 +1,91 @@
+{
+  "id": "zhubowen-bot/Guncat-Work-for-hmos@c8d772bd634735f3db966367094599332259bfc4:entry/src/main/resources/rawfile/skills/docx/SKILL.md",
+  "repository": "zhubowen-bot/Guncat-Work-for-hmos",
+  "source_url": "https://github.com/zhubowen-bot/Guncat-Work-for-hmos/blob/c8d772bd634735f3db966367094599332259bfc4/entry/src/main/resources/rawfile/skills/docx/SKILL.md",
+  "source_path": "entry/src/main/resources/rawfile/skills/docx/SKILL.md",
+  "source_commit": "c8d772bd634735f3db966367094599332259bfc4",
+  "retrieved_at": "2026-11-04T18:12:32.988123+00:00",
+  "source_git_blob_sha": "584b49140f74c6183d5f33bb0760ff73fd4a744d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "entry/src/main/resources/rawfile/skills/docx/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "entry/src/main/resources/rawfile/skills/docx/src",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "docx",
+  "description": "用 Doc JSON 制作与编辑 Word 文档（write_docx / read_docx / edit_docx）。V3：全量加载所有 reference、新建前 ask_user_question 前置提问、强制 docx_qa_report.md 自检报告。",
+  "sha256": "534caac7846ce58c538062cd0eadbbef56b4a6afb95573062a0d4194d27a03a2",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "entry/src/main/resources/rawfile/skills/docx/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zhubowen-bot/Guncat-Work-for-hmos/c8d772bd6347/entry/src/main/resources/rawfile/skills/docx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/docx/reference/chatgpt-design-presets.md",
+      "sha256": "9b67eed9608aaf929fc986b74eee0f91f7a78cef2c056e5d3a8ea120edc34077",
+      "source_git_blob_sha": "ed1c3292a534b746172f798ff55bc05ddb77ea9a",
+      "source_git_mode": "100644",
+      "bytes": 3881
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/docx/reference/design-guide.md",
+      "sha256": "fb4c74c54d28aec9aa09a9a11e165b8a817b395b25203031cdf3c9e1e463d43e",
+      "source_git_blob_sha": "24914852494fd0521f67126e6a5b1e48529b77b4",
+      "source_git_mode": "100644",
+      "bytes": 10763
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/docx/reference/doc-dsl.md",
+      "sha256": "7e47395cc6117737f5f8ff17d0662cda566b2a98735d2bce6a4b003a547d0f29",
+      "source_git_blob_sha": "c12df0e8f0431e3826b2a939153116bec0b61cac",
+      "source_git_mode": "100644",
+      "bytes": 7928
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/docx/reference/document-blueprints.md",
+      "sha256": "2fa3bfeb7d4f0c35023eb3682850836eead14be63c04d1169986d01a2917c0e9",
+      "source_git_blob_sha": "6806f23e6f7baf7856a320a7eb205c9357607cb9",
+      "source_git_mode": "100644",
+      "bytes": 7401
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/docx/reference/professional-docs.md",
+      "sha256": "45a98c56bffced68f82b41c49931440d3aa46fd0dfb83349df6ad52f27228ff1",
+      "source_git_blob_sha": "fabdc67515450cb64f6f48d628046a1480aeac71",
+      "source_git_mode": "100644",
+      "bytes": 12672
+    },
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/docx/reference/troubleshooting.md",
+      "sha256": "818a6f09adf54db2f127359a55bced293c432172b23ef0913016b7581407c5d0",
+      "source_git_blob_sha": "4273cd0853adb4f5dd87d3663c6761f68123a604",
+      "source_git_mode": "100644",
+      "bytes": 4484
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

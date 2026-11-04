@@ -1,0 +1,88 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-gene-db/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-gene-db/SKILL.md",
+  "source_path": "skills/databases/alterlab-gene-db/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:43:27.897506+00:00",
+  "source_git_blob_sha": "d0a1bbd1d5be377872923cfb6a60567f61f1ee6c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-gene-db",
+  "description": "Query NCBI Gene via the E-utilities and Datasets APIs, searching by gene symbol or Gene ID and retrieving gene information (RefSeqs, GO terms, genomic locations, associated phenotypes) including batch lookups. Use when resolving gene symbols to IDs, annotating gene lists, or pulling functional and positional gene metadata for downstream analysis. Part of the AlterLab Academic Skills suite.",
+  "sha256": "220b173880d700bc1666003ea394b286371d0619859ab059d94b42b4aaab933d",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-gene-db/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-gene-db/evals/evals.json",
+      "sha256": "6a7fd5caa07e7c6f6a99952fb4ccce34aa9dd855899569455d7b85ec9dd4e3f5",
+      "source_git_blob_sha": "3fd3403ec531edd357a5b2edc3925390e12e1921",
+      "source_git_mode": "100644",
+      "bytes": 5599
+    },
+    {
+      "source_path": "skills/databases/alterlab-gene-db/evals/fixtures/screen_hits_panel.txt",
+      "sha256": "2be9fb935141f0c13fe56810423c65d85087f5a3d4eb5640b2169355f8c1af29",
+      "source_git_blob_sha": "b525149012b30057aa3ea8f919f3f0ac58fff8b9",
+      "source_git_mode": "100644",
+      "bytes": 234
+    },
+    {
+      "source_path": "skills/databases/alterlab-gene-db/references/api_reference.md",
+      "sha256": "24faab7fd051671f605896511ea717aebf3e8aceaf34ba51be645f12eb085564",
+      "source_git_blob_sha": "cebfa7962dd2c41d340f2923477cb726e24c6c8f",
+      "source_git_mode": "100644",
+      "bytes": 10474
+    },
+    {
+      "source_path": "skills/databases/alterlab-gene-db/references/common_workflows.md",
+      "sha256": "677bec7d5ff47ff6e41616f9124574cc30dda203b1e58ff8f80ed5cae6dd5a10",
+      "source_git_blob_sha": "ea1731dae48a675f8d26e313a53813dc656747c0",
+      "source_git_mode": "100644",
+      "bytes": 10485
+    },
+    {
+      "source_path": "skills/databases/alterlab-gene-db/scripts/batch_gene_lookup.py",
+      "sha256": "d5418723b1f944780c245ae1478fb7aeb66b8fe0ec8c3310dbc9ddbedb701250",
+      "source_git_blob_sha": "7b1dbee632097b4d6db21b2c673696df1fcf0af8",
+      "source_git_mode": "100644",
+      "bytes": 10599
+    },
+    {
+      "source_path": "skills/databases/alterlab-gene-db/scripts/fetch_gene_data.py",
+      "sha256": "404aaa6e20c91548477ec7323ccdb8f963f8ee49c4aeb0cfcc8c0f04b9003fb9",
+      "source_git_blob_sha": "1e3c146e11f57215c3030daaa0e9eb1db525fb85",
+      "source_git_mode": "100644",
+      "bytes": 10098
+    },
+    {
+      "source_path": "skills/databases/alterlab-gene-db/scripts/query_gene.py",
+      "sha256": "a9e55493747403bd9e71f49571009b13f1c78ff017797df93f9b6cf6e779b1c2",
+      "source_git_blob_sha": "0d05a262d1c9b6ae914febba034b0869cc2ee729",
+      "source_git_mode": "100644",
+      "bytes": 7734
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

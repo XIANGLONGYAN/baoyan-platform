@@ -1,0 +1,80 @@
+{
+  "id": "Varnan-Tech/opendirectory@caac7cda5621e289591e4e74b400e66ac72ad25b:skills/podcast-transcript-fetcher/SKILL.md",
+  "repository": "Varnan-Tech/opendirectory",
+  "source_url": "https://github.com/Varnan-Tech/opendirectory/blob/caac7cda5621e289591e4e74b400e66ac72ad25b/skills/podcast-transcript-fetcher/SKILL.md",
+  "source_path": "skills/podcast-transcript-fetcher/SKILL.md",
+  "source_commit": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+  "retrieved_at": "2026-11-04T18:31:13.947571+00:00",
+  "source_git_blob_sha": "9277e6c87f23deacef77c137fac622df6ed86cef",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 691,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "podcast-transcript-fetcher",
+  "description": "Use when fetching, searching, or analyzing transcripts from Lenny's Podcast, Dwarkesh Podcast, Cheeky Pint, 20VC, or A16z Podcast. Tier 2 (RSS+Groq Whisper) is the recommended approach -- fast, free, and most reliable. Also use when asked to \"get transcript\", \"find episode\", \"summarize podcast\", or \"search podcast content\". Do not use for general web scraping or non-podcast audio transcription.",
+  "sha256": "52d483921bee07f8020bf5ceab4f99e83c75203072ae0f400fdaee74ea5fbaf2",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Varnan-Tech/opendirectory/caac7cda5621/skills/podcast-transcript-fetcher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/podcast-transcript-fetcher/.env.example",
+      "sha256": "039b0ff98b60e1916fde036487bf40071e68baf7c78d6ffe3264fb8af9b736fd",
+      "source_git_blob_sha": "96d9b812f20ade054d104919630652b7ada8fbaf",
+      "source_git_mode": "100644",
+      "bytes": 456
+    },
+    {
+      "source_path": "skills/podcast-transcript-fetcher/README.md",
+      "sha256": "efd7dd0c973cae3f4f38574a7bca1ba7a0ed91e3af10861e13610f94627d8189",
+      "source_git_blob_sha": "d40de53f5cab212d89869a0c6408c45c78d2520d",
+      "source_git_mode": "100644",
+      "bytes": 7750
+    },
+    {
+      "source_path": "skills/podcast-transcript-fetcher/package.json",
+      "sha256": "23e7ce14d51282f9eae2e15725053a5c5b871673ad460e5a8d6f4895339c982e",
+      "source_git_blob_sha": "7adc8290664089e666188a30828a74b670a5f62d",
+      "source_git_mode": "100644",
+      "bytes": 248
+    },
+    {
+      "source_path": "skills/podcast-transcript-fetcher/references/podcasts.md",
+      "sha256": "d2d19eb0887d03c009ad89b307ad758b0b6b5314b7ef03f4881e4d5a7ab2af58",
+      "source_git_blob_sha": "5b5449d2a83718f5928b393c3c5f05457eda5ea2",
+      "source_git_mode": "100644",
+      "bytes": 5721
+    },
+    {
+      "source_path": "skills/podcast-transcript-fetcher/scripts/get_transcript.py",
+      "sha256": "b91c87c82a6b58927203f31341cdb51c830e1d0d1249c622522773acc7a49f94",
+      "source_git_blob_sha": "21a69dcf913fd92f17a227727479e924da99d73c",
+      "source_git_mode": "100644",
+      "bytes": 53795
+    },
+    {
+      "source_path": "skills/podcast-transcript-fetcher/scripts/podcasts.json",
+      "sha256": "9ea1f7a33ab67b8b29e0b1a55e09c3b80b3b2bf64be1019c91b74ed1e5eaa47d",
+      "source_git_blob_sha": "6de7e2bffb6de423b0eb92a2c5554500b4f7cb3f",
+      "source_git_mode": "100644",
+      "bytes": 5097
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

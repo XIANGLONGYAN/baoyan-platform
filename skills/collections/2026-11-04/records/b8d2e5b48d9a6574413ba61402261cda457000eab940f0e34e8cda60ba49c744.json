@@ -1,0 +1,115 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/visualization/alterlab-figure-qa/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/visualization/alterlab-figure-qa/SKILL.md",
+  "source_path": "skills/visualization/alterlab-figure-qa/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:58:28.343668+00:00",
+  "source_git_blob_sha": "9e71175b5b528375bb68e8ec660582afeb258a95",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-figure-qa",
+  "description": "Verify publication figures with a render-then-check QA pass — data-fidelity against every underlying row, axis/label floor-and-ceiling legibility, bounding-box collision detection for overlapping text/markers, and 300-dpi print-readiness. Use when proofing or auditing a finished figure for correctness and print quality, catching mislabeled or overlapping elements, or confirming a plot faithfully represents its data before submission. For CREATING the plot prefer alterlab-matplotlib (or alterlab-seaborn / alterlab-plotly); for multi-panel publication layout prefer alterlab-scientific-viz; for schematic diagrams prefer alterlab-scientific-schematics. Part of the AlterLab Academic Skills suite.",
+  "sha256": "a2ed83bec20df5e816e270801e0439f535fcb916e3e90fc52549368f71205a5d",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/visualization/alterlab-figure-qa/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/evals/evals.json",
+      "sha256": "e03a066df0dbd22795e6ef63dc8a6af88682f4e53ce3ba9f1c1519cbac24bf04",
+      "source_git_blob_sha": "d7c2f66b56141fdf2778989c1971e5f1699bf6c2",
+      "source_git_mode": "100644",
+      "bytes": 4480
+    },
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/evals/fixtures/fidelity/fig4b_viability.png",
+      "sha256": "799ee8cf80fecffeaae6c96d1910beea314760f2511eddccbb89703e504445db",
+      "source_git_blob_sha": "fa754e3cc1d969b4e2a1afbb62f6e21ff833cda6",
+      "source_git_mode": "100644",
+      "bytes": 62160
+    },
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/evals/fixtures/fidelity/plot_viability.py",
+      "sha256": "168584c71c49301ca5e38c4173b5fe74313e0bdbf2cd72a27b9ad30b8dff3a0b",
+      "source_git_blob_sha": "2581e7355ceda505e73c6a0284cfde43ce9c2819",
+      "source_git_mode": "100644",
+      "bytes": 965
+    },
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/evals/fixtures/fidelity/viability_timecourse.csv",
+      "sha256": "e57a3795e8517b8c57abeecff60c11878fd762e3a24d636174b2461d89fc0e76",
+      "source_git_blob_sha": "f607449a0baf3d4eacaa1e43e9641f3df33a2c07",
+      "source_git_mode": "100644",
+      "bytes": 828
+    },
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/evals/fixtures/overlap/fig_sites.png",
+      "sha256": "644aef33cd7cb6e96f627efa02d0bf87e99bf23c51a45cbf01a7e10133d7bb2a",
+      "source_git_blob_sha": "6314ca2e4a7abee9d24ae0f994b3dd4afcd4081d",
+      "source_git_mode": "100644",
+      "bytes": 84172
+    },
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/evals/fixtures/overlap/plot_sites.py",
+      "sha256": "8256e25534e87470cc9fb9b12f50c5f4adb509801ab4517f93727d916276bb1a",
+      "source_git_blob_sha": "a2a46823794bf46ce9c1e2672e630288007950f7",
+      "source_git_mode": "100644",
+      "bytes": 830
+    },
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/evals/fixtures/overlap/site_richness.csv",
+      "sha256": "9f37f0492b29d97bbfefc7e9dfb38228d1ece5441383908a94d633739e0391b8",
+      "source_git_blob_sha": "9839a5aa180606bedba3b8b96e78747905365610",
+      "source_git_mode": "100644",
+      "bytes": 379
+    },
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/evals/fixtures/proof/fig2_growth.png",
+      "sha256": "3f385f00eb5774a0b2d3d72a4866845df4482946f042e2285c10c6186671749b",
+      "source_git_blob_sha": "f200ed78d73c3774069f732c608bcab5487466eb",
+      "source_git_mode": "100644",
+      "bytes": 34240
+    },
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/evals/fixtures/proof/growth_curves.csv",
+      "sha256": "8622cfd9927cf07418c5a6d2d50f71a45ee0564acd2ac9d4f71bd0e86eea2f50",
+      "source_git_blob_sha": "fb9c9fb2f54fa9e07563ff6865c825fc929425b3",
+      "source_git_mode": "100644",
+      "bytes": 888
+    },
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/evals/fixtures/proof/make_fig2.py",
+      "sha256": "fd5b1443bccbf977e459f30dbb0aba41fb84a2284ddd3a057dce280c714706a9",
+      "source_git_blob_sha": "3d3782bc615689778028f66f96464e31dff96593",
+      "source_git_mode": "100644",
+      "bytes": 766
+    },
+    {
+      "source_path": "skills/visualization/alterlab-figure-qa/references/figure_qa_checklist.md",
+      "sha256": "1dddb7385377fceb439c1af1e849429029b084fca1338040009c7e349401bd3d",
+      "source_git_blob_sha": "0bc2d1469183da2556ea3197504a2b0ecacb3807",
+      "source_git_mode": "100644",
+      "bytes": 3371
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

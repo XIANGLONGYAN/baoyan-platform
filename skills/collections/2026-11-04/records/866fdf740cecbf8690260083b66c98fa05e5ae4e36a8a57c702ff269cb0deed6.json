@@ -1,0 +1,45 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/doordash/doordash-allergy-shield/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/doordash/doordash-allergy-shield/SKILL.md",
+  "source_path": "cli-tool/components/skills/doordash/doordash-allergy-shield/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T17:21:16.265459+00:00",
+  "source_git_blob_sha": "a095ab398aa9d80fbb7358ca65693362a0cb7512",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "doordash-allergy-shield",
+  "description": "Persistent dietary safety layer for DoorDash CLI (dd-cli) ordering. Stores a personal/household dietary profile (allergens with severity tiers, diets, dislikes) that every cart is vetted against before checkout, with a deterministic tripwire — the vetting step saves the full cart contents to a vetted-cart dump, and a PreToolUse hook re-greps that dump against the anaphylaxis-severity allergen list before any checkout URL is allowed. Use when the user mentions allergies or dietary restrictions, when ordering food for someone with restrictions, or on every dd-cli cart flow while this skill is installed. A tripwire, not medical-grade — the human checkout page is the final check.",
+  "sha256": "2fc39d01e03cfa73a5e3b677bbe7404c0e2c01a792d35bbc2b64fe422b220fa2",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/doordash/doordash-allergy-shield/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/doordash/doordash-allergy-shield/references/allergen-synonyms.md",
+      "sha256": "519507236097cd7ebaf58d0be9657003027ecff0a0596451becae7b6286cafc3",
+      "source_git_blob_sha": "9d12f18ef678a70241ef7ce3755502e3f4728879",
+      "source_git_mode": "100644",
+      "bytes": 2444
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

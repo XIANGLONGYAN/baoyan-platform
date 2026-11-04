@@ -1,0 +1,76 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/literature-review/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/literature-review/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/literature-review/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:13:50.354587+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-review",
+  "description": "Conduct comprehensive, systematic literature reviews using multiple academic databases (PubMed, arXiv, bioRxiv, Semantic Scholar, etc.). This skill should be used when conducting systematic literature reviews, meta-analyses, research synthesis, or comprehensive literature searches across biomedical, scientific, and technical domains. Creates professionally formatted markdown documents and PDFs with verified citations in multiple citation styles (APA, Nature, Vancouver, etc.).",
+  "sha256": "ff93454cadefd7f8dbce72de67cea126e986a6eb87aadb027cfe4cfdf2e4e2d7",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/literature-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/literature-review/assets/review_template.md",
+      "sha256": "e9db0f8e00f894fc55c474ca0355a86fd72eb9bb5456e1253e740d3c06e74208"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/literature-review/references/citation_styles.md",
+      "sha256": "a62f97c9f1c50da0627033187da5632f9fec00679fc5e8c0e97b217210c0c79b"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/literature-review/references/database_strategies.md",
+      "sha256": "f86122ebcf3a2e918c93497ad182421d9a20b277e90b25a51731ef8b4ae9aa8b"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/literature-review/scripts/generate_pdf.py",
+      "sha256": "dd561948e30101cda0955762a38f463b4ac588b13082b5717b938c3c1d772da3"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/literature-review/scripts/search_databases.py",
+      "sha256": "4b572895633b765a0f0214ec455149dd6282c657f5659793213687003f3fa630"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/literature-review/scripts/verify_citations.py",
+      "sha256": "ab492d2670865cd3a632024121c7449bb7138dc1ca565fbd0c0e697635104d55"
+    }
+  ],
+  "source_git_blob_sha": "9a55eeace5286e5e58c26dc9d1092ef1edb3e7a1",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

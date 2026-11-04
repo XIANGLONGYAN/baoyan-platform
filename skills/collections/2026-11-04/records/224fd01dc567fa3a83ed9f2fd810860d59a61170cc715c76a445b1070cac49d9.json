@@ -1,0 +1,107 @@
+{
+  "id": "huang-sir1/radiology-skills@aaa0fe621c404d3146333e0e1a2a22ed51f415fe:radiology-skills/skills/radiology-search/SKILL.md",
+  "repository": "huang-sir1/radiology-skills",
+  "source_url": "https://github.com/huang-sir1/radiology-skills/blob/aaa0fe621c404d3146333e0e1a2a22ed51f415fe/radiology-skills/skills/radiology-search/SKILL.md",
+  "source_path": "radiology-skills/skills/radiology-search/SKILL.md",
+  "source_commit": "aaa0fe621c404d3146333e0e1a2a22ed51f415fe",
+  "retrieved_at": "2026-11-04T15:34:53.352346+00:00",
+  "source_git_blob_sha": "8410905093cd0796bfa0200cd54159330aa04a0a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1977,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "radiology-search",
+  "description": "Search/deduplicate imaging papers or datasets into reproducible corpora; not claim checks or review synthesis. CN: 文献检索、公共数据集",
+  "sha256": "12d5c595a25eca283266272f7b05c3fb30ce6ef8f72f9e9881af78e868906619",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "radiology-skills/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/huang-sir1/radiology-skills/aaa0fe621c40/radiology-skills/skills/radiology-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "radiology-skills/skills/radiology-search/README.md",
+      "sha256": "a34a023793ce90f9b171ba80be50c790f55f3d4486975492c0121e5c0b00e854",
+      "source_git_blob_sha": "5697068cba3fa0855f5248f9775d8cd1465eeb07",
+      "source_git_mode": "100644",
+      "bytes": 1775
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-search/agents/openai.yaml",
+      "sha256": "1c588d4f1cc84e35d3c951b40e53da6c667b40e2eba94f3a03d7198606fd534d",
+      "source_git_blob_sha": "fed2fdf2b20029707802c0b8419b4d2fa2c7d4b8",
+      "source_git_mode": "100644",
+      "bytes": 311
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-search/references/dataset-sources.md",
+      "sha256": "893cf23617f20c68520088e3e0513f49916abcc169db925fa07b1da8316211aa",
+      "source_git_blob_sha": "e370caca2c0f9226c9c06f4987491bebcca8c204",
+      "source_git_mode": "100644",
+      "bytes": 2060
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-search/references/literature-survey-workflow.md",
+      "sha256": "f4e34f67f9de95c2eea0f9bcb79e160cb568693ff62c9317bba5695f484f97d0",
+      "source_git_blob_sha": "e6a32f7cf9bf747b4334237afb3574341f008f7b",
+      "source_git_mode": "100644",
+      "bytes": 6701
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-search/references/living-literature-and-acquisition.md",
+      "sha256": "8d21bdeb4296d32c34a2eca1da24eaf2f3dc18ad3d6a951ddd0fe8b73e153b8e",
+      "source_git_blob_sha": "049f4b74d372cda54de5d7cb318254bb4f8924c0",
+      "source_git_mode": "100644",
+      "bytes": 2736
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-search/references/retrieval-run-receipt.md",
+      "sha256": "ab68a77e594950ecc21222a5bc8cf750a15e40ce88e4e4cb55c37c239471aa4a",
+      "source_git_blob_sha": "e6876ec9fbf50d2a96356a1cd1834523bca8b267",
+      "source_git_mode": "100644",
+      "bytes": 3688
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-search/references/source-tiers.md",
+      "sha256": "d4042c1c9e02cf69841f0f35c491487dd834d5ebb0019fdc081e1a12142e9511",
+      "source_git_blob_sha": "093468eabe0af5fea136bcec81da6f0e38f17a69",
+      "source_git_mode": "100644",
+      "bytes": 2908
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-search/scripts/validate_retrieval_run_receipt.py",
+      "sha256": "ebbcb53ea170e924f18cde907c61c65e9b958764023b470ab7bddc6e7c161925",
+      "source_git_blob_sha": "b7309a9b5461318081d946b73fbe45d7637931a3",
+      "source_git_mode": "100644",
+      "bytes": 12855
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-search/templates/retrieval-run-receipt.template.json",
+      "sha256": "2653419c655f2f287855585bba711a0d57e327cf9d60b20b42740b03eb058149",
+      "source_git_blob_sha": "bb83d161d5634d2c9346e27964bdcde99a6263e8",
+      "source_git_mode": "100644",
+      "bytes": 951
+    },
+    {
+      "source_path": "radiology-skills/skills/radiology-search/tests/test_retrieval_run_receipt.py",
+      "sha256": "515ca242af521b22dd4031b323ffa35f864f52baa148cb0e56973b1dbc7d07de",
+      "source_git_blob_sha": "cbc933736b2dbe1bbda2c37872ce910bf7cafc1b",
+      "source_git_mode": "100644",
+      "bytes": 5844
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

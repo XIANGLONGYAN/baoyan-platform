@@ -1,0 +1,53 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:coaching-session-summarizer/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/coaching-session-summarizer/SKILL.md",
+  "source_path": "coaching-session-summarizer/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:22:23.913869+00:00",
+  "source_git_blob_sha": "76181b82ea9a34c83437f1d7fe4f214935fb99f3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "coaching-session-summarizer",
+  "description": "This skill should be used to summarize coaching or therapy session transcripts after a Fathom/Granola sync. The agent analyzes the transcript itself (no API key, runs on the subscription) and appends key insights, decisions, action items, and trail connections. Supports quick extraction or deep analysis with cross-session pattern detection.",
+  "sha256": "540382f62300132e5648ee1270bfdfb94384c53a08a3b2acf10edde812cc1da5",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/coaching-session-summarizer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "coaching-session-summarizer/scripts/gather_context.py",
+      "sha256": "9dbdb1f2489e4db21d00182b2c1b4fa85826051b2a366c01d2e300b79e544804",
+      "source_git_blob_sha": "6ba9411e5a74567a2460b39cf08e375830d9138a",
+      "source_git_mode": "100644",
+      "bytes": 3427
+    },
+    {
+      "source_path": "coaching-session-summarizer/scripts/summarize_session.py",
+      "sha256": "2f9c34e8e02d4e359b5fe99e40b4ee146d6a5413a1ea1d7d16dfbf8d8018c64d",
+      "source_git_blob_sha": "3f7e42bb7ac920f9eca69dd92f76f9ab8404d03a",
+      "source_git_mode": "100755",
+      "bytes": 10961
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

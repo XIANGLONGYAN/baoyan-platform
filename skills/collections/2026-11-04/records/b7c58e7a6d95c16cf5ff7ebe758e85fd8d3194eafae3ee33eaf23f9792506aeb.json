@@ -1,0 +1,211 @@
+{
+  "id": "EverMind-AI/Raven@05b7f9b14e0bfa33ed9f7e92e7c3b2a5f0281e0c:plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/SKILL.md",
+  "repository": "EverMind-AI/Raven",
+  "source_url": "https://github.com/EverMind-AI/Raven/blob/05b7f9b14e0bfa33ed9f7e92e7c3b2a5f0281e0c/plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/SKILL.md",
+  "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/SKILL.md",
+  "source_commit": "05b7f9b14e0bfa33ed9f7e92e7c3b2a5f0281e0c",
+  "retrieved_at": "2026-11-04T15:36:38.349012+00:00",
+  "source_git_blob_sha": "30bd05243fa3c429609a6feda86b105bfc5980ab",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6020,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "create-marketing-graphics",
+  "description": "为活动、促销、品牌 campaign 与倡导等传播任务创建、改版、扩展或诊断海报与营销图形，交付以假乱真的成品平面稿（单张海报、系列、社媒多尺寸套件、展示物与户外幅面）和一个能重出图的母版文件夹（HTML/CSS 画板母版、内容插槽、素材层、色与字规范、导出脚本、README）。基底是固定尺寸的分层版面：生图只产背景与主视觉素材，文字全部活字，系列只变内容不变容器。入口三判据同时成立才属本 Skill：输出是定尺寸单帧静态平面文件（PNG/JPG/PDF，不可滚动、不可交互、不分页）；一帧承载全部信息、一次扫读完；用途是传播。用于：海报、传单、KV、banner、社媒图、公众号头图与封面、灯箱、易拉宝、展板、广告图、单页邀请函、电商主图、节日贺图、视频封面、微信长图。不用于并须转出：PPT、报告、手册、杂志、学术海报与任何多页物→design-editorial-and-presentations；logo、VI、名片、品牌手册→design-brand-identities；网页、落地页、dashboard 与任何可交互界面→build-polished-visual-frontends；数据图表与重信息图→create-data-visualizations；单张无文字插画→create-illustrations-and-scenes；单个图标或图形元素→design-icons-and-symbols。",
+  "sha256": "f7cfeb632d8122c677224635947be3bbb460416d086d0de01c7b09920bae5efa",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EverMind-AI/Raven/05b7f9b14e0b/plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/build-polished-visual-frontends/references/assets-and-imagegen.md",
+      "sha256": "836aaf0421a3b1a90fe7f4fb594e26d9bb0789383b0864c8d99995a15e85f62f",
+      "source_git_blob_sha": "ac0ed680896e69c40f5d9564304128d5f24cdd0e",
+      "source_git_mode": "100644",
+      "bytes": 18763
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/agents/openai.yaml",
+      "sha256": "0a73c1f7bf8d894354a4f3ec17ab516236c2d6d3492dc4400613bc4d0a50428e",
+      "source_git_blob_sha": "da7cf6038b684a24b278eafd8b579030784449dd",
+      "source_git_mode": "100644",
+      "bytes": 492
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/deliverable-skeleton.md",
+      "sha256": "83a9a83ef33b1593841c3cb7cdb648a3ee334e930ea2adbb9e9f675e63129e1f",
+      "source_git_blob_sha": "0aa9f0de81cf1f4b7cd44eddf0c5d5a61b89ef6f",
+      "source_git_mode": "100644",
+      "bytes": 4174
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/implementation-routing.md",
+      "sha256": "9de8a51df20e3f7b9664582f9e01bf645c8083028ed0f75c1b4b4ca208f04d5a",
+      "source_git_blob_sha": "0a7e6b4f0c8857d0bb9a97e6b078171375ab2618",
+      "source_git_mode": "100644",
+      "bytes": 11790
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/patterns.md",
+      "sha256": "347e4a890956a73368f0b19f2b3f85268b2d46adcf0528395f5367d4bdcaf68a",
+      "source_git_blob_sha": "8fed75c1d880e08f43e45c0e21d8e0b7bd299011",
+      "source_git_mode": "100644",
+      "bytes": 9193
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/INDEX.md",
+      "sha256": "d29204584b72846ad0480d41fab2facc5f4584185e0143d812ac2bd3189263d5",
+      "source_git_blob_sha": "6ead79f31c8001f8c042df35365117cda4742611",
+      "source_git_mode": "100644",
+      "bytes": 3729
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/anatomy.jpg",
+      "sha256": "60eb4e209f6e4afc0e66baf34085a634d3ece5adab4a10c6fff5291c280fc84c",
+      "source_git_blob_sha": "efd64f31e93034ca4ed6517a411220ff4293fac6",
+      "source_git_mode": "100644",
+      "bytes": 690843
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/brand-boss.jpg",
+      "sha256": "8b2ee464794b685be361e83f67e7cae78df5f7abb3d7990fc4a26c824f952600",
+      "source_git_blob_sha": "96c6464f60bd7976f84f78abc02e219c08245c68",
+      "source_git_mode": "100644",
+      "bytes": 311266
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/brand-meituan.jpg",
+      "sha256": "7253721925a7b44ef87e9a56eb46fa369df7d27f738ea2e10a525a328e288aa6",
+      "source_git_blob_sha": "7b0079295847166f13c4a06fe5daa8c79974c83b",
+      "source_git_mode": "100644",
+      "bytes": 576312
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/domain-brand.jpg",
+      "sha256": "01d54499344258e288c41f09c6786db15bf8d08fb67805ff05b9742afccb87d8",
+      "source_git_blob_sha": "7f99ba1050075635fc9e7eac64fd4afb3d9c48f3",
+      "source_git_mode": "100644",
+      "bytes": 556157
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/domain-event.jpg",
+      "sha256": "86e07edfb806f973a0f369392641ee6189d5d97e30386d9effb4bd6fc11c1854",
+      "source_git_blob_sha": "898579eaf4c0c6372a7c0cf69e8e33a1f9af3895",
+      "source_git_mode": "100644",
+      "bytes": 509769
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/domain-promo.jpg",
+      "sha256": "d93a7ddd71116717fcc399aa0aea78438a87254747124c3f5bcdf12d38deef74",
+      "source_git_blob_sha": "f0bdb6958be67b93bc13dbc095fa4c4a5878a4b3",
+      "source_git_mode": "100644",
+      "bytes": 505913
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/domain-travel.jpg",
+      "sha256": "a4f6cba81bf0d578ad202427f329d3d9f587cc1eb17577c12e19fc0a5d7aafb0",
+      "source_git_blob_sha": "c59de9062fe11adff76edc0d308ddc605976785e",
+      "source_git_mode": "100644",
+      "bytes": 562032
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/event-goldenhorse.jpg",
+      "sha256": "6a29d56b968eb439096026f40e6f3eee0a69ab4b43d3a58e6057a48329ce09e0",
+      "source_git_blob_sha": "3fd2971f15a847486bf46ab7c055183845da061f",
+      "source_git_mode": "100644",
+      "bytes": 702301
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/event-wuzhen.jpg",
+      "sha256": "5ef4fae382295bd7b7f96ad4cf9c9dd3cc1e99efd902a744092d72bf09ef11d0",
+      "source_git_blob_sha": "5cd203b9dcd925d8670ab2e9ba69000762edd99c",
+      "source_git_mode": "100644",
+      "bytes": 627589
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/manifest.json",
+      "sha256": "d502a21f018a2194e25d16320cade03de3093b1554c260f65c6833b4424330d1",
+      "source_git_blob_sha": "8421946f86bbd5c764d803bda741441dae20da8a",
+      "source_git_mode": "100644",
+      "bytes": 5515
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/multisize-converging.jpg",
+      "sha256": "5a87955510ca3b3f5635f8f3c0306b1a140d40eb29137259030b99d89ce531c5",
+      "source_git_blob_sha": "ca099982e8966ede46915bb6c68bc83343f55d5c",
+      "source_git_mode": "100644",
+      "bytes": 531801
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/promo-luckin-duolingo.jpg",
+      "sha256": "05f5b7f0fe212f13b033411753b9c8a21b6dad1e1ddb02726779efe2d13106a9",
+      "source_git_blob_sha": "2a15ffb436ddb33bc92228a621fcd92118b51530",
+      "source_git_mode": "100644",
+      "bytes": 440929
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/promo-luckin-linedog.jpg",
+      "sha256": "0ca2e081c158b5bfd6ad4309252667c7b21dd8ae33f5ea81b03b645a605945ba",
+      "source_git_blob_sha": "4b48c329eab03fdc6140d0640f33786bba2fa665",
+      "source_git_mode": "100644",
+      "bytes": 480344
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/promo-tmall.jpg",
+      "sha256": "ee62f3925f9e6b5e859d9f8fb780643ab863237a4683b820e0472b6d3e446a95",
+      "source_git_blob_sha": "e1b8b56a476fd656a1874f4be161d2d024ed4168",
+      "source_git_mode": "100644",
+      "bytes": 405643
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/series-fis.jpg",
+      "sha256": "6438ae8e15f106b38e70d16c8e572cc9933caedd3b3a1995c69134199cf9fd26",
+      "source_git_blob_sha": "7f024eecffc138c71b9e377aa894273439e734c2",
+      "source_git_mode": "100644",
+      "bytes": 794054
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/series-hippocampus.jpg",
+      "sha256": "59cd29ca61cd86ab536833621cfd9191d3583acfc3ba5cf239658bbb6d089797",
+      "source_git_blob_sha": "d7f91b4e42bbcb18d1d7fab01188f9121e8de4a6",
+      "source_git_mode": "100644",
+      "bytes": 540803
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/poster-examples/series-taobao.jpg",
+      "sha256": "1ffdb66f14fe8b46b6e334d06bb79c0a464877b70ffa496b915668bf9f53f50d",
+      "source_git_blob_sha": "3d7b9bea3d6b6ef20e72470b10748cf7ba053410",
+      "source_git_mode": "100644",
+      "bytes": 469945
+    },
+    {
+      "source_path": "plugins-dist/design-engine/raven_design/skills/create-marketing-graphics/references/tool-profiles.md",
+      "sha256": "477927da52162cbbe7e2fdc9f2a942bf9582a3dd005dfef596e8342582f0cddc",
+      "source_git_blob_sha": "ce0e89086b8b77a90810f9a44730b9442c9113ba",
+      "source_git_mode": "100644",
+      "bytes": 10023
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

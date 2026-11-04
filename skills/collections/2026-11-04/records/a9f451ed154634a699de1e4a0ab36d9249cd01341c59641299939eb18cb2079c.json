@@ -1,0 +1,103 @@
+{
+  "id": "zouchenzhen/baoyan-program-research-skill@500b293b904eed4635bad0132d9397fecf6a26ad:skills/baoyan-program-research/SKILL.md",
+  "repository": "zouchenzhen/baoyan-program-research-skill",
+  "source_url": "https://github.com/zouchenzhen/baoyan-program-research-skill/blob/500b293b904eed4635bad0132d9397fecf6a26ad/skills/baoyan-program-research/SKILL.md",
+  "source_path": "skills/baoyan-program-research/SKILL.md",
+  "source_commit": "500b293b904eed4635bad0132d9397fecf6a26ad",
+  "retrieved_at": "2026-11-04T16:32:03.828972+00:00",
+  "source_git_blob_sha": "218dddd7b22c9ebc798c13b5fcb4439ff6e17ffa",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:06:44.661671+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "baoyan-program-research",
+  "description": "Use when researching Chinese graduate recommendation admission options across majors, including 推免/保研 summer camps, pre-admission, September rounds, 科学营/优秀大学生活动, universities, CAS institutes, research institutes, local prior-destination evidence, official-link verification, privacy-safe CSV delivery, and broad-coverage school/program scouting.",
+  "sha256": "6eb8abf3b2bfde0df53b4bb53341b4c49549efbe655b861f240b86f23fffa589",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zouchenzhen/baoyan-program-research-skill/500b293b904e/skills/baoyan-program-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/baoyan-program-research/agents/openai.yaml",
+      "sha256": "cbd9fc30391ef4b483849fc8074b224a52565c0c611ab055fd0efc860c30c6c0",
+      "source_git_blob_sha": "1511f0d50bb41a16ce8606d55278d4beb99aa7a5",
+      "source_git_mode": "100644",
+      "bytes": 347
+    },
+    {
+      "source_path": "skills/baoyan-program-research/references/output_schema.md",
+      "sha256": "d70b6fa6217c5a2c2fc531cd9f12cdf4022a63bf9c4b4fe5c73bd7570f57ba2c",
+      "source_git_blob_sha": "8d7f19cc2798100d90b23d9cf86026a9c12ad5b7",
+      "source_git_mode": "100644",
+      "bytes": 1991
+    },
+    {
+      "source_path": "skills/baoyan-program-research/references/prior_destination_matching.md",
+      "sha256": "b138179eaef4c22aa39aa5b2a9af7f83962e51640ad9f99afbfa75c7c0c199e5",
+      "source_git_blob_sha": "876866344a4b0e27e20809c84ce1a6ca9b9828a4",
+      "source_git_mode": "100644",
+      "bytes": 1399
+    },
+    {
+      "source_path": "skills/baoyan-program-research/references/privacy_and_safety.md",
+      "sha256": "7b5b1b9dc44a953ee904c0e7d738bcfb6ca4762c09caf22f72d9c92214a871d5",
+      "source_git_blob_sha": "e02eaf375cea3c6d2b53c75aa73c17c8c64a503f",
+      "source_git_mode": "100644",
+      "bytes": 1208
+    },
+    {
+      "source_path": "skills/baoyan-program-research/references/search_strategy.md",
+      "sha256": "bdcfd211d8cb1703377de24c0f045b4d8bba28045c607ca98d71ebc22eaf6c5f",
+      "source_git_blob_sha": "1842815d99bb222ae7dfbda59e54cfd92e174f3d",
+      "source_git_mode": "100644",
+      "bytes": 1697
+    },
+    {
+      "source_path": "skills/baoyan-program-research/scripts/aggregate_prior_destinations.py",
+      "sha256": "1ed027e9bb5040b506d3eb1d8ff2325e350070df29c0fd18d81435163d259062",
+      "source_git_blob_sha": "1099566e0c53ab3e8a945b8e6c369ef0137ab075",
+      "source_git_mode": "100644",
+      "bytes": 6397
+    },
+    {
+      "source_path": "skills/baoyan-program-research/scripts/check_privacy.py",
+      "sha256": "76974872bc056390a9c6a13486a30fd425af6677682c549622813c6979f51541",
+      "source_git_blob_sha": "2072a7f7ee64a0a0d3859c708d4ebdc5effd1be7",
+      "source_git_mode": "100644",
+      "bytes": 2538
+    },
+    {
+      "source_path": "skills/baoyan-program-research/scripts/validate_candidate_csv.py",
+      "sha256": "c580c17daf4440d02dd237c6339453acdf7c315f3e185951d09683e4ba20058b",
+      "source_git_blob_sha": "d1e3b6bcb3718714ed7e388033f243fd7ff9f4f3",
+      "source_git_mode": "100644",
+      "bytes": 2985
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

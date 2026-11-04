@@ -1,0 +1,86 @@
+version = 2
+
+[settings]
+default_account = "current"
+output_dir = "~/paper-scraper-downloads"
+max_attempts = 3
+retry_base_seconds = 3
+retry_max_seconds = 30
+verification_wait_seconds = 600
+verification_poll_seconds = 5
+min_request_delay_seconds = 3
+max_delay_seconds = 6
+page_action_min_interval_seconds = 1
+page_action_max_interval_seconds = 2
+post_verification_pause_seconds = 3
+preflight_settle_seconds = 4
+preflight_max_age_seconds = 1200
+
+[browseract]
+executable = ""
+command_timeout_seconds = 120
+
+[browseract.public]
+browser_id = "REPLACE_WITH_CLEAN_PUBLIC_BROWSERACT_ID"
+headed = false
+
+[notifications.ftqq]
+enabled = true
+sendkey_env = "PAPER_SCRAPER_FTQQ_SENDKEY"
+endpoint = "https://sctapi.ftqq.com"
+timeout_seconds = 20
+
+[accounts.current]
+institution = "REPLACE_WITH_CURRENT_INSTITUTION"
+username_env = "PAPER_SCRAPER_USERNAME"
+password_env = "PAPER_SCRAPER_PASSWORD"
+
+[accounts.current.browser]
+browser_id = "REPLACE_WITH_INSTITUTION_BROWSERACT_ID"
+
+[accounts.current.providers.sciencedirect]
+entry_url = "https://www.sciencedirect.com"
+preflight_doi = "10.1016/j.jfineco.2026.104335"
+success_url_contains = "https://www.sciencedirect.com/"
+success_text_contains = "REPLACE_WITH_INSTITUTION_LABEL"
+article_settle_seconds = 2
+redirect_settle_seconds = 2
+download_settle_seconds = 2
+initial_settle_seconds = 2
+login_settle_seconds = 4
+
+[accounts.current.providers.springer]
+entry_url = "https://link.springer.com"
+preflight_doi = "REPLACE_WITH_AN_ENTITLED_SPRINGER_DOI"
+
+[accounts.current.providers.ieee]
+entry_url = "https://ieeexplore.ieee.org"
+preflight_doi = "REPLACE_WITH_AN_ENTITLED_IEEE_DOI"
+
+[accounts.current.providers.wiley]
+entry_url = "https://onlinelibrary.wiley.com"
+preflight_doi = "REPLACE_WITH_AN_ENTITLED_WILEY_DOI"
+
+[accounts.current.providers.cnki]
+entry_url = "https://www.cnki.net"
+preflight_doi = "REPLACE_WITH_AN_ENTITLED_CNKI_DOI"
+
+[accounts.current.providers.informs]
+entry_url = "https://pubsonline.informs.org"
+preflight_doi = "REPLACE_WITH_AN_ENTITLED_INFORMS_DOI"
+
+[accounts.current.providers.generic]
+entry_url = "https://doi.org"
+
+[accounts.current.providers.generic.preflight_dois]
+"dl.acm.org" = "REPLACE_WITH_AN_ENTITLED_ACM_DOI"
+
+[accounts.current.providers.generic.preflight_hosts_by_doi_prefix]
+"10.1145/" = "dl.acm.org"
+
+[local_doi_api]
+enabled = true
+url = "http://127.0.0.1:8800/v1/downloads/dois"
+timeout_seconds = 180
+verify_cache = true
+force = false

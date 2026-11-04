@@ -1,0 +1,48 @@
+{
+  "id": "Devolutions/UniGetUI@b7c40cd630c64430462557159d5af95a18ddce20:.agents/skills/translation-review/SKILL.md",
+  "repository": "Devolutions/UniGetUI",
+  "source_url": "https://github.com/Devolutions/UniGetUI/blob/b7c40cd630c64430462557159d5af95a18ddce20/.agents/skills/translation-review/SKILL.md",
+  "source_path": ".agents/skills/translation-review/SKILL.md",
+  "source_commit": "b7c40cd630c64430462557159d5af95a18ddce20",
+  "retrieved_at": "2026-11-04T18:12:17.464545+00:00",
+  "source_git_blob_sha": "66fda04cd1992b4d25dcb4fca600f690b63a304a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 26847,
+  "discovery_origins": [
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "translation-review",
+  "description": "Reviews UniGetUI .json language files for localization quality, detects parity issues, English-equal entries, wrong-script content, and cross-language outliers, then generates a dataset for LLM-assisted linguistic review. Use when the user asks to review translations, audit localization, inspect i18n or l10n quality, or validate language files.",
+  "sha256": "38016df11b07e08b33fc2097a20be51cfcdc3946861c660988877d99d6ba3377",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/translation-diff-export/SKILL.md",
+    ".agents/skills/translation-diff-import/SKILL.md",
+    ".agents/skills/translation-status/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Devolutions/UniGetUI/b7c40cd630c6/.agents/skills/translation-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/translation-review/scripts/review-translation-json.ps1",
+      "sha256": "ed6b994ade03b13ee03e7aded97ab81e9f9e4e8adf0e3cefec983cb57558b1c4",
+      "source_git_blob_sha": "d3f7956ea249baab7d2e05948bd4e6021639c20d",
+      "source_git_mode": "100644",
+      "bytes": 16723
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

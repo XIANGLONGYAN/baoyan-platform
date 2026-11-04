@@ -1,0 +1,49 @@
+{
+  "id": "AI-4-Phi/PhilLit@4176d2db4dae5181aeb4d315805f6d2c35a739a8:skills/setup/SKILL.md",
+  "repository": "AI-4-Phi/PhilLit",
+  "source_url": "https://github.com/AI-4-Phi/PhilLit/blob/4176d2db4dae5181aeb4d315805f6d2c35a739a8/skills/setup/SKILL.md",
+  "source_path": "skills/setup/SKILL.md",
+  "source_commit": "4176d2db4dae5181aeb4d315805f6d2c35a739a8",
+  "retrieved_at": "2026-11-04T16:24:35.486386+00:00",
+  "source_git_blob_sha": "616e2c5ea4730c6a9290daec54bfb52649bf8f01",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 45,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page7",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page8"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "setup",
+  "description": "One-time PhilLit workspace setup — checks uv and jq, scaffolds .env for any API keys not already set in the environment, optionally connects the user's own Zotero or PDF folder, and merges the permission rules into this directory's settings so literature reviews run without per-command prompts. Use when a user first runs PhilLit in a directory, or when reviews prompt repeatedly for Bash.",
+  "sha256": "fd71ec144df1c6c9218e8c86efff8c1975482c528ec6fec289096d3641fc408e",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AI-4-Phi/PhilLit/4176d2db4dae/skills/setup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/setup/scripts/setup_workspace.py",
+      "sha256": "b7355ad5d7c605161fba1c28eb130d263a981690d2024f803f0726cf874ffb31",
+      "source_git_blob_sha": "68c63e4dc67532c81a29eb081c4fec9ecd09dbae",
+      "source_git_mode": "100644",
+      "bytes": 13795
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

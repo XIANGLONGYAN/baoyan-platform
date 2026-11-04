@@ -1,0 +1,105 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/pangolinfo-amazon-scraper/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/pangolinfo-amazon-scraper/SKILL.md",
+  "source_path": "skills/pangolinfo-amazon-scraper/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:30:03.417541+00:00",
+  "source_git_blob_sha": "30499d55e46d295717fcbda71448321f31b99367",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pangolinfo-amazon-scraper",
+  "description": "Scrape Amazon product data using Pangolin APIs. Use this skill when the user wants to: look up Amazon products by ASIN, search Amazon by keyword, check bestsellers/new releases, get product reviews or pricing, compare products across Amazon regions, browse categories, or research sellers. Requires PANGOLIN_EMAIL + PANGOLIN_PASSWORD env vars (or PANGOLIN_API_KEY).",
+  "sha256": "9f7a03f8355695c8d2f16824d0c34de575e00aae802413b4447b4fdb116fcd58",
+  "candidate_categories": [
+    "information",
+    "outreach",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/pangolinfo-amazon-scraper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pangolinfo-amazon-scraper/_meta.json",
+      "sha256": "32f7d334bbf0010b0161a4ca93799f83d5a1e31d8642bbb3f2e27d330e0b13ef",
+      "source_git_blob_sha": "be2349e95c3dc76eac7c2869d6945fb738e8b733",
+      "source_git_mode": "100644",
+      "bytes": 530
+    },
+    {
+      "source_path": "skills/pangolinfo-amazon-scraper/references/amazon-api.md",
+      "sha256": "575395beb736e25802f6fca0ca68df87db54e8c6a6ea24fed206f8fb173cd2ad",
+      "source_git_blob_sha": "dba7649dba81041442d4e0568fb3c54fe5ecde6c",
+      "source_git_mode": "100644",
+      "bytes": 8156
+    },
+    {
+      "source_path": "skills/pangolinfo-amazon-scraper/references/error-codes.md",
+      "sha256": "002cd1fea07e2cf130e2d7d9794225ef2fbc08c8187f0a6677ed8717a92acf77",
+      "source_git_blob_sha": "07cb1079725d036a89096e7c5fe9b27da4762b28",
+      "source_git_mode": "100644",
+      "bytes": 2279
+    },
+    {
+      "source_path": "skills/pangolinfo-amazon-scraper/references/examples/keyword-search-example.json",
+      "sha256": "3be2eca20cbe947f4efc35c75ed7aa0be10132b9efc4d79b82bbfdbd44279a98",
+      "source_git_blob_sha": "52915144625bfe99d67113f14a19cd845a8bfd7f",
+      "source_git_mode": "100644",
+      "bytes": 1766
+    },
+    {
+      "source_path": "skills/pangolinfo-amazon-scraper/references/examples/product-detail-example.json",
+      "sha256": "7a6b6d59a82875965c3157f465bc222f1b0412d61a42ccb543fd7f6ef748f419",
+      "source_git_blob_sha": "6b3a5ed60e8b143b5516ba8116861e0a080bce59",
+      "source_git_mode": "100644",
+      "bytes": 3361
+    },
+    {
+      "source_path": "skills/pangolinfo-amazon-scraper/references/output-schema.md",
+      "sha256": "b8f3f8ba8c9e32e04a1a1f18ca66b0f4f94bca41b3afa683ae530de6b7f6bb16",
+      "source_git_blob_sha": "cf1053707efa5d74d1de920461459c5478e264be",
+      "source_git_mode": "100644",
+      "bytes": 9346
+    },
+    {
+      "source_path": "skills/pangolinfo-amazon-scraper/scripts/pangolin.py",
+      "sha256": "a3f15506e291cb9d7ecc6d7658ab2b8b2c79de9a42d96ac652b8c47d90b872fd",
+      "source_git_blob_sha": "f04537b662e32029e4c9489a906d8961b2820493",
+      "source_git_mode": "100644",
+      "bytes": 25502
+    },
+    {
+      "source_path": "skills/pangolinfo-amazon-scraper/scripts/self_test.sh",
+      "sha256": "0da8e64be63c58ffc5e61bbfb8766b71e0683c2c211580661bb271dca63015c5",
+      "source_git_blob_sha": "288c520a788706c4023382f35969aa8c0147b88a",
+      "source_git_mode": "100644",
+      "bytes": 1417
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

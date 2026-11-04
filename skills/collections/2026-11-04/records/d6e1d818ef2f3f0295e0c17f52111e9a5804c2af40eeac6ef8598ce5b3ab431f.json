@@ -1,0 +1,40 @@
+{
+  "id": "AlexYangge/paper-research-skills@cc96a465c52525e9912f5a6e57e87de0c6064fdf:paper-novelty-check/SKILL.md",
+  "repository": "AlexYangge/paper-research-skills",
+  "source_url": "https://github.com/AlexYangge/paper-research-skills/blob/cc96a465c52525e9912f5a6e57e87de0c6064fdf/paper-novelty-check/SKILL.md",
+  "source_path": "paper-novelty-check/SKILL.md",
+  "source_commit": "cc96a465c52525e9912f5a6e57e87de0c6064fdf",
+  "retrieved_at": "2026-11-04T15:36:31.476043+00:00",
+  "source_git_blob_sha": "a2b237e99f949bb5930275e0fcf44cf3b2f266dd",
+  "source_git_mode": "100644",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "paper-novelty-check/scripts/dedupe.py",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "paper-novelty-check",
+  "description": "论文选题去重与增量文献检索。当用户需要验证选题的新颖性、避免与已有研究重复、 在已有文献台账基础上进行增量检索时，必须使用此 Skill。 接收 SKILL 1 (paper-topic-selection) 输出的 References Ledger， 在后续检索中排除已用文献，确保增量新颖性。 触发词：选题去重、文献增量检索、避免重复选题、novelty check、 研究空白再验证、文献台账去重、选题新颖性验证。 当用户已完成选题流程需要进一步验证新颖性时，也应主动建议此 Skill。",
+  "sha256": "d390e08d33eee825b445a5ea5a3b178b4fa3a8724dfa2f09538cef3f9a9cf4c6",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/AlexYangge/paper-research-skills/cc96a465c525/paper-novelty-check/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,990 @@
+{
+  "id": "anthropics/knowledge-work-plugins@d900840716eb262e1feb17c6f4406c9ce0e06bcf:partner-built/zoom-plugin/skills/meeting-sdk/SKILL.md",
+  "repository": "anthropics/knowledge-work-plugins",
+  "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/d900840716eb262e1feb17c6f4406c9ce0e06bcf/partner-built/zoom-plugin/skills/meeting-sdk/SKILL.md",
+  "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/SKILL.md",
+  "source_commit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
+  "retrieved_at": "2026-11-04T15:28:01.012465+00:00",
+  "source_git_blob_sha": "64b72ea9d2ac1809631d0d21eb8dda50367c6184",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 34687,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:15:57.939346+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "build-zoom-meeting-sdk-app",
+  "description": "Reference skill for Zoom Meeting SDK. Use after routing to a meeting-embed workflow when implementing real Zoom meeting joins, platform-specific SDK behavior, auth and join flows, waiting room issues, or meeting bot patterns.",
+  "sha256": "85d99b894bf6140f71f8903bd69b8da83015eb55d09b9e4e6cf31ca2ec1e4256",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "partner-built/zoom-plugin/skills/meeting-sdk/android/SKILL.md",
+    "partner-built/zoom-plugin/skills/meeting-sdk/electron/SKILL.md",
+    "partner-built/zoom-plugin/skills/meeting-sdk/ios/SKILL.md",
+    "partner-built/zoom-plugin/skills/meeting-sdk/linux/SKILL.md",
+    "partner-built/zoom-plugin/skills/meeting-sdk/macos/SKILL.md",
+    "partner-built/zoom-plugin/skills/meeting-sdk/react-native/SKILL.md",
+    "partner-built/zoom-plugin/skills/meeting-sdk/unreal/SKILL.md",
+    "partner-built/zoom-plugin/skills/meeting-sdk/windows/SKILL.md",
+    "partner-built/zoom-plugin/skills/oauth/SKILL.md",
+    "partner-built/zoom-plugin/skills/probe-sdk/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "partner-built/zoom-plugin/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/anthropics/knowledge-work-plugins/d900840716eb/partner-built/zoom-plugin/skills/meeting-sdk/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "partner-built/zoom-plugin/skills/general/references/community-repos.md",
+      "sha256": "68674b61fb1bc547978e1fba95bdc63615ee8635b1e57e50520d80f43a94b2c4",
+      "source_git_blob_sha": "7499de83f3de9eb0f3dc9458f61c081614010c07",
+      "source_git_mode": "100644",
+      "bytes": 9472
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/RUNBOOK.md",
+      "sha256": "9b9e5e2aa7b05af7a896c25793e15147016020c84024302b699a192ce56c493c",
+      "source_git_blob_sha": "d22f4503c93b164916b608722fda4e20450ccbe9",
+      "source_git_mode": "100644",
+      "bytes": 2686
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/android/RUNBOOK.md",
+      "sha256": "3881025f48e95a42950ffeab8bd5db638c7b661876bc69e7313235c93f2f4055",
+      "source_git_blob_sha": "3df8fc14178b32a7979dc1e919054419589651bd",
+      "source_git_mode": "100644",
+      "bytes": 2372
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/android/android.md",
+      "sha256": "35a14389f33489a71d2b1e338f8ef455a8ba35b5e9b348a781e0384501c6311e",
+      "source_git_blob_sha": "fbdacb6460648eb3d85f71cae88a7059bad783fb",
+      "source_git_mode": "100644",
+      "bytes": 856
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/android/concepts/architecture.md",
+      "sha256": "eb1c0ff4694c21d34545161ab411e380e77120954be7ab169c057bc558547838",
+      "source_git_blob_sha": "2f7ae63b790f6dfbed765f08533d076e4758477c",
+      "source_git_mode": "100644",
+      "bytes": 781
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/android/concepts/lifecycle-workflow.md",
+      "sha256": "e9fc5aa36cfd2d82c29ad680b8258a5793a27eb1dee6e6720e60b7ace2fe78a2",
+      "source_git_blob_sha": "65cb239397a528021bf98138dabc0f94583c13b8",
+      "source_git_mode": "100644",
+      "bytes": 724
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/android/examples/join-start-pattern.md",
+      "sha256": "40b4bf0e47b3e34126bef9426ed8df69d413c8646004cb61f1f21873c9922c33",
+      "source_git_blob_sha": "12584d6abbf07026d15317266722498e6fb69a61",
+      "source_git_mode": "100644",
+      "bytes": 709
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/android/references/android-reference-map.md",
+      "sha256": "4a4311ee8c87cea35ecbf12e2bcd37e39ab19155beabc0a85b4d60f7848d9d3d",
+      "source_git_blob_sha": "2eb77e120221c42c53147eed2a9ff5f08a45daba",
+      "source_git_mode": "100644",
+      "bytes": 834
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/android/references/environment-variables.md",
+      "sha256": "1769eab28f477a11a414e35548308500b09e5db7bf1dbd6a0ae4df345b9555d1",
+      "source_git_blob_sha": "a3e1fecc361d76e1d214b0b173fb3c85ca55a3c2",
+      "source_git_mode": "100644",
+      "bytes": 833
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/android/references/versioning-and-compatibility.md",
+      "sha256": "4116dd7cf044b9aabb0267b4700dbcb7585a97261f32792d5dcd3300a4e1a504",
+      "source_git_blob_sha": "d4cb5fcc9396d4218eb770745263428bd57e399e",
+      "source_git_mode": "100644",
+      "bytes": 666
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/android/scenarios/high-level-scenarios.md",
+      "sha256": "a25da7446842d6cc20d4af2f118a09a36aede274b421c31b763ea6344c5dfbb8",
+      "source_git_blob_sha": "c9fd7635ec4e6466c611944c29b9951bc716926e",
+      "source_git_mode": "100644",
+      "bytes": 663
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/android/troubleshooting/common-issues.md",
+      "sha256": "d329fe076b5c77d93b6ecdbf54d71a74422aea99cdd2da94bef2d1be7161bd94",
+      "source_git_blob_sha": "be0acafaa49e69c3f5e4acdb3513b3a322e47c3e",
+      "source_git_mode": "100644",
+      "bytes": 823
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/RUNBOOK.md",
+      "sha256": "927f3852368922060743aa7287ee1d85c555ee8ed203c1fa4a10dd98ca8dde5d",
+      "source_git_blob_sha": "ebd1862504eac15c4e0b15bdf5eb388f7d6e3574",
+      "source_git_mode": "100644",
+      "bytes": 2311
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/concepts/high-level-scenarios.md",
+      "sha256": "7a85c0229d715062eb9f09f74b06c505cfdd6e32114fb76d7d9ba5963d194877",
+      "source_git_blob_sha": "e46ea3b7171d27ebf1f9822fa9ad91d47f2e8c67",
+      "source_git_mode": "100644",
+      "bytes": 818
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/concepts/lifecycle-workflow.md",
+      "sha256": "5decbf39060258d2411610cd0ca9eeb4f78382ffa60fb46dc554416169b913ba",
+      "source_git_blob_sha": "957d2a014e24f5debd747b0bcc31b88427fdecd7",
+      "source_git_mode": "100644",
+      "bytes": 937
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/concepts/sdk-architecture-pattern.md",
+      "sha256": "37264cba63016f38e744ca3effb17dec671a981fa06bffbaf15b47e4db139f17",
+      "source_git_blob_sha": "a3eeff38553c2e1f98f0bc15b26bd7d9a50d0452",
+      "source_git_mode": "100644",
+      "bytes": 726
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/examples/authentication-pattern.md",
+      "sha256": "5cd24c366ccbee9f7934f3599d65b0f4929b4dc4724a83d2a220b728ee538d4e",
+      "source_git_blob_sha": "94c1ec95e52ced146d658f60fad737b4979eb4bc",
+      "source_git_mode": "100644",
+      "bytes": 485
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/examples/join-meeting-pattern.md",
+      "sha256": "cbeab9f4576174e3efb4876520d17f45108c2b07ed5eb986ac8973a297eee0da",
+      "source_git_blob_sha": "d7cd4e6120aa925ad859e805f020a9371b995777",
+      "source_git_mode": "100644",
+      "bytes": 509
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/examples/raw-data-pattern.md",
+      "sha256": "0e6aff14a52c8c08fa08ea68944b443414442fa63ada615f8691e5bc3faf2181",
+      "source_git_blob_sha": "3242ac87b0e4a80cd7afd8013f428efd8326d753",
+      "source_git_mode": "100644",
+      "bytes": 561
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/examples/setup-guide.md",
+      "sha256": "968992199633d5a87663f8027801e6afbfd6b39a58471c5f77ca0b456dfc0548",
+      "source_git_blob_sha": "ea744bbaa2358efee07eba6af83280e69d40948a",
+      "source_git_mode": "100644",
+      "bytes": 771
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/references/electron-reference.md",
+      "sha256": "e37319e0e0b84deed07e9143cc92016f9b190e40e1863c1be228d536e935ab7e",
+      "source_git_blob_sha": "b2e414079978b00accb65b935856a612f89007e5",
+      "source_git_mode": "100644",
+      "bytes": 541
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/references/module-map.md",
+      "sha256": "ceac7e67a3aad763e6460c90b5a80627f2b8a4892b8d2357f081328d926d6076",
+      "source_git_blob_sha": "17a0b2a322690f3b816d509749fd03ccf98902a6",
+      "source_git_mode": "100644",
+      "bytes": 765
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/troubleshooting/common-issues.md",
+      "sha256": "999b3b9abdc92f74a6320d12e8c34e4c4fc091d238e91e96febda3d8c6acf505",
+      "source_git_blob_sha": "c35b42aa5a9d86a5ba01380e9d9c95a08b61ec5f",
+      "source_git_mode": "100644",
+      "bytes": 823
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/troubleshooting/deprecated-and-contradictions.md",
+      "sha256": "6deb392d400915ce76857a511af4a20329c741f113d9402d20c02e6b2b766e3a",
+      "source_git_blob_sha": "4eb467ec61dec16772b897e7c4a5e9a130346304",
+      "source_git_mode": "100644",
+      "bytes": 1184
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/electron/troubleshooting/version-drift.md",
+      "sha256": "9478dcda5688ff9654f20b1f05477b127efb73b6774098b6e87417293c015200",
+      "source_git_blob_sha": "4fe990dd35da03a285f5156b44fb7fa8f077e6bd",
+      "source_git_mode": "100644",
+      "bytes": 467
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/ios/RUNBOOK.md",
+      "sha256": "43f495073f80e726f8e6937254ccad1abc101ba50e69277472255403c864f88f",
+      "source_git_blob_sha": "72a69b49848ad41464eb40147ae3ec07605928f2",
+      "source_git_mode": "100644",
+      "bytes": 2352
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/ios/concepts/architecture.md",
+      "sha256": "fee8921810a710d6077db4bd07bff42b7edc8e998e69e38b1611d42ff8588802",
+      "source_git_blob_sha": "63b8a516db58237f8eab4c98ea1e97c31abfe559",
+      "source_git_mode": "100644",
+      "bytes": 660
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/ios/concepts/lifecycle-workflow.md",
+      "sha256": "cfa75297ec9635b8594955d7c45aaf3d116b568b1365a178824b8d6a8f870516",
+      "source_git_blob_sha": "04cceadbd5dab4895c440a47195e00cf054de5d2",
+      "source_git_mode": "100644",
+      "bytes": 591
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/ios/examples/join-start-pattern.md",
+      "sha256": "70d90c783ef051f35ee446b7e8bb9925fe8ece4b9d3ad959a5ad05739bf8b455",
+      "source_git_blob_sha": "03a804c3128b872a31c2258ffdf69793ccc2da37",
+      "source_git_mode": "100644",
+      "bytes": 610
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/ios/ios.md",
+      "sha256": "f2c43fc2311bee8371a4dff139fbae184c112405132cbe08a337e6f68c40c55f",
+      "source_git_blob_sha": "8e95dd589efb67bd3053fb75fcc0de8b7ec5b22a",
+      "source_git_mode": "100644",
+      "bytes": 737
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/ios/references/environment-variables.md",
+      "sha256": "66a7fafd164c1317d293c533da53ae35d29e5479eac798fba614285911a532f7",
+      "source_git_blob_sha": "b58c4c2f9b587bc9d13ea87e4cdff04a032bec6e",
+      "source_git_mode": "100644",
+      "bytes": 813
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/ios/references/ios-reference-map.md",
+      "sha256": "78987b81d6f824f57f6cfcae7383609de0ca7535233286dee05b910c2353a400",
+      "source_git_blob_sha": "475618f953e75cdd08927304820fb4b8f0c8a817",
+      "source_git_mode": "100644",
+      "bytes": 712
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/ios/references/versioning-and-compatibility.md",
+      "sha256": "7baec19a5747d88d2aaab519dfed5721d57a13d1c6c826ee06cd9efbff5582a0",
+      "source_git_blob_sha": "62f7bee2cf6d87e08493dee042070991d9a9c112",
+      "source_git_mode": "100644",
+      "bytes": 597
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/ios/scenarios/high-level-scenarios.md",
+      "sha256": "9e74121b6633918b5c43227afc00aa97dd9bec429b657c4e024b24e5b0fc508a",
+      "source_git_blob_sha": "b843efe9faf621bd6b0fe0d88d84529fd17aa7a8",
+      "source_git_mode": "100644",
+      "bytes": 655
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/ios/troubleshooting/common-issues.md",
+      "sha256": "9ed0cc31bdce3a93f275acc575f8e7fe671129ff208bfa92857e061e4295b0e0",
+      "source_git_blob_sha": "dcaf6c866ffa2fe28c5de36c504d74fd6b3247c6",
+      "source_git_mode": "100644",
+      "bytes": 661
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/linux/RUNBOOK.md",
+      "sha256": "f9f3578ec11bf936fe04b8efa660216eac069dce26bc3498888b3072282d1c9a",
+      "source_git_blob_sha": "2a9d994bcec27f9f08c15555747f6d1cdbb3487c",
+      "source_git_mode": "100644",
+      "bytes": 2350
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/linux/concepts/high-level-scenarios.md",
+      "sha256": "0a4b47b57da807b3500c53cf24a07183f9327d298337dfb73e189d0625342961",
+      "source_git_blob_sha": "123471faf318e572d468e0cbfae5b112688147f2",
+      "source_git_mode": "100644",
+      "bytes": 15179
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/linux/linux.md",
+      "sha256": "9e2cd758443c4a9b41b7affef9b6af7d75e03b16cbba80da1b4ac2326d48b4b1",
+      "source_git_blob_sha": "34cc9e9af74031de917e6d91623e3a0bca8b5e37",
+      "source_git_mode": "100644",
+      "bytes": 11275
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/linux/meeting-sdk-bot.md",
+      "sha256": "242156c5cd9477138a6a33512d7d27e97dc7343ceddef2ec07bccc3f0695d181",
+      "source_git_blob_sha": "fed4aa83fbd8fe9baccc3f482dcd32979707ad76",
+      "source_git_mode": "100644",
+      "bytes": 30524
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/linux/references/linux-reference.md",
+      "sha256": "3a573b985ceebf0a372e89752aa719cefa38c73faacb8530c7e41c09c8355d16",
+      "source_git_blob_sha": "3eef9000d7a6c99937fe564fd0c0edf1b3984bca",
+      "source_git_mode": "100644",
+      "bytes": 21151
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/macos/RUNBOOK.md",
+      "sha256": "549e884ea360e3c779d490d312ac66693cf874bda849a53c6a8c56ca9b9fa295",
+      "source_git_blob_sha": "667b93be438f965d846e32d6acd41df827173517",
+      "source_git_mode": "100644",
+      "bytes": 2364
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/macos/concepts/architecture.md",
+      "sha256": "5e44077b7cdaead7c5b48ddeebd9239a5d849594c133c34f48555e2eebd9fdb6",
+      "source_git_blob_sha": "7058d3a968d9ab988b78c6436fa0f7baa46bbdbe",
+      "source_git_mode": "100644",
+      "bytes": 719
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/macos/concepts/lifecycle-workflow.md",
+      "sha256": "ba9b22f11386ffd1c9224b5be68f28d62f4089f796f18533d204f7ccaf9c5840",
+      "source_git_blob_sha": "23b3429805015454aff22fddc48ec3545397769b",
+      "source_git_mode": "100644",
+      "bytes": 489
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/macos/examples/join-start-pattern.md",
+      "sha256": "4eccfce70259e24210ae99c172dfb9f42f2545f4b66dd358d0018f31b15a13e7",
+      "source_git_blob_sha": "381045021746d7206db412b876bb2e6a66327e84",
+      "source_git_mode": "100644",
+      "bytes": 584
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/macos/macos.md",
+      "sha256": "793725ee348f331d4913f8bace65c0fb602c07a5c2ed4220258f1cdd1796a970",
+      "source_git_blob_sha": "dbe9fae9f0398dc62971c70fc3bd006f3bb04965",
+      "source_git_mode": "100644",
+      "bytes": 708
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/macos/references/environment-variables.md",
+      "sha256": "9941b07d958aa3b745bcb50ffbc8dcb4b9da9444ce08477925083747c6847c24",
+      "source_git_blob_sha": "afd063fb3ddd200d63d6ad5e905a120e1c52917d",
+      "source_git_mode": "100644",
+      "bytes": 827
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/macos/references/macos-reference-map.md",
+      "sha256": "bc9b9614e4cfb25ffcd1d257f638be607bc902291cbb02f386a8d77f1ee5b4a7",
+      "source_git_blob_sha": "eee0c2feb61b806f5eee66ca4a4b6f3b2445048e",
+      "source_git_mode": "100644",
+      "bytes": 790
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/macos/references/versioning-and-compatibility.md",
+      "sha256": "15c3eeabeb008b47c3d817c2d6b87ab08c0075747daf3a0c7be0322737844a3c",
+      "source_git_blob_sha": "9a7b7c5b883b5657d6aa5cd5095923027b399437",
+      "source_git_mode": "100644",
+      "bytes": 710
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/macos/scenarios/high-level-scenarios.md",
+      "sha256": "49c22592a6443b0020a07c429e4106de485d8a3865e527e2a6aab3a0a7ef1e2e",
+      "source_git_blob_sha": "b31d07f7ae367e09cd90df01c15dc1b3a83d2419",
+      "source_git_mode": "100644",
+      "bytes": 624
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/macos/troubleshooting/common-issues.md",
+      "sha256": "93e3e502d659e12086ad148ff8baf188e0b3886629fb394d4320731ad9ac785b",
+      "source_git_blob_sha": "41bbdb9a6981b26be266145c3c35bbe88fed03eb",
+      "source_git_mode": "100644",
+      "bytes": 726
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/RUNBOOK.md",
+      "sha256": "13e4b27c08c15c652567bcae540879f44405759366f92abebb53b5aeb99a9867",
+      "source_git_blob_sha": "a991ccd6a405d5167d6df9d2b7d9016f5689c121",
+      "source_git_mode": "100644",
+      "bytes": 2402
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/concepts/architecture.md",
+      "sha256": "4f79dee7b657cb78400a3738f52be0eb5a65b802b5e2608f20e9343c181f2142",
+      "source_git_blob_sha": "86154debd634b6b836e871ee800cac0e358a941e",
+      "source_git_mode": "100644",
+      "bytes": 581
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/concepts/auth-and-token-model.md",
+      "sha256": "34f3e97b6d203a1de35c821380ba3a8cf7d946fdb614146d5ccb0b40221a2d9a",
+      "source_git_blob_sha": "94a1b0f3880ab7b5c0f79518c89a5650c1bedd9f",
+      "source_git_mode": "100644",
+      "bytes": 514
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/concepts/high-level-scenarios.md",
+      "sha256": "b2d27d5e1ea1afdcb7f89d9180fe5d313dac1fe023e5ddb33c6f4c8c03973ec8",
+      "source_git_blob_sha": "bd92bc3c63759f9592d3329e9ac2e31c6b5e5ed8",
+      "source_git_mode": "100644",
+      "bytes": 932
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/concepts/lifecycle-workflow.md",
+      "sha256": "62392fb476c99f68e4379b072e522a48c2343c3efdfc30c0aa788555e92772e8",
+      "source_git_blob_sha": "9b19462ad7b13703cc23a12eafab3f426951a5e6",
+      "source_git_mode": "100644",
+      "bytes": 615
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/examples/join-meeting-pattern.md",
+      "sha256": "2b545f68511feeace6d4f5038acef3d06241c861e00a4c3b6a181c2a1cd8fcb0",
+      "source_git_blob_sha": "5a3e9e5925f9c3555fbf0fd748c6b6ab3ab0568f",
+      "source_git_mode": "100644",
+      "bytes": 415
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/examples/provider-hook-pattern.md",
+      "sha256": "21c86d94de2d463825196f700d9f295a47573f097ef3189cbaddaf9a25cc97db",
+      "source_git_blob_sha": "b5526d3c6a7cb88917d05e43bab85dc09de84579",
+      "source_git_mode": "100644",
+      "bytes": 332
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/examples/setup-guide.md",
+      "sha256": "5d103497d2a7b150667ef35209d9aa0c5578e67c0f06e8d07a20e99ca43517d6",
+      "source_git_blob_sha": "9193dfe228cc351bfefee4471b81f8fcf2b6c6e2",
+      "source_git_mode": "100644",
+      "bytes": 1150
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/examples/start-meeting-pattern.md",
+      "sha256": "f95e3befd29cacdb935fa3d307c4325eb05baa3217fc0dd7a330b87926db983d",
+      "source_git_blob_sha": "fde3048d14db9736420958240479b0ea4358f223",
+      "source_git_mode": "100644",
+      "bytes": 368
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/references/android-setup.md",
+      "sha256": "f7fadf1b862149ffcc008e415692accabfe513653dd9a6b1e629e6e705791977",
+      "source_git_blob_sha": "8988b6d7ba63e789d4e2bad25c275e8de364dec1",
+      "source_git_mode": "100644",
+      "bytes": 434
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/references/ios-setup.md",
+      "sha256": "1dc1fe9de748ea512e6674a50f71d94a1fd5d64221c2fcf7bd98b33bf0119408",
+      "source_git_blob_sha": "47165da4596d955456ee6a67eed0f5c3aaeb9ab9",
+      "source_git_mode": "100644",
+      "bytes": 394
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/references/native-bridge-notes.md",
+      "sha256": "8a5f7f015d43a44f65b68ad18c30edb0d29a470ea2d3f0d64bfac293c75125f9",
+      "source_git_blob_sha": "477499b0729f397558d8323dd6d0863c6ac8355a",
+      "source_git_mode": "100644",
+      "bytes": 621
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/references/official-sources.md",
+      "sha256": "a4309e545b165add771f7636b93e159e0a7d4e6f61ff99aab0da086add6bfcb6",
+      "source_git_blob_sha": "2e47ab55975d5e783619631a8c28ac366e56e598",
+      "source_git_mode": "100644",
+      "bytes": 703
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/references/wrapper-api.md",
+      "sha256": "9fc7b67f5f15d237fb24a78ec6675cfbc07dccd26f0fa8974fcbf727478a2395",
+      "source_git_blob_sha": "c87b98af1c1c8cfdc3bac31cbf2274e6362b3cf0",
+      "source_git_mode": "100644",
+      "bytes": 802
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/troubleshooting/common-issues.md",
+      "sha256": "8bf9b8efdb10b98bef5fa11600443505c542209974ede9ea6184a0bf3cdf04fb",
+      "source_git_blob_sha": "2c4fdb9e5f2c43912b47188cc13411abbab7d269",
+      "source_git_mode": "100644",
+      "bytes": 691
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/troubleshooting/deprecated-and-contradictions.md",
+      "sha256": "ba873fb1e33b743d43d550dff111f02a7f5ef309097dd5a7c77cafad8ecb725a",
+      "source_git_blob_sha": "8e90b49322e6705107e419e0b70030e59659318b",
+      "source_git_mode": "100644",
+      "bytes": 1439
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/react-native/troubleshooting/version-drift.md",
+      "sha256": "7d87506eb129be8f3621a9bacff0ffdff13faf0e3221d26ed1a34f0237d00900",
+      "source_git_blob_sha": "1b6372933e2fe063d2c1bbd3f791a39da386da82",
+      "source_git_mode": "100644",
+      "bytes": 758
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/ai-companion.md",
+      "sha256": "1f2f797869ff99e614ff77f4cbd5b15be62a538207fb6102a09bcd5cb5cac44c",
+      "source_git_blob_sha": "622d8e7a61f48125b461a5ba3558db492ee9f230",
+      "source_git_mode": "100644",
+      "bytes": 6582
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/android.md",
+      "sha256": "7f933de527c929e7f2651f03c9b38c4d94e4bd1848e537e7a04b3b5b3688ee71",
+      "source_git_blob_sha": "072da674c192e0beff3de0b4bebd9c7ae8d0b1fd",
+      "source_git_mode": "100644",
+      "bytes": 754
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/authorization.md",
+      "sha256": "36d5cd10da7a6a787a35e4e86dfb71448c711511438888edd43187b0e84ea2d2",
+      "source_git_blob_sha": "4da0d9bb00fa362fb7a8c4658ab81521928eca62",
+      "source_git_mode": "100644",
+      "bytes": 2381
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/bot-authentication.md",
+      "sha256": "dc3904db77a503a5803f193e76647ab8fe9ffb1bdde30293332e5a836f05e59d",
+      "source_git_blob_sha": "7ed7d4269741921e15141fdc41c76077de39fa90",
+      "source_git_mode": "100644",
+      "bytes": 10724
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/breakout-rooms.md",
+      "sha256": "8e6ec9afc3b018bec3cc27708f4b16c0443bfb2ff3da80d9ab7ba7f8bb721e70",
+      "source_git_blob_sha": "c85608239e961c75dcbbfb4f59fc7e4ff39bb46e",
+      "source_git_mode": "100644",
+      "bytes": 12132
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/environment-variables.md",
+      "sha256": "2c7c59ccad0c1708580cc825fbc4cada46a7024d3d22951f9f4f09dc40f999c7",
+      "source_git_blob_sha": "a56bc589740c34afa352c372ad9bb6783e7b05bb",
+      "source_git_mode": "100644",
+      "bytes": 1448
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/forum-top-questions.md",
+      "sha256": "aa5f28cc495aaa82d5229a47c5a9d776ff45fbbeb149cbb93f926661e01c7aa9",
+      "source_git_blob_sha": "efe16b4d108b48c0558a17c277179bd0579744ca",
+      "source_git_mode": "100644",
+      "bytes": 3985
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/ios.md",
+      "sha256": "4986a9e5df62d0a2f868e368bfe1ac6b60c436eb98e2a97b4b39af1f764c8a4e",
+      "source_git_blob_sha": "6149a7d096bd30e8c02d6a9d3d1458caada7d9e9",
+      "source_git_mode": "100644",
+      "bytes": 919
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/macos.md",
+      "sha256": "79179982b7cc4d2ac6c30e179b049ac0f9745ec82f962401dd9c6e8f612f30b0",
+      "source_git_blob_sha": "dc70aa4d9edf5ab448f14d85fe7b14f2b8ff6176",
+      "source_git_mode": "100644",
+      "bytes": 599
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/multiple-meetings.md",
+      "sha256": "1af20a6dbb4c7f2c5167f1fd112a230404af073db0b561e5e8f52d9b790797de",
+      "source_git_blob_sha": "dd103e2e05a2e5894cb42d8d352a56306012a8b3",
+      "source_git_mode": "100644",
+      "bytes": 965
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/signature-playbook.md",
+      "sha256": "e74bc293556a34c4a293d6305afedb17077e0fcda45bb42fd38991105a6e3baf",
+      "source_git_blob_sha": "6bb13e4c5df0ea47fec3365842a44401abd4fd83",
+      "source_git_mode": "100644",
+      "bytes": 1427
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/triage-intake.md",
+      "sha256": "f4f514b6f396d0ce8e4c11b80fe83fe4a4c04d884323caf0765531535c9be04f",
+      "source_git_blob_sha": "258f31afa55fb928f2c5043c1def5f8b08c9f5b0",
+      "source_git_mode": "100644",
+      "bytes": 1925
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/troubleshooting.md",
+      "sha256": "095f347951f50a499f42ca09983241cd2e2797192bf402083a89aa46acbd2c84",
+      "source_git_blob_sha": "45a22c314d3321c954085fe443323e8f5d39a42e",
+      "source_git_mode": "100644",
+      "bytes": 4217
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/unreal.md",
+      "sha256": "e421c9b6d29d0c7ba4a9e9062d179a09f35b898d950a2a13c3a689c9c6bde98a",
+      "source_git_blob_sha": "6bc09a44abc2cc577a74f6085ef5abc9e86c98ae",
+      "source_git_mode": "100644",
+      "bytes": 732
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/references/webinars.md",
+      "sha256": "c23af56903fa8ad26f25def0abff4194f2a7a6ba46454c573a7e003022ff8eff",
+      "source_git_blob_sha": "309132716088fa73d352fe1a89bcabe96c42a267",
+      "source_git_mode": "100644",
+      "bytes": 8059
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/unreal/RUNBOOK.md",
+      "sha256": "f9f148d41109684b433da8d95410fdb7874ff07e6f610ec14595eb1d976d9812",
+      "source_git_blob_sha": "6cdaf845d995a18bbc5f2801e09a62928fa40079",
+      "source_git_mode": "100644",
+      "bytes": 2387
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/unreal/concepts/architecture.md",
+      "sha256": "868f4d1ae5fa8b9afbce3fc632466143a96d89db82d0efad371accc4447a34e5",
+      "source_git_blob_sha": "7f331345f508b720fb9db8e6b15d0a2a794dd4a7",
+      "source_git_mode": "100644",
+      "bytes": 673
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/unreal/concepts/lifecycle-workflow.md",
+      "sha256": "01c212eebcda5000a8d742529a2a9347a10863848d4fc8e691a9193278819b1a",
+      "source_git_blob_sha": "26018278b5de023ec350a7d811d819c3390678f8",
+      "source_git_mode": "100644",
+      "bytes": 468
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/unreal/examples/join-start-pattern.md",
+      "sha256": "e0ad8e7507c08ea5114eac112da1500496e65ca1bb2db7987f8fe7c2aa3d4c95",
+      "source_git_blob_sha": "6aeb2133c8e213dafb72287b8d016ce04597ed8c",
+      "source_git_mode": "100644",
+      "bytes": 525
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/unreal/references/environment-variables.md",
+      "sha256": "f32954c35df866256f7938c09a8e2c5a583f383875bdea1aadcc14abfafcac93",
+      "source_git_blob_sha": "47e657f0c80e44438e427d2fc81aa64c0f149ecb",
+      "source_git_mode": "100644",
+      "bytes": 839
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/unreal/references/unreal-reference-map.md",
+      "sha256": "9adfb179f6edfb1ed2395f237757a58f9952b1601ef1f46cd475f8e72e883aac",
+      "source_git_blob_sha": "824a8df6c858a6fe8838f91ef3b3d58a84b7254a",
+      "source_git_mode": "100644",
+      "bytes": 812
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/unreal/references/versioning-and-compatibility.md",
+      "sha256": "1545a38eef94169e56ca438cbc589e8d579b3dc6d61e40e03795c081b3246c63",
+      "source_git_blob_sha": "10f7714ea4b5e1342819356579547da4e6c3fdb1",
+      "source_git_mode": "100644",
+      "bytes": 882
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/unreal/scenarios/high-level-scenarios.md",
+      "sha256": "2945dbfc1571d221d02c1e088bc30b637da5a7ac460b666fb516bab868375599",
+      "source_git_blob_sha": "860127801f3131eb1b8ae923cf838615f2eed05c",
+      "source_git_mode": "100644",
+      "bytes": 652
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/unreal/troubleshooting/common-issues.md",
+      "sha256": "cafc3dcc1e86f3d0975e2208f8a4b31012e337dc547fe0ceea1f5f6434a19c12",
+      "source_git_blob_sha": "7d0c9a77a13823f1820c8c288009a5311fcd8b06",
+      "source_git_mode": "100644",
+      "bytes": 666
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/unreal/unreal.md",
+      "sha256": "2826dcf8547f7741358977c1611abc411dd28a962f80e31b99705c3a609c0484",
+      "source_git_blob_sha": "b62664bcc35841a66c069b70716f51a24ae3248f",
+      "source_git_mode": "100644",
+      "bytes": 702
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/RUNBOOK.md",
+      "sha256": "791b9aeb12e3b32b1ffb5c8b647031d583aedb109068341bee99dda90e4df2d3",
+      "source_git_blob_sha": "db5c65102cf0aec8d307920bdc6efab64a79112b",
+      "source_git_mode": "100644",
+      "bytes": 2507
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/client-view/RUNBOOK.md",
+      "sha256": "b7b0b2937cbd8c137681a10a4e27c54b8352daa1681544ae32868a547a285a1e",
+      "source_git_blob_sha": "a10362fe1f38c4162de7f534b113663552e4e04b",
+      "source_git_mode": "100644",
+      "bytes": 2396
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/client-view/references/README.md",
+      "sha256": "bbda38053914060e6472bc2c54b4e77ddeeec125d38e671cc1da23a4bdc2d63f",
+      "source_git_blob_sha": "8840e6b75c06ed145198d29073268a9c1111302a",
+      "source_git_mode": "100644",
+      "bytes": 457
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/component-view/RUNBOOK.md",
+      "sha256": "2573db7c28f7744be0eec6842e9eb661c1ffa4087c1e8ba6470b9e0b93bd1896",
+      "source_git_blob_sha": "d98726cbf02093c65d0ad702b3b93c4df8d1fdc8",
+      "source_git_mode": "100644",
+      "bytes": 2419
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/component-view/references/README.md",
+      "sha256": "d366375dfa43d8092d6e1d8f3914a04c14af02c0bc1fd50c7c79ba3bb69a36b4",
+      "source_git_blob_sha": "9fa226700d7dee664e13b275bd49526dcabda7b0",
+      "source_git_mode": "100644",
+      "bytes": 477
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/concepts/browser-support.md",
+      "sha256": "07a9ada03d121232f94776b098802317d8ab656bc1e70d42f19cb92efba85b1b",
+      "source_git_blob_sha": "978ae78a0c60962afb77d7ea66d0bf030a4cad96",
+      "source_git_mode": "100644",
+      "bytes": 7792
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/concepts/sharedarraybuffer.md",
+      "sha256": "f4510b70602c70f091b3c29c21fac495724e22b3021df536db8b7d9ec1e73962",
+      "source_git_blob_sha": "6abfafc58bd07a8fb2e94d5e7d856a2823dad478",
+      "source_git_mode": "100644",
+      "bytes": 8436
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/examples/client-view-basic.md",
+      "sha256": "a207764e6c95ef16e7ee146832aced72d150ddb2ec15519daa1660fc07ce455b",
+      "source_git_blob_sha": "7f953c3701968a5ddadfdcbdfc0e54dab12f1507",
+      "source_git_mode": "100644",
+      "bytes": 389
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/examples/component-view-react.md",
+      "sha256": "e1195cf9e4878783f6c26e872f25784f3d257c6a94a2ed02230c1606c642d0bb",
+      "source_git_blob_sha": "e67c357d288916f79cefba40d69b65fd2b005cde",
+      "source_git_mode": "100644",
+      "bytes": 404
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/references/component-view-breakout-rooms.md",
+      "sha256": "f8b06ee6fd98b9fd92d95c68b40f57a7cc8917cc5591e2eac82b45fab32a535e",
+      "source_git_blob_sha": "18fc5d23ae9ab2a3ea265b12bf40052e2a31b5c8",
+      "source_git_mode": "100644",
+      "bytes": 1298
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/references/component-view-ui-customization.md",
+      "sha256": "cb916d20d0b3a7876d1add57770b49aad978d5158f45209757fee98400ca5c24",
+      "source_git_blob_sha": "604f4e2a0e92c54b60aee34f642ad8407756d7cb",
+      "source_git_mode": "100644",
+      "bytes": 2026
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/references/sharedarraybuffer-gallery-view.md",
+      "sha256": "daddae8b04e43145d51c099cea26bccddf96b3fd9bd6cba56d4078a70a572026",
+      "source_git_blob_sha": "5063ba4d356521c0d3376d342642b6d7079a443a",
+      "source_git_mode": "100644",
+      "bytes": 1119
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/references/web-performance-cpu.md",
+      "sha256": "342b937fffc85a6eb74e423aa76564247b2a12a6cde7784ebc3a8fc6b2aa36da",
+      "source_git_blob_sha": "276fec9c529223b21a0985554d29181262e2bea2",
+      "source_git_mode": "100644",
+      "bytes": 966
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/references/web-timeout-browser-restriction.md",
+      "sha256": "0bec1b8e059a04f3d386281a34d643cedde0b15fe3ef82f64e13e2c61725923b",
+      "source_git_blob_sha": "ac53049195cde93dad9ee78491fa7bbfa1791278",
+      "source_git_mode": "100644",
+      "bytes": 1118
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/references/web-tracking-id.md",
+      "sha256": "7dab6626042651c8fceb74307423e7312768cd4ae1949fb660a3ebe3ac847028",
+      "source_git_blob_sha": "66ece08fa1ff6367a585b5cc68375b8391787179",
+      "source_git_mode": "100644",
+      "bytes": 1130
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/references/web.md",
+      "sha256": "d62c03a58e4199b8187fec12c6e2abd4f1af59fc4b66c0aeed9d5df09a5681ce",
+      "source_git_blob_sha": "c57518362d99e075a2ee081ef5d3a3978efe641f",
+      "source_git_mode": "100644",
+      "bytes": 8070
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/troubleshooting/common-issues.md",
+      "sha256": "e667e25cc6b01b39fa5e10a2ba1eceb36904dfdab4472acb070d88b015fbadba",
+      "source_git_blob_sha": "222f3eec6a9712f0438c170226f56c2e343d81dc",
+      "source_git_mode": "100644",
+      "bytes": 10173
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/web/troubleshooting/error-codes.md",
+      "sha256": "064a7bc6c0eacc6f0ba9c202289555199a1bf75313608a6f55de1698eb5d15d8",
+      "source_git_blob_sha": "7837eb6cf272ac1c13452ffea10c1ea35fa1068c",
+      "source_git_mode": "100644",
+      "bytes": 9799
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/RUNBOOK.md",
+      "sha256": "f69326a9495358b229da04921e5fe2fa3245880fbe2e67761b27a63430794846",
+      "source_git_blob_sha": "af265e5323716ee01e55e42f26c522e2671a130a",
+      "source_git_mode": "100644",
+      "bytes": 2376
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/concepts/custom-ui-architecture.md",
+      "sha256": "55d3b0b88a97cda8ab9d314624c3420fd2b477c876b44d8ce46edfcfd5a2acc1",
+      "source_git_blob_sha": "50c58e95b5877b8cc4021caa242be8da0ef06500",
+      "source_git_mode": "100644",
+      "bytes": 8966
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/concepts/custom-ui-vs-raw-data.md",
+      "sha256": "42b51634643bdd6fe31cb96a03a8567e917e4a2da0016368e0e895ee06d5dfe5",
+      "source_git_blob_sha": "969154196763d2ef77f2b4e212cf239d619e0eb0",
+      "source_git_mode": "100644",
+      "bytes": 6256
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/concepts/sdk-architecture-pattern.md",
+      "sha256": "fd8e848b8c3c1aba06caf946297a1e368d6fc722324bba98a29601e9ba32ac1f",
+      "source_git_blob_sha": "847dc761072723535e5552e2ce3cbfa148130c77",
+      "source_git_mode": "100644",
+      "bytes": 20605
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/concepts/singleton-hierarchy.md",
+      "sha256": "99fdd54d53bcbba42e9902c0b3f8df81cd20381dd6b9ccb937b41064748cbbd7",
+      "source_git_blob_sha": "b65b71e307a4ffba2a8c49aa47c8946b6400c066",
+      "source_git_mode": "100644",
+      "bytes": 20647
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/ai-companion.md",
+      "sha256": "0b713d7b7d669a448b39b1bc388212247e0b15efd2e2901795126b0cb540402c",
+      "source_git_blob_sha": "e398859a9171f8bfdacf23ac9a27681050dfae67",
+      "source_git_mode": "100644",
+      "bytes": 16847
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/authentication-pattern.md",
+      "sha256": "b071e7c3fbf054da52eb0d2a78a0b5c128f4c3d376ef3d1ce6d468d32ccdde6f",
+      "source_git_blob_sha": "d0268b30ba113b2d12495dc46faf8f1e61ec524b",
+      "source_git_mode": "100644",
+      "bytes": 21161
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/breakout-rooms.md",
+      "sha256": "ab481059b302c69ae79a140062d7ee3ce3927df1e05aa8d17dcd52848eb47990",
+      "source_git_blob_sha": "848d04e6aadb6d528f270076681e32a4224d8d89",
+      "source_git_mode": "100644",
+      "bytes": 17267
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/captions-transcription.md",
+      "sha256": "a6fe60a36f7582f75b5cfdf7fddeb3a62a3c34f73c582e0344d29566aeec3e69",
+      "source_git_blob_sha": "159e6ff739c9db6728b560ca76b94ef255405ea3",
+      "source_git_mode": "100644",
+      "bytes": 18617
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/chat.md",
+      "sha256": "1d6798374b75499a24b85aca5e6201801672eefa076f1d0187c8688043253e9c",
+      "source_git_blob_sha": "0648cf45faca94143093633e4d688ab066289c4a",
+      "source_git_mode": "100644",
+      "bytes": 13108
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/custom-ui-video-rendering.md",
+      "sha256": "a16f6b9321850bd9398c247f667fc27fe2e6b08c513f7cf0b1856fea14e1f643",
+      "source_git_blob_sha": "39c7e2fba346836550bf179659a302f339e41c63",
+      "source_git_mode": "100644",
+      "bytes": 8083
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/local-recording.md",
+      "sha256": "6ecb9d8169f9561e54cc7bd7bb6420fb9aae1c5ca99f92adecce17353dc832df",
+      "source_git_blob_sha": "45ebc13301b8a3d8ce4e78064c20cde7a5e44a52",
+      "source_git_mode": "100644",
+      "bytes": 17967
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/raw-video-capture.md",
+      "sha256": "47df6734d0e127d4648afdb7724766348aaff994e427c39b5497e91d9c5d3bdf",
+      "source_git_blob_sha": "456f0caba6fd48fca1bb183e21ef8049632df41a",
+      "source_git_mode": "100644",
+      "bytes": 24139
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/send-raw-data.md",
+      "sha256": "cd99bccf2cfcf6e97f4f854f2bc90afb6cbfb61af527fd351450662584630bff",
+      "source_git_blob_sha": "b2e698a1b20492e09b1c9a9f813dd4d0185b720b",
+      "source_git_mode": "100644",
+      "bytes": 13525
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/service-quality.md",
+      "sha256": "5141ffa9ac50d150758ab7c6bca0d317f28417ca50e8f1c1f0629d2e42ad29e7",
+      "source_git_blob_sha": "335ffaaf58254d8d3326d07e6af496e461d011b9",
+      "source_git_mode": "100644",
+      "bytes": 8300
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/share-raw-data-capture.md",
+      "sha256": "753982045b72ffaf6d88c71a72a852b02bc53d9e9584ea5ed2ef80f9bcfb3520",
+      "source_git_blob_sha": "8738fa5057b2e68b3bf21e9a4417deed8a72d633",
+      "source_git_mode": "100644",
+      "bytes": 16395
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/examples/video-advanced.md",
+      "sha256": "76d43a8483b2bc3f8430476d3c854255186e84c9ab07d7dcce20e4aeb5ce43e7",
+      "source_git_blob_sha": "6bf55d0987e5c7d8282255c4fb40f5367eb4e4c4",
+      "source_git_mode": "100644",
+      "bytes": 10511
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/references/deployment.md",
+      "sha256": "ff0fad808cabc16e50b5078b429660a04be861ce04b7c0d02c3f998f74a9dd79",
+      "source_git_blob_sha": "c063a62d0afd6e2367fafa19e7e08a1dd4441862",
+      "source_git_mode": "100644",
+      "bytes": 7357
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/references/interface-methods.md",
+      "sha256": "2d296c391354748b455338e9fc5fa4b8a50b052e6959f279d79024d4b7a5b5f3",
+      "source_git_blob_sha": "f545077fe722447d91757cc494ab7fe2e9eefeb9",
+      "source_git_mode": "100644",
+      "bytes": 16047
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/references/windows-reference.md",
+      "sha256": "b6e2003668672c8bbab4560ec6875cb41156a717d0bd7e31b6a20ea4e4d95ff9",
+      "source_git_blob_sha": "188447f4d378b51be28452a54af865c153e137cf",
+      "source_git_mode": "100644",
+      "bytes": 23157
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/troubleshooting/build-errors.md",
+      "sha256": "c33342b8486996f74e7ef21da1e617ea5f4cbb13bae481b0f2da798158341a99",
+      "source_git_blob_sha": "dd570230f125449df80132222e8f6f423699ee3b",
+      "source_git_mode": "100644",
+      "bytes": 11110
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/troubleshooting/common-issues.md",
+      "sha256": "6543d13349173a88115f256e7f99fddd73813702a6d220a9e94516bddc55c771",
+      "source_git_blob_sha": "bca58b2f2dbcb860b6f06bb153a4fa70c29dbe15",
+      "source_git_mode": "100644",
+      "bytes": 22630
+    },
+    {
+      "source_path": "partner-built/zoom-plugin/skills/meeting-sdk/windows/troubleshooting/windows-message-loop.md",
+      "sha256": "7eac8e9ccd8fb767ea6eed762175aae37c63a05bdb3adae7b21304ef24c239f3",
+      "source_git_blob_sha": "dcfc67c51b2111668cbcd7e9d47f9c346ae11ca7",
+      "source_git_mode": "100644",
+      "bytes": 9926
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

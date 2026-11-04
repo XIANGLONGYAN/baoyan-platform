@@ -1,0 +1,52 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/embedding-anisotropy-check/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/embedding-anisotropy-check/SKILL.md",
+  "source_path": "skills/embedding-anisotropy-check/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T17:40:23.479973+00:00",
+  "source_git_blob_sha": "dbdd69ae02634be17821b5a21d84448f10e62396",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "embedding-anisotropy-check",
+  "description": "Use before reporting any cosine similarity computed over embeddings or transformer hidden states, whether the agent computed the vectors or loaded them. Measures the anisotropy of each side, centres by the population mean, and scores matched pairs against a permuted floor taken from the same comparison. Use when comparing one model''s embeddings across precisions, runtimes or layers, when evaluating retrieval, probes or adapters, or before calling a similarity high, two conditions in agreement, or a small gap a null.",
+  "sha256": "c763f4bb1c239861b5707ada9e137a9f4c3be97e8fd03e071d554a4f9e7fa77c",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/embedding-anisotropy-check/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/embedding-anisotropy-check/scripts/anisotropy_check.py",
+      "sha256": "9c0b7502fef435c6f1263c0eeaae34297a5603db7326697299f660ade681d3db",
+      "source_git_blob_sha": "a00514171f4e4bc412340ea032f0c8b7bb559b80",
+      "source_git_mode": "100644",
+      "bytes": 7626
+    },
+    {
+      "source_path": "skills/embedding-anisotropy-check/scripts/example_scifact_halves.py",
+      "sha256": "3f49e29b646e4b1c0e33b93845441f4ddd64f39ad3101d770360a3b1d670375c",
+      "source_git_blob_sha": "4d261c722bdf1b3f564855ebffd4da6e9e9c3ef1",
+      "source_git_mode": "100644",
+      "bytes": 2494
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,96 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/chief-ai-officer-advisor/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/chief-ai-officer-advisor/SKILL.md",
+  "source_path": "skills/chief-ai-officer-advisor/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:39:12.893287+00:00",
+  "source_git_blob_sha": "fd9cdd179785ba06faf1c9470bad530dad93e66d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "chief-ai-officer-advisor",
+  "description": "Chief AI Officer advisory for startups: model build-vs-buy decisions (API vs fine-tune vs in-house), AI risk classification under EU AI Act + US state patchwork, AI cost economics (API-to-self-hosted breakeven), and AI team org evolution. Use when deciding whether to call an API or fine-tune, classifying AI use cases for regulatory risk, calculating when self-hosting pays off, sequencing AI hires, or when user mentions CAIO, AI strategy, model selection, foundation model, fine-tuning, EU AI Act, NIST AI RMF, AI governance, model risk, or AI economics. Strategic only — does not duplicate engineering AI/ML skills.",
+  "sha256": "4d183b3ff5db42796cb87ec032ab280255134553ca83dfe32375e44b6108a4af",
+  "candidate_categories": [
+    "mentor",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/chief-ai-officer-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/chief-ai-officer-advisor/references/ai_cost_economics.md",
+      "sha256": "c75a731f52de2dc1fac9a127faacc33d9d93791f56e25545d0a699202a630d04",
+      "source_git_blob_sha": "bfd92007aa863b3b764f08265e34b246522be0cf",
+      "source_git_mode": "100644",
+      "bytes": 10569
+    },
+    {
+      "source_path": "skills/chief-ai-officer-advisor/references/ai_risk_governance.md",
+      "sha256": "2753d79e399f4c406bf8c052394d621b003caa9018911c945be92604d8a64094",
+      "source_git_blob_sha": "f7921cad12e601873b9d686612edf7cfa7a252f3",
+      "source_git_mode": "100644",
+      "bytes": 13470
+    },
+    {
+      "source_path": "skills/chief-ai-officer-advisor/references/ai_team_org_evolution.md",
+      "sha256": "63bf4b842755aa11cff814ad5b1a0d4e21ac7b73777726a0dda4fe2d9ac5d180",
+      "source_git_blob_sha": "118ead78e313c0dbb91766cbc7fb4b038a330ca0",
+      "source_git_mode": "100644",
+      "bytes": 11986
+    },
+    {
+      "source_path": "skills/chief-ai-officer-advisor/references/model_buildvsbuy_strategy.md",
+      "sha256": "5d1df6e7e5c244e194aef4eb2168da2d5aa225fabcb0462779f4a5dcfbda2f0b",
+      "source_git_blob_sha": "67def4c9784ee0ac7dec91753e74432a8599ae4f",
+      "source_git_mode": "100644",
+      "bytes": 8046
+    },
+    {
+      "source_path": "skills/chief-ai-officer-advisor/scripts/ai_cost_economics.py",
+      "sha256": "957020338184fcc2187c813e008ce89408f62686128758a1d41b83c197e9e141",
+      "source_git_blob_sha": "b477a069bdb4e436b24dd939ee2cb48c66fecd75",
+      "source_git_mode": "100644",
+      "bytes": 16472
+    },
+    {
+      "source_path": "skills/chief-ai-officer-advisor/scripts/ai_risk_classifier.py",
+      "sha256": "f5fbb35c151bbf65928af991d5bdf1515c35c4cde1a34b6dd9ba4ea81b01e5b9",
+      "source_git_blob_sha": "278fc8ad5c91bd1ce222ca58e6e4e970a3d156fb",
+      "source_git_mode": "100644",
+      "bytes": 20450
+    },
+    {
+      "source_path": "skills/chief-ai-officer-advisor/scripts/model_buildvsbuy_calculator.py",
+      "sha256": "d3d13696a329e6ef9a77abc9cfe6ef52e9fc4cdd7844f8da9ccbd58dc32f1750",
+      "source_git_blob_sha": "d3b0ebb05b2dd4e39db6866d4a1cca9e2d036243",
+      "source_git_mode": "100644",
+      "bytes": 17089
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

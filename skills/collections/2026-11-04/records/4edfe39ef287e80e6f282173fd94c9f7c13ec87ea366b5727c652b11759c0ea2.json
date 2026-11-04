@@ -1,0 +1,473 @@
+{
+  "id": "xhh678876/openclaw-sjtu@53d6cdca92efa0435e8a118fd1ec1d7cdf73f2d4:SKILL.md",
+  "repository": "xhh678876/openclaw-sjtu",
+  "source_url": "https://github.com/xhh678876/openclaw-sjtu/blob/53d6cdca92efa0435e8a118fd1ec1d7cdf73f2d4/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "53d6cdca92efa0435e8a118fd1ec1d7cdf73f2d4",
+  "retrieved_at": "2026-11-04T16:31:59.417988+00:00",
+  "source_git_blob_sha": "f9f18cb02d70872c2224c5c7f22266bac08513e1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 73,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/sjtu-date/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:49:28.636619+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "sjtu",
+  "description": "上海交通大学全能校园助手 —— 一组平台无关的命令行脚本，任何能执行 shell 的 AI agent 都可接入 (Claude Code / Codex / Cursor / Gemini CLI / LangChain / 自建 agent 皆可)，不依赖任何特定网关、 浏览器代理或私有运行时。覆盖 Canvas 作业/成绩、选课社区课评、传承交大资料、交大邮箱、校园生活、 学术工具、水源社区等 20+ 项功能。 触发场景: (1) 查看/追踪作业 DDL、提交状态、成绩 (Canvas) (2) 同步 DDL 到 Apple 日历 / 导出 .ics (3) 查询课程评价、对比老师评分 (选课社区 jCourse) (4) 搜往年试卷 / 课程资料 (传承交大) (5) 查交大邮箱未读 / 搜索 / 发信 (6) 食堂推荐、图书馆、空教室、校园巴士、教学周、校历 (7) 教务通知、交大新闻、正版软件、生存手册、在线工具 (8) 生成交大 PPT、手写 PDF、校园官方图库 (9) 搜索 / 浏览水源社区帖子 触发词: Canvas, 课程, 作业, DDL, 截止, 成绩, 课件, PPT, 总结, 复习, 提交作业, 批改, 食堂, 吃什么, 图书馆, 教室, 空教室, 巴士, 校车, 教学周, 第几周, 校历, 放假, 邮箱, 邮件, 选课, 评价, 老师怎么样, 软件, MATLAB, Office, 新闻, 教务, 通知, 传承, 往年, 试卷, 生存手册, 保研, 转专业, GPA, PPT模板, 手写, 校园地图, 视觉交大, 水源, 水源社区, 论坛, 帖子",
+  "sha256": "ca89959d842517fc067f6c3235b90b893943b92b0acd816cc168261c5acfa345",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "outreach",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/lobster-square/SKILL.md",
+    "skills/shuiyuan-rag-service/SKILL.md",
+    "skills/sjtu-cookie-saver/SKILL.md",
+    "skills/sjtu-crawler/SKILL.md",
+    "skills/sjtu-deadlines/SKILL.md",
+    "skills/sjtu-oneshot/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/xhh678876/openclaw-sjtu/53d6cdca92ef/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "cb896a4a8130fc7da0b641f238c4109790fa51b5d02ecd34008e46d4e3a24c8f",
+      "source_git_blob_sha": "ab5691bf16e49aac96b8b26f8a0f87c7313c66fd",
+      "source_git_mode": "100644",
+      "bytes": 1070
+    },
+    {
+      "source_path": "config.example.json",
+      "sha256": "119114c15f38f4b4ba1a638b16d11f5d254bb90e3e6efc0926a73f31e09f0fae",
+      "source_git_blob_sha": "b28dffb09c3f852e5bb1e0881783a983d4b8d6f7",
+      "source_git_mode": "100644",
+      "bytes": 1719
+    },
+    {
+      "source_path": "scripts/auth/__init__.py",
+      "sha256": "6b76b6c2bbd11e1b57ac310e558ae1322360d5e949f23f95fc50d2b15abb28fc",
+      "source_git_blob_sha": "8f3218dfb46e285e2555af6a910d306de45893a5",
+      "source_git_mode": "100644",
+      "bytes": 499
+    },
+    {
+      "source_path": "scripts/auth/chrome_cookies.py",
+      "sha256": "4c37b789e5b26c0da7166932f34743138767bf927ca2b4b280c7e4f1f588e228",
+      "source_git_blob_sha": "d5a3008c27e1e37105b4e579b8941483f164ec4d",
+      "source_git_mode": "100644",
+      "bytes": 6478
+    },
+    {
+      "source_path": "scripts/auth/cookie_store.py",
+      "sha256": "b82b5b28cdf1f95adfa6720e67b979aecbb71127b805fe7879c1cf4b6fefc854",
+      "source_git_blob_sha": "f8ffc1b55bb7f00c5a441c9b2fe87eff1cf2bd41",
+      "source_git_mode": "100644",
+      "bytes": 6227
+    },
+    {
+      "source_path": "scripts/auth/jaccount.py",
+      "sha256": "0e7a4ef0ede141f7f87ad432e1de62146d90e050ee9a369f95be10a838ee70c9",
+      "source_git_blob_sha": "29db47e5e99633413e7d4428756dd945790b8e6f",
+      "source_git_mode": "100644",
+      "bytes": 11828
+    },
+    {
+      "source_path": "scripts/auto_homework.py",
+      "sha256": "4dbd3f09d5090f8938f3cee5b346938c8bbcb4c55f3bce233e02adfa855206e4",
+      "source_git_blob_sha": "742e76b072c83c61854dc86f8dc22cf6216ab93a",
+      "source_git_mode": "100644",
+      "bytes": 17965
+    },
+    {
+      "source_path": "scripts/calendar_sync.py",
+      "sha256": "3869f6bd8ef7e8fb8bcc9bb87d4557617df75b8804307431e025d7bc01deffac",
+      "source_git_blob_sha": "ccdbf42fa5ce1df871235726f879d9df1dc081fd",
+      "source_git_mode": "100644",
+      "bytes": 3561
+    },
+    {
+      "source_path": "scripts/canvas_api.py",
+      "sha256": "92b3266f2a3197019bb6123b72399032456377b5cc5b1e9adbaa856674e0204f",
+      "source_git_blob_sha": "575a004d9af5f977b9ec904352f3212e36adab65",
+      "source_git_mode": "100644",
+      "bytes": 15134
+    },
+    {
+      "source_path": "scripts/compare_rerank.py",
+      "sha256": "f5b0f675887bb16b3c1d5d41f3bcdcbc48890721d81b23778690ffc82da43723",
+      "source_git_blob_sha": "aa5bc78f59825ecd0811de8da3ef33b3a1f36d99",
+      "source_git_mode": "100644",
+      "bytes": 1352
+    },
+    {
+      "source_path": "scripts/file_extractor.py",
+      "sha256": "42b0f7f65783e8d77bc5cf967b1e9cffb7af63f35ef6f11073eb3d58f3fd791f",
+      "source_git_blob_sha": "22b9ee1b5ebdb0b95a3536569395cfbcd14c0b7a",
+      "source_git_mode": "100644",
+      "bytes": 4131
+    },
+    {
+      "source_path": "scripts/generate_ppt.py",
+      "sha256": "b18d1a54c8942122d2db568839ef238b944ae90470e7275a57f7e28740c4499f",
+      "source_git_blob_sha": "aa342d1665c4ee2a0cfc83a4813df0846c39373f",
+      "source_git_mode": "100644",
+      "bytes": 19608
+    },
+    {
+      "source_path": "scripts/grading_assistant.py",
+      "sha256": "7cba55949de3b8169720bded194f0e46a5a7fba1d05486f530702cc7b0bbadc9",
+      "source_git_blob_sha": "4ff0680da8e56988aaa5c84707bff8dc4340a392",
+      "source_git_mode": "100644",
+      "bytes": 13237
+    },
+    {
+      "source_path": "scripts/handwrite_pdf.py",
+      "sha256": "15e4cd6115261e1f70e30e5fda96935d88dff80e07754a2d133282f92ae1a307",
+      "source_git_blob_sha": "56fbb70072d6c320f083cc30b5e0132bc12f72e7",
+      "source_git_mode": "100644",
+      "bytes": 7011
+    },
+    {
+      "source_path": "scripts/platforms/__init__.py",
+      "sha256": "ac0d17f8300adf0d59505e25c1d286aa2600063e0fa7307df27ae164df1e29f0",
+      "source_git_blob_sha": "e0653de16128ac877752913d5e31912696db8055",
+      "source_git_mode": "100644",
+      "bytes": 483
+    },
+    {
+      "source_path": "scripts/platforms/base.py",
+      "sha256": "38aab00115d43ee58b3d89f5da2c584d91f7c1f2de0e67d6fdebca3ecf554879",
+      "source_git_blob_sha": "4b1e4e0462489d3d346db1590da115c50b371760",
+      "source_git_mode": "100644",
+      "bytes": 1440
+    },
+    {
+      "source_path": "scripts/platforms/calendar_sjtu.py",
+      "sha256": "5021706b9229c6c1ebeb9af651f239691ac9cc04e02f4c33a4e81ba83a3a9fe1",
+      "source_git_blob_sha": "ff243b133a78b14bcc2d264325e75f861d39f6bd",
+      "source_git_mode": "100644",
+      "bytes": 8048
+    },
+    {
+      "source_path": "scripts/platforms/i_sjtu.py",
+      "sha256": "18c05f3576d395da646cc33aeb30d9e89f497f6fcd7ba84b469b22612bccf260",
+      "source_git_blob_sha": "4c48a56bd199530743d8adbddcdfc227a01fa77c",
+      "source_git_mode": "100644",
+      "bytes": 8896
+    },
+    {
+      "source_path": "scripts/platforms/icourse163.py",
+      "sha256": "49a71001a8ee57358af6cd6877d6c054e91ba6623975c9239d60ad3987aa2a10",
+      "source_git_blob_sha": "bf9e3751d5a206959283f1601931cc6c33801d5f",
+      "source_git_mode": "100644",
+      "bytes": 8676
+    },
+    {
+      "source_path": "scripts/platforms/lcme.py",
+      "sha256": "e2d6b47afdcbdd6e38eefc047245e45609831adac07350b0f809361f91d2f099",
+      "source_git_blob_sha": "b2379e9c1a9697dd7c6cf6f261188c4c16fb460d",
+      "source_git_mode": "100644",
+      "bytes": 12800
+    },
+    {
+      "source_path": "scripts/platforms/phycai.py",
+      "sha256": "34c718a08e1ff23be5203f33d5d8943b616c2ead4540c0c11be2266b32b41045",
+      "source_git_blob_sha": "5eb887753278f0f0c7ad767622f7e6b6e5bc08ce",
+      "source_git_mode": "100644",
+      "bytes": 6215
+    },
+    {
+      "source_path": "scripts/rag_eval.py",
+      "sha256": "1e87cdf26d259efed6238ea58b13ad9aaa196053ee1c36a97fcf6d929721c3d3",
+      "source_git_blob_sha": "f0a2ccc07d1341a5a84d7913a39ceac032907c2a",
+      "source_git_mode": "100644",
+      "bytes": 13418
+    },
+    {
+      "source_path": "scripts/regression_eval.py",
+      "sha256": "212e1a5686795e6bde5b0f849c1d961fc347988452773c3a6503b9d2b9a54f56",
+      "source_git_blob_sha": "b34d2d594868435cf72a00dbd1139136c4b731a5",
+      "source_git_mode": "100644",
+      "bytes": 16076
+    },
+    {
+      "source_path": "scripts/requirements-dev.txt",
+      "sha256": "1a4e20a53208661f9cc4da08d3ea3fead2d959d7a83a20b73f08710c83f659a1",
+      "source_git_blob_sha": "866bd210b0f89765089f129a02c664a7f7ea4db3",
+      "source_git_mode": "100644",
+      "bytes": 87
+    },
+    {
+      "source_path": "scripts/requirements-platforms.txt",
+      "sha256": "b7e1a804e7d3622a9c17f46530b54e900a28de259bbd9829c3f2f0563a84f521",
+      "source_git_blob_sha": "807489ddf04879b4b1bb139fba934967f02f9f30",
+      "source_git_mode": "100644",
+      "bytes": 429
+    },
+    {
+      "source_path": "scripts/requirements-rag.txt",
+      "sha256": "9348c37ad834849e7ddffac1744f412181a70348cb30104bb1bb5ba4710fae76",
+      "source_git_blob_sha": "c9b42b7d27fe36c61964ce477ea2c167ae309cce",
+      "source_git_mode": "100644",
+      "bytes": 340
+    },
+    {
+      "source_path": "scripts/run_eval.py",
+      "sha256": "9f76f768e67c7fb39c65b866d7f216cd3871a6defb5d036ff9fdddf5920a84a7",
+      "source_git_blob_sha": "14219d850cd5521104ad9cfd6ebe39929b197b78",
+      "source_git_mode": "100644",
+      "bytes": 10444
+    },
+    {
+      "source_path": "scripts/save_sjtu_cookies.py",
+      "sha256": "7210d9298e4f76507a2af6ed494c98058bfefff80316ba99876abb9f9ae2a353",
+      "source_git_blob_sha": "4ba773a523b5d6f96dd9698673d6bedf55512f02",
+      "source_git_mode": "100644",
+      "bytes": 5699
+    },
+    {
+      "source_path": "scripts/scheduler/__init__.py",
+      "sha256": "0ec00798652489fa6c30cfdea11de71aa86957444b647926e87fd5ccc8326d73",
+      "source_git_blob_sha": "0785b044728455bab30adc1d39272931f7c3dbf8",
+      "source_git_mode": "100644",
+      "bytes": 776
+    },
+    {
+      "source_path": "scripts/scheduler/launchd.py",
+      "sha256": "c6ef90936b1b556a480bb4d8d4d8f7901aaff543526300aa8e96e0dcccc1c2b9",
+      "source_git_blob_sha": "c8e12b089c01452b32d532dff8849583565bc918",
+      "source_git_mode": "100644",
+      "bytes": 7200
+    },
+    {
+      "source_path": "scripts/setup.py",
+      "sha256": "28b8944190187d0e71174eee6f58d43be785d659c6ee7c4558c1d0d2ec14c8a5",
+      "source_git_blob_sha": "c2f1564dcb1df31ddfcbe6ecfaf0bc3f6be1c341",
+      "source_git_mode": "100755",
+      "bytes": 7957
+    },
+    {
+      "source_path": "scripts/shuiyuan_discourse.mjs",
+      "sha256": "f40add86289a614d229addd6ca9a73246245a180a944888edae4b391accf2646",
+      "source_git_blob_sha": "0cbf09b0d0b346352293d30eeff3c67580e1fbdf",
+      "source_git_mode": "100755",
+      "bytes": 79108
+    },
+    {
+      "source_path": "scripts/shuiyuan_discourse.py",
+      "sha256": "e7a0a992acf4b7745eb4c3de24137ade51bb4afa203b0430711bfdb454d58c1e",
+      "source_git_blob_sha": "de99dba2291ea00ccf2cf181a440364544171ca3",
+      "source_git_mode": "100755",
+      "bytes": 31697
+    },
+    {
+      "source_path": "scripts/shuiyuan_ingest.py",
+      "sha256": "a1c7b592aef651f842f6de3ad9981a9909ef847e5636e175567adb8c59a1a873",
+      "source_git_blob_sha": "e41c7359e1ba83a3f028f687a3e5cdfb6fde37d6",
+      "source_git_mode": "100644",
+      "bytes": 17173
+    },
+    {
+      "source_path": "scripts/shuiyuan_public_whitelist.json",
+      "sha256": "ee0df74c79adff8530bee0f5676bf49903e3ee8c10d3b4a4bd0057c98b61df21",
+      "source_git_blob_sha": "69113b7c0cefeff2afab65a823e304d6db2fe73f",
+      "source_git_mode": "100644",
+      "bytes": 268
+    },
+    {
+      "source_path": "scripts/shuiyuan_rag_http.py",
+      "sha256": "9c6b20a2e16e1c0c03733b4cb5e25566a93cc06031d0db319ee3fe6562e06377",
+      "source_git_blob_sha": "0d0c382b3e10cce38d499750c6136d1234327dbd",
+      "source_git_mode": "100644",
+      "bytes": 5898
+    },
+    {
+      "source_path": "scripts/shuiyuan_rag_mcp.py",
+      "sha256": "fb084fae48c420e7a49bd966a9749082619ae8798de59be6199ce7cbd03ab28d",
+      "source_git_blob_sha": "2eec30d5d994a6d0e0e0f00a32bbbbf2aad4cb10",
+      "source_git_mode": "100644",
+      "bytes": 17699
+    },
+    {
+      "source_path": "scripts/shuiyuan_scraper.py",
+      "sha256": "b084f4f1cb2ac48779cfa6f65afe2ef17221119e8031001301b027dc5309bb14",
+      "source_git_blob_sha": "ba96f19c0a022e43303ff3437627425cd4a89b06",
+      "source_git_mode": "100644",
+      "bytes": 18641
+    },
+    {
+      "source_path": "scripts/sjtu_canteen.py",
+      "sha256": "476c573cf8ef7b3f04dff4e9b11819e03aedac2c39f9e074c76a5cc8cccf2f3b",
+      "source_git_blob_sha": "83aee73aeb6f3613e5a17f37093d5491b0acd259",
+      "source_git_mode": "100644",
+      "bytes": 17076
+    },
+    {
+      "source_path": "scripts/sjtu_classroom.py",
+      "sha256": "3b3aa83132b077468a6f5e309bec98d294b1a6448b40c0923ec4c9376eea4d21",
+      "source_git_blob_sha": "85d22226f6c9f3ff29939d31ea8cd2704bd2dd4e",
+      "source_git_mode": "100644",
+      "bytes": 12792
+    },
+    {
+      "source_path": "scripts/sjtu_course_review.py",
+      "sha256": "d985d35a97988b229e6d2c5d70ba5ba26dbab2a2d437c54ce1d7ac12028efe03",
+      "source_git_blob_sha": "e77043a80f4089f129271381c3677b3328954b09",
+      "source_git_mode": "100644",
+      "bytes": 13388
+    },
+    {
+      "source_path": "scripts/sjtu_crawler.py",
+      "sha256": "4e5f4c41f1ece8afcf52e3066d810dd614e9f977c5d713bb625d17c4bfe5e01c",
+      "source_git_blob_sha": "b9dfa1b06fdb73d8ab1cf51de2ecac50f14fd3aa",
+      "source_git_mode": "100644",
+      "bytes": 12359
+    },
+    {
+      "source_path": "scripts/sjtu_distill.py",
+      "sha256": "19255975cfbaed8604a9b15600d442b3acce8d9c658aec13d7b19af8d06e2080",
+      "source_git_blob_sha": "e13e6dbed133548863f95720b6f41940398ed0c9",
+      "source_git_mode": "100644",
+      "bytes": 7731
+    },
+    {
+      "source_path": "scripts/sjtu_info.py",
+      "sha256": "41227043f51cade9e6e368cfffdf2a7be2effb20b29bd3609765768251ad9662",
+      "source_git_blob_sha": "414aefa8522fee459f74b12a4f63b97c4478db5b",
+      "source_git_mode": "100644",
+      "bytes": 11312
+    },
+    {
+      "source_path": "scripts/sjtu_legacy.py",
+      "sha256": "58c2906d2897705875f0d8ad6a2d04f2fee1ea3887b31225a12a28a4e3337e4a",
+      "source_git_blob_sha": "3d9bfbae3889e4134992d5d14bba7a9d8d0cad6d",
+      "source_git_mode": "100644",
+      "bytes": 11446
+    },
+    {
+      "source_path": "scripts/sjtu_library.py",
+      "sha256": "94e83a38b65bd8bd8c442e1ef9dc12788c9ecba834e84e57606e809ad0757a45",
+      "source_git_blob_sha": "9e787d5011894bd46d097505b83d10e53e285059",
+      "source_git_mode": "100644",
+      "bytes": 10510
+    },
+    {
+      "source_path": "scripts/sjtu_mail.py",
+      "sha256": "b77e0b24a17694ba09c3664d3001acfca79abb362a9a18b75aeb9cd1c26d9180",
+      "source_git_blob_sha": "18e32e8abac39cc5d89cea4bb76efd9d0fa433d0",
+      "source_git_mode": "100644",
+      "bytes": 10408
+    },
+    {
+      "source_path": "scripts/sjtu_mirror.py",
+      "sha256": "6ad3b87948f262b6752b9bb50efd82b739a58e3a2b8a7dfa2b29e041a77bb1ad",
+      "source_git_blob_sha": "96d8ec2ffa0dbfec56d0577aae5325eec88df97e",
+      "source_git_mode": "100644",
+      "bytes": 10299
+    },
+    {
+      "source_path": "scripts/sjtu_news.py",
+      "sha256": "542ee34607054c08e889b8bd288fa4738c484b093c420d3d48f8bdb258c28dd3",
+      "source_git_blob_sha": "19da53a76a98d076763f86e29dc4778b741d0e90",
+      "source_git_mode": "100644",
+      "bytes": 7162
+    },
+    {
+      "source_path": "scripts/sjtu_oneshot.py",
+      "sha256": "a387b658dd54a6b98ad4b1d3fa2cb4ad1fb782ce51b7a662b46073a0a79f01de",
+      "source_git_blob_sha": "19b11c5b3e098f8cde6e4dc73cf42f0f44027227",
+      "source_git_mode": "100644",
+      "bytes": 25996
+    },
+    {
+      "source_path": "scripts/sjtu_software.py",
+      "sha256": "212138f975bf534a0908cb1c582a5c6f8c56ffb123278a34615236af1eb7304f",
+      "source_git_blob_sha": "ccaafd8cc2efdf1feba1fd89953ec3e43e42992a",
+      "source_git_mode": "100644",
+      "bytes": 11609
+    },
+    {
+      "source_path": "scripts/sjtu_survive.py",
+      "sha256": "84ca85f4d062eb59645d385e10baba9f99163433d757c756ccd3348dbae65a2f",
+      "source_git_blob_sha": "9dff2f725c5ea41dd9abdb3ba197d6f57a5c02b0",
+      "source_git_mode": "100644",
+      "bytes": 6083
+    },
+    {
+      "source_path": "scripts/sjtu_timetable_ics.py",
+      "sha256": "1f4aa799209273af14d8d975f96d5b36c0029407fed4315087de23db70062234",
+      "source_git_blob_sha": "fd19bff649c8998bbecc9b5d083b4318a93870c8",
+      "source_git_mode": "100644",
+      "bytes": 14745
+    },
+    {
+      "source_path": "scripts/sjtu_tools.py",
+      "sha256": "9cf99140e756ab89416eef851f0b738a715808304cfcd4dce216c2c7adabb4d1",
+      "source_git_blob_sha": "a93cb00bb2eda9f60ef44c1185819c038ec8e5eb",
+      "source_git_mode": "100644",
+      "bytes": 11642
+    },
+    {
+      "source_path": "scripts/sjtu_visual.py",
+      "sha256": "40bdf9c34c72a080016b605d7a6e259c7f2dcdfb7bc29c55cf6e2582ebb04db8",
+      "source_git_blob_sha": "e2ce0766d2ba9ed8bec5c2d2239be9684673e171",
+      "source_git_mode": "100644",
+      "bytes": 9697
+    },
+    {
+      "source_path": "scripts/sjtudate.mjs",
+      "sha256": "7ad4fdbf7ee4d325ba73314faa67075de2a1ba44893a64cc51ddb0eeefe6f237",
+      "source_git_blob_sha": "081bd16055deea38d21ce4d2081c2906c7c34944",
+      "source_git_mode": "100644",
+      "bytes": 8763
+    },
+    {
+      "source_path": "scripts/survey_questions.json",
+      "sha256": "fa236e5c0bcc98552715c0e645cf0ec77f1a17b7c8a95878d0115489e9bdccf8",
+      "source_git_blob_sha": "400f4900686aad56e41770442d5deabaa6e34a72",
+      "source_git_mode": "100644",
+      "bytes": 9476
+    },
+    {
+      "source_path": "scripts/test_mcp_search.py",
+      "sha256": "90c1d06f359b59b97d5b28146d3c7189a934a80f59f7ac10b4a09ff8c6f73a6d",
+      "source_git_blob_sha": "a59ebffbcf62cbb6728ce7fa761a538b8fb85c9d",
+      "source_git_mode": "100644",
+      "bytes": 1058
+    },
+    {
+      "source_path": "scripts/unified_ddl.py",
+      "sha256": "7d06f7f579be51b405b8c80762d771ea8e1d8939b0b63f6772d7dd56156d2915",
+      "source_git_blob_sha": "7ae5de74035318d8f7fd1d94b5db3d848ddebfb3",
+      "source_git_mode": "100644",
+      "bytes": 7499
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

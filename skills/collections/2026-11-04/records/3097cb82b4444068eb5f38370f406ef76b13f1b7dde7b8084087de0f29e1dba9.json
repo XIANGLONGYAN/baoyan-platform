@@ -1,0 +1,85 @@
+{
+  "id": "bytedance/deer-flow@a46d9221f8ab029ef0b7b8caae25c10ab4153395:skills/public/systematic-literature-review/SKILL.md",
+  "repository": "bytedance/deer-flow",
+  "source_url": "https://github.com/bytedance/deer-flow/blob/a46d9221f8ab029ef0b7b8caae25c10ab4153395/skills/public/systematic-literature-review/SKILL.md",
+  "source_path": "skills/public/systematic-literature-review/SKILL.md",
+  "source_commit": "a46d9221f8ab029ef0b7b8caae25c10ab4153395",
+  "retrieved_at": "2026-11-04T15:39:28.806920+00:00",
+  "source_git_blob_sha": "b81dbe75aa5b6f1f90b56940367794426474b8f9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 84982,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "systematic-literature-review",
+  "description": "Use this skill when the user wants a systematic literature review, survey, or synthesis across multiple academic papers on a topic. Also covers annotated bibliographies and cross-paper comparisons. Searches arXiv and outputs reports in APA, IEEE, or BibTeX format. Not for single-paper tasks — use academic-paper-review for reviewing one paper.",
+  "sha256": "9fe4891e86b29d0f0f192bddab4ff913b123ffd764a2af737a4d6bb334209b6a",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/bytedance/deer-flow/a46d9221f8ab/skills/public/systematic-literature-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/public/systematic-literature-review/evals/evals.json",
+      "sha256": "c2f0ac1f53f6599567034c81fad7b358c512b44595c65791268feda4d9eb61e9",
+      "source_git_blob_sha": "5653a19880ec3ee494b3fdb42efc1d087223d6b9",
+      "source_git_mode": "100644",
+      "bytes": 4544
+    },
+    {
+      "source_path": "skills/public/systematic-literature-review/evals/trigger_eval_set.json",
+      "sha256": "b04f49c4bc252d1465b4577310874927a1e449e7f4c346805ea8a80f17029597",
+      "source_git_blob_sha": "1a629bf634faf388cf29c9749b519ec6da4f56ab",
+      "source_git_mode": "100644",
+      "bytes": 3553
+    },
+    {
+      "source_path": "skills/public/systematic-literature-review/scripts/arxiv_search.py",
+      "sha256": "8394239ec2e4be19f3cfe9e430bc02b53b921fc4692d93873656841e64dc1605",
+      "source_git_blob_sha": "56786c30db924eaae6caf5bccce0dd81e060a821",
+      "source_git_mode": "100644",
+      "bytes": 10518
+    },
+    {
+      "source_path": "skills/public/systematic-literature-review/templates/apa.md",
+      "sha256": "eec7beba46eaa6b9693110e83c90dd5b7a899c693101f1e79930b5a0ccd37c0b",
+      "source_git_blob_sha": "306f0385257c0268ceca162e72f238ff98aa7b8a",
+      "source_git_mode": "100644",
+      "bytes": 6163
+    },
+    {
+      "source_path": "skills/public/systematic-literature-review/templates/bibtex.md",
+      "sha256": "1c4d2fafb49231513ecc59f7224f45817000573d07e3fdf1453784c0533c5fe7",
+      "source_git_blob_sha": "a6ba77b5df51c6f28d796669f97129751c14c83a",
+      "source_git_mode": "100644",
+      "bytes": 7385
+    },
+    {
+      "source_path": "skills/public/systematic-literature-review/templates/ieee.md",
+      "sha256": "fb07cf49613508fa1bc53de0a6179e3c8647af6c1fe1e047390db8e1562782f2",
+      "source_git_blob_sha": "727947c2b621b89c13c53d8ae21dea2166728e1e",
+      "source_git_mode": "100644",
+      "bytes": 6010
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

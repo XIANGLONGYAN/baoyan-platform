@@ -1,0 +1,222 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/learning-loop/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/learning-loop/SKILL.md",
+  "source_path": "skills/learning-loop/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:14:13.634526+00:00",
+  "source_git_blob_sha": "67799875c752ac76565a55d4517f932f11f23432",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "learning-loop",
+  "description": "Structured self-improvement system for AI agents with confidence decay, cross-agent sharing, and anomaly detection. Use when: (1) After debugging sessions to capture lessons learned, (2) When receiving feedback or corrections from users, (3) Before risky actions to check relevant rules, (4) Weekly to review metrics and promote proven patterns to enforced rules, (5) Setting up persistent memory that survives session compactions.",
+  "sha256": "956e83fc0d5a22c978f276ccb2266341bb688abe5703d1b674360a0feb83b428",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/learning-loop/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/learning-loop/CHANGELOG.md",
+      "sha256": "d23aa8488ed11fe78d0fbc25c0cc9962042cc92dc2cad7a2a088aaab98764995",
+      "source_git_blob_sha": "4f806ef67f4ab375179fb21412cea9c7cee23968",
+      "source_git_mode": "100644",
+      "bytes": 9202
+    },
+    {
+      "source_path": "skills/learning-loop/_meta.json",
+      "sha256": "da4cf2e0d40bda2e42dbb9d89df3ea49ddab1935bfaea1d70d8c694fbe707275",
+      "source_git_blob_sha": "b5474d321a5c18b743eee95c522d1c31725d85e0",
+      "source_git_mode": "100644",
+      "bytes": 282
+    },
+    {
+      "source_path": "skills/learning-loop/archive-events.sh",
+      "sha256": "2385db21971129b46379d0853d6bf21c280c9b178e588bde21ea8252b2d2b7c1",
+      "source_git_blob_sha": "3f91b6f7a21e9da170ecc642f26c1e3e146f2fa5",
+      "source_git_mode": "100644",
+      "bytes": 2146
+    },
+    {
+      "source_path": "skills/learning-loop/confidence-decay.sh",
+      "sha256": "277838cc42811394d79206f5789aa63d1406c803cb45b7045c373c6603953a64",
+      "source_git_blob_sha": "5f0e079eccb4921264cd0d521dd10600b0296b5b",
+      "source_git_mode": "100644",
+      "bytes": 12558
+    },
+    {
+      "source_path": "skills/learning-loop/detect-patterns.sh",
+      "sha256": "016a333372f57c3ab7ac58dd7cc859de0b4b93962fec2bbd2cf66adb37b66933",
+      "source_git_blob_sha": "047537405dfff84c804b74cc8a7fc9d18ee81ff2",
+      "source_git_mode": "100644",
+      "bytes": 19885
+    },
+    {
+      "source_path": "skills/learning-loop/export-rules.sh",
+      "sha256": "a89afa5ba488ed2d7c94008b92a426fc1b0211cfa4596c5b580c5d58741f336a",
+      "source_git_blob_sha": "202ff435ec68b132fc833863e9440da67d51b023",
+      "source_git_mode": "100644",
+      "bytes": 6383
+    },
+    {
+      "source_path": "skills/learning-loop/extract.sh",
+      "sha256": "fd0f8d6a4d99333a80ea7b2995611f2d1ca95e57b0e48712488159ebf6cc434c",
+      "source_git_blob_sha": "f16af929b0c60a281d628bf4317501daddd5e592",
+      "source_git_mode": "100644",
+      "bytes": 2939
+    },
+    {
+      "source_path": "skills/learning-loop/feedback-detector.sh",
+      "sha256": "c6f398445e95663e0e379f1b293d4a612f0c711de34f23c47ee5a9f3567ccc5d",
+      "source_git_blob_sha": "a0abb9b748b197863fadf5ad1bfcfa3e596f6b33",
+      "source_git_mode": "100644",
+      "bytes": 9502
+    },
+    {
+      "source_path": "skills/learning-loop/feedback-signals.json",
+      "sha256": "42af4b9e4a3b4ee1864b27dc68caf7652863fdd34d970a4e49e56ef5014590f8",
+      "source_git_blob_sha": "19d1458367ebafe35c49cd66178206678f6d518f",
+      "source_git_mode": "100644",
+      "bytes": 4186
+    },
+    {
+      "source_path": "skills/learning-loop/guard.sh",
+      "sha256": "9024b11f37a2be65d236ecc543b1415e8763211d41da3cebeb4644317cbdf959",
+      "source_git_blob_sha": "b7a27b977b08417ef7df77012ede0fd65c2f4114",
+      "source_git_mode": "100644",
+      "bytes": 7420
+    },
+    {
+      "source_path": "skills/learning-loop/import-rules.sh",
+      "sha256": "98ce3767140244dd93795264c338ab12c6201f3e93bbbbf8a9973fa7f8139879",
+      "source_git_blob_sha": "e3dbff6096ca25b0df5166c021f5d2e51df1be14",
+      "source_git_mode": "100644",
+      "bytes": 13449
+    },
+    {
+      "source_path": "skills/learning-loop/init.sh",
+      "sha256": "d1e9a8f0d862b682b790b928e212ee67ed000a60552e75939e14cc61e1c5713e",
+      "source_git_blob_sha": "c77b7333454eb7f34ec509af92b6822c019f29cb",
+      "source_git_mode": "100644",
+      "bytes": 8976
+    },
+    {
+      "source_path": "skills/learning-loop/inject-rules.sh",
+      "sha256": "9d2e3e0741238e5323be9ff99952fc8c947621c53812bfe846577ff726861990",
+      "source_git_blob_sha": "dc429be5cb186f05ef1d718f3062549c97bb9c9d",
+      "source_git_mode": "100644",
+      "bytes": 1380
+    },
+    {
+      "source_path": "skills/learning-loop/promote-rules.sh",
+      "sha256": "61b9415756c1ab963c1cd2a0505705ad48521a2ad7d71aaecd5933df76549325",
+      "source_git_blob_sha": "75812ed0a1c675f99653997da3a09d76a4aa252a",
+      "source_git_mode": "100644",
+      "bytes": 6698
+    },
+    {
+      "source_path": "skills/learning-loop/references/changelog.md",
+      "sha256": "026cd51123344d474ce56f9e99ff52509c0fe51037e133aeaf904129c7d86a30",
+      "source_git_blob_sha": "b5950b57d44908f06e62e2419ef2e09433dfae92",
+      "source_git_mode": "100644",
+      "bytes": 1003
+    },
+    {
+      "source_path": "skills/learning-loop/references/customization.md",
+      "sha256": "62360632eb61bc556fab8f652b201f73aef100d38d7870ac57efd9974ab0bebe",
+      "source_git_blob_sha": "c23d1a470d30b409e63dd120a4cfc2c4febc1b5a",
+      "source_git_mode": "100644",
+      "bytes": 692
+    },
+    {
+      "source_path": "skills/learning-loop/references/formats.md",
+      "sha256": "f91396381c75f6ff438886f748a6ab97283fa887363f83724ed0de070c7b8f4a",
+      "source_git_blob_sha": "dac55a5b26ae2c5ea00144988e807dc6cc2fea7f",
+      "source_git_mode": "100644",
+      "bytes": 4727
+    },
+    {
+      "source_path": "skills/learning-loop/references/script-reference.md",
+      "sha256": "0920b6db61953bd164165f92694752e888ee08da08487c39d3964c1b5d1c64cc",
+      "source_git_blob_sha": "506e7af750925f0eca7eb29ae2d8475c1662de4c",
+      "source_git_mode": "100644",
+      "bytes": 5837
+    },
+    {
+      "source_path": "skills/learning-loop/rule-check.sh",
+      "sha256": "db56e7bbd394a2a4310886cccfecb4997bd61e2be299aa9fa18bd1b014b6d000",
+      "source_git_blob_sha": "9c62c0704cc94fabdee13547707f7584d5c78420",
+      "source_git_mode": "100644",
+      "bytes": 5078
+    },
+    {
+      "source_path": "skills/learning-loop/self-audit.sh",
+      "sha256": "4e1e90ae78375c012241c9bcb9663736e437186e2066250100e3b1d25e14a6d1",
+      "source_git_blob_sha": "4aad14f91fa77305036058d9f9943732438b8217",
+      "source_git_mode": "100644",
+      "bytes": 10443
+    },
+    {
+      "source_path": "skills/learning-loop/skill.json",
+      "sha256": "003f7bc3dfb5d1476d6ee4775d3ff1875c6621165797d8ce43db35b0de792b01",
+      "source_git_blob_sha": "6985721c8e97c6c8269703764714086666319b20",
+      "source_git_mode": "100644",
+      "bytes": 2277
+    },
+    {
+      "source_path": "skills/learning-loop/track-applications.sh",
+      "sha256": "459d93bae944fb867a5f650164309797414f478af14c56d0ab862421eb7be840",
+      "source_git_blob_sha": "3491e726c0ad9bb0ed4af69fc122fcdaf2690353",
+      "source_git_mode": "100644",
+      "bytes": 6745
+    },
+    {
+      "source_path": "skills/learning-loop/track-violations.sh",
+      "sha256": "4d994a3f0bceb1e40d336e77c234d91e6c68e6bd96f5e3e0209ea20a4f8c583e",
+      "source_git_blob_sha": "d599f530498aa43d0ba2e1ebc41e9972fee5d205",
+      "source_git_mode": "100644",
+      "bytes": 6536
+    },
+    {
+      "source_path": "skills/learning-loop/update-metrics.sh",
+      "sha256": "4d0c624a4d30af61b4f72163f2abdafe76caa7d95070788e6ae9ad6c48cc65d3",
+      "source_git_blob_sha": "9742053f0f74007077e9527632303996224598a6",
+      "source_git_mode": "100644",
+      "bytes": 7810
+    },
+    {
+      "source_path": "skills/learning-loop/wal-capture.sh",
+      "sha256": "b5bbd9f312722589b549697205a8b7ddbe55fd9149b638c8747c680517aff5c3",
+      "source_git_blob_sha": "17bdc7eb032d98dd03faad7e8dc2c88516ec3d81",
+      "source_git_mode": "100644",
+      "bytes": 2304
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

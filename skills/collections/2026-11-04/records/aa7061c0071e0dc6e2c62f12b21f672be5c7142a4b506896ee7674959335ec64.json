@@ -1,0 +1,134 @@
+{
+  "id": "Paul-Jeo/nature-skills@c171989db699bd601d4373912b3fb8db96ecc95b:skills/nature-citation/SKILL.md",
+  "repository": "Paul-Jeo/nature-skills",
+  "source_url": "https://github.com/Paul-Jeo/nature-skills/blob/c171989db699bd601d4373912b3fb8db96ecc95b/skills/nature-citation/SKILL.md",
+  "source_path": "skills/nature-citation/SKILL.md",
+  "source_commit": "c171989db699bd601d4373912b3fb8db96ecc95b",
+  "retrieved_at": "2026-11-04T16:05:11.083869+00:00",
+  "source_git_blob_sha": "529832bf6843a5f93c267d0b6b25f23c80a37fff",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/nature-citation/evals/evals.json",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "nature-citation",
+  "description": "Add strict Nature/CNS citations to manuscript text by splitting long passages into citable segments, searching only accepted flagship and subjournal titles from Nature Portfolio, the AAAS Science family, and Cell Press, filtering by publication time range, and exporting one reference-manager-ready output by default. Use this skill whenever the user asks to input text and automatically get references, add citations to a paragraph/manuscript, find Nature-series or CNS support for statements, create text-to-reference correspondence, \"分段引用\", \"自动给出引用\", \"Nature系列引用\", \"CNS及子刊\", \"支撑文献\", \"补引用\", \"找引用\", or export EndNote/RIS/ENW/Zotero RDF. Also trigger on general academic-writing citation needs even without the word \"Nature\", such as adding references while writing a paper, finding sources/literature for a claim, building a reference list, citation/referencing for academic writing, and Chinese phrasings like 学术写作引用、写论文加引用、写paper找文献、加参考文献、配文献、引用文献、文献支撑.",
+  "sha256": "ada5720816a45e85d3b8c96eedf04255b814cf8bbc6f177d1f12639a2409ed85",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Paul-Jeo/nature-skills/c171989db699/skills/nature-citation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-citation/README.md",
+      "sha256": "f000e9cf8549450e8a0c42c911d36ee431c2b5130b327c8397b3d3e09c4c7950",
+      "source_git_blob_sha": "01c2fdca6ca6809ace4a10756b8064d35dfbf548",
+      "source_git_mode": "100644",
+      "bytes": 2121
+    },
+    {
+      "source_path": "skills/nature-citation/README_EN.md",
+      "sha256": "e642dc44e2d034339bea42e1ccc1c90622b7fc46811055677b0eff1072c78815",
+      "source_git_blob_sha": "629b5cc81342f9cbd9285dc76d16dfd71bb33bdd",
+      "source_git_mode": "100644",
+      "bytes": 2266
+    },
+    {
+      "source_path": "skills/nature-citation/agents/openai.yaml",
+      "sha256": "2cfa5df50708b51bf6ad576cc415ef3cb97181bdc226058a6325bb11afd8def1",
+      "source_git_blob_sha": "77c63f5a50414fb41108c13fc41f8af2cc01feca",
+      "source_git_mode": "100644",
+      "bytes": 230
+    },
+    {
+      "source_path": "skills/nature-citation/manifest.yaml",
+      "sha256": "043f35c8f810c15552ae1ccde2f2f9ac7b2db7d876479379fe51495f3ceebb79",
+      "source_git_blob_sha": "ef755e7df16f23b25d1246dec80b5673ba4a44d3",
+      "source_git_mode": "100644",
+      "bytes": 1648
+    },
+    {
+      "source_path": "skills/nature-citation/references/journal-scope.md",
+      "sha256": "5c591ab2580bfc42e0cb44445149be994aafe7a99162eb025ac533998b36eec9",
+      "source_git_blob_sha": "9fa6240c97036aed0a1caba8641646c8c5f496ab",
+      "source_git_mode": "100644",
+      "bytes": 2152
+    },
+    {
+      "source_path": "skills/nature-citation/references/ris-endnote.md",
+      "sha256": "00523e5231a5fbfd21bdd2b2b79de7f74900ae989a7406897a3c395c4830dee9",
+      "source_git_blob_sha": "f1e9bc8976bbd7aff5bbf613413e33c415cab21a",
+      "source_git_mode": "100644",
+      "bytes": 3800
+    },
+    {
+      "source_path": "skills/nature-citation/references/script-usage.md",
+      "sha256": "776824574803af6680c9185717f9d6e63b0ed3d8cc82ce05d3739ff311e3242d",
+      "source_git_blob_sha": "9741a29cdc32e7292e9e276dace84a967914d806",
+      "source_git_mode": "100644",
+      "bytes": 4311
+    },
+    {
+      "source_path": "skills/nature-citation/references/search-strategy.md",
+      "sha256": "6d71658fa005b07895a8120c218dffe851314c45fcc5980caa9c79a79b58ba7d",
+      "source_git_blob_sha": "e11e907ead0816043175dc84f0750e6da17755b1",
+      "source_git_mode": "100644",
+      "bytes": 2952
+    },
+    {
+      "source_path": "skills/nature-citation/scripts/nature_citation.py",
+      "sha256": "2319f58caf74c441f5463fa5b4ddbc00fb084ff9eec5aa3164cc14cc9b8533e2",
+      "source_git_blob_sha": "c2a460a1b1210c073874b2d06df286df55fe3be6",
+      "source_git_mode": "100644",
+      "bytes": 85548
+    },
+    {
+      "source_path": "skills/nature-citation/static/core/chinese-mode.md",
+      "sha256": "bd96a0bb93e42209def50af56d09a8deff0618847e8f9ddce96196421f5ca9c6",
+      "source_git_blob_sha": "db50837e6b9bea55ea4351b3eaa847e842f57621",
+      "source_git_mode": "100644",
+      "bytes": 767
+    },
+    {
+      "source_path": "skills/nature-citation/static/core/principles.md",
+      "sha256": "f47358cc1389b7da9b3783aefbd8361ea448c24144728595417b5f595a8f86db",
+      "source_git_blob_sha": "57da9a1988b819ba29ed5da79ea87d95a84c8afa",
+      "source_git_mode": "100644",
+      "bytes": 3079
+    },
+    {
+      "source_path": "skills/nature-citation/static/core/workflow.md",
+      "sha256": "b95b4127df7ec5303ea0d3a17e0f53ed01a65fe4e9cd5273a9c4252b7ac3718b",
+      "source_git_blob_sha": "07d631f06ed051e288b03b59b960101f7d4fc438",
+      "source_git_mode": "100644",
+      "bytes": 6350
+    },
+    {
+      "source_path": "skills/nature-citation/tests/test_author_exports.py",
+      "sha256": "06396bc0f23ae31e2fb2963d5e7218285a415422048d02287e2640fa994b4127",
+      "source_git_blob_sha": "4851369df210d1f5008f904fdfa3f43966e412e2",
+      "source_git_mode": "100644",
+      "bytes": 7351
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

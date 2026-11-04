@@ -1,0 +1,59 @@
+{
+  "id": "guia-matthieu/clawfu-skills@4108f5c010ccaa8b5707fa05ca1d888ae167e548:skills/email-tools/deliverability-checker/SKILL.md",
+  "repository": "guia-matthieu/clawfu-skills",
+  "source_url": "https://github.com/guia-matthieu/clawfu-skills/blob/4108f5c010ccaa8b5707fa05ca1d888ae167e548/skills/email-tools/deliverability-checker/SKILL.md",
+  "source_path": "skills/email-tools/deliverability-checker/SKILL.md",
+  "source_commit": "4108f5c010ccaa8b5707fa05ca1d888ae167e548",
+  "retrieved_at": "2026-11-04T15:28:38.842797+00:00",
+  "source_git_blob_sha": "cb72075d6cff0a23ab6e559b2ceb428619229eb8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 150,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/email-tools/dns-audit",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "deliverability-checker",
+  "description": "Check email deliverability and DNS configuration. Use when: diagnosing email delivery issues; setting up new email domains; auditing email authentication; checking SPF/DKIM/DMARC; troubleshooting spam folder issues",
+  "sha256": "8c743610382474e6e47cc8f1cd489c5fa5e49564feee031e16a3817f7e9b00a9",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/guia-matthieu/clawfu-skills/4108f5c010cc/skills/email-tools/deliverability-checker/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/email-tools/deliverability-checker/scripts/main.py",
+      "sha256": "51259cd714edc0b068b97af49482859cf32fa79a83a088937ffda855275d78ec",
+      "source_git_blob_sha": "c0ece056d70ec1f51f16fc8c2f68a3d42cce63eb",
+      "source_git_mode": "100644",
+      "bytes": 12142
+    },
+    {
+      "source_path": "skills/email-tools/deliverability-checker/scripts/requirements.txt",
+      "sha256": "38c73bfe15e8ac646f31e1fa47a38fe2bc0bacd9c1208d0d3592ad01b123d016",
+      "source_git_blob_sha": "9b6d38c4bb4e2c3a698944453cdcc7be21f68aeb",
+      "source_git_mode": "100644",
+      "bytes": 30
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

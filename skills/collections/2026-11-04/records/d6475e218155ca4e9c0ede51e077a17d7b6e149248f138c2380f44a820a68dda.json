@@ -1,0 +1,96 @@
+{
+  "id": "haomingz/kimi-skills@0ed44c8b4ae17e2967436e7fa82e77f5a97505f3:skills/video-compare-tool/SKILL.md",
+  "repository": "haomingz/kimi-skills",
+  "source_url": "https://github.com/haomingz/kimi-skills/blob/0ed44c8b4ae17e2967436e7fa82e77f5a97505f3/skills/video-compare-tool/SKILL.md",
+  "source_path": "skills/video-compare-tool/SKILL.md",
+  "source_commit": "0ed44c8b4ae17e2967436e7fa82e77f5a97505f3",
+  "retrieved_at": "2026-11-04T15:30:27.587980+00:00",
+  "source_git_blob_sha": "79f82a9a401b94b867699faa208dd95c9ad151ac",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 24,
+  "discovery_origins": [
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:interview:面试",
+    "skills.sh:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "video-compare-tool",
+  "description": "对比两个视频的压缩质量，计算画质指标（PSNR、SSIM），并生成包含逐帧视觉对比的交互式 HTML 报告。当用户需要评估压缩效果、比较视频画质，或提及“视频对比”、“压缩分析”、“压缩前后对比”等关键词时触发。",
+  "sha256": "0d6ce7899f402a4b1b8ce8137754c0d7336859effd3455f547d8a93375ca5655",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/video-compare-tool/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/haomingz/kimi-skills/0ed44c8b4ae1/skills/video-compare-tool/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/video-compare-tool/.security-scan-passed",
+      "sha256": "73b0d21178afd1dcce4bdda0d151ac2f096dba4da1321e67bfb6d12c44347654",
+      "source_git_blob_sha": "2f1c79a3cfee157ff5c1c8e4ca5f9d13ca199968",
+      "source_git_mode": "100644",
+      "bytes": 181
+    },
+    {
+      "source_path": "skills/video-compare-tool/LICENSE",
+      "sha256": "945fb5acb5c4bc9af45b54b9a02be060f5dfca5e0a77244e8aa567de63aed5d1",
+      "source_git_blob_sha": "55cf24db88cbad4004ee10797ea69533b0c3629b",
+      "source_git_mode": "100644",
+      "bytes": 1064
+    },
+    {
+      "source_path": "skills/video-compare-tool/README.md",
+      "sha256": "4f46a71384a85c97272f440cf35a4c0c96ca60016b60c5d76120b1a54d220889",
+      "source_git_blob_sha": "15468577bc0d798823530ff5a4f05f5c08322110",
+      "source_git_mode": "100644",
+      "bytes": 9016
+    },
+    {
+      "source_path": "skills/video-compare-tool/assets/template.html",
+      "sha256": "a0639ea2a6481ae12817ad194d4cd3a73adcb88dcc1cc8b700227ccd0aef74fa",
+      "source_git_blob_sha": "8e0d54a09949e5086d61baf61b366676f8408ae6",
+      "source_git_mode": "100644",
+      "bytes": 31131
+    },
+    {
+      "source_path": "skills/video-compare-tool/references/configuration.md",
+      "sha256": "88c46f1e6d35aa86d0ccfe8a9b8d2e1b4142a70a064a24cd224af4f7c8fa8c3e",
+      "source_git_blob_sha": "cf63d9c84d23de7e1c338d42527d869dd5cfa86d",
+      "source_git_mode": "100644",
+      "bytes": 5851
+    },
+    {
+      "source_path": "skills/video-compare-tool/references/ffmpeg_commands.md",
+      "sha256": "5b15f363acbf83c100160414e44d4f6a0e12fdb210438dccbf5845d611fd19c8",
+      "source_git_blob_sha": "667d3b1d342de9e7e4ed8d4a756646a0e55ce178",
+      "source_git_mode": "100644",
+      "bytes": 3374
+    },
+    {
+      "source_path": "skills/video-compare-tool/references/video_metrics.md",
+      "sha256": "b0eb8d28d1f9405ed37d10d107f1c95285800b595aa279a23e0428ca3954a230",
+      "source_git_blob_sha": "58c132b8df75264e24706322e0ba2adb425ac19f",
+      "source_git_mode": "100644",
+      "bytes": 3050
+    },
+    {
+      "source_path": "skills/video-compare-tool/scripts/compare.py",
+      "sha256": "ddcaaa84b077bc184891b858dd7cd50a0e02ab059ccaa1daea700f4440067278",
+      "source_git_blob_sha": "833a4cb9cd20519ae2c83e465dda29f99c78a5f8",
+      "source_git_mode": "100644",
+      "bytes": 36031
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

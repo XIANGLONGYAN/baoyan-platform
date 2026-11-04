@@ -1,0 +1,54 @@
+{
+  "id": "JantonioFC/skillsbank@512bb7e8cc67c53699d7697edf4376d0f4d64007:skills/agent-decision-receipts/SKILL.md",
+  "repository": "JantonioFC/skillsbank",
+  "source_url": "https://github.com/JantonioFC/skillsbank/blob/512bb7e8cc67c53699d7697edf4376d0f4d64007/skills/agent-decision-receipts/SKILL.md",
+  "source_path": "skills/agent-decision-receipts/SKILL.md",
+  "source_commit": "512bb7e8cc67c53699d7697edf4376d0f4d64007",
+  "retrieved_at": "2026-11-04T17:56:00.084530+00:00",
+  "source_git_blob_sha": "dd28ebcd0001102a2a74373d3d825ed40b336314",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-decision-receipts",
+  "description": "Mint a tamper-evident, post-quantum-signed receipt for a consequential agent action (deploy, delete, pay, grant-access, model decision) so it can be verified later from the certificate alone.",
+  "sha256": "5cbacc5d50388372df4b61b5d24d1017cd99f548d5e209d696b25223d5d77bd3",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/JantonioFC/skillsbank/512bb7e8cc67/skills/agent-decision-receipts/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/agent-decision-receipts/references/receipt-fields.md",
+      "sha256": "bf9ff7b5f66d86a9aeecc7d8d92f5abb94cb56eb61ed0bb6a9af63cef7b2d82c",
+      "source_git_blob_sha": "4197d28a8b05be9f3d73d50d967627656beed5ac",
+      "source_git_mode": "100644",
+      "bytes": 4623
+    },
+    {
+      "source_path": "skills/agent-decision-receipts/scripts/build_action_manifest.py",
+      "sha256": "b17f71a54eb3f62248fe4acfa1a2b72529ef40f8859e929a8cd89b61bfed7d99",
+      "source_git_blob_sha": "a9238186631b795d7333c03d33084fc79a16c35a",
+      "source_git_mode": "100644",
+      "bytes": 4172
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

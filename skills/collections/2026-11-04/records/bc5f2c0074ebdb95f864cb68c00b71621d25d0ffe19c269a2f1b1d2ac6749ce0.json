@@ -1,0 +1,60 @@
+{
+  "id": "mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57:skills/detecting-email-account-compromise/SKILL.md",
+  "repository": "mukul975/Anthropic-Cybersecurity-Skills",
+  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/detecting-email-account-compromise/SKILL.md",
+  "source_path": "skills/detecting-email-account-compromise/SKILL.md",
+  "source_commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+  "retrieved_at": "2026-11-04T16:11:56.170825+00:00",
+  "source_git_blob_sha": "005c3686ac66cd5f40183bb420d9aa35f3136ca3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 35562,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "detecting-email-account-compromise",
+  "description": "Detect compromised O365 and Google Workspace email accounts by analyzing Unified Audit Logs and Azure AD sign-in logs for impossible travel, inbox rule creation/deletion (Set-InboxRule, New-InboxRule), external mail forwarding rules, and unusual Microsoft Graph API access or OAuth token use. Use when investigating suspected business email compromise (BEC), account takeover, or mailbox persistence via malicious inbox rules.",
+  "sha256": "62834cb4344de720a4fb7289a73e11d48670cb9360f4da2a7d2ada76c42a7740",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/detecting-email-account-compromise/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/mukul975/Anthropic-Cybersecurity-Skills/54a798831d22/skills/detecting-email-account-compromise/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/detecting-email-account-compromise/LICENSE",
+      "sha256": "a941b58ef0ba43a31e24ae7ece1b743a585efed9e37792b9ca063e0798be1cbe",
+      "source_git_blob_sha": "d8851182d0218e298f8b852802581c545c60b897",
+      "source_git_mode": "100644",
+      "bytes": 11255
+    },
+    {
+      "source_path": "skills/detecting-email-account-compromise/references/api-reference.md",
+      "sha256": "aacbea52359ace47ce9460e1be2d40cb8c14b10fa5f449747ef226494f9d2abd",
+      "source_git_blob_sha": "6b2595e6572b7e8641d52ea6e80c25ce0ab6eda5",
+      "source_git_mode": "100644",
+      "bytes": 2475
+    },
+    {
+      "source_path": "skills/detecting-email-account-compromise/scripts/agent.py",
+      "sha256": "6ea7678ac29b06a59b5974f57a7e4604368726b0c0c6c340b4e60c4914e95a8f",
+      "source_git_blob_sha": "ba97dcf5bb4605132efa146bf6bfb2562407e0a4",
+      "source_git_mode": "100644",
+      "bytes": 8697
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

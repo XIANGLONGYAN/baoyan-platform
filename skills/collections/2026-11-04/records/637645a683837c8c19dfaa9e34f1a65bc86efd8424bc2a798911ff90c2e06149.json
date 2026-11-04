@@ -1,0 +1,81 @@
+{
+  "id": "OpenSenseNova/SenseNova-Skills@004a2426fa092097d65ac9233ca0bcb2be793f57:skills/sn-search-social-cn/SKILL.md",
+  "repository": "OpenSenseNova/SenseNova-Skills",
+  "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills/blob/004a2426fa092097d65ac9233ca0bcb2be793f57/skills/sn-search-social-cn/SKILL.md",
+  "source_path": "skills/sn-search-social-cn/SKILL.md",
+  "source_commit": "004a2426fa092097d65ac9233ca0bcb2be793f57",
+  "retrieved_at": "2026-11-04T15:28:07.985908+00:00",
+  "source_git_blob_sha": "03e7c5166a76546bf7c0def2e3850e83cd35201c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6017,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:profile:简历解析",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sn-search-social-cn",
+  "description": "用于搜索中文社交平台。脚本入口覆盖 B站视频、知乎问答和抖音视频；小红书、微博当前没有脚本入口，只能通过 browser-use / 公开网页兜底。",
+  "sha256": "369fdd52aa9b7a255f37064f1112d989796e8658c9f5b41cc0720ecfbfec3a3f",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/OpenSenseNova/SenseNova-Skills/004a2426fa09/skills/sn-search-social-cn/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/sn-search-social-cn/requirements.txt",
+      "sha256": "b3e40eaca9d90ce00192bba47713ff88c0476f9973964d7406eda4a7e20cd074",
+      "source_git_blob_sha": "209127b80013cbef518dfd95ea97cd897e2d47cc",
+      "source_git_mode": "100644",
+      "bytes": 16
+    },
+    {
+      "source_path": "skills/sn-search-social-cn/scripts/bilibili_search.py",
+      "sha256": "1023b4d56bf93f4833992b3235e442520ce330abe7800ceed6ba52dc9153345f",
+      "source_git_blob_sha": "f10c42229d80e0fc6702a25c0aca25a547faca62",
+      "source_git_mode": "100644",
+      "bytes": 3554
+    },
+    {
+      "source_path": "skills/sn-search-social-cn/scripts/douyin_search.py",
+      "sha256": "f16d85fada2796dec5e62d40915b5fcf3388b7094509adba70dba6de85f081a1",
+      "source_git_blob_sha": "96403514f64f4fdc79a420bfe726155fd4561a82",
+      "source_git_mode": "100644",
+      "bytes": 2950
+    },
+    {
+      "source_path": "skills/sn-search-social-cn/scripts/search_utils.py",
+      "sha256": "84a27a314942e3204a8f917cb554413f1ccb9b9bda84ea74ea6f5e58a12cdcc4",
+      "source_git_blob_sha": "6a9499265964a8f19332072851ddab6703f565e4",
+      "source_git_mode": "100644",
+      "bytes": 4407
+    },
+    {
+      "source_path": "skills/sn-search-social-cn/scripts/zhihu_search.py",
+      "sha256": "a6925a21441aa7b3aaf0568f7715adaa356bdde98a6d65af58048e9502295317",
+      "source_git_blob_sha": "e1fbd1a8d0872b9fec430c546abd71970a4a2a17",
+      "source_git_mode": "100644",
+      "bytes": 6863
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

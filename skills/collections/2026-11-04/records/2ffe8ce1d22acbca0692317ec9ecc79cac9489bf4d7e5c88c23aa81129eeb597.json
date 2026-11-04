@@ -1,0 +1,50 @@
+{
+  "id": "crazymsn/academic-skills@f9595015b7f717502cc64bf03eb44f5f14b6cd68:academic-skills/get-available-resources/SKILL.md",
+  "repository": "crazymsn/academic-skills",
+  "source_url": "https://github.com/crazymsn/academic-skills/blob/f9595015b7f717502cc64bf03eb44f5f14b6cd68/academic-skills/get-available-resources/SKILL.md",
+  "source_path": "academic-skills/get-available-resources/SKILL.md",
+  "source_commit": "f9595015b7f717502cc64bf03eb44f5f14b6cd68",
+  "retrieved_at": "2026-11-04T15:55:59.961688+00:00",
+  "source_git_blob_sha": "cfd15124788b18deafd8adc49134cb5cdf05470d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 23,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "get-available-resources",
+  "description": "This skill should be used at the start of any computationally intensive scientific task to detect and report available system resources (CPU cores, GPUs, memory, disk space). It creates a JSON file with resource information and strategic recommendations that inform computational approach decisions such as whether to use parallel processing (joblib, multiprocessing), out-of-core computing (Dask, Zarr), GPU acceleration (PyTorch, JAX), or memory-efficient strategies. Use this skill before running analyses, training models, processing large datasets, or any task where resource constraints matter.",
+  "sha256": "1d34a8cc53c1b0090d5cc38a689dc010841312abfc8ec08b0027d324d8f131ce",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "application_writing",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/crazymsn/academic-skills/f9595015b7f7/academic-skills/get-available-resources/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "academic-skills/get-available-resources/scripts/detect_resources.py",
+      "sha256": "636e0de7bda128c27091142083c38b26a51f47728124e7ea4a0bcc680a64700b",
+      "source_git_blob_sha": "11d50e1e5b34120dff3954a77053b20f18d1966f",
+      "source_git_mode": "100755",
+      "bytes": 14083
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

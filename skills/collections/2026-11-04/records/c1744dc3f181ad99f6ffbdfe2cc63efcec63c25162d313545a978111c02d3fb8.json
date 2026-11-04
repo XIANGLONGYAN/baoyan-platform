@@ -1,0 +1,360 @@
+{
+  "id": "personizeai/personize-skills@973b5e54a81221258332e4f438491b14672cd16b:skills/personize-code/SKILL.md",
+  "repository": "personizeai/personize-skills",
+  "source_url": "https://github.com/personizeai/personize-skills/blob/973b5e54a81221258332e4f438491b14672cd16b/skills/personize-code/SKILL.md",
+  "source_path": "skills/personize-code/SKILL.md",
+  "source_commit": "973b5e54a81221258332e4f438491b14672cd16b",
+  "retrieved_at": "2026-11-04T17:22:34.607902+00:00",
+  "source_git_blob_sha": "3ba1eeaa48708dae57d86e8ac0c6f4871931ca40",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/personize-code/reference/instructions-advanced.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "personize-code",
+  "description": "Builds, deploys, and iterates production-ready AI agent pipelines using Trigger.dev and the Personize SDK (code) or n8n (no-code), and authors the advanced multi-step `instructions[]` prompts those pipelines run. Handles the full lifecycle: interview the user about what they want, design the schema and governance, write the pipeline code, deploy it, monitor results, and iterate based on feedback. Generates TypeScript tasks for outbound sequences, inbound lead processing, conversational reply handlers, enrichment pipelines, and account signal monitoring — all backed by Personize memory, AI context, and governance. Also covers connecting external MCP servers, configuring webhook/S3 destinations, and authoring advanced multi-step prompt patterns (conditional branching by account tier, multi-source data reconciliation, compliance-gated generation, persona fanout, bounded research with source triangulation, few-shot calibrated classification, checklist-gated workflows, self-reflective refinement loops). Use this skill whenever someone wants to build an AI agent, automated workflow, email sequence, drip campaign, cold outreach, lead enrichment, reply handler, account monitor, CRM automat",
+  "sha256": "b6a0d2ec07664837e9f692440a7c903e0baa9f934737166df38af254e1709dbb",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "outreach",
+    "interview",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/personizeai/personize-skills/973b5e54a812/skills/personize-code/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/personize-code/pipelines/conversational/email-reply-handler.ts",
+      "sha256": "fc9ec3d8179c3e80d82b0bc7b06df88a5d9d9ef0957b2483b23fdbde45e2f9e8",
+      "source_git_blob_sha": "00a9b675a8457c06895a70d7f950d2385f275936",
+      "source_git_mode": "100644",
+      "bytes": 12242
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/conversational/slack-bot.ts",
+      "sha256": "da766996812d12ccdfacb88979739bf55066131aafc7665a1536dc06f6f29a99",
+      "source_git_blob_sha": "06ff4cb16fd13cd8c699cf9cf76b91c61365a9df",
+      "source_git_mode": "100644",
+      "bytes": 4862
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/crm/hubspot-lead-review.ts",
+      "sha256": "328d7fd7f66ec0760d154a3a82f5856719111768bb42d613d3f7fff8c5e99dd9",
+      "source_git_blob_sha": "f4dcde1fa785d373d0d9aebc99979d47b1f60790",
+      "source_git_mode": "100644",
+      "bytes": 10162
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/crm/salesforce-lead-review.ts",
+      "sha256": "23dd2b65d74c024178cfc28b5f263fcb8c5dce49107091cd8b94c003efd15559",
+      "source_git_blob_sha": "8a169c20a7d4241df512d2e0f02955389c8220ef",
+      "source_git_mode": "100644",
+      "bytes": 9571
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/generation/responses-api.ts",
+      "sha256": "4e684a309e37ccd9185d4d9a924864df318562ac9ae41a651bde4ccaec1de8f9",
+      "source_git_blob_sha": "df1a7bc018bcb130596a7b8d8c133be03a7e6620",
+      "source_git_mode": "100644",
+      "bytes": 8389
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/outbound/cold-outreach-byollm.ts",
+      "sha256": "c81fc03bfca316e1052faa4267d2e1470c48dd2ee75412b9e9f9043ed6af059d",
+      "source_git_blob_sha": "be1d281f94a583a23f86b90ae47133a9275abced",
+      "source_git_mode": "100644",
+      "bytes": 9223
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/outbound/cold-outreach.ts",
+      "sha256": "17d2018eafd437929bc1b869407d784fcd0afb8572cccbbbae3b8785a48f50db",
+      "source_git_blob_sha": "5cc6d292e75dc56c6aeb2bb04d4d877532c9666d",
+      "source_git_mode": "100644",
+      "bytes": 6148
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/outbound/multi-touch-sequence.ts",
+      "sha256": "87769fdcc26815b39eaf53411f43038ece3491e8fef8e277d84c2d29a6930fdc",
+      "source_git_blob_sha": "e044ebdb588399f891d256bb02642987d1393a74",
+      "source_git_mode": "100644",
+      "bytes": 5596
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/quickstart/hello-personize.ts",
+      "sha256": "65b098b8fdfa112d06acb47cc2a1eb9bbab0d3fdc25b8a7153a131ed6a58cf3e",
+      "source_git_blob_sha": "56e03cccdc15b26151f083ecb626bd9b2802ae08",
+      "source_git_mode": "100644",
+      "bytes": 3920
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/signals/account-monitor.ts",
+      "sha256": "b97b97e05c9c4da0c763e3a92a932faca5c77cce303488e90e40f10f7c7821d4",
+      "source_git_blob_sha": "ba33c219e43998423bf7bf005ed2a983e7da5def",
+      "source_git_mode": "100644",
+      "bytes": 5855
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/signals/daily-digest.ts",
+      "sha256": "a5809db764a5a96f208177bfda7933886db7da3fe0a3c01465abd1e5418cb380",
+      "source_git_blob_sha": "69a0bbac02a78b0dfd8fdf4dfd957695db79b785",
+      "source_git_mode": "100644",
+      "bytes": 3816
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/signals/signal-multi-team.ts",
+      "sha256": "441d3f808d9a91087cf6e51cf089eccbaeabada5d09d14ba64417a8637a7c712",
+      "source_git_blob_sha": "659365423700fddb41fef4f7781797bc63da502b",
+      "source_git_mode": "100644",
+      "bytes": 5465
+    },
+    {
+      "source_path": "skills/personize-code/pipelines/signals/signal-quickstart.ts",
+      "sha256": "634c0fe9460a543aba5871ca00391035052804d3de123cd387a36e634441d51b",
+      "source_git_blob_sha": "2558dafcbe72c498e0ee952a9a228a8ad185a5d5",
+      "source_git_mode": "100644",
+      "bytes": 2951
+    },
+    {
+      "source_path": "skills/personize-code/reference/channel-setup.md",
+      "sha256": "7ac9e9a74241aa7bd485fca06e4a1f659f7ff81c106015f2df2998a7d00e22bd",
+      "source_git_blob_sha": "8147ad936ee6a7da4b04c9603f798443d9364028",
+      "source_git_mode": "100644",
+      "bytes": 6470
+    },
+    {
+      "source_path": "skills/personize-code/reference/deploy.md",
+      "sha256": "cd713145ae3084647b33c2752e4664f94f9b2d28938eb53ddd81dd5eb4684715",
+      "source_git_blob_sha": "52dcc6b98958829a9841ba4ff29f26e145333af7",
+      "source_git_mode": "100644",
+      "bytes": 10135
+    },
+    {
+      "source_path": "skills/personize-code/reference/enrichment-apis.md",
+      "sha256": "2d9d7b0ee67c401d9c6a05ebf1768de11db009f0daa4573a0700df2d01561118",
+      "source_git_blob_sha": "f1d9563d10c2cec206c4f545a4a25c5f807e4d4d",
+      "source_git_mode": "100644",
+      "bytes": 4180
+    },
+    {
+      "source_path": "skills/personize-code/reference/instructions-advanced-cookbook.md",
+      "sha256": "332af6ac7149ac20b9bbf8360a6f600de7e393b26f6819c5bcfbb84f68545d37",
+      "source_git_blob_sha": "f35683f9f9ee87928e0c24319fde674e8fcb4eb7",
+      "source_git_mode": "100644",
+      "bytes": 5135
+    },
+    {
+      "source_path": "skills/personize-code/reference/instructions-advanced-patterns.md",
+      "sha256": "084d9462fff41a19107e4d6668baa2e2ae14e735510140a1d6b2767980ed9785",
+      "source_git_blob_sha": "3b504f79bd4545e9c9952e89fab7f966d31b442d",
+      "source_git_mode": "100644",
+      "bytes": 32110
+    },
+    {
+      "source_path": "skills/personize-code/reference/n8n-reference.md",
+      "sha256": "26dd796b5cb8dec8baf3e489ad6577b410e876056fbe869fb138a1fc79508cdc",
+      "source_git_blob_sha": "ecee06e4bdf4fc16ea28c3d42992b1c287e9429a",
+      "source_git_mode": "100644",
+      "bytes": 3655
+    },
+    {
+      "source_path": "skills/personize-code/reference/personize-sdk-reference.md",
+      "sha256": "7bc15571127f62dc9a126ead9138ad833d72de9b506a73a40542af6b0d90d17d",
+      "source_git_blob_sha": "720cd0958cebce915ee024cb8e481233b1ece00a",
+      "source_git_mode": "100644",
+      "bytes": 44553
+    },
+    {
+      "source_path": "skills/personize-code/reference/revenue-os.md",
+      "sha256": "dba9100425474235967bcb2e6da88673992ea9d9b1d3f5bde17b64cead666270",
+      "source_git_blob_sha": "66f6f362223f19abbe92757a1fe7dad19c67b5e1",
+      "source_git_mode": "100644",
+      "bytes": 14549
+    },
+    {
+      "source_path": "skills/personize-code/reference/trigger-dev-patterns.md",
+      "sha256": "6e7404a6355da153e659ddba3bd28888ffa92b346fc444d6ee7072c5f9bcd7ef",
+      "source_git_blob_sha": "4fd6925712bedbc1bff4af3ce185a689293b631b",
+      "source_git_mode": "100644",
+      "bytes": 3518
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/.env.example",
+      "sha256": "b8dee6720dacd798c05541a0bd4c0eb85a8afec4106e2aa6c61dac2b4cf38918",
+      "source_git_blob_sha": "09c4c333230375916949c709af51e8117ee69129",
+      "source_git_mode": "100644",
+      "bytes": 4347
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/lib/enrichment.ts",
+      "sha256": "30c398ab5ff4372747b51ddd6ced74150fb05774a0eb2c4ebe24410f869788aa",
+      "source_git_blob_sha": "5be5979006b6147f879859c64d173b0c7f1db2cf",
+      "source_git_mode": "100644",
+      "bytes": 7144
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/lib/gmail.ts",
+      "sha256": "75d11e11458909047a86c9c13f096262b4c6c61bd824fa430c032e35cef67578",
+      "source_git_blob_sha": "64e25b687761146da5ee83630d36d0026ccdef34",
+      "source_git_mode": "100644",
+      "bytes": 4133
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/lib/hubspot.ts",
+      "sha256": "598a409aa47a22e47e017ee65e7019684b557eaa371ebb4c88df9fd0237a9956",
+      "source_git_blob_sha": "b2762a58379ccbe69311921a4e4b9cdac4e89ba1",
+      "source_git_mode": "100644",
+      "bytes": 2804
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/lib/llm.ts",
+      "sha256": "b7e3aee9b2568c0e1cd2000e8cda78d9018b63610d11cc6fc505272abbdaeaf6",
+      "source_git_blob_sha": "b840293e32ec0126e0c55a5199b1d80344b88919",
+      "source_git_mode": "100644",
+      "bytes": 8741
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/lib/notifications.ts",
+      "sha256": "646c594fe310e627761de682ffa706d40dc9852614c6a71be3cc76677e387c4d",
+      "source_git_blob_sha": "f40c6b0c5a381c1730971dd1b2838b9062a19e82",
+      "source_git_mode": "100644",
+      "bytes": 2988
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/lib/personize-tools.ts",
+      "sha256": "a1bc623437abfc0699f5ab265a704f2652c839dd21d9a68beb87bf3f92a36ffe",
+      "source_git_blob_sha": "aea8f9ea3f81a0c4d0809ec1e29142d192128ac5",
+      "source_git_mode": "100644",
+      "bytes": 8349
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/lib/personize.ts",
+      "sha256": "23efc5ddad84a5ea7409fb3e1cb3e2265eff8d3082fc9a63c5c39e634b586001",
+      "source_git_blob_sha": "9b398e3aa272ce9244242b32528b314eb2e35c0c",
+      "source_git_mode": "100644",
+      "bytes": 1182
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/package.json",
+      "sha256": "d041d115fcc955aed6756c5c3d7dc89b9960cc3eb1270770cff95de588da641d",
+      "source_git_blob_sha": "cab85b5e901e110d8dc5f66ddd8b20bcba064daa",
+      "source_git_mode": "100644",
+      "bytes": 703
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/src/lib/enrichment.ts",
+      "sha256": "30c398ab5ff4372747b51ddd6ced74150fb05774a0eb2c4ebe24410f869788aa",
+      "source_git_blob_sha": "5be5979006b6147f879859c64d173b0c7f1db2cf",
+      "source_git_mode": "100644",
+      "bytes": 7144
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/src/lib/gmail.ts",
+      "sha256": "75d11e11458909047a86c9c13f096262b4c6c61bd824fa430c032e35cef67578",
+      "source_git_blob_sha": "64e25b687761146da5ee83630d36d0026ccdef34",
+      "source_git_mode": "100644",
+      "bytes": 4133
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/src/lib/hubspot.ts",
+      "sha256": "598a409aa47a22e47e017ee65e7019684b557eaa371ebb4c88df9fd0237a9956",
+      "source_git_blob_sha": "b2762a58379ccbe69311921a4e4b9cdac4e89ba1",
+      "source_git_mode": "100644",
+      "bytes": 2804
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/src/lib/llm.ts",
+      "sha256": "67035460ffc2560ec5c66c489d3a75fcc03448a87fef567939a93862bad2e278",
+      "source_git_blob_sha": "7507f9e28afdfcdd531c31111b4c53fb449bc262",
+      "source_git_mode": "100644",
+      "bytes": 8744
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/src/lib/notifications.ts",
+      "sha256": "646c594fe310e627761de682ffa706d40dc9852614c6a71be3cc76677e387c4d",
+      "source_git_blob_sha": "f40c6b0c5a381c1730971dd1b2838b9062a19e82",
+      "source_git_mode": "100644",
+      "bytes": 2988
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/src/lib/personize-tools.ts",
+      "sha256": "a1bc623437abfc0699f5ab265a704f2652c839dd21d9a68beb87bf3f92a36ffe",
+      "source_git_blob_sha": "aea8f9ea3f81a0c4d0809ec1e29142d192128ac5",
+      "source_git_mode": "100644",
+      "bytes": 8349
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/src/lib/personize.ts",
+      "sha256": "23efc5ddad84a5ea7409fb3e1cb3e2265eff8d3082fc9a63c5c39e634b586001",
+      "source_git_blob_sha": "9b398e3aa272ce9244242b32528b314eb2e35c0c",
+      "source_git_mode": "100644",
+      "bytes": 1182
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/src/lib/schemas.ts",
+      "sha256": "31973615f3a4cbe496cfc52cd7a9f50e01bafe9d673f2f6b325f18154df1e16d",
+      "source_git_blob_sha": "5f7f003345445326fe1c1d7742074433ad56d4d0",
+      "source_git_mode": "100644",
+      "bytes": 3097
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/trigger.config.ts",
+      "sha256": "0db0a6be91312895adf79deeda76edc1b422e6c8cc21d7529a98d04580cc6e9d",
+      "source_git_blob_sha": "edb7c900ea9a9841bbd4bf4c450c4a1a38d430e0",
+      "source_git_mode": "100644",
+      "bytes": 389
+    },
+    {
+      "source_path": "skills/personize-code/scaffold/tsconfig.json",
+      "sha256": "2214a59321a6a5c98fb4282923925d96ec404c18d908933679ab3173998d1642",
+      "source_git_blob_sha": "e5eca410e49f47ddad506cb8a3eca19ffb664227",
+      "source_git_mode": "100644",
+      "bytes": 414
+    },
+    {
+      "source_path": "skills/personize-code/templates/gsheets-to-personize.json",
+      "sha256": "232333d936f0520a8d60ae4d603ecafe8031449dfc4f632f1dae688a548e229f",
+      "source_git_blob_sha": "88f2c549e6b4cd26a2cd25ba511a27726f930f54",
+      "source_git_mode": "100644",
+      "bytes": 5427
+    },
+    {
+      "source_path": "skills/personize-code/templates/hubspot-to-personize.json",
+      "sha256": "2435cb8d32831324a50766adc23093f0aca6c9447e9f0ae6c4d79accd018023c",
+      "source_git_blob_sha": "8bd4fe84c9ef607db0c8eead31cb91f9dee6f667",
+      "source_git_mode": "100644",
+      "bytes": 4941
+    },
+    {
+      "source_path": "skills/personize-code/templates/personize-to-slack.json",
+      "sha256": "cf069628e22c5dca8167f9e9fadc27373c17e2f5dcfdbcf6c4e82fe40a17526b",
+      "source_git_blob_sha": "a347432e4137ea089319c20817d7010919ae2f8f",
+      "source_git_mode": "100644",
+      "bytes": 3276
+    },
+    {
+      "source_path": "skills/personize-code/templates/webhook-to-personize.json",
+      "sha256": "0919af0d44bd73bf69902b9e0b80feaeb5ea8594521c49057250e14d9c0764fa",
+      "source_git_blob_sha": "18d28841dd399fba63517f0cfd6d6e1debb62b15",
+      "source_git_mode": "100644",
+      "bytes": 4512
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

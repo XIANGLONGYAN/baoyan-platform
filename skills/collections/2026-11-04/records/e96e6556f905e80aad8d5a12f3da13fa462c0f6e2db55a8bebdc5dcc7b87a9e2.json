@@ -1,0 +1,94 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/skills/mcp-server-builder/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/skills/mcp-server-builder/SKILL.md",
+  "source_path": "engineering/skills/mcp-server-builder/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:47:31.492965+00:00",
+  "source_git_blob_sha": "cbab6c96f3212c6e41fdac1865d4d890f16244f9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mcp-server-builder",
+  "description": "Use when exposing an API as an MCP server or scaffolding a new MCP server in Python or TypeScript, before hand-writing tool wrappers. Generates tools from OpenAPI with openapi_to_mcp.py and validates them with mcp_validator.py.",
+  "sha256": "21fedb9667251123c239248b296c27ad66178f0918f2c72dd9cfb923995ec5e5",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/skills/mcp-server-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/skills/mcp-server-builder/README.md",
+      "sha256": "a304965762e4eba1ba35d1056fca2ee1d0aa519e8dd151d4186b20fa0245720a",
+      "source_git_blob_sha": "d4b51ade12c7eee3dbdf8c0d2b1202d9bd7bb5ba",
+      "source_git_mode": "100644",
+      "bytes": 1240
+    },
+    {
+      "source_path": "engineering/skills/mcp-server-builder/references/openapi-extraction-guide.md",
+      "sha256": "7f52ba5c21cb5eef1d6cd1d43b8f8fbf6105b5d314c185685fd4e45aa1562398",
+      "source_git_blob_sha": "27b8b441391b23066ecaf84b81f77ae0225bee0b",
+      "source_git_mode": "100644",
+      "bytes": 867
+    },
+    {
+      "source_path": "engineering/skills/mcp-server-builder/references/production-hardening-guide.md",
+      "sha256": "233e679a26c1348946324104906d7b17c24fd984e1e06ce480f4d125fac52a06",
+      "source_git_blob_sha": "21a010be75b6bd8319e27f4245e368ce81a56f32",
+      "source_git_mode": "100644",
+      "bytes": 2999
+    },
+    {
+      "source_path": "engineering/skills/mcp-server-builder/references/python-server-template.md",
+      "sha256": "217ec522e80bedd17f6c04c69f2459a08f4420b0c86cb1b73801b62c8aaea4a2",
+      "source_git_blob_sha": "a9d3ca63669a5f99bafdca4b43e965e76ed287af",
+      "source_git_mode": "100644",
+      "bytes": 610
+    },
+    {
+      "source_path": "engineering/skills/mcp-server-builder/references/typescript-server-template.md",
+      "sha256": "9ef3bf4d800098711df3d51ee80701e8bdbf33477fde4dd4fbb0dd5f186a2f41",
+      "source_git_blob_sha": "e276a365ace24596a66d7c70a6c1f137dccf38d0",
+      "source_git_mode": "100644",
+      "bytes": 346
+    },
+    {
+      "source_path": "engineering/skills/mcp-server-builder/references/validation-checklist.md",
+      "sha256": "55be945361d99166a090b633a855b33f064cac7c54f1d8d8ff9c11c95a6f7691",
+      "source_git_blob_sha": "fb5f45e536371963aadf7d351b196849b0b0e19b",
+      "source_git_mode": "100644",
+      "bytes": 1338
+    },
+    {
+      "source_path": "engineering/skills/mcp-server-builder/scripts/mcp_validator.py",
+      "sha256": "d09d3ec32733505041a6f879b3d0b6b679e1baa885f7f2caf291ddb0f4dc9600",
+      "source_git_blob_sha": "ef503986261aaeb707596ccb0e4c06e8131c4d43",
+      "source_git_mode": "100755",
+      "bytes": 5620
+    },
+    {
+      "source_path": "engineering/skills/mcp-server-builder/scripts/openapi_to_mcp.py",
+      "sha256": "1841a14847affb3e2d84e5d0993ac3c45709968559955855903c783465743d67",
+      "source_git_blob_sha": "103045a46152a20a6fa06c96ed8051c04c5b2861",
+      "source_git_mode": "100755",
+      "bytes": 9542
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

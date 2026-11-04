@@ -4,9 +4,10 @@
   "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/AutoSkill/SkillBank/ConvSkill/chinese_gpt4_8/英语阅读理解主旨大意题生成器/SKILL.md",
   "source_path": "AutoSkill/SkillBank/ConvSkill/chinese_gpt4_8/英语阅读理解主旨大意题生成器/SKILL.md",
   "source_commit": "ca3a335628981df10c36e00cb9850df2c247ab9a",
-  "retrieved_at": "2026-11-04T14:15:18.065231+00:00",
+  "retrieved_at": "2026-11-04T15:27:33.814358+00:00",
   "source_git_blob_sha": "2efb067753762d7afc83df50cf4dba65ba740d13",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 3,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,12 +15,17 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:15:18.065231+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "英语阅读理解主旨大意题生成器",
-  "description": "根据提供的文章生成英语主旨大意或标题选择题，要求选项单词数限制在7词以内，结构对仗工整，并利用扩缩范围、无中生有等策略设置干扰项。",
+  "description": "根据提供的文章生成英语主旨大意或",
   "sha256": "6895e5656df3e681d25645a636ff8ef6e7f35ad313723488254cdadc89a84ebe",
   "candidate_categories": [
-    "language",
     "decision"
   ],
   "relevance_review": "preliminary_task_mapping",
@@ -28,5 +34,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

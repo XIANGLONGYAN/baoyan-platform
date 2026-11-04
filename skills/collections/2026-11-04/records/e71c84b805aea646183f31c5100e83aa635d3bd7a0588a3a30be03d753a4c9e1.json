@@ -1,0 +1,74 @@
+{
+  "id": "forcedotcom/sf-skills@a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e:skills/dx-devops-project-manage/SKILL.md",
+  "repository": "forcedotcom/sf-skills",
+  "source_url": "https://github.com/forcedotcom/sf-skills/blob/a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e/skills/dx-devops-project-manage/SKILL.md",
+  "source_path": "skills/dx-devops-project-manage/SKILL.md",
+  "source_commit": "a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e",
+  "retrieved_at": "2026-11-04T16:14:09.922092+00:00",
+  "source_git_blob_sha": "6a79681b85186a7d14934148098d32215137c58d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1141,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dx-devops-project-manage",
+  "description": "Use to list, view, or manage DevOps Center projects in a Salesforce org — show all projects, create a project, or update an existing project's name, description, or active status. Invoke to run sf devops project list on any listing request, or to create a project, set up a new pipeline foundation, initialize DevOps Center for a feature, update project settings, or activate/deactivate (archive) a project. Consolidates sf devops project list/create/update. DO NOT TRIGGER for work item, pipeline, promotion, or conflict operations — those are separate skills.",
+  "sha256": "ca2145e9cedb1de64a39940878106d2e13c001f28245bd836d7c1c1f47d30438",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/forcedotcom/sf-skills/a8a18ce1e4ba/skills/dx-devops-project-manage/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/dx-devops-project-manage/examples/common-workflows.md",
+      "sha256": "7a5846ebf518e6a4d9b8da66a66b87c7401e0f35ea6e822a15936b10724fdeae",
+      "source_git_blob_sha": "2c386fc79384ee1c7449c8b63089de7b0b383712",
+      "source_git_mode": "100644",
+      "bytes": 5754
+    },
+    {
+      "source_path": "skills/dx-devops-project-manage/references/cli-commands.md",
+      "sha256": "fa7353f77d721d51d75c91216efa40df4a0901cc34bbb76441addee98dbba316",
+      "source_git_blob_sha": "54d685cc9fe71147e17d0583d8d1715a7e96dd58",
+      "source_git_mode": "100644",
+      "bytes": 7410
+    },
+    {
+      "source_path": "skills/dx-devops-project-manage/scripts/create-project.sh",
+      "sha256": "3a443feef82bc2e9fa3b4abbdb8d1cd3432841fa61320a755b1e3a2b97882a28",
+      "source_git_blob_sha": "70d92f70d5505648550132de50b51bb3f11ff5aa",
+      "source_git_mode": "100755",
+      "bytes": 2107
+    },
+    {
+      "source_path": "skills/dx-devops-project-manage/scripts/list-projects.sh",
+      "sha256": "33c903dcf5727edeb1fb05c55d7205ab8a11002deb3b1b97b22fe4a36dd71cc6",
+      "source_git_blob_sha": "2d0aed18bf5ba6880a5ddb24d897f7a2e0fee75f",
+      "source_git_mode": "100755",
+      "bytes": 1971
+    },
+    {
+      "source_path": "skills/dx-devops-project-manage/scripts/update-project.sh",
+      "sha256": "289f82ec6d8598f8175fdcab628419fe0c36991334c1193aeba81ffa0e8f4587",
+      "source_git_blob_sha": "02ac8983ddf30f640155fc83543b8aa1f95e8715",
+      "source_git_mode": "100755",
+      "bytes": 3995
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

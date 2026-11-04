@@ -1,0 +1,116 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/cheminformatics/alterlab-matchms/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/cheminformatics/alterlab-matchms/SKILL.md",
+  "source_path": "skills/cheminformatics/alterlab-matchms/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:32:25.960111+00:00",
+  "source_git_blob_sha": "d758923bfb01ebb9cfcad9340b18244f2d714f1f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-matchms",
+  "description": "Computes mass-spectral similarity and identifies compounds for metabolomics with matchms — comparing mass spectra, scoring similarity (cosine, modified cosine), and searching spectral libraries to annotate unknowns. Use when matching MS/MS spectra, identifying metabolites, or library searching; for full LC-MS/MS proteomics pipelines use alterlab-pyopenms. Part of the AlterLab Academic Skills suite.",
+  "sha256": "df0f8da760363939bc13a5e5c0b4b39fc089e24d2e6f8be8bb12209d3dad22c2",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/cheminformatics/alterlab-matchms/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/evals/evals.json",
+      "sha256": "f1253daec5e02bf5f2f7e755e3728ffe19e55487d8a23cff407d203d4c473248",
+      "source_git_blob_sha": "5a066558892728a761b9f60031f4a205b9f66fc1",
+      "source_git_mode": "100644",
+      "bytes": 7011
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/evals/fixtures/annotated_spectra.mgf",
+      "sha256": "1e456e80d3b00bef2312517b3fa4ae62a7b47bf0c02aafbc36e6144d67602966",
+      "source_git_blob_sha": "80c122112d4e31fa12c89df92009d99a93646655",
+      "source_git_mode": "100644",
+      "bytes": 625
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/evals/fixtures/mgf_queries/unknown_1.mgf",
+      "sha256": "4f1a1e590bee368a473a87b0381873622cb5f8c85f2e205b4f419cfcd8819d07",
+      "source_git_blob_sha": "30a2eb16b27e11fdf532d8ed3398af9b57909fd7",
+      "source_git_mode": "100644",
+      "bytes": 177
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/evals/fixtures/mgf_queries/unknown_2.mgf",
+      "sha256": "8f4a5ceb196a79e8b53c12c3a8c09f328e47475f48a1eb75aedb3d792a63ecfe",
+      "source_git_blob_sha": "8b71812df511c62e6deb7102a3bedbdd9e547f92",
+      "source_git_mode": "100644",
+      "bytes": 179
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/evals/fixtures/mgf_queries/unknown_3.mgf",
+      "sha256": "5254f0a3ce66e4da24a8d1b21e370514045297b66cebec83c8b78e4100b6b292",
+      "source_git_blob_sha": "d3d7971bead09c8e4bc9847d8ff6a98e4136151f",
+      "source_git_mode": "100644",
+      "bytes": 151
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/evals/fixtures/reference_library.msp",
+      "sha256": "b99d681d1741a728d450074f2db4ca507c56e303ece62b5280a16626177d1d32",
+      "source_git_blob_sha": "6f9146d47a7e6f2abf9b7764585ad2d35e2ff03c",
+      "source_git_mode": "100644",
+      "bytes": 1243
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/evals/fixtures/two_spectra.mgf",
+      "sha256": "e7ab640b9fcda78b67d49f37816298783f34b1050207b0310546f9efc9f96d2a",
+      "source_git_blob_sha": "c5037707d538091d171badb5e04053888ffcbe4f",
+      "source_git_mode": "100644",
+      "bytes": 323
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/references/filtering.md",
+      "sha256": "3f6163cabcfbd81b72e5b09440cb107fa89664fd1c115e26508a7f2922b106e7",
+      "source_git_blob_sha": "9271316f1f3346655c2fb89660f605ac2bc4fc8f",
+      "source_git_mode": "100644",
+      "bytes": 11485
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/references/importing_exporting.md",
+      "sha256": "5c215e2f6e15926212967763c8191ccc358f36e541587ffc54cfdf29e928ed52",
+      "source_git_blob_sha": "e4e471af1b553e6e1042931b99104b3b9ace4cce",
+      "source_git_mode": "100644",
+      "bytes": 12413
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/references/similarity.md",
+      "sha256": "2f6c4c339579cbeaf9dba5d6abac169554d528d1db6cd6cd322806d6b620856a",
+      "source_git_blob_sha": "23f64400e0816f7d2633c168ca625561cf93329a",
+      "source_git_mode": "100644",
+      "bytes": 14794
+    },
+    {
+      "source_path": "skills/cheminformatics/alterlab-matchms/references/workflows.md",
+      "sha256": "f6d9e63f722e9df5cf27167de875d0157f0c6fa780583322f7f3b6923f891019",
+      "source_git_blob_sha": "acf9c56f6720ddc413dfe4740c5277eceeb5c8bf",
+      "source_git_mode": "100644",
+      "bytes": 23449
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

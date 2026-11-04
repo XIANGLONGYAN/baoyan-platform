@@ -1,0 +1,80 @@
+{
+  "id": "brycewang-stanford/Auto-Empirical-Research-Skills@bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba:skills/42-wanshuiyin-ARIS/skills/skills-codex/citation-crosscheck/SKILL.md",
+  "repository": "brycewang-stanford/Auto-Empirical-Research-Skills",
+  "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba/skills/42-wanshuiyin-ARIS/skills/skills-codex/citation-crosscheck/SKILL.md",
+  "source_path": "skills/42-wanshuiyin-ARIS/skills/skills-codex/citation-crosscheck/SKILL.md",
+  "source_commit": "bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba",
+  "retrieved_at": "2026-11-04T15:44:21.240059+00:00",
+  "source_git_blob_sha": "2c7cc485be5cc6df5e8bcaf8154f17042c89ad65",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 4920,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "citation-crosscheck",
+  "description": "Conditionally double-blind bibliographic cross-check (double-blind only when the host can isolate the web agent; a flag-only heuristic when isolation can't be attested): one agent extracts each cited entry verbatim from the local .bib, a second independently re-fetches the same paper's record from the web while blind to the .bib, and a third extractor emits a mechanical field-by-field delta to catch dropped/re-ordered authors, wrong years, wrong venues, and bad DOIs/arXiv ids. The main agent (never a shard) assigns the MATCH/MINOR/MISMATCH verdict per reference, and exports a side-by-side spreadsheet. Use when user says \\\"citation crosscheck\\\", \\\"double-blind citation check\\\", \\\"verify bib against scholar\\\", \\\"bib field audit\\\", \\\"引用交叉核对\\\", or before submission when bibliography FIELD accuracy (not just existence) must be certified.",
+  "sha256": "f842667d385bd59fdc991d0f0d03be5eee001abcfbe41c4f867ea5266ab4e489",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/42-wanshuiyin-ARIS/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/brycewang-stanford/Auto-Empirical-Research-Skills/bfa0a6e5a843/skills/42-wanshuiyin-ARIS/skills/skills-codex/citation-crosscheck/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/42-wanshuiyin-ARIS/skills/skills-codex/citation-crosscheck/scripts/cx_verify.py",
+      "sha256": "ae731cb5bfbc26bfa12f007516e4b0b8591c9384d4512d1d5c4d74737d3f250f",
+      "source_git_blob_sha": "97828ed050e5ed4cb3ebf2343ea2dd5961df386f",
+      "source_git_mode": "100644",
+      "bytes": 84510
+    },
+    {
+      "source_path": "skills/42-wanshuiyin-ARIS/skills/skills-codex/shared-references/acceptance-gate.md",
+      "sha256": "0d1ef8b2d60932b9c9739bdaf955ae4c614b62d659d357440e2606433affdb0a",
+      "source_git_blob_sha": "715f62ddc503e9729b356c266faa986ef2d3deb4",
+      "source_git_mode": "100644",
+      "bytes": 19333
+    },
+    {
+      "source_path": "skills/42-wanshuiyin-ARIS/skills/skills-codex/shared-references/external-cadence.md",
+      "sha256": "ff987d02df9347b6514ffbb45742efadc7ad9f97fce2c127bf8715ad778874e5",
+      "source_git_blob_sha": "5a3439d0c52b9dad67ac325ec52553ea9c302fa8",
+      "source_git_mode": "100644",
+      "bytes": 20174
+    },
+    {
+      "source_path": "skills/42-wanshuiyin-ARIS/skills/skills-codex/shared-references/fan-out-pattern.md",
+      "sha256": "b35410403fbf2d951427e73a8681de1febc0165184f3594d3cdd36f672bab4c0",
+      "source_git_blob_sha": "5f15adee0f81a287808d9090e1d7d592ef0cd88e",
+      "source_git_mode": "100644",
+      "bytes": 23134
+    },
+    {
+      "source_path": "skills/42-wanshuiyin-ARIS/skills/skills-codex/shared-references/integration-contract.md",
+      "sha256": "c40ae98930bd8a6ce9be232aa5950495a153ff54e168b4471ea44abf04e98021",
+      "source_git_blob_sha": "81ad6e7522839cece116259c7affe610f4bf7ffc",
+      "source_git_mode": "100644",
+      "bytes": 19885
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

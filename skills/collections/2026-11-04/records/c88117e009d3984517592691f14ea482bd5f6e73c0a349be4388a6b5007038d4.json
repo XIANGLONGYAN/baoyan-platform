@@ -1,0 +1,74 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/product-feature-tech-design/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/product-feature-tech-design/SKILL.md",
+  "source_path": "skills/product-feature-tech-design/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:37:39.526031+00:00",
+  "source_git_blob_sha": "4324138ec9e21f9576c9c513b0c9e6ad8741bc38",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "product-feature-tech-design",
+  "description": "将 PRD 翻译成「可独立测试」的功能设计文档。文档的下游使用者包括开发者、评审者、测试者,且三方互相隔离(测试者看不到开发者写的代码),所以必须把行为、状态、接口、数据、权限、异常、验收标准全部显式化,让测试者能独立从文档推导用例。输入是一份已写好的 PRD 文档,输出是一份完整的 Markdown 功能设计文档,保存到当前项目的 `markdown/` 目录。适用于:写功能设计文档、技术设计文档、Tech Design、详细设计说明书、FDD、Functional Design Doc、Detailed Design、模块设计文档、把 PRD 翻译成开发设计、把需求拆成可开发/可测试/可评审的规格。",
+  "sha256": "21c6ecead3110147d7431a4903762d293546be4a8bd6d10b15e242796707beb5",
+  "candidate_categories": [
+    "language",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/product-feature-tech-design/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/product-feature-tech-design/agents/openai.yaml",
+      "sha256": "d2e5c562030137804d12222c21b56ecf3474c5e30cea41e225c3fc9fcfeb1ec0",
+      "source_git_blob_sha": "c4be1ccdec302426b28b37d41d69992d291b16b1",
+      "source_git_mode": "100644",
+      "bytes": 318
+    },
+    {
+      "source_path": "skills/product-feature-tech-design/references/api-spec-template.md",
+      "sha256": "1c61b98bd3183c37650e84e9cb1f90d0545274d763bca4112d481c8e32b8fb1a",
+      "source_git_blob_sha": "14132c9189520901d87bc2349f974e89faee8e6b",
+      "source_git_mode": "100644",
+      "bytes": 6258
+    },
+    {
+      "source_path": "skills/product-feature-tech-design/references/feature-design-template.md",
+      "sha256": "785228ad728a0c0841ac73a3c0f461721b26bd7363230aee58bfd0ff6c866418",
+      "source_git_blob_sha": "854e8d483f9979524112002e1d6606064ed8665b",
+      "source_git_mode": "100644",
+      "bytes": 17470
+    },
+    {
+      "source_path": "skills/product-feature-tech-design/references/state-machine-template.md",
+      "sha256": "65180020c4b2b06c7ad504a6c5297bea7fe925fe1dc2a006e0059dd84c7604a2",
+      "source_git_blob_sha": "b7c1adfa6be24501039f6070513be411bccd69de",
+      "source_git_mode": "100644",
+      "bytes": 5740
+    },
+    {
+      "source_path": "skills/product-feature-tech-design/references/test-matrix-template.md",
+      "sha256": "bb88e0cea1145a1ab3c361b971d039481d8aa1721d5ea05e4103e51d2f60bbe1",
+      "source_git_blob_sha": "5610459ccc50410efe4a3b29dc70a0d49548fb27",
+      "source_git_mode": "100644",
+      "bytes": 7032
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

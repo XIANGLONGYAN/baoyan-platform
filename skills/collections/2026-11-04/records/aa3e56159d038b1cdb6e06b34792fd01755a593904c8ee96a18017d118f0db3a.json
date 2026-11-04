@@ -1,0 +1,342 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/university-applications/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/university-applications/SKILL.md",
+  "source_path": "skills/university-applications/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T17:55:52.292918+00:00",
+  "source_git_blob_sha": "0f49eddceecbae9389d8b3589cfbcda59d327129",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "hk-university-admissions",
+  "description": "采集香港所有大学（含公立及私立共22所院校）的官方硕士项目招生信息， 包括学费、申请时间、截止日期、英语要求、项目详情及官方链接， 并输出为 Excel、Word、PDF、HTML 和 Markdown 五种格式。 仅使用大学官方数据源，严禁任何第三方信息。",
+  "sha256": "fdce4ef88cee21aff56b0976d0ef1b8ad3d1c78d407ef8a6da315a002d98acdc",
+  "candidate_categories": [
+    "mentor",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/university-applications/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/university-applications/SKILL-SPEC.md",
+      "sha256": "50118df3580dbeb843ecce200e4f2e2b9699b2d4b70bf85244a51d0aa4109d90",
+      "source_git_blob_sha": "e07e9d6852936c167de37ac3d43c5338da37230b",
+      "source_git_mode": "100644",
+      "bytes": 4427
+    },
+    {
+      "source_path": "skills/university-applications/_meta.json",
+      "sha256": "7c5c5dbdbe72048433d0734d8f0f65a6b0591182d5f1f3557c72a9c414bd6c3b",
+      "source_git_blob_sha": "c4eda0d2c916386f252d255605bf316ed8c29a6d",
+      "source_git_mode": "100644",
+      "bytes": 298
+    },
+    {
+      "source_path": "skills/university-applications/skill/COLLECTION-PROMPT.md",
+      "sha256": "779f6c652164a0df011363ce26e5671907bccaebc0bb4d8c5a7c8d3e78b2e944",
+      "source_git_blob_sha": "1eda6297ff6469ed2d7a639738df90b7e02b3203",
+      "source_git_mode": "100644",
+      "bytes": 5590
+    },
+    {
+      "source_path": "skills/university-applications/skill/DATA-SCHEMA.md",
+      "sha256": "35a3e024f65fe3ad35a78eac804c1fe6beaf4b0bf5c96610a144b37de11be2f4",
+      "source_git_blob_sha": "900db005d076bb430c626640cb9ed5f0d7d9e72a",
+      "source_git_mode": "100644",
+      "bytes": 5036
+    },
+    {
+      "source_path": "skills/university-applications/skill/README-CN.md",
+      "sha256": "3f9bcda6c9978189d48917c4c5833325c4e15d3b0bab81bc8d16b60bd41001f5",
+      "source_git_blob_sha": "a86b8209f39fd29d1d269c7f6093a8981b13b079",
+      "source_git_mode": "100644",
+      "bytes": 11641
+    },
+    {
+      "source_path": "skills/university-applications/skill/README.md",
+      "sha256": "69c84600674e8b8cd16b4f0992e7509cf407351684cf49bd18f02f0d0017ab43",
+      "source_git_blob_sha": "7f6a2bc163a5a4fc6639e2f137e91c834548aaf6",
+      "source_git_mode": "100644",
+      "bytes": 11587
+    },
+    {
+      "source_path": "skills/university-applications/skill/examples/sample-output.md",
+      "sha256": "d9fe054fd3ae36cda736ddfbced57df999781acb24030865345aa03987309f2d",
+      "source_git_blob_sha": "c1dcc4e6fab2d82d44c2a8a4fff1fe9472a731b0",
+      "source_git_mode": "100644",
+      "bytes": 4508
+    },
+    {
+      "source_path": "skills/university-applications/skill/output-templates/excel-template.md",
+      "sha256": "26cd07739ce00ceb63d07a7e7ae2250abf4e0ab160014a5193c592e853e97a75",
+      "source_git_blob_sha": "03a6c2780bf17f21adb2e97b1717ed72b2e0ef94",
+      "source_git_mode": "100644",
+      "bytes": 2053
+    },
+    {
+      "source_path": "skills/university-applications/skill/output-templates/html-template.md",
+      "sha256": "5062672673360a383479c89f311a441cefe4f562d2b178c8d0acabae34404b47",
+      "source_git_blob_sha": "7e531dc93feba75e09517374ea1f2e047f1701ba",
+      "source_git_mode": "100644",
+      "bytes": 16237
+    },
+    {
+      "source_path": "skills/university-applications/skill/output-templates/markdown-template.md",
+      "sha256": "7cccb776936e2aecf3601cec2973e8aa356e2aa34943c609e0772a27e3cb70de",
+      "source_git_blob_sha": "ded80add5b6b6182ffa410f7b3224c75528fc75d",
+      "source_git_mode": "100644",
+      "bytes": 5862
+    },
+    {
+      "source_path": "skills/university-applications/skill/output-templates/pdf-template.md",
+      "sha256": "fa73a4a49a0a7e2cbb215b5122474fe69ad262b9cbe96cdba75f4c7cf8480e30",
+      "source_git_blob_sha": "116bc79c049ad37c43f03ee8173ec49db544bc84",
+      "source_git_mode": "100644",
+      "bytes": 5454
+    },
+    {
+      "source_path": "skills/university-applications/skill/output-templates/word-template.md",
+      "sha256": "75cf284abd81c490468f61e0408382853928722bd25f573e644346d98c7f7258",
+      "source_git_blob_sha": "999cb2a93eee9ccd2cd498f3b3b6c1ff632d9d52",
+      "source_git_mode": "100644",
+      "bytes": 5074
+    },
+    {
+      "source_path": "skills/university-applications/skill/output/hk_admissions.html",
+      "sha256": "c4e76dee0b0eb3706200afaa124a6c593fefa7697b40b746218a99f44733a698",
+      "source_git_blob_sha": "ef05716d576d9ae147db7934c6f0abf8a27fe28f",
+      "source_git_mode": "100644",
+      "bytes": 34638
+    },
+    {
+      "source_path": "skills/university-applications/skill/output/hk_admissions.md",
+      "sha256": "c30bc65f3cc3f12b42d4066687472cdf28bf5242c93d72feb14e43ba9a3f58c1",
+      "source_git_blob_sha": "a8241d2f1fd5c00f7ff1a3835a8499f77b9ce2e3",
+      "source_git_mode": "100644",
+      "bytes": 38415
+    },
+    {
+      "source_path": "skills/university-applications/skill/output/hk_admissions_print.html",
+      "sha256": "3196ed792ff2705844a43488f53a10286de4074aceda3e0e3a02a89d2eb28caa",
+      "source_git_blob_sha": "4eb14ee52f40a2e78ebe46c13f001412c85ce92b",
+      "source_git_mode": "100644",
+      "bytes": 12084
+    },
+    {
+      "source_path": "skills/university-applications/skill/output/hk_admissions_word.html",
+      "sha256": "f494100a37ea6d617f251c489d129d2cc77a5275e8aefe9945363efb2edcdf60",
+      "source_git_blob_sha": "c04b6d400b9eca7a16e9a019106b3c32e0585cdb",
+      "source_git_mode": "100644",
+      "bytes": 13015
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/01-hku.md",
+      "sha256": "1841a8a58bfef6ca60844dfcbc59dd82d66636289368ac00418e3dfccb1b6b90",
+      "source_git_blob_sha": "0fb18beeb5a78ef2ee30a4a82b0384e7c4870c8e",
+      "source_git_mode": "100644",
+      "bytes": 2995
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/02-cuhk.md",
+      "sha256": "b6fc921cfba1d5b0e7e495e3492dfb94626a038dc6b39739447eeb0f3b3a289e",
+      "source_git_blob_sha": "00f9d072b1804a303f86b95a94c002a1effc374e",
+      "source_git_mode": "100644",
+      "bytes": 2544
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/03-hkust.md",
+      "sha256": "00aa3cfc0a7f0538a585f2c6067b08803e53af212fc14cef294272fb15855d63",
+      "source_git_blob_sha": "16178e0f9b76b97fedec3da4162a5c904d88dcbc",
+      "source_git_mode": "100644",
+      "bytes": 2719
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/04-polyu.md",
+      "sha256": "deec6aa3b3e9bf6534f9a869401e2c787f7f8d1da995a401bfaf226a1aa264e2",
+      "source_git_blob_sha": "85d56d27223f6ea0fb7079ae1e16a6bf77dc2b5e",
+      "source_git_mode": "100644",
+      "bytes": 2693
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/05-cityu.md",
+      "sha256": "7c379b41b5809cf8f34aa2f91cdf7951fa0baec0fb2641667f4d0868ddb9764c",
+      "source_git_blob_sha": "ee9afd5f43d174a472687bde5a6332b56e981e48",
+      "source_git_mode": "100644",
+      "bytes": 2631
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/06-hkbu.md",
+      "sha256": "703e0ffd6aaef14795580523d448eb74de74a9f80e5ca7b98c51ba27ab13d9c3",
+      "source_git_blob_sha": "2dd1cae9bad2e1431b10bd3f5542e19151907c74",
+      "source_git_mode": "100644",
+      "bytes": 2463
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/07-lingu.md",
+      "sha256": "b250c3d9331ce28e939f3e29cae952ef9f8f456f98b5461b81b8c2c5f0e21665",
+      "source_git_blob_sha": "dce8dea7476e1ca6961e17eb6ebbcb6447c547c7",
+      "source_git_mode": "100644",
+      "bytes": 2271
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/08-eduhk.md",
+      "sha256": "1cffb74ed6d52d06678f9dc5ccb4f389f55e249bad60f6ece280ee421c09d91a",
+      "source_git_blob_sha": "7d1e2e35366d92a367ef6ec55be362d53794f346",
+      "source_git_mode": "100644",
+      "bytes": 2536
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/09-hkmu.md",
+      "sha256": "d07e64eeb25031bb39d33aaf0b6ddbb07804bb652f0780bd5823b78978b7c8a0",
+      "source_git_blob_sha": "66388bdd52b4cc3b493e5ce054d1045e8fba5e8f",
+      "source_git_mode": "100644",
+      "bytes": 2449
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/10-hksyu.md",
+      "sha256": "740ef870864f008ba2a7fc3742d84eae99368e677b157aa40882208441eb3e08",
+      "source_git_blob_sha": "3753a613d6de8fa6aed24741e7c249494a7b8317",
+      "source_git_mode": "100644",
+      "bytes": 2199
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/11-hsuhk.md",
+      "sha256": "1662fd69eba6b9b52ab791fe022ca6b9e7d739323a026c0525a95a9bfea2cf9e",
+      "source_git_blob_sha": "9e6a455e99a505b4ffe366c81d0d9a1413478b2d",
+      "source_git_mode": "100644",
+      "bytes": 2185
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/12-sfu.md",
+      "sha256": "e440ef2bbcaaf7b13b998a6d96504c72d8c4eb1eb0c3032808ad61075cad4dd1",
+      "source_git_blob_sha": "f024a0ab4682c1496ffbca7b88bf2024a2589ea1",
+      "source_git_mode": "100644",
+      "bytes": 2140
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/13-hkapa.md",
+      "sha256": "2f914c088199a2a7e36f6ad8a2b1ae1a099d2aafbecc22f4a726635847a6fcd1",
+      "source_git_blob_sha": "b7ab5ae4b5b3f51dfe263841959df84518838378",
+      "source_git_mode": "100644",
+      "bytes": 2133
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/14-twc.md",
+      "sha256": "10c312c58fd9f688df45741e7441868511db837492e6c6c697d5d34a74faae00",
+      "source_git_blob_sha": "17569cc99f6c8035fd7dbd343fea39fa07d91925",
+      "source_git_mode": "100644",
+      "bytes": 1987
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/15-nyc.md",
+      "sha256": "7b0d64e0d9b7503e66e436608d8ba5fce0d571157960f05ccc0c6f91f69e5945",
+      "source_git_blob_sha": "73bacb4f7734c398d8846ebd43cef5d227c1ad83",
+      "source_git_mode": "100644",
+      "bytes": 1893
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/16-thei.md",
+      "sha256": "40177cde80e0b4632daa403a52810b845b0ba5f2069ba6b619b24858471fa7ff",
+      "source_git_blob_sha": "b061a03d125106205f5a6cdc5287da707874442c",
+      "source_git_mode": "100644",
+      "bytes": 2162
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/17-chuhai-redirect.md",
+      "sha256": "0c77c0c7c4da2bddadd4e7244ac9a8be3e632102a4e31195ede965e25c773cd0",
+      "source_git_blob_sha": "f89d034a2e45cc2de598c8f2f8f5dffce31df814",
+      "source_git_mode": "100644",
+      "bytes": 273
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/18-ouhk-redirect.md",
+      "sha256": "c7cfe03a0d2a87299714636821c3dae24e4964d47b4e24522af886afccde68d3",
+      "source_git_blob_sha": "f9086f79d8b2d6885caf6ea5aca17e4e2cdaf50d",
+      "source_git_mode": "100644",
+      "bytes": 320
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/19-gcc.md",
+      "sha256": "f06c5ecb98e50854df7bd371d0886c6bc92de7dab72194f8fe2525a34a3c25d2",
+      "source_git_blob_sha": "fd96d1b82ea90f6a8fc5367ea93c81123a0bc24e",
+      "source_git_mode": "100644",
+      "bytes": 1846
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/20-cihe.md",
+      "sha256": "c082b17fb02084cc11ffbc5c815567da722f233a60c828389c7c76c727d0f719",
+      "source_git_blob_sha": "21f54a0c3bfaf03caf51b61dbac93f993bcf133c",
+      "source_git_mode": "100644",
+      "bytes": 2045
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/21-hkct.md",
+      "sha256": "0c735cba8d34dfbd0d0c2f8f7d88c6c7b1dd040c1ff8e6ca0471aa735aaf4625",
+      "source_git_blob_sha": "8e823643efcb6923595c97473edec4a389a395b9",
+      "source_git_mode": "100644",
+      "bytes": 1849
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/22-uowchk.md",
+      "sha256": "209ef9112df2e0a74528c2156e263c482f3def710c49cba8a47432ba2755d9be",
+      "source_git_blob_sha": "e5aac20a13844288aa4a9c4025bc3bea4924f449",
+      "source_git_mode": "100644",
+      "bytes": 1882
+    },
+    {
+      "source_path": "skills/university-applications/skill/universities/23-vtc.md",
+      "sha256": "81d91c7cf7cca6313a88b90b949f466ea7bd5f6e51f4d9ba52f65d989e440857",
+      "source_git_blob_sha": "4c622d6336e01a41a7208defcb64e9fe67fbe8ad",
+      "source_git_mode": "100644",
+      "bytes": 1985
+    },
+    {
+      "source_path": "skills/university-applications/skill/workflows/format-conversion.md",
+      "sha256": "ddc985e322aab8a5000a68f522d00227cf7f7023668f3bb283a1b39041552ca8",
+      "source_git_blob_sha": "fed4cc25c812dddede579ebe675bd24c8fb15e08",
+      "source_git_mode": "100644",
+      "bytes": 1577
+    },
+    {
+      "source_path": "skills/university-applications/skill/workflows/full-collection.md",
+      "sha256": "f6857ee7b6e700cf5686438646f51077779e3e898ddcc7f43e7e6b3111457663",
+      "source_git_blob_sha": "c9bde23b57cdc9a508c036a7d91e7e0d50afc308",
+      "source_git_mode": "100644",
+      "bytes": 5063
+    },
+    {
+      "source_path": "skills/university-applications/skill/workflows/single-university.md",
+      "sha256": "bde81a6502e141e25f60cb25e66a4f0d984bc4f203931aa6f98d085f7c95646e",
+      "source_git_blob_sha": "d6dd6a18df1cf3311cd401517674d805144411d9",
+      "source_git_mode": "100644",
+      "bytes": 1818
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

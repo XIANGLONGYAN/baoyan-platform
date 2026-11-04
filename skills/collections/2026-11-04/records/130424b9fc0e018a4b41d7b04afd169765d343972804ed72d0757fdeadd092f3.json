@@ -1,0 +1,61 @@
+{
+  "id": "ShaishavMaisuria/research-paper-lifecycle-skills@cf30d6452cc6fd0570dd760eb65696f4a3485398:skills/anonymize-paper/SKILL.md",
+  "repository": "ShaishavMaisuria/research-paper-lifecycle-skills",
+  "source_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/anonymize-paper/SKILL.md",
+  "source_path": "skills/anonymize-paper/SKILL.md",
+  "source_commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+  "retrieved_at": "2026-11-04T15:26:03.112647+00:00",
+  "source_git_blob_sha": "c3f0d276b4bbbd4d0dc9828a805ef56f4e8d6d79",
+  "source_git_mode": "100644",
+  "stars_at_collection": 59,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "anonymize-paper",
+  "description": "Deep anonymization sweep for double-blind paper submissions, plus clean de-anonymization for camera-ready. Use when a researcher says \"anonymize my paper\", \"double-blind check\", \"blind this submission\", \"remove author names\", \"did I leak my identity\" — or, after acceptance, \"de-anonymize\" / \"restore authors for camera-ready\". Sweeps the whole leak surface, \\author/\\affiliation/\\email/\\orcid/\\thanks, acknowledgments and grant numbers, hyperref pdfauthor and compiled-PDF metadata, first-person self-citations (rewritten to third person), GitHub/dataset/homepage links vs anonymized mirrors, LaTeX comments, .bib annotations, home-directory paths, and supplementary material (.git dirs, notebooks, LICENSE/AUTHORS files). Bundles a stdlib-only scanner (scan_anonymization.py, check ids shared with preflight-check) and a reversible-edit workflow (toggle + manifest) so every change is cleanly undone at camera-ready. Advisory only; never submits anything.",
+  "sha256": "195d8703da5f4b4ce9135c0ba71e73cdecc6c744a11daaf89e2cee8548b14d1b",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "outreach",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShaishavMaisuria/research-paper-lifecycle-skills/cf30d6452cc6/skills/anonymize-paper/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/anonymize-paper/references/camera-ready-reversal.md",
+      "sha256": "936bd684e6d33b64a049c9636726f2003c34396156ee6c9580a1fa9f1cfd0983",
+      "source_git_blob_sha": "e1bb28ec2948f822fe9aa08a6a5e4d25e1e105ab",
+      "source_git_mode": "100644",
+      "bytes": 7148
+    },
+    {
+      "source_path": "skills/anonymize-paper/references/leak-catalog.md",
+      "sha256": "6cdb785e93663e351aba0c3b3077ddf869a489dabec65f0cf655c8f4c5511393",
+      "source_git_blob_sha": "8d80b4cde213af0b4ef1761397b113fca4fe7403",
+      "source_git_mode": "100644",
+      "bytes": 9147
+    },
+    {
+      "source_path": "skills/anonymize-paper/scripts/scan_anonymization.py",
+      "sha256": "8feccba7a01a7403dbaa8843e480d5b31040295c86299d941c9aba3610bd4099",
+      "source_git_blob_sha": "f2386e8d73642c3f2d01d343bddb10bbe80f9e9a",
+      "source_git_mode": "100644",
+      "bytes": 41928
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

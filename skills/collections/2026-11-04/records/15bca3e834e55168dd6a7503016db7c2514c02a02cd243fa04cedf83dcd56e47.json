@@ -1,0 +1,94 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/skills/feature-flags-architect/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/skills/feature-flags-architect/SKILL.md",
+  "source_path": "engineering/skills/feature-flags-architect/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:46:50.900994+00:00",
+  "source_git_blob_sha": "18463fa43b1009646fbe1731a18aaeb0dabb1252",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "feature-flags-architect",
+  "description": "Use before adding, rolling out or retiring a feature flag or kill switch, or when flag debt piles up. Plans the rollout with rollout_planner.py, finds stale flags with flag_debt_scanner.py and audits kill switches with kill_switch_audit.py.",
+  "sha256": "bc3b6fed8b01a664f4b539bea0cc260c188b2c11c5c3c3574fbe6f7cd2636ab5",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/skills/feature-flags-architect/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/skills/feature-flags-architect/assets/flag_request_template.md",
+      "sha256": "aa0fd6f5f80937129984fd58751f28c43d1f500368612047b4d6dfe7746f4370",
+      "source_git_blob_sha": "41445b276d1cfbdb9bdbe1dfbbf57a2ff8c797d5",
+      "source_git_mode": "100644",
+      "bytes": 1770
+    },
+    {
+      "source_path": "engineering/skills/feature-flags-architect/references/flag_lifecycle.md",
+      "sha256": "434c0e11e90352f55960120f820e3fc5737da20bd2f5b9a15c2f6f93d7860d46",
+      "source_git_blob_sha": "9e8544f1dc1c7783c6aec46e5811564a47d24ec1",
+      "source_git_mode": "100644",
+      "bytes": 5869
+    },
+    {
+      "source_path": "engineering/skills/feature-flags-architect/references/flag_taxonomy.md",
+      "sha256": "5090bbf68dfa31351062c593895b1d5d4a37387f44f160b1f3975f3f3f7feb9f",
+      "source_git_blob_sha": "4f94dee738790d05cca31d13e803bafb34d37a78",
+      "source_git_mode": "100644",
+      "bytes": 4511
+    },
+    {
+      "source_path": "engineering/skills/feature-flags-architect/references/provider_comparison.md",
+      "sha256": "081a37d16f4c2a49e4bf8689de90fce4657e37cf52ff464c6a6fa95a1d7848a8",
+      "source_git_blob_sha": "ae0d3335c8dbe8b0322807806580175e3d7e4a26",
+      "source_git_mode": "100644",
+      "bytes": 5148
+    },
+    {
+      "source_path": "engineering/skills/feature-flags-architect/references/rollout_strategies.md",
+      "sha256": "e986d2aab463b96cfbea5bc771e373b79039ae135c32da9fceb654243c2f3f35",
+      "source_git_blob_sha": "204d549b2563c4425b7c4a304a49291dba88de49",
+      "source_git_mode": "100644",
+      "bytes": 5024
+    },
+    {
+      "source_path": "engineering/skills/feature-flags-architect/scripts/flag_debt_scanner.py",
+      "sha256": "902edb328d42e7a7be1717c6f2a0703e0a8bfe13f417bf74dd212fc0f1976bf6",
+      "source_git_blob_sha": "a20c885f9cfbaeaa950f90845c0c712ef77ea4f2",
+      "source_git_mode": "100755",
+      "bytes": 4827
+    },
+    {
+      "source_path": "engineering/skills/feature-flags-architect/scripts/kill_switch_audit.py",
+      "sha256": "37ee5804880bd31108ae81d3dd13f2ca7c797bc3d8dde94ed892b0a0aacf3657",
+      "source_git_blob_sha": "8bed0f171a10812a903ba9e758ded8c9f6d5e4d4",
+      "source_git_mode": "100755",
+      "bytes": 5000
+    },
+    {
+      "source_path": "engineering/skills/feature-flags-architect/scripts/rollout_planner.py",
+      "sha256": "3606a3bd2aaa93e6e502b8d416c2879907a1b9b58cd1639a01b1c058cb7fd080",
+      "source_git_blob_sha": "cb40cc7b4fbfe77e173c4167018715b109349136",
+      "source_git_mode": "100755",
+      "bytes": 4573
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

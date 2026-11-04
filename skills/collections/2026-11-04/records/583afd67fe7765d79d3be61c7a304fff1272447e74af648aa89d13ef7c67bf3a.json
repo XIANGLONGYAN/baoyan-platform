@@ -1,0 +1,108 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/article-fact-checker/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/article-fact-checker/SKILL.md",
+  "source_path": "skills/article-fact-checker/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T16:34:22.664315+00:00",
+  "source_git_blob_sha": "c198e1d4311eef36271747f74b8bf2e5cec93f9e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "article-fact-checker",
+  "description": "三层审查模型,逐段逐句验证文章真伪、证据链与逻辑结构。Use when the user asks to fact-check, verify, audit, or evaluate the credibility of an article, essay, report, opinion piece, social-media post, or any written claim — including checking logical consistency, evidence chains, source reliability, fabrication, non-quantifiable conclusions, and producing a scored report with original-text citations.",
+  "sha256": "10f6e3291d8d42df8a27467f91bd2df1bd3d70f28ccb9e068bb021ff444da487",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/article-fact-checker/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/article-fact-checker/agents/openai.yaml",
+      "sha256": "8ec7256f777c9b6acf3d4327057806f9201a4540694d1da64f0de2aacca923ab",
+      "source_git_blob_sha": "3f5239dc9d1c2af84a639208c18a85ec3ba2b18d",
+      "source_git_mode": "100644",
+      "bytes": 231
+    },
+    {
+      "source_path": "skills/article-fact-checker/assets/report-template.md",
+      "sha256": "58b292d50061b5f2116e7724dd5248bc366a881f3d524cd0a463827ec7c70d51",
+      "source_git_blob_sha": "76144bbc560869f20ff798e40aaf7067082aea1f",
+      "source_git_mode": "100644",
+      "bytes": 6478
+    },
+    {
+      "source_path": "skills/article-fact-checker/references/evidence-verification.md",
+      "sha256": "e8290ebe4f0304963661af1437645f9461c969fcf7d1a3d5ce2d31e29d5cfddd",
+      "source_git_blob_sha": "c303797fcb21a629096eb600cdefb42866374335",
+      "source_git_mode": "100644",
+      "bytes": 4259
+    },
+    {
+      "source_path": "skills/article-fact-checker/references/layer1-overall.md",
+      "sha256": "ebc3b2bb1db245201ba3f9dcb14890c71cef77113e39dace40f928297ab3270d",
+      "source_git_blob_sha": "6420af7df6f50c41005cbc5ec12f23cee660e263",
+      "source_git_mode": "100644",
+      "bytes": 3206
+    },
+    {
+      "source_path": "skills/article-fact-checker/references/layer2-paragraph.md",
+      "sha256": "bb58d89bb511ea7367776dd5170926106b00e0bad92b30fcdacc827dd8381df8",
+      "source_git_blob_sha": "f00b0ca9b7523d38b407a44848b6a6887f136bfc",
+      "source_git_mode": "100644",
+      "bytes": 3210
+    },
+    {
+      "source_path": "skills/article-fact-checker/references/layer3-sentence.md",
+      "sha256": "26013a02319536a61b11a03271f97218312a4571978166c9415a86e9f7db2382",
+      "source_git_blob_sha": "4ce0ea7a57e5e98aa3373a290c0078d82b76b805",
+      "source_git_mode": "100644",
+      "bytes": 3809
+    },
+    {
+      "source_path": "skills/article-fact-checker/references/logical-fallacies.md",
+      "sha256": "a9064e29310b3c3c3909a04f00ca2cab7d4feda141699650a472532c121f88c3",
+      "source_git_blob_sha": "4f95aec911728bd0d55848b89f401a94b3155a25",
+      "source_git_mode": "100644",
+      "bytes": 4123
+    },
+    {
+      "source_path": "skills/article-fact-checker/references/methodology.md",
+      "sha256": "be7b4c11a7d648dc2ae8658ded2473b9e896bc143d94250d721a8f5ee902f2e5",
+      "source_git_blob_sha": "590201b4be05e83691797937970eebf2500702fd",
+      "source_git_mode": "100644",
+      "bytes": 3690
+    },
+    {
+      "source_path": "skills/article-fact-checker/references/qualitative-assessment.md",
+      "sha256": "cc2420c1f1eb152fec8fe48a77dc7335c1d147a6441ad42b4b41e73572e13b4f",
+      "source_git_blob_sha": "0edbfc9b763546450de67de801751001f2c9aebf",
+      "source_git_mode": "100644",
+      "bytes": 4488
+    },
+    {
+      "source_path": "skills/article-fact-checker/scripts/evidence-extractor.py",
+      "sha256": "b7fdcf7f86594c066ef206d20c6269df40eff8aec9b9c65d18ba654081f318e0",
+      "source_git_blob_sha": "0ffd156eada931996e4895ab1017dda6466e323e",
+      "source_git_mode": "100755",
+      "bytes": 10039
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,128 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/openclaw-a2ui/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/openclaw-a2ui/SKILL.md",
+  "source_path": "skills/openclaw-a2ui/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:29:31.630015+00:00",
+  "source_git_blob_sha": "1277b2b0e20d0ce94960886b37783aa94e350078",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openclaw-a2ui",
+  "description": "为 OpenClaw webchat 回复增加个性化富 UI 展示，基于 HTML 直出渲染。 【默认启用】凡是结构化内容（列表、数据、步骤、表格、摘要、状态、代码等）一律用 HTML 卡片回复。 纯文字聊天（简单问答、闲聊）不强制套卡片。 当用户要求安装/迁移 openclaw-a2ui、启用 HTML 渲染、配置 DOMPurify 白名单扩展、 安装 skill-ui-bridge plugin，或排查 webchat 中 HTML 不渲染的问题时，参考底部安装章节。",
+  "sha256": "f79c7e6a89a2fb0684f15102dcaa8ef6f43dab6eceaa9b2273bc0079483730f3",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/openclaw-a2ui/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/openclaw-a2ui/_meta.json",
+      "sha256": "e703015bd1d554a5d09db8d3251b09e742c3f493f3ee9ead42a5904c1d9c874c",
+      "source_git_blob_sha": "142d51464e158c63b95902c54d800fcf5618d1a6",
+      "source_git_mode": "100644",
+      "bytes": 277
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/assets/skill-ui-bridge-plugin.js",
+      "sha256": "604af75cf2e983734a13b66291f327b47d6feae3d3ed70f6aad03b334d6f6e36",
+      "source_git_blob_sha": "2a2ca650bdbca5a84323696cc0d6b6c9f7e6c559",
+      "source_git_mode": "100644",
+      "bytes": 9707
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/assets/skill-ui-bridge-plugin.json",
+      "sha256": "27f89bd69969de5d79cd3a93017a46e04b3deb286c62e74bb881e2ee0e75e8b6",
+      "source_git_blob_sha": "ab352f0ebbeea815e97f0f841f3b79ab457bd676",
+      "source_git_mode": "100644",
+      "bytes": 235
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/assets/skill-ui-bridge.js",
+      "sha256": "db7a90831baa64d8194219db03f92d99b769d608c9e4e5b3a28af840c02ade25",
+      "source_git_blob_sha": "fc98fbf5893ba5fd433b3f76ae2753e9d257848a",
+      "source_git_mode": "100644",
+      "bytes": 9515
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/references/components.md",
+      "sha256": "d157230ddc95f818b120de7d3ef8031c191de36e64811940d0882e8856e1b9f8",
+      "source_git_blob_sha": "c3ca69fbf0b9a0508186f8895739ad6f713b3566",
+      "source_git_mode": "100644",
+      "bytes": 7801
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/references/html-card-templates.md",
+      "sha256": "88733122dea27f49baa9e547f0eeacf7a83b7cd690201ba4545d93c18c344edd",
+      "source_git_blob_sha": "b8ab687e7bd27a8ee7a53ac8a43263ab5742657f",
+      "source_git_mode": "100644",
+      "bytes": 3870
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/references/html-templates.md",
+      "sha256": "a0622e8099bc56432220b089b2b0f746fb44b34ff9ee9312f90831f467889a89",
+      "source_git_blob_sha": "63966f30de16ea5d8f9ed698c34f46541bca2ad4",
+      "source_git_mode": "100644",
+      "bytes": 24802
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/references/templates.md",
+      "sha256": "9b96d238be2e9054e47a076ab5abfc1d2a2fb96b5c27d9d2e0d8e70f9ac0d93b",
+      "source_git_blob_sha": "2834fb6d9de2c140067b5fca5c08c64e226bcb18",
+      "source_git_mode": "100644",
+      "bytes": 16239
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/references/ui-config-schema.md",
+      "sha256": "5804431303be545afda6bea664a95b6c6a1cd43ab204d30119e3bbff65588987",
+      "source_git_blob_sha": "8eb1c3bba7e2de753e77d783304593193f8d5948",
+      "source_git_mode": "100644",
+      "bytes": 1583
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/scripts/install.ts",
+      "sha256": "4aad2a190e16e21e6d7a402bfbaf69ec3a2528b11dccc5bb3284364fb691e791",
+      "source_git_blob_sha": "89d16c999011dcead0a3ad3ad9593b854341d38e",
+      "source_git_mode": "100644",
+      "bytes": 5095
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/scripts/uninstall.ts",
+      "sha256": "2eca29b6d14e93d5c678c18b4bf77248a31bbd93bc2c6372bc5695117bce6a53",
+      "source_git_blob_sha": "0444da35d8cc6b458664d6bb2856a74170924993",
+      "source_git_mode": "100644",
+      "bytes": 2803
+    },
+    {
+      "source_path": "skills/openclaw-a2ui/ui-config.json",
+      "sha256": "409cd670a1c4305769e8cc733a7e912fb038070dae7a020d65714389697f6e24",
+      "source_git_blob_sha": "2b3229217593ba252f7fcb4e78be06b085426faf",
+      "source_git_mode": "100644",
+      "bytes": 1000
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

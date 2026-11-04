@@ -1,0 +1,53 @@
+{
+  "id": "EvoScientist/EvoSkills@4889c2270af5f9a7658bb6a6709bf37040902006:skills/experiment-iterative-coder/SKILL.md",
+  "repository": "EvoScientist/EvoSkills",
+  "source_url": "https://github.com/EvoScientist/EvoSkills/blob/4889c2270af5f9a7658bb6a6709bf37040902006/skills/experiment-iterative-coder/SKILL.md",
+  "source_path": "skills/experiment-iterative-coder/SKILL.md",
+  "source_commit": "4889c2270af5f9a7658bb6a6709bf37040902006",
+  "retrieved_at": "2026-11-04T16:08:55.678004+00:00",
+  "source_git_blob_sha": "b8f374cd175b4e8e6b2f97ec509f267906026711",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 483,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:planning:task planning"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experiment-iterative-coder",
+  "description": "Iterative code refinement through plan → code → evaluate → refine cycles. Runs lint checks (ruff), tests (pytest), and structured self-evaluation each cycle, then diagnoses failures and refines. Decomposes complex tasks into sequential phases, iterates up to 3 times per phase (10 total). Use when: the main agent delegates a code task with 'MODE: MORE_EFFORT', the user selects 'More Effort' code generation mode, or the task explicitly requests iterative refinement for higher code quality. Do NOT use for single-pass code generation (Lite mode), experiment pipeline orchestration (use experiment-pipeline), or diagnosing a specific experiment failure (use experiment-craft).",
+  "sha256": "389ec2845a37ef432e767bff904d6ee90c7a555763572c5dabb8ccfdf9f1e34b",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EvoScientist/EvoSkills/4889c2270af5/skills/experiment-iterative-coder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experiment-iterative-coder/assets/iteration-log-template.md",
+      "sha256": "f0a94c2bcfab19ff95d7bdba2085987effb1bbaa19da716999bc1feb8bc80527",
+      "source_git_blob_sha": "3b4e80ca6c7d4251ab4b58976d6867ab920d3663",
+      "source_git_mode": "100644",
+      "bytes": 575
+    },
+    {
+      "source_path": "skills/experiment-iterative-coder/references/evaluation-protocol.md",
+      "sha256": "5431f285da09938ba7ce88d27a74c714396689c7f469ff18292a0df943f1b67a",
+      "source_git_blob_sha": "74538e062acde9b8491ae21b7095f3dccd3ccc82",
+      "source_git_mode": "100644",
+      "bytes": 3757
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

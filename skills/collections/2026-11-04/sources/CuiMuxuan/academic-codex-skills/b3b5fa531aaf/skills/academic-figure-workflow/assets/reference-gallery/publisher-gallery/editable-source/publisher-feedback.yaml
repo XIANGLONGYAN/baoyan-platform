@@ -1,0 +1,70 @@
+schema_version: "2"
+profile: journal_double
+backend: drawio
+figure:
+  id: fig_publisher_feedback
+  kind: workflow
+  claim_anchor_id: GALLERY_FEEDBACK
+  caption: "Iterative training and review with a single explicit feedback channel."
+diagram:
+  page_name: Train review revise
+  node_budget: 10
+  layout:
+    topology: feedback_loop
+    direction: horizontal
+    mode: auto
+    engine: builtin
+    padding_mm: 5
+    node_gap_mm: 6
+    rank_gap_mm: 8
+    channel_gap_mm: 8
+  nodes:
+    - id: data
+      label: Training data
+      role: external
+      shape: document
+      emphasis: terminal
+    - id: train
+      label: Train
+      role: model
+      shape: process
+      emphasis: primary
+    - id: evaluate
+      label: Evaluate
+      role: risk
+      shape: decision
+    - id: review
+      label: Expert review
+      role: interface
+      shape: note
+    - id: release
+      label: Release candidate
+      role: external
+      shape: document
+      emphasis: terminal
+  edges:
+    - source: data
+      target: train
+      kind: data
+    - source: train
+      target: evaluate
+      kind: success
+    - source: evaluate
+      target: review
+      kind: control
+    - source: review
+      target: release
+      kind: success
+    - source: review
+      target: train
+      kind: feedback
+      route: feedback
+      feedback: true
+      label: revise
+visual_review:
+  status: approved
+  reviewer: publisher-gallery-review
+  passes: 2
+  evidence: exports/fig_publisher_feedback-preview.png
+  checks: [feedback-channel, arrow-direction, loop-clearance, semantic-shapes, accessibility]
+  remaining_defects: []

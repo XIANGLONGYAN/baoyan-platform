@@ -1,0 +1,143 @@
+{
+  "id": "brycewang-stanford/Auto-Empirical-Research-Skills@bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba:skills/61-phdemotions-research-methods/skills/research-init/SKILL.md",
+  "repository": "brycewang-stanford/Auto-Empirical-Research-Skills",
+  "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba/skills/61-phdemotions-research-methods/skills/research-init/SKILL.md",
+  "source_path": "skills/61-phdemotions-research-methods/skills/research-init/SKILL.md",
+  "source_commit": "bfa0a6e5a843babbf45a1ef1663fd5dc4f07c0ba",
+  "retrieved_at": "2026-11-04T16:01:54.865050+00:00",
+  "source_git_blob_sha": "2cbeaffe6af23290d3eea1747ff46f580261fee9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 4920,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-init",
+  "description": "Scaffold a new research project with full reproducibility infrastructure in R and/or Python. Creates directory structure, pipeline stubs (targets/Snakemake), environment lockfiles (renv/uv), documentation templates (codebook, decision log, pre-registration, Cornell README), Quarto manuscript template, and proper .gitignore. Can wrap existing data in gold-standard structure. Use when the user says \"new project,\" \"scaffold,\" \"start a study,\" \"set up a project,\" \"I have data and need to organize it,\" or when /research-intake recommends scaffolding.",
+  "sha256": "3f80172c78211f765cc98cb934ffffc585d38925b3611f73970d74575cb6e704",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/61-phdemotions-research-methods/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/brycewang-stanford/Auto-Empirical-Research-Skills/bfa0a6e5a843/skills/61-phdemotions-research-methods/skills/research-init/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/_shared/next-steps.md",
+      "sha256": "ed183f2874aad3a0b1624285d13c4d7c97a9bd74016cecfa14a6cf4939b000d1",
+      "source_git_blob_sha": "550d3c9a75eb9fecc723a76e49501670f2eb9da4",
+      "source_git_mode": "100644",
+      "bytes": 2261
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/criteria.md",
+      "sha256": "5af7aa055c642ed3cdfcbc5982896c968004a129051d8103e2896fdb374a6259",
+      "source_git_blob_sha": "8b8a42f2e4928ea43899461dfe1963309ea250d6",
+      "source_git_mode": "100644",
+      "bytes": 4334
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/principles.md",
+      "sha256": "15db512a4a6baa10ce606905b6ee4105215b550f8625be8326d3705a9aec3286",
+      "source_git_blob_sha": "5cd719b008e1c020f1d109654fbdf7fd5c199b64",
+      "source_git_mode": "100644",
+      "bytes": 2319
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/citation.cff",
+      "sha256": "15fedfaed480cf60b90d23c20517592d66df028f7a7c3ee5db673dbab7802c00",
+      "source_git_blob_sha": "d730252bc371ba34d8154954addc4f39c0cf9d24",
+      "source_git_mode": "100644",
+      "bytes": 441
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/decision.md",
+      "sha256": "88261d3820fa3b911463bd7ceeabc9721fe92e03093f7c1a79e7a95936754580",
+      "source_git_blob_sha": "8b02f9e569fdebed8d2f52c3d845ba6663a0da50",
+      "source_git_mode": "100644",
+      "bytes": 651
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/gitignore",
+      "sha256": "a046e4fa809d9e4a0a36c1ab75faa7d5b56db22894c2aeec26b6f7f585ab6685",
+      "source_git_blob_sha": "121af131fbefad2842bd05334a2771eca9efdfe8",
+      "source_git_mode": "100644",
+      "bytes": 1847
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/manuscript.qmd",
+      "sha256": "e984112a4d64d3ff1a0c866a168b984b0f3f6ebb992bdd5b27213df332d52674",
+      "source_git_blob_sha": "9afc98eed5c848fe03ebedf570b2e8ce499688ed",
+      "source_git_mode": "100644",
+      "bytes": 1278
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/pipeline-status.md",
+      "sha256": "140f562b52a3062c50ef91eef3ab166d142adc5b7c37d212122202ee4a70f512",
+      "source_git_blob_sha": "d75fe5dafd8a18a8477f411a55dc6d4a39449a7f",
+      "source_git_mode": "100644",
+      "bytes": 1030
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/pre-registration.md",
+      "sha256": "8ac5f75643503091900f42236e7b1f0217a9885c7dddbc28379c7c221cfad1ac",
+      "source_git_blob_sha": "2e8ed0bc526cbcdf06b78481610b6c8eebdc977e",
+      "source_git_mode": "100644",
+      "bytes": 2098
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/readme.md",
+      "sha256": "9213c544c47e644ecca5fd353cf541ffcc8aa1ae1d24efee804a17605c2bd6dc",
+      "source_git_blob_sha": "664621360fd0d7e542879457096daf18f213141d",
+      "source_git_mode": "100644",
+      "bytes": 1970
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/setup.R",
+      "sha256": "3be1eba936c8b7dfd6e205d5ff959ec1f11df5e2372fcac43000136a59db1f8e",
+      "source_git_blob_sha": "be84539c19805836356ab2602f3b5884171829c0",
+      "source_git_mode": "100644",
+      "bytes": 3323
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/setup.py",
+      "sha256": "4a0c92ca12a1c8769e02167f53d031b930eea6eabc0abc7353423109174b0e72",
+      "source_git_blob_sha": "d9e2288cb7404a92e7d010cb8d081bd09dc3d375",
+      "source_git_mode": "100644",
+      "bytes": 3030
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/snakefile",
+      "sha256": "9e07bb760b7887fc3454aa2e78556344597fd0ed833af215b2e00d7e3d86471d",
+      "source_git_blob_sha": "24e1971541f544db0bc57b706556b008116e48fd",
+      "source_git_mode": "100644",
+      "bytes": 3526
+    },
+    {
+      "source_path": "skills/61-phdemotions-research-methods/skills/research-init/references/templates/targets.R",
+      "sha256": "00a5ff8eec5da1f6a4ec03eb8c0511ba31d5a849caacdfe07b9e7ebf51c194bb",
+      "source_git_blob_sha": "ebb388a7f987137f44b7422f911ff08612bb72c1",
+      "source_git_mode": "100644",
+      "bytes": 3402
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,158 @@
+{
+  "id": "iwanhe/pandawa@8d80feaf0cd9b77aea0719296df6be6c1800cd2f:skills/engineering/autoresearch-agent/SKILL.md",
+  "repository": "iwanhe/pandawa",
+  "source_url": "https://github.com/iwanhe/pandawa/blob/8d80feaf0cd9b77aea0719296df6be6c1800cd2f/skills/engineering/autoresearch-agent/SKILL.md",
+  "source_path": "skills/engineering/autoresearch-agent/SKILL.md",
+  "source_commit": "8d80feaf0cd9b77aea0719296df6be6c1800cd2f",
+  "retrieved_at": "2026-11-04T16:31:00.338310+00:00",
+  "source_git_blob_sha": "e9efaa1a6da986f41d29bd037cda666ec69ba69d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "autoresearch-agent",
+  "description": "Autonomous experiment loop that optimizes any file by a measurable metric. Inspired by Karpathy's autoresearch. The agent edits a target file, runs a fixed evaluation, keeps improvements (git commit), discards failures (git reset), and loops indefinitely. Use when: user wants to optimize code speed, reduce bundle/image size, improve test pass rate, optimize prompts, improve content quality (headlines, copy, CTR), or run any measurable improvement loop. Requires: a target file, an evaluation command that outputs a metric, and a git repo.",
+  "sha256": "97ee2a381b7cca1e9d5a8465813792e01d36da88853b63425690338b72ded7a8",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/iwanhe/pandawa/8d80feaf0cd9/skills/engineering/autoresearch-agent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/engineering/autoresearch-agent/.claude-plugin/plugin.json",
+      "sha256": "d067d4e752e89d5fa0672be95ed559573dc614e8562b3b14dd44d609a0d454e0",
+      "source_git_blob_sha": "29b812442139bfbda5b7dd9eadd904d4d9c774dc",
+      "source_git_mode": "100644",
+      "bytes": 533
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/CLAUDE.md",
+      "sha256": "d2f2237008f98b73e69e6c3adba229f3cc63f9dd623dd473e42bb3a6a60cba4f",
+      "source_git_blob_sha": "728d4b49b5a475816bcd12ef7f1c1c2bcec344f9",
+      "source_git_mode": "100644",
+      "bytes": 1850
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/agents/experiment-runner.md",
+      "sha256": "57414df86933213f7decce19803d38ff478acf6105e8d2849a70e8bf8f9b2df8",
+      "source_git_blob_sha": "120d81ebc822355ac83a65b57fc25e2807e239ee",
+      "source_git_mode": "100644",
+      "bytes": 3266
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/evaluators/benchmark_size.py",
+      "sha256": "70647eaa5825a7a8cc3d4f8311b8c4b4a7660a341030264eced4c7664c442c03",
+      "source_git_blob_sha": "648ac9ca41ef82bf3ffc69ebf0cf64572d68c3f4",
+      "source_git_mode": "100644",
+      "bytes": 1899
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/evaluators/benchmark_speed.py",
+      "sha256": "09a72786ab65d870cce9cd854378d08bf47d6fe97b45978190ad60d5ca900788",
+      "source_git_blob_sha": "9da6966a216cb737b7718e63033d41638da9b8cb",
+      "source_git_mode": "100644",
+      "bytes": 1179
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/evaluators/build_speed.py",
+      "sha256": "d52397edbf95286d1ef31c2d2e1bb25354cd36a81f309a2ba5aa387b05c01c68",
+      "source_git_blob_sha": "71dbaa0088803543baafe239d3e93aeb8b416e84",
+      "source_git_mode": "100644",
+      "bytes": 1141
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/evaluators/llm_judge_content.py",
+      "sha256": "e821b84fc1d726d6c58e76277c09f221064ed85d0e872e7f369a26bde5a5d9c3",
+      "source_git_blob_sha": "79bcd4cb318669b5eeff134e10739ca22a64f055",
+      "source_git_mode": "100644",
+      "bytes": 2714
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/evaluators/llm_judge_copy.py",
+      "sha256": "7a18c088f87567f6d6c9f01b3b7303c04415b0f22d6df4663728fcfaad315feb",
+      "source_git_blob_sha": "c4a9565f11dc676caa9d17c095bc768fa0e2832e",
+      "source_git_mode": "100644",
+      "bytes": 4471
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/evaluators/llm_judge_prompt.py",
+      "sha256": "62a27f00ad926d2b818340c684704e847ccdd35ccd19519f0b00afe3e3f21fa6",
+      "source_git_blob_sha": "8bb7fdace430b894c82bcceec86bba93b755fd8e",
+      "source_git_mode": "100644",
+      "bytes": 3026
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/evaluators/memory_usage.py",
+      "sha256": "775d49d3b33bab5fd906bd393100afe5202c59819aff5dc1993dcc67b07cf51a",
+      "source_git_blob_sha": "faffb1cfe98026a1b990de9542de296d8fee53d5",
+      "source_git_mode": "100644",
+      "bytes": 1663
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/evaluators/test_pass_rate.py",
+      "sha256": "7dbcb9f66ad36787f8b34fd3c76f011cb4a1b52dec77fef6d3bf86498df4fc4c",
+      "source_git_blob_sha": "de421bc06b20acda72937923849f1392d65d1d14",
+      "source_git_mode": "100644",
+      "bytes": 1586
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/references/experiment-domains.md",
+      "sha256": "9657e432e40c4672bb4d5b68212908e29a9ec54646683629d286bfa26ab2de9b",
+      "source_git_blob_sha": "1ac50aa5a263dc7b803ca42b9d3a2883892382b0",
+      "source_git_mode": "100644",
+      "bytes": 6672
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/references/program-template.md",
+      "sha256": "51e16ed872e171e2d265e13b6d5e41b6e93b62766d2ba2c5ba754e8ed6966793",
+      "source_git_blob_sha": "90cfe7169f43a4b58651b2aab6cbd6914165539a",
+      "source_git_mode": "100644",
+      "bytes": 4819
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/scripts/log_results.py",
+      "sha256": "7a0ec09ab42a239941c097ee1e58175daa2071385d0acf41df9870199916ab9f",
+      "source_git_blob_sha": "18202723cacc18d348be1d249b31ee72ef66a5a4",
+      "source_git_mode": "100644",
+      "bytes": 15327
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/scripts/run_experiment.py",
+      "sha256": "edfa79750c820ed742f3cb696952b9be415cd1fec305b11283b8da46414ee215",
+      "source_git_blob_sha": "dad29be45aeb25070f08cb5c1b6038a612231b83",
+      "source_git_mode": "100644",
+      "bytes": 9821
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/scripts/setup_experiment.py",
+      "sha256": "c60ff39f4597368db4d7dfd1c14af11c3c1fa58e2e284ac15685e9800ea4adaf",
+      "source_git_blob_sha": "ab15a5d3b503469c08d675ec9a0ee8fd5acb757d",
+      "source_git_mode": "100644",
+      "bytes": 14341
+    },
+    {
+      "source_path": "skills/engineering/autoresearch-agent/settings.json",
+      "sha256": "c61487fb07f9890c582e54b52e7b4ac156ad770b97a45f99cfbf01f52fdbd8b5",
+      "source_git_blob_sha": "cb73087dd18ea8a31416d924dacbf1eaab393c8d",
+      "source_git_mode": "100644",
+      "bytes": 672
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

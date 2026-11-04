@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-engineering/pytorch-training-recipe/SKILL.md",
   "source_path": "skills/research-engineering/pytorch-training-recipe/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:32:55.885500+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.199610+00:00",
+  "source_git_blob_sha": "d4c646c39a8393d4306e55ed797c0daa5b02ee91",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,12 +20,17 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:32:55.885500+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pytorch-training-recipe",
-  "description": "Produce an implementable PyTorch or PyTorch Lightning training recipe with dataset handling, optimization, logging, checkpointing, and debugging checks. Use when turning a paper idea into runnable training code — including new experiments, reproductions, fine-tuning setups, scaling recipes, and debugging unstable training.",
+  "description": "Produce an implementable PyTorch or PyTorch Lightning training recipe with dataset handling, optimization, logging, checkpointing, and",
   "sha256": "51e5d0d6ac3244e3abe774d3acc45922e0b8d7acb7ce058c9766bdcee93e13bb",
   "candidate_categories": [
-    "information",
     "research"
   ],
   "relevance_review": "preliminary_task_mapping",
@@ -31,5 +39,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

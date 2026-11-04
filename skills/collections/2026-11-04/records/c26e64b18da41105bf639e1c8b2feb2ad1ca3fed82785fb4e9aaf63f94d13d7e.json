@@ -1,0 +1,295 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Other/experiment-detail-comparator/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Other/experiment-detail-comparator/SKILL.md",
+  "source_path": "scientific-skills/Other/experiment-detail-comparator/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:38:44.188591+00:00",
+  "source_git_blob_sha": "0cea3809d1c9e7209351932f390428e5efe6b30d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experiment-detail-comparator",
+  "description": "Compare experimental method details between two Zotero PDF papers, identify protocol differences (ratios, dosages, timing, conditions), search supporting literature to explain why they differ, and generate an HTML report. Use when you need a parameter-level comparison of two methods and evidence-backed reasons for discrepancies.",
+  "sha256": "92abc66f5b9a3ceac730e56d0c9e37cdb485e48247f0d6e1ca13b2321f81f4a2",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Other/experiment-detail-comparator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/README.md",
+      "sha256": "c6a676ae981f3923f037aeba7c0d4161820fe9a4c6c44901067a537567f17877",
+      "source_git_blob_sha": "814a521ea8648e9fb6c3cd6e0f4bb7e07cadb4b4",
+      "source_git_mode": "100644",
+      "bytes": 8616
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/experiment-detail-comparator_audit_result_v1.json",
+      "sha256": "a69aa244372f2f9f19cde0f02e97d6a062d02d4e045563115a1e0d6fccb98896",
+      "source_git_blob_sha": "9c729cd3e7722a43c405c04e1e3cf13e85911601",
+      "source_git_mode": "100644",
+      "bytes": 12373
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/run_comparison.py",
+      "sha256": "83906a3339014132ad0134a162282627af7fe2716519d9bae2ab16138082f172",
+      "source_git_blob_sha": "10f81781b551351dc3510bf135e75b22ddbaab4d",
+      "source_git_mode": "100644",
+      "bytes": 17320
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/scripts/compare_methods.py",
+      "sha256": "969c3a2c15d05dbef8abba8a1dd42f46d2a96fe2315182513d1f2c4ff4b805ef",
+      "source_git_blob_sha": "6c235c6ade40f38b490f4189d184bf834ea175b2",
+      "source_git_mode": "100644",
+      "bytes": 12799
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/scripts/convert_pdf_to_markdown.py",
+      "sha256": "f456ddf658cdf6461b4ec59df6f78592617f6b30e5ff5361b1a3aa926d68d898",
+      "source_git_blob_sha": "43efa51c4fc7e6ab2ce9d3ffad5730c6d8197b8f",
+      "source_git_mode": "100644",
+      "bytes": 3178
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/scripts/download_full_pdf.py",
+      "sha256": "ade978c61e9bd86eb8e386da288d442662a4b7c2938f301f1e3eff4e3aaf00e9",
+      "source_git_blob_sha": "6bb3ba6a61f7796fe081932d1aac6ce1ebd59cc9",
+      "source_git_mode": "100644",
+      "bytes": 11453
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/scripts/experiment_classifier.py",
+      "sha256": "fa885e3e79961c627ab482bc6698cd6e66ca1d01ce01a635843f89e3ebe230be",
+      "source_git_blob_sha": "ee252ee1f7ce118f8a648f167c90a414af55c1d3",
+      "source_git_mode": "100644",
+      "bytes": 12758
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/scripts/extract_method_section.py",
+      "sha256": "6c770f02c44e0b4debc6bd317164b2a8859a63875ee744f7d67b953c679f2e27",
+      "source_git_blob_sha": "e72f161dfa96458c39199eb2b9d5becf96184746",
+      "source_git_mode": "100644",
+      "bytes": 32649
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/scripts/extract_pdf_tables.py",
+      "sha256": "0516317bd88c632fc8e03c60ab0c4b6fcb15df21479a07f778d3d192ed4900f0",
+      "source_git_blob_sha": "964364e538e6ec81aab1e74c25c1c7ef9b0ba5bf",
+      "source_git_mode": "100644",
+      "bytes": 7628
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/scripts/generate_html_report.py",
+      "sha256": "822112a8c8759c03df7263219b16c1923c8a0757d344692c62912fdb20938aeb",
+      "source_git_blob_sha": "f03d05666b6896ddcad48d7113e1903583977027",
+      "source_git_mode": "100644",
+      "bytes": 20099
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/scripts/get_zotero_pdf.py",
+      "sha256": "c7b93c47ab49e97cfc36bdc583f0a6d1df905b746fbd13acc084870c5356cbae",
+      "source_git_blob_sha": "46f7e4018fca16c6ce664d85060624eedf8e464d",
+      "source_git_mode": "100644",
+      "bytes": 6817
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/scripts/search_explanations.py",
+      "sha256": "0ab12e107bab3dd7c4740101e0f6b1bd3cf880d6b026ab2201bb19bf40feffca",
+      "source_git_blob_sha": "8e3b3ac6a0c28bb6c0a843ef90a6d0de42a60c01",
+      "source_git_mode": "100644",
+      "bytes": 18433
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/scripts/validate_skill.py",
+      "sha256": "7d717cda0a1829aff8ec0e62e5e5b7d9efd953686f4cf847791d829b84e255cb",
+      "source_git_blob_sha": "6eaa9aad4bb46ed42c5c0bbaeee7072c9253caa6",
+      "source_git_mode": "100644",
+      "bytes": 679
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/comparison_simple.json",
+      "sha256": "b95b728510ba0c727119268951fcd48611b0379ad1fd1384977f687961c8ecbc",
+      "source_git_blob_sha": "8b7eacd576e905da3b9c7d222f3ae826c895ad9b",
+      "source_git_mode": "100644",
+      "bytes": 3414
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/liver_fibrosis_comparison.json",
+      "sha256": "808e7350c863accc221ec6b2517c115062f80de7210c82d853e8f5232526c69a",
+      "source_git_blob_sha": "b61587e2caf66de57140a756cfb83f0b67708b71",
+      "source_git_mode": "100644",
+      "bytes": 3815
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/lung_injury_comparison.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/mcm7_method.json",
+      "sha256": "09a391d35f38a528b8c6e72d6e1299e3844890c429c1bde5bbb777778b4c5eb2",
+      "source_git_blob_sha": "466533aede43745084986f04302a0807d6ab176e",
+      "source_git_mode": "100644",
+      "bytes": 31474
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/mcm7_methods_only.md",
+      "sha256": "64c272cd4057aa4e59c9b75276861c5a96bb68cf9bd56285e1216978774076cf",
+      "source_git_blob_sha": "d7728c3851f20747dfbc72e61f146524179abfd5",
+      "source_git_mode": "100644",
+      "bytes": 6056
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/mcm7_paper.md",
+      "sha256": "f5577adddec04692f0165428b45c0fb2d57b75149dece78fc3d6d5e953d4d11e",
+      "source_git_blob_sha": "4595f3cbd4fb970239d9c9a3526eeb77b5e5c9da",
+      "source_git_mode": "100644",
+      "bytes": 79869
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/mesenchymal_paper.md",
+      "sha256": "b860a3c1b59efedcd5e007d3f53bc4071890ba1f1f5ddeaf05f78c90926a9d77",
+      "source_git_blob_sha": "5fffdfabc1a3b23e46480a6a7f232addc65678ef",
+      "source_git_mode": "100644",
+      "bytes": 60708
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/myd88_method.json",
+      "sha256": "038d7ee2fcdac3a6ede742d97760574fe6d01bb1a83f8dcb4f0bbf9424fb92ee",
+      "source_git_blob_sha": "d749f06c3053fc534087895bf0ba9dec8b7d4445",
+      "source_git_mode": "100644",
+      "bytes": 116389
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/myd88_methods_only.md",
+      "sha256": "731f37b73955dab9f0d30d7ba5cc14bae3fb92e8ae68a44fbbb2b547002a5fa8",
+      "source_git_blob_sha": "c396f5c02c17ce46086c1f1095e4fc194539bc88",
+      "source_git_mode": "100644",
+      "bytes": 20116
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/myd88_paper.md",
+      "sha256": "8c05f6a8470e06b053c9bc92292b954ea71936021b6e5cab502fd98a75af0d42",
+      "source_git_blob_sha": "c53ce9f7c97b233380de4d25cf68b8bf015486d1",
+      "source_git_mode": "100644",
+      "bytes": 53724
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper1.md",
+      "sha256": "ecace6985cc55c7a06d4e4a76764e26fe6c2a33140b4365019e9d60fc468bb49",
+      "source_git_blob_sha": "eda1d20e9365dd78f9de94787c34174076c467c9",
+      "source_git_mode": "100644",
+      "bytes": 69483
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper1_method.json",
+      "sha256": "4096dffa89606b2e3b0909793d3ebdd4f8e6ee381069868d760223568c4560a1",
+      "source_git_blob_sha": "5546d600c79de07fc39d9662bbfcd12b53584d64",
+      "source_git_mode": "100644",
+      "bytes": 355898
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper1_method_final.json",
+      "sha256": "9e59abb0e4920ab4b5bd841b1d1a1c52e6cd10ac5f182a0ca06f226aad61e931",
+      "source_git_blob_sha": "0f98f9f1e037324681bca51f2004fed675a7ac57",
+      "source_git_mode": "100644",
+      "bytes": 34820
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper1_method_v2.json",
+      "sha256": "9e59abb0e4920ab4b5bd841b1d1a1c52e6cd10ac5f182a0ca06f226aad61e931",
+      "source_git_blob_sha": "0f98f9f1e037324681bca51f2004fed675a7ac57",
+      "source_git_mode": "100644",
+      "bytes": 34820
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper1_methods_only.md",
+      "sha256": "19cb11da34bce220bf4fa24259a188e2a30a67895c102b824d5b31b1c94068c9",
+      "source_git_blob_sha": "74fbc6b800a866af64749ce3d714d6e1940dd4a5",
+      "source_git_mode": "100644",
+      "bytes": 6627
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper2.md",
+      "sha256": "803a3d563ee5e9ab3bb4cbd8a27ffdfa0b4e3feb08b4f63efb63891954e11e8e",
+      "source_git_blob_sha": "15727b4a46eea4973e635968c691dfca6915b7a7",
+      "source_git_mode": "100644",
+      "bytes": 51427
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper2_method.json",
+      "sha256": "abe168dbc2fbfac75f3bde88648621ac7c438d31151347ce4780db61b3be93f6",
+      "source_git_blob_sha": "07cb692cfb7db03f338d7154ac620b79957d3bf9",
+      "source_git_mode": "100644",
+      "bytes": 263792
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper2_method_final.json",
+      "sha256": "17a40c7c884409fd2c228843ac1631705bfacbda41798c34731231a9fb0893e1",
+      "source_git_blob_sha": "9ded05d92556863318b5d43bbe847530e861bc48",
+      "source_git_mode": "100644",
+      "bytes": 35408
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper2_method_v2.json",
+      "sha256": "4a33c9b6f40ff5c8618d4955ae7e80cd04da1dc3912662e31894ad2f2457e445",
+      "source_git_blob_sha": "1e2b99af25a4f4689939a01bc333848eaf6d4a79",
+      "source_git_mode": "100644",
+      "bytes": 8582
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper2_methods_extracted.md",
+      "sha256": "24e3b69ac0f7ba08f0c6e7f71faba9d4d3298a631fb48b5493873995a229418b",
+      "source_git_blob_sha": "86bea4cd6753396a5ac2cee1b4bdbacfaea43616",
+      "source_git_mode": "100644",
+      "bytes": 6736
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper2_methods_only.md",
+      "sha256": "d7ab43814d3e448e4666aac28cdb3cbd64065b7cd9a18268152433ee17329fdc",
+      "source_git_blob_sha": "275752d053cad0c474b33be0a5fdc301251bae6c",
+      "source_git_mode": "100644",
+      "bytes": 1715
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/paper2_methods_pattern1.txt",
+      "sha256": "d7ab43814d3e448e4666aac28cdb3cbd64065b7cd9a18268152433ee17329fdc",
+      "source_git_blob_sha": "275752d053cad0c474b33be0a5fdc301251bae6c",
+      "source_git_mode": "100644",
+      "bytes": 1715
+    },
+    {
+      "source_path": "scientific-skills/Other/experiment-detail-comparator/temp/stat6_paper.md",
+      "sha256": "bb41ffc79637dc2c8bf24ba39226ae3c4a6ff706b9e9d2dc290fc1f81a2b16c3",
+      "source_git_blob_sha": "9494ff370c5bce97c50901fcdc6b6f5c55dbe56a",
+      "source_git_mode": "100644",
+      "bytes": 57889
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

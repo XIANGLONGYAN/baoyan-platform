@@ -1,0 +1,217 @@
+{
+  "id": "curiositech/port-daddy@ab50e228e16cbb974797044802c1e82b51cb2a85:docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/SKILL.md",
+  "repository": "curiositech/port-daddy",
+  "source_url": "https://github.com/curiositech/port-daddy/blob/ab50e228e16cbb974797044802c1e82b51cb2a85/docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/SKILL.md",
+  "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/SKILL.md",
+  "source_commit": "ab50e228e16cbb974797044802c1e82b51cb2a85",
+  "retrieved_at": "2026-11-04T16:36:20.879088+00:00",
+  "source_git_blob_sha": "b4de046aaa645c2bdaffd423c0e9f1a66bd47126",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sandboxed-adversarial-test-harness",
+  "description": "Designs and audits Drydock-style hostile-execution laboratories for untrusted, AI-authored, or pull-request-controlled code, including VM isolation, brokered I/O, provider spend custody, deterministic simulation, sealed provenance, external receipts, trusted-language/process selection, durable agent lifecycle accounting, crash-storm breakers, fail-cheap controls, and promotion gates. Use before a daemon, agent, test suite, build, or skill may touch real machines, networks, credentials, providers, repositories, or money. NOT for running the hostile workload, making production rebodiment/admission decisions, defining durable identity, treating same-UID guards as containment, routine correctness tests, agent training, or implementing a provider integration without a separately reviewed threat model.",
+  "sha256": "89979759ebbd0e374d049ba0e2bf0bc291283c7fd0e7bf0497c159baf16ac67c",
+  "candidate_categories": [
+    "mentor",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/curiositech/port-daddy/ab50e228e16c/docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/CHANGELOG.md",
+      "sha256": "ffcac00e4d1eb4f5a984221d5fb08488fd9d93d5224bed62cc22a4a3e32a1ea9",
+      "source_git_blob_sha": "ef056928240d9e2764ba7513d6bf9c96ad56d125",
+      "source_git_mode": "100644",
+      "bytes": 3857
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/README.md",
+      "sha256": "7096e1307e0985df79ad8ad72d04e8d9730aca3176a70dbe024a346ae2595639",
+      "source_git_blob_sha": "3c656a993c2424c739d9e67b355cdcd3eb0ad7f5",
+      "source_git_mode": "100644",
+      "bytes": 2325
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/agents/openai.yaml",
+      "sha256": "caeafc1d479bbb8893bd0b2135d2875cc183549e9a9f66dd215c1b46fbe72897",
+      "source_git_blob_sha": "69fd64e55acedccd6127a8fcbb60cf77fa5b83ca",
+      "source_git_mode": "100644",
+      "bytes": 1729
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/diagrams/INDEX.md",
+      "sha256": "f583a0eeb946b8a7ccad797a703fe5f75970e1b58c593b0a986069bc1537fe6e",
+      "source_git_blob_sha": "0bf16b9e9b7b3d58e3e3a5640e9e50fd41a3afb8",
+      "source_git_mode": "100644",
+      "bytes": 671
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/diagrams/research-s01-route-boundary-and-independent-witness.md",
+      "sha256": "af5992a34be76ec0e2173d809c83b9a5e8e0628cd09e964b8e39dd7f2cab6f4c",
+      "source_git_blob_sha": "de2aa5f6d84345f0145756fb62ed091459931074",
+      "source_git_mode": "100644",
+      "bytes": 546
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/diagrams/research-s02-adversarial-run-and-replay-lifecycle.md",
+      "sha256": "eedf8ca6dc39aeff7d0abdf28413574f40e829a31750d3e44ea803b93f7b252e",
+      "source_git_blob_sha": "0f765891ec05608594990877b783af20101abe9e",
+      "source_git_mode": "100644",
+      "bytes": 608
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/diagrams/research-s03-evidence-tier-and-allowed-claim.md",
+      "sha256": "e7a1308a1aa9aa1f45bf7b7ce715e8936a4b8a6e576a62586f312e91307cfdaa",
+      "source_git_blob_sha": "5bff9944b5931e89942f02b66cc34767d1d8a075",
+      "source_git_mode": "100644",
+      "bytes": 541
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/diagrams/research-s04-lost-acknowledgment-is-unknown-until-reconciled.md",
+      "sha256": "db69fe7ec678bde784fe9b0641f900e363312fcc3fe1bc0376067a8111d9e9ec",
+      "source_git_blob_sha": "84b853eaa3ba08ff0deb46b9a4336ac774f7ce2c",
+      "source_git_mode": "100644",
+      "bytes": 765
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/examples/expected-output.md",
+      "sha256": "a04feecec6f352d47896dcf3434ff97310058a035f6253f7407a783e0de1a05a",
+      "source_git_blob_sha": "7b41bb349e5c0e5fd89068970787b9a6ff4a135f",
+      "source_git_mode": "100644",
+      "bytes": 3265
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/examples/sample-input.json",
+      "sha256": "ff3bca1433a80fd8537f38d79145fce8ba70931a11c36b4b174d361807bc5f88",
+      "source_git_blob_sha": "49ab30fc2e292c56a148f90be47ab2c5d6f5bab0",
+      "source_git_mode": "100644",
+      "bytes": 2811
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/INDEX.md",
+      "sha256": "aad8b33a9eb7e6979fbf19e83007818b580c14a2662c5f3c2b2d71581ca928ba",
+      "source_git_blob_sha": "aa327ee4e99fcb6ab02ccac8cc82631091ab9e40",
+      "source_git_mode": "100644",
+      "bytes": 1226
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/agent-lifecycle-and-crash-storms.md",
+      "sha256": "d4e1bbf7f2d939646e6931e6430701bef4473840d938c73618d96bb9472f2003",
+      "source_git_blob_sha": "0acba33648ef7e16f6f1826f8e08123a3e949ed7",
+      "source_git_mode": "100644",
+      "bytes": 10379
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/anti-patterns.md",
+      "sha256": "4416366b9c2c9b4a1d8db94eb2e254b1763f7fad03fb54d3250121840c79640d",
+      "source_git_blob_sha": "03c015a2901203695693fe8fcd229bfa8a1e9776",
+      "source_git_mode": "100644",
+      "bytes": 5920
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/deterministic-simulation-and-formal-models.md",
+      "sha256": "4dfb521528f17c13da5986f6e06a916e82a35634dcd4335ad5fefb7200770bb0",
+      "source_git_blob_sha": "a2162274d7257973b4893b4350d6f54c03b05cc4",
+      "source_git_mode": "100644",
+      "bytes": 7676
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/effect-uncertainty-and-adaptive-evaluation.md",
+      "sha256": "35e5d1b99ba4f3b4427c5f5ce9fff36d81404492421a52fc1b09440f56f00dd4",
+      "source_git_blob_sha": "50c547b0853b8bb9e48368926f23ab970adac377",
+      "source_git_mode": "100644",
+      "bytes": 1569
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/field-evidence-and-uncertain-effects.md",
+      "sha256": "c11d8752c47593c888091f03d6903adf732b39caa0d44a6acace39f599ff3c34",
+      "source_git_blob_sha": "2f4dfd8cea7ac6dfcbfd209b1270cdf28ef896f0",
+      "source_git_mode": "100644",
+      "bytes": 1633
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/implementation-language-and-fail-cheap-controls.md",
+      "sha256": "7dec2dd73835c5b39fcf43b4b0de6ca0f4ed5a8d9ab7f44bd2c44f4dc01e9543",
+      "source_git_blob_sha": "b1e12154c4a0d8dea23205988574642fbd139ccd",
+      "source_git_mode": "100644",
+      "bytes": 24476
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/isolation-mechanisms-macos-linux.md",
+      "sha256": "c1b85de51a3956506d80ccfa7afd59941eb0f2b977bfc293e01fb7b53681ba2a",
+      "source_git_blob_sha": "a87b7bc91df59259a2f768be93831cf98c395e3c",
+      "source_git_mode": "100644",
+      "bytes": 10627
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/provenance-receipts-and-evidence.md",
+      "sha256": "cbdf9fddab7eba02bde4cc82dfcaaa9e9579be30804e8fbf3a0bc355b5b81eb4",
+      "source_git_blob_sha": "c020e86973aee5bde5a7231decc205b4db83957e",
+      "source_git_mode": "100644",
+      "bytes": 7573
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/spend-custody-and-accounting.md",
+      "sha256": "806b2ba5e25c93071565e9cfb164f4a0dd87f5d7f8e54cb65ad442288f4f8b5d",
+      "source_git_blob_sha": "6573bf1e4e18e8f7a206249ffd4c07c5dc9cf0cb",
+      "source_git_mode": "100644",
+      "bytes": 9192
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/references/threat-classes-and-adversarial-recipes.md",
+      "sha256": "764c3fac396f4429b432a91e5a26dcf31bd741868cfafa1d609c7ba665ccb600",
+      "source_git_blob_sha": "43ea56c60f87634c6141e3d3e7f50999613451b3",
+      "source_git_mode": "100644",
+      "bytes": 9654
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/schemas/harness-spec.schema.json",
+      "sha256": "62d0e5e4648073e26251799020d185e3d9248d1bb68de6b497c1d23c1daddae2",
+      "source_git_blob_sha": "2e395d2df579c84d696be1b53ce0e6ce7b2872ca",
+      "source_git_mode": "100644",
+      "bytes": 3535
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/scripts/containment_audit.mjs",
+      "sha256": "2095e561a0dee61a3faabfdf34a534c121dab4d58314330dafe5087c9ee2c6a0",
+      "source_git_blob_sha": "502d742b8d1565df69f469194932c120175140d4",
+      "source_git_mode": "100644",
+      "bytes": 9981
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/templates/output-template.md",
+      "sha256": "fe44d53bd813946327be2fb03f3b18019bfbbe5ea9354e2e2fcdd12a90e36b94",
+      "source_git_blob_sha": "ac1c0f0fa3c57f286f343668559fe55524b3ea19",
+      "source_git_mode": "100644",
+      "bytes": 9738
+    },
+    {
+      "source_path": "docs/research/agent-skills-expansion-20260924/drafts-pending-review/sandboxed-adversarial-test-harness/tests/activation.md",
+      "sha256": "7a7632a900dfa7c91a8d78950235cf0d89deb24f6c73e0839aeb44330ded4c4f",
+      "source_git_blob_sha": "9aef5b2701d31fa4eeab2fe8c5bce8c974163c90",
+      "source_git_mode": "100644",
+      "bytes": 4060
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

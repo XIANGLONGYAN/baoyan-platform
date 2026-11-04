@@ -1,0 +1,535 @@
+{
+  "id": "Yuan1z0825/nature-skills@d774add241c65e89ed17a4da573b472b0972fd42:skills/nature-downloader/SKILL.md",
+  "repository": "Yuan1z0825/nature-skills",
+  "source_url": "https://github.com/Yuan1z0825/nature-skills/blob/d774add241c65e89ed17a4da573b472b0972fd42/skills/nature-downloader/SKILL.md",
+  "source_path": "skills/nature-downloader/SKILL.md",
+  "source_commit": "d774add241c65e89ed17a4da573b472b0972fd42",
+  "retrieved_at": "2026-11-04T15:15:36.633209+00:00",
+  "source_git_blob_sha": "d9f01518185898ae671a4c97ec7370eb4702b613",
+  "source_git_mode": "100644",
+  "stars_at_collection": 52177,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:academic cv",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "nature-downloader",
+  "description": "Use when a user needs lawful academic full text, CNKI institutional access, English OA retrieval, publisher API access, institutional browser fallback, or supporting information downloads.",
+  "sha256": "d57f02ec3fc3a5341819a132df039f192d3beaf5709b57dee552589254ef6b85",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/nature-downloader/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Yuan1z0825/nature-skills/d774add241c6/skills/nature-downloader/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-downloader/.gitattributes",
+      "sha256": "24f8dc4ba3de42fc66380d69e121bf5b7f4120e278e3edf1d1c2dceac27ea7f7",
+      "source_git_blob_sha": "fcf4e623caf32c28881b559134996c167132ef34",
+      "source_git_mode": "100644",
+      "bytes": 139
+    },
+    {
+      "source_path": "skills/nature-downloader/.gitignore",
+      "sha256": "04823683d436de0a7d460f52d23e41b054b198c1fed7dfbf85ab04ac0d3c608d",
+      "source_git_blob_sha": "aa48470d9fa81860aa4ea04b2af0801464c9f4b5",
+      "source_git_mode": "100644",
+      "bytes": 132
+    },
+    {
+      "source_path": "skills/nature-downloader/LICENSE",
+      "sha256": "ebb3defbe421c016c1d5f2ae18c53954a44236b51e81f12fa7aaff57905d3f66",
+      "source_git_blob_sha": "abb2d3a9a9458861f4ac30d1b5005eb0e8099fc7",
+      "source_git_mode": "100644",
+      "bytes": 1065
+    },
+    {
+      "source_path": "skills/nature-downloader/README.md",
+      "sha256": "87710a05f68900e984b5ee8a118c42f7c52881c53fab4be2943b324f1753bfaa",
+      "source_git_blob_sha": "d7759d2d36b9c5c7004ca04886522f0e3b82dcff",
+      "source_git_mode": "100644",
+      "bytes": 7311
+    },
+    {
+      "source_path": "skills/nature-downloader/README_EN.md",
+      "sha256": "6ca0031edde696f47c880844301dd5816425e1463221483acfcea8e88792386e",
+      "source_git_blob_sha": "26e7f64efd5fa2e135b9e3653e782f14e6749af3",
+      "source_git_mode": "100644",
+      "bytes": 7040
+    },
+    {
+      "source_path": "skills/nature-downloader/agents/openai.yaml",
+      "sha256": "e6da8aa089c23e6b085308ec9ba4b6395a9807ea7ae522c8e3788566ea1d5ec7",
+      "source_git_blob_sha": "f94111e1e90f2c8b7b60ff20caabcdb10d23ffcb",
+      "source_git_mode": "100644",
+      "bytes": 260
+    },
+    {
+      "source_path": "skills/nature-downloader/assets/banner.jpg",
+      "sha256": "6e70957019ace57165d040f7d6402a13191946b1542510f8a6e213f104701aa1",
+      "source_git_blob_sha": "9bd5733dd947bf4e45508e6a981bd7f2ad5a4a90",
+      "source_git_mode": "100644",
+      "bytes": 84684
+    },
+    {
+      "source_path": "skills/nature-downloader/data/publishers.json",
+      "sha256": "dd22c5d56f011a26eca0e3f91d17d0d83591e4403aed9a28e859d9efa87c850a",
+      "source_git_blob_sha": "e50e7d46766486ba2fedef01db6a4bc323627730",
+      "source_git_mode": "100644",
+      "bytes": 947
+    },
+    {
+      "source_path": "skills/nature-downloader/data/school.schema.json",
+      "sha256": "b28a8b9bf232b4a54100259f8f13185381f43d9b7ff7e27f40a61cad4e829f9c",
+      "source_git_blob_sha": "61d46cc8ae17ab8fa2735421099f33d1f9445061",
+      "source_git_mode": "100644",
+      "bytes": 3334
+    },
+    {
+      "source_path": "skills/nature-downloader/data/schools.yaml",
+      "sha256": "6381822158fccac78046d5194b6dd7331b8e6b5ef441b3cf39b4b2eb424a45ce",
+      "source_git_blob_sha": "b7abbc07ac5bb8813d2244d8aeb88f0108bc337e",
+      "source_git_mode": "100644",
+      "bytes": 271
+    },
+    {
+      "source_path": "skills/nature-downloader/docs/nature-downloader-reference-research-2026-07-15.md",
+      "sha256": "b3e3582944baf7fd7f90f8f77f55bccf9d764d0b042fe14ec8c52d04954c13c6",
+      "source_git_blob_sha": "209ba4d47dabf5033f058f650320486fb8883263",
+      "source_git_mode": "100644",
+      "bytes": 21863
+    },
+    {
+      "source_path": "skills/nature-downloader/docs/superpowers/plans/2026-06-21-nature-downloader-merge.md",
+      "sha256": "1c36e011e34bf571b4bbad95f625b750932fcf9d04f6884c49cebd6397c97a5d",
+      "source_git_blob_sha": "ee5fea82c0c66508e30ba11564215acf761cd3d9",
+      "source_git_mode": "100644",
+      "bytes": 2964
+    },
+    {
+      "source_path": "skills/nature-downloader/examples/carsi-retry-template.tsv",
+      "sha256": "cd63bd7d89a64f1cee6e5ab7d31fbb2efdd73457ac57f9582e74be085954ff86",
+      "source_git_blob_sha": "d2f1abf9b3f2f41f272a9e97d5c10d66f973c5b4",
+      "source_git_mode": "100644",
+      "bytes": 406
+    },
+    {
+      "source_path": "skills/nature-downloader/examples/manifest-template.tsv",
+      "sha256": "d4ea53b6e1cae6663394e70f10ffea36e21a0c37bec9915a4a898be96bf67a68",
+      "source_git_blob_sha": "5a69ca4871c1fb541a7ddb79ee34685495862062",
+      "source_git_mode": "100644",
+      "bytes": 494
+    },
+    {
+      "source_path": "skills/nature-downloader/examples/publisher-verification-template.tsv",
+      "sha256": "f89a72ac1bc9f6ec50e7386bf276c7589f84cec8ba7d9069b18091ac9f78c6ee",
+      "source_git_blob_sha": "6da6d3f113af768a6d5083411dc90a7622ce967c",
+      "source_git_mode": "100644",
+      "bytes": 425
+    },
+    {
+      "source_path": "skills/nature-downloader/manifest.yaml",
+      "sha256": "4992797107cce2d9adf71fa720553b2a21aebd2fa120bf8eee30f03391ac4340",
+      "source_git_blob_sha": "4a7e3a9b03d9a6503d9205a89691de565fd7a73f",
+      "source_git_mode": "100644",
+      "bytes": 1719
+    },
+    {
+      "source_path": "skills/nature-downloader/references/delivery-verification-and-failures.md",
+      "sha256": "891e4ed785b9b851e7e903172d24228c521d523b2f93bc314ff395232b06cb82",
+      "source_git_blob_sha": "e4e1ff49782a8b84db6587cea05a078fc2bc812f",
+      "source_git_mode": "100644",
+      "bytes": 7529
+    },
+    {
+      "source_path": "skills/nature-downloader/references/institutional-browser-workflow.md",
+      "sha256": "2a80628a921745f0257b576c6b3e885c3d3f92aad6c09a58642ef455c69c2fce",
+      "source_git_blob_sha": "f34804a7fbb402cae2c466268c780e24a346e6b3",
+      "source_git_mode": "100644",
+      "bytes": 12486
+    },
+    {
+      "source_path": "skills/nature-downloader/requirements.txt",
+      "sha256": "e4108e7f482a649c66ca1489535d43ccbf57befaf9594354e27ff951a209d018",
+      "source_git_blob_sha": "113c64d2b6af19ee79a222df9965c9c875d36581",
+      "source_git_mode": "100644",
+      "bytes": 64
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/batch_download.mjs",
+      "sha256": "79fc20151d4099024e0cd8d65df0749802e5786bc4b88684177e81a1f80e2463",
+      "source_git_blob_sha": "48e191da91ce87f33e4c774f54be3c3fddbd45ee",
+      "source_git_mode": "100644",
+      "bytes": 36282
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/browser_pdf_downloader.mjs",
+      "sha256": "a42ba0172cce81e16a726e6722090ca1e62f260c7d63624d99d10cf0c2a1f973",
+      "source_git_blob_sha": "c17468497582ef47418f166c247b8d97682e6787",
+      "source_git_mode": "100644",
+      "bytes": 5499
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/cdp_open_url.mjs",
+      "sha256": "1f2dc57660189f880da69aec738126f7be402e310558a6b5c1054763716bc6cc",
+      "source_git_blob_sha": "94b9887d401cfa5fcf000cdfe8dff289b99159a6",
+      "source_git_mode": "100644",
+      "bytes": 1773
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/configure_credentials.py",
+      "sha256": "7c77733d8218d7aa0a9c1c686635f939f73bf7002eb60062bd2dcbd17282088c",
+      "source_git_blob_sha": "e3e3379edf38d22055a48e696d2bb223cb006082",
+      "source_git_mode": "100644",
+      "bytes": 8731
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/configure_school.py",
+      "sha256": "ca13c9e7c82104eeaaae5f784058c091a34ff3b70abddcae7ce65249c0404f80",
+      "source_git_blob_sha": "850880fa531fd1f8f1a6d6ffd2225657ff6e30b9",
+      "source_git_mode": "100644",
+      "bytes": 4500
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/extract_pdf_text.py",
+      "sha256": "1c1fc1df37012a1fac938ec8c8ccef29977b29609162b44af2d1eed0be0163dc",
+      "source_git_blob_sha": "4934745a06434e8ac8337bc705879d82b870d3a8",
+      "source_git_mode": "100644",
+      "bytes": 2889
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/anti-bot.mjs",
+      "sha256": "1937a629552ec48b7ebf5632f5e8c29628c2ea1ea3bd5cfcf46bf38de5327f68",
+      "source_git_blob_sha": "a12890a178c80629a35287a7e188eb23f0cd4224",
+      "source_git_mode": "100644",
+      "bytes": 34116
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/cdp-utils.mjs",
+      "sha256": "beb2af505002a16b3a42cd3ed75a708210078b239666d83b836eccb470540264",
+      "source_git_blob_sha": "d0c80884578830d1235164bf1971eaaba64b5417",
+      "source_git_mode": "100644",
+      "bytes": 5277
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/cnki.mjs",
+      "sha256": "12c103b64389f3cab6708d629bcf8cabb9a8851036902c9886354bb605f2ed0d",
+      "source_git_blob_sha": "994dd51b39b9805811e3bfb2e8e3620416ba7ac6",
+      "source_git_mode": "100644",
+      "bytes": 15060
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/credentials.mjs",
+      "sha256": "ce0dfc832b99d24a405b0c774876b879095eec222425b359b123647b4575605d",
+      "source_git_blob_sha": "265a474157c3f9836af631c9bdd3afba9f96992b",
+      "source_git_mode": "100644",
+      "bytes": 2753
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/direct-download.mjs",
+      "sha256": "b38c8a2860ee3e4304abd8588a015f89cb5eac356782501b0b2e92345eae3e04",
+      "source_git_blob_sha": "614700dbb4de8b76da75e87c4d26ee46337ec202",
+      "source_git_mode": "100644",
+      "bytes": 2170
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/manifest.mjs",
+      "sha256": "5ed7640a3e609050f93aafcf9e9ca92e04738c760589e618105bc47524837951",
+      "source_git_blob_sha": "f4ed4001974fa1c0f20eef78333980cdf7d3e78c",
+      "source_git_mode": "100644",
+      "bytes": 1265
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/metadata.mjs",
+      "sha256": "d385b2870e83c382d09aa56324ff4988dac9155889087a0cfff12f6780097e23",
+      "source_git_blob_sha": "d1f106dc36fcc7e3f1879da038c35b30cf1bab46",
+      "source_git_mode": "100644",
+      "bytes": 2148
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/open-access-provider.mjs",
+      "sha256": "b06b7a67ff970242dc4299d01f6ac38389a8e8dadacf59cc7d6e059307ab5cf2",
+      "source_git_blob_sha": "96468044add6a5668e7976243df83e73b2c2cae8",
+      "source_git_mode": "100644",
+      "bytes": 4999
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/open-access.mjs",
+      "sha256": "99d65bb084d81f521165d710eb5d3aec69610b8ee9e841ad3155cbe0765f2215",
+      "source_git_blob_sha": "72121171a1448c4f5c0dc18c2a22e76dc2957fee",
+      "source_git_mode": "100644",
+      "bytes": 4925
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/pdf-utils.mjs",
+      "sha256": "71be0ece1643598afeb757dc6329947288c69462ebaf5ef4364d1567539b8055",
+      "source_git_blob_sha": "cf2519bbbf956823c248290d236b79a2c4b91cfb",
+      "source_git_mode": "100644",
+      "bytes": 7895
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/provider-registry.mjs",
+      "sha256": "7b09283d2ed20793bcf0f397ce3eb4704fdaf61eac636f7aa346e883e3d6b37d",
+      "source_git_blob_sha": "9047c4ad62ee2a90db3b261f4e103302647d678d",
+      "source_git_mode": "100644",
+      "bytes": 365
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/provider-utils.mjs",
+      "sha256": "7f1f71d177e21fb897a7f4f4830e1680b04acf7b7127f4484c25b10d631de3ce",
+      "source_git_blob_sha": "498b5633094d72ba7225e56b3696ba8de2dd0aa4",
+      "source_git_mode": "100644",
+      "bytes": 1909
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/publisher-providers.mjs",
+      "sha256": "e4feb497b86cc4340e2bb73eeb5046c2a10168bf90c745ea85260a6ed0e884d3",
+      "source_git_blob_sha": "ec78ec23c8f6e93b6cf64b2d4e74b732d305737d",
+      "source_git_mode": "100644",
+      "bytes": 6077
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/routing.mjs",
+      "sha256": "51d8b1e1479884b4d76ef26cd59b55658aebce2d53207a8b656db521cbaa1b7e",
+      "source_git_blob_sha": "8972481dbc68ef6b2f02e90866652fe7fa998297",
+      "source_git_mode": "100644",
+      "bytes": 2658
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/school-config.mjs",
+      "sha256": "1699b89aadee841a0f7545e884798d52434ee504a1733b9b90b0463ccff44167",
+      "source_git_blob_sha": "a9f198e9156587d838e7920efd1047f4aa88aef3",
+      "source_git_mode": "100644",
+      "bytes": 1016
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/settings.mjs",
+      "sha256": "ae7b6162b3f1283daee0b9b2373349cd59eb52ac146dc56acd21280293724c5b",
+      "source_git_blob_sha": "f60755b99d806c59a20cbc8e1fec7bc2159f227c",
+      "source_git_mode": "100644",
+      "bytes": 501
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/status-codes.mjs",
+      "sha256": "6610d16851494804d5af16444f035558abce399a1db6f969c648b72ad7510563",
+      "source_git_blob_sha": "5d339fec29316c54d6c72f3e5072abbcd4381125",
+      "source_git_mode": "100644",
+      "bytes": 7057
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/lib/wos-supporting-information.mjs",
+      "sha256": "adb38e2da830325951f4ac9a67701f20dac175dd624f2b62b84491343bfefc32",
+      "source_git_blob_sha": "ab5af5d869124db3b2b28f70f31ecc348cf5211e",
+      "source_git_mode": "100644",
+      "bytes": 9156
+    },
+    {
+      "source_path": "skills/nature-downloader/scripts/retry_elsevier_api.mjs",
+      "sha256": "2c3c5942ed90cc29d5a32b09c64eb44d06f5d9bb5fa4792162e6e5a109a42240",
+      "source_git_blob_sha": "8be17772204d0c2e9aa0b85fc7658d044a442233",
+      "source_git_mode": "100644",
+      "bytes": 801
+    },
+    {
+      "source_path": "skills/nature-downloader/src/config.py",
+      "sha256": "b2dc400c1f41bc8c92856ca05234e5095ead08263b440b34010ccb99bbe62bed",
+      "source_git_blob_sha": "bd34492022812f3a45f221c73dcf96d90a6ab73c",
+      "source_git_mode": "100644",
+      "bytes": 5334
+    },
+    {
+      "source_path": "skills/nature-downloader/src/health_check.py",
+      "sha256": "1cfcd11aeb6ea7f3957981831d564765db05bc2423af0df9181d8cdbfa8d8196",
+      "source_git_blob_sha": "243debcc90e12be8e6ed6dbaa3705cd949ad33bd",
+      "source_git_mode": "100644",
+      "bytes": 4383
+    },
+    {
+      "source_path": "skills/nature-downloader/src/schools_loader.py",
+      "sha256": "c3b22f9a4c5b50636c4b36236edd6e9e872b09ed8b69b5f1845dd340e2887e7d",
+      "source_git_blob_sha": "a2eeb6c03e89da30b42487458210ad3b10794292",
+      "source_git_mode": "100644",
+      "bytes": 3703
+    },
+    {
+      "source_path": "skills/nature-downloader/src/validators.py",
+      "sha256": "94d743337fb584ac38286960c06415bae05919e011c914041fe9423b9e8f6544",
+      "source_git_blob_sha": "36749212f9b510a98d8570c4737c743cbe297c48",
+      "source_git_mode": "100644",
+      "bytes": 6180
+    },
+    {
+      "source_path": "skills/nature-downloader/src/wizard.py",
+      "sha256": "33242f23de0985d8e02dcff6b7e4e82d9194933ed3f1859579510e58abb4424a",
+      "source_git_blob_sha": "31e079caf4a5d3055885ef7f8eee8bb93c95fb97",
+      "source_git_mode": "100644",
+      "bytes": 23905
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/python/test_config_credentials.py",
+      "sha256": "2b4f1b5360dc7edefd7cf61bb340ba13df46e261d5c825325a75fa46d92cefe5",
+      "source_git_blob_sha": "90615812b8b7cafe014147a5251f8f79ecc77a9b",
+      "source_git_mode": "100644",
+      "bytes": 1285
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/python/test_config_wizard.py",
+      "sha256": "c70b9abe5f7d4660f737cf21dc8e064030035146446eecfd29857e3415d5a0fa",
+      "source_git_blob_sha": "7e24f93ad5b46e479e78b2f03c49c9e7028b4d97",
+      "source_git_mode": "100644",
+      "bytes": 7390
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/python/test_credential_validation.py",
+      "sha256": "9efd8153e930e3408a5ce0bd2fa8969ce28c11692eaaa51bae177122983c9ba9",
+      "source_git_blob_sha": "3a6155f5d4000165560ecfb8f373485e0debaf00",
+      "source_git_mode": "100644",
+      "bytes": 3290
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/python/test_springer_services.py",
+      "sha256": "b65f89b01d564b5edc997c2bc0af9940fd993ad2ae342ef964f020c5372f00ae",
+      "source_git_blob_sha": "a3542e4bf68f65035c62c409ecfb524569bd4bd7",
+      "source_git_mode": "100644",
+      "bytes": 5164
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/batch-cli.test.mjs",
+      "sha256": "82c2371f172e6f994e232d756e7d7160bf3cf515bea6eb0cfa8bae53a478d1dc",
+      "source_git_blob_sha": "0285615d9ac46625f5730b1690a8176b743b7de6",
+      "source_git_mode": "100644",
+      "bytes": 3216
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/cnki.test.mjs",
+      "sha256": "399d1b909db35bcf711e97c5de92134f1111573dab220464fa5247b9f64e078a",
+      "source_git_blob_sha": "46175de4aabcb615e39a2843e2134a6574162d12",
+      "source_git_mode": "100644",
+      "bytes": 2656
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/credentials.test.mjs",
+      "sha256": "3dcc917b77ab060b5425b59a44b26fa5eb0243d14028dd4fff4afe686a6eb9bc",
+      "source_git_blob_sha": "89685a723a495e9cd9336c3bcacf7843f17493fd",
+      "source_git_mode": "100644",
+      "bytes": 1179
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/direct-download-collision.test.mjs",
+      "sha256": "9abd3107b3853b772eda1c77c8accea7e3be04741a4f8f4f6d22c44581474057",
+      "source_git_blob_sha": "e6e02e38f52307035dd94250909e925b18adfab8",
+      "source_git_mode": "100644",
+      "bytes": 1990
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/generic-package.test.mjs",
+      "sha256": "2067e4c678fd6318a8a8f3807779e32aa10ce0fc78d214ab3f59ca0ee11208c3",
+      "source_git_blob_sha": "e9b6516f9138cfaf4d227d3b32cf2b1654a723fb",
+      "source_git_mode": "100644",
+      "bytes": 1799
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/manifest.test.mjs",
+      "sha256": "d20ab4f29484c127236ffa6b4f3ed923b401b4dda0735ee1326aba44896ed5ed",
+      "source_git_blob_sha": "6c64392938a51887ea173dfd2f59521d7ca908c2",
+      "source_git_mode": "100644",
+      "bytes": 1027
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/metadata.test.mjs",
+      "sha256": "b3876b966bb7a37d82814430550d583bbe16c25adbae55b59aa63ec1bd1dfe71",
+      "source_git_blob_sha": "eb88c340b27298ecc078681a2180e7c6c7713047",
+      "source_git_mode": "100644",
+      "bytes": 1032
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/open-access-provider.test.mjs",
+      "sha256": "bf500beed4473ba633e6dc28928982bded0d1af459b958c8a15c1ca2d9dbcad6",
+      "source_git_blob_sha": "22bb7aaca0486561c017b7f3a07f11f24e386086",
+      "source_git_mode": "100644",
+      "bytes": 4707
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/open-access.test.mjs",
+      "sha256": "73437b0642e0a93b831d2fed9a8ba6da8f0d5edb36a8fa291f5c8f6c3a8fd58c",
+      "source_git_blob_sha": "a264f9e8f8fca68b58b6864fd532b10076cd02c0",
+      "source_git_mode": "100644",
+      "bytes": 2833
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/pdf-utils-atomic-write.test.mjs",
+      "sha256": "83ebd966f358c5a1cfd9c22954d2bd0fee57259559d6e364d40b5ef7b85d7e73",
+      "source_git_blob_sha": "ddc2d19e08cb8c9285ff8dd20a2bba0c8cdec49f",
+      "source_git_mode": "100644",
+      "bytes": 2508
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/provider-utils.test.mjs",
+      "sha256": "f7e3d6746e8e358e927b59619ee0e132b90d40199c08e0de63559800de053350",
+      "source_git_blob_sha": "f982229c71e5bae33938a27572894cb48e0556c4",
+      "source_git_mode": "100644",
+      "bytes": 1426
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/publisher-providers.test.mjs",
+      "sha256": "1be765a6197007c73c947c4e5d247f1ff9617b7500f4aa44bad0bcf2abb1bff6",
+      "source_git_blob_sha": "6080dd160877f0c434e5f402d8058438327898bc",
+      "source_git_mode": "100644",
+      "bytes": 5390
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/routing.test.mjs",
+      "sha256": "a2c71b7427a8b95c26a5b880fd7e526aa3be917a288fb4ced347494d36f7ddf5",
+      "source_git_blob_sha": "28b06cb9382aa82ac9fc53da5d4c7b5b73a209af",
+      "source_git_mode": "100644",
+      "bytes": 3995
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/school-config.test.mjs",
+      "sha256": "a9a2ae6410d2cc7e790cf29f62cd5bb446cea86a9a567d0f0d7b4fc1a132a48e",
+      "source_git_blob_sha": "808fc855a0be9e0ccdb331687ace2a9b4f61617a",
+      "source_git_mode": "100644",
+      "bytes": 1229
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/springer-services.test.mjs",
+      "sha256": "2162f42bc882c3df7042ce27f1f6badc2e507d4fbd1f25a9d2ba5e11d96621ef",
+      "source_git_blob_sha": "f8a6d564525d36e91ebd6c030df870f1a7ab153d",
+      "source_git_mode": "100644",
+      "bytes": 6747
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/status-codes.test.mjs",
+      "sha256": "0c7b7426177c611ef1afdf48c38564404f8d33ee4fc8201f5d97d28466819898",
+      "source_git_blob_sha": "9f0be27b3b4287a084ec6e67aeb3570d654a4678",
+      "source_git_mode": "100644",
+      "bytes": 8246
+    },
+    {
+      "source_path": "skills/nature-downloader/tests/unit/wos-supporting-information.test.mjs",
+      "sha256": "bfc52975a05608ebebec1767790065b216b985f79f3da54fc10148b95ed748b9",
+      "source_git_blob_sha": "a0a6de9e8e808284dde84c51ebf7d8773785f52a",
+      "source_git_mode": "100644",
+      "bytes": 9374
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

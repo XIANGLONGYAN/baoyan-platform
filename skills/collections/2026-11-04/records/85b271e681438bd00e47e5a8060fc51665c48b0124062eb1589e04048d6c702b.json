@@ -1,0 +1,67 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/a-fund-monitor/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/a-fund-monitor/SKILL.md",
+  "source_path": "skills/a-fund-monitor/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:33:51.215850+00:00",
+  "source_git_blob_sha": "2405d1638d883bfe009401e81b7d0028662148d8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "a-fund-monitor",
+  "description": "A股基金净值监控：盘中实时估值 + 盘后实际净值，定时推送到 Telegram。",
+  "sha256": "301e3b3978f7af79d951767bcc5b8f5c705aeb8d5b065b63f70932688a62fa00",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/a-fund-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/a-fund-monitor/references/eastmoney-api.md",
+      "sha256": "4769be13b4f589ed4d7dc405a1272b0d8e395338bddac435d69670282b306742",
+      "source_git_blob_sha": "dbc8b64358653ca8886da011f722a0e1180297ce",
+      "source_git_mode": "100644",
+      "bytes": 2888
+    },
+    {
+      "source_path": "skills/a-fund-monitor/scripts/fund_estimate.sh",
+      "sha256": "e2a29b720e2edbcde2e28c19d86d70d3045d49ec1c6f5914c0e8c985dc3ed086",
+      "source_git_blob_sha": "163e83b1eb336b2f98112809f24643c4a74831ac",
+      "source_git_mode": "100644",
+      "bytes": 66
+    },
+    {
+      "source_path": "skills/a-fund-monitor/scripts/fund_monitor.py",
+      "sha256": "25347b7b209587f090e439ad7f31e3ba630a7c882f11b69b505e32c85e2316d0",
+      "source_git_blob_sha": "874e1c797f96b9dc98fd67d61284c27acbc3507d",
+      "source_git_mode": "100644",
+      "bytes": 9002
+    },
+    {
+      "source_path": "skills/a-fund-monitor/scripts/fund_nav.sh",
+      "sha256": "fa4023d7afb8dec4c3f30938928e8b75a7bea46247f8999ed83afa8a0a83dd82",
+      "source_git_blob_sha": "6de26e2e28d4b0f7311ee38656876770d6a8b106",
+      "source_git_mode": "100644",
+      "bytes": 61
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

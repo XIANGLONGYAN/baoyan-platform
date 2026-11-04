@@ -1,0 +1,67 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/mechanism-skills/magnitude-analysis/layer-wise-representation/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/mechanism-skills/magnitude-analysis/layer-wise-representation/SKILL.md",
+  "source_path": "skills/mechanism-skills/magnitude-analysis/layer-wise-representation/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:18:01.674635+00:00",
+  "source_git_blob_sha": "3f5be81bb28ab8f8c1aba0e82329b0c93a4c4675",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "layer-wise-representation",
+  "description": "Use this skill when you need to enhance the truthfulness of Large Language Models (LLMs) or reduce hallucinations in model outputs. This skill provides TruthX, an inference-time method that edits LLM internal representations to control truthfulness and mitigate hallucinations.",
+  "sha256": "7dfd3472162e533dd886429af6ec7fbfe27b2ea9c1c9237f55335316aa21edf1",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/mechanism-skills/magnitude-analysis/layer-wise-representation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/mechanism-skills/magnitude-analysis/layer-wise-representation/references/api_reference.md",
+      "sha256": "bf59a5d7a16171d60c83c366ea2cd00bd377a5551427bbcc71977cca7b37d115",
+      "source_git_blob_sha": "9a6e89a747948d44517a93ca89cdf0d8fa94a113",
+      "source_git_mode": "100644",
+      "bytes": 8347
+    },
+    {
+      "source_path": "skills/mechanism-skills/magnitude-analysis/layer-wise-representation/scripts/basic_inference.py",
+      "sha256": "4b0a4a61ca2f5c6f295f748653663acfa13222acda70d7a335838c7e086466b1",
+      "source_git_blob_sha": "05a1b5133347c75222eb685e2f39b7199a18816c",
+      "source_git_mode": "100644",
+      "bytes": 6077
+    },
+    {
+      "source_path": "skills/mechanism-skills/magnitude-analysis/layer-wise-representation/scripts/truthfulqa_evaluation.py",
+      "sha256": "934649672080b6e1e8d2d438a0a700b9b9f5ec41a3f411234db505975e2b3dd6",
+      "source_git_blob_sha": "01fe4a77232242c0c23dda209c3111fffa07a777",
+      "source_git_mode": "100644",
+      "bytes": 13753
+    },
+    {
+      "source_path": "skills/mechanism-skills/magnitude-analysis/layer-wise-representation/scripts/truthx_editing.py",
+      "sha256": "3d0ade406336905bc01ebc834aa74134550b30659ab06960ceae35f0a4a6c86e",
+      "source_git_blob_sha": "e55015b829497b1bbe7de62909c6dfb434e0c3e6",
+      "source_git_mode": "100644",
+      "bytes": 10317
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

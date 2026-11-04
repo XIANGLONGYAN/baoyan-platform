@@ -1,0 +1,134 @@
+{
+  "id": "microsoft/hve-core@55352bb8e9f0622ff40f5c6afa80363adaf6b07f:.github/skills/experimental/demo-video/SKILL.md",
+  "repository": "microsoft/hve-core",
+  "source_url": "https://github.com/microsoft/hve-core/blob/55352bb8e9f0622ff40f5c6afa80363adaf6b07f/.github/skills/experimental/demo-video/SKILL.md",
+  "source_path": ".github/skills/experimental/demo-video/SKILL.md",
+  "source_commit": "55352bb8e9f0622ff40f5c6afa80363adaf6b07f",
+  "retrieved_at": "2026-11-04T15:41:56.468363+00:00",
+  "source_git_blob_sha": "9fbc36e69cbdb9fbc3c2c8b7809b9d5aaae860cb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1603,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "demo-video",
+  "description": "Assemble ordered frames or clips with narration and optional synchronized scene transitions into an MP4 via FFmpeg",
+  "sha256": "e1faaa81440e99a57bf4bc6b0ad4206b88aede36216ace5ba29a3d15b245cc73",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/microsoft/hve-core/55352bb8e9f0/.github/skills/experimental/demo-video/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".github/skills/experimental/demo-video/examples/README.md",
+      "sha256": "3de1925de2855e915649f2f1db12617a92fb6a40d3d2b927fbc04a4dcebf2f96",
+      "source_git_blob_sha": "9d6c52fd84fcb8ba23e63cf9611431cef165ca6c",
+      "source_git_mode": "100644",
+      "bytes": 1018
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/examples/segments.yml",
+      "sha256": "c8f8f6e19ba1019b6ac399a44d0d2746718c0b0866fc457f397f56b3b16ed202",
+      "source_git_blob_sha": "3ba89d02f002c8dcb1a1ccd5dc84a9edbda736c8",
+      "source_git_mode": "100644",
+      "bytes": 341
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/pyproject.toml",
+      "sha256": "664e3a84e6e0839bd4000f5e231a51ff2363b0f0c91a55785566baf62b7f8b0b",
+      "source_git_blob_sha": "b3fc4d04816b67c98e2edd476dce749780b8b1c9",
+      "source_git_mode": "100644",
+      "bytes": 491
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/scripts/Invoke-AssembleVideo.ps1",
+      "sha256": "411f65c248f9d2a3063fe682663c9545c9a261cf707fb0445c0c32bf91d6661c",
+      "source_git_blob_sha": "c0339afe716b6d902844532fef44d34277a34361",
+      "source_git_mode": "100644",
+      "bytes": 3324
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/scripts/assemble-video.sh",
+      "sha256": "4c8739db7f912445d5351df5e846521ddc8640d4b7bcca505afae38aa118d56a",
+      "source_git_blob_sha": "e05626c164523029f2f0319815a21d5fd693d550",
+      "source_git_mode": "100755",
+      "bytes": 1277
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/scripts/assemble_video.py",
+      "sha256": "5df0f98efb836edecb0238d3469c83d5439594f002158e22bd6c8eea014f22da",
+      "source_git_blob_sha": "ca39623bdd8270a65ac47132c9c1a32038ed9374",
+      "source_git_mode": "100755",
+      "bytes": 25113
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/tests/Invoke-AssembleVideo.Tests.ps1",
+      "sha256": "4b2363cf65ac6e7caf560a1a94a5433a043fa745c0d8560eac2fcbee40335d3f",
+      "source_git_blob_sha": "7d02c90258af45e2201a7bc6be055b578fbf22dd",
+      "source_git_mode": "100644",
+      "bytes": 1779
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/tests/corpus/empty-segments.yml",
+      "sha256": "480ba2cf8a7fc331df6db7cc13f43eca68f160061bcf68e0ffa7a26a5503bd9b",
+      "source_git_blob_sha": "cb91821b2db028b3afc8d591b06aca083a3c98d0",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/tests/corpus/unknown-key.yml",
+      "sha256": "f2e6ab33bf524231a4844aef4cc4ef62b154281c284ba87c57170ccf90975d60",
+      "source_git_blob_sha": "e5889ac9612684f3dcb551b94d5af8d452b05ce9",
+      "source_git_mode": "100644",
+      "bytes": 73
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/tests/corpus/valid-manifest.yml",
+      "sha256": "63cb8c15b8db49b7ca78f7f01b1258b13f6975b1aa300d08101b755c08046901",
+      "source_git_blob_sha": "3d15e3d88fbd9fcb60455ffa4543ce6a38a408e0",
+      "source_git_mode": "100644",
+      "bytes": 177
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/tests/fuzz_harness.py",
+      "sha256": "af1cfedb6a0b00e5ad0e137b8413dec42a3f15d656238cf3878cc80c45b9cfda",
+      "source_git_blob_sha": "95ade49b8e1cf3c9834fb125d913ca0701055b51",
+      "source_git_mode": "100644",
+      "bytes": 2703
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/tests/test_assemble_video.py",
+      "sha256": "400edb35a6465178e47f242c61bfe00fd87b5b4e9d26d9950e4693db41fdaed6",
+      "source_git_blob_sha": "a7c7b53fd676e1f83260883adac267db26ff46c0",
+      "source_git_mode": "100644",
+      "bytes": 22772
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/tests/test_assemble_video_integrity.py",
+      "sha256": "3df4f66e2368eb52ab85861b66dd385d1b2b482d7d49d021f89330e3f24002d3",
+      "source_git_blob_sha": "51185bb57edb0346ef454b4f3cc48a4cf09a29eb",
+      "source_git_mode": "100644",
+      "bytes": 11990
+    },
+    {
+      "source_path": ".github/skills/experimental/demo-video/uv.lock",
+      "sha256": "e69cd8ee26c6307d7931c068614e0f851eeb1e53daea01f7186f41f8971cc83e",
+      "source_git_blob_sha": "f5f7e701bfa75e81eb0f7d5687c14d71f5f72741",
+      "source_git_mode": "100644",
+      "bytes": 69414
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

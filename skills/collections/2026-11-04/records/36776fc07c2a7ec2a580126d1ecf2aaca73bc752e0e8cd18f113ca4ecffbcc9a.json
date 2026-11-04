@@ -1,0 +1,143 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:granola/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/granola/SKILL.md",
+  "source_path": "granola/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:23:09.828246+00:00",
+  "source_git_blob_sha": "ad4198f5727eeffca4a3d767bc34db2453a2ee79",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "granola",
+  "description": "This skill should be used when importing, listing, or exporting Granola meeting recordings and transcripts. Queries Granola's Personal API to list meetings, extract transcripts, and export to Obsidian notes in Fathom-compatible format.",
+  "sha256": "304bea397ac4990eb01dba02ef98f49c2e9a04d5adfcd67f7b883f21d268161f",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/granola/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "granola/.claude-plugin/plugin.json",
+      "sha256": "b2618b2ded58e1d92f9767da90b890a1f93ab0e6dda4d448033959d5e417a28d",
+      "source_git_blob_sha": "54dfae207dee4c05c625087a4b69dd106f37e4e2",
+      "source_git_mode": "100644",
+      "bytes": 289
+    },
+    {
+      "source_path": "granola/references/cache-structure.md",
+      "sha256": "09b076a4861a91def494b474ca3fd8a304ea1c113384ea0fdb29ce81c39169a5",
+      "source_git_blob_sha": "c4cd85471a0d6e4c0fe1d6a4dde951caccc59f67",
+      "source_git_mode": "100644",
+      "bytes": 2059
+    },
+    {
+      "source_path": "granola/scripts/granola.py",
+      "sha256": "7807d4066eeeb9ad3ffc1d14131e331f9f1d44f5c8b61f9ea050501a1ff9945a",
+      "source_git_blob_sha": "536beddd7951148376a56fcba9a2c635d0188ce9",
+      "source_git_mode": "100644",
+      "bytes": 9403
+    },
+    {
+      "source_path": "granola/scripts/sync.sh",
+      "sha256": "ec1d36ff6f3980d58c7611c4130484a0e2f59558dadae553aa1443c92752cb49",
+      "source_git_blob_sha": "abe50f5306fe0ef5606be72810a5035001eab712",
+      "source_git_mode": "100755",
+      "bytes": 2113
+    },
+    {
+      "source_path": "granola/scripts/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "granola/scripts/tests/fixtures/cache_object_state.json",
+      "sha256": "133db1e5900fca8fb66d8a257ccac95d4f39016e5076c60a1c16f24b302e0ee2",
+      "source_git_blob_sha": "3f78fe4a7cce3b19362dfbbf9c0c27624fb4be8e",
+      "source_git_mode": "100644",
+      "bytes": 811
+    },
+    {
+      "source_path": "granola/scripts/tests/fixtures/cache_string_state.json",
+      "sha256": "3882d20f0594b518ce6f5e7953a55bda4f0c8b929d7e7b3bce7db51e6a8ebf06",
+      "source_git_blob_sha": "5a446c2003b7368dd8cba8641a90749e6d1159c1",
+      "source_git_mode": "100644",
+      "bytes": 1033
+    },
+    {
+      "source_path": "granola/scripts/tests/test_cmd_export.py",
+      "sha256": "db4d448232ce7945f4a0d685f836e7011540360f56d8c5ecfc7466ef2915bd48",
+      "source_git_blob_sha": "1275cb25e80b1d4462a64c58c6bd7a77ba9976f2",
+      "source_git_mode": "100644",
+      "bytes": 1269
+    },
+    {
+      "source_path": "granola/scripts/tests/test_cmd_list.py",
+      "sha256": "6d367ab592e679fa4dd5f097ac082cb7e6e47968da9e698c8431b1f89e7c2900",
+      "source_git_blob_sha": "7e4619bfd5e661cdd63398ea38423b5d5d55db1a",
+      "source_git_mode": "100644",
+      "bytes": 1052
+    },
+    {
+      "source_path": "granola/scripts/tests/test_cmd_show.py",
+      "sha256": "fd4d6261db3e48f75c3aaa33d42139a1e7121e0af5270761b3cbe635d4614f28",
+      "source_git_blob_sha": "829a4719ad8841d07f5a7edbcd69f1de1ae68c75",
+      "source_git_mode": "100644",
+      "bytes": 1284
+    },
+    {
+      "source_path": "granola/scripts/tests/test_compute_duration.py",
+      "sha256": "e45c76b798766ebc03a3b530d0083fef46b01f13a969ad2bf2c76fba31593cae",
+      "source_git_blob_sha": "46d8723dce3f3dd492740bbf69428fc5202f22fc",
+      "source_git_mode": "100644",
+      "bytes": 724
+    },
+    {
+      "source_path": "granola/scripts/tests/test_extract_calendar_times.py",
+      "sha256": "00caa80bf84c0ed7bb0118f11c532edcab99cf9fa9dda753b4479d41abc17c7d",
+      "source_git_blob_sha": "fe973a22e97f34c6e7c66fe132e251a4e532ae79",
+      "source_git_mode": "100644",
+      "bytes": 915
+    },
+    {
+      "source_path": "granola/scripts/tests/test_extract_people.py",
+      "sha256": "8f212b72b868da3def3dca233bb5215f1abcf8c057fba1223b93f6ae7f475256",
+      "source_git_blob_sha": "c1e6e59b00ff29ce267535a79607b93e8db7608b",
+      "source_git_mode": "100644",
+      "bytes": 1169
+    },
+    {
+      "source_path": "granola/scripts/tests/test_format_time.py",
+      "sha256": "e1e7c9b3342477d242f507f1d53c11def394092dcb6c7143c68c02e67d701dd6",
+      "source_git_blob_sha": "7a8da911865957d3e166682e138533da9cb5d8e5",
+      "source_git_mode": "100644",
+      "bytes": 427
+    },
+    {
+      "source_path": "granola/scripts/tests/test_load_cache.py",
+      "sha256": "46d6b325d4c5ff0076331a579e24c36b39b2ba08b3a3f06b42b18b11e84ce774",
+      "source_git_blob_sha": "1f72cded106eb4fe74b9f7de77a9511d71eb9753",
+      "source_git_mode": "100644",
+      "bytes": 878
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

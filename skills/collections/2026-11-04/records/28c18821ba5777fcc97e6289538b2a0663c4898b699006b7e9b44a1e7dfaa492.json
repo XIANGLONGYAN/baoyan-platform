@@ -1,0 +1,60 @@
+{
+  "id": "DxTa/claude-code-skills@643637eb57165e3ad725dfe3d7c6b1c099dc499d:video-search/SKILL.md",
+  "repository": "DxTa/claude-code-skills",
+  "source_url": "https://github.com/DxTa/claude-code-skills/blob/643637eb57165e3ad725dfe3d7c6b1c099dc499d/video-search/SKILL.md",
+  "source_path": "video-search/SKILL.md",
+  "source_commit": "643637eb57165e3ad725dfe3d7c6b1c099dc499d",
+  "retrieved_at": "2026-11-04T16:25:26.735496+00:00",
+  "source_git_blob_sha": "ee5eba9198b54a7bcb49e64e52e3da6e522063dd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "video-search",
+  "description": "Search video archives using natural language — find events, objects, actions, and people across recorded video using fusion search (Cosmos Embed1 semantic search + CV attribute search). Use when asked to search for something in video, find actions and events, locate objects and people, or query video archives. For these types of questions, default to this top-level fusion search unless user specifies otherwise. Requires the search profile to be deployed.",
+  "sha256": "e710b04cd3009e080660691b0c918014f03cafde6a7b070811565a3ddabdd695",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DxTa/claude-code-skills/643637eb5716/video-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "video-search/eval/search.json",
+      "sha256": "66188346cd6bb05535950b381e36f0ee62d81efa4db113fde9d9c4f3abf266f1",
+      "source_git_blob_sha": "3397e0221c6e4eae8da27bb48f24d71240b3aad6",
+      "source_git_mode": "100644",
+      "bytes": 7625
+    },
+    {
+      "source_path": "video-search/references/discovery_modes.md",
+      "sha256": "1a897b93d5b3b5f59295579cd9f7b4e8349610ad96ff0e9749e9174a5ab5d867",
+      "source_git_blob_sha": "9ea5753a3562542fea60f1dc77e7cb9defdfe438",
+      "source_git_mode": "100644",
+      "bytes": 2911
+    },
+    {
+      "source_path": "video-search/references/troubleshooting.md",
+      "sha256": "a6f30ee155f616cf91d75ef408b78f3b344d3950b5426e8d755ab63bbdb98811",
+      "source_git_blob_sha": "184629a2f181500bbb2e354923bb50a3fd79a78b",
+      "source_git_mode": "100644",
+      "bytes": 5287
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

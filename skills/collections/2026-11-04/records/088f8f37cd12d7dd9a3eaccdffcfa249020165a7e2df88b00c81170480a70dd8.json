@@ -1,0 +1,113 @@
+{
+  "id": "ailabs-393/ai-labs-claude-skills@1a12bc7aadcc7b211f77a7455db454b77a71f827:dist/skills/business-document-generator/SKILL.md",
+  "repository": "ailabs-393/ai-labs-claude-skills",
+  "source_url": "https://github.com/ailabs-393/ai-labs-claude-skills/blob/1a12bc7aadcc7b211f77a7455db454b77a71f827/dist/skills/business-document-generator/SKILL.md",
+  "source_path": "dist/skills/business-document-generator/SKILL.md",
+  "source_commit": "1a12bc7aadcc7b211f77a7455db454b77a71f827",
+  "retrieved_at": "2026-11-04T15:17:51.159512+00:00",
+  "source_git_blob_sha": "823b6279ad17731558264a0b98434a4ed9a20b8a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 463,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "business-document-generator",
+  "description": "This skill should be used when the user requests to create professional business documents (proposals, business plans, or budgets) from templates. It provides PDF templates and a Python script for generating filled documents from user data.",
+  "sha256": "b6462084676deb85ead1751442fdf1b95f4e3af5428d6d43ac814e2b35505d58",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ailabs-393/ai-labs-claude-skills/1a12bc7aadcc/dist/skills/business-document-generator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dist/skills/business-document-generator/assets/examples/budget_example.json",
+      "sha256": "ff0f36b3293f72ae764812e9237584e5a4cd14e359eed343c07bfc190d57de91",
+      "source_git_blob_sha": "7ff825a7b407b919797a3ab53f028d54d77ae961",
+      "source_git_mode": "100644",
+      "bytes": 288
+    },
+    {
+      "source_path": "dist/skills/business-document-generator/assets/examples/business_plan_example.json",
+      "sha256": "96d5c79ac4e266d072526ea843133737394c5d810807561dfb903e983f5b7e71",
+      "source_git_blob_sha": "ccfe5bd516f3c3c43f6ed42ea1074d4e580a52f0",
+      "source_git_mode": "100644",
+      "bytes": 468
+    },
+    {
+      "source_path": "dist/skills/business-document-generator/assets/examples/proposal_example.json",
+      "sha256": "e381c1a09cdc67bbf544f4afd98f13c97fa3933e11d75819293279a3bd58897f",
+      "source_git_blob_sha": "f8388a0da8b47541b37181a0f81f326177bf7ef6",
+      "source_git_mode": "100644",
+      "bytes": 618
+    },
+    {
+      "source_path": "dist/skills/business-document-generator/assets/templates/.DS_Store",
+      "sha256": "6ea0fb306f51c8295941b3da7eaced6f839fb05a1ab66cfe6670f68d6e23d6a4",
+      "source_git_blob_sha": "3fce62fcf1ff954249c4e86bf792e69d19526c66",
+      "source_git_mode": "100644",
+      "bytes": 6148
+    },
+    {
+      "source_path": "dist/skills/business-document-generator/assets/templates/Annual Budget Plan Template.pdf",
+      "sha256": "c509993b4afd50a380b39a6d9cf455398beba47e5f422d5b1780ad26b230076e",
+      "source_git_blob_sha": "11f118464f44231743c8f7bb4cf19c2443f43b86",
+      "source_git_mode": "100644",
+      "bytes": 38749
+    },
+    {
+      "source_path": "dist/skills/business-document-generator/assets/templates/Comprehensive Business Plan Template.pdf",
+      "sha256": "888453cfe9dd737965ac36bbe368d9f380b2c3d32c0452e4d4a2e1d2f2fd7eb1",
+      "source_git_blob_sha": "54d8752bed78b193afd849acd9d88852cdbf1a40",
+      "source_git_mode": "100644",
+      "bytes": 46044
+    },
+    {
+      "source_path": "dist/skills/business-document-generator/assets/templates/Professional Proposal Template.pdf",
+      "sha256": "09a204858199288a6297bad26ce592f903b7b2a049b204d1f7dd02a801356b53",
+      "source_git_blob_sha": "2b6d9af200e60f84ca7f75ab1c5e52a6caded9ff",
+      "source_git_mode": "100644",
+      "bytes": 37217
+    },
+    {
+      "source_path": "dist/skills/business-document-generator/index.js",
+      "sha256": "052dc063c60be6578bb6024a78487d82556d38eb26dde291380c3d0bfa35548b",
+      "source_git_blob_sha": "1bd81af164326af06880046d2af9e268d58dded6",
+      "source_git_mode": "100644",
+      "bytes": 288
+    },
+    {
+      "source_path": "dist/skills/business-document-generator/package.json",
+      "sha256": "cbf104bd5438ae8d3eef8cb66b3fd5ff9944217d6fafebe623e10e07a279ff52",
+      "source_git_blob_sha": "aedf128c12619d1036a6e173f91d7c0340ce782b",
+      "source_git_mode": "100644",
+      "bytes": 244
+    },
+    {
+      "source_path": "dist/skills/business-document-generator/references/document_schemas.md",
+      "sha256": "e94880bf89fa362e14a867378336dfa7bfbc3c1c16010a36b2621e7054a1c3cb",
+      "source_git_blob_sha": "7a113ee107d9373c11468568c1c9efdee99152b9",
+      "source_git_mode": "100644",
+      "bytes": 2490
+    },
+    {
+      "source_path": "dist/skills/business-document-generator/scripts/generate_document.py",
+      "sha256": "cbdc078eb859b3fba828f7171663006870f9aab72108a5d428440a2ec824264a",
+      "source_git_blob_sha": "1a1ada83c16078209c80204c036d0ba56cd75d84",
+      "source_git_mode": "100644",
+      "bytes": 9432
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,98 @@
+{
+  "id": "rampstackco/claude-skills@9b90db257f7395fab76ff9bfcb808456709f6af3:skills/experiment-design/SKILL.md",
+  "repository": "rampstackco/claude-skills",
+  "source_url": "https://github.com/rampstackco/claude-skills/blob/9b90db257f7395fab76ff9bfcb808456709f6af3/skills/experiment-design/SKILL.md",
+  "source_path": "skills/experiment-design/SKILL.md",
+  "source_commit": "9b90db257f7395fab76ff9bfcb808456709f6af3",
+  "retrieved_at": "2026-11-04T16:41:24.065716+00:00",
+  "source_git_blob_sha": "062de38285493f362e65240805f3a6dac7529070",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1032,
+  "discovery_origins": [
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:website monitor",
+    "skills.sh:initial:language:translation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experiment-design",
+  "description": "A discipline for designing experiments (A/B tests, multivariate, holdouts) so the results actually answer the question you asked. Hypothesis writing, sample size, duration, segment analysis, running discipline, matching a result to a pre-committed decision rule, and the common failure modes that produce confidently wrong shipping decisions. Use this skill whenever the user is planning a test that has not run yet: framing a hypothesis, sizing the sample, setting duration, choosing guardrails, or deciding whether something is worth testing at all. Triggers on design an experiment, experiment plan, A/B test, split test, multivariate test, holdout, experiment hypothesis, sample size, minimum detectable effect, MDE, test duration, guardrail metric, no peeking, pre-committed decision rule, is this worth testing. Use `experimentation-analytics` instead when the test has already run and the question is how to read the result panel.",
+  "sha256": "357daa03e27b4d4b9f32b7a3c8311885d4792f2d33da089a608773ddce786623",
+  "candidate_categories": [
+    "application_writing",
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/rampstackco/claude-skills/9b90db257f73/skills/experiment-design/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experiment-design/README.md",
+      "sha256": "bfa1295f762eca4fb92174929fb4934e0488d107951dc7b047995c8db0628242",
+      "source_git_blob_sha": "f6d3a6b10b6adef6c920972f9e0ce3692b097b5a",
+      "source_git_mode": "100644",
+      "bytes": 358
+    },
+    {
+      "source_path": "skills/experiment-design/references/common-failures.md",
+      "sha256": "0c059512ada9af9831dbd6351c752fd77aa91e5e86b814268aa3a18d3d954a5c",
+      "source_git_blob_sha": "ba75be0a37e0bd6bb45bfc61de5d353b85a4c0a9",
+      "source_git_mode": "100644",
+      "bytes": 10946
+    },
+    {
+      "source_path": "skills/experiment-design/references/hypothesis-templates.md",
+      "sha256": "e34cf0e22eb6b5ef7cf1b6237d128bb4008a8f6dc29c4fbc408bfe9d555cc6b4",
+      "source_git_blob_sha": "18e35845f49a4ea89f4963ae790f1d2d05048d33",
+      "source_git_mode": "100644",
+      "bytes": 8742
+    },
+    {
+      "source_path": "skills/experiment-design/references/platform-comparison.md",
+      "sha256": "0c287a49e0ed260fb98dee0d50f6bd77c59db5582c2cadd8da56292f64381e45",
+      "source_git_blob_sha": "f435e290e7aa0f216c02fabf01240bc2748b2c1b",
+      "source_git_mode": "100644",
+      "bytes": 10392
+    },
+    {
+      "source_path": "skills/experiment-design/references/post-experiment-decision-framework.md",
+      "sha256": "e6ae462e0500d8cb7bda483e18c6fc39f8929c00e1175a34169cb4bd41dbd872",
+      "source_git_blob_sha": "6354a66840c435de1d2c20b31230ec328e290cdf",
+      "source_git_mode": "100644",
+      "bytes": 6436
+    },
+    {
+      "source_path": "skills/experiment-design/references/pre-experiment-readiness-checklist.md",
+      "sha256": "4c642e86c8c2c8748fde2a484cc63d74eedc61ec5611a21bf820ab50a26eec6b",
+      "source_git_blob_sha": "5a0e44acf1d2bc0a109823fa902067beeaa663e2",
+      "source_git_mode": "100644",
+      "bytes": 5457
+    },
+    {
+      "source_path": "skills/experiment-design/references/results-interpretation-checklist.md",
+      "sha256": "150d49b5c07bcbbaf4baf6e1c5122a1484a934ba91419d74a80a198cf92861af",
+      "source_git_blob_sha": "32d30068ed4f9b8f245500f935cd4acec25af32f",
+      "source_git_mode": "100644",
+      "bytes": 7660
+    },
+    {
+      "source_path": "skills/experiment-design/references/sample-size-tables.md",
+      "sha256": "2997f71cc07ddde0619f49b483b8499c4b92a4c4ca62d9c3a68d405e1c8e6319",
+      "source_git_blob_sha": "5a74eea87afd9f17baf4d88f810f3b9d58f38cd6",
+      "source_git_mode": "100644",
+      "bytes": 6398
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

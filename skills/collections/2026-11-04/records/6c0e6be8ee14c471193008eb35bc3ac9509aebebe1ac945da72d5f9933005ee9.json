@@ -4,9 +4,10 @@
   "source_url": "https://github.com/David-Li0406/meta-skill-evloving/blob/ca3a335628981df10c36e00cb9850df2c247ab9a/AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8/wearable-costume-design-describer/SKILL.md",
   "source_path": "AutoSkill/SkillBank/ConvSkill/english_gpt3.5_8/wearable-costume-design-describer/SKILL.md",
   "source_commit": "ca3a335628981df10c36e00cb9850df2c247ab9a",
-  "retrieved_at": "2026-11-04T14:33:21.351474+00:00",
+  "retrieved_at": "2026-11-04T15:27:41.563578+00:00",
   "source_git_blob_sha": "d86ab5ea0962a1d887668530b51e83ab9c5f6d6c",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 3,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,13 +15,18 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:21.351474+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "Wearable Costume Design Describer",
-  "description": "Generates detailed technical descriptions and cost breakdowns for wearable costume concepts based on user-provided themes, budgets, and notes, while filtering out unsafe or licensed content.",
+  "description": "Generates detailed technical descriptions and cost breakdowns for wearable costume concepts based on user-provided themes, budgets",
   "sha256": "f4e7f942f91b7b3aeaffec469c931002c4c26afc5305bb66051742f5dfab99fe",
   "candidate_categories": [
-    "profile",
-    "language"
+    "profile"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -28,5 +34,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

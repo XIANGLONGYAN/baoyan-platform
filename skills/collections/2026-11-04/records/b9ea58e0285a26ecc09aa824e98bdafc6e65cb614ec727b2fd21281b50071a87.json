@@ -1,0 +1,89 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-geo/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-geo/SKILL.md",
+  "source_path": "skills/databases/alterlab-geo/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:43:40.526607+00:00",
+  "source_git_blob_sha": "df13264334e3215201a89bdffa05f7f8c6b6106c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-geo",
+  "description": "Access NCBI GEO (Gene Expression Omnibus) for gene expression and functional genomics data — search and download microarray and RNA-seq datasets by GSE, GSM, GPL, or GDS accession and retrieve SOFT, MINiML, and series matrix files. Use when locating public expression datasets, fetching processed expression matrices, downloading a study's supplementary files, or sourcing per-study transcriptomics data for differential-expression analysis. For raw FASTQ sequencing reads by SRA/ENA run accession use alterlab-ena; for reference tissue-expression baselines (median TPM across human tissues) use alterlab-gtex; for cancer cohort somatic mutations and copy-number use alterlab-cbioportal. Part of the AlterLab Academic Skills suite.",
+  "sha256": "ac21a0472bf0756a6c5ff589a71b24c065b57e45e796bfb4cee7d9b62e006e9b",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-geo/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-geo/evals/evals.json",
+      "sha256": "bdb016bb585d25107789ad08e028f73bfb60dbf53ff1e376b302683ee41913a8",
+      "source_git_blob_sha": "0edb98c5dda8a606a202737cf2fbb43bd4ed61ed",
+      "source_git_mode": "100644",
+      "bytes": 4121
+    },
+    {
+      "source_path": "skills/databases/alterlab-geo/references/data_access.md",
+      "sha256": "4f096c00f632f7884c3f4135bdda6c9f803a7cdc6fa2633ef5c712494cb8b75a",
+      "source_git_blob_sha": "6b2d663c74ba822b0f5643dbd7d7462fcec8165c",
+      "source_git_mode": "100644",
+      "bytes": 2571
+    },
+    {
+      "source_path": "skills/databases/alterlab-geo/references/expression_analysis.md",
+      "sha256": "c84da3495b588989623d36881be139fc2c6acace6d8efebf520e3dc8ed6bbe6d",
+      "source_git_blob_sha": "b8ba51bee99628e9c3cd8d772277a1021a0f9b38",
+      "source_git_mode": "100644",
+      "bytes": 7156
+    },
+    {
+      "source_path": "skills/databases/alterlab-geo/references/geo_reference.md",
+      "sha256": "9817a66277afe799be4036ee8cb6660b5ab169fd2eb69d64004e923936ce91d5",
+      "source_git_blob_sha": "4707f0207fc8cef7ef905bfdc58e88cae98f73d7",
+      "source_git_mode": "100644",
+      "bytes": 21108
+    },
+    {
+      "source_path": "skills/databases/alterlab-geo/references/geoparse_usage.md",
+      "sha256": "d29a2af478a8747bd0fef9bae8084470be2c9341913bd7e15e0361dfc6562a28",
+      "source_git_blob_sha": "92eb93d77097869ef5f42f8cda838b617f4b0253",
+      "source_git_mode": "100644",
+      "bytes": 3097
+    },
+    {
+      "source_path": "skills/databases/alterlab-geo/references/searching.md",
+      "sha256": "7dd0dc7c85275b1a4f5075d891b777aa327056a3fd690d0e464562458480ddf9",
+      "source_git_blob_sha": "82fbcd4d25310e0345bf4aa7af7658b7f5d3917b",
+      "source_git_mode": "100644",
+      "bytes": 5012
+    },
+    {
+      "source_path": "skills/databases/alterlab-geo/scripts/query_geo.py",
+      "sha256": "b149decfccab9c981a8fd5a1509a41f4accb33b987c3774d1acf23caae44e0a7",
+      "source_git_blob_sha": "7c0a6b9645fec019ce5cf80023d468dc331233e4",
+      "source_git_mode": "100644",
+      "bytes": 2186
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

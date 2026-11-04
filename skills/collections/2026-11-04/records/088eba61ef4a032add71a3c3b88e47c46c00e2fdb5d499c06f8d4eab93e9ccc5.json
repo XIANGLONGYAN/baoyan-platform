@@ -1,0 +1,52 @@
+{
+  "id": "affaan-m/ECC@b38be6a7f6350964d59328b52f0624e1d1d552d1:skills/operator-approval-loop/SKILL.md",
+  "repository": "affaan-m/ECC",
+  "source_url": "https://github.com/affaan-m/ECC/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/operator-approval-loop/SKILL.md",
+  "source_path": "skills/operator-approval-loop/SKILL.md",
+  "source_commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+  "retrieved_at": "2026-11-04T15:44:39.775531+00:00",
+  "source_git_blob_sha": "5c97fa8381df307236f989afc1c1498bcf622de3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 296914,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "operator-approval-loop",
+  "description": "Operator approval contract with internal filing notices for agent-drafted outbound messages, hashed drafts, epoch-keyed decisions, durable delivery claims and receipts, and a pre-draft baseline gate. Use when an agent drafts messages to external counterparties and a human operator must approve, reject, or steer each send before it leaves.",
+  "sha256": "6f79952c1498c2748ea13d74ca665c7508ae72068e014e848dee0754e3d650e5",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/affaan-m/ECC/b38be6a7f635/skills/operator-approval-loop/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/operator-approval-loop/references/approval-ledger.sql",
+      "sha256": "511f41e804d7c1f80849a33860ab8d242048c8cebfbf28833ce2d95d26d516cc",
+      "source_git_blob_sha": "d56e0d76adb0452955a38ccf243c4e6f067a4de8",
+      "source_git_mode": "100644",
+      "bytes": 14330
+    },
+    {
+      "source_path": "skills/operator-approval-loop/references/approval_claims.py",
+      "sha256": "cf30d615cf8fc4e69dbc279952de11cc0df2a6881380cf759ba607f85e9f1505",
+      "source_git_blob_sha": "48c464d7ea05039b6c7684a6e50d7381b867f72c",
+      "source_git_mode": "100644",
+      "bytes": 7629
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

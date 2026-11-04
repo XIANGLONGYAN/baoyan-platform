@@ -1,0 +1,80 @@
+{
+  "id": "LuoX961/baoluo-skill@a052cac2fb37d5dbb78dd85876a5bad70526e7ab:baoluo-pdf-scan-to-markdown/SKILL.md",
+  "repository": "LuoX961/baoluo-skill",
+  "source_url": "https://github.com/LuoX961/baoluo-skill/blob/a052cac2fb37d5dbb78dd85876a5bad70526e7ab/baoluo-pdf-scan-to-markdown/SKILL.md",
+  "source_path": "baoluo-pdf-scan-to-markdown/SKILL.md",
+  "source_commit": "a052cac2fb37d5dbb78dd85876a5bad70526e7ab",
+  "retrieved_at": "2026-11-04T16:08:47.656694+00:00",
+  "source_git_blob_sha": "3e531910ead1ac2f66e942ba5a38cd718e097bdc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "baoluo-pdf-scan-to-markdown",
+  "description": "将扫描件／图片型 PDF 转换为干净的 Markdown（正文 + 章节标题），自动清除页眉、页脚、页码、版权页、扉页和目录，识别章节标题，处理双栏排版，合并跨页段落。全程本地 macOS 原生 Vision OCR，不消耗 LLM Token。当用户说「这个 PDF 是扫描件」「扫描版转文字」「图片型 PDF 转 Markdown」「PDF 转 md」「识别这本书」「转扫描书」或提供 .pdf 扫描文件路径时使用。不适合文字型（可选中复制）PDF——那种直接 pdftotext 或 pandoc 更快。",
+  "sha256": "f34e4b67fff18f23db86e043823b5be5d78ebb15bdcac8ea22edd5d643cd7572",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/LuoX961/baoluo-skill/a052cac2fb37/baoluo-pdf-scan-to-markdown/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "baoluo-pdf-scan-to-markdown/clean_ocr.py",
+      "sha256": "9fd2eea89817b6a247abdc696fa2f7a3636a3d06dae4f73e9e6aec14edb06a1b",
+      "source_git_blob_sha": "5cb52b9f48d99fde1e7d68300e5c20b38f6a32cf",
+      "source_git_mode": "100644",
+      "bytes": 6875
+    },
+    {
+      "source_path": "baoluo-pdf-scan-to-markdown/feedback/cold/.keep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "baoluo-pdf-scan-to-markdown/feedback/rules/.keep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "baoluo-pdf-scan-to-markdown/feedback/规则索引.csv",
+      "sha256": "4d1b49b3cc6d06f55100d83cdf2803b7d4e1bae103fccd35f0bf4f8b91ed1980",
+      "source_git_blob_sha": "5b24f9799b9f9184923f9a10f710d50d9768cb23",
+      "source_git_mode": "100644",
+      "bytes": 72
+    },
+    {
+      "source_path": "baoluo-pdf-scan-to-markdown/ocr_vision.py",
+      "sha256": "9bc4fc3814b85fe16e507cb777501f07b2ff29028844a007673fb3e116abe869",
+      "source_git_blob_sha": "5bfbcc845a5a4f11f130bb5b5afce4735b48b344",
+      "source_git_mode": "100644",
+      "bytes": 2984
+    },
+    {
+      "source_path": "baoluo-pdf-scan-to-markdown/setup.sh",
+      "sha256": "3828146ca85581e6a6416899d73a41b30e9f7592eebfeb707f5a0431874b2cc5",
+      "source_git_blob_sha": "dc482977ec8bd0a70c836c2bffcb11bd50fc5d53",
+      "source_git_mode": "100755",
+      "bytes": 788
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

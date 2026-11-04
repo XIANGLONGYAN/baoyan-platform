@@ -1,0 +1,60 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-cbioportal/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-cbioportal/SKILL.md",
+  "source_path": "skills/databases/alterlab-cbioportal/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:41:23.341491+00:00",
+  "source_git_blob_sha": "c5fa115841f404ba7d7b1fb0bc6581c2aeeb57e3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-cbioportal",
+  "description": "Query cBioPortal via its keyless REST API for cancer genomics across TCGA, GENIE, MSK-IMPACT and hundreds of studies — somatic mutations, copy-number alterations (GISTIC), mRNA/protein expression, structural variants, and patient-level clinical/survival data. Use when asked how often a gene is mutated/amplified/deleted in a tumor type, to profile oncogenes or tumor suppressors across cancers (pan-cancer alteration frequency), to pull patient-level mutations joined to OS/clinical outcomes, or to validate a cancer target from cohort genomics. For germline variant pathogenicity use alterlab-clinvar; for mutational-signature (SBS) decomposition use alterlab-cosmic; for CRISPR/RNAi gene-dependency use alterlab-depmap; for aggregated target-disease evidence use alterlab-opentargets. Part of the AlterLab Academic Skills suite.",
+  "sha256": "d80eec3f124fde8eff36b4c07176c619da9eaecd63fb409336e36846fce2533b",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "LGPL-3.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-cbioportal/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-cbioportal/evals/evals.json",
+      "sha256": "cf126cde4ee07bdc2e2254edb3fa5b502db874c3eba972f8ac4dd05e6761ebe3",
+      "source_git_blob_sha": "5cb436dc34b4bc906dcb8c8c7070ab687ef1da4d",
+      "source_git_mode": "100644",
+      "bytes": 5799
+    },
+    {
+      "source_path": "skills/databases/alterlab-cbioportal/references/study_exploration.md",
+      "sha256": "94794e26a5b0ae68c272888e1cbd2fc13455715262319f67419d32e45e1cd0d1",
+      "source_git_blob_sha": "d2f22ce99fe4449edaaff373f15fc06ed8abafe5",
+      "source_git_mode": "100644",
+      "bytes": 5250
+    },
+    {
+      "source_path": "skills/databases/alterlab-cbioportal/scripts/query_cbioportal.py",
+      "sha256": "a0135bfe9caa71b8c80b202c027a63352e2798fe7208c319201566d67fcc0719",
+      "source_git_blob_sha": "2c135e52baebbaa025480b5ac42c70acf3991697",
+      "source_git_mode": "100644",
+      "bytes": 2812
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,288 @@
+{
+  "id": "lobehub/lobehub@89a15862aee571014a7e01ecfeecf2cfea823047:.agents/skills/acceptance/SKILL.md",
+  "repository": "lobehub/lobehub",
+  "source_url": "https://github.com/lobehub/lobehub/blob/89a15862aee571014a7e01ecfeecf2cfea823047/.agents/skills/acceptance/SKILL.md",
+  "source_path": ".agents/skills/acceptance/SKILL.md",
+  "source_commit": "89a15862aee571014a7e01ecfeecf2cfea823047",
+  "retrieved_at": "2026-11-04T16:38:36.828420+00:00",
+  "source_git_blob_sha": "d073983e8b261871d0187a37e4a1922f3f72f4a8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 83841,
+  "discovery_origins": [
+    "skillsmp:initial:information:website monitor",
+    "skillsmp:initial:profile:resume extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "acceptance",
+  "description": "Verify delivery outcomes on the real product, capture inspected evidence, and deliver an acceptance report with the lh CLI: published to LobeHub when signed in, or rendered as a local offline report when not. Use for product acceptance, manual verification, evidence collection, or publishing an existing report, with or without a supplied plan. Reuse valid evidence; run new verification through bounded, lower-cost agent contexts when available.",
+  "sha256": "231f8ad4805e98f135d0c701c482148ec7d536f5b43852c9edc9e0b077949864",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": ".agents/skills/acceptance/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/lobehub/lobehub/89a15862aee5/.agents/skills/acceptance/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/acceptance/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source_git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "source_git_mode": "100644",
+      "bytes": 11357
+    },
+    {
+      "source_path": ".agents/skills/acceptance/agents/openai.yaml",
+      "sha256": "fcea31636c9ffd639237b12d502e6306e6b2e2950538d30a79aaf17d9343ea76",
+      "source_git_blob_sha": "bc31771756d8929f1522e32e9aaca16d61ba0eb2",
+      "source_git_mode": "100644",
+      "bytes": 261
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/acceptance-checker.md",
+      "sha256": "6666c5e0a9ae1e7ecf29f1dc743a8fee205f3b745e47206760f62c8ec712c565",
+      "source_git_blob_sha": "3ddbb0dc94c8c7940bd978bb2a1dc77f3bad2b75",
+      "source_git_mode": "100644",
+      "bytes": 10208
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/agent-browser.md",
+      "sha256": "82c3a94866d386e6aff391112c41813490b35bfb3c6966eacc4f5814d0eb5cb4",
+      "source_git_blob_sha": "f5d1a9594051a0c2ef0eeb6776fd1b68e3adae12",
+      "source_git_mode": "100644",
+      "bytes": 10448
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/auth-web.md",
+      "sha256": "1ecf884ffeaafb39614a5b7b9b80795c34860559c2250be5ab596633bb706d80",
+      "source_git_blob_sha": "31dedfc1a9364cddcbf533665f63aaa60e48938d",
+      "source_git_mode": "100644",
+      "bytes": 3655
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/axe.md",
+      "sha256": "7e0a755fd23cf72345cffd143e02e5c820de07d9be51953e3998423e80ff6528",
+      "source_git_blob_sha": "46a58ed30dc219996f67b42c2b469c57d4a5a49f",
+      "source_git_mode": "100644",
+      "bytes": 3963
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/common-mistakes.md",
+      "sha256": "5d138533d4514b55946790f6b947a1eaf73c5c88901a981477d6bbae141f6855",
+      "source_git_blob_sha": "79ab351e32bbc34b4853746e5ff35747a5ac65fe",
+      "source_git_mode": "100644",
+      "bytes": 10118
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/computer-use.md",
+      "sha256": "e87056a6d8adfbfbf8dd58fc5360bbded267d873d546c7df9b456624e730126c",
+      "source_git_blob_sha": "1f51720ed201bb2a9e600fc9155b8cdc709e7663",
+      "source_git_mode": "100644",
+      "bytes": 4809
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/delegation.md",
+      "sha256": "4d4b50e233bad952851aacecb94418fd48c713499378f3fedabc9b30f093e0eb",
+      "source_git_blob_sha": "2556956e1e10ccc07a1f76757750904ae637711e",
+      "source_git_mode": "100644",
+      "bytes": 9703
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/evidence.md",
+      "sha256": "80a3133de61e3958c7d1a418ae48dbc842dd1ef729082ec7dc92698adbadbf0a",
+      "source_git_blob_sha": "db64e068e931d35d83906bc55d2d5e5470ea1831",
+      "source_git_mode": "100644",
+      "bytes": 6122
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/flows.md",
+      "sha256": "576490ea3651f690536c6c9f80e81aa2a84732aae4533ea59f3790b93f64e95f",
+      "source_git_blob_sha": "8d6d4eb93ec7939bc7c5ebea995fadb769365422",
+      "source_git_mode": "100644",
+      "bytes": 7795
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/interaction-cost.md",
+      "sha256": "8b2a8ac9ee5c1600c4e4a7ff62708a1af954b62140e311dfb50d3d61637fdbe8",
+      "source_git_blob_sha": "dfa3918a801c5bb9885a5336da2ae34b545c4113",
+      "source_git_mode": "100644",
+      "bytes": 4464
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/legacy-plan-handoff.md",
+      "sha256": "011758b64c30b8ba7dcd225cfb0b9206ac2b078339f88997be4b304af1c44c89",
+      "source_git_blob_sha": "c89c472175cfbcb4e4a64049ffe37b0fecf6826b",
+      "source_git_mode": "100644",
+      "bytes": 3761
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/plan-format.md",
+      "sha256": "8a1ed100f4ce5aaa7a32d6e8835351aa387fb13c6faf3ee8357073372add832f",
+      "source_git_blob_sha": "ea9b5b273292715a83da62cdc9f79b5bf1571b8e",
+      "source_git_mode": "100644",
+      "bytes": 6620
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/probe-mock-patterns.md",
+      "sha256": "f92324b96480d37faf6b52194c1fde98cfbe60db6fc7c1bb62943e4d539a6ff5",
+      "source_git_blob_sha": "1beb21811c9132a28b84d9953a70c351704b4fc4",
+      "source_git_mode": "100644",
+      "bytes": 24296
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/project-adapter.md",
+      "sha256": "df68384c004f3f4a166c938ad98b867aba2a860ce677d54462048c2eff3a00ba",
+      "source_git_blob_sha": "88ae222b9593938c8e7635e3f39cdff056fc94dc",
+      "source_git_mode": "100644",
+      "bytes": 8699
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/publication-recovery.md",
+      "sha256": "d2c661680fb2ef300ac2586d0e9ed0e60a02b79c830763c129a61fff9a900200",
+      "source_git_blob_sha": "a26989eedc733ec45ea1ef37bf8cb3a1d76c51a3",
+      "source_git_mode": "100644",
+      "bytes": 3151
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/recording-cdp.md",
+      "sha256": "b3bf20caf57ee17b4ca759b33365dcf1fc711ba1b137b144e9340c6107039de2",
+      "source_git_blob_sha": "95bdfbc16ab512815d752f89e16e670b219ffcfa",
+      "source_git_mode": "100644",
+      "bytes": 3471
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/recording-ios-simulator.md",
+      "sha256": "e84fdf4f8c3e217e36815d74543eeb103d4a90752652d604a45f801b0849da9f",
+      "source_git_blob_sha": "fdd9e0c4ae8929ef03c91a1618df67e3543b711b",
+      "source_git_mode": "100644",
+      "bytes": 3035
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/recording-native-macos.md",
+      "sha256": "b065eb8a9640f3b611734c89a005924964922026e9307437a1a55f06ff8e50d4",
+      "source_git_blob_sha": "398bf504ff99ff2814695d5c63bd6c863885b6e5",
+      "source_git_mode": "100644",
+      "bytes": 1825
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/report-schema.md",
+      "sha256": "cad7bc9a84d71e2e405da1542a1ec9b4c76677042f6cc0f520eb2db9d58674ec",
+      "source_git_blob_sha": "b82bbac43138e5e56639e910096464470d00d4ff",
+      "source_git_mode": "100644",
+      "bytes": 7346
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/report.md",
+      "sha256": "87964da6d7094b524ce028e97a76c4a7be3fae3ea005bc62a0a53e22e7a09144",
+      "source_git_blob_sha": "9c6db1aa732bc21485d7598fb658145a8383b90e",
+      "source_git_mode": "100644",
+      "bytes": 17882
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/resource-guard.md",
+      "sha256": "114895a16725b9c046f81fe9e46ddf6f96f04310644f0bbafdb7c9fad72905b0",
+      "source_git_blob_sha": "957adfcab8c1ce9cc8b8d46d1079dcdea0e1bec1",
+      "source_git_mode": "100644",
+      "bytes": 6496
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/screenshot-helpers.md",
+      "sha256": "35eeebd57df17bcd7ce26e59e6ced55e0c2f0d8cd41a4dd7de619d189a24ca67",
+      "source_git_blob_sha": "5541a2b57c4900cc693a56b81f32887ec9e7b6f7",
+      "source_git_mode": "100644",
+      "bytes": 4241
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/sim-use.md",
+      "sha256": "42facf30ab11a0900f5d1a80232f9a17554b09dbd7464820cb92f9beb224055e",
+      "source_git_blob_sha": "beec312b0bd2901016b1ff930d631d38e467f511",
+      "source_git_mode": "100644",
+      "bytes": 4951
+    },
+    {
+      "source_path": ".agents/skills/acceptance/references/video-chapters.md",
+      "sha256": "860b35ab92dd0c03f06b1b151c67bea88cd129fe16d5cf0541ce1032c0e597d0",
+      "source_git_blob_sha": "ee1f2056ca85c5506dfdf949c1c66beab881238b",
+      "source_git_mode": "100644",
+      "bytes": 6263
+    },
+    {
+      "source_path": ".agents/skills/acceptance/scripts/cdp-capture.cjs",
+      "sha256": "8d5cfb0a394214bc17b4b0f805a4653dcfa4531c7d6d7c6387a3dde3d37a31bd",
+      "source_git_blob_sha": "08ecd7e6aef9df1ea60c2abac7a5c2c34cb7f4d0",
+      "source_git_mode": "100644",
+      "bytes": 4681
+    },
+    {
+      "source_path": ".agents/skills/acceptance/scripts/cdp-screenshot.sh",
+      "sha256": "1af0a8775b0f1e13d9d73f85721acc55ff2a482e82bdaa161bb1922c7535be71",
+      "source_git_blob_sha": "c42bf46726530f1f59417d66cb464bc9678741c4",
+      "source_git_mode": "100644",
+      "bytes": 2324
+    },
+    {
+      "source_path": ".agents/skills/acceptance/scripts/check-screen-recording.sh",
+      "sha256": "24427af7c5ab8e487f6bef3a5b44a9b6a18126f88e02ee1e14c215240afeb54d",
+      "source_git_blob_sha": "b583e6e18d7fbbffdbdf23bf36482cf9c9cbb95f",
+      "source_git_mode": "100644",
+      "bytes": 4147
+    },
+    {
+      "source_path": ".agents/skills/acceptance/scripts/image-brightness.sh",
+      "sha256": "a229316c6e27f145878dc44130e04104050fa61c43c75e4db6b88887e73387ad",
+      "source_git_blob_sha": "f79a44ab3fb35de3803f0a5df9c92049ec654a35",
+      "source_git_mode": "100644",
+      "bytes": 2059
+    },
+    {
+      "source_path": ".agents/skills/acceptance/scripts/resource-guard.sh",
+      "sha256": "dc6aae01eec2963ef853fd1b23b70cda0a495c50580b56767586be3bfd38a244",
+      "source_git_blob_sha": "f7f68a0b721376a1b6cd6602eb738c7690820137",
+      "source_git_mode": "100644",
+      "bytes": 20251
+    },
+    {
+      "source_path": ".agents/skills/acceptance/surfaces/cli.md",
+      "sha256": "d6f9fa71b187bf1c612aec61543100f9de12add82282da154d6783cf8d88d8a4",
+      "source_git_blob_sha": "0c54b448973fb0c16795ed374cb58fb2bf6d0d06",
+      "source_git_mode": "100644",
+      "bytes": 2221
+    },
+    {
+      "source_path": ".agents/skills/acceptance/surfaces/electron.md",
+      "sha256": "bfda955e0fd1c81bfafa90d9390545a5bfac2b36b160dc1331a90ee6aff94889",
+      "source_git_blob_sha": "326ff1a126cd5936791b47845fd87d379619a580",
+      "source_git_mode": "100644",
+      "bytes": 4208
+    },
+    {
+      "source_path": ".agents/skills/acceptance/surfaces/ios-simulator.md",
+      "sha256": "184a44b10628fd52ac893916572631fd1df17839a8f1a139418bad8952aec19b",
+      "source_git_blob_sha": "ded48b2d898149464827182892cb8e48ffbb26d0",
+      "source_git_mode": "100644",
+      "bytes": 10045
+    },
+    {
+      "source_path": ".agents/skills/acceptance/surfaces/native.md",
+      "sha256": "871f5c78b7a8f3f30da8f85949308bb4966ca2faf91ee7876438f5189189992f",
+      "source_git_blob_sha": "19d8b7cf0a875e4ef0d99070a3defbb45c5b5a06",
+      "source_git_mode": "100644",
+      "bytes": 2515
+    },
+    {
+      "source_path": ".agents/skills/acceptance/surfaces/web.md",
+      "sha256": "f7cf21eabbecbb91c3cba8e8ca6f8718a32dad981e3562d88b444e0663be05b8",
+      "source_git_blob_sha": "cbd81788b40d9af7822463ec109840611e6f1189",
+      "source_git_mode": "100644",
+      "bytes": 5283
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

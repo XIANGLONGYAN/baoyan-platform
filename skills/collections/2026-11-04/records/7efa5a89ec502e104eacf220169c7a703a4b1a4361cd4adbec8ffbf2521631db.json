@@ -1,0 +1,62 @@
+{
+  "id": "TencentCloud/Octop@a40f54a8099b1faebc89c680ec1e1ece8b97a4e6:src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/subscription-setup/SKILL.md",
+  "repository": "TencentCloud/Octop",
+  "source_url": "https://github.com/TencentCloud/Octop/blob/a40f54a8099b1faebc89c680ec1e1ece8b97a4e6/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/subscription-setup/SKILL.md",
+  "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/subscription-setup/SKILL.md",
+  "source_commit": "a40f54a8099b1faebc89c680ec1e1ece8b97a4e6",
+  "retrieved_at": "2026-11-04T15:40:57.069328+00:00",
+  "source_git_blob_sha": "c7e84dda3bd7d41cdab4a663e2177fd8bf4a379f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 11628,
+  "discovery_origins": [
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "subscription-setup",
+  "description": "学习订阅任务创建与启用。医生完成 5 项登记后，按用户选择创建订阅任务（每日指南连续学习/专业指南更新提醒/地区医保政策变化学习）。平台 cronjob_create 自动绑定当前会话通道投递，无需微信绑定门禁。先查重再创建，回执如实写已启用。",
+  "sha256": "5542e1a1bb7455de28394525bc2a07154cafd387183f30dbf88b823ebc97d2ce",
+  "candidate_categories": [
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "src/octop/infra/agents/experts/library/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TencentCloud/Octop/a40f54a8099b/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/subscription-setup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/cron-presets.json",
+      "sha256": "e8797d1810cfaa8ac28cd4bf2899b86defe827b13ddbb787f591f9c04ef0ee11",
+      "source_git_blob_sha": "1fe3b92f6074e817bebb990648edd318564af9da",
+      "source_git_mode": "100644",
+      "bytes": 7237
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/daily-learning-template.md",
+      "sha256": "ca2881f83065a7bf833c0b4eed9effa0f343896dbcf0f1c30fa61b10667f9131",
+      "source_git_blob_sha": "7df95486c426c26271d640c559660cf5deb8df3d",
+      "source_git_mode": "100644",
+      "bytes": 4367
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/output-templates.md",
+      "sha256": "24a0de7369fea1de8d61206d37698023fa7f972dcc15f8f2c25994a93aed07b9",
+      "source_git_blob_sha": "b4bd16d42db311880b6cc211ad4a144d946c929d",
+      "source_git_mode": "100644",
+      "bytes": 10609
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

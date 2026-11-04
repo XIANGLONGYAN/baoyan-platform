@@ -1,0 +1,60 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:local-models/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/local-models/SKILL.md",
+  "source_path": "local-models/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:23:40.516899+00:00",
+  "source_git_blob_sha": "a4833d748b4a2b1116dd6849409dead6c452743f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "local-models",
+  "description": "Run quick, offline, private LLM tasks on local models via llama.cpp, reusing models already downloaded by Ollama. Use for cheap/bulk text work (summarize, classify, extract JSON, anonymize PII, translate, proofread, keywords), local embeddings, and offline image description — and prefer it over a cloud API whenever a task is privacy-sensitive, must run offline, is high-volume/low-stakes, or just needs a fast throwaway answer. Provides an `lm` CLI wrapper plus an OpenAI-compatible local server.",
+  "sha256": "560e903ce7ff6c7f3b41dbbba0068640a17d8f38c9af5ddf18350de035e556db",
+  "candidate_categories": [
+    "profile",
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/local-models/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "local-models/references/serving-and-embeddings.md",
+      "sha256": "bb2380ce998347531cd521c1752bd816164686f095503b6633a5004a3528fbbc",
+      "source_git_blob_sha": "382d500a5dd83365663a56dda5a4461d4b49883a",
+      "source_git_mode": "100644",
+      "bytes": 3116
+    },
+    {
+      "source_path": "local-models/scripts/lm",
+      "sha256": "ee569f54886785bdec2200073261c0403667f7b18091ad1f3d138325c30374ab",
+      "source_git_blob_sha": "ab0c2b812f56113d34ddb7c54b55161ac68e5e50",
+      "source_git_mode": "100755",
+      "bytes": 7340
+    },
+    {
+      "source_path": "local-models/scripts/ollama_blob.py",
+      "sha256": "caa0c1e477cdcf9927de1b937a4e1b25afec802302da84a2d6a1534574db0a05",
+      "source_git_blob_sha": "406a532e17f4aba404cdd93927c0fa8aa638ac32",
+      "source_git_mode": "100755",
+      "bytes": 3824
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

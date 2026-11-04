@@ -1,0 +1,79 @@
+{
+  "id": "ZLHad/agent-skills@d1af98cecf6ed14a69e402e0ede6fa93681206bb:claude-code-skills/paper-figure-to-pptx/SKILL.md",
+  "repository": "ZLHad/agent-skills",
+  "source_url": "https://github.com/ZLHad/agent-skills/blob/d1af98cecf6ed14a69e402e0ede6fa93681206bb/claude-code-skills/paper-figure-to-pptx/SKILL.md",
+  "source_path": "claude-code-skills/paper-figure-to-pptx/SKILL.md",
+  "source_commit": "d1af98cecf6ed14a69e402e0ede6fa93681206bb",
+  "retrieved_at": "2026-11-04T16:11:45.252662+00:00",
+  "source_git_blob_sha": "e7367961873aca0ea405205f2a460f939c7faed3",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-figure-to-pptx",
+  "description": "Convert academic paper figures (architecture diagrams, system diagrams, timeline/pipeline diagrams, flowcharts, method overviews) into editable PowerPoint files where every box, text, formula, and arrow is a native PPT shape that can be double-clicked and edited. Use this skill whenever a user uploads or references a paper figure image and wants to recreate, edit, or adapt it in PowerPoint, even if they don't explicitly name the skill. Trigger phrases include 论文图转 PPT, 论文插图转可编辑 PPT, 学术论文架构图转 PPT, 论文图转 pptx, paper figure to editable powerpoint, image to editable pptx. NOT for pitch decks, marketing slides, AI-stylized illustrations, data/chart visualization, or generating figures from scratch without a reference image.",
+  "sha256": "4a77d7fd9666c0d83db32284a1e1bc1d69032462b1bcd26e69ef03a9574b7c1b",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ZLHad/agent-skills/d1af98cecf6e/claude-code-skills/paper-figure-to-pptx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "claude-code-skills/paper-figure-to-pptx/references/deployment.md",
+      "sha256": "2373d94d803b4895a3ec028dbbc4fcc99ce1af3a16b85d35100feaa21a44bac3",
+      "source_git_blob_sha": "92204f142106ed183f08f2aabbcccbc056275d44",
+      "source_git_mode": "100644",
+      "bytes": 1657
+    },
+    {
+      "source_path": "claude-code-skills/paper-figure-to-pptx/references/design_rules.md",
+      "sha256": "2ebca21aaf6bd815bad6bc662f1c6e09a25195d800e3bc3028dacd62143dfced",
+      "source_git_blob_sha": "5fe0fac9f5d8e4c2549a6b69a3a3f33198f4c5c0",
+      "source_git_mode": "100644",
+      "bytes": 10267
+    },
+    {
+      "source_path": "claude-code-skills/paper-figure-to-pptx/references/pitfalls.md",
+      "sha256": "91420d023b310c9ba6a64cb4d699fc63624008caba999d11cec8eb89e7bc6b10",
+      "source_git_blob_sha": "85e29d50353373141ee473c6b50acd06b84e3b12",
+      "source_git_mode": "100644",
+      "bytes": 10559
+    },
+    {
+      "source_path": "claude-code-skills/paper-figure-to-pptx/scripts/assemble.py",
+      "sha256": "ee76f49c01461d1dac9d59ef0c69ebacf21f83f1291aecce03549e8b022ee439",
+      "source_git_blob_sha": "4c79bf6b6119f75893b0f935534646bbd13ab5dc",
+      "source_git_mode": "100644",
+      "bytes": 7075
+    },
+    {
+      "source_path": "claude-code-skills/paper-figure-to-pptx/scripts/helpers.py",
+      "sha256": "6e0acb0a9278425e15951e582b83db9d52de7fe6f0fbf3ab01979346e17f47bd",
+      "source_git_blob_sha": "755bf57286bffe46c45ec565354078601266421b",
+      "source_git_mode": "100644",
+      "bytes": 14469
+    },
+    {
+      "source_path": "claude-code-skills/paper-figure-to-pptx/scripts/module_template.py",
+      "sha256": "9d54503854b723e364d9ed725c0099712665d5e74a66422c141c173c3df8578c",
+      "source_git_blob_sha": "c49482bc2131b7119368b637b4932d343aee0c09",
+      "source_git_mode": "100644",
+      "bytes": 5496
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,117 @@
+{
+  "id": "crce-ux/paper-reading@e4c1fb42eef94c7dd5cd2174a6b715f61bfaacaa:SKILL.md",
+  "repository": "crce-ux/paper-reading",
+  "source_url": "https://github.com/crce-ux/paper-reading/blob/e4c1fb42eef94c7dd5cd2174a6b715f61bfaacaa/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "e4c1fb42eef94c7dd5cd2174a6b715f61bfaacaa",
+  "retrieved_at": "2026-11-04T16:00:58.672965+00:00",
+  "source_git_blob_sha": "a8afe46738af961d784b0ceafd532d3a8d38507c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-reading",
+  "description": "做读一篇文献并留下可复用笔记时用。单篇文献的日常精读——选什么读、读到什么程度、笔记怎么写、怎么回填成可复用的文献表。核心是「证据标签五态」（[Paper]/[External]/[Analysis]/[Hypothesis]/[User]）——把「原文说的」与「我推断的」在笔记里当场分开，从源头拦截「二手陈述当一手证据」。含三级阅读深度、定位方式三态（页码可靠/结构可靠/仅摘要）、笔记模板、15 列文献表回填与 P→A 段的搬运衔接。当用户说「精读」「读这篇」「这篇文献帮我看看」「文献笔记」「这篇讲了什么」「论文精读」「读文献」「文献表」，或拿到一篇 PDF/DOI/摘要要做结构化笔记时使用。即使用户只是丢一篇文献过来说「读一下」，只要要产出可复用的笔记，就应主动调用。与 literature-pipeline（A 段批量调研）互补：本 skill 管**单篇深读**，不替代它；与 nature-paper-card（16 模块卡）、nature-reader（中英对照）可配合，本 skill 管的是**本库的口径与回填**。",
+  "sha256": "e3f90235ce1577991b73656f5cde983ac0d2118b439dc8e863a97bba0e92b129",
+  "candidate_categories": [
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/crce-ux/paper-reading/e4c1fb42eef9/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "c2cbac08a1c981b102b8b437fc953107a3dd3b29cc91ac95c259c6c01077e550",
+      "source_git_blob_sha": "7c04966f16ed1157b7e8ad5048aee5d79e4a4f20",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "references/confirm-spec.json",
+      "sha256": "a1b82527f17013b2c3c40e1bec25c7624cfa30dfe3605f6565eaf15cf1a96a08",
+      "source_git_blob_sha": "7a690a40063501658f80308b989094b194d697fd",
+      "source_git_mode": "100644",
+      "bytes": 2383
+    },
+    {
+      "source_path": "references/examples.md",
+      "sha256": "0d5b47140de0682423b945243c936c285939bb39516fbbc4f2df3703bd3048dc",
+      "source_git_blob_sha": "ab94d5de25ca89bb904f6fcdbd657edb5731d3e1",
+      "source_git_mode": "100644",
+      "bytes": 5680
+    },
+    {
+      "source_path": "references/note-schema.md",
+      "sha256": "728a98df546334bc9adb56ca06d810c71e883f902d06cc039786611d26d751fe",
+      "source_git_blob_sha": "38357fc0564c7746d93e6f9d10062500413fdab6",
+      "source_git_mode": "100644",
+      "bytes": 5372
+    },
+    {
+      "source_path": "references/table-schema.md",
+      "sha256": "ea7fc41c9b22701632dde0fb1cc36acfb615b8859ce6475a09fa55ba79d3d18d",
+      "source_git_blob_sha": "4c65f6e7a4f5aa5c9ae313ec6601f44f785fa872",
+      "source_git_mode": "100644",
+      "bytes": 3898
+    },
+    {
+      "source_path": "scripts/README.md",
+      "sha256": "b40e6434614c4e95d584989ce252f22f3705149f65c42a3d70550ae989e7aa92",
+      "source_git_blob_sha": "6017436f812f040882755203e45d14117f7136d4",
+      "source_git_mode": "100644",
+      "bytes": 1241
+    },
+    {
+      "source_path": "scripts/build_daily_ref.py",
+      "sha256": "a9c65b3bf1978b236bea383c3a701b53424e58a17a94bdcd0f8f9cd95748c464",
+      "source_git_blob_sha": "561ad81ee6c398062a20bf7939994bdfea10321c",
+      "source_git_mode": "100644",
+      "bytes": 9403
+    },
+    {
+      "source_path": "scripts/check_note.py",
+      "sha256": "4809fed05bda584a5705c2b28432667db98f84fcb4c9dddcb594f8385a9d6444",
+      "source_git_blob_sha": "86124173bdfacf983ca0827842c2e6047795bfc1",
+      "source_git_mode": "100644",
+      "bytes": 9589
+    },
+    {
+      "source_path": "scripts/check_skill_structure.py",
+      "sha256": "eb9ad2f2151cc1d5c3a35a0278141b1e4f9a480d41c9402ff5640a555575f04e",
+      "source_git_blob_sha": "2df33c6907c2dd4ead1bacc5bf3c88d97f10104b",
+      "source_git_mode": "100644",
+      "bytes": 10284
+    },
+    {
+      "source_path": "scripts/confirm.py",
+      "sha256": "082fc5e3fb51781f32b90ef144bf8ce5695f3bc188a8f51fe049fbdde9c1d9d3",
+      "source_git_blob_sha": "318732048baafe7501845090cc450e80d2db1630",
+      "source_git_mode": "100644",
+      "bytes": 20715
+    },
+    {
+      "source_path": "scripts/selfcheck.py",
+      "sha256": "32463be55beab4c18ab4aac156a6d55b636f80bcfa1decb353293640235f34fd",
+      "source_git_blob_sha": "6626eb72c7a65fc8184dd086df45e29bf898e2aa",
+      "source_git_mode": "100644",
+      "bytes": 4845
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

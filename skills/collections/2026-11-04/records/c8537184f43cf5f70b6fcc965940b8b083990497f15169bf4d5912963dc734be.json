@@ -1,0 +1,63 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Data Analysis/baseline-extraction-for-clinical-trials/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Data Analysis/baseline-extraction-for-clinical-trials/SKILL.md",
+  "source_path": "scientific-skills/Data Analysis/baseline-extraction-for-clinical-trials/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:56:43.345433+00:00",
+  "source_git_blob_sha": "f7ecc384c33c40c0ca58e99d5e760c671df351dd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "baseline-extraction-for-clinical-trials",
+  "description": "Extracts clinical trial baseline data (study, region, participants, etc.) from article text or PMID. Checks PubMed for metadata; always falls back to LLM extraction for full details.",
+  "sha256": "2ffddc1c230c6d8d6055b82e7c71b1c0092fcf115ebe5f5d4b197dda8a4f781d",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Data Analysis/baseline-extraction-for-clinical-trials/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Data Analysis/baseline-extraction-for-clinical-trials/baseline-extraction-for-clinical-trials_audit_result_v1.json",
+      "sha256": "0d623e4f6b99d28d8c652dedf70da5095c3bee37ef31a6c0b39453c4c7769d5f",
+      "source_git_blob_sha": "53c84ea8af9af127442ddce7c28d3340cfdb7226",
+      "source_git_mode": "100644",
+      "bytes": 12413
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/baseline-extraction-for-clinical-trials/references/extraction_schema.md",
+      "sha256": "714622973b6261bf5333b4427e8e4a518817bd5823ff11b036f94ba2e019c0fd",
+      "source_git_blob_sha": "22f6c499cf1f071252cce55c8b660457311cbc48",
+      "source_git_mode": "100644",
+      "bytes": 1259
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/baseline-extraction-for-clinical-trials/scripts/extract_pdf.py",
+      "sha256": "41188bc91f78bf2335dd3463b4dc38ad2d57588ae3ee16a0efdea6f0cf5d8879",
+      "source_git_blob_sha": "dd240b40f1c40664cf1672f805f87e361d2b9230",
+      "source_git_mode": "100644",
+      "bytes": 2705
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

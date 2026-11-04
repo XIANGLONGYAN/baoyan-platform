@@ -1,0 +1,53 @@
+{
+  "id": "zhubowen-bot/Guncat-Work-for-pc@5636bca5e05d8ab94a66bf5f8e9894a01437c54a:resources/skills/academic-publishing/paper-reviewer/SKILL.md",
+  "repository": "zhubowen-bot/Guncat-Work-for-pc",
+  "source_url": "https://github.com/zhubowen-bot/Guncat-Work-for-pc/blob/5636bca5e05d8ab94a66bf5f8e9894a01437c54a/resources/skills/academic-publishing/paper-reviewer/SKILL.md",
+  "source_path": "resources/skills/academic-publishing/paper-reviewer/SKILL.md",
+  "source_commit": "5636bca5e05d8ab94a66bf5f8e9894a01437c54a",
+  "retrieved_at": "2026-11-04T18:31:15.974850+00:00",
+  "source_git_blob_sha": "229fae97cdca04ab574901cc85b816403684972a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-reviewer",
+  "description": "专业学术论文审稿 skill。以领域专家视角对学术论文（本地 PDF、arXiv ID/URL、粘贴文本）进行系统评审，自动识别论文学科与贡献类型并切换对应领域专家标准，输出顶会 OpenReview 风格（NeurIPS/ICLR/ICML）的标准 review 意见：Summary、Strengths、Weaknesses、Questions to Authors、Overall Score (1-10)、Confidence。输出语言跟随论文语言。触发场景包括：审论文、审稿、论文评审、review this paper、peer review、写评审意见、帮我看看这篇论文能不能中、rebuttal 前自查等。",
+  "sha256": "73e0a2f1d2f2f236d06720f0eb9faedcf2b20741a41ebd4e81051b760f3e8358",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zhubowen-bot/Guncat-Work-for-pc/5636bca5e05d/resources/skills/academic-publishing/paper-reviewer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "resources/skills/academic-publishing/paper-reviewer/references/review-criteria.md",
+      "sha256": "9ccdb658b93f06374697cd63c6e1ee0ad5cf0d94185b1ea46ccac4fd95cab378",
+      "source_git_blob_sha": "c88887cb467ddd8879e8802e5f7102f496552ed2",
+      "source_git_mode": "100644",
+      "bytes": 8256
+    },
+    {
+      "source_path": "resources/skills/academic-publishing/paper-reviewer/references/review-template.md",
+      "sha256": "8f0503f156480791126eb539034e32f526112d8e4ab6594c79884259592f9070",
+      "source_git_blob_sha": "e36be72025cf22cae81ba7084bd65980d9bd4bee",
+      "source_git_mode": "100644",
+      "bytes": 5139
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

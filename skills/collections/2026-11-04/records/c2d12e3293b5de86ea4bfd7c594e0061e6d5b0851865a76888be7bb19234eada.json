@@ -1,0 +1,81 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/media/transcribe/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/media/transcribe/SKILL.md",
+  "source_path": "cli-tool/components/skills/media/transcribe/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T17:22:42.175769+00:00",
+  "source_git_blob_sha": "b4fe34f5b4b27b26a16ced69823eabd6baf377bf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "transcribe",
+  "description": "Transcribe audio files to text with optional diarization and known-speaker hints. Use when a user asks to transcribe speech from audio/video, extract text from recordings, or label speakers in interviews or meetings.",
+  "sha256": "17e390da290b587da5081ff36897462b169ab6036cdda815a11a6cc08c183953",
+  "candidate_categories": [
+    "profile",
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "cli-tool/components/skills/media/transcribe/LICENSE.txt",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/media/transcribe/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/media/transcribe/LICENSE.txt",
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "source_git_blob_sha": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+      "source_git_mode": "100644",
+      "bytes": 10776
+    },
+    {
+      "source_path": "cli-tool/components/skills/media/transcribe/agents/openai.yaml",
+      "sha256": "fe7a20b9c03ce027e2f3023a4fd363c2d958ceeae1b7daaef77d1f6d055d97a4",
+      "source_git_blob_sha": "2f5909c7fff9a325a6c6501c694f2c5305f0c720",
+      "source_git_mode": "100644",
+      "bytes": 414
+    },
+    {
+      "source_path": "cli-tool/components/skills/media/transcribe/assets/transcribe-small.svg",
+      "sha256": "7d67890abf0f145a77f5fb87752bb6337b394fd4e26f5969c57d82d40e369a14",
+      "source_git_blob_sha": "f6d8d816dd77cd9e7aa92afbbd748399a62c0e5d",
+      "source_git_mode": "100644",
+      "bytes": 750
+    },
+    {
+      "source_path": "cli-tool/components/skills/media/transcribe/assets/transcribe.png",
+      "sha256": "0860df58af6b9e58f4445a81baca7bfd94029a447742ae9b9e896e7c5b748688",
+      "source_git_blob_sha": "2c15b2adc0e5beb656bffd181e1dfa2e1532e6bb",
+      "source_git_mode": "100644",
+      "bytes": 1288
+    },
+    {
+      "source_path": "cli-tool/components/skills/media/transcribe/references/api.md",
+      "sha256": "a2bf7e59d69aa127b176255c5c01afbafda4e3029b12b4413e75074233ffb36d",
+      "source_git_blob_sha": "5f3edae8d4be6379b0111cc351b22278edb89526",
+      "source_git_mode": "100644",
+      "bytes": 457
+    },
+    {
+      "source_path": "cli-tool/components/skills/media/transcribe/scripts/transcribe_diarize.py",
+      "sha256": "d623b1fed1491b7ca4b7b5b393089165e3581a83d90d5a57868241f1b2a5d951",
+      "source_git_blob_sha": "0fea33aaa1f4969ec7bf77a90d220236a47d81c6",
+      "source_git_mode": "100644",
+      "bytes": 8684
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

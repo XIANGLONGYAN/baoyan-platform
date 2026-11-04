@@ -1,0 +1,1349 @@
+{
+  "id": "AzenAnn/math-modeling-notes@08b5ff1f1ca336439192889baa59022e3715c898:skill/Modeling-Mastery/SKILL.md",
+  "repository": "AzenAnn/math-modeling-notes",
+  "source_url": "https://github.com/AzenAnn/math-modeling-notes/blob/08b5ff1f1ca336439192889baa59022e3715c898/skill/Modeling-Mastery/SKILL.md",
+  "source_path": "skill/Modeling-Mastery/SKILL.md",
+  "source_commit": "08b5ff1f1ca336439192889baa59022e3715c898",
+  "retrieved_at": "2026-11-04T15:55:13.943126+00:00",
+  "source_git_blob_sha": "e659803aa73ea9838e56dcf926a23d98979c4468",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "modeling-mastery",
+  "description": "解读数学建模竞赛论文，核验原文证据，精读回填 Paper IR，生成模型与算法卡、学习笔记和 Obsidian 知识库；支持独立数值样例复现、跨论文比较与检索。用户要求数模论文精读、整理、纠错、复现或批量建库时使用。",
+  "sha256": "7359204a8cec89bf6f11796a3579cac8e891862fc520fa30f1d4394018b62684",
+  "candidate_categories": [
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skill/Modeling-Mastery/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AzenAnn/math-modeling-notes/08b5ff1f1ca3/skill/Modeling-Mastery/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skill/Modeling-Mastery/.env.example",
+      "sha256": "00118e4a39e1faac6239295081983ab0ee1da72ba4ff5d1399db029a8b4c57cb",
+      "source_git_blob_sha": "9f6967d3f100b83f0306ea2850ba51f20c5c812c",
+      "source_git_mode": "100644",
+      "bytes": 2507
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/.gitignore",
+      "sha256": "d961ada2f67af4ce0960dcff65da64a529c6ba31c41a28661aef5bed0162dbb5",
+      "source_git_blob_sha": "1acda64244174db56d29051f74d33ba0bc44043b",
+      "source_git_mode": "100644",
+      "bytes": 136
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/CHANGELOG.md",
+      "sha256": "8636b0fd88039d50bf3f4c5813141b53adbc77e6e0f4528dac5ed6395a880c1e",
+      "source_git_blob_sha": "f5a822b832a45c73b7233ee19dab3250344479be",
+      "source_git_mode": "100644",
+      "bytes": 2374
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/CONTRIBUTING.md",
+      "sha256": "9900c6a7d317aaefc2ab829af339a9848095a6841f959f07632c1313a9a91a2f",
+      "source_git_blob_sha": "28d4ddd67e7ea67088ee18a64d0cfdccae84ecd6",
+      "source_git_mode": "100644",
+      "bytes": 475
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/LICENSE",
+      "sha256": "b5b3ef18f8e2c6a36eff4ceca1e9943b095397c4c20a4a0a759d074314b7ec01",
+      "source_git_blob_sha": "bc33f74df0f4f43e6ca8506678bc4b880ed21242",
+      "source_git_mode": "100644",
+      "bytes": 1095
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/MANIFEST.in",
+      "sha256": "c89eeb17f23b7c15ae55bb19a55ad3ce1783adcf938481097ea1c44156225ef0",
+      "source_git_blob_sha": "b38bce1f5d3ffa72a0a7ca9550f9bec14442d74c",
+      "source_git_mode": "100644",
+      "bytes": 248
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/Makefile",
+      "sha256": "48497eee3c7516a8672f45ffca48ef5ba5c9bbf7a35919f350bd4ecb6bb9595c",
+      "source_git_blob_sha": "82a96d9b8807561f1e1d3134935f9111dff45b73",
+      "source_git_mode": "100644",
+      "bytes": 699
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/README.md",
+      "sha256": "13b948d20baf6d3a2492b6e49698cdcc12e125a5f734aa4efaace0022d698faf",
+      "source_git_blob_sha": "1cc166f13c57d8190347045f81f273bd2167fb0f",
+      "source_git_mode": "100644",
+      "bytes": 13384
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/RELEASE_MANIFEST.json",
+      "sha256": "1bea0929541b0b193d177c7be71b2325ff6760efee756ab7f9bb9d5cd3276145",
+      "source_git_blob_sha": "f4ad25763f901abf6c280a23b63e59fdecfcfcc2",
+      "source_git_mode": "100644",
+      "bytes": 1290
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/benchmarks/source_cases.json",
+      "sha256": "623f74c5a5f0b8223541a827a2b6380a2edbe5eaa698192e0685242a7c10efb7",
+      "source_git_blob_sha": "67647bfd7cbb8130000c27606f0ac368f41fd98e",
+      "source_git_mode": "100644",
+      "bytes": 5829
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/architecture.md",
+      "sha256": "0329e252dec4a62e84f5d16673d2b27f1e5081b2220e293d9a2d852a61bc4382",
+      "source_git_blob_sha": "290b5131e8e5f20442ef41173fbb841fc191da80",
+      "source_git_mode": "100644",
+      "bytes": 5843
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/batch-ingestion.md",
+      "sha256": "62756e82fa2919c1622d370239529197bc6c5b5c02d20410dbd2cf0b5e28bfd2",
+      "source_git_blob_sha": "16f02ea3ee2c3814e78ac1f97894f8603c410b4c",
+      "source_git_mode": "100644",
+      "bytes": 1719
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/benchmark-report.json",
+      "sha256": "de7545476b404aa823773164a02ad6a07891ecf67064e3986064905385f6678f",
+      "source_git_blob_sha": "30f53290033bc6207803449cfb774b29f0aa08b7",
+      "source_git_mode": "100644",
+      "bytes": 3909
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/forward-test-report.md",
+      "sha256": "bc085c2232206b244bad3c5336acc4edc62ffcdd7e41e4e9e2bec035bc61d65d",
+      "source_git_blob_sha": "cc8e730f256fe045df0e209177c7eaacc3eac5ee",
+      "source_git_mode": "100644",
+      "bytes": 3152
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/ir-spec.md",
+      "sha256": "bcb3ba1375d68d7ac1e56f7b68d0ca08e81d75f18a6e7c47ced346810f6631d8",
+      "source_git_blob_sha": "d2c5ef44fed0a3819630b95112ebc6b3e993591d",
+      "source_git_mode": "100644",
+      "bytes": 3163
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/llm-providers.md",
+      "sha256": "1953afb35ae49f626a7003e0d1a8fc047e836790fd57438e7345107d0a26d7f0",
+      "source_git_blob_sha": "405b7c549d5a6663a388d90fae0faa88df779566",
+      "source_git_mode": "100644",
+      "bytes": 5746
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/native-skill-workflow.md",
+      "sha256": "9113f0a5611a84836d910b8add16933fe8779312a742c83961e35f5fb42eeede",
+      "source_git_blob_sha": "aec1591c69183fa2a6c9acc376e4d3e2a10df296",
+      "source_git_mode": "100644",
+      "bytes": 5988
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/obsidian-vault.md",
+      "sha256": "338eb301708524965da297b3a8e2f0ee54feb73f36b124ab72506d405c376003",
+      "source_git_blob_sha": "e6cbb468ffb2d223ad448a4749a21eee9edf056e",
+      "source_git_mode": "100644",
+      "bytes": 2295
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/package-smoke.json",
+      "sha256": "808b69851420e21f935cb6d1f6ca4f5c5b58526eb8b389226abc1a390e44069b",
+      "source_git_blob_sha": "fa925fbccb68245cf280bcba090050acffc39018",
+      "source_git_mode": "100644",
+      "bytes": 1084
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/paper-workspace.md",
+      "sha256": "80aa6b7609a422c65a80406be4f0f74c695dc9c56d5dfb6f1a428661a0dc6c55",
+      "source_git_blob_sha": "c1424e75ce687b5f9fc9c471b99d8b314e48ea4b",
+      "source_git_mode": "100644",
+      "bytes": 4204
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/security.md",
+      "sha256": "c6ba864ccd16c36b7703a85809fe6e6888034f54c8a3b8b1085b10980e63a2ed",
+      "source_git_blob_sha": "59e9038a6982b01c9a82fb5dc59476942c06cb00",
+      "source_git_mode": "100644",
+      "bytes": 1373
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/third_party.md",
+      "sha256": "b08e1b3e44f1d501e9b11c35edd8175263d333c1e2b115e4eaae7b85f890a081",
+      "source_git_blob_sha": "ce1bcb21cf61f2c5344188438393d568ffec32f9",
+      "source_git_mode": "100644",
+      "bytes": 750
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/docs/verification.md",
+      "sha256": "0950f71455fe128a22590f8c61ac66957ae9d34e3b841f6db3a484ef3b846139",
+      "source_git_blob_sha": "0aa4886a08600382a4ae06056fb2646cdece16d2",
+      "source_git_mode": "100644",
+      "bytes": 4428
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/README.md",
+      "sha256": "b3a50d1a105af85dcfe0a4c618104fc74ec935a5dfc71926104ed646d3f2bef9",
+      "source_git_blob_sha": "51992b20ddf3b0cd1bb7fc958d09b1f89db2fb33",
+      "source_git_mode": "100644",
+      "bytes": 746
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_code/topsis/matlab/implementation.m",
+      "sha256": "d70d2817551654e7c46d434481388c406d6193892668ac0f644381c363e37988",
+      "source_git_blob_sha": "0a59452cbebd07073de96cfdd72c5b32320dac59",
+      "source_git_mode": "100644",
+      "bytes": 1351
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_code/topsis/python/implementation.py",
+      "sha256": "a17aef70d713b56a0e169dc157faacd2afff19dd16cc7dc74c6bf00bf88ae970",
+      "source_git_blob_sha": "f0c7fb38d3ce1b19b1c62e7542c4112e1a790b03",
+      "source_git_mode": "100644",
+      "bytes": 2452
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_code/topsis/tests/test_implementation.py",
+      "sha256": "849a8dab2dbbfe9ff1e0a48d9786ef190679bf566a083265a77c2c7814507602",
+      "source_git_blob_sha": "8d57c2c5fb34e02316b081c87b85c7a29fe68125",
+      "source_git_mode": "100644",
+      "bytes": 849
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_paper/build_ir_report.json",
+      "sha256": "d04447c67f7deffb3a0e862a83921362110feaec6556a24359e955f4ce13ae6c",
+      "source_git_blob_sha": "29efbeeebf1d5839d5bf54976a857e50e7e51bdb",
+      "source_git_mode": "100644",
+      "bytes": 59
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_paper/figures/manifest.json",
+      "sha256": "7c06d6cd9ea2ed94b22243e2c9ffd70e3cfba1d8666579ab23acdcc24ab54f4a",
+      "source_git_blob_sha": "8f9c07d69c212c62b1c4be454fa824b0c8d9d13d",
+      "source_git_mode": "100644",
+      "bytes": 71
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_paper/normalization_report.json",
+      "sha256": "7cb5606376a1696f8ef81ae017eba0b69c437b7cb3ab01256ae21e23787bc4e7",
+      "source_git_blob_sha": "2d923ecc10816e9b2ede1496b18c2dca319d42a7",
+      "source_git_mode": "100644",
+      "bytes": 531
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_paper/normalized_paper.md",
+      "sha256": "9364bd30ee27cb145b1264ceb57003dad6d70ed1a15a996771f16f459ad31835",
+      "source_git_blob_sha": "6bac932fdda07d32d2949c3fb2395e2a17d6241f",
+      "source_git_mode": "100644",
+      "bytes": 2184
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_paper/page_map.json",
+      "sha256": "6151e90c984ecc73d410f3c396cbf2ecec518fe8b648c3156fe24f1890dab6d0",
+      "source_git_blob_sha": "421dde7f2a329bcc231160771981ea2db35d02d0",
+      "source_git_mode": "100644",
+      "bytes": 4854
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_paper/paper_ir.json",
+      "sha256": "566c84cc4ad93f35540f2a83496215e882860e2b74c661eeacdc2cadd5afa60b",
+      "source_git_blob_sha": "9460ef854f185238e131c95c1590619c108d6f57",
+      "source_git_mode": "100644",
+      "bytes": 20364
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_paper/paper_ir.raw.json",
+      "sha256": "566c84cc4ad93f35540f2a83496215e882860e2b74c661eeacdc2cadd5afa60b",
+      "source_git_blob_sha": "9460ef854f185238e131c95c1590619c108d6f57",
+      "source_git_mode": "100644",
+      "bytes": 20364
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_paper/paper_structure.json",
+      "sha256": "1e40b3b7819d2abe05e4923e351f3c9cff0d99d6175aec5a780f7c805c0a6466",
+      "source_git_blob_sha": "b5ba5aac698ba06051c789c5eb9ae40c3f5ce9b1",
+      "source_git_mode": "100644",
+      "bytes": 8267
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_paper/parse_manifest.json",
+      "sha256": "8c6113203b1ae83a3a4eeb2662ec6331ddf16a10f8410b7977f1088eff9aac05",
+      "source_git_blob_sha": "28d57219ec4dbce1c493a3abff5fffc689173aa6",
+      "source_git_mode": "100644",
+      "bytes": 343
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/examples/demo_paper/source_paper.md",
+      "sha256": "dd258dd6094dfadd89cb9bc3fb0b32573de2b356910fb0734f609c5226fe294e",
+      "source_git_blob_sha": "01ec8cb600d0026f40e0b05eddddfb16bee1199a",
+      "source_git_mode": "100644",
+      "bytes": 2038
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/__init__.py",
+      "sha256": "48a7db5c8ea9270ba896f05c620a7e4606b9f7746d3835cae92d0b2e8cbfff17",
+      "source_git_blob_sha": "971a1ec4f1d97d9d9904edb2a40a1fca5aec9eb6",
+      "source_git_mode": "100644",
+      "bytes": 169
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/__main__.py",
+      "sha256": "41df9ff33d90dafa6210fdb1e8f045b09ae900258357114a424f36d0c845987a",
+      "source_git_blob_sha": "d5cf0fd2444d4cda4053fa74dad3371556b886e5",
+      "source_git_mode": "100644",
+      "bytes": 59
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/benchmarks/source_cases.json",
+      "sha256": "623f74c5a5f0b8223541a827a2b6380a2edbe5eaa698192e0685242a7c10efb7",
+      "source_git_blob_sha": "67647bfd7cbb8130000c27606f0ac368f41fd98e",
+      "source_git_mode": "100644",
+      "bytes": 5829
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/evaluation/ahp.yaml",
+      "sha256": "64f8d8dc9537b0673a8835a4ec205ebd07050eab059b753df1eaea121f679217",
+      "source_git_blob_sha": "eea012705d42e2cf22306f0addc8323714ae0dd2",
+      "source_git_mode": "100644",
+      "bytes": 1038
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/evaluation/entropy-weight.yaml",
+      "sha256": "27783b697f2375f8ad0aef5378a90f952fcb898945b4a278b46f84ff0d0277e1",
+      "source_git_blob_sha": "425642cbe3b39df34a155075c3782bfa36aa8c55",
+      "source_git_mode": "100644",
+      "bytes": 1223
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/evaluation/topsis.yaml",
+      "sha256": "7ab055e948f23cddfe435345a778d2eb82e417defbe2873f5e1ef864681e5407",
+      "source_git_blob_sha": "44f7323009c6f97612b767e7888c2b0cb0b9d8ae",
+      "source_git_mode": "100644",
+      "bytes": 1615
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/graph/dijkstra.yaml",
+      "sha256": "0a406dd301ea9ddcdda62daf5b743aa185c2c0603b4625f197fbaf2ebfc4e0e1",
+      "source_git_blob_sha": "93a33788d311c2b9aa27b2c36e8269a22b54f3fc",
+      "source_git_mode": "100644",
+      "bytes": 939
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/graph/floyd-warshall.yaml",
+      "sha256": "653812330cb699a9221b6baf48ecd7f7f079b70be554f56440c67201eb5f8101",
+      "source_git_blob_sha": "a5b26feee9710c3efc39c7812c347e63162d99de",
+      "source_git_mode": "100644",
+      "bytes": 871
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/graph/shortest-path.yaml",
+      "sha256": "ff2122e60776cf81088cfef84d34d9e42e361d482917316b57b83b424750a384",
+      "source_git_blob_sha": "0d0f1f77e50957d0b9d302fcbb0fdf58f0e8ae9d",
+      "source_git_mode": "100644",
+      "bytes": 1403
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/model-selection/README.md",
+      "sha256": "35b2e0626d6ed0d5eec692ee1e33e1edb8735cc180f2d1250d1cc2751ff5420d",
+      "source_git_blob_sha": "22d8ef9402d851e4bb126dde76d0829666fd700f",
+      "source_git_mode": "100644",
+      "bytes": 409
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/model-selection/decision-matrix.yaml",
+      "sha256": "1107ff22210175f519e8d717d9d00787fb6db86ac6f514c83196b8f4211cb32c",
+      "source_git_blob_sha": "51d1a4c72606e4bad7d368598ed4ed764d9926ee",
+      "source_git_mode": "100644",
+      "bytes": 1404
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/optimization/genetic-algorithm.yaml",
+      "sha256": "1ff0d3c722fa0655209e470fd660b504477b8ed0b5891c6d5801fd81acd9dd4a",
+      "source_git_blob_sha": "46feedd098132d354e956f5df20b70a6b8990373",
+      "source_git_mode": "100644",
+      "bytes": 1474
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/optimization/linear-programming.yaml",
+      "sha256": "66545dfd4a6913b023b82a46635a9ee70f033c1be71267063d6974ed643f0168",
+      "source_git_blob_sha": "ebd1fbe2e6472d48dd8dc5ac9c91445e69213717",
+      "source_git_mode": "100644",
+      "bytes": 1432
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/optimization/particle-swarm.yaml",
+      "sha256": "ff921fd8cd51df2e49a0ceaf8d34bb983169a84379005a75cfc400c56ca570a5",
+      "source_git_blob_sha": "eee3be07e304a7555e1ad6b44d0eaab912572fb5",
+      "source_git_mode": "100644",
+      "bytes": 1355
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/optimization/simulated-annealing.yaml",
+      "sha256": "7cb9608096792105ddc318b3807e4187f94ca0203080b3cb0f45e75ad34e7f7e",
+      "source_git_blob_sha": "438b10885d4252ebcaa91d0f8d7ec3e1a2ca9503",
+      "source_git_mode": "100644",
+      "bytes": 1272
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/paper-workspace.md",
+      "sha256": "bfb29041697d78bab96feb2f30cb6542017ccfe9381368c185ea683822bbe92d",
+      "source_git_blob_sha": "dad1a6670293085ebf9f4515a44addde167bbfcf",
+      "source_git_mode": "100644",
+      "bytes": 2649
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/prediction/arima.yaml",
+      "sha256": "a3a2c27f4b77eabfd118f0d684462142466bf5369771697d8b50c960de4d8875",
+      "source_git_blob_sha": "590dfe85b3b2425a3bfc677a147fe74586492561",
+      "source_git_mode": "100644",
+      "bytes": 1194
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/prediction/grey-gm11.yaml",
+      "sha256": "838d0c38bcbd483595b35f3886cd578d30600f199ccb19f113d980051a01aae3",
+      "source_git_blob_sha": "2542bd347a3c915e37bce073ae746d178f36c265",
+      "source_git_mode": "100644",
+      "bytes": 1093
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/quality-and-curation.md",
+      "sha256": "6aef853e2a5740a612cb30f0f9cc85b6258d9e9d195406ff789df5f33d0fc13e",
+      "source_git_blob_sha": "533e01c793f71718a5eb659621e92c8bc2351c9f",
+      "source_git_mode": "100644",
+      "bytes": 4020
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/result-reproduction.md",
+      "sha256": "05cf59be8be7d0b74123215f29246048a0ff7043bae05012ca1b42cd43824647",
+      "source_git_blob_sha": "4012e2a0c0bec3c3e946dd5cd6ea7d3126717e04",
+      "source_git_mode": "100644",
+      "bytes": 2943
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/simulation/monte-carlo-algorithm.yaml",
+      "sha256": "3f606c800a2ee03f551a43897213334a23d96270bbb425c59d5e81937a77274d",
+      "source_git_blob_sha": "7c648035540d594d46546cea451e6c8d71625442",
+      "source_git_mode": "100644",
+      "bytes": 1213
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/simulation/monte-carlo.yaml",
+      "sha256": "54bfed30c7617cdca5b76b25b042867b5f747833906c792819acd4577bd6edb9",
+      "source_git_blob_sha": "55e4e268b0f5f0ce1292e99a05ef7f07184e6492",
+      "source_git_mode": "100644",
+      "bytes": 1180
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/statistics/hypothesis-testing.yaml",
+      "sha256": "776f66347155bb7ddb58740f6ad17c2d1cf522ea9ba6b35c64f99f72e56b002c",
+      "source_git_blob_sha": "b9b63cef4f523f39baa2484c32e24e8f0ccd0d57",
+      "source_git_mode": "100644",
+      "bytes": 1059
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/statistics/multiple-linear-regression.yaml",
+      "sha256": "a282263e105051ed06b8b473264bd4f85242ce50e9c3b632d47414b3812e9fbd",
+      "source_git_blob_sha": "784eb39d939165d09b43e4bdc4545522c0d7981a",
+      "source_git_mode": "100644",
+      "bytes": 982
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/taxonomy/model-categories.yaml",
+      "sha256": "75a97b3943ebc96168c76cabccccb352347ac4c140c5641d9a04f44e5366f1de",
+      "source_git_blob_sha": "5041deb646d01cbc5aec82687e77ad8067cc1d9b",
+      "source_git_mode": "100644",
+      "bytes": 1860
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/taxonomy/problem-types.yaml",
+      "sha256": "d42c621cdc5568ee171e50167fb8e0ebf7d4c297e39fb31f3273b8886c7d9915",
+      "source_git_blob_sha": "93be8daa99a21db219d6ff8791b87af20f6a713b",
+      "source_git_mode": "100644",
+      "bytes": 1596
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/references/taxonomy/provenance.md",
+      "sha256": "d58dd82e278a409060774217104945640d20c640e7005e707360e3b3b07e907b",
+      "source_git_blob_sha": "94b71c00a608c16914b3e9c319eb26d01c4812ba",
+      "source_git_mode": "100644",
+      "bytes": 672
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/schemas/algorithm.schema.json",
+      "sha256": "6b1a0946ef61eda2b5cda77503cf99a19b9c20cedd51e4b4020e4d00ae2c297c",
+      "source_git_blob_sha": "9655ee93781c71917bca069b71eaa39a0ce020a1",
+      "source_git_mode": "100644",
+      "bytes": 2966
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/schemas/case.schema.json",
+      "sha256": "0af300d9e10b9aa60ca3321f25235c5ad0d1efedaf82c49210420c7eac978d8b",
+      "source_git_blob_sha": "702816c63c2e9740e486e744d628b812600691b5",
+      "source_git_mode": "100644",
+      "bytes": 2411
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/schemas/code.schema.json",
+      "sha256": "1a35ee976d512551fa56a1197328e9b94af1f65be33749ea5cc858fe58a0cb4d",
+      "source_git_blob_sha": "c9e605e1294eb81ff0c5887c4fc9f85046a24f61",
+      "source_git_mode": "100644",
+      "bytes": 3947
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/schemas/evidence-chunk.schema.json",
+      "sha256": "8f95aa1bf66df6522fd6bf1d56b7e5e94b324af7de62595cbd78426a75e2f806",
+      "source_git_blob_sha": "c4b9f913254d17e4da4ba958a9b2488c928b0f46",
+      "source_git_mode": "100644",
+      "bytes": 944
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/schemas/model.schema.json",
+      "sha256": "cef381a7a7af613833688f116c780ce696010f9f62050884a9e3e27ab3389e72",
+      "source_git_blob_sha": "e1b791beb1de886db0430913913dc9b84bbf90fc",
+      "source_git_mode": "100644",
+      "bytes": 4896
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/schemas/paper.schema.json",
+      "sha256": "b075c5e473431edba8ee3ba80886c566d208edd6e899bd44079bed67248d44d1",
+      "source_git_blob_sha": "25f95b03843a333f2e9cfb5d65a0f852a0103dce",
+      "source_git_mode": "100644",
+      "bytes": 17841
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/schemas/reproduction-target.schema.json",
+      "sha256": "2bf7853c2f0bd0db9b7812769805ba3d0f3d883882583deccf6d8b35bf0afb1c",
+      "source_git_blob_sha": "1c995f09018e5966293f590199e4bf53c740205e",
+      "source_git_mode": "100644",
+      "bytes": 1999
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/skills/modeling-mastery/references/paper-workspace.md",
+      "sha256": "bfb29041697d78bab96feb2f30cb6542017ccfe9381368c185ea683822bbe92d",
+      "source_git_blob_sha": "dad1a6670293085ebf9f4515a44addde167bbfcf",
+      "source_git_mode": "100644",
+      "bytes": 2649
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/skills/modeling-mastery/references/quality-and-curation.md",
+      "sha256": "6aef853e2a5740a612cb30f0f9cc85b6258d9e9d195406ff789df5f33d0fc13e",
+      "source_git_blob_sha": "533e01c793f71718a5eb659621e92c8bc2351c9f",
+      "source_git_mode": "100644",
+      "bytes": 4020
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/skills/modeling-mastery/references/result-reproduction.md",
+      "sha256": "05cf59be8be7d0b74123215f29246048a0ff7043bae05012ca1b42cd43824647",
+      "source_git_blob_sha": "4012e2a0c0bec3c3e946dd5cd6ea7d3126717e04",
+      "source_git_mode": "100644",
+      "bytes": 2943
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/templates/algorithm.md",
+      "sha256": "1124378f281ff7812f77733a11aaee0e46f85e4c07349840e0949965b0285161",
+      "source_git_blob_sha": "3c5f43b49648471f1b497b757fdb201ece8c19c0",
+      "source_git_mode": "100644",
+      "bytes": 2071
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/templates/case.md",
+      "sha256": "0168d992ef5c90fe2bbb5804e75cd71999de4465633bc2c3a4f3382ef2c202bf",
+      "source_git_blob_sha": "299f10f5a0502a17b486515c5aa6838dba207f5c",
+      "source_git_mode": "100644",
+      "bytes": 1602
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/templates/code.md",
+      "sha256": "08c65346d92db53acdbbd4a7fe1fa3481190b42dccd34208bf463d6c174a494b",
+      "source_git_blob_sha": "d78289c331fff0b8e537ce6a3cbc05aaac9109d0",
+      "source_git_mode": "100644",
+      "bytes": 1509
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/templates/home.md",
+      "sha256": "9c2576da1f8b91de7d946515623494c166240d73960bce30198e32cea5c90199",
+      "source_git_blob_sha": "7862b78a9190525e5da4417b785e24cd98790587",
+      "source_git_mode": "100644",
+      "bytes": 1314
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/templates/model.md",
+      "sha256": "d2446bac0dec3f5aa6681a57433af6f541c5b6ef7cadecfbcfcc0a94c2fea2a3",
+      "source_git_blob_sha": "fbc1ffa5d65f537b5e394fc295d57619885b3504",
+      "source_git_mode": "100644",
+      "bytes": 3390
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/assets/templates/paper.md",
+      "sha256": "1d6aca87d647f1c105718c20dabefd5c34e529d334d9be2ab8854a0e0a1a3cd4",
+      "source_git_blob_sha": "88b6e6876af96246d95713340de00dd755824085",
+      "source_git_mode": "100644",
+      "bytes": 5866
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/batch.py",
+      "sha256": "94968c6cd52f8450c21eb4ad39e2492a7f1215d4198354c35beb3f3ff7d2a11c",
+      "source_git_blob_sha": "ef9035ff5dcb81eb548d82a43f66e4b8b5235e10",
+      "source_git_mode": "100644",
+      "bytes": 6604
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/benchmark.py",
+      "sha256": "ec05d67ecd6dc3f8086e29e0128833c9f8efb6e6ebc861a5ac76cac1a1be97f4",
+      "source_git_blob_sha": "749494310f3bf07fa54e4e8c6a0a44c211d4ea0f",
+      "source_git_mode": "100644",
+      "bytes": 1231
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/checkpoints.py",
+      "sha256": "0eea02fb512794717a98dfd2e1e7b9237b6a9a955e0d7a8600a9b68d15398bf2",
+      "source_git_blob_sha": "c5f9c28e551c987838889a095d78fb18a78d456d",
+      "source_git_mode": "100644",
+      "bytes": 3390
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/cli.py",
+      "sha256": "deb534bec06eefb48bfcb68e538f707cfbd905c73d7de18174104d9cc699977b",
+      "source_git_blob_sha": "de50e221a31701f6ae70cd0f3212d68d7145ea32",
+      "source_git_mode": "100644",
+      "bytes": 20257
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/code_validation.py",
+      "sha256": "cd0fc84197c1dadab4c01a79ec110698058821d17c10551cdbcd5272796a236c",
+      "source_git_blob_sha": "4f9e11db7f67b21b185eeab29c9ec5946e01ab21",
+      "source_git_mode": "100644",
+      "bytes": 7120
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/codegen.py",
+      "sha256": "4d4e4aee116accabf75cf1c175e6da8d3507c23a80b11ab6cde231f34c8e402b",
+      "source_git_blob_sha": "8964cb0fb5d1b952cc6c4484278e0e93936deb0b",
+      "source_git_mode": "100644",
+      "bytes": 15410
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/comparison.py",
+      "sha256": "b6af86272e43da8ee1e4a8a9108b115239a7c8ddd05bea5793ed536487c2008b",
+      "source_git_blob_sha": "a8dc8aaaec5022793ab2c60c0129b560b8e72d34",
+      "source_git_mode": "100644",
+      "bytes": 1932
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/config.py",
+      "sha256": "91a1f53715005a764474d60546095fd0b46839007b29976fbbe028ff13088123",
+      "source_git_blob_sha": "c4061c29d66c260bc71aa29090b9b897b0dbae1f",
+      "source_git_mode": "100644",
+      "bytes": 4269
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/constants.py",
+      "sha256": "438d6ab27dd4501cc7e99224f6fde1df90095f1dfff97589e43015655f3b9908",
+      "source_git_blob_sha": "9282d34ee1cea39dad5f887e84440e1ff8108749",
+      "source_git_mode": "100644",
+      "bytes": 792
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/dedup.py",
+      "sha256": "56529beacd9f1cae144680e84e2a5e54192d7fcc22324b97902860ea57ec9ff4",
+      "source_git_blob_sha": "62eb7bb725af5e9272c1ea64b9458c3c26bb353d",
+      "source_git_mode": "100644",
+      "bytes": 2577
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/doctor.py",
+      "sha256": "e149ee5a0c3063f1e8423055f822166ed49f50d520c0167c939525f2adbb54f7",
+      "source_git_blob_sha": "500594dcfb5bceb60cf210222a07bc811d131b16",
+      "source_git_mode": "100644",
+      "bytes": 3540
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/document.py",
+      "sha256": "44107156e97337082540f01fe6f52f2f2c6f8d7bbf4e82ac63c52ad184ec1e38",
+      "source_git_blob_sha": "d6547b6080ecf7184ed4ede89bd5d971e2441915",
+      "source_git_mode": "100644",
+      "bytes": 25291
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/errors.py",
+      "sha256": "82fd62f49957acb4addb25289a13ca5e73f81a051fe39d5f515438a990d269e2",
+      "source_git_blob_sha": "edf13514a464bd4046bb1b29b060b6db669ce991",
+      "source_git_mode": "100644",
+      "bytes": 958
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/evidence.py",
+      "sha256": "a77fb485282fbf54d0eeda79968657cd06cbf333ba83018acbee0209cbf03320",
+      "source_git_blob_sha": "aeb17bb61cbbf72ecbee6394da6d2e5b02b250c8",
+      "source_git_mode": "100644",
+      "bytes": 11181
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/frontmatter.py",
+      "sha256": "48711417ede6b34426bb73c3090636817ff4a43ae3913d01fc8d6621b1e0f5da",
+      "source_git_blob_sha": "f840860b6ef6857c456b6f1576a8834dc1c54bd6",
+      "source_git_mode": "100644",
+      "bytes": 1401
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/indexer.py",
+      "sha256": "2b2ab669b0464b31c4c0a8769ba1cec4ebb19b63bf521d4f86daff647ed918f3",
+      "source_git_blob_sha": "69b4186fbeceec55950f3ee80aaae88d916900a1",
+      "source_git_mode": "100644",
+      "bytes": 6233
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/io_utils.py",
+      "sha256": "1adca0a9548653752eb3f0997148c9d1bd4cb12c5f9188c172e733900c810700",
+      "source_git_blob_sha": "a8fcc6d1aa7442c3832fff1b2b3b8534220c8be3",
+      "source_git_mode": "100644",
+      "bytes": 4076
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/ir_builder.py",
+      "sha256": "5186ccc6a2444a71714c0943720f7679c2f8ecdf57c3c232ddefebdc30e4505c",
+      "source_git_blob_sha": "458691eb4d7ac9a549a4969d7001b0039df4390a",
+      "source_git_mode": "100644",
+      "bytes": 47763
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/llm.py",
+      "sha256": "7703e26edb95346e28dbec3a9c1f7b1d614a208c698433a4bd304430dbff6417",
+      "source_git_blob_sha": "726df2af267ed9c46a07b420fd3e1954498e8822",
+      "source_git_mode": "100644",
+      "bytes": 21626
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/logging_utils.py",
+      "sha256": "b615e57c18d62e3b1c741d981747cfbf68382de9d3cced38d741f60f3c483410",
+      "source_git_blob_sha": "d9bd7d3c2ddc915d6f5c82526abc7e63b805a8f7",
+      "source_git_mode": "100644",
+      "bytes": 381
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/normalizer.py",
+      "sha256": "751adaca3dee090977b3b85b4529aeb908b2005432a38909c7f22bccc12b65f1",
+      "source_git_blob_sha": "61cd78f384469a8d5f113c1e7038cca0780b4e12",
+      "source_git_mode": "100644",
+      "bytes": 13901
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/paper_workspace.py",
+      "sha256": "eb8e1844464763863058b4b62f1a6fea63f3f00d76fa40b8c2b53727ea7d78f4",
+      "source_git_blob_sha": "82b36122e1e3a0d0c67f1527612645e4dc267a78",
+      "source_git_mode": "100644",
+      "bytes": 5070
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/pipeline.py",
+      "sha256": "eadd2ecece3f8017515f89c086b0863d6100c84eb71438645ef11ccd8a0f5eef",
+      "source_git_blob_sha": "71b7e3687f954d61ad34d047df964b70654c37ac",
+      "source_git_mode": "100644",
+      "bytes": 8813
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/prompts.py",
+      "sha256": "b830eda29257d812b591b3a782543ea952ff7021f28b0b45a141b19706c03b89",
+      "source_git_blob_sha": "633b8668623f0b2cf96344fd52f23b7c20a60822",
+      "source_git_mode": "100644",
+      "bytes": 6314
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/provenance.py",
+      "sha256": "f3f3b7a7acf721a11a14733553b07599b8565c7e2627de6c066e123f886d466a",
+      "source_git_blob_sha": "95744c3f9a5badf957792162c7f472b3e89e205e",
+      "source_git_mode": "100644",
+      "bytes": 722
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/quality.py",
+      "sha256": "efb0a37a094991308d9684381bf9454b6b9cdf8645368da039c5906fbde7dbdf",
+      "source_git_blob_sha": "3eba7efa9553cfab95823908364e74ec560347ab",
+      "source_git_mode": "100644",
+      "bytes": 12779
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/render.py",
+      "sha256": "0aff248fca48d3261efdad7c21f9519db82bfb3c9bba063d76783322056d318e",
+      "source_git_blob_sha": "bb6cd6121f394665c89f5c0a52d03c2af760f573",
+      "source_git_mode": "100644",
+      "bytes": 1813
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/reproduction.py",
+      "sha256": "4852ae92b468defcaff862d83e4839e52ebe7c371b4a0c422d074c5043097854",
+      "source_git_blob_sha": "0aea24bafb133eb404379c3dbea380288d6c9161",
+      "source_git_mode": "100644",
+      "bytes": 6635
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/retriever.py",
+      "sha256": "a1e3850b29d0f8989fd095abb8322295ba7c821bfcc146258160dacd3916ef6c",
+      "source_git_blob_sha": "c34f8cee4424521f9518571f078c7350b6c25991",
+      "source_git_mode": "100644",
+      "bytes": 4747
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/revisions.py",
+      "sha256": "30e202fd7727fc4d739bcec8c15c51c66071de624ac49d92d7cb7524ac743e94",
+      "source_git_blob_sha": "5287fdb716528c0ce86231c72083c5391d2a9268",
+      "source_git_mode": "100644",
+      "bytes": 4294
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/runner.py",
+      "sha256": "0c2e55418c9d4912ef4bf20a8ef0473bee8ea23333dbe32b52fa55a57ba1f5d4",
+      "source_git_blob_sha": "a2c62a11877643c3503d7959895ed4392ab4f166",
+      "source_git_mode": "100644",
+      "bytes": 6241
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/schema_utils.py",
+      "sha256": "b2a33b93bd5c7c07fd91d21710c2fd75fab38f886f263a60fc9a6e0fbee4af9b",
+      "source_git_blob_sha": "a2d2a6ab4f62c424947edb8e161a9e5e84d10586",
+      "source_git_mode": "100644",
+      "bytes": 3257
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/skill_installer.py",
+      "sha256": "448455a9a55c83701aa014f85e6fcf95799cac18bdfa2f342651d0cadc15c993",
+      "source_git_blob_sha": "57c810b600edf0330dfab1423b40002398deec00",
+      "source_git_mode": "100644",
+      "bytes": 4793
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/structured_output.py",
+      "sha256": "047ecae22d1a27309428fafd862096d07de99b5bf27f430f85bbbd8618f2dea5",
+      "source_git_blob_sha": "8f617831719aedb8924a2b13796007d1b745f150",
+      "source_git_mode": "100644",
+      "bytes": 18751
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/modeling_mastery/vault.py",
+      "sha256": "a25d56bd399d6a941ffd9126bfec4c4bb4879ab802be6b59bbdbe40b5019a5a8",
+      "source_git_blob_sha": "9e364bc4e3266ed284b0250ce50d4e67f53e2bfb",
+      "source_git_mode": "100644",
+      "bytes": 19214
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/pyproject.toml",
+      "sha256": "6d51bc461e506108b02c7479fcf153d2e15826d10a9084c8d39b3e15396f40ff",
+      "source_git_blob_sha": "a6f70e8f2496ae2085e0129943192f59b1a4ebc4",
+      "source_git_mode": "100644",
+      "bytes": 1801
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/evaluation/ahp.yaml",
+      "sha256": "64f8d8dc9537b0673a8835a4ec205ebd07050eab059b753df1eaea121f679217",
+      "source_git_blob_sha": "eea012705d42e2cf22306f0addc8323714ae0dd2",
+      "source_git_mode": "100644",
+      "bytes": 1038
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/evaluation/entropy-weight.yaml",
+      "sha256": "27783b697f2375f8ad0aef5378a90f952fcb898945b4a278b46f84ff0d0277e1",
+      "source_git_blob_sha": "425642cbe3b39df34a155075c3782bfa36aa8c55",
+      "source_git_mode": "100644",
+      "bytes": 1223
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/evaluation/topsis.yaml",
+      "sha256": "7ab055e948f23cddfe435345a778d2eb82e417defbe2873f5e1ef864681e5407",
+      "source_git_blob_sha": "44f7323009c6f97612b767e7888c2b0cb0b9d8ae",
+      "source_git_mode": "100644",
+      "bytes": 1615
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/graph/dijkstra.yaml",
+      "sha256": "0a406dd301ea9ddcdda62daf5b743aa185c2c0603b4625f197fbaf2ebfc4e0e1",
+      "source_git_blob_sha": "93a33788d311c2b9aa27b2c36e8269a22b54f3fc",
+      "source_git_mode": "100644",
+      "bytes": 939
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/graph/floyd-warshall.yaml",
+      "sha256": "653812330cb699a9221b6baf48ecd7f7f079b70be554f56440c67201eb5f8101",
+      "source_git_blob_sha": "a5b26feee9710c3efc39c7812c347e63162d99de",
+      "source_git_mode": "100644",
+      "bytes": 871
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/graph/shortest-path.yaml",
+      "sha256": "ff2122e60776cf81088cfef84d34d9e42e361d482917316b57b83b424750a384",
+      "source_git_blob_sha": "0d0f1f77e50957d0b9d302fcbb0fdf58f0e8ae9d",
+      "source_git_mode": "100644",
+      "bytes": 1403
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/model-selection/README.md",
+      "sha256": "35b2e0626d6ed0d5eec692ee1e33e1edb8735cc180f2d1250d1cc2751ff5420d",
+      "source_git_blob_sha": "22d8ef9402d851e4bb126dde76d0829666fd700f",
+      "source_git_mode": "100644",
+      "bytes": 409
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/model-selection/decision-matrix.yaml",
+      "sha256": "1107ff22210175f519e8d717d9d00787fb6db86ac6f514c83196b8f4211cb32c",
+      "source_git_blob_sha": "51d1a4c72606e4bad7d368598ed4ed764d9926ee",
+      "source_git_mode": "100644",
+      "bytes": 1404
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/optimization/genetic-algorithm.yaml",
+      "sha256": "1ff0d3c722fa0655209e470fd660b504477b8ed0b5891c6d5801fd81acd9dd4a",
+      "source_git_blob_sha": "46feedd098132d354e956f5df20b70a6b8990373",
+      "source_git_mode": "100644",
+      "bytes": 1474
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/optimization/linear-programming.yaml",
+      "sha256": "66545dfd4a6913b023b82a46635a9ee70f033c1be71267063d6974ed643f0168",
+      "source_git_blob_sha": "ebd1fbe2e6472d48dd8dc5ac9c91445e69213717",
+      "source_git_mode": "100644",
+      "bytes": 1432
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/optimization/particle-swarm.yaml",
+      "sha256": "ff921fd8cd51df2e49a0ceaf8d34bb983169a84379005a75cfc400c56ca570a5",
+      "source_git_blob_sha": "eee3be07e304a7555e1ad6b44d0eaab912572fb5",
+      "source_git_mode": "100644",
+      "bytes": 1355
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/optimization/simulated-annealing.yaml",
+      "sha256": "7cb9608096792105ddc318b3807e4187f94ca0203080b3cb0f45e75ad34e7f7e",
+      "source_git_blob_sha": "438b10885d4252ebcaa91d0f8d7ec3e1a2ca9503",
+      "source_git_mode": "100644",
+      "bytes": 1272
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/paper-workspace.md",
+      "sha256": "bfb29041697d78bab96feb2f30cb6542017ccfe9381368c185ea683822bbe92d",
+      "source_git_blob_sha": "dad1a6670293085ebf9f4515a44addde167bbfcf",
+      "source_git_mode": "100644",
+      "bytes": 2649
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/prediction/arima.yaml",
+      "sha256": "a3a2c27f4b77eabfd118f0d684462142466bf5369771697d8b50c960de4d8875",
+      "source_git_blob_sha": "590dfe85b3b2425a3bfc677a147fe74586492561",
+      "source_git_mode": "100644",
+      "bytes": 1194
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/prediction/grey-gm11.yaml",
+      "sha256": "838d0c38bcbd483595b35f3886cd578d30600f199ccb19f113d980051a01aae3",
+      "source_git_blob_sha": "2542bd347a3c915e37bce073ae746d178f36c265",
+      "source_git_mode": "100644",
+      "bytes": 1093
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/quality-and-curation.md",
+      "sha256": "6aef853e2a5740a612cb30f0f9cc85b6258d9e9d195406ff789df5f33d0fc13e",
+      "source_git_blob_sha": "533e01c793f71718a5eb659621e92c8bc2351c9f",
+      "source_git_mode": "100644",
+      "bytes": 4020
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/result-reproduction.md",
+      "sha256": "05cf59be8be7d0b74123215f29246048a0ff7043bae05012ca1b42cd43824647",
+      "source_git_blob_sha": "4012e2a0c0bec3c3e946dd5cd6ea7d3126717e04",
+      "source_git_mode": "100644",
+      "bytes": 2943
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/simulation/monte-carlo-algorithm.yaml",
+      "sha256": "3f606c800a2ee03f551a43897213334a23d96270bbb425c59d5e81937a77274d",
+      "source_git_blob_sha": "7c648035540d594d46546cea451e6c8d71625442",
+      "source_git_mode": "100644",
+      "bytes": 1213
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/simulation/monte-carlo.yaml",
+      "sha256": "54bfed30c7617cdca5b76b25b042867b5f747833906c792819acd4577bd6edb9",
+      "source_git_blob_sha": "55e4e268b0f5f0ce1292e99a05ef7f07184e6492",
+      "source_git_mode": "100644",
+      "bytes": 1180
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/statistics/hypothesis-testing.yaml",
+      "sha256": "776f66347155bb7ddb58740f6ad17c2d1cf522ea9ba6b35c64f99f72e56b002c",
+      "source_git_blob_sha": "b9b63cef4f523f39baa2484c32e24e8f0ccd0d57",
+      "source_git_mode": "100644",
+      "bytes": 1059
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/statistics/multiple-linear-regression.yaml",
+      "sha256": "a282263e105051ed06b8b473264bd4f85242ce50e9c3b632d47414b3812e9fbd",
+      "source_git_blob_sha": "784eb39d939165d09b43e4bdc4545522c0d7981a",
+      "source_git_mode": "100644",
+      "bytes": 982
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/taxonomy/model-categories.yaml",
+      "sha256": "75a97b3943ebc96168c76cabccccb352347ac4c140c5641d9a04f44e5366f1de",
+      "source_git_blob_sha": "5041deb646d01cbc5aec82687e77ad8067cc1d9b",
+      "source_git_mode": "100644",
+      "bytes": 1860
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/taxonomy/problem-types.yaml",
+      "sha256": "d42c621cdc5568ee171e50167fb8e0ebf7d4c297e39fb31f3273b8886c7d9915",
+      "source_git_blob_sha": "93be8daa99a21db219d6ff8791b87af20f6a713b",
+      "source_git_mode": "100644",
+      "bytes": 1596
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/references/taxonomy/provenance.md",
+      "sha256": "d58dd82e278a409060774217104945640d20c640e7005e707360e3b3b07e907b",
+      "source_git_blob_sha": "94b71c00a608c16914b3e9c319eb26d01c4812ba",
+      "source_git_mode": "100644",
+      "bytes": 672
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/requirements-optional.txt",
+      "sha256": "ee90a66693e9f5446f1e62c417e9880fb2cc8123cee7db42ef2a620eb20f873b",
+      "source_git_blob_sha": "bbd9fa53d426d1cb02afa6e9717488b2734c6044",
+      "source_git_mode": "100644",
+      "bytes": 250
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/requirements.txt",
+      "sha256": "e922328d4070e507f630bf2d8043e3be4ceb69968045b22256d761639fb76220",
+      "source_git_blob_sha": "94a9e2d52c15fa35d40a5be7e512fc29fd2b78eb",
+      "source_git_mode": "100644",
+      "bytes": 92
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/schemas/algorithm.schema.json",
+      "sha256": "6b1a0946ef61eda2b5cda77503cf99a19b9c20cedd51e4b4020e4d00ae2c297c",
+      "source_git_blob_sha": "9655ee93781c71917bca069b71eaa39a0ce020a1",
+      "source_git_mode": "100644",
+      "bytes": 2966
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/schemas/case.schema.json",
+      "sha256": "0af300d9e10b9aa60ca3321f25235c5ad0d1efedaf82c49210420c7eac978d8b",
+      "source_git_blob_sha": "702816c63c2e9740e486e744d628b812600691b5",
+      "source_git_mode": "100644",
+      "bytes": 2411
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/schemas/code.schema.json",
+      "sha256": "1a35ee976d512551fa56a1197328e9b94af1f65be33749ea5cc858fe58a0cb4d",
+      "source_git_blob_sha": "c9e605e1294eb81ff0c5887c4fc9f85046a24f61",
+      "source_git_mode": "100644",
+      "bytes": 3947
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/schemas/evidence-chunk.schema.json",
+      "sha256": "8f95aa1bf66df6522fd6bf1d56b7e5e94b324af7de62595cbd78426a75e2f806",
+      "source_git_blob_sha": "c4b9f913254d17e4da4ba958a9b2488c928b0f46",
+      "source_git_mode": "100644",
+      "bytes": 944
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/schemas/model.schema.json",
+      "sha256": "cef381a7a7af613833688f116c780ce696010f9f62050884a9e3e27ab3389e72",
+      "source_git_blob_sha": "e1b791beb1de886db0430913913dc9b84bbf90fc",
+      "source_git_mode": "100644",
+      "bytes": 4896
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/schemas/paper.schema.json",
+      "sha256": "b075c5e473431edba8ee3ba80886c566d208edd6e899bd44079bed67248d44d1",
+      "source_git_blob_sha": "25f95b03843a333f2e9cfb5d65a0f852a0103dce",
+      "source_git_mode": "100644",
+      "bytes": 17841
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/schemas/reproduction-target.schema.json",
+      "sha256": "2bf7853c2f0bd0db9b7812769805ba3d0f3d883882583deccf6d8b35bf0afb1c",
+      "source_git_blob_sha": "1c995f09018e5966293f590199e4bf53c740205e",
+      "source_git_mode": "100644",
+      "bytes": 1999
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/_bootstrap.py",
+      "sha256": "2cebf8cf9eaf35d3d27ccb7a97e0452703a1783ae7e0f88c62d2442cfa59bdfc",
+      "source_git_blob_sha": "7f729caa71aab0f7630efc6d2c720d1a81c99e96",
+      "source_git_mode": "100644",
+      "bytes": 204
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/batch_pipeline.py",
+      "sha256": "d21c1eb93482f800e8de728eec0102f5b0ba1237a1ebaeb9f8b602225aed21aa",
+      "source_git_blob_sha": "4db058951385000947582cbeb4d542547efbf86c",
+      "source_git_mode": "100644",
+      "bytes": 1948
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/build_index.py",
+      "sha256": "94a13fc663ff50b51a1af34d5bee50132a54dec4bc78681846641ee94b51abeb",
+      "source_git_blob_sha": "9143be1dd210cbbf948ec4be38cb3e20b5f33b23",
+      "source_git_mode": "100644",
+      "bytes": 496
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/build_ir.py",
+      "sha256": "b9f76b3c3b8cf0c08d5a3c131c3bd75706a5be26e6ec663bf863effc05a2bd83",
+      "source_git_blob_sha": "ee4e23267d389f22bbccf63c6ded983fa4c03721",
+      "source_git_mode": "100644",
+      "bytes": 1526
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/deduplicate.py",
+      "sha256": "1d00bc5018cf5d5c8fc50e74e4d1ca262ff5eefd90ff53fcdbe9364dbc3b17ba",
+      "source_git_blob_sha": "89b64f8d6b8666ce62d892596e62ebcacd75265c",
+      "source_git_mode": "100644",
+      "bytes": 605
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/init_paper_workspace.py",
+      "sha256": "c94e3f3916fb867d1774f2eb532e4b6fbbd8a594e92adeec3f3ffefe189cb7b3",
+      "source_git_blob_sha": "12d4aa3674723b0cd187a4656e6b39cb34b763c5",
+      "source_git_mode": "100644",
+      "bytes": 670
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/install_skills.py",
+      "sha256": "e66bc1009ca600ad754d57e75f35697d26b4f1313cd37d8b25273d638415a662",
+      "source_git_blob_sha": "292c2cdf2f5d12babfa9aa4b9a23379f61ae50d1",
+      "source_git_mode": "100644",
+      "bytes": 1320
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/normalize_model.py",
+      "sha256": "c29fe434834e66ea7d4745298e4d1e1b26e6575a8112b1e24ecc3b543fe63398",
+      "source_git_blob_sha": "b67bafce1e85a096f1c484df23b64b9c772f7657",
+      "source_git_mode": "100644",
+      "bytes": 1142
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/parse_pdf.py",
+      "sha256": "0b17b3ede97f3c79e442d216bd6e912ca1cd8c40e2c55ab644208c029669bcc1",
+      "source_git_blob_sha": "75b49e925c28467183fed271f054b78db05fa91d",
+      "source_git_mode": "100644",
+      "bytes": 1210
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/reproduce_code.py",
+      "sha256": "5ab467c8dd1cb49ed02e848c7ddca2890c62e974755272f42d4e7fd90996f384",
+      "source_git_blob_sha": "e852db619f0d9e67e69225adaaaad48d966e7146",
+      "source_git_mode": "100644",
+      "bytes": 1827
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/retrieve_models.py",
+      "sha256": "d5e70cad70be951b5d76352c6ec26fc83bfcc0196003435d6f3626866aa90e77",
+      "source_git_blob_sha": "cc43ddd660148439ac2b9b4878346fabbc2e1c53",
+      "source_git_mode": "100644",
+      "bytes": 890
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/run_code.py",
+      "sha256": "5afd946900af3f688455819d638c51a5ccacbfd01e8b91cb463c23bbcb22bb43",
+      "source_git_blob_sha": "3ccd83b85bfacc23e2590e4b0c8036cf4955f549",
+      "source_git_mode": "100644",
+      "bytes": 1261
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/run_pipeline.py",
+      "sha256": "2410b602a9d6ee7074ad313098eb04d80d0c08db4706dac931b7af91556e934e",
+      "source_git_blob_sha": "7916ce409e14405c3ff27a7c39ce2524381b6e5f",
+      "source_git_mode": "100644",
+      "bytes": 2656
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/sync_package_assets.py",
+      "sha256": "6025578827b21698d74612fe051fd287bebec5351d90f5c25446de0eaf735eaf",
+      "source_git_blob_sha": "ffde5758ef0084af2889d5f8452ffbd9c03d60bb",
+      "source_git_mode": "100644",
+      "bytes": 1050
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/validate_code.py",
+      "sha256": "ead513e8cb68609244e028005076c7be7e044fe9ff2d37370c83941ca249712a",
+      "source_git_blob_sha": "6f2e4ceab15ddc107c4dde911536b5e34e97e61c",
+      "source_git_mode": "100644",
+      "bytes": 593
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/validate_ir.py",
+      "sha256": "c53acae7e37d4d9943df10297df50ad9060823f57ac72dc98c396339ce5ec65b",
+      "source_git_blob_sha": "ba987432bbcefec4f5809d916b8eb879f5b3ece0",
+      "source_git_mode": "100644",
+      "bytes": 596
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/scripts/write_obsidian.py",
+      "sha256": "f390860f6da06bba707a93b98c4cde563074541f68487fb03985f26fc09b1775",
+      "source_git_blob_sha": "a2d161cd7e588a78ee3ae14635eb63df40f5ece5",
+      "source_git_mode": "100644",
+      "bytes": 1543
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/templates/algorithm.md",
+      "sha256": "1124378f281ff7812f77733a11aaee0e46f85e4c07349840e0949965b0285161",
+      "source_git_blob_sha": "3c5f43b49648471f1b497b757fdb201ece8c19c0",
+      "source_git_mode": "100644",
+      "bytes": 2071
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/templates/case.md",
+      "sha256": "0168d992ef5c90fe2bbb5804e75cd71999de4465633bc2c3a4f3382ef2c202bf",
+      "source_git_blob_sha": "299f10f5a0502a17b486515c5aa6838dba207f5c",
+      "source_git_mode": "100644",
+      "bytes": 1602
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/templates/code.md",
+      "sha256": "08c65346d92db53acdbbd4a7fe1fa3481190b42dccd34208bf463d6c174a494b",
+      "source_git_blob_sha": "d78289c331fff0b8e537ce6a3cbc05aaac9109d0",
+      "source_git_mode": "100644",
+      "bytes": 1509
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/templates/home.md",
+      "sha256": "9c2576da1f8b91de7d946515623494c166240d73960bce30198e32cea5c90199",
+      "source_git_blob_sha": "7862b78a9190525e5da4417b785e24cd98790587",
+      "source_git_mode": "100644",
+      "bytes": 1314
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/templates/model.md",
+      "sha256": "d2446bac0dec3f5aa6681a57433af6f541c5b6ef7cadecfbcfcc0a94c2fea2a3",
+      "source_git_blob_sha": "fbc1ffa5d65f537b5e394fc295d57619885b3504",
+      "source_git_mode": "100644",
+      "bytes": 3390
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/templates/paper.md",
+      "sha256": "1d6aca87d647f1c105718c20dabefd5c34e529d334d9be2ab8854a0e0a1a3cd4",
+      "source_git_blob_sha": "88b6e6876af96246d95713340de00dd755824085",
+      "source_git_mode": "100644",
+      "bytes": 5866
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/conftest.py",
+      "sha256": "d562ab96c56bcab8a75806bc3661e2c5f22d95393e1e5fb4b641697a5e65e049",
+      "source_git_blob_sha": "e98a397081a57d53f38d47f96fef593c9220a8f2",
+      "source_git_mode": "100644",
+      "bytes": 564
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_code_safety_and_runner.py",
+      "sha256": "589355ec7595deb7a34f58f00883ba08ce1d05a6ebb717fdbb4831fdd2d154ab",
+      "source_git_blob_sha": "7ba35645df24d2c66af08b9b9bbfc98cd29503cf",
+      "source_git_mode": "100644",
+      "bytes": 1521
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_codegen.py",
+      "sha256": "dc707c225b4dc8a8d8f1e1a18100d44d6e6dda109b2120bd09b3c1a8aaa994b5",
+      "source_git_blob_sha": "13085b306ff8d385b12a52b2b026acdb07149236",
+      "source_git_mode": "100644",
+      "bytes": 1014
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_document.py",
+      "sha256": "3166bda5995342cea0a6735f8f04a16cfe4e59fc752d75f4f2e11dac267f5865",
+      "source_git_blob_sha": "5ddb4acea15a5490d3a1939d9a5414eb088d2e55",
+      "source_git_mode": "100644",
+      "bytes": 4106
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_llm_json.py",
+      "sha256": "780e7509f26f76da43a054c7ebe0df5db4c5baf9c11c592a09635a7f98ad04d7",
+      "source_git_blob_sha": "ff9efeba0a9fa73152afcad14541b9e3435ed6b4",
+      "source_git_mode": "100644",
+      "bytes": 533
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_local_cli_agents.py",
+      "sha256": "b68163d24803e1922e1e2b25d71946429838c979015b28ab5ef5a02f6754b247",
+      "source_git_blob_sha": "d243ecee495423c7b62c515aa337c0a01d57085d",
+      "source_git_mode": "100644",
+      "bytes": 7384
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_normalizer.py",
+      "sha256": "1df0646f1f8f85e19f6b4ca30f08db9c075c6d017f648f13d61a56f1b1689700",
+      "source_git_blob_sha": "c0203757edd5b09302bed09486dddb4f55fbdc75",
+      "source_git_mode": "100644",
+      "bytes": 1594
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_paper_workspace.py",
+      "sha256": "7619f28fd595897cdcc8f7112dcaec098edd889775f66ceef4797721a94a9270",
+      "source_git_blob_sha": "51fddfdeb8504da493d22341ee634d7cdea5ae69",
+      "source_git_mode": "100644",
+      "bytes": 2999
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_pipeline_and_batch.py",
+      "sha256": "08ad676f6561aa0cda26a30986c7c868ff42cac6afed671e6f1108d6b4b62402",
+      "source_git_blob_sha": "891e7ce6118ae8aa82ac7d2ce6b139d4bab75575",
+      "source_git_mode": "100644",
+      "bytes": 2242
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_quality_upgrade.py",
+      "sha256": "8ccaeebd13522b4698e2ac8093f171bd4ba66ec1a0f75ac1f6a21c45afd22ce0",
+      "source_git_blob_sha": "1790950f138506eadad2e498f3eb1e13a8fea0d9",
+      "source_git_mode": "100644",
+      "bytes": 13014
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_rendering.py",
+      "sha256": "a68b5d801fac483f96d178a38d26767a9a9a4ac190e661a0e175705892443bde",
+      "source_git_blob_sha": "dcc5e02e5a339f12e94452d76ea0a432f9a9604d",
+      "source_git_mode": "100644",
+      "bytes": 1605
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_schema_and_ir.py",
+      "sha256": "5ebf562911fb5729f076e4c4500e4937a6d91412e1eab52a84b83c383a17f22f",
+      "source_git_blob_sha": "68fae2510020f8c36730160aaa94f0eb4c025d57",
+      "source_git_mode": "100644",
+      "bytes": 2820
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_skills_and_cli.py",
+      "sha256": "a035abe787328fede041273dfd36e8aa6b847df07a3a31822580348f17890d7a",
+      "source_git_blob_sha": "278b05143f726a8c7dccc424fe3fcae48b7022de",
+      "source_git_mode": "100644",
+      "bytes": 2115
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_structured_output.py",
+      "sha256": "96ab2e11b660f187c68787ac30b23a5c80724d63911f9f5f96bb6c5892d6ac1f",
+      "source_git_blob_sha": "8558efef2a80d07dd96af47fa002d195140552d9",
+      "source_git_mode": "100644",
+      "bytes": 1042
+    },
+    {
+      "source_path": "skill/Modeling-Mastery/tests/test_vault_and_retrieval.py",
+      "sha256": "882ebf8eb45fb0c5dcb79a42cb4c3b9ffb946605a99a0acacfc4d2f3a801062b",
+      "source_git_blob_sha": "508510fc4eb7b7136b92af3b7edd3990d257e14d",
+      "source_git_mode": "100644",
+      "bytes": 4035
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

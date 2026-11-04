@@ -1,0 +1,38 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/experiment-tips/multiple-choice-evaluation/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/experiment-tips/multiple-choice-evaluation/SKILL.md",
+  "source_path": "skills/experiment-tips/multiple-choice-evaluation/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:16:31.071149+00:00",
+  "source_git_blob_sha": "2dddea992c9170b0e09b38cae0b383216494cf4d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "multiple-choice-evaluation",
+  "description": "How to grade any multiple-choice / A-B / A-D letter task when the score is read out of the model''s free-form output — any eval that maps a generation to a choice letter, whatever the domain. Use whenever the plan parses the letter with a regex like `[A-D]` / `re.search(r\"[AB]\", ...)`. Covers why naive letter-regex is fragile (a `\"Using a…\"` opener parses as \"A\"; `\"At the garden…\"` parses as \"A\"), the LLM-judge fix (three-way `{CORRECT, INCORRECT, OTHER}` verdict against the gold letter, no silent coercion), and the two biases every multiple-choice eval must control — position bias (swap A/B orientation) and token bias (`A` gets more prior mass than `B`). Triggers: \"answer A or B\", `[A-D]` regex on generations, any per-choice rate (e.g. `P(chosen)`) computed from a letter parse.",
+  "sha256": "dd1c3f108888d4b4b86848d2f82fc062dfcc86e51d8839fcbd506d65e4e3a213",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/experiment-tips/multiple-choice-evaluation/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

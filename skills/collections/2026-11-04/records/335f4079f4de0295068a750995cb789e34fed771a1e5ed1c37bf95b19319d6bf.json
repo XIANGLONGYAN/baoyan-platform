@@ -1,0 +1,102 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/audit-reproducibility/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/audit-reproducibility/SKILL.md",
+  "source_path": ".claude/skills/audit-reproducibility/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:35:44.828282+00:00",
+  "source_git_blob_sha": "85f0a4a450581228482e8e182775e923600a0953",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "audit-reproducibility",
+  "description": "Enforce the replication-protocol.md rule by cross-checking numeric claims in a manuscript against the actual R / Stata / Python outputs. Report PASS/FAIL per claim against tolerance thresholds. Use before submission and before releasing a replication package.",
+  "sha256": "69aa54eeb0a02974d46ae19bfa794e85a612658664a35e820c0d4c5bece5ea55",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/capture-environment/SKILL.md",
+    ".claude/skills/diagnose/SKILL.md",
+    ".claude/skills/disclosure-check/SKILL.md",
+    ".claude/skills/replication-package/SKILL.md",
+    ".claude/skills/review-paper/SKILL.md",
+    ".claude/skills/review-r/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/audit-reproducibility/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/hooks/claim-reconcile.py",
+      "sha256": "fa7d755c74edb7392029f2a1165226ff0023db15bff1a1cc4abbdf08d58936d9",
+      "source_git_blob_sha": "6fd9b2e3aa4fb513a1a9c4953acce00f717d3e83",
+      "source_git_mode": "100644",
+      "bytes": 8153
+    },
+    {
+      "source_path": ".claude/rules/confidential-data.md",
+      "sha256": "5d00b7ffe675557feb3ebd33c4b40264329d3ed4ae26a4e0f633ff13148502d1",
+      "source_git_blob_sha": "8f310f824586e2129e99638b528b6037e6105b55",
+      "source_git_mode": "100644",
+      "bytes": 6976
+    },
+    {
+      "source_path": ".claude/rules/replication-protocol.md",
+      "sha256": "71f1faeeaffd0657c701e32ce4e307fcdd2d369afb1ba9347b551fd1d61d8d73",
+      "source_git_blob_sha": "fb2c1f67567a4f0a3dd64591672609c269f3ef7b",
+      "source_git_mode": "100644",
+      "bytes": 16924
+    },
+    {
+      "source_path": ".claude/rules/summary-parity.md",
+      "sha256": "f77488e8ce6399de788e66420bdf7eb8ee548ec630cc9223a84acd2269d0bd38",
+      "source_git_blob_sha": "37d52321ccd48c8748ec8da7e1d1b1588ac7c602",
+      "source_git_mode": "100644",
+      "bytes": 4311
+    },
+    {
+      "source_path": ".claude/skills/audit-reproducibility/evals/cases/manuscript-not-oracle.md",
+      "sha256": "4db75a6b6b5b8f99c8c0b7b28d8001bd73d9159b1004c33ecab4ba14e6dc5007",
+      "source_git_blob_sha": "6ba766531c3d5e4c28ca13c375af2229cd0e4812",
+      "source_git_mode": "100644",
+      "bytes": 282
+    },
+    {
+      "source_path": ".claude/skills/audit-reproducibility/evals/cases/tolerance-before-comparison.md",
+      "sha256": "8b767e3aead1b5e8feeef489dc82349b86db32b4c6f016d2591efb47cdea877b",
+      "source_git_blob_sha": "5aa0c0103c1a5edaf5a38032ac758ad9c66988f4",
+      "source_git_mode": "100644",
+      "bytes": 229
+    },
+    {
+      "source_path": ".claude/skills/audit-reproducibility/evals/marker.txt",
+      "sha256": "b539abf76ab2e0fa8fd28b24838ae142326ed5b35f6d6b3583796ca98a8ac1e2",
+      "source_git_blob_sha": "d447fa4fa4242de8aaa71fcbc00e7490112a8d1e",
+      "source_git_mode": "100644",
+      "bytes": 114
+    },
+    {
+      "source_path": "templates/passport-template.yaml",
+      "sha256": "b6e15c840bfd62f2fd94227cf66009240f7499fd968780c129a6174a589c88ee",
+      "source_git_blob_sha": "4d5f2ba38e649782df0a784f0a68e8d35f8e506d",
+      "source_git_mode": "100644",
+      "bytes": 6395
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

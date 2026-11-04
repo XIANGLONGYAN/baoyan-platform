@@ -1,0 +1,130 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/clinical-decision-support/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/clinical-decision-support/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:06:56.098230+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "clinical-decision-support",
+  "description": "Generate professional clinical decision support (CDS) documents for pharmaceutical and clinical research settings, including patient cohort analyses (biomarker-stratified with outcomes) and treatment recommendation reports (evidence-based guidelines with decision algorithms). Supports GRADE evidence grading, statistical analysis (hazard ratios, survival curves, waterfall plots), biomarker integration, and regulatory compliance. Outputs publication-ready LaTeX/PDF format optimized for drug development, clinical research, and evidence synthesis.",
+  "sha256": "5cc0d9cc9952900625bbd1710f7afa7040f30c47149cf91aee9fb84e64b74fe4",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/clinical-decision-support/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/README.md",
+      "sha256": "217ce0755db19a6a3cca9571ec17e0ef6aeb759dc1010a0377b7495efd501a83"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/assets/biomarker_report_template.tex",
+      "sha256": "e242af744490d21788e4a54a0e9949a0984f4aeeeee30d262bbb1662ed87e529"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/assets/clinical_pathway_template.tex",
+      "sha256": "1f63cd5c7d46270a51663e2f83092874ae854dbbab29c86948b033989508f05b"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/assets/cohort_analysis_template.tex",
+      "sha256": "cbaf9ac874e5539b0f3014813ef8bd6e20f60e2004d5c57f1794a66016fea553"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/assets/color_schemes.tex",
+      "sha256": "093cc07409904e7b53140e6ac63342c7650b392debc28d97e944f4a3fa816265"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/assets/example_gbm_cohort.md",
+      "sha256": "55c16db7f75aa557c48f861800558914de4c8abdd39bcc439ddc6c6063e52b93"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/assets/recommendation_strength_guide.md",
+      "sha256": "dbf49e98ffbaf6c6a24485df97922fbab9873983f495ea7a5302cf69aa4f38e1"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/assets/treatment_recommendation_template.tex",
+      "sha256": "cb96221c9988fcbef9457fa3e6a92ec6f1854cb438adbc047f914f3702a23c17"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/references/biomarker_classification.md",
+      "sha256": "bfdebe2728eaec4f65975e3ed9a6ee029df7119d0db79f766631fd3b0b06dc25"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/references/clinical_decision_algorithms.md",
+      "sha256": "cba5880be41e4cf66a6ca470b976c47e4446986d7c35dc425bc97881adea8e07"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/references/evidence_synthesis.md",
+      "sha256": "55340bc51e39c0b2d20cfc5143cd1b9f91952b5c87650eeb213598ef5fe349d3"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/references/outcome_analysis.md",
+      "sha256": "d3d3f56cb598b549eac5f1a6825ba32344eaf7a0140740f45e6f05198a999738"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/references/patient_cohort_analysis.md",
+      "sha256": "989f15347a52d285d36196682bed037b54ea2a97fe314d5dbabad4e3e86909bb"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/references/treatment_recommendations.md",
+      "sha256": "19c403ec66334818fa3f01dc1f515af9d905ad6c9e16661aafef5a1815713625"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/scripts/biomarker_classifier.py",
+      "sha256": "ea6099b09e270c4a91384cdfe6f91be3039f346926d90971cada7711c668e0b5"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/scripts/build_decision_tree.py",
+      "sha256": "cc9fa644357e1bb29ff0cff7a5054298602f549ab4df8b3d0f7e64894f1d470a"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/scripts/create_cohort_tables.py",
+      "sha256": "aad38d5f7033c0ea10a3bddfc531d79233c5b1de8923824aee984bd879483573"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/scripts/generate_survival_analysis.py",
+      "sha256": "b3f3dc4c912e8d06addc3b2f450b6188ad78bce46f3c2cea513e4ca0be46974f"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/clinical-decision-support/scripts/validate_cds_document.py",
+      "sha256": "a2aa28c6afdd22ce36a32c0081b66c7119c6e5aa19d3a33ee9229f5d7668fcfe"
+    }
+  ],
+  "source_git_blob_sha": "41448ac24174c2678a4f328eeb295bcb2afa7bc1",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

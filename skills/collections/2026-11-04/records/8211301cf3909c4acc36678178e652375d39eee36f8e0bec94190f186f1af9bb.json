@@ -1,0 +1,626 @@
+{
+  "id": "microsoft/hve-core@55352bb8e9f0622ff40f5c6afa80363adaf6b07f:.github/skills/experimental/powerpoint/SKILL.md",
+  "repository": "microsoft/hve-core",
+  "source_url": "https://github.com/microsoft/hve-core/blob/55352bb8e9f0622ff40f5c6afa80363adaf6b07f/.github/skills/experimental/powerpoint/SKILL.md",
+  "source_path": ".github/skills/experimental/powerpoint/SKILL.md",
+  "source_commit": "55352bb8e9f0622ff40f5c6afa80363adaf6b07f",
+  "retrieved_at": "2026-11-04T15:47:21.781783+00:00",
+  "source_git_blob_sha": "ff2744291f0edbfdc1f73e7cb06fa37465f0ecac",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1603,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "powerpoint",
+  "description": "PowerPoint slide deck generation and management using python-pptx with YAML-driven content and styling",
+  "sha256": "0537652da11ca94a49f68fcbcd5c9a01dbffe2e6ca1a4d22fb9dd4cc038f75b7",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/microsoft/hve-core/55352bb8e9f0/.github/skills/experimental/powerpoint/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".github/skills/experimental/powerpoint/SECURITY.md",
+      "sha256": "99373c006b5b5d1148afd3e082a95552e60c8cd5c401d0ed526e6f3842e8db1c",
+      "source_git_blob_sha": "3f3868e24e7cd3afb3fd467a9b049f30da8d110a",
+      "source_git_mode": "100644",
+      "bytes": 25247
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/content-extra-py-template.md",
+      "sha256": "d7567c3ebc5660fa5e300ef5637e4446adc2b32bbf96f82f9adc7dee5883bb6f",
+      "source_git_blob_sha": "0d6c677df57268e2f3e7e098a59c3818409eada3",
+      "source_git_mode": "100644",
+      "bytes": 3233
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/content-yaml-template.md",
+      "sha256": "3fe04a3162ae8635a9e39f9a0f6b0ed0af177491b8957c243695b5aa728c398b",
+      "source_git_blob_sha": "03a6ac81fcf0b2dc83d093ccb8be17d232310e78",
+      "source_git_mode": "100644",
+      "bytes": 25932
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/pyproject.toml",
+      "sha256": "9dd4c30bcec17f8290a44bba1a3c8a00178e7327ccfe6cd24247331ee275f3c5",
+      "source_git_blob_sha": "5be24ede2b8efd48e35d242e41eb0fe546e17f08",
+      "source_git_mode": "100644",
+      "bytes": 1636
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/references/script-reference.md",
+      "sha256": "dfe7c48701d4cf40172c1dac3deec970155143cbc784f59ac08ce868240ee7ec",
+      "source_git_blob_sha": "649f33e2c666b4a35184a48f5bd1ebe2b2fb686a",
+      "source_git_mode": "100644",
+      "bytes": 15218
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/Invoke-EmbedAudio.ps1",
+      "sha256": "fcc0c5b377282931749ac86b84d1c86982a7e895af59323e188b3e493a057250",
+      "source_git_blob_sha": "1cc6d9e950901deae8b02a1f42e80b71b1ac420b",
+      "source_git_mode": "100644",
+      "bytes": 4004
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/Invoke-ExportSvg.ps1",
+      "sha256": "cc54d61fd32a8d4422603153a1074ed7f77369dbff31845c3e84d93b94c86a56",
+      "source_git_blob_sha": "82fb360986f7a113b6b97935cd814f1f18910b49",
+      "source_git_mode": "100644",
+      "bytes": 3780
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/Invoke-GenerateThemes.ps1",
+      "sha256": "1d7084f02462c0205d397a39f2922b7749262e33013b1895c3833f652bc8c0e2",
+      "source_git_blob_sha": "06d2cb849888f2587e692fc3ffde757f4373b154",
+      "source_git_mode": "100644",
+      "bytes": 3907
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/Invoke-PptxPipeline.ps1",
+      "sha256": "175419d793c312cd43bd3e4ad265ccbf6b24ee02d5faaa4515c0c54f968807aa",
+      "source_git_blob_sha": "d0539770e2e023e0454793c3bfa486c2dbd86125",
+      "source_git_mode": "100644",
+      "bytes": 21142
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/build_deck.py",
+      "sha256": "8c2282b228e320433381ed2e82ef760a1407c8b9752a5327273b6e33cb5d25a5",
+      "source_git_blob_sha": "5d1571762060b3ca779d7682427d61af8969115c",
+      "source_git_mode": "100644",
+      "bytes": 51335
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/embed-audio.sh",
+      "sha256": "6e0476912d50997a337943cca2bdedd806b8fc2639e497e35f447379421d43f4",
+      "source_git_blob_sha": "d35e91a94d3d3524a80a6ed1adf32f25b098436f",
+      "source_git_mode": "100755",
+      "bytes": 1869
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/embed_audio.py",
+      "sha256": "ba8edc90ee7dfb4f2cb9bba331b6fbdd5bfd0dc722db4a47d53bb8acb19f2418",
+      "source_git_blob_sha": "d4fc492c4dc3ecc472d1e8b31aa0d3a061a54666",
+      "source_git_mode": "100644",
+      "bytes": 7165
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/export-svg.sh",
+      "sha256": "ab7bb1eabc90b29a59c220c5f3404e68de4730a2a3b3b274dafbc1311843617a",
+      "source_git_blob_sha": "ed36bdb7f5af2d8fcdad49651455405f6ab6d90a",
+      "source_git_mode": "100755",
+      "bytes": 1802
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/export_slides.py",
+      "sha256": "edd086473b8d5c37dec4f21491c7416ada16e9b6dfa3737f3bfb3be2bc3ce3b0",
+      "source_git_blob_sha": "8fa58cf4ab2dfcfa413a9f7e4eaa14d8f13b23cb",
+      "source_git_mode": "100644",
+      "bytes": 8754
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/export_svg.py",
+      "sha256": "63d01cbf11d61beb212f89eda2283038cb2b3885ac5131fe016905556e2e5a85",
+      "source_git_blob_sha": "384c2d723d2be2407fbdaca58a28d61fcf7684da",
+      "source_git_mode": "100644",
+      "bytes": 8479
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/extract_content.py",
+      "sha256": "036e49f03662f9b9223af33ac24c3b39e06fa4931fd0b17b5ab6f4e59256448f",
+      "source_git_blob_sha": "2c5956fb356892fd8accf47445df0ce27b3e4b21",
+      "source_git_mode": "100644",
+      "bytes": 42122
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/generate-themes.sh",
+      "sha256": "42c54b6d1f375876c324f3c5f69e1c3c6f32695fe6f75681745708870963d3d0",
+      "source_git_blob_sha": "6ed3ebf8c954d02d0ded9163912cfabff9e98c55",
+      "source_git_mode": "100755",
+      "bytes": 1849
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/generate_themes.py",
+      "sha256": "8e083004df9805936339927b3538cf7a34e608607ceb820accc96ce2e2553035",
+      "source_git_blob_sha": "dd0ba72b55ef1a87e43b97fb431d91337d2a63fb",
+      "source_git_mode": "100644",
+      "bytes": 11449
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/invoke-pptx-pipeline.sh",
+      "sha256": "96588f38de428d09e52a04fb559174dfaf97b040f3fab96be5f2d73f25c5fe28",
+      "source_git_blob_sha": "8be0e41cfe14424db1c38988a885316e0b6a73ec",
+      "source_git_mode": "100755",
+      "bytes": 13269
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/pdf_safety.py",
+      "sha256": "e5f0641ce4f6f7b15670bf4d2601818e447df7af8d6494ce2e7d0ff693fb129e",
+      "source_git_blob_sha": "934bafd1e8afe1d9846c1f36610722331ec6dd8f",
+      "source_git_mode": "100644",
+      "bytes": 5432
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/pptx_charts.py",
+      "sha256": "c12d4f323e02b77f48097fb9ab974f7d98c4efdc8ece844f5d5ff15e56b26bdf",
+      "source_git_blob_sha": "47ae68058adf4344b6dd8746c7bded72b8f8a753",
+      "source_git_mode": "100644",
+      "bytes": 5407
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/pptx_colors.py",
+      "sha256": "fa7566836cb50d56f8697c43994967683c6f40ad38b7f4456e6bc7b219485d2d",
+      "source_git_blob_sha": "7cba1d33b7ee108d520bc11d4868f18e8329f235",
+      "source_git_mode": "100644",
+      "bytes": 5064
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/pptx_fills.py",
+      "sha256": "1e05e663fc023ad1fa17f4fc094c6fcaabbbd007c251a19f0422ff27277707eb",
+      "source_git_blob_sha": "1cc60e2147eb1173b6fb08bd3ea52345d904a002",
+      "source_git_mode": "100644",
+      "bytes": 13849
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/pptx_fonts.py",
+      "sha256": "7c304d3f528e2d3065375e3570e8f1468b28ee1050cabaad69e39b6fa07afb51",
+      "source_git_blob_sha": "a4cb11714c5b55f95f6ad717cd715830fa202eed",
+      "source_git_mode": "100644",
+      "bytes": 3991
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/pptx_shapes.py",
+      "sha256": "68dde1f2d0fb19a9d6aefa5bcc81b5701f2434f338a4e854e808bc03edb3042b",
+      "source_git_blob_sha": "36335e87e6b6ab79a4c0f6873356076267eef9d0",
+      "source_git_mode": "100644",
+      "bytes": 2305
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/pptx_tables.py",
+      "sha256": "df1c891b99b5bd0fc165b4412c22bae5b7d86292fd6644fe04370f57fde7d1e0",
+      "source_git_blob_sha": "ae05c4a8e427d525663a3b3f5eff996b96abfd15",
+      "source_git_mode": "100644",
+      "bytes": 6907
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/pptx_text.py",
+      "sha256": "5e039ba3dacaa5e2f31a768f0ca2157e9def129a49dcb5c71607869d445e0668",
+      "source_git_blob_sha": "ba7f4a0aae42316b36bf0a1a7ecb269ecbcf970d",
+      "source_git_mode": "100644",
+      "bytes": 18482
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/pptx_utils.py",
+      "sha256": "47df297e6e10db61b03d663870689dce7b6d3f3ae3461b3d96656a652d066205",
+      "source_git_blob_sha": "284907ac865f5be4afa8d622a0baf7826273880f",
+      "source_git_mode": "100644",
+      "bytes": 1240
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/render_pdf_images.py",
+      "sha256": "dfc3e3df036538adadfc150644c313f40ebbf403d8d6313b287017a74ac81bbb",
+      "source_git_blob_sha": "700c359c86a3977242df32e3467343335368ad8d",
+      "source_git_mode": "100644",
+      "bytes": 6211
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/validate_deck.py",
+      "sha256": "e00fd298d4beb690929829261359a9f7139c6576f15e93a97674ee453d4c2198",
+      "source_git_blob_sha": "8d077e85cda750c0cda4bf20369adea816925750",
+      "source_git_mode": "100644",
+      "bytes": 11978
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/validate_geometry.py",
+      "sha256": "b2e7955fb5322548d56d4617768a46aaa51ebb4b015e1d4eae974959d993bb2c",
+      "source_git_blob_sha": "00dc792b0cacabfb3330c58ce8c911ee58fcf220",
+      "source_git_mode": "100644",
+      "bytes": 21220
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/scripts/validate_slides.py",
+      "sha256": "5498b31df30f122994cc89852c5b1a3fa84bf0164e57f83a823b2385c0ac2967",
+      "source_git_blob_sha": "1e2d4f57cdf811d9192cbceda267e5b458337659",
+      "source_git_mode": "100644",
+      "bytes": 10337
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/style-yaml-template.md",
+      "sha256": "a52b0783dea821451bad0a637f6c6392ad3a8416e1b1a59f598ce8ae3a587956",
+      "source_git_blob_sha": "022a95c714c902c699aa44f073e1d1b2ef83fa98",
+      "source_git_mode": "100644",
+      "bytes": 4905
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/Invoke-EmbedAudio.Tests.ps1",
+      "sha256": "433bb98d3ae892a5da25984ef0992dcf5a7e5f78f73814b143ff112db8656333",
+      "source_git_blob_sha": "39c849b65b6e64da4c28ba2eb06c3abbb72c02ee",
+      "source_git_mode": "100644",
+      "bytes": 4096
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/Invoke-ExportSvg.Tests.ps1",
+      "sha256": "6fede4244579c97a33d9f8ee92891751c659c730889084029de3806e773815f7",
+      "source_git_blob_sha": "d35cc671da3b9c3ddb1fff37d317d5e1fd50c203",
+      "source_git_mode": "100644",
+      "bytes": 3950
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/Invoke-GenerateThemes.Tests.ps1",
+      "sha256": "488f1abe45806552db5708fa4cdbe1ff03d5eecd3303112f42298f5c2503efc6",
+      "source_git_blob_sha": "e510d24df34f15f4f87d045cbf08ab5ad03c9922",
+      "source_git_mode": "100644",
+      "bytes": 4085
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/Invoke-PptxPipeline.Tests.ps1",
+      "sha256": "396c77548c602851e22a6fccc8b7dc150ec92b510c6f2ce74858d4a3bff2316d",
+      "source_git_blob_sha": "ebe6dc7688cbea53d4d406199abb95c054e63c89",
+      "source_git_mode": "100644",
+      "bytes": 15323
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/conftest.py",
+      "sha256": "385ffc9f08652c4bd70df91b3b25f6dc28bc49c5dca326a0a73eb9c62b9d8ee9",
+      "source_git_blob_sha": "6c21351d188fab6ecbf1c616f7e8485b56a6343c",
+      "source_git_mode": "100644",
+      "bytes": 8856
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/0_empty",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "source_git_blob_sha": "f76dd238ade08917e6712764a16a22005a50573d",
+      "source_git_mode": "100644",
+      "bytes": 1
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/0_short_hex",
+      "sha256": "385e2ba0cc8fc6bd16e9a08b789b445ed47bc02ab8d17adf849aaeb52f66992d",
+      "source_git_blob_sha": "e3be753ecc77866268e3dd451aa30ff9e3957896",
+      "source_git_mode": "100644",
+      "bytes": 3
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/0_theme_ref",
+      "sha256": "92a0b77714ef4abd5e20b202284ca73d07cddcf7cd130a5e1fefb78845b00bb8",
+      "source_git_blob_sha": "ec7a273a26d83409f550ee9e6d9a6833a402c3f3",
+      "source_git_mode": "100644",
+      "bytes": 52
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/0_valid_hex",
+      "sha256": "239e5e615f2bd01a0e8c6bd997855dd4f3c7a55ad11f71521de21cb2782dedb0",
+      "source_git_blob_sha": "7284370a8be2ce6ec9118db741f9734cc67819df",
+      "source_git_mode": "100644",
+      "bytes": 67
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/1_empty",
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "source_git_blob_sha": "6b2aaa7640726588bcd3d57e1de4b1315b7f315e",
+      "source_git_mode": "100644",
+      "bytes": 1
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/1_invalid_hex",
+      "sha256": "ffefefed175bd28fb8aed5a8d3b221c170fe3124eab2e63317c5af0f5e290cf6",
+      "source_git_blob_sha": "56d6b7039af1cc0ac4b0b201c533b453e20e3acc",
+      "source_git_mode": "100644",
+      "bytes": 11
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/1_valid_hex",
+      "sha256": "083c2b9bc1d0bd34cb9e90ee39012d373c758b1183105b19479898f95b4be062",
+      "source_git_blob_sha": "e4f47e19e3b4d8dce6b35d351dd20ddded70d06a",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/2_empty_results",
+      "sha256": "395c2f5598a1643a205154c6f4c46ce36895b28e6c35660a95e5c6fd5ef9aeab",
+      "source_git_blob_sha": "00315ca75a079c44766953b32e401e5f85284b6d",
+      "source_git_mode": "100644",
+      "bytes": 5
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/2_mixed_severity",
+      "sha256": "ffb5ca02384f9d5387f0e505cbc6aed7c1024c4327919a77721ef7bf84b8ea62",
+      "source_git_blob_sha": "5f48c02ef7c1b482cb662f7f1b902c001a05bb85",
+      "source_git_mode": "100644",
+      "bytes": 16
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/3_empty",
+      "sha256": "9b4fb24edd6d1d8830e272398263cdbf026b97392cc35387b991dc0248a628f9",
+      "source_git_blob_sha": "15294a501aa6e73201b85ff460b2fcf0adb11e48",
+      "source_git_mode": "100644",
+      "bytes": 2
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/3_multiple_runs",
+      "sha256": "03f0ab9f0191e634f3c00d1d6f4e9b359169aa9eb8aba8da75b2b3d6e63b92b9",
+      "source_git_blob_sha": "0a6628f95996899a896438e6211f34e7283ede83",
+      "source_git_mode": "100644",
+      "bytes": 38
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/3_single_run",
+      "sha256": "a8cb1d060edb5a2d07158f31a6b1dc8873175a727a63016f0007818df1564af5",
+      "source_git_blob_sha": "732841c41be94170ba63c4e483fd76c12977949c",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/README.md",
+      "sha256": "140381259febba25d66c8182bf2f4c668341f39b872a7ce34dc8a21a72866b3a",
+      "source_git_blob_sha": "026db2e74bc74ca405cdaec83f88143a37e4c711",
+      "source_git_mode": "100644",
+      "bytes": 1261
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/corpus/generate_seeds.py",
+      "sha256": "f1e4872c19708fa442bdc577fb3464d54f196ba03ddd5f3d2910b401482e963d",
+      "source_git_blob_sha": "676ccdc22a1799a6980c06ad4348e074293502e2",
+      "source_git_mode": "100644",
+      "bytes": 1343
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/fixtures/malformed/empty.pdf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/fixtures/malformed/not_a_pdf.bin",
+      "sha256": "86bf8b26cdbf3a971015cc7b87b9d570a3220331762c4bf5701331048a22c364",
+      "source_git_blob_sha": "261e077cafd8017de07d26cc75f8b521b66c367a",
+      "source_git_mode": "100644",
+      "bytes": 32
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/fixtures/malformed/truncated.pdf",
+      "sha256": "e07d8f55df66b7a27e3c45ae98217c2be5afb2d1126130349c9864a88f12d0e9",
+      "source_git_blob_sha": "ce0ea88cbb7a92bd9f11d6bf0fb095cdf1a651bc",
+      "source_git_mode": "100644",
+      "bytes": 46
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/fuzz_harness.py",
+      "sha256": "551dfa1edf6ce5aa7d83304f71180d72f481503a47a9027eddc39cbcc5988679",
+      "source_git_blob_sha": "f5aefca22da3523d25edd18d6b77fb34c99220fd",
+      "source_git_mode": "100644",
+      "bytes": 10717
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/strategies.py",
+      "sha256": "3ee02e50fd5b0946910f792435fab797bd683b7c84a92164e6ef2d0c24449165",
+      "source_git_blob_sha": "303d3d44cdd72d1bcac10934eff82c64dbfb8e12",
+      "source_git_mode": "100644",
+      "bytes": 2432
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_build_deck.py",
+      "sha256": "dc15da7d96bf2af40c30db280a657e3f518c209d2c57342725c611f2bc74a360",
+      "source_git_blob_sha": "194b19eff30b1856eeab1584406c642d605ac1c7",
+      "source_git_mode": "100644",
+      "bytes": 76290
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_embed_audio.py",
+      "sha256": "7ff154c7c15638b882af7fab674198bf312d3cdc4da1e395cdfdd49720a16188",
+      "source_git_blob_sha": "e92dbff6fda70d189e65871fb75a67dac44fc64e",
+      "source_git_mode": "100644",
+      "bytes": 7494
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_export_slides.py",
+      "sha256": "5a8a1368f8798fdaff594c113649f225f867e04b331b49e3bc8f447dae2ebe15",
+      "source_git_blob_sha": "c617e51273923c3e691856acc8d523ef697f1121",
+      "source_git_mode": "100644",
+      "bytes": 13059
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_export_svg.py",
+      "sha256": "3ca295150143c1852205f587f2f35a6fdc9748f52d296a959aa2a617a1b4a53a",
+      "source_git_blob_sha": "bf5eed4d2726e29461703ffe40feb65b9021c2e3",
+      "source_git_mode": "100644",
+      "bytes": 9238
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_extract_content.py",
+      "sha256": "87971842c406e1f357e29eeba78931e457584700aa189ff0ab5c3bc0fddcca66",
+      "source_git_blob_sha": "7857527166882579734fa2711b1baf2a21d1cf76",
+      "source_git_mode": "100644",
+      "bytes": 56530
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_extract_content_integration.py",
+      "sha256": "bb685a21c7590e2865b989c588861a636511dc5484bbccc92c5a669c411ac59e",
+      "source_git_blob_sha": "1ecef0cf6958ec24843eb70a9e2444536590d1f1",
+      "source_git_mode": "100644",
+      "bytes": 4265
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_fixture_generation.py",
+      "sha256": "61754773bd050898852f012c6389638ac3108537f89cc69536c27d6e59ae59d6",
+      "source_git_blob_sha": "de1839f3b4ae5a3dce4015369cc42f100cff8ab3",
+      "source_git_mode": "100644",
+      "bytes": 1459
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_fuzz_build_deck.py",
+      "sha256": "c0c1433560a35ffd50969f7edc7af77d223dc01ef5ef3103db046e8e43d038d4",
+      "source_git_blob_sha": "1293f799650db3dcb1f61a191c5e654e39179b21",
+      "source_git_mode": "100644",
+      "bytes": 2438
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_fuzz_pdf_safety.py",
+      "sha256": "27179114bc193542315fb5900f3e0b61c159f6d238b7f30407a2290630af2b2c",
+      "source_git_blob_sha": "9cced1598b49b3c363e8a90b66d87c4a6db89056",
+      "source_git_mode": "100644",
+      "bytes": 3316
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_fuzz_pptx_colors.py",
+      "sha256": "06a4b2e9083da7683fa8d580c95f4c27f4da5805b6f8e072b64e7dc3b353652c",
+      "source_git_blob_sha": "080a0c5394aad081af64d7f371aae57fba194b41",
+      "source_git_mode": "100644",
+      "bytes": 2845
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_fuzz_pptx_tables.py",
+      "sha256": "7d3aa0219c0f072f43d49908d7c6bb059f3ffc6f33461a56ba4357722950460c",
+      "source_git_blob_sha": "cc879324b3ddb1fb6cc83cbf12548c8de00f6758",
+      "source_git_mode": "100644",
+      "bytes": 3392
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_fuzz_validate_slides.py",
+      "sha256": "1a42a31b516b160889d7af0c6013fef52b52eb9b5e1abbe82b4510024e9320ad",
+      "source_git_blob_sha": "91f1764174e962e593bb211a2f34bac13b04a377",
+      "source_git_mode": "100644",
+      "bytes": 3623
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_generate_themes.py",
+      "sha256": "0f32975adf3488d783cf05fa015f9ca99ed5a49062c8e6aa9ce180eb85f8c41b",
+      "source_git_blob_sha": "1661e1f3b766f3af983da6d2da71246a2ec27221",
+      "source_git_mode": "100644",
+      "bytes": 9056
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_pdf_safety.py",
+      "sha256": "0a243ec767c2058e51cb9d40fe2128a0d8473c07e5ed06a85d2b4b76f10f5110",
+      "source_git_blob_sha": "596e7ad8616b76a81e6c9b42287b90afb19fbc02",
+      "source_git_mode": "100644",
+      "bytes": 6864
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_pptx_charts.py",
+      "sha256": "f96f56bcf4422492d1b21b0f4709562c4e1ed104c55bf02f6b9126ab70936ddb",
+      "source_git_blob_sha": "e89a2e2af6653bb9e7e122242f793679edfd645b",
+      "source_git_mode": "100644",
+      "bytes": 9084
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_pptx_colors.py",
+      "sha256": "2a2495f031ba875d2a2deb009683c1b4d08e4009bebabe5bd2b3289b98b488dd",
+      "source_git_blob_sha": "5c2dbc0217b1af8e71e8578964dbcdedc69b8cb8",
+      "source_git_mode": "100644",
+      "bytes": 7177
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_pptx_fills.py",
+      "sha256": "33170b40d94bfb36251bf6b174a208ac236852ba792686b21b27434d1597307b",
+      "source_git_blob_sha": "707840d7bd20a9c6a5b00892aa417c394556e31a",
+      "source_git_mode": "100644",
+      "bytes": 9959
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_pptx_fonts.py",
+      "sha256": "22b650399bfd18c188738a7cb60769fc6f59399ad02e9fbbdd68cbe76c824561",
+      "source_git_blob_sha": "588caff49a6a67b032f3173c089ed24609cb39ff",
+      "source_git_mode": "100644",
+      "bytes": 6675
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_pptx_shapes.py",
+      "sha256": "68e456db7bfdeb23fea4ad63d8d13a61d9580cc1cb8054afbf6b3fecc1dc0350",
+      "source_git_blob_sha": "7f92c29861516d52d46d2571dfc604b848b20dcb",
+      "source_git_mode": "100644",
+      "bytes": 3600
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_pptx_tables.py",
+      "sha256": "94238ca6d5e2a4af2556332b91918f027dd2c460a89ef3e3b6b6a38b4ea708d3",
+      "source_git_blob_sha": "bfdf9ffe2fda5c833bc8525729e9ca31d885b539",
+      "source_git_mode": "100644",
+      "bytes": 9777
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_pptx_text.py",
+      "sha256": "458b80b62281db7884f99cb9f61962758f2deb7720101c111c5e0bd0fdd8b722",
+      "source_git_blob_sha": "7f518f04464ef0959544b39e153083f4f3e72f2a",
+      "source_git_mode": "100644",
+      "bytes": 22931
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_pptx_utils.py",
+      "sha256": "1adf473005875e90807184b7fdbb8c533f44c985ecb62ec4ec12d4b641182fe7",
+      "source_git_blob_sha": "0e1afdaa9fd5b12363e7d8dc7f1290631fa4fe8a",
+      "source_git_mode": "100644",
+      "bytes": 2475
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_render_pdf_images.py",
+      "sha256": "c6965c7bc29ed8a6ab3584d89b27ee6cc36a6fe10b6f6272cacd438f5490589c",
+      "source_git_blob_sha": "6894fb8ead317747509d3e4c7ef9547cf68de35d",
+      "source_git_mode": "100644",
+      "bytes": 15248
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_validate_deck.py",
+      "sha256": "9200417b8535526b3dd813ad3cde0c36a4c960db26c5dd837b307da07b5f9de9",
+      "source_git_blob_sha": "1a7a917e9397736bbe3d6694ad17c5d16a3db627",
+      "source_git_mode": "100644",
+      "bytes": 11692
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_validate_geometry.py",
+      "sha256": "8f411d43a9479847ba57e5695378c5a9a26ad024a6e3312ba199e1df027091a5",
+      "source_git_blob_sha": "058724033a377ac99aaa1cd3486290cc5ebb11d5",
+      "source_git_mode": "100644",
+      "bytes": 16076
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/tests/test_validate_slides.py",
+      "sha256": "e053a823fe9db769255e7ef2bcffbb8af8d50eebd6e906647c5e09bb82f2fdc4",
+      "source_git_blob_sha": "aac5b8b56d4bd7093734d0760564182061ec3a78",
+      "source_git_mode": "100644",
+      "bytes": 17316
+    },
+    {
+      "source_path": ".github/skills/experimental/powerpoint/uv.lock",
+      "sha256": "4d95b6dca4ed6081806f8c12a018db22d18d4aba788111786f377947d3befb42",
+      "source_git_blob_sha": "428537aab0e13eb410e0544c070e1e78a4896d1c",
+      "source_git_mode": "100644",
+      "bytes": 196751
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

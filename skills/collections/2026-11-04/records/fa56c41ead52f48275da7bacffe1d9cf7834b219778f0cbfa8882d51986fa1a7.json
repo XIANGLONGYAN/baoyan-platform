@@ -1,0 +1,47 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:products/experiments/skills/creating-experiments/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/products/experiments/skills/creating-experiments/SKILL.md",
+  "source_path": "products/experiments/skills/creating-experiments/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:28:22.974804+00:00",
+  "source_git_blob_sha": "d09b5eed3a6850e7ad8aed33ab2922b96c6865d4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "creating-experiments",
+  "description": "Guides agents through experiment creation: reading the project's setup with experiment-setup-context, defining the hypothesis, configuring rollout and bucketing, setting up analytics and running time, and reporting which choices are guesses. Delegates rollout decisions to configuring-experiment-rollout and metric setup to configuring-experiment-analytics.\\nTRIGGER when: user asks to create a new experiment or A/B test, OR when you are about to call experiment-create.\\nDO NOT TRIGGER when: user is updating an existing experiment, managing lifecycle, or only browsing experiments.",
+  "sha256": "1083f8c336a1f2c82cb43ef0ff3cef8bd30d1effbd7d865e9640a9d8130142dd",
+  "candidate_categories": [
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/products/experiments/skills/creating-experiments/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "products/experiments/skills/creating-experiments/references/setup-decisions.md",
+      "sha256": "2cf5f53f42ffe9a58c5ddb416cd2a97a26df2eeff6eef304f48f8891a4f2a2c2",
+      "source_git_blob_sha": "8a126d3a0bcadf8b9145fff316a7c2bfebe33ee5",
+      "source_git_mode": "100644",
+      "bytes": 19948
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

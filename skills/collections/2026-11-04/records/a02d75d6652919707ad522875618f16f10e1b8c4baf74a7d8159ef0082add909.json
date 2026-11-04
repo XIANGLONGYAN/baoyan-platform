@@ -1,0 +1,75 @@
+{
+  "id": "jiahao-shao1/sjh-skills@75af8ffa925636f1a0f6f6111b496dde1afcd5e7:skills/web-fetcher/SKILL.md",
+  "repository": "jiahao-shao1/sjh-skills",
+  "source_url": "https://github.com/jiahao-shao1/sjh-skills/blob/75af8ffa925636f1a0f6f6111b496dde1afcd5e7/skills/web-fetcher/SKILL.md",
+  "source_path": "skills/web-fetcher/SKILL.md",
+  "source_commit": "75af8ffa925636f1a0f6f6111b496dde1afcd5e7",
+  "retrieved_at": "2026-11-04T16:16:06.240999+00:00",
+  "source_git_blob_sha": "5b31a60bc04f33503a25420830b3a874c67381e1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 43,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "web-fetcher",
+  "description": "Fetch any URL as clean markdown. Use instead of WebFetch for JS-rendered pages, login-required platforms (Twitter/X, zhihu, reddit, weibo, xiaohongshu, bilibili, etc.), and complex pages. Routes known platforms through OpenCLI (browser login state), others through Jina Reader / defuddle.md / markdown.new. Invoke when the user provides a URL to read, extract, summarize, or convert to markdown.",
+  "sha256": "c41a4d8cc2218825ddc9a330df2462a273a01b2b0d6a6b607b8648c95c5e5646",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/web-fetcher/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/jiahao-shao1/sjh-skills/75af8ffa9256/skills/web-fetcher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/web-fetcher/.gitignore",
+      "sha256": "60c9bdd905fcf45ac485c680d32e9773962cf061b6f041dcddd033911558a672",
+      "source_git_blob_sha": "b908d4cbe37ccea3388a2f308595ae63a255755d",
+      "source_git_mode": "100644",
+      "bytes": 29
+    },
+    {
+      "source_path": "skills/web-fetcher/LICENSE",
+      "sha256": "660cfa7189b55b825f19ede00d445bec9056e535f6ebb5348e16e60081e9459b",
+      "source_git_blob_sha": "5011339f819ff172b2ea9deed8c28b9e26c5d5cb",
+      "source_git_mode": "100644",
+      "bytes": 1068
+    },
+    {
+      "source_path": "skills/web-fetcher/README.md",
+      "sha256": "8ef2e7c806e49f35e11353ecf6805a74f052ba0316fc4d98cd7a5d9062cb81fc",
+      "source_git_blob_sha": "ba26f2c33bd482ceabfec40af6ce302827c7767f",
+      "source_git_mode": "100644",
+      "bytes": 4030
+    },
+    {
+      "source_path": "skills/web-fetcher/README.zh-CN.md",
+      "sha256": "54dafbf8e07ede20290f75bfa9726ca88b8631f3d1ef85f59424c0649602b85c",
+      "source_git_blob_sha": "812c19e9a1556345292518c573896f3e2ebdbc67",
+      "source_git_mode": "100644",
+      "bytes": 4151
+    },
+    {
+      "source_path": "skills/web-fetcher/evals/trigger_eval.json",
+      "sha256": "ad1a32cdfe36581cc3c985f9ad0f8266be30895111e4f3aadf55050000c3c94b",
+      "source_git_blob_sha": "268eb5d15d85f27b72ae3ff0384e50018fd20841",
+      "source_git_mode": "100644",
+      "bytes": 1837
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,81 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:plugins/aws-startup-advisor/skills/bedrock-migration-assessment/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/plugins/aws-startup-advisor/skills/bedrock-migration-assessment/SKILL.md",
+  "source_path": "plugins/aws-startup-advisor/skills/bedrock-migration-assessment/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T15:42:46.620001+00:00",
+  "source_git_blob_sha": "06e8f98d12e44231e7e2d94e4556bb24e0d6a7bf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bedrock-migration-assessment",
+  "description": "Source-cloud-neutral intake and requirements step for migrating AI/LLM workloads to Amazon Bedrock. Use when the user already has a provider-neutral ai-workload-profile.json (schema_version 1.0 with ai_sources[] and gateways[]) that already matches this contract, and wants to validate it and answer the AI migration questions. It accepts OpenAI (direct or Azure OpenAI), Anthropic, Google/Gemini, and OpenRouter-gateway profiles and needs no infrastructure skill installed. This release stops after Clarify and does not scan code, design, estimate, or generate artifacts. For a full AI migration from source code use llm-to-bedrock; for infrastructure migrations use gcp-to-aws, azure-to-aws, or heroku-to-aws.",
+  "sha256": "e00e54c06554fbc8bf7ff3a640a12db036eab9e693912f695ecb1d7be1ee061e",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/plugins/aws-startup-advisor/skills/bedrock-migration-assessment/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/bedrock-migration-assessment/references/contracts/ai-workload-profile.schema.json",
+      "sha256": "b64e9634e3eea3ecc2732a008ae38101675db058624fce9ec97fcdbd64a4988f",
+      "source_git_blob_sha": "b7be9337f784d77a8bb208220445daceceb97c86",
+      "source_git_mode": "100644",
+      "bytes": 7480
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/bedrock-migration-assessment/references/phases/clarify/clarify-ai-only.md",
+      "sha256": "ea5e7d521db6ca6ae89e3373169a903dd906193c0770115c0af681608218cb2a",
+      "source_git_blob_sha": "54e382bb83101043c43eb2d5a966f7d42acf1e13",
+      "source_git_mode": "100644",
+      "bytes": 40588
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/bedrock-migration-assessment/references/shared/schema-preferences.md",
+      "sha256": "8034b93a0046226a1cff57882b4c1de7abfc5a3420bdd02bbd820a1031a2d6c4",
+      "source_git_blob_sha": "f65c8e2d2b2479eae576333826e550661887dc3e",
+      "source_git_mode": "100644",
+      "bytes": 8502
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/bedrock-migration-assessment/references/vendored/README.md",
+      "sha256": "7f6e1295241125456bbdee75465b9f4f69a0be40f4e232b8b21b2b82b8b7955f",
+      "source_git_blob_sha": "97f1b83d5dd80bfe00a276680e5133ffcaea04ac",
+      "source_git_mode": "100644",
+      "bytes": 1449
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/bedrock-migration-assessment/references/vendored/state/phase-status.schema.json",
+      "sha256": "6cb09b00d9dbd30b5001fcb1ded47333ca16fb4ba81436cce0fde58a9757b43a",
+      "source_git_blob_sha": "352d27f54bf651e54c6d337af5e2c0f58344b739",
+      "source_git_mode": "100644",
+      "bytes": 3589
+    },
+    {
+      "source_path": "plugins/aws-startup-advisor/skills/bedrock-migration-assessment/scripts/validate-ai-profile.py",
+      "sha256": "e08cc7a45cbf61bff279eeb7aafa288818828ad396c99e97ec3f7c9fb5f62275",
+      "source_git_blob_sha": "6b0fa1ac932bbcaf3a5fa1384318a10dd6d9f91d",
+      "source_git_mode": "100644",
+      "bytes": 12554
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

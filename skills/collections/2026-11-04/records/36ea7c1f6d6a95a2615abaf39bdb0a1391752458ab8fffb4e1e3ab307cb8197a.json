@@ -4,33 +4,38 @@
   "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/d900840716eb262e1feb17c6f4406c9ce0e06bcf/bio-research/skills/single-cell-rna-qc/SKILL.md",
   "source_path": "bio-research/skills/single-cell-rna-qc/SKILL.md",
   "source_commit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
-  "retrieved_at": "2026-11-04T14:02:37.610541+00:00",
+  "retrieved_at": "2026-11-04T15:10:59.168448+00:00",
   "stars_at_collection": 34687,
   "discovery_origins": [
-    "existing-catalog-2026-11-04"
+    "existing-catalog-2026-11-04",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:research:literature review"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
-    {
-      "path": "bio-research/skills/single-cell-rna-qc/scripts/qc_plotting.py",
-      "reason": "source_curl_exit_35"
-    }
-  ],
+  "status": "collected",
+  "missing_resources": [],
   "prior_attempts": [
     {
       "retrieved_at": "2026-11-04T13:57:55.179241+00:00",
       "status": "acquisition-failed",
       "error": "source_network_error"
+    },
+    {
+      "retrieved_at": "2026-11-04T14:02:37.610541+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
   "name": "single-cell-rna-qc",
   "description": "Performs quality control on single-cell RNA-seq data (.h5ad or .h5 files) using scverse best practices with MAD-based filtering and comprehensive visualizations. Use when users request QC analysis, filtering low-quality cells, assessing data quality, or following scverse/scanpy best practices for single-cell analysis.",
   "sha256": "49cb573916deec6fcf6cc2cb1b573469cbc8c34b84326597ce2db22d0202393f",
-  "candidate_categories": [
-    "information",
-    "research"
-  ],
+  "candidate_categories": [],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
   "linked_skill_paths": [],
@@ -54,6 +59,14 @@
     {
       "source_path": "bio-research/skills/single-cell-rna-qc/scripts/qc_core.py",
       "sha256": "24fa2e13fed1b5cecff1f7ed8c5c594314426fd44d418d0526a00480a0c96352"
+    },
+    {
+      "source_path": "bio-research/skills/single-cell-rna-qc/scripts/qc_plotting.py",
+      "sha256": "12bf1a733540817fca963d42deca1b55cc3bd0b6ab26a34472ffd9d344e63c48"
     }
-  ]
+  ],
+  "source_git_blob_sha": "646169dc1b8f1258faf2cc94c463ee33b05f57ea",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

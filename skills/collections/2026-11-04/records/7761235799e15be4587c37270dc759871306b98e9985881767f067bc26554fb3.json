@@ -1,0 +1,52 @@
+{
+  "id": "Fission-AI/OpenSpec@2bd5bc3be964404657439f538857fcdf550f7398:.agents/skills/release-openspec/SKILL.md",
+  "repository": "Fission-AI/OpenSpec",
+  "source_url": "https://github.com/Fission-AI/OpenSpec/blob/2bd5bc3be964404657439f538857fcdf550f7398/.agents/skills/release-openspec/SKILL.md",
+  "source_path": ".agents/skills/release-openspec/SKILL.md",
+  "source_commit": "2bd5bc3be964404657439f538857fcdf550f7398",
+  "retrieved_at": "2026-11-04T18:12:34.800907+00:00",
+  "source_git_blob_sha": "c9f414daa694a73768ba03d1ccad0da81765c4be",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 73913,
+  "discovery_origins": [
+    "skillsmp:initial:profile:resume extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "release-openspec",
+  "description": "Use this skill when releasing OpenSpec: audit merged work and changeset coverage, decide whether a catch-up changeset PR is needed, prepare or resume the Changesets Version Packages PR, cut a beta or stable release, verify publishing, and polish GitHub release notes. Also use when asked whether an open release PR is complete, what the next release step is, or to continue a release paused for human approval.",
+  "sha256": "2c533267f8c259d80865291c854f0e763eae9c524ac9c5a20bab5a400468b0b1",
+  "candidate_categories": [
+    "profile",
+    "resume"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Fission-AI/OpenSpec/2bd5bc3be964/.agents/skills/release-openspec/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/release-openspec/agents/openai.yaml",
+      "sha256": "6ee0dbe6824e3c14daf5403387f587cc3669f5925203b5dde08b7cf67a1b5602",
+      "source_git_blob_sha": "ba447ba7696741c3f1df2815750dbd9ac1f86ea3",
+      "source_git_mode": "100644",
+      "bytes": 230
+    },
+    {
+      "source_path": ".agents/skills/release-openspec/references/release-notes.md",
+      "sha256": "b2467edcd708361c957205e23e8408e8d55df0a58c7be6b1514f65211db76435",
+      "source_git_blob_sha": "9a3a6b6f0165d6e1058082cdeb05b2404a468eb9",
+      "source_git_mode": "100644",
+      "bytes": 3222
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

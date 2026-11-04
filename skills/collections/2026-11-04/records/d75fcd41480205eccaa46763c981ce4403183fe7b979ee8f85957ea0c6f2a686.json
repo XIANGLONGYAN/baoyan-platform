@@ -1,0 +1,49 @@
+{
+  "id": "THU-MAIC/OpenMAIC@1b641161d7f6fa1cacd88c686cfa7592eefe02f2:skills/agent-runtime/pptx-import/SKILL.md",
+  "repository": "THU-MAIC/OpenMAIC",
+  "source_url": "https://github.com/THU-MAIC/OpenMAIC/blob/1b641161d7f6fa1cacd88c686cfa7592eefe02f2/skills/agent-runtime/pptx-import/SKILL.md",
+  "source_path": "skills/agent-runtime/pptx-import/SKILL.md",
+  "source_commit": "1b641161d7f6fa1cacd88c686cfa7592eefe02f2",
+  "retrieved_at": "2026-11-04T15:39:08.918525+00:00",
+  "source_git_blob_sha": "a9a9b066828a1131021a4810736f18bc9e4e0591",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 42665,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx-import",
+  "description": "会话里有上传的 .pptx，且用户要把这份幻灯片填进一节已建的课（先 create_stage 建课，再 import_pptx 把页面追加进这节课堂，保留原版排版；课堂标题以 create_stage 为准，PPT 不接管）。随后逐页检查（有 render_scene_preview 就渲染看）并修 bad case，理解整课之后才写旁白/spotlight，最后 TTS。仅在用户要求时插入 quiz 或 interactive。不要重新规划整课。",
+  "sha256": "f62f063784886b75c67b299b458f5e936f931503b464f0db716113c9fface1a3",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/THU-MAIC/OpenMAIC/1b641161d7f6/skills/agent-runtime/pptx-import/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/agent-runtime/pptx-import/outline-constraints.json",
+      "sha256": "9354b1e7ee0d571a576ceac77b2f1df5ca871374ac3e0f3a96d10e7d24a85bf5",
+      "source_git_blob_sha": "75b4f43564e7767752ee2706e0df23de72143942",
+      "source_git_mode": "100644",
+      "bytes": 327
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,55 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/voice-profile/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/voice-profile/SKILL.md",
+  "source_path": ".claude/skills/voice-profile/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:35:27.277446+00:00",
+  "source_git_blob_sha": "43e1767f4fa474e078eee7f602bcc2cc3ea378b4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "voice-profile",
+  "description": "Extract a written voice profile from your own prior papers, then use it to keep new drafts sounding like you. Reads a corpus one document at a time via subagents, produces a reusable profile on disk (lexicon, sentence rhythm, how you open and close, hedging habits, deliberate quirks), and audits a draft against it. Use when the user says \"make this sound like me\", \"match my voice\", \"profile my writing\", \"why does this draft not sound like my papers\", or before drafting prose that will carry their name. The positive counterpart to /humanize, which only detects AI tells.",
+  "sha256": "017134ab5633dfb2143d8c5bcef9cd9c09320a8ec96ed7c2e6338d31d7e87e9b",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/voice-profile/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/rules/pdf-processing.md",
+      "sha256": "3a2b833228932de9e89f734357bf1a00c3449d46fc2f85174c68dafacfa54d6e",
+      "source_git_blob_sha": "a15e6b7b7d0af586a05b534ddff012628a1384f3",
+      "source_git_mode": "100644",
+      "bytes": 3539
+    },
+    {
+      "source_path": ".claude/rules/writing-with-ai.md",
+      "sha256": "66e8d560ad2c528304533c653d87646d3bf86e2d7ee0f07565144da54ba0e8d9",
+      "source_git_blob_sha": "cc904bde0cdfe39448d259a3427e547e1aa86938",
+      "source_git_mode": "100644",
+      "bytes": 5753
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

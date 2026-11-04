@@ -1,0 +1,72 @@
+{
+  "id": "EtherealMingo/university-teacher-skills@7770729dae8226637355e78e2d0f5a10c2e52c49:skills/office-layer/SKILL.md",
+  "repository": "EtherealMingo/university-teacher-skills",
+  "source_url": "https://github.com/EtherealMingo/university-teacher-skills/blob/7770729dae8226637355e78e2d0f5a10c2e52c49/skills/office-layer/SKILL.md",
+  "source_path": "skills/office-layer/SKILL.md",
+  "source_commit": "7770729dae8226637355e78e2d0f5a10c2e52c49",
+  "retrieved_at": "2026-11-04T15:06:33.638683+00:00",
+  "source_git_blob_sha": "4ce35b314913d2ebb623bd4455b5c6a9e45b9caa",
+  "source_git_mode": "100644",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only",
+    "skills.sh:expansion-1:application_writing:推荐信"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "office-layer",
+  "description": "中文办公文档产出层（自建）。当任何技能需要生成或修改 DOCX / PPTX / XLSX / PDF 文件时使用。覆盖：Word 文档（含原生批注、修订、页码、中文版式）、PowerPoint 课件（16:9、演讲者备注、信息密度检查）、Excel 表格与成绩分析（得分率/区分度/分布图）、PDF 导出。 Triggers: 生成 docx、导出 Word、写批注、做成绩分析、生成表格、做 PPT、导出 Excel。",
+  "sha256": "25528a6c295453153cb884a5ebf86fd7656200f175c27e90b9a344b496409e9a",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/EtherealMingo/university-teacher-skills/7770729dae82/skills/office-layer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "8ec9961f7b5c984868b6859f04c31c9f041217f7f775a11c879f75939cf71d95",
+      "source_git_blob_sha": "dbcbd03ed93b726a49fc5e01e19c1066eb503ee0",
+      "source_git_mode": "100644",
+      "bytes": 11828
+    },
+    {
+      "source_path": "skills/office-layer/bootstrap.sh",
+      "sha256": "8d6f1ad063b386c913790266055e334c380425189c46c36f44574c606e733e41",
+      "source_git_blob_sha": "d3b76cf43f0e6f183e8d9d75374670ebb4e6ee14",
+      "source_git_mode": "100644",
+      "bytes": 1777
+    },
+    {
+      "source_path": "skills/office-layer/scripts/docx_kit.py",
+      "sha256": "eed10f0316bd48a447db864f5436a418b97f9ccd9292a97a7b66876a06a901d4",
+      "source_git_blob_sha": "7f7718693c6d944da083c01b77424b4822582b1e",
+      "source_git_mode": "100644",
+      "bytes": 16603
+    },
+    {
+      "source_path": "skills/office-layer/scripts/pptx_kit.py",
+      "sha256": "dd59a3b7b2321e8b95a9a52995e9140d5d25c9dee66f9b7450a0d5af01099853",
+      "source_git_blob_sha": "8bfaacef18b1f2f2b6c95d204da7cd05808fd5af",
+      "source_git_mode": "100644",
+      "bytes": 8378
+    },
+    {
+      "source_path": "skills/office-layer/scripts/xlsx_kit.py",
+      "sha256": "c108515f3586140a1b9a4e24238ace0f3bae360b5b58da571d46aa46b5b19f9c",
+      "source_git_blob_sha": "ee27d8ba9897c78fb0cb6500bf49c285408f004f",
+      "source_git_mode": "100644",
+      "bytes": 13313
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

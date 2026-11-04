@@ -1,0 +1,62 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/ai-research/optimization-bitsandbytes/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/ai-research/optimization-bitsandbytes/SKILL.md",
+  "source_path": "cli-tool/components/skills/ai-research/optimization-bitsandbytes/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T14:42:44.334927+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "optimization-bitsandbytes",
+  "description": "Quantizes LLMs to 8-bit or 4-bit for 50-75% memory reduction with minimal accuracy loss. Use when GPU memory is limited, need to fit larger models, or want faster inference. Supports INT8, NF4, FP4 formats, QLoRA training, and 8-bit optimizers. Works with HuggingFace Transformers.",
+  "sha256": "d2fd39076e3f471ff91495159b6e8ce8598323aa3e5d47a447a4f00b3234d075",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/ai-research/optimization-bitsandbytes/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/ai-research/optimization-bitsandbytes/references/memory-optimization.md",
+      "sha256": "6bccb532de6a904785ca569144fb8648a1a705720bd894fac450dd5bea810567"
+    },
+    {
+      "source_path": "cli-tool/components/skills/ai-research/optimization-bitsandbytes/references/qlora-training.md",
+      "sha256": "13636bc72fbf80bcfa9c4800df4310fd143899d457df0f9a24eedfd7a449ae24"
+    },
+    {
+      "source_path": "cli-tool/components/skills/ai-research/optimization-bitsandbytes/references/quantization-formats.md",
+      "sha256": "5359ef0ca8e5837d390da62f972256d924b934c3552365c70fffe6d58104ac7e"
+    }
+  ],
+  "source_git_blob_sha": "b74e960668b67e787de9f5853fbfabee803eea3d",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

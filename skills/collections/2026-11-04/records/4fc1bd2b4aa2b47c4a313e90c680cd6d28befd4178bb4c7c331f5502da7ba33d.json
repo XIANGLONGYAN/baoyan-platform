@@ -1,0 +1,83 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Data Analysis/diagnostic-study-quality-assessment-quadas-2/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Data Analysis/diagnostic-study-quality-assessment-quadas-2/SKILL.md",
+  "source_path": "scientific-skills/Data Analysis/diagnostic-study-quality-assessment-quadas-2/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:00:30.949619+00:00",
+  "source_git_blob_sha": "10ff9d46ffd705115528a65511cf63ac7a073202",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "diagnostic-study-quality-assessment-quadas",
+  "description": "Analyzes clinical diagnostic accuracy studies for bias using the QUADAS-2 tool. Use when Claude needs to assess the quality, risk of bias, or applicability of diagnostic accuracy studies (e.g., \\\"Assess this paper using QUADAS-2\\\").",
+  "sha256": "fa67a8e08bbb91e54451fb6ca073465161ffed49838c900a8a8794cafcc9ad65",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Data Analysis/diagnostic-study-quality-assessment-quadas-2/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Data Analysis/diagnostic-study-quality-assessment-quadas-2/assets/example_asset.txt",
+      "sha256": "34ddcc92e035e573bbe2826fa8bb0932811d47f48fc9bda237b52e220603ed10",
+      "source_git_blob_sha": "1d4f1dabefd41f8e5446a9df16f8e2b72e86231f",
+      "source_git_mode": "100644",
+      "bytes": 889
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/diagnostic-study-quality-assessment-quadas-2/diagnostic-study-quality-assessment-quadas-2_audit_result_v1.json",
+      "sha256": "4b70c48d3eeabbfaa9640226d5d7ad212af25b448db8ce470c69f4f25e4c30f9",
+      "source_git_blob_sha": "c791df2534cc7cc4c05b2f81c4f1a92c08448622",
+      "source_git_mode": "100644",
+      "bytes": 12880
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/diagnostic-study-quality-assessment-quadas-2/references/api_reference.md",
+      "sha256": "0a8bd29ff08c60b7393d43c4361896b4add9bce42469923277f9c3a0255996b3",
+      "source_git_blob_sha": "2639156b96107b1d5ba0af529704940a39e46c4c",
+      "source_git_mode": "100644",
+      "bytes": 1024
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/diagnostic-study-quality-assessment-quadas-2/references/quadas_2_criteria.md",
+      "sha256": "7e1dde5d3619f68986c0598551fcb2ce25d76d10cf1be3409de9cd68e9dcc0b0",
+      "source_git_blob_sha": "100840553f69d9b186b5737f0c5aba0e67a6c131",
+      "source_git_mode": "100644",
+      "bytes": 2060
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/diagnostic-study-quality-assessment-quadas-2/scripts/pdf_extractor.py",
+      "sha256": "379fbfd8adbdd66eece84635bf56c5c5b37f1f57575c89666fdfd6d5ea9c7102",
+      "source_git_blob_sha": "f8f78f7ff6a30417aba436224cbb8d8650e73a26",
+      "source_git_mode": "100644",
+      "bytes": 4123
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/diagnostic-study-quality-assessment-quadas-2/scripts/quadas_assessment.py",
+      "sha256": "e94f0232acccef162c6cce7e5dcee0ee33262007827f9966012eda2779f15d27",
+      "source_git_blob_sha": "3eee1a58f31424dc44e1460f19346289d624606e",
+      "source_git_mode": "100644",
+      "bytes": 454
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,89 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Other/pdf-extract/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Other/pdf-extract/SKILL.md",
+  "source_path": "scientific-skills/Other/pdf-extract/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T17:21:49.455074+00:00",
+  "source_git_blob_sha": "db97fcba535df3294a84ae7361c4ecbbe7374e72",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "scientific-skills/Other/pdf-extract/images/page-XX-block-YY.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "scientific-skills/Other/pdf-extract/images/page-XX-img-YY.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "scientific-skills/Other/pdf-extract/images/page-XX.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "pdf-extract",
+  "description": "Extract PDF selectable text and full-page or segmented page images (including tables) into Markdown with per-page headings and image links; use when you need both readable text and page visuals for PPT creation, review, or analysis.",
+  "sha256": "420cd40d87bc28248817f01bc08f0b89c7bdefd1e767277b3f7d374043f6a2e8",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Other/pdf-extract/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Other/pdf-extract/agents/openai.yaml",
+      "sha256": "b6806366b107bd19d9e594211237358092cbfe2e2d23ca8abd6c77dc1641c12d",
+      "source_git_blob_sha": "a2a66cfdefaf236b0e62726cd70a7825fee05ca9",
+      "source_git_mode": "100644",
+      "bytes": 240
+    },
+    {
+      "source_path": "scientific-skills/Other/pdf-extract/pdf-extract_audit_result_v2.json",
+      "sha256": "0123ed80fb38b3005edc2333d361673669eb372c7aee3792b612ba6c464ce76c",
+      "source_git_blob_sha": "4ac5c7fb15a77765bffc1218d42ac5492011c73f",
+      "source_git_mode": "100644",
+      "bytes": 11805
+    },
+    {
+      "source_path": "scientific-skills/Other/pdf-extract/report.json",
+      "sha256": "44caf6ab4e9963a8d6385847f81c410bca5ebfda75fee124ee714716751f200b",
+      "source_git_blob_sha": "a14ed00d3d8771645576cefd092292b17b1903e0",
+      "source_git_mode": "100644",
+      "bytes": 777
+    },
+    {
+      "source_path": "scientific-skills/Other/pdf-extract/scripts/extract_pdf.py",
+      "sha256": "b78cf40471fad3cbc65c93bfbcd9fdb2ad6c7ca08ea125791eb483d38acfe104",
+      "source_git_blob_sha": "135272e11ad7e235d4946b366d1d91f16a547e8b",
+      "source_git_mode": "100644",
+      "bytes": 19878
+    },
+    {
+      "source_path": "scientific-skills/Other/pdf-extract/scripts/validate_skill.py",
+      "sha256": "7d717cda0a1829aff8ec0e62e5e5b7d9efd953686f4cf847791d829b84e255cb",
+      "source_git_blob_sha": "6eaa9aad4bb46ed42c5c0bbaeee7072c9253caa6",
+      "source_git_mode": "100644",
+      "bytes": 679
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

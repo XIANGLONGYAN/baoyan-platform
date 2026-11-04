@@ -1,0 +1,81 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:products/experiments/skills/debugging-experiments/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/products/experiments/skills/debugging-experiments/SKILL.md",
+  "source_path": "products/experiments/skills/debugging-experiments/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:28:26.906947+00:00",
+  "source_git_blob_sha": "5b6227678d7a8b2dbb6293db6ce964f71eeb07e3",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "debugging-experiments",
+  "description": "Debug and support PostHog Experiments (A/B tests) for a customer looking at their own results. Use whenever an experiment support ticket is pasted or a customer asks a results question, most commonly \"why aren't my exposures even?\", \"why is one variant getting no traffic?\", \"why am I missing / seeing too few exposures?\", \"why does the bias banner show?\", or \"why don't PostHog's numbers match my SQL?\". Pulls the experiment's real data read-only, matches it to a known-cause catalog, and produces a customer-facing explanation, fix, and review of the pertinent numbers. Loads diagnosing-experiment-health as its deep diagnostic library. DO NOT TRIGGER when: creating an experiment (use creating-experiments), only configuring rollout (configuring-experiment-rollout) or metrics (configuring-experiment-analytics), asking lifecycle questions (managing-experiment-lifecycle), or the underlying feature flag is what's misbehaving rather than the results (use debugging-feature-flags).",
+  "sha256": "62014cbcdfef6c8536f7d4bf66fa0d072f4845fc4e812603a9473f481aa026a7",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/products/experiments/skills/debugging-experiments/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "products/experiments/skills/debugging-experiments/references/customer-reply.md",
+      "sha256": "0123d016c311f1e8d1d9710356bbd293e0b00d7f7de26f26c582b00befe12374",
+      "source_git_blob_sha": "d184f4c348047eea7543f00cd03d040ea898564a",
+      "source_git_mode": "100644",
+      "bytes": 7611
+    },
+    {
+      "source_path": "products/experiments/skills/debugging-experiments/references/pulling-the-data.md",
+      "sha256": "0850a593e81e483d27649d6bb385348553fc7e4065377bcebedab81de67ec6db",
+      "source_git_blob_sha": "4b04ea01559b9f7e5121ac60fa2c69d52380981a",
+      "source_git_mode": "100644",
+      "bytes": 29075
+    },
+    {
+      "source_path": "products/experiments/skills/debugging-experiments/references/real-vs-noise.md",
+      "sha256": "8061f793032cbe574f4dd31e153496b3ecedb34cab7279c7cc199a09f91631d0",
+      "source_git_blob_sha": "a40c1b65434b3109df04ed48df020f8d319475f6",
+      "source_git_mode": "100644",
+      "bytes": 2093
+    },
+    {
+      "source_path": "products/experiments/skills/debugging-experiments/scripts/srm_check.py",
+      "sha256": "4698564a9ee725ba9441a422213eda4e01aeb1476616c0cb845834ffa9ab0e18",
+      "source_git_blob_sha": "5f3244e09df23418c9cb4ca154a396d918fc0bd9",
+      "source_git_mode": "100755",
+      "bytes": 30768
+    },
+    {
+      "source_path": "products/experiments/skills/diagnosing-experiment-health/references/bias-and-skew.md",
+      "sha256": "abb1a5025c0801e19bb2b7b87ada1d69f9e2bbab3eeaed2e8cd87fac2d48bd95",
+      "source_git_blob_sha": "0450e19e9ae489a6c59da01cfb6f78dfacb570a0",
+      "source_git_mode": "100644",
+      "bytes": 51077
+    },
+    {
+      "source_path": "products/experiments/skills/diagnosing-experiment-health/references/empty-experiment.md",
+      "sha256": "6223b22fcacb35c02dd835d4913ad7fb2a38034f2b02f77e2e975877b7c6abec",
+      "source_git_blob_sha": "f9e4831a7c0911038862f0caa042852e0ebb8161",
+      "source_git_mode": "100644",
+      "bytes": 34295
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

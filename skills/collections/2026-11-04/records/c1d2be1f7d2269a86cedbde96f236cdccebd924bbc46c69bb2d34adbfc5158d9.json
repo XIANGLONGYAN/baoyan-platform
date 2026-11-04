@@ -1,0 +1,80 @@
+{
+  "id": "wangyendt/wayne-skills@072d00f36c1216c1151b753bde19481e93a631f1:tutor-general/SKILL.md",
+  "repository": "wangyendt/wayne-skills",
+  "source_url": "https://github.com/wangyendt/wayne-skills/blob/072d00f36c1216c1151b753bde19481e93a631f1/tutor-general/SKILL.md",
+  "source_path": "tutor-general/SKILL.md",
+  "source_commit": "072d00f36c1216c1151b753bde19481e93a631f1",
+  "retrieved_at": "2026-11-04T15:53:56.844649+00:00",
+  "source_git_blob_sha": "f6250311ceb82d185628f70b0d006ab1299db57b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tutor-general",
+  "description": "通用的知识教学视频制作技能，生成带配音的 Motion Canvas 动画视频。 核心工作流：内容分析 → 分镜脚本 → TTS音频 → 验证更新 → Motion Canvas代码 → 渲染验证 触发条件：需要制作任何主题的教学视频、科普讲解、技术原理演示",
+  "sha256": "cd61238b1451deaba25e0d9b892fba86a609961acf8eda37b5099a13114dbd98",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wangyendt/wayne-skills/072d00f36c12/tutor-general/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "tutor-general/README.md",
+      "sha256": "8adb204abcfdbb694ed539820bd72674ab5946a58525f2c02085bbcbcfecfdcc",
+      "source_git_blob_sha": "b1a1bdb16fcdacb352f15e1809225886b582970f",
+      "source_git_mode": "100644",
+      "bytes": 2750
+    },
+    {
+      "source_path": "tutor-general/scripts/audio_list.example.csv",
+      "sha256": "1f224f8736a7e0539e87b74ec37448f3b3438aef11e1fad6083617298215e8a5",
+      "source_git_blob_sha": "fe41968b9f4438fdd088c5653649724908985a8e",
+      "source_git_mode": "100644",
+      "bytes": 289
+    },
+    {
+      "source_path": "tutor-general/scripts/generate_tts.py",
+      "sha256": "dda3fa30356e9e8f44ca1f58bd83acf522df2992eb21d94e071663c465b4934d",
+      "source_git_blob_sha": "b98bf5b91bb41b6dc98372bed0d0e8418879360d",
+      "source_git_mode": "100644",
+      "bytes": 1978
+    },
+    {
+      "source_path": "tutor-general/scripts/validate_audio.py",
+      "sha256": "be15cdd98ba989be0431229b1fdac53d0c0adb12917deacb4297558d55b386a7",
+      "source_git_blob_sha": "a5ba414502416fd28172678d64dcbac9a5a44020",
+      "source_git_mode": "100644",
+      "bytes": 2040
+    },
+    {
+      "source_path": "tutor-general/templates/package.json",
+      "sha256": "60dcb9151a0dd229bb770ee379956ded37ddfb0efc39647d383b286fed51acaf",
+      "source_git_blob_sha": "abad23704de7c08ecc54e38867c9eb525e7ef793",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "tutor-general/templates/scene_scaffold.ts",
+      "sha256": "650c37cdf42387df16883bf16a4aad84ac0f9beccaaeb20a6d489494a9f5fa2d",
+      "source_git_blob_sha": "9846598730f648c1d9d7ae0080b0fb5a84a3639d",
+      "source_git_mode": "100644",
+      "bytes": 2070
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

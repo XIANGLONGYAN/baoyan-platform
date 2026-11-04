@@ -1,0 +1,96 @@
+{
+  "id": "Nero1688/claude-academic-skills@f05579525cc7d2daaa61608e101499f291a72c1c:skills/bilingual-paper-reader/SKILL.md",
+  "repository": "Nero1688/claude-academic-skills",
+  "source_url": "https://github.com/Nero1688/claude-academic-skills/blob/f05579525cc7d2daaa61608e101499f291a72c1c/skills/bilingual-paper-reader/SKILL.md",
+  "source_path": "skills/bilingual-paper-reader/SKILL.md",
+  "source_commit": "f05579525cc7d2daaa61608e101499f291a72c1c",
+  "retrieved_at": "2026-11-04T15:43:02.462950+00:00",
+  "source_git_blob_sha": "c73a59a271339f7874a5b74e9159ef4a6257b655",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "skills.sh:expansion-2:planning:deadline tracker",
+    "skills.sh:expansion-2:planning:申请时间线"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bilingual-paper-reader",
+  "description": "英文論文的雙欄對照精讀工具。把 PDF 轉成逐段資料檔，由你逐段翻成貼切通順的學術中文，並用五色預先標出核心論點／創新點／方法／限制／可引用金句，再用一個可重複使用的離線 HTML 閱讀器左右對照閱讀；使用者可自己再畫螢光筆，標記存在瀏覽器可持久保存，並一鍵匯出成 Markdown 讀書筆記。閱讀器是一支、論文是資料檔，不是一篇論文一個檔。何時用：要精讀一篇英文期刊論文、想邊看邊對照中文、要標重點並留下筆記、想快速判斷這篇的貢獻與弱點在哪。觸發詞：論文翻譯、對照翻譯、雙語對照、中英對照、逐段翻譯、精讀論文、讀論文、英文論文看不懂、螢光筆、畫重點、標重點、讀書筆記、論文筆記、閱讀器、bilingual reader。與 literature-matrix-builder 劃界：那支管『一批文獻的橫向比較』（建庫、矩陣、APA7），本 skill 管『單篇論文的縱向精讀』；精讀完的判斷可回填進矩陣的綜整欄。與 text-analytics-architect 劃界：那支做規模化文字量化（語調、主題模型），本 skill 是人工精讀輔助，不做量化。",
+  "sha256": "40fc74c129ad4d0acfa6de2a17cdccfd2151c0d213e5f1144a4504614b7c0f4f",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Nero1688/claude-academic-skills/f05579525cc7/skills/bilingual-paper-reader/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bilingual-paper-reader/ATTRIBUTION.md",
+      "sha256": "012d573baffc84e2b3d014246bcc6f7d133ba25706fd619f21853e216aef2475",
+      "source_git_blob_sha": "d0eb4d632755d3110a9aa809bb6928f9a8fea150",
+      "source_git_mode": "100644",
+      "bytes": 2545
+    },
+    {
+      "source_path": "skills/bilingual-paper-reader/evals/evals.json",
+      "sha256": "16863017a3ffa47c59ce4b6406ed0887d134c7047995286c95a2c8fc4017e334",
+      "source_git_blob_sha": "1f2689451dc6511529943b72669bd6c449d631e0",
+      "source_git_mode": "100644",
+      "bytes": 7557
+    },
+    {
+      "source_path": "skills/bilingual-paper-reader/references/highlight-taxonomy.md",
+      "sha256": "69330c7eecd57e6765ef769c4edd8ed83ba826108c4aa8bd9186c28847ea5d0c",
+      "source_git_blob_sha": "fc6544da8ac14d8d412266a3ebe6473aeca1d774",
+      "source_git_mode": "100644",
+      "bytes": 3547
+    },
+    {
+      "source_path": "skills/bilingual-paper-reader/references/translation-discipline.md",
+      "sha256": "0f078433e458fbce42af7667186074e1283ebb11a240681993c096a83cc8b2ff",
+      "source_git_blob_sha": "61a5158907cfec002632df2f0bee2241589f6f73",
+      "source_git_mode": "100644",
+      "bytes": 3834
+    },
+    {
+      "source_path": "skills/bilingual-paper-reader/scripts/README.md",
+      "sha256": "7c02174ed0649d90033ef90eb8fb98f936f53107e480399c0ae5385cdc6110f5",
+      "source_git_blob_sha": "f541c96cd8e0a1883142839b1c9cec8ad8886d28",
+      "source_git_mode": "100644",
+      "bytes": 6965
+    },
+    {
+      "source_path": "skills/bilingual-paper-reader/scripts/pdf_to_paper.py",
+      "sha256": "20c9b701667ac30d0b514e92ae02c911c235748f406a5c3f7f62b3262b770320",
+      "source_git_blob_sha": "b15efd8be0f2f4ba8a9e3f79b915cf05cc322e58",
+      "source_git_mode": "100644",
+      "bytes": 20390
+    },
+    {
+      "source_path": "skills/bilingual-paper-reader/scripts/reader.html",
+      "sha256": "0c5f51a64cee17ce0760b9aff66ef13e9d6fb4a496e5d8e43050482f86e4457b",
+      "source_git_blob_sha": "01c2ee2624457166bb84879497601c7b30bbedd8",
+      "source_git_mode": "100644",
+      "bytes": 14361
+    },
+    {
+      "source_path": "skills/bilingual-paper-reader/scripts/sample_paper.json",
+      "sha256": "85e54322b93006347df5aa7832b420f87e737c6cc3a808b311a042876eddb6ea",
+      "source_git_blob_sha": "c29a25c452799654508d250eea49440c61c92af6",
+      "source_git_mode": "100644",
+      "bytes": 2811
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,89 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/visualization/alterlab-generate-image/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/visualization/alterlab-generate-image/SKILL.md",
+  "source_path": "skills/visualization/alterlab-generate-image/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:58:52.784224+00:00",
+  "source_git_blob_sha": "c53ccb216cf6208d22835b52234f58cea8fb53cd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-generate-image",
+  "description": "Creates and edits images for research communication with no API key — Claude draws illustrations, concept art, icons, backgrounds and slide/poster visuals as code (SVG, TikZ, matplotlib) rendered locally with exact, editable text, and edits existing images with Pillow (crop, annotate, scale bars, redaction, overlays). Photorealistic generation and AI edits (FLUX.2, Gemini 3.1 Flash Image via OpenRouter) are an optional extra with OPENROUTER_API_KEY. Use when the request is to generate or edit a photo, illustration, artwork, concept art, poster hero image, or presentation/slide visual asset — anything that is not a technical diagram, an infographic, or a data chart. For flowcharts, circuits, pathways, neural-net architectures, and technical/methodology diagrams use alterlab-scientific-schematics; for infographics that lay out statistics or timelines use alterlab-infographics; for plotting numeric data (scatter, bar, line) use alterlab-matplotlib instead. Part of the AlterLab Academic Skills suite.",
+  "sha256": "8c7abf0ed2c023605d819724221b45e16c020468688e55afd59560b2fd9bdb94",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/visualization/alterlab-generate-image/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/visualization/alterlab-generate-image/evals/evals.json",
+      "sha256": "ec0c1b4c0e778cabbfa4f284b8ffaa47bbceee503ca9b07e4e83daa1e63869a1",
+      "source_git_blob_sha": "19ddeb746b5c390f020d5f8c9d33e90a6c17cd6f",
+      "source_git_mode": "100644",
+      "bytes": 8519
+    },
+    {
+      "source_path": "skills/visualization/alterlab-generate-image/evals/fixtures/hela_field03.png",
+      "sha256": "cba4bd752e6505cd6312556c4d274a9efbcad930c0ec6205d0a22646602443d6",
+      "source_git_blob_sha": "152e3b7f75fb2846d6d9793a74ae8ff29fbe0ca8",
+      "source_git_mode": "100644",
+      "bytes": 33759
+    },
+    {
+      "source_path": "skills/visualization/alterlab-generate-image/evals/fixtures/portrait.png",
+      "sha256": "06c1e61bbd5e98b408941e7d7254b88b735b3cbcc02465c0c2b577147741bb04",
+      "source_git_blob_sha": "6e7ddee701f8bdb590bd11a5d722c81e082e9c92",
+      "source_git_mode": "100644",
+      "bytes": 12554
+    },
+    {
+      "source_path": "skills/visualization/alterlab-generate-image/references/code_drawn_images.md",
+      "sha256": "f8be98ce82303d48d855e375911ee92a01abcb8c3f4607ab9d7fb7d78dbbbf8b",
+      "source_git_blob_sha": "0374bf6a3def65bfb04880d82139cf53ec2a0d8b",
+      "source_git_mode": "100644",
+      "bytes": 6105
+    },
+    {
+      "source_path": "skills/visualization/alterlab-generate-image/scripts/edit_image.py",
+      "sha256": "17cc6c0ec16bdc374b091b4647a24b6e7233d4b96f741d22fe2d7fa49f989a0c",
+      "source_git_blob_sha": "a3ae9009467463a0b0b34b66a25c1b5c2b51a751",
+      "source_git_mode": "100644",
+      "bytes": 13358
+    },
+    {
+      "source_path": "skills/visualization/alterlab-generate-image/scripts/figure_tools.py",
+      "sha256": "d3a42ccf14e68ff0057051bfc6a2c3b33ed32831447c25de4b1d2ee9afdb264b",
+      "source_git_blob_sha": "23b91196395ebe0314600c7976f002aa846e7983",
+      "source_git_mode": "100644",
+      "bytes": 22897
+    },
+    {
+      "source_path": "skills/visualization/alterlab-generate-image/scripts/generate_image.py",
+      "sha256": "39ee3e7af6383ca58074c004e0fbb96fa5937e84f837fc9f7645c02531417fe3",
+      "source_git_blob_sha": "dd7bfa2498af1ae1faa5e0d4deb92226301e0824",
+      "source_git_mode": "100644",
+      "bytes": 10820
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

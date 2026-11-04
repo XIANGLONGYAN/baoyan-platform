@@ -4,9 +4,10 @@
   "source_url": "https://github.com/anthropics/skills/blob/ca45fc496a3436251f191354091d557da31c15b5/skills/pdf/SKILL.md",
   "source_path": "skills/pdf/SKILL.md",
   "source_commit": "ca45fc496a3436251f191354091d557da31c15b5",
-  "retrieved_at": "2026-11-04T14:17:13.815512+00:00",
+  "retrieved_at": "2026-11-04T15:27:33.752488+00:00",
   "source_git_blob_sha": "d3e046a5ae107a6cb23cfb16c219837094ab35d3",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 187292,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,9 +15,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:17:13.815512+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "pdf",
-  "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",
+  "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading",
   "sha256": "9f78b8359fbd4943ad260a7a1e436e5a96503406d6c34e99f69223d647d85b9c",
   "candidate_categories": [
     "information",
@@ -29,5 +36,9 @@
   "license": "custom-review-required",
   "source_license_path": "skills/pdf/LICENSE.txt",
   "declared_skill_license": "Proprietary. LICENSE.txt has complete terms",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

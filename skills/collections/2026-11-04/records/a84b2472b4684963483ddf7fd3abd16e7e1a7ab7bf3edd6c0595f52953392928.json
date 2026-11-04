@@ -1,0 +1,79 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/uniprot-database/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/uniprot-database/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/uniprot-database/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:28:28.395609+00:00",
+  "source_git_blob_sha": "bf389f69c50a18a7a603f42aebd4121bc5c7360b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "uniprot-database",
+  "description": "Direct REST API access to UniProt. Protein searches, FASTA retrieval, ID mapping, Swiss-Prot/TrEMBL. For Python workflows with multiple databases, prefer bioservices (unified interface to 40+ services). Use this for direct HTTP/REST work or UniProt-specific control.",
+  "sha256": "813eea4b47a6c80bd6801d6b340dd62bfeb2d12bbc7949e53351d2c2b7150ae9",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/uniprot-database/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/uniprot-database/references/api_examples.md",
+      "sha256": "122726fd3affd5f0a0c6606013c660766dd6872b8aaf2be3cee98ca73279738f",
+      "source_git_blob_sha": "10c2394c30c08281dde258f91f7840eda4be82a8",
+      "source_git_mode": "100644",
+      "bytes": 10348
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/uniprot-database/references/api_fields.md",
+      "sha256": "74552c2d33a0ddebeb6d6246ba7970c43460a4db4a361108a92d88bb5892c288",
+      "source_git_blob_sha": "f20b91e2e7add2e466563567415f67d60f987f47",
+      "source_git_mode": "100644",
+      "bytes": 7729
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/uniprot-database/references/id_mapping_databases.md",
+      "sha256": "5dac32f7d67edcc14e9681452a4b83425563ffe89ed7bf80e1fb63c65a300e62",
+      "source_git_blob_sha": "d9005d960954f43049a82086aca2cd03500af665",
+      "source_git_mode": "100644",
+      "bytes": 6682
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/uniprot-database/references/query_syntax.md",
+      "sha256": "80f48f9f21ce1abd518be0c4669b09e4b91104b0419f49be3bdd1f9d271090ab",
+      "source_git_blob_sha": "7e6ce114c1be3f3a0470ef798ddef48a5ceeff40",
+      "source_git_mode": "100644",
+      "bytes": 6833
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/uniprot-database/scripts/uniprot_client.py",
+      "sha256": "6a4e3bb8170d22e246e2b083fa108d391c53f7f2a603792d04f9350320cf6a00",
+      "source_git_blob_sha": "6c9838b2d2ffa1d38c0217489a3880bfd8be2686",
+      "source_git_mode": "100644",
+      "bytes": 9982
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

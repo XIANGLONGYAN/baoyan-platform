@@ -1,0 +1,126 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/differential-expression-analysis/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/differential-expression-analysis/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:27:50.720321+00:00",
+  "source_git_blob_sha": "33888388f6356d00e74054894bf9718321a65dc2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/tests/data/Combined_Datasets_Matrix_mus.csv",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:08:27.882385+00:00",
+      "status": "acquisition-failed",
+      "error": "source_curl_exit_35"
+    }
+  ],
+  "name": "differential-expression-analysis",
+  "description": "Use when analyzing bulk RNA-seq or microarray expression data to identify differentially expressed genes between two biological groups (case vs control), with volcano plots and heatmap visualization. NOT for:single-cell RNA-seq, methylation analysis, non-expression data.",
+  "sha256": "efb2b7100c1d2ab3aedb87f93ae99b054d58291c8f989444c91753e30f7d15dd",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/differential-expression-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/eval_report_differential-expression-analysis_result.json",
+      "sha256": "981d3c37de3ec84f7a2a89c33e9ab91d826204f6c7610ee91beb565fb89e621a",
+      "source_git_blob_sha": "e34fe8ba26e3d95fa1e4653092e518480cf3744a",
+      "source_git_mode": "100644",
+      "bytes": 15994
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/references/algorithm.md",
+      "sha256": "5edd0049f74e7ffe486636d3280beee0f74db494c39975323fdbe038ccf25f8c",
+      "source_git_blob_sha": "80173a53b660a012275777a48a0f16da86ab5a1f",
+      "source_git_mode": "100644",
+      "bytes": 2033
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/references/cli-guide.md",
+      "sha256": "94c0a6b6404fbf9eef29a75829d6c9a4c8ec65cb4e5c2e059a45db0064fda37c",
+      "source_git_blob_sha": "7a3d717ce4a702e32908b6abf0e4b3c7e4bb4b4a",
+      "source_git_mode": "100644",
+      "bytes": 1737
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/references/troubleshooting.md",
+      "sha256": "1d2eae2c7ec0cd88c2e1a2e6cb2a9338a5e83f10d61e4f3b396e27ede47bd869",
+      "source_git_blob_sha": "d332e87cd7e2c5ea78bf3a9ee2583139be5e171d",
+      "source_git_mode": "100644",
+      "bytes": 2134
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/scripts/diff_methods.R",
+      "sha256": "ffa0e28081cc828f206caaba73c69ed3db93bb36099723c076c88ce97c7d7fc1",
+      "source_git_blob_sha": "71ff19b5d6af3e88f011e4eb4cd131b626ce431e",
+      "source_git_mode": "100644",
+      "bytes": 3005
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/scripts/diff_visualization.R",
+      "sha256": "53703358737a0c5ad19aaa76dc743c9fd31fc54e0b97a888e8875b42b7f09d1a",
+      "source_git_blob_sha": "3a4df24f376479995fb693d1e2378a1396876ee2",
+      "source_git_mode": "100644",
+      "bytes": 3408
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/scripts/functions.R",
+      "sha256": "59dff37958dc7c0bc53a76e14728524dea5d9356a3e857507d5f2fb584dc6f70",
+      "source_git_blob_sha": "48fa7a19c4433f94ecf64e0196d288fd34a32a20",
+      "source_git_mode": "100644",
+      "bytes": 2092
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/scripts/main.R",
+      "sha256": "16d879023d22c83351ff73b031d94a8d690e256592520d9f8656dbf3e095ee1b",
+      "source_git_blob_sha": "617da4d1c17c45d2141e2419b5f1ce37067c94ff",
+      "source_git_mode": "100644",
+      "bytes": 3277
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/scripts/run_analysis.R",
+      "sha256": "dcce13415b906e6353c3144ad540e8ee67cc0e179517aa4b1dd905344cc73da3",
+      "source_git_blob_sha": "303ffbeafcdeb8c038fc90e75c42669aee6cab9d",
+      "source_git_mode": "100644",
+      "bytes": 2103
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/scripts/utils.R",
+      "sha256": "0109e4631ce6339e003f88cbd3ba85d093e26faf22f28633321f02cf7b2a5f71",
+      "source_git_blob_sha": "5e456bc033d080d441d2608b8ce1f1438906f7a0",
+      "source_git_mode": "100644",
+      "bytes": 1664
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/differential-expression-analysis/tests/data/Combined_Datasets_mus_Group.csv",
+      "sha256": "cef7d4b78669dd4e19f280a44c69e63ab80dc716915873889ac7795b6606b87a",
+      "source_git_blob_sha": "22cd03b3460b77a4810652e11e5feaf57d7e9a2b",
+      "source_git_mode": "100644",
+      "bytes": 618
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

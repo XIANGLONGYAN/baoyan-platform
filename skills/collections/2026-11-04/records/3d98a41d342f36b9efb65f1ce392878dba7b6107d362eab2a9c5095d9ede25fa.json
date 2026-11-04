@@ -1,0 +1,70 @@
+{
+  "id": "a-attia/scicomp-research-skills@17bc2ea305606f74ce73ad01f859d119376848a0:skills/research-software-engineering/SKILL.md",
+  "repository": "a-attia/scicomp-research-skills",
+  "source_url": "https://github.com/a-attia/scicomp-research-skills/blob/17bc2ea305606f74ce73ad01f859d119376848a0/skills/research-software-engineering/SKILL.md",
+  "source_path": "skills/research-software-engineering/SKILL.md",
+  "source_commit": "17bc2ea305606f74ce73ad01f859d119376848a0",
+  "retrieved_at": "2026-11-04T17:23:11.840253+00:00",
+  "source_git_blob_sha": "36c9ab0027a4851cf1bd30a202997ca40e79e094",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "skills.sh:initial:language:self introduction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-software-engineering",
+  "description": "Use whenever a session will touch a scientific-computing codebase (numerical methods, PDE solvers, inverse problems, OED, UQ, scientific ML, or any code that produces numbers) in Python, Julia, C++, or other languages -- EVEN IF THE USER DOES NOT MENTION IT. Covers numerical correctness, testing, API design, reproducibility, code-paper coupling, and rules for AI-assisted coding in science. Details: numerical correctness (MMS, convergence-rate tests, conservation invariants, \\\"paper tests\\\" guard); testing strategies for numerical code; API design for researchers (NumPy / JAX / dolfinx / petsc4py idioms); performance + scaling; reproducibility (lockfiles, Zenodo); CI/CD; project lifecycle; code-paper coupling (commit-pinning, submission tags); numerical launch + debug protocols; the Bridgeford et al. 2025 ten rules. Cites Scientific Python Development Guide, pyOpenSci, Wilson et al. 2017, JOSS 2025, The Turing Way. Composes with `literature-survey` + `research-paper-writing`.",
+  "sha256": "9799db12b1c049d237bd73e3f75d55d0fab9ab12fd260120c993176778473e6c",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/research-software-engineering/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/a-attia/scicomp-research-skills/17bc2ea30560/skills/research-software-engineering/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-software-engineering/references/01-numerical-correctness.md",
+      "sha256": "4f1c21bddc572f67d478dad80accf74e7d0f19d3869a6073067002bd38ba59a4",
+      "source_git_blob_sha": "6787f23b9139f950af7894f201163c63f8771941",
+      "source_git_mode": "100644",
+      "bytes": 15577
+    },
+    {
+      "source_path": "skills/research-software-engineering/references/02-testing-for-numerical-code.md",
+      "sha256": "3bd1c151a4c61fc6cff41a91bf0a9b8d4284af7808e0b029f2787f89967408bf",
+      "source_git_blob_sha": "8308f09a77ef0243fe6e80d3dca5fcba36d6d833",
+      "source_git_mode": "100644",
+      "bytes": 19300
+    },
+    {
+      "source_path": "skills/research-software-engineering/references/11-ai-assisted-coding-rules.md",
+      "sha256": "2b7f49c643e661e6d7fa0dcd60d8f5133984023967168897e20f033fe89ca9b8",
+      "source_git_blob_sha": "afbf74268019bee113f591545534be99619eb8ba",
+      "source_git_mode": "100644",
+      "bytes": 21221
+    },
+    {
+      "source_path": "skills/research-software-engineering/references/12-shell-and-cross-language-interop.md",
+      "sha256": "674f49a0b7450a18a5d0344648519125f0b2b0caa436a76a1efbe7afb1ad8bb1",
+      "source_git_blob_sha": "3e3f2a6cc55e29c79dd50503c5d7c69d68a23f55",
+      "source_git_mode": "100644",
+      "bytes": 15323
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,81 @@
+{
+  "id": "yang0/handraw-style@2858062fd4f56fa04fbc4122d8ea5438a501bf5e:skills/community-share/SKILL.md",
+  "repository": "yang0/handraw-style",
+  "source_url": "https://github.com/yang0/handraw-style/blob/2858062fd4f56fa04fbc4122d8ea5438a501bf5e/skills/community-share/SKILL.md",
+  "source_path": "skills/community-share/SKILL.md",
+  "source_commit": "2858062fd4f56fa04fbc4122d8ea5438a501bf5e",
+  "retrieved_at": "2026-11-04T17:22:31.535698+00:00",
+  "source_git_blob_sha": "5e588e84d42d054b749f7044eaede4215088e307",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 7057,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "community-share",
+  "description": "通用手绘风社区发帖与静态页面/资产发布 Skill。打通 handraw-style.com (Discourse) 官方论坛账号系统与静态画廊发布系统。涵盖双重能力：(1) 全板块论坛发帖与管理（创作交流、好用的工具、综合大厅、运营与变现、实战作品与爆款、手绘skill）：支持发布通用长帖、出版级手绘提示词卡片、自动配图直传短链、回帖、帖子查询与删除；(2) 风格画廊与静态资产一键部署上云（index.html、tutorials.html、assets.html、368 种画风WebP、色彩/版式元数据）与论坛联动公告。触发词：手绘风发帖, 社区发帖, 论坛发帖, 发到论坛, 发到社区, 发布帖子, 分享作品, 手绘提示词分享, 查看我的帖子, 删除帖子, 发布静态页面到社区, 发布静态页, 同步画廊, 更新网站, 部署静态页, 画廊发布.",
+  "sha256": "c061a4fd6a551c60bd814ddd379bc34e0e709d6d32b951af72f04d33d0860136",
+  "candidate_categories": [
+    "information",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/yang0/handraw-style/2858062fd4f5/skills/community-share/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/community-share/references/conversation-sharing.md",
+      "sha256": "16370347418f6f04eb04933c0545bd37f2c0132fdeccbee57fe4572bd8df4801",
+      "source_git_blob_sha": "ffb0d61abde3eec47b4792a3f85c8886f2e23920",
+      "source_git_mode": "100644",
+      "bytes": 8227
+    },
+    {
+      "source_path": "skills/community-share/scripts/conversation_share.py",
+      "sha256": "80f15ae8cd63c86d2f0d81e5be263dbeb7e754ec14eac027c21ff5f07fd84b96",
+      "source_git_blob_sha": "d12243d0f3d2599ef37ee22b0419d6a0a7087ffc",
+      "source_git_mode": "100644",
+      "bytes": 25059
+    },
+    {
+      "source_path": "skills/community-share/scripts/conversation_share_ui.py",
+      "sha256": "424d2175e4c45aac5f97b2b4be0c13357fa4c34cc7cbda9dd80f2fdc87ac419c",
+      "source_git_blob_sha": "383703a25aa5006fdfb94b58dd416efcc2db4bff",
+      "source_git_mode": "100644",
+      "bytes": 16062
+    },
+    {
+      "source_path": "skills/community-share/scripts/discourse_client.py",
+      "sha256": "0ccab7803365d99f534007fa3fb09e0f3155cc2d357739fa45fcc23ebcc0fd65",
+      "source_git_blob_sha": "8c10ea6dfb3df2adfd81075b3225a62ac2e9f02a",
+      "source_git_mode": "100644",
+      "bytes": 41588
+    },
+    {
+      "source_path": "skills/community-share/tests/test_conversation_share.py",
+      "sha256": "445bbf08e708f1cd564025f1ceed118027a5360dfd312ed1643676aa1b84f1d5",
+      "source_git_blob_sha": "f557c3ab60337e4c84c9372ad9308b98bec4cf6e",
+      "source_git_mode": "100644",
+      "bytes": 16208
+    },
+    {
+      "source_path": "skills/community-share/tests/test_conversation_share_ui.py",
+      "sha256": "1947da0441e767336de39b8ab7e3c1896d203f4782d7df342e5efe166936a41f",
+      "source_git_blob_sha": "95f4bfaac139aa86d5e9df178491c0d7d047efeb",
+      "source_git_mode": "100644",
+      "bytes": 6130
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,117 @@
+{
+  "id": "THC-ENG/mentor-analysis@f7151c75dd39ed3bd3afeb4f9e69de2d9f9bd4a3:SKILL.md",
+  "repository": "THC-ENG/mentor-analysis",
+  "source_url": "https://github.com/THC-ENG/mentor-analysis/blob/f7151c75dd39ed3bd3afeb4f9e69de2d9f9bd4a3/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "f7151c75dd39ed3bd3afeb4f9e69de2d9f9bd4a3",
+  "retrieved_at": "2026-11-04T14:49:45.067847+00:00",
+  "source_git_blob_sha": "5dff8783385809e05666213ff3f680918e576ce0",
+  "source_git_mode": "100644",
+  "stars_at_collection": 15,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mentor-analysis",
+  "description": "保研/考研/申博前的导师（教授）深度调研分析。当用户要求分析某位老师/导师/教授（如\"分析一下XX老师\"、\"XX老师怎么样\"、\"这个导师值不值得去\"、\"套磁前帮我看看XX老师\"、\"XX老师的组能不能去\"）时使用。通过搜索该老师课题组近五年论文和知网硕博毕业论文，完成五个维度的定量分析：(1) 一二区论文占比评估整体科研实力；(2) 导师本人一作占比判断是否抢学生一作；(3) 一作集中度排查\"关系户/嫡系\"抢文章；(4) 三四区论文占比判断是否压成果；(5) 用毕业论文编号（学号年份）与落款时间推断硕博延毕率。最终输出结构化分析报告与风险提示。",
+  "sha256": "779f421f6b3fa768cdf765c574a8969b9fb8e5fa0d7970db8b780d3141ccb94c",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "outreach",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/THC-ENG/mentor-analysis/f7151c75dd39/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "a03bc506efb292cd091afa01f14c512d886bdc8d17ba4b19214f9f3e614d137a",
+      "source_git_blob_sha": "ed9453e02112d2da0c648b32b00f52d2a01a219f",
+      "source_git_mode": "100644",
+      "bytes": 1085
+    },
+    {
+      "source_path": "assets/report-template.md",
+      "sha256": "7b1ca5c86255e9dcf272ec0fda25d050e1776128dfb24629e7184b8b17f59390",
+      "source_git_blob_sha": "1a873a48a567a26cf939d611efb4d67602c172e6",
+      "source_git_mode": "100644",
+      "bytes": 4941
+    },
+    {
+      "source_path": "examples/metrics_example.json",
+      "sha256": "3cfbdcc88a6b04bcb3f2c4d70a724da6bd3b1cf159f2c7f372061d26ba6f25bb",
+      "source_git_blob_sha": "3fbae482f3dc928dbc61f2dc77dea42a156cfd1b",
+      "source_git_mode": "100644",
+      "bytes": 4137
+    },
+    {
+      "source_path": "examples/papers.json",
+      "sha256": "4b21d9d2d5b2c2260534e8954545362ee55f6540a26bb06321eba0a7da514e94",
+      "source_git_blob_sha": "f0e4e5018258e4b94177052e9f89d74dee5f67a4",
+      "source_git_mode": "100644",
+      "bytes": 3536
+    },
+    {
+      "source_path": "examples/report-example.md",
+      "sha256": "d948a42384356c445915269f5a274d220b002ec453219c21a7c1794bd3592ac1",
+      "source_git_blob_sha": "b384c3427eeb91094e22d3b9fddc18fda837c154",
+      "source_git_mode": "100644",
+      "bytes": 6487
+    },
+    {
+      "source_path": "examples/theses.json",
+      "sha256": "463e413e57f5a3c76bd4c6b060fcf2869fc7ede27f5c01a3e3a809f7687eb8de",
+      "source_git_blob_sha": "de84daf2688e58e1154b33bd3953e0684f59e1f6",
+      "source_git_mode": "100644",
+      "bytes": 1336
+    },
+    {
+      "source_path": "references/data-sources.md",
+      "sha256": "38d686b77461ba6326a2336e0005165bbcc4fa3f6ba139a7a2add2b02e9c37cb",
+      "source_git_blob_sha": "7a55bdd05c09f34a6c1790a1bb7944d130ebc3a0",
+      "source_git_mode": "100644",
+      "bytes": 6811
+    },
+    {
+      "source_path": "references/graduation-method.md",
+      "sha256": "e43f6804c3e6bd1eb99e1e46d295c0dbbb9e3299f09bf4e2c26b4b702a2bf88c",
+      "source_git_blob_sha": "b10acb466113e1a0eb66f008cbb8d19f6758ef5a",
+      "source_git_mode": "100644",
+      "bytes": 5959
+    },
+    {
+      "source_path": "scripts/compute_metrics.py",
+      "sha256": "1695d15c8acf2f3a92f8b62efee9b16bf2ff7035b42b12f5b35751338b4d5edd",
+      "source_git_blob_sha": "ca027477a1a7f1ebffa7bc5f449dd832b96f3831",
+      "source_git_mode": "100644",
+      "bytes": 18709
+    },
+    {
+      "source_path": "scripts/fetch_openalex.py",
+      "sha256": "63285ff525721820d7e91a5a026f6f17ad0f4ef8a9db1f9f5303663e08815e2a",
+      "source_git_blob_sha": "ea6e3a29e0b5324d825600515de203637c705248",
+      "source_git_mode": "100644",
+      "bytes": 7329
+    },
+    {
+      "source_path": "tests/test_compute_metrics.py",
+      "sha256": "d15ca05827b2a00ff07e7417933602d6319e842c8b5d3f310d673ebcf9a3393c",
+      "source_git_blob_sha": "86636310ffab66378f39c1287fb779cf3089b8ef",
+      "source_git_mode": "100644",
+      "bytes": 9521
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,67 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/react-audit-grep-patterns/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/react-audit-grep-patterns/SKILL.md",
+  "source_path": "skills/react-audit-grep-patterns/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T18:32:47.659270+00:00",
+  "source_git_blob_sha": "5d9cd6765c174e2be172270b02b76ba3e7becfef",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "react-audit-grep-patterns",
+  "description": "Provides the complete, verified grep scan command library for auditing React codebases before a React 18.3.1 or React 19 upgrade. Use this skill whenever running a migration audit - for both the react18-auditor and react19-auditor agents. Contains every grep pattern needed to find deprecated APIs, removed APIs, unsafe lifecycle methods, batching vulnerabilities, test file issues, dependency conflicts, and React 19 specific removals. Always use this skill when writing audit scan commands - do not rely on memory for grep syntax, especially for the multi-line async setState patterns which require context flags.",
+  "sha256": "786b14c055e6182ed04e606bae7c7489cf9a4dc83f866f3f2c317d032cdaf023",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/react-audit-grep-patterns/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/react-audit-grep-patterns/references/dep-scans.md",
+      "sha256": "0123eda642e78e25c2cbdf811d56163bf591ab4bcdc658737398cf9cdea65e30",
+      "source_git_blob_sha": "2282fae28be74e085472952c019132ae037451d5",
+      "source_git_mode": "100644",
+      "bytes": 2735
+    },
+    {
+      "source_path": "skills/react-audit-grep-patterns/references/react18-scans.md",
+      "sha256": "abbdb330a019ca79aa9f3a31baaae5480bae618b7db81975cf164a63ccdb5f4a",
+      "source_git_blob_sha": "1bfd1fdadde427324239b4a431c0d0aea6734de3",
+      "source_git_mode": "100644",
+      "bytes": 7621
+    },
+    {
+      "source_path": "skills/react-audit-grep-patterns/references/react19-scans.md",
+      "sha256": "56042df41e58879eb5330d6941bc7b228ba92b8bdc611e82dd5b4bfe1f9ff116",
+      "source_git_blob_sha": "2f3da954a915930eb11cc4db0df94a55b80c75b7",
+      "source_git_mode": "100644",
+      "bytes": 5659
+    },
+    {
+      "source_path": "skills/react-audit-grep-patterns/references/test-scans.md",
+      "sha256": "6a2d35c65a90c48f475bf21d2101f0f4f02e4346d381fda6aaaf8cf578529800",
+      "source_git_blob_sha": "6926ef90fb8a23e62aae46d586cc5c5d582c3491",
+      "source_git_mode": "100644",
+      "bytes": 2464
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

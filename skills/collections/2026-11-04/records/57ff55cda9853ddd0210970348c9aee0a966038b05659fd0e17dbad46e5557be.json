@@ -1,0 +1,115 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/domain-specific/alterlab-adaptyv/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/domain-specific/alterlab-adaptyv/SKILL.md",
+  "source_path": "skills/domain-specific/alterlab-adaptyv/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:47:14.110783+00:00",
+  "source_git_blob_sha": "3d17c2ff652b463655621012437b8b969af62a51",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-adaptyv",
+  "description": "Prepares and validates Adaptyv Bio Foundry protein-testing submissions with no account — optimizes and pre-screens sequences locally (NetSolP/SoluProt heuristics, SolubleMPNN, ESM), assembles the experiment payload, and validates it offline against the Foundry's own type/method/sequence rules so it is ready and correct before it costs anything. Submitting to the Foundry, browsing the target catalog, tracking status and retrieving results run through the Foundry API with the user's own ADAPTYV_API_KEY (experiments cost money and take weeks). Use when designing proteins for wet-lab validation (binding/affinity, expression, thermostability, fluorescence), preparing or validating a Foundry submission, pre-screening sequences, or tracking an Adaptyv experiment. Triggers on \"Adaptyv\", \"Foundry API\", \"cloud lab\", \"biolayer interferometry / BLI\", \"wet-lab validation\". Part of the AlterLab Academic Skills suite.",
+  "sha256": "64c4ba0387c39ec63bf08594fccd0fb9ebc167232a41557f17766eacc667ca08",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/domain-specific/alterlab-adaptyv/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/evals/evals.json",
+      "sha256": "6e0d0995422a21548d155e22c063a5eb0e4804bad6a8715ecce36a84018f7d62",
+      "source_git_blob_sha": "66580f3f78cf8a313f50573430c41d2ad11c2b74",
+      "source_git_mode": "100644",
+      "bytes": 9810
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/evals/fixtures/binding_submission.json",
+      "sha256": "fd8acce8e02a0d290ede2adaf0e3b9b3d88a52c041a987e559bc21dd6301282c",
+      "source_git_blob_sha": "217fd126138e68352efcd0231061c4e9991f1b00",
+      "source_git_mode": "100644",
+      "bytes": 686
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/evals/fixtures/enzyme_variants.fasta",
+      "sha256": "3eff965f864a225ddec4619daf2347422a45bd7a05e8d059e17e2dc60837b867",
+      "source_git_blob_sha": "a8839071a0184ab541a313cee8667af9caf5ac90",
+      "source_git_mode": "100644",
+      "bytes": 3335
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/evals/fixtures/minibinders_24.fasta",
+      "sha256": "c009509da93df3d1c74d7eb91c78a24998fe68dcb4781aadf48df8080ef018ae",
+      "source_git_blob_sha": "9d4438827d050e5f5771331d493d07bdcf7b8a05",
+      "source_git_mode": "100644",
+      "bytes": 2343
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/evals/fixtures/optimize_candidates.fasta",
+      "sha256": "77fd1e52ed202a51f04adbe3a81d2660a43cf4459af8902aaa17e2469c5df6a4",
+      "source_git_blob_sha": "16828c217a45fc21ac4dbb1824e1bbabd0db2a4a",
+      "source_git_mode": "100644",
+      "bytes": 424
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/evals/fixtures/prescreen_12.fasta",
+      "sha256": "1d857c0292acc113b0a3e43fa90f188419f2f0bdf2ab6728bd760d4114f1acae",
+      "source_git_blob_sha": "9df056f340d8afb5ff8f12e1ac819a32d085a5b0",
+      "source_git_mode": "100644",
+      "bytes": 883
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/reference/api_reference.md",
+      "sha256": "82770f33c3182a723827b24928e79a89a2a1cd052352852fc688403ccddf2daf",
+      "source_git_blob_sha": "06b88427305295d2f3d4ec42275086e5871fb9fd",
+      "source_git_mode": "100644",
+      "bytes": 7023
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/reference/examples.md",
+      "sha256": "d4b490c5748ef6b4b0050dbc049aad624ee4f717eb48e438ba2f1ba932933f4e",
+      "source_git_blob_sha": "6b4c2d0d5fc25b0410260c5e4fad9aba83531ac7",
+      "source_git_mode": "100644",
+      "bytes": 21045
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/reference/experiments.md",
+      "sha256": "a2140c4082e3f15ecc0a666696917a388405c64feef62fdce9ef00549a54fcf5",
+      "source_git_blob_sha": "091f752509589887ffffb0739d3ad52739ebb4b9",
+      "source_git_mode": "100644",
+      "bytes": 11322
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/reference/protein_optimization.md",
+      "sha256": "ec0432522da0e6c889ed1bdfc3c25298cd004dffa3a3f3963a52d2e19fc77e5e",
+      "source_git_blob_sha": "c38bc2009d5352a5ae550369d45caf5c9d67482a",
+      "source_git_mode": "100644",
+      "bytes": 19324
+    },
+    {
+      "source_path": "skills/domain-specific/alterlab-adaptyv/scripts/validate_submission.py",
+      "sha256": "c75d0b8ac1ad4c209941ecac79b79e476197b1cb2f4e8d7155a0933643a789ac",
+      "source_git_blob_sha": "b19352dc7b2258fba8d76b73e4c52aa6ec582952",
+      "source_git_mode": "100644",
+      "bytes": 4773
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

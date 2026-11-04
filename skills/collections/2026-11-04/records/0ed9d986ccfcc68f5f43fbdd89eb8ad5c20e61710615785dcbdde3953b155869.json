@@ -1,0 +1,62 @@
+{
+  "id": "petekp/claude-code-setup@fc58dfe4f5ad7a1784690c8f6996599076b8ef51:skills/pr-screenshot-comparison/SKILL.md",
+  "repository": "petekp/claude-code-setup",
+  "source_url": "https://github.com/petekp/claude-code-setup/blob/fc58dfe4f5ad7a1784690c8f6996599076b8ef51/skills/pr-screenshot-comparison/SKILL.md",
+  "source_path": "skills/pr-screenshot-comparison/SKILL.md",
+  "source_commit": "fc58dfe4f5ad7a1784690c8f6996599076b8ef51",
+  "retrieved_at": "2026-11-04T15:41:12.177837+00:00",
+  "source_git_blob_sha": "2fe2188691251c519430bb09127e51cf05978a14",
+  "source_git_mode": "100644",
+  "stars_at_collection": 48,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:document understanding"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/pr-screenshot-comparison/compare.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "pr-screenshot-comparison",
+  "description": "Create clear, polished before-and-after screenshots from the actual running product for a GitHub pull request. Use when a UI change needs visual proof: capture matching product states, crop to the relevant UI, stitch and caption one comparison image, attach it natively to the PR, and keep the image out of the repository.",
+  "sha256": "ae31568f6f7708f18860c8083d6ae2b88c71452b431d2cbe39124cbb31d529eb",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/petekp/claude-code-setup/fc58dfe4f5ad/skills/pr-screenshot-comparison/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pr-description/references/attachment-links.md",
+      "sha256": "3603f91b2ee77d84600ed3bb543f7af4167b4b1d53a5ee4cb86689fd69839a13",
+      "source_git_blob_sha": "e4a96c95d5908acd5c25226af1bdefe08445d51a",
+      "source_git_mode": "100644",
+      "bytes": 2855
+    },
+    {
+      "source_path": "skills/pr-screenshot-comparison/agents/openai.yaml",
+      "sha256": "d32e8016521f4ccc08408c946cdcf638b9acd8ccd7af494c532598a42aefdbeb",
+      "source_git_blob_sha": "8e3d990ecaaeede25e8ddf80a30e281be0a7c2e3",
+      "source_git_mode": "100644",
+      "bytes": 310
+    },
+    {
+      "source_path": "skills/pr-screenshot-comparison/scripts/compose.py",
+      "sha256": "ecbfb97d1cfbfa7e07ffac739e2ba5f6b31c3290e42a49a58afc4eefe16d78f0",
+      "source_git_blob_sha": "a497c91cbe7f4bc28fc3a8805674969803dbcfd1",
+      "source_git_mode": "100644",
+      "bytes": 6762
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

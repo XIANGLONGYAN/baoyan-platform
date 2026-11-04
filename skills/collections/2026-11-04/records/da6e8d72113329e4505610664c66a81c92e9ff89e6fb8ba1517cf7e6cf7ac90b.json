@@ -1,0 +1,229 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/amazon-sorftime-research-category-skill/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/amazon-sorftime-research-category-skill/SKILL.md",
+  "source_path": "skills/amazon-sorftime-research-category-skill/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:27:33.654381+00:00",
+  "source_git_blob_sha": "f0e3f861a3100c8d476caa238af22405ae2a730b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:23:28.483243+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "category-selection",
+  "description": "亚马逊品类自动化选品分析技能。通过五维评分模型对亚马逊品类进行深度市场调研，生成Markdown分析报告。当用户使用 /category-selection 命令或提出'分析XX品类'、'XX品类市场调研'、'XX品类选品'等需求时触发此技能。支持配置分析数量，默认Top20。",
+  "sha256": "9b7de89c03bd3fc50d1faa6c7b32017d6c1c3a99771d3457ddda9d1491734145",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/amazon-sorftime-research-category-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/CHANGELOG.md",
+      "sha256": "7da2139dde32ef0eb2616aeb4ccf619e99899d8a39b399b1b4c6d99b101d858c",
+      "source_git_blob_sha": "a64dea2345c5da64f9449e40a19d5c709a8aa421",
+      "source_git_mode": "100644",
+      "bytes": 13662
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/_meta.json",
+      "sha256": "d263c60d8d4c1855af489295b06dc4402455936cf5322c4f8356b114e74898ea",
+      "source_git_blob_sha": "0546bab331c7b6fa4ed67ce486371998e02ddc33",
+      "source_git_mode": "100644",
+      "bytes": 335
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/assets/dashboard_template.html",
+      "sha256": "a3501caf7a3414260ae9f045c9e6fd86e762960e28095f956e7bb5a7f40bdafd",
+      "source_git_blob_sha": "820c8080fd4d0aecbdd147c8aee7bd4f4ca91bdc",
+      "source_git_mode": "100644",
+      "bytes": 20700
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/assets/report_template.md",
+      "sha256": "9b1308fc0cdf28eaf41b007dec5722ed4d82241ad0bb0049629a80e9fd8737df",
+      "source_git_blob_sha": "de6b7765675cf6070199248cb24ebd6c8d5680cd",
+      "source_git_mode": "100644",
+      "bytes": 3178
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/references/api-quick-reference.md",
+      "sha256": "a86b711538c8c047088c6e2bed37b439d265e51798075641dd3ef156e3e3821d",
+      "source_git_blob_sha": "6a3805a68d0755dd0626a3a040ab3f1cfad47a39",
+      "source_git_mode": "100644",
+      "bytes": 2802
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/references/category-api-reference.md",
+      "sha256": "10417833d693f6a19cd15b339c48229ad76a6a7089354ee3e2caa57cac462a28",
+      "source_git_blob_sha": "a8ffbc8c6b2eef6b010b0c2a302540d8ee0a0600",
+      "source_git_mode": "100644",
+      "bytes": 5973
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/references/scoring-standard.md",
+      "sha256": "d78de9990bf4316dc6d24cc0b7a7b99d5e4a9617f98585dd9c4d4e12168f031f",
+      "source_git_blob_sha": "f2c4562b926d59cbaa1d306c735f5f1baa2608d4",
+      "source_git_mode": "100644",
+      "bytes": 6484
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/references/sorftime-mcp-api.md",
+      "sha256": "c7c19e0b1476f764eeb89a43ccf632690b4b3934a818800ae9cd30d94dfa656a",
+      "source_git_blob_sha": "6a4dafe4fac521bb7c473cc265a326adde68b281",
+      "source_git_mode": "100644",
+      "bytes": 14225
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/analyze_category.py",
+      "sha256": "ea78f5ace16c2f479d4147b4b0b0e6f87914a48f7df7254183e047bd5f203d8c",
+      "source_git_blob_sha": "a68de783aad7aa2ba400759c467f127e7e72d032",
+      "source_git_mode": "100644",
+      "bytes": 16630
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/data_adapter.py",
+      "sha256": "9ea8d9b9787d19e8de191b5169bc4592ffffbca34f54fdd04f4be25d384f5007",
+      "source_git_blob_sha": "1a68e98b82d3829bcba72ca8c048921faf5113bc",
+      "source_git_mode": "100644",
+      "bytes": 13633
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/data_utils.py",
+      "sha256": "215c49f1a0d0e48a117e4d97c25599f57e2e7a377b44340128a204d90c1d3868",
+      "source_git_blob_sha": "e4ac1445388eef7086c9f5c417805d82f2d1731e",
+      "source_git_mode": "100644",
+      "bytes": 18692
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/extract_category_stats.py",
+      "sha256": "639cc48c6b42518c9120da7f15df013c6a4d67fa057f656a8dd946536173d75a",
+      "source_git_blob_sha": "9b8567871aa92042de52dfc91b90823653c7352d",
+      "source_git_mode": "100644",
+      "bytes": 6038
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/extract_top_products.py",
+      "sha256": "0fe0b93d6b0a4e305d154b2b2fc06a582b7a57f80badd4cdfab4588c5b74bb13",
+      "source_git_blob_sha": "6f46a0f783adbc17b1727d039d838afab5f4d8bc",
+      "source_git_mode": "100644",
+      "bytes": 6382
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/fix_encoding.py",
+      "sha256": "75d3e47c199e203343013321d5250fe72940e90b211cac087c389cc719622f86",
+      "source_git_blob_sha": "1efbef0e2ae4d1866bbde0eb90b4560a7a651364",
+      "source_git_mode": "100644",
+      "bytes": 3314
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/generate_excel_report.py",
+      "sha256": "71ed6f3a9bbc1b3c01c83b921332261a9ea0d271e5aee6387ad818f0f5c6d01c",
+      "source_git_blob_sha": "ac5e6fc2da295ec093af079807e23c1475e74497",
+      "source_git_mode": "100644",
+      "bytes": 20678
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/generate_markdown_report.py",
+      "sha256": "6190a642b696592df29244dc240f85117fca39f0db613381c89bd255d99b0e77",
+      "source_git_blob_sha": "92e8d29e73586e382d7941706785dd2f6abfd3a0",
+      "source_git_mode": "100644",
+      "bytes": 27153
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/generate_reports.py",
+      "sha256": "259a38f68f0346e20661e7df7c38c062575fee1f5faabeae18d4187027b85869",
+      "source_git_blob_sha": "a4b9b0c3129bb497558ea291e26dc238633211de",
+      "source_git_mode": "100644",
+      "bytes": 47428
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/keywords_parser.py",
+      "sha256": "75a4d225bea95a6d58583221888d324d1d7a44eba41780b304bd737e6a9f722e",
+      "source_git_blob_sha": "e1dc3ab8730f32d64b63ae0ec5ec02e646802af0",
+      "source_git_mode": "100644",
+      "bytes": 8906
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/keywords_parser_v1_backup.py",
+      "sha256": "67f64a7ec734af00399457170985124a739a95ab4c1d9a304cbd0857d4c192c4",
+      "source_git_blob_sha": "6730776015d2f4da65b16f1e944aa4b2cfb555a6",
+      "source_git_mode": "100644",
+      "bytes": 9848
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/parse_category_report.py",
+      "sha256": "ac4612926432d0c555df306bd86ba4f6157dc6029413bc5dd93add185e2b2e6e",
+      "source_git_blob_sha": "7eada0726f3f8bbbbc9239d4785c1e4f46b1b04b",
+      "source_git_mode": "100644",
+      "bytes": 11646
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/parse_sorftime_sse.py",
+      "sha256": "69c03318c58646b5474ee8333ca91985ae8d58df742631c9fad59785dbfb6415",
+      "source_git_blob_sha": "d98761bd8e4b058260bd138e9d2ef121e89412e2",
+      "source_git_mode": "100644",
+      "bytes": 12502
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/sse_decoder.py",
+      "sha256": "6888c0c96c37603db2f1b04edfaef702527c7cfb89153a06d46c8be2e2f8d37b",
+      "source_git_blob_sha": "01088630d9d872a6bd12d304817e2b7ec5dc5455",
+      "source_git_mode": "100644",
+      "bytes": 19431
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/sse_decoder_v3_backup.py",
+      "sha256": "7768f6886a96e5c4221bb6bb220c39ab4c3d66026e7a81f7b82e12823425c701",
+      "source_git_blob_sha": "cd48cf3679cf362d31c74c4156fd30a6fe8f94c5",
+      "source_git_mode": "100644",
+      "bytes": 13616
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/trend_parser.py",
+      "sha256": "a590085ed4d4fc6abf17fc4ee0abc4180d2190c026a52d31e8a2fcbfd4bdccdd",
+      "source_git_blob_sha": "9d1e5cab4491f18f9f5ee40d2e643a4492a78523",
+      "source_git_mode": "100644",
+      "bytes": 7553
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-category-skill/scripts/workflow.py",
+      "sha256": "f63ccea76165e270ac729cb3ed559913da03b4ed151249daa22230135cce2a45",
+      "source_git_blob_sha": "2cb7ed0d1142f6252f9d6fa7e0a7c74cca622795",
+      "source_git_mode": "100644",
+      "bytes": 35345
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

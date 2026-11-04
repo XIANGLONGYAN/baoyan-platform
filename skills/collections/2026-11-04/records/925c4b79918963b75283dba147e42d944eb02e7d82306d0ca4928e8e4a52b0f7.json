@@ -1,0 +1,75 @@
+{
+  "id": "curiositech/port-daddy@ab50e228e16cbb974797044802c1e82b51cb2a85:skills/document-generation-pdf/SKILL.md",
+  "repository": "curiositech/port-daddy",
+  "source_url": "https://github.com/curiositech/port-daddy/blob/ab50e228e16cbb974797044802c1e82b51cb2a85/skills/document-generation-pdf/SKILL.md",
+  "source_path": "skills/document-generation-pdf/SKILL.md",
+  "source_commit": "ab50e228e16cbb974797044802c1e82b51cb2a85",
+  "retrieved_at": "2026-11-04T17:22:53.444729+00:00",
+  "source_git_blob_sha": "c0065e09bd6158bbdc81ec13eabe375809bbcf7c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "document-generation-pdf",
+  "description": "Generate, fill, and assemble PDF documents at scale. Handles legal forms, contracts, invoices, certificates. Supports form filling (pdf-lib), template rendering (Puppeteer, LaTeX), digital signatures (DocuSign), and document assembly. Use for legal tech, HR automation, invoice generation. Activate on \"PDF generation\", \"form filling\", \"document automation\", \"digital signatures\". NOT for simple PDF viewing, basic file conversion, or OCR text extraction.",
+  "sha256": "15134e2504c5bc5c283380f91ef90b95182541f88e4ccfaae8720f3914d5672a",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/curiositech/port-daddy/ab50e228e16c/skills/document-generation-pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/document-generation-pdf/references/document-assembly.md",
+      "sha256": "ec1a0dbb890b9ea67cfb40c820a62511ab8d4f35b1d2aa53acf9a4d24a2d1955",
+      "source_git_blob_sha": "1c626bfd4445aaf0dbc2d19cd3c896105381ab48",
+      "source_git_mode": "100644",
+      "bytes": 15881
+    },
+    {
+      "source_path": "skills/document-generation-pdf/references/pdf-lib-guide.md",
+      "sha256": "3c50e0b9550edf159765f34db43fddc5645885434d2a21a6c7eca82f848b0aa4",
+      "source_git_blob_sha": "9f688f24df2b2e328f9ff0055aac56ca3d5a5fdb",
+      "source_git_mode": "100644",
+      "bytes": 12647
+    },
+    {
+      "source_path": "skills/document-generation-pdf/references/puppeteer-templates.md",
+      "sha256": "0b5328003745789e191ea7c7c1385a7c22f4529a402178ec622e020369fb1356",
+      "source_git_blob_sha": "a4cd1af8bc856eed0a72c1ae0311614a1f52a1a9",
+      "source_git_mode": "100644",
+      "bytes": 12362
+    },
+    {
+      "source_path": "skills/document-generation-pdf/scripts/document_assembler.ts",
+      "sha256": "2ccc3e3b0d476f0f92ed4181d7b13874bc13117a8a37d17e2348fcbce868c1ee",
+      "source_git_blob_sha": "413f9567ae6351c515a7172e5574b99d95cd8ca3",
+      "source_git_mode": "100644",
+      "bytes": 14794
+    },
+    {
+      "source_path": "skills/document-generation-pdf/scripts/form_filler.ts",
+      "sha256": "52448265b56bef1c2a88894ed4a14a5579ce40cb1a9511446a37ea961725519a",
+      "source_git_blob_sha": "1b350c21e4b2e01d5630f2acae672326cadddeac",
+      "source_git_mode": "100644",
+      "bytes": 13864
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

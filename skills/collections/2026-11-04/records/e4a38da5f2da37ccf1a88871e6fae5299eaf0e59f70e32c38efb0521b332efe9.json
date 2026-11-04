@@ -1,0 +1,71 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/chembl-database/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/chembl-database/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/chembl-database/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:22:08.475503+00:00",
+  "source_git_blob_sha": "afb919ff1fd53c701773e19179fb79bb50ba22ca",
+  "source_git_mode": "100644",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:54:36.902280+00:00",
+      "status": "acquisition-failed",
+      "error": "source_curl_exit_28"
+    }
+  ],
+  "name": "chembl-database",
+  "description": "Query ChEMBL's bioactive molecules and drug discovery data. Search compounds by structure/properties, retrieve bioactivity data (IC50, Ki), find inhibitors, perform SAR studies, for medicinal chemistry.",
+  "sha256": "09aa03797fdbfbe5dd50550cfeaf0dc169d475f34fdbfadaa39ec16d71438181",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/chembl-database/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/chembl-database/references/api_reference.md",
+      "sha256": "f64146d10d30122142863fe0051336b45676f59b0d9bb8f42b68ffcec70a7fe8",
+      "source_git_blob_sha": "3dfe955092425d64ae517bfa147a11fdc683b62b",
+      "source_git_mode": "100644",
+      "bytes": 6879
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/chembl-database/scripts/example_queries.py",
+      "sha256": "f0ff74e7c3108727fe0a580ceb6572fefb1c289b4585142265560583ed0fd5f1",
+      "source_git_blob_sha": "fe4af5ae6b7999655fa1c30c93b95cbb16f7a71b",
+      "source_git_mode": "100644",
+      "bytes": 7160
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

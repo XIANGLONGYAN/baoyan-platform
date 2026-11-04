@@ -1,0 +1,66 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/ai-research/post-training-trl-fine-tuning/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/ai-research/post-training-trl-fine-tuning/SKILL.md",
+  "source_path": "cli-tool/components/skills/ai-research/post-training-trl-fine-tuning/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T14:43:44.443671+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "post-training-trl-fine-tuning",
+  "description": "Fine-tune LLMs using reinforcement learning with TRL - SFT for instruction tuning, DPO for preference alignment, PPO/GRPO for reward optimization, and reward model training. Use when need RLHF, align model with preferences, or train from human feedback. Works with HuggingFace Transformers.",
+  "sha256": "cca1f0f5acfd7e8cc538ecb53ac393ad4cb06abf874952cc971e3f173f0b6b8f",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/ai-research/post-training-trl-fine-tuning/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/ai-research/post-training-trl-fine-tuning/references/dpo-variants.md",
+      "sha256": "c802f74f3f48fcde0e285f97eee90c0209740a953f257b462b6e952d982dc1e6"
+    },
+    {
+      "source_path": "cli-tool/components/skills/ai-research/post-training-trl-fine-tuning/references/online-rl.md",
+      "sha256": "35e0ad19a8e6a4bc2c1a87e1ab5e2bfe31fb74ba07b1f4b161a1c258e0c44958"
+    },
+    {
+      "source_path": "cli-tool/components/skills/ai-research/post-training-trl-fine-tuning/references/reward-modeling.md",
+      "sha256": "782edd743d66dec5efd1e7ec48fa23ad857102117a569ddda836b856f56068e3"
+    },
+    {
+      "source_path": "cli-tool/components/skills/ai-research/post-training-trl-fine-tuning/references/sft-training.md",
+      "sha256": "2e42b55d3327caeab7611f94976bcca315ee1b68a5bf9a4ac437099bb2ab9418"
+    }
+  ],
+  "source_git_blob_sha": "12e24e162d1ad689095ae3f42261ac9feb9ba94f",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

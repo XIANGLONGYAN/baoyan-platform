@@ -1,0 +1,113 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/browser-audio-capture/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/browser-audio-capture/SKILL.md",
+  "source_path": "data/browser-audio-capture/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T17:40:08.758001+00:00",
+  "source_git_blob_sha": "408d50e7c665323fd67901e4d09cab366fe56f4c",
+  "source_git_mode": "100755",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browser-audio-capture",
+  "description": "Capture audio from any browser tab — meetings, YouTube, podcasts, courses, webinars — and stream to any AI agent. Zero API keys, works with any framework.",
+  "sha256": "0c4e7359e7d12b30d6cadb46b19ad772e507c31c0058db4dd8056ad5907e677d",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/browser-audio-capture/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/browser-audio-capture/scripts/browser_capture/__init__.py",
+      "sha256": "2bda86cb8e83f8c6d5c355a8cacbd6318f72b12d014bda3a20ad398c36591565",
+      "source_git_blob_sha": "dfe0bc2e9e3c106416bca7cf7c4ac4215dc291f8",
+      "source_git_mode": "100755",
+      "bytes": 40
+    },
+    {
+      "source_path": "data/browser-audio-capture/scripts/browser_capture/audio_capture.py",
+      "sha256": "4fbeb08a1bc90200e6837316dbbb526bcd1f1b9c7610720d831b0c1fd54e398f",
+      "source_git_blob_sha": "7d4336eefa9e67e3aa20d923131b67a1f3cf5d98",
+      "source_git_mode": "100755",
+      "bytes": 11547
+    },
+    {
+      "source_path": "data/browser-audio-capture/scripts/browser_capture/cdp_client.py",
+      "sha256": "26e4da26c6e8e5e4bb08ed03847cc64b99851ae4d4daafd1f2c8de702d9b833a",
+      "source_git_blob_sha": "abb765b48d56d8197a47cbc5c31ddcc92b2c3cbb",
+      "source_git_mode": "100755",
+      "bytes": 2425
+    },
+    {
+      "source_path": "data/browser-audio-capture/scripts/browser_capture/cli.py",
+      "sha256": "042f7b5494ed8321c6c6ecf6b071a77247bcffd3113fc7bb9f3f55ec07ec9e9e",
+      "source_git_blob_sha": "34646a7ec9b2f5664da62bce5dad3b8a2cf5de82",
+      "source_git_mode": "100755",
+      "bytes": 4478
+    },
+    {
+      "source_path": "data/browser-audio-capture/scripts/extension/README.md",
+      "sha256": "371879647ec52154d1003dec13a931326f534374beb18a73adca81e8484dce64",
+      "source_git_blob_sha": "b2a0209603dc4d5e5e9864db8547d030b52e92da",
+      "source_git_mode": "100755",
+      "bytes": 1409
+    },
+    {
+      "source_path": "data/browser-audio-capture/scripts/extension/background.js",
+      "sha256": "a8aefd91b25a819b572edd98ced600bb8d85b3c1595173344d5b81028a82c44a",
+      "source_git_blob_sha": "b525c5e37fb4af0429412acd728c1fcc7cb1515f",
+      "source_git_mode": "100755",
+      "bytes": 2199
+    },
+    {
+      "source_path": "data/browser-audio-capture/scripts/extension/manifest.json",
+      "sha256": "91c8b0c9f94863c94818fd9a188de21dea010967c950798dd0c422a2b692e30a",
+      "source_git_blob_sha": "cbef1d9202366a8b86b886cb7f3c2be517645448",
+      "source_git_mode": "100755",
+      "bytes": 635
+    },
+    {
+      "source_path": "data/browser-audio-capture/scripts/extension/offscreen.html",
+      "sha256": "ca1cbd89cb38421d25deeacbe7b33e7b5c6864b77337bc15edfac1ca7de1fbba",
+      "source_git_blob_sha": "e3de9880cfa3611d606f183c8b9d3a8e0c8c74a8",
+      "source_git_mode": "100755",
+      "bytes": 136
+    },
+    {
+      "source_path": "data/browser-audio-capture/scripts/extension/offscreen.js",
+      "sha256": "b009a57fdb57d1870f8e5cebb5366a47e09d8f20e6a3bba46adf068c7d61cf5c",
+      "source_git_blob_sha": "f27a42a3eec4a1a2cf615495d8b6e37a7c39eff4",
+      "source_git_mode": "100755",
+      "bytes": 3212
+    },
+    {
+      "source_path": "data/browser-audio-capture/scripts/extension/popup.html",
+      "sha256": "840f40efc956078a5d92969229036c80224caa423e511307d8985107e7117963",
+      "source_git_blob_sha": "66ef27c31c2756106cf36902fa1ea8f8a80d584d",
+      "source_git_mode": "100755",
+      "bytes": 1597
+    },
+    {
+      "source_path": "data/browser-audio-capture/scripts/extension/popup.js",
+      "sha256": "b371a77f82e9cc149ba46478c70e7d9cc1cdf5da050ae541baff33d2688a3221",
+      "source_git_blob_sha": "b7307434e0f6eae61697210d034448c8189f4f94",
+      "source_git_mode": "100755",
+      "bytes": 3193
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/simulation-study/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/simulation-study/SKILL.md",
+  "source_path": ".claude/skills/simulation-study/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:35:15.458036+00:00",
+  "source_git_blob_sha": "3dc0f01b8d81a9c0692dddaca879d25e3d978c1a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "simulation-study",
+  "description": "Scaffold and run a reproducible Monte Carlo simulation study in R — a declared assumption regime, a parameterized DGP, an estimator grid, a seeded replication loop, and a summary of bias, RMSE, empirical SE, coverage, size/power with Monte Carlo standard errors. Use when the user says \"run a Monte Carlo simulation\", \"simulation study\", \"check the bias/coverage of an estimator\", \"compare estimators in simulation\", \"size and power simulation\", \"Monte Carlo experiment\", or wants to demonstrate an estimator's finite-sample properties. Produces a numbered R script in `scripts/R/` and saves per-replication raw results + a summary table to `output/`.",
+  "sha256": "9ddf69e4243c7f670ec93f4093388843ff1a53ba8da71999b2d175454a280094",
+  "candidate_categories": [
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".claude/skills/data-analysis/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/simulation-study/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/rules/r-code-conventions.md",
+      "sha256": "23b69c123a3d24ca4d2a384862ce2d0c83c3db9c4fd6bd61073003d29a86e30b",
+      "source_git_blob_sha": "d453596c8b6fff86ddb36c52ad42dd3a6c3294e3",
+      "source_git_mode": "100644",
+      "bytes": 4655
+    },
+    {
+      "source_path": ".claude/rules/simulation-conventions.md",
+      "sha256": "1e0e81322271a4fe722fde1240a46ae9083cea32646e508a9ee89af180938efd",
+      "source_git_blob_sha": "01960c004548e59c0f50523fc30a9546693acc35",
+      "source_git_mode": "100644",
+      "bytes": 19498
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

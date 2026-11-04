@@ -1,0 +1,68 @@
+{
+  "id": "lamm-mit/scienceclaw@894598cd3a90891a077c254566276bd379038bad:skills/pubmed-database/SKILL.md",
+  "repository": "lamm-mit/scienceclaw",
+  "source_url": "https://github.com/lamm-mit/scienceclaw/blob/894598cd3a90891a077c254566276bd379038bad/skills/pubmed-database/SKILL.md",
+  "source_path": "skills/pubmed-database/SKILL.md",
+  "source_commit": "894598cd3a90891a077c254566276bd379038bad",
+  "retrieved_at": "2026-11-04T16:08:00.576555+00:00",
+  "source_git_blob_sha": "933cde63d64f8419e12d760fb1a7508c8945b0ae",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 251,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pubmed-database",
+  "description": "Direct REST API access to PubMed. Advanced Boolean/MeSH queries, E-utilities API, batch processing, citation management. For Python workflows, prefer biopython (Bio.Entrez). Use this for direct HTTP/REST work or custom API implementations.",
+  "sha256": "720c1c54639927bd5608e162ef9dd7c0d0f2c010a42b46d497f0556f49fc25f2",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Unknown",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lamm-mit/scienceclaw/894598cd3a90/skills/pubmed-database/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pubmed-database/references/api_reference.md",
+      "sha256": "a710319045bdc43eccfaae9c1aaf2e3189ec2734db21d6338c7425b64f913efa",
+      "source_git_blob_sha": "c30bae4e173021893322e2778034918952651c53",
+      "source_git_mode": "100644",
+      "bytes": 7934
+    },
+    {
+      "source_path": "skills/pubmed-database/references/common_queries.md",
+      "sha256": "54c23051208f6db7208928eee27e61add5476cf8e9910ae395e41f6dafccfb69",
+      "source_git_blob_sha": "68c246e2d54c7adb7383f572ff3d813fafd0c5ac",
+      "source_git_mode": "100644",
+      "bytes": 10725
+    },
+    {
+      "source_path": "skills/pubmed-database/references/search_syntax.md",
+      "sha256": "862083de50bb2baa5aeeefced3fc83f928284cf81bdae384775cae014b506863",
+      "source_git_blob_sha": "4702020504e9642410dc97fe1374a575e98993ed",
+      "source_git_mode": "100644",
+      "bytes": 10272
+    },
+    {
+      "source_path": "skills/pubmed-database/scripts/query.py",
+      "sha256": "eaff900925202978b3da5e214bcdcfc241b0893aa420b641ecd5fa4205914c97",
+      "source_git_blob_sha": "79da0977385531161b1b918c16f079170ac429f1",
+      "source_git_mode": "100755",
+      "bytes": 5822
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

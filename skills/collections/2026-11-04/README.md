@@ -7,6 +7,9 @@
 - `sources/`：按仓库与固定提交保存的原文及引用资源。目录不自动加入任何Agent的Skill路径。
 - `records/`：逐条来源、版本、摘要、获取状态与缺失；实际数据以这些记录及文件为准。
 - `index.jsonl`：可用rg或Python检索的索引检查点；新增采集后重新生成。
+- `STAGED-INDEX.csv`、`STAGED-INDEX.jsonl`与`STAGED-SUMMARY.json`：已暂存归档批次的精简检索索引，与STAGED-AUDIT对应；完整逐条元数据通过record_file和Git对象摘要定位；与持续增长的本地统计分开。
+- `INDEX.csv`：可用表格软件筛选的原文/线索索引；含用途、状态、来源、版本、许可和原文件位置。CSV字段经过公式注入转义，原文未改。
+- `REPORT-CHECKPOINT.json`：本地统计，分开记录有初步任务映射和用途待判定的原文。
 - `repositories/`：仓库/版本处理记录，包含找到但尚未检查的Skill路径和访问限制。
 - `searches/`：市场、网页、Gitee等查询与实际响应范围；搜索命中不计作原文获取成功。
 - [COVERAGE.md](COVERAGE.md)：方向和渠道覆盖检查点。
@@ -29,3 +32,17 @@ rg 'resume|简历|academic' skills/collections/2026-11-04/index.jsonl
 GitHub头信息/树及下载缓存位于忽略的`var/research/2026-11-04/collection-cache/`；它们用于恢复和核验，不属于已取得Skill的成功计数。运行中的任务先核对实际进程/工具句柄，再决定是否恢复，不能因日志暂时不变就另起重复采集。
 
 当前仍需完成广泛发现队列、其他渠道、两轮扩展、资源与相关性复核和最终报告。不要把这个阶段的统计当作目标完成。
+
+
+## 目录与许可补查
+
+大型来源的递归API目录若被截断，使用固定版本Git目录对象补全清单；只克隆无工作区的、过滤文件内容的公共元数据仓库，不检出或运行第三方项目。恢复结果在tree-recovery中。
+
+许可既可能由源LICENSE文件给出，也可能是SKILL.md中的明确标准许可名，见[Agent Skills格式规范](https://agentskills.io/specification)。有源文件则原样保存；仅有明确字段声明时保留原文中的声明和标准链接，标记证据类型，不伪造原仓库LICENSE。未知或冲突继续记录待核对。
+
+用途标记基于Skill自身名称和说明，语料包装目录名（例如english_gpt3.5_8）不当成功能。用途待判定的已取原文保留，不因标签修正删除。所有相关性标记仍是初步归类，不代表执行效果或生产可用性。
+
+
+## 大小写路径的补充包
+
+少量源仓库同时包含`Command-Reference.md`与`command-reference.md`等路径。本机文件系统不能原样共存这些名字，因此在case-variants中分别保存字节，并提供保留原始相对路径的ZIP补充包。逐条resource_files记录原路径、本地替代位置和ZIP成员名；通过ZIP读取或在大小写敏感文件系统恢复即可得到两个原始变体。源Skill正文没有改写，原有来源条目没有删除。

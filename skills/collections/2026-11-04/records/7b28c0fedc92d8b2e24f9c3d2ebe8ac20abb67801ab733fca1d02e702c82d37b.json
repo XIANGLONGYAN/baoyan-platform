@@ -1,0 +1,66 @@
+{
+  "id": "wanshuiyin/Auto-claude-code-research-in-sleep@f76ec8d6b77792e2242cca049e08d0cbb7d54e19:skills/skills-codex/citation-crosscheck/SKILL.md",
+  "repository": "wanshuiyin/Auto-claude-code-research-in-sleep",
+  "source_url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/f76ec8d6b77792e2242cca049e08d0cbb7d54e19/skills/skills-codex/citation-crosscheck/SKILL.md",
+  "source_path": "skills/skills-codex/citation-crosscheck/SKILL.md",
+  "source_commit": "f76ec8d6b77792e2242cca049e08d0cbb7d54e19",
+  "retrieved_at": "2026-11-04T14:46:54.584983+00:00",
+  "stars_at_collection": 18628,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:面试",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:research:论文阅读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "citation-crosscheck",
+  "description": "Conditionally double-blind bibliographic cross-check (double-blind only when the host can isolate the web agent; a flag-only heuristic when isolation can't be attested): one agent extracts each cited entry verbatim from the local .bib, a second independently re-fetches the same paper's record from the web while blind to the .bib, and a third extractor emits a mechanical field-by-field delta to catch dropped/re-ordered authors, wrong years, wrong venues, and bad DOIs/arXiv ids. The main agent (never a shard) assigns the MATCH/MINOR/MISMATCH verdict per reference, and exports a side-by-side spreadsheet. Use when user says \\\"citation crosscheck\\\", \\\"double-blind citation check\\\", \\\"verify bib against scholar\\\", \\\"bib field audit\\\", \\\"引用交叉核对\\\", or before submission when bibliography FIELD accuracy (not just existence) must be certified.",
+  "sha256": "f842667d385bd59fdc991d0f0d03be5eee001abcfbe41c4f867ea5266ab4e489",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/wanshuiyin/Auto-claude-code-research-in-sleep/f76ec8d6b777/skills/skills-codex/citation-crosscheck/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/skills-codex/citation-crosscheck/scripts/cx_verify.py",
+      "sha256": "ae731cb5bfbc26bfa12f007516e4b0b8591c9384d4512d1d5c4d74737d3f250f"
+    },
+    {
+      "source_path": "skills/skills-codex/shared-references/acceptance-gate.md",
+      "sha256": "0d1ef8b2d60932b9c9739bdaf955ae4c614b62d659d357440e2606433affdb0a"
+    },
+    {
+      "source_path": "skills/skills-codex/shared-references/external-cadence.md",
+      "sha256": "ff987d02df9347b6514ffbb45742efadc7ad9f97fce2c127bf8715ad778874e5"
+    },
+    {
+      "source_path": "skills/skills-codex/shared-references/fan-out-pattern.md",
+      "sha256": "b35410403fbf2d951427e73a8681de1febc0165184f3594d3cdd36f672bab4c0"
+    },
+    {
+      "source_path": "skills/skills-codex/shared-references/integration-contract.md",
+      "sha256": "0d6ec981e51b85da6d3c24d8fef4bbeb64c27fef87a57e1129413aff59f2ddd1"
+    }
+  ],
+  "source_git_blob_sha": "2c7cc485be5cc6df5e8bcaf8154f17042c89ad65",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,213 @@
+{
+  "id": "Fokkyp/SoftwareCopyright-Skill@1159f6d280783616e1247f768690eac97c1a3f6e:software-copyright-materials/SKILL.md",
+  "repository": "Fokkyp/SoftwareCopyright-Skill",
+  "source_url": "https://github.com/Fokkyp/SoftwareCopyright-Skill/blob/1159f6d280783616e1247f768690eac97c1a3f6e/software-copyright-materials/SKILL.md",
+  "source_path": "software-copyright-materials/SKILL.md",
+  "source_commit": "1159f6d280783616e1247f768690eac97c1a3f6e",
+  "retrieved_at": "2026-11-04T18:12:38.473568+00:00",
+  "source_git_blob_sha": "ab6c7750c08ed6b43b39c50ab4f620ed28ee7ffe",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 6228,
+  "discovery_origins": [
+    "skillsmp:initial:planning:申请管理"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "software-copyright-materials/tests/test_code_layout.py",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "software-copyright-materials",
+  "description": "Generate guided Chinese software copyright application materials from a real project. Use this skill when the user asks for 软件著作权, 软著申请资料, 软著代码材料, 操作手册, 申请表信息, or wants Word/TXT materials for software copyright registration. The workflow analyzes the imported project, extracts real source code, creates Markdown drafts for user confirmation, then uses a pinned OfficeCLI backend to produce final Word documents and TXT.",
+  "sha256": "df1616ee219ba20cc345564dd4423e34c03349f6d9945afdbdeafb06caf69351",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "software-copyright-materials/SKILL.md"
+  ],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Fokkyp/SoftwareCopyright-Skill/1159f6d28078/software-copyright-materials/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "software-copyright-materials/agents/openai.yaml",
+      "sha256": "460b46fed8f98c4a85125d24cf6ca294967638188e4c1248152a59158bed59ae",
+      "source_git_blob_sha": "93f1d1161232fc638d3aee788f9469838619b0eb",
+      "source_git_mode": "100644",
+      "bytes": 235
+    },
+    {
+      "source_path": "software-copyright-materials/references/application_fields.md",
+      "sha256": "dcd15ce80c06e448d18732c10ec38d7a9cc707ede859dd6be7de244428b4e64d",
+      "source_git_blob_sha": "4aeba737d0547b3eba42a7180915a71c8b763d4e",
+      "source_git_mode": "100644",
+      "bytes": 5282
+    },
+    {
+      "source_path": "software-copyright-materials/references/business_understanding_rules.md",
+      "sha256": "4c110fc91bd434ea900a6fb73af4527198b2fe5c1f5b70d576c78235b1af0815",
+      "source_git_blob_sha": "e8ce5b9f16f80ebf1bc070c944a12875ea3ac2d7",
+      "source_git_mode": "100644",
+      "bytes": 3032
+    },
+    {
+      "source_path": "software-copyright-materials/references/code_selection_rules.md",
+      "sha256": "31541d6832a9afeacfcb153ef6ada663bc08b1ceb9fa00cbfa9a03be2c141ee0",
+      "source_git_blob_sha": "3b39b414d810fbf24819c9afc017c6bf0c462a89",
+      "source_git_mode": "100644",
+      "bytes": 1923
+    },
+    {
+      "source_path": "software-copyright-materials/references/copyright_material_rules.md",
+      "sha256": "8df85a301c5d86660b8622d7fe3c43fb15e055bba19d57b238bdca353e9b6e7f",
+      "source_git_blob_sha": "05beba75f3029d4c90c66349df0687cc5bfeaeed",
+      "source_git_mode": "100644",
+      "bytes": 1634
+    },
+    {
+      "source_path": "software-copyright-materials/references/manual_structure.md",
+      "sha256": "5941d60caeca1604527595c11088301122950daf782a0d995dcaabc2650e2704",
+      "source_git_blob_sha": "3f7832a9689eb3b622cca0c0d9e285fe037206cb",
+      "source_git_mode": "100644",
+      "bytes": 6086
+    },
+    {
+      "source_path": "software-copyright-materials/references/officecli_backend.md",
+      "sha256": "e9f244d284961866614730405df741a6f57cb8dc71d2f40c59c69c86559ee28f",
+      "source_git_blob_sha": "58ce5f92640c0d6a5b793d7814eda36fbe614a02",
+      "source_git_mode": "100644",
+      "bytes": 4762
+    },
+    {
+      "source_path": "software-copyright-materials/references/playwright_cli_screenshots.md",
+      "sha256": "af380fd8223e11c3a4696e07fac63d52b3bd975eb8b2730fccfa901227637ba3",
+      "source_git_blob_sha": "fe58bf8af4883a2c38c1c8c3a2758151c76acdc8",
+      "source_git_mode": "100644",
+      "bytes": 5979
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/analyze_project.py",
+      "sha256": "4579a859b9b09c9f489aee192639d985e62bdf090b6cfd2fab20b6255996aa4b",
+      "source_git_blob_sha": "ffa5436977bd9f497dd113776137adcf6891cea2",
+      "source_git_mode": "100644",
+      "bytes": 13561
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/build_docx_from_md.py",
+      "sha256": "06c35eadc80e6dfa2186f237dd6ca781e76d2ca1a8bb07607eeb47a90a24de99",
+      "source_git_blob_sha": "99ac5270ba504cf7e6094b9555e30f066ce27d99",
+      "source_git_mode": "100644",
+      "bytes": 31748
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/capture_screenshots.py",
+      "sha256": "cf16827703404628ade8340b38ef2cc0277cf3a07f91d1984e7b3b4010b0ad7c",
+      "source_git_blob_sha": "e38dd3388420291a87c02669d47b41d29f1676ab",
+      "source_git_mode": "100644",
+      "bytes": 2804
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/check_environment.py",
+      "sha256": "2b7edf38207573426fa87269fef7523e3dd872584658b221ab3210b4c7327647",
+      "source_git_blob_sha": "cc5dada7377d0c922ee3a8025f0738332e879768",
+      "source_git_mode": "100644",
+      "bytes": 6606
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/check_playwright_cli.py",
+      "sha256": "9ddfc92a185bdcd4cbf184b5bd128630a3c71092a2e88457f4da22ad1120b1d2",
+      "source_git_blob_sha": "a8362ff2543efd789694c4e564960d4c654de99e",
+      "source_git_mode": "100644",
+      "bytes": 6068
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/common.py",
+      "sha256": "879e3e829d347d55f9706b70d8defecabcbab84132b280d1f5eebacc290c3580",
+      "source_git_blob_sha": "a20e7836af53dd950c54ce55fae23d737d1c74aa",
+      "source_git_mode": "100644",
+      "bytes": 15375
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/confirm_stage.py",
+      "sha256": "987eee99e81203cf950d5925a0e7feebc22ae9fe4ed3e67c523e2f2648021a64",
+      "source_git_blob_sha": "b4063d7851fa6f58aa6f090157d7f5032bfb2839",
+      "source_git_mode": "100644",
+      "bytes": 13401
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/extract_code_material.py",
+      "sha256": "0afeded373dbe93d6f359d529ef1b065eccb25f27bab4e54e68781f2037bb61a",
+      "source_git_blob_sha": "e7c45c86118e97ba0531501aa7eeef76de6b867e",
+      "source_git_mode": "100644",
+      "bytes": 14958
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/generate_application_info.py",
+      "sha256": "18f8689109984d1178bb6cee56e33e5579f5925e0f9daeb744e5c3e40f88d3da",
+      "source_git_blob_sha": "d5899526462264b5fc696c43ea59e05b9638ea69",
+      "source_git_mode": "100644",
+      "bytes": 33339
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/generate_business_context.py",
+      "sha256": "b6456da96c4ed822ecf0df2f8008d337acaf6f549bd3cff02b094fbed18d6803",
+      "source_git_blob_sha": "90382e7ba0a88fa288f6cc669661112a9f5d3fbe",
+      "source_git_mode": "100644",
+      "bytes": 23097
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/generate_manual_draft.py",
+      "sha256": "243aaeb9c914f9a5f2a0cd26ecd878ffdbf522ed8f6d434583f919ceed9fb91f",
+      "source_git_blob_sha": "72641f84caa78c58fdfe568d885862b46b3eeeea",
+      "source_git_mode": "100644",
+      "bytes": 35752
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/officecli_backend.py",
+      "sha256": "cc1bb4343376f44660c8b3b4d163001985bd4fba119a291e080af67ba58091ed",
+      "source_git_blob_sha": "10025ea80617e5c07de0e92636a99858dc91d329",
+      "source_git_mode": "100644",
+      "bytes": 9433
+    },
+    {
+      "source_path": "software-copyright-materials/scripts/propose_code_selection.py",
+      "sha256": "b3fc605ba15c54f359be0fb98c14f1fe6b8001d863767e31a563c21f7c4074c7",
+      "source_git_blob_sha": "ca3fdb5c0b6f487e33a0541e9ced1f5c6bb7668a",
+      "source_git_mode": "100644",
+      "bytes": 8197
+    },
+    {
+      "source_path": "software-copyright-materials/tests/test_officecli_builder.py",
+      "sha256": "a66bbf37b3edc1a5d66717d7e41945d9c90cb1b6aa47b84f7473ceafc62e6bbe",
+      "source_git_blob_sha": "684559f497fba20b1d45b5ec6930ad2528d83017",
+      "source_git_mode": "100644",
+      "bytes": 10412
+    },
+    {
+      "source_path": "software-copyright-materials/tests/test_source_discovery.py",
+      "sha256": "e9eb6cbd18ea86f93c5f897946c2d0fc7212de3bf923280e3cf6ec03853a6832",
+      "source_git_blob_sha": "5229c3da4b669115f3183de7d76cd38406e07c40",
+      "source_git_mode": "100644",
+      "bytes": 3851
+    },
+    {
+      "source_path": "software-copyright-materials/tests/test_workflow_integrity.py",
+      "sha256": "3f6627835f3832a31a5e470940e0d7ed386e3310bd71bd3fb43c03a236465693",
+      "source_git_blob_sha": "8adefb432a80d5d045668a8769ff5ab342536898",
+      "source_git_mode": "100644",
+      "bytes": 6768
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,71 @@
+{
+  "id": "ShaishavMaisuria/research-paper-lifecycle-skills@cf30d6452cc6fd0570dd760eb65696f4a3485398:skills/verify-citations/SKILL.md",
+  "repository": "ShaishavMaisuria/research-paper-lifecycle-skills",
+  "source_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/verify-citations/SKILL.md",
+  "source_path": "skills/verify-citations/SKILL.md",
+  "source_commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+  "retrieved_at": "2026-11-04T15:27:37.336936+00:00",
+  "source_git_blob_sha": "f5fd8208909a99812862aab9372d80ebe653c85f",
+  "source_git_mode": "100644",
+  "stars_at_collection": 59,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "verify-citations",
+  "description": "Verifies every citation in a BibTeX .bib file against Crossref, DBLP, Semantic Scholar, and arXiv to catch hallucinated, fabricated, or incorrect references before reviewers do. Use when the user says verify citations, check references, validate bibliography, check my .bib, fake or hallucinated citations, retracted paper, or DOI check — and before any draft, rebuttal, or camera-ready leaves the machine. Flags unresolvable entries (likely fabrications), author/year/venue mismatches, duplicates, and retractions, and points to the canonical record for each fix. Every skill that writes or edits citations must route new references through this gate.",
+  "sha256": "290c4c5b5985040f4054f2433f5595a96f90ae031d3bd5cb3045b95339495d6c",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShaishavMaisuria/research-paper-lifecycle-skills/cf30d6452cc6/skills/verify-citations/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/verify-citations/references/paper-memory.md",
+      "sha256": "df412d7222e79470e4944ec61f84e5997bf37aa998325ea80451660ee90d7da7",
+      "source_git_blob_sha": "674669a48cc4e8b939eb1f68841e393559f73ebe",
+      "source_git_mode": "100644",
+      "bytes": 3127
+    },
+    {
+      "source_path": "skills/verify-citations/references/relevance-gate.md",
+      "sha256": "097d86badd6f8fad141d96106ab696078d7baa7b85ba20e70983a1c70cc58bee",
+      "source_git_blob_sha": "5aff6ffdf5c1b279b353db795454c0c67d2de4d3",
+      "source_git_mode": "100644",
+      "bytes": 6289
+    },
+    {
+      "source_path": "skills/verify-citations/references/triage-guide.md",
+      "sha256": "5d52d5de14b59134391af6470e0981cf72ce9a4ab3c0182df4e2453b84cb13f6",
+      "source_git_blob_sha": "c5375edf0b83ac2b2fdf572fb2eb7816af71b75e",
+      "source_git_mode": "100644",
+      "bytes": 15162
+    },
+    {
+      "source_path": "skills/verify-citations/references/verification-sources.md",
+      "sha256": "a57ceef2e2f7ecd5d82882136bca04b4e207f9f6b97ffeddf4f55d41f250fd14",
+      "source_git_blob_sha": "da6020a925b76fd02c02cf5b4d7c4ade48921907",
+      "source_git_mode": "100644",
+      "bytes": 9592
+    },
+    {
+      "source_path": "skills/verify-citations/scripts/check_bibtex.py",
+      "sha256": "536bd20fa8c683953d7260c7c4dcdc56a94ed6456053e26d9b8c918abf23ded0",
+      "source_git_blob_sha": "ae481248cc1f0e6d32c3be606a58f1a23ef0830e",
+      "source_git_mode": "100755",
+      "bytes": 88592
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

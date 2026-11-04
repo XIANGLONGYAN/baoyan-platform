@@ -1,0 +1,452 @@
+{
+  "id": "MiniMax-AI/minimax-code@3c21163c85a9684030cb147bfef48c6284fa3c46:packages/local-runtime/assets/skills/xlsx/SKILL.md",
+  "repository": "MiniMax-AI/minimax-code",
+  "source_url": "https://github.com/MiniMax-AI/minimax-code/blob/3c21163c85a9684030cb147bfef48c6284fa3c46/packages/local-runtime/assets/skills/xlsx/SKILL.md",
+  "source_path": "packages/local-runtime/assets/skills/xlsx/SKILL.md",
+  "source_commit": "3c21163c85a9684030cb147bfef48c6284fa3c46",
+  "retrieved_at": "2026-11-04T16:03:22.037778+00:00",
+  "source_git_blob_sha": "f8a2cb932eea01ba129172b13d0f316305b8fbbb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2172,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "packages/local-runtime/assets/skills/xlsx/docs/cases/superstore-multiformat/superstore_orders_print.html",
+      "reason": "source_curl_exit_35"
+    },
+    {
+      "path": "packages/local-runtime/assets/skills/xlsx/docs/conventions-guide.md",
+      "reason": "source_curl_exit_35"
+    },
+    {
+      "path": "packages/local-runtime/assets/skills/xlsx/docs/create-edit-guide.md",
+      "reason": "source_curl_exit_35"
+    },
+    {
+      "path": "packages/local-runtime/assets/skills/xlsx/docs/pitfalls-index.md",
+      "reason": "source_curl_exit_35"
+    },
+    {
+      "path": "packages/local-runtime/assets/skills/xlsx/docs/raw-xml-escape-hatch.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "xlsx",
+  "description": "Spreadsheet skill — read, edit, create, and convert .xlsx/.xlsm/.csv/.tsv files. Trigger when a spreadsheet file is the primary input or output: editing columns, formulas, formatting, charting, cleaning messy data, or creating new spreadsheets. Not for Word/HTML/PDF deliverables even if tabular data is involved.",
+  "sha256": "a3f0d9a7afa6af3e24d35c690529f35369cf65e0b20fc330a0a5ac74a93c172d",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/MiniMax-AI/minimax-code/3c21163c85a9/packages/local-runtime/assets/skills/xlsx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/docs/advanced-reference.md",
+      "sha256": "b4c01e2998d1296d87ee35899e48a61b820b86aa18e9b68bc4a6f90bab8cb949",
+      "source_git_blob_sha": "01e2e30ca9b5f643ee95ca2d09d91973ab0ea41b",
+      "source_git_mode": "100644",
+      "bytes": 17420
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/docs/cases/superstore-multiformat/conversion_manifest.example.json",
+      "sha256": "177dc7110848b4ad1e6238780154ce39f88eba688eaa1e39614003ebdb66484f",
+      "source_git_blob_sha": "a197c89acce7cc030d19e495bb34ec5bade20058",
+      "source_git_mode": "100644",
+      "bytes": 1311
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/docs/recalc-guide.md",
+      "sha256": "415168fc9da3775a3db0bcf4a44f7caaf4f6ddd33789a08beaece0ca0e00137a",
+      "source_git_blob_sha": "6e017c8eb3c33d82ba677b42de0feba225fe6e96",
+      "source_git_mode": "100644",
+      "bytes": 12397
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/docs/superstore-multiformat-conversion-case.md",
+      "sha256": "b7606b3f540a46dfd5a605e5b09689a96c580f6caf5ce5faab05867883d9300a",
+      "source_git_blob_sha": "555f268204821a5652b5d23f5c6ec4c31be3a01d",
+      "source_git_mode": "100644",
+      "bytes": 18099
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/helpers/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/helpers/merge_runs.py",
+      "sha256": "7c40ed838b88639c51f9ffdcfd564b568f26832b78fe44008c0e01b742669ca7",
+      "source_git_blob_sha": "ad7c25eec0d064fbd9f5624b17b60e5dd49b5903",
+      "source_git_mode": "100644",
+      "bytes": 5567
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/helpers/simplify_redlines.py",
+      "sha256": "601e6d89c27258b5280a56c0b87f6938a7f470e77afa06a90d0caa4e4d9f248f",
+      "source_git_blob_sha": "ec86ea53f820c3a84add15fad030abfdbb5e7872",
+      "source_git_mode": "100644",
+      "bytes": 5753
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/pack.py",
+      "sha256": "7d4ca2835ab7fd200ecebe7d269a6319b7dacce434209ab59479a255ca490b21",
+      "source_git_blob_sha": "0cdca4263b795eda88cabed13fb87905b647afe9",
+      "source_git_mode": "100755",
+      "bytes": 4989
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "sha256": "4de4390a26e7e44e682ed98b39872cce2620f807f5b0de421567a43f74526388",
+      "source_git_blob_sha": "bc325f9f5e83a7e46a2fbf2fb5289d4168060d95",
+      "source_git_mode": "100644",
+      "bytes": 76483
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412",
+      "source_git_blob_sha": "afa4f463e3140a3f626c73f7966d689270d89b2c",
+      "source_git_mode": "100644",
+      "bytes": 6956
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "sha256": "809f77f658f71e10f5cfbf99e25c895a23a4e62c81210b59a2fe8c7fb24849d2",
+      "source_git_blob_sha": "40e4b12a8e2d5cca77818ae0dd449702f191f40a",
+      "source_git_mode": "100644",
+      "bytes": 52387
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026",
+      "source_git_blob_sha": "687eea8297caa298581aa06c40ca40ef7b8a58bc",
+      "source_git_mode": "100644",
+      "bytes": 624
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "sha256": "6978ba7e889070b0c3cb5b546b23e5a6c3516134afc53b87a21f482ca33f3858",
+      "source_git_blob_sha": "94644b3f83485fa7c457f00a6ee64aed1858dac3",
+      "source_git_mode": "100644",
+      "bytes": 155120
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c",
+      "source_git_blob_sha": "1dbf05140d07fa014f18a5630acc0613d8058e52",
+      "source_git_mode": "100644",
+      "bytes": 1231
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88",
+      "source_git_blob_sha": "f1af17db4e83b1c40152577eca4a575ab63a1ca7",
+      "source_git_mode": "100644",
+      "bytes": 8862
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "sha256": "2dbfd4719505bf39b568005994a433997cbeac59cebc9d4867d564c94e9ba03a",
+      "source_git_blob_sha": "5c00a6ffc4520e4d685675a3bedd869307a7e9cd",
+      "source_git_mode": "100644",
+      "bytes": 15082
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "sha256": "39c6396b7b1f096885c3ceba5dab30e3ee14291c45a1d6fa6038ec4db69d88d0",
+      "source_git_blob_sha": "25564ebbffab3ca5297fdb0d57b5c282f3bb4ef2",
+      "source_git_mode": "100644",
+      "bytes": 85288
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8",
+      "source_git_blob_sha": "c20f3bf14720d34247e8e1302dc3c40f7b832099",
+      "source_git_mode": "100644",
+      "bytes": 1269
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2",
+      "source_git_blob_sha": "ac60252262534e7b87523fd04d252f085b38bec0",
+      "source_git_mode": "100644",
+      "bytes": 7328
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "sha256": "d90722af8f1439ae6b82d57858ee0b0720e320eb309cf30371666338aa66d106",
+      "source_git_blob_sha": "52deec72b97ca44bae27b745d9e7f0485a9c26fa",
+      "source_git_mode": "100644",
+      "bytes": 6556
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281",
+      "source_git_blob_sha": "2bddce29214882eb9fdf2be8a50ed5bdd0c69dfc",
+      "source_git_mode": "100644",
+      "bytes": 1248
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4",
+      "source_git_blob_sha": "8a8c18ba2d5caa7e60a365e77ae0d1b872141bb0",
+      "source_git_mode": "100644",
+      "bytes": 880
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285",
+      "source_git_blob_sha": "5c42706a0d53c5e8b96818d9c29a292d1504f720",
+      "source_git_mode": "100644",
+      "bytes": 2608
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368",
+      "source_git_blob_sha": "853c341c87feb51e10d757aea28b4185ae4c2731",
+      "source_git_mode": "100644",
+      "bytes": 3507
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b",
+      "source_git_blob_sha": "da835ee82d5cc31be9fa9792512930f7ae3fb5ce",
+      "source_git_mode": "100644",
+      "bytes": 7507
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "sha256": "f812dffca0bb66db6e2ec2e01dd19258636b2a5a3a0bb949a2e7295665e0ce61",
+      "source_git_blob_sha": "4f37d307e878d740bd8d0290ca4474fa559cfa40",
+      "source_git_mode": "100644",
+      "bytes": 23895
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637",
+      "source_git_blob_sha": "9e86f1b2be0d431cd3c250ddeaf4efabdbcb088b",
+      "source_git_mode": "100644",
+      "bytes": 1367
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "sha256": "495debc8fa967b77ed37799747b049832f2c95b2ecdb9f19ddcd68f8c9f96ab9",
+      "source_git_blob_sha": "237dd65250e1b837b02d827baa46d7011ea5e071",
+      "source_git_mode": "100644",
+      "bytes": 246716
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "sha256": "335e9ecd40bb594ec4b916ac8c7b9eead4e16fe1b79f9d4105fdb1c43b66bb1c",
+      "source_git_blob_sha": "eeb4ef8fa08929d2699de2dc0b781876badb620e",
+      "source_git_mode": "100644",
+      "bytes": 26718
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155",
+      "source_git_blob_sha": "ca2575c753be78cdaa96de56b3ff8770173c324d",
+      "source_git_mode": "100644",
+      "bytes": 25279
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e",
+      "source_git_blob_sha": "dd079e603f5770176212776a1d565b108875cf64",
+      "source_git_mode": "100644",
+      "bytes": 535
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519",
+      "source_git_blob_sha": "3dd6cf625a740398c2a4dc8abbe18e25e0ac5e9f",
+      "source_git_mode": "100644",
+      "bytes": 5712
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831",
+      "source_git_blob_sha": "f1041e34ef365926f5670b896f5bb23e553ac36d",
+      "source_git_mode": "100644",
+      "bytes": 4010
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd",
+      "source_git_blob_sha": "9c5b7a633411c2313ce839f748e4623bb0a70efe",
+      "source_git_mode": "100644",
+      "bytes": 171367
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "sha256": "70a3c67959f9ad2333016328716101bf8b476e682f29830cc9ee8da63dca7cc2",
+      "source_git_blob_sha": "fbd88768dad581bb33e24127d33bcae069443992",
+      "source_git_mode": "100644",
+      "bytes": 4762
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "sha256": "49ec1c03440a9b5590e69acdf92b200fe133697de0b05f43a129fb94d1885026",
+      "source_git_blob_sha": "e4c5160e52cc920c4a5515179f0e00e65fc1e747",
+      "source_git_mode": "100644",
+      "bytes": 2005
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "sha256": "69688ea15f82a870053b9a60c79359063dbcfeec9cdabafabad51a53934bc35b",
+      "source_git_blob_sha": "888c0fcd9bb15367fef345a30ac7e466a965b8b4",
+      "source_git_mode": "100644",
+      "bytes": 2565
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "sha256": "ee7e7e1b9a1340536e25e87c8650a2b90a43b0e67d02d6746cd430048b3c1439",
+      "source_git_blob_sha": "73782264ea47b0d0e5e43219a98d3e8762cd5d6c",
+      "source_git_mode": "100644",
+      "bytes": 2905
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "sha256": "607ffb6879cf5d5d765bfdfb2548f3f427ea964ddee6d08a15f0dc781749866d",
+      "source_git_blob_sha": "762dcbe871fe32c91e517b8297d8409801014e14",
+      "source_git_mode": "100644",
+      "bytes": 1377
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/mce/mc.xsd",
+      "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413",
+      "source_git_blob_sha": "ef725457cf39116672e285d021be69b7ad022574",
+      "source_git_mode": "100644",
+      "bytes": 3127
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/microsoft/wml-2010.xsd",
+      "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2",
+      "source_git_blob_sha": "f65f777730d82162f4248f03c703b1b85fda5fe2",
+      "source_git_mode": "100644",
+      "bytes": 26549
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/microsoft/wml-2012.xsd",
+      "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74",
+      "source_git_blob_sha": "6b00755a9a8733f0fb171a47b25d0d7b4c70dee8",
+      "source_git_mode": "100644",
+      "bytes": 3745
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/microsoft/wml-2018.xsd",
+      "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad",
+      "source_git_blob_sha": "f321d333a5e6ef98cbdfeeeaa334923e4cfc8a6c",
+      "source_git_mode": "100644",
+      "bytes": 901
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081",
+      "source_git_blob_sha": "364c6a9b8df6e252bb5ae39e2ca031fcbfc4e8a5",
+      "source_git_mode": "100644",
+      "bytes": 1778
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d",
+      "source_git_blob_sha": "fed9d15b7f504e14ac82793d79db2d7ad83d56ed",
+      "source_git_mode": "100644",
+      "bytes": 1002
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604",
+      "source_git_blob_sha": "680cf15400cd57ce2bf17a58ecd29caa0d8a8422",
+      "source_git_mode": "100644",
+      "bytes": 600
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b",
+      "source_git_blob_sha": "89ada90837b2db3f3d453212ae426520acedbbea",
+      "source_git_mode": "100644",
+      "bytes": 745
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/soffice.py",
+      "sha256": "501f397a0d45d769f3bfbd65ef9507bfdc23ca59ca79d2c81cc1d887ce32a3be",
+      "source_git_blob_sha": "6dc9f63409c84aa99c0023abec20dce417d99c98",
+      "source_git_mode": "100644",
+      "bytes": 6003
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/unpack.py",
+      "sha256": "83f69cecc87910183654c06345837244402e8a99edbf3bdddc1cf72f11304b62",
+      "source_git_blob_sha": "00152533ac0fa95109f74253ac6a475401fa6afe",
+      "source_git_mode": "100755",
+      "bytes": 4052
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/validate.py",
+      "sha256": "8d802cbf8eaedd1fb0f3b2589715b68989a634a93b9e96a785761cb574d809e4",
+      "source_git_blob_sha": "a0130fc85d13aadde64568fefd6a5646b1a05f72",
+      "source_git_mode": "100755",
+      "bytes": 3896
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/validators/__init__.py",
+      "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987",
+      "source_git_blob_sha": "db092ece7e21de98f87bd81471578259a1bc642f",
+      "source_git_mode": "100644",
+      "bytes": 336
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/validators/base.py",
+      "sha256": "a6e577837a69cae934f0379df2470dfedaeb1d72b485a191e78649e78bc72256",
+      "source_git_blob_sha": "875de691f940b4a5ad63f7f308705b19a7e03432",
+      "source_git_mode": "100644",
+      "bytes": 32859
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/validators/docx.py",
+      "sha256": "0ef04ce86b2e6b6a1cb088c0276fd0bd5b770d96fdfe7a6cc73d005feb3f0345",
+      "source_git_blob_sha": "fec405e694790259824feebb95061f56a705621c",
+      "source_git_mode": "100644",
+      "bytes": 16376
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/validators/pptx.py",
+      "sha256": "f937961e62a5fa0d002b8dc51a4c4e2cd8fcd59fe65853fa54edaca3fe99eccc",
+      "source_git_blob_sha": "09842aa99866fe270ecfeec6f7993495e1865f2b",
+      "source_git_mode": "100644",
+      "bytes": 9824
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/office/validators/redlining.py",
+      "sha256": "9a2366d972bb7a129ffdc57fad30e115590d195f39d3a1cd0c1b03cbdc39fa68",
+      "source_git_blob_sha": "828548e25f7db69274fd290d2b2a611cc10eb927",
+      "source_git_mode": "100644",
+      "bytes": 8917
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/xlsx/scripts/recalc.py",
+      "sha256": "483cf07b175e8de51bcd3e3dcc61f02c67915269065843bd034b04597df73608",
+      "source_git_blob_sha": "3e6377c2d471a253eb46503f51853f007fcb6639",
+      "source_git_mode": "100755",
+      "bytes": 17429
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

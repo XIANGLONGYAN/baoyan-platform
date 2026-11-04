@@ -1,0 +1,240 @@
+{
+  "id": "HaonanAlex/MGMT-Paper-Skills@971d2f510dc849b3fbf55836f78f6f2847203a1f:mgmt-paper-causal-methods/SKILL.md",
+  "repository": "HaonanAlex/MGMT-Paper-Skills",
+  "source_url": "https://github.com/HaonanAlex/MGMT-Paper-Skills/blob/971d2f510dc849b3fbf55836f78f6f2847203a1f/mgmt-paper-causal-methods/SKILL.md",
+  "source_path": "mgmt-paper-causal-methods/SKILL.md",
+  "source_commit": "971d2f510dc849b3fbf55836f78f6f2847203a1f",
+  "retrieved_at": "2026-11-04T18:32:03.361741+00:00",
+  "source_git_blob_sha": "60a51cf6753a3a1cbf6ad1ccb9250686746dca97",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 131,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mgmt-paper-causal-methods",
+  "description": "面向中国情境的因果推断方法集，覆盖 DiD / RDD / IV / Synthetic Control / PSM 五种识别策略，提供 Stata / R / Python 三语言模板代码与中国数据/政策研究的常见陷阱与稳健性套路。当用户讨论因果推断、双重差分、断点回归、工具变量、合成控制、倾向得分匹配、政策评估，或要在 CSMAR/Wind/CFPS/CHFS 等中国数据上实现识别策略时调用本 Skill。",
+  "sha256": "e252e492e24bcbf50628a7c43f227cd4352570b7e62e30cad5bdd4a64601f20b",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "mgmt-paper-causal-methods/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/HaonanAlex/MGMT-Paper-Skills/971d2f510dc8/mgmt-paper-causal-methods/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "mgmt-paper-causal-methods/.gitignore",
+      "sha256": "14e6dd922445f270a11d8ef2df9c702e91a5cd86694fa11d64ff8ea495784ff0",
+      "source_git_blob_sha": "898e1124a4e46a22a648368749376dea4e681044",
+      "source_git_mode": "100644",
+      "bytes": 124
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/LICENSE",
+      "sha256": "ac96eaa6a698d26b11617fa4fe733e5f5be064ec7dc850058e6d7ec4a6e5ced4",
+      "source_git_blob_sha": "007376f7bffaffc7c3f915e7e702c3e9708289be",
+      "source_git_mode": "100644",
+      "bytes": 11328
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/NOTICE",
+      "sha256": "c48197204968ab31a7e7028c656aff062184d068b3636733152f0d9ec46dd10d",
+      "source_git_blob_sha": "4d228e6a3affd2bb761ae1f7f5ab4672221764ea",
+      "source_git_mode": "100644",
+      "bytes": 551
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/README.md",
+      "sha256": "bf2d7ab9557c3dfd75001a5e7eb0b3da22fa54864f36071957169ad579162a04",
+      "source_git_blob_sha": "61b3cf2548fb9764138d8743b7a6315f73260c90",
+      "source_git_mode": "100644",
+      "bytes": 909
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/cases/cn-context.md",
+      "sha256": "fc815b8ee032cc0e074b3e9b189e21244b9c0fd3fc4346af91473fe3d670b823",
+      "source_git_blob_sha": "a16eb292f8673a03f6e8f8d201158e57a9934590",
+      "source_git_mode": "100644",
+      "bytes": 4943
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/cases/policy-evaluation.md",
+      "sha256": "7b9d351074a8f195bbe291d037817da99325036dd6d63ea099706a4fb8363e8c",
+      "source_git_blob_sha": "39f1b40705a19b446f66db90d0524d4aca74c28c",
+      "source_git_mode": "100644",
+      "bytes": 5173
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/cases/robustness-checklist.md",
+      "sha256": "c6ac86c8b46b2b9f6a7bddbf7f5f790767f4bc9e6753e189ea3113a83adc2d73",
+      "source_git_blob_sha": "2d2d8234b05ecb8ac6f05f2a87c9e466a2a43832",
+      "source_git_mode": "100644",
+      "bytes": 4246
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/did/overview.md",
+      "sha256": "2c5b188927d45d451d2062b33413a661696db91d50eaf5e8d65d665191d012ed",
+      "source_git_blob_sha": "68fb661159d7f8bead454d0f768a59b7f78937ad",
+      "source_git_mode": "100644",
+      "bytes": 2838
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/did/python.md",
+      "sha256": "07b3b830783fac15a142a925a9976cdd6ec0f3a02faa2a861253f5a66b249e20",
+      "source_git_blob_sha": "6d17d787aed9cd78b71b6c1cdb69c1eda4e7877f",
+      "source_git_mode": "100644",
+      "bytes": 3594
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/did/r.md",
+      "sha256": "75ee9f12a559e6508f7707c7db8144fd1252ef654c307505d506dfadcc874f65",
+      "source_git_blob_sha": "df1714bdd4c09cc8ba45295af40b38d9895800f4",
+      "source_git_mode": "100644",
+      "bytes": 3095
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/did/stata.md",
+      "sha256": "08535c1c4a9aff5dd0f151ec84ff1294390c266dae066ff19b6fb1768fe12f46",
+      "source_git_blob_sha": "19106ca0670a42bc49cc09c3fe7c77e0a93cb73f",
+      "source_git_mode": "100644",
+      "bytes": 3426
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/iv/overview.md",
+      "sha256": "6979123e85fc0d04dc9dc0a6a3c7a3992921ac5ce1b274f805bbb2749fbb15af",
+      "source_git_blob_sha": "f7cf181435ac4506b2e8ebe4955417966c28e4b3",
+      "source_git_mode": "100644",
+      "bytes": 3256
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/iv/python.md",
+      "sha256": "25a995efedb63b54b62aa9bd31c9c6013a2d4a80ae656b5dd1c647902202cd9f",
+      "source_git_blob_sha": "649d708c27e40f00359044158197689108963b45",
+      "source_git_mode": "100644",
+      "bytes": 3804
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/iv/r.md",
+      "sha256": "77844c4f0d1fadad20f9b9ad52fa971d60a028e3f206bf2c9accd80e51f9b9a2",
+      "source_git_blob_sha": "9576944f4f2b9a1dc39493b5ef4805dfbcb7281c",
+      "source_git_mode": "100644",
+      "bytes": 2705
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/iv/stata.md",
+      "sha256": "f3de6c2612b317e3ebb9c59ea8be8ba884c6f6dbcec26db3d2ebd74d54052c70",
+      "source_git_blob_sha": "ecf24d6025e4d34b7d94927f6c0c41cd5047d5e3",
+      "source_git_mode": "100644",
+      "bytes": 2876
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/psm/overview.md",
+      "sha256": "16d4bbe43f9eafb758a469d2371b83d4503a09726d235a704b2b34b5bf71b0b4",
+      "source_git_blob_sha": "a6eff95cfa944edf12e7a18d63c463e18973030e",
+      "source_git_mode": "100644",
+      "bytes": 3749
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/psm/python.md",
+      "sha256": "c76b9683c9c476bc4091f773eb831cbf30e3bfd106c1f89a7fc3fad5d93f326c",
+      "source_git_blob_sha": "d7e3d4c354d2146d6a637cd40604eab7a897df64",
+      "source_git_mode": "100644",
+      "bytes": 5856
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/psm/r.md",
+      "sha256": "bac329507509127ff6b2820a51d57a076c6f4b54809c225922564049ea87888e",
+      "source_git_blob_sha": "11c64eb284cc7b0df80366fbfe7dfc7f757206d3",
+      "source_git_mode": "100644",
+      "bytes": 4914
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/psm/stata.md",
+      "sha256": "1cc11dba55ca6d5d2a0b63b128455c8c83b4e39176afdd497419dc5be052bc2e",
+      "source_git_blob_sha": "0a0f2607a2f4c2b9970e3fe15a6e7ffed511f89d",
+      "source_git_mode": "100644",
+      "bytes": 4089
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/rdd/overview.md",
+      "sha256": "0f4bdb484ec05e32cefc0acde995b4f8e3623cef495a4e28ec7550ddd843f7f7",
+      "source_git_blob_sha": "64d3df62166a2c056622a1db2b813a108eecdcab",
+      "source_git_mode": "100644",
+      "bytes": 3194
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/rdd/python.md",
+      "sha256": "ad537ba5f3fb7a2e42d3819d89b6f652d6664049190df68352d8b42e0acad1c1",
+      "source_git_blob_sha": "a457aab279568ea8e67d2cb10b11426219297d6b",
+      "source_git_mode": "100644",
+      "bytes": 4343
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/rdd/r.md",
+      "sha256": "b3ab35672694c73f4ea0f7db6c79b8366ec5db5ef46c2788d13cecb6d7cf46bf",
+      "source_git_blob_sha": "82c04e2cf3d7a32c6f7a28e0582a288e75f647c2",
+      "source_git_mode": "100644",
+      "bytes": 2920
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/rdd/stata.md",
+      "sha256": "3cd6798a17729baa19c6cc0fdae3bdc0decf3c26b199656f12c757cda2bbc628",
+      "source_git_blob_sha": "159abc999260d83f61270cb8eedcac1c37a15e9b",
+      "source_git_mode": "100644",
+      "bytes": 2840
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/sc/overview.md",
+      "sha256": "2f6cd21fe2c0dc9437a382477a5a40f6ac222aa0a4d518d01d29a4893fc3a200",
+      "source_git_blob_sha": "e15a721aefc3d3598a09fccf734872c9a8d8b7c4",
+      "source_git_mode": "100644",
+      "bytes": 3639
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/sc/python.md",
+      "sha256": "6833aee22629535a155ab7cdad81f63e766013d301bd1cc8628552458da174d8",
+      "source_git_blob_sha": "ff51db0fff23c2eb6c33804992cb432722539ffe",
+      "source_git_mode": "100644",
+      "bytes": 5316
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/sc/r.md",
+      "sha256": "63849ba897c162269f25039f81a4db6eb9b09c055cf52574e684bcccd2dfdebc",
+      "source_git_blob_sha": "fdb4cd0f94fbba0db68cb3459b27bbfe24662dd0",
+      "source_git_mode": "100644",
+      "bytes": 4203
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/methods/sc/stata.md",
+      "sha256": "74c2498c9c582e32b685d32de01526c74245214fe2aef6e520f7d9db92726829",
+      "source_git_blob_sha": "4ae0e9a833a88d6c36f2f2fdb8223f41a61b5523",
+      "source_git_mode": "100644",
+      "bytes": 3434
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "mgmt-paper-causal-methods/tests/test_skill_structure.py",
+      "sha256": "c75ac6640ef1b7a74b3c6c8a1fb909d18d7bc0ce9a8160b6b94a7bcadda5ba15",
+      "source_git_blob_sha": "4cd19fb34f4fcca5853b38d159be0401753078f1",
+      "source_git_mode": "100644",
+      "bytes": 3214
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

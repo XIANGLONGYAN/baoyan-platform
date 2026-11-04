@@ -1,0 +1,78 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/ontology/smart-ask-data/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/ontology/smart-ask-data/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-ask-data/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:48:26.159767+00:00",
+  "source_git_blob_sha": "e73731ba8bd8d1a66a7a5f3832931266f6b9d126",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "smart-ask-data",
+  "description": "问数端到端编排（native CLI 版）：从候选 KN 选定知识网络，用 bkn object-type 发现对象类与字段， 由编排层 LLM 生成 SQL，再由 ontology dataview query 执行取数； 最后输出中文结论与口径说明。 当用户需要指标、统计、趋势、SQL 取数或数据查询时使用。 指标管理（Metric）相关的 CRUD / 搜索 / 校验 / 查询数据 / 试运行由 smart-data-analysis 路由到 ontology-core 的 `metric` 命令组， 本 skill 不承担指标定义管理；若用户要管理 KN 级指标定义，应回到 smart-data-analysis 路由到 `ontology metric` 命令组。",
+  "sha256": "bfaf1673ef0aeb8fb5069f575339d42449125a0e454538fa739feb87409928e4",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/SKILL.md",
+    "configs/microservice/bff-service/configs/agent-skills/ontology/smart-data-analysis/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/ontology/smart-ask-data/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-ask-data/config.json",
+      "sha256": "0c9575195d12ff66b2f501835b009f1ddbf929fa9e5b6192b5f7831d0a3c3824",
+      "source_git_blob_sha": "d9eada637306d503023ff0b8978a7dc874614765",
+      "source_git_mode": "100755",
+      "bytes": 3635
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-ask-data/references/kn-resolve.md",
+      "sha256": "dbad2f2fdcabfb2efc4057021712e38275b663ef838203ab6ab1e270438eca5c",
+      "source_git_blob_sha": "b2e7d1732a52cf72346bc57d6c217022336d5010",
+      "source_git_mode": "100755",
+      "bytes": 1234
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-ask-data/references/schema-discovery.md",
+      "sha256": "b319859d256a68a400782f6a4dd7663a88b27e56a79e6c79b2bb4f515b70eb8f",
+      "source_git_blob_sha": "25349b27c2d677d565da4f3208938f609216587f",
+      "source_git_mode": "100755",
+      "bytes": 5355
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-ask-data/references/sql-execute.md",
+      "sha256": "3a909ddd8cecb4efe9b27cea348b818aba1cbcc15154cbfa66aef34fe381118d",
+      "source_git_blob_sha": "b767f1b0152ef57b6ec4e6688480d15e216ce0e2",
+      "source_git_mode": "100755",
+      "bytes": 6725
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-ask-data/references/tool-examples.md",
+      "sha256": "5c92f461366bbe9f0c73a036abd31cdec842d10cbc754987a09327bfdf8935c8",
+      "source_git_blob_sha": "a107f530c8c4eea7f19b63e32e717ef47b78d233",
+      "source_git_mode": "100755",
+      "bytes": 3621
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

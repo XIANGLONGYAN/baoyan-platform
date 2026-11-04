@@ -1,0 +1,67 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/google-calendar/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/google-calendar/SKILL.md",
+  "source_path": "skills/google-calendar/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:00:47.272496+00:00",
+  "source_git_blob_sha": "da40a3fa765db4cb76a46e2be8989aef9135e581",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "google-calendar",
+  "description": "Interact with Google Calendar via the Google Calendar API – list upcoming events, create new events, update or delete them. Use this skill when you need programmatic access to your calendar from OpenClaw.",
+  "sha256": "6cb85da1f07ce766532d8d3b8b583e1b9f724c6684f08d3b8cd766ea01326bfa",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/google-calendar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/google-calendar/scripts/google_calendar.py",
+      "sha256": "bc488b67d9c5a17e3094356210ec2e94cd0e0bd6c571c832fa38c9097fb2dffe",
+      "source_git_blob_sha": "305a6e9e0d65726b419c6ab8bcade1b76f0011f0",
+      "source_git_mode": "100644",
+      "bytes": 5664
+    },
+    {
+      "source_path": "skills/google-calendar/scripts/refresh_token.py",
+      "sha256": "e671f80eefb118e26b65ab8c7de58db222758e1a86d4e4606bbc1158066783bf",
+      "source_git_blob_sha": "c0bf0886c81a3ea977c0020c98bec677f44afec1",
+      "source_git_mode": "100644",
+      "bytes": 2002
+    },
+    {
+      "source_path": "skills/google-calendar/scripts/venv/pyvenv.cfg",
+      "sha256": "5340e4912810519928c4af6a2a789f8906037c68df86a059437a6915ff1c9a6a",
+      "source_git_blob_sha": "8b600dcf93a20fcf40bcca8dbb7ee38b07cf6a18",
+      "source_git_mode": "100644",
+      "bytes": 225
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

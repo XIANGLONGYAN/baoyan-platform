@@ -1,0 +1,57 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-rfdiffusion/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-rfdiffusion/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-rfdiffusion/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:23:33.987091+00:00",
+  "source_git_blob_sha": "6a872b1a2ff536fbb4c2880f481b9ddaba9e6e5a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-rfdiffusion",
+  "description": "Generate de-novo protein backbones with RFdiffusion (Watson 2023) — a diffusion model for unconditional monomer generation, motif scaffolding, binder design against a target, and symmetric oligomers. Use when generating a new protein backbone from scratch, scaffolding a functional motif into a fold, designing a binder backbone to a target surface, or building symmetric assemblies; RFdiffusion produces the STRUCTURE, then alterlab-proteinmpnn designs its sequence and alterlab-alphafold validates it. For sequence design of an existing backbone prefer alterlab-proteinmpnn (or alterlab-ligandmpnn with a ligand); to fold a known sequence prefer alterlab-alphafold; for generative multimodal design prefer alterlab-esm. Part of the AlterLab Academic Skills suite.",
+  "sha256": "ae069706052d2322af391503eccf56fa8b66b1d5569876c8c32d3aed6cafa390",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-rfdiffusion/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-rfdiffusion/evals/evals.json",
+      "sha256": "15cbdff990ff288f8cde80eff35c580474d669b86990121d4d39aa47860f24bc",
+      "source_git_blob_sha": "f83b50ebd5ad48e8723dd917e9b57fd59af3c794",
+      "source_git_mode": "100644",
+      "bytes": 2888
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rfdiffusion/evals/fixtures/target.pdb",
+      "sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+      "source_git_blob_sha": "ac5211c1ac3e8e123b1bd0dc0b86b7830d54032d",
+      "source_git_mode": "100644",
+      "bytes": 78570
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rfdiffusion/references/rfdiffusion_usage.md",
+      "sha256": "8c0af66eba9cd398b4f640b9b0f974aa8b9749ec70de9eeb9679db206852e23a",
+      "source_git_blob_sha": "5ab3a412bfe6990b461634c0290022d6e57185aa",
+      "source_git_mode": "100644",
+      "bytes": 3064
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

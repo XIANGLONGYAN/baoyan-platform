@@ -1,0 +1,73 @@
+{
+  "id": "Varnan-Tech/opendirectory@caac7cda5621e289591e4e74b400e66ac72ad25b:skills/hackernews-intel/SKILL.md",
+  "repository": "Varnan-Tech/opendirectory",
+  "source_url": "https://github.com/Varnan-Tech/opendirectory/blob/caac7cda5621e289591e4e74b400e66ac72ad25b/skills/hackernews-intel/SKILL.md",
+  "source_path": "skills/hackernews-intel/SKILL.md",
+  "source_commit": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+  "retrieved_at": "2026-11-04T18:30:59.022136+00:00",
+  "source_git_blob_sha": "65680b7df45898d728d76f76b0e31150c8e73829",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 691,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "hackernews-intel",
+  "description": "Monitors Hacker News for user-configured keywords, deduplicates against a local SQLite cache, and sends Slack alerts for new matching posts. Use when asked to monitor Hacker News for mentions, track keywords on HN, get alerts when something is posted about a topic on Hacker News, or set up HN keyword monitoring. Trigger when a user mentions Hacker News alerts, HN monitoring, keyword tracking on HN, or wants to know when a topic appears on Hacker News.",
+  "sha256": "9e7513249b8b3c53b7e3ca9d21683d4ac7310cf5d378af43821867a77d5b398e",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Varnan-Tech/opendirectory/caac7cda5621/skills/hackernews-intel/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/hackernews-intel/.env.example",
+      "sha256": "3a1397317643ff6ac2338198ced57c42da52f8e68aa6a581ddb8ae99bdc534bc",
+      "source_git_blob_sha": "5fea713df25ebbd487bb98faca400bc046b1643d",
+      "source_git_mode": "100644",
+      "bytes": 1453
+    },
+    {
+      "source_path": "skills/hackernews-intel/README.md",
+      "sha256": "91b5579010e3de52c84df41355ad7d163fc8bab644a8ce8fc6637bf9729dd9e3",
+      "source_git_blob_sha": "ca2dd3ab6a12c3a3d0d3fc1c1993fb09a24cbaee",
+      "source_git_mode": "100644",
+      "bytes": 6609
+    },
+    {
+      "source_path": "skills/hackernews-intel/evals/evals.json",
+      "sha256": "039471324503eb4ff828d23b3777f2e18a11881ef3234a2e4d52b4ed3c837347",
+      "source_git_blob_sha": "67df2c6a847afe433f4edbed9d6b250543f277e2",
+      "source_git_mode": "100644",
+      "bytes": 2936
+    },
+    {
+      "source_path": "skills/hackernews-intel/package.json",
+      "sha256": "4b739487060ed2b41d9245762863b297c843f51a014f3507bd42608e5b26741e",
+      "source_git_blob_sha": "64e89b0d6bc1d3b289730324ba2a969899e2ab7c",
+      "source_git_mode": "100644",
+      "bytes": 468
+    },
+    {
+      "source_path": "skills/hackernews-intel/scripts/monitor-hn.js",
+      "sha256": "b586996ceeb6ec832fcd8f1a3e414ac29945ec5af827f493af075319051e8284",
+      "source_git_blob_sha": "78341a8984f700c5ebba70b755c38240b4c8f2f7",
+      "source_git_mode": "100644",
+      "bytes": 8326
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

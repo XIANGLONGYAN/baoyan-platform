@@ -1,0 +1,68 @@
+{
+  "id": "NVIDIA/NVFlare@655922e633164855251af0009d1e79e07cb06813:research/auto-fl-research/skills/autofl-nvflare/SKILL.md",
+  "repository": "NVIDIA/NVFlare",
+  "source_url": "https://github.com/NVIDIA/NVFlare/blob/655922e633164855251af0009d1e79e07cb06813/research/auto-fl-research/skills/autofl-nvflare/SKILL.md",
+  "source_path": "research/auto-fl-research/skills/autofl-nvflare/SKILL.md",
+  "source_commit": "655922e633164855251af0009d1e79e07cb06813",
+  "retrieved_at": "2026-11-04T16:02:32.977339+00:00",
+  "source_git_blob_sha": "bc178841907b65ae3e0f2f0507830de3b769b719",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1006,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "autofl-nvflare",
+  "description": "Help coding agents work on an NVFlare-based Auto-FL harness that follows an autoresearch-style loop. Use when the user wants to create, edit, debug, or extend program.md, task folders such as tasks/cifar10/ and tasks/vlm_med/, task-local job.py, client.py, model.py, shared custom_aggregators.py, mutation policies, results.tsv logging, or coding-agent prompts for a bounded federated-learning research loop. This skill is specifically for NVFlare harness work where the Client API loop, DIFF upload contract, and NUM_STEPS_CURRENT_ROUND metadata must stay intact unless the user explicitly asks for a protocol upgrade.",
+  "sha256": "743006edd895c6a0319064da1c568c89d014d093e053e25a5fcfccb4a8c23b3c",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/NVIDIA/NVFlare/655922e63316/research/auto-fl-research/skills/autofl-nvflare/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "research/auto-fl-research/skills/autofl-nvflare/agents/openai.yaml",
+      "sha256": "e192be17a189d527a773ac56a17bb7da2bf461703cc6583a601c2f75ec80249d",
+      "source_git_blob_sha": "3ee5853d273433acfb1dcd4dacf6670641636d84",
+      "source_git_mode": "100644",
+      "bytes": 45
+    },
+    {
+      "source_path": "research/auto-fl-research/skills/autofl-nvflare/references/mutation-schema.md",
+      "sha256": "ad3d080820cd6700de030faada38424d62f62a9b0162355ac43b8211fb20300d",
+      "source_git_blob_sha": "799a953bfc8173054464d9d1ff702e474f8479b0",
+      "source_git_mode": "100644",
+      "bytes": 1628
+    },
+    {
+      "source_path": "research/auto-fl-research/skills/autofl-nvflare/references/provenance.md",
+      "sha256": "54a248d5d50e6187f643986823539980654326546d7c228c75c8142e015c02b1",
+      "source_git_blob_sha": "5bcea0dcca94067e4a4df667962d77de22d48aab",
+      "source_git_mode": "100644",
+      "bytes": 1401
+    },
+    {
+      "source_path": "research/auto-fl-research/skills/autofl-nvflare/references/runbook.md",
+      "sha256": "742897b57d9bb263c08689a286898b4d82bc612b68902584eb5b45cde79f7834",
+      "source_git_blob_sha": "d7038f940605aa4b7b36dd7ea79e276cb5d2d544",
+      "source_git_mode": "100644",
+      "bytes": 5861
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

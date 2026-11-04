@@ -1,0 +1,74 @@
+{
+  "id": "zsx-1215/scientific-agent-skills@390f5146bf3c1877cf15636a3dd7b775e4f0f185:skills/exa-search/SKILL.md",
+  "repository": "zsx-1215/scientific-agent-skills",
+  "source_url": "https://github.com/zsx-1215/scientific-agent-skills/blob/390f5146bf3c1877cf15636a3dd7b775e4f0f185/skills/exa-search/SKILL.md",
+  "source_path": "skills/exa-search/SKILL.md",
+  "source_commit": "390f5146bf3c1877cf15636a3dd7b775e4f0f185",
+  "retrieved_at": "2026-11-04T18:33:05.558241+00:00",
+  "source_git_blob_sha": "eb9e89a334fd6b75892ce8d1065a79bbdc503b87",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:citation management"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/exa-search/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "exa-search",
+  "description": "Web toolkit powered by Exa, tuned for scientific and technical content. Use this skill when the user needs to search the web or fetch/extract URL content. Covers: web search (semantic lookups, research, current info — with optional research-paper category and academic domain filtering) and URL extraction (fetching pages, articles, academic PDFs in batch). Use this skill for web-related tasks when the user wants high-quality search or scholarly filtering via category=research paper. Triggers on requests to search, look up, fetch a page, or extract an article.",
+  "sha256": "1986353174a63bcecc840a3f7c3d9e47f1bad4d29a37600d7137876100bccc69",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/exa-search/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/zsx-1215/scientific-agent-skills/390f5146bf3c/skills/exa-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/exa-search/references/web-extract.md",
+      "sha256": "2695e614351f027e9152d034190c3ca56df5d268a8619984faa5b4765640ab7d",
+      "source_git_blob_sha": "30cd51b33ab0584586a4731f43598303d02fbcb4",
+      "source_git_mode": "100644",
+      "bytes": 2028
+    },
+    {
+      "source_path": "skills/exa-search/references/web-search.md",
+      "sha256": "fb5d3e1087832b128e1e068f12a8ee04d4d0e8ca9db8eabfa086940ef50fca94",
+      "source_git_blob_sha": "6f991fef2a9d30868de9c42ca68d1a7cf37060d0",
+      "source_git_mode": "100644",
+      "bytes": 5366
+    },
+    {
+      "source_path": "skills/exa-search/scripts/exa_extract.py",
+      "sha256": "1ae6c53dcca9e57dc854509c917617a82a890181da79e574c10bb003ad58ec8d",
+      "source_git_blob_sha": "56061e3ffa75d1fd7c5bd8195cda7b7c7b92c28c",
+      "source_git_mode": "100644",
+      "bytes": 3529
+    },
+    {
+      "source_path": "skills/exa-search/scripts/exa_search.py",
+      "sha256": "97442b48dcce37e5935af3ebea537b5cea41db53f1886620f1abeb21197947b0",
+      "source_git_blob_sha": "84b54ff45c1a097066bc2a3163a6e8b4053a282b",
+      "source_git_mode": "100644",
+      "bytes": 5979
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,211 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/scanpy/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/scanpy/SKILL.md",
+  "source_path": "skills/scanpy/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:50:01.654621+00:00",
+  "source_git_blob_sha": "8c071306c10ebaf6b23da5d4fbacdaa597e5c8a8",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scanpy",
+  "description": "Performs Scanpy single-cell RNA-seq QC, normalization, HVG selection, PCA/UMAP/t-SNE, clustering, exploratory marker ranking, pseudobulk preparation, visualization, and Seurat or SingleCellExperiment RDS conversion to h5ad. Applies to established exploratory scRNA-seq workflows with explicit count and expression provenance; complementary skills cover scvi-tools models and AnnData format details.",
+  "sha256": "4a59f87933a1e9ed49eac603719af1b0c606dd99050fe59ffa1c1bf807900cb8",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "BSD-3-Clause",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "BSD-3-Clause",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/scanpy/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scanpy/assets/analysis_template.py",
+      "sha256": "c66689f25eeb96c688fd4d66dcd8c78dad22e1f964efed36de1f1ab51f16137e",
+      "source_git_blob_sha": "1a456441eb6a7a169e9ab9d3b669376a698e0f64",
+      "source_git_mode": "100644",
+      "bytes": 10239
+    },
+    {
+      "source_path": "skills/scanpy/assets/celltype_mapping.json",
+      "sha256": "57252f2224f1ff8cf1e43661bc8a2fabec36bd5d65f996945599fd010c8edf7c",
+      "source_git_blob_sha": "7a564f2d292f09a9494673046ad355c8678940e7",
+      "source_git_mode": "100644",
+      "bytes": 184
+    },
+    {
+      "source_path": "skills/scanpy/assets/gene_signatures.json",
+      "sha256": "96b2cf9b5f56d3b1a110eba1ea585fa624618b6648378ce55d5d82c621e8d286",
+      "source_git_blob_sha": "b2778a3c527b6781cfaec293ef2e8ca7c989c4d6",
+      "source_git_mode": "100644",
+      "bytes": 355
+    },
+    {
+      "source_path": "skills/scanpy/assets/pipeline_config.json",
+      "sha256": "c4cb974ad55afbb3befac85fedb7b2b4daf8799a9ce37c590d4e43ac8b675ee4",
+      "source_git_blob_sha": "87af2c573f901371db13bf1f7cf057cdbfcbaacd",
+      "source_git_mode": "100644",
+      "bytes": 380
+    },
+    {
+      "source_path": "skills/scanpy/references/analysis_workflow.md",
+      "sha256": "4ec79d994dfb121b2b79559b3d1b07696ca4cbbfd40b8d2d8ad926176e82f187",
+      "source_git_blob_sha": "1d515e4fa327129c50a623b74c1b710e2037465e",
+      "source_git_mode": "100644",
+      "bytes": 7788
+    },
+    {
+      "source_path": "skills/scanpy/references/api_reference.md",
+      "sha256": "62cd2efbf21c47b86e52ca25e5b77fd505956d0982c85eb9693c7f94cdf8b759",
+      "source_git_blob_sha": "62c45b3f27b17ebade094295a281fef404657dfd",
+      "source_git_mode": "100644",
+      "bytes": 9315
+    },
+    {
+      "source_path": "skills/scanpy/references/plotting_guide.md",
+      "sha256": "6e6de91dce872b00a383ba4a8ba4a87d6f39d53b182857c1defd3a3375c2fd2f",
+      "source_git_blob_sha": "863c7e116897a135404b14dd3c802674e8f1c7b0",
+      "source_git_mode": "100644",
+      "bytes": 10745
+    },
+    {
+      "source_path": "skills/scanpy/references/r_interop.md",
+      "sha256": "8ec8ed4257e18a66fe258da573fb7be9c4261366536edc9ec1298e8271aa79c1",
+      "source_git_blob_sha": "842d4f29ac2689b8e59f32591cd9864079a6c8c4",
+      "source_git_mode": "100644",
+      "bytes": 12080
+    },
+    {
+      "source_path": "skills/scanpy/references/standard_workflow.md",
+      "sha256": "b7164b502c37779e4c16e41bdbabb8c780da11fa11366c752fc5c889b0b4b7f7",
+      "source_git_blob_sha": "02b1a211f22089d56cbc44209af324c244252620",
+      "source_git_mode": "100644",
+      "bytes": 7128
+    },
+    {
+      "source_path": "skills/scanpy/references/upstream-review.md",
+      "sha256": "d8cf1606bd21f4772f09b3666f1349e265de3e5c0e8fbea881cbaea18e8b9b28",
+      "source_git_blob_sha": "fd876511c56997d6ddc8ca3cc9b3e0320b1546ae",
+      "source_git_mode": "100644",
+      "bytes": 8473
+    },
+    {
+      "source_path": "skills/scanpy/scripts/_common.py",
+      "sha256": "048948933c9fa6831520a512bce6e0a221e31352b6a1b2091d838e9460942e9f",
+      "source_git_blob_sha": "8bf596b2c9e3b7911d566b5e489c9faa72317802",
+      "source_git_mode": "100644",
+      "bytes": 10225
+    },
+    {
+      "source_path": "skills/scanpy/scripts/annotate.py",
+      "sha256": "c6f438cdf97db25b493abf072f51cbe9679313966fd9110bdfc9442ec2d79181",
+      "source_git_blob_sha": "96c41e8eba013061b6fd966201891b2c178915f4",
+      "source_git_mode": "100644",
+      "bytes": 3740
+    },
+    {
+      "source_path": "skills/scanpy/scripts/batch_correct.py",
+      "sha256": "598178094764aa082894b433d2c9196d45432f3b1bb3928a221519fc5f4cbb45",
+      "source_git_blob_sha": "e783965eec58844da213b27f49c709f069e4a9ba",
+      "source_git_mode": "100644",
+      "bytes": 3133
+    },
+    {
+      "source_path": "skills/scanpy/scripts/cluster.py",
+      "sha256": "4b3e8d97351b22452d9898d14bda28759fc35bb885c85c7a99bca0e88b028c7f",
+      "source_git_blob_sha": "4318b472da93761d78476758836edd392b7688df",
+      "source_git_mode": "100644",
+      "bytes": 2523
+    },
+    {
+      "source_path": "skills/scanpy/scripts/convert.py",
+      "sha256": "05e4ced7479b99ed2d98154da1b7c35f822f95ddf1ff25a27b4b6c821f2b9647",
+      "source_git_blob_sha": "c22c6476fe9da8c9d7d2d1e8ad5dc4470f3e5b68",
+      "source_git_mode": "100644",
+      "bytes": 1514
+    },
+    {
+      "source_path": "skills/scanpy/scripts/find_markers.py",
+      "sha256": "892650b8935fad0d664fad6fe5766468687cf08d7bc231d48f7a40f2635ddfd3",
+      "source_git_blob_sha": "d6bbb3df0a3c90c1315076bfc606647183f92e36",
+      "source_git_mode": "100644",
+      "bytes": 4427
+    },
+    {
+      "source_path": "skills/scanpy/scripts/inspect_data.py",
+      "sha256": "587cd7331064126721b814984acf3a15b7cd8e4ed6c4179063b967fbcc965a99",
+      "source_git_blob_sha": "e9c24ff3e9c3e7b2d997448b0d4e6ba81b470769",
+      "source_git_mode": "100644",
+      "bytes": 3151
+    },
+    {
+      "source_path": "skills/scanpy/scripts/plot.py",
+      "sha256": "afa4163d2eda3e1ae4db2998891d3716e0baf671286260a63dc9d23c0ce38ba8",
+      "source_git_blob_sha": "f5e9a7ef907ad02d9cdb23c1c376560bcbabd167",
+      "source_git_mode": "100644",
+      "bytes": 3667
+    },
+    {
+      "source_path": "skills/scanpy/scripts/preprocess.py",
+      "sha256": "513dd9009dd3fe8a300c7d1d7d8a25f3769333945131b8dd50f49184b54ed60c",
+      "source_git_blob_sha": "59933c7f8bf82bd5b503a2f524a4a7bc047a4958",
+      "source_git_mode": "100644",
+      "bytes": 3559
+    },
+    {
+      "source_path": "skills/scanpy/scripts/pseudobulk.py",
+      "sha256": "2050b357a55a00eb91c9f80970465fdf464e601d2350ddaf774bed5d572b6da6",
+      "source_git_blob_sha": "602b9a3e3d86b7d851efaa559676b2e0ac2a7367",
+      "source_git_mode": "100644",
+      "bytes": 4751
+    },
+    {
+      "source_path": "skills/scanpy/scripts/qc_analysis.py",
+      "sha256": "a4ba9a873839c39934c6255708bd5d0542087f54fdb5bc3a295a2b4d8197c104",
+      "source_git_blob_sha": "13f25d773bf15a77f69994be8d2769290aa6e463",
+      "source_git_mode": "100755",
+      "bytes": 5192
+    },
+    {
+      "source_path": "skills/scanpy/scripts/reduce_dimensions.py",
+      "sha256": "03d8170077c88f90ba28f86d05002ae7009ee1f61d37e4bb06ce50c4550f907a",
+      "source_git_blob_sha": "67c6e41f60d282fa2db231f4c86a6d6626c2afe0",
+      "source_git_mode": "100644",
+      "bytes": 2816
+    },
+    {
+      "source_path": "skills/scanpy/scripts/run_pipeline.py",
+      "sha256": "380209ebe35bddb3e70eaa1f94dd245494e86013619a736688fb81156cde2733",
+      "source_git_blob_sha": "d02ddb8b0356ac506466ac515737dadba7c7bc31",
+      "source_git_mode": "100644",
+      "bytes": 9676
+    },
+    {
+      "source_path": "skills/scanpy/scripts/score_genes.py",
+      "sha256": "c18c02410b3797450da4e2d001bf21a216ab0fdef70eeadc6dfb2e8460302b29",
+      "source_git_blob_sha": "92542ddf53a1029d62dcf518667c9e3742ced3e3",
+      "source_git_mode": "100644",
+      "bytes": 3995
+    },
+    {
+      "source_path": "skills/scanpy/scripts/subset.py",
+      "sha256": "e245e03f887efc0b662fc7ac623d4cb0929d873eb2e471cc29c09bfe5955e79e",
+      "source_git_blob_sha": "a348d24e6a773ce2b01a45bada98e6eaaea1d185",
+      "source_git_mode": "100644",
+      "bytes": 2629
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,86 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:research-ops/skills/clinical-research/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/research-ops/skills/clinical-research/SKILL.md",
+  "source_path": "research-ops/skills/clinical-research/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:16:09.933263+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "clinical-research",
+  "description": "Use when designing a prospective clinical study: choosing primary and secondary endpoints, estimating sample size and power, or scoring feasibility before submission. Runs endpoint_selector.py, sample_size_estimator.py and phase_gate_scorer.py; outputs are estimates for a biostatistician to confirm.",
+  "sha256": "57a04b70c8c2d65dd520f17da1f4d7305867c31934a54252290040ba5ea5daed",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/research-ops/skills/clinical-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "research-ops/skills/clinical-research/assets/protocol_synopsis_template.md",
+      "sha256": "771c5a858d8003885ebf40994d4e7e1bc6eea2b95acd5443c3baadf8c547e429"
+    },
+    {
+      "source_path": "research-ops/skills/clinical-research/references/endpoint_and_power.md",
+      "sha256": "cf64ef85371ed60da0154f57206f5ee930b334d8d05784ed4219148bd6a00564"
+    },
+    {
+      "source_path": "research-ops/skills/clinical-research/references/study_design_canon.md",
+      "sha256": "a405ca4bb0127a1aacee1b6c2616a5e0aed35c9fe10427359c9e8483aa1a55da"
+    },
+    {
+      "source_path": "research-ops/skills/clinical-research/references/trial_operations.md",
+      "sha256": "1e2cf94b86dd44a98a96b30066f37cc8b371932cbead4b3b920268487b716428"
+    },
+    {
+      "source_path": "research-ops/skills/clinical-research/scripts/ar_evaluator.py",
+      "sha256": "ece903774dd5196ab5eb70939d8190880ea6c97e7805e062de6b79c7ae557161"
+    },
+    {
+      "source_path": "research-ops/skills/clinical-research/scripts/config_loader.py",
+      "sha256": "a11052365a00da34b26051ce07ed1119600210917b19197cd9ea1c60078c5ba1"
+    },
+    {
+      "source_path": "research-ops/skills/clinical-research/scripts/endpoint_selector.py",
+      "sha256": "f203e064e5e37cb964828ba893e5396dc46cdd44d79b7646a9bc4c3ba9edd73d"
+    },
+    {
+      "source_path": "research-ops/skills/clinical-research/scripts/onboard.py",
+      "sha256": "7032774a75be13046bd2f3e810b882e09b1d1f24f4535eacffb3889e6bf59a48"
+    },
+    {
+      "source_path": "research-ops/skills/clinical-research/scripts/phase_gate_scorer.py",
+      "sha256": "3f030a4aeefec1a38a153542c73168ac3c5a2d859376a3aefc8feb7e80bc85a3"
+    },
+    {
+      "source_path": "research-ops/skills/clinical-research/scripts/sample_size_estimator.py",
+      "sha256": "c755b9d65630cef753d02d0c9a6ceffcb5531951f910937aa9498750ddc7bff5"
+    }
+  ],
+  "source_git_blob_sha": "0af0abdbea39ba977964d4fbd57b5518392ab678",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

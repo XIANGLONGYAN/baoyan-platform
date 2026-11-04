@@ -1,0 +1,109 @@
+{
+  "id": "microsoft/hve-core@55352bb8e9f0622ff40f5c6afa80363adaf6b07f:.github/skills/experimental/vscode-playwright/SKILL.md",
+  "repository": "microsoft/hve-core",
+  "source_url": "https://github.com/microsoft/hve-core/blob/55352bb8e9f0622ff40f5c6afa80363adaf6b07f/.github/skills/experimental/vscode-playwright/SKILL.md",
+  "source_path": ".github/skills/experimental/vscode-playwright/SKILL.md",
+  "source_commit": "55352bb8e9f0622ff40f5c6afa80363adaf6b07f",
+  "retrieved_at": "2026-11-04T15:49:56.312316+00:00",
+  "source_git_blob_sha": "ff69aaa23119cf7ec3bcded89fedfa87f8734ac4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1603,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "vscode-playwright",
+  "description": "Capture VS Code screenshots and self-contained browser animation scenes through Playwright. Use for editor evidence, slide imagery, or silent WebM scene clips.",
+  "sha256": "d951bbc7aa97bd263e899acbf9f3dc2f1752b615c04913411e9ce8ab3b379012",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/microsoft/hve-core/55352bb8e9f0/.github/skills/experimental/vscode-playwright/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".github/skills/experimental/vscode-playwright/pyproject.toml",
+      "sha256": "df45cc7c972ee945b609d1be393706b9106bd59be5aa7d426046bdcfc7ab1a77",
+      "source_git_blob_sha": "6d1b40250594223177a3dddc2a14369edd4f7a8e",
+      "source_git_mode": "100644",
+      "bytes": 522
+    },
+    {
+      "source_path": ".github/skills/experimental/vscode-playwright/scripts/capture_vscode.py",
+      "sha256": "d7aa353c2b49df6f0ec84963ecb37f38a24ed52bc5462afa7d975e9db8616945",
+      "source_git_blob_sha": "76d39b08e35fcba66720270bb2fe62c2479e65ad",
+      "source_git_mode": "100644",
+      "bytes": 20186
+    },
+    {
+      "source_path": ".github/skills/experimental/vscode-playwright/scripts/record_browser_video.py",
+      "sha256": "c9aae27f0c211ff53cc4eb8cca24f98678aa033fc3a2dfcf4656478117b6ae3b",
+      "source_git_blob_sha": "4d6e4dc7c2f12fdc14490f8960ab9f0f67f297f7",
+      "source_git_mode": "100644",
+      "bytes": 7742
+    },
+    {
+      "source_path": ".github/skills/experimental/vscode-playwright/tests/corpus/not-a-mapping.yml",
+      "sha256": "f6cdad3e5ce86ecd133f615cdc686e4a137ba525c8b01b73865d72271ff20e13",
+      "source_git_blob_sha": "a86dc1edd5ac2fd1cb98a613739b00f5cba53f8d",
+      "source_git_mode": "100644",
+      "bytes": 16
+    },
+    {
+      "source_path": ".github/skills/experimental/vscode-playwright/tests/corpus/traversal-plan.yml",
+      "sha256": "623e1427be5e0c83e678d0f21d10e1c74b1d2d185fe1bed551d5b02808ca5389",
+      "source_git_blob_sha": "e5e8de4b749be3d33b7efca4c9035f22696dd5eb",
+      "source_git_mode": "100644",
+      "bytes": 102
+    },
+    {
+      "source_path": ".github/skills/experimental/vscode-playwright/tests/corpus/valid-plan.yml",
+      "sha256": "9aa9e470ffc116959cfe43a66c6659ee071d2d93fb134a448a022dd6af5ce8c6",
+      "source_git_blob_sha": "584f155b99ace481ba4684bb71438e9caa6d9190",
+      "source_git_mode": "100644",
+      "bytes": 200
+    },
+    {
+      "source_path": ".github/skills/experimental/vscode-playwright/tests/fuzz_harness.py",
+      "sha256": "a486e85353cbd495f5cbd0a3ca7c3bac7623a7ea619de5fdb1202878ef1d913c",
+      "source_git_blob_sha": "21ba2f4345e210ffb5c5fa60e451ccbc3712ee40",
+      "source_git_mode": "100644",
+      "bytes": 2352
+    },
+    {
+      "source_path": ".github/skills/experimental/vscode-playwright/tests/test_capture_vscode.py",
+      "sha256": "be286378e8022678c1bc3af669f793390a331d22f4a8b7f20994e4df28e311e8",
+      "source_git_blob_sha": "442e286955f6bf7546f38d573b7533803fc7a265",
+      "source_git_mode": "100644",
+      "bytes": 6172
+    },
+    {
+      "source_path": ".github/skills/experimental/vscode-playwright/tests/test_record_browser_video.py",
+      "sha256": "7a2589215aea154755263097bd15154ac7cbb21b703fb7b84bfac9a315ec678b",
+      "source_git_blob_sha": "b93ca18337bae5f623bb539698ae0e309c0a1b85",
+      "source_git_mode": "100644",
+      "bytes": 12267
+    },
+    {
+      "source_path": ".github/skills/experimental/vscode-playwright/uv.lock",
+      "sha256": "d25b4441eaf1369fb2778b2f05a3c6f43bfb38c7db7e2bfcbf86e98b5d87c86c",
+      "source_git_blob_sha": "daa0f1a059399f27bbd8dadfdf1f14f6eda3d642",
+      "source_git_mode": "100644",
+      "bytes": 106160
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

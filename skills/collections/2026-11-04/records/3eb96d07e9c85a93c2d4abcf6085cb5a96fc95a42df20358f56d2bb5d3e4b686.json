@@ -1,0 +1,145 @@
+{
+  "id": "calesthio/OpenMontage@d21f5d4eaa08422b09c7091757a05affcbabb35b:.agents/skills/visual-style/SKILL.md",
+  "repository": "calesthio/OpenMontage",
+  "source_url": "https://github.com/calesthio/OpenMontage/blob/d21f5d4eaa08422b09c7091757a05affcbabb35b/.agents/skills/visual-style/SKILL.md",
+  "source_path": ".agents/skills/visual-style/SKILL.md",
+  "source_commit": "d21f5d4eaa08422b09c7091757a05affcbabb35b",
+  "retrieved_at": "2026-11-04T16:31:11.402560+00:00",
+  "source_git_blob_sha": "21dd15e299af1ee5d87e0492459cba15910805bb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 76270,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "visual-style",
+  "description": "Create, extract, and apply portable visual design systems via visual-style.md files. Use when: (1) Creating a visual-style.md design system from scratch, (2) Extracting a visual style from a website URL, video, or PDF brand guide, (3) Applying a visual style to HeyGen videos, HTML slides, Figma, or paper.design, (4) Browsing the gallery of pre-built visual styles (Swiss, Saul Bass, Game Boy, etc.), (5) User mentions \"visual style\", \"design system\", \"brand style\", or \"style guide\", (6) Styling a HeyGen video with a consistent design language.",
+  "sha256": "4d6b51fa9b4e6111dfabc8bfcce8e868645ddad4da30b5a4b8b258f458a32b46",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/calesthio/OpenMontage/d21f5d4eaa08/.agents/skills/visual-style/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/visual-style/references/connectors/figma.md",
+      "sha256": "5a6d6d97fe3188f6f5418e36c75d2dd22ab75e03f0318d9be7fa864443815cc0",
+      "source_git_blob_sha": "afe2ce0f1a1ec15bb897eba6499f6e34183bcb70",
+      "source_git_mode": "100644",
+      "bytes": 6106
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/connectors/heygen-video-agent.md",
+      "sha256": "4b0a385b1c3930c517c6fff55fcb429fe4030cb49f9281041a57df718a912a4d",
+      "source_git_blob_sha": "13c8cc098817e186dd1455283fd092bf5a7f3fba",
+      "source_git_mode": "100644",
+      "bytes": 3649
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/connectors/html-slides.md",
+      "sha256": "6dc205d9939d507b3f80b020a93ce2f68d015181353421833b074c44b218bc4d",
+      "source_git_blob_sha": "f7cb768ddd9e917590c68fcddb3a22609c2218e3",
+      "source_git_mode": "100644",
+      "bytes": 4950
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/connectors/paper-design.md",
+      "sha256": "746b77c37d7db3658bd6a9520b9abc9011aff8311607c2d56d7eb7c50d390ab8",
+      "source_git_blob_sha": "d754adb93b488d6d56e13a7231e22ec5eb3d1b01",
+      "source_git_mode": "100644",
+      "bytes": 4054
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/extractors/from-pdf.md",
+      "sha256": "9b2ef4001dfd519e720523e13bfe36f0c4281bd0228bf4dbfcb4e148d4427f1f",
+      "source_git_blob_sha": "f342b466e327324c9fd4fe8cd3e42ccdf6891c20",
+      "source_git_mode": "100644",
+      "bytes": 7769
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/extractors/from-video.md",
+      "sha256": "9e8e0bae3101d872076fc8aebad91a8ad1a4fbe1741d0589dd2023479b31c166",
+      "source_git_blob_sha": "67080618707591ad1bfabb4f74c54e0bcdecd669",
+      "source_git_mode": "100644",
+      "bytes": 7066
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/extractors/from-website.md",
+      "sha256": "3729dccec055c5fcaab688a1ecbee3a67ca796bd3ee81b3fd99a94b7360ce172",
+      "source_git_blob_sha": "56fdd5879efdc213c4640e6378c0ed155b803d1d",
+      "source_git_mode": "100644",
+      "bytes": 6969
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/gallery/game-boy-color.visual-style.md",
+      "sha256": "a2a1018ca020b798976b6533de1db9ee4466eba8bdfb2b1eb70ed3ad71f9919a",
+      "source_git_blob_sha": "286fc3a241f6cd97c92d81b8c94aff6394fc5ef2",
+      "source_git_mode": "100644",
+      "bytes": 4774
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/gallery/heygen-ai-video.visual-style.md",
+      "sha256": "ddb662572202b5a30b612d72828d2f0907127ad38d0a28a0337fac7819af5bda",
+      "source_git_blob_sha": "562b80538007e1704c4ac86e98b3908e6734fec9",
+      "source_git_mode": "100644",
+      "bytes": 5409
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/gallery/mueller-brockmann-swiss.visual-style.md",
+      "sha256": "984484ff9ffb758a4a249405e47a2e78625960f6b0d70365038fe91a4d2fb172",
+      "source_git_blob_sha": "05a75369dd846ad04c241d42785f1f7594f3252f",
+      "source_git_mode": "100644",
+      "bytes": 4204
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/gallery/neville-brody-industrial.visual-style.md",
+      "sha256": "2b386345e3588f62cd122f46823584f0e8f3ccdf0d1fbf7da044f4fa5f9726da",
+      "source_git_blob_sha": "6224c17b3f011f398c524f8bae3bde3ddeda9205",
+      "source_git_mode": "100644",
+      "bytes": 4150
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/gallery/saul-bass-cinematic.visual-style.md",
+      "sha256": "bb4a3cc84c084e737f675d6efea26bdee1848796f64e274b2560e58b175bfb26",
+      "source_git_blob_sha": "6f2cab6e656a994add27ae82b8173761632f60db",
+      "source_git_mode": "100644",
+      "bytes": 4383
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/spec.md",
+      "sha256": "c17a24faf0a16dc94d09dc673ea1aef4a492b1b8fed144042930d09dfe8e62e5",
+      "source_git_blob_sha": "8604ec4f0fe22d3522467e27550a4c5878087792",
+      "source_git_mode": "100644",
+      "bytes": 9118
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/templates/full.visual-style.md",
+      "sha256": "dfb6d9ac057710b83a8b01fd445ff082c35dff22f164077fb1893e956ed66bbc",
+      "source_git_blob_sha": "6fc6ee66dbd1c2bc0f181199daa36057ca4faf96",
+      "source_git_mode": "100644",
+      "bytes": 3321
+    },
+    {
+      "source_path": ".agents/skills/visual-style/references/templates/minimal.visual-style.md",
+      "sha256": "880ee6e18243ca22331c2588116ecf1168e5734d516f485e3fb8c5477002bc10",
+      "source_git_blob_sha": "cb8abc10ae816166ef299ee3e1e4023cb6795161",
+      "source_git_mode": "100644",
+      "bytes": 584
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

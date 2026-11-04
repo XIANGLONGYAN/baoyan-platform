@@ -1,0 +1,78 @@
+{
+  "id": "vesviet/agent-skills@8fba4e19bacaa59f365d66e33afd4ad84c56ec2b:core/skills/platform/cloudflare-email-service/SKILL.md",
+  "repository": "vesviet/agent-skills",
+  "source_url": "https://github.com/vesviet/agent-skills/blob/8fba4e19bacaa59f365d66e33afd4ad84c56ec2b/core/skills/platform/cloudflare-email-service/SKILL.md",
+  "source_path": "core/skills/platform/cloudflare-email-service/SKILL.md",
+  "source_commit": "8fba4e19bacaa59f365d66e33afd4ad84c56ec2b",
+  "retrieved_at": "2026-11-04T15:55:23.938629+00:00",
+  "source_git_blob_sha": "52a13573beb9b8392e30ba59608c420d459e1ea5",
+  "source_git_mode": "100644",
+  "stars_at_collection": 5,
+  "discovery_origins": [
+    "skills.sh:expansion-1:planning:exam preparation"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cloudflare-email-service",
+  "description": "Send and receive transactional emails with Cloudflare Email Service (Email Sending + Email Routing). Use when building email sending (Workers binding or REST API), email routing, Agents SDK email handling, or integrating email into any app — Workers, Node.js, Python, Go, etc. Also use for email deliverability, SPF/DKIM/DMARC, wrangler email setup, MCP email tools, or when a coding agent needs to send emails. Even for simple requests like \"add email to my Worker\" — this skill has critical config details.",
+  "sha256": "0f5a4faab723e8d0f9771e0d9f13f56bed3d6fb7c12878b79988c7efecc8c767",
+  "candidate_categories": [
+    "outreach"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/vesviet/agent-skills/8fba4e19baca/core/skills/platform/cloudflare-email-service/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "core/skills/platform/cloudflare-email-service/agents/openai.yaml",
+      "sha256": "a344c7dfcacb198378c3ef620272b4158845a2eac0b83f80686db9539f17d9de",
+      "source_git_blob_sha": "ca45dfb55c0180cbaaddfbb4a736b9b4abfa78b7",
+      "source_git_mode": "100644",
+      "bytes": 268
+    },
+    {
+      "source_path": "core/skills/platform/cloudflare-email-service/references/cli-and-mcp.md",
+      "sha256": "906aa333331e080a275a4ba3d4c342281b655afcef25a2081d197a396a3da913",
+      "source_git_blob_sha": "b8a7b6e5dd1fb518cc774fd1eab64de8913eb5fe",
+      "source_git_mode": "100644",
+      "bytes": 4039
+    },
+    {
+      "source_path": "core/skills/platform/cloudflare-email-service/references/deliverability.md",
+      "sha256": "174ff9cafe8e87c98faf2e25b30acb8889cd108caabe55b71c0db2bcb23077a7",
+      "source_git_blob_sha": "27269787d4534566681d907062dbc1fa1b20e658",
+      "source_git_mode": "100644",
+      "bytes": 9145
+    },
+    {
+      "source_path": "core/skills/platform/cloudflare-email-service/references/rest-api.md",
+      "sha256": "edc9da52397ed70db9a0a520d5d7d075d6acd396fd8637e34c6dc1252a3303e7",
+      "source_git_blob_sha": "33593bffaa5e7b35956c210ce6711c623c551aa8",
+      "source_git_mode": "100644",
+      "bytes": 6014
+    },
+    {
+      "source_path": "core/skills/platform/cloudflare-email-service/references/routing.md",
+      "sha256": "bd917a751b5f899f7a6d1d54924eaebbb4cb0b6da42c24c9c482e3696a259a83",
+      "source_git_blob_sha": "9845028d4d7457cf923ab3c85e49fce484266dad",
+      "source_git_mode": "100644",
+      "bytes": 7464
+    },
+    {
+      "source_path": "core/skills/platform/cloudflare-email-service/references/sending.md",
+      "sha256": "e7164e0a96c11fcccb0c684695e3c475a81e4f210891b83503bdda392232f47f",
+      "source_git_blob_sha": "3344df5160a243d975a6f3e2aa0ef8a6454c9c6e",
+      "source_git_mode": "100644",
+      "bytes": 9530
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

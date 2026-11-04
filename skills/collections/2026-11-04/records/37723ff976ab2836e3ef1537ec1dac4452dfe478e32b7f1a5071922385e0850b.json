@@ -1,0 +1,89 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/pdf-text-extractor/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/pdf-text-extractor/SKILL.md",
+  "source_path": "skills/pdf-text-extractor/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:31:29.680299+00:00",
+  "source_git_blob_sha": "36a02b6f63c35ca176b7bea5560fe8b9f53dfe44",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-text-extractor",
+  "description": "Extract text from PDFs with OCR support. Perfect for digitizing documents, processing invoices, or analyzing content. Zero dependencies required.",
+  "sha256": "bc1d5da4c56634a8cb9078905ef589418759cd0e0bfd51572459b76a053be716",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/pdf-text-extractor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pdf-text-extractor/README.md",
+      "sha256": "2d58f87196b79b2b4273d87ca414889f0f04a47182d24a1a3b04d3cad2adfce2",
+      "source_git_blob_sha": "c72a14d517b45e3bf63603469f7a6a3a8129b55f",
+      "source_git_mode": "100644",
+      "bytes": 4281
+    },
+    {
+      "source_path": "skills/pdf-text-extractor/config.json",
+      "sha256": "8d17d970f4c9c00baa95013dc8b26e1ea99673aa628e42fe8d38f3ef2b95c08a",
+      "source_git_blob_sha": "618c1e6aeeb16fe6bf4c939ad9323479cf2563b0",
+      "source_git_mode": "100644",
+      "bytes": 362
+    },
+    {
+      "source_path": "skills/pdf-text-extractor/index.js",
+      "sha256": "6d24fd718d5ade54f6305facc0692b072a2b27898845ff1e4b2b14acc44292f3",
+      "source_git_blob_sha": "73d22407647a22f21a96f6463b6dc58c45112a3e",
+      "source_git_mode": "100644",
+      "bytes": 6965
+    },
+    {
+      "source_path": "skills/pdf-text-extractor/package-lock.json",
+      "sha256": "63bf3957f262182003b408d090e1ae43f68b9056b8b6195cbf8b8299cc80ad29",
+      "source_git_blob_sha": "979a179d7610d24aa4da89c8f6de58ca18d55b4f",
+      "source_git_mode": "100644",
+      "bytes": 28528
+    },
+    {
+      "source_path": "skills/pdf-text-extractor/package.json",
+      "sha256": "2217c629e94e0598558538332f2f32f0fb8da6f86afe56c224a1af16de223e1f",
+      "source_git_blob_sha": "6c305c5c00c454cc4c3fe94ba04e6d14e2d63eb0",
+      "source_git_mode": "100644",
+      "bytes": 542
+    },
+    {
+      "source_path": "skills/pdf-text-extractor/test.js",
+      "sha256": "92532578df1bb3c7f3853504fb161c416ee25131c1b1b65e2fd07f7756fba87e",
+      "source_git_blob_sha": "64e2527b88ecf52cb731e32fa5813c553fb727ac",
+      "source_git_mode": "100644",
+      "bytes": 2499
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

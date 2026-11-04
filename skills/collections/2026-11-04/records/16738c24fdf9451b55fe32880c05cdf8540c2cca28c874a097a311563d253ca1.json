@@ -1,0 +1,117 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/finance-economics/alterlab-denario/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/finance-economics/alterlab-denario/SKILL.md",
+  "source_path": "skills/finance-economics/alterlab-denario/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:51:58.751239+00:00",
+  "source_git_blob_sha": "526911c6c07335aebeb953b1234c43439cc3a552",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-denario",
+  "description": "Runs a Denario-style end-to-end research pipeline from a described dataset with no API key — Claude itself plays every agent (idea maker and idea critic, methodologist, analyst who writes and runs the analysis code locally, paper writer) and produces idea.md, methods.md, results with figures and a journal-formatted LaTeX paper (APS revtex or plain LaTeX; AAS/JHEP/ICML/NeurIPS/PASJ with the venue's style file). The optional denario package (AstroPilot-AI; AG2 + LangGraph + cmbagent) runs the same stages with its own LLM keys. Use when automating research from a dataset description to a paper, generating hypotheses from a dataset, developing methodology, executing analysis, turning methods and results into a journal manuscript, or driving Denario (get_idea/get_method/get_results/get_paper). Part of the AlterLab Academic Skills suite.",
+  "sha256": "8bfd9559f00793d30b7ac51af27fba1a15da988825a75f914cd69f4cc228c2b9",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "GPL-3.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/finance-economics/alterlab-denario/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/evals/evals.json",
+      "sha256": "0e8319ab691a8ab6d8fa97f3cdd6952123342807db4b8782618717348463feb0",
+      "source_git_blob_sha": "af9be6b86cae00fda29ded7bc4e5b1dd72d8169f",
+      "source_git_mode": "100644",
+      "bytes": 10503
+    },
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/evals/fixtures/demand_study/daily_demand.csv",
+      "sha256": "869beff46206aecabd1541372dbf01e173a655aa02744f2a87961725b9e9d7b6",
+      "source_git_blob_sha": "7d84d76384d564132cbfcb7026639a45c7b2c1d8",
+      "source_git_mode": "100644",
+      "bytes": 10613
+    },
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/evals/fixtures/demand_study/data_description.md",
+      "sha256": "cf83a59fe2943e2cd2b18a59b248905f43c86f22684521062e8e0a857999ce31",
+      "source_git_blob_sha": "6292868c3c58ead7bb12dea97026507656f3f922",
+      "source_git_mode": "100644",
+      "bytes": 817
+    },
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/evals/fixtures/experiment_description.md",
+      "sha256": "e663e27f3358288b19bd96b6c2b3d057496a186a2de8b47df88307913ada53d0",
+      "source_git_blob_sha": "a5b30eca63836a962f2c73516af5ab1a4924fd8c",
+      "source_git_mode": "100644",
+      "bytes": 946
+    },
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/evals/fixtures/writeup/methods.md",
+      "sha256": "9e1bef99458335cea37931ee11376ebc9efc9c9eee8f6f02f9badb272c83c46a",
+      "source_git_blob_sha": "ef6a6b738335223b4cda841daa667f32e07d1ce1",
+      "source_git_mode": "100644",
+      "bytes": 683
+    },
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/evals/fixtures/writeup/results.md",
+      "sha256": "a6283280c9a755977dffee16d6dcc13139b9533ae1a0389d13c79c70b0b183db",
+      "source_git_blob_sha": "0e36ef80d299bdfe4056107e03c6a269c3d8c3e3",
+      "source_git_mode": "100644",
+      "bytes": 614
+    },
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/references/examples.md",
+      "sha256": "80d1b8fc4f80886f32b303c21b0df08f8ae91babba1f748c29f11c37e731f8f9",
+      "source_git_blob_sha": "2ed7c8de8f4b2dde7e53735e15af37d239c20342",
+      "source_git_mode": "100644",
+      "bytes": 14183
+    },
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/references/installation.md",
+      "sha256": "5b8254d38bc372c767a9cdb91130e6fcb183b0f576f8e3093c7c96d02b1980fb",
+      "source_git_blob_sha": "2b1286470b61551ec6582fb3931801f5154ecb7d",
+      "source_git_mode": "100644",
+      "bytes": 4214
+    },
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/references/llm_configuration.md",
+      "sha256": "c16538f6961042259c662e67b5bffcc9380c5dd0768008a661fddbce7116b07d",
+      "source_git_blob_sha": "96d89ad9fa6e3335b31caa9d3f9347d522909fc3",
+      "source_git_mode": "100644",
+      "bytes": 9372
+    },
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/references/research_pipeline.md",
+      "sha256": "561bf4f9dc25205a128333cc15a77a3701d091f58f67956927d40cc833c7da68",
+      "source_git_blob_sha": "b85227ca5a4f9f079d1e4e5762727c73b825c67c",
+      "source_git_mode": "100644",
+      "bytes": 15798
+    },
+    {
+      "source_path": "skills/finance-economics/alterlab-denario/scripts/research_project.py",
+      "sha256": "42ffb317683ee21546ee90eb45b4f74e7161653eb98257e34d0c13d6a59f0a02",
+      "source_git_blob_sha": "e011c69df03f46252b8e6f3e2507587a249975c4",
+      "source_git_mode": "100644",
+      "bytes": 6456
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

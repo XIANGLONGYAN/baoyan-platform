@@ -1,0 +1,59 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/social-science-workflow/alterlab-sna/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/social-science-workflow/alterlab-sna/SKILL.md",
+  "source_path": "skills/social-science-workflow/alterlab-sna/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:55:41.734217+00:00",
+  "source_git_blob_sha": "2a92e5a2bd54347206e55fe25c0e33736916026a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-sna",
+  "description": "Applies social-network-analysis method discipline to relational data — degree/betweenness/closeness/eigenvector centrality and PageRank, community detection (Louvain, greedy-modularity, and — from networkx 3.7 — Leiden native in networkx; igraph/leidenalg for large graphs), and inferential network models (ERGM) — choosing the measure that matches the substantive question and the right dependence assumptions, then routing computation to the existing networkx (and igraph/R) tooling. Use when the request mentions social network analysis, centrality, key players/brokerage, community or cluster detection in a network, ERGM, or modeling ties between nodes. For general graph algorithms and plotting prefer alterlab-networkx; for graph neural networks prefer alterlab-torch-geometric. Part of the AlterLab Academic Skills suite.",
+  "sha256": "a2b232b794c188da7b5fb8e3924063791e024affcc66df7ce847127799361c73",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/social-science-workflow/alterlab-sna/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sna/evals/evals.json",
+      "sha256": "3c04587664f4e7d9d9a1b2496e6bf7f2e61ef9a42eae3582ac428b1e6977863e",
+      "source_git_blob_sha": "adf81e46a4ab797d4e4d5833bac21d10c5f3d0c0",
+      "source_git_mode": "100644",
+      "bytes": 2973
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sna/evals/fixtures/coauthorship_edges.csv",
+      "sha256": "91694f44728f6068b50211c8f85a7275e9d73c53618dfee0d6e4e9dc632383bd",
+      "source_git_blob_sha": "e374476df7e4c692a7d9fc98bd7a411bdf33c9d1",
+      "source_git_mode": "100644",
+      "bytes": 417
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-sna/references/sna_methods.md",
+      "sha256": "94290f1ff5026458897410ac90a726a1b0f1e3d563ec049f539048754176aee7",
+      "source_git_blob_sha": "54a2290bda99b7fc8fa478ee73509ad2ea47fac1",
+      "source_git_mode": "100644",
+      "bytes": 4088
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

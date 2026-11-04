@@ -1,0 +1,101 @@
+{
+  "id": "TencentCloud/Octop@a40f54a8099b1faebc89c680ec1e1ece8b97a4e6:src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/source-verify/SKILL.md",
+  "repository": "TencentCloud/Octop",
+  "source_url": "https://github.com/TencentCloud/Octop/blob/a40f54a8099b1faebc89c680ec1e1ece8b97a4e6/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/source-verify/SKILL.md",
+  "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/source-verify/SKILL.md",
+  "source_commit": "a40f54a8099b1faebc89c680ec1e1ece8b97a4e6",
+  "retrieved_at": "2026-11-04T15:40:56.250598+00:00",
+  "source_git_blob_sha": "5c0165e27f7dbcd55e92d8e505a569576321fe17",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 11628,
+  "discovery_origins": [
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/source-verify/{任意合法公开网页",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/source-verify/{S/A",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/source-verify/{B+",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/source-verify/{URL}",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "source-verify",
+  "description": "医学信源快速或完整核验。普通教育性医学问答用单一权威正文快速核验；最新版本、精确推荐、高风险药品、医保监管或跨版本请求升级为完整核验。只整理学习依据，不生成诊疗、处方、急诊处置、医保报销结论或HIS执行建议。",
+  "sha256": "b3532a727150297634cdd6ad89126005971ab350ac05c0c352be8b53ad89f322",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/medical-source-failover/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "src/octop/infra/agents/experts/library/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TencentCloud/Octop/a40f54a8099b/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/source-verify/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/compliance-boundary.md",
+      "sha256": "1c5dea64dba5b83f6cb0a5cb70397c2fea93b5e4444c37064124d1f139f0f458",
+      "source_git_blob_sha": "4e764be994335084bdbb7e24417446cb995e5788",
+      "source_git_mode": "100644",
+      "bytes": 5453
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/international-guideline-source-routes.yaml",
+      "sha256": "aed850933bb4f4e8b40a0ef02c893d34c84fa5a17cddef5c4f419d37ca02c110",
+      "source_git_blob_sha": "90a39fc21f2bf2da77ccbafc66218da848625b07",
+      "source_git_mode": "100644",
+      "bytes": 4681
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/professional-society-source-routes.yaml",
+      "sha256": "6758e57a854f529ef756c28f02e6d5cc656ec92377cd3dd932ea158c305fa51a",
+      "source_git_blob_sha": "757c153db91a50cd7519dcd98b80e09aa0b269ae",
+      "source_git_mode": "100644",
+      "bytes": 6545
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/source-policy.yaml",
+      "sha256": "380ae4f93a026977777a058fff988b410a6092327ff477cd21ef265fd1e925a4",
+      "source_git_blob_sha": "65582534b3d4ba8b668b66971293fd4e97a63995",
+      "source_git_mode": "100644",
+      "bytes": 14252
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/verified-source-entrypoints.yaml",
+      "sha256": "67e1e777cae6d286235a547eb9f23a9ff76c1f8e092b50027ccdd673d7586f90",
+      "source_git_blob_sha": "f846d2527780cb1e801acace8f205abd3193f160",
+      "source_git_mode": "100644",
+      "bytes": 2732
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/scripts/validate_output.py",
+      "sha256": "6c154896789f8a35049d400bce4c9e563dcef18ce8eef71fec52c75c6d515292",
+      "source_git_blob_sha": "83fbc6e3fd05cda8bb13a85f0e4443449722ba0f",
+      "source_git_mode": "100644",
+      "bytes": 22578
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

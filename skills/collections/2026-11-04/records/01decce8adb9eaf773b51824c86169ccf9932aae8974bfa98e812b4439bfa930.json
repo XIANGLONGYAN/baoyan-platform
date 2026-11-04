@@ -4,9 +4,10 @@
   "source_url": "https://github.com/luwill/research-skills/blob/2b6f5bc19d44faa59e06f99418af69abfe58200a/research-paper/SKILL.md",
   "source_path": "research-paper/SKILL.md",
   "source_commit": "2b6f5bc19d44faa59e06f99418af69abfe58200a",
-  "retrieved_at": "2026-11-04T14:14:26.522913+00:00",
+  "retrieved_at": "2026-11-04T15:27:33.994070+00:00",
   "source_git_blob_sha": "ddc3505960fb8b3ecced4b0c8b05dbbc0b9d44e1",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 880,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,14 +15,19 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:14:26.522913+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "research-paper",
-  "description": "Use when the user asks to write or draft an ORIGINAL RESEARCH ARTICLE — IMRaD paper, conference paper, short/workshop paper, 研究论文/期刊论文/会议论文 — reporting their own completed experiments, in English or Chinese. Triggers: \"write the paper\", \"draft our manuscript\", \"把我们这篇工作写成论文\", \"论文写作\". Results-first: the user's actual results (tables, metrics, figures) are the raw material; this skill never invents an experiment or a number. NOT for literature reviews/surveys (use medical-imaging-review), NOT for proposals (use research-proposal), NOT for grant applications.",
+  "description": "Use when the user asks to write or draft an ORIGINAL RESEARCH ARTICLE — IMRaD paper, conference",
   "sha256": "b308a38ec7b1c12e7b2b1c6bcf58616cfee6e0dcb5f524d50f7b57b54667685a",
   "candidate_categories": [
     "information",
     "application_writing",
-    "language",
     "research"
   ],
   "relevance_review": "preliminary_task_mapping",
@@ -30,5 +36,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

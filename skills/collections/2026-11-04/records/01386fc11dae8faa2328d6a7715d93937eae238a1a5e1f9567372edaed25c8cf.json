@@ -1,0 +1,166 @@
+{
+  "id": "houjallen/agent-skills@87c8a02a789bf6e1acb04406f69b960e16366bbc:skills/tools/eas-docx/SKILL.md",
+  "repository": "houjallen/agent-skills",
+  "source_url": "https://github.com/houjallen/agent-skills/blob/87c8a02a789bf6e1acb04406f69b960e16366bbc/skills/tools/eas-docx/SKILL.md",
+  "source_path": "skills/tools/eas-docx/SKILL.md",
+  "source_commit": "87c8a02a789bf6e1acb04406f69b960e16366bbc",
+  "retrieved_at": "2026-11-04T15:29:38.811409+00:00",
+  "source_git_blob_sha": "9d105db0188e4ad064da57086100645635fc0098",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:profile:简历解析",
+    "skills.sh:initial:research:文献综述",
+    "skills.sh:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "eas-docx",
+  "description": "该技能应在 Agent 需要生成、修改或分析 Word 文档（.docx）时使用，覆盖三条路径：A-CREATE（docx-js 从零生成）/ B-EDIT（XML unpack/edit/pack 修改既有文档）/ C-ACCEPT-CHANGES（接受所有修订产出干净版）；底层栈为 docx-js + Python 助手脚本（unpack/pack/sanitize/comment/accept_changes）。触发短语：Word、docx、Word 文档、报告、合同、公文、提案、备忘录、tracked changes、review comments。不适用：PDF 输出（走 eas-pdf）/ PPT 演示（走 eas-pptx）/ Excel 表格（走 eas-xlsx）。",
+  "sha256": "761e6071a3f3c908fb360fe8d5ef2b3ca1412a3fac66a22bfeb16357ee5de11e",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/houjallen/agent-skills/87c8a02a789b/skills/tools/eas-docx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/tools/eas-docx/references/comments.md",
+      "sha256": "77afbaa0b268f3d298866feea67fa0ef0c02426645c68ab322fd99b57c9728fd",
+      "source_git_blob_sha": "cceb013d3dc0c1b250aa315c6bc2050b9d92f529",
+      "source_git_mode": "100644",
+      "bytes": 4048
+    },
+    {
+      "source_path": "skills/tools/eas-docx/references/create-with-docx-js.md",
+      "sha256": "55d1beba4cea933fd8e90856654906a6bddb7c2e739061b0dd67caf0b13d8c07",
+      "source_git_blob_sha": "bd1b10739c13f9940c3095bc3fbe673d7deca335",
+      "source_git_mode": "100644",
+      "bytes": 10967
+    },
+    {
+      "source_path": "skills/tools/eas-docx/references/dependencies.md",
+      "sha256": "f1ec507010ed8f8b8a9bae94a2497280a3c52ea47e52142860bc1ef8ae6ed885",
+      "source_git_blob_sha": "90f4996ce55dd6048cd6e4e5bb1fc8b5b01c734b",
+      "source_git_mode": "100644",
+      "bytes": 2501
+    },
+    {
+      "source_path": "skills/tools/eas-docx/references/edit-xml.md",
+      "sha256": "3ac86fcdad0fe9285dd8640b19b0138ea76bda83ee060d6c6d779593908201a9",
+      "source_git_blob_sha": "ed4d7a2bc1ed50fb7e4f967fa08688712aaf344e",
+      "source_git_mode": "100644",
+      "bytes": 6316
+    },
+    {
+      "source_path": "skills/tools/eas-docx/references/tracked-changes.md",
+      "sha256": "196af75db957d4c92be0699b97992642af56e6dc0beabca8dc59125afdd66cd1",
+      "source_git_blob_sha": "15f57e568556e309cc8eb722dc7f1a307faa0b2b",
+      "source_git_mode": "100644",
+      "bytes": 3670
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/accept_changes.py",
+      "sha256": "de58e5d4181551233da57938f64ecaca4a817ab3c3c6463c2cd1b169d5bc5da5",
+      "source_git_blob_sha": "7901b6491b03d2ee8425c99c7aa8baee5dffbc9e",
+      "source_git_mode": "100644",
+      "bytes": 5943
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/comment.py",
+      "sha256": "d2b19fce34543818aa9c8a0298b66f17b938ba0b5afe0040b44f4741bc2ae9c4",
+      "source_git_blob_sha": "f3610b81df41616dcbdb3454108f6ffb2b5cc015",
+      "source_git_mode": "100644",
+      "bytes": 12197
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/helpers/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/helpers/merge_runs.py",
+      "sha256": "afc050df93fe41f57e5e22967a4978ab6135e9327f81b587b823ad01184dd394",
+      "source_git_blob_sha": "30ddb3c90108ca37c09b38e6959e06a7ba2c1c08",
+      "source_git_mode": "100644",
+      "bytes": 7014
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/helpers/simplify_redlines.py",
+      "sha256": "2021f8ff4764a22bc1853040987a5b91560610c81cb0c1bfb0a6d32ff39b21c6",
+      "source_git_blob_sha": "6d5d6bd7f0b63ffe829f2452afc8c56c249121dc",
+      "source_git_mode": "100644",
+      "bytes": 7523
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/pack.py",
+      "sha256": "5791d985711aabc8e5e1b0b171ae4b0b729ba35ce55f2d56d38f9f48a6b733ca",
+      "source_git_blob_sha": "dada595b3ba0bd8ca545d6cbefbdbb156769f31c",
+      "source_git_mode": "100644",
+      "bytes": 5498
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/sanitize.py",
+      "sha256": "d97dfd1bd748394783bb29aa9e410291269b1e12ed6bdd97a72fb2532e30c345",
+      "source_git_blob_sha": "a28045641f5169ffc6318d1b2886b74fbe8f7f14",
+      "source_git_mode": "100644",
+      "bytes": 10623
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/templates/comments.xml",
+      "sha256": "8881db74ea4cfda8828e0aa99432af7174fd1bd152a8cef2ea602018e5919ed0",
+      "source_git_blob_sha": "627072b74bdf7c894ac0776599a77d17c13a6e47",
+      "source_git_mode": "100644",
+      "bytes": 2606
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/templates/commentsExtended.xml",
+      "sha256": "62bf289299b4e2fb96c63cfeb9883ae107f23ae76a03cacc4a5a6c4f6143bc82",
+      "source_git_blob_sha": "2eadd3fa89e9b82e85eb80fb64d0a234a131e4ce",
+      "source_git_mode": "100644",
+      "bytes": 2614
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/templates/commentsExtensible.xml",
+      "sha256": "28336fe88480fca5b11e65dca203e21f52bea8161a8a0ebd722dae62d3d9d5e0",
+      "source_git_blob_sha": "32e15eef4f6e30b86edc3a94089bd391a2c174fb",
+      "source_git_mode": "100644",
+      "bytes": 2710
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/templates/commentsIds.xml",
+      "sha256": "807d8f40eb8c86e9908f45263d6fe4b38dcbcebea79b74b043319316a35c6fbb",
+      "source_git_blob_sha": "ae83bf01ae934715429b7452d491a1788fab0274",
+      "source_git_mode": "100644",
+      "bytes": 2622
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/templates/people.xml",
+      "sha256": "0c4ce367d14899a1dee8ff0ea256dfa56fece8ef83673fe5495c23ab09d1b11e",
+      "source_git_blob_sha": "8cbe71df77e75e15723cd5ca79a166d862359798",
+      "source_git_mode": "100644",
+      "bytes": 118
+    },
+    {
+      "source_path": "skills/tools/eas-docx/scripts/unpack.py",
+      "sha256": "6e251409c18093cad2e2afc1c9c7f3d329fa7fd040b760845e9761ecc5e9ab82",
+      "source_git_blob_sha": "ef8c72ee688fd1f8d1b9401c634cbcb1e5b1e979",
+      "source_git_mode": "100644",
+      "bytes": 4498
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "tristan-mcinnis/pptx-from-layouts-skill@46e7c6638305bcb424f257b5c49dcd2603dc71ea:.claude/skills/pptx-profile/SKILL.md",
+  "repository": "tristan-mcinnis/pptx-from-layouts-skill",
+  "source_url": "https://github.com/tristan-mcinnis/pptx-from-layouts-skill/blob/46e7c6638305bcb424f257b5c49dcd2603dc71ea/.claude/skills/pptx-profile/SKILL.md",
+  "source_path": ".claude/skills/pptx-profile/SKILL.md",
+  "source_commit": "46e7c6638305bcb424f257b5c49dcd2603dc71ea",
+  "retrieved_at": "2026-11-04T15:40:59.394143+00:00",
+  "source_git_blob_sha": "78bfa566b7fab8f8d21d5397b0e96e14f365f9fa",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pptx-profile",
+  "description": "STEP 1 of the PPTX-from-layouts pipeline. Profile a PowerPoint template to discover its real slide-master layouts and emit a layout catalog + render config. Use when the user wants to \"use my own PowerPoint template\", \"see what layouts my deck has\", \"onboard a template\", \"profile this pptx\", or before authoring slides against a custom (non-Inner-Chapter) template. Pairs with pptx-author (Step 2) and pptx-from-layouts (Step 3).",
+  "sha256": "4723d297178ed3ce392dffff4fb0f9b88e2a3d81ea53b2e25cab7c4a6c062654",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/tristan-mcinnis/pptx-from-layouts-skill/46e7c6638305/.claude/skills/pptx-profile/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/pptx-profile/scripts/catalog.py",
+      "sha256": "1ba8261a8b1c996dfa759948b2a615a81e347b8e6c9421210f084eb36e8ed41a",
+      "source_git_blob_sha": "e65098078ad1175fa554696a91834b2740778311",
+      "source_git_mode": "100644",
+      "bytes": 11585
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

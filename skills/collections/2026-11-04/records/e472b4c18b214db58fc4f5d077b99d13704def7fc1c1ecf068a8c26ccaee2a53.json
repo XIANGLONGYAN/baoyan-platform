@@ -1,0 +1,877 @@
+{
+  "id": "ZJU-REAL/Easel@5c12e42e9019d276368130b52385b770749ffa6f:skills/builtin/skill-wechat-publisher/SKILL.md",
+  "repository": "ZJU-REAL/Easel",
+  "source_url": "https://github.com/ZJU-REAL/Easel/blob/5c12e42e9019d276368130b52385b770749ffa6f/skills/builtin/skill-wechat-publisher/SKILL.md",
+  "source_path": "skills/builtin/skill-wechat-publisher/SKILL.md",
+  "source_commit": "5c12e42e9019d276368130b52385b770749ffa6f",
+  "retrieved_at": "2026-11-04T15:31:50.332684+00:00",
+  "source_git_blob_sha": "0fb58d66da60092f146d517debf08222661a310e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 4406,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "skill-wechat-publisher",
+  "description": "微信公众号文章自动创作与发布工具。给定参考文章、文字或文档，自动搜索整理全网相关信息、生成图文并茂的公众号文章，并发布到微信公众号草稿箱。特别强调反 AI 检测写作。 触发场景（沾边就用）：用户提到\"公众号 / 微信文章 / 推文 / 公号 / 发文 / mp / 草稿箱 / 群发\"，或要求把话题/文档/笔记写成公众号文章并发布到微信。",
+  "sha256": "ea60d970a2da4cf60137042eaf481a8aa3772208b788fb8d75d5340da3f2e160",
+  "candidate_categories": [
+    "application_writing",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ZJU-REAL/Easel/5c12e42e9019/skills/builtin/skill-wechat-publisher/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/EASEL-META.md",
+      "sha256": "25dbec1a0c800535331f5a0354e49a8f00e0732f07464a35dc50bbdfb2d0a7c2",
+      "source_git_blob_sha": "55a1b7b9c40e6c40537a7792a3d2b44843c0e27f",
+      "source_git_mode": "100644",
+      "bytes": 2626
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/README.md",
+      "sha256": "868f1673f47b9e901213364f13d2983bf7501716f14b2d2e150ae2f161ac3e1b",
+      "source_git_blob_sha": "89e5075352e2010cace4ca71ce53f90a3600980b",
+      "source_git_mode": "100644",
+      "bytes": 30159
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/blue.json",
+      "sha256": "cb52747688f304f32e65441bcfebce2cecd1bb4668c6eedfd9588dc9282b0c90",
+      "source_git_blob_sha": "9beb2caacc9bc9c8d9ad808e4a18d3763c05bef1",
+      "source_git_mode": "100644",
+      "bytes": 3090
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/data-chart.json",
+      "sha256": "3ea5c35fac8a2da77eae215eccc4ef0b97b635aa556c0e421d685b6435d36b5d",
+      "source_git_blob_sha": "16125f50c56efbb7c54aa860388680d23825723c",
+      "source_git_mode": "100644",
+      "bytes": 2435
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/flat-editorial.json",
+      "sha256": "5b9e599559ad4b940eef01b753020ea1d238f064e2952ba0d680c84f9bcb866f",
+      "source_git_blob_sha": "04170d4b5c36d6401bd9a12b0417b13d8d2ce55b",
+      "source_git_mode": "100644",
+      "bytes": 5061
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/hand-drawn-blue.json",
+      "sha256": "5adbd03e89f4f685d774616f385279769a6c4ab3736e864309339dc30f768120",
+      "source_git_blob_sha": "9e8e57cc074e65cbee7564051d1a2e0d40e3f4b7",
+      "source_git_mode": "100644",
+      "bytes": 2332
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/illustrated-warm.json",
+      "sha256": "83aac9ee83156ecf8bceaa987923fbbc091b0959fc4c945056fd206a9ca5fe43",
+      "source_git_blob_sha": "db73be2141e5c2c14b491ef814925a7d1a6b0025",
+      "source_git_mode": "100644",
+      "bytes": 3364
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/infographic-blue.json",
+      "sha256": "d5f600362d1387b3998c6213aafac6d060a945f3674a7c83e0e67401d465a3e2",
+      "source_git_blob_sha": "ea1ed7b59915e6ddf5a89f358a4e3b9cbde8ccda",
+      "source_git_mode": "100644",
+      "bytes": 5373
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/infographic-dark.json",
+      "sha256": "1754109902eb68e99e3c685670a8509975e73aa3cbf3c917a33b511e9156cbb0",
+      "source_git_blob_sha": "7c0a552b937f525a11702451949be0e5bbfc49ed",
+      "source_git_mode": "100644",
+      "bytes": 5502
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/infographic-mint.json",
+      "sha256": "4d3d7b4676ef26a9739e6c07cd6b95678779c6991733d6dc8b8a3abc9bccb00b",
+      "source_git_blob_sha": "a4d94265c3a03655d69bc23638fa06e4172be851",
+      "source_git_mode": "100644",
+      "bytes": 5375
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/infographic-warm.json",
+      "sha256": "d4f33623f80f8cf7c4ae2a8cd5683d5a4fb2f3287ec1143ef70e0de65ad6f321",
+      "source_git_blob_sha": "27c94ff3f70ad0b8eccf28be34f1d8298e358676",
+      "source_git_mode": "100644",
+      "bytes": 5567
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/knowledge-card.json",
+      "sha256": "f21742df3f79e8cb7ac0e1cbffaef8ea1a6c28382638568cff7206d994ce3105",
+      "source_git_blob_sha": "956c73a20d2d9b95e718022813a88aedf1dadbe5",
+      "source_git_mode": "100644",
+      "bytes": 2318
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/magazine-editorial.json",
+      "sha256": "6d57c6ab8e05a320519d545fc0b317cae1a9983429a338200408c066e5393dc7",
+      "source_git_blob_sha": "575ba7dbadb648c52f078d2fe1e4bb0bda0f9162",
+      "source_git_mode": "100644",
+      "bytes": 2349
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/marker-coral.json",
+      "sha256": "839a9cec6bee60456761975d1552f99c100277ffa3c6ddf14eaf33d658616f6a",
+      "source_git_blob_sha": "c33b651879046080b9e2b0f756975771d2dee388",
+      "source_git_mode": "100644",
+      "bytes": 6559
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/marker-lime.json",
+      "sha256": "627d3b4361ce8b8ee082108fad3b9727e7694bb5309b41440052b6094e30ba66",
+      "source_git_blob_sha": "48866879b0973f321b9f2cf4261fc0753f454398",
+      "source_git_mode": "100644",
+      "bytes": 6748
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/marker-pink.json",
+      "sha256": "c89c1f1efd34bbd1f3effe589fff3f8587c718bdaa4a236d578f0337d94e9f0d",
+      "source_git_blob_sha": "514afc39a33f6f5d65f5fc09e3ecdad2f6652b56",
+      "source_git_mode": "100644",
+      "bytes": 6580
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/marker-sky.json",
+      "sha256": "9c82fcd99ebeabe3f354c2764eccf4e3a8745ee50e4d8ab08b99464abf164ffa",
+      "source_git_blob_sha": "cbfdcce822735cc1e8c62d4a31408a2e03610db5",
+      "source_git_mode": "100644",
+      "bytes": 6552
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/marker-violet.json",
+      "sha256": "abc2419c10588c8790c7cf1899681d4317b8e5aee00382fdce86db32a88a3e72",
+      "source_git_blob_sha": "57826b6c294115c849ce2938aca152af2ef4382e",
+      "source_git_mode": "100644",
+      "bytes": 6557
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/meme-illustration.json",
+      "sha256": "6c639973348a53bfb903ddff3fc9cfe16ed5e855bb70e75d09e1abf22c017e9d",
+      "source_git_blob_sha": "7a4b29315c86e63aa4e9934a88791b7bd2f68817",
+      "source_git_mode": "100644",
+      "bytes": 2307
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/mint.json",
+      "sha256": "539378bc3f442ffec839a5211d1153a18328397068bc49cbfa47cf5dabf30a67",
+      "source_git_blob_sha": "17c83839371d723adc21bcec20a536b0281fd281",
+      "source_git_mode": "100644",
+      "bytes": 3201
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/morandi.json",
+      "sha256": "bace3808356bc6593d513b7f5763fad33af079b319fe379724a6e716d5ff6a1e",
+      "source_git_blob_sha": "28c42c07cf94a449c70131fb3e7d1607002e7a57",
+      "source_git_mode": "100644",
+      "bytes": 3489
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/blue.webp",
+      "sha256": "12ac2693f24885ed205618272f24f893d28fba23e05ef1abe26345f7a3bc25b9",
+      "source_git_blob_sha": "aafd6fa7b1589b6e3c4745d2fc8b4b7e6a49ead0",
+      "source_git_mode": "100644",
+      "bytes": 106520
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/data-chart.webp",
+      "sha256": "35059e6de493bfcfe5de9b7e66d8628170d685d995f8ce4c257e50218a6a81e2",
+      "source_git_blob_sha": "2f681ff9566112b739f02328be002c09854ff743",
+      "source_git_mode": "100644",
+      "bytes": 16820
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/flat-editorial.webp",
+      "sha256": "d40d2b013e995b061d68317361f7ea5c66de29d5ecc5c4e3cad0238b72985fb0",
+      "source_git_blob_sha": "0d3d158256ac17f2e4e5c1d4f7762d41469448db",
+      "source_git_mode": "100644",
+      "bytes": 112320
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/hand-drawn-blue.webp",
+      "sha256": "f946e0cc11d334bb090a5c7dac0f73f39f758cc57754c2057a2d2334d7e8fe5f",
+      "source_git_blob_sha": "5a78d089dcb45e9d4522850a40948339ba55faea",
+      "source_git_mode": "100644",
+      "bytes": 18366
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/illustrated-warm.webp",
+      "sha256": "99d43c7fb7239fd8f6334b6d3a15532535adbf09bf4da717298ab65bb11e13a8",
+      "source_git_blob_sha": "0917aca64486e9babba32ee7f47efd4506e855c9",
+      "source_git_mode": "100644",
+      "bytes": 31938
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/infographic-blue.webp",
+      "sha256": "bf5607e80113a025452858e76035d9dc6a09d03f8470e94f3d666a38bf167b17",
+      "source_git_blob_sha": "8c60f898b923bd9b57a01d0105e348d714453fe9",
+      "source_git_mode": "100644",
+      "bytes": 164252
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/infographic-dark.webp",
+      "sha256": "874bd6be94845eeb7cc9785204aca728a72e071038d94db2022a22730ee7e698",
+      "source_git_blob_sha": "b7868705c845157569e17c84227d0519a77610dc",
+      "source_git_mode": "100644",
+      "bytes": 145492
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/infographic-mint.webp",
+      "sha256": "40208b6530d316ddaaef366643464b7b5474625b5ce42e603ad54cb0e419b674",
+      "source_git_blob_sha": "398f233ca723c0a24956766b1fe99d036df0b793",
+      "source_git_mode": "100644",
+      "bytes": 153826
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/infographic-warm.webp",
+      "sha256": "4b751f998e3b7e512a8db233426be8e81090c7ffd80e4c83e90b7a9603ecaf5c",
+      "source_git_blob_sha": "153671b87e36d53c738f2c6d11325cd523ff16cd",
+      "source_git_mode": "100644",
+      "bytes": 166430
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/knowledge-card.webp",
+      "sha256": "c0bdaa382cb370478f11b5c1e938d79b32ecbc2041b1d117e66a08b7973a6c1a",
+      "source_git_blob_sha": "682968230f601b4940771392796a48d7fe8b4129",
+      "source_git_mode": "100644",
+      "bytes": 22916
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/magazine-editorial.webp",
+      "sha256": "c19b6cc531bb2c3e89f7666a0e7d8e7484071ab38e1c122a6d28aae1c537ae2e",
+      "source_git_blob_sha": "11a4a064a3cdfea4f0fefe2d99c82560782008bc",
+      "source_git_mode": "100644",
+      "bytes": 14334
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/marker-coral.webp",
+      "sha256": "bde88be7151bd3edb43e8471bd048f12c3a543ba7e7c634aef05fb636aa656ef",
+      "source_git_blob_sha": "5317532b633cbee830f96c438309fead81dfce4b",
+      "source_git_mode": "100644",
+      "bytes": 42156
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/marker-lime-template.webp",
+      "sha256": "86326b8958521c2d7d266ff1fc3f8942a62c2e23eb3af98a6f2f3b0aeef3d627",
+      "source_git_blob_sha": "452f84fc80594fa5c9065603c59c8e9e682002a0",
+      "source_git_mode": "100644",
+      "bytes": 35072
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/marker-lime.webp",
+      "sha256": "02cdd33d33bdabd80bec6c88477a497b5e53506749bccbf3fd76429bd8e34d6e",
+      "source_git_blob_sha": "31c4738ba0fa5069890c1f95cde73bace8d56c77",
+      "source_git_mode": "100644",
+      "bytes": 40284
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/marker-pink.webp",
+      "sha256": "c1548959d309e50e7a2a6a5140f90757c95f7ae24115ffd9a21921b76962b310",
+      "source_git_blob_sha": "4905ba876b987eab8ecea5db45b0cd189fd5b36c",
+      "source_git_mode": "100644",
+      "bytes": 38406
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/marker-sky.webp",
+      "sha256": "2bbc1ebc5d60727d65e0fb28661f7a411f8081e3ab987fda7b6b3aca3ec682f2",
+      "source_git_blob_sha": "36579db4b9d14993416c2a754555f6841723b604",
+      "source_git_mode": "100644",
+      "bytes": 49026
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/marker-violet.webp",
+      "sha256": "f9d0337c10deddbe888615dcf616f55a664d34724f2b5b13d9b124b7f55ee218",
+      "source_git_blob_sha": "cbcc1d841553ef18a3e38c404bd4e2dc84c3b7f7",
+      "source_git_mode": "100644",
+      "bytes": 43848
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/meme-illustration.webp",
+      "sha256": "bf275f309a231bfda5967550938246681c1da790fb3fe3f2b54c0ce7a324fcd4",
+      "source_git_blob_sha": "9b27cd09d2c9b7a944ecab09c7d50e9d33de99ce",
+      "source_git_mode": "100644",
+      "bytes": 36394
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/mint.webp",
+      "sha256": "b512a07faa82ff157ee59f69bd8759841722e2a674e557fe6023ac8c8c2bfb28",
+      "source_git_blob_sha": "29349e5191823fe6d4e0e7b152b709221baf565a",
+      "source_git_mode": "100644",
+      "bytes": 98016
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/morandi.webp",
+      "sha256": "611733d71649a10cd651b5dc18addde894e70f4019acadf77c80c58ccc1d66df",
+      "source_git_blob_sha": "d539d91c8e06b313e7280b5c915cd6ffe07abf40",
+      "source_git_mode": "100644",
+      "bytes": 83980
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/slice-of-life.webp",
+      "sha256": "373666b14753d00fa643bf41676cb676c6ad8170578445e39c4072176e053505",
+      "source_git_blob_sha": "5c452e2788a438cf4f1a4a0f444b3cfa1e232e7e",
+      "source_git_mode": "100644",
+      "bytes": 47400
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/warm-handdrawn.webp",
+      "sha256": "e37fce75517bf6012cd955cf2f747211d2b71334f6c996a27340de6376b95c67",
+      "source_git_blob_sha": "0a7b0de4069cfb9d4bfb093a9f6d5742d849c485",
+      "source_git_mode": "100644",
+      "bytes": 80890
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/previews/xiaohongshu-colorful.webp",
+      "sha256": "f81853261e1a2599030c8009c2f03624ba5251663078d6d8bbe0b6d09d31855d",
+      "source_git_blob_sha": "6d3216561c34963d37bbf791405bf5e603274755",
+      "source_git_mode": "100644",
+      "bytes": 24862
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/slice-of-life.json",
+      "sha256": "8bf951d025e432e5b2a921f7af604db6a713c6a8497408a76204a939fdcd4d5f",
+      "source_git_blob_sha": "8acfea8a58617348c35093d4c75177a69ef302db",
+      "source_git_mode": "100644",
+      "bytes": 5059
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/warm-handdrawn.json",
+      "sha256": "f6bcf0f9061a3c3bba769f03275774d2253c05621dc7ddede2fc150c8acae475",
+      "source_git_blob_sha": "a0e7fb33af1e17d6bcfe3596f46b2290d8e5f8be",
+      "source_git_mode": "100644",
+      "bytes": 4505
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/image-styles/xiaohongshu-colorful.json",
+      "sha256": "771b2814b17e0fff2358bc9ae666b3a0bfcf1ab6a0a7ccb381350bceb704ac3f",
+      "source_git_blob_sha": "c232f2f65ed3d3909e6ad79076dfa669afae026a",
+      "source_git_mode": "100644",
+      "bytes": 2335
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/README.md",
+      "sha256": "c3ec666463264a565cc6e214bb3b95546b25948851a866af8a9803546dd3c4ec",
+      "source_git_blob_sha": "353da7fa0667b4ef6e20eee5addb1c5f4ac1bf2b",
+      "source_git_mode": "100644",
+      "bytes": 1697
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/academic-paper.html",
+      "sha256": "335582df306afa0c7fb31b39dcfba532e830017845b2b80b330c798f219f9f55",
+      "source_git_blob_sha": "74e11bfce0abcf465b626d83e877c014b2b660e0",
+      "source_git_mode": "100644",
+      "bytes": 13779
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/business-navy.html",
+      "sha256": "d71db51542ba35be9fa4d0df3d529d3478d2cb0208fb61db52dc1c9fe38c1838",
+      "source_git_blob_sha": "625448eebcf4a435e51c85b6fd35859d01a89a3e",
+      "source_git_mode": "100644",
+      "bytes": 13959
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/elegant-ink.html",
+      "sha256": "19b164ea538add056b3ac6cb1264d6f0b08125bb54f281a678e5d4069714de01",
+      "source_git_blob_sha": "9922a6d241cb8a93d4de6f995b1d4ab7c58d44fe",
+      "source_git_mode": "100644",
+      "bytes": 13312
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/girly-pink.html",
+      "sha256": "bfd700d58c8bc3ca190bce445bb1285c056af8f535f094e7f9176263b51dfba4",
+      "source_git_blob_sha": "6f767fb1a011ace6f11101efc39ef1d2fdda3a1f",
+      "source_git_mode": "100644",
+      "bytes": 13471
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/index.html",
+      "sha256": "901068c133725f25027af683a112f999fb133c84d22490dc3bcc96cff3665f2b",
+      "source_git_blob_sha": "c1d319038aea120f1ac2f3fac44e2e186494b568",
+      "source_git_mode": "100644",
+      "bytes": 27241
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/ink-wash.html",
+      "sha256": "542adaac53cc38a6e01531c8a2f98b0e03c6f033fdd5a125012a9dd8aa11ebb4",
+      "source_git_blob_sha": "c78fdf4cbcccca047bc38d7ab88cd5474be46b89",
+      "source_git_mode": "100644",
+      "bytes": 13846
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/magazine-grid.html",
+      "sha256": "a417171a7e3d184ab8b22aada54970f91604e20658944e004644a9ede728cf54",
+      "source_git_blob_sha": "b1764db3671bf319108b577a3d2da0d13ad3fa16",
+      "source_git_mode": "100644",
+      "bytes": 13331
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/minimal-bw.html",
+      "sha256": "95278066e51e721a855b7b6c8f7c133dc3cede4a251c5644b80f47e59bf1cec2",
+      "source_git_blob_sha": "1914f22ad5a83285a47d7fd89c20067ce4dbc491",
+      "source_git_mode": "100644",
+      "bytes": 13921
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/minimal-mono.html",
+      "sha256": "b4af3c502518a076a4ac4e60fb156ebf8189de5fbe63e367e1a65bfc8fc16766",
+      "source_git_blob_sha": "5b43a6d6cc225616eaaac226ad4a6c374256dc41",
+      "source_git_mode": "100644",
+      "bytes": 13030
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/mint-fresh.html",
+      "sha256": "f0e94cb15fe3472b7bd9c15ec18c6882fb055b16e3ba5f6ea8cbbf3f9c130f3c",
+      "source_git_blob_sha": "6ac9248940ffbe190737e93d96df8bf642bb3564",
+      "source_git_mode": "100644",
+      "bytes": 14379
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/news-bold.html",
+      "sha256": "d6ab90b2dbfcc086f6f05cc0f055d105dc7e511ca995eba1824d1f0df99025b2",
+      "source_git_blob_sha": "0f44fac29ed73bf47a768ebf06f934d9df105089",
+      "source_git_mode": "100644",
+      "bytes": 13611
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/refined-blue.html",
+      "sha256": "e38f40c8498753cda287bdeca7cc0b2b9af472dc5ae2c24aa607809de769413d",
+      "source_git_blob_sha": "02d4c3225344a51b9da19289e99ffd3c93e2a46b",
+      "source_git_mode": "100644",
+      "bytes": 15470
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/sage-premium.html",
+      "sha256": "09bb0f22dfffe34e1f05f34548202440df3d51c565bf265cd871fdde6c71fd6d",
+      "source_git_blob_sha": "39f96f6f5741e83ebc431491f86dcab231fcea2d",
+      "source_git_mode": "100644",
+      "bytes": 13907
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/sample.md",
+      "sha256": "42b0ab4440a4368ebcda28552fa78abacd1026520c57af37fca00df4ee273881",
+      "source_git_blob_sha": "a3669269b74d921aa0f9b4f74a1a38728075ddb1",
+      "source_git_mode": "100644",
+      "bytes": 2696
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/screenshots/ink-wash.webp",
+      "sha256": "6d9544856f5c9552b457b4ac3923c4e6e361e84b99dc4c6f20e8fa7f02458bcc",
+      "source_git_blob_sha": "84e6a99e8975585a6f0a2125cec7cc2acd98a44c",
+      "source_git_mode": "100644",
+      "bytes": 28476
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/screenshots/minimal-mono.webp",
+      "sha256": "1b70d2447eb11f6998380394beb6028a788c7517a43b062c9e6c9fabce1083a1",
+      "source_git_blob_sha": "9615b790776b85f60e5ea039664ac922804bd74f",
+      "source_git_mode": "100644",
+      "bytes": 35600
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/screenshots/news-bold.webp",
+      "sha256": "150cf3d8b75071c13c40d8b1967564030f5e441e9100a7c695cde87fbfa4166d",
+      "source_git_blob_sha": "2e0f510f9412a79e3d0f4a2e64fdf8c0a7f747bc",
+      "source_git_mode": "100644",
+      "bytes": 33232
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/screenshots/refined-blue.webp",
+      "sha256": "2e4a7f4527fead9c6a4fef5e9f349f6fea5f466008178d805e76e09b0f150c79",
+      "source_git_blob_sha": "b40a5e63710687afb4172b43911caa20b0f8f4ae",
+      "source_git_mode": "100644",
+      "bytes": 35088
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/screenshots/theme-overview.webp",
+      "sha256": "00ff43b522dd8dccabc4cb7ac00dae55fceead5f70e93ecd9bfa441182f3db80",
+      "source_git_blob_sha": "34eddc7b929e7dee08d205e3b4a6bababd87213e",
+      "source_git_mode": "100644",
+      "bytes": 235348
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/sunset-coral.html",
+      "sha256": "cc7c76f85e1ed93d8ede05b479b73186b9fb1dd1c0ddee71432c729382a7942a",
+      "source_git_blob_sha": "8a28daa69652cb1ee4525c3fbe95164f728b60ed",
+      "source_git_mode": "100644",
+      "bytes": 15143
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/warm-editorial.html",
+      "sha256": "77873c79a18217bc60b7727a9a2a06ddf1b64e55b1aa4606783a95a6a1b89455",
+      "source_git_blob_sha": "fd486e1ed99e2d613f87d2cadf8866b544d9b40d",
+      "source_git_mode": "100644",
+      "bytes": 13110
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/theme-previews/warm-orange.html",
+      "sha256": "23ea03481b134a028d597797b5bb3c18ee78291beaacb59a62a2ede33b621dc2",
+      "source_git_blob_sha": "fc92e7a32acd53ca777e0dfe32933c2121b75387",
+      "source_git_mode": "100644",
+      "bytes": 12571
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/academic-paper.json",
+      "sha256": "525f64ce6f57bbdc4ea124a2cb9695a908765b92aab32985a326911068d0ab75",
+      "source_git_blob_sha": "89165495e10e9df313591192a620e32ccbde5093",
+      "source_git_mode": "100644",
+      "bytes": 5330
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/business-navy.json",
+      "sha256": "1bb8b771d7b982281ea47e418c0395c14e80c2d6490637e21c1f4bd46e04f1de",
+      "source_git_blob_sha": "964d86a242eb88db1fc354205006b9dece01a0f7",
+      "source_git_mode": "100644",
+      "bytes": 5358
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/elegant-ink.json",
+      "sha256": "dd5c282955ab6d44de0b1a3c1805ebebd2e93149c133354d8497248f206e51cb",
+      "source_git_blob_sha": "f3d063cb12280cc04f537c8864adecc7b4552814",
+      "source_git_mode": "100644",
+      "bytes": 5222
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/girly-pink.json",
+      "sha256": "eadcae62e7289126a243cc4ec564d5ae6f36d4cf5be80d804c154ac2b65f0fd6",
+      "source_git_blob_sha": "1327125442a6fe73c1038ff8acbf892e4f95512e",
+      "source_git_mode": "100644",
+      "bytes": 5387
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/ink-wash.json",
+      "sha256": "ea57699e7ddf944ec50e6e8a279f0026dd7919f2229ae5400e3e191521110ac2",
+      "source_git_blob_sha": "aa25b4713ac89f4b66a4fc365f1d93d09b15f455",
+      "source_git_mode": "100644",
+      "bytes": 5268
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/magazine-grid.json",
+      "sha256": "f50916c3eb3013ecdc04f27d2aafc4819392e929854bd09e2300ca3da1c59783",
+      "source_git_blob_sha": "64ad88c04f095143b7769544cec70e50a586532f",
+      "source_git_mode": "100644",
+      "bytes": 5203
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/minimal-bw.json",
+      "sha256": "4581ed537d1852e6792f3173b361393c84b59be35f8c9fb4d79d28a943d8a62b",
+      "source_git_blob_sha": "0d9158620efc210d3c76c2606375afd09bb8154a",
+      "source_git_mode": "100644",
+      "bytes": 5294
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/minimal-mono.json",
+      "sha256": "dfda7c206d10eaa9da9e5aa02f5d58232aa0bd3ebed5abd705da3cb9f3310e26",
+      "source_git_blob_sha": "5f1502c322f047f4b0825c96b97d51bc9a03dd06",
+      "source_git_mode": "100644",
+      "bytes": 5089
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/mint-fresh.json",
+      "sha256": "1520916caf9f1ba7af26e4886f5d8cd0444857e8f7bf99b79f37e9e900b3ad87",
+      "source_git_blob_sha": "0f4a5dcf769dae936520e1708e6821d36a8c7e8d",
+      "source_git_mode": "100644",
+      "bytes": 5432
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/news-bold.json",
+      "sha256": "c1c05bbfb8f7b6df79430c865555b883167a0b91025c3a9c57dee4163a12f68b",
+      "source_git_blob_sha": "ab9a4f778b48be5650775db9f839dcf285dbf5cd",
+      "source_git_mode": "100644",
+      "bytes": 5254
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/refined-blue.json",
+      "sha256": "282835fa1838ea29a83904100220508a5ef501141ebfb2a1bbea8493b2214302",
+      "source_git_blob_sha": "c2ba22af65cf785b9465ee0087a7e4adc02c9c39",
+      "source_git_mode": "100644",
+      "bytes": 5753
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/sage-premium.json",
+      "sha256": "a134ec1b9cf00aa9158b4ebe08a541d05c4f9f0a659a252395d5c00530a31271",
+      "source_git_blob_sha": "bb742343f01a07795fe0ac7c2799b6504e04c62c",
+      "source_git_mode": "100644",
+      "bytes": 5466
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/sunset-coral.json",
+      "sha256": "b1c09df9612baf02c4c953cec7568c5513cfee5fb9a28d7e7a75cc10337a338d",
+      "source_git_blob_sha": "7a6c9d4fd2419da8e2afdd54035e1c97e3e30701",
+      "source_git_mode": "100644",
+      "bytes": 5634
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/warm-editorial.json",
+      "sha256": "5416fe03412adf69e2e49bd968cf238bcd6239e2679c8766afb995f2dee73b30",
+      "source_git_blob_sha": "6ef369eeed61352335895a4ad0d34299fe672b03",
+      "source_git_mode": "100644",
+      "bytes": 5065
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/themes/warm-orange.json",
+      "sha256": "e60eb4cf0edae18d5f91c9fdcfa49683dbb653237cfdfefe926ba4d1d02e3f58",
+      "source_git_blob_sha": "1e5900842affc09a7c72c385acd3f05d17833481",
+      "source_git_mode": "100644",
+      "bytes": 5127
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/assets/typeset-card/template.html",
+      "sha256": "1f7557de90d71cb9da5503cc52a0c4d316fe07061c535ce0d276c9972ec6f2cd",
+      "source_git_blob_sha": "e153bbdd5ccd4f818461ef2a830297229ca466d1",
+      "source_git_mode": "100644",
+      "bytes": 3560
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/brief.md.example",
+      "sha256": "0be8a8ab940ab042405fc1b4ecf731eeca11e1708e4b324f907d8052535bfa3b",
+      "source_git_blob_sha": "6330556d524bded86b1aae72e57761ca9f5f3623",
+      "source_git_mode": "100644",
+      "bytes": 2305
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/references/anti-ai-checklist.md",
+      "sha256": "125a52d0e89ae6635ee6d53d56dfc2ae8ebaab7d35557e2d4c5592fa5075b3c1",
+      "source_git_blob_sha": "95a5e370c7badfff67a856f6989573b50b4a0a1b",
+      "source_git_mode": "100644",
+      "bytes": 3509
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/references/api_reference.md",
+      "sha256": "8fa8d16405787b36f0eec9455ead815e381300ed89521a517e9cc2b8235b686f",
+      "source_git_blob_sha": "c9a2dd3c1faa00f9725e0aa8bf3dc92944c85c6a",
+      "source_git_mode": "100644",
+      "bytes": 3238
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/references/article-structures.md",
+      "sha256": "379dcb5c03bf5fd4e872e7c48801bff3fbafc956344da4c1abfe2730bedfdad6",
+      "source_git_blob_sha": "81c0eb7cad455753a7408a4968d0bdb2ae8d2388",
+      "source_git_mode": "100644",
+      "bytes": 3226
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/references/errors.md",
+      "sha256": "79e9f7fa8ad1cb2da22d1ede5c71f8e8665a45016f0b54b302a9e1feb484c80a",
+      "source_git_blob_sha": "392170afabe5ccc4c67b41461531b725839b43e2",
+      "source_git_mode": "100644",
+      "bytes": 1154
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/references/image-styles-guide.md",
+      "sha256": "32690d0a6d7be3bff64a718fe5b9ad36b754e1dd2defb149f9619e72fd15c37e",
+      "source_git_blob_sha": "38fe132b057917c79ac3e4ff051bec848a976329",
+      "source_git_mode": "100644",
+      "bytes": 3631
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/references/inline-markup.md",
+      "sha256": "c5aca2787e6238d9066e0750d3d754b377974b094f56f5b0e2417d9ab78d8113",
+      "source_git_blob_sha": "758c708007f431c97b726cd5aa5d8f842b091f3d",
+      "source_git_mode": "100644",
+      "bytes": 1730
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/references/multi-platform-sync.md",
+      "sha256": "c34dd7162d51210b263de9bded2fb06990e39a3cb267c45d8c8aab890e95049e",
+      "source_git_blob_sha": "722d955cc23aa7d5fc1326a3620dfeca7c57cddf",
+      "source_git_mode": "100644",
+      "bytes": 2679
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/references/newspic-mode.md",
+      "sha256": "51589ae0573392d93681db0d9b655bd50502afb189c28b0f9b334c8e57622b42",
+      "source_git_blob_sha": "055825105105506042f0224fbedaac84fc5cec94",
+      "source_git_mode": "100644",
+      "bytes": 5814
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/references/themes.md",
+      "sha256": "4d3744ac36a8b54b909f7d348f1c43cb90b161e95198d17858b6c1bd2c39f4da",
+      "source_git_blob_sha": "e1edfddb3d3b3429d3631fd5a10ceb125c33e469",
+      "source_git_mode": "100644",
+      "bytes": 1842
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/references/typeset-card.md",
+      "sha256": "5859fa86654bbfa71e8a56134957f8cda2a219d4b570dffd8ef2448e3e974914",
+      "source_git_blob_sha": "92f6e16cdff016efb088f9c52bc6f5ac4c646172",
+      "source_git_mode": "100644",
+      "bytes": 4379
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/ai_score.py",
+      "sha256": "19feb1909c4e75706c34951fa8a0db9866f5c4519f78454c3f59aa1e51c87912",
+      "source_git_blob_sha": "a2c773d1c25211728fd4394a2ea0d2959caed016",
+      "source_git_mode": "100755",
+      "bytes": 15587
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/api.py",
+      "sha256": "5721a7c06332c5041e4afcee9e441ca0ec26c8d16d278b0bff4f303fb402a90e",
+      "source_git_blob_sha": "8c8bd431914320e38bb78e6fb75952ca8a10903a",
+      "source_git_mode": "100755",
+      "bytes": 13576
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/baoyu_image_gen.ts",
+      "sha256": "b0cfe111ff85fadbaaca105f76548978718500ec529d9c2a67b6b65250ca1930",
+      "source_git_blob_sha": "70f50d66c01627608b8337508abc5db1df4e5d56",
+      "source_git_mode": "100755",
+      "bytes": 5656
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/baoyu_image_gen_core.ts",
+      "sha256": "4e144adc506a777a70974200bcb355bde9e5906472f4dcb3d317f9f3f87b6be5",
+      "source_git_blob_sha": "cbcb9ab2f1bf0faa953c9a84ca3329f201bf0831",
+      "source_git_mode": "100644",
+      "bytes": 11765
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/config.py",
+      "sha256": "4457cfb24632eeff2c3ab8db9c979e4679833e20982c0feb9cde6092bc019f6f",
+      "source_git_blob_sha": "22318578c88202acb869654d4b36a4bf8bbfb576",
+      "source_git_mode": "100755",
+      "bytes": 12002
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/generate_image.py",
+      "sha256": "6d8030ed9448ff95da065065bcc67ca7ec38b887c4f4231f36c4f4dcdcd6f453",
+      "source_git_blob_sha": "c5981eee9ec930cfc711e0e1362840c906555c17",
+      "source_git_mode": "100755",
+      "bytes": 4452
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/html_converter.py",
+      "sha256": "054bb6a58dfef4d1af86600e47b2b17e63f0fae08a55f7dcc1a6027a7d4d6cf5",
+      "source_git_blob_sha": "cb894ff624338c200dfcc516e54f821b8e6bc033",
+      "source_git_mode": "100755",
+      "bytes": 23865
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/image_handler.py",
+      "sha256": "f3610c68f077ed9804eccb202822a99c39288672ad2258e4a84fa8da8c75e5a4",
+      "source_git_blob_sha": "923f6734c08ff930176038c74567eed9677cd855",
+      "source_git_mode": "100755",
+      "bytes": 17961
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/multi_publish.py",
+      "sha256": "0bafcc5cb5595d62b57226d1b5239cfc5703b15c89296af7636882031f4803bf",
+      "source_git_blob_sha": "7e9ca7e1eb9a78c3fdcc348abbe3e179db719dc9",
+      "source_git_mode": "100755",
+      "bytes": 14528
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/newspic_build.py",
+      "sha256": "102f8902893f8cc166abfae706819d4f8c25f0d117d296eb771c848aa4c1f29d",
+      "source_git_blob_sha": "3fce1b503746d3042f0993137c0fd5f634cbdc8c",
+      "source_git_mode": "100755",
+      "bytes": 14331
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/publish.py",
+      "sha256": "6c2d65bac4fa37e4918c5bb71317b6cdc134701123f74c87aeed4d9d5ebd38eb",
+      "source_git_blob_sha": "123bae293e55c2945a4299fc053ff7c6609541db",
+      "source_git_mode": "100755",
+      "bytes": 36534
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/sync_pages.sh",
+      "sha256": "549b4b484eb06814c89be8b90457abc80a5dc2be89efe55095d7159833e38980",
+      "source_git_blob_sha": "170a64eb83c292dad84d0baa4530e06b9099820f",
+      "source_git_mode": "100755",
+      "bytes": 994
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/wechat_api.py",
+      "sha256": "cb2cd703311c3065fb727f352808e47a6eb695b2cacfcc40832bf0c4f11878c1",
+      "source_git_blob_sha": "1f755ce9cb77aa381439842c0511d994700512c1",
+      "source_git_mode": "100755",
+      "bytes": 6150
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/scripts/wechat_token.py",
+      "sha256": "4e61cd87d9b26ae75b7642c8834fcf90b24d17dcfa837b53c43c64237542af59",
+      "source_git_blob_sha": "bb891383033ad739f85e440917786313df801c7f",
+      "source_git_mode": "100755",
+      "bytes": 5201
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/tests/conftest.py",
+      "sha256": "8760dbd10b48a5a80714d76658cdec5da09e47ccd35094be7f1229645ef1a57c",
+      "source_git_blob_sha": "c1477f8006adffc3e95014ff438a7873a656c35a",
+      "source_git_mode": "100644",
+      "bytes": 4151
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/tests/test_ai_score.py",
+      "sha256": "bd605057f8a62b22ba87353ea4712c38a741538be6a89ed2451fb28166813d49",
+      "source_git_blob_sha": "af6521e1f4b789918b57087a5167528ba88ff2f8",
+      "source_git_mode": "100644",
+      "bytes": 8304
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/tests/test_config.py",
+      "sha256": "63bbc0a20cd1f62165e67c5f5d207d0dd71f8bbda1383e0f54bc52a21667d70d",
+      "source_git_blob_sha": "affb347b2b4571fb58e6bea998eae3217bc376b0",
+      "source_git_mode": "100644",
+      "bytes": 7565
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/tests/test_config_integration.py",
+      "sha256": "a94f2be6f41024c3295d1a5bef62168f4f1023fb0698396c5d7004e3c04f180c",
+      "source_git_blob_sha": "f06c194dcbfb7596f6165706ef9129b3bfa368cb",
+      "source_git_mode": "100644",
+      "bytes": 9932
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/tests/test_draft_submission.py",
+      "sha256": "ee0efc4cdfc6ead17563bdaee04ec17f2e02e51e3d8f63ca61e142c68a342cfe",
+      "source_git_blob_sha": "94d9a2f63c626be084ae09970db8d3f211c578b5",
+      "source_git_mode": "100644",
+      "bytes": 3224
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/tests/test_html_converter.py",
+      "sha256": "ddd8cf024798579d564792de636de2459c54e366a8a5835cb35091af48f0eec3",
+      "source_git_blob_sha": "f4aaf55f6e12a6aa0699b88fdf8019f978201327",
+      "source_git_mode": "100644",
+      "bytes": 10439
+    },
+    {
+      "source_path": "skills/builtin/skill-wechat-publisher/wechat-publisher.yaml.example",
+      "sha256": "0550fb519bd741ea706f6e009efd38622519ad57794fabe2c22bfa219b11d322",
+      "source_git_blob_sha": "fb1ba764933b0906b96da9c962a61c9ed6f5a482",
+      "source_git_mode": "100644",
+      "bytes": 1865
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

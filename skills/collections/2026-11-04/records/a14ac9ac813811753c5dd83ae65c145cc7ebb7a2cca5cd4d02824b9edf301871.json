@@ -1,0 +1,66 @@
+{
+  "id": "almostimperfect/codex-ppt-skills@1132b86f6f79448320610056290b225b215c4746:.agents/skills/image-ppt-to-editable/SKILL.md",
+  "repository": "almostimperfect/codex-ppt-skills",
+  "source_url": "https://github.com/almostimperfect/codex-ppt-skills/blob/1132b86f6f79448320610056290b225b215c4746/.agents/skills/image-ppt-to-editable/SKILL.md",
+  "source_path": ".agents/skills/image-ppt-to-editable/SKILL.md",
+  "source_commit": "1132b86f6f79448320610056290b225b215c4746",
+  "retrieved_at": "2026-11-04T18:32:45.049592+00:00",
+  "source_git_blob_sha": "96e0a4f22c93e1d6fd4fa1691f9f26dbd3aedc6f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:documents:文字识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "image-ppt-to-editable",
+  "description": "将图片版 PPT、纯图片 PPT、截图式幻灯片或图片生成的 PPT 转换成可编辑 PPTX，尤其适用于用户要求“可编辑版本”“文字可编辑”“图片版 PPT 转可编辑”“PPT 文字可编辑”“把 PPT 变成可改文字的版本”“editable version”“text-editable PPT”等场景。流程必须先逐页提取或渲染原图，用视觉理解识别文字和版式并输出 layout JSON，再为每页生成去除文字的 textless background，最后在清理后的底图上重建 editable text boxes。不要走 OCR-first，不要直接在原图上叠字。",
+  "sha256": "ff7d250901413c21d02d5cdec6d262116d15a73addcf2730e0837a0df6540b94",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/almostimperfect/codex-ppt-skills/1132b86f6f79/.agents/skills/image-ppt-to-editable/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/image-ppt-to-editable/agents/openai.yaml",
+      "sha256": "fc7d5e82f6b1195434f7e9f29c8b7f61237c52fe8c7433f43f42fe9064a0ee13",
+      "source_git_blob_sha": "a83ec16dbf2cbf62e27f09075895002533a46d06",
+      "source_git_mode": "100644",
+      "bytes": 481
+    },
+    {
+      "source_path": ".agents/skills/image-ppt-to-editable/references/layout-json.md",
+      "sha256": "acabe6b340d906319dcd054e14cd89e57b347190660ce1a775b77ae8fd3a27c9",
+      "source_git_blob_sha": "a1cf16f11e3db009b931498a3e4de9e0cd5d8ce3",
+      "source_git_mode": "100644",
+      "bytes": 1135
+    },
+    {
+      "source_path": ".agents/skills/image-ppt-to-editable/references/text-removal-prompts.md",
+      "sha256": "b95ec490f8c97edb7fdab4ead89b2c3df12fe68035c3523c69d1d7cec6e962d1",
+      "source_git_blob_sha": "243e413cc34337be1465164e89281082cac35290",
+      "source_git_mode": "100644",
+      "bytes": 1854
+    },
+    {
+      "source_path": ".agents/skills/image-ppt-to-editable/scripts/package_editable_layers.py",
+      "sha256": "fa7b588102bd659b9d39fc4d82b052ec7fd455752bea41efc22d7b5abca76e85",
+      "source_git_blob_sha": "5b3a0d8cb286ca607ac1b3061ad935885d175575",
+      "source_git_mode": "100755",
+      "bytes": 4336
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

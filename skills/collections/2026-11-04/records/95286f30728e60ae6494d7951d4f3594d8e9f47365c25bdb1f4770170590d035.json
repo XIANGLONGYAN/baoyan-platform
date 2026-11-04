@@ -1,0 +1,75 @@
+{
+  "id": "crazymsn/academic-skills@f9595015b7f717502cc64bf03eb44f5f14b6cd68:academic-skills/pydicom/SKILL.md",
+  "repository": "crazymsn/academic-skills",
+  "source_url": "https://github.com/crazymsn/academic-skills/blob/f9595015b7f717502cc64bf03eb44f5f14b6cd68/academic-skills/pydicom/SKILL.md",
+  "source_path": "academic-skills/pydicom/SKILL.md",
+  "source_commit": "f9595015b7f717502cc64bf03eb44f5f14b6cd68",
+  "retrieved_at": "2026-11-04T16:11:13.731491+00:00",
+  "source_git_blob_sha": "032e4fb783cc8626212566945915ad56701b7b9d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 23,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pydicom",
+  "description": "Python library for working with DICOM (Digital Imaging and Communications in Medicine) files. Use this skill when reading, writing, or modifying medical imaging data in DICOM format, extracting pixel data from medical images (CT, MRI, X-ray, ultrasound), anonymizing DICOM files, working with DICOM metadata and tags, converting DICOM images to other formats, handling compressed DICOM data, or processing medical imaging datasets. Applies to tasks involving medical image analysis, PACS systems, radiology workflows, and healthcare imaging applications.",
+  "sha256": "4e6f9d9c18ad570df4a7fd382efa4f15448555f05a822d578ae2419858e90f17",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "https://github.com/pydicom/pydicom/blob/main/LICENSE",
+  "path": "skills/collections/2026-11-04/sources/crazymsn/academic-skills/f9595015b7f7/academic-skills/pydicom/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "academic-skills/pydicom/references/common_tags.md",
+      "sha256": "47e0fc049e5f7822f3c50ce119cf41129bca5e7b1dd2cfab664ebdfb361aca29",
+      "source_git_blob_sha": "14dce35b44bcbe488feac31a37cf8bcd66d5aae0",
+      "source_git_mode": "100644",
+      "bytes": 10246
+    },
+    {
+      "source_path": "academic-skills/pydicom/references/transfer_syntaxes.md",
+      "sha256": "a9b004771a1306a4c9686af1a87c0f431acf10e7a98836e013c2de935df04d06",
+      "source_git_blob_sha": "8d98116bd2f0801adeb626b3a0b7b13535be48cc",
+      "source_git_mode": "100644",
+      "bytes": 9627
+    },
+    {
+      "source_path": "academic-skills/pydicom/scripts/anonymize_dicom.py",
+      "sha256": "db15a3249d36f81815b1d2b0dca365e7005457b03825a9ff0e32856ce5a8222a",
+      "source_git_blob_sha": "309cee356dfd508ede55fcea862fa74f12a770c4",
+      "source_git_mode": "100755",
+      "bytes": 5254
+    },
+    {
+      "source_path": "academic-skills/pydicom/scripts/dicom_to_image.py",
+      "sha256": "653aa63c84a71d01151e62f8857d84eb925529272274481e151c1538b74fa0d2",
+      "source_git_blob_sha": "2ffefd322ea18c4297a3479bebbc5241bbcb1dc9",
+      "source_git_mode": "100755",
+      "bytes": 6101
+    },
+    {
+      "source_path": "academic-skills/pydicom/scripts/extract_metadata.py",
+      "sha256": "78e22bb7863f61ab29b8a74e22a95012fd1ea020e83ea49a6e40f970958cfc55",
+      "source_git_blob_sha": "2205178a50055a39b90a36df4275e5f5d668a68b",
+      "source_git_mode": "100755",
+      "bytes": 5686
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

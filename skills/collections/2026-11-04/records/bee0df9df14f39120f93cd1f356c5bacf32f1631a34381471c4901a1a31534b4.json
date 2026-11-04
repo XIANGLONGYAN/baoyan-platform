@@ -1,0 +1,59 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:firecrawl-api/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/firecrawl-api/SKILL.md",
+  "source_path": "firecrawl-api/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T15:22:18.773691+00:00",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "firecrawl-api",
+  "description": "This skill should be used for scripted Firecrawl API access from a dependency-light Python script (search, scrape, extract, map) and for Firecrawl Alexandria structured-data tools (discover, inspect contract, run with a spend ceiling), including a local catalog of all Alexandria providers and tools. Use it when the official `firecrawl` CLI skill is unavailable or broken, when a pipeline needs a plain Python client, or when browsing the Alexandria catalog offline. The API key is read from SOPS with env fallback. For ordinary interactive web work prefer the official `firecrawl` CLI skill. Never use beautifulsoup.",
+  "sha256": "63ea63beac3a09577ce4cfdce3c07a0c8b04b766b347932cfcf7f89892c07b6a",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/firecrawl-api/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "firecrawl-api/references/alexandria-catalog.json",
+      "sha256": "8d8390950f5d950e137762021e084df6f298a3b243c004d122b0f9cf02e944de"
+    },
+    {
+      "source_path": "firecrawl-api/references/alexandria-catalog.md",
+      "sha256": "6988d277bac0e5fffc8c3260e2f2eb5658d9b8493114bfd59bcf914f1c76cd07"
+    },
+    {
+      "source_path": "firecrawl-api/references/alexandria-quirks.md",
+      "sha256": "e4f7ee58fa64162b25eb493721151cc1fbcdff740cccf4f51e3a8e3095f1e574"
+    },
+    {
+      "source_path": "firecrawl-api/scripts/build_catalog.py",
+      "sha256": "629fd2327cbb081ad5eb37e2f54c250fd1c6e563e0c72560365c7e52bc781fde"
+    },
+    {
+      "source_path": "firecrawl-api/scripts/firecrawl.py",
+      "sha256": "22dcf788267e113dc9082e1e89f8130f2101bdb2ea50a0d7c7a0ed3990cea639"
+    }
+  ],
+  "source_git_blob_sha": "32cdbd5131016d4fb43ba1f7ebcced342fa73a38",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

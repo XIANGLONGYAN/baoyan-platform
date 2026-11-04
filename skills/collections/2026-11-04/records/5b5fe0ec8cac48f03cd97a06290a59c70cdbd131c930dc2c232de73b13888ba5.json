@@ -1,0 +1,151 @@
+{
+  "id": "1679846776jmy-web/fusion_skills@f3a56515874ea9a81b129e3ccebe6e585adaa9fb:skills/fusion-literature-pipeline/SKILL.md",
+  "repository": "1679846776jmy-web/fusion_skills",
+  "source_url": "https://github.com/1679846776jmy-web/fusion_skills/blob/f3a56515874ea9a81b129e3ccebe6e585adaa9fb/skills/fusion-literature-pipeline/SKILL.md",
+  "source_path": "skills/fusion-literature-pipeline/SKILL.md",
+  "source_commit": "f3a56515874ea9a81b129e3ccebe6e585adaa9fb",
+  "retrieved_at": "2026-11-04T15:48:24.220941+00:00",
+  "source_git_blob_sha": "4a94915b949afc976acbeaec261a879fdea4b615",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fusion-literature-pipeline",
+  "description": "Complete automated literature discovery pipeline: multi-source search → six-dimension scoring → fine reading → formatted delivery → archival. Combines a configurable engine with daily cron-driven application layer. Works with Feishu, Telegram, or any messaging platform. For fusion/plasma-physics monitoring, apply fusion keyword sets, journal weights, and subfield classification from references/fusion-*.md. Trigger on 文献监测、文献追踪、文献推送、文献管线、每日文献、文献综述、新论文提醒、 聚变文献、等离子体文献、托卡马克文献追踪、仿星器文献追踪、聚变期刊监测.",
+  "sha256": "85acb4dbf1a7ec20ed01b4dbee7f5c027c5f09208ab9781ad43060d5e5480075",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/1679846776jmy-web/fusion_skills/f3a56515874e/skills/fusion-literature-pipeline/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/fusion-literature-pipeline/README.md",
+      "sha256": "a4041b714e5aafe0ab2fe5aad6655756e3907cdad7914fe95e862e1ac6d60481",
+      "source_git_blob_sha": "bb38059865117d63a6ca0f704dcc9c24e9351c8e",
+      "source_git_mode": "100644",
+      "bytes": 2905
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/README_EN.md",
+      "sha256": "6de3a0afb1cf7ded65d4c4b7fe9de4d1d6fedb253c51673170811ee54bc03d0e",
+      "source_git_blob_sha": "f5cbcf924889ccf46060ced602fb981d6e4fd471",
+      "source_git_mode": "100644",
+      "bytes": 3187
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/agents/openai.yaml",
+      "sha256": "dfac3385fab9a99f6d3fb2d0afa95a0e11c9585d0d174f4c6e3062b594414b61",
+      "source_git_blob_sha": "a44b31bc740cf5e43ea60d5b90e5b967e7390ea6",
+      "source_git_mode": "100644",
+      "bytes": 273
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/manifest.yaml",
+      "sha256": "5a1d181958e756abb1edb33f17f401a42508cb4320b43d668580041a46831ff2",
+      "source_git_blob_sha": "8fa772f4f1c3b170cbdc25db3c60ee4c13911002",
+      "source_git_mode": "100644",
+      "bytes": 2169
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/references/cron-setup.md",
+      "sha256": "6acb454249eff0d19c0be1d1792751fc81995c11dbbf39cc6691f37c3c5e2fa6",
+      "source_git_blob_sha": "71c81f2144d7eea47fae8ade44f9e4e8a8ad71c6",
+      "source_git_mode": "100644",
+      "bytes": 2820
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/references/fusion-journal-weights.md",
+      "sha256": "ea06e3d6e426aad1fba90b1345d4268e8612728dcd08a95c40de191124e3ed2b",
+      "source_git_blob_sha": "d845ab487956a63c040a9f5d91d905a29930a0c5",
+      "source_git_mode": "100644",
+      "bytes": 2487
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/references/fusion-keyword-set.md",
+      "sha256": "c95235e9e95b1b91db239fbc0753563f0cfa735a4deb2cc85a8d12f3f0599d0d",
+      "source_git_blob_sha": "93644d1319e68a34cfe745faf47d78aab044bbf8",
+      "source_git_mode": "100644",
+      "bytes": 4478
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/references/fusion-subfield-rules.md",
+      "sha256": "48d078959f61686d087525d80bf23b1c5b2bb9c6e632596419049568ad40c3fe",
+      "source_git_blob_sha": "12ef5089677d8f1564e3bfeb4cee2c7b7fb03fb9",
+      "source_git_mode": "100644",
+      "bytes": 4192
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/references/gap-analysis.md",
+      "sha256": "5e39ae6b90405d2d9e2bae9e09bb6d62f71c3caafb5081dda9dd6dc29d370de4",
+      "source_git_blob_sha": "f7c69110542f57231a83fb2135fe902b32fcecd7",
+      "source_git_mode": "100644",
+      "bytes": 2442
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/references/note-template.md",
+      "sha256": "95982f47c890df46083cbb5e30d86833f98a9df455fb895a1596eaff786634b8",
+      "source_git_blob_sha": "a5b79e7879a75c8970b2ebcb6368b5a8817f5494",
+      "source_git_mode": "100644",
+      "bytes": 4793
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/references/push-format.md",
+      "sha256": "cb228dea4e3bbe8e05445af090cd224cd2e2a9d39fc456280813d5b15d8b2b17",
+      "source_git_blob_sha": "82be5f9a1d3e489d5c2218a160adbd091677a23c",
+      "source_git_mode": "100644",
+      "bytes": 3525
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/references/review-compilation-workflow.md",
+      "sha256": "c567da2e3e36ad897d7e50abb3a6c6529956fc5fc740eba3e37e022347875c6f",
+      "source_git_blob_sha": "19edc5f2258667944c232bfaabd164f38f3a9d70",
+      "source_git_mode": "100644",
+      "bytes": 4602
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/references/scoring-system.md",
+      "sha256": "24721d52ede186d03e9d9574077f65bfe949d9f768c71f0e0fbc54808107d9fa",
+      "source_git_blob_sha": "8a483fcc06fcb1b11f800d24919f50d7a99c5fec",
+      "source_git_mode": "100644",
+      "bytes": 2503
+    },
+    {
+      "source_path": "skills/fusion-literature-pipeline/templates/literature-push-template.md",
+      "sha256": "5c60e06c56e16898158d8443b2a3a4445fdd404187941ba970987bea857c0dd8",
+      "source_git_blob_sha": "345a412d9ff12f756546110dd4d0139e2271734d",
+      "source_git_mode": "100644",
+      "bytes": 5009
+    },
+    {
+      "source_path": "skills/fusion-shared/core/machine-database.md",
+      "sha256": "d575230e1ac3092431484ac5f9849bb262cfdfe90307080a1eef4e64dc2153ae",
+      "source_git_blob_sha": "293ad92d53dc238335bc448e3561875916635b44",
+      "source_git_mode": "100644",
+      "bytes": 4822
+    },
+    {
+      "source_path": "skills/fusion-shared/core/terminology-ledger.md",
+      "sha256": "7b1c81a28cd7069af3957de6069878ce20063ab2e49ce1f2d1f825d3c0ff0e6d",
+      "source_git_blob_sha": "d28d4ca396e8dd8eadfc4aba81cab42360664ba4",
+      "source_git_mode": "100644",
+      "bytes": 17751
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

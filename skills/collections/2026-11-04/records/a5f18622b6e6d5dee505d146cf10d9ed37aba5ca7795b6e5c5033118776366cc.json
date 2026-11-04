@@ -1,0 +1,46 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/system/cancel-scheduled-task/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/system/cancel-scheduled-task/SKILL.md",
+  "source_path": "skills/system/cancel-scheduled-task/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:34:17.120153+00:00",
+  "source_git_blob_sha": "3a5329d7d1dadec842b980c82457f37695e0c190",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cancel-scheduled-task",
+  "description": "PERMANENTLY DELETE scheduled task. When user says 'cancel/delete task' use this. When user says 'turn off notification' use update_scheduled_task with notify=false. When user says 'pause task' use update_scheduled_task with enabled=false.",
+  "sha256": "74a47cb45dbb34c0270f7ee2c9f307fc379143adbe72084c017bb8f0348083ba",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/system/cancel-scheduled-task/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/system/cancel-scheduled-task/agents/openai.yaml",
+      "sha256": "c6ed2d02fcc5e3e815b52dbf7981d78ff8ff1d7d12e90c4d0d2465a55386a010",
+      "source_git_blob_sha": "e94f93d6f8c02771dce05504051d32ab1d0b7213",
+      "source_git_mode": "100644",
+      "bytes": 245
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

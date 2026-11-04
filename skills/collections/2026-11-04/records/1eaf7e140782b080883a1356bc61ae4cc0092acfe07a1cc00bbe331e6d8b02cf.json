@@ -1,0 +1,106 @@
+{
+  "id": "deepseek-ai/deepseek-harness@fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159:.agents/skills/dsh-translate-docs/SKILL.md",
+  "repository": "deepseek-ai/deepseek-harness",
+  "source_url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/skills/dsh-translate-docs/SKILL.md",
+  "source_path": ".agents/skills/dsh-translate-docs/SKILL.md",
+  "source_commit": "fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159",
+  "retrieved_at": "2026-11-04T16:35:02.036973+00:00",
+  "source_git_blob_sha": "6ff2650c74c7f581e6ff7f095b36eb82584c785c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 272191,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".agents/skills/dsh-translate-docs/foo.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": ".agents/skills/dsh-translate-docs/foo.zh.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "dsh-translate-docs",
+  "description": "Manually run the extended DeepSeek Harness bilingual-document workflow, including generated briefings, delegated prose translation, whole-document translation, and scoped pairing verification.",
+  "sha256": "a72d26e988a6f9be29a09d6776bda0539ead49c42a447d327636fe4de0da83e7",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/dsh-pre-push-checks/SKILL.md",
+    ".agents/skills/dsh-prose-standard/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/deepseek-ai/deepseek-harness/fcc0ad462172/.agents/skills/dsh-translate-docs/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/notes/archived/process/2026-07-26-briefed-minimal-translation-updates.md",
+      "sha256": "ff824875947c3c191331296faa5c6329cf95b0ff5706c0d7b53c70f2e0bf5c69",
+      "source_git_blob_sha": "b2aa072741ae34877b862fe69d0921d8b0b2c4b4",
+      "source_git_mode": "100644",
+      "bytes": 11446
+    },
+    {
+      "source_path": "docs/AGENTS.md",
+      "sha256": "b2ad3d4512a470413500fe52ed85784ca7314ee9622514b2d5aeb641081bbe11",
+      "source_git_blob_sha": "d1766b9e8098c63ae6bd1abb6a7ec750d8673283",
+      "source_git_mode": "100644",
+      "bytes": 11165
+    },
+    {
+      "source_path": "docs/i18n/README.md",
+      "sha256": "31ac7518eb4312c96656729a8e834a6c9ce2275f77108c04739a43eff4aac48e",
+      "source_git_blob_sha": "fc4b23279c186ae41be375868e3774c7022b7b00",
+      "source_git_mode": "100644",
+      "bytes": 13256
+    },
+    {
+      "source_path": "docs/i18n/style-samples.md",
+      "sha256": "d57b411b3da9795856cccda90b9cab226d8e63c0bb97703e0882d4a5e1a6760b",
+      "source_git_blob_sha": "b177b105233f9844abed5ce00a69f7fecdfe6210",
+      "source_git_mode": "100644",
+      "bytes": 12303
+    },
+    {
+      "source_path": "docs/i18n/terminology.md",
+      "sha256": "b3e56d9b2c6c2cf2bcd6a48aa622b65cafc7755433490758d4346844c0ead4cc",
+      "source_git_blob_sha": "5971f886009f9b3c3da21b4b5237ecf8d6e4d744",
+      "source_git_mode": "100644",
+      "bytes": 14533
+    },
+    {
+      "source_path": "docs/i18n/translation-prompt.md",
+      "sha256": "c9c75afabe8070d3e27caa182fd14164bb8b8d8764f3720fbaab45caf5f2fca3",
+      "source_git_blob_sha": "47bc8ca1d810b2d9083302dba6387172a2f0ab7b",
+      "source_git_mode": "100644",
+      "bytes": 23347
+    },
+    {
+      "source_path": "docs/i18n/translation-rules.md",
+      "sha256": "4ce7dfea77c4a4bbab5f466820e3d8e471029ff024e22a90892eb451f8e01f48",
+      "source_git_blob_sha": "f268a09cf02e1a079065441271ffb304eb81d3ee",
+      "source_git_mode": "100644",
+      "bytes": 9882
+    },
+    {
+      "source_path": "scripts/translation-pairing.manifest.json",
+      "sha256": "9944a604474c609318ec2793512661aa0dfc67f124d6789df4f285e8c5910153",
+      "source_git_blob_sha": "f9bb1549a2395e139e66d2f7e51f1c5df482c97e",
+      "source_git_mode": "100644",
+      "bytes": 345
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

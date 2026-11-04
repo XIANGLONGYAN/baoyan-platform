@@ -4,7 +4,10 @@
   "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/core/alterlab-deep-research/SKILL.md",
   "source_path": "skills/core/alterlab-deep-research/SKILL.md",
   "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
-  "retrieved_at": "2026-11-04T14:13:41.864180+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.717840+00:00",
+  "source_git_blob_sha": "7cc6f690959ab030c0fe78a17ca493c4f82883b8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 84,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -16,14 +19,15 @@
     "skills.sh:initial:resume:academic cv"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "skills/core/alterlab-deep-research/agents/synthesis_agent.md",
-      "reason": "source_curl_exit_35"
+      "retrieved_at": "2026-11-04T14:13:41.864180+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "alterlab-deep-research",
   "description": "Runs a 13-agent deep research pipeline for rigorous academic work on any topic across 7 modes (full research, quick brief, paper review, lit-review, fact-check, Socratic guided research dialogue, and systematic review with optional meta-analysis), covering research-question formulation, Socratic mentoring, methodology design, systematic literature search, source verification, cross-source synthesis, risk-of-bias assessment, meta-analysis, APA 7.0 report compilation, editorial and devil's-advocate review, ethics review, and post-research literature monitoring. Use when the request mentions research, deep research, literature review, systematic review, meta-analysis, PRISMA, evidence synthesis, fact-check, guide my research, help me think through, or araştırma, literatür taraması, sistematik derleme, meta-analiz, araştırmamı yönlendir, or 研究, 深度研究, 文獻回顧, 文獻探討, 系統性回顧, 後設分析, 事實查核, 引導我的研究, 幫我釐清, 幫我想想, 我不確定要研究什麼, 研究方向, 研究主題. Part of the AlterLab Academic Skills suite.",
   "sha256": "02d40581728d0edd102e966c3a05628453e9a3704766e992f3d8bdc911913e48",
@@ -43,175 +47,314 @@
   "resource_files": [
     {
       "source_path": "skills/core/alterlab-deep-research/agents/bibliography_agent.md",
-      "sha256": "8fbfdd14b900fe5cb5fb2f884bef04e28ed1c1de10ed73055a2569803ddbab19"
+      "sha256": "8fbfdd14b900fe5cb5fb2f884bef04e28ed1c1de10ed73055a2569803ddbab19",
+      "source_git_blob_sha": "609cb74656ea906b570ab36aacab307077db1b9b",
+      "source_git_mode": "100644",
+      "bytes": 8508
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/devils_advocate_agent.md",
-      "sha256": "cabcaf9e708d90e927f3f92f4cdbe4805c46371855cca903107d851757b591e2"
+      "sha256": "cabcaf9e708d90e927f3f92f4cdbe4805c46371855cca903107d851757b591e2",
+      "source_git_blob_sha": "ca96b7ac9127e23299fac285960414d56c2903e6",
+      "source_git_mode": "100644",
+      "bytes": 6651
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/editor_in_chief_agent.md",
-      "sha256": "4966029187c56286271733b8973f956b7fa91d1701d03869bdced50952f00ff6"
+      "sha256": "4966029187c56286271733b8973f956b7fa91d1701d03869bdced50952f00ff6",
+      "source_git_blob_sha": "baa1376993dc7d362f4b7d4dd3f9447766e37fe2",
+      "source_git_mode": "100644",
+      "bytes": 5342
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/ethics_review_agent.md",
-      "sha256": "f9d47e00b777a6bd57508bab0833ab814ba64c53370dbf01ed54199f2a89638f"
+      "sha256": "f9d47e00b777a6bd57508bab0833ab814ba64c53370dbf01ed54199f2a89638f",
+      "source_git_blob_sha": "16be1366fad2bc99f44793604938af1aa991f947",
+      "source_git_mode": "100644",
+      "bytes": 7320
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/meta_analysis_agent.md",
-      "sha256": "f6940f5055d6547432e8c9f6f09da93417974088a8da8733e6554cbb0d43e917"
+      "sha256": "f6940f5055d6547432e8c9f6f09da93417974088a8da8733e6554cbb0d43e917",
+      "source_git_blob_sha": "7a34609c48d8a9cec5d076622cc86abbbb962f42",
+      "source_git_mode": "100644",
+      "bytes": 15958
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/monitoring_agent.md",
-      "sha256": "ca63aeb85b95ce24b1bea96c246ca2c1c8bd88646dc601973550ca71e12edfd3"
+      "sha256": "ca63aeb85b95ce24b1bea96c246ca2c1c8bd88646dc601973550ca71e12edfd3",
+      "source_git_blob_sha": "26077fc2925084764eb309c070e8aa75d9e75e80",
+      "source_git_mode": "100644",
+      "bytes": 9722
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/report_compiler_agent.md",
-      "sha256": "10ec423531d7e6ddc415a3bfc79dc37cf8118e00997c3f882a86616abf8f8e46"
+      "sha256": "10ec423531d7e6ddc415a3bfc79dc37cf8118e00997c3f882a86616abf8f8e46",
+      "source_git_blob_sha": "6e141164886fb26eec90b56070750c65d64f7112",
+      "source_git_mode": "100644",
+      "bytes": 4997
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/research_architect_agent.md",
-      "sha256": "6ea37f1f9e2db91dc5e5eaad24be3c2ab071e4a4e2fa837d9c9dab46889f4fff"
+      "sha256": "6ea37f1f9e2db91dc5e5eaad24be3c2ab071e4a4e2fa837d9c9dab46889f4fff",
+      "source_git_blob_sha": "0d6158ddf0cd4d1c28cd5f4b5316417ffc272dcf",
+      "source_git_mode": "100644",
+      "bytes": 7516
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/research_question_agent.md",
-      "sha256": "6e76ebc0527fe77362eccf7d125c645746fdb230ea841fb67bd25134e65cf073"
+      "sha256": "6e76ebc0527fe77362eccf7d125c645746fdb230ea841fb67bd25134e65cf073",
+      "source_git_blob_sha": "a2ba4abb7466d22794e82c444504ed5ca4005d27",
+      "source_git_mode": "100644",
+      "bytes": 7500
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/risk_of_bias_agent.md",
-      "sha256": "1f4c70607faa0488b41ed7f5d95ba31bb4c74b63344044d5b37aa9290935f4e4"
+      "sha256": "1f4c70607faa0488b41ed7f5d95ba31bb4c74b63344044d5b37aa9290935f4e4",
+      "source_git_blob_sha": "10902fd0f01f5ad0618346d40624bcce7301a2fa",
+      "source_git_mode": "100644",
+      "bytes": 10992
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/socratic_mentor_agent.md",
-      "sha256": "3f009c90faef57d67e8bc7e76614b167e7fd295e1d0846cc18482ee805f29f31"
+      "sha256": "3f009c90faef57d67e8bc7e76614b167e7fd295e1d0846cc18482ee805f29f31",
+      "source_git_blob_sha": "e9237122fe3d71e630572ec0bf276379d1a8455b",
+      "source_git_mode": "100644",
+      "bytes": 17576
     },
     {
       "source_path": "skills/core/alterlab-deep-research/agents/source_verification_agent.md",
-      "sha256": "7f23ca017ddc1395a7aa28505033f1499c050fda63eeda43e40ddc6be212dcb9"
+      "sha256": "7f23ca017ddc1395a7aa28505033f1499c050fda63eeda43e40ddc6be212dcb9",
+      "source_git_blob_sha": "1256c2923e67996d0c2d51020a95bb228f9954fc",
+      "source_git_mode": "100644",
+      "bytes": 8238
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/synthesis_agent.md",
+      "sha256": "0831bd9036df063b9bf04474d90a889643be7f764cb9bb55b293f895c1552a52",
+      "source_git_blob_sha": "5b8cb4de5645480aca4ce4ad47ab4b80a4f2160f",
+      "source_git_mode": "100644",
+      "bytes": 6429
     },
     {
       "source_path": "skills/core/alterlab-deep-research/commands/lit-review.md",
-      "sha256": "f3587e9075e632a3cc6dd288445145c58736a1994d75f3feb695b66ecce85b13"
+      "sha256": "f3587e9075e632a3cc6dd288445145c58736a1994d75f3feb695b66ecce85b13",
+      "source_git_blob_sha": "8813e7b156ef41a803f9045f6db360395c6a5784",
+      "source_git_mode": "100644",
+      "bytes": 1696
     },
     {
       "source_path": "skills/core/alterlab-deep-research/evals/evals.json",
-      "sha256": "57e54c7825bf868cc2123aa81210c8f0d4cfb51376ab3e143ad8ac2fb62a02c8"
+      "sha256": "57e54c7825bf868cc2123aa81210c8f0d4cfb51376ab3e143ad8ac2fb62a02c8",
+      "source_git_blob_sha": "da98cea755212f0680ae02966c0bf9d7b2690f7f",
+      "source_git_mode": "100644",
+      "bytes": 6044
     },
     {
       "source_path": "skills/core/alterlab-deep-research/examples/exploratory_research.md",
-      "sha256": "4df0e489181d6bec27e74df9c92e709010e3278a43159bfa2a4f43674f232329"
+      "sha256": "4df0e489181d6bec27e74df9c92e709010e3278a43159bfa2a4f43674f232329",
+      "source_git_blob_sha": "01e0ad95e50ec0161cf60f151c095866c4979313",
+      "source_git_mode": "100644",
+      "bytes": 7108
     },
     {
       "source_path": "skills/core/alterlab-deep-research/examples/fact_check_mode.md",
-      "sha256": "762e7ddf28ab080eb0be777df1f6fb84cfecee16d7028e8124c984832eea85bc"
+      "sha256": "762e7ddf28ab080eb0be777df1f6fb84cfecee16d7028e8124c984832eea85bc",
+      "source_git_blob_sha": "bbd40a7b594512d370b252c45f901a1f0f0d9372",
+      "source_git_mode": "100644",
+      "bytes": 13164
     },
     {
       "source_path": "skills/core/alterlab-deep-research/examples/handoff_to_paper.md",
-      "sha256": "67b1d440c99558c7cff0883b6f253caa55400af22cf39c20586d90316954242a"
+      "sha256": "67b1d440c99558c7cff0883b6f253caa55400af22cf39c20586d90316954242a",
+      "source_git_blob_sha": "3c13c298cd24429ac8c90875e354a3e99c49a7a3",
+      "source_git_mode": "100644",
+      "bytes": 11490
     },
     {
       "source_path": "skills/core/alterlab-deep-research/examples/policy_analysis.md",
-      "sha256": "2b09755345e7cd31cfb38942fd1a6f49e91524f32f9d9edfc9c558a901b09f5f"
+      "sha256": "2b09755345e7cd31cfb38942fd1a6f49e91524f32f9d9edfc9c558a901b09f5f",
+      "source_git_blob_sha": "b0bd55a360fe2f82a1db7914d0854f756379beca",
+      "source_git_mode": "100644",
+      "bytes": 9609
     },
     {
       "source_path": "skills/core/alterlab-deep-research/examples/review_mode.md",
-      "sha256": "220a18e3d02d8a08b44ff6a0e371bd79799f7c7584ad5737f03a79f531a25e36"
+      "sha256": "220a18e3d02d8a08b44ff6a0e371bd79799f7c7584ad5737f03a79f531a25e36",
+      "source_git_blob_sha": "2a1879daf3935afa2aeee6ea9ed25edf57af473e",
+      "source_git_mode": "100644",
+      "bytes": 17760
     },
     {
       "source_path": "skills/core/alterlab-deep-research/examples/socratic_guided_research.md",
-      "sha256": "c6f874fec0133813d19e8177b16cf8639c412e829d7d76190e4b8259abd1e747"
+      "sha256": "c6f874fec0133813d19e8177b16cf8639c412e829d7d76190e4b8259abd1e747",
+      "source_git_blob_sha": "bfb4c98f44fcc436e89c2b6dad3aa3366c3b8a02",
+      "source_git_mode": "100644",
+      "bytes": 23488
     },
     {
       "source_path": "skills/core/alterlab-deep-research/examples/systematic_review.md",
-      "sha256": "6cf258021c935c06c0da8f3e114e97aecfc71ad4884b92ea182fe0b59160a12f"
+      "sha256": "6cf258021c935c06c0da8f3e114e97aecfc71ad4884b92ea182fe0b59160a12f",
+      "source_git_blob_sha": "614851e66d51d24df378e1a4128421dc695821f5",
+      "source_git_mode": "100644",
+      "bytes": 7874
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/apa7_style_guide.md",
-      "sha256": "8cd7067d6565071e8eb0cfada3c963e0fccb3811de8fb3b654d2456b04ce6cd0"
+      "sha256": "8cd7067d6565071e8eb0cfada3c963e0fccb3811de8fb3b654d2456b04ce6cd0",
+      "source_git_blob_sha": "6989e3f6590b6e02eb97f5b577d280882d28d493",
+      "source_git_mode": "100644",
+      "bytes": 4684
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/equator_reporting_guidelines.md",
-      "sha256": "8fe393ccbcb9d5473a817bade998b97d54b8365daa7acd21993275e5eb831a88"
+      "sha256": "8fe393ccbcb9d5473a817bade998b97d54b8365daa7acd21993275e5eb831a88",
+      "source_git_blob_sha": "27e8f05c8e84cdff9846e2a78358fa49b2c38ec2",
+      "source_git_mode": "100644",
+      "bytes": 15167
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/ethics_checklist.md",
-      "sha256": "6a9df190bc167bb34769393b7a88f2a3c06317ff66ccb106f4ef13959a81ca03"
+      "sha256": "6a9df190bc167bb34769393b7a88f2a3c06317ff66ccb106f4ef13959a81ca03",
+      "source_git_blob_sha": "146ad882f941257f66aa70927518831c16cb457d",
+      "source_git_mode": "100644",
+      "bytes": 10478
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/failure_paths.md",
-      "sha256": "06292c3ff6afd443359cf2ffdf39cd439092448a8bc52763f7f716b1585e3e6d"
+      "sha256": "06292c3ff6afd443359cf2ffdf39cd439092448a8bc52763f7f716b1585e3e6d",
+      "source_git_blob_sha": "1b1be98d509242618a00a40ddc8019836993ba94",
+      "source_git_mode": "100644",
+      "bytes": 15144
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/interdisciplinary_bridges.md",
-      "sha256": "a55b5a88f84504591828a8afc4c87214d43e4529a7d8201d88103a3c8735086f"
+      "sha256": "a55b5a88f84504591828a8afc4c87214d43e4529a7d8201d88103a3c8735086f",
+      "source_git_blob_sha": "5c4dee8f71746a16019068c8a3cd4e6f5204092e",
+      "source_git_mode": "100644",
+      "bytes": 21430
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/irb_decision_tree.md",
-      "sha256": "8251938128d1c43c32113d2874a7279485bb5fcff4a38b1d93859ca67df2b837"
+      "sha256": "8251938128d1c43c32113d2874a7279485bb5fcff4a38b1d93859ca67df2b837",
+      "source_git_blob_sha": "9374ef0ccbda05b509ebbcb35e01e7e9fb619a37",
+      "source_git_mode": "100644",
+      "bytes": 12144
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/literature_monitoring_strategies.md",
-      "sha256": "1092682d5b216f7fcdc73ea2f033db7fa5afec58a6947b21cc325147acd6fcb4"
+      "sha256": "1092682d5b216f7fcdc73ea2f033db7fa5afec58a6947b21cc325147acd6fcb4",
+      "source_git_blob_sha": "0e2bdfac11d0316519ec6a40ca7bf25c10b206d0",
+      "source_git_mode": "100644",
+      "bytes": 10446
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/logical_fallacies.md",
-      "sha256": "ee745d475020bd211aa521e4d63b0b2728ae927cdeb3e1aa0d8f04eb6deea4d8"
+      "sha256": "ee745d475020bd211aa521e4d63b0b2728ae927cdeb3e1aa0d8f04eb6deea4d8",
+      "source_git_blob_sha": "59d799c8c70c1cd0d9c5425ecdbb9fa9c91a5a74",
+      "source_git_mode": "100644",
+      "bytes": 10614
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/methodology_patterns.md",
-      "sha256": "001c4583652ba4f03d8f2195991b5982bfecbb8725e7e3cdead84db0444d978d"
+      "sha256": "001c4583652ba4f03d8f2195991b5982bfecbb8725e7e3cdead84db0444d978d",
+      "source_git_blob_sha": "2d4b6f1cbe87cd854e1f305bb01a4ae4159d837c",
+      "source_git_mode": "100644",
+      "bytes": 17382
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/mode_selection_guide.md",
-      "sha256": "91f42f15df7573e67121435e27a70d540ae8daf976085234accbd779f9ddc924"
+      "sha256": "91f42f15df7573e67121435e27a70d540ae8daf976085234accbd779f9ddc924",
+      "source_git_blob_sha": "700b3b29e945a599619708cd6f8303aeff463915",
+      "source_git_mode": "100644",
+      "bytes": 16696
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/orchestration_workflows.md",
-      "sha256": "ee8473e7b7b9e62c1c6427dec7ab3786fbcd72c999de5781b8352bb369804d42"
+      "sha256": "ee8473e7b7b9e62c1c6427dec7ab3786fbcd72c999de5781b8352bb369804d42",
+      "source_git_blob_sha": "ca18ff621e6356f0c4862bfa76523de331b55fb8",
+      "source_git_mode": "100644",
+      "bytes": 9864
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/preregistration_guide.md",
-      "sha256": "4988a347796fe5fa3374bef502f7c7dc6fa36c0c0e1bc6a9be81ee074e7b05e5"
+      "sha256": "4988a347796fe5fa3374bef502f7c7dc6fa36c0c0e1bc6a9be81ee074e7b05e5",
+      "source_git_blob_sha": "9124bd09f7bca53b1c1495fbcab5d6f84682facb",
+      "source_git_mode": "100644",
+      "bytes": 12106
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/socratic_questioning_framework.md",
-      "sha256": "a4bd765e076a44cf8e4735c3074a5781052dd68a0d6b1fda50eba012ccaba072"
+      "sha256": "a4bd765e076a44cf8e4735c3074a5781052dd68a0d6b1fda50eba012ccaba072",
+      "source_git_blob_sha": "b3956c1818d70f0d022d436a28671dd0ace05951",
+      "source_git_mode": "100644",
+      "bytes": 10052
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/source_quality_hierarchy.md",
-      "sha256": "a216752b712db9401bd56c132ac19025952d5ab1c6cee7642076767e4b1b856b"
+      "sha256": "a216752b712db9401bd56c132ac19025952d5ab1c6cee7642076767e4b1b856b",
+      "source_git_blob_sha": "9d32699f64bf1742dfa05164fe8128389e6af762",
+      "source_git_mode": "100644",
+      "bytes": 7407
     },
     {
       "source_path": "skills/core/alterlab-deep-research/references/systematic_review_toolkit.md",
-      "sha256": "3799450f2adda0a5df6349a6559d7fd4190be3b90a65ce9639c4afba1b2f6b8e"
+      "sha256": "3799450f2adda0a5df6349a6559d7fd4190be3b90a65ce9639c4afba1b2f6b8e",
+      "source_git_blob_sha": "2c69a4e7c8ddc36f39659aeca187f9445546c989",
+      "source_git_mode": "100644",
+      "bytes": 20195
     },
     {
       "source_path": "skills/core/alterlab-deep-research/shared/handoff_schemas.md",
-      "sha256": "038515cd6bd916c2f3621b2424004db7fcefb7b2e62f59318cf336409ef83941"
+      "sha256": "038515cd6bd916c2f3621b2424004db7fcefb7b2e62f59318cf336409ef83941",
+      "source_git_blob_sha": "a037091f81d73ef045dd552651718d1d65c14f7c",
+      "source_git_mode": "100644",
+      "bytes": 23241
     },
     {
       "source_path": "skills/core/alterlab-deep-research/templates/evidence_assessment_template.md",
-      "sha256": "eee7b990efb2237a43739c8b52b97793370a142e43b2d7907f7896922cb7b101"
+      "sha256": "eee7b990efb2237a43739c8b52b97793370a142e43b2d7907f7896922cb7b101",
+      "source_git_blob_sha": "22d0edfccebe3a1b73a4d58a3ff1d51f601cfe5b",
+      "source_git_mode": "100644",
+      "bytes": 3775
     },
     {
       "source_path": "skills/core/alterlab-deep-research/templates/literature_matrix_template.md",
-      "sha256": "e7427a4ae9db6d45fd82765b886c47bf2bde406ebe037fd105bcb20409d63b91"
+      "sha256": "e7427a4ae9db6d45fd82765b886c47bf2bde406ebe037fd105bcb20409d63b91",
+      "source_git_blob_sha": "d083e8c806d87d674f0068d45aa0d97af9489e60",
+      "source_git_mode": "100644",
+      "bytes": 3779
     },
     {
       "source_path": "skills/core/alterlab-deep-research/templates/preregistration_template.md",
-      "sha256": "40054e26c527ff3dd237a5eef3fee60b821cf8549e210d48a057005333c8e0d2"
+      "sha256": "40054e26c527ff3dd237a5eef3fee60b821cf8549e210d48a057005333c8e0d2",
+      "source_git_blob_sha": "05e7251aea3588266228e61132fc7691a29e8dd8",
+      "source_git_mode": "100644",
+      "bytes": 8716
     },
     {
       "source_path": "skills/core/alterlab-deep-research/templates/prisma_protocol_template.md",
-      "sha256": "08a9217c5f428b1e84a74ebc26c833b86b165fefe56a01592a0a3069269b1627"
+      "sha256": "08a9217c5f428b1e84a74ebc26c833b86b165fefe56a01592a0a3069269b1627",
+      "source_git_blob_sha": "7df688f12e37c8ec2fb00a821368a9cb65890531",
+      "source_git_mode": "100644",
+      "bytes": 8988
     },
     {
       "source_path": "skills/core/alterlab-deep-research/templates/prisma_report_template.md",
-      "sha256": "538394f96c428cffa2763e0f896ce5609188ec08cf9d202582e2020d1effaa1e"
+      "sha256": "538394f96c428cffa2763e0f896ce5609188ec08cf9d202582e2020d1effaa1e",
+      "source_git_blob_sha": "db422522f6132872e245ceff8f9c71dbb64945a6",
+      "source_git_mode": "100644",
+      "bytes": 16263
     },
     {
       "source_path": "skills/core/alterlab-deep-research/templates/research_brief_template.md",
-      "sha256": "6a6e5995d0c610e2a7c78c3a81a835414b53a1bd9618b31fe61949431a1061f3"
+      "sha256": "6a6e5995d0c610e2a7c78c3a81a835414b53a1bd9618b31fe61949431a1061f3",
+      "source_git_blob_sha": "a5df26d7fdc6f7d521738a5faaa5590db4e8dab4",
+      "source_git_mode": "100644",
+      "bytes": 2175
     }
-  ]
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

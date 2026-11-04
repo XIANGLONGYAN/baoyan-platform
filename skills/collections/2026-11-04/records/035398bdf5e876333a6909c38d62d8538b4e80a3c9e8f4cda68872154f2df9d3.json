@@ -1,0 +1,74 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:.agents/skills/writing-clickhouse-queries/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/writing-clickhouse-queries/SKILL.md",
+  "source_path": ".agents/skills/writing-clickhouse-queries/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:26:58.459287+00:00",
+  "source_git_blob_sha": "3eada0eeda6a9322c7df874beb8ec89c3b80d88f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "writing-clickhouse-queries",
+  "description": "Guide for writing performant ClickHouse queries in PostHog product code. Use when writing HogQL query runners, adding or reviewing a ClickHouse call site (`sync_execute`, `execute_hogql_query`, a `QueryRunner`) and choosing its `Workload` (ONLINE, OFFLINE, LOGS, ENDPOINTS), designing a ClickHouse table for a new product, adding materialized columns or skip indexes, or choosing a row ID format. For optimizing an existing query that is already too slow, use `/optimizing-clickhouse-and-hogql-queries` instead.",
+  "sha256": "11b3547f38df14e55fceb7bcfa2cc550bfe23bc3a6de7e0daafd220b6630762e",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/.agents/skills/writing-clickhouse-queries/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/writing-clickhouse-queries/references/choosing-a-workload.md",
+      "sha256": "cc6e4ca505314c051032338ea75534835b890ce91dc6cf493027714a17dc2706",
+      "source_git_blob_sha": "9c4eb22accb3eebed3dfcf5d3b637ab47a418c74",
+      "source_git_mode": "100644",
+      "bytes": 4212
+    },
+    {
+      "source_path": "docs/published/handbook/engineering/databases/clickhouse-queries-new-products.md",
+      "sha256": "ba508c72c655ccdb478d6bcb992cf6137c2940d1668db65ea02edf0652f20884",
+      "source_git_blob_sha": "b979b8e9e612ab72ae7648bb6ba6f906f83d7770",
+      "source_git_mode": "100644",
+      "bytes": 14736
+    },
+    {
+      "source_path": "docs/published/handbook/engineering/databases/hogql-python.md",
+      "sha256": "9432102ba4e187faa74bff01bafcde99867e3092597c98dd525fba441496f919",
+      "source_git_blob_sha": "f190b39d9f119d293a9fadcfc2febdf8ccbe6258",
+      "source_git_mode": "100644",
+      "bytes": 16415
+    },
+    {
+      "source_path": "docs/published/handbook/engineering/databases/materialized-columns.md",
+      "sha256": "1114f3c8be974b0412e3ed6fe17ad48e82e46a2c04613ddf1742b7dd6706272a",
+      "source_git_blob_sha": "862048bfde76c2b201e1997689448ce56a1a1d61",
+      "source_git_mode": "100644",
+      "bytes": 3138
+    },
+    {
+      "source_path": "docs/published/handbook/engineering/databases/query-performance-optimization.md",
+      "sha256": "8e692c6ef383b4d93aa93f33c1477e35c58455f0c6badd8c05b516d9bc6d1bdd",
+      "source_git_blob_sha": "f4a103de915a4387b612823276636b4588ad3ad4",
+      "source_git_mode": "100644",
+      "bytes": 9962
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

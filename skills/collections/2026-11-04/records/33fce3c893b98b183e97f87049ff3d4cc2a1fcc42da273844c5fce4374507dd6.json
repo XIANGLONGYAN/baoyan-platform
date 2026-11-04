@@ -1,0 +1,244 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/wemp-ops/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/wemp-ops/SKILL.md",
+  "source_path": "skills/wemp-ops/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T18:12:21.374267+00:00",
+  "source_git_blob_sha": "8486280589bf61c1b32dc368fd1a12c9a3ce4c49",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "wemp-ops",
+  "description": "微信公众号全流程运营：选题→采集→写作→排版→发布→数据分析→评论管理。 Use when: (1) 用户要写公众号文章或提供了选题方向, (2) 用户说\"写一篇关于XXX的文章\"/\"帮我写篇推文\"/\"出一篇稿子\", (3) 用户要求采集热点/素材/竞品分析, (4) 用户提到公众号日报/周报/数据分析/阅读量/粉丝, (5) 用户要求检查评论/回复评论/评论管理, (6) 用户说\"发布\"/\"推送\"/\"推到公众号\"/\"发到草稿箱\", (7) 用户讨论文章排版/封面图/标题优化。 即使用户没有明确说\"公众号\"，只要涉及微信文章写作、内容发布、 公众号后台操作、文章数据查看、或读者互动管理，都应使用此技能。 当用户给出选题方向时，自动完成素材采集→内容写作→封面生图→排版美化→推送草稿箱全流程。",
+  "sha256": "433a75d0f1e4ed1f5288707d3d66d3f8f6778976c5987ce1b8c88b851a60642d",
+  "candidate_categories": [
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/wemp-ops/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/wemp-ops/README.md",
+      "sha256": "40bcbb3aedc3788766e4999e974f7ca3ea0f6788b9e7a8f118449d808c11ecd9",
+      "source_git_blob_sha": "61051cf2565d485e750228fb0693855be44fe9f4",
+      "source_git_mode": "100644",
+      "bytes": 1502
+    },
+    {
+      "source_path": "skills/wemp-ops/_meta.json",
+      "sha256": "5600caafd641235082db50647683425310b50137173b37cafec136d08a4e753a",
+      "source_git_blob_sha": "1ad66cac062e21b7821adb1962a4d80529a5fc8c",
+      "source_git_mode": "100644",
+      "bytes": 455
+    },
+    {
+      "source_path": "skills/wemp-ops/assets/templates/business.json",
+      "sha256": "cdbdde040b35c335d0425f505c1c116126b482c92b8521de983d683c0d2993fb",
+      "source_git_blob_sha": "d21e2378ecc45463f2bb8ce741fdee6162e324f8",
+      "source_git_mode": "100644",
+      "bytes": 2131
+    },
+    {
+      "source_path": "skills/wemp-ops/assets/templates/minimal.json",
+      "sha256": "d813d83c20b5fe9dcf9de8a58b1baf064627f3b93a578dacb8ec8946465d6dcc",
+      "source_git_blob_sha": "6d83a9434e017e3824478396412ccc55fd0d9e35",
+      "source_git_mode": "100644",
+      "bytes": 1969
+    },
+    {
+      "source_path": "skills/wemp-ops/assets/templates/tech.json",
+      "sha256": "8ef47d67ab8e65b886831fc2d6319072f716c7d9122254056199205946b467dd",
+      "source_git_blob_sha": "70229083138b31a795659af03c74c984868f2d3c",
+      "source_git_mode": "100644",
+      "bytes": 2120
+    },
+    {
+      "source_path": "skills/wemp-ops/config/default.json",
+      "sha256": "10bb8c73e6293bc8c5493a0dee21e3d1a4e42d4a1b04af27c085caf1a5b9c6bb",
+      "source_git_blob_sha": "5f463e008d1fbfdf7022b8c1bb537915425d7a84",
+      "source_git_mode": "100644",
+      "bytes": 527
+    },
+    {
+      "source_path": "skills/wemp-ops/evals/evals.json",
+      "sha256": "f85a75c98b6c7abe7ee5570e14442b929bfd98450adb6d5dca68923719645f78",
+      "source_git_blob_sha": "07c9b70a5d1ed4445fd5abdd117d941f763d5be7",
+      "source_git_mode": "100644",
+      "bytes": 2058
+    },
+    {
+      "source_path": "skills/wemp-ops/evals/results/article-with-skill.md",
+      "sha256": "1d061e8efa5c6ba0565d231bdcdc8d91df08b54f09dbb67a163f22bf9c6cdb88",
+      "source_git_blob_sha": "84d7f7c92507371e687e16501a8078336fa7d790",
+      "source_git_mode": "100644",
+      "bytes": 1888
+    },
+    {
+      "source_path": "skills/wemp-ops/evals/results/article-without-skill.md",
+      "sha256": "62718c8666d186309cc682e1eb814090372d48f7dfd11b713c334c66187c37a1",
+      "source_git_blob_sha": "39d57ee5888daf0b1a08e2662754225358731943",
+      "source_git_mode": "100644",
+      "bytes": 1347
+    },
+    {
+      "source_path": "skills/wemp-ops/persona.md",
+      "sha256": "0a9ab685548006304e312956802fe06ec912db52fb9539cbe522fe6cb09cbdb7",
+      "source_git_blob_sha": "f59e4195216706be027d336430d450415c749b20",
+      "source_git_mode": "100644",
+      "bytes": 1351
+    },
+    {
+      "source_path": "skills/wemp-ops/references/article-templates.md",
+      "sha256": "cfd46d0c96d71175c9a9278f62bfd30ab68ec7020b8cad2e8b84d934c1638ab0",
+      "source_git_blob_sha": "39ddfd72e46ffa757ca7f4bfc7b8a54ea6c8e1f6",
+      "source_git_mode": "100644",
+      "bytes": 3270
+    },
+    {
+      "source_path": "skills/wemp-ops/references/cover-image-guide.md",
+      "sha256": "11ac22be9d3e2ffab3a1ddc224b7448325719a9300a0ae21a962f7cba3bb0274",
+      "source_git_blob_sha": "971f111f483aee19d32e603346775b76dc6486cd",
+      "source_git_mode": "100644",
+      "bytes": 10046
+    },
+    {
+      "source_path": "skills/wemp-ops/references/illustration-prompts.md",
+      "sha256": "fffd852f085bb51ef80401f59e15bb56ba7d19b74203a3db55c2c535cacee792",
+      "source_git_blob_sha": "d606996940d906a910045062a1098d35ceccd394",
+      "source_git_mode": "100644",
+      "bytes": 25940
+    },
+    {
+      "source_path": "skills/wemp-ops/references/infographic-layouts.md",
+      "sha256": "ac4c0be6e4d558dce0d04a2a1684f754701109a71dc46f7d019bde6ee91fe6cf",
+      "source_git_blob_sha": "5c251b8550fc4ec32fb25f20c22efe0c747798a2",
+      "source_git_mode": "100644",
+      "bytes": 6844
+    },
+    {
+      "source_path": "skills/wemp-ops/references/style-guide.md",
+      "sha256": "979333aecc35a0973e74f8f9352f1a4670b1bfce28990d9514a9f488c910bdd0",
+      "source_git_blob_sha": "a1766ce9413490a559ab5834ea6b32db80389cdc",
+      "source_git_mode": "100644",
+      "bytes": 4192
+    },
+    {
+      "source_path": "skills/wemp-ops/references/weixin-constraints.md",
+      "sha256": "d3d263469e9995d87b2a2b3eb0c09db70dd2f734bdbe8f9179dc90b71e66a72f",
+      "source_git_blob_sha": "f9610786d4ce0fe02214446b1e1a96e521b09a41",
+      "source_git_mode": "100644",
+      "bytes": 2628
+    },
+    {
+      "source_path": "skills/wemp-ops/references/writing-sop.md",
+      "sha256": "b6e0ce05f3613ba5d1119aebc2183f3db07aad9dec8c6f65b867c3e0effc6b52",
+      "source_git_blob_sha": "e002a8658c713d8edf8d23fd48001ed0fa4e8e7a",
+      "source_git_mode": "100644",
+      "bytes": 4383
+    },
+    {
+      "source_path": "skills/wemp-ops/references/writing-techniques.md",
+      "sha256": "16051028fb98c8fd8b56e32e11c27bbefb5032b3ffcbd1fdedecb89f13b0038a",
+      "source_git_blob_sha": "0a0498b01fb2e38061b6ee3a708eb3e45c5f110b",
+      "source_git_mode": "100644",
+      "bytes": 18049
+    },
+    {
+      "source_path": "skills/wemp-ops/scripts/check_comments.mjs",
+      "sha256": "93781b6dd484788636b6e498eeda9c7582c8c4ded54bfcfb5c65d82ad30184bf",
+      "source_git_blob_sha": "0a3876dbce66c648df2895a4d8b7c3bdf8f8e06c",
+      "source_git_mode": "100644",
+      "bytes": 2754
+    },
+    {
+      "source_path": "skills/wemp-ops/scripts/daily_report.mjs",
+      "sha256": "1cb81f47bc69db9a0da0002f95f059fc3f87de6295195db72757654eef32415e",
+      "source_git_blob_sha": "b6c21a905cf740fadeb9ce59f73b086ca0026e14",
+      "source_git_mode": "100644",
+      "bytes": 4448
+    },
+    {
+      "source_path": "skills/wemp-ops/scripts/fetch_news.py",
+      "sha256": "799cda75a73f715a777c3b994f8f5af6e214b00ac1d8502b1b495bdf71d01489",
+      "source_git_blob_sha": "0fbfa783c2cbe7b5aa8a8e7a9fc4398c9aab3108",
+      "source_git_mode": "100644",
+      "bytes": 12671
+    },
+    {
+      "source_path": "skills/wemp-ops/scripts/lib/utils.mjs",
+      "sha256": "2b49b6c8d5c12ca733f1271b8d1ed0ecd451a2c50267625671e43d8874354cce",
+      "source_git_blob_sha": "642a1dabdc4e617fefde2481fc1f485639af0f63",
+      "source_git_mode": "100644",
+      "bytes": 17208
+    },
+    {
+      "source_path": "skills/wemp-ops/scripts/markdown_to_html.py",
+      "sha256": "4ed423aa947a2c6f6c0d31b7f825e16491a6eb3eaf6b5064d09c8324ad12f7d5",
+      "source_git_blob_sha": "3c1f13ecaa6d3f7857db6c672c0b58db9bad44d0",
+      "source_git_mode": "100644",
+      "bytes": 11483
+    },
+    {
+      "source_path": "skills/wemp-ops/scripts/publisher.mjs",
+      "sha256": "b7c296de9363c74856900b8dad463b5259e52ebb23d603103cd0f9b116fb85b8",
+      "source_git_blob_sha": "1399d2d56c7b8b1e876f7ab6fd7ea3e64269c249",
+      "source_git_mode": "100644",
+      "bytes": 6462
+    },
+    {
+      "source_path": "skills/wemp-ops/scripts/reply_comment.mjs",
+      "sha256": "2e07e1b214bdaf09249c74cd3626425e2c205d37c2c4f293b15c349c8bab5579",
+      "source_git_blob_sha": "9dec6495e19d3b073efede867d54ff114ac2545d",
+      "source_git_mode": "100644",
+      "bytes": 1631
+    },
+    {
+      "source_path": "skills/wemp-ops/scripts/setup.mjs",
+      "sha256": "5fdd0649efd632200959f663562ad6b2c5eb5c6b166e355e4354edac222e3234",
+      "source_git_blob_sha": "1c6679ca1e5f28180d561b3c05dbe7a2d3d3edb2",
+      "source_git_mode": "100644",
+      "bytes": 1629
+    },
+    {
+      "source_path": "skills/wemp-ops/scripts/smart_collect.mjs",
+      "sha256": "41a7bd3e2e0db333c19f444cc94e4f0a6ffd5a0b70ef8dc093b09ad2461278bc",
+      "source_git_blob_sha": "3411b6f1e417f1a05c58c22933682baf0c7b3db3",
+      "source_git_mode": "100644",
+      "bytes": 3709
+    },
+    {
+      "source_path": "skills/wemp-ops/scripts/weekly_report.mjs",
+      "sha256": "48a495b2a23cc4236e6baf173bd39f0bca3c866278ac394956723d35a99d8535",
+      "source_git_blob_sha": "e5a7bce8e11d5efb2c94f135ca357adc0805e980",
+      "source_git_mode": "100644",
+      "bytes": 4944
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

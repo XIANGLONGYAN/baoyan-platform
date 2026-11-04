@@ -1,0 +1,90 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/turkish-academia/alterlab-dergipark/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/turkish-academia/alterlab-dergipark/SKILL.md",
+  "source_path": "skills/turkish-academia/alterlab-dergipark/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:56:51.637038+00:00",
+  "source_git_blob_sha": "b1cb597b857dd34eddc2f62edec7aceca96e8dc8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-dergipark",
+  "description": "Harvests article metadata, abstracts, and full-text PDFs from DergiPark (TÜBİTAK ULAKBİM's national journal-hosting platform, 3,000+ journals) via its verified platform-wide OAI-PMH endpoint (https://dergipark.org.tr/api/public/oai/; verbs Identify/ListSets/ListRecords/GetRecord; prefixes oai_dc/oai_mods/oai_marc/oai_etdms; setSpec=journal-slug), parses Highwire citation_* and DC.* meta tags on /pub/{slug}/article/{id} pages, pulls PDFs from the citation_pdf_url path, and emits BibTeX/RIS locally. Use when the user wants to harvest a Turkish journal, fetch DergiPark articles, list a journal archive, get BibTeX/RIS for a DergiPark paper, or read a journal aim-and-scope (öz/kapsam). For TR Dizin indexing status use alterlab-trdizin; for YÖK theses use alterlab-yok-tez; for academic profiles use alterlab-yok-akademik. Part of the AlterLab Academic Skills suite.",
+  "sha256": "e05f3506b2b3cf3c0cbfeaaade539cf51df982b1df20a7e5b15395c3694d8aa3",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/turkish-academia/alterlab-dergipark/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/turkish-academia/alterlab-dergipark/evals/evals.json",
+      "sha256": "0d8a6931acee8beea84dfffe0a04ce68b047531cc673e78c9fc609572d8139ff",
+      "source_git_blob_sha": "4b2a013d01679d0b72823c68f564493f0f2cb68d",
+      "source_git_mode": "100644",
+      "bytes": 5570
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-dergipark/references/endpoints.md",
+      "sha256": "fcbb84c1a18478a9fd8462a8a93d217361318da3670c2cbf3fb080b1bbfe190e",
+      "source_git_blob_sha": "9771dfa1866800c6e1bb3200c9036e210e3e13c5",
+      "source_git_mode": "100644",
+      "bytes": 4822
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-dergipark/references/indexing.md",
+      "sha256": "2ceb07aee27cb97e4cccf0b8b45be11f7cf2841c5b50fb649bc339cc965236d8",
+      "source_git_blob_sha": "353af4c0244a9afd6bf46e3d0e36b88284d86664",
+      "source_git_mode": "100644",
+      "bytes": 3257
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-dergipark/references/oai-cookbook.md",
+      "sha256": "200cde88edc100aaf35567dc824c91f9a7393dd9435019503c2c1e921c1dc076",
+      "source_git_blob_sha": "2862ada7a5a7ae64cd77a2a695f7b74a6d232ac8",
+      "source_git_mode": "100644",
+      "bytes": 4623
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-dergipark/scripts/article_meta.py",
+      "sha256": "1790806c1251fab4280aa393dbdd225df96a98e2b8df4228de4540b02d0f5df9",
+      "source_git_blob_sha": "4b2e16b45d5182f34d99ff0f1dc678290eb2091d",
+      "source_git_mode": "100644",
+      "bytes": 9600
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-dergipark/scripts/dergipark_oai.py",
+      "sha256": "fe62691485a6c4b80d6505437ae09a10ef725581d7c8bdcdf1e748ee155eea2e",
+      "source_git_blob_sha": "f37ab3de2255a2fad08f98f9fbf4903b9d76d8a5",
+      "source_git_mode": "100644",
+      "bytes": 12281
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-dergipark/scripts/journal_info.py",
+      "sha256": "15c1b5f649a75897239976521ab405dee31c13959496728ede4afd023f02788b",
+      "source_git_blob_sha": "67ac551386453b718df48ce364f4857b109f23c7",
+      "source_git_mode": "100644",
+      "bytes": 6240
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

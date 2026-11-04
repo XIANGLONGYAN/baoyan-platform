@@ -1,0 +1,124 @@
+{
+  "id": "Linwei-Chen/paper-deep-reader-skill@4513c20b4701c3096992110657a80e9413bcea16:SKILL.md",
+  "repository": "Linwei-Chen/paper-deep-reader-skill",
+  "source_url": "https://github.com/Linwei-Chen/paper-deep-reader-skill/blob/4513c20b4701c3096992110657a80e9413bcea16/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "4513c20b4701c3096992110657a80e9413bcea16",
+  "retrieved_at": "2026-11-04T15:45:26.214581+00:00",
+  "source_git_blob_sha": "8703a366fbbb66827874d31935962fbff450bf54",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 110,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-deep-reader",
+  "description": "为单篇学术论文生成来源可追溯、图文交错、零背景可进入且具博士级技术深度的中文或英文解读。默认按“一句话总结、背景与动机、核心方法、实验与结果、贡献与影响、结论”六部分成稿，首次出现即解释关键术语，用最小例子讲通机制，并截图、嵌入、逐一解读所有关键图表；兼容有视觉与纯文本环境。用户提供 PDF、URL、DOI、预印本标识、标题或全文并要求论文解读、精读、讲清楚、逐关键图表、方法/公式/实验解释时使用。只问局部问题时可定向回答；不用于全文逐句翻译或多论文综述。",
+  "sha256": "33bd5cf15d56339606ff6b0c4de55df492698bc7bb9a87ff037286dfb2ec3977",
+  "candidate_categories": [
+    "language",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Linwei-Chen/paper-deep-reader-skill/4513c20b4701/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "fdcbc0a18fc98493d1387ee882929dd910cc0c6a7dd180a64990e89fd48c3c32",
+      "source_git_blob_sha": "fe6723d858bec3811178a5e0bb3f63a69e04f070",
+      "source_git_mode": "100644",
+      "bytes": 1068
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "7c266b951f587770a36c261a8633471848f33ebf18f97c5be728f844c8faac55",
+      "source_git_blob_sha": "183d7c4051ecff5413da68a09a3d1822b7ff6999",
+      "source_git_mode": "100644",
+      "bytes": 320
+    },
+    {
+      "source_path": "references/audience-profiles.md",
+      "sha256": "86506849d51f78571ea76883253f45609260ac543a0d7fb70aaadb84d048c189",
+      "source_git_blob_sha": "de94fde378f8f5ed7acf12cc3f7f4019a696df30",
+      "source_git_mode": "100644",
+      "bytes": 7907
+    },
+    {
+      "source_path": "references/domain-lenses.md",
+      "sha256": "6941b92d28b332f3a105584a1f7b25e9cd500aacbfc0da2982ec417d086f71cc",
+      "source_git_blob_sha": "25faa5a69c6e593c6843a8ea17fda90d4cbdb51d",
+      "source_git_mode": "100644",
+      "bytes": 13779
+    },
+    {
+      "source_path": "references/paper-type-lenses.md",
+      "sha256": "99a79d2c3b12f7eb230bde8b6d838ded57ad5061a99572d3d13fa72017d7c33b",
+      "source_git_blob_sha": "a6c4365abf1fbd30ec59444c362633e6f52498d9",
+      "source_git_mode": "100644",
+      "bytes": 7887
+    },
+    {
+      "source_path": "references/quality-checklist.md",
+      "sha256": "0ac044af516e9ddfe2fb86f994bc37c27ea5a86bf4f57b6c9ff07a1cdb5d85db",
+      "source_git_blob_sha": "1aab3f29d9597ce15db4b54c0178f02c580ebf09",
+      "source_git_mode": "100644",
+      "bytes": 8274
+    },
+    {
+      "source_path": "references/reading-protocol.md",
+      "sha256": "7bae55975079d43376ed50ba47cb8b9c6606a6e8c21d16f056619ac471045822",
+      "source_git_blob_sha": "a0529f9cea54e246a19b75325ffd46b4121442d8",
+      "source_git_mode": "100644",
+      "bytes": 11628
+    },
+    {
+      "source_path": "references/report-template.md",
+      "sha256": "d477c48f73c69c130d984d065ec7f36d6d75c2d7acef1bcfdaa54555d58216bf",
+      "source_git_blob_sha": "8a046997f7b0822ce008a63a4448071ee578b60e",
+      "source_git_mode": "100644",
+      "bytes": 12168
+    },
+    {
+      "source_path": "references/source-map-template.json",
+      "sha256": "ed97a575306ad42c82d733691c136df59f294471d58e7c334aed1cc8694327b8",
+      "source_git_blob_sha": "22d98b5d481aa91826aca41571bdec311b4fe270",
+      "source_git_mode": "100644",
+      "bytes": 1399
+    },
+    {
+      "source_path": "references/visual-capability.md",
+      "sha256": "40fe8d91bf5a86e035141177353094fb2d452e517b163c9fa97ddef0a9436d56",
+      "source_git_blob_sha": "bd75c4ef75178ae8990bc22b81277915cae2e3f3",
+      "source_git_mode": "100644",
+      "bytes": 8246
+    },
+    {
+      "source_path": "scripts/extract_pdf_assets.py",
+      "sha256": "aeae3e12d405894601c55534b626affb14faa4c7642b1c66df293ad9ccc5db31",
+      "source_git_blob_sha": "76454db788f0147671a9d042e302c0db35742a63",
+      "source_git_mode": "100644",
+      "bytes": 34987
+    },
+    {
+      "source_path": "scripts/validate_report.py",
+      "sha256": "0757fc824849641a4c6daae3b0554106d7705afbc140b5666d710dc86714cade",
+      "source_git_blob_sha": "bad3fa126cab5da706ed29afe940db7d3c0ddcc4",
+      "source_git_mode": "100644",
+      "bytes": 44524
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,63 @@
+{
+  "id": "paperclipai/paperclip@86814c6550f52e99ede150a883bdc773cbb540e3:.agents/skills/paperclip-page/SKILL.md",
+  "repository": "paperclipai/paperclip",
+  "source_url": "https://github.com/paperclipai/paperclip/blob/86814c6550f52e99ede150a883bdc773cbb540e3/.agents/skills/paperclip-page/SKILL.md",
+  "source_path": ".agents/skills/paperclip-page/SKILL.md",
+  "source_commit": "86814c6550f52e99ede150a883bdc773cbb540e3",
+  "retrieved_at": "2026-11-04T15:36:07.810373+00:00",
+  "source_git_blob_sha": "df77444874d40ac9fd839234f51c5126d4a481da",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 111022,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:research proposal",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:profile:resume extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paperclip-page",
+  "description": "Publish static HTML pages and asset folders to the Paperclip S3/CloudFront page host. Use when asked to deploy, host, or share a persistent page, viewer, prototype, report, or static site without here.now.",
+  "sha256": "f60053d667fb791f695dbb00a3b7bf06c1af74748bf27636702c4a0f3768e4cb",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/paperclipai/paperclip/86814c6550f5/.agents/skills/paperclip-page/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/paperclip-page/README.md",
+      "sha256": "ba56945c49a53e1baa220cab9968837df0341c0c2ddeb91258d4c077cb7a2985",
+      "source_git_blob_sha": "21bf74d3349f74e29820fdfdd37abe7295f634de",
+      "source_git_mode": "100644",
+      "bytes": 18306
+    },
+    {
+      "source_path": ".agents/skills/paperclip-page/scripts/publish.sh",
+      "sha256": "91b84e7acdcdaf907c102728f247a9c892ceb3b3a1610939cc57cbc38533b0c1",
+      "source_git_blob_sha": "086003a1e1199e6e8b50ab82ab9714c2da4fcace",
+      "source_git_mode": "100755",
+      "bytes": 12039
+    },
+    {
+      "source_path": ".agents/skills/paperclip-page/scripts/publish.test.mjs",
+      "sha256": "42d2926746ddfc36c5de3c64e5b7db99e52701f27872528db78374a625284c5f",
+      "source_git_blob_sha": "bb8384bfb0b90d942bfa6d5f4cad3f6e2e45d5b6",
+      "source_git_mode": "100644",
+      "bytes": 11401
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

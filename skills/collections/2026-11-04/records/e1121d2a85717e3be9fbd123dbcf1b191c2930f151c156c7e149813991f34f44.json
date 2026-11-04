@@ -1,0 +1,96 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/chief-data-officer-advisor/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/chief-data-officer-advisor/SKILL.md",
+  "source_path": "skills/chief-data-officer-advisor/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:39:34.354595+00:00",
+  "source_git_blob_sha": "32558623e8690117246a9d018b19bab34e9d59b4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "chief-data-officer-advisor",
+  "description": "Use for data strategy decisions: training models on customer data, warehouse vs lakehouse vs mesh, valuing data for a raise or M&A, or data hiring order. Runs ai_training_data_audit.py, data_product_strategy_picker.py and data_asset_valuator.py.",
+  "sha256": "e51a3772673a0dbd62ca9c52854cebdb55bef48ae9d336a17bb60aaa069f7f2f",
+  "candidate_categories": [
+    "mentor",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/chief-data-officer-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/chief-data-officer-advisor/references/ai_training_data_rights.md",
+      "sha256": "b25e6f49a6ffb5eaca29c1a852149dfc46115d0928de4c16cf197fff386de2d3",
+      "source_git_blob_sha": "d8917042605bcf558e03ea11b299e8a4997aa5d6",
+      "source_git_mode": "100644",
+      "bytes": 7563
+    },
+    {
+      "source_path": "skills/chief-data-officer-advisor/references/customer_data_as_asset.md",
+      "sha256": "92aaf1f7f4ca458e22905955b534a3d33b44f389334a2c2ca16fc935d7c4a8f2",
+      "source_git_blob_sha": "c9d331f45c93a1445e35bd885ddeb554cc8927ad",
+      "source_git_mode": "100644",
+      "bytes": 10285
+    },
+    {
+      "source_path": "skills/chief-data-officer-advisor/references/data_product_strategy.md",
+      "sha256": "d0d5b416b3c6df6f2c887d039935392392e5a08560ef569f765d2940c6bf7642",
+      "source_git_blob_sha": "8a9ef923a8fef7b160d40901eb2a84df0e791462",
+      "source_git_mode": "100644",
+      "bytes": 8612
+    },
+    {
+      "source_path": "skills/chief-data-officer-advisor/references/data_team_org_evolution.md",
+      "sha256": "ecd163ecf14de2cbb0d326099d1854ba52aa369fb8116157dae3a0da60484ceb",
+      "source_git_blob_sha": "acd64688fc6b6cf4e7590e4db0f705cf7b6d94ae",
+      "source_git_mode": "100644",
+      "bytes": 10446
+    },
+    {
+      "source_path": "skills/chief-data-officer-advisor/scripts/ai_training_data_audit.py",
+      "sha256": "1070e9d211579e233bb9e592ff2c6d1c2174caca05a5c1f77f02b0aff5e3b104",
+      "source_git_blob_sha": "4e4e53b1c92b3d71102827289d68f8b47553f8c3",
+      "source_git_mode": "100644",
+      "bytes": 19434
+    },
+    {
+      "source_path": "skills/chief-data-officer-advisor/scripts/data_asset_valuator.py",
+      "sha256": "e4be367bd3e500214a30add20356758e8aaeb10d53615814cd8d9b1f81acb448",
+      "source_git_blob_sha": "13b03c67c1869dc7266901c9f9cfd00b07562766",
+      "source_git_mode": "100644",
+      "bytes": 14664
+    },
+    {
+      "source_path": "skills/chief-data-officer-advisor/scripts/data_product_strategy_picker.py",
+      "sha256": "25fc860a35ab6d18ea75b6d70ea30ca40ecb28d3f796b83421656e056ef18ffb",
+      "source_git_blob_sha": "e59e19b8be43f80137d33d7cc8399489adf6aebf",
+      "source_git_mode": "100644",
+      "bytes": 14828
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

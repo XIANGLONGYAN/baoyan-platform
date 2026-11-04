@@ -1,0 +1,115 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:project-management/meeting-analyzer/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/project-management/meeting-analyzer/SKILL.md",
+  "source_path": "project-management/meeting-analyzer/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:29:31.078799+00:00",
+  "source_git_blob_sha": "bad582388e0facda80a200d13cc68b51f0c91c37",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "meeting-analyzer",
+  "description": "Turn meeting notes into an accountable register — extract decisions, actions and open questions, flag ownerless items, track follow-through. Use when commitments get dropped or a recurring meeting decides nothing.",
+  "sha256": "39abc67e01fa0144a293aa8cdb2ec170f20e8e5b8b620610bb20de56abc376f5",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/project-management/meeting-analyzer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "project-management/meeting-analyzer/assets/action_register_template.md",
+      "sha256": "827ffb4c527571aab8d22aae28e5d7c4d24069d9171c82684344fa204b49b6a2",
+      "source_git_blob_sha": "1b2fe2a43552d0e17bb58fe77631539f7feb979e",
+      "source_git_mode": "100644",
+      "bytes": 2732
+    },
+    {
+      "source_path": "project-management/meeting-analyzer/assets/sample_commitments.json",
+      "sha256": "17130564d10410191e4d86ad7ec27bcc77421eed1750bccf75d3a48c86ebc22c",
+      "source_git_blob_sha": "9cc8f3a45e0bc0ca85c11f1e30402cac071ca5bf",
+      "source_git_mode": "100644",
+      "bytes": 4263
+    },
+    {
+      "source_path": "project-management/meeting-analyzer/assets/sample_notes.md",
+      "sha256": "c94b7545fcb7e39ce80fa1fe9fbef161a89947e0a99a1e13e98cd7f9247eb491",
+      "source_git_blob_sha": "baa7309771e88e63bc3956a7c3bcce4a3ef8ca89",
+      "source_git_mode": "100644",
+      "bytes": 2419
+    },
+    {
+      "source_path": "project-management/meeting-analyzer/assets/sample_notes_transcript.txt",
+      "sha256": "0b7c855baf7a96303f1d0267e78a5a7f5de4b68d9193b7397917f13f4ea8c305",
+      "source_git_blob_sha": "6883fa12765fe875577c8ec77327eac04961a2e9",
+      "source_git_mode": "100644",
+      "bytes": 2281
+    },
+    {
+      "source_path": "project-management/meeting-analyzer/assets/sample_series.json",
+      "sha256": "b09c31cfcc8e007e58e903210a075abe6a542ea6246d36c5b7f3bebb87ef431d",
+      "source_git_blob_sha": "fb49e1461353423fc3428792f25def251d693f8e",
+      "source_git_mode": "100644",
+      "bytes": 2202
+    },
+    {
+      "source_path": "project-management/meeting-analyzer/references/accountability-and-series-health.md",
+      "sha256": "4904992aa53f16a8c150f8866e1e1b5dbbaee2c29ce6cf5bd952fc26cefa47b7",
+      "source_git_blob_sha": "d5fc665e22c4c190572633a9d23af1305886dbce",
+      "source_git_mode": "100644",
+      "bytes": 14707
+    },
+    {
+      "source_path": "project-management/meeting-analyzer/references/extraction-rules-and-note-conventions.md",
+      "sha256": "a27de3e8a6a3fba62b59af1f5631bd003a5de54db35d36e6ec07d2f7764a283f",
+      "source_git_blob_sha": "b26ecef4edb878c4d8e434958ced2f32f3749988",
+      "source_git_mode": "100644",
+      "bytes": 13025
+    },
+    {
+      "source_path": "project-management/meeting-analyzer/scripts/commitment_tracker.py",
+      "sha256": "18edfc2a6f62344adc61618b0a436863f9cb6ffd07d96467ec882eaed8d0b8e4",
+      "source_git_blob_sha": "f7d10d9d9263e7871002f8e318df8d4dcdb6ae80",
+      "source_git_mode": "100644",
+      "bytes": 10576
+    },
+    {
+      "source_path": "project-management/meeting-analyzer/scripts/meeting_notes_parser.py",
+      "sha256": "19a522716154b80ecc6a4cca28a2c09ce1f0498d00733face17319ba783a3267",
+      "source_git_blob_sha": "ee0437935efc0f7f041c3a3209fb35c8eb9ccb79",
+      "source_git_mode": "100644",
+      "bytes": 11840
+    },
+    {
+      "source_path": "project-management/meeting-analyzer/scripts/meeting_series_diagnostic.py",
+      "sha256": "edb73c3f30c693c9a936e71c6accd14288ca502105604861dd8a5b8e431de8c5",
+      "source_git_blob_sha": "914eda4cd68119960f1abd83826feea31e6b2fda",
+      "source_git_mode": "100644",
+      "bytes": 10689
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

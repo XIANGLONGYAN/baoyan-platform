@@ -1,0 +1,452 @@
+{
+  "id": "aws/agent-toolkit-for-aws@b2a94d85e6673f54511df0b5d78b82b0e716d73b:plugins/aws-data-analytics/skills/amazon-opensearch-service/SKILL.md",
+  "repository": "aws/agent-toolkit-for-aws",
+  "source_url": "https://github.com/aws/agent-toolkit-for-aws/blob/b2a94d85e6673f54511df0b5d78b82b0e716d73b/plugins/aws-data-analytics/skills/amazon-opensearch-service/SKILL.md",
+  "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/SKILL.md",
+  "source_commit": "b2a94d85e6673f54511df0b5d78b82b0e716d73b",
+  "retrieved_at": "2026-11-04T15:35:30.884134+00:00",
+  "source_git_blob_sha": "b6feb29af5b2c15e2ad6e34d98de4abf1578a185",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3395,
+  "discovery_origins": [
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/...",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "amazon-opensearch-service",
+  "description": "Guides migration, provisioning, search, log-analytics, trace-analytics, and Agentic AI Assistant workflows for Amazon OpenSearch Service and Serverless across six capabilities — migration (Solr/ES/self-managed into AOS/AOSS, schema/query translation, sizing, cutover); provisioning (domain + AOSS lifecycle, upgrades, FGAC, monitoring); search (vector / semantic / hybrid / RAG with Bedrock); log-analytics (PPL, OSI, anomaly detection, Dashboards); trace-analytics (OTel spans, service maps, Data Prepper); ai-assistant (natural language data exploration, incident investigation, root cause analysis). Triggers on OpenSearch, AOS, AOSS, Elasticsearch, Solr, vector/k-NN/semantic/hybrid search, RAG, log analytics, PPL, trace analytics, ISM, FAISS, HNSW, Migration Assistant, UltraWarm, OR1, query my data, analyze logs, investigate errors, root cause analysis.",
+  "sha256": "37be2baf398ca28159f4561f0c93492119624798a5512a04f10f634d86772ec5",
+  "candidate_categories": [
+    "information",
+    "language",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aws/agent-toolkit-for-aws/b2a94d85e667/plugins/aws-data-analytics/skills/amazon-opensearch-service/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/assets/elasticsearch-gap-register.md",
+      "sha256": "1494c2781a00f11878611d06aafd6ac9de803444bf2fa01faf38eee4975e0d51",
+      "source_git_blob_sha": "229043a3942ab1e261e3cd2f54f4d5fe8a83f369",
+      "source_git_mode": "100644",
+      "bytes": 5203
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/assets/elasticsearch-index-template-skeleton.md",
+      "sha256": "cd6491a93129aafe880be8dce4fb298fc1b4264720c939bcf90be62335a3d728",
+      "source_git_blob_sha": "1e6f911fb53052e4102e06d256d9e422f4278ac0",
+      "source_git_mode": "100644",
+      "bytes": 4285
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/assets/elasticsearch-report-template.md",
+      "sha256": "fde752b899fc4d3daab7148eebe34774cc7036c4095b7d19dfd30e993a0d4e3d",
+      "source_git_blob_sha": "c446bf6c92af5be9632efd9c73314c3ab17e539d",
+      "source_git_mode": "100644",
+      "bytes": 8006
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/assets/executive-summary-template.md",
+      "sha256": "1f251cabe17ab569c6ffda0147bbdda1a31d9c509b037eb80bdb690c426cdfb6",
+      "source_git_blob_sha": "c6bead0f47f9004305f832de7758a1f85bfe784e",
+      "source_git_mode": "100644",
+      "bytes": 3083
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/assets/report-template.md",
+      "sha256": "6dff12433d678dbd7564cdd6be4347ea9019fcd9d87dc2b54a50ed5441463fb7",
+      "source_git_blob_sha": "c68474f4a8fdfc45c61eb5a96187c6bdd8991be2",
+      "source_git_mode": "100644",
+      "bytes": 13247
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/assets/solr-gap-register.md",
+      "sha256": "e02b98369798e61bb75e1d3dc637d72a092bfd6023b2bc88c24d29ba620a3911",
+      "source_git_blob_sha": "1920c8c3e8f9a099a92fad3c1e03e1fe7907b8af",
+      "source_git_mode": "100644",
+      "bytes": 3849
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/assets/solr-index-template-skeleton.md",
+      "sha256": "022f69e8d0228c4c0377a4d324e4724b7bf085855772cd73370b21298362ebc7",
+      "source_git_blob_sha": "06868258ad8b6d9e5614bd913cc5b669af851586",
+      "source_git_mode": "100644",
+      "bytes": 3810
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/assets/solr-report-template.md",
+      "sha256": "85c2acb6ac8ad68e11107265ef4ad8aafdda31bc195161b02d1217c50e785470",
+      "source_git_blob_sha": "ac67246125488dfa10285a67deb73e9a9d507f7d",
+      "source_git_mode": "100644",
+      "bytes": 6091
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/assets/tech-deepdive-template.md",
+      "sha256": "a2490eaa88cdc0f00b8b8d28c8bdeae2abe3a8adf370654276e6970f94afedaa",
+      "source_git_blob_sha": "1e7a8be0a09ed4cfcc9f20c1bfd81ed0b3285ff0",
+      "source_git_mode": "100644",
+      "bytes": 6381
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/ai-assistant.md",
+      "sha256": "56595a987ef56fcd68e8ed2056d439393d633ab93e2c2b6ab1d64fb614bcc05e",
+      "source_git_blob_sha": "966e5f9672ee516cc16922a884a56e025b7b32f3",
+      "source_git_mode": "100644",
+      "bytes": 18417
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-gotchas.md",
+      "sha256": "5e07ddfda38d59bd1ef8dfd24353d8c45d2c1e951b46f22bc6a6dafa40ddbcb0",
+      "source_git_blob_sha": "bd593a2bd126b5f1d5695eeb6942d88bb80fff2d",
+      "source_git_mode": "100644",
+      "bytes": 17516
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-knowledge-retrieval.md",
+      "sha256": "114507cb38cde65ea40b8f7aa5b0c3178825efef5ba9c626c57da00753503d0c",
+      "source_git_blob_sha": "80a829ab1a20365e33d543c9a6ebafa74e896dc5",
+      "source_git_mode": "100644",
+      "bytes": 9502
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-shape-anti-pattern-pushback.md",
+      "sha256": "a8acd55d54d87096c4ca8f7b40587501ac02724c88bc34d6c6c65ebe54390645",
+      "source_git_blob_sha": "50e4be59bd4311a1bdc2a2d73f41ea909bc337cc",
+      "source_git_mode": "100644",
+      "bytes": 10678
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-shape-comparative-decision.md",
+      "sha256": "c8496a176086573561c5361750b4a5da229ca632e330d1cdc4eeec945873c9bd",
+      "source_git_blob_sha": "2e321287ec37e6eec40bb2d8c445d199aaff5f90",
+      "source_git_mode": "100644",
+      "bytes": 13242
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-shape-focused-operational.md",
+      "sha256": "c5337993aa809b71611d31b91e32d8537b16a176183523a1ff4582ea399f146c",
+      "source_git_blob_sha": "efe5b2f0a6456c62877a3e03eb3d9817dfa5d2bf",
+      "source_git_mode": "100644",
+      "bytes": 10089
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-shape-full-assessment.md",
+      "sha256": "c33e99008b4f800e7eb656887bd0d673e59326aee523c16d82c724a04e9febe4",
+      "source_git_blob_sha": "8d32c9655dc2dca132fe716d8b59ded6385f724c",
+      "source_git_mode": "100644",
+      "bytes": 21230
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-shape-overview.md",
+      "sha256": "fa0f6276467bca3d0acdbd0a32d3aafff3a4db08e77fe81801e8d141aab138a5",
+      "source_git_blob_sha": "913958052e63c38857e5b670e3af4c89f69d7ef0",
+      "source_git_mode": "100644",
+      "bytes": 12347
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-shape-schema-conversion.md",
+      "sha256": "c327335cc6d3bd6a660a344cba26309c3c3834704b194118fc61c1abb01bd944",
+      "source_git_blob_sha": "b8f6ff0a5bd1ff85bd2b83ace82ac3db63e37f13",
+      "source_git_mode": "100644",
+      "bytes": 9083
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-shape-sizing-only.md",
+      "sha256": "3b409464a4bf2dfc76dd07de7bbf734b0dec7b72cf6f24d54ab04beee774b55e",
+      "source_git_blob_sha": "5c672e1f9ead8a40ab097a296876a9b90990cb14",
+      "source_git_mode": "100644",
+      "bytes": 9602
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-shape-translation.md",
+      "sha256": "2233bbd3972646030b4bfcce9af7198402629fc380014f4f5c18c898ba6c80b2",
+      "source_git_blob_sha": "d3c48dad8ad94239c28b1b0441d267ee1c8af364",
+      "source_git_mode": "100644",
+      "bytes": 12547
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/assessment-workflow.md",
+      "sha256": "9bf160ea5c4fed4ffab4680376b64af73df95cdcdb3127b386c423f91ec98a18",
+      "source_git_blob_sha": "bd1635bf221318a5ccefd63fb397601047522aa7",
+      "source_git_mode": "100644",
+      "bytes": 49555
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/compatibility-rubric.md",
+      "sha256": "e9f629dc86d905998030439f6eae3c3516ce6f45920f28b3e971ed70ad5f3f36",
+      "source_git_blob_sha": "58f1dbd47faabdfb45c9151d8c9ec2059f42da7b",
+      "source_git_mode": "100644",
+      "bytes": 6028
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/log-analytics-guide.md",
+      "sha256": "37ab32b45a6e4ffc56000ef7e7aa6d0749385733be3049e3c8a3a2634bee2ce8",
+      "source_git_blob_sha": "a7412648f7166ddf62c36ef07537db90871b2687",
+      "source_git_mode": "100644",
+      "bytes": 18408
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/log-analytics-osi-pipelines.md",
+      "sha256": "54736c00045ec24b55eb2468b430e886764f1875e1e5a83237f5cb6d3cfa66a2",
+      "source_git_blob_sha": "353ed4c793ca685f266065ca5529fbed755b4915",
+      "source_git_mode": "100644",
+      "bytes": 8818
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/log-analytics-troubleshooting.md",
+      "sha256": "1daa763b0c5c311b4e0fce0f7610f6b8e4f68da334a0c78532c8b1680dd9be46",
+      "source_git_blob_sha": "3518bdc873694c8ac8d872bce4601855751fe184",
+      "source_git_mode": "100644",
+      "bytes": 1616
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/observability-ppl-reference.md",
+      "sha256": "815e211b77bbe31bbf5372baf6f8e2163308148ed704a87168889fe1394d4922",
+      "source_git_blob_sha": "66323392baec13e2f11f5e4ff6a9f428ec33c16a",
+      "source_git_mode": "100644",
+      "bytes": 15442
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/observability.md",
+      "sha256": "8406365ec9303d003115c016af2acd54b0b186c67b5044d36b4ab936fd21eb49",
+      "source_git_blob_sha": "8ece1b61a92d66027b8ef96b5e25c454d5a1a420",
+      "source_git_mode": "100644",
+      "bytes": 14857
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/personas.md",
+      "sha256": "f9a5d4c97293aa005debb9d2faa1157126de381be5d098e055969dde63bb40a1",
+      "source_git_blob_sha": "bc287eeed28b14245bdd3e6ebf6e6788878e25de",
+      "source_git_mode": "100644",
+      "bytes": 10685
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-agentic-setup.md",
+      "sha256": "fcc0e198ed0afdc96ce72ac7ade784a83ab2eb9f71e22cc391f640f716c22c8e",
+      "source_git_blob_sha": "46af4ab11a23349719e5f0d045a3530518365edc",
+      "source_git_mode": "100644",
+      "bytes": 4885
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-domain-deploy-search.md",
+      "sha256": "35645695ce4b23761a4c3cefc984c2fb577e07201a850c8ed23c95de78dac018",
+      "source_git_blob_sha": "3bd3336d43ff1613f705edeffcda84369424c612",
+      "source_git_mode": "100644",
+      "bytes": 2246
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-domain-provision.md",
+      "sha256": "2b53b75dbecb6a0ddf375eaa6bf9e6673fa13f76fa97b832f48388ec4c4d2c01",
+      "source_git_blob_sha": "6d03e966697516a2a544424a9015e60e8dd7dafe",
+      "source_git_mode": "100644",
+      "bytes": 3504
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-monitoring.md",
+      "sha256": "11eeeae81ec67daa2c4ec864c43b5842b07b77271a18395092bf4232cbfe9ab1",
+      "source_git_blob_sha": "91cf77b294aa0fec39dadc57d57eff60d6aaf782",
+      "source_git_mode": "100644",
+      "bytes": 3493
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-reference.md",
+      "sha256": "77694999c47b79c64e31fa13d4afc4c02f0db3cfb9a06901ffc5fcbdaeab56f2",
+      "source_git_blob_sha": "e8726232b0644dda3d7fb8dcedb2d49f60eee44f",
+      "source_git_mode": "100644",
+      "bytes": 6995
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-serverless-agentic-setup.md",
+      "sha256": "a42fe7c14c536484d88730692a18738cd67204a092b3e59d53e2344b1e3990c1",
+      "source_git_blob_sha": "36e6d5c5b39e9d31976e3dd102845f1937925bea",
+      "source_git_mode": "100644",
+      "bytes": 15252
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-serverless-deploy-search.md",
+      "sha256": "5acfb57d8831e789fe411379eb9a9f70de8063c021a57c6dcae0f2a21379622a",
+      "source_git_blob_sha": "aaa931cb78b82ad6dd2927071335ddb1b824c47f",
+      "source_git_mode": "100644",
+      "bytes": 6855
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-serverless-deprovision.md",
+      "sha256": "c834f8a1682fdc0bd2430a87c25e18cccf4d73ba0cadd3c6a867c371c6a03d87",
+      "source_git_blob_sha": "81758054d52eca17df25b65a631d017ad1f1449e",
+      "source_git_mode": "100644",
+      "bytes": 4055
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-serverless-provision.md",
+      "sha256": "62b6d1f6b373ac03e9672b98d11f55a28aeffaea84da6bd90e97b7c3a2a7accc",
+      "source_git_blob_sha": "ebaf8086f47d4bda9dacfce9be712a613ac0283d",
+      "source_git_mode": "100644",
+      "bytes": 8970
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-storage-tiers.md",
+      "sha256": "35d2b7df159f90729cd0d8bee934edf4f2d1947c3856a98244e4a098c0f1ac54",
+      "source_git_blob_sha": "220571ff84d5073b709478cdc278f3bb64d0eb3a",
+      "source_git_mode": "100644",
+      "bytes": 2163
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-troubleshooting.md",
+      "sha256": "295b087536ef638ea50e25f853bd88885a52b6cef79099bc8cb8c5140b06d422",
+      "source_git_blob_sha": "0bdea81411812447556514506bb4984b13ae739e",
+      "source_git_mode": "100644",
+      "bytes": 8219
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/provisioning-upgrades.md",
+      "sha256": "4770ac4f0980819fc2e7a70fc58104083b3307c513829e7675829af78e5824fe",
+      "source_git_blob_sha": "628c0142425b26a48fb8af7abf82e5046faa99db",
+      "source_git_mode": "100644",
+      "bytes": 5507
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/readiness-rubric.md",
+      "sha256": "799b66f9833892eaddca8663349881d54db6df7226759211b327f169b14e9ed3",
+      "source_git_blob_sha": "5fa554adf37376dbb955b252d1846dd1f71c522f",
+      "source_git_mode": "100644",
+      "bytes": 3514
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/search-bedrock-connectors.md",
+      "sha256": "6ba0348d6eb48f4643ce4eeff26d71e6f5b8d36b13a9472da18db257e45c0990",
+      "source_git_blob_sha": "fea0b5f943e8be300e51fbe792fb7155a6f18648",
+      "source_git_mode": "100644",
+      "bytes": 3879
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/search-dense-vector-models.md",
+      "sha256": "2c80ef547cd0fb8107b0f18c82d95c92bc85c4cfe1597c88f8a7b255b6669c34",
+      "source_git_blob_sha": "d83e4db0897080d9e7531f17691edb7153bbcc01",
+      "source_git_mode": "100644",
+      "bytes": 5650
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/search-document-processing-guide.md",
+      "sha256": "4a04d1e4f540dd507f0187ab4a786cfdece618faf52e7fd364d6943c9c9ac49a",
+      "source_git_blob_sha": "9d138f199821c77c054bd0aa30abed180956797f",
+      "source_git_mode": "100644",
+      "bytes": 7873
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/search-evaluation-guide.md",
+      "sha256": "9282577a174aebd7216478596627badf739b463a3ef60b8e0a6547259c444812",
+      "source_git_blob_sha": "8a16fe748c1646f0464ea03a26525f170bf720b4",
+      "source_git_mode": "100644",
+      "bytes": 5382
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/search-index-config.md",
+      "sha256": "491e99125bd36921c3faf181d10ba42087fba10e4848ec64a4c0ba53ab28a145",
+      "source_git_blob_sha": "dbdef74bcaa125a0c0bb1a67886c8635beafe7de",
+      "source_git_mode": "100644",
+      "bytes": 2414
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/search-recipes.md",
+      "sha256": "b3cc11fdf9da42c69d7a8048c56327c8e2c2b115b60d9cfc8d814ee5d86f9ebd",
+      "source_git_blob_sha": "76be47e7a70ebfc6dbde62052c385d5d8f0023d5",
+      "source_git_mode": "100644",
+      "bytes": 13250
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/search-semantic-search-guide.md",
+      "sha256": "110a9717a82e823bfcf80d276999d015f3c95622ef2e18cd52d82216fd3391cb",
+      "source_git_blob_sha": "6d80baf11f331bcea9d8fc79d82fd15823570cdd",
+      "source_git_mode": "100644",
+      "bytes": 18678
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/search-sparse-vector-models.md",
+      "sha256": "495e6e6dd178c08e6990de21b5331e6c5b651d4b0103d5dcf334b56ff1828913",
+      "source_git_blob_sha": "5140ecf37862331e6d65a37ba89a6980d16a566c",
+      "source_git_mode": "100644",
+      "bytes": 5012
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/search-troubleshooting.md",
+      "sha256": "c9c4b09bc54aae2a561e70ce04a2369ef2096ea66b6c59dc05f7bf988a490984",
+      "source_git_blob_sha": "69ffbcf19069b903b84e04686ac738829b549a5b",
+      "source_git_mode": "100644",
+      "bytes": 1984
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/security.md",
+      "sha256": "c84bc8ffe91f2c66abeb307c4b695e30c61c7636c6c623c95035c66efc050720",
+      "source_git_blob_sha": "bc67a5be704f4fd59d5b7c2d7b639ff7bf00c8ee",
+      "source_git_mode": "100644",
+      "bytes": 9500
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/sizing.md",
+      "sha256": "0675785626fa675cbf59cf8f26cb0bd9d9dd18484b4037cbcee1f9ef055de6e3",
+      "source_git_blob_sha": "19ae4c0eb646e4fa5f4ec0e6ce3f0ce16eb5e574",
+      "source_git_mode": "100644",
+      "bytes": 12445
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/source-elasticsearch.md",
+      "sha256": "3fd58ceb8271e1af3a6a6cb2e770044b5fd05ce6f5e35b8d9deeb71182b363f5",
+      "source_git_blob_sha": "962b8b3881309608e7eaa5285dc0e13de22b62ad",
+      "source_git_mode": "100644",
+      "bytes": 6811
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/source-opensearch.md",
+      "sha256": "99f9fcc65fa3d66ac5d9cc545b4303fe76c25fde7b7d5a79f5755c9eeda5839c",
+      "source_git_blob_sha": "d54516793a87e5b934ba4edc7cb6b95c6b576213",
+      "source_git_mode": "100644",
+      "bytes": 4918
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/trace-analytics-trace-ingestion.md",
+      "sha256": "7ca736592d40f7392b553bf9ec608ce36cb6688ce428c30d532b399845a6c803",
+      "source_git_blob_sha": "f74c09476a0b40c214634e338c85a3867769cfea",
+      "source_git_mode": "100644",
+      "bytes": 3349
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/trace-analytics-trace-queries.md",
+      "sha256": "fdde2451cbaa3a7672ef54cc41cf17d3d7a5fdc906edfb7fb2bb6f46b9d57026",
+      "source_git_blob_sha": "836613d85c40116d77866f670f45c1066cf7c9aa",
+      "source_git_mode": "100644",
+      "bytes": 14255
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/trace-analytics-troubleshooting.md",
+      "sha256": "a58af8c9f18c8ed68bbc23b9153ed879535020774571623cfc3824a70e9f1cee",
+      "source_git_blob_sha": "2c00b25880948c87d7b6df7824d2d4074f435c97",
+      "source_git_mode": "100644",
+      "bytes": 1648
+    },
+    {
+      "source_path": "plugins/aws-data-analytics/skills/amazon-opensearch-service/references/vector-knn.md",
+      "sha256": "664bc22d36648bee807238ddb317ecdf040700cb6c1e93044e62d5b4a8c21999",
+      "source_git_blob_sha": "8e82c71018a5fed9f41c13517f80a3b515112d8e",
+      "source_git_mode": "100644",
+      "bytes": 13256
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

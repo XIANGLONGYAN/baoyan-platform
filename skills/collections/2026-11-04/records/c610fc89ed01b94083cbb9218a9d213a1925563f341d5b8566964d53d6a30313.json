@@ -1,0 +1,53 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/api-quota-monitor/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/api-quota-monitor/SKILL.md",
+  "source_path": "skills/api-quota-monitor/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:34:03.263933+00:00",
+  "source_git_blob_sha": "f333db560eb6a44d6175e0720174422299dae97d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "api-quota-monitor",
+  "description": "查询监控 API 供应商/服务的额度、余额、消耗情况。支持官方供应商(Gemini/xAI/ZAI/Minimax/OpenRouter等)、中转站(AIXN/Provider-A等)、订阅服务(Brave/Tavily/Serper)。触发词：查额度、查余额、API用量、供应商额度、quota、balance、usage、billing。",
+  "sha256": "de32ab96099c6d2d0365ad2a190b89a7ac75752bd172d0658f257558c252d753",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/api-quota-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/api-quota-monitor/references/providers.md",
+      "sha256": "424b07ac1437d45b4794c0881a45d5d692eac3a0967666af3176f9d6cc95a5fe",
+      "source_git_blob_sha": "099bb010b474cac533cc43ae13930cd6d24dabea",
+      "source_git_mode": "100644",
+      "bytes": 4312
+    },
+    {
+      "source_path": "skills/api-quota-monitor/scripts/query_quota.py",
+      "sha256": "47eec4e73df82309241f3c0bdb82d209fa1273228bd3b94c98a9773ffb6c116c",
+      "source_git_blob_sha": "1bc6bb32930871fc0216e250b0cfa0b00f2a4f4e",
+      "source_git_mode": "100755",
+      "bytes": 17075
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

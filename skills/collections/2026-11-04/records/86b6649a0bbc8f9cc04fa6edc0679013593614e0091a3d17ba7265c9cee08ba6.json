@@ -1,0 +1,52 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:linear/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/linear/SKILL.md",
+  "source_path": "linear/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:23:36.449919+00:00",
+  "source_git_blob_sha": "4dc3a051defb650cbbbf5fe152f9027acf5c04e4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "linear",
+  "description": "Manage Linear issues, projects, and workflows via CLI. This skill should be used when the user wants to create, list, update, or search Linear issues, manage projects or milestones, or interact with their Linear workspace. Triggers on \"create a task\", \"add a Linear issue\", \"list my issues\", \"update GLE-123\", \"what's in my backlog\", or any Linear-related request.",
+  "sha256": "30da425f8272f659f33939afed8135927d3c82c11ad0a241a2768c19b708ffc3",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/linear/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "linear/.claude-plugin/plugin.json",
+      "sha256": "1d9d518c74341e04a242ee3bae3370759197160997c82e1a08f609aa554f94e0",
+      "source_git_blob_sha": "8d78926809e7d982a49e1b32bdbd77f320725d0f",
+      "source_git_mode": "100644",
+      "bytes": 288
+    },
+    {
+      "source_path": "linear/scripts/linear",
+      "sha256": "c556207836cde740df0a9b37281c2a8368b5d20bb0d1d26b683d2b81e2b05d4d",
+      "source_git_blob_sha": "a4b09a6d6807fad2369329ab388022f4c23f9a85",
+      "source_git_mode": "100755",
+      "bytes": 16422
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

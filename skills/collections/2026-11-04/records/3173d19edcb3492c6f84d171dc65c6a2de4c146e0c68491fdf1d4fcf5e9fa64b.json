@@ -4,16 +4,43 @@
   "source_url": "https://github.com/anthropics/claude-for-legal/blob/4a6c651889c97cc9140580363c73e0eb17379c2b/corporate-legal/skills/diligence-issue-extraction/SKILL.md",
   "source_path": "corporate-legal/skills/diligence-issue-extraction/SKILL.md",
   "source_commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
-  "retrieved_at": "2026-11-04T14:24:20.235143+00:00",
+  "retrieved_at": "2026-11-04T16:30:29.907324+00:00",
   "source_git_blob_sha": "17988d3235cb7b3cd0926062e33cbe05c9fbd77c",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 9893,
   "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
     "web-search-initial-documents-study-or-official-handbook-link"
   ],
   "automatic_execution": false,
-  "status": "acquisition-failed",
+  "status": "collected",
   "missing_resources": [],
-  "prior_attempts": [],
-  "error": "source_curl_exit_35"
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:24:20.235143+00:00",
+      "status": "acquisition-failed",
+      "error": "source_curl_exit_35"
+    }
+  ],
+  "name": "diligence-issue-extraction",
+  "description": "Read VDR documents and extract issues per house categories and materiality thresholds, producing findings in house memo format. Use when user says \"review the data room\", \"extract issues from [folder]\", \"diligence review\", \"what's in the VDR\", or points at VDR documents.",
+  "sha256": "3150d1643035397e387fbeb1025000916029f0d8aea9b653573f3db35f4d4402",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/anthropics/claude-for-legal/4a6c651889c9/corporate-legal/skills/diligence-issue-extraction/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

@@ -1,0 +1,122 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:meeting-processor/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/meeting-processor/SKILL.md",
+  "source_path": "meeting-processor/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:23:47.415877+00:00",
+  "source_git_blob_sha": "72c79cf49385ada11234ac043027e9941c3de074",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "meeting-processor",
+  "description": "This skill should be used when processing meeting transcripts to auto-detect meeting type (leadgen, partnership, coaching, internal) and extract type-specific structured analysis. Triggers on \"process meeting\", \"analyze meeting\", \"meeting summary\", or after syncing new Fathom/Granola transcripts.",
+  "sha256": "f2dbde5e4f4c330b8a7152f9d6983e41bded198e1fa01c1a5d437c62c25aa53a",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/meeting-processor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "meeting-processor/.claude-plugin/plugin.json",
+      "sha256": "bdcaf6a5004a7e18cdeee47b1404f9ec99c86052bb870ddc9f380f5d13787808",
+      "source_git_blob_sha": "c6ea2aec4986a005cbab4aa1de778d1f1cdc3258",
+      "source_git_mode": "100644",
+      "bytes": 299
+    },
+    {
+      "source_path": "meeting-processor/README.md",
+      "sha256": "486dc9cd2a1135540b82c415d534d1e1e4839d15fdb01436e2dd44399d27c750",
+      "source_git_blob_sha": "0070c131632a30fdd6c9f6751ac73cb7e8ce5fa0",
+      "source_git_mode": "100644",
+      "bytes": 3301
+    },
+    {
+      "source_path": "meeting-processor/process_interactive.sh",
+      "sha256": "92e87658783de92e19e97a0260bc45b18282bc64b79bb680c0da58a420f3e34b",
+      "source_git_blob_sha": "40e7dbb7e9698e8f5cb611502c414f16f6b2487d",
+      "source_git_mode": "100755",
+      "bytes": 608
+    },
+    {
+      "source_path": "meeting-processor/scripts/detectors.py",
+      "sha256": "66df0c7b897c66504d2e84b79378af34f9b2b7cece959a93bc498e53d389f274",
+      "source_git_blob_sha": "85b50d029958b46f2327f0e4f4fadeca6e3f6492",
+      "source_git_mode": "100644",
+      "bytes": 2406
+    },
+    {
+      "source_path": "meeting-processor/scripts/extractors/__init__.py",
+      "sha256": "491f491b1af4ef92bb596f58e8d534f14e93ec4d45c84599aaa3066dc939664c",
+      "source_git_blob_sha": "2bda006299defccfa24d97db02eefc5b49822cdd",
+      "source_git_mode": "100644",
+      "bytes": 20
+    },
+    {
+      "source_path": "meeting-processor/scripts/extractors/coaching.py",
+      "sha256": "9c6399b430a771cb8a3df5b8cd411743bde7bb5a0aa1e25cf332bf769f446f89",
+      "source_git_blob_sha": "86db8d9337c43e10198b8a92b42ec29509c6754c",
+      "source_git_mode": "100644",
+      "bytes": 5207
+    },
+    {
+      "source_path": "meeting-processor/scripts/extractors/leadgen.py",
+      "sha256": "0341eb7c275d0670185729154d4d5e56ed0277e0f5b15d3d1f11f1761ac09ba0",
+      "source_git_blob_sha": "480204176679f25d7b7f1c7729bc78d104d3e02e",
+      "source_git_mode": "100644",
+      "bytes": 5104
+    },
+    {
+      "source_path": "meeting-processor/scripts/extractors/partnership.py",
+      "sha256": "8e8bad0f3454ad01ddb253a94ddd1f4e91a718f67817120f02c22cc9c9b255fc",
+      "source_git_blob_sha": "2907be9cba52805121134008432720add50282c9",
+      "source_git_mode": "100644",
+      "bytes": 6516
+    },
+    {
+      "source_path": "meeting-processor/scripts/interactive.py",
+      "sha256": "fb682139e1aeafd111b27dca47aacbb5a49c7ef6f0e816a01579a4b9d0f33665",
+      "source_git_blob_sha": "f453ecee6ed0329d58f40eff8bcc71a245e0e352",
+      "source_git_mode": "100644",
+      "bytes": 10043
+    },
+    {
+      "source_path": "meeting-processor/scripts/process.py",
+      "sha256": "d548afd04e9660045c6b559715fdc7613c91f4d2124fe4e85fcfec4a530fe47d",
+      "source_git_blob_sha": "41fadabcd18be85c95fd2ed37f7398634406f364",
+      "source_git_mode": "100755",
+      "bytes": 4639
+    },
+    {
+      "source_path": "meeting-processor/scripts/process_with_answers.py",
+      "sha256": "174529ca2fc517a330ad1043b370f4feab3c79aa1694c0f066087f51613ffbe1",
+      "source_git_blob_sha": "9fff1c5232d635127c4333161e7a0b8397cccab8",
+      "source_git_mode": "100755",
+      "bytes": 1550
+    },
+    {
+      "source_path": "meeting-processor/skill.json",
+      "sha256": "2e98426ea00cf0cf172c7365435f5c065c929f68b12c734fada467ddfff511ba",
+      "source_git_blob_sha": "db59d73f54cd9f16d69798c9c8be2fc89d871226",
+      "source_git_mode": "100644",
+      "bytes": 1206
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

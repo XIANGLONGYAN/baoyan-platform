@@ -1,0 +1,53 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/react18-enzyme-to-rtl/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/react18-enzyme-to-rtl/SKILL.md",
+  "source_path": "skills/react18-enzyme-to-rtl/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T18:32:53.296662+00:00",
+  "source_git_blob_sha": "ff90f1ce2f3e03dbd104a6d853a4d5fe9983955b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "react18-enzyme-to-rtl",
+  "description": "Provides exact Enzyme → React Testing Library migration patterns for React 18 upgrades. Use this skill whenever Enzyme tests need to be rewritten - shallow, mount, wrapper.find(), wrapper.simulate(), wrapper.prop(), wrapper.state(), wrapper.instance(), Enzyme configure/Adapter calls, or any test file that imports from enzyme. This skill covers the full API mapping and the philosophy shift from implementation testing to behavior testing. Always read this skill before rewriting Enzyme tests - do not translate Enzyme APIs 1:1, that produces brittle RTL tests.",
+  "sha256": "948b578f25740476a29074902cfd6c0886bee07cdbe99fcfe76dd58072f422a4",
+  "candidate_categories": [
+    "application_writing",
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/react18-enzyme-to-rtl/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/react18-enzyme-to-rtl/references/async-patterns.md",
+      "sha256": "17be4cee50164fe81c20363ab7ed2fe99e2218658c8d6be7f58c9c003005a9bd",
+      "source_git_blob_sha": "d045198a18f7ddc22bc59232c7f8b173efef46b3",
+      "source_git_mode": "100644",
+      "bytes": 7522
+    },
+    {
+      "source_path": "skills/react18-enzyme-to-rtl/references/enzyme-api-map.md",
+      "sha256": "a7efb506afc0231004c8c18307a8f91235b785a3b6837f448c26d1cb2a900b61",
+      "source_git_blob_sha": "691fdd0671d2ef711d132ae3ba9c3f31ac02a171",
+      "source_git_mode": "100644",
+      "bytes": 6294
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

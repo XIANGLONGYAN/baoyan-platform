@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "criminology-candidate-frame/1.0",
+  "protocolVersion": "CRIM-30J-v1",
+  "manifestType": "complete_candidate_frame",
+  "candidateFrameStatus": "draft",
+  "frozenAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__",
+  "journal": {
+    "journalCode": "__JOURNAL_CODE__",
+    "canonicalTitle": "__JOURNAL_TITLE__",
+    "journalLineageId": "__JOURNAL_LINEAGE_ID__",
+    "journalSegmentId": "__CONTINUOUS_JOURNAL_SEGMENT_ID__"
+  },
+  "primaryWindow": {
+    "start": "__FIRST_YEAR_01_01__",
+    "end": "__FIFTH_YEAR_12_31__",
+    "completePublicationYears": [],
+    "targetPerYear": 6,
+    "representativePerYear": 4,
+    "diversityPerYear": 2
+  },
+  "completenessAttestation": {
+    "allIssuesEnumerated": false,
+    "allEligibleResearchArticlesEnumerated": false,
+    "eligibilityDecisionsRecorded": false,
+    "exclusionsDocumented": false,
+    "frozenBeforeRanking": false,
+    "attestedBy": "__CODER_OR_REVIEWER_ID__",
+    "attestedAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__"
+  },
+  "preclassificationPolicy": {
+    "status": "reviewer_preclassified",
+    "reviewMode": "per_record_review_not_keyword_inference",
+    "allowedCoderTypes": [
+      "human",
+      "human_model_assisted",
+      "model_agent"
+    ],
+    "allowedEvidenceLevels": [
+      "abstract",
+      "full_text"
+    ],
+    "instruction": "逐篇审阅纳入文章，并以记录中注明的摘要或全文为依据，确定其论证功能和研究方法；不得仅凭题名关键词赋码。"
+  },
+  "controlledVocabularies": {
+    "argumentFunctionPrimary": [
+      "conceptual_theoretical",
+      "crime_situation_measurement",
+      "causes_mechanisms",
+      "victimization_crime_process",
+      "criminal_justice_institutional_operation",
+      "prevention_intervention_evaluation"
+    ],
+    "methodPrimary": [
+      "conceptual_normative_historical_comparative",
+      "review_bibliometric",
+      "structured_document_content",
+      "statistics_survey_quantitative",
+      "interview_fieldwork_case_process",
+      "longitudinal_spatial_network_experimental_evaluation"
+    ],
+    "authorTeamIdRule": "按规范化后的作者团队分配稳定且非占位的编号；同一团队沿用同一编号，不同团队不得共用编号。"
+  },
+  "balancePolicy": {
+    "maxPrimaryOrCorrespondingAuthorCount": 3,
+    "maxFirstAuthorInstitutionCount": 6,
+    "maxSpecialIssueCount": 6,
+    "maxYearIssueCount": 2,
+    "requiredCodes": []
+  },
+  "issueInventory": [],
+  "issueInventoryItemTemplate": {
+    "issueKey": "__YEAR_AND_ISSUE_STABLE_KEY__",
+    "year": 0,
+    "volume": "__VOLUME__",
+    "issue": "__ISSUE__",
+    "issueType": "regular",
+    "candidateRecordCount": 0,
+    "eligibleArticleCount": 0,
+    "excludedArticleCount": 0,
+    "enumerationStatus": "complete",
+    "tocSourceUrl": "__AUTHORITATIVE_TOC_URL__",
+    "checkedAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__"
+  },
+  "records": [],
+  "recordTemplate": {
+    "articleId": "__CANONICAL_ARTICLE_ID__",
+    "journalSegmentId": "__CONTINUOUS_JOURNAL_SEGMENT_ID__",
+    "title": "__ARTICLE_TITLE__",
+    "authors": [
+      "__FIRST_AUTHOR__"
+    ],
+    "firstAuthor": "__FIRST_AUTHOR__",
+    "correspondingAuthor": null,
+    "firstAuthorInstitution": "__FIRST_AUTHOR_INSTITUTION__",
+    "authorTeamId": "__STABLE_AUTHOR_TEAM_ID__",
+    "year": 0,
+    "volume": "__VOLUME__",
+    "issue": "__ISSUE__",
+    "pages": "__START_END__",
+    "printDate": "__YYYY_MM_DD__",
+    "issueKey": "__YEAR_AND_ISSUE_STABLE_KEY__",
+    "issueType": "regular",
+    "articleType": "research_article",
+    "bibliographicSourceUrl": "__AUTHORITATIVE_RECORD_URL__",
+    "eligibilityStatus": "included",
+    "eligibilityEvidenceLevel": "abstract",
+    "eligibilityEvidenceUrl": "__AUTHORITATIVE_ABSTRACT_OR_FULL_TEXT_URL__",
+    "eligibilityCheckedAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__",
+    "exclusionReasons": [],
+    "argumentFunctionPrimary": "__SELECT_ONE_ARGUMENT_FUNCTION_PRIMARY__",
+    "methodPrimary": "__SELECT_ONE_METHOD_PRIMARY__",
+    "diversityEligible": false,
+    "balanceCodes": [],
+    "diversityCoding": {
+      "status": "reviewer_preclassified",
+      "coderType": "__SELECT_HUMAN_OR_HUMAN_MODEL_ASSISTED_OR_MODEL_AGENT__",
+      "codedBy": "__CODER_ID__",
+      "codedAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__",
+      "evidenceLevel": "__SELECT_ABSTRACT_OR_FULL_TEXT__",
+      "reviewMode": "per_record_review_not_keyword_inference"
+    }
+  }
+}

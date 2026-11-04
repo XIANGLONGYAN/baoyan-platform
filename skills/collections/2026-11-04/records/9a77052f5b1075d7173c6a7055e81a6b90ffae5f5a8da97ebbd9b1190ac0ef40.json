@@ -1,0 +1,136 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering-team/skills/tech-stack-evaluator/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering-team/skills/tech-stack-evaluator/SKILL.md",
+  "source_path": "engineering-team/skills/tech-stack-evaluator/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:39:04.655595+00:00",
+  "source_git_blob_sha": "36a3682c1bdbe13bc68ef231f52c9a933c0fe70b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "tech-stack-evaluator",
+  "description": "Compare frameworks or tech stacks before committing: side-by-side scoring, total cost of ownership, ecosystem health and migration risk. Use whenever the user asks which framework to pick, X vs Y, whether to switch stacks, or if a migration is worth it.",
+  "sha256": "20084dc9686afb30696ca8b588915b342146fbdc2fa3fab75fb8ff85106e0283",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering-team/skills/tech-stack-evaluator/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/assets/expected_output_comparison.json",
+      "sha256": "8ef4ddb3095e2f6a1bf03ac08e1ea7f345d960facd00b6064b101b9875a16cf0",
+      "source_git_blob_sha": "85bd5ce147e18f34b466078722ad8894766fa9cd",
+      "source_git_mode": "100644",
+      "bytes": 1953
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/assets/sample_input_structured.json",
+      "sha256": "c53ac8ed82ce02646d86e43476fe51cecbeb9d6055f428464703e64da5885017",
+      "source_git_blob_sha": "2348d325424cd3a48cd87e3e9fcafe710f85b7a2",
+      "source_git_mode": "100644",
+      "bytes": 1109
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/assets/sample_input_tco.json",
+      "sha256": "c1748e2805d6dae5430bef37b0c0906f0e19df168ed153734938fe323ee50ae7",
+      "source_git_blob_sha": "9ed23f145c74ac618889913a4673044c371167d0",
+      "source_git_mode": "100644",
+      "bytes": 1152
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/assets/sample_input_text.json",
+      "sha256": "86f94c682225411c2dac3ce89d0d23b2ec8e683623f5d6767ba8016928c14ff0",
+      "source_git_blob_sha": "348288735bd94527cb27169ecd4ae32f466e9b0a",
+      "source_git_mode": "100644",
+      "bytes": 237
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/references/examples.md",
+      "sha256": "4c8aff167d53c42ade4b007e21761f5dbca1d042f4d5acd024798382666ef11d",
+      "source_git_blob_sha": "8f0c95836059423b668184dca4e966dd1af1fda4",
+      "source_git_mode": "100644",
+      "bytes": 10528
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/references/metrics.md",
+      "sha256": "d9cb65a46bb3e41e25f03206e11e8270eecc78016987079f6d24e70a708435ed",
+      "source_git_blob_sha": "4fc3c11c38db791c7e6456c3ed17750c1b24e452",
+      "source_git_mode": "100644",
+      "bytes": 6656
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/references/workflows.md",
+      "sha256": "308bcee3786a160eff67e6ee93f3207d284600dcb552b2b15b542e47f501723e",
+      "source_git_blob_sha": "ca632ca3074370699d66ab59391860a4d6e35a7a",
+      "source_git_mode": "100644",
+      "bytes": 8232
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/scripts/ecosystem_analyzer.py",
+      "sha256": "4b6ff3c0f6e29d1c1edc1886abff98fbad8a70716a721af835356336bb1bf4e2",
+      "source_git_blob_sha": "43c5a528082000fb572cfcdc18ac806f2b6d6d0a",
+      "source_git_mode": "100644",
+      "bytes": 16534
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/scripts/format_detector.py",
+      "sha256": "0df7dc8fd5dfe4ce8c4eb964d0c63f00590c20ebb1296419e9bc9997e149bced",
+      "source_git_blob_sha": "8d7c9e6add7265682633ce2570cc0b2b5eee1b7c",
+      "source_git_mode": "100644",
+      "bytes": 12611
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/scripts/migration_analyzer.py",
+      "sha256": "acdacce2d54ade06ae6230e19638d74c706d9c5e8620bbd42dce7c76dbbe7790",
+      "source_git_blob_sha": "c98a0e85f63cbd5c32b9900d3b6eb906b529ac53",
+      "source_git_mode": "100644",
+      "bytes": 20589
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/scripts/report_generator.py",
+      "sha256": "07e94126bd655bfe30a7fac7b46b4b6aca356aad75bf7d7f4e670feb362ccdd1",
+      "source_git_blob_sha": "192ca4c7900a43ff57c9b56d8aa29e0339f802b8",
+      "source_git_mode": "100644",
+      "bytes": 15891
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/scripts/security_assessor.py",
+      "sha256": "0b498feeb302332978a2498c7a83de1a4b362eaba39ff598e07595e610359590",
+      "source_git_blob_sha": "a4585f957d6316f8455833fc83218df89bca1913",
+      "source_git_mode": "100644",
+      "bytes": 17733
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/scripts/stack_comparator.py",
+      "sha256": "bd56d8776c5bbd6b7c7827b83facfbf26893ad28097febc5725fed45feae4cf4",
+      "source_git_blob_sha": "6710c91046f0da8bf8536b06f67e2021b6b5c5c4",
+      "source_git_mode": "100644",
+      "bytes": 12381
+    },
+    {
+      "source_path": "engineering-team/skills/tech-stack-evaluator/scripts/tco_calculator.py",
+      "sha256": "55221bb79cb06c7890074beb08b4d59a38e2c3d4835495de230446272e065677",
+      "source_git_blob_sha": "50a2d5835573121abb092b7ed7597de0a8fdf0e5",
+      "source_git_mode": "100644",
+      "bytes": 16153
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

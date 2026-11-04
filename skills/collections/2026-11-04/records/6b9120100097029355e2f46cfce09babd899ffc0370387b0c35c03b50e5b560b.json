@@ -1,0 +1,97 @@
+{
+  "id": "beita6969/ScienceClaw@6a9907dc27b67b2e743395a4cc90a670704bf310:skills/data-extractor/SKILL.md",
+  "repository": "beita6969/ScienceClaw",
+  "source_url": "https://github.com/beita6969/ScienceClaw/blob/6a9907dc27b67b2e743395a4cc90a670704bf310/skills/data-extractor/SKILL.md",
+  "source_path": "skills/data-extractor/SKILL.md",
+  "source_commit": "6a9907dc27b67b2e743395a4cc90a670704bf310",
+  "retrieved_at": "2026-11-04T15:42:30.883208+00:00",
+  "source_git_blob_sha": "6813cf56bb9e53447fbc7337524f4ba5747b9d52",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1025,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "data-extractor",
+  "description": "Extract numerical data from scientific figure images using Claude vision + OpenCV calibration. Supports 26+ plot types including bar charts, scatter plots, forest plots, Kaplan-Meier curves, box plots, and more.",
+  "sha256": "5625b7ea216be0b3bde11f36b3aff1274b35f4cfe5e875d967d8593bda3d7497",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/beita6969/ScienceClaw/6a9907dc27b6/skills/data-extractor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/data-extractor/api.py",
+      "sha256": "0b9ace362194e3d57dc5075390845dfae237d12aa993ac46c2212fd32fb91ded",
+      "source_git_blob_sha": "c8bde011282d4c435dd265405bb0e5ee2548957a",
+      "source_git_mode": "100644",
+      "bytes": 3474
+    },
+    {
+      "source_path": "skills/data-extractor/data_extractor.py",
+      "sha256": "507bdc9475dd7f66e3b84069bffd1032987dbb799ee2c8955f4d8d44d3363c73",
+      "source_git_blob_sha": "cda384dce49e1b9f0c724de70c0f063814110cbd",
+      "source_git_mode": "100644",
+      "bytes": 2751
+    },
+    {
+      "source_path": "skills/data-extractor/tests/test_extractor.py",
+      "sha256": "3f1af894182623e59c370b29838683b8f250e36c904d34dcb1aba73141497b71",
+      "source_git_blob_sha": "5fe083b60ac7dd8baf0f9af6c8704de6196e9495",
+      "source_git_mode": "100644",
+      "bytes": 5279
+    },
+    {
+      "source_path": "skills/data-extractor/web/app.js",
+      "sha256": "46086ed33b53b6c20d0361c47d9c536a8c0051e13ad73595a5de3bf1d8c362bd",
+      "source_git_blob_sha": "757c1869ec406e504433d3bf43927679acf05cab",
+      "source_git_mode": "100644",
+      "bytes": 87397
+    },
+    {
+      "source_path": "skills/data-extractor/web/index.html",
+      "sha256": "2c5fa769d50bf55c6f92efdda847e3c0ff67739f8fc0791575a514e86e5ee565",
+      "source_git_blob_sha": "265a123ed63f23bb5946bf034eed6a4ceffdd720",
+      "source_git_mode": "100644",
+      "bytes": 4874
+    },
+    {
+      "source_path": "skills/data-extractor/web/server.py",
+      "sha256": "b8792d6871c316ec181a0b94a76ffaca9cbb6a994ca381c2705fd4b353c890ff",
+      "source_git_blob_sha": "6abc8361c012f9476315940ba42bd469e4e2db9c",
+      "source_git_mode": "100644",
+      "bytes": 10479
+    },
+    {
+      "source_path": "skills/data-extractor/web/styles.css",
+      "sha256": "4f69dc32e32d06cea3e09fba06b0beae459dccd9a4239d181ca818deb1b5d9ef",
+      "source_git_blob_sha": "7211f7f73a1851ed21274285adc4f1defc207c7a",
+      "source_git_mode": "100644",
+      "bytes": 4319
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

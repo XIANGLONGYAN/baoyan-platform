@@ -1,0 +1,67 @@
+{
+  "id": "existential-birds/beagle@d1a74899fbfec74974d1818e4cac7c3d54d44b65:plugins/beagle-analysis/skills/llm-judge/SKILL.md",
+  "repository": "existential-birds/beagle",
+  "source_url": "https://github.com/existential-birds/beagle/blob/d1a74899fbfec74974d1818e4cac7c3d54d44b65/plugins/beagle-analysis/skills/llm-judge/SKILL.md",
+  "source_path": "plugins/beagle-analysis/skills/llm-judge/SKILL.md",
+  "source_commit": "d1a74899fbfec74974d1818e4cac7c3d54d44b65",
+  "retrieved_at": "2026-11-04T16:11:02.492302+00:00",
+  "source_git_blob_sha": "29b8d019a34fa7420e88258e3fd481a241856828",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 85,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "llm-judge",
+  "description": "Use when comparing two or more code implementations against a spec or requirements doc. Triggers on \\\"which repo is better\\\", \\\"compare these implementations\\\", \\\"evaluate both solutions\\\", \\\"rank these codebases\\\", or \\\"judge which approach wins\\\". Also covers choosing between competing PRs or vendor submissions solving the same problem. Does NOT review a single codebase for quality \\u2014 use code review skills instead. Does NOT evaluate strategy docs \\u2014 use strategy-review. Requires a spec file and 2+ repo paths.",
+  "sha256": "70fce06f9fae8e3730da0b01a4b63a94603a1897fc8e315e7705bdabf150baf6",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/existential-birds/beagle/d1a74899fbfe/plugins/beagle-analysis/skills/llm-judge/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/beagle-analysis/skills/llm-judge/references/fact-schema.md",
+      "sha256": "7e19ef2a1b4899820e767a655f2a6b40194ca2551d4fbb7cb3103806193e78a5",
+      "source_git_blob_sha": "708d2a36b714df8dcc54bddd9dbe1f71dfed5529",
+      "source_git_mode": "100644",
+      "bytes": 4393
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/llm-judge/references/judge-agents.md",
+      "sha256": "73f762f35eb4dde41d3b696f7f331587be22d352d02e69e96e06ec68864d4e42",
+      "source_git_blob_sha": "d043da0131772c0a4542828ac6f041139d0d0553",
+      "source_git_mode": "100644",
+      "bytes": 2801
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/llm-judge/references/repo-agent.md",
+      "sha256": "a857a2c61c82921675e703f5a1c74745326a10870c5c48d408207a200de2afd3",
+      "source_git_blob_sha": "90c29c111d4ce59ee875e967bed76e39a8b71bd5",
+      "source_git_mode": "100644",
+      "bytes": 3216
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/llm-judge/references/scoring-rubrics.md",
+      "sha256": "2441d11372516e66c5d7706d9fbb02cb2deeb67417a07706c19556de92bf240e",
+      "source_git_blob_sha": "f55d44ec25ad287ffad81b06e4d06632830311d1",
+      "source_git_mode": "100644",
+      "bytes": 4211
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

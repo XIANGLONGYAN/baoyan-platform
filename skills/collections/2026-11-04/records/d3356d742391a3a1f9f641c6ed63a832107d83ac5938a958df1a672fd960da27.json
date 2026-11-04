@@ -1,0 +1,98 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:rigorous-experiments/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/rigorous-experiments/SKILL.md",
+  "source_path": "rigorous-experiments/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T15:23:56.530155+00:00",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "rigorous-experiments",
+  "description": "This skill should be used when designing, running, validating, or auditing statistical experiments on personal or observational time-series data (health metrics, speech/text corpora, behavioral logs, diaries, n-of-1 self-tracking). It enforces pre-registration, exact permutation tests, FDR discipline, data-validation gates, adversarial code review, and cross-validation with external models. Triggers on \"design an experiment\", \"test this hypothesis on my data\", \"is this correlation real\", \"audit these findings\", \"pre-register\", \"validate this dataset\", or any n-of-1 / quantified-self analysis request.",
+  "sha256": "c431be83e12f27e467fb2191785a530e72beb3abb9775d00f3c23ed7eb494e8e",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/rigorous-experiments/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "rigorous-experiments/dist.zip",
+      "sha256": "e8da1f54e060e893244f9a01dc1bf0da78b3f397a7f61d838029f5d65cd33d84"
+    },
+    {
+      "source_path": "rigorous-experiments/evals/cases/bad_exp.py",
+      "sha256": "f1e2844d4c7b7ac08434ef83a343fb7b06a24012d3121d58c5647b1a00f30a62"
+    },
+    {
+      "source_path": "rigorous-experiments/evals/cases/bad_results.json",
+      "sha256": "5dd7ad61b723ab08a2d930a8b62aa77b5d757e8873db87b46d20edc60c749564"
+    },
+    {
+      "source_path": "rigorous-experiments/evals/cases/cases.json",
+      "sha256": "1958049d7eb8e5444e8a2d0ed30190b53770229d87ebab5e2b1abe5703343f27"
+    },
+    {
+      "source_path": "rigorous-experiments/evals/cases/good_exp.py",
+      "sha256": "bebdc413968a27d786727d5c9b30e17dd85c65442596a1a6b7858a87d945ad4e"
+    },
+    {
+      "source_path": "rigorous-experiments/evals/cases/good_results.json",
+      "sha256": "0344cb77fb135536fa12081b5f9fee7996aa1e46caa9d21c58dcb3f0848863e1"
+    },
+    {
+      "source_path": "rigorous-experiments/evals/run_evals.py",
+      "sha256": "f85d98bfbf8e6ae06d1ea8ee610ad8c45c02055225d23c8ecf29e16c13c89cd1"
+    },
+    {
+      "source_path": "rigorous-experiments/references/cross-validation.md",
+      "sha256": "c08a271d86f274ed0a30bb061d331d63939f216926aa2b455cfd931a43128fed"
+    },
+    {
+      "source_path": "rigorous-experiments/references/data-validation.md",
+      "sha256": "f25642e9c7e3f43fb157ccc39f18951c2852b164990c888218b45a90b3f8318c"
+    },
+    {
+      "source_path": "rigorous-experiments/references/design.md",
+      "sha256": "015726aa4d9ee55c32624044abfa07be44d88c8ac7cb2333d4fa36360c26dd73"
+    },
+    {
+      "source_path": "rigorous-experiments/references/lead-investigation.md",
+      "sha256": "5fa540eaac6c2e80a97be2c25258617547d9f21beeefda5242fc94ddb6a7a59c"
+    },
+    {
+      "source_path": "rigorous-experiments/references/statistics.md",
+      "sha256": "48fdd83c0f8511f25fa13a5b305f5af31c9ad6d1f2a8153ee32f72284bccd691"
+    },
+    {
+      "source_path": "rigorous-experiments/scripts/explorer.py",
+      "sha256": "d37f2fce395975e8b1113fe334fae42ec08b0dc80961193ba182b06e0e9a88fd"
+    },
+    {
+      "source_path": "rigorous-experiments/scripts/perm_stats.py",
+      "sha256": "ba6e78f5c8ba4615e612b495f0e0bf7edf648dde081a08cdad508c0ffe44c917"
+    },
+    {
+      "source_path": "rigorous-experiments/scripts/triage.py",
+      "sha256": "7a4d08083b4b529e5103f809bd8a0446ceb75f7faa17b4f9fc813332c1dfc413"
+    }
+  ],
+  "source_git_blob_sha": "9bd46ed0ecf9cdbf60cbd97b927db835567c5208",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

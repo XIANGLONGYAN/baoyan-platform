@@ -1,0 +1,134 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/browser-task/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/browser-task/SKILL.md",
+  "source_path": "skills/browser-task/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T15:08:08.956300+00:00",
+  "source_git_blob_sha": "153d75234bcb2e6ada9cd12bbcec573b00887c4a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browser-task",
+  "description": "浏览器自动化任务处理技能。仅在以下情况使用：1) 其他 skill/工具（搜索、API、数据接口等）都无法满足需求，需要通过真实浏览器 GUI 兜底执行；2) 任务必须在具体网站完成登录 / 授权 / 账号内动作（点赞 / 收藏 / 评论 / 发布 / 加购）；3) 命中白名单网站（淘宝/天猫、微博、小红书）的站内检索 / 互动 / 发布需求。当用户仅需要信息检索、文本生成、代码或数据处理时，不要使用本 skill。",
+  "sha256": "c99e4e53229d53fc197825710e6931d0b0fac91cf9484b6522da188a54cef8a8",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/browser-task/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/browser-task/references/action-verification.md",
+      "sha256": "f08c0a57a8e247fa59f604d64cc5ae5bec727a2c19748d9baa8cb92788116038",
+      "source_git_blob_sha": "c495e341a763d983755f22dc8c1aea0ae6aa98a5",
+      "source_git_mode": "100644",
+      "bytes": 2818
+    },
+    {
+      "source_path": "skills/browser-task/references/exception-handling.md",
+      "sha256": "e0df720d0a2d9c362f5372448eab84bded7d735d033f235b4bde4b8ae80286f2",
+      "source_git_blob_sha": "2d773bf7f9f8e8fd0462a0401f7cdb0457c32172",
+      "source_git_mode": "100644",
+      "bytes": 2282
+    },
+    {
+      "source_path": "skills/browser-task/references/gui-components.md",
+      "sha256": "86fe2a9ec10d1b7de3efeafbfcaf79254d5c58ce92deff47adb3de64ea4722dc",
+      "source_git_blob_sha": "352b5844c56e22f0c5b58eeb6a7e818c5ff9d054",
+      "source_git_mode": "100644",
+      "bytes": 2687
+    },
+    {
+      "source_path": "skills/browser-task/references/non-deterministic.md",
+      "sha256": "e9ad69482656127ad09bf07362f676cfe2ee3ddc5be39e336b5be88f0b61d31b",
+      "source_git_blob_sha": "a660fa026b83654901f2491e8d144936e43f53ab",
+      "source_git_mode": "100644",
+      "bytes": 2040
+    },
+    {
+      "source_path": "skills/browser-task/references/taobao-skill.md",
+      "sha256": "5e4e4e881ef36322a8f6b4ce5dd893870635f6369b062dfd39851350144e2cc5",
+      "source_git_blob_sha": "e31ecad2c0425da09686c90033736898fea6c145",
+      "source_git_mode": "100644",
+      "bytes": 12270
+    },
+    {
+      "source_path": "skills/browser-task/references/timeliness-info-acquisition.md",
+      "sha256": "a2fd4da50ad865f8fdc45e1e3519d49fbdf91e2ed461a64369629e22399f64b2",
+      "source_git_blob_sha": "12b6383c8ec97ace831919163744381450777e81",
+      "source_git_mode": "100644",
+      "bytes": 1668
+    },
+    {
+      "source_path": "skills/browser-task/references/weibo-skill.md",
+      "sha256": "3ea3c6062b54edd79245113a082777eff9460589da9e525c157de0caca99a8f7",
+      "source_git_blob_sha": "76a9482708e26c5757ea1367c8a835351c7d45d0",
+      "source_git_mode": "100644",
+      "bytes": 18464
+    },
+    {
+      "source_path": "skills/browser-task/references/weibo/CONSTRAINTS.md",
+      "sha256": "d7cf14b6c5fcbb0217807c3314c4cba06f8586a159bc032eb519061ed7d2c7f1",
+      "source_git_blob_sha": "0354303aff6568d6cc0fb000fc8eca0e406868df",
+      "source_git_mode": "100644",
+      "bytes": 2121
+    },
+    {
+      "source_path": "skills/browser-task/references/weibo/FORMAT.md",
+      "sha256": "4f7f6d82c2528797c237dc144b56c655ada1733962a0115ae6f4c9593e055b1a",
+      "source_git_blob_sha": "aad5ed8873bbdd8cbe3a2e6222e6975d0e825cc1",
+      "source_git_mode": "100644",
+      "bytes": 5941
+    },
+    {
+      "source_path": "skills/browser-task/references/xiaohongshu-skill.md",
+      "sha256": "e1b6064d0161beb92d08cc67a956f13469e48d67492036d9dde2331c56b5f467",
+      "source_git_blob_sha": "df72402b5c6cb9c36f12d18cb575987591ad1389",
+      "source_git_mode": "100644",
+      "bytes": 3961
+    },
+    {
+      "source_path": "skills/browser-task/references/xiaohongshu/collect.md",
+      "sha256": "52d1fbff6b6ae1b1bd256b16e70f71938fb5033e3f50899daec242640bdace2d",
+      "source_git_blob_sha": "afb2c2b0426c76d85c3ef08c4d096ecdeb4d7cd2",
+      "source_git_mode": "100644",
+      "bytes": 11454
+    },
+    {
+      "source_path": "skills/browser-task/references/xiaohongshu/collect.travel.md",
+      "sha256": "b51183dce206adcda5e14284ec13b07695596d40c35daacb6e48e70f50077409",
+      "source_git_blob_sha": "e802d4d44ded8cecf2456ccf34931129e28eeaac",
+      "source_git_mode": "100644",
+      "bytes": 6027
+    },
+    {
+      "source_path": "skills/browser-task/references/xiaohongshu/interact.md",
+      "sha256": "0ac3233ffd0920d7eefe9ee2d8590469aa6990b0dee335d4b780fef61c94ec1f",
+      "source_git_blob_sha": "415af3adfaf8c49d8d613186ae0cf34e5f331295",
+      "source_git_mode": "100644",
+      "bytes": 4881
+    },
+    {
+      "source_path": "skills/browser-task/references/xiaohongshu/publish.md",
+      "sha256": "709982c03ee1474e2abe32f326042c7a8821a8d54c7fb3c09a79622ae645b298",
+      "source_git_blob_sha": "0e40ca2573377294ee105f4e99e249e362cba082",
+      "source_git_mode": "100644",
+      "bytes": 5347
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

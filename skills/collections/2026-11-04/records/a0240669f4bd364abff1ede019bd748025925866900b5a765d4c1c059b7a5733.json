@@ -1,0 +1,93 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/pydicom/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/pydicom/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/pydicom/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:22:22.555606+00:00",
+  "source_git_blob_sha": "9d3ccc6c9f37a3be0af964d4d881c0ca8c493555",
+  "source_git_mode": "100644",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:18:57.574623+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "pydicom",
+  "description": "Python library for working with DICOM (Digital Imaging and Communications in Medicine) files. Use this skill when reading, writing, or modifying medical imaging data in DICOM format, extracting pixel data from medical images (CT, MRI, X-ray, ultrasound), anonymizing DICOM files, working with DICOM metadata and tags, converting DICOM images to other formats, handling compressed DICOM data, or processing medical imaging datasets. Applies to tasks involving medical image analysis, PACS systems, radiology workflows, and healthcare imaging applications.",
+  "sha256": "5ee0e26c037b15015e4dcbe40613d890ff71a9e0d2b800002a801d8baa941d07",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/pydicom/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/pydicom/references/common_tags.md",
+      "sha256": "47e0fc049e5f7822f3c50ce119cf41129bca5e7b1dd2cfab664ebdfb361aca29",
+      "source_git_blob_sha": "14dce35b44bcbe488feac31a37cf8bcd66d5aae0",
+      "source_git_mode": "100644",
+      "bytes": 10246
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pydicom/references/transfer_syntaxes.md",
+      "sha256": "a9b004771a1306a4c9686af1a87c0f431acf10e7a98836e013c2de935df04d06",
+      "source_git_blob_sha": "8d98116bd2f0801adeb626b3a0b7b13535be48cc",
+      "source_git_mode": "100644",
+      "bytes": 9627
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pydicom/scripts/anonymize_dicom.py",
+      "sha256": "db15a3249d36f81815b1d2b0dca365e7005457b03825a9ff0e32856ce5a8222a",
+      "source_git_blob_sha": "309cee356dfd508ede55fcea862fa74f12a770c4",
+      "source_git_mode": "100755",
+      "bytes": 5254
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pydicom/scripts/dicom_to_image.py",
+      "sha256": "653aa63c84a71d01151e62f8857d84eb925529272274481e151c1538b74fa0d2",
+      "source_git_blob_sha": "2ffefd322ea18c4297a3479bebbc5241bbcb1dc9",
+      "source_git_mode": "100755",
+      "bytes": 6101
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pydicom/scripts/extract_metadata.py",
+      "sha256": "78e22bb7863f61ab29b8a74e22a95012fd1ea020e83ea49a6e40f970958cfc55",
+      "source_git_blob_sha": "2205178a50055a39b90a36df4275e5f5d668a68b",
+      "source_git_mode": "100755",
+      "bytes": 5686
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

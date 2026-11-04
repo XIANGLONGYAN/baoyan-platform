@@ -1,0 +1,61 @@
+{
+  "id": "oaustegard/claude-skills@4884ed18fd6fdea32a1805c42ef7b0619d133634:plugins/knowledge-and-memory/skills/bm25/SKILL.md",
+  "repository": "oaustegard/claude-skills",
+  "source_url": "https://github.com/oaustegard/claude-skills/blob/4884ed18fd6fdea32a1805c42ef7b0619d133634/plugins/knowledge-and-memory/skills/bm25/SKILL.md",
+  "source_path": "plugins/knowledge-and-memory/skills/bm25/SKILL.md",
+  "source_commit": "4884ed18fd6fdea32a1805c42ef7b0619d133634",
+  "retrieved_at": "2026-11-04T16:22:20.537984+00:00",
+  "source_git_blob_sha": "8a374de194dc1abb7446611f77ea19e9c6032959",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 158,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bm25",
+  "description": "Ranked content search over a text corpus you point it at, using BM25 (via xhluca/bm25s). Corpus-agnostic: cloned repos, project knowledge stores, uploaded files and archives, any local directory. In-memory BM25 index per invocation, with a session-local disk cache for repeat runs against the same corpus. Use for \"rank these documents\", \"search this corpus\", \"which files are most about X\", \"find content about Y\", or any multi-word concept query against a known body of text where grep would return everything or nothing. Needs a corpus on disk. Not for searching stored memories or prior-session decisions (remembering), not for a named symbol or a file's structure (tree-sitting), and not for a literal string you could grep.",
+  "sha256": "4199603c37d75f39927c8c8d75b7a2635d4ab3813f218a955c0f5aff80e5e710",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/oaustegard/claude-skills/4884ed18fd6f/plugins/knowledge-and-memory/skills/bm25/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/bm25/CHANGELOG.md",
+      "sha256": "00c00da0369769503554ea428a6d81c3c73ea10258aafb3d7677980411aed7de",
+      "source_git_blob_sha": "9de14a8b3109fe39056880dd466aa9edba4851b0",
+      "source_git_mode": "100644",
+      "bytes": 2604
+    },
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/bm25/README.md",
+      "sha256": "ce78f5d361847fafa420725cf65aa1b33794f7d7011cc1ada67b7b1b015a026d",
+      "source_git_blob_sha": "cc373f37730ec2266804f198efbe76bdf413f56f",
+      "source_git_mode": "100644",
+      "bytes": 1377
+    },
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/bm25/scripts/bm25.py",
+      "sha256": "b07960991445421f8799c09c8dc8210032b3946e9f78f6568ee6269c6dd088ff",
+      "source_git_blob_sha": "af5cf3628dce62c41917991ad16d181991095dd6",
+      "source_git_mode": "100644",
+      "bytes": 14359
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-experimentation/model-eval-error-analysis/SKILL.md",
   "source_path": "skills/research-experimentation/model-eval-error-analysis/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:06.933264+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.207934+00:00",
+  "source_git_blob_sha": "11fd0ca4c27debe183e7911bc1a3357e48b9642a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,13 +20,17 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:06.933264+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "model-eval-error-analysis",
-  "description": "Evaluate a model rigorously and inspect where it fails. Use after training, during comparison to baselines, for LLM/system evaluations, noisy or suspiciously clean results, or whenever benchmark numbers alone are insufficient and the user needs slices, failure categories, and explanations.",
+  "description": "Evaluate a model rigorously and inspect where it fails. Use after training, during comparison to baselines",
   "sha256": "e2ab1149fc8b016b89732c4bed81c41069108dec5462823cfc9bb329c7ba40b9",
   "candidate_categories": [
-    "information",
-    "research",
     "decision"
   ],
   "relevance_review": "preliminary_task_mapping",
@@ -32,5 +39,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

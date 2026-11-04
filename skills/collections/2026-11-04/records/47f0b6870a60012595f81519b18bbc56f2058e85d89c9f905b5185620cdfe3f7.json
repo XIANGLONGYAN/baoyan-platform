@@ -1,0 +1,64 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-proteinmpnn/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-proteinmpnn/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-proteinmpnn/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:22:42.703829+00:00",
+  "source_git_blob_sha": "62b4b1c9e8c09d22706f71c393967f32dcd016ff",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-proteinmpnn",
+  "description": "Design protein sequences for a fixed backbone with ProteinMPNN (Dauparas 2022) — message-passing inverse folding that outputs sequences predicted to fold to a given structure, with fixed positions, tied/symmetric chains, amino-acid bias, and a soluble-model variant. Use when inverse-folding a backbone PDB into sequences, redesigning selected positions, imposing symmetry across chains, or generating the sequence step of a design→fold→score loop. For pocket/interface design WITH a bound ligand, metal, or nucleic acid prefer alterlab-ligandmpnn; to GENERATE a new backbone prefer alterlab-rfdiffusion; to refold and validate a design prefer alterlab-alphafold; for generative multimodal design prefer alterlab-esm. Part of the AlterLab Academic Skills suite.",
+  "sha256": "1cccced767653f8131fbc0f2b505edf61810419f5fdbe9cdba548e9ec720ce3c",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-proteinmpnn/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-proteinmpnn/evals/evals.json",
+      "sha256": "9680dfd637d9b69d8f8082e4a0ba6eb85498e4dc67f1c07807279406d33d9bb3",
+      "source_git_blob_sha": "af25bc8d8b72e977c16381db615e78478bb19152",
+      "source_git_mode": "100644",
+      "bytes": 3102
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-proteinmpnn/evals/fixtures/backbone.pdb",
+      "sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+      "source_git_blob_sha": "ac5211c1ac3e8e123b1bd0dc0b86b7830d54032d",
+      "source_git_mode": "100644",
+      "bytes": 78570
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-proteinmpnn/evals/fixtures/enzyme.pdb",
+      "sha256": "28e95e819d4e0fc48acdf44209e37ba06f5c9d5d93d9950d67a760b32964326e",
+      "source_git_blob_sha": "05d808e629c5a6d57c6f9e7e139f7f6027a69d86",
+      "source_git_mode": "100644",
+      "bytes": 145962
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-proteinmpnn/references/proteinmpnn_usage.md",
+      "sha256": "623d9cacce7a96cd23d30e51ca9a6e841bd23f8a6e2b6968edb34b230a3cd21a",
+      "source_git_blob_sha": "dcdb21a45751a9611bb1e391f9fc0a140d9c8429",
+      "source_git_mode": "100644",
+      "bytes": 3031
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

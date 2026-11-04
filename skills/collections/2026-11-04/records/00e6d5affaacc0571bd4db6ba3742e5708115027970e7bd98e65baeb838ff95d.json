@@ -1,0 +1,55 @@
+{
+  "id": "PostHog/skills@dea686f51fe07d8ea14bf2f6d95292558994f442:skills/omnibus/configuring-experiment-analytics/SKILL.md",
+  "repository": "PostHog/skills",
+  "source_url": "https://github.com/PostHog/skills/blob/dea686f51fe07d8ea14bf2f6d95292558994f442/skills/omnibus/configuring-experiment-analytics/SKILL.md",
+  "source_path": "skills/omnibus/configuring-experiment-analytics/SKILL.md",
+  "source_commit": "dea686f51fe07d8ea14bf2f6d95292558994f442",
+  "retrieved_at": "2026-11-04T16:41:41.649684+00:00",
+  "source_git_blob_sha": "1a28030637d84a2ec950542fee64d7310a7cbc39",
+  "source_git_mode": "100644",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/omnibus/configuring-experiment-analytics/references/metric-configuration.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "configuring-experiment-analytics",
+  "description": "Configures the analytics side of a PostHog experiment — exposure criteria (server-resolved default exposure event vs custom exposure events), primary and secondary metrics, the supported metric types (count, sum, ratio with `math` and `math_property`, retention with `retention_window_start` and `start_handling`), multivariate user handling (\"Exclude from analysis\" vs \"Use first seen variant\"), and how to read results once the experiment is live. Use when the user adds or edits a primary or secondary metric (e.g. \"add a secondary metric tracking 'downloaded_file' per user\"), sets up a ratio metric (e.g. \"revenue from purchase_completed / pageviews\"), sets up a retention metric (e.g. \"$pageview → uploaded_file, 7-day window\"), configures custom exposure (e.g. \"only count users who hit /checkout\"), changes multivariate handling, or asks \"who is in the analysis?\", \"how do I measure impact?\", \"is this winning?\", \"what's the confidence level?\", or \"should I ship?\".",
+  "sha256": "e4876c45b42dbd737d4f13541ddc6aed950a87113fc982607ee1c24aea41a60b",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/skills/dea686f51fe0/skills/omnibus/configuring-experiment-analytics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/omnibus/configuring-experiment-analytics/references/interpreting-results.md",
+      "sha256": "13101592e7167e99226d7102bc71e0dc545929c5a74a15808770f79ca7fd8c71",
+      "source_git_blob_sha": "1682b514bae0bc3f3cdf632c725cc78983cbc814",
+      "source_git_mode": "100644",
+      "bytes": 2223
+    },
+    {
+      "source_path": "skills/omnibus/configuring-experiment-analytics/references/metric-templates.md",
+      "sha256": "3105ff84dafd5c4c281c1b03fdcd830c441c5f159179e04674803761297e7d7b",
+      "source_git_blob_sha": "6b8f326528fcb550e0f90a8897b42342af4e45e9",
+      "source_git_mode": "100644",
+      "bytes": 7973
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

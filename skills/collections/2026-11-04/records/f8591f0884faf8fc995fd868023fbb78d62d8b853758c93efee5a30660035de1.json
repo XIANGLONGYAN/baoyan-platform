@@ -1,0 +1,45 @@
+{
+  "id": "Hylouis233/workbuddy-skills@477988705e392f08eb9356efaf021744bac7384e:catalog/corporate-cn-review/SKILL.md",
+  "repository": "Hylouis233/workbuddy-skills",
+  "source_url": "https://github.com/Hylouis233/workbuddy-skills/blob/477988705e392f08eb9356efaf021744bac7384e/catalog/corporate-cn-review/SKILL.md",
+  "source_path": "catalog/corporate-cn-review/SKILL.md",
+  "source_commit": "477988705e392f08eb9356efaf021744bac7384e",
+  "retrieved_at": "2026-11-04T18:32:46.331250+00:00",
+  "source_git_blob_sha": "205239fb5a30eb54b28662388f5f9b327913335b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "review",
+  "description": "公司治理统一入口。触发场景：用户提出章程、股东协议、决议或注册资本 相关的审查与合规请求时——同义场景词包括「审章程」「公司章程审查」 「章程修正案」「股东协议」「合资合同」「增资协议」「SHA」「对赌回购」 「一致行动」「董事会决议」「股东会决议」「决议效力」「表决程序」 「注册资本」「实缴认缴」「减资增资」「抽逃出资」「催缴出资」。用户 给出文件路径、粘贴文本或口头描述场景均可。本技能是路由器：先做执业 画像检查，再按场景 CLAUDE.md 的 B2 路由表识别任务类型并征得用户确认， 随后加载对应专项技能（company-charter-review、shareholder-agreement-review、 board-resolution、capital-contribution）执行，输出统一格式的审查 memo。 逐条深度审查由被路由的技能完成，本技能不直接产出审查意见，不持实体 立场。",
+  "sha256": "bffa63b3043c9838af7041cd5cb44b43f4a8045b9b66e22c427a2e5f7a5ba224",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Hylouis233/workbuddy-skills/477988705e39/catalog/corporate-cn-review/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "catalog/corporate-cn-review/references/plugin-context.md",
+      "sha256": "7f47d96a7679f30bdbf8f83081d7143b32de838f32eca5639e8ab8656900cf8b",
+      "source_git_blob_sha": "2ddc52ebefc004dddebc975b159dab5fb23d92a1",
+      "source_git_mode": "100644",
+      "bytes": 13829
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

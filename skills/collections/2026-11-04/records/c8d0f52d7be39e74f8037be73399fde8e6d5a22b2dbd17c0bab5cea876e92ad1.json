@@ -1,0 +1,50 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/scvelo/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/scvelo/SKILL.md",
+  "source_path": "skills/scvelo/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:51:14.438738+00:00",
+  "source_git_blob_sha": "c9c905d10529ff69fb547a0302c00cb16453e140",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scvelo",
+  "description": "Performs RNA velocity analysis with scVelo from spliced and unspliced single-cell RNA counts. Fits deterministic or dynamical models, examines gene phase portraits, builds velocity graphs, estimates relative latent time, and ranks velocity-associated genes. Use for directional trajectory hypotheses and kinetic-model diagnostics alongside Scanpy; velocity alone does not establish cell fate or causal drivers.",
+  "sha256": "c43258bccdbaa5772fd1aeac8d12d6107dd9c9b19c6a3a81fde7d421c0d2609e",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "BSD-3-Clause",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "BSD-3-Clause",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/scvelo/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scvelo/references/velocity_models.md",
+      "sha256": "1a519d24393f83941ce6d22162f27c938091abf637a455c8d396c08f0e15fc90",
+      "source_git_blob_sha": "7cabf2ff8d023b4b11cf24fbf601382723615a39",
+      "source_git_mode": "100644",
+      "bytes": 9438
+    },
+    {
+      "source_path": "skills/scvelo/scripts/rna_velocity_workflow.py",
+      "sha256": "8b091713730e4132086e748ba9334f6c356ac59e799057c497a5c7762bb9fa11",
+      "source_git_blob_sha": "283e64104b21bee645ef13baa56aa1f655768576",
+      "source_git_mode": "100644",
+      "bytes": 13207
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

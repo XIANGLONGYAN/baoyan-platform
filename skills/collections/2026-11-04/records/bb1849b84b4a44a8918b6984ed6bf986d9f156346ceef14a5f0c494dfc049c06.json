@@ -4,7 +4,10 @@
   "source_url": "https://github.com/sickn33/agentic-awesome-skills/blob/48de968b4615c294de601f72268aa7be88dde863/plugins/agentic-awesome-skills-claude/skills/cold-email/SKILL.md",
   "source_path": "plugins/agentic-awesome-skills-claude/skills/cold-email/SKILL.md",
   "source_commit": "48de968b4615c294de601f72268aa7be88dde863",
-  "retrieved_at": "2026-11-04T14:12:26.192169+00:00",
+  "retrieved_at": "2026-11-04T15:27:31.411806+00:00",
+  "source_git_blob_sha": "cbabf0ecaa70c0925d3a610d2b7e8833649051f5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 49132,
   "discovery_origins": [
     "skills.sh:initial:decision:decision making",
@@ -18,14 +21,15 @@
     "skills.sh:initial:profile:personal knowledge"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "plugins/agentic-awesome-skills-claude/skills/cold-email/references/follow-up-sequences.md",
-      "reason": "source_curl_exit_35"
+      "retrieved_at": "2026-11-04T14:12:26.192169+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "cold-email",
   "description": "Write B2B cold emails and follow-up sequences that earn replies. Use when creating outbound prospecting emails, SDR outreach, personalized opening lines, subject lines, CTAs, and multi-touch follow-up sequences.",
   "sha256": "4f863f4942e0664faad02ae85ff97543d86ea6719b134ab49836a848c36ef541",
@@ -42,23 +46,48 @@
   "resource_files": [
     {
       "source_path": "plugins/agentic-awesome-skills-claude/skills/cold-email/evals/evals.json",
-      "sha256": "3a91c58f73c8cec9db3c9051c7cc3dfe761e98c35227dc5ad1976ef6975b825f"
+      "sha256": "3a91c58f73c8cec9db3c9051c7cc3dfe761e98c35227dc5ad1976ef6975b825f",
+      "source_git_blob_sha": "e1f33a7bcb38ebe84c86d3fc11f7c9be91621dcd",
+      "source_git_mode": "100644",
+      "bytes": 7309
     },
     {
       "source_path": "plugins/agentic-awesome-skills-claude/skills/cold-email/references/benchmarks.md",
-      "sha256": "ad41fa2a92cb01749653997994f474930d7d46ed1acb9668d1e6a639943b5fde"
+      "sha256": "ad41fa2a92cb01749653997994f474930d7d46ed1acb9668d1e6a639943b5fde",
+      "source_git_blob_sha": "c2cee84a81e0c97a281222bfad013ae9e3689639",
+      "source_git_mode": "100644",
+      "bytes": 6302
+    },
+    {
+      "source_path": "plugins/agentic-awesome-skills-claude/skills/cold-email/references/follow-up-sequences.md",
+      "sha256": "90d3b6259130545cab70e15c81c6e333bc34ebfb17ec8f653d636df02424d57b",
+      "source_git_blob_sha": "79f3e4a355163970aced249c509dad5377e25849",
+      "source_git_mode": "100644",
+      "bytes": 4292
     },
     {
       "source_path": "plugins/agentic-awesome-skills-claude/skills/cold-email/references/frameworks.md",
-      "sha256": "c15f35d678729cacab6eb8b58f1161d87112e3c8b5f7c699d16f0d26b8c805cf"
+      "sha256": "c15f35d678729cacab6eb8b58f1161d87112e3c8b5f7c699d16f0d26b8c805cf",
+      "source_git_blob_sha": "0ff0370f06de9f15fb9a1478259c6b0bd5fcf133",
+      "source_git_mode": "100644",
+      "bytes": 5577
     },
     {
       "source_path": "plugins/agentic-awesome-skills-claude/skills/cold-email/references/personalization.md",
-      "sha256": "e33801fe6e0a56734c095b8b710e9a44d66ec785fe027ab03ca62f381cfe7b40"
+      "sha256": "e33801fe6e0a56734c095b8b710e9a44d66ec785fe027ab03ca62f381cfe7b40",
+      "source_git_blob_sha": "14ce7f4ab8ca6931ae127e2e2784b9793f777839",
+      "source_git_mode": "100644",
+      "bytes": 4933
     },
     {
       "source_path": "plugins/agentic-awesome-skills-claude/skills/cold-email/references/subject-lines.md",
-      "sha256": "8c8717b8882652832921dbaa86b2fc98c5eec291885b0aaa0621bdd5ef5609d1"
+      "sha256": "8c8717b8882652832921dbaa86b2fc98c5eec291885b0aaa0621bdd5ef5609d1",
+      "source_git_blob_sha": "047f33402331aeb8a1483c9d0f5ab5f3eea89166",
+      "source_git_mode": "100644",
+      "bytes": 3440
     }
-  ]
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

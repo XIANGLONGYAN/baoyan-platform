@@ -1,0 +1,74 @@
+{
+  "id": "forcedotcom/sf-skills@a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e:skills/experience-search-coordinate/SKILL.md",
+  "repository": "forcedotcom/sf-skills",
+  "source_url": "https://github.com/forcedotcom/sf-skills/blob/a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e/skills/experience-search-coordinate/SKILL.md",
+  "source_path": "skills/experience-search-coordinate/SKILL.md",
+  "source_commit": "a8a18ce1e4ba12e69b4073eab98ce31bfbd8271e",
+  "retrieved_at": "2026-11-04T16:14:47.903943+00:00",
+  "source_git_blob_sha": "5848c1bfad04d14efece1de918d44059f2e56dcc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1141,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experience-search-coordinate",
+  "description": "Searches for and retrieves existing content and media (articles, blogs, news, FAQs, events, products, images, logos, icons, photos, graphics, banners, hero images, audio clips, videos, documents) from Salesforce CMS or other connected sources. Use this skill ANY TIME a user says \\\"find\\\", \\\"search\\\", \\\"get\\\", \\\"fetch\\\", \\\"retrieve\\\", \\\"look up\\\", \\\"locate\\\", \\\"show me\\\", \\\"list\\\", or \\\"I need\\\" followed by content or media words like \\\"blog\\\", \\\"article\\\", \\\"news\\\", \\\"FAQ\\\", \\\"event\\\", \\\"product page\\\", \\\"image\\\", \\\"logo\\\", \\\"icon\\\", \\\"photo\\\", \\\"banner\\\", \\\"audio\\\", \\\"video\\\", \\\"document\\\". Also use for requests that mix both, like \\\"reuse existing assets\\\" for a page. Routes each intent to the correct sub-workflow — structured content search or media search — and can run both in the same request. Does not apply when the request is to generate NEW content or images from scratch, define content type schemas, or apply brand guidelines.",
+  "sha256": "4f44338929f664244410ac6eb005eff6cc7ad4c84ab8af06024127222f6027cf",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/forcedotcom/sf-skills/a8a18ce1e4ba/skills/experience-search-coordinate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experience-search-coordinate/assets/search-payload-template.json",
+      "sha256": "f54ceea626374c727eddec88722f8424d62a43e43dd449c28023138e7051cbba",
+      "source_git_blob_sha": "b5bf43773516fdecea9d0120700969bc1362c5ef",
+      "source_git_mode": "100644",
+      "bytes": 1176
+    },
+    {
+      "source_path": "skills/experience-search-coordinate/references/content-route.md",
+      "sha256": "7e1c9ae2e530b0af2479372b815c73d8acf9c8e4e99a9843ba9ef555ff273f54",
+      "source_git_blob_sha": "3bfff725d495a894e359c72b9c73b2e0afe77416",
+      "source_git_mode": "100644",
+      "bytes": 30144
+    },
+    {
+      "source_path": "skills/experience-search-coordinate/references/content-type-discovery.md",
+      "sha256": "497b4cc20c09ac0b8b57a9154e255b177d07175072f5c50f0282734c14af6a95",
+      "source_git_blob_sha": "1f284b44a4f676c95021474351d65583a29280a5",
+      "source_git_mode": "100644",
+      "bytes": 4632
+    },
+    {
+      "source_path": "skills/experience-search-coordinate/references/media-route.md",
+      "sha256": "9744062dfc3ddb011dd2eb47dc88ae2cde22d546e02df4ef120fe2730e7fdd7a",
+      "source_git_blob_sha": "21b5dd3e7d525b607e415cec5ff7ff7c7d1ba5a1",
+      "source_git_mode": "100644",
+      "bytes": 19158
+    },
+    {
+      "source_path": "skills/experience-search-coordinate/references/scope-resolution.md",
+      "sha256": "32ea56fc911a3e64b56fd1e61446be089470f70778a265e47795acbd4014e864",
+      "source_git_blob_sha": "da65afca740d7b39cfe858c0b404ed78eb2f550a",
+      "source_git_mode": "100644",
+      "bytes": 2193
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "sgl-project/sglang@fd19cfb660f42bd3ceb6df7598bd343572e30d2c:.agents/skills/write-sglang-test/SKILL.md",
+  "repository": "sgl-project/sglang",
+  "source_url": "https://github.com/sgl-project/sglang/blob/fd19cfb660f42bd3ceb6df7598bd343572e30d2c/.agents/skills/write-sglang-test/SKILL.md",
+  "source_path": ".agents/skills/write-sglang-test/SKILL.md",
+  "source_commit": "fd19cfb660f42bd3ceb6df7598bd343572e30d2c",
+  "retrieved_at": "2026-11-04T16:41:03.155329+00:00",
+  "source_git_blob_sha": "bea107450cea07482892fa346eca894814c7df00",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 38453,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:outreach:professor outreach"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".agents/rules/unit-test-admission.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": ".agents/rules/unit-test-admission.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "write-sglang-test",
+  "description": "Guide for writing SGLang CI/UT tests. Covers CustomTestCase, CI registration, which tier (base, extra, nightly, weekly) and runner a test belongs to, server fixtures, model selection, mock testing, and test placement. Always read test/README.md for the full CI layout, how to run tests, and extra tips. Use when creating new tests, adding CI test cases, writing unit tests, moving a test between tiers, or when the user asks to add tests for SGLang features.",
+  "sha256": "4d2d0fcf8500798b122a12914d2ad859f2d0c9c179d89d8c88029a87e9d9ff67",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    ".agents/skills/ci-workflow-guide/SKILL.md",
+    ".agents/skills/kernel-organization/SKILL.md",
+    ".agents/skills/rerun-test/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/sgl-project/sglang/fd19cfb660f4/.agents/skills/write-sglang-test/SKILL.md",
+  "resource_files": [],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

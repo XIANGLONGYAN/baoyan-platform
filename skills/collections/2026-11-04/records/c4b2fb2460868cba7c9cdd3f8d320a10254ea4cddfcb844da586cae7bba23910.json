@@ -1,0 +1,199 @@
+{
+  "id": "HaonanAlex/MGMT-Paper-Skills@971d2f510dc849b3fbf55836f78f6f2847203a1f:mgmt-paper-diagrams/SKILL.md",
+  "repository": "HaonanAlex/MGMT-Paper-Skills",
+  "source_url": "https://github.com/HaonanAlex/MGMT-Paper-Skills/blob/971d2f510dc849b3fbf55836f78f6f2847203a1f/mgmt-paper-diagrams/SKILL.md",
+  "source_path": "mgmt-paper-diagrams/SKILL.md",
+  "source_commit": "971d2f510dc849b3fbf55836f78f6f2847203a1f",
+  "retrieved_at": "2026-11-04T18:32:56.800885+00:00",
+  "source_git_blob_sha": "c29f7923145c5948e473870019aa04085649a700",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 131,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mgmt-paper-diagrams",
+  "description": "研究流程图 / 因果 DAG / PRISMA 流程图 / 假设关系图 / 网络图（GraphML）自动生成 Skill。提供 Mermaid 语法速查 + Python (networkx/matplotlib) + LaTeX TikZ 三条路线的模板。覆盖 5 类常用研究图：研究流程、理论框架、PRISMA 系统综述、DiD 实验设计、合作/引用网络。当用户绘制论文流程图、设计因果识别策略可视化、或导出 Gephi/Cytoscape 兼容文件时调用本 Skill。",
+  "sha256": "b5517f4b4d00cea96d7ea7299bb48124bf6e041d28cfbd976cf946a4584cf513",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "mgmt-paper-diagrams/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/HaonanAlex/MGMT-Paper-Skills/971d2f510dc8/mgmt-paper-diagrams/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "mgmt-paper-diagrams/.gitignore",
+      "sha256": "24e594e6d0c8ca6d0494e8c01c83e955b98adb0bace704c21221687b781579ff",
+      "source_git_blob_sha": "52f5566b24318e7eaecf77fbc2e023bfa2b2385a",
+      "source_git_mode": "100644",
+      "bytes": 75
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/LICENSE",
+      "sha256": "ac96eaa6a698d26b11617fa4fe733e5f5be064ec7dc850058e6d7ec4a6e5ced4",
+      "source_git_blob_sha": "007376f7bffaffc7c3f915e7e702c3e9708289be",
+      "source_git_mode": "100644",
+      "bytes": 11328
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/NOTICE",
+      "sha256": "0ceb19577f0386558b24cfb8edda1472664e53dee60508a44ad941477862cb78",
+      "source_git_blob_sha": "a26abbcb957003f48047e799d13017aecb123e70",
+      "source_git_mode": "100644",
+      "bytes": 596
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/README.md",
+      "sha256": "08355d30ce96402390f91bb52f846dda86b54e3d0800148a9decd6a8a26b3a75",
+      "source_git_blob_sha": "d613d0b75d6192a8ba55716312cc1d497c1f5b4d",
+      "source_git_mode": "100644",
+      "bytes": 888
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/references/causal-dag-rules.md",
+      "sha256": "3001ef5bc96962f239cf531b1a07b222aefe81675a85e9d4cd6d4f2f452b1949",
+      "source_git_blob_sha": "c216393ce18dec1d3cb12fd9f568b77aa7a3946e",
+      "source_git_mode": "100644",
+      "bytes": 3918
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/references/graphml-export.md",
+      "sha256": "4b923bbda45fddeb579ff107de997887c6a5e2a65ca18407c7b24de8c8e3929f",
+      "source_git_blob_sha": "c1a3c7fd85444306d4468463df8f40f7231f73d0",
+      "source_git_mode": "100644",
+      "bytes": 4453
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/references/hypothesis-tree.md",
+      "sha256": "839a147465a0e3033b19e402c9cbeea31b7faa4cd4a92cecf89d96e621fcb543",
+      "source_git_blob_sha": "df148bb48ad5fca1d10456e985f5b49ad3e94e6f",
+      "source_git_mode": "100644",
+      "bytes": 3626
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/references/mermaid-cheatsheet.md",
+      "sha256": "7c43a32ad54a265754a1f5a3b13454de617842ca13a1c2af62b9946375331429",
+      "source_git_blob_sha": "d9ba22c521facad62a655ef1ca6976fda80c0ea9",
+      "source_git_mode": "100644",
+      "bytes": 3945
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/references/prisma-2020.md",
+      "sha256": "d8bf4f5dcc27043ef17d56b972f3cc687449950ca1f3460c194462961f7a3c79",
+      "source_git_blob_sha": "00bd3bb81e62906c584c4c5c0eaf60315e5ea9bc",
+      "source_git_mode": "100644",
+      "bytes": 4143
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/templates/mermaid/did-design.mmd",
+      "sha256": "a1c9fb990f149f66fcae41c455acf52e6bfcf92dc1f93374b9093aad702ea891",
+      "source_git_blob_sha": "a3e18078f62e5dfdf5de0229783e981aead1fedf",
+      "source_git_mode": "100644",
+      "bytes": 1019
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/templates/mermaid/empirical-pipeline.mmd",
+      "sha256": "263952c7195c71abfcb08ae0cebad6f58028f908e95478ea702a45c36073ca0d",
+      "source_git_blob_sha": "4aa8265855eaef99b2723be782079128a086d6f8",
+      "source_git_mode": "100644",
+      "bytes": 1427
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/templates/mermaid/prisma-flow.mmd",
+      "sha256": "5f2537f35e64012d3d2e959db70108d4e180ee60521b1d1483dd5ebdc3473de0",
+      "source_git_blob_sha": "63df26220055e66c283bd1a9189617bf767b7553",
+      "source_git_mode": "100644",
+      "bytes": 1415
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/templates/mermaid/research-workflow.mmd",
+      "sha256": "24a4275e098117f040d3060d06d436a835e21a742cfc4e44c058f1e2145594b6",
+      "source_git_blob_sha": "bdc217c3f0303883057d9fa74ffe74258cf3e418",
+      "source_git_mode": "100644",
+      "bytes": 1275
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/templates/mermaid/theoretical-framework.mmd",
+      "sha256": "f3039a8e679a4e70a1ef2ae4a89b31bb059a819f7b2f17ca84b3f7221a3a518a",
+      "source_git_blob_sha": "45f654786cd52394dd96b6afca5a2aa37c7a033d",
+      "source_git_mode": "100644",
+      "bytes": 786
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/templates/python/causal_dag_dagitty.py",
+      "sha256": "be40ea31ae9d165b5f87dfdcfcfc2870ce141a40400a33bd467fb5b4613353ad",
+      "source_git_blob_sha": "63a142bdf68719bf57580cb05250963f53a00fb3",
+      "source_git_mode": "100644",
+      "bytes": 2851
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/templates/python/graphml_export.py",
+      "sha256": "2eae164728eba26b8a0816aa91e9198d41e6c7b2c036c276f90da798ab579c2b",
+      "source_git_blob_sha": "33f5b907156ca4a338e1579790b112662b3f9da7",
+      "source_git_mode": "100644",
+      "bytes": 2932
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/templates/python/hypothesis_tree.py",
+      "sha256": "5547309dd357f1f1ed1e418c7fe3eef6c30ac06973a35c65bd46e34812254b17",
+      "source_git_blob_sha": "07ec41c0b3daa7852ff9b71ad366fd17b95ad1ea",
+      "source_git_mode": "100644",
+      "bytes": 2796
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/templates/python/prisma_flow_matplotlib.py",
+      "sha256": "e9f88cee3f48dd18eded26fb68850fffaf701dbf3266ab8e927d275ee3048043",
+      "source_git_blob_sha": "17e54eecaaf9c1ad747e0f2e289366fd4edb64dd",
+      "source_git_mode": "100644",
+      "bytes": 2949
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/templates/tikz/causal_dag.tex",
+      "sha256": "7ba28d45efce7786cda7f38df7bd1420ba5d4a1ef6859cec5f19ab4713030876",
+      "source_git_blob_sha": "6e574cdd0d62d255bf02d379f6558cbcace96311",
+      "source_git_mode": "100644",
+      "bytes": 2386
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/tests/test_mermaid_syntax.py",
+      "sha256": "647648ceff503f50027f72cf55e36ed27eacdc4d8811c0c21e5747013e159e2d",
+      "source_git_blob_sha": "4953e9a557ed6a3fc879b00ffbe135021042d32c",
+      "source_git_mode": "100644",
+      "bytes": 2229
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/tests/test_python_templates.py",
+      "sha256": "d1e898fd77e6ed5eccfa56ce4948b33f1231206f92129017744e5c98c4748583",
+      "source_git_blob_sha": "204dc3ec2f69553efa9a67cb4ed34927a45dea32",
+      "source_git_mode": "100644",
+      "bytes": 1696
+    },
+    {
+      "source_path": "mgmt-paper-diagrams/tests/test_skill_structure.py",
+      "sha256": "47d00c7d5ee14aefb7afe22e3cc0a59f9f1963800eedc4ca71de655e2db553cf",
+      "source_git_blob_sha": "73086f0ce373c99ce64074a976b4197a179cab57",
+      "source_git_mode": "100644",
+      "bytes": 3268
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

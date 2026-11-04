@@ -1,0 +1,67 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-pdb/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-pdb/SKILL.md",
+  "source_path": "skills/databases/alterlab-pdb/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:45:26.307878+00:00",
+  "source_git_blob_sha": "d588229a296d7df6c039bf2c8606e0b9d76f17fd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-pdb",
+  "description": "Access the RCSB Protein Data Bank (PDB) for EXPERIMENTALLY determined 3D structures (X-ray, cryo-EM, NMR) of proteins and nucleic acids — searching by text, sequence, or structure similarity and downloading coordinates in PDB/mmCIF format with metadata. Use when retrieving a structure by PDB ID, running sequence or structure similarity searches, or obtaining experimental coordinates for structural biology and drug discovery; for AI-PREDICTED structures of proteins lacking experimental data prefer alterlab-alphafold-db, and for protein sequences, annotations, or accession ID mapping prefer alterlab-uniprot instead. Part of the AlterLab Academic Skills suite.",
+  "sha256": "d06f2699356998a1bef26df1c4628c9ea5dacdd884cbab2f20e16eac87490418",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-pdb/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-pdb/evals/evals.json",
+      "sha256": "97d00b9875dd39aed82e7befebcc11999a695a528f8d3e8b0436f51388862b23",
+      "source_git_blob_sha": "344fbb1b331ffb2a7d805e71d9f8bd981eb23a1a",
+      "source_git_mode": "100644",
+      "bytes": 4675
+    },
+    {
+      "source_path": "skills/databases/alterlab-pdb/evals/fixtures/kras_gdomain.fasta",
+      "sha256": "4708194566aa3f1b0ad623f60340688702eb43f3f5cbdcc0991bcc442f04c439",
+      "source_git_blob_sha": "3cb7730ca62da275d91241e32c2e8df9e1a6cb01",
+      "source_git_mode": "100644",
+      "bytes": 261
+    },
+    {
+      "source_path": "skills/databases/alterlab-pdb/references/api_reference.md",
+      "sha256": "447bca6e4f3d1b14af5d6b3b3d232d431329491d99e28e37f23030eae26f9c7d",
+      "source_git_blob_sha": "1ffc401a7af25326731e287d2009214b4e592d53",
+      "source_git_mode": "100644",
+      "bytes": 15935
+    },
+    {
+      "source_path": "skills/databases/alterlab-pdb/scripts/query_pdb.py",
+      "sha256": "f97125f1984c94aaeb20ca862c0a5b81c83ee8acb0fa5b7000264ac45383d78b",
+      "source_git_blob_sha": "bc7e832f559c4062a87229c4eb5b7b7046903615",
+      "source_git_mode": "100644",
+      "bytes": 6527
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "criminology-acquisition-ledger/1.1",
+  "protocolVersion": "CRIM-30J-v1",
+  "reportType": "lawful_fulltext_acquisition_ledger",
+  "visibility": "private_working_evidence_do_not_publish",
+  "generatedAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__",
+  "journal": {
+    "journalCode": "__JOURNAL_CODE__",
+    "canonicalTitle": "__JOURNAL_TITLE__",
+    "journalLineageId": "__JOURNAL_LINEAGE_ID__",
+    "journalSegmentId": "__CONTINUOUS_JOURNAL_SEGMENT_ID__"
+  },
+  "scope": {
+    "completePublicationYears": [],
+    "targetCount": 30,
+    "mainTextRule": "先核验来源文件是否完整，再仅对论文正式正文进行分析编码。正文内的图表以及作为正文组成部分的内嵌附录可以纳入分析；题名与署名、摘要、关键词、作者简介、页眉页脚、所有页内脚注、尾注、参考文献及其他文后材料只用于完整性核验，不得作为分析依据。",
+    "supportingInformationPolicy": "main_text_only",
+    "separateSupportingInformationRule": "默认不获取、不分析单独托管的补充材料。若正文中的关键方法说明或核心主张依赖此类材料，应相应降低有关方法说明或主张的可核验状态。"
+  },
+  "selectionBinding": {
+    "selectionId": "__64_LOWERCASE_HEX__",
+    "selectionReportSha256": "__64_LOWERCASE_HEX__",
+    "selectorImplementationVersion": "__SELECTOR_VERSION__",
+    "selectedArticleIdsSha256": "__SHA256_OF_CANONICAL_ORDERED_ID_LIST__"
+  },
+  "rules": {
+    "lawfulOnly": true,
+    "noAccessControlBypass": true,
+    "abstractNeverCountsAsFullText": true,
+    "acceptedSourceClasses": [
+      "journal_or_publisher_official_fulltext",
+      "author_or_institutional_repository_copy",
+      "documented_open_repository_copy",
+      "current_authorized_subscription_copy"
+    ],
+    "rejectedSourceClasses": [
+      "search_snippet_or_abstract",
+      "incomplete_preview",
+      "credential_or_captcha_bypass",
+      "unverified_user_upload_or_document_resale_site",
+      "different_or_similarly_titled_article"
+    ],
+    "rawTextRedistributionAllowedByDefault": false
+  },
+  "summary": {
+    "acquired": 0,
+    "accessRestricted": 0,
+    "notFound": 0,
+    "invalidOrMismatched": 0,
+    "eligibleForFullTextCloseRead": 0
+  },
+  "items": [],
+  "itemTemplate": {
+    "ordinal": 0,
+    "articleId": "__CANONICAL_ARTICLE_ID__",
+    "selectionLayer": "__REPRESENTATIVE_OR_DIVERSITY__",
+    "status": "__ACQUIRED_OR_ACCESS_RESTRICTED_OR_NOT_FOUND_OR_INVALID_MISMATCH__",
+    "statusReason": "__FACTUAL_REASON__",
+    "checkedAt": "__ISO_8601_TIMESTAMP_WITH_TIMEZONE__",
+    "sourceChecks": [
+      {
+        "sourceClass": "__SOURCE_CLASS__",
+        "url": "__STABLE_URL__",
+        "httpOrBrowserOutcome": "__OBSERVED_OUTCOME__",
+        "fullTextOutcome": "__TRUE_FULLTEXT_OR_ABSTRACT_OR_PREVIEW_OR_LOGIN_OR_MISSING__",
+        "titleIdentityOutcome": "__MATCH_OR_MISMATCH_OR_NOT_TESTABLE__"
+      }
+    ],
+  "acquiredFile": {
+      "relativePrivatePath": null,
+      "format": null,
+      "bytes": null,
+      "sha256": null,
+      "pageCount": null,
+    "documentNonWhitespaceChars": null,
+    "bodyNonWhitespaceChars": null,
+    "articleBodySegmentationStatus": "not_tested",
+    "articleBodyStart": null,
+    "articleBodyEnd": null,
+    "conclusionStart": null,
+    "tailStart": null,
+      "titleMatchStatus": "not_tested",
+      "openingStatus": "not_tested",
+      "middleStatus": "not_tested",
+      "endingStatus": "not_tested",
+      "referencesOrTailStatus": "not_tested"
+    },
+    "accessBasis": "__ANONYMOUS_PUBLIC_OR_AUTHORIZED_SUBSCRIPTION_OR_NONE__",
+    "rightsStatus": "__RIGHTS_OBSERVATION__",
+    "rawTextRedistributionAllowed": false,
+    "supplementRequired": false,
+    "supplementStatus": "not_applicable",
+    "eligibleForFullTextCloseRead": false
+  },
+  "limitations": []
+}

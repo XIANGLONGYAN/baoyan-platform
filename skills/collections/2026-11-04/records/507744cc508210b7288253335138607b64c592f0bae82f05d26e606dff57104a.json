@@ -1,0 +1,67 @@
+{
+  "id": "infometa/workbuddyskills@cd40ba108b8eee5e164a3d0a89a03055f52dde71:experts/lazy-travel-planner/skills/itinerary-optimize/SKILL.md",
+  "repository": "infometa/workbuddyskills",
+  "source_url": "https://github.com/infometa/workbuddyskills/blob/cd40ba108b8eee5e164a3d0a89a03055f52dde71/experts/lazy-travel-planner/skills/itinerary-optimize/SKILL.md",
+  "source_path": "experts/lazy-travel-planner/skills/itinerary-optimize/SKILL.md",
+  "source_commit": "cd40ba108b8eee5e164a3d0a89a03055f52dde71",
+  "retrieved_at": "2026-11-04T16:34:30.331214+00:00",
+  "source_git_blob_sha": "f1569e7a9daf9ae7fcdd394a70e91c55f73042f5",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 416,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "itinerary-optimize",
+  "description": "⭐ 行程运筹核心壁垒 · 把 Top N POI 池转成\"地理顺路 + 体力分配 + 时间窗匹配\"的可执行行程。三步走：K-Means 地理聚类分天 → TSP 贪心+2-opt 排顺路 → 体力/营业/用时窗适配。这是通用 AI 完全做不好的事。",
+  "sha256": "720cbeb7d26ebd5b933c120c10d235982e42fa515aa2d2c82e5bb44eb9c78f87",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/infometa/workbuddyskills/cd40ba108b8e/experts/lazy-travel-planner/skills/itinerary-optimize/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "experts/lazy-travel-planner/skills/itinerary-optimize/scripts/balance_pace.py",
+      "sha256": "7aec2c351863d5e6ca52b8b5a88ecb94e0027c5bed1cc0792f03756b83976453",
+      "source_git_blob_sha": "13dcf7ecc49626631e4508a2121457ab53354f04",
+      "source_git_mode": "100644",
+      "bytes": 4260
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/itinerary-optimize/scripts/build_itinerary.py",
+      "sha256": "240131ccbc2d52f3f9a10e7323222cab2234c14c206892068f42ab76d5fc3b50",
+      "source_git_blob_sha": "7dd421c531e87b472e99d8bf89b510d5c559fb4b",
+      "source_git_mode": "100644",
+      "bytes": 5243
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/itinerary-optimize/scripts/geo_cluster.py",
+      "sha256": "64473def9dcc044019d1cf8105ccd2693671257bb011cbe615f9fd65aaee907b",
+      "source_git_blob_sha": "5450f8ebf8da2da08ef0a9ce963bc4e889db0442",
+      "source_git_mode": "100644",
+      "bytes": 3933
+    },
+    {
+      "source_path": "experts/lazy-travel-planner/skills/itinerary-optimize/scripts/optimize_route.py",
+      "sha256": "09c0cde32d46bf11b1e4418563a3b8244834f5cff4bcf37f7827f89a8594166b",
+      "source_git_blob_sha": "db78c49f425435474c665a4b81e845420b5bc663",
+      "source_git_mode": "100644",
+      "bytes": 3458
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

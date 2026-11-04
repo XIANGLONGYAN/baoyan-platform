@@ -1,0 +1,73 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:browsing-history/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/browsing-history/SKILL.md",
+  "source_path": "browsing-history/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:22:14.266178+00:00",
+  "source_git_blob_sha": "f1e18890f416dd11a5ce225517acd01e7f05b52d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "browsing-history",
+  "description": "Query browsing history from all synced devices (iPhone, Mac, iPad, desktop). Supports natural language queries for filtering by date, device, domain, and keywords. Uses LLM classification for content categories. Can output to stdout or save as markdown/JSON to Obsidian vault.",
+  "sha256": "ab3b631c858b0254d553852f05dec2b5e9b4f2aebab0a307e1be3afe0c55cd68",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/browsing-history/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "browsing-history/.claude-plugin/plugin.json",
+      "sha256": "d42323ad61a39d151a535adfb9a42eeb5ea98b5b15d5b3d18a1035136b555be1",
+      "source_git_blob_sha": "f40475685d59601729d58290e1426ec5b5e18861",
+      "source_git_mode": "100644",
+      "bytes": 298
+    },
+    {
+      "source_path": "browsing-history/README.md",
+      "sha256": "83f1089676c5e6ee6917e3d9bd49beffe95c26b79c395dbcc224c926eacb7f07",
+      "source_git_blob_sha": "21a8e251fcc0bf2c09af6172fb2027ea12adf3ca",
+      "source_git_mode": "100644",
+      "bytes": 3707
+    },
+    {
+      "source_path": "browsing-history/browsing_query.py",
+      "sha256": "5e983965096fe6e40a8de625ffb3ca1e3e15d3e5010924121e7371ce72e84b59",
+      "source_git_blob_sha": "942dc0d8fa84cf3b276f5a3d0e59268593c3b295",
+      "source_git_mode": "100755",
+      "bytes": 15493
+    },
+    {
+      "source_path": "browsing-history/scripts/init_db.py",
+      "sha256": "421113ce41c06be5751fbd45b05d6cf6f209b575dca0672381bb28a9fa6c8e86",
+      "source_git_blob_sha": "9c5fd34b742c71b18b360ed988340bb99bcf3e81",
+      "source_git_mode": "100755",
+      "bytes": 1533
+    },
+    {
+      "source_path": "browsing-history/scripts/sync_chrome_history.py",
+      "sha256": "b78b66055a439d6872ecfa2b66fe3045aad846796ed474336e8c83d429e65eca",
+      "source_git_blob_sha": "4794258de95949bc165924111f9d9ae0d51187de",
+      "source_git_mode": "100755",
+      "bytes": 5035
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

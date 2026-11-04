@@ -1,0 +1,79 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/anygen-slide-generator/skill.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/anygen-slide-generator/skill.md",
+  "source_path": "skills/anygen-slide-generator/skill.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:28:05.324288+00:00",
+  "source_git_blob_sha": "ee70ae9508e6a64b409d33d6db5dc37d76d9645a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "anygen-slide",
+  "description": "Generate an editable PowerPoint (PPTX)/Slide deck from a prompt with AnyGen. Choose styles, page count, ratio, and auto-download the PPTX file. Triggers: make PPT, create slides, slide deck, presentation, quarterly review deck.",
+  "sha256": "8670f520899a723aa3971a4d481bd9db4c11b99d7f1c29d08feedd40100e59f5",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/case-variants/ad02c55b79868268ada8/4430a58681e69e0437a6/skill.md",
+  "resource_files": [
+    {
+      "source_path": "skills/anygen-slide-generator/_meta.json",
+      "sha256": "bf3f9672f4c6fdcd80f1b26ba47d806b016eda88ef8b57482b873180cc00c519",
+      "source_git_blob_sha": "90ac13fe134963cccb5061950d513d872ec2ac9c",
+      "source_git_mode": "100644",
+      "bytes": 650
+    },
+    {
+      "source_path": "skills/anygen-slide-generator/scripts/anygen.py",
+      "sha256": "4b27b044c88baad733b154d37876a5770fcd8d2b46c878b04e2674113b7f179d",
+      "source_git_blob_sha": "d621aaa537b24c687bdf66bd5e1d0a98435561e4",
+      "source_git_mode": "100644",
+      "bytes": 36656
+    },
+    {
+      "source_path": "skills/anygen-slide-generator/scripts/auth.py",
+      "sha256": "f3c6e7a70e32e953f13b53a25ce9de65897a4d74e05edf75114fbc5a2e12f4dd",
+      "source_git_blob_sha": "4b7350af2f51738251a119d48751d3cfdce56839",
+      "source_git_mode": "100644",
+      "bytes": 1000
+    },
+    {
+      "source_path": "skills/anygen-slide-generator/scripts/fileutil.py",
+      "sha256": "f95882ecaaa9ab55b92052f7010f12a0a43f3ccbe4efc42cc1a4a95d89d54d42",
+      "source_git_blob_sha": "8c9ab68f150e665f7928d04545cccc06b383f327",
+      "source_git_mode": "100644",
+      "bytes": 2179
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded.",
+  "source_root": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/",
+  "source_archive": "skills/collections/2026-11-04/case-variants/ad02c55b79868268ada8/case-sensitive-paths.zip",
+  "archive_member": "skills/anygen-slide-generator/skill.md",
+  "storage_note": "case-preserving supplement; original source bytes unchanged",
+  "source_layout_note": "Case-colliding references have separate physical paths and a ZIP supplement retaining original names."
+}

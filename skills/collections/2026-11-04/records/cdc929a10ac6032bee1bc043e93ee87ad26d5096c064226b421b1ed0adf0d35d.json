@@ -1,0 +1,45 @@
+{
+  "id": "TriliumNext/Trilium@cc50d177917f0f0acebd476ef01ffe6719220768:.claude/skills/working-with-translations/SKILL.md",
+  "repository": "TriliumNext/Trilium",
+  "source_url": "https://github.com/TriliumNext/Trilium/blob/cc50d177917f0f0acebd476ef01ffe6719220768/.claude/skills/working-with-translations/SKILL.md",
+  "source_path": ".claude/skills/working-with-translations/SKILL.md",
+  "source_commit": "cc50d177917f0f0acebd476ef01ffe6719220768",
+  "retrieved_at": "2026-11-04T16:29:43.073960+00:00",
+  "source_git_blob_sha": "12e930105d11591825a4f0f25239b934d4dc66cd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 38699,
+  "discovery_origins": [
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "working-with-translations",
+  "description": "Use when adding, finding, changing, reading or auditing a UI string in Trilium — \"is there already a key for X?\", \"add a translation key\", \"what does <key> say?\", \"what does this button say in German?\", \"has this string been translated yet?\", \"which catalogue does this go in?\", \"any unused or misspelled keys?\". Covers the three English catalogues (client / entry / server) and the routing rule that decides which one a key belongs to, and includes i18n.mjs to look a key up across all 39 locales, so neither the 226 KB catalogue nor a locale file ever has to be read or hand-edited. Writes English only. For deliberately filling in a lagging locale (Romanian is behind, bring a locale to 100%), use the translating-locales skill instead.",
+  "sha256": "54d2dd7bd23e8ad66ea177aefa45875c438efa4da1aa4df4660beeab7f1aa073",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "AGPL-3.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TriliumNext/Trilium/cc50d177917f/.claude/skills/working-with-translations/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/skills/working-with-translations/i18n.mjs",
+      "sha256": "f822436b453be7c9ed84959f5205260d7936cc74ffa8016f6a2241648d63a1ce",
+      "source_git_blob_sha": "1b59171e06d6e44a579a28bede4ab25274e7c6e5",
+      "source_git_mode": "100644",
+      "bytes": 19304
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

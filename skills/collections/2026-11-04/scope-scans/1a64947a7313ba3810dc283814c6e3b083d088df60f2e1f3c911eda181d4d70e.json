@@ -1,0 +1,1153 @@
+{
+  "repository": "glebis/claude-skills",
+  "commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "items": [
+    {
+      "source_path": "agency-docs-updater/SKILL.md",
+      "name": "agency-docs-updater",
+      "candidate_categories": [],
+      "description_excerpt": "End-to-end pipeline for publishing Claude Code lab meetings. Accepts optional args: date (YYYYMMDD, \"yesterday\", \"today\") and",
+      "sha256": "52adff8e859b45bb5299f3b0a3bb96339afbf9ba0e767a516c9465dd749a670e",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "agency-meetup-publish/SKILL.md",
+      "name": "agency-meetup-publish",
+      "candidate_categories": [],
+      "description_excerpt": "End-to-end pipeline for publishing AGENCY Community meetup recordings to YouTube. Downloads Zoom recording, adds intro/outro",
+      "sha256": "ebdde25fb4fe640420121479736cd38e3b68070d1b8f27476e8cb65b559eb418",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "agency-socials/SKILL.md",
+      "name": "agency-socials",
+      "candidate_categories": [],
+      "description_excerpt": "Generate social media covers and assets for AGENCY Community events, meetups, and YouTube recordings. Use when",
+      "sha256": "8f6f438447f263df78d23b4bf001cb3c22abf207d8ee81420a1d09ee1c7f2068",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "agent-cli/SKILL.md",
+      "name": "agent-cli",
+      "candidate_categories": [],
+      "description_excerpt": "Add agent-friendly --json NDJSON output to Python CLI scripts, or scaffold a complete cli_utils package",
+      "sha256": "eb05624f1e4f93a9054eaa6a6d0f78c8ae56749331fa8ad603e94df0a936f8f7",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "agent-roundtable/SKILL.md",
+      "name": "agent-roundtable",
+      "candidate_categories": [],
+      "description_excerpt": "Run a multi-agent audit of a feature, PR/diff, or task spec in which Codex, Command",
+      "sha256": "15ee879bca44afd7260650f099784695fc837fc87ba2813273ec0b67521e6bb4",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "app-release/SKILL.md",
+      "name": "app-release",
+      "candidate_categories": [],
+      "description_excerpt": "End-to-end pipeline for releasing an iOS / watchOS app to TestFlight and the App Store. Use when",
+      "sha256": "b810c457ebe9f3d3866046165cc469311553bd76c90fefb881cb72aa01d96db9",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "background-agents/SKILL.md",
+      "name": "background-agents",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "Configure and run background agents with reusable profiles for agent engines, model providers and execution backends",
+      "sha256": "81087b75895aa06e2f53f510ac6f61f769ee28e00e180f8da39f17f22257cca8",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:background-agents/SKILL.md"
+    },
+    {
+      "source_path": "balanced/SKILL.md",
+      "name": "balanced",
+      "candidate_categories": [
+        "decision"
+      ],
+      "description_excerpt": "Constructive, evidence-based dialogue mode that avoids sycophancy. This skill should be used when the user wants",
+      "sha256": "ceef861be8b65d04809d909f974e07fd8eb302cd89494561d74a517a93ba629e",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:balanced/SKILL.md"
+    },
+    {
+      "source_path": "brand-agency/SKILL.md",
+      "name": "brand-agency",
+      "candidate_categories": [
+        "documents"
+      ],
+      "description_excerpt": "Applies Agency brand colors and typography to artifacts including presentations, SVG graphics, documents, and web interfaces",
+      "sha256": "4ad80735b9b4ec4a59fde8880831f4e0cd583aea4d5985e43a36d7f683c6ad93",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:brand-agency/SKILL.md"
+    },
+    {
+      "source_path": "browsing-history/SKILL.md",
+      "name": "browsing-history",
+      "candidate_categories": [
+        "documents"
+      ],
+      "description_excerpt": "Query browsing history from all synced devices (iPhone, Mac, iPad, desktop). Supports natural language queries for",
+      "sha256": "ab3b631c858b0254d553852f05dec2b5e9b4f2aebab0a307e1be3afe0c55cd68",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:browsing-history/SKILL.md"
+    },
+    {
+      "source_path": "chrome-history/SKILL.md",
+      "name": "chrome-history",
+      "candidate_categories": [],
+      "description_excerpt": "Query Chrome browsing history with natural language. Filter by date range, article type, keywords, and specific",
+      "sha256": "de5715025bbde4acc34b18660d24d3a3fbfe6639cdcdf992c6b5bf6856542e11",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "cms-migration-checklist/SKILL.md",
+      "name": "cms-migration-checklist",
+      "candidate_categories": [
+        "interview",
+        "planning",
+        "decision"
+      ],
+      "description_excerpt": "Gated checklist and working method for migrating a WordPress site to Next.js with a Payload",
+      "sha256": "4c717ed964fcc2e4f6cc7706c71019d3c0ba3789b307f6940575505b2f124059",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:cms-migration-checklist/SKILL.md"
+    },
+    {
+      "source_path": "coaching-session-summarizer/SKILL.md",
+      "name": "coaching-session-summarizer",
+      "candidate_categories": [
+        "profile",
+        "decision"
+      ],
+      "description_excerpt": "This skill should be used to summarize coaching or therapy session transcripts after a Fathom/Granola",
+      "sha256": "540382f62300132e5648ee1270bfdfb94384c53a08a3b2acf10edde812cc1da5",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:coaching-session-summarizer/SKILL.md"
+    },
+    {
+      "source_path": "codex/SKILL.md",
+      "name": "codex",
+      "candidate_categories": [
+        "resume"
+      ],
+      "description_excerpt": "Use when the user asks to run Codex CLI (codex exec, codex resume) or references OpenAI",
+      "sha256": "64b128d6db5c22788bc76d4e4653c9886429ec3f83e0c2bf5b24fe27165fbe11",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:codex/SKILL.md"
+    },
+    {
+      "source_path": "cognitive-toolkit/skill.md",
+      "name": "cognitive-toolkit",
+      "candidate_categories": [],
+      "description_excerpt": "Evidence-based CBT and DBT intervention skills — guided thought records, opposite action, DEAR MAN roleplay, crisis skills",
+      "sha256": "e498e01f6bf8b5c999269f389e1b1ea87117a2bcdae4650c8918befc946c8fad",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "confide/skills/annotate/SKILL.md",
+      "name": "annotate",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Build and verify a PII gold set with HUMAN annotators (first-class). Launch the browser annotator, label",
+      "sha256": "66b985478e3259e5cefd0c6594a90727319a221653eeafd0b5ee40fa30992bf9",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:confide/skills/annotate/SKILL.md"
+    },
+    {
+      "source_path": "confide/skills/anon/SKILL.md",
+      "name": "anon",
+      "candidate_categories": [
+        "profile",
+        "outreach"
+      ],
+      "description_excerpt": "De-identify a session transcript (file or folder) by redacting PII LOCALLY before any sharing or cloud",
+      "sha256": "840e9f4302a81a540a2a46b9fe95412f4a7937fd13d1077c94fdcafb8021b622",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:confide/skills/anon/SKILL.md"
+    },
+    {
+      "source_path": "confide/skills/audit/SKILL.md",
+      "name": "audit",
+      "candidate_categories": [],
+      "description_excerpt": "Run a corpus-scale, STATS-ONLY PII audit over a folder of session transcripts LOCALLY and produce an",
+      "sha256": "391764927e114a4813972ae82f2f48e2c5ab0ec730dffff6fe586874ad194859",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "confide/skills/red/SKILL.md",
+      "name": "red",
+      "candidate_categories": [],
+      "description_excerpt": "Residual re-identification RISK CHECK on text you have ALREADY redacted (defensive, dual-use). Use when the user",
+      "sha256": "4d61c00007a79844d7dd80e3057894f3dc139ff51ece4157901b8bfa83f8630b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "confide/skills/rehydrate/SKILL.md",
+      "name": "rehydrate",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Put the real values back into an analysis that was produced from GREEN (placeholder) text — LOCALLY",
+      "sha256": "4aec44de2949b2d7cf6d1a8b39a89ac123198eb917eee00b08c1b86392a52ddb",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:confide/skills/rehydrate/SKILL.md"
+    },
+    {
+      "source_path": "confide/skills/setup/SKILL.md",
+      "name": "setup",
+      "candidate_categories": [],
+      "description_excerpt": "Set up, install, and configure CONFIDE local de-identification — installs Python deps (natasha, scrubadub, phonenumbers, pymorphy2",
+      "sha256": "4d02e033e794acab19b023abed36b1b00a44f9428e40b7a2dadbba6c4e3a2a39",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "confide/skills/vault/SKILL.md",
+      "name": "vault",
+      "candidate_categories": [],
+      "description_excerpt": "Set up and verify the CONFIDE THREE LOCKS for storing RED (real, identifiable) session data at",
+      "sha256": "00b133d49c657c1fe3f11be4ac07500c4507f4f606b4b3af16385f91c8c8195b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "confide/skills/view/SKILL.md",
+      "name": "view",
+      "candidate_categories": [
+        "decision"
+      ],
+      "description_excerpt": "Build a self-contained interactive HTML that lets you SEE de-identification and restoration — original ↔ redacted ↔ rehydrated, with",
+      "sha256": "5bfda1b684e6b8e3a314de8849e6ca997b062f817a5e83ab62ad88782be9fac5",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:confide/skills/view/SKILL.md"
+    },
+    {
+      "source_path": "context-builder/SKILL.md",
+      "name": "context-builder",
+      "candidate_categories": [],
+      "description_excerpt": "Generate interactive AI transformation context-builder prompts for consulting clients. Use when creating structured discovery session prompts",
+      "sha256": "b6dbcef48adf2449d5048bf79e8f52da0dc5a61a9a3fa2954e2fc4f3e9c8d5d0",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "cull-release-check/SKILL.md",
+      "name": "cull-release-check",
+      "candidate_categories": [],
+      "description_excerpt": "Use when assessing whether Cull is ready to release, auditing or dry-running a Cull release, identifying",
+      "sha256": "70969ba3e578853211cf0e68baaaeba24b49d7b2aea6a0d512bc3887c79c99c2",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "cull-release-prepare/SKILL.md",
+      "name": "cull-release-prepare",
+      "candidate_categories": [],
+      "description_excerpt": "Use when the user explicitly asks to prepare or bump a Cull patch, minor, or major",
+      "sha256": "b161078363852d784d1ba11f86712da0604b0febf4924407e7e6a049684bb6e9",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "cull-release-publish/SKILL.md",
+      "name": "cull-release-publish",
+      "candidate_categories": [],
+      "description_excerpt": "Use when the user explicitly asks to publish or complete a prepared Cull release, or when",
+      "sha256": "06a77fc54a95044ad5b2dc515f5236a55fb880c5877888e97cd3d578a8e1b7a4",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "cull-release-recover/SKILL.md",
+      "name": "cull-release-recover",
+      "candidate_categories": [],
+      "description_excerpt": "Use when a Cull release is stuck, inconsistent, failed in a workflow or artifact gate, missing",
+      "sha256": "e88aaa81778137d2be2c99aecdc7400d31fa860035bc98e5e7e453d80bd92028",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "cull-release-verify/SKILL.md",
+      "name": "cull-release-verify",
+      "candidate_categories": [],
+      "description_excerpt": "Use when verifying or auditing a Cull release, DMG, updater archive, notarization, Homebrew cask, installed version",
+      "sha256": "d6731fa6ff5e2f68500fdd1cf1d03de3477f059d009429845116f51b46befaa4",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "cull-release/SKILL.md",
+      "name": "cull-release",
+      "candidate_categories": [],
+      "description_excerpt": "Use when orchestrating or resuming Cull's complete release cycle, reporting its current release state, or fulfilling",
+      "sha256": "6e7a9383517c05e86e173968fe8f1943b229854fae85b1838d1708709c27f5bd",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "cull/SKILL.md",
+      "name": "cull",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "This skill should be used when the user wants to view, review, rate, organize, search, or",
+      "sha256": "2831fedc9fd5b068c7670a98eaa7b84c7072b9b611b0d4906cfdb6117e06cf77",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:cull/SKILL.md"
+    },
+    {
+      "source_path": "daydream/SKILL.md",
+      "name": null,
+      "candidate_categories": [],
+      "description_excerpt": "",
+      "sha256": "d0a9dcb5ec4344c48f0ca89132cf6c082d659c506c623fbd6125cd30b59c49cf",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "design-tokens/SKILL.md",
+      "name": "design-tokens",
+      "candidate_categories": [],
+      "description_excerpt": "MOVED — design-tokens now ships in the humane plugin (glebis/humane-agentic-design), not here. This directory is a",
+      "sha256": "f7f39b5aecc02f43b16478b363cb89d18c00aae28b7321b90c159fd0c15b25e2",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "doctorg/SKILL.md",
+      "name": "doctorg",
+      "candidate_categories": [
+        "information",
+        "research"
+      ],
+      "description_excerpt": "Evidence-based health research using tiered trusted sources with GRADE-inspired evidence ratings. Integrates Apple Health data for",
+      "sha256": "d9b720320cb49a23d91aefcf6dd17a2cdc9795b6d8a42abf13a0c6eacb29f44e",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "partial",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:doctorg/SKILL.md"
+    },
+    {
+      "source_path": "ecosystem/SKILL.md",
+      "name": "ecosystem",
+      "candidate_categories": [],
+      "description_excerpt": "Audit the Claude Code ecosystem — skill health and staleness, project activity pulse, CLAUDE.md instruction drift",
+      "sha256": "8bf045d2053029fbdc50debd0b58f7b48747c8afb7aea7d40327a2ad5176fef8",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "elevenlabs-tts/SKILL.md",
+      "name": "elevenlabs-tts",
+      "candidate_categories": [],
+      "description_excerpt": "This skill converts text to high-quality audio files using ElevenLabs API. Use this skill when users",
+      "sha256": "12dc19d9e7140db1018320f5a5483b8286230acc4c70b23321b2dea7b2866a3b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "fathom/SKILL.md",
+      "name": "fathom",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Fetch meetings, transcripts, summaries, and action items from Fathom API. Use when user asks to get",
+      "sha256": "1a967b4ae5f94ddce80c7b92a68467c3d1f3ea858007e1c084e9b996b6d24b32",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:fathom/SKILL.md"
+    },
+    {
+      "source_path": "feature-factory/SKILL.md",
+      "name": "feature-factory",
+      "candidate_categories": [
+        "planning"
+      ],
+      "description_excerpt": "This skill should be used when taking a single software feature from intent to shipped as",
+      "sha256": "078eb5525bbf6bc40c4e493b1ecc24133bfa18ae45255973ba2950b568ce399c",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:feature-factory/SKILL.md"
+    },
+    {
+      "source_path": "font-features/SKILL.md",
+      "name": "font-features",
+      "candidate_categories": [
+        "interview"
+      ],
+      "description_excerpt": "This skill should be used when inspecting or applying advanced OpenType features of a font (woff",
+      "sha256": "7d11594ced445bcaa945fe4d7016651f5558f9292cc403469ac581b80f89b916",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:font-features/SKILL.md"
+    },
+    {
+      "source_path": "github-gist/SKILL.md",
+      "name": "github-gist",
+      "candidate_categories": [
+        "profile",
+        "documents"
+      ],
+      "description_excerpt": "Publish files or Obsidian notes as GitHub Gists. Use when user wants to share code/notes",
+      "sha256": "9e625918791e248698f639408a23cc4d0c8a3f86638305a728fca370c24e1055",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:github-gist/SKILL.md"
+    },
+    {
+      "source_path": "gmail/SKILL.md",
+      "name": "gmail",
+      "candidate_categories": [
+        "information",
+        "outreach"
+      ],
+      "description_excerpt": "This skill should be used when searching, fetching, or downloading emails from Gmail. Use for queries",
+      "sha256": "f842046dae267bf8143508d26cab6c026220178f62e463b1105fc306e283a654",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:gmail/SKILL.md"
+    },
+    {
+      "source_path": "gpt-image-2/SKILL.md",
+      "name": "gpt-image-2",
+      "candidate_categories": [],
+      "description_excerpt": "Generate and edit images using OpenAI's GPT Image 2 API. Interactive skill that guides users through",
+      "sha256": "d75de4de5a65368f2d817a232c2b2ce6ed21b1b956cec7b30f4ddec3b5536e88",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "granola/SKILL.md",
+      "name": "granola",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "This skill should be used when importing, listing, or exporting Granola meeting recordings and transcripts. Queries",
+      "sha256": "304bea397ac4990eb01dba02ef98f49c2e9a04d5adfcd67f7b883f21d268161f",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:granola/SKILL.md"
+    },
+    {
+      "source_path": "gws/SKILL.md",
+      "name": "gws",
+      "candidate_categories": [
+        "information",
+        "outreach",
+        "documents",
+        "planning"
+      ],
+      "description_excerpt": "This skill should be used when interacting with Google Workspace services via the gws CLI — Gmail",
+      "sha256": "eb2e7af73bdb6ca546fb80c6ee482fc25aeb1978f634f6e2c242723aab15f3dd",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:gws/SKILL.md"
+    },
+    {
+      "source_path": "health-data/SKILL.md",
+      "name": "health-data",
+      "candidate_categories": [
+        "documents"
+      ],
+      "description_excerpt": "Query Apple Health SQLite database for vitals, activity, sleep, and workouts. Supports Markdown, JSON, and FHIR",
+      "sha256": "e8912b59ad3646564bfef8a6a7af35acb507d3ee595f20e6d86145816e17e512",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:health-data/SKILL.md"
+    },
+    {
+      "source_path": "herdr-orchestrator/SKILL.md",
+      "name": "herdr-orchestrator",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Coordinate multiple CLI agents in herdr with scoped briefs, verified startup, permission handling, independent review, and",
+      "sha256": "108a5c4d15a689e1bf8df2a2e3253eb0ecc7c46a4741744601be9e7ce1f97ab7",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:herdr-orchestrator/SKILL.md"
+    },
+    {
+      "source_path": "i18n-studio/SKILL.md",
+      "name": "i18n-studio",
+      "candidate_categories": [
+        "language"
+      ],
+      "description_excerpt": "This skill should be used when editing, translating, or reviewing an Astro-style i18n string",
+      "sha256": "5c3f399a529848321a69b7462e92e3e885537e590f4408eb67860a57f702fe0e",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:i18n-studio/SKILL.md"
+    },
+    {
+      "source_path": "init-tauri-app/SKILL.md",
+      "name": "init-tauri-app",
+      "candidate_categories": [],
+      "description_excerpt": "Scaffold a new Tauri v2 project with the cenno/cull house conventions — delegates boilerplate to",
+      "sha256": "092f584825038d5b2c95f2111e252d6392f10f7c6a7a9f00e5eba81da33e901a",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "init-xcode-app/SKILL.md",
+      "name": "init-xcode-app",
+      "candidate_categories": [],
+      "description_excerpt": "Scaffold a standalone SwiftUI app via XcodeGen — pick macOS, iOS, or iOS+watchOS; ships house conventions",
+      "sha256": "b2bebff1049501f1712cf2ed0bd13793ae38c45d555d346860b5a8a5badc3331",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "jtbd/SKILL.md",
+      "name": "jtbd",
+      "candidate_categories": [],
+      "description_excerpt": "MOVED — jtbd now ships in the humane plugin (glebis/humane-agentic-design), not here. This directory is a",
+      "sha256": "e7d3dbdee60cc01fb85eb88ae17c349779357b60c0f2483c97f111ecbd98895b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "lab-retro/SKILL.md",
+      "name": "lab-retro",
+      "candidate_categories": [],
+      "description_excerpt": "Final retrospective and self-assessment for participants of Claude Code Lab. Runs four sequential interactive parts — progress",
+      "sha256": "20ec5eb7a3382fd96572bd75d48e52d0cd90ef2c62711a7f49ad4bfd83a5750e",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "linear/SKILL.md",
+      "name": "linear",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Manage Linear issues, projects, and workflows via CLI. This skill should be used when the user",
+      "sha256": "30da425f8272f659f33939afed8135927d3c82c11ad0a241a2768c19b708ffc3",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:linear/SKILL.md"
+    },
+    {
+      "source_path": "llm-cli/SKILL.md",
+      "name": "llm-cli",
+      "candidate_categories": [],
+      "description_excerpt": "Process textual and multimedia files with various LLM providers using the llm CLI. Supports both non-interactive",
+      "sha256": "2253fa49d51e9887fdf58c2795567808fdfa4df0aad2ba625d91e4c0a1a1c687",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "local-models/SKILL.md",
+      "name": "local-models",
+      "candidate_categories": [
+        "profile",
+        "language"
+      ],
+      "description_excerpt": "Run quick, offline, private LLM tasks on local models via llama.cpp, reusing models already downloaded",
+      "sha256": "560e903ce7ff6c7f3b41dbbba0068640a17d8f38c9af5ddf18350de035e556db",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:local-models/SKILL.md"
+    },
+    {
+      "source_path": "meeting-prep/SKILL.md",
+      "name": "meeting-prep",
+      "candidate_categories": [
+        "information",
+        "profile",
+        "research"
+      ],
+      "description_excerpt": "Prepare for upcoming meetings — pulls Cal.com bookings, researches participants, audits previous sessions from Obsidian vault",
+      "sha256": "4de0ad160e11768c17fa2c92afe758c6db488ef6796730801c8bea3d317eebf4",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:meeting-prep/SKILL.md"
+    },
+    {
+      "source_path": "meeting-processor/SKILL.md",
+      "name": "meeting-processor",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "This skill should be used when processing meeting transcripts to auto-detect meeting type (leadgen, partnership, coaching",
+      "sha256": "f2dbde5e4f4c330b8a7152f9d6983e41bded198e1fa01c1a5d437c62c25aa53a",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:meeting-processor/SKILL.md"
+    },
+    {
+      "source_path": "meta/SKILL.md",
+      "name": "meta",
+      "candidate_categories": [],
+      "description_excerpt": "Execute Claude Code commands in the telegram_agent project directory. Use when the user wants to",
+      "sha256": "fab31a2a3260d4eabea9a4aaec29c73a58a1c3a5da8cab4514767676184b8a5e",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "name-audition/SKILL.md",
+      "name": "name-audition",
+      "candidate_categories": [
+        "information",
+        "research",
+        "decision"
+      ],
+      "description_excerpt": "Run candidate product, brand, company, or benchmark names through an audition — authoritative domain-availability checks, collision research",
+      "sha256": "ed37c03238ed3531b86605028429ac70c57bc93eb4bc1a3aad5c96a7f6b2ef4f",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:name-audition/SKILL.md"
+    },
+    {
+      "source_path": "nano-banana/SKILL.md",
+      "name": "nano-banana",
+      "candidate_categories": [
+        "documents"
+      ],
+      "description_excerpt": "Generate and edit images using Google's Gemini image generation models (Nano Banana family). Supports style presets",
+      "sha256": "aca8c6b99668c4748b5f1911779760b80329e64cd2be3e97ae7084edbe875baf",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:nano-banana/SKILL.md"
+    },
+    {
+      "source_path": "nielsen-heuristics/SKILL.md",
+      "name": "nielsen-heuristics",
+      "candidate_categories": [],
+      "description_excerpt": "MOVED — nielsen-heuristics now ships in the humane plugin (glebis/humane-agentic-design), not here. This directory is a",
+      "sha256": "be6b94ce198df794481b446cd14765a77bddb44862c076591a3414b339c4b598",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "palmier-reels/SKILL.md",
+      "name": "palmier-reels",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "This skill should be used when creating a vertical narrative reel (Instagram/Telegram, 1080×1920) from",
+      "sha256": "5d999ee8fdb08a0edfcf998403bb3692d81d8daa8b2988d716b489a8ed3ad84b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "partial",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:palmier-reels/SKILL.md"
+    },
+    {
+      "source_path": "peer-agent-collaboration/SKILL.md",
+      "name": "peer-agent-collaboration",
+      "candidate_categories": [],
+      "description_excerpt": "Use when the user wants Claude Code, Codex, or other AI coding/business agents to work",
+      "sha256": "f97c8f2a51de4b84b89bb71ba8f4360ed4e18099643b0fa6618da3373eae9bb7",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "pre-session-portrait/SKILL.md",
+      "name": "pre-session-portrait",
+      "candidate_categories": [
+        "interview"
+      ],
+      "description_excerpt": "Build a compressed, visualizable \"portrait\" of a consulting/coaching client before a session, so the paid",
+      "sha256": "a8e520dd30fb3cead52fe69f33d75be3a4b2b4871abfbd55972d4da57332a6bd",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:pre-session-portrait/SKILL.md"
+    },
+    {
+      "source_path": "publish-skill/SKILL.md",
+      "name": "publish-skill",
+      "candidate_categories": [],
+      "description_excerpt": "This skill should be used when publishing a new or updated skill to the claude-skills-site Astro",
+      "sha256": "b889a3b663f1a4c49f4a18548e51c7a6bff81043a9b65e012e44469c677d5165",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "rag-eval/SKILL.md",
+      "name": "rag-eval",
+      "candidate_categories": [
+        "research"
+      ],
+      "description_excerpt": "Iterate on RAG systems with structured evals instead of eyeballing. This skill should be used when",
+      "sha256": "7374ab664deb1fc554630c6a35392da2b42a3b8f27bc9279f5ecd4f54abab383",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:rag-eval/SKILL.md"
+    },
+    {
+      "source_path": "recording/SKILL.md",
+      "name": "recording",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Demo/recording mode that redacts personally identifiable and sensitive information from Claude Code's outputs. Use when",
+      "sha256": "c9fce7e2f795748ecaf1ef356657439d29ab2d2f8282ddc0cbb6d98aaa6296f1",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:recording/SKILL.md"
+    },
+    {
+      "source_path": "repo-prep/SKILL.md",
+      "name": "repo-prep",
+      "candidate_categories": [
+        "application_writing",
+        "decision"
+      ],
+      "description_excerpt": "Interactively prepare a code repository for publication — LICENSE, NOTICE, AUTHORSHIP, README sections, package metadata, .gitignore, community",
+      "sha256": "73dcfaca80bc1b01ef0164b0844fcfa783a9b29596ccaa2312e958630d096552",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:repo-prep/SKILL.md"
+    },
+    {
+      "source_path": "repo-publish/SKILL.md",
+      "name": "repo-publish",
+      "candidate_categories": [],
+      "description_excerpt": "Publish a local repository to a remote with quality gates, version tagging, and rollout steps. Use",
+      "sha256": "b550f6ce54c6ba17cef4e5aa12840677fca52be0f7c6fb892bfe7ffb4b246931",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "retrospective/SKILL.md",
+      "name": "retrospective",
+      "candidate_categories": [
+        "planning"
+      ],
+      "description_excerpt": "Interactive post-session retrospective that captures learnings, updates skills, and saves memories. Use when the user says",
+      "sha256": "45383d84746ff33bc4a56b0fbe3977b725d5017dca941e0640de0f1acdd3880f",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:retrospective/SKILL.md"
+    },
+    {
+      "source_path": "review-humane/SKILL.md",
+      "name": "review-humane",
+      "candidate_categories": [],
+      "description_excerpt": "Dedicated design-review subskill for a review workflow or direct invocation. Delegates evidence-based UI and document review",
+      "sha256": "7ef2d5005a5f0502f6d2c0e27b8d4b83847f8de0d81aa190f6d831a90cffb904",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "risograph-covers/SKILL.md",
+      "name": "risograph-covers",
+      "candidate_categories": [
+        "research",
+        "documents"
+      ],
+      "description_excerpt": "Create and visually edit LinkedIn covers or presentation graphics using Gleb's paper, textured geometric shapes, Manrope",
+      "sha256": "3eb1221753006dccc21a9b1ee5f7fb75df76ecc4460048e788a634aa57409b89",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "partial",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:risograph-covers/SKILL.md"
+    },
+    {
+      "source_path": "session-anonymizer/SKILL.md",
+      "name": "session-anonymizer",
+      "candidate_categories": [
+        "profile",
+        "mentor"
+      ],
+      "description_excerpt": "Three-layer PII anonymization for session transcripts (therapy, coaching, consulting, mentoring). Runs Natasha (Russian NER), OpenAI Privacy",
+      "sha256": "cfe1247e9cfad53f47007c9cfd2818c49e56f682b217602a9ebc3878cb48c96b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:session-anonymizer/SKILL.md"
+    },
+    {
+      "source_path": "session-finder/SKILL.md",
+      "name": "session-finder",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Index and search Claude Code sessions using semantic embeddings (Gemini). Find past sessions by topic, relaunch",
+      "sha256": "1a84aedaf1dd7f79b12b7587aa1b5c4b3ad08ef8af85260d8e52c843c8c84a57",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:session-finder/SKILL.md"
+    },
+    {
+      "source_path": "site-diagnosis/SKILL.md",
+      "name": "site-diagnosis",
+      "candidate_categories": [
+        "language"
+      ],
+      "description_excerpt": "Pre-consultation diagnostic questionnaire for clients building websites with AI tools (Claude, Codex, Cursor, Bolt, v0",
+      "sha256": "b4c31278c08d2fd55e39818c12026685b73ba233690cb065a4ed421ee008f143",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:site-diagnosis/SKILL.md"
+    },
+    {
+      "source_path": "sketch/SKILL.md",
+      "name": "sketch",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Open a Fabric.js-based SVG editor in the browser for collaborative visual prototyping. Codex writes and",
+      "sha256": "7a74518738132178e619a0cfa54d9df714c82710f8e57e9bcc8ad7689a33c65d",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:sketch/SKILL.md"
+    },
+    {
+      "source_path": "skill-studio/SKILL.md",
+      "name": "skill-studio",
+      "candidate_categories": [
+        "profile",
+        "interview",
+        "documents"
+      ],
+      "description_excerpt": "Interview-driven automation design tool. This skill should be used when the user wants to design a",
+      "sha256": "68b980c71a6925d4105845ddc43f4d726879fabc9c52e847ab51d0522eb96909",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "partial",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:skill-studio/SKILL.md"
+    },
+    {
+      "source_path": "skills/cmux/SKILL.md",
+      "name": "cmux",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Controls the cmux macOS terminal app (Ghostty-based, AI-agent-aware) via its CLI socket API. Use this skill",
+      "sha256": "08b637f28d04496056d376c3aeb2bf40249a459a438c1e5f703d8e73c399e9ba",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:skills/cmux/SKILL.md"
+    },
+    {
+      "source_path": "skills/disk-cleanup/SKILL.md",
+      "name": "disk-cleanup",
+      "candidate_categories": [
+        "research"
+      ],
+      "description_excerpt": "Scan and clean macOS caches, package-manager data, crash dumps, and app caches to reclaim disk space",
+      "sha256": "d95331f7fdca73c78d61a5cffb5eed73b308cf68da241e0f43a5da91875a769b",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:skills/disk-cleanup/SKILL.md"
+    },
+    {
+      "source_path": "skills/job-babysitter/SKILL.md",
+      "name": "job-babysitter",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "This skill should be used to watch a long-running background job (ffmpeg/media encode, qmd or",
+      "sha256": "be45a1ed8c1ce462db15e7ed8f10aabbb30f48b19119bcf5048ae26dd0db421a",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:skills/job-babysitter/SKILL.md"
+    },
+    {
+      "source_path": "skills/library-sync/SKILL.md",
+      "name": "library-sync",
+      "candidate_categories": [
+        "language"
+      ],
+      "description_excerpt": "Sync and manage bilingual (EN/RU) library content for agency-docs. Use when adding, updating, or reviewing",
+      "sha256": "6fd3739631491efb1afcfc6f020e945d8419324222df7f0c6b50a022fff7ef7e",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:skills/library-sync/SKILL.md"
+    },
+    {
+      "source_path": "skills/release/SKILL.md",
+      "name": "release",
+      "candidate_categories": [],
+      "description_excerpt": "Cut a software release and maintain a tiered compatibility policy. Use when the user wants to",
+      "sha256": "45c4661ed54e65cdddc157feeef5b336921dcf6d389a985a030716993f9fad54",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "sorted/SKILL.md",
+      "name": "sorted",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Automate getSorted.de (Sorted) for freelancer invoicing, expense tracking, and German tax submissions (VAT, ZM, annual",
+      "sha256": "1c527f50ba384b93786a21ab35272c9ac970c0ed8ad77e6af8dd1b0b4f6c37c6",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:sorted/SKILL.md"
+    },
+    {
+      "source_path": "systemic/SKILL.md",
+      "name": "systemic",
+      "candidate_categories": [],
+      "description_excerpt": "Continue Gleb's Work Reflection OpenProse contract through its local Beads backlog: investigate work episodes and context",
+      "sha256": "ad1c2d3bf696172a516ac02805ced1c3e1579447aad32501ac66904f01e739e9",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "tdd/SKILL.md",
+      "name": "tdd",
+      "candidate_categories": [
+        "application_writing"
+      ],
+      "description_excerpt": "This skill should be used when the user wants to implement features or fix bugs using",
+      "sha256": "8ff431a11ab2a14d3f6a34a9de396012aa901dc27606904e5d9f6765828132da",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:tdd/SKILL.md"
+    },
+    {
+      "source_path": "telegram-post/SKILL.md",
+      "name": "telegram-post",
+      "candidate_categories": [
+        "documents"
+      ],
+      "description_excerpt": "Create, preview, and send formatted Telegram posts from draft markdown files. Use when the user asks",
+      "sha256": "5f204508b52129a5d0eee1808e68af3e62a7b662ea980054df08ce602fbf15ba",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "partial",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:telegram-post/SKILL.md"
+    },
+    {
+      "source_path": "telegram-telethon/SKILL.md",
+      "name": "telegram-telethon",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "This skill should be used for comprehensive Telegram automation via Telethon API. Use for sending/receiving",
+      "sha256": "5070588a63cf7bc0f1f29298fab4d4303881e02fbf94579dcacddb11de6e1dc3",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "partial",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:telegram-telethon/SKILL.md"
+    },
+    {
+      "source_path": "telegram/SKILL.md",
+      "name": "telegram",
+      "candidate_categories": [
+        "information",
+        "profile"
+      ],
+      "description_excerpt": "This skill should be used when fetching, searching, downloading, sending, editing, or publishing messages on Telegram",
+      "sha256": "f32bc31064ce2bf6a7a68e7de1ccd14a01294ba73d99cb2be2ee0118bae536e0",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "partial",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:telegram/SKILL.md"
+    },
+    {
+      "source_path": "temple-generator/SKILL.md",
+      "name": "temple-generator",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "Generate a 3D interactive knowledge map (Inner Temple) from any Obsidian vault or document set",
+      "sha256": "749db1b7a14381569f9be4b0988816cd50a57189ce961a46a8eb9684d4b08ae1",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:temple-generator/SKILL.md"
+    },
+    {
+      "source_path": "tg-responder/SKILL.md",
+      "name": "tg-responder",
+      "candidate_categories": [],
+      "description_excerpt": "Review and send Telegram response drafts, manage follow-ups for unanswered outbound messages. Use when the user",
+      "sha256": "abd6ec7ae39ec2966562a742874567493a970ed44d3ebd42557a33e80b19dc68",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "the-goal/SKILL.md",
+      "name": "the-goal",
+      "candidate_categories": [
+        "planning"
+      ],
+      "description_excerpt": "A Theory-of-Constraints diagnostic for deciding what to automate with AI agents. Before building any automation, skill",
+      "sha256": "44d04af28fcc9e66a1cf433866adfdabf0a5bd8b98f4283dbb8ecdd33311ce28",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:the-goal/SKILL.md"
+    },
+    {
+      "source_path": "thinking-patterns/SKILL.md",
+      "name": null,
+      "candidate_categories": [],
+      "description_excerpt": "",
+      "sha256": "8406a7698bbe48dd7130b2ec6f2bf8caed3cb1af4b6d6c3bb1d8d650176a7b9c",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "timebuzzer-led/SKILL.md",
+      "name": "timebuzzer-led",
+      "candidate_categories": [],
+      "description_excerpt": "Control timeBuzzer hardware LED via MIDI — set color, effects (pulse, strobe, rainbow, fade), and semantic status",
+      "sha256": "b6bb9df0b2d9833054be84b33e4bc900d00cd68697b454b896863be5d140eb69",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "trail-checkin/SKILL.md",
+      "name": "trail-checkin",
+      "candidate_categories": [],
+      "description_excerpt": "Interactive trail review and update process for Obsidian vault at ~/Brains/brain. Lists available Trails, lets",
+      "sha256": "49df400cd96a1cfbef3faf2b08b69f0c987de8219c46c5b41e250db15729e9d7",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "transcript-analyzer/SKILL.md",
+      "name": "transcript-analyzer",
+      "candidate_categories": [
+        "profile",
+        "decision"
+      ],
+      "description_excerpt": "This skill analyzes meeting transcripts to extract decisions, action items, opinions, questions, and terminology using Cerebras",
+      "sha256": "640b5344d661bfa855633da64ef06c933270f5a00b44e54df1d7f7d47e8d7750",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:transcript-analyzer/SKILL.md"
+    },
+    {
+      "source_path": "tufte-report/SKILL.md",
+      "name": "tufte-report",
+      "candidate_categories": [],
+      "description_excerpt": "Create Tufte-inspired data reports and infographic dashboards as standalone HTML files. Uses EB Garamond for text",
+      "sha256": "0a8c3d88991b83ee756895751fff31c25a4b45424b88b4e2685de96f1377491d",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "typography/SKILL.md",
+      "name": "typography",
+      "candidate_categories": [
+        "language"
+      ],
+      "description_excerpt": "This skill should be used when applying proper typography to prose text or files in Russian",
+      "sha256": "cf6ca33fdf33332659a700e0d77134dab860f5232420a84bfb8d56131c3f0803",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:typography/SKILL.md"
+    },
+    {
+      "source_path": "vault-fs/SKILL.md",
+      "name": "vault-fs",
+      "candidate_categories": [
+        "profile"
+      ],
+      "description_excerpt": "Safely move, rename, or trash notes and attachments in an Obsidian vault while keeping every link",
+      "sha256": "7b725b2898f986ac667cde8f41b91aae85e802257fa29c7c9a2d64e8257956cd",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "partial",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:vault-fs/SKILL.md"
+    },
+    {
+      "source_path": "vision-bench/SKILL.md",
+      "name": "vision-bench",
+      "candidate_categories": [
+        "research",
+        "documents",
+        "decision"
+      ],
+      "description_excerpt": "Score and compare images using vision LLMs as judges. YAML-defined criteria presets for 11 use cases",
+      "sha256": "3cf25b03deff59575f41da97e5bd6bd7428377c78424adf37248596d9991fc83",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:vision-bench/SKILL.md"
+    },
+    {
+      "source_path": "weekly-digest/SKILL.md",
+      "name": "weekly-digest",
+      "candidate_categories": [
+        "information",
+        "research",
+        "documents"
+      ],
+      "description_excerpt": "Research, score, and publish a weekly industry digest on any topic. Casts a wide net via",
+      "sha256": "21ee22de3a4e91fb4800ec1e7c8e6376ac6447000c50701ec63beb34928247f5",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:weekly-digest/SKILL.md"
+    },
+    {
+      "source_path": "wispr-analytics/SKILL.md",
+      "name": "wispr-analytics",
+      "candidate_categories": [
+        "planning"
+      ],
+      "description_excerpt": "This skill should be used when analyzing Wispr Flow voice dictation history for self-reflection, work patterns",
+      "sha256": "9163a4a0c10b88a5ff969e14bfe430fcf8590d07adcc9ecf3a05373e655503e2",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:wispr-analytics/SKILL.md"
+    },
+    {
+      "source_path": "wispr-fix/SKILL.md",
+      "name": "wispr-fix",
+      "candidate_categories": [],
+      "description_excerpt": "Queue and batch-apply Wispr Flow dictation corrections. Use when the user invokes /wispr-fix or writes \"wispr",
+      "sha256": "a7cb114d3829923ac5492ed1ae9b11f66c51843c6154b5ee7121ea67efc8d4d2",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "no_task_mapping_from_path_or_frontmatter"
+    },
+    {
+      "source_path": "wow-digest/SKILL.md",
+      "name": "wow-digest",
+      "candidate_categories": [
+        "information"
+      ],
+      "description_excerpt": "Daily digest of 3-7 genuinely surprising items from newsletters and Telegram channels. Scores content for",
+      "sha256": "678709d9c515ac01e5e0bda37107995a609f1a8d056be004dd4463025b955769",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:wow-digest/SKILL.md"
+    },
+    {
+      "source_path": "youtube-transcript/SKILL.md",
+      "name": "youtube-transcript",
+      "candidate_categories": [
+        "profile",
+        "documents"
+      ],
+      "description_excerpt": "Extract YouTube video transcripts with metadata and save as Markdown to Obsidian vault. Use this skill",
+      "sha256": "b7ea7c71257029315f955be932dd4ef2774bfa6d46ceb1711a1a8465bac3a81f",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:youtube-transcript/SKILL.md"
+    },
+    {
+      "source_path": "zoom/SKILL.md",
+      "name": "zoom",
+      "candidate_categories": [
+        "planning"
+      ],
+      "description_excerpt": "Create and manage Zoom meetings and access cloud recordings via the Zoom API. Use for queries",
+      "sha256": "1df7621e5f3c916dc6a3db5c64ab5883a046b0906fa02c1a23b2a3b1e2a38b35",
+      "mapping_method": "path plus existing frontmatter; no rewriting or quality ranking",
+      "status": "collected",
+      "record_id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:zoom/SKILL.md"
+    }
+  ],
+  "updated_at": "2026-11-04T18:32:31.704786+00:00"
+}

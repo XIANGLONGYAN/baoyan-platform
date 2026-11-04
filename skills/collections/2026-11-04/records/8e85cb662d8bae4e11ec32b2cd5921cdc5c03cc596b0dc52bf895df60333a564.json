@@ -1,0 +1,102 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/wgcna-analysis/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/wgcna-analysis/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:21:10.837774+00:00",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "wgcna-analysis",
+  "description": "Use when building a weighted gene co-expression network from a bulk expression matrix and a sample group file, filtering variable genes by MAD, identifying co-expression modules with WGCNA, correlating modules with traits, and exporting module-level plots and gene tables. NOT for single-cell RNA-seq, differential expression testing, methylation analysis, or datasets that are too small for WGCNA after quality control.",
+  "sha256": "9b087bf97049de780dd97f657446c31e63da8e836e5bc0ffeb856e5713c93347",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "awesome-med-research-skills/Data Analysis/wgcna-analysis/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/wgcna-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/eval_report_wgcna-analysis_result.json",
+      "sha256": "0071f09a3ce6b35965a917a094b713c9eb3d7647fd9dc6541a718649bff6e0e6"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/references/algorithm.md",
+      "sha256": "387ecaac00e45a3f142a5f5010bd7db827d2582449f579e648d7b8b3f70ab5a0"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/references/cli-guide.md",
+      "sha256": "13a51082d10ed7328d2c99be402d960f2c59180c79823c29c5928d54214c39a3"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/references/troubleshooting.md",
+      "sha256": "1a8aa883bd012d50c60310da1f30857636d7374b92047d60c67fa00afad35165"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/scripts/chunk_io.R",
+      "sha256": "887911991e17b7ffc454ca15afa5d04a0938d550eaca76e17a69bc33085d9553"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/scripts/functions.R",
+      "sha256": "5efeb3b9ef399dc417e7e1e2886a4ebb7ffb6edac13f66db4bcd6ed4174eea57"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/scripts/io.R",
+      "sha256": "a10e93dcb1ae1fc290cb5b35381d52de8dfa70a70a060bb9acf29c4d3a0bfb5e"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/scripts/main.R",
+      "sha256": "25ce98f026e541d394f21dc92ef3ea5be224d3049d33019a9a78ed5d967604a7"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/scripts/plotting.R",
+      "sha256": "81843c617102da82b37865d038c6f4c11c45012d614c1415c50e74cc5293207f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/scripts/run_analysis.R",
+      "sha256": "b4a2c6f7e6a17ad502da8598ff44a5f848230843672327500d8632bc8b2f19fa"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/scripts/utils.R",
+      "sha256": "5c8b60ebc901c07d21c7aae8c6972f9322c3df641207fd5ded02a3f4e711acae"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/scripts/wgcna_core.R",
+      "sha256": "d113ec7000aa74fec8f26c344d72d6462f3e755072f81b92adff63b118f41181"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/scripts/wgcna_selection.R",
+      "sha256": "15560352455879ceea09f8d7302fcfff53d657ef93bfca16fa7a8d0d34653e7b"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/tests/data/expression.csv",
+      "sha256": "95c10c0470b9f03761b8ad9f8b226e70d40f9183b4921b7d1dd0a8e3eabeded5"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/tests/data/group.csv",
+      "sha256": "c79ffaadecdeb8d1163b0e028542b9cb04a3600f3e316726f818196e9d895250"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/wgcna-analysis/tests/validate_outputs.R",
+      "sha256": "838a75bf79885526f1d7ecdd8326c2d4d537016b1f0bc4fd57643cefa6ba6c9e"
+    }
+  ],
+  "source_git_blob_sha": "555dadde3d698bfa72868706b21772e0d32aa5bd",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

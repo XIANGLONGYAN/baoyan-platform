@@ -14,7 +14,27 @@
     "skills.sh:initial:language:translation",
     "skills.sh:initial:planning:task planning",
     "skills.sh:initial:profile:document extraction",
-    "skills.sh:initial:resume:resume"
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:application_writing:research proposal",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:website monitor",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:academic cv"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -25,7 +45,8 @@
   "sha256": "6305169f1aaf57e293284aa21bf646d995079ae2921499f7800c7db42d57091f",
   "candidate_categories": [
     "information",
-    "application_writing"
+    "application_writing",
+    "planning"
   ],
   "relevance_review": "preliminary_task_mapping",
   "raw_source_readable": true,
@@ -39,5 +60,9 @@
       "source_path": ".agents/skills/article-writing/agents/openai.yaml",
       "sha256": "61cfe684a8f6018f9f12fd2ab4f29fc27f749dbe53124d55bfcec5fce60cba79"
     }
-  ]
+  ],
+  "source_git_blob_sha": "ab7f836ed26ed0a35ec4937fee99b33f9af3ee6f",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

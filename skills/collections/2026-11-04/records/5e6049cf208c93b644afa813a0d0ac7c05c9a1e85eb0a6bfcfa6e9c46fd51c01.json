@@ -1,0 +1,120 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:.claude-plugin/skills/owasp-security/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/.claude-plugin/skills/owasp-security/SKILL.md",
+  "source_path": ".claude-plugin/skills/owasp-security/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T16:09:51.447291+00:00",
+  "source_git_blob_sha": "5ddfe9652658b44a354419bcf6ba07ac3de419f6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "owasp-security",
+  "description": "Comprehensive OWASP-aligned security guidance across six standards - Top 10 (2021) for web apps, ASVS 5.0, MASVS v2.1.0 for mobile, API Security Top 10 (2023), Kubernetes Top 10 (2022), and the Agentic Applications 2026 edition for AI/LLM. Use for security reviews, vulnerability audits, secure auth/crypto/access-control implementation, Kubernetes manifest hardening, and LLM/agent prompt-injection defense - including indirect requests like \"is this login flow secure?\", \"review this endpoint\", or \"audit my pod spec\".",
+  "sha256": "92c9604aa21999f402fe5e88d0d097c0f612d401af70562b3d22dc4228dcac9d",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/.claude-plugin/skills/owasp-security/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/README.md",
+      "sha256": "5882b09db0e1fa2b72357ef65d54d68432737555c3785273d0f095d3c232ef04",
+      "source_git_blob_sha": "f338b22f582e6a0571ad680a740737e494530792",
+      "source_git_mode": "100644",
+      "bytes": 8699
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/examples/api-auth-bypass.js",
+      "sha256": "0f0ea9b8ee8bdd7192b1ff9e5c3c4f848d24af71b1bec427fc255186121c8e69",
+      "source_git_blob_sha": "82c51b2570da88ce388c293656b1048b5ea3f661",
+      "source_git_mode": "100644",
+      "bytes": 3101
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/examples/broken-access-control.py",
+      "sha256": "f44f9eb87a896995b2d2f28b2258672dea544bdf7e395c0a34aece43562149fd",
+      "source_git_blob_sha": "44558cad1b692415ca5272c59983eb752e9c9f5e",
+      "source_git_mode": "100644",
+      "bytes": 7130
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/examples/cryptographic-failures.js",
+      "sha256": "2aa2eea957781615f657295726c3d72041d86fe765e8b4aa3c2aa455a3a852be",
+      "source_git_blob_sha": "b7c547f115ef5cb75f2db357df6e3e5eeb22db71",
+      "source_git_mode": "100644",
+      "bytes": 7667
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/examples/injection.js",
+      "sha256": "bc7d5761605c779b23aee7d58aab085e4751340a976c24f9d99f243270c424b5",
+      "source_git_blob_sha": "c5cc0b2d3f2bb92fa661852742857a3b74e49439",
+      "source_git_mode": "100644",
+      "bytes": 2080
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/examples/k8s-rbac.yaml",
+      "sha256": "cf24d6302b7e40bdebf8f70ea0c884408d020d7607a1c8c023f4603db69235df",
+      "source_git_blob_sha": "0b677647ef83df3ce1fce52276950daf97e35fd0",
+      "source_git_mode": "100644",
+      "bytes": 4645
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/examples/logging-monitoring-failures.py",
+      "sha256": "0de21d1ee406f09703abb2e3751b1553a69fdcb30a7a0b492a78a134629dfcc6",
+      "source_git_blob_sha": "dffe10bee86f78eba6f08420f1fbce6616d649a8",
+      "source_git_mode": "100644",
+      "bytes": 14517
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/examples/prompt-injection.txt",
+      "sha256": "097feb61b70a7f38bd55f5a32c22a5ac613f2fa599770f8058ef6bb4ec0f6d50",
+      "source_git_blob_sha": "68c76d51f83b4dd9e3b06494ac1000eb22347f88",
+      "source_git_mode": "100644",
+      "bytes": 10143
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/examples/security-misconfiguration.py",
+      "sha256": "88b6ba1316d3d90ced58934f080b4f183b873b7de31919a11c7754423254ec94",
+      "source_git_blob_sha": "526480f4f1c26c0694f1152a54106eb53152bc43",
+      "source_git_mode": "100644",
+      "bytes": 12247
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/examples/xss.html",
+      "sha256": "85588fc6ceba259e2dd00bdf97908bfe8eba855306f3abc1d39b2d09ea6b184e",
+      "source_git_blob_sha": "fc97add0c2b63371a06361f72c6f6a8edbc7dc98",
+      "source_git_mode": "100644",
+      "bytes": 4450
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/owasp-css-instructions.md",
+      "sha256": "839f88487643bfd33449016723a57f29099fbcb41c87eee7448d3532e88014d2",
+      "source_git_blob_sha": "94f02ee92e8bb8f756e8fa729dde4a29f9d63bcc",
+      "source_git_mode": "100644",
+      "bytes": 4265
+    },
+    {
+      "source_path": ".claude-plugin/skills/owasp-security/skill.json",
+      "sha256": "d31cdfccb0f5bf8fead50d1c8efd86cd187ac0100fe61655db56065060ceafef",
+      "source_git_blob_sha": "c38127e6ceecd56bc0d7621c98fd5507e7b2ca98",
+      "source_git_mode": "100644",
+      "bytes": 12174
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

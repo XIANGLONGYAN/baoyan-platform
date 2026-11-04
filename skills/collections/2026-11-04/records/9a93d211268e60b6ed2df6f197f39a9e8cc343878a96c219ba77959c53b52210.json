@@ -1,0 +1,51 @@
+{
+  "id": "ExquisiteCore/CNKI-search@f7f423c9962c2cfcde8b31086bdb3e1099c46888:skills/cnki-search/SKILL.md",
+  "repository": "ExquisiteCore/CNKI-search",
+  "source_url": "https://github.com/ExquisiteCore/CNKI-search/blob/f7f423c9962c2cfcde8b31086bdb3e1099c46888/skills/cnki-search/SKILL.md",
+  "source_path": "skills/cnki-search/SKILL.md",
+  "source_commit": "f7f423c9962c2cfcde8b31086bdb3e1099c46888",
+  "retrieved_at": "2026-11-04T15:35:24.448230+00:00",
+  "source_git_blob_sha": "05d940f91df8dd1e8f4f623698738608536bc22d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 20,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cnki-search",
+  "description": "在中国知网（CNKI）上检索学术论文并导出参考文献。Use when Codex needs to find CNKI papers, search Chinese academic literature, retrieve paper metadata/details/references, or produce GB/T 7714-style citations from queries mentioning 知网, CNKI, 中国知网, 文献检索, 论文搜索, 参考文献, 期刊论文, 学位论文, or 会议论文.",
+  "sha256": "75171b75a15ec5aba4b350bf06524a700210d0a476bb51c4bd453fdd4852826f",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ExquisiteCore/CNKI-search/f7f423c9962c/skills/cnki-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/cnki-search/agents/openai.yaml",
+      "sha256": "deaa6745ab34caf2c6c0b1b433541e96370697889109155788ac9a917b615196",
+      "source_git_blob_sha": "fd01e2fc9234cd091b3f0167e0feefa1eecb8001",
+      "source_git_mode": "100644",
+      "bytes": 243
+    },
+    {
+      "source_path": "skills/cnki-search/references/cnki.net.md",
+      "sha256": "d9b73b0b12b3b2dc86f68ba46ad20009ae5e08fc7831021e4c3433b1f17c0c51",
+      "source_git_blob_sha": "9d8ec757d6cfc4d302e78216d7ad4b775228dd8c",
+      "source_git_mode": "100644",
+      "bytes": 1938
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

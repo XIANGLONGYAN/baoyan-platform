@@ -1,0 +1,57 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/clawd/skills/extracted/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/clawd/skills/extracted/SKILL.md",
+  "source_path": "data/clawd/skills/extracted/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T18:32:42.359288+00:00",
+  "source_git_blob_sha": "3172cb7fe222c263f77e9e3f1ce0a4e61b37b25b",
+  "source_git_mode": "100755",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "skill-defender",
+  "description": "Scans installed OpenClaw skills for malicious patterns including prompt injection, credential theft, data exfiltration, obfuscated payloads, and backdoors. Use when installing new skills, after skill updates, or for periodic security scans. Runs deterministic pattern matching — fast, offline, no API cost.",
+  "sha256": "5e13fd9755dbb8f9b701af14f9e479bbebfc73c4c576417ffe48c6e126771136",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/clawd/skills/extracted/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/clawd/skills/extracted/references/threat-patterns.md",
+      "sha256": "ebfddab5095026869cc8f068e154ff0d807be4bb61eda216d99cab10ba97cbc5",
+      "source_git_blob_sha": "5eee7bf989df26a7a902374ae1db152e50771d59",
+      "source_git_mode": "100755",
+      "bytes": 13785
+    },
+    {
+      "source_path": "data/clawd/skills/extracted/scripts/aggregate_scan.py",
+      "sha256": "65241e799a79e22e2e9657ff561dad08ce1bfca5921f68cd1110de610bf52e9b",
+      "source_git_blob_sha": "583d3f3ad63b5ded6e50df80068a6fcb04dedaed",
+      "source_git_mode": "100755",
+      "bytes": 12931
+    },
+    {
+      "source_path": "data/clawd/skills/extracted/scripts/scan_skill.py",
+      "sha256": "8d0253278435e4147f2508e9a6a45019975916427a92eef263bc72cc7dcfeb10",
+      "source_git_blob_sha": "f58338d0b1698178c6e98c2b27454b90a2e6be62",
+      "source_git_mode": "100755",
+      "bytes": 34026
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

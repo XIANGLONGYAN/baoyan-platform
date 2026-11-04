@@ -1,0 +1,65 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-blast/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-blast/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-blast/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:19:47.621725+00:00",
+  "source_git_blob_sha": "122882ca850d8cc0223a1b190a800c44543badc1",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-blast",
+  "description": "Runs NCBI BLAST+ 2.17.0 sequence searches from the command line: makeblastdb (with -parse_seqids), blastn/blastp/blastx/tblastn with tabular -outfmt 6/7 for parsing, correct -task choice (megablast vs blastn vs blastn-short), -taxids/-negative_taxids taxonomic scoping, and -mt_mode multithreading; plus a DIAMOND blastp --ultra-sensitive path for large protein searches. Warns that -max_target_seqs is a heuristic keep-count, not a top-N best-hits filter. Use when the user wants command-line BLAST, makeblastdb, a local BLAST database, blastn/blastp/blastx/tblastn searches, or DIAMOND protein search. For the Bio.Blast web NCBIWWW API prefer alterlab-biopython; for quick one-liner database lookups prefer alterlab-gget. Part of the AlterLab Academic Skills suite.",
+  "sha256": "0c4b0a098bb237dec3bc8c83891683ade4fd3ea0159ca77f02ea6b061f2d9b99",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-blast/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-blast/evals/evals.json",
+      "sha256": "e784007522d10ee49ecbbfcbe4ba6888be9f90a0707e54d5b48d4c3c85c1ac2a",
+      "source_git_blob_sha": "7a876ccbbc521edb9e6a0761720e92ca91ce4c39",
+      "source_git_mode": "100644",
+      "bytes": 6296
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-blast/references/blast_cli.md",
+      "sha256": "22ef9ed487b6eddc2afe2f8a9716c99da2280f0b231f290bd86d707a835a4238",
+      "source_git_blob_sha": "f16af1f20a8f6d19795a829a4006eb98e21eaefc",
+      "source_git_mode": "100644",
+      "bytes": 6522
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-blast/references/diamond.md",
+      "sha256": "0ee996d66abf10c076d4f022022e82369a8f7a96c0d0c4944bdf077d0a5524d4",
+      "source_git_blob_sha": "99edda550c555f84c0a8858a3ef31b4d8e65a185",
+      "source_git_mode": "100644",
+      "bytes": 3157
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-blast/scripts/parse_blast_tab.py",
+      "sha256": "ef0768cc20d4451bbb8c651802f0348cab047792e08c5051d72e858e3ea3f0c3",
+      "source_git_blob_sha": "2a37d8d6498e092451d5ae45d774cbbc81c26ec0",
+      "source_git_mode": "100644",
+      "bytes": 6653
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,93 @@
+{
+  "id": "anbeime/skill@f9f63ba1036587266dda0858d220f9b80ae9276e:skills/legal-assistant-skills-main/law-to-markdown/SKILL.md",
+  "repository": "anbeime/skill",
+  "source_url": "https://github.com/anbeime/skill/blob/f9f63ba1036587266dda0858d220f9b80ae9276e/skills/legal-assistant-skills-main/law-to-markdown/SKILL.md",
+  "source_path": "skills/legal-assistant-skills-main/law-to-markdown/SKILL.md",
+  "source_commit": "f9f63ba1036587266dda0858d220f9b80ae9276e",
+  "retrieved_at": "2026-11-04T15:19:06.471867+00:00",
+  "source_git_blob_sha": "ca8acc188d45bcf18cdba3b057d5ebfc83c55609",
+  "source_git_mode": "100644",
+  "stars_at_collection": 9144,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "law-to-markdown",
+  "description": "律师助理与法律助手在处理繁杂法条时，当需要将 PDF/Word/TXT 格式的法律规范文件转为结构化 Markdown 时适用。自动完成 OCR 解析、法律层级识别与三阶段保真校验，一键生成排版完美的法条 Markdown 文档及审核报告，让法律文本数字化工作事半功倍。",
+  "sha256": "d857ce89bf345d26036a64019d04c4b578ddc339e674c3221693b9f4e47e424d",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/legal-assistant-skills-main/law-to-markdown/LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/anbeime/skill/f9f63ba10365/skills/legal-assistant-skills-main/law-to-markdown/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/legal-assistant-skills-main/law-to-markdown/.gitignore",
+      "sha256": "af32d2261e191c3304d5525d50c3c334b2dfedad1a014e899a68bc66a2820c67",
+      "source_git_blob_sha": "0a77ab96ff17d5a2bc73dbb0a2aed52958e89aba",
+      "source_git_mode": "100644",
+      "bytes": 37
+    },
+    {
+      "source_path": "skills/legal-assistant-skills-main/law-to-markdown/LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source_git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "source_git_mode": "100644",
+      "bytes": 11357
+    },
+    {
+      "source_path": "skills/legal-assistant-skills-main/law-to-markdown/agents/openai.yaml",
+      "sha256": "49a2ed7e6467b6fd595343f6aa451828f8b395f5faa5a553f721284cdfd8420b",
+      "source_git_blob_sha": "0c2d5067af6067bcb6f53853ee173ea9517582ce",
+      "source_git_mode": "100644",
+      "bytes": 178
+    },
+    {
+      "source_path": "skills/legal-assistant-skills-main/law-to-markdown/scripts/cn_law_normalizer.py",
+      "sha256": "35e7d5625e599451f2028a5633e6800bed7de1abe3ce66935a75ca42139a6fcb",
+      "source_git_blob_sha": "5c7d13bddaa6c884f4d32e1b4ad6e1701bc1568d",
+      "source_git_mode": "100644",
+      "bytes": 9783
+    },
+    {
+      "source_path": "skills/legal-assistant-skills-main/law-to-markdown/scripts/law_to_markdown.py",
+      "sha256": "5739e3f031a311ab4bf5ee77a00a80990bc8927cc4cbd9c7634fcd553988b5ef",
+      "source_git_blob_sha": "a031d9347133ba5df284ef3e21fa998fe096fffa",
+      "source_git_mode": "100644",
+      "bytes": 31475
+    },
+    {
+      "source_path": "skills/legal-assistant-skills-main/law-to-markdown/scripts/requirements.txt",
+      "sha256": "033e38d28da389875f533444e80084665c2d1cbb6bdc9c46e31ca21729804062",
+      "source_git_blob_sha": "4d61ed7b1a0b6d7bf9fc59d08d34d2cf05241d54",
+      "source_git_mode": "100644",
+      "bytes": 38
+    },
+    {
+      "source_path": "skills/legal-assistant-skills-main/law-to-markdown/scripts/stage3_checker.py",
+      "sha256": "22f99cf452c06c7327a814bd9e3f12bb8fda02eb1f94ab74265ee39b00a64f99",
+      "source_git_blob_sha": "ba1135b283ec08aaa96f070cbaa0578ad71f1305",
+      "source_git_mode": "100644",
+      "bytes": 15482
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,105 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/citation-management/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/citation-management/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/citation-management/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:06:36.203686+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "citation-management",
+  "description": "Comprehensive citation management for academic research. Search Google Scholar and PubMed for papers, extract accurate metadata, validate citations, and generate properly formatted BibTeX entries. This skill should be used when you need to find papers, verify citation information, convert DOIs to BibTeX, or ensure reference accuracy in scientific writing.",
+  "sha256": "4fa98ecc2559e3e3f796cdaf32b73299e010b5162f3b84e805f1c19741a4eca6",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/citation-management/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/assets/bibtex_template.bib",
+      "sha256": "bf03cc646e6bc6aaba85d632b8e25b26c2830419892f3c17a7d844805d3a721e"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/assets/citation_checklist.md",
+      "sha256": "305ff79e25b2654f1a5dc2163c03e7ab14e6c9578b1ea0f2d30f97195578d2c6"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/references/bibtex_formatting.md",
+      "sha256": "89fde5b4e04112ee62dcfe086780f000906681ec7b102c094c875c3656eaed6f"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/references/citation_validation.md",
+      "sha256": "37e61db867ac45d685d908422bb1c342ab4ec4ee46d4277f3d6ea7590e741951"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/references/google_scholar_search.md",
+      "sha256": "494df9be29bebca6aa4d64ebc442e945b1aa934a4e58e47ae5422069ee3f86d4"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/references/metadata_extraction.md",
+      "sha256": "aa8be4ac76c6e274ce5ef2f034c6578e0f263baf71f030a0f2eeb92fcd810b45"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/references/pubmed_search.md",
+      "sha256": "f25e7adf200fee05f83e3434e1a08b6ec25d1ee2563a19325b94e443ff7cde59"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/scripts/doi_to_bibtex.py",
+      "sha256": "45dbdbc365e63c65dc7e32945186122dd1cd7cb003ca5fbe103876952b4d9171"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/scripts/extract_metadata.py",
+      "sha256": "85bd98dca384591518e043d070330749cb66418d5c261918c1e5d8bc59fd620c"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/scripts/format_bibtex.py",
+      "sha256": "98bf59c0a6d28596bc6663089c33111a21cb4f9b127785013e0c8117c6311b41"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/scripts/search_google_scholar.py",
+      "sha256": "4ba851118596e316c809c5a089542112aa48bfe4d105ec5841d7ba528316798b"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/scripts/search_pubmed.py",
+      "sha256": "5533733bc4edd0e203488a83c89c0200c4845f194e215fca0907220402eb6d97"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/citation-management/scripts/validate_citations.py",
+      "sha256": "ed65df0fbc507517664287c8a27d40d48ca314835f91b1fac794914a8a5e4618"
+    }
+  ],
+  "source_git_blob_sha": "1d54881255b3a56b7bb5a78f90811430cccec7ca",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

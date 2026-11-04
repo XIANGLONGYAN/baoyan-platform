@@ -4,10 +4,16 @@
   "source_url": "https://github.com/MaLorenn/advisor-selection-skill/blob/24fb8aa4bf638644d49975e4e32c9bbbf4ad87ff/SKILL.md",
   "source_path": "SKILL.md",
   "source_commit": "24fb8aa4bf638644d49975e4e32c9bbbf4ad87ff",
-  "retrieved_at": "2026-11-04T14:00:49.794280+00:00",
+  "retrieved_at": "2026-11-04T16:27:23.829315+00:00",
+  "source_git_blob_sha": "bb106c579a22a745093516131bcc402ae3250172",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 1,
   "discovery_origins": [
-    "existing-catalog-2026-11-04"
+    "existing-catalog-2026-11-04",
+    "skills.sh:initial:information:保研",
+    "skills.sh:initial:mentor:advisor selection",
+    "skills.sh:initial:mentor:导师"
   ],
   "automatic_execution": false,
   "status": "metadata-only",
@@ -17,10 +23,15 @@
       "retrieved_at": "2026-11-04T13:57:19.263212+00:00",
       "status": "acquisition-failed",
       "error": "source_network_error"
+    },
+    {
+      "retrieved_at": "2026-11-04T14:00:49.794280+00:00",
+      "status": "metadata-only",
+      "error": null
     }
   ],
   "name": "advisor-selection-skill",
-  "description": "按用户自定义的专业方向、职业目标、地区、学校和个人偏好分析与筛选研究生导师，结合教师主页、近年论文趋势、公开证据及动态评分给出分层推荐。适用于保研、考研、硕士或博士申请中的导师筛选、候选导师比较、跨专业选择和职业导向分析；用户需求可直接在聊天中说明，也可填写项目 README 后让 Codex 读取。",
+  "description": "按用户自定义的专业方向、职业目标、地",
   "sha256": "7ee178fa3e1f3208eb5d986dac03ac1522709980cc6c6f21dde3158b103686d8",
   "candidate_categories": [
     "information",
@@ -34,5 +45,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

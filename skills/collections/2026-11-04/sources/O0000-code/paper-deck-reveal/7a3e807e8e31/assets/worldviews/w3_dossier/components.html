@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W3 ·「手记」The Annotated Dossier — A 类结构组件 store</title>
+<!-- 零 CDN：皮肤 theme-w3.css → @import tokens-w3.css → @font-face 指向 ../fonts/ 本地 woff2 -->
+<link rel="stylesheet" href="theme-w3.css">
+<style>
+/* —— store 浏览用 chrome（非 W3 皮肤；仅供人/agent 浏览本仓库，实片不带入）—— */
+body.store{background:#E6E4DF}
+.store-head{max-width:1280px;margin:48px auto 8px;padding:0 20px;font-family:var(--font-sans);color:#3a3631}
+.store-head h1{font-family:var(--font-display);font-size:28px;font-weight:600;margin-bottom:8px}
+.store-head p{font-size:14px;line-height:1.6;color:#5a554e;max-width:980px}
+.store-head code{font-family:var(--font-mono);font-size:12px;background:#fff;border:1px solid #d6d2cb;padding:1px 5px}
+.cmp{max-width:1320px;margin:0 auto;padding:34px 20px 0}
+.cmp-bar{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px;font-family:var(--font-mono);font-size:12px;color:#5a554e}
+.cmp-bar .nm{font-family:var(--font-display);font-size:18px;font-weight:600;color:#2a2722}
+.cmp-bar .pill{border:1px solid #cfcbc3;padding:2px 9px;letter-spacing:.04em;text-transform:uppercase;font-size:10.5px;background:#fff}
+.cmp-bar .pill.a{border-color:#7A2E33;color:#7A2E33}
+.cmp-bar .pill.heavy{background:#7A2E33;color:#fff;border-color:#7A2E33}
+.cmp .deck-wrap{display:flex;justify-content:center}
+</style>
+</head>
+<body class="store">
+
+<div class="store-head">
+  <h1>W3 ·「手记」The Annotated Dossier — 结构组件 store</h1>
+  <p>本文件是 W3 皮肤下的 <b>A 类结构组件 store</b>（高复用 · 填槽不造结构 · science 信息架构由 chrome 承载）。
+  内容一律为占位 <code>〔…〕</code>，<b>不放任何一篇论文的真内容</b>（防过度套用：见到成品别照抄文字，只复用结构与皮肤）。
+  装配实片时：① 选对应组件 → ② 用本篇真内容填槽 → ③ 嗓音页（封面/分割/收尾）必须按本世界 craft【重】发力，禁止"直接用"一标带过。
+  复用档/craft 权重判定见 <code>reuse_spectrum.md</code>；皮肤改 <code>theme-w3.css</code>；token 改 <code>tokens-w3.css</code>。
+  真图必来自论文（science A1：<code>.plate .img-slot</code> 实片换成 <code>&lt;img&gt;</code>，<b>绝不自绘数据图</b>）。</p>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════════════
+     COMPONENT 1 · 封面 cover
+     复用档：A（front-matter 惯例 · 填槽）   │   craft 权重：【重】（世界观第一声·全力发力）
+     槽：kicker / 卷宗号 No. / 论文标题(英文原题) / 译名导读句(serif) /
+        档案折页引文 flabel(APA + 汇报人·日期) / margin 元数据戳 stamp / margin 刻度尺 ruler(连续变量轴)
+     何时用：deck 第 1 页。
+     禁止："🔒直接用"带过 → 封面是 W3 嗓音页，必须让装订线/folio/刻度尺/折页标签全员到场。
+     ══════════════════════════════════════════════════════════════════════════╝ -->
+<div class="cmp">
+  <div class="cmp-bar"><span class="nm">1 · 封面 cover</span><span class="pill a">A · 填槽</span><span class="pill heavy">craft 重 · 嗓音页</span></div>
+  <div class="deck-wrap">
+    <section class="slide">
+      <div class="bind">
+        <div class="dividers"><i class="act"></i><i></i><i></i><i></i><i></i></div>
+        <div class="tab"><span class="on">Dossier</span> · 〔领域标签〕 · 文献精读</div>
+      </div>
+      <div class="folio">
+        <span>〔作者 et al.〕 <b>(〔年〕)</b></span>
+        <span class="mid">Research Dossier — Cover</span>
+        <span>Leaf <b>01 / 〔总数〕</b></span>
+      </div>
+      <div class="folio-b">
+        <span>研究档案 · 〔场合〕 · 文献精读</span>
+        <span><b>〔刊缩写〕</b> 〔卷(期)〕 · 〔文号〕 · DOI 〔doi〕</span>
+      </div>
+      <div class="canvas">
+        <div class="main">
+          <div class="kick"><span class="n">RESEARCH DOSSIER</span> &nbsp;/&nbsp; 文献精读卷宗 · No. 〔卷宗号〕</div>
+          <hr class="title-rule" style="margin:14px 0 26px">
+          <h1 class="hed display">〔论文英文原题 ·<br>可断行排布〕</h1>
+          <p class="lead-read" style="margin-top:22px;max-width:600px">〔一句中文导读：本研究用〔范式〕在〔样本〕测量〔关键构念〕及其<span class="ann">〔关键变化〕</span>。〕</p>
+          <div style="margin-top:auto">
+            <div class="flabel">
+              <span class="ftab">File</span>
+              <div class="cite">〔APA 引文：Author, A. A., &amp; Author, B. B. (年). 标题. <em>期刊名</em>, 卷(期), 文号.〕</div>
+              <div class="meta">
+                <span class="who">汇报人 <b>〔姓名〕</b> · 〔日期·场合〕</span>
+                <span class="doi">〔作者标注：并列一作 / 通讯〕</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="margin">
+          <div class="stamp" style="margin-bottom:20px">
+            <b>样本</b> 〔N〕<br>
+            <b>〔轴变量〕</b> 〔范围〕<br>
+            <b>地点</b> 〔机构〕<br>
+            <b>设计</b> 〔设计类型〕
+          </div>
+          <div class="ruler">
+            <div class="rlab">Margin Ruler · 〔连续变量·单位〕</div>
+            <div class="rbar">
+              <div class="span" style="top:0;height:100%"></div>
+              <div class="tick maj" style="top:0%"><span>〔min〕</span></div>
+              <div class="tick" style="top:33%"><span>〔·〕</span></div>
+              <div class="tick" style="top:66%"><span>〔·〕</span></div>
+              <div class="tick maj" style="top:100%"><span>〔max〕</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════════════
+     COMPONENT 2 · 分割页 divider
+     复用档：A（front-matter 惯例 · 填槽）   │   craft 权重：【重】（嗓音页·重度发力）
+     槽：dkick(章节眉) / 罗马数字 dnum / 章名 dname / dline
+     旋钮：单列 .canvas.solo（嗓音页常去掉 margin 列，留白制造章节呼吸）
+     何时用：每个大章（背景/方法/结果/讨论…）入口。
+     ══════════════════════════════════════════════════════════════════════════╝ -->
+<div class="cmp">
+  <div class="cmp-bar"><span class="nm">2 · 分割页 divider</span><span class="pill a">A · 填槽</span><span class="pill heavy">craft 重 · 嗓音页</span></div>
+  <div class="deck-wrap">
+    <section class="slide">
+      <div class="bind">
+        <div class="dividers"><i></i><i class="act"></i><i></i><i></i><i></i></div>
+        <div class="tab"><span class="on">§ 〔NN〕</span> · 〔Section〕 · 〔章名〕</div>
+      </div>
+      <div class="folio">
+        <span>〔作者 et al.〕 <b>(〔年〕)</b></span>
+        <span class="mid">Section Divider</span>
+        <span>Leaf <b>〔NN〕 / 〔总数〕</b></span>
+      </div>
+      <div class="folio-b">
+        <span>研究档案 · 〔本章一句话〕</span>
+        <span><b>〔刊缩写〕</b> 〔卷(期)〕 · 〔文号〕</span>
+      </div>
+      <div class="canvas solo">
+        <div class="main divider">
+          <div class="dkick"><span class="n">SECTION 〔NN〕</span> &nbsp;/&nbsp; 〔英文章名〕</div>
+          <div class="dnum">II<span class="slash"> · </span></div>
+          <div class="dname">〔中文章名〕</div>
+          <hr class="dline">
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════════════
+     COMPONENT 3 · 目录 agenda
+     复用档：A（章节编号列 · 填槽）   │   craft 权重：中
+     槽：每行 = 编号 an / 章名 at / 英文副 as ；当前章加 .arow.on（酒红高亮）
+     旋钮：行数（章节数）；可去掉 margin 列或在 margin 放卷宗导读
+     何时用：封面后的全片地图页。
+     ══════════════════════════════════════════════════════════════════════════╝ -->
+<div class="cmp">
+  <div class="cmp-bar"><span class="nm">3 · 目录 agenda</span><span class="pill a">A · 填槽</span><span class="pill">craft 中</span></div>
+  <div class="deck-wrap">
+    <section class="slide">
+      <div class="bind">
+        <div class="dividers"><i class="act"></i><i></i><i></i><i></i><i></i></div>
+        <div class="tab"><span class="on">Index</span> · Contents · 目录</div>
+      </div>
+      <div class="folio">
+        <span>〔作者 et al.〕 <b>(〔年〕)</b></span>
+        <span class="mid">Dossier Index — Contents</span>
+        <span>Leaf <b>02 / 〔总数〕</b></span>
+      </div>
+      <div class="folio-b">
+        <span>研究档案 · 卷宗导览</span>
+        <span><b>〔刊缩写〕</b> 〔卷(期)〕 · 〔文号〕</span>
+      </div>
+      <div class="canvas">
+        <div class="main">
+          <div class="kick"><span class="n">Index</span> &nbsp;目录 / CONTENTS</div>
+          <h2 class="hed" style="margin-top:13px;margin-bottom:18px">卷宗导览</h2>
+          <div class="agenda">
+            <div class="arow"><span class="an">§ 01</span><span class="at">〔章名一〕</span><span class="as">〔Background〕</span></div>
+            <div class="arow on"><span class="an">§ 02</span><span class="at">〔章名二·当前〕</span><span class="as">〔Concept〕</span></div>
+            <div class="arow"><span class="an">§ 03</span><span class="at">〔章名三〕</span><span class="as">〔Method〕</span></div>
+            <div class="arow"><span class="an">§ 04</span><span class="at">〔章名四〕</span><span class="as">〔Results〕</span></div>
+            <div class="arow"><span class="an">§ 05</span><span class="at">〔章名五〕</span><span class="as">〔Discussion〕</span></div>
+          </div>
+        </div>
+        <aside class="margin">
+          <div class="note">
+            <span class="lab">导读 · How to read</span>
+            <p>〔一句话：本卷宗如何组织 / 读者循什么主线〕</p>
+            <span class="src">〔索引线索〕</span>
+          </div>
+          <div class="stamp" style="margin-top:18px">
+            <b>章数</b> 〔N〕<br>
+            <b>页数</b> 〔总数〕 leaf<br>
+            <b>主线</b> 〔一词〕
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════════════
+     COMPONENT 4 · 元数据 metadata
+     复用档：A（front-matter 惯例 · 填槽）   │   craft 权重：中
+     槽：metagrid 成对网格（机构 / 刊+分区 / 发表 / 规范(IRB·OSF·预注册) / 取向）
+        + margin 批注(可放"为何选这刊/这取向") + margin 元数据戳
+     旋钮：网格行数；单列 or 双列（.metagrid 默认双列）
+     何时用：封面/目录之后，进入正文前的"这是哪份研究"页。
+     ══════════════════════════════════════════════════════════════════════════╝ -->
+<div class="cmp">
+  <div class="cmp-bar"><span class="nm">4 · 元数据 metadata</span><span class="pill a">A · 填槽</span><span class="pill">craft 中</span></div>
+  <div class="deck-wrap">
+    <section class="slide">
+      <div class="bind">
+        <div class="dividers"><i class="act"></i><i></i><i></i><i></i><i></i></div>
+        <div class="tab"><span class="on">Meta</span> · Provenance · 出处</div>
+      </div>
+      <div class="folio">
+        <span>〔作者 et al.〕 <b>(〔年〕)</b></span>
+        <span class="mid">Dossier Front Matter — Provenance</span>
+        <span>Leaf <b>03 / 〔总数〕</b></span>
+      </div>
+      <div class="folio-b">
+        <span>研究档案 · 文献出处与规范</span>
+        <span><b>DOI</b> 〔doi〕</span>
+      </div>
+      <div class="canvas">
+        <div class="main">
+          <div class="kick"><span class="n">Meta</span> &nbsp;文献出处 / PROVENANCE</div>
+          <h2 class="hed" style="margin-top:13px;margin-bottom:18px">这是一份什么研究</h2>
+          <div class="metagrid">
+            <div class="mrow"><span class="mk">机构</span><span class="mv">〔机构 1 · 机构 2〕</span></div>
+            <div class="mrow"><span class="mk">期刊</span><span class="mv"><b>〔期刊名〕</b> · 〔分区〕</span></div>
+            <div class="mrow"><span class="mk">发表</span><span class="mv">〔年 · 卷(期) · 文号〕</span></div>
+            <div class="mrow"><span class="mk">设计</span><span class="mv">〔横断 / 纵向 · 行为 / 量表〕</span></div>
+            <div class="mrow"><span class="mk">规范</span><span class="mv">〔IRB · OSF 链接〕</span></div>
+            <div class="mrow"><span class="mk">预注册</span><span class="mv">〔有 / 无〕</span></div>
+            <div class="mrow"><span class="mk">取向</span><span class="mv">〔发展 / 情绪 / 认知…〕</span></div>
+            <div class="mrow"><span class="mk">数据</span><span class="mv">〔开放 / 申请〕</span></div>
+          </div>
+        </div>
+        <aside class="margin">
+          <div class="note">
+            <span class="lab">批注 · Note</span>
+            <p>〔一句话：这份研究在领域里的位置 / 为何值得精读〕</p>
+            <span class="src">〔出处〕</span>
+          </div>
+          <div class="stamp" style="margin-top:18px">
+            <b>引用计</b> 〔n〕<br>
+            <b>同领域</b> 〔参照〕<br>
+            <b>关键词</b> 〔kw〕
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════════════
+     COMPONENT 5 · 被试 participants（漏斗 intake + ledger）
+     复用档：A（JARS 报告标准固定结构 · 填槽 · science B7 漏斗三行不可省）★实测：复用胜
+     craft 权重：中
+     槽：intake 漏斗(招募→剔除明细→分析 N) / ledger(年龄·性别·族裔·招募地·功效·预注册)
+        + margin 批注(功效/抽样警示) + margin 刻度尺(样本分布于连续变量轴)
+     旋钮：ledger 行数（人口学字段·剔除明细不得为美观挤走 · science B7）
+     何时用：方法章·被试页。
+     ══════════════════════════════════════════════════════════════════════════╝ -->
+<div class="cmp">
+  <div class="cmp-bar"><span class="nm">5 · 被试 participants</span><span class="pill a">A · 填槽</span><span class="pill">craft 中</span></div>
+  <div class="deck-wrap">
+    <section class="slide">
+      <div class="bind">
+        <div class="dividers"><i></i><i></i><i class="act"></i><i></i><i></i></div>
+        <div class="tab"><span class="on">§ 〔NN〕</span> · Method · 被试</div>
+      </div>
+      <div class="folio">
+        <span>〔作者 et al.〕 <b>(〔年〕)</b></span>
+        <span class="mid">Folder 〔NN〕 — Participants</span>
+        <span>Leaf <b>〔NN〕 / 〔总数〕</b></span>
+      </div>
+      <div class="folio-b">
+        <span>研究档案 · 被试漏斗与功效</span>
+        <span><b>OSF</b> 〔链接〕 · 〔IRB〕</span>
+      </div>
+      <div class="canvas">
+        <div class="main">
+          <div class="kick"><span class="n">§ 〔NN〕</span> &nbsp;被试 / PARTICIPANTS</div>
+          <h2 class="hed" style="margin-top:13px;margin-bottom:18px">样本筛选与统计功效</h2>
+          <div class="intake">
+            <div class="row">
+              <span class="step">Enrolled · 招募</span>
+              <span class="desc">〔来源说明〕</span>
+              <span class="qty">〔n0〕</span>
+            </div>
+            <div class="row">
+              <span class="step">Excluded · 剔除</span>
+              <span class="desc">〔剔除明细：x 未完成 · y 不解指导语 · z 故障〕</span>
+              <span class="qty">−〔m〕</span>
+            </div>
+            <div class="row final">
+              <span class="step">Analyzed · 分析样本</span>
+              <span class="desc">〔设计一词〕</span>
+              <span class="qty"><em>N</em> = 〔N〕</span>
+            </div>
+          </div>
+          <table class="ledger">
+            <tr><td class="lab">〔轴变量〕范围</td><td class="val r">〔min – max〕</td></tr>
+            <tr><td class="lab">〔轴变量〕 <em>M</em> · <em>SD</em></td><td class="val r"><em>M</em> = 〔·〕 · <em>SD</em> = 〔·〕</td></tr>
+            <tr><td class="lab">性别 · 女性</td><td class="val r">〔% 〕</td></tr>
+            <tr><td class="lab">族裔构成</td><td class="val r">〔分项 %〕</td></tr>
+            <tr><td class="lab">招募地</td><td class="val r">〔地点 1 · 地点 2〕</td></tr>
+            <tr class="key"><td class="lab">事后功效</td><td class="val r">〔% 〕&nbsp;&nbsp;<span style="color:var(--ink-3)">(80% 需 〔n〕)</span></td></tr>
+            <tr><td class="lab" style="color:var(--ink-3)">预注册</td><td class="val r" style="color:var(--ink-3)">〔有 / 无〕</td></tr>
+          </table>
+        </div>
+        <aside class="margin">
+          <div class="note warn">
+            <span class="lab">⚠ 批注 · Note</span>
+            <p>〔抽样/功效警示：如无先验功效依据；可探测的效应量下限〕</p>
+          </div>
+          <div class="ruler">
+            <div class="rlab">Margin Ruler · 〔连续变量·单位〕</div>
+            <div class="rbar">
+              <div class="span" style="top:1%;height:98%"></div>
+              <div class="tick maj" style="top:1%"><span>〔min〕</span></div>
+              <div class="tick" style="top:33%"><span>〔·〕</span></div>
+              <div class="tick maj" style="top:50%"><span>〔M〕</span></div>
+              <div class="tick" style="top:72%"><span>〔·〕</span></div>
+              <div class="tick maj" style="top:99%"><span>〔max〕</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════════════
+     COMPONENT 6 · 结果图版 results-plate（真图嵌现代档案 plate + 三段式）
+     复用档：A（结果页三段式 · 填槽 · science B5：方法→数据(拎出统计)→结论沉底）
+       ⚠ 高潮戏剧化是 craft 叠加；若"反转修辞"要求结构服从 → 漂移 C（见 reuse_spectrum §3 results 行）
+     craft 权重：中
+     槽：plate(真图 <img> · Fig.编号 · SOURCE 归因) / 三段式 stage①方法 ②数据(.stat 行内统计·斜体符号)
+        / conclude 沉底结论 / margin 批注(反转·读图陷阱)
+     旋钮：左图右文 or 上图下文（改 .main 内 grid）；图占比
+     科学硬闸：.img-slot 实片必换论文真图 <img>；统计量拉丁单字母仅 <em> 斜体；数字 tabular；绝不自绘数据图(science A1)
+     何时用：核心结果页 / 任何"图 + 统计 + 结论"页。
+     ══════════════════════════════════════════════════════════════════════════╝ -->
+<div class="cmp">
+  <div class="cmp-bar"><span class="nm">6 · 结果图版 results-plate</span><span class="pill a">A · 填槽（暧昧→可漂移 C）</span><span class="pill">craft 中</span></div>
+  <div class="deck-wrap">
+    <section class="slide">
+      <div class="bind">
+        <div class="dividers"><i></i><i></i><i></i><i class="act"></i><i></i></div>
+        <div class="tab"><span class="on">§ 〔NN〕</span> · Results · 核心结果</div>
+      </div>
+      <div class="folio">
+        <span>〔作者 et al.〕 <b>(〔年〕)</b></span>
+        <span class="mid">Folder 〔NN〕 — Results</span>
+        <span>Leaf <b>〔NN〕 / 〔总数〕</b></span>
+      </div>
+      <div class="folio-b">
+        <span>研究档案 · 〔结果一句话〕</span>
+        <span><b>FIG. 〔n〕</b> · 三段式 方法→数据→结论</span>
+      </div>
+      <div class="canvas">
+        <div class="main">
+          <div class="kick"><span class="n">§ 〔NN〕</span> &nbsp;核心结果 / KEY RESULT</div>
+          <h2 class="hed tight" style="margin-top:11px;margin-bottom:14px">〔结果 topic（客观陈述·不剧透）〕</h2>
+          <div style="display:grid;grid-template-columns:392px 1fr;column-gap:26px;align-items:start">
+            <div class="plate">
+              <div class="pcap-t">
+                <span class="fno">Fig. 〔n〕</span>
+                <span class="ptitle">〔图英文短题〕</span>
+              </div>
+              <!-- 实片：换成 <img src="〔论文真图路径〕" alt="〔图说〕"> · 必来自论文 · 绝不自绘数据图 -->
+              <div class="img-slot">〔论文真图 &lt;img&gt; 落此<br>必来自论文 · 数据语义色属论文不可改<br>绝不自绘数据图（science A1 · P0）〕</div>
+              <div class="pcap-b">SOURCE 〔作者(年), 刊, Fig.n〕 · 〔图例/拟合说明 · 数据语义色注〕</div>
+            </div>
+            <div>
+              <div class="stage">
+                <div class="sh"><span class="ix">①</span> 方法 · METHOD</div>
+                <p>〔统计方法：模型/比较/选择准则；如 AIC 取最优〕 <span class="stat">〔值〕</span>。</p>
+              </div>
+              <div class="stage">
+                <div class="sh"><span class="ix">②</span> 数据 · DATA</div>
+                <p class="stat">〔拎出统计：<em>F</em>(df1, df2) = 〔·〕, <em>p</em> = 〔·〕；<em>r</em>(df) = 〔·〕, <em>p</em> = 〔·〕〕</p>
+              </div>
+            </div>
+          </div>
+          <div class="conclude">
+            <div class="lab">③ 结论 · Finding</div>
+            <p>〔一句话结论·沉底：客观陈述本页发现〕</p>
+          </div>
+        </div>
+        <aside class="margin">
+          <div class="note warn">
+            <span class="lab">⚠ 学术警示 · Note</span>
+            <p>〔反转/与预期不符之处，或解读时的关键限定〕</p>
+          </div>
+          <div class="note">
+            <span class="lab">陷阱 · Read with care</span>
+            <p>〔读图陷阱：如三线合计=1、单线非绝对频率〕</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════════════════════
+     COMPONENT 7 · 收尾 closing
+     复用档：A（front-matter 惯例 · 填槽）   │   craft 权重：【重】（与封面回环·嗓音页发力）
+     槽：END kicker / 大字 big + 英文副 sub / endstamp(File Closed) /
+        档案折页引文 flabel(与封面同引文·回环) + margin 归档摘要 note + margin 关键数 stamp
+     何时用：deck 末页。与封面共用 flabel/装订线/folio 形成"开卷—合卷"回环。
+     ══════════════════════════════════════════════════════════════════════════╝ -->
+<div class="cmp">
+  <div class="cmp-bar"><span class="nm">7 · 收尾 closing</span><span class="pill a">A · 填槽</span><span class="pill heavy">craft 重 · 嗓音页</span></div>
+  <div class="deck-wrap">
+    <section class="slide">
+      <div class="bind">
+        <div class="dividers"><i></i><i></i><i></i><i></i><i class="act"></i></div>
+        <div class="tab"><span class="on">Dossier</span> · Close · 收尾</div>
+      </div>
+      <div class="folio">
+        <span>〔作者 et al.〕 <b>(〔年〕)</b></span>
+        <span class="mid">Research Dossier — Close</span>
+        <span>Leaf <b>〔总数〕 / 〔总数〕</b></span>
+      </div>
+      <div class="folio-b">
+        <span>研究档案 · 〔场合〕 · 文献精读</span>
+        <span><b>〔刊缩写〕</b> 〔卷(期)〕 · 〔文号〕 · DOI 〔doi〕</span>
+      </div>
+      <div class="canvas">
+        <div class="main closing">
+          <div class="kick"><span class="n">END OF DOSSIER</span> &nbsp;/&nbsp; 卷宗终</div>
+          <hr class="title-rule" style="margin:14px 0 30px">
+          <div style="margin-top:14px">
+            <div class="big">〔收束大字〕</div>
+            <div class="sub">〔English subtitle〕</div>
+          </div>
+          <div style="margin-top:34px"><span class="endstamp">File Closed · Leaf 〔总数〕 / 〔总数〕</span></div>
+          <div style="margin-top:auto">
+            <div class="flabel">
+              <span class="ftab">File</span>
+              <div class="cite">〔APA 引文（与封面同一条·回环）〕</div>
+              <div class="meta">
+                <span class="who">汇报人 <b>〔姓名〕</b> · 〔日期·场合〕</span>
+                <span class="doi">DOI 〔doi〕</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="margin">
+          <div class="note">
+            <span class="lab">归档摘要 · Filed</span>
+            <p>〔3–5 个要点串联：本研究核心结论的一句话归档〕</p>
+          </div>
+          <div class="stamp" style="margin-top:18px">
+            <b>样本</b> 〔N〕<br>
+            <b>〔轴变量〕</b> 〔范围〕<br>
+            <b>关键</b> 〔关键统计量〕
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div style="height:80px"></div>
+</body>
+</html>

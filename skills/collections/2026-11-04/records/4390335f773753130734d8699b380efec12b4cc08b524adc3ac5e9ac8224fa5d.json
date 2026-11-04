@@ -1,0 +1,61 @@
+{
+  "id": "oaustegard/claude-skills@4884ed18fd6fdea32a1805c42ef7b0619d133634:plugins/knowledge-and-memory/skills/mapping-documents/SKILL.md",
+  "repository": "oaustegard/claude-skills",
+  "source_url": "https://github.com/oaustegard/claude-skills/blob/4884ed18fd6fdea32a1805c42ef7b0619d133634/plugins/knowledge-and-memory/skills/mapping-documents/SKILL.md",
+  "source_path": "plugins/knowledge-and-memory/skills/mapping-documents/SKILL.md",
+  "source_commit": "4884ed18fd6fdea32a1805c42ef7b0619d133634",
+  "retrieved_at": "2026-11-04T16:24:01.924514+00:00",
+  "source_git_blob_sha": "5a0654a0dbcaa17494ffd917338ecca13843dd20",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 158,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mapping-documents",
+  "description": "Generate navigable semantic maps from PDF documents. Extracts section structure via font analysis, then runs LLM extraction per section for claims, symbols, and dependencies — all page-anchored. Produces _MAP.md (progressive disclosure), .symbols.json (definition index), .anchors.json (claim references), and a _USAGE.md snippet for CLAUDE.md. Use when analyzing papers, specs, or legal docs; when asked to \"map this document\", \"index this PDF\", \"what does this paper say\"; or when a coding agent needs grounded reference material from a PDF source. Analogous to tree-sitting but for prose documents.",
+  "sha256": "95dcf982ad52ac349b78c15813f09f4f51eb8a82efb5bd58bbaa69dfaefda377",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/oaustegard/claude-skills/4884ed18fd6f/plugins/knowledge-and-memory/skills/mapping-documents/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/mapping-documents/CHANGELOG.md",
+      "sha256": "9a42e636fc28efcc2f24cbb314a9a2ea521226adcc6311d53c85f761bf5b7aa0",
+      "source_git_blob_sha": "c83fc72db86d948fd05ca12e56f56f5fc8540c23",
+      "source_git_mode": "100644",
+      "bytes": 1473
+    },
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/mapping-documents/README.md",
+      "sha256": "ee4aada703e2c9059c7108281517d53ce467c4b628585ac5fb93c4bda95fa803",
+      "source_git_blob_sha": "595ed23dec33264da7ba8d404d1cf965e5925746",
+      "source_git_mode": "100644",
+      "bytes": 630
+    },
+    {
+      "source_path": "plugins/knowledge-and-memory/skills/mapping-documents/scripts/docmap.py",
+      "sha256": "4b66c2347d92fabd5042886ae53afa72e21e79e7a47935918128f4cac2138f2f",
+      "source_git_blob_sha": "5103457257f82cbd310ac35713d72ce27e0fb720",
+      "source_git_mode": "100644",
+      "bytes": 27630
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

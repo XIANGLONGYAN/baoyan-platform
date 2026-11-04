@@ -1,0 +1,198 @@
+{
+  "id": "taobaoaz/nature-chemistry-skills@b5add3b9744017f93ce602f1cc5b47bd6d87d417:skills/nature-paper-card/SKILL.md",
+  "repository": "taobaoaz/nature-chemistry-skills",
+  "source_url": "https://github.com/taobaoaz/nature-chemistry-skills/blob/b5add3b9744017f93ce602f1cc5b47bd6d87d417/skills/nature-paper-card/SKILL.md",
+  "source_path": "skills/nature-paper-card/SKILL.md",
+  "source_commit": "b5add3b9744017f93ce602f1cc5b47bd6d87d417",
+  "retrieved_at": "2026-11-04T16:13:03.371899+00:00",
+  "source_git_blob_sha": "69071180083f22c81381d5c5664814860bb1cfea",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "nature-paper-card",
+  "description": "Build a source-grounded deep-reading Paper Card for one scientific paper, preprint, PDF, DOI, arXiv page, publisher article, or pasted paper text. Use when the user asks for a Paper Card, deep-reading literature card, single-paper deep analysis, module-by-module analysis, experiment-to-claim evidence chain, conclusion-boundary audit, critical analysis, knowledge connections, or candidate research ideas. Produce the fixed Sections 01-16 covering bibliographic position, research question, background route, pain point, core insight, method and module logic, essential formulas, experiment-to-claim evidence, conclusion boundaries, author-stated limitations, critical analysis, learned knowledge, knowledge connections, and testable research ideas. Do not use for full-paper bilingual translation, formal peer-review reports, batch literature monitoring, academic-English collection, comprehension quizzes, or public-article writing.",
+  "sha256": "9d5b3c747027cfa7897ac899d285f83a57b71857999a77492630db3fc7b9baee",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "application_writing",
+    "language",
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/nature-paper-card/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/taobaoaz/nature-chemistry-skills/b5add3b97440/skills/nature-paper-card/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-paper-card/README.md",
+      "sha256": "49ec2ceadbbaf42fe5ff12a7a8ea7c1eb0a24cb4ecc0a9f8704d96fc2e0aaae3",
+      "source_git_blob_sha": "00859e77701bb275dc0fcefa5c58ff0424cf97fa",
+      "source_git_mode": "100644",
+      "bytes": 3754
+    },
+    {
+      "source_path": "skills/nature-paper-card/README_EN.md",
+      "sha256": "834dbf6e24eae0cac5b9c189eb40f3faebcd6b4dcc5c1a3c575080e2bd1b16ea",
+      "source_git_blob_sha": "f635143821ffa6ca5ed9a9656da184ab6ad0f277",
+      "source_git_mode": "100644",
+      "bytes": 4230
+    },
+    {
+      "source_path": "skills/nature-paper-card/agents/openai.yaml",
+      "sha256": "8d71690fdbfc4dc22055aa386406f3f2cb98b5a95567538ea08536226e1cf44c",
+      "source_git_blob_sha": "86732d22e505637fae7df2dc421f7e7cb6acbf22",
+      "source_git_mode": "100644",
+      "bytes": 244
+    },
+    {
+      "source_path": "skills/nature-paper-card/evals/evals.json",
+      "sha256": "b56fc1f37afe66d136125ed86e0023a15dcb32fb0efdb6d72d65fa927f969f18",
+      "source_git_blob_sha": "5bb5a0605bea4a2a8dc21e40bb15f619977cc213",
+      "source_git_mode": "100644",
+      "bytes": 3030
+    },
+    {
+      "source_path": "skills/nature-paper-card/manifest.yaml",
+      "sha256": "8b8874bc2f41f23287f497c953fc6be2b260f15341c350a0b08c636d482f300a",
+      "source_git_blob_sha": "0b746ed47dd6aabf9a35da13944114b40c516b2d",
+      "source_git_mode": "100644",
+      "bytes": 2953
+    },
+    {
+      "source_path": "skills/nature-paper-card/references/card-schema.md",
+      "sha256": "4b59eaf525de261567b908f7f7f584efb71c5d3547f33f97d936e2a816e09516",
+      "source_git_blob_sha": "97e01a2cae2e0309431da3ac497a70aa56a51695",
+      "source_git_mode": "100644",
+      "bytes": 4219
+    },
+    {
+      "source_path": "skills/nature-paper-card/references/evidence-and-provenance.md",
+      "sha256": "2731956e7c1b2e180eb4a6c13dd631c731b322dfe7d61e43d6fd4fb3e704e817",
+      "source_git_blob_sha": "2b98b49b4c5f1c08c7464bf910b5d3a587028443",
+      "source_git_mode": "100644",
+      "bytes": 2918
+    },
+    {
+      "source_path": "skills/nature-paper-card/references/research-idea-gates.md",
+      "sha256": "7eed78f2e65d1408d6e2902448cd05928f7d10e3a78799be2ebc1d81ac3849fd",
+      "source_git_blob_sha": "0d097ba9f8ada968518ef5b3fdaea06d9527f227",
+      "source_git_mode": "100644",
+      "bytes": 1204
+    },
+    {
+      "source_path": "skills/nature-paper-card/scripts/audit_paper_card.py",
+      "sha256": "c2097442bfd97d29084608d9626ab5d62cf25fdede9f41f609dff33bf6fbc0ab",
+      "source_git_blob_sha": "eec8bd556ee6c580acb17bca35a7b3aa8546f32e",
+      "source_git_mode": "100644",
+      "bytes": 13551
+    },
+    {
+      "source_path": "skills/nature-paper-card/scripts/prepare_paper.py",
+      "sha256": "62acb31b31714772bb90536de1a44d56b4042510fa1fd54be51b2195e324437e",
+      "source_git_blob_sha": "5eba1a6493ca7c0b9b54bacbb49361e20a679475",
+      "source_git_mode": "100644",
+      "bytes": 12820
+    },
+    {
+      "source_path": "skills/nature-paper-card/static/core/output-contract.md",
+      "sha256": "d4a4460dd3e379ab28c4729848cc5970229658b987b3f05f6338cbdbb6aff690",
+      "source_git_blob_sha": "397213c74ca76b12e3115d13a6d8462913d84ca2",
+      "source_git_mode": "100644",
+      "bytes": 2567
+    },
+    {
+      "source_path": "skills/nature-paper-card/static/core/principles.md",
+      "sha256": "2af19631dcc1d0e2648d44e4841ee10ea9e5fd9d7c500fb1b5fda0609aa28e3c",
+      "source_git_blob_sha": "a874d0029a13ef51fb794ffa42d6c5f3678c7609",
+      "source_git_mode": "100644",
+      "bytes": 2412
+    },
+    {
+      "source_path": "skills/nature-paper-card/static/core/workflow.md",
+      "sha256": "5afc0be44206d9d1dd40718e49c438c6ee8be999937f1ed115a698b8a44d775b",
+      "source_git_blob_sha": "7854248912a2e7f20c0124cd2d316e5934b86669",
+      "source_git_mode": "100644",
+      "bytes": 5492
+    },
+    {
+      "source_path": "skills/nature-paper-card/static/fragments/paper_type/chemistry.md",
+      "sha256": "14e339b71ab7328d90c40dee86e76b92979adf18e551eef3d75c509adeb70b44",
+      "source_git_blob_sha": "9db099e83388ac8c9c8ab88bf069b3fba0cc1bb1",
+      "source_git_mode": "100644",
+      "bytes": 1165
+    },
+    {
+      "source_path": "skills/nature-paper-card/static/fragments/paper_type/clinical.md",
+      "sha256": "0e8e9ee708b6630e41f9957de7af4c208dc8d65ef5cb3a6920addcb21028febb",
+      "source_git_blob_sha": "01a6f6fb236489fa5ce48f7c1990d9831dcf169d",
+      "source_git_mode": "100644",
+      "bytes": 722
+    },
+    {
+      "source_path": "skills/nature-paper-card/static/fragments/paper_type/discovery.md",
+      "sha256": "b70590d5782f1c250ca63bfe8c7825b505d5528d736a9ba17f9d9bfa87f567b4",
+      "source_git_blob_sha": "45dc6eaafc3399cf02ff5657c67adf87575414ff",
+      "source_git_mode": "100644",
+      "bytes": 614
+    },
+    {
+      "source_path": "skills/nature-paper-card/static/fragments/paper_type/materials.md",
+      "sha256": "aba4fd902e50d79ed6952a86470819747f430a11f54c3774f899b01ef912ed8f",
+      "source_git_blob_sha": "4875d52ac6deb92717ed9239a709d9d25517ef1b",
+      "source_git_mode": "100644",
+      "bytes": 710
+    },
+    {
+      "source_path": "skills/nature-paper-card/static/fragments/paper_type/methods.md",
+      "sha256": "25144949f53c3c9846f51ab32d2e7c6d9339589c66bb883161584226186ee24b",
+      "source_git_blob_sha": "45b86ec63b9af03bda52f5fd740eeaf9f0d64074",
+      "source_git_mode": "100644",
+      "bytes": 873
+    },
+    {
+      "source_path": "skills/nature-paper-card/static/fragments/paper_type/resource.md",
+      "sha256": "4713b03501ceeacd5a394f4c3bd499263757b172eb98f2fd7e44778125f5e5fd",
+      "source_git_blob_sha": "0ce4935c51bc5f8d50678dab62da01da0ab681f0",
+      "source_git_mode": "100644",
+      "bytes": 837
+    },
+    {
+      "source_path": "skills/nature-paper-card/static/fragments/paper_type/review.md",
+      "sha256": "f41b7e3755f3bab4cbcbb612067f65e34381668cb15f8d27a850a062caecab9e",
+      "source_git_blob_sha": "52fa642deb82c60222408b4502ff0db91c9a85af",
+      "source_git_mode": "100644",
+      "bytes": 764
+    },
+    {
+      "source_path": "skills/nature-shared/chemistry/evidence-and-reporting.md",
+      "sha256": "cf00d0502f3e3971fbbf3eb71d6f35122a0a9b76b3f248010affe237e2215ee3",
+      "source_git_blob_sha": "2294a944439b3dd95d1d95662f862e79627a4847",
+      "source_git_mode": "100644",
+      "bytes": 4497
+    },
+    {
+      "source_path": "skills/nature-shared/chemistry/scope-and-routing.md",
+      "sha256": "22deb7941ff6c382bb4bd83e3aa5bce159a60d62f2182b02222a34e7852658f0",
+      "source_git_blob_sha": "b14e677c61c62be5eba5270dea0dc793df1272c5",
+      "source_git_mode": "100644",
+      "bytes": 3503
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

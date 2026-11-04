@@ -1,0 +1,61 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/datadog-monitor-designer/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/datadog-monitor-designer/SKILL.md",
+  "source_path": "skills/datadog-monitor-designer/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:45:24.307179+00:00",
+  "source_git_blob_sha": "09db561aa18dcc56cd8103bc9890bf6bba51b41c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "datadog-monitor-designer",
+  "description": "Design Datadog monitors that catch real production issues without paging on noise. Covers SLO-based monitoring with multi-window multi-burn-rate alerts, the decision between threshold/anomaly/forecast/outlier/composite monitor types, tag-driven routing, downtime windows, monitor template inheritance per service tier, notification message engineering, and runbook linking. Acts as a senior SRE who has owned 4,000+ Datadog monitors and pruned them down to 600 monitors that still catch every real incident. Knows the Datadog billing levers (custom metrics, indexed logs, ingested traces), how `from`/`group_by` interact with no-data evaluation, the difference between simple alerts and multi-alerts, and which monitor types are silently expensive. Use when monitors are paging on cosmetic blips, when a service tier needs a coherent monitor set, when SLOs need turning into burn-rate alerts, or when monitor sprawl is unmanageable. Triggers on \"datadog\", \"datadog monitor\", \"monitor design\", \"slo\", \"burn rate\", \"anomaly monitor\", \"forecast monitor\", \"composite monitor\", \"alert routing\", \"runbook\", \"downtime\", \"noisy monitor\", \"monitor template\", \"service tier\", \"T0\", \"T1\".",
+  "sha256": "72f14f7c482d6509d7bacfe712d7f1a330c7307e7d7d0f6a098afaf31ba696c7",
+  "candidate_categories": [
+    "information",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/datadog-monitor-designer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/datadog-monitor-designer/.clawhub/origin.json",
+      "sha256": "a3e2e5863bda742d76480ee6888e2df17c8aaec1d3219b558d2ed1436fe95558",
+      "source_git_blob_sha": "bd54f19c14538f6e11bfcef234662e524063739e",
+      "source_git_mode": "100644",
+      "bytes": 156
+    },
+    {
+      "source_path": "skills/datadog-monitor-designer/_meta.json",
+      "sha256": "0830209bc0fed59a2c3e0c24ef548d3c7ef42a3e0662da2088d6e8de53eabcee",
+      "source_git_blob_sha": "deb947f9c7f90881d3a43a1aeb977b6faa1bd571",
+      "source_git_mode": "100644",
+      "bytes": 143
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

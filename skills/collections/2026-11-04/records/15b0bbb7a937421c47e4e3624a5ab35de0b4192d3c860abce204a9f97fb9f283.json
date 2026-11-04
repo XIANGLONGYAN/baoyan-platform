@@ -1,0 +1,66 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/paper-interpretation/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/paper-interpretation/SKILL.md",
+  "source_path": "skills/paper-interpretation/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T15:17:48.016619+00:00",
+  "source_git_blob_sha": "60a682cc74dc300741a845c0944e2a8c98fb852a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-interpretation",
+  "description": "从论文 PDF 文件或论文 PDF URL 生成通俗易懂、图文并茂、带批判性评估的中文 Markdown 解读，并保存到当前项目的 markdown 目录。Use when the user asks to interpret,精读,解读,summarize,explain,analyze, or write an article from an academic paper PDF, arXiv PDF, conference paper PDF, journal paper PDF, or local/remote PDF URL.",
+  "sha256": "73a187ce6f8467209c610a37b99692f2d3b128f69f3cee4489ad57cef15752c3",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/paper-interpretation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-interpretation/agents/openai.yaml",
+      "sha256": "94a4f1afdd0e816e416325fd332b411559b3d1c132fc93e8895ee14d79d16e1b",
+      "source_git_blob_sha": "3f0d22bdf3670461ff137c31d7ed489c5064c3fd",
+      "source_git_mode": "100644",
+      "bytes": 284
+    },
+    {
+      "source_path": "skills/paper-interpretation/references/article-template.md",
+      "sha256": "12524045da17313bb2ba68780eef08b524e2c92b7b7fb94b83a823186c709901",
+      "source_git_blob_sha": "5a74e240b87da502c365584f9642b7f384a94274",
+      "source_git_mode": "100644",
+      "bytes": 1480
+    },
+    {
+      "source_path": "skills/paper-interpretation/scripts/extract_paper_assets.py",
+      "sha256": "698821c9f5106a4eaecce4a27f0a28f63ef376067e0ae9d0aa77a19ad0f5ebab",
+      "source_git_blob_sha": "3579ea2c3ae5849b6231fd3dac0e3b0977e65b00",
+      "source_git_mode": "100755",
+      "bytes": 6499
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

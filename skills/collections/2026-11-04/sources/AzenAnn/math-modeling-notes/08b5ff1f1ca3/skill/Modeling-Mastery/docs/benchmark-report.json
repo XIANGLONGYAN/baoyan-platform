@@ -1,0 +1,141 @@
+{
+  "version": "0.3.0",
+  "date": "2026-09-06T08:56:26+00:00",
+  "corpus_sha256": "4705bc5f77a52ba2949de2f8b8b919e7023622245e93478c859b690b61169542",
+  "scope": "Quote/page integrity only. Does not measure semantic understanding or OCR fidelity.",
+  "sample_count": 15,
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "id": "correct-page",
+      "kind": "text",
+      "source": "Maintainer-authored regression example",
+      "expected": "exact_page",
+      "actual": "exact_page",
+      "passed": true
+    },
+    {
+      "id": "invented-claim",
+      "kind": "hallucination",
+      "source": "Maintainer-authored regression example",
+      "expected": "unmatched",
+      "actual": "unmatched",
+      "passed": true
+    },
+    {
+      "id": "page-out-of-range",
+      "kind": "page",
+      "source": "Maintainer-authored regression example",
+      "expected": "invalid_page",
+      "actual": "invalid_page",
+      "passed": true
+    },
+    {
+      "id": "wrong-existing-page",
+      "kind": "page",
+      "source": "Maintainer-authored regression example",
+      "expected": "page_mismatch",
+      "actual": "page_mismatch",
+      "passed": true
+    },
+    {
+      "id": "unknown-page",
+      "kind": "page",
+      "source": "Maintainer-authored regression example",
+      "expected": "exact_document",
+      "actual": "exact_document",
+      "passed": true
+    },
+    {
+      "id": "unverified-supplied-page",
+      "kind": "page",
+      "source": "Maintainer-authored regression example",
+      "expected": "unverified_page",
+      "actual": "unverified_page",
+      "passed": true
+    },
+    {
+      "id": "superscript",
+      "kind": "formula",
+      "source": "Maintainer-authored regression example",
+      "expected": "unmatched",
+      "actual": "unmatched",
+      "passed": true
+    },
+    {
+      "id": "decimal",
+      "kind": "numeric",
+      "source": "Maintainer-authored regression example",
+      "expected": "unmatched",
+      "actual": "unmatched",
+      "passed": true
+    },
+    {
+      "id": "negative-sign",
+      "kind": "formula",
+      "source": "Maintainer-authored regression example",
+      "expected": "unmatched",
+      "actual": "unmatched",
+      "passed": true
+    },
+    {
+      "id": "empty",
+      "kind": "empty",
+      "source": "Maintainer-authored regression example",
+      "expected": "empty",
+      "actual": "empty",
+      "passed": true
+    },
+    {
+      "id": "missing-source",
+      "kind": "unavailable",
+      "source": "Maintainer-authored regression example",
+      "expected": "source_unavailable",
+      "actual": "source_unavailable",
+      "passed": true
+    },
+    {
+      "id": "punctuation-normalization",
+      "kind": "text",
+      "source": "Maintainer-authored regression example",
+      "expected": "exact_document",
+      "actual": "exact_document",
+      "passed": true
+    },
+    {
+      "id": "repeated-page-text",
+      "kind": "ambiguous",
+      "source": "Maintainer-authored regression example",
+      "expected": "exact_document",
+      "actual": "exact_document",
+      "passed": true
+    },
+    {
+      "id": "real-ocr-A016",
+      "kind": "real_ocr_excerpt",
+      "source": {
+        "paper": "A016",
+        "pdf_page": 1,
+        "page_map_sha256": "b5aa7a34577f822b3b15fcbf62d694af8c35073959cfb92c57e790458ccd2b40",
+        "annotation": "Original OCR excerpt; no visual/formula verification claimed"
+      },
+      "expected": "exact_page",
+      "actual": "exact_page",
+      "passed": true
+    },
+    {
+      "id": "real-ocr-C094",
+      "kind": "real_ocr_excerpt",
+      "source": {
+        "paper": "C094",
+        "pdf_page": 1,
+        "page_map_sha256": "9744aa4c5cbd48ac9ffefed07ce9a78647b1b951785404750388ef5b2cef8f81",
+        "annotation": "Original OCR excerpt; no visual/formula verification claimed"
+      },
+      "expected": "exact_page",
+      "actual": "exact_page",
+      "passed": true
+    }
+  ]
+}

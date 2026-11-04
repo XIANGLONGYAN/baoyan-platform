@@ -1,0 +1,482 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/botlearn-mental-models/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/botlearn-mental-models/SKILL.md",
+  "source_path": "skills/botlearn-mental-models/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:33:12.842596+00:00",
+  "source_git_blob_sha": "9dc5e45f139d1de042cbf7216fe23e2f03cc73a6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "botlearn-mental-models",
+  "description": "A latticework thinking advisor built on Charlie Munger's mental models framework. Activate only when the user faces a genuine judgment call — where the right answer depends on their specific situation, risk tolerance, goals, or context. Do NOT activate for: (1) information retrieval with standard answers, (2) execution tasks where the user is asking for help implementing something — even if phrased as \\\"what do you think\\\" or \\\"how would you approach this\\\", (3) casual or ambiguous phrasing mid-task (\\\"you figure it out\\\", \\\"your call\\\", \\\"想办法\\\") — these are delegation, not judgment calls. The trigger test: is the user asking me to DECIDE something, or asking me to DO something? If DO, never activate.",
+  "sha256": "c5d1dfd175e69a174b256665592be14e6c03990672cd1cf3b47cb88b90e81ce5",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/botlearn-mental-models/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/botlearn-mental-models/01-first-principles.md",
+      "sha256": "df51fab9799ac858c2df7e12d7ac0ccdb208e881ec31ed51ffceabcbf7d8e7a8",
+      "source_git_blob_sha": "2f7645acc3e31fc395855e379801f4f21b4be11e",
+      "source_git_mode": "100644",
+      "bytes": 2008
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/02-evolutionary-thinking.md",
+      "sha256": "09dcc225cd85692dbc9b5895f1d5eb71fed9f3097a11566437a2a5cebc17b274",
+      "source_git_blob_sha": "393e37fd7a473ea4a9aac26a7bdfd0599bc03069",
+      "source_git_mode": "100644",
+      "bytes": 1746
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/03-systems-thinking.md",
+      "sha256": "27c4f10e8005815e87fddcfdf76dbc4917b9f67ee9a84ad98ce65aea277eb92e",
+      "source_git_blob_sha": "11fa6fb4c3ac24ea0fae7a78e8af7aa30540130d",
+      "source_git_mode": "100644",
+      "bytes": 2036
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/04-probabilistic-thinking.md",
+      "sha256": "8273c006cb5393e16cbb375759e42bd3576f28e84632851a094ace834ba073ac",
+      "source_git_blob_sha": "3c1c4dfc589975547069afe70d9a5d6676c5811f",
+      "source_git_mode": "100644",
+      "bytes": 2090
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/05-antifragile.md",
+      "sha256": "42c72ed208d98e626a21cbfbfac0634658c316c30ae9d8c99408692e3ffd9dca",
+      "source_git_blob_sha": "00f8c365576a65932956bf72ac9cd8befba480d5",
+      "source_git_mode": "100644",
+      "bytes": 2009
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/06-paradigm-shift.md",
+      "sha256": "805e3d01bab2172282f37a15726b00a871325b2053e1c7f65814907edcdb88b4",
+      "source_git_blob_sha": "b43bf96a0005426551f4f7b1ac9890f6be6401fd",
+      "source_git_mode": "100644",
+      "bytes": 2175
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/07-scale-power-laws.md",
+      "sha256": "a69142b614505f7fc811905a18a086f8370bb1e62de4b0e870873fffa05d1133",
+      "source_git_blob_sha": "9f89f1128cbb9ce35a7a0ec99ac12caad255ea60",
+      "source_git_mode": "100644",
+      "bytes": 2036
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/08-entropy-information.md",
+      "sha256": "41b425d288c1d109e9b7ec9f2eb56c2cdf25278c937bd8d3a45c80aab90b82d7",
+      "source_git_blob_sha": "b68c5efe34313a9dc6250890f219ec4a9f9d6742",
+      "source_git_mode": "100644",
+      "bytes": 2127
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/09-game-theory.md",
+      "sha256": "d6fbb03bfdd67f0e5699650f49adf2888479cc482e700b1e04bbb75c76b4cc90",
+      "source_git_blob_sha": "05d7858ff3541cd020eabac8dd4af87bf5246ea9",
+      "source_git_mode": "100644",
+      "bytes": 2118
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/10-network-effects.md",
+      "sha256": "c74ff519bf541171caa3cde3072ef4027f7603c29a7effab158686f3d81c8fb8",
+      "source_git_blob_sha": "c368eb378125320ef9ddb3a20e121e9d71a45436",
+      "source_git_mode": "100644",
+      "bytes": 2115
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/11-scarcity-bandwidth.md",
+      "sha256": "2cc2caf37a9cc32aaa207d755d5e6eba0221fc05b1e463a31ad456b7ef12e282",
+      "source_git_blob_sha": "ad7b92d0f0f0716b85bb24fc76cf9cc5d8b74ca1",
+      "source_git_mode": "100644",
+      "bytes": 2283
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/12-reframing-causation.md",
+      "sha256": "e7ff1f6db2301d307e9e7c9acfc1b2900a35800103897d3bf82d29db54895811",
+      "source_git_blob_sha": "227d13bbe7b44ec0ac886df156cc1c5e10ac94c2",
+      "source_git_mode": "100644",
+      "bytes": 2219
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/13-institutions-matter.md",
+      "sha256": "217ddd381b9bc488dc55750cd35cbbc4708c6a98dc41875ecd8ffd77bfdc4cec",
+      "source_git_blob_sha": "192c40ad3c8be7b4f3b3c4b8e49ce482b63c7ab2",
+      "source_git_mode": "100644",
+      "bytes": 2237
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/14-power-discourse.md",
+      "sha256": "2b79df8a698d58cca26468fe0a580b72d1426134dd85b4f6b0019938ea026088",
+      "source_git_blob_sha": "6c648f182ff97a44892733b0c987d5411c132502",
+      "source_git_mode": "100644",
+      "bytes": 2194
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/15-self-reference.md",
+      "sha256": "e0a2e5b9f9c04fa6806571a7ff1049047e7def205dad2a609c4d497e0c808b93",
+      "source_git_blob_sha": "4b3eaa7ea559d695d7b24aaa85bbe46207129669",
+      "source_git_mode": "100644",
+      "bytes": 2184
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/16-narrative-reality.md",
+      "sha256": "da20eed5dcf958677b57227079a3bbc59d742e1b32e6406e2eb21f87b0d459c1",
+      "source_git_blob_sha": "1eb073977495df0111428d0b488759872688e938",
+      "source_git_mode": "100644",
+      "bytes": 2220
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/17-medium-shapes-message.md",
+      "sha256": "fc8b94e82cc5cb14e5c239ed92ee3a412e77e5606e190cced68c3df775da8747",
+      "source_git_blob_sha": "fdb81a0b37779ab90f7b7903d71dc0ad63f6a021",
+      "source_git_mode": "100644",
+      "bytes": 2285
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/18-meaning-under-pressure.md",
+      "sha256": "394b4c1bc7115169db4bee3078bf1ff9a2745e98b79bbbf3c3d5b85a9fc72332",
+      "source_git_blob_sha": "d4b2fa2d8cd4b56e5e72033ae723d0a3cd857ebb",
+      "source_git_mode": "100644",
+      "bytes": 2089
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/19-scientific-skepticism.md",
+      "sha256": "eafa549bf57da0d4f524aee8824771aa137ae2890f486d7f2637d98c55c58b0f",
+      "source_git_blob_sha": "8895292e00e6f934c370657d08b0907d98d85a21",
+      "source_git_mode": "100644",
+      "bytes": 2217
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/20-nonlinear-wuwei.md",
+      "sha256": "4d7e0f4766dbe640f8693b20ca0a7cc30ecc16bfd177ed7919a9b0b3e5229488",
+      "source_git_blob_sha": "bdf4f3f84eee4ff7adffa1674c3ef366f6f9e4bb",
+      "source_git_mode": "100644",
+      "bytes": 2315
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/_meta.json",
+      "sha256": "78267643bcf1cdb47c9076c1de924970b9ff75c7e076cf6f7477d610e8a70563",
+      "source_git_blob_sha": "a924b3b2e6cb7075085c419639d03df460b5be63",
+      "source_git_mode": "100644",
+      "bytes": 475
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/assets/user-profile-template.md",
+      "sha256": "97d1169b165b238704f450d94b84c99309b0f132a7659b3aaa3e2894e46d7ded",
+      "source_git_blob_sha": "2421e69502129d9fa832b28069089333204bb9c4",
+      "source_git_mode": "100644",
+      "bytes": 1281
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/01-first-principles.md",
+      "sha256": "df51fab9799ac858c2df7e12d7ac0ccdb208e881ec31ed51ffceabcbf7d8e7a8",
+      "source_git_blob_sha": "2f7645acc3e31fc395855e379801f4f21b4be11e",
+      "source_git_mode": "100644",
+      "bytes": 2008
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/02-evolutionary-thinking.md",
+      "sha256": "09dcc225cd85692dbc9b5895f1d5eb71fed9f3097a11566437a2a5cebc17b274",
+      "source_git_blob_sha": "393e37fd7a473ea4a9aac26a7bdfd0599bc03069",
+      "source_git_mode": "100644",
+      "bytes": 1746
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/03-systems-thinking.md",
+      "sha256": "27c4f10e8005815e87fddcfdf76dbc4917b9f67ee9a84ad98ce65aea277eb92e",
+      "source_git_blob_sha": "11fa6fb4c3ac24ea0fae7a78e8af7aa30540130d",
+      "source_git_mode": "100644",
+      "bytes": 2036
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/04-probabilistic-thinking.md",
+      "sha256": "8273c006cb5393e16cbb375759e42bd3576f28e84632851a094ace834ba073ac",
+      "source_git_blob_sha": "3c1c4dfc589975547069afe70d9a5d6676c5811f",
+      "source_git_mode": "100644",
+      "bytes": 2090
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/05-antifragile.md",
+      "sha256": "42c72ed208d98e626a21cbfbfac0634658c316c30ae9d8c99408692e3ffd9dca",
+      "source_git_blob_sha": "00f8c365576a65932956bf72ac9cd8befba480d5",
+      "source_git_mode": "100644",
+      "bytes": 2009
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/06-paradigm-shift.md",
+      "sha256": "805e3d01bab2172282f37a15726b00a871325b2053e1c7f65814907edcdb88b4",
+      "source_git_blob_sha": "b43bf96a0005426551f4f7b1ac9890f6be6401fd",
+      "source_git_mode": "100644",
+      "bytes": 2175
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/07-scale-power-laws.md",
+      "sha256": "a69142b614505f7fc811905a18a086f8370bb1e62de4b0e870873fffa05d1133",
+      "source_git_blob_sha": "9f89f1128cbb9ce35a7a0ec99ac12caad255ea60",
+      "source_git_mode": "100644",
+      "bytes": 2036
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/08-entropy-information.md",
+      "sha256": "41b425d288c1d109e9b7ec9f2eb56c2cdf25278c937bd8d3a45c80aab90b82d7",
+      "source_git_blob_sha": "b68c5efe34313a9dc6250890f219ec4a9f9d6742",
+      "source_git_mode": "100644",
+      "bytes": 2127
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/09-game-theory.md",
+      "sha256": "d6fbb03bfdd67f0e5699650f49adf2888479cc482e700b1e04bbb75c76b4cc90",
+      "source_git_blob_sha": "05d7858ff3541cd020eabac8dd4af87bf5246ea9",
+      "source_git_mode": "100644",
+      "bytes": 2118
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/10-network-effects.md",
+      "sha256": "c74ff519bf541171caa3cde3072ef4027f7603c29a7effab158686f3d81c8fb8",
+      "source_git_blob_sha": "c368eb378125320ef9ddb3a20e121e9d71a45436",
+      "source_git_mode": "100644",
+      "bytes": 2115
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/11-scarcity-bandwidth.md",
+      "sha256": "2cc2caf37a9cc32aaa207d755d5e6eba0221fc05b1e463a31ad456b7ef12e282",
+      "source_git_blob_sha": "ad7b92d0f0f0716b85bb24fc76cf9cc5d8b74ca1",
+      "source_git_mode": "100644",
+      "bytes": 2283
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/12-reframing-causation.md",
+      "sha256": "e7ff1f6db2301d307e9e7c9acfc1b2900a35800103897d3bf82d29db54895811",
+      "source_git_blob_sha": "227d13bbe7b44ec0ac886df156cc1c5e10ac94c2",
+      "source_git_mode": "100644",
+      "bytes": 2219
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/13-institutions-matter.md",
+      "sha256": "217ddd381b9bc488dc55750cd35cbbc4708c6a98dc41875ecd8ffd77bfdc4cec",
+      "source_git_blob_sha": "192c40ad3c8be7b4f3b3c4b8e49ce482b63c7ab2",
+      "source_git_mode": "100644",
+      "bytes": 2237
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/14-power-discourse.md",
+      "sha256": "2b79df8a698d58cca26468fe0a580b72d1426134dd85b4f6b0019938ea026088",
+      "source_git_blob_sha": "6c648f182ff97a44892733b0c987d5411c132502",
+      "source_git_mode": "100644",
+      "bytes": 2194
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/15-self-reference.md",
+      "sha256": "e0a2e5b9f9c04fa6806571a7ff1049047e7def205dad2a609c4d497e0c808b93",
+      "source_git_blob_sha": "4b3eaa7ea559d695d7b24aaa85bbe46207129669",
+      "source_git_mode": "100644",
+      "bytes": 2184
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/16-narrative-reality.md",
+      "sha256": "da20eed5dcf958677b57227079a3bbc59d742e1b32e6406e2eb21f87b0d459c1",
+      "source_git_blob_sha": "1eb073977495df0111428d0b488759872688e938",
+      "source_git_mode": "100644",
+      "bytes": 2220
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/17-medium-shapes-message.md",
+      "sha256": "fc8b94e82cc5cb14e5c239ed92ee3a412e77e5606e190cced68c3df775da8747",
+      "source_git_blob_sha": "fdb81a0b37779ab90f7b7903d71dc0ad63f6a021",
+      "source_git_mode": "100644",
+      "bytes": 2285
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/18-meaning-under-pressure.md",
+      "sha256": "394b4c1bc7115169db4bee3078bf1ff9a2745e98b79bbbf3c3d5b85a9fc72332",
+      "source_git_blob_sha": "d4b2fa2d8cd4b56e5e72033ae723d0a3cd857ebb",
+      "source_git_mode": "100644",
+      "bytes": 2089
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/19-scientific-skepticism.md",
+      "sha256": "eafa549bf57da0d4f524aee8824771aa137ae2890f486d7f2637d98c55c58b0f",
+      "source_git_blob_sha": "8895292e00e6f934c370657d08b0907d98d85a21",
+      "source_git_mode": "100644",
+      "bytes": 2217
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/models/20-nonlinear-wuwei.md",
+      "sha256": "4d7e0f4766dbe640f8693b20ca0a7cc30ecc16bfd177ed7919a9b0b3e5229488",
+      "source_git_blob_sha": "bdf4f3f84eee4ff7adffa1674c3ef366f6f9e4bb",
+      "source_git_mode": "100644",
+      "bytes": 2315
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/01-first-principles.md",
+      "sha256": "df51fab9799ac858c2df7e12d7ac0ccdb208e881ec31ed51ffceabcbf7d8e7a8",
+      "source_git_blob_sha": "2f7645acc3e31fc395855e379801f4f21b4be11e",
+      "source_git_mode": "100644",
+      "bytes": 2008
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/02-evolutionary-thinking.md",
+      "sha256": "09dcc225cd85692dbc9b5895f1d5eb71fed9f3097a11566437a2a5cebc17b274",
+      "source_git_blob_sha": "393e37fd7a473ea4a9aac26a7bdfd0599bc03069",
+      "source_git_mode": "100644",
+      "bytes": 1746
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/03-systems-thinking.md",
+      "sha256": "27c4f10e8005815e87fddcfdf76dbc4917b9f67ee9a84ad98ce65aea277eb92e",
+      "source_git_blob_sha": "11fa6fb4c3ac24ea0fae7a78e8af7aa30540130d",
+      "source_git_mode": "100644",
+      "bytes": 2036
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/04-probabilistic-thinking.md",
+      "sha256": "8273c006cb5393e16cbb375759e42bd3576f28e84632851a094ace834ba073ac",
+      "source_git_blob_sha": "3c1c4dfc589975547069afe70d9a5d6676c5811f",
+      "source_git_mode": "100644",
+      "bytes": 2090
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/05-antifragile.md",
+      "sha256": "42c72ed208d98e626a21cbfbfac0634658c316c30ae9d8c99408692e3ffd9dca",
+      "source_git_blob_sha": "00f8c365576a65932956bf72ac9cd8befba480d5",
+      "source_git_mode": "100644",
+      "bytes": 2009
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/06-paradigm-shift.md",
+      "sha256": "805e3d01bab2172282f37a15726b00a871325b2053e1c7f65814907edcdb88b4",
+      "source_git_blob_sha": "b43bf96a0005426551f4f7b1ac9890f6be6401fd",
+      "source_git_mode": "100644",
+      "bytes": 2175
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/07-scale-power-laws.md",
+      "sha256": "a69142b614505f7fc811905a18a086f8370bb1e62de4b0e870873fffa05d1133",
+      "source_git_blob_sha": "9f89f1128cbb9ce35a7a0ec99ac12caad255ea60",
+      "source_git_mode": "100644",
+      "bytes": 2036
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/08-entropy-information.md",
+      "sha256": "41b425d288c1d109e9b7ec9f2eb56c2cdf25278c937bd8d3a45c80aab90b82d7",
+      "source_git_blob_sha": "b68c5efe34313a9dc6250890f219ec4a9f9d6742",
+      "source_git_mode": "100644",
+      "bytes": 2127
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/09-game-theory.md",
+      "sha256": "d6fbb03bfdd67f0e5699650f49adf2888479cc482e700b1e04bbb75c76b4cc90",
+      "source_git_blob_sha": "05d7858ff3541cd020eabac8dd4af87bf5246ea9",
+      "source_git_mode": "100644",
+      "bytes": 2118
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/10-network-effects.md",
+      "sha256": "c74ff519bf541171caa3cde3072ef4027f7603c29a7effab158686f3d81c8fb8",
+      "source_git_blob_sha": "c368eb378125320ef9ddb3a20e121e9d71a45436",
+      "source_git_mode": "100644",
+      "bytes": 2115
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/11-scarcity-bandwidth.md",
+      "sha256": "2cc2caf37a9cc32aaa207d755d5e6eba0221fc05b1e463a31ad456b7ef12e282",
+      "source_git_blob_sha": "ad7b92d0f0f0716b85bb24fc76cf9cc5d8b74ca1",
+      "source_git_mode": "100644",
+      "bytes": 2283
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/12-reframing-causation.md",
+      "sha256": "e7ff1f6db2301d307e9e7c9acfc1b2900a35800103897d3bf82d29db54895811",
+      "source_git_blob_sha": "227d13bbe7b44ec0ac886df156cc1c5e10ac94c2",
+      "source_git_mode": "100644",
+      "bytes": 2219
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/13-institutions-matter.md",
+      "sha256": "217ddd381b9bc488dc55750cd35cbbc4708c6a98dc41875ecd8ffd77bfdc4cec",
+      "source_git_blob_sha": "192c40ad3c8be7b4f3b3c4b8e49ce482b63c7ab2",
+      "source_git_mode": "100644",
+      "bytes": 2237
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/14-power-discourse.md",
+      "sha256": "2b79df8a698d58cca26468fe0a580b72d1426134dd85b4f6b0019938ea026088",
+      "source_git_blob_sha": "6c648f182ff97a44892733b0c987d5411c132502",
+      "source_git_mode": "100644",
+      "bytes": 2194
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/15-self-reference.md",
+      "sha256": "e0a2e5b9f9c04fa6806571a7ff1049047e7def205dad2a609c4d497e0c808b93",
+      "source_git_blob_sha": "4b3eaa7ea559d695d7b24aaa85bbe46207129669",
+      "source_git_mode": "100644",
+      "bytes": 2184
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/16-narrative-reality.md",
+      "sha256": "da20eed5dcf958677b57227079a3bbc59d742e1b32e6406e2eb21f87b0d459c1",
+      "source_git_blob_sha": "1eb073977495df0111428d0b488759872688e938",
+      "source_git_mode": "100644",
+      "bytes": 2220
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/17-medium-shapes-message.md",
+      "sha256": "fc8b94e82cc5cb14e5c239ed92ee3a412e77e5606e190cced68c3df775da8747",
+      "source_git_blob_sha": "fdb81a0b37779ab90f7b7903d71dc0ad63f6a021",
+      "source_git_mode": "100644",
+      "bytes": 2285
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/18-meaning-under-pressure.md",
+      "sha256": "394b4c1bc7115169db4bee3078bf1ff9a2745e98b79bbbf3c3d5b85a9fc72332",
+      "source_git_blob_sha": "d4b2fa2d8cd4b56e5e72033ae723d0a3cd857ebb",
+      "source_git_mode": "100644",
+      "bytes": 2089
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/19-scientific-skepticism.md",
+      "sha256": "eafa549bf57da0d4f524aee8824771aa137ae2890f486d7f2637d98c55c58b0f",
+      "source_git_blob_sha": "8895292e00e6f934c370657d08b0907d98d85a21",
+      "source_git_mode": "100644",
+      "bytes": 2217
+    },
+    {
+      "source_path": "skills/botlearn-mental-models/thinking-models/20-nonlinear-wuwei.md",
+      "sha256": "4d7e0f4766dbe640f8693b20ca0a7cc30ecc16bfd177ed7919a9b0b3e5229488",
+      "source_git_blob_sha": "bdf4f3f84eee4ff7adffa1674c3ef366f6f9e4bb",
+      "source_git_mode": "100644",
+      "bytes": 2315
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

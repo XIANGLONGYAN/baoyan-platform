@@ -1,0 +1,89 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/geofeed-tuner/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/geofeed-tuner/SKILL.md",
+  "source_path": "skills/geofeed-tuner/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T17:56:20.813694+00:00",
+  "source_git_blob_sha": "032c10a438400ce465ba6d79c08caa5a83fe74da",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "geofeed-tuner",
+  "description": "Use this skill whenever the user mentions IP geolocation feeds, RFC 8805, geofeeds, or wants help creating, tuning, validating, or publishing a self-published IP geolocation feed in CSV format. Intended user audience is a network operator, ISP, mobile carrier, cloud provider, hosting company, IXP, or satellite provider asking about IP geolocation accuracy, or geofeed authoring best practices. Helps create, refine, and improve CSV-format IP geolocation feeds with opinionated recommendations beyond RFC 8805 compliance. Do NOT use for private or internal IP address management — applies only to publicly routable IP addresses.",
+  "sha256": "60ba0fc27995b7def1b76599878ac1ad1dc5896b09bf099a1428348cf8a72bcf",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/geofeed-tuner/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/geofeed-tuner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/geofeed-tuner/assets/example/01-user-input-rfc8805-feed.csv",
+      "sha256": "eba2393da5109458d55aec578318018073603426c1de46b23094315f23015f34",
+      "source_git_blob_sha": "ee8d9ef89a21bc08761a5848e3732be7443f4b50",
+      "source_git_mode": "100644",
+      "bytes": 214
+    },
+    {
+      "source_path": "skills/geofeed-tuner/assets/iso3166-1.json",
+      "sha256": "e7d1c61f44eabcfaac2e8682c75975de977a44b4246d0f20ee9be2fa55a02e57",
+      "source_git_blob_sha": "4c73d3a103da99d9f25a064ac1268b87fe6f6c49",
+      "source_git_mode": "100644",
+      "bytes": 22491
+    },
+    {
+      "source_path": "skills/geofeed-tuner/assets/iso3166-2.json",
+      "sha256": "d94ecf05fa11e6d51a714e462cbe037d4fb7f3ca1719d1fd3d7fcaf84e40823b",
+      "source_git_blob_sha": "86d8bcbe29ce2ea6b9fd597672aafab7830b21f4",
+      "source_git_mode": "100644",
+      "bytes": 320762
+    },
+    {
+      "source_path": "skills/geofeed-tuner/assets/small-territories.json",
+      "sha256": "853021048cbd6e32adaa8ef7a0ac950841e3cc1cd75674a558e3627ce0a72057",
+      "source_git_blob_sha": "dfcf9e1d7e69feb88e59f8c82c6a1f448ba9f52c",
+      "source_git_mode": "100644",
+      "bytes": 1042
+    },
+    {
+      "source_path": "skills/geofeed-tuner/references/rfc8805.txt",
+      "sha256": "2a4b24150fe8d4ab0083b5284fe7ddb7f0ee8c3f8ad8f30ca8301996a0577e9d",
+      "source_git_blob_sha": "994ce3b6e98a0f32f2eea2fcc7a5d84ab5bbbd80",
+      "source_git_mode": "100644",
+      "bytes": 30611
+    },
+    {
+      "source_path": "skills/geofeed-tuner/references/snippets-python3.md",
+      "sha256": "cdf975a69eefbe9854dd7b1ec1b7dbc94329984d44237d7262bedcc10130e343",
+      "source_git_blob_sha": "9ff0ab6528974f7d6047f344157f813d3f11f271",
+      "source_git_mode": "100644",
+      "bytes": 3476
+    },
+    {
+      "source_path": "skills/geofeed-tuner/scripts/templates/index.html",
+      "sha256": "81ba9105f1578ada3f8e3b26f84eaa322453a4ef57c20f92099841b3ec8edc1a",
+      "source_git_blob_sha": "152336ba756b36562cdecee6c0f5e9baa559f19f",
+      "source_git_mode": "100644",
+      "bytes": 100600
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

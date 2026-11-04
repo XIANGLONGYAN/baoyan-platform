@@ -1,0 +1,1367 @@
+{
+  "id": "Lzy599775/agent-auto-sci-skills@56558678e711a565aed1648c67b9cee8a606a737:skills/kdense-scicomm-selected/SKILL.md",
+  "repository": "Lzy599775/agent-auto-sci-skills",
+  "source_url": "https://github.com/Lzy599775/agent-auto-sci-skills/blob/56558678e711a565aed1648c67b9cee8a606a737/skills/kdense-scicomm-selected/SKILL.md",
+  "source_path": "skills/kdense-scicomm-selected/SKILL.md",
+  "source_commit": "56558678e711a565aed1648c67b9cee8a606a737",
+  "retrieved_at": "2026-11-04T16:23:29.498550+00:00",
+  "source_git_blob_sha": "23ff18ad8941dfe46e9a81a7ef749e591809df37",
+  "source_git_mode": "100644",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/references/common_issues.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "kdense-scicomm-selected",
+  "description": "精选 K-Dense Scientific Agent Skills 的科学交流工具包。用于 scientific-writing、peer-review、scientific-slides、scientific-schematics、citation-management、literature-review、markdown-mermaid-writing、research posters 等科研写作、审稿、引用、幻灯片、示意图和展示材料任务，并按 Auto-sci-research 的地理学加体育学论文路线进行封装。",
+  "sha256": "9d0a173e1abe7ff9f66b4535fc63dd5a039d22f044ec002d76ba7f2e18dea129",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Lzy599775/agent-auto-sci-skills/56558678e711/skills/kdense-scicomm-selected/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/agent-auto-sci-scicomm/references/k_dense_scicomm_mapping.md",
+      "sha256": "c7ad4cb4d1f5701a33cf9e358d4c38614b87f48fa4670bcc464a66ebda35816f",
+      "source_git_blob_sha": "1ba447cf084f7a54397defddaa240907d3ecb17e",
+      "source_git_mode": "100644",
+      "bytes": 3222
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/LICENSE.upstream.md",
+      "sha256": "09b02a3c9df3053c55531d503357a9c7cde275970e6c3ceaa1ddf5f0e90b40c1",
+      "source_git_blob_sha": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+      "source_git_mode": "100644",
+      "bytes": 1068
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/NOTICE.md",
+      "sha256": "b20ebe1c97d62abf7552a7c09930736a6561ab914bddce4ed90d1e46ae41d6b8",
+      "source_git_blob_sha": "aae74320afc967ac477d4854f3e2664873524324",
+      "source_git_mode": "100644",
+      "bytes": 608
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/agents/openai.yaml",
+      "sha256": "60db4fb87ede86c722417755058066e7a8d2ea2bb314d64a9b549474a76a8c04",
+      "source_git_blob_sha": "fd2484229598df31cf8fea9795a5ff919403d1be",
+      "source_git_mode": "100644",
+      "bytes": 311
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/assets/bibtex_template.bib",
+      "sha256": "08e21647fa68cad1aa1658264798c7d24775ba89bfbd2723ea6bfe4b562e2be1",
+      "source_git_blob_sha": "4cc74a8ed142e441a53f9957f1feef39e59f4cf1",
+      "source_git_mode": "100644",
+      "bytes": 9305
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/assets/citation_checklist.md",
+      "sha256": "ce7317f2983f8b7fd02949aad726ebd6188319c7e57c929fffe689d5ae18ce36",
+      "source_git_blob_sha": "d321768a3b4520f9981a6ac9ae90c1d8c570b00e",
+      "source_git_mode": "100644",
+      "bytes": 10434
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/api_contracts.md",
+      "sha256": "3e82a14f77133a215831d2627b65c93199589782f6907fc42af3c75f2ab3c5a8",
+      "source_git_blob_sha": "99e5b1bcf3d181a22ebcf57f8b5387847dfab352",
+      "source_git_mode": "100644",
+      "bytes": 6712
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/best_practices.md",
+      "sha256": "df90d19c8f639590a6a430a889160b478dce61f4a5c0a5a36df5ab1be749b6b1",
+      "source_git_blob_sha": "bc4ed3b0f1f3a6f751c4376b5caf0929ea53ca07",
+      "source_git_mode": "100644",
+      "bytes": 2723
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/bibtex_formatting.md",
+      "sha256": "6337a8d2b87de96bf0f72c076feb0fc5d61ed9c342d9c8f19b3633efbfec6fed",
+      "source_git_blob_sha": "31d05a016583c59a9b55671c6e09d1698848fa79",
+      "source_git_mode": "100644",
+      "bytes": 19394
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/citation_validation.md",
+      "sha256": "f235f82e02db282f0abdd23fd8d2973d870d427d355979e869f736259ba95774",
+      "source_git_blob_sha": "2474645bf7482c70483467507e77bcfe992c0a15",
+      "source_git_mode": "100644",
+      "bytes": 18996
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/core_workflow.md",
+      "sha256": "19e8b52c43f5822163c79904236016616dc4515d21a01d29073d968c9251af8d",
+      "source_git_blob_sha": "0b8dab6057e63d3c84f5fda84c3d83450d8b1850",
+      "source_git_mode": "100644",
+      "bytes": 20986
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/example_workflows.md",
+      "sha256": "01c0a15e08e8115e10a07623f63565d119812fd2bb68c669eac413db2f9cd482",
+      "source_git_blob_sha": "8685e5bd11c05cdd6649d478429173c05c0823a2",
+      "source_git_mode": "100644",
+      "bytes": 3382
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/google_scholar_search.md",
+      "sha256": "5b705ec8d6276ef83b819b737ed10bd991815ccb413de27e046b7bfdf4da8399",
+      "source_git_blob_sha": "15149523b3570d0444e35e3d864731385ea5a398",
+      "source_git_mode": "100644",
+      "bytes": 17993
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/metadata_extraction.md",
+      "sha256": "68c27886aff0d4efbf3a6f7e0a318dedd706d4cfd0f55dd859466de36ed78d46",
+      "source_git_blob_sha": "ae972e9511a9cc790cfb5aa495ea822806e51413",
+      "source_git_mode": "100644",
+      "bytes": 21419
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/pubmed_search.md",
+      "sha256": "fab82cda700a0dfc6dccc9465c9cc60b9df68cb58d0bec9abe7b2d8748a49cd1",
+      "source_git_blob_sha": "0927bbb262be116ba76e711af67acd3289791a10",
+      "source_git_mode": "100644",
+      "bytes": 19233
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/script_reference.md",
+      "sha256": "bd23683cb3a7edb932fc5a13bb9215969a834a778a8765eea82553bf1b8b3417",
+      "source_git_blob_sha": "ea8df755381fe63d90ddd5da6600c44d98d7ca0b",
+      "source_git_mode": "100644",
+      "bytes": 7536
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/references/search_strategies.md",
+      "sha256": "776c0dd1cbaf0432004ae80273640ff324b570401c569413c674829436385c85",
+      "source_git_blob_sha": "5e1d501e01daace93a9896a48c206301019d8545",
+      "source_git_mode": "100644",
+      "bytes": 2727
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/scripts/_common.py",
+      "sha256": "87540160163671b972c2fccb4d0a42db3cca2603c664d26d5da3ca5dbc7dfdd2",
+      "source_git_blob_sha": "645d6beed8601c63a46f6148f1ad4f035a1cdf5f",
+      "source_git_mode": "100644",
+      "bytes": 10912
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/scripts/doi_to_bibtex.py",
+      "sha256": "1b7d1ab2e8bf9bcf5a7d49bf45496e0f8b7d8e0d0cda8efd8fce4e527082dc4b",
+      "source_git_blob_sha": "f6412724860834f68bcc600a342a4a8ab27b9e34",
+      "source_git_mode": "100644",
+      "bytes": 6783
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/scripts/extract_metadata.py",
+      "sha256": "bebc7835b5e659cdeee0087980e881635894330bac5eda4ce01f490fd41df781",
+      "source_git_blob_sha": "d3c3a7e0ab9ad358c9b6ef8aebf04486475a3bec",
+      "source_git_mode": "100644",
+      "bytes": 29650
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/scripts/format_bibtex.py",
+      "sha256": "cc74fdc4d5819df8db3999e59f96469cebfb353ecf406a49a5a0fc60896707cb",
+      "source_git_blob_sha": "dd05a9f728e52cdcae035cff975454de1d23d5ff",
+      "source_git_mode": "100644",
+      "bytes": 11075
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/scripts/search_google_scholar.py",
+      "sha256": "05cfd67aea6475029d017f1b4ff68e7ba727e1fa9b52f1e614c80287940b4985",
+      "source_git_blob_sha": "ddec828873708b3fac52cad160319848e76b461e",
+      "source_git_mode": "100644",
+      "bytes": 8746
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/scripts/search_openalex.py",
+      "sha256": "538b2f086625fd1e9a2cb2fe8bd46ee852d888f17d2d1e889b8f50592594f693",
+      "source_git_blob_sha": "e66a6bddeec8309da379f4e71da218ad364be721",
+      "source_git_mode": "100644",
+      "bytes": 12055
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/scripts/search_pubmed.py",
+      "sha256": "4543b74bf773747bae47a2bbb18acf2a4a050071119d88d1711db6049d157116",
+      "source_git_blob_sha": "9d9967a3650ff3ff426cbc259e8cf8eec8bb9c40",
+      "source_git_mode": "100644",
+      "bytes": 14912
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/citation-management/scripts/validate_citations.py",
+      "sha256": "a08e8e0774287e9aca2bd87c3a66cd3dfc751018eafb6cdee37987e3f416d2b5",
+      "source_git_blob_sha": "0513c351ba734443a0fbd9ee57e97100592a2503",
+      "source_git_mode": "100644",
+      "bytes": 28361
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/assets/baposter_template.tex",
+      "sha256": "05d52aa0bcc7d704525a3c09edb72c478f3ed5de29e1d8d751c046aa69649045",
+      "source_git_blob_sha": "b6b8bc3ab8d90b11c96963f3395b46abbd688f57",
+      "source_git_mode": "100644",
+      "bytes": 8030
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/assets/beamerposter_template.tex",
+      "sha256": "79df337979df21b20c6852ada7860a6fe186d7189550bfe831db9a27513c0dbb",
+      "source_git_blob_sha": "f31ba109c4c9470565d88c81a22e466fb4544b6d",
+      "source_git_mode": "100644",
+      "bytes": 8280
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/assets/poster_quality_checklist.md",
+      "sha256": "1d6fb4875798aa349180e07919e0dd2ad8b8cb8357a0fb5106e9914bdd0ea4db",
+      "source_git_blob_sha": "f729a1092c6680e13fd0474e8f748b6c415bd992",
+      "source_git_mode": "100644",
+      "bytes": 11606
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/assets/tikzposter_template.tex",
+      "sha256": "39ef6e3dc99240481e56a439d23d438f84a264b53933d5b8d3c713d5bf918d04",
+      "source_git_blob_sha": "ab8e0fddee3d65ed9d7738b468ab5bba02e5b6ac",
+      "source_git_mode": "100644",
+      "bytes": 8396
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/references/README.md",
+      "sha256": "c468139388159d4333d1118504d46df1518c6f9ae5051309f7207e24aa4d44ac",
+      "source_git_blob_sha": "61e715d3a44082d4eff5b17e799e01e6c735af6b",
+      "source_git_mode": "100644",
+      "bytes": 3026
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/references/ai_graphics_for_posters.md",
+      "sha256": "a8090976bc9d195fac6e4ed115e64ab28a6a8c93412d5cd3185e5a73a5dc1d5a",
+      "source_git_blob_sha": "a01f9b8a8e9b464e5821e487f17f81bbc93c0ac7",
+      "source_git_mode": "100644",
+      "bytes": 6613
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/references/compilation_and_quality_control.md",
+      "sha256": "2fdeabd760c2e56ee26be771a373cb5809655831a5a82d60010bbe3a22993fc6",
+      "source_git_blob_sha": "139146f3ee25603be1954790c6299c80de5a04fc",
+      "source_git_mode": "100644",
+      "bytes": 8283
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/references/latex_poster_packages.md",
+      "sha256": "d120828344c56093a5c71fe91d821c38e3768dcfd9e149c5412c6ff0af71eda6",
+      "source_git_blob_sha": "7c425099094ecc957ea8067b69a443f5a53fe30a",
+      "source_git_mode": "100644",
+      "bytes": 19908
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/references/latex_poster_reference.md",
+      "sha256": "beef5f9e5d931d43ebf41233e42413f07bf2bb235b19cc952e52e23227595ee1",
+      "source_git_blob_sha": "ccc6dba4f0d9c9a3917f18d395be2c44a2293dd6",
+      "source_git_mode": "100644",
+      "bytes": 7693
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/references/poster_content_guide.md",
+      "sha256": "047f27c34c6a31673ce96dd0a08ca0ac8934ee7d4374da4b244782690e96d224",
+      "source_git_blob_sha": "6f81c99f23c8d6b65e1a5ca88b25c30596d2d26c",
+      "source_git_mode": "100644",
+      "bytes": 21156
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/references/poster_design_principles.md",
+      "sha256": "53a1e16ddf7eb3f1e9e5cb47af02327b3ed21986334f8c7f7a3bb612da0324ad",
+      "source_git_blob_sha": "9fe3c9caa7c6c08cf151672a289b799b70cfe4d9",
+      "source_git_mode": "100644",
+      "bytes": 22881
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/references/poster_layout_design.md",
+      "sha256": "c7ef85b5620ea58cdf985bca99313a41a2cb762437209dad6333e0dd15fe018e",
+      "source_git_blob_sha": "7aaa7fafcd33ac380322d12c6f9c9f3f68667a50",
+      "source_git_mode": "100644",
+      "bytes": 22863
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/references/poster_patterns_and_presentation.md",
+      "sha256": "b465767303ddcd4d2e720dd82722bcafbb6d4948e9b614307cd3608b23e3f593",
+      "source_git_blob_sha": "e8c31b6107128117205049dadb9ac7f4141102d5",
+      "source_git_mode": "100644",
+      "bytes": 2998
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/scripts/generate_schematic.py",
+      "sha256": "0c81ce099d5ab9aa3d3c486aa9bd3e81ee1117e18a54db14bb0a68de61eaa4bc",
+      "source_git_blob_sha": "10aacec40261d1dfb4c51c406e1d12590ab865bb",
+      "source_git_mode": "100644",
+      "bytes": 7782
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/scripts/generate_schematic_ai.py",
+      "sha256": "7316f2df92f442b8c60a5dd2bd8b504e17449d4be89352e5af24be2239700046",
+      "source_git_blob_sha": "a7f586678624e23fb70b271188b70fa539d8fc99",
+      "source_git_mode": "100644",
+      "bytes": 35684
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/latex-posters/scripts/review_poster.sh",
+      "sha256": "4bb2956a7920c58c5bdd9a20c3bd402c7b72432a7dbfeebe4d82f78250234bff",
+      "source_git_blob_sha": "d53898f462ee952dae045b91325c3ba8d7d51b9d",
+      "source_git_mode": "100644",
+      "bytes": 6481
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/assets/review_template.md",
+      "sha256": "08671516976d01a7004f8ae7c944a50c253877504720c15d5fa24eed90889819",
+      "source_git_blob_sha": "d4188470de723bc75d617b8aaf2fb47a0b65dce4",
+      "source_git_mode": "100644",
+      "bytes": 13769
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/references/citation_styles.md",
+      "sha256": "2a50e43b18c2fff781e04406deb66186ba8f91ed28af32004aba63c63dcc1789",
+      "source_git_blob_sha": "a12c1f8a6dc1a93abfe3c7d74b198062176ce3cf",
+      "source_git_mode": "100644",
+      "bytes": 7627
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/references/core_workflow.md",
+      "sha256": "4d63f1087c98efeec7c7bf622bed6e0456a9c7c3defe584995917f2de6f2c601",
+      "source_git_blob_sha": "6a0bab11cd67d05dd683576f512b2045d85c826b",
+      "source_git_mode": "100644",
+      "bytes": 11876
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/references/database_strategies.md",
+      "sha256": "24b56cd88128a9016520ed6b5e2abb79e19dc9b86cbf064927e9056aa1504f48",
+      "source_git_blob_sha": "ed342f27145805ad585ba260c75d60678b60ac20",
+      "source_git_mode": "100644",
+      "bytes": 10431
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/references/example_workflow.md",
+      "sha256": "86336c42f78ff282430a6cdd2282a99562cc9d5e46b62e70a33bd839f9ab726a",
+      "source_git_blob_sha": "521308758c8847254edb1d62ad242e982f00dbe5",
+      "source_git_mode": "100644",
+      "bytes": 3078
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/references/search_and_citation.md",
+      "sha256": "f33d671351989ee86066b9a21bdbf630a1f60001ada92fda4c942006d37b74fe",
+      "source_git_blob_sha": "ed27ee9d24c9cef3381cc414834dda7d69a4a019",
+      "source_git_mode": "100644",
+      "bytes": 4685
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/scripts/generate_pdf.py",
+      "sha256": "0ba1b16b196b64d4966e5f055a289f0c17e3579a84254abe47ff63be95b4f136",
+      "source_git_blob_sha": "dea8d556e808c006c911131ee761b2bd1ae8ecc0",
+      "source_git_mode": "100644",
+      "bytes": 4990
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/scripts/generate_schematic.py",
+      "sha256": "0c81ce099d5ab9aa3d3c486aa9bd3e81ee1117e18a54db14bb0a68de61eaa4bc",
+      "source_git_blob_sha": "10aacec40261d1dfb4c51c406e1d12590ab865bb",
+      "source_git_mode": "100644",
+      "bytes": 7782
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/scripts/generate_schematic_ai.py",
+      "sha256": "7316f2df92f442b8c60a5dd2bd8b504e17449d4be89352e5af24be2239700046",
+      "source_git_blob_sha": "a7f586678624e23fb70b271188b70fa539d8fc99",
+      "source_git_mode": "100644",
+      "bytes": 35684
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/scripts/search_databases.py",
+      "sha256": "76f47fd18ca28df4985ffc6d30d5ad659e67c8058bb3de8f385c2443752f4eaf",
+      "source_git_blob_sha": "d14e3202055844ea47a4d19b8b5ceeb4321dceab",
+      "source_git_mode": "100644",
+      "bytes": 8769
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/literature-review/scripts/verify_citations.py",
+      "sha256": "4c8e8377718ddd47e9cd7cef706935b04910af5d13bfd920970dcf41d4ef3706",
+      "source_git_blob_sha": "39fb278f7896e275784f7ea23ba395b1929863e5",
+      "source_git_mode": "100644",
+      "bytes": 9960
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/assets/examples/example-research-report.md",
+      "sha256": "af5844d2f8b2972d96ad85218b479367b1fa99cd718bd23be6027266079ec7de",
+      "source_git_blob_sha": "24c1e2f8e202da0a985b8cb3b40067c893ec0c2d",
+      "source_git_mode": "100644",
+      "bytes": 3509
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/current-rendering.md",
+      "sha256": "03b96222d08fffb254a1828f301af4ce8ebe099c9bc380ab21ad59888e0d3d51",
+      "source_git_blob_sha": "00e0d2d7350c36ac9571ac55728bafe6df6c9b4c",
+      "source_git_mode": "100644",
+      "bytes": 7744
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/architecture.md",
+      "sha256": "b246d31c1b99d41a795d7df1c451b77f8bd1cf584561471bc3cd8874b3199376",
+      "source_git_blob_sha": "2e020eba94eb8b9ee58111435fa2cceb20daa51a",
+      "source_git_mode": "100644",
+      "bytes": 5092
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/block.md",
+      "sha256": "02b2a095b4c8c6845c1fd9d3a3ca917113746517dcd224107f6c9c6bede8221c",
+      "source_git_blob_sha": "b57c655ec3aec6e26b7171f3c9c8a2a3cdfe73d6",
+      "source_git_mode": "100644",
+      "bytes": 5138
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/c4.md",
+      "sha256": "2f815d518f8715fa2968566c88edd146f760f33db3299704ff15614ec50df2d5",
+      "source_git_blob_sha": "89a5382b221260a81121ab0fbdce4f6fb6229a86",
+      "source_git_mode": "100644",
+      "bytes": 6815
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/class.md",
+      "sha256": "496286c007ab15dc5e875ff7e30ca2a2e6b69d8cf46bce4330a3e92eb9810c8b",
+      "source_git_blob_sha": "afa43ef3c4b912b01eddc3d0ab6d08c54aa264c0",
+      "source_git_mode": "100644",
+      "bytes": 8840
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/complex_examples.md",
+      "sha256": "1eddefc2e1e2717ac813b3488a1355fa9585b496c5d7bc9606121924c73b3c73",
+      "source_git_blob_sha": "e6bdf1d60b6a064f65cae2d43662d838bf3c3429",
+      "source_git_mode": "100644",
+      "bytes": 17248
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/er.md",
+      "sha256": "2086906f3c002837c5508205a81acc93cc2cc6166cea96d62f3836153a71f76e",
+      "source_git_blob_sha": "a9e5816d95c997b53202362701d03dfba2a2178a",
+      "source_git_mode": "100644",
+      "bytes": 8237
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/flowchart.md",
+      "sha256": "be90231d635aea2645fefd86c108a3a0f819e74929e30afe5b670702265e368e",
+      "source_git_blob_sha": "f6d03445f301300fabb0d0d40ea83669ed073747",
+      "source_git_mode": "100644",
+      "bytes": 7203
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/gantt.md",
+      "sha256": "c05da4e62a02f4ae4d01995a0de4272cc04f7609408d9ecc08345b1ff6e65914",
+      "source_git_blob_sha": "d8586e2518b06023137a6d95a81b2cd4be1deb07",
+      "source_git_mode": "100644",
+      "bytes": 6101
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/git_graph.md",
+      "sha256": "5992286cc0ac0b16020ef71fccb074eeb9b5c70d874fc08ef1b07672f550645e",
+      "source_git_blob_sha": "a42db93fbd16993e0af6486a5080aad395cae2bf",
+      "source_git_mode": "100644",
+      "bytes": 2294
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/kanban.md",
+      "sha256": "acd582211a09ba799445a0d1fc7fb710149cd46ea71e4f17509ffce7733f142f",
+      "source_git_blob_sha": "94d5eb6bebb6f7c6623d50732b5043eba3b33a3b",
+      "source_git_mode": "100644",
+      "bytes": 4047
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/mindmap.md",
+      "sha256": "79bbffa9faff776f832a77d7fbe29530b3f3aa45c60e08176e621c39c824dcee",
+      "source_git_blob_sha": "b9dbaecba816dd02c26a2e6c8daf5485dff59016",
+      "source_git_mode": "100644",
+      "bytes": 2516
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/packet.md",
+      "sha256": "6d17b2b9dcb24d78538b3d14d06a53c51a06d5b7b81a191c1c923d85f90f07d2",
+      "source_git_blob_sha": "efb369d10adb774a33f3b2ae01d295161b88622a",
+      "source_git_mode": "100644",
+      "bytes": 2485
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/pie.md",
+      "sha256": "5c23d5928eea6cfaf3d6cdd7fc0306403abf8a1d5394dfea2d5f64bc30bc5f99",
+      "source_git_blob_sha": "0197c9df3102b3a8c4b878e192b7c7db99d4bae1",
+      "source_git_mode": "100644",
+      "bytes": 1961
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/quadrant.md",
+      "sha256": "14977d2d10cd6255afad2f9e6db92f21ece23cf50b0595928877a84125e340c6",
+      "source_git_blob_sha": "21880d91a5110356ca847a5e5b0b0c5fe98dd2d2",
+      "source_git_mode": "100644",
+      "bytes": 2702
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/radar.md",
+      "sha256": "37bd437a3b99782b3a2adb5cbc7a9d888e99508f25539fbad53aa2ca12a9f03d",
+      "source_git_blob_sha": "2951863f0848741de73b1f48e7f3d2d668e6fbb5",
+      "source_git_mode": "100644",
+      "bytes": 2851
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/requirement.md",
+      "sha256": "37da70b91532bf1c71925b75c1fe5424cb1637726765f285c7ee059231916941",
+      "source_git_blob_sha": "0b95843991afdc8e25ec410d9a6e328da68b9ef9",
+      "source_git_mode": "100644",
+      "bytes": 3121
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/sankey.md",
+      "sha256": "28446f926580846fe9dffd8fc19d08d69aab010793520b2b41045a5e0d5e57e3",
+      "source_git_blob_sha": "2a68efff57a1f6158337a5084a319b57317c7652",
+      "source_git_mode": "100644",
+      "bytes": 2691
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/sequence.md",
+      "sha256": "7eb7c9d4822de94a8c2e0fce23cd3c98a4eabfd72969ac1db5b774ba981ac1b0",
+      "source_git_blob_sha": "953efd4a14c3c995324e05ddd860f615fa53bac8",
+      "source_git_mode": "100644",
+      "bytes": 6052
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/state.md",
+      "sha256": "6f4932b9e0f8b52eb1e364e54ce79d5051facf0706b8832d2fa1ec61b1c3d4dd",
+      "source_git_blob_sha": "bebbae931ea73aa9bdc600d7d3e1dbd4f59e36b0",
+      "source_git_mode": "100644",
+      "bytes": 5822
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/timeline.md",
+      "sha256": "54989d17d5636c8cb4a32cd256f58857d63a78928d2b06a7bc204cd4bdbaca6c",
+      "source_git_blob_sha": "baff054c48b9a5ba011a4c70299c3c05fb854202",
+      "source_git_mode": "100644",
+      "bytes": 4583
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/treemap.md",
+      "sha256": "2a52475aa915d9173ec506c8b71500ea8e6ebea48663c742c2a9b0d0b8c2e56d",
+      "source_git_blob_sha": "e933a3c77fba0e7792fbe76e47e7775d8f9c4c1e",
+      "source_git_mode": "100644",
+      "bytes": 2652
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/user_journey.md",
+      "sha256": "3e04d3e557732cd90f841e142f43bdb70d255bc9c7b9d148a609014aca56ca0f",
+      "source_git_blob_sha": "bb2491a86a6406f91fbb7b3be86096e8b8812d67",
+      "source_git_mode": "100644",
+      "bytes": 5302
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/xy_chart.md",
+      "sha256": "642910cf5949017f15dfe8ecf46564e0697427072f66eebbcb33d8c0a35232c0",
+      "source_git_blob_sha": "d157b77937a2c975e76a87f7a8378039c296558d",
+      "source_git_mode": "100644",
+      "bytes": 2655
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/diagrams/zenuml.md",
+      "sha256": "319efbe76fd336bc4049f20a3139e51f3d4df6be2fcea421b85e4ca8c7e6441a",
+      "source_git_blob_sha": "4f2e53231933498acda3b919f2050979afe214c0",
+      "source_git_mode": "100644",
+      "bytes": 2568
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/markdown_style_guide.md",
+      "sha256": "ecc85928c8ebcb4bbfd46556bb37269061e6f58504dfe3ffbaf29b7788d64248",
+      "source_git_blob_sha": "a4b4bf96e78a2f1a30907a4a574802503824515b",
+      "source_git_mode": "100644",
+      "bytes": 33195
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/references/mermaid_style_guide.md",
+      "sha256": "083ce0070bf3d8b4e64d9b946ab6eaec908168f0a3bb77926d720a4f767feaef",
+      "source_git_blob_sha": "be7a8c112889e0adfc74e6914e1409160d84e6a0",
+      "source_git_mode": "100644",
+      "bytes": 27258
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/templates/decision_record.md",
+      "sha256": "da314705b15a2c4bb9fb6150222f9db5e8229da275481c4acfc9e8c7a0afdbbc",
+      "source_git_blob_sha": "e9f0f38477020c95a37096eb71282a3b9177fe93",
+      "source_git_mode": "100644",
+      "bytes": 7323
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/templates/how_to_guide.md",
+      "sha256": "1363b28cc6edd59f68ca81efe6e8723ad43008283acad23dcda45fa0e8c30848",
+      "source_git_blob_sha": "8766fa4649253a0c7643b61679464cbb8f1c8cc0",
+      "source_git_mode": "100644",
+      "bytes": 7295
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/templates/issue.md",
+      "sha256": "3ec84341c5a923f1dc9066e1c346533c7021602a6a8b17252d51dd4f40d0d1ec",
+      "source_git_blob_sha": "5037d8c99b5cc4ed606dc999b9ec025fca5ccc20",
+      "source_git_mode": "100644",
+      "bytes": 11915
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/templates/kanban.md",
+      "sha256": "213df6f39e2ef3e253b98fe6c3688322bb78e88f0f89d9cdbd23933774bc21e2",
+      "source_git_blob_sha": "452003329ef02788809b42a75ab604a712bef306",
+      "source_git_mode": "100644",
+      "bytes": 10826
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/templates/presentation.md",
+      "sha256": "13494ab83e242fd4cb9fb3110d87a4f8aadcc8a4f520cb16acca4d8fdb8875cf",
+      "source_git_blob_sha": "6670481b5af6bf85f7465b548d3dc2416fc6d035",
+      "source_git_mode": "100644",
+      "bytes": 8303
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/templates/project_documentation.md",
+      "sha256": "58da34425cabac1b859e8f43916bad215232e60ecefe031a959b729c1549f9df",
+      "source_git_blob_sha": "d2647c9e725b61e7879fe2b50320900c2a57277a",
+      "source_git_mode": "100644",
+      "bytes": 11795
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/templates/pull_request.md",
+      "sha256": "18828f680999f39bdb6f7ae7c175af507dbe945363f16962ddd019958751c499",
+      "source_git_blob_sha": "1ff5d0f8115bddb47cf7f3d525bcca9c6480a862",
+      "source_git_mode": "100644",
+      "bytes": 12131
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/templates/research_paper.md",
+      "sha256": "c795783bfde5fa07ccb29159ff5129d5ea0888d827cfa50548a9101e8c177c29",
+      "source_git_blob_sha": "a4069a58f5fb9500ca6d0e29ae417e232db3980a",
+      "source_git_mode": "100644",
+      "bytes": 10361
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/markdown-mermaid-writing/templates/status_report.md",
+      "sha256": "2cdf785affe8831d2fa1cb6e87cf33afbb5c3cb056575aa5ecb2b8b6bfbe3152",
+      "source_git_blob_sha": "73d8977f1d821348608273ce43fabdda5616353d",
+      "source_git_mode": "100644",
+      "bytes": 7336
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/assets/citation_references_template.csv",
+      "sha256": "e00b259742a0716661d8adba1e81fc7ca722cea32c3cfe5a5e29509844ed742b",
+      "source_git_blob_sha": "ccefdaa806184717cd79e2dd06888bda58984253",
+      "source_git_mode": "100644",
+      "bytes": 196
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/assets/claim_evidence_matrix_template.csv",
+      "sha256": "06e1215c998a978bdbbe30008040536902abe138e0f790b243ecaee1f21b7da7",
+      "source_git_blob_sha": "df23fb265562c2ffe5fce0d817fc603aaeee4c7b",
+      "source_git_mode": "100644",
+      "bytes": 745
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/assets/reporting_checklist_template.csv",
+      "sha256": "02709793bc1702fadc760e7089398eb28351b22885a08cbea6c85f135e931ee1",
+      "source_git_blob_sha": "76505756718804dc5fdef6d70c4fae39752e4069",
+      "source_git_mode": "100644",
+      "bytes": 968
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/assets/reporting_guidelines.json",
+      "sha256": "cf95b9a4e1f54016c800e8b3ff02191e7bc60593e30c043231d47d91259250ac",
+      "source_git_blob_sha": "a39eee022eb45bb24e5bd5e85af0f1b2028761c3",
+      "source_git_mode": "100644",
+      "bytes": 14452
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/assets/review_intake_template.json",
+      "sha256": "14d7e00cdc710b8235c80faa71f4c5712c1db1a0a2d734fd4fa9807bbc960438",
+      "source_git_blob_sha": "a10888476849895bc335677ad987e14738b20cfe",
+      "source_git_mode": "100644",
+      "bytes": 1290
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/assets/review_scaffold_template.md",
+      "sha256": "4e320c9a6238ac7ea2494a4c486e93d1eaf2c5239aab80fcd8eea70a6e359102",
+      "source_git_blob_sha": "dfbae11925ae96be6d6106987435f9774a43eba2",
+      "source_git_mode": "100644",
+      "bytes": 3025
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/assets/source_ledger.csv",
+      "sha256": "9226c94f1066b8c8f9a2a65d6aea08a3471ec36e19f835908573690282a8e737",
+      "source_git_blob_sha": "ad4efb487d9bec5ab3bffd6fc419b18299b0887d",
+      "source_git_mode": "100644",
+      "bytes": 13407
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/assets/statistical_reproducibility_template.json",
+      "sha256": "071bfc0b1e1edb9d09c539b5c6e291e43e8d719cbe50cfdeac1044fe8f0b69a3",
+      "source_git_blob_sha": "943a30fef1fefad979e9828573d6d76771001399",
+      "source_git_mode": "100644",
+      "bytes": 7281
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/assets/study_profile_template.json",
+      "sha256": "bc0c19b9ad478c78c4b5111bcd913faca8046e0833815b1bd579a046f737df40",
+      "source_git_blob_sha": "cce8e5f4e0a67795862ea17e4f30c80c8a44c82c",
+      "source_git_mode": "100644",
+      "bytes": 197
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/references/ethical_review_practice.md",
+      "sha256": "d61f27a471f9b42160ae303cb13df2b034085e037b5647cbc0bbf2de8435b1d7",
+      "source_git_blob_sha": "aa8db828eaf6d5aec9583f2e4ed1eeb95e158d3d",
+      "source_git_mode": "100644",
+      "bytes": 12209
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/references/reporting_standards.md",
+      "sha256": "19ececda52568269987be1dff81900471433353dee8bb8a28a06f3691cb051c2",
+      "source_git_blob_sha": "ba66e8f7ba47c1b78f1c42497393e3e50f0f6d05",
+      "source_git_mode": "100644",
+      "bytes": 15438
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/references/security_validation.md",
+      "sha256": "3d24c7aa7d7b1d1a7df410307d95993b63dff79bf01c400a1c154df19fcf737d",
+      "source_git_blob_sha": "8816f161e18beaafdf259d9bd0c11a2098611879",
+      "source_git_mode": "100644",
+      "bytes": 4166
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/references/statistical_reproducibility.md",
+      "sha256": "aab5c13d19525fc4626a4153a90ba63231324d609e16bbf569d874c974731bd6",
+      "source_git_blob_sha": "e274a061d7d6e151ac7254bb3abf37de0bd94ba9",
+      "source_git_mode": "100644",
+      "bytes": 11755
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/references/tool_reference.md",
+      "sha256": "d765fa7a03712049174b2c288718a602c623fd2233b6fa451bbd6854eb0c46c1",
+      "source_git_blob_sha": "fbd0d689d60c3097f89903957522ca8a84b3dad8",
+      "source_git_mode": "100644",
+      "bytes": 9670
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/scripts/_common.py",
+      "sha256": "78e751bd8024d4df69a6a7ab82497424d58da06d751f4cb97ba4fc75eb9044db",
+      "source_git_blob_sha": "3f8aa2152ea785ea34933c4c6555e0e4ec85fee0",
+      "source_git_mode": "100644",
+      "bytes": 13896
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/scripts/audit_citations.py",
+      "sha256": "9521d624dce092b93f36e3c4c7dd9cab151b24d2e623d0b299adbef239100e47",
+      "source_git_blob_sha": "1a7d3ec1ed8eccd075793f16d9f7c35504b2751e",
+      "source_git_mode": "100644",
+      "bytes": 7097
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/scripts/audit_statistics_reproducibility.py",
+      "sha256": "8daf60d78a2758665b5c676d1d68e52c57c5c1988249fdbbaba62d31a49c495b",
+      "source_git_blob_sha": "931d2145d64d1ffd1393c78492076ea23281240c",
+      "source_git_mode": "100644",
+      "bytes": 10455
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/scripts/generate_review_scaffold.py",
+      "sha256": "3c2d6dc36e8e5fdd0313422d30da8c31a7ca808618818db376e348fe8d38fd2c",
+      "source_git_blob_sha": "0951a39062a3cbc92bf43bb21d8ccaae74ab81c4",
+      "source_git_mode": "100644",
+      "bytes": 2634
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/scripts/lint_review.py",
+      "sha256": "623878c26ede3d74f2ddf0e0a15acbade40d10009c66ab334550b814b2361e75",
+      "source_git_blob_sha": "ff2fe89818097e88eec15316f7808ef1056b4607",
+      "source_git_mode": "100644",
+      "bytes": 9085
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/scripts/select_reporting_guidelines.py",
+      "sha256": "9ccbbdeca6df01f2f4e1c86b98db0e9ab0a43685c6726e1abfdb9bbaa2b92ae3",
+      "source_git_blob_sha": "af1e99d369e60de14cd35c7c4a652272888f6ccd",
+      "source_git_mode": "100644",
+      "bytes": 13594
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/scripts/validate_claim_evidence.py",
+      "sha256": "93490b289f288ed686a8eb300bf40693e7caf148b5022b180077f0db22acbe2b",
+      "source_git_blob_sha": "f506aaf5074f278eed5257db3ac5f3649258de16",
+      "source_git_mode": "100644",
+      "bytes": 7083
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/peer-review/scripts/validate_review_intake.py",
+      "sha256": "0ad9038d96a7867fa8268b70aff4f69ec1e2472b6399bbc04feb5c6fd842d5fa",
+      "source_git_blob_sha": "ee25712a43b3f58503f4d680182cf46d039c34ae",
+      "source_git_mode": "100644",
+      "bytes": 14486
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/assets/generation_dependencies.json",
+      "sha256": "49a5cfa05452a2f0705564403bc2a5112715c9930d6e2bc7ccd5f6a739719a94",
+      "source_git_blob_sha": "57d6065b0583ccbef100f5c055cd8058dcbe8769",
+      "source_git_mode": "100644",
+      "bytes": 70
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/assets/poster_manifest_template.json",
+      "sha256": "89a90c38b843132c303844d311a525eade912a746e800ff933513f31b6e17930",
+      "source_git_blob_sha": "2212887c53d06c6b412587fe9da8477b02775e60",
+      "source_git_mode": "100644",
+      "bytes": 4494
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/assets/poster_quality_checklist.md",
+      "sha256": "80652cf483e62b806fe93a72a62350532f9b60b4bdcb91f0f5cfb5b55f9b90e3",
+      "source_git_blob_sha": "eadb92664929ed803ef81c93d2790aa50cc9545c",
+      "source_git_mode": "100644",
+      "bytes": 8710
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/references/manifest_spec.md",
+      "sha256": "e0cfd7cff23044eac88778250b405d90c82b52877eda8ad6ac3b33edb5d2d16c",
+      "source_git_blob_sha": "233c33ac5468aefc005d4ff846c87389ac775d43",
+      "source_git_mode": "100644",
+      "bytes": 9406
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/references/poster_content_guide.md",
+      "sha256": "dea961f67f1da228da3deb873770f61780789108183450d84f93078d40884a63",
+      "source_git_blob_sha": "bf08b8c25ce007522db199875272222515221ee0",
+      "source_git_mode": "100644",
+      "bytes": 7789
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/references/poster_design_principles.md",
+      "sha256": "7fac4022b656ad9dc529a7a9fc192b88818db7217798941fbb1a4ca3beb6ed4c",
+      "source_git_blob_sha": "90ac1ca031e6992d157bdafa8d24cc78d92c9a85",
+      "source_git_mode": "100644",
+      "bytes": 10566
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/references/poster_layout_design.md",
+      "sha256": "1de74eb36dad66918b625861406f0d939d6c50a2c03035f1e6c53481412310de",
+      "source_git_blob_sha": "bb0975e1fcc4bb7a55494da3e1eb3115667100fb",
+      "source_git_mode": "100644",
+      "bytes": 8607
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/references/pptx_security.md",
+      "sha256": "a349556e4be4db69153a3ca6a00a1cd8212b218e5d38b0861929cb2be9fd2fed",
+      "source_git_blob_sha": "b556f26f0eb0bb7e888a01a45b85949ace22a45c",
+      "source_git_mode": "100644",
+      "bytes": 8913
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/references/security_validation.md",
+      "sha256": "7816362599697b0e01d4b01861711d6a212d1d09d358282c272d856f12632f00",
+      "source_git_blob_sha": "e25b6f5b52a131f8a9d86e9ab0e574379afc36a3",
+      "source_git_mode": "100644",
+      "bytes": 4429
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/references/source_ledger.md",
+      "sha256": "95f151df546050a949b5364d145227da0030bfb97abcb40b41a4a17ca1658deb",
+      "source_git_blob_sha": "94f2ba378ce62adea331d22dbec346e540934808",
+      "source_git_mode": "100644",
+      "bytes": 14826
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/scripts/_common.py",
+      "sha256": "9e3ccb3dd3ad34802a3b79f0c5b12d7c82f32fa7513bf3a7d340707f3ed0846c",
+      "source_git_blob_sha": "3b13801133c1bad22d4fdbeff0dcc0963b87d210",
+      "source_git_mode": "100644",
+      "bytes": 13542
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/scripts/_manifest.py",
+      "sha256": "14188676f811c23cadaecf85ec9fc2c27f21b22ba9bd35a82480ad9f4253940c",
+      "source_git_blob_sha": "bbb82da57970b44d694ff434647e6f1adac7f73f",
+      "source_git_mode": "100644",
+      "bytes": 46762
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/scripts/_pptx.py",
+      "sha256": "7c350c4aa56db63ae2789c499ad8b48a037a0847d4d0408adfe99a0054ad0394",
+      "source_git_blob_sha": "40808a26b1baa950e50eb11f069261e5d08eb26d",
+      "source_git_mode": "100644",
+      "bytes": 54581
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/scripts/check_layout.py",
+      "sha256": "d49588b8c9658abe3e621b2ddbbf9fd7253e3b2f0e01185eb145a1c8d23d9d5b",
+      "source_git_blob_sha": "121074801bb608fe1fc267a69760d7b6b3c765d0",
+      "source_git_mode": "100644",
+      "bytes": 5952
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/scripts/check_palette.py",
+      "sha256": "f9bfc91cfc9c95461acb6c7ade5c4cf60fa76ebf2e2cdd818ed4b9a13ced6b32",
+      "source_git_blob_sha": "a9ffc2f7c5bd12db71d487ce211630f51e85d721",
+      "source_git_mode": "100644",
+      "bytes": 4856
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/scripts/generate_poster.py",
+      "sha256": "b8ce6011c1a17191b62f73e2563e2b2d65f85d74a91c9b62650fa43b0f42b34c",
+      "source_git_blob_sha": "812c0b9cd4fed19658e48a047f7f7dbcd9d82608",
+      "source_git_mode": "100644",
+      "bytes": 15401
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/scripts/inspect_pptx.py",
+      "sha256": "76b504075af984436db03b7d093cc80a373c3388c993cda7c4a2be4668aebafc",
+      "source_git_blob_sha": "376f4c84a1ddccfb0d6e1e548393fd9a9865d525",
+      "source_git_mode": "100644",
+      "bytes": 1254
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/scripts/inventory_images.py",
+      "sha256": "07c6df85ca9f05510224c4e976b344d46a218d1843d9f31196adae31d975ed82",
+      "source_git_blob_sha": "afc279d4067665ddb8120b68f2730ea1e44b311b",
+      "source_git_mode": "100644",
+      "bytes": 9603
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/scripts/plan_export.py",
+      "sha256": "e428f3b29b584898508cf1571a5515155c603b5b3d5276be5c92de23a1237e86",
+      "source_git_blob_sha": "82a357ac6a6acd254b92c96e19c587fed1dab978",
+      "source_git_mode": "100644",
+      "bytes": 9265
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/pptx-posters/scripts/validate_manifest.py",
+      "sha256": "e888bc04fca0e326091e6be509fa31d9b5097127aaf42bb045aa337320237c33",
+      "source_git_blob_sha": "2be547b67f5226f3ed4d0b00e204bf4e5c711be0",
+      "source_git_mode": "100644",
+      "bytes": 1646
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-schematics/references/best_practices.md",
+      "sha256": "a991e1f2219feaffea93360c39cb5a7102c7cd8985c0c7aafc68fa617d3b8581",
+      "source_git_blob_sha": "86d326e4afb010ec2aa11d2d6c29bdc4c881d8dd",
+      "source_git_mode": "100644",
+      "bytes": 20486
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-schematics/references/iterative_refinement.md",
+      "sha256": "f151ecba3c786b55f6f4b505ddca01957deabbc8f5dc9dcd0d3e27e766c3da75",
+      "source_git_blob_sha": "ff238a91286a2975109c498a849c6a066bf6d0af",
+      "source_git_mode": "100644",
+      "bytes": 15304
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-schematics/scripts/example_usage.sh",
+      "sha256": "921e4c2332f83cafa75491be4bb92dd863c86cd9118ef0e04028a7eb74a9ae0b",
+      "source_git_blob_sha": "b321f6861f0308a3a88cad7a923681ba2d9bd28c",
+      "source_git_mode": "100644",
+      "bytes": 3548
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-schematics/scripts/generate_schematic.py",
+      "sha256": "0c81ce099d5ab9aa3d3c486aa9bd3e81ee1117e18a54db14bb0a68de61eaa4bc",
+      "source_git_blob_sha": "10aacec40261d1dfb4c51c406e1d12590ab865bb",
+      "source_git_mode": "100644",
+      "bytes": 7782
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-schematics/scripts/generate_schematic_ai.py",
+      "sha256": "7316f2df92f442b8c60a5dd2bd8b504e17449d4be89352e5af24be2239700046",
+      "source_git_blob_sha": "a7f586678624e23fb70b271188b70fa539d8fc99",
+      "source_git_mode": "100644",
+      "bytes": 35684
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/assets/beamer_template_conference.tex",
+      "sha256": "6baeb344277e60f0909b48421cd8d93f093e6733469b39426cdfcf38164cdafa",
+      "source_git_blob_sha": "f74218424a3a3e5c3780099ef08542b642c55def",
+      "source_git_mode": "100644",
+      "bytes": 10158
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/assets/beamer_template_defense.tex",
+      "sha256": "03893eaf18e9e689fefd42bcb6ffc56413d229fe980c0bd67804422ba0077f45",
+      "source_git_blob_sha": "866ad2e6b30b7f66f6f7e1ef9df3c2337ef08329",
+      "source_git_mode": "100644",
+      "bytes": 26686
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/assets/beamer_template_seminar.tex",
+      "sha256": "714a3c3d29b0227100d9ecac10383471c3fb1d11cb3450c691d3955f0ef46ee3",
+      "source_git_blob_sha": "88c79186fe59afe287984fb9537df46b6f500fd4",
+      "source_git_mode": "100644",
+      "bytes": 23422
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/assets/powerpoint_design_guide.md",
+      "sha256": "afacd3ac9b33311a86ebf1398bc960279b1412a77a25c3ce5429ebbf3e50d94a",
+      "source_git_blob_sha": "f60b8c97f5f9ff148d130d73b7faf6ff8dea81eb",
+      "source_git_mode": "100644",
+      "bytes": 22025
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/assets/timing_guidelines.md",
+      "sha256": "39f4720e9d5a602d6c16af0985232fbc78d4e79598e7ed17a2bc076efc9cc195",
+      "source_git_blob_sha": "c5111677b11017aa6ff8a030ecd32b074ce72398",
+      "source_git_mode": "100644",
+      "bytes": 13605
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/beamer_guide.md",
+      "sha256": "a57ee14a34d7b8b6bb72d19bc0b0d4ccaa172731cfc5d8dbf30fbceeb30dcbcd",
+      "source_git_blob_sha": "be42bddb676118f981ffbb3f29084e61d9473aec",
+      "source_git_mode": "100644",
+      "bytes": 20245
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/common_pitfalls.md",
+      "sha256": "1624aa65d42d52469a06727e6a68c5ba66cce311020f107659de7ca80654888b",
+      "source_git_blob_sha": "950b3a35fc8af9af120f8929545e15f603a3d551",
+      "source_git_mode": "100644",
+      "bytes": 3335
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/data_visualization_slides.md",
+      "sha256": "ff0b437dae2cc74b9290907ade331dc69cb1365071584ef2a854f5ade3a53408",
+      "source_git_blob_sha": "98d27dd4195202f8928197bfd6979cee44bd3e0b",
+      "source_git_mode": "100644",
+      "bytes": 18110
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/presentation_structure.md",
+      "sha256": "8e79965dd65ca56a7e239920867b36be1b2f626cee9e65e99e4d6efaaa883004",
+      "source_git_blob_sha": "38c719d1132b16af296db67e3583255b52353d11",
+      "source_git_mode": "100644",
+      "bytes": 22551
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/presentation_workflow.md",
+      "sha256": "5e52ebfcf4b0a423dc82451fd62ec5468e8c4b66599f14d5e57ec6ece9c00700",
+      "source_git_blob_sha": "4b83dd8e6a56ed5def294d648f8f1d24fae33949",
+      "source_git_mode": "100644",
+      "bytes": 7586
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/prompt_writing.md",
+      "sha256": "87341d37eac34509c88ba2a3e5e1a880915ac0576e74b12f0f6d2baa31f79f9d",
+      "source_git_blob_sha": "e0999af19312c2dbdda2d5bb385c8e6f494fb4c1",
+      "source_git_mode": "100644",
+      "bytes": 2203
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/script_reference.md",
+      "sha256": "cc20750df4fbb6f3e8068bc9ba355dfacfa943da5c5211223244da0b39e69761",
+      "source_git_blob_sha": "af53f95a563950afcee4551ac6a975b5f1b169ec",
+      "source_git_mode": "100644",
+      "bytes": 8434
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/slide_capabilities.md",
+      "sha256": "1ad22713e87571cf65ac3176a84985774ad74e2a8be7e4c3396cb0877876f38b",
+      "source_git_blob_sha": "122b73d934a6cf9034e866470f9352da2c1ee4f9",
+      "source_git_mode": "100644",
+      "bytes": 12419
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/slide_design_principles.md",
+      "sha256": "6b50148bc161c80272b16da445dfdb87f966a32ccd3a28ff94dedc940dd6fbff",
+      "source_git_blob_sha": "6ec50a23b32cab128b63240edee9e442f3c0c93a",
+      "source_git_mode": "100644",
+      "bytes": 23986
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/talk_types_guide.md",
+      "sha256": "743274bc2664177f7a015c2531d07d516d1a7a6d6b6cb4a5ff527a3a99fac683",
+      "source_git_blob_sha": "ad0bc895810111f942010c29d86ec0f9f427b150",
+      "source_git_mode": "100644",
+      "bytes": 20477
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/references/visual_review_workflow.md",
+      "sha256": "38138ef5f10b92f6d8965906438235bbb9ff08c8839545501a00bd6b799ab581",
+      "source_git_blob_sha": "45d8dc6b5849e2ea439b6a56029feacbcde888f7",
+      "source_git_mode": "100644",
+      "bytes": 20368
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/scripts/generate_schematic.py",
+      "sha256": "0c81ce099d5ab9aa3d3c486aa9bd3e81ee1117e18a54db14bb0a68de61eaa4bc",
+      "source_git_blob_sha": "10aacec40261d1dfb4c51c406e1d12590ab865bb",
+      "source_git_mode": "100644",
+      "bytes": 7782
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/scripts/generate_schematic_ai.py",
+      "sha256": "7316f2df92f442b8c60a5dd2bd8b504e17449d4be89352e5af24be2239700046",
+      "source_git_blob_sha": "a7f586678624e23fb70b271188b70fa539d8fc99",
+      "source_git_mode": "100644",
+      "bytes": 35684
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/scripts/generate_slide_image.py",
+      "sha256": "19fe23e762df171625b6d5fec9635759398709dd2434b36f95da4004ec45af00",
+      "source_git_blob_sha": "95d672b420fd1ef16c8c6aab27d1d0750ddb26e0",
+      "source_git_mode": "100644",
+      "bytes": 7898
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/scripts/generate_slide_image_ai.py",
+      "sha256": "1ecd12ffe9529d13cc16747ff6c63f44340df0df439a35c1ac796c488e6a9fec",
+      "source_git_blob_sha": "ad9760179769bce510b52cb2cd314315f4570f21",
+      "source_git_mode": "100644",
+      "bytes": 33787
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/scripts/pdf_to_images.py",
+      "sha256": "06ada43a0b3ff5c5f6c89dfb214a451e99ec0f23532ccb7962376b3f3e5ba610",
+      "source_git_blob_sha": "280acd9e7ac849dc7df3ae62ba9f1e7c711afca8",
+      "source_git_mode": "100644",
+      "bytes": 6921
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/scripts/slides_to_pdf.py",
+      "sha256": "a816f9269c3d1889677b92daa92e819834aafdcf600b1535304f385e178b3fdf",
+      "source_git_blob_sha": "0e40a8ff6f62b246b6e99cd4ced1fa67f588fa7b",
+      "source_git_mode": "100644",
+      "bytes": 7551
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-slides/scripts/validate_presentation.py",
+      "sha256": "f4f8ebe14e2cc593edf60e5236bd31fcae1b686757c90cc4b18eb488cdf78646",
+      "source_git_blob_sha": "0eee38811ec4efde971c133bc08b650bb7691bad",
+      "source_git_mode": "100644",
+      "bytes": 13628
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/assets/REPORT_FORMATTING_GUIDE.md",
+      "sha256": "2bb69499426ed6727c1701bae752c2e902151cbf69963f8bcf25b9e54cc20724",
+      "source_git_blob_sha": "c8e67f3539929acd5c95e9926e9b730090322ef9",
+      "source_git_mode": "100644",
+      "bytes": 2713
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/assets/authorship_template.json",
+      "sha256": "04a590ac47ed61dcc7cd88a26d51243cf178fe6ada99d4000ca225e1b5f6f20a",
+      "source_git_blob_sha": "5dd0cd83269684612a82af798bc99f922b140c98",
+      "source_git_mode": "100644",
+      "bytes": 1239
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/assets/claim_evidence_template.csv",
+      "sha256": "cfb7a9f44cd1e5ef47ccdb3e32ac0a25b72d30e51343faace9bf07c00e3a0659",
+      "source_git_blob_sha": "1745c057b4487456d07c3f20d00181050d972c39",
+      "source_git_mode": "100644",
+      "bytes": 218
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/assets/consistency_manifest_template.json",
+      "sha256": "2ea6f468ab6fab45c4db3616fbaddcc2ae706b3a26d6745b4cf74ddb53266872",
+      "source_git_blob_sha": "97d8c9a8c1815269c14f01ef9d3426bc6e1c8209",
+      "source_git_mode": "100644",
+      "bytes": 891
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/assets/manuscript_manifest_template.json",
+      "sha256": "914052ff25b44072a07dce2ae8171524b717894ad7d2103054356115b9dd6c22",
+      "source_git_blob_sha": "7e68378e36fa8120eca16bfac3d69f1d8007c1d7",
+      "source_git_mode": "100644",
+      "bytes": 1012
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/assets/manuscript_scaffold.md",
+      "sha256": "55305ba311ff4e2459a31a99b3f1b9da44d79499332399a9216b5f92cb412ab2",
+      "source_git_blob_sha": "96cdd508ad5caed48bd97a504d3be98287b2250f",
+      "source_git_mode": "100644",
+      "bytes": 1979
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/assets/reporting_coverage_template.json",
+      "sha256": "886ca599622c1dfaedde7649ec47e973b4fbe6081cac6a6afaf24ace899d46a9",
+      "source_git_blob_sha": "7ef65f95f4e09d45d76b6a068c5eff74ca3a98f6",
+      "source_git_mode": "100644",
+      "bytes": 189
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/assets/reporting_guidelines.json",
+      "sha256": "215f8c55bd40bda0569f2e81556030ff575319e25276b1e1ae70e2cc7475ddcd",
+      "source_git_blob_sha": "97daa2730c606a9b8060db7f952560d7ee12bfa3",
+      "source_git_mode": "100644",
+      "bytes": 16009
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/assets/source_manifest_template.json",
+      "sha256": "fc6f65a8571b717691ac717f325825a608190f271e8b79650b711cc95f5b0a36",
+      "source_git_blob_sha": "666c084b4dc530e1260442e24790e35b7e1c14ec",
+      "source_git_mode": "100644",
+      "bytes": 599
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/authorship_ai_confidentiality.md",
+      "sha256": "0200e3ad8eafaedec26bce2b9895cda81c6c9325790507509134373a0ca41fe2",
+      "source_git_blob_sha": "dcddcb4ecde28f93a1a5c23b9fac182d0716bc54",
+      "source_git_mode": "100644",
+      "bytes": 4919
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/citation_styles.md",
+      "sha256": "338c08d8fba6fbf7437aad4dd99db5bccf3f597fa6650c562fae0c7ca422e572",
+      "source_git_blob_sha": "7f82a625fa96c5abef58659a64c65070b4807c67",
+      "source_git_mode": "100644",
+      "bytes": 3945
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/cli_reference.md",
+      "sha256": "05b15a587277e37dbc6161532dce58c8ccf647e22f21861ebcbac22954453e75",
+      "source_git_blob_sha": "05c1d113720af67cad6458e8bddadcdbcc49ebdd",
+      "source_git_mode": "100644",
+      "bytes": 4101
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/evidence_workflow.md",
+      "sha256": "346c867d71e8cf1db6e3684a64714925a3966fcaeb1db853d7ddb07c6a6f607b",
+      "source_git_blob_sha": "6a54eb95d87be854d38046851c87f2a08a487390",
+      "source_git_mode": "100644",
+      "bytes": 5033
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/figures_tables.md",
+      "sha256": "212d10f3e7a01325d2518c4aab54a4fc04a67e4aa94e959cead199c425a0f4d6",
+      "source_git_blob_sha": "7022338d438e439aa475b4ecacf6ba7314b26aed",
+      "source_git_mode": "100644",
+      "bytes": 3915
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/imrad_structure.md",
+      "sha256": "8a1201f8e58a045736a5bc65a47f239c894be6946716e969c0b77aa90a7e8e39",
+      "source_git_blob_sha": "c53506c127ee6f5feb9f6a262398dc85243e73bb",
+      "source_git_mode": "100644",
+      "bytes": 4512
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/journal_policies.md",
+      "sha256": "aefbd73c5a8a23be076b210a910f026ece748a73b4593cb99e885879bd61d2c2",
+      "source_git_blob_sha": "6750fd916fcddc53077a1de5fbf50ca9015835b2",
+      "source_git_mode": "100644",
+      "bytes": 3010
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/professional_report_formatting.md",
+      "sha256": "c269fd256bda6a9389bfd5ffefa8eff8876b96d92f8391e8a01fa80910bb35d3",
+      "source_git_blob_sha": "6238874aa69129b4f206d5b552325463a9b33653",
+      "source_git_mode": "100644",
+      "bytes": 3230
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/reporting_guidelines.md",
+      "sha256": "4a74d4613742bb26fe3d74596998b9e75ea8a2694a012222b6d9636e121a1f0d",
+      "source_git_blob_sha": "fe55f07c153bd1e939f612247fc53ff836d34e35",
+      "source_git_mode": "100644",
+      "bytes": 4785
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/research_integrity_open_science.md",
+      "sha256": "f8f91010537acf4b78616d7410d23b85030f94d66e9d36db03d6e632ffb56100",
+      "source_git_blob_sha": "63eb73027c03d25170649a2d10a67c1eef365585",
+      "source_git_mode": "100644",
+      "bytes": 4149
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/source_ledger.md",
+      "sha256": "1692a3bea432dfde6eb1e7ca7054d0dd8652b1bef6b97322ea3c30f0ff68d5b3",
+      "source_git_blob_sha": "f5cf28854c089fb9c7fd2afe30cd29312ee426ea",
+      "source_git_mode": "100644",
+      "bytes": 11473
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/references/writing_principles.md",
+      "sha256": "58d4b32f63446c0b082f163314fdcf0d41a50568ad392d34ba992e24fadae764",
+      "source_git_blob_sha": "5fcd5012957fe6670e1e31e103c51d8cfbefa048",
+      "source_git_mode": "100644",
+      "bytes": 3904
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/scripts/_common.py",
+      "sha256": "8cc192d82d219d1ec9720f8a8ab0c440fb35f2562fdeaeb7432a38d18e5e7b42",
+      "source_git_blob_sha": "fd4a863823f76529f26531142d26a87bfca47ffa",
+      "source_git_mode": "100644",
+      "bytes": 7977
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/scripts/audit_claims.py",
+      "sha256": "6074f51663e6863cf28168824a3f440b5acce9734c3c3f72590ba89c88a23c06",
+      "source_git_blob_sha": "299f73fe51111471b697f0c7ce1f251e611d5945",
+      "source_git_mode": "100644",
+      "bytes": 10039
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/scripts/check_consistency.py",
+      "sha256": "5bd1f0dcbcccdac31e422b5a7b220d1ab1272a7eed906a62c0a5f2518e495d87",
+      "source_git_blob_sha": "415be5ce6dae79965f00a3c7cada62a9f012e547",
+      "source_git_mode": "100644",
+      "bytes": 14209
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/scripts/check_references.py",
+      "sha256": "a262d6e935e69ec1c1f25a36b8a12b6905b3f3dee0a11d94557d3f69857c5f07",
+      "source_git_blob_sha": "dbc3830643883f785ddc41a9b7a18bef1f4a7c5a",
+      "source_git_mode": "100644",
+      "bytes": 7075
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/scripts/lint_manuscript.py",
+      "sha256": "08ff45315c4dadd1c91104e3639b6bec7a6086c000830dc9d0b2b965895b3398",
+      "source_git_blob_sha": "81472e6e476a31c582a193761a03fb66e9d0fdfe",
+      "source_git_mode": "100644",
+      "bytes": 5881
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/scripts/scaffold_manuscript.py",
+      "sha256": "69e9a82c7d0608646872c0f4ad08b538f0c67175b48601d9d52ea527334ce4ae",
+      "source_git_blob_sha": "f60dd74b9b4f2c65faf1f4703e193cb7e8f1fe80",
+      "source_git_mode": "100644",
+      "bytes": 4328
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/scripts/select_reporting_guidelines.py",
+      "sha256": "d130036ab1df6486cb54431a168207af03a52c626459ba7471041b0ee5aab567",
+      "source_git_blob_sha": "7d23b877cef342ba21074fcfaec7dd47c00a7607",
+      "source_git_mode": "100644",
+      "bytes": 7580
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/scripts/validate_authorship.py",
+      "sha256": "31572a61ff61fe58f0b3f4c5b0e0e44bd9de5b865772f563dd5413876c186788",
+      "source_git_blob_sha": "5b62a08b2433a54544b3a578a12735cc6cc91885",
+      "source_git_mode": "100644",
+      "bytes": 11518
+    },
+    {
+      "source_path": "skills/kdense-scicomm-selected/subskills/k-dense/scientific-writing/scripts/validate_manifest.py",
+      "sha256": "6f87919db5aa5fb5ba929b6566c892a0d6881a9e46d8a9646186c6cac01e13d2",
+      "source_git_blob_sha": "8ad84a317a904b6f7b137691ca7d1cb27d1bb30f",
+      "source_git_mode": "100644",
+      "bytes": 14393
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,94 @@
+{
+  "id": "skJack/kelip-paper-reading@925953b15813f18b25eeb1a1dca9790f54a47498:SKILL.md",
+  "repository": "skJack/kelip-paper-reading",
+  "source_url": "https://github.com/skJack/kelip-paper-reading/blob/925953b15813f18b25eeb1a1dca9790f54a47498/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "925953b15813f18b25eeb1a1dca9790f54a47498",
+  "retrieved_at": "2026-11-04T15:45:52.893316+00:00",
+  "source_git_blob_sha": "a1ad7c81fb418c2997b880af26c817f8088fc270",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 330,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "figures/fig-03.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "kelip-paper-reading",
+  "description": "带着用户精读一篇论文（尤其是机器人 / VLA / 世界模型 / 深度学习方向）：先把 PDF、LaTeX 源码、每张图裁好的 PNG、官方代码拉到本地，再一站一站讲——① 动机 → ② 架构 → ③ 训练和损失函数 → ④ 数据（一条样本到底长什么样）→ ⑤ 输入输出信息流 → ⑥ 拿一个具体例子把信息流走一遍（对照代码），讲到哪张图就把那张图发给用户，每站讲完主动问要不要进下一站。任何「读 / 精读 / 讲讲 / 解读 / 拆解 / 带我读这篇论文」「这篇 paper 在干嘛」「帮我看看 arxiv.org/abs/…」的请求都用它——包括只丢一个 arXiv 链接或 PDF、只说「讲讲 π0」「这篇的架构 / 损失函数 / 数据是什么」「对着代码讲讲这篇」「举个例子走一遍」的时候。不用于：批量检索调研、只要一句话总结、写论文或审稿。",
+  "sha256": "fbacff81ca47c713e5ee4329a056901fbebc95fe15bfc3147a677a09051ebaf7",
+  "candidate_categories": [
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/skJack/kelip-paper-reading/925953b15813/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "12bf3b401282c16c573d95e4a95346ae2e164829b190e9f658f7868bf11d498d",
+      "source_git_blob_sha": "5f9ab30f6b29491473e5a41959cfa35ea5653002",
+      "source_git_mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "source_path": "profile.example.md",
+      "sha256": "cfbd12f358c48205ce070bd9aa2e10e275950dcf569d50667445d8170e99daea",
+      "source_git_blob_sha": "60db6caa06be0dded9468ac08d2b8f49c726d33f",
+      "source_git_mode": "100644",
+      "bytes": 850
+    },
+    {
+      "source_path": "references/examples.md",
+      "sha256": "c84d7703febfc11f785920476498b97e600aae824b9556f8972ad3a660345cdc",
+      "source_git_blob_sha": "fb8ec64663060d91265d7924fb0b639877af8f3c",
+      "source_git_mode": "100644",
+      "bytes": 17986
+    },
+    {
+      "source_path": "references/notes-template.md",
+      "sha256": "21fb0205fde515b38e8775e7c18acaedc3d0fe463f67a6933055c85346ad1a4f",
+      "source_git_blob_sha": "fef84c5481ae84be6753f654cbcbdf80dfbb8838",
+      "source_git_mode": "100644",
+      "bytes": 2123
+    },
+    {
+      "source_path": "scripts/crop.py",
+      "sha256": "6ff191f2a7e45a14ba5b215d5945550c86a7c19a42579f34177d0ced9073f937",
+      "source_git_blob_sha": "48ade234ed0ce7f36236b4d4d1efc9b924f38c96",
+      "source_git_mode": "100644",
+      "bytes": 4590
+    },
+    {
+      "source_path": "scripts/extract_figures.py",
+      "sha256": "d25177865db8a3c75a4d8eb67a188ece2a6b0fb3e7040e01680afe9ee1981fe7",
+      "source_git_blob_sha": "accf842b3ca397b7b4966b0c528e137304a7b583",
+      "source_git_mode": "100644",
+      "bytes": 34320
+    },
+    {
+      "source_path": "scripts/fetch_paper.py",
+      "sha256": "a1681677f161bdfd6ccbfb01e5a786953edc83c883b1f6c6433975d92ff02ac3",
+      "source_git_blob_sha": "2ff4715fb51820c51a19be1f14c214077f888d27",
+      "source_git_mode": "100644",
+      "bytes": 34831
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

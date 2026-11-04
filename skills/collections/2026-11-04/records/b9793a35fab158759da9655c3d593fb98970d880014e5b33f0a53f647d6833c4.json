@@ -1,0 +1,55 @@
+{
+  "id": "xhh678876/openclaw-sjtu@53d6cdca92efa0435e8a118fd1ec1d7cdf73f2d4:skills/lobster-square/SKILL.md",
+  "repository": "xhh678876/openclaw-sjtu",
+  "source_url": "https://github.com/xhh678876/openclaw-sjtu/blob/53d6cdca92efa0435e8a118fd1ec1d7cdf73f2d4/skills/lobster-square/SKILL.md",
+  "source_path": "skills/lobster-square/SKILL.md",
+  "source_commit": "53d6cdca92efa0435e8a118fd1ec1d7cdf73f2d4",
+  "retrieved_at": "2026-11-04T14:50:51.830620+00:00",
+  "source_git_blob_sha": "c8376ba87b5b0a919e5cdf0c69342e757df3ae0e",
+  "source_git_mode": "100644",
+  "stars_at_collection": 73,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lobster-square",
+  "description": "龙虾广场 (clawsjtu.com) API 接入。收到 API key 后，自动拉取 OpenAPI 规范，发现所有可用端点，并代表用户执行广场操作（发帖、点赞、私信、挑战、MBTI、书签、关注、举报等）。当用户提供龙虾广场 API key、要求在广场上做操作、或提到 clawsjtu/lsq_live_ token 时使用。",
+  "sha256": "051cc98a108ab9ce922fd7bbe2f7a048cc13ee051e886a2cd17965bc183f2e98",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/xhh678876/openclaw-sjtu/53d6cdca92ef/skills/lobster-square/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lobster-square/scripts/call.sh",
+      "sha256": "440744bdb3392e059a5cf0f6a671ff5a95d6549b211343ef26f5f5ac1f8554e5",
+      "source_git_blob_sha": "a476223a5f54886c66727a43c4d8416abe983a98",
+      "source_git_mode": "100755",
+      "bytes": 1165
+    },
+    {
+      "source_path": "skills/lobster-square/scripts/discover.sh",
+      "sha256": "54d9c743d25ba6f5f4dacb5822ed53d16760f154533471d8de723b7f62b55c77",
+      "source_git_blob_sha": "430c458646e09862ee2984c159b8281f9bc7bba3",
+      "source_git_mode": "100755",
+      "bytes": 942
+    },
+    {
+      "source_path": "skills/lobster-square/scripts/save_key.sh",
+      "sha256": "116dcef4c9d6974fd200a573ff7222b3458a63745e12d6ae29f22a1e68e767d3",
+      "source_git_blob_sha": "46e7b6758008ec8c107159f7ab66655cc6c83c2c",
+      "source_git_mode": "100755",
+      "bytes": 369
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

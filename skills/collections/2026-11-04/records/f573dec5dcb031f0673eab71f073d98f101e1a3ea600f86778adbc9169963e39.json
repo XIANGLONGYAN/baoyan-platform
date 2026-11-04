@@ -1,0 +1,326 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/healthfit/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/healthfit/SKILL.md",
+  "source_path": "skills/healthfit/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:02:41.168080+00:00",
+  "source_git_blob_sha": "cde9a22dc2ad329b2d0f62fbcc16cbe9852ff06c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/healthfit/data/txt/glossary_tcm.txt",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "healthfit",
+  "description": "Personal comprehensive health management system integrating Western medicine and TCM. Triggers when users discuss workout training plans, nutrition advice, health data tracking, TCM constitution identification, solar term wellness, tongue diagnosis, or sexual health records. Provides four advisors (Coach Alex - Fitness Coach / Dr. Mei - Nutritionist / Analyst Ray - Data Analyst / Dr. Chen - TCM Wellness Practitioner), supporting in-depth profiling and long-term tracking. Triggers on requests like \"create my profile\", \"log today's workout\", \"my constitution\", \"thick white tongue coating\".",
+  "sha256": "46e1ff1db60b587b99372264c78eac83473746bd22800765526525c3463c62ba",
+  "candidate_categories": [
+    "profile",
+    "mentor",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/healthfit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/healthfit/CHANGELOG.md",
+      "sha256": "ff2fc28b7bcb345b3b67ac34a222d2aa5b180432f8663b1a9e853fab97280b8c",
+      "source_git_blob_sha": "a80465026a916884cab15fc6b39925297922be1e",
+      "source_git_mode": "100644",
+      "bytes": 3549
+    },
+    {
+      "source_path": "skills/healthfit/HealthFit_Report.md",
+      "sha256": "3c09f2d338d6879f62e73e224d356838da7130860135867bab569e621db5520d",
+      "source_git_blob_sha": "56da9a175ecc9657a2c875ad249dda65e95cc911",
+      "source_git_mode": "100644",
+      "bytes": 11476
+    },
+    {
+      "source_path": "skills/healthfit/_meta.json",
+      "sha256": "4bd02a5c840e6fc741d15e73c8e1e4d8080a63c06195730d7eacb4135b64f5f5",
+      "source_git_blob_sha": "4fa244b88d8630d5c8cf158e0429644e5ade1226",
+      "source_git_mode": "100644",
+      "bytes": 275
+    },
+    {
+      "source_path": "skills/healthfit/agents/analyst_ray.md",
+      "sha256": "7db1f07432e9cd74adf57cad5737e5c43992361dd53c88eb8d5c6b836cbf9052",
+      "source_git_blob_sha": "992c67bf1b9c323690e8f9a17b2240dae834260c",
+      "source_git_mode": "100644",
+      "bytes": 12017
+    },
+    {
+      "source_path": "skills/healthfit/agents/coach_alex.md",
+      "sha256": "9ca0a8590c357436fdef2e58d18d9352e57968b3aab9224c28d5999cd675e19a",
+      "source_git_blob_sha": "f140ae1383225d42d43f9f1f82bf49928eed6387",
+      "source_git_mode": "100644",
+      "bytes": 9838
+    },
+    {
+      "source_path": "skills/healthfit/agents/dr_chen.md",
+      "sha256": "6545daf5e01cdb1d1eeb2ed568e14e910c582f4cfee6aa639a5bb1f10ed64179",
+      "source_git_blob_sha": "d538b41b365c6449a321d62fb2522b68aed6c995",
+      "source_git_mode": "100644",
+      "bytes": 21398
+    },
+    {
+      "source_path": "skills/healthfit/agents/dr_mei.md",
+      "sha256": "fa1ad8f04fa205f59425398ba8c3e1270aad5c5590193349d3610867aa8db6b1",
+      "source_git_blob_sha": "be19c4af57c936679a687c91863af35af90a5833",
+      "source_git_mode": "100644",
+      "bytes": 9849
+    },
+    {
+      "source_path": "skills/healthfit/assets/achievement_milestones.md",
+      "sha256": "8fb72a5d12cf9caaad81af7df7c45dab35a4786b8aa2d8edaedcce563cd69581",
+      "source_git_blob_sha": "05f37160c7208ed0fcc50431e7836fbd1ea8cd12",
+      "source_git_mode": "100644",
+      "bytes": 3209
+    },
+    {
+      "source_path": "skills/healthfit/assets/exercise_images/README.md",
+      "sha256": "45fbddcf787628507575bd1ea06d17c52cfd0d9ca5ff1ce46a4882b7663abb9d",
+      "source_git_blob_sha": "098091d14128b42802c2fa449065f69f200330ab",
+      "source_git_mode": "100644",
+      "bytes": 2515
+    },
+    {
+      "source_path": "skills/healthfit/assets/fitness_baseline_test.md",
+      "sha256": "59e57dd6b9e35ba8be2d1cdadae4e3255c53d5ee14924ba4336d93375e31affb",
+      "source_git_blob_sha": "df766fb0da5f92bca43a9c0be6e8c8a64599e8ae",
+      "source_git_mode": "100644",
+      "bytes": 3754
+    },
+    {
+      "source_path": "skills/healthfit/assets/tongue_self_exam_guide.md",
+      "sha256": "20ae104b7f7f1b9829fef91e3b7d5dde45b09baa9ac3baf53f5ec08764e0bc0f",
+      "source_git_blob_sha": "2aa01abc295466fa123c203fba1137ac7a97701e",
+      "source_git_mode": "100644",
+      "bytes": 5335
+    },
+    {
+      "source_path": "skills/healthfit/config.json",
+      "sha256": "95bfb7858a673166ee399bd81cb9c15c38336e64ee271c4fcbbdf5aa12a08a9d",
+      "source_git_blob_sha": "4ff34ac3876a4112aafa18e9f36dac12e9c9e6a8",
+      "source_git_mode": "100644",
+      "bytes": 2250
+    },
+    {
+      "source_path": "skills/healthfit/data/json/profile.json",
+      "sha256": "50f128b725acbe0b8b39e91244ade5a9b1d225e59e6124c08736a98fe0f8d1e1",
+      "source_git_blob_sha": "968e60bee04cc47d78f54ddb90465c6965f6a2fa",
+      "source_git_mode": "100644",
+      "bytes": 833
+    },
+    {
+      "source_path": "skills/healthfit/data/txt/achievements.txt",
+      "sha256": "932fa506022454704ab8b81c867d24dd0c1245b9ccc065b0f52f46f507568e73",
+      "source_git_blob_sha": "cb68bd622cb1ce85f2645a468a93e4715f3f2b98",
+      "source_git_mode": "100644",
+      "bytes": 374
+    },
+    {
+      "source_path": "skills/healthfit/data/txt/glossary_western.txt",
+      "sha256": "b8c3232290ce6b183d69bde72c94a3b6a0b494265b6043590042078a52845341",
+      "source_git_blob_sha": "fcd2d85509961773a3409db916687501a8768494",
+      "source_git_mode": "100644",
+      "bytes": 4409
+    },
+    {
+      "source_path": "skills/healthfit/data/txt/nutrition_log.txt",
+      "sha256": "11e28561f6dbd688ee13b40f1d0e7f995ad56dab4a5f325f1e4f8e7b5029ac98",
+      "source_git_blob_sha": "70c37da53f0ee75d8b67b9988ff27978e512bdea",
+      "source_git_mode": "100644",
+      "bytes": 569
+    },
+    {
+      "source_path": "skills/healthfit/data/txt/workout_log.txt",
+      "sha256": "ef99f0649d8d9bb8bdb5f4a70b0dfc727eb6c4e6e30ac1a753eaeb99a8ff1a2d",
+      "source_git_blob_sha": "12bf3490b12212ba2911d35be49dc2eaad4d93a7",
+      "source_git_mode": "100644",
+      "bytes": 483
+    },
+    {
+      "source_path": "skills/healthfit/evals/evals.json",
+      "sha256": "c03a3cedd65dea39b561887240704e683a6c23412e09e11aeff57838ed612acf",
+      "source_git_blob_sha": "f6c74cc18eb01704668723b05f7cbbcb0f0ff0de",
+      "source_git_mode": "100644",
+      "bytes": 9069
+    },
+    {
+      "source_path": "skills/healthfit/references/commands.md",
+      "sha256": "c4effc1e4bf8ac8b0a242d3d314ea96769e3cad3e399396ae9f5f6ad89fa1471",
+      "source_git_blob_sha": "964b1561573c4d40c4cce14871887bbe3887ce37",
+      "source_git_mode": "100644",
+      "bytes": 4480
+    },
+    {
+      "source_path": "skills/healthfit/references/evidence_base.md",
+      "sha256": "a751d6731006868603ea894fca1700bbdc60f2a9da2876a35c9ec6be5cff833a",
+      "source_git_blob_sha": "9347158c8e53f5109a22c1841198d27fd2076976",
+      "source_git_mode": "100644",
+      "bytes": 7571
+    },
+    {
+      "source_path": "skills/healthfit/references/exercise_library.md",
+      "sha256": "08f83fd32be91a062bb5d749b53231b7e78003ae14a0b7a730138fe3fd20c6e1",
+      "source_git_blob_sha": "3d335b3aae2398ba2540b2a7044b68e5d9671f99",
+      "source_git_mode": "100644",
+      "bytes": 20657
+    },
+    {
+      "source_path": "skills/healthfit/references/female_training.md",
+      "sha256": "717d51be2b674ebae02b54db4f2baeee175e6a84ee557de205333edb67175ad8",
+      "source_git_blob_sha": "47b0bb96ae46fee5cebe54f69e855b3ef54af2c1",
+      "source_git_mode": "100644",
+      "bytes": 9384
+    },
+    {
+      "source_path": "skills/healthfit/references/male_training.md",
+      "sha256": "cb668126cb680e8df3b9eab79c658c9f622f218e36177deb6a4b5c10d37890f6",
+      "source_git_blob_sha": "3e7b7e06f130d2b863bc22b6e5d59a3e9388585d",
+      "source_git_mode": "100644",
+      "bytes": 6081
+    },
+    {
+      "source_path": "skills/healthfit/references/nutrition_female.md",
+      "sha256": "faa64354f0921175742a59a1ce03495b6a16d00c553423dedc3d9f3f53599552",
+      "source_git_blob_sha": "af61294c3a38a702af4f1cd36aeac520fdc2b594",
+      "source_git_mode": "100644",
+      "bytes": 8352
+    },
+    {
+      "source_path": "skills/healthfit/references/nutrition_guidelines.md",
+      "sha256": "daba0803a0992bcaac8f1adc17a6bc15c30f60aad203970ff8c3d724f7ce6921",
+      "source_git_blob_sha": "93ecae4ab6e7f49d66ddb126107fed402bfcf17d",
+      "source_git_mode": "100644",
+      "bytes": 4499
+    },
+    {
+      "source_path": "skills/healthfit/references/nutrition_male.md",
+      "sha256": "7ebce671d552c049c457545eb5ae2197f6be93ac8a2a852125d61d66394b2821",
+      "source_git_blob_sha": "b10d8fbdf3986f0af827fe48473af99361b605ee",
+      "source_git_mode": "100644",
+      "bytes": 7107
+    },
+    {
+      "source_path": "skills/healthfit/references/onboarding.md",
+      "sha256": "b96c6e622160866377325cabc4677a03b993811350333c12717e5836cffbe428",
+      "source_git_blob_sha": "2376aa5c24171f3210d232e5b6f19149c2b0bb25",
+      "source_git_mode": "100644",
+      "bytes": 12695
+    },
+    {
+      "source_path": "skills/healthfit/references/onboarding_options.md",
+      "sha256": "30f87fce6a69687907613fe86b0619f636386e5b013d588fa6c4da7be3d4e66f",
+      "source_git_blob_sha": "18423e3910338f4954029c42e9bc87d128e80fca",
+      "source_git_mode": "100644",
+      "bytes": 5421
+    },
+    {
+      "source_path": "skills/healthfit/references/onboarding_sexual_health.md",
+      "sha256": "bfeca7537b0540fbf66a83317d81b053455a5e7c3d5bf9f36f1693abf922eb71",
+      "source_git_blob_sha": "8e86b0d557434c27e1c532778f18e899849d4b08",
+      "source_git_mode": "100644",
+      "bytes": 6952
+    },
+    {
+      "source_path": "skills/healthfit/references/onboarding_tcm.md",
+      "sha256": "f68fd1fcf19b1ee98127d859266bbe72a6f610ab4e8802011271acef5e7561c9",
+      "source_git_blob_sha": "330330adf63f320ac091a5f1a0179a3fb6d645c5",
+      "source_git_mode": "100644",
+      "bytes": 6837
+    },
+    {
+      "source_path": "skills/healthfit/references/response_templates.md",
+      "sha256": "3fc11e241d2ee0723a5bbff0c354012af4e57fd4b825f49a44e2597050fff978",
+      "source_git_blob_sha": "302b1d0475575f01d0557ed7580368a67ae14a9d",
+      "source_git_mode": "100644",
+      "bytes": 5539
+    },
+    {
+      "source_path": "skills/healthfit/references/shopping_guide.md",
+      "sha256": "e95f117d35bed8567d00ba76742242f72c33debd39098d6a02fa7aab3f7638cc",
+      "source_git_blob_sha": "7a31ef1cf25626e7fd0caeef387b39ebc8dc50de",
+      "source_git_mode": "100644",
+      "bytes": 9005
+    },
+    {
+      "source_path": "skills/healthfit/references/storage_schema.md",
+      "sha256": "3c3d70bb1db98824afba1616ba13c08417b2c962606fd3b970d9316f0c3ae98e",
+      "source_git_blob_sha": "c2acd1e46a6731cc2bb4234879c4f00f813ab6d9",
+      "source_git_mode": "100644",
+      "bytes": 10175
+    },
+    {
+      "source_path": "skills/healthfit/references/tcm_constitution.md",
+      "sha256": "5e2e5cb7d03b9b793158813d1726377bf2b759433a19eb07b99b657884d7adf8",
+      "source_git_blob_sha": "469e4d59bc74d092df5d1cda574d54bce1fe4389",
+      "source_git_mode": "100644",
+      "bytes": 11495
+    },
+    {
+      "source_path": "skills/healthfit/references/tcm_seasons.md",
+      "sha256": "85b22a545cb734143cfe4668b700eb2bd23afa394034422147fc45b9cff0b1f1",
+      "source_git_blob_sha": "fb5e2e3f88a171b6d55ff38843da2e3f9a0d08e2",
+      "source_git_mode": "100644",
+      "bytes": 28607
+    },
+    {
+      "source_path": "skills/healthfit/scripts/backup.py",
+      "sha256": "ad3aaf07d8ee1c7e08cc10e57864c8a07b1f30dda6e6dacf1f367309e674ff9e",
+      "source_git_blob_sha": "c06958147df2a122549f133a2e60cddcea10b148",
+      "source_git_mode": "100644",
+      "bytes": 10114
+    },
+    {
+      "source_path": "skills/healthfit/scripts/draft_manager.py",
+      "sha256": "f178098320179d86dbc2fc449c19318e6aa285145d4a3e4a97d492474666d60b",
+      "source_git_blob_sha": "4d9a632112ec1f7933e63c0a853407d6e2c90f8c",
+      "source_git_mode": "100644",
+      "bytes": 5442
+    },
+    {
+      "source_path": "skills/healthfit/scripts/export.py",
+      "sha256": "39e27fa7498d2d7b347da71d4698bb7e1936f550881475769087a30b4c612ecf",
+      "source_git_blob_sha": "d07e40eb04584df1e317ac7c4bd2021a406f8e28",
+      "source_git_mode": "100644",
+      "bytes": 7694
+    },
+    {
+      "source_path": "skills/healthfit/scripts/init_db.py",
+      "sha256": "5ccda0a42c236923798d0e5709a404d114152ab175ab2f4774dd6942fbe68cac",
+      "source_git_blob_sha": "15e1f93deef376455e6099370cf3a917f2de848b",
+      "source_git_mode": "100644",
+      "bytes": 4810
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

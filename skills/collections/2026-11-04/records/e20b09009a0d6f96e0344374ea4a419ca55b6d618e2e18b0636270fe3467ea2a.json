@@ -1,0 +1,48 @@
+{
+  "id": "lamm-mit/scienceclaw@894598cd3a90891a077c254566276bd379038bad:skills/scientific-report-pdf/SKILL.md",
+  "repository": "lamm-mit/scienceclaw",
+  "source_url": "https://github.com/lamm-mit/scienceclaw/blob/894598cd3a90891a077c254566276bd379038bad/skills/scientific-report-pdf/SKILL.md",
+  "source_path": "skills/scientific-report-pdf/SKILL.md",
+  "source_commit": "894598cd3a90891a077c254566276bd379038bad",
+  "retrieved_at": "2026-11-04T16:09:03.038021+00:00",
+  "source_git_blob_sha": "39b8ea9644228032ce22ea185886ff97442e1111",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 251,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scientific-report-pdf",
+  "description": "Generate a structured scientific PDF report from a JSON description. Accepts a JSON file specifying title, authors, abstract, sections (headings, text, tables, figures), and inline data panels (heatmap, bar, scatter, line). Produces a publication-style A4 PDF using reportlab with no LaTeX dependency. All figures are either loaded from PNG paths or generated on-the-fly from inline data.",
+  "sha256": "0d4a4e23e1ba0d87d034f8ca4b15d201a7858958d3a0e792b544a1cbeeec4410",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lamm-mit/scienceclaw/894598cd3a90/skills/scientific-report-pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scientific-report-pdf/scripts/scientific_report_pdf.py",
+      "sha256": "31db5d468bc55498a7dad583ef56d69890366485e0fde32ef741612116bd81af",
+      "source_git_blob_sha": "43db86f1397eba6ac866e3fa6c256fbeac8dd919",
+      "source_git_mode": "100644",
+      "bytes": 23862
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

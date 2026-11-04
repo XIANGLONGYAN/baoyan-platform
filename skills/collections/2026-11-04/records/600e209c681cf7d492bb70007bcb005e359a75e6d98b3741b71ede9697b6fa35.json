@@ -1,0 +1,66 @@
+{
+  "id": "TencentCloud/Octop@a40f54a8099b1faebc89c680ec1e1ece8b97a4e6:src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/clinical-q-and-a/SKILL.md",
+  "repository": "TencentCloud/Octop",
+  "source_url": "https://github.com/TencentCloud/Octop/blob/a40f54a8099b1faebc89c680ec1e1ece8b97a4e6/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/clinical-q-and-a/SKILL.md",
+  "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/clinical-q-and-a/SKILL.md",
+  "source_commit": "a40f54a8099b1faebc89c680ec1e1ece8b97a4e6",
+  "retrieved_at": "2026-11-04T15:40:32.086262+00:00",
+  "source_git_blob_sha": "304612eafb76c7d52ffff4b8127c72c0876921bc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 11628,
+  "discovery_origins": [
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/clinical-q-and-a/{权威原文",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "clinical-q-and-a",
+  "description": "快速回答普通教育性医学问题与常见误区。默认用一份国内现行权威指南/共识完成轻量核验并立即作答；不用于个体诊疗、处方剂量、精确推荐定位、药品高风险事实、医保监管或跨版本比较。",
+  "sha256": "82257b637e6b2fb776ec182fa7ef541b3ce7cec08912bd7f097235e33242d7f2",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "src/octop/infra/agents/experts/library/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TencentCloud/Octop/a40f54a8099b/src/octop/infra/agents/experts/library/clinical-learning-subscription/skills/clinical-q-and-a/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/international-guideline-source-routes.yaml",
+      "sha256": "aed850933bb4f4e8b40a0ef02c893d34c84fa5a17cddef5c4f419d37ca02c110",
+      "source_git_blob_sha": "90a39fc21f2bf2da77ccbafc66218da848625b07",
+      "source_git_mode": "100644",
+      "bytes": 4681
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/professional-society-source-routes.yaml",
+      "sha256": "6758e57a854f529ef756c28f02e6d5cc656ec92377cd3dd932ea158c305fa51a",
+      "source_git_blob_sha": "757c153db91a50cd7519dcd98b80e09aa0b269ae",
+      "source_git_mode": "100644",
+      "bytes": 6545
+    },
+    {
+      "source_path": "src/octop/infra/agents/experts/library/clinical-learning-subscription/references/verified-source-entrypoints.yaml",
+      "sha256": "67e1e777cae6d286235a547eb9f23a9ff76c1f8e092b50027ccdd673d7586f90",
+      "source_git_blob_sha": "f846d2527780cb1e801acace8f205abd3193f160",
+      "source_git_mode": "100644",
+      "bytes": 2732
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

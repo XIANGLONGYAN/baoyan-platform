@@ -1,0 +1,46 @@
+{
+  "id": "zhubowen-bot/Guncat-Work-for-hmos@c8d772bd634735f3db966367094599332259bfc4:entry/src/main/resources/rawfile/skills/pdf/SKILL.md",
+  "repository": "zhubowen-bot/Guncat-Work-for-hmos",
+  "source_url": "https://github.com/zhubowen-bot/Guncat-Work-for-hmos/blob/c8d772bd634735f3db966367094599332259bfc4/entry/src/main/resources/rawfile/skills/pdf/SKILL.md",
+  "source_path": "entry/src/main/resources/rawfile/skills/pdf/SKILL.md",
+  "source_commit": "c8d772bd634735f3db966367094599332259bfc4",
+  "retrieved_at": "2026-11-04T18:12:41.261515+00:00",
+  "source_git_blob_sha": "980618be77908928219ad64598149bca99ccea87",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 8,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf",
+  "description": "处理 PDF 的读取/搜索/扫描件阅读时加载：parse_document 按页解析文字层、search_pdf 定位关键词、pdf_to_images + view_image 读扫描件/版式，长 PDF 分块与目标定位策略。内置工具不支持创建/编辑/合并/拆分/旋转/水印/表单填写/OCR 文字层（这类操作只能用 run_python 自己写脚本，不在本技能承诺内）。触发词：读 PDF、解析 PDF、PDF 里找 XX、扫描件 PDF、提取 PDF 文字。",
+  "sha256": "44ce5033f01bcf1afc91b8ae0762aad73b370e1ecff508383c704fa42ac6aba9",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zhubowen-bot/Guncat-Work-for-hmos/c8d772bd6347/entry/src/main/resources/rawfile/skills/pdf/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "entry/src/main/resources/rawfile/skills/pdf/reference/tool-notes.md",
+      "sha256": "3c0ce9b1154d1b2a019313416674671c1f42377cc35fc717c229d76d3d9bbbb5",
+      "source_git_blob_sha": "fbdc90cb6ca5a61456c0f43d222d93b04788294f",
+      "source_git_mode": "100644",
+      "bytes": 2542
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

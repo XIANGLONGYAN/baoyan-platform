@@ -1,0 +1,43 @@
+{
+  "id": "Hylouis233/workbuddy-skills@477988705e392f08eb9356efaf021744bac7384e:catalog/run-monitor/SKILL.md",
+  "repository": "Hylouis233/workbuddy-skills",
+  "source_url": "https://github.com/Hylouis233/workbuddy-skills/blob/477988705e392f08eb9356efaf021744bac7384e/catalog/run-monitor/SKILL.md",
+  "source_path": "catalog/run-monitor/SKILL.md",
+  "source_commit": "477988705e392f08eb9356efaf021744bac7384e",
+  "retrieved_at": "2026-11-04T14:53:58.021991+00:00",
+  "source_git_blob_sha": "14237792493c155e8c01affda65f93e7f5c63be3",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "run-monitor",
+  "description": "当用户有耗时较长的本地任务需要后台执行，说\"后台跑一下\"\"这个任务要跑很久\"\"帮我盯着这个任务\"\"任务跑完了吗\"\"看看日志\"时使用。本技能定义长任务 Run 抽象（核心设计：不让人机等任务、轮询不耗 token）：run 目录 runs/<run_id>/{run.json, stdout.log, stderr.log}，run.json 记录 {id, cmd, cwd, pid, started, status, exit_code}；配套纯标准库脚本 run_task.py 提供 start（detached 后台启动，Windows/POSIX 跨平台）、status（pid 存活检查 + 退出码）、list、tail 四个子命令。同义触发场景：长任务、后台运行、任务监控、看进度、训练还没跑完、批处理脚本。",
+  "sha256": "7e2140361621043dffe4255e8d8f8ac339a05a289154b8a635e90d62b791bd14",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Hylouis233/workbuddy-skills/477988705e39/catalog/run-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "catalog/run-monitor/scripts/run_task.py",
+      "sha256": "69950cd7283de895e023205d20e9192b2349b782dadfe6915230967e9234ed83",
+      "source_git_blob_sha": "da800d5ef11aeb0e7e8a3cbacffd3559c85fd195",
+      "source_git_mode": "100644",
+      "bytes": 8208
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

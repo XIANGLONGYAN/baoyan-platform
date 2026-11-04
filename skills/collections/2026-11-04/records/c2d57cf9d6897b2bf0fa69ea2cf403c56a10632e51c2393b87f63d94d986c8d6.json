@@ -1,0 +1,579 @@
+{
+  "id": "Lzy599775/agent-auto-sci-skills@56558678e711a565aed1648c67b9cee8a606a737:skills/kdense-ml-ai-selected/SKILL.md",
+  "repository": "Lzy599775/agent-auto-sci-skills",
+  "source_url": "https://github.com/Lzy599775/agent-auto-sci-skills/blob/56558678e711a565aed1648c67b9cee8a606a737/skills/kdense-ml-ai-selected/SKILL.md",
+  "source_path": "skills/kdense-ml-ai-selected/SKILL.md",
+  "source_commit": "56558678e711a565aed1648c67b9cee8a606a737",
+  "retrieved_at": "2026-11-04T16:18:15.604060+00:00",
+  "source_git_blob_sha": "23cbd82c54b62d54380079d617df04674ef65fd8",
+  "source_git_mode": "100644",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/examples/global-temperature/run_example.sh",
+      "reason": "source_curl_exit_35"
+    },
+    {
+      "path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/examples/global-temperature/run_forecast.py",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "kdense-ml-ai-selected",
+  "description": "精选 K-Dense Scientific Agent Skills 的机器学习与人工智能工具包。用于 scikit-learn、PyTorch Lightning、Transformers、SHAP、time series ML、TimesFM、PyTorch Geometric、UMAP 等科研建模路线，并按 Auto-sci-research 的体育地理、城市暴露、空间公平、健康影响和论文解释边界进行封装。",
+  "sha256": "0563c35923e240485cf88307ab98f3e1ca21d81111b61aaa47a8860431639302",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Lzy599775/agent-auto-sci-skills/56558678e711/skills/kdense-ml-ai-selected/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/agent-auto-sci-ai-ml/references/k_dense_ml_ai_mapping.md",
+      "sha256": "38d9359902aea936dbef22ee8c8f68cd6cb386069e5183f5fd0dadcb51db27e7",
+      "source_git_blob_sha": "60e81655d1db20d8f068c5408eb61b481f102746",
+      "source_git_mode": "100644",
+      "bytes": 4523
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/LICENSE.upstream.md",
+      "sha256": "09b02a3c9df3053c55531d503357a9c7cde275970e6c3ceaa1ddf5f0e90b40c1",
+      "source_git_blob_sha": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+      "source_git_mode": "100644",
+      "bytes": 1068
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/NOTICE.md",
+      "sha256": "7da4183bcf7a6cb5451f34276eef243c831f821ad083e8b3fb2ad3df210afbc6",
+      "source_git_blob_sha": "b8338ededc7f79e85377b923cb64b54badb4f418",
+      "source_git_mode": "100644",
+      "bytes": 464
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/agents/openai.yaml",
+      "sha256": "571286739a6f347e66dd1a857bd9175ac9b0794f7c5ec61800f6ae1dc8f01245",
+      "source_git_blob_sha": "525e855982938dfb820c92a1b340045ff9043f7d",
+      "source_git_mode": "100644",
+      "bytes": 339
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/anomaly_detection.md",
+      "sha256": "3ed8bde3b5d6d019fca2ea6e0ab1dd861a50cf5669deb9b4cbd185d0e21fe2fa",
+      "source_git_blob_sha": "125ac29845c32643efcf966b20dbbc064dad6773",
+      "source_git_mode": "100644",
+      "bytes": 5805
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/classification.md",
+      "sha256": "86d7c93615f8545f1f36055a83ff885ebf56018c3a12aba96fa05dbd057e2b0c",
+      "source_git_blob_sha": "a0e47bb12cf77944db28d91999f79600e3fe001f",
+      "source_git_mode": "100644",
+      "bytes": 5584
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/clustering.md",
+      "sha256": "a230dfb23d422d0b8049a33e2dbe63bb961caa0280fa03af36539868de57c550",
+      "source_git_blob_sha": "f178bc908d4cf228e26e56bcbaed560a70c008fc",
+      "source_git_mode": "100644",
+      "bytes": 4458
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/datasets_benchmarking.md",
+      "sha256": "940899664713b7aeccc70d478db85677102d65ad036c0714e63a0a65db138936",
+      "source_git_blob_sha": "6e9b6dab1c4c81bdc8b142393308ab20f50a2527",
+      "source_git_mode": "100644",
+      "bytes": 9826
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/distances.md",
+      "sha256": "094c4c83e372ba1fb8a54c8d21091093214170607e20963b6a4e01643f343746",
+      "source_git_blob_sha": "3cc4065613992e0ce8b5f1b99af992f13e116b7c",
+      "source_git_mode": "100644",
+      "bytes": 6994
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/forecasting.md",
+      "sha256": "101b9408a2fc96d3e079144823ea4b2fac87ac30dba38f974c73d2b0a3dd6f98",
+      "source_git_blob_sha": "5ba1a3800c717fcf8bf1f5c6e9eedaea9c1d6afc",
+      "source_git_mode": "100644",
+      "bytes": 4547
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/networks.md",
+      "sha256": "e81dabf878d315b246ebc045e41e9d3507cd0d346e2bfffcebc8a42ac4af32b3",
+      "source_git_blob_sha": "4391e96d3317235d1dc83d17f6ebb9c0bff301d1",
+      "source_git_mode": "100644",
+      "bytes": 9130
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/regression.md",
+      "sha256": "bd2d1b2bfd6189fddb0f878f5cf9477a55b8c9787a273c9a7f652c4d000f4d3a",
+      "source_git_blob_sha": "0c27dce3ef867f816ca39632fab4581ce229cf05",
+      "source_git_mode": "100644",
+      "bytes": 4044
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/segmentation.md",
+      "sha256": "4fbb3b7547d9782038da36e74d82e113fc270ebeed93f8537d66396c6f3a0acf",
+      "source_git_blob_sha": "d046e1e54bd6a9b043d4e5c9c5456920a481189e",
+      "source_git_mode": "100644",
+      "bytes": 6411
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/similarity_search.md",
+      "sha256": "2fa8e05e2839a8302ee0c46f673454bd325bf3f86ddfc11da401fcf29f60c1d1",
+      "source_git_blob_sha": "58cffb780a1d84b4d1f13da6ad1992f46406d873",
+      "source_git_mode": "100644",
+      "bytes": 4917
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/aeon/references/transformations.md",
+      "sha256": "a8989df3b45abed8f7d6485fcda13ec461dfa47864e4b946ac82b747e2463d1b",
+      "source_git_blob_sha": "9ce09ec5864a67e9e4d18882d1ed9a3fbb61a646",
+      "source_git_mode": "100644",
+      "bytes": 8434
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/pytorch-lightning/references/best_practices.md",
+      "sha256": "e99b13ebdd43b702b6e1fc9732a85ea2ee153c16377c7f216a3433a0cd81d325",
+      "source_git_blob_sha": "c7a60675f32e076721b30a06d97076edc8bed7bf",
+      "source_git_mode": "100644",
+      "bytes": 5303
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/pytorch-lightning/references/callbacks.md",
+      "sha256": "84801cfe2ba309afc8b5a3a13a2a752ae9b0cd98617771fe29551dd7201e21a3",
+      "source_git_blob_sha": "5773d2f5ad49cc1fd3b5f1db15418410e28dd2f6",
+      "source_git_mode": "100644",
+      "bytes": 5543
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/pytorch-lightning/references/data_module.md",
+      "sha256": "be42f4a16a8898257834cd893f61977a6f8270828e7cae1b67dbc23a01a15549",
+      "source_git_blob_sha": "5574431b25d7f0489d7520843f337ea8abc595ba",
+      "source_git_mode": "100644",
+      "bytes": 5430
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/pytorch-lightning/references/distributed_training.md",
+      "sha256": "0a8b2b4a9975b170750db85c334288bd48b46fd06eb5c00589b17a187d9e4591",
+      "source_git_blob_sha": "4b12a44d2e26643663acdc5e58d5ddfac577f762",
+      "source_git_mode": "100644",
+      "bytes": 7548
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/pytorch-lightning/references/lightning_module.md",
+      "sha256": "0e33e3f04f8c9e25a8c03b51ec8e3d9ad3b968b5789eb36341e2f3198535d35b",
+      "source_git_blob_sha": "01cce79c10956348281abf938e01218391b6aa42",
+      "source_git_mode": "100644",
+      "bytes": 5700
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/pytorch-lightning/references/logging.md",
+      "sha256": "624f90f1d0aaf7143de4ba90b855cb541065dbec1d8ac2ca3fb766a91e2d07d4",
+      "source_git_blob_sha": "d783e8fa8c273c67cbea1056776637af26e2d870",
+      "source_git_mode": "100644",
+      "bytes": 7934
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/pytorch-lightning/references/trainer.md",
+      "sha256": "67eb14cbdd6ffd162264d5fa6c6ffecc63f55cfad75334f1bec90ed4c5b483f4",
+      "source_git_blob_sha": "c6c526a9e083b6df098e8dd6f728721150eb3f7f",
+      "source_git_mode": "100644",
+      "bytes": 5785
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/pytorch-lightning/scripts/quick_trainer_setup.py",
+      "sha256": "1b700c1dde892042252cee202fa8bcfd26b035e73eb4617362bfaa6f891126e1",
+      "source_git_blob_sha": "a6e30afb5ba1d307c2ebde817764556f33971138",
+      "source_git_mode": "100644",
+      "bytes": 14481
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/pytorch-lightning/scripts/template_datamodule.py",
+      "sha256": "3febf10bab4bf537ea584c351181d092fcdbd1fb6914fd90bb5bd4cd80134ffe",
+      "source_git_blob_sha": "f0eb577410833f85de2ddefb03f98e56a46358ed",
+      "source_git_mode": "100644",
+      "bytes": 6882
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/pytorch-lightning/scripts/template_lightning_module.py",
+      "sha256": "2053136d3bc5523661dbbfce64c4b4506415e679cc34edc60ba9242c8d3dfb71",
+      "source_git_blob_sha": "73e958630a44229b6e2f1eb7f249c8e2decd4005",
+      "source_git_mode": "100644",
+      "bytes": 6237
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/scikit-learn/references/common_workflows.md",
+      "sha256": "dfe19c80358acb5f418a21cea4de3b7e83733481441f3c76d0a2ead4420261de",
+      "source_git_blob_sha": "aaa5b03bf7cf5c594563ed2088c917388a79ac1e",
+      "source_git_mode": "100644",
+      "bytes": 3723
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/scikit-learn/references/core_capabilities.md",
+      "sha256": "c869d9c207fcfc345207d397021a289f3820492ddf0fcd0b3a56a336bd0e1453",
+      "source_git_blob_sha": "2af06ddb50e73d02e137e523dc5bbd45a0f02e99",
+      "source_git_mode": "100644",
+      "bytes": 5113
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/scikit-learn/references/model_evaluation.md",
+      "sha256": "e6f581c0ce2abffaac2f0bafc1a7bfbe86ec18f8969c6e9b91cc732a12a5fea5",
+      "source_git_blob_sha": "029028aebaca4e2459a9fb2f088f57784a67d46b",
+      "source_git_mode": "100644",
+      "bytes": 19482
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/scikit-learn/references/pipelines_and_composition.md",
+      "sha256": "a1810cd67dc9141d962fa1972e11b06be6bd437213e10a563e5ec4256fb274a9",
+      "source_git_blob_sha": "e12dd329aaf34c4474def8df80971bc6d4fbe001",
+      "source_git_mode": "100644",
+      "bytes": 15892
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/scikit-learn/references/preprocessing.md",
+      "sha256": "098506f0ca83e57d0c7cccd166164d025552ad7310b79d1010f5ff34e1cc4818",
+      "source_git_blob_sha": "35ff7e8558bb7a0ad9cd870d1d303fc3908f0d6c",
+      "source_git_mode": "100644",
+      "bytes": 18359
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/scikit-learn/references/quick_reference.md",
+      "sha256": "5401b75fdaa10bf393b024f3c559631011c7be233d2313da37a3f27d7389659a",
+      "source_git_blob_sha": "f899eaeb382d860424a20adb13895750394bcf39",
+      "source_git_mode": "100644",
+      "bytes": 12448
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/scikit-learn/references/supervised_learning.md",
+      "sha256": "d4e5911d175c3a349dd42e33c984b05cdafce230f264b6774996d0eeef36608a",
+      "source_git_blob_sha": "758728c3b29aa49beed9d1ea5ebc0965d7d26aea",
+      "source_git_mode": "100644",
+      "bytes": 12101
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/scikit-learn/references/unsupervised_learning.md",
+      "sha256": "cb476ef499fe35ee2c0416fdc31abad42384ac0110f6d3932901e99b039ae1b1",
+      "source_git_blob_sha": "75c06cfbbbd28535411a8214dc2168db0e39447d",
+      "source_git_mode": "100644",
+      "bytes": 16752
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/scikit-learn/scripts/classification_pipeline.py",
+      "sha256": "46abbb2b11095147cc31314405910b211c313d142f2480599f8508d47e5809f3",
+      "source_git_blob_sha": "32f00ab59488c4e6ff6aedbf603c557011a03c4f",
+      "source_git_mode": "100644",
+      "bytes": 10293
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/scikit-learn/scripts/clustering_analysis.py",
+      "sha256": "5d1f962a70e049907a39a75cd7a130000a5d3e3de5a4fa4889d07f007c052a17",
+      "source_git_blob_sha": "9edcac0e3ffa2fb8b8af709c1f2ce233f8a32c8f",
+      "source_git_mode": "100644",
+      "bytes": 11681
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/shap/references/data-maskers.md",
+      "sha256": "fe586f1d7aac5c799437506c2353dc7c0b4916a09c10ea714b22db49aaa12f12",
+      "source_git_blob_sha": "519e1d7c353b9babd68e6aa5702253cb91e395ea",
+      "source_git_mode": "100644",
+      "bytes": 11909
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/shap/references/explainers.md",
+      "sha256": "d173b54e0ee1d5c5e627609967000926fd6036e8efba282534f68857d9cdefca",
+      "source_git_blob_sha": "c98fcfad8ef999a4fc206f7b793c5a7d8ffd210c",
+      "source_git_mode": "100644",
+      "bytes": 17931
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/shap/references/migration.md",
+      "sha256": "81278c5d30634b1e2f16bf7b6b703b2b968bfa01636bd7eecae2201baa76e721",
+      "source_git_blob_sha": "04dbf3a5a823e5d310fa91b68549afb022a9b53b",
+      "source_git_mode": "100644",
+      "bytes": 10054
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/shap/references/modalities.md",
+      "sha256": "dd19dc010438ed9dca06bce06d3820d617c2fa5740bf0ac86706081ae2ade518",
+      "source_git_blob_sha": "78d6056823213f92fcfd8cc40c0d8698777229dd",
+      "source_git_mode": "100644",
+      "bytes": 12580
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/shap/references/plots.md",
+      "sha256": "634067fd6d2c951ac4db35a182109f8313be501b6fcd04e0d99e7957f77d3ec2",
+      "source_git_blob_sha": "6c08d0cd706bdd3ad0a44f836272339bbad430cb",
+      "source_git_mode": "100644",
+      "bytes": 12534
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/shap/references/theory.md",
+      "sha256": "103d0f50131649c63d6c0895a723d28f5fc175cb5ef923adec0655adc7a136dd",
+      "source_git_blob_sha": "a4bba4442d31176df3668923077fa1045c0fb8f4",
+      "source_git_mode": "100644",
+      "bytes": 12964
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/shap/references/troubleshooting.md",
+      "sha256": "92ddecfa7a40e30274b812f14abd0ae2e1ec9ab6f14d1a93e77cb15208e754f8",
+      "source_git_blob_sha": "62ec1df3381550aeca6570173988ec145a804fbf",
+      "source_git_mode": "100644",
+      "bytes": 14593
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/shap/references/workflows.md",
+      "sha256": "d227b27899216451daa89b145c6f9e0f4850efacba687d0db00a06921743132e",
+      "source_git_blob_sha": "d4ace2b9de0725f711270fb34780604de8dda425",
+      "source_git_mode": "100644",
+      "bytes": 19742
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/shap/scripts/tabular_report.py",
+      "sha256": "06161aefd48914406f41ad8b26389853537235c5577a962a29fb4a246013214e",
+      "source_git_blob_sha": "38d97912c2e9b55575182f1926ac860c6c2b248f",
+      "source_git_mode": "100644",
+      "bytes": 11316
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/examples/anomaly-detection/detect_anomalies.py",
+      "sha256": "b72da2b712f0615d6441cd7544886a0cac9265aec87d07d8249e8ac901fd8159",
+      "source_git_blob_sha": "6162288ed9337d483b7a385ff027de4f06669193",
+      "source_git_mode": "100644",
+      "bytes": 17923
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/examples/covariates-forecasting/demo_covariates.py",
+      "sha256": "58a1a831a9f06ce63f8940fca87ec2c1557ad6251660ec957598db5138b83de2",
+      "source_git_blob_sha": "8873838341f019d60a79cfe18278c1f638e2c85c",
+      "source_git_mode": "100644",
+      "bytes": 19081
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/examples/global-temperature/README.md",
+      "sha256": "85d4dc8a83b6710bb0849b194340ae925df004ae14621a6369e9f0b68262a651",
+      "source_git_blob_sha": "ac1f868ebb188d6204939c490055ee3144dfb017",
+      "source_git_mode": "100644",
+      "bytes": 1768
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/examples/global-temperature/generate_animation_data.py",
+      "sha256": "68aedbe20bcdb6ae737a88f36e0152b115acd62955fe95735c0b0f19511738ea",
+      "source_git_blob_sha": "ce3aa23fbeb0ef36e08b3ba293dc4fcada9a0eb1",
+      "source_git_mode": "100644",
+      "bytes": 2665
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/examples/global-temperature/generate_gif.py",
+      "sha256": "0e5d0d0cdc3c41e90ac442db307b534b933301bee635b2a0dd0fc14898c2c355",
+      "source_git_blob_sha": "edb24dae7632cd647f11f4ccb2d733b89c958fb9",
+      "source_git_mode": "100644",
+      "bytes": 7332
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/examples/global-temperature/generate_html.py",
+      "sha256": "f4f6004450e0808c9bda4187fc0ffbb1f997425c366389350b596376197983f1",
+      "source_git_blob_sha": "72b61e1fac16abbf25cf54fa157ab6da1f203abb",
+      "source_git_mode": "100644",
+      "bytes": 21918
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/examples/global-temperature/temperature_anomaly.csv",
+      "sha256": "3a32b67453575fe786983efb9cad4c491b69ee69903cd9d36b58eb04204161a7",
+      "source_git_blob_sha": "82eed54d5a5f2a028565baa40802de28d48ae905",
+      "source_git_mode": "100644",
+      "bytes": 591
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/examples/global-temperature/visualize_forecast.py",
+      "sha256": "fe718aff95b212d5a1472a8462d1806cb72041b6e852ab06710d0b8c617ab7f9",
+      "source_git_blob_sha": "86ed614dfa0d3f0d19fe453a4b9f56c4bb1b1caf",
+      "source_git_mode": "100644",
+      "bytes": 3891
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/references/api_reference.md",
+      "sha256": "e56d8921fa04b2312b49cf52ecd8814bbf4a9016a46ceab7f8aad3e6774d639e",
+      "source_git_blob_sha": "c51019ae6f7b6b287f5bb314d699e90465e19a42",
+      "source_git_mode": "100644",
+      "bytes": 6232
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/references/data_preparation.md",
+      "sha256": "3bb3910e541f5d81307e2f41b3d4f1f991c34af431d974dbeaacb99db8cdeb94",
+      "source_git_blob_sha": "c0258f64f88c4f40e26a42063668cce92d6aec64",
+      "source_git_mode": "100644",
+      "bytes": 3489
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/references/examples_and_validation.md",
+      "sha256": "8f2a1c53328d59b7ed95351eaec556e4a0d907df2fed61de66890d671b042fd9",
+      "source_git_blob_sha": "168bcda5bcf1a4b43d16ddb172995a7d64b4d2e6",
+      "source_git_mode": "100644",
+      "bytes": 3206
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/references/output_and_config.md",
+      "sha256": "3f261ac97ca9ec4b1c1ccf6f688010a2ee5603ee2eae80dfa33399f13d26a908",
+      "source_git_blob_sha": "2418c4c0a313fdda07391c401764be1bb7d6d10e",
+      "source_git_mode": "100644",
+      "bytes": 2372
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/references/performance_tuning.md",
+      "sha256": "59a622f82572937e055c2306298e0b4f67da5ba7df6f9825797ef86c87de61b2",
+      "source_git_blob_sha": "e17087970dc3168c53c380eae857f10b95479b38",
+      "source_git_mode": "100644",
+      "bytes": 1759
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/references/system_requirements.md",
+      "sha256": "cd0d4612452062cc49c07594b79ab08a26c43ea9b68cd5ec60a6f698eb362d72",
+      "source_git_blob_sha": "d97d2b4b8de112ef42221a6baa3dc4afa03a0ba7",
+      "source_git_mode": "100644",
+      "bytes": 3199
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/references/timesfm3.md",
+      "sha256": "9c43ae9428a6022195c4bed1ca6a9d6189f69360b10b68bb203fc40865f7fb00",
+      "source_git_blob_sha": "4db0424aa99ab591025865fc5ae0a2bdc8820dce",
+      "source_git_mode": "100644",
+      "bytes": 4318
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/references/workflows.md",
+      "sha256": "fc702f51534461c7c1225287102366a1926cc2ee5e875205ddcfa875c615e5f7",
+      "source_git_blob_sha": "c2b38ef481cfb0777fd68d0064a2f06fb5bf3ade",
+      "source_git_mode": "100644",
+      "bytes": 2803
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/scripts/check_system.py",
+      "sha256": "3fabbf00a3882bd73fd8a2c65e4c161386ea995e2dd322690f1e1f149a1fb590",
+      "source_git_blob_sha": "6058e74d88c1626ddd2edc211fc6ebe569acbd64",
+      "source_git_mode": "100644",
+      "bytes": 16858
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/timesfm-forecasting/scripts/forecast_csv.py",
+      "sha256": "1f2969934ea6273a83fdc33fbf3e2e3e34b3fa416421977ea35c5ef669dd0b9b",
+      "source_git_blob_sha": "03679a6a57e86631cae106a12a67f975bfdbeab7",
+      "source_git_mode": "100644",
+      "bytes": 11263
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/torch-geometric/references/custom_datasets.md",
+      "sha256": "f15cc9bcefd152de2911e773e1870a54deab26cd7e61511ba32b9c798f6e88a1",
+      "source_git_blob_sha": "50d53190e86e19462f2624cc2a068e3aeae8ebfd",
+      "source_git_mode": "100644",
+      "bytes": 10735
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/torch-geometric/references/explainability.md",
+      "sha256": "a0034a96a592dd3d4f56341b19ed3c0153e40065a56d23d42c241cb779396510",
+      "source_git_blob_sha": "5d3748196bf8b57a6ab001738e653ec8943f33f3",
+      "source_git_mode": "100644",
+      "bytes": 8799
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/torch-geometric/references/heterogeneous.md",
+      "sha256": "1d955ed7d1b98df468e7009dd0c1ada550fed50af02cd101052b83dd1d26af9f",
+      "source_git_blob_sha": "fac22b6dd974e52c8e8da68b0995d82e7c8f8613",
+      "source_git_mode": "100644",
+      "bytes": 9334
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/torch-geometric/references/link_prediction.md",
+      "sha256": "2e8ae7873868915416061fa7fbe32d0db3337e568490cc833738af24414f29ac",
+      "source_git_blob_sha": "e8986b47c27f6de202ae3b81567ae8d15813992d",
+      "source_git_mode": "100644",
+      "bytes": 10826
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/torch-geometric/references/message_passing.md",
+      "sha256": "623248481516df52e603820303a3fd115a43eb0278ccd99c253f1e891001493e",
+      "source_git_blob_sha": "f66fbb9f8b7459170a694e2e0805beac42d86208",
+      "source_git_mode": "100644",
+      "bytes": 5114
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/torch-geometric/references/review.md",
+      "sha256": "caeecac05a54d87f30276b15a6a196a82736c00bf4ba5682ac940d17bb962bad",
+      "source_git_blob_sha": "d01627830fe6e699f4911f10c899e63db4b6870a",
+      "source_git_mode": "100644",
+      "bytes": 7134
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/torch-geometric/references/scaling.md",
+      "sha256": "69680934b72104c20108e7747027a151451528b6a0ebc3102e60471a868c6213",
+      "source_git_blob_sha": "c2f456b261ac4ff0949a3332d019f68436cb97bc",
+      "source_git_mode": "100644",
+      "bytes": 11340
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/transformers/references/generation.md",
+      "sha256": "86249b51bcbae468ba36ced4685f09b20282986413733d547f6bdec248fd5d5d",
+      "source_git_blob_sha": "d12b7048a13c631393455668a218cf623c9b59db",
+      "source_git_mode": "100644",
+      "bytes": 11339
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/transformers/references/models.md",
+      "sha256": "b9926cc003e3c625ec1dc47a7058fc4a16611ad89c8a9f0d0a714e83a97f79ba",
+      "source_git_blob_sha": "41d163c94fc5b5289ab05b9eed1e3ae38642d4ba",
+      "source_git_mode": "100644",
+      "bytes": 11279
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/transformers/references/pipelines.md",
+      "sha256": "0319356fc1a14050072e5506ac0413921ac6a715b44fcebea3dbbbaf5dcdb2a5",
+      "source_git_blob_sha": "7c4f578f5b71f7bc18689f9b508a358f3af57c30",
+      "source_git_mode": "100644",
+      "bytes": 12074
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/transformers/references/review.md",
+      "sha256": "289bec219e4952e508a4ecd59dbacfd11b723471463fdcf03dc65d9eafc580cc",
+      "source_git_blob_sha": "5ef9bd89684f1c45d4fb042e9cb73b18d80a15d1",
+      "source_git_mode": "100644",
+      "bytes": 8332
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/transformers/references/tokenizers.md",
+      "sha256": "a001db31cdcd78e596f9de9a0cbe1c758eb32d6e73d4b729ab6a7731d15c7434",
+      "source_git_blob_sha": "ad7ffd60325dc313da3e450118c86e285e9b3733",
+      "source_git_mode": "100644",
+      "bytes": 11273
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/transformers/references/training.md",
+      "sha256": "11388a58d8f2c8c22c85a871e787273251a8799647f814f6d96c77fb132a2666",
+      "source_git_blob_sha": "b5e7f83a8f3c559fe44a0e38b053e8d6f5c7d707",
+      "source_git_mode": "100644",
+      "bytes": 15120
+    },
+    {
+      "source_path": "skills/kdense-ml-ai-selected/subskills/k-dense/umap-learn/references/api_reference.md",
+      "sha256": "7713fd3ed704af27890942df5d1e29f3e304636dd8b9b5767d13a6cf911323f9",
+      "source_git_blob_sha": "1db923d32fecc02e18f8bad525da3fbb50adb5cd",
+      "source_git_mode": "100644",
+      "bytes": 28544
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

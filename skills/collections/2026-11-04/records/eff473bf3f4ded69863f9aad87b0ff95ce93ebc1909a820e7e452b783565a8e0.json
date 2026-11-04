@@ -1,0 +1,76 @@
+{
+  "id": "KIDPhantom1412/pdf-skills@408f77336beb0a715537499a3aa6c346b56fa352:skills/add-pdf-ocr/SKILL.md",
+  "repository": "KIDPhantom1412/pdf-skills",
+  "source_url": "https://github.com/KIDPhantom1412/pdf-skills/blob/408f77336beb0a715537499a3aa6c346b56fa352/skills/add-pdf-ocr/SKILL.md",
+  "source_path": "skills/add-pdf-ocr/SKILL.md",
+  "source_commit": "408f77336beb0a715537499a3aa6c346b56fa352",
+  "retrieved_at": "2026-11-04T16:07:56.342469+00:00",
+  "source_git_blob_sha": "e63bfb3c09e958202ef20664632ecd872bb14df7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "add-pdf-ocr",
+  "description": "Add an invisible OCR text layer so a scanned PDF becomes searchable. Use when the user asks to OCR a PDF, add a text layer, make a scanned PDF searchable, or mentions 扫描件识别, OCR, or 文字层. Does not add bookmarks or a table of contents.",
+  "sha256": "4364d5b9465052cece5b0e53ef04f499349ddb4ee739c905ff550bd3401ed344",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/add-pdf-ocr/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/KIDPhantom1412/pdf-skills/408f77336beb/skills/add-pdf-ocr/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/add-pdf-ocr/references/artifacts.md",
+      "sha256": "614b042afc4f5279988e8e11d20892b5338f9c9e884d3850951725d199b79916",
+      "source_git_blob_sha": "ab0736f6987b398c27fc10e1db310c2fe5792d59",
+      "source_git_mode": "100644",
+      "bytes": 2023
+    },
+    {
+      "source_path": "skills/add-pdf-ocr/references/language.md",
+      "sha256": "122491d0ababf3e8fe681e191938bd5cbf660c82c8ccea4478f55fba16313ebf",
+      "source_git_blob_sha": "5534312ffc9628fa5a2e7021674532fcca748a00",
+      "source_git_mode": "100644",
+      "bytes": 1572
+    },
+    {
+      "source_path": "skills/add-pdf-ocr/scripts/addpdfocr.py",
+      "sha256": "e8aad5a3a3abaca460d68b9f959876a92515c849c0b6f777ec1bb0cf0c4c2123",
+      "source_git_blob_sha": "7042bb9131f1db004adb951863a0295c98d9eef8",
+      "source_git_mode": "100644",
+      "bytes": 2752
+    },
+    {
+      "source_path": "skills/add-pdf-ocr/scripts/ocr_engine.py",
+      "sha256": "617b5276beca414c61ab6a484a62e58483b6ad21662e912a03a24469b90c99f0",
+      "source_git_blob_sha": "d97b6b19b115381ea16f96a7dab3f93e29addf61",
+      "source_git_mode": "100644",
+      "bytes": 20643
+    },
+    {
+      "source_path": "skills/add-pdf-ocr/scripts/requirements.txt",
+      "sha256": "e410c261ca6cdd593d19da0486e2f72a3df48b42543d02be9f3158562ce682c5",
+      "source_git_blob_sha": "59c4ce4b1df8b86b0100047e7e1c859c3d00daf9",
+      "source_git_mode": "100644",
+      "bytes": 52
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

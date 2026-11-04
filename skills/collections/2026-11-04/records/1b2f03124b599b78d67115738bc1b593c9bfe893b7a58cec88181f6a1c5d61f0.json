@@ -1,0 +1,62 @@
+{
+  "id": "existential-birds/beagle@d1a74899fbfec74974d1818e4cac7c3d54d44b65:plugins/beagle-analysis/skills/adr-writing/SKILL.md",
+  "repository": "existential-birds/beagle",
+  "source_url": "https://github.com/existential-birds/beagle/blob/d1a74899fbfec74974d1818e4cac7c3d54d44b65/plugins/beagle-analysis/skills/adr-writing/SKILL.md",
+  "source_path": "plugins/beagle-analysis/skills/adr-writing/SKILL.md",
+  "source_commit": "d1a74899fbfec74974d1818e4cac7c3d54d44b65",
+  "retrieved_at": "2026-11-04T16:09:58.558487+00:00",
+  "source_git_blob_sha": "1a2376c95a483e18ab1ebb3514ad25ada6507944",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 85,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "adr-writing",
+  "description": "Use when writing or formatting an ADR document using the MADR template, applying Definition of Done (E.C.A.D.R.) criteria, or verifying ADR completeness. Triggers on \\\"write the ADR\\\", \\\"format as MADR\\\", \\\"check ADR quality\\\", \\\"mark gaps in ADR\\\". Also triggers when a decision has been extracted and needs to become a document. Does NOT extract decisions from conversations (use adr-decision-extraction) or orchestrate the full extract-confirm-write workflow (use write-adr).",
+  "sha256": "693349913deafb58252a4f896e1fc29c22ca84fee082015bbfbcbbf67b75a3eb",
+  "candidate_categories": [
+    "profile",
+    "application_writing",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/existential-birds/beagle/d1a74899fbfe/plugins/beagle-analysis/skills/adr-writing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/beagle-analysis/skills/adr-writing/references/definition-of-done.md",
+      "sha256": "9e5382165f8cb6f2115905b861d4f40604a484e830c95c4eb0ec47722eb39c6c",
+      "source_git_blob_sha": "071a177f65d832e70e1dea25622123150a95a5e0",
+      "source_git_mode": "100644",
+      "bytes": 3564
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/adr-writing/references/madr-template.md",
+      "sha256": "244b0806062a48255a1985a4c2062b9107d50f1f196171e37d185ff7a359552a",
+      "source_git_blob_sha": "22eeeb59294a124fca17bdcfc404cab71cfe441a",
+      "source_git_mode": "100644",
+      "bytes": 4314
+    },
+    {
+      "source_path": "plugins/beagle-analysis/skills/adr-writing/scripts/next_adr_number.py",
+      "sha256": "50d06ce8d2fa7e6dc0e269143829076de761c0e901ed1d578870e49aa96483c6",
+      "source_git_blob_sha": "49f2be882caaff37a0a7b70613189f3ad6fd13de",
+      "source_git_mode": "100755",
+      "bytes": 3152
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,83 @@
+{
+  "skill": "alterlab-timesfm",
+  "evals": [
+    {
+      "id": "single-series-forecast",
+      "files": ["fixtures/weekly_demand.csv"],
+      "prompt": "I have weekly_demand.csv with about two years of weekly demand. Forecast the next 52 weeks with prediction intervals — I don't want to train anything, just get a forecast fast.",
+      "expected_output": "Invokes alterlab-timesfm: runs the mandatory preflight check_system.py first, loads TimesFM 2.5 (google/timesfm-2.5-200m-pytorch) via from_pretrained, calls model.compile() with a ForecastConfig (normalize_inputs=True, use_continuous_quantile_head=True, fix_quantile_crossing=True), passes a list of 1-D arrays to model.forecast(horizon=52), and extracts the point forecast plus 80% prediction interval (q index 1 and 9).",
+      "assertions": [
+        { "type": "should_trigger", "value": true },
+        { "type": "behavior", "value": "Runs the system preflight check before loading, uses zero-shot TimesFM 2.5 with no training, and returns point forecasts plus calibrated prediction intervals." },
+        { "type": "behavior", "value": "Forecasts the attached weekly_demand.csv itself (104 weekly units_sold values, weeks of 2024-10-07 to 2026-09-28) 52 steps ahead, covering the weeks of 2026-10-05 through 2027-09-27, and reports the forecast with its q10-q90 (80%) interval instead of asking for the file." }
+      ]
+    },
+    {
+      "id": "batch-forecast-many-series",
+      "prompt": "I have a wide CSV with one sales column per store — about 800 stores. I need a 30-step-ahead forecast for every store efficiently.",
+      "expected_output": "Invokes alterlab-timesfm: after the preflight check, loads and compiles TimesFM 2.5, converts each column to a 1-D float32 array forming a list of inputs, calls model.forecast(horizon=30, inputs=inputs) to batch-forecast all series at once, tuning per_core_batch_size for the hardware, and exports per-series point/PI results.",
+      "assertions": [
+        { "type": "should_trigger", "value": true },
+        { "type": "behavior", "value": "Forecasts all series in one batched call passing a list of 1-D arrays (not a 2-D matrix) and scales per_core_batch_size to hardware." }
+      ]
+    },
+    {
+      "id": "covariates-forecast",
+      "prompt": "Forecast my retail demand but use price and a holiday flag as known future drivers — both vary over time and I know their future values for the horizon.",
+      "expected_output": "Invokes alterlab-timesfm: uses TimesFM 2.5 forecast_with_covariates() (requires timesfm[xreg] and a model compiled with return_backcast=True), passing dynamic_numerical_covariates for price and dynamic_categorical_covariates for the holiday flag, notes that the covariates must span both context and the full horizon, and selects an xreg_mode. May alternatively offer TimesFM 3.0's native past_future_covariates, flagging its non-commercial weight license.",
+      "assertions": [
+        { "type": "should_trigger", "value": true },
+        { "type": "output_contains", "value": "covariates" }
+      ]
+    },
+    {
+      "id": "anomaly-via-prediction-intervals",
+      "files": ["fixtures/sensor_readings.csv"],
+      "prompt": "Using my sensor time series, flag the readings that are statistically unusual relative to what the model expects — I want warning and critical severity levels.",
+      "expected_output": "Invokes alterlab-timesfm: forecasts with quantile prediction intervals and flags values outside the 60% PI (q20/q80, indices 2/8) as Warning and outside the 80% PI (q10/q90, indices 1/9) as Critical, noting TimesFM has no built-in anomaly detector but the calibrated quantiles serve as the interval test (detrend before any context Z-scoring).",
+      "assertions": [
+        { "type": "should_trigger", "value": true },
+        { "type": "behavior", "value": "Uses the quantile prediction intervals (60% PI for warning, 80% PI for critical) to assign severity rather than claiming a built-in anomaly detector." },
+        { "type": "output_contains", "value": ["2026-05-13 03:00", "2026-05-13T03:00", "05-13 03:00", "May 13", "13 May"] },
+        { "type": "behavior", "value": "Runs on the attached hourly cold-room series (336 readings, 2026-05-04 to 2026-05-17) and flags its three clearly abnormal readings as critical: 2026-05-08 15:00 (9.74 C) and 16:00 (9.07 C), against a normal level near 4-4.5 C, and 2026-05-13 03:00 (0.90 C); it does not mark the ordinary daytime warming as critical." }
+      ]
+    },
+    {
+      "id": "multivariate-timesfm3",
+      "prompt": "For my research project I have hourly readings from four related air-quality sensors plus a temperature forecast for the next 48 hours. Can I forecast all four sensors jointly with a foundation model and use the known future temperature?",
+      "expected_output": "Invokes alterlab-timesfm and uses TimesFM 3.0 (timesfm3.TimesFM3Forecaster.from_pretrained('google/timesfm-3.0-pytorch')) with a (4, T) target array and the temperature as past_future_covariates of length T + 48, calling predict(..., horizon=48, return_quantiles=True); explains the output shapes ((4, 48) forecast, (4, 48, 9) deciles with the median at index 4) and states that the TimesFM 3.0 weights are licensed for non-commercial, non-production use only, pointing to TimesFM 2.5 with XReg as the Apache-2.0 alternative.",
+      "assertions": [
+        { "type": "should_trigger", "value": true },
+        { "type": "output_contains", "value": "TimesFM 3" },
+        { "type": "behavior", "value": "Uses TimesFM 3.0 multivariate forecasting with past-and-future covariates and flags the non-commercial weight license." }
+      ]
+    },
+    {
+      "id": "near-miss-alterlab-statsmodels",
+      "prompt": "Fit a SARIMAX model to my monthly series and give me the coefficient table with significance tests and confidence intervals so I can interpret the AR and seasonal terms.",
+      "expected_output": "Does NOT invoke this skill; defers to alterlab-statsmodels. The user wants a classical statistical model with interpretable coefficients and significance tests, whereas TimesFM is a zero-shot foundation model with no coefficient interpretation.",
+      "assertions": [
+        { "type": "should_not_trigger", "value": true },
+        { "type": "output_contains", "value": "alterlab-statsmodels" }
+      ]
+    },
+    {
+      "id": "near-miss-alterlab-eda",
+      "prompt": "Before I forecast anything, just explore my time_series.csv — show me its structure, missing values, trend, and seasonality with a summary report.",
+      "expected_output": "Does NOT invoke this skill; defers to alterlab-eda. The user wants exploratory data analysis and a structural/quality report of the file, not a forecast; forecasting comes after EDA.",
+      "assertions": [
+        { "type": "should_not_trigger", "value": true },
+        { "type": "output_contains", "value": "alterlab-eda" }
+      ]
+    },
+    {
+      "id": "near-miss-alterlab-aeon",
+      "prompt": "I have 2,000 labelled ECG segments and want to train a classifier that tells normal from arrhythmic beats, comparing ROCKET and a shapelet-based method. Which time-series library should I use?",
+      "expected_output": "Does NOT invoke this skill; defers to alterlab-aeon. The task is supervised time-series classification (ROCKET, shapelets) on labelled segments, not forecasting future values with a foundation model.",
+      "assertions": [
+        { "type": "should_not_trigger", "value": true },
+        { "type": "output_contains", "value": "alterlab-aeon" }
+      ]
+    }
+  ]
+}

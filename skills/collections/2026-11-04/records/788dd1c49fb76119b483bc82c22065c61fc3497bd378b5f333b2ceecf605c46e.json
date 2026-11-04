@@ -1,0 +1,61 @@
+{
+  "id": "Nero1688/claude-academic-skills@f05579525cc7d2daaa61608e101499f291a72c1c:skills/survey-research-architect/SKILL.md",
+  "repository": "Nero1688/claude-academic-skills",
+  "source_url": "https://github.com/Nero1688/claude-academic-skills/blob/f05579525cc7d2daaa61608e101499f291a72c1c/skills/survey-research-architect/SKILL.md",
+  "source_path": "skills/survey-research-architect/SKILL.md",
+  "source_commit": "f05579525cc7d2daaa61608e101499f291a72c1c",
+  "retrieved_at": "2026-11-04T15:45:14.122007+00:00",
+  "source_git_blob_sha": "55d37fc036918d882045ad8671f8c46e73691275",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "skills.sh:expansion-2:planning:deadline tracker",
+    "skills.sh:expansion-2:planning:申请时间线"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "survey-research-architect",
+  "description": "問卷研究全流程架構師(Q1 期刊標準):從構念操作化到問卷成品、抽樣與樣本數規劃(先驗檢定力)、發放與回收執行計畫(多波次時點分離、多來源設計、催收與誘因)、共同方法變異(CMV)的程序性預防與統計事後檢驗(Podsakoff 框架)、資料品質防線(注意力檢查、直線作答、作答時間)、回收後的無反應偏誤分析。輸出:問卷藍圖、發放甘特表、資料品質檢核清單、CMV 攻防對照表。何時用:要做問卷調查研究、設計問卷、規劃發放回收、審稿人質疑 CMV、樣本數怎麼定。觸發詞:問卷、問卷設計、問卷發放、問卷回收、調查研究、survey、抽樣、樣本數、檢定力、power analysis、共同方法變異、CMV、common method、反向題、注意力檢查、李克特、Likert、回收率、無反應偏誤、多波次、前測問卷。與 ob-hrm-scale-adaptor 劃界:那個管『單一量表』的跨文化改編與測量恆等性,本 skill 管『整份問卷研究』的設計、抽樣、發放、品質防線;量表改編時轉它。與 experiment-design-architect 劃界:問卷嵌入實驗操弄(情境實驗)時主導權歸實驗那邊,本 skill 支援其測量部分。與 r-spss-syntax-architect 劃界:回收後的建模語法找它,本 skill 止於資料品質放行。",
+  "sha256": "dbfadf56b1ce47050c50f2737a580c693994948436e60d478e4f76e7bf4e156b",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Nero1688/claude-academic-skills/f05579525cc7/skills/survey-research-architect/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/survey-research-architect/references/cmv-playbook.md",
+      "sha256": "9c33c748c5407a15d3412db99df81c4349511f9dcb3ade8d2e4cf693ee500b24",
+      "source_git_blob_sha": "3e0d542eea59ba985b19ff55e3c136b697600e95",
+      "source_git_mode": "100644",
+      "bytes": 6815
+    },
+    {
+      "source_path": "skills/survey-research-architect/references/data-quality-gates.md",
+      "sha256": "6411aba06a3bad072668186cb661c45bd799df34fdbf154da87799d497bf7f23",
+      "source_git_blob_sha": "a7805dbcbc0641f756655a522d3124fb6681d924",
+      "source_git_mode": "100644",
+      "bytes": 6130
+    },
+    {
+      "source_path": "skills/survey-research-architect/scripts/power_analysis.py",
+      "sha256": "76680fa63e057c995ec47743b509fa29d12d4e969ee26bf8ad33adc21ddf5a7c",
+      "source_git_blob_sha": "589ac5f5876d71b78d34fef381bcdf40ee86acea",
+      "source_git_mode": "100644",
+      "bytes": 11909
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,110 @@
+{
+  "id": "lgili/skillex@522ee1027dd973f7a43821397a778ad7da7b5f42:skills/component-spec-extractor/SKILL.md",
+  "repository": "lgili/skillex",
+  "source_url": "https://github.com/lgili/skillex/blob/522ee1027dd973f7a43821397a778ad7da7b5f42/skills/component-spec-extractor/SKILL.md",
+  "source_path": "skills/component-spec-extractor/SKILL.md",
+  "source_commit": "522ee1027dd973f7a43821397a778ad7da7b5f42",
+  "retrieved_at": "2026-11-04T16:36:03.736502+00:00",
+  "source_git_blob_sha": "7d51fdb5265f380339d52d3cfd602ecc2495f70d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management",
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "component-spec-extractor",
+  "description": "Component-aware datasheet extraction planner for electronic parts. Given a part number (or a component type — MOSFET, IGBT, diode, BJT, op-amp, LDO, switching regulator, capacitor, inductor, etc.), produces the canonical list of parameters to pull from the datasheet and the canonical list of characteristic curves to digitize, with their axes, scale (linear/log), and the conditions that matter for each. Orchestrates `datasheet-intelligence` (table + curve extraction) and feeds `semiconductor-models`, `circuit-solver`, `magnetic-components`, and `simulation-verification` with the right data. Trigger for asks like \"extract MOSFET specs\", \"key parameters of this IGBT\", \"main curves of this diode\", \"what to digitize from this datasheet\", \"datasheet extraction plan\", \"build a SPICE model from this datasheet\", \"extract Rds_on vs Tj\", \"I-V curve of this diode\", \"Coss vs Vds\", or \"transfer characteristic of this MOSFET\".",
+  "sha256": "9a3607cfd7da9dcb74faaccada5194e379f295b6768bc924b6a5ac10e998b059",
+  "candidate_categories": [
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lgili/skillex/522ee1027dd9/skills/component-spec-extractor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/component-spec-extractor/references/profiles-bjt.md",
+      "sha256": "d8e95b52e4a01fb58c8465eed9dbc6b59ee56c41b2aa80169caad2e0ca68787a",
+      "source_git_blob_sha": "99498167f62f99a7202bff671e8ac8a4079ac58a",
+      "source_git_mode": "100644",
+      "bytes": 3356
+    },
+    {
+      "source_path": "skills/component-spec-extractor/references/profiles-diode.md",
+      "sha256": "9c7739133f48e4e9e0a35da914244b12946d0107e0aa8ac6eb17df31d32a35f5",
+      "source_git_blob_sha": "4f430ba5861e7bc89ac03732bb43b7b17a91a6f0",
+      "source_git_mode": "100644",
+      "bytes": 5779
+    },
+    {
+      "source_path": "skills/component-spec-extractor/references/profiles-igbt.md",
+      "sha256": "ca473687592f3d6a88044e2a4601893c8533f2fd81cd57068c3714d2a98e3210",
+      "source_git_blob_sha": "45907f85d6c38a55d3e0240f83258f79e4b7ed69",
+      "source_git_mode": "100644",
+      "bytes": 5624
+    },
+    {
+      "source_path": "skills/component-spec-extractor/references/profiles-mcu-misc.md",
+      "sha256": "d87a254f7c39124fd9f9f78e431bd28209e57719aa26c2a65ca166319032385f",
+      "source_git_blob_sha": "b91886d0ee3607e28aac08bcba61d3f8fbe8840c",
+      "source_git_mode": "100644",
+      "bytes": 4958
+    },
+    {
+      "source_path": "skills/component-spec-extractor/references/profiles-mosfet.md",
+      "sha256": "d5a5960ac0d0e86a86272de9b48e6415c3abdcdbdca5271a293f51b95da6206c",
+      "source_git_blob_sha": "955997228620a372a39d27057d78f09375cfa028",
+      "source_git_mode": "100644",
+      "bytes": 6954
+    },
+    {
+      "source_path": "skills/component-spec-extractor/references/profiles-opamp.md",
+      "sha256": "f0965cb11fc6219f5d8f38cd9d47e0f1a0a647572228cd8bba12c92526dd4576",
+      "source_git_blob_sha": "09faa0bb4a313e1d0a28b480535b04d8c7fa39d9",
+      "source_git_mode": "100644",
+      "bytes": 5855
+    },
+    {
+      "source_path": "skills/component-spec-extractor/references/profiles-passive.md",
+      "sha256": "ca4f96eb362e0d512742aa2243b87e95a3286b5961d57be6fa030536c18a96f7",
+      "source_git_blob_sha": "816d059c51ff8513f11547d1bebafb361d5607d3",
+      "source_git_mode": "100644",
+      "bytes": 5794
+    },
+    {
+      "source_path": "skills/component-spec-extractor/references/profiles-regulator.md",
+      "sha256": "e9f97c29dea7ce3849de7002d8359901232817c5103ee0c38365331fa1447eb7",
+      "source_git_blob_sha": "e2b25ebdeca5910189b3c0a0f1a4e0af3823e1d6",
+      "source_git_mode": "100644",
+      "bytes": 5238
+    },
+    {
+      "source_path": "skills/component-spec-extractor/scripts/plan_extraction.py",
+      "sha256": "11420747d14f43a637dca0509a5445507bb273688aa46fd0a028e8c088e33a9c",
+      "source_git_blob_sha": "0b976101bcec516a7ea3d34a922ca4f7af03c08b",
+      "source_git_mode": "100755",
+      "bytes": 33402
+    },
+    {
+      "source_path": "skills/component-spec-extractor/skill.json",
+      "sha256": "0846d625115eda347ed907b34fd67d68589d7efda365e26094b300b9adcae8cf",
+      "source_git_blob_sha": "049adb766fa310daf20e595a7cd5409dca1cd065",
+      "source_git_mode": "100644",
+      "bytes": 1466
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

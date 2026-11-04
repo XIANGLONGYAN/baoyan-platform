@@ -1,0 +1,202 @@
+{
+  "id": "1679846776jmy-web/fusion_skills@f3a56515874ea9a81b129e3ccebe6e585adaa9fb:skills/fusion-reader/SKILL.md",
+  "repository": "1679846776jmy-web/fusion_skills",
+  "source_url": "https://github.com/1679846776jmy-web/fusion_skills/blob/f3a56515874ea9a81b129e3ccebe6e585adaa9fb/skills/fusion-reader/SKILL.md",
+  "source_path": "skills/fusion-reader/SKILL.md",
+  "source_commit": "f3a56515874ea9a81b129e3ccebe6e585adaa9fb",
+  "retrieved_at": "2026-11-04T15:48:42.711772+00:00",
+  "source_git_blob_sha": "40e7fe0bcd23e492536b5695ca41a46e54106417",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fusion-reader",
+  "description": "Build full-paper Chinese-English side-by-side, figure/table/equation-aware, source-grounded Markdown readers for journal or conference papers from PDF, DOI, arXiv, publisher HTML, or pasted text. Use whenever the user asks to translate or read a paper, make 中英文对照/原文对照/全文翻译解读, render equations instead of exposing raw LaTeX, extract figures or tables into the right positions, preserve figure/table placement near relevant prose, or keep exact source anchors for every block. This skill must not degrade into a summary-only output unless the user explicitly asks for a summary. Also trigger on general paper-reading and translation requests even without the word \"Nature\", such as reading/translating an academic paper, literature reading, understanding a paper, and Chinese phrasings like 读论文、精读论文、论文翻译、文献翻译、文献阅读、学术阅读、帮我读这篇文章、翻译这篇paper. For fusion/plasma-physics papers, also highlight fusion terminology, extract standard plasma parameters (I_p, B_t, n_e, T_e, q_95, β_N, τ_E), and associate the paper with its machine via the fusion-shared layer. Trigger on 聚变论文阅读、等离子体论文解读、托卡马克论文、仿星器论文、惯性约束聚变论文、Nuclear Fusion精读、PPCF论文、偏滤器物理论文、MHD稳定性论文.",
+  "sha256": "6ad8020ff0ca686f5111cf2e67ba76e350b553b2d7a0837219aeb71142907178",
+  "candidate_categories": [
+    "profile",
+    "language",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/1679846776jmy-web/fusion_skills/f3a56515874e/skills/fusion-reader/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/fusion-reader/README.md",
+      "sha256": "be4c1429d21fe0ea200ae7b945ff76ea9f2664de5b73f2516439fb9ba32991a2",
+      "source_git_blob_sha": "418c552e776782c3add9a711e5e5a40cc9341844",
+      "source_git_mode": "100644",
+      "bytes": 3227
+    },
+    {
+      "source_path": "skills/fusion-reader/README_EN.md",
+      "sha256": "ac7bd999418f10dd809598bd0f202b207234035857deffc6d1fddce24ca7385d",
+      "source_git_blob_sha": "d73a9c619d416688d71b7791a825587fc954ac56",
+      "source_git_mode": "100644",
+      "bytes": 3596
+    },
+    {
+      "source_path": "skills/fusion-reader/agents/openai.yaml",
+      "sha256": "0a7775ba12d495b813af713090fd477bdf37a199e45add643112a0a81d2ec53e",
+      "source_git_blob_sha": "2e57d73a612ef569ac78543ff12e42a5abc41d1f",
+      "source_git_mode": "100644",
+      "bytes": 218
+    },
+    {
+      "source_path": "skills/fusion-reader/evals/evals.json",
+      "sha256": "d3e266ff4c36c9b5928c1d2ac9bbd56f5ed1f9d002acc44d2a51457799ab5724",
+      "source_git_blob_sha": "45b9e346a637cc60cad48dc402704f9ef06e1f0b",
+      "source_git_mode": "100644",
+      "bytes": 3572
+    },
+    {
+      "source_path": "skills/fusion-reader/manifest.yaml",
+      "sha256": "03f697b9107843f440ca75bc17d35aa80449ce299b158c5abe1e1f79442c7a12",
+      "source_git_blob_sha": "8e812d7f919b5d0b6d3e48c071c77f5ff3918ea2",
+      "source_git_mode": "100644",
+      "bytes": 2569
+    },
+    {
+      "source_path": "skills/fusion-reader/references/article-anatomy.md",
+      "sha256": "f3899789c574577e37c27478673d98e21f8329f37f2e5162ac9e09a0d10a6f14",
+      "source_git_blob_sha": "0c85335fec334fff4454ca73685412d2530dcb06",
+      "source_git_mode": "100644",
+      "bytes": 3363
+    },
+    {
+      "source_path": "skills/fusion-reader/references/equation-handling.md",
+      "sha256": "57cdad3fdb5a1820636edd09b7e4aae3fc0ac8898709da8ed201299a958efa6a",
+      "source_git_blob_sha": "f257650999d8dff00a4cf60db29d923a537235a7",
+      "source_git_mode": "100644",
+      "bytes": 5214
+    },
+    {
+      "source_path": "skills/fusion-reader/references/figure-extraction.md",
+      "sha256": "eba50785ea176c63ba16d2ddfe614c91525b984c5097ce42b6e49a1beef8ebdc",
+      "source_git_blob_sha": "f256f06b2603b56237769293d5b984431df78b9f",
+      "source_git_mode": "100644",
+      "bytes": 2054
+    },
+    {
+      "source_path": "skills/fusion-reader/references/fusion-paper-anatomy.md",
+      "sha256": "86fa748de136230cb7380a8855070c8168d21a314def9493b92a560eceb10f2e",
+      "source_git_blob_sha": "c68392236d92929543a72a8e9e435f6634b59fd5",
+      "source_git_mode": "100644",
+      "bytes": 4440
+    },
+    {
+      "source_path": "skills/fusion-reader/references/fusion-parameter-extraction.md",
+      "sha256": "28a5c6940128902417d3bbad793ae029c1513c1e41d4aa44e9ee3634d717ca90",
+      "source_git_blob_sha": "9d2d3e6f7ecda99309b4502486b8d88ee6f348a1",
+      "source_git_mode": "100644",
+      "bytes": 3798
+    },
+    {
+      "source_path": "skills/fusion-reader/references/grounding-rules.md",
+      "sha256": "9042ef5c948767bb74a8eb148c472ea31d37953e216c60d5ee572344950b5a9b",
+      "source_git_blob_sha": "8939d01fa72781b369dc4c9abff3f622b344fc6f",
+      "source_git_mode": "100644",
+      "bytes": 1987
+    },
+    {
+      "source_path": "skills/fusion-reader/references/output-spec.md",
+      "sha256": "81d590eef5d65fc84aeff9be7e7034b5ff92588d2504fbc08d7543547133aaa0",
+      "source_git_blob_sha": "fbbce2855360dbc820c58960f83dc3c282e90f6e",
+      "source_git_mode": "100644",
+      "bytes": 4967
+    },
+    {
+      "source_path": "skills/fusion-reader/scripts/validate_reader_math.py",
+      "sha256": "6f4183ec65f1d8327d3bc1a28bcee1cfe7bd4f09b65f6d8f0b027b5088f8b7b1",
+      "source_git_blob_sha": "d3f16728758dc0b6110f5a1f67ac674e33c43901",
+      "source_git_mode": "100644",
+      "bytes": 17451
+    },
+    {
+      "source_path": "skills/fusion-reader/static/core/output-contract.md",
+      "sha256": "05d1ffda81d01c3241a7ff6ff3574243c3c967da942f3cd0f0fa12c32891be26",
+      "source_git_blob_sha": "e901feebe26af76e7c8a58c8e90a17e62b54ad46",
+      "source_git_mode": "100644",
+      "bytes": 2159
+    },
+    {
+      "source_path": "skills/fusion-reader/static/core/principles.md",
+      "sha256": "520e1f1ac61d5d073876d542d3fa5796cee6a7e14ec9d1dc8c21bc8b32c29313",
+      "source_git_blob_sha": "0208d0eb43afd451d9a4b54856c113ca96acdb1a",
+      "source_git_mode": "100644",
+      "bytes": 3626
+    },
+    {
+      "source_path": "skills/fusion-reader/static/core/workflow.md",
+      "sha256": "76906a6f1c010828e0579c93f30e73010d96572c0b2094066dff17c3c2c7fc12",
+      "source_git_blob_sha": "cd0ba49a20445e6bab8b95e20c56ccde7afc85c6",
+      "source_git_mode": "100644",
+      "bytes": 5409
+    },
+    {
+      "source_path": "skills/fusion-reader/static/fragments/source/doi-arxiv.md",
+      "sha256": "c8b8d006f04f34b703021d9b76b3e62d17212b839fbe37a11a8e34baf86854d9",
+      "source_git_blob_sha": "6dfb9a1a1f82e19cc01513c35453dc19c5cd80e8",
+      "source_git_mode": "100644",
+      "bytes": 1251
+    },
+    {
+      "source_path": "skills/fusion-reader/static/fragments/source/html.md",
+      "sha256": "136a004201a8ad77e7af5ac8233d8a90cd39f33d7349fe215b4a7946e26b995e",
+      "source_git_blob_sha": "4cd42fd9fed3bf5b632dcedc05951fe14657b74c",
+      "source_git_mode": "100644",
+      "bytes": 1206
+    },
+    {
+      "source_path": "skills/fusion-reader/static/fragments/source/pasted-text.md",
+      "sha256": "bee3ad0473e686b2bc76fe8c532dc967795019f067fefcd84cf7eed82475bb2f",
+      "source_git_blob_sha": "44a1180c5458c9570c0e9988a6acae4bbf18db48",
+      "source_git_mode": "100644",
+      "bytes": 1236
+    },
+    {
+      "source_path": "skills/fusion-reader/static/fragments/source/pdf-text.md",
+      "sha256": "2f61a2253524683fbe899859c944dc86b20be7f1cf95712d1299a769265caef7",
+      "source_git_blob_sha": "7d48d48582690ab4854aa43c8b9b10bde0ee895b",
+      "source_git_mode": "100644",
+      "bytes": 1295
+    },
+    {
+      "source_path": "skills/fusion-reader/static/fragments/source/scanned-pdf.md",
+      "sha256": "e0e7a8343c13952befcc674047dff3488eb2e9640c5740299e6b4a4d0a764d47",
+      "source_git_blob_sha": "6ee0c228ef2420d42b84e93cbcffc87ec9ef72a2",
+      "source_git_mode": "100644",
+      "bytes": 1230
+    },
+    {
+      "source_path": "skills/fusion-shared/core/machine-database.md",
+      "sha256": "d575230e1ac3092431484ac5f9849bb262cfdfe90307080a1eef4e64dc2153ae",
+      "source_git_blob_sha": "293ad92d53dc238335bc448e3561875916635b44",
+      "source_git_mode": "100644",
+      "bytes": 4822
+    },
+    {
+      "source_path": "skills/fusion-shared/core/terminology-ledger.md",
+      "sha256": "7b1c81a28cd7069af3957de6069878ce20063ab2e49ce1f2d1f825d3c0ff0e6d",
+      "source_git_blob_sha": "d28d4ca396e8dd8eadfc4aba81cab42360664ba4",
+      "source_git_mode": "100644",
+      "bytes": 17751
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

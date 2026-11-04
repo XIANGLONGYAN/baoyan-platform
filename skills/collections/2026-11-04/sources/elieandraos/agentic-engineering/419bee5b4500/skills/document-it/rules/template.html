@@ -1,0 +1,360 @@
+<!--
+  Starting HTML/CSS scaffold for the document-it guide-writing workflow. This is a
+  starting point, not a form to fill in blindly: rules/doc-style.md decides a guide's actual
+  section structure, content-block choices, and writing grammar — read it before deciding what
+  this guide contains. rules/review.md checks a finished guide; rules/maintenance.md
+  governs editing an existing one; SKILL.md owns which workflow you're in and how these pieces
+  route together. Delete every block below a given guide doesn't need; add none of the CSS
+  classes here that go unused. Once a draft exists, run rules/review.md against it before
+  calling it done.
+
+  Current operational constraints, required by the Artifact publish workflow:
+  - no DOCTYPE/html/head/body wrapper — the Artifact tool supplies them at publish time;
+  - no external requests or CDN dependencies — everything below is inline CSS/JS;
+  - the <title> below is a placeholder, replaced with the real capability name;
+  - a stable, domain-appropriate favicon emoji, supplied through the Artifact publish call and
+    re-supplied unchanged on every redeploy — see
+    rules/doc-style.md#choosing-a-favicon-artifact-only;
+  - load the artifact-design skill before publishing a new guide.
+-->
+<title>{{Capability}} Architecture</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-2: #ecedf2;
+    --ink: #1b2430;
+    --muted: #5b6472;
+    --border: #dadfe6;
+    --accent: #3457d5;
+    --accent-ink: #24398f;
+    --code-bg: #1b2430;
+    --code-ink: #e7e9ee;
+    --code-muted: #8891a3;
+
+    /* Optional: only needed if the guide uses .pill badges to distinguish recurring variants.
+       --pill-* backs the base .pill class; --pill-alt-* backs the .pill-alt example below.
+       Rename or drop .pill-alt, or add another modifier class, only when the guide actually has
+       a recurring distinction that needs a second variant — don't build a universal taxonomy. */
+    --pill-bg: #e4ecff;
+    --pill-ink: #24398f;
+    --pill-alt-bg: #ecedf2;
+    --pill-alt-ink: #5b6472;
+
+    /* Code token colors are fixed, not theme-dependent — the code surface itself (--code-bg)
+       stays dark in both page themes. */
+    --tok-keyword: #7aa2f7;
+    --tok-string: #9ece6a;
+    --tok-type: #e0af68;
+    --tok-var: #f7768e;
+    --tok-num: #ff9e64;
+    --tok-tag: #7aa2f7;
+    --tok-attr: #7dcfff;
+    --lang-php: #a5b4fc;
+    --lang-ts: #7dd3fc;
+    --lang-vue: #6ee7b0;
+    --lang-json: #fbbf72;
+    --lang-http: #c7ccd6;
+
+    --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161d; --surface: #1a2028; --surface-2: #212836; --ink: #e6e9ef;
+      --muted: #8b95a5; --border: #2b3240; --accent: #8aa2ff; --accent-ink: #b6c4ff;
+      --code-bg: #0c0f14; --code-ink: #dbdfe8; --code-muted: #6d7688;
+      --pill-bg: #1c2740; --pill-ink: #b6c4ff;
+      --pill-alt-bg: #212836; --pill-alt-ink: #8b95a5;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12161d; --surface: #1a2028; --surface-2: #212836; --ink: #e6e9ef;
+    --muted: #8b95a5; --border: #2b3240; --accent: #8aa2ff; --accent-ink: #b6c4ff;
+    --code-bg: #0c0f14; --code-ink: #dbdfe8; --code-muted: #6d7688;
+    --pill-bg: #1c2740; --pill-ink: #b6c4ff;
+    --pill-alt-bg: #212836; --pill-alt-ink: #8b95a5;
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f6f8; --surface: #ffffff; --surface-2: #ecedf2; --ink: #1b2430;
+    --muted: #5b6472; --border: #dadfe6; --accent: #3457d5; --accent-ink: #24398f;
+    --code-bg: #1b2430; --code-ink: #e7e9ee; --code-muted: #8891a3;
+    --pill-bg: #e4ecff; --pill-ink: #24398f;
+    --pill-alt-bg: #ecedf2; --pill-alt-ink: #5b6472;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.62; }
+  a { color: var(--accent-ink); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0; max-width: 1180px; margin: 0 auto; }
+  @media (max-width: 880px) { .shell { grid-template-columns: 1fr; } }
+
+  .nav { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 2.25rem 1.1rem 2rem; border-right: 1px solid var(--border); }
+  /* Must follow the base .nav rule above — same specificity, so an earlier occurrence would lose
+     the cascade to it and never take effect at mobile widths. */
+  @media (max-width: 880px) { .nav { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); } }
+  .nav-mark { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.5rem; }
+  .nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+  .nav a { display: flex; gap: 0.55rem; align-items: baseline; text-decoration: none; color: var(--muted); padding: 0.32rem 0.5rem; border-radius: 5px; font-size: 0.83rem; }
+  .nav a:hover { background: var(--surface-2); color: var(--ink); }
+  .nav a .num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-ink); flex-shrink: 0; }
+
+  main { padding: 3rem clamp(1.25rem, 4vw, 4rem) 6rem; min-width: 0; }
+
+  header.hero { margin-bottom: 3rem; }
+  .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 0.9rem; }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 0.85rem; text-wrap: balance; max-width: 22ch; }
+  .dek { font-size: 1.12rem; color: var(--muted); max-width: 62ch; margin: 0 0 1.75rem; }
+
+  .specsheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-family: var(--font-mono); }
+  .specsheet div { background: var(--surface); padding: 0.85rem 1rem; }
+  .specsheet .label { display: block; font-size: 0.63rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+  .specsheet .value { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+
+  section { margin-bottom: 4rem; scroll-margin-top: 1.5rem; }
+  .section-head { display: flex; align-items: baseline; gap: 0.9rem; margin-bottom: 0.5rem; }
+  .section-head .stage-num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-ink); border: 1px solid var(--border); border-radius: 999px; width: 1.85rem; height: 1.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; margin: 0; text-wrap: balance; }
+  .section-intro { color: var(--muted); max-width: 68ch; margin: 0.9rem 0 1.6rem; }
+  .section-prompt { font-family: var(--font-display); font-style: italic; font-weight: 500; color: var(--accent-ink); font-size: 1.05rem; max-width: 60ch; margin: 0.6rem 0 0; }
+  h3 { font-family: var(--font-body); font-weight: 650; font-size: 1rem; margin: 1.9rem 0 0.6rem; }
+  h3:first-child { margin-top: 0; }
+  h4 { font-family: var(--font-mono); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-ink); margin: 1.4rem 0 0.6rem; }
+  p { max-width: 68ch; }
+  ul, ol.plain { max-width: 68ch; padding-left: 1.2rem; }
+  ul li, ol.plain li { margin-bottom: 0.42rem; }
+
+  pre { margin: 0.9rem 0 0; background: var(--code-bg); color: var(--code-ink); border-radius: 8px; padding: 1rem 1.1rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.55; }
+  code { font-family: var(--font-mono); }
+  p code, li code, td code, th code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.05rem 0.35rem; font-size: 0.87em; }
+
+  pre[data-lang] { position: relative; padding-top: 1.9rem; }
+  pre[data-lang]::before {
+    content: attr(data-lang); position: absolute; top: 0.6rem; right: 0.85rem;
+    font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 0.1rem 0.45rem; border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  /* Renderer capability, not a stack requirement: only these five data-lang values get a tinted
+     label and enhanced token coloring (see the script below). An unsupported but present
+     data-lang value still renders a label (in this default color) plus the escaped,
+     unhighlighted plain-code fallback. A <pre> with no data-lang attribute at all gets no label
+     — pre[data-lang]::before never matches it — but still gets the same escaped, unhighlighted
+     plain-code fallback. */
+  pre[data-lang="php"]::before { color: var(--lang-php); }
+  pre[data-lang="ts"]::before { color: var(--lang-ts); }
+  pre[data-lang="vue"]::before { color: var(--lang-vue); }
+  pre[data-lang="json"]::before { color: var(--lang-json); }
+  pre[data-lang="http"]::before { color: var(--lang-http); }
+  .tok-keyword { color: var(--tok-keyword); }
+  .tok-string { color: var(--tok-string); }
+  .tok-comment { color: var(--code-muted); font-style: italic; }
+  .tok-type { color: var(--tok-type); }
+  .tok-var { color: var(--tok-var); }
+  .tok-num { color: var(--tok-num); }
+  .tok-tag { color: var(--tok-tag); }
+  .tok-attr { color: var(--tok-attr); }
+
+  .src-ref { display: block; margin-top: 0.3rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+
+  .ascii { font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.65; white-space: pre; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.4rem; color: var(--ink); }
+
+  .flow-steps { counter-reset: flow; list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+  .flow-steps > li { counter-increment: flow; position: relative; padding: 0 0 1.1rem 2.6rem; border-left: 1px solid var(--border); margin-left: 0.9rem; max-width: 68ch; list-style: none; }
+  .flow-steps > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .flow-steps > li::before { content: counter(flow); position: absolute; left: -0.9rem; top: -0.1rem; width: 1.75rem; height: 1.75rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--accent); color: var(--accent-ink); font-family: var(--font-mono); font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
+  .flow-steps strong { display: block; margin-bottom: 0.45rem; font-family: var(--font-mono); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--accent-ink); }
+  .flow-steps > li ul { margin: 0; padding-left: 1.15rem; list-style: disc; }
+  .flow-steps > li ul li { border: none; padding: 0; margin: 0 0 0.3rem; color: var(--muted); font-size: 0.94rem; list-style: disc; }
+
+  .callouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .callout { background: var(--surface); padding: 1.3rem 1.4rem; }
+  .callout h3 { font-size: 0.95rem; margin: 0 0 0.55rem; }
+  .callout h3 code { font-size: 0.85em; }
+  .callout p { margin: 0 0 0.5rem; font-size: 0.91rem; color: var(--muted); max-width: none; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 1rem 0; }
+  table.lc { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 540px; }
+  table.lc th, table.lc td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.lc th { background: var(--surface-2); font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap; }
+  table.lc td { background: var(--surface); }
+  table.lc tr:last-child td { border-bottom: none; }
+
+  /* .pill is the public content-block class rules/doc-style.md's grammar names. .pill-alt
+     demonstrates the mechanism for a second variant using --pill-alt-*; rename it to a
+     capability-appropriate name, drop it, or add another modifier class — only when a recurring
+     distinction genuinely needs one. Don't build a universal variant taxonomy here. */
+  .pill { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-mono); font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--pill-bg); color: var(--pill-ink); }
+  .pill-alt { background: var(--pill-alt-bg); color: var(--pill-alt-ink); }
+
+  .formula { font-family: var(--font-mono); font-size: 0.88rem; background: var(--code-bg); color: var(--code-ink); border-radius: 8px; padding: 1.05rem 1.25rem; line-height: 1.85; overflow-x: auto; }
+  .formula .op { color: var(--code-muted); }
+
+  footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  html { scroll-behavior: smooth; }
+</style>
+
+<div class="shell">
+  <nav class="nav" aria-label="Sections">
+    <p class="nav-mark">{{Capability}} / Architecture</p>
+    <ol>
+      <!--
+        One <li> per real section, in document order, added only after rules/doc-style.md's
+        section-structure guidance has decided this guide's actual section list — there is no
+        fixed section inventory to ship. Each href must match its section's id exactly. The
+        single <li> below is illustrative scaffolding: duplicate and rename it once per real
+        section, then delete this placeholder.
+      -->
+      <li><a href="#section-one"><span class="num">01</span> {{Section heading}}</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Architecture handoff</p>
+      <h1>{{Capability}} Architecture</h1>
+      <p class="dek">
+        {{One or two sentences: what this system or capability does, and the central
+        architectural idea that shapes it.}}
+      </p>
+      <!-- Optional: 3-6 durable operational facts or guarantees. Delete the whole block if this capability has none worth grounding the reader with. -->
+      <div class="specsheet">
+        <div><span class="label">{{Fact label}}</span><span class="value">{{value}}</span></div>
+      </div>
+    </header>
+
+    <!--
+      Illustrative section skeleton — not a mandated position, title, or the whole section list.
+      Decide this guide's real section structure from rules/doc-style.md first (section
+      rhythm, content-block vocabulary, and "structure follows the center of gravity"), then
+      duplicate and adapt this skeleton once per real section, in whatever order and count the
+      architecture actually needs. Add only the content blocks (spec strip, .ascii diagram,
+      table, flow-steps, callout, formula, pill) that section actually needs — an empty or
+      decorative block is worse than no block.
+    -->
+    <section id="section-one">
+      <div class="section-head"><span class="stage-num">01</span><h2>{{Section heading}}</h2></div>
+      <p class="section-prompt">{{The real question a reader would ask about this section's subject.}}</p>
+      <p class="section-intro">{{The direct answer to that question, before any supporting detail.}}</p>
+
+      <!-- Add only the content blocks this section needs; see rules/doc-style.md's content-block vocabulary. -->
+    </section>
+
+    <footer>
+      {{Capability}} Architecture
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  // Renderer capability, not a stack requirement: enhanced token coloring exists only for these
+  // five data-lang values. An unsupported but present data-lang takes the same HTML-escaped,
+  // unhighlighted plain-code fallback below and keeps its ordinary (untinted) label; a <pre>
+  // with no data-lang attribute at all takes that same fallback but renders no label at all.
+  var SUPPORTED = { php: true, ts: true, vue: true, json: true, http: true };
+
+  var KEYWORDS = {
+    php: ['declare', 'strict_types', 'namespace', 'use', 'final', 'class', 'interface', 'trait',
+      'abstract', 'extends', 'implements', 'function', 'public', 'private', 'protected',
+      'readonly', 'static', 'const', 'return', 'new', 'void', 'self', 'array', 'int', 'string',
+      'bool', 'float', 'null', 'true', 'false'],
+    ts: ['const', 'let', 'var', 'function', 'return', 'import', 'from', 'export', 'async',
+      'await', 'new', 'typeof'],
+    json: ['true', 'false', 'null'],
+  };
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function highlight(pre) {
+    var lang = pre.getAttribute('data-lang');
+    var codeEl = pre.querySelector('code');
+    if (!codeEl) { return; }
+
+    var escaped = escapeHtml(codeEl.textContent);
+
+    if (!Object.prototype.hasOwnProperty.call(SUPPORTED, lang)) {
+      // Escaped, untokenized fallback for an unsupported or missing data-lang; hasOwnProperty
+      // avoids matching inherited Object.prototype properties (e.g. data-lang="constructor").
+      codeEl.innerHTML = escaped;
+      return;
+    }
+
+    var out = escaped;
+    var stash = [];
+    function keep(html) {
+      stash.push(html);
+      return '\u0000' + (stash.length - 1) + '\u0002';
+    }
+
+    if (lang === 'json') {
+      out = out.replace(/"(?:\\.|[^"\\])*"(?=\s*:)/g, function (m) { return keep('<span class="tok-attr">' + m + '</span>'); });
+    }
+    if (lang === 'php' || lang === 'ts') {
+      // Attributes (php; one level of nested [...] handled explicitly), comments, and strings
+      // matched in a single pass so whichever construct starts first wins and consumes to its own
+      // end, instead of one being misread as starting inside another — see scenarios.md.
+      var pattern = lang === 'php'
+        ? /#\[(?:[^\[\]]|\[[^\]]*\])*\]|\/\/[^\n]*|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`/g
+        : /\/\/[^\n]*|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`/g;
+      out = out.replace(pattern, function (m) {
+        var cls = m.charAt(0) === '#' || m.slice(0, 2) === '//' ? 'tok-comment' : 'tok-string';
+        return keep('<span class="' + cls + '">' + m + '</span>');
+      });
+    } else {
+      out = out.replace(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`/g, function (m) { return keep('<span class="tok-string">' + m + '</span>'); });
+    }
+
+    if (lang === 'php') {
+      // Stashed like comments/strings above — otherwise the keyword pass below re-matches the
+      // word "class" inside this span's own class="tok-var" attribute and corrupts the markup.
+      out = out.replace(/\$[A-Za-z_][A-Za-z0-9_]*/g, function (m) { return keep('<span class="tok-var">' + m + '</span>'); });
+    }
+
+    var kws = KEYWORDS[lang];
+    if (kws && kws.length) {
+      out = out.replace(new RegExp('\\b(' + kws.join('|') + ')\\b', 'g'), '<span class="tok-keyword">$1</span>');
+    }
+
+    if (lang === 'php' || lang === 'ts') {
+      out = out.replace(/\b([A-Z][A-Za-z0-9_]*)\b/g, '<span class="tok-type">$1</span>');
+    }
+
+    if (lang === 'vue') {
+      // Attributes first — tag-name highlighting below inserts a class="tok-tag" attribute of
+      // its own, which this would otherwise re-match if run afterward.
+      out = out.replace(/([:@]?[a-zA-Z][a-zA-Z-]*)(=)/g, '<span class="tok-attr">$1</span>$2');
+      out = out.replace(/(&lt;\/?)([A-Za-z][\w-]*)/g, '$1<span class="tok-tag">$2</span>');
+    }
+
+    if (lang === 'http') {
+      out = out.replace(/^(GET|POST|PUT|PATCH|DELETE)\b/, '<span class="tok-keyword">$1</span>');
+      out = out.replace(/\{[^}]+\}/g, '<span class="tok-var">$&</span>');
+    }
+
+    // Guarded so it can't match the digits inside stash placeholders before they're restored below.
+    out = out.replace(/(?<!\u0000)\b(\d+(?:\.\d+)?)\b(?!\u0002)/g, '<span class="tok-num">$1</span>');
+
+    out = out.replace(/\u0000(\d+)\u0002/g, function (_, i) { return stash[Number(i)]; });
+
+    codeEl.innerHTML = out;
+  }
+
+  // Select every <pre>, not just pre[data-lang] — a <pre> with no data-lang attribute at all
+  // must still reach highlight()'s missing-language fallback below, not be skipped entirely.
+  var blocks = document.querySelectorAll('pre');
+  for (var i = 0; i < blocks.length; i++) {
+    highlight(blocks[i]);
+  }
+})();
+</script>

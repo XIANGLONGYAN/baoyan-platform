@@ -1,0 +1,137 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/fengniao-search/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/fengniao-search/SKILL.md",
+  "source_path": "skills/fengniao-search/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:55:07.929856+00:00",
+  "source_git_blob_sha": "db30ef28836ceecdb3c6e17d661d544ffbfd4364",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fengniao-search",
+  "description": "风鸟企业数据查询引擎，用于查询中国企业的结构化工商、关系与风险信息，并在需要时生成报告、摘要等衍生输出。 当用户想查询企业基本信息（如法定代表人、注册号、统一社会信用代码、成立日期、注册地址、经营范围及基础联系方式）、股东结构、主要人员、对外投资、工商变更，或查询被执行人、失信被执行人、限制高消费、经营异常、严重违法、行政处罚等风险信息时使用。 也适用于合作方背景核查、供应商管理、客户风险识别等场景。支持输入企业简称并先做模糊搜索获取企业主体。",
+  "sha256": "4cbdc644843bb501c28c93010d283ad175d8141f3684b91a020a943592308ded",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/fengniao-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/fengniao-search/SETUP.md",
+      "sha256": "b7782a904b4e7d62640a1f96394860ef6c8c1af200efda233de0035ba9f19907",
+      "source_git_blob_sha": "4caf71470ef2a236adf4687b398b71b2e0ca6150",
+      "source_git_mode": "100644",
+      "bytes": 2835
+    },
+    {
+      "source_path": "skills/fengniao-search/_meta.json",
+      "sha256": "9188ec81e7f4bef3fde1249195075d5f543d821c0713d657c7aaaeff248bed4b",
+      "source_git_blob_sha": "d96dbb040331415333f4f60a496f203351a52441",
+      "source_git_mode": "100644",
+      "bytes": 300
+    },
+    {
+      "source_path": "skills/fengniao-search/agents/openai.yaml",
+      "sha256": "24a0647c184b35eef912d8e67e678f6281ec58cff18e9b9e9e0bb3f542365e03",
+      "source_git_blob_sha": "f1e12a815e743774f20ebc07b876e5e5e8e19fc2",
+      "source_git_mode": "100644",
+      "bytes": 338
+    },
+    {
+      "source_path": "skills/fengniao-search/references/due_diligence_report.md",
+      "sha256": "5bbf12237119fb6cbb1a3384882b54db23c78488e74d55feeb624dfad32e3d75",
+      "source_git_blob_sha": "20f2c14e865fb49df2e9c49d111b1f1d65b312fd",
+      "source_git_mode": "100644",
+      "bytes": 3535
+    },
+    {
+      "source_path": "skills/fengniao-search/references/examples.md",
+      "sha256": "add9204a54c01eefa6f4b73deae2dc0ca724b94ba843f576fdea3e98e5ef0923",
+      "source_git_blob_sha": "4f5735fe7c7533d0e351fa1f7cbc1347f472ece7",
+      "source_git_mode": "100644",
+      "bytes": 4829
+    },
+    {
+      "source_path": "skills/fengniao-search/references/field_definitions_common_bizinfo.md",
+      "sha256": "503da0f4b2aab9e8cac637e13c2d7aff57fa50cc0df1e8732d52030caac31d2b",
+      "source_git_blob_sha": "b48a600da964bc171467c641d0721186499b095f",
+      "source_git_mode": "100644",
+      "bytes": 7939
+    },
+    {
+      "source_path": "skills/fengniao-search/references/field_definitions_legal.md",
+      "sha256": "4608e7c436a454323093b0d1dc19ff314d5f638b9ee518b7b6df2b0c2f6cb008",
+      "source_git_blob_sha": "465e77010f0d4103cb36344992a4561e8dfa5a59",
+      "source_git_mode": "100644",
+      "bytes": 2887
+    },
+    {
+      "source_path": "skills/fengniao-search/references/field_definitions_risk.md",
+      "sha256": "73509e10f4f91d94e7e3ceeacbdeb662bdaa39e1cd9070d45b85f75ebc5c9ebd",
+      "source_git_blob_sha": "fe58164ba55a22b620045d9d1aa6285019d6400a",
+      "source_git_mode": "100644",
+      "bytes": 4522
+    },
+    {
+      "source_path": "skills/fengniao-search/scripts/client.mjs",
+      "sha256": "d5587efae28e8b0fed367ccdc01efc0902e572282170df674ad1c090ed083857",
+      "source_git_blob_sha": "439e5339fd7b052f2d9eda4f941f2a302ed4675e",
+      "source_git_mode": "100644",
+      "bytes": 6605
+    },
+    {
+      "source_path": "skills/fengniao-search/scripts/env.mjs",
+      "sha256": "bedd630ae518eb412a838c54a1f0a36bc467764a0a7aa9151d964acdcfbce80a",
+      "source_git_blob_sha": "673e29054837fec042211308b11b821bcdc2ed03",
+      "source_git_mode": "100644",
+      "bytes": 234
+    },
+    {
+      "source_path": "skills/fengniao-search/scripts/registry.mjs",
+      "sha256": "7fe651123583610e7f50944dd6d26709ca6d471eb1caf79fb1f12abbd50b8a24",
+      "source_git_blob_sha": "5c6e68c9f2339b2275532d6770b5d31b3e56bf43",
+      "source_git_mode": "100644",
+      "bytes": 487
+    },
+    {
+      "source_path": "skills/fengniao-search/scripts/tool.mjs",
+      "sha256": "30fb6ef8cc556fbf64b5f4d262a72b4f6281059ab0eadf98ac3731c0e86b7085",
+      "source_git_blob_sha": "3ab59dd157ca2b01d5daa94072dcf84bac1bbe07",
+      "source_git_mode": "100644",
+      "bytes": 4354
+    },
+    {
+      "source_path": "skills/fengniao-search/tools.json",
+      "sha256": "9d5b8d4ccdafd8c62ac45c6fda4ed85cecf420173c656efe054f97e7d7671b09",
+      "source_git_blob_sha": "380d112db079460db207eba9dec9094d488f2102",
+      "source_git_mode": "100644",
+      "bytes": 6839
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

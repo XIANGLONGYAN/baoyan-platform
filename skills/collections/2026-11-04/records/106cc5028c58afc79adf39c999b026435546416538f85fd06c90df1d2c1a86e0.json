@@ -1,0 +1,141 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/uncertainty-and-units/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/uncertainty-and-units/SKILL.md",
+  "source_path": "skills/uncertainty-and-units/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T15:27:50.895841+00:00",
+  "source_git_blob_sha": "28bcc333961e29f41681a7b7afdd01f402d54646",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:54:27.590074+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "uncertainty-and-units",
+  "description": "Tracks physical units and propagates measurement uncertainty in scientific calculations using pint and uncertainties. Use for unit conversion and dimensional checking, GUM uncertainty budgets, Type A and Type B evaluation, coverage factors and expanded uncertainty, Monte Carlo propagation, significant-figure and plus-minus reporting, error propagation through curve fits, CODATA constants, auditing Python code for stripped units or broken uncertainty propagation, and order-of-magnitude plausibility checks using dimensionless groups (Reynolds, Peclet, Damkohler, Knudsen, Biot, Womersley), characteristic scales such as diffusion time or Debye length, and observed magnitude ranges. Trigger on \"is this number physically reasonable\", \"sanity check these units\", \"what regime is this flow in\", or a result that looks off by orders of magnitude.",
+  "sha256": "caaafa079a4eaac6012717bcf705dec0417b5434f5dbd1af934a3a36ad375722",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/uncertainty-and-units/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/uncertainty-and-units/references/domain-conversions.md",
+      "sha256": "7ab73bbd69acbd23fac74ae9f3ad570a6f1501c1a5fd22998cfcd01c725441ca",
+      "source_git_blob_sha": "1d3919849003ffda63a2f71b64e6a36f3b82811d",
+      "source_git_mode": "100644",
+      "bytes": 10142
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/references/gum-methodology.md",
+      "sha256": "def9b0ac9ff3d2912922d121062559b22ff3ec36aed94e183eef3338b4e0430f",
+      "source_git_blob_sha": "2a6370ccc714cb9dd70976c81b2e2c46661a9721",
+      "source_git_mode": "100644",
+      "bytes": 11916
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/references/pint-recipes.md",
+      "sha256": "9fbc1bc7b12267777a0359bf252e52415e6e1683cd8c4c3a6582ddca6cd51baa",
+      "source_git_blob_sha": "5f41969393d7c3e31f68ce5f42fd0d8d8497fddd",
+      "source_git_mode": "100644",
+      "bytes": 9129
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/references/plausibility-scales.md",
+      "sha256": "b9ef8acbc0ff6948ec7dca027cd31b7d73d2157b18bcf0c8e92d60c0029e8131",
+      "source_git_blob_sha": "5ff02e59bdad42bd4e5910d05f28c6f1650b354b",
+      "source_git_mode": "100644",
+      "bytes": 11834
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/references/reporting-rules.md",
+      "sha256": "8d302b26e0792b866d3249955250e9132c09337639abb8cf36ac3f5cdaf4648e",
+      "source_git_blob_sha": "07c7c41eb0d9cc5eac59a7f736ca4e4fceb5d077",
+      "source_git_mode": "100644",
+      "bytes": 7152
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/references/review.md",
+      "sha256": "59c605f037739927495f0323246168abf9cd2bae5511b1566bb13e775bf00868",
+      "source_git_blob_sha": "a57ed46f26a5ef7a8d6130fea191aaf339c73b18",
+      "source_git_mode": "100644",
+      "bytes": 6939
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/references/uncertainties-recipes.md",
+      "sha256": "2125796d070c4b13ed007e6d8f498c69698a1ce4917ece4cdda32a887dd7c214",
+      "source_git_blob_sha": "2a76d889e48bf4fac00501381b01330fd7756432",
+      "source_git_mode": "100644",
+      "bytes": 8098
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/scripts/_common.py",
+      "sha256": "9d6b9ecabf92759a5d9f017ae3174673f827328b76cde238d07089f2d99c9323",
+      "source_git_blob_sha": "745d7050f3f3ce82c0c95fc55720673ecddc23d9",
+      "source_git_mode": "100644",
+      "bytes": 23029
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/scripts/audit_units.py",
+      "sha256": "2b891065c8b801f4a16b8dca2b73a6348c3ecf3fc88569936ded5e7f86a1e429",
+      "source_git_blob_sha": "11a6fa2c688df0071bb452a000b03701a4d99aeb",
+      "source_git_mode": "100644",
+      "bytes": 21229
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/scripts/check_plausibility.py",
+      "sha256": "f4c1bff54a483d08f794f205454ed03fa263008b26cee772bd04d417cc86384f",
+      "source_git_blob_sha": "099a94e60e82cc23a58fc602e062bbdaea0aa7b5",
+      "source_git_mode": "100644",
+      "bytes": 36733
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/scripts/convert_units.py",
+      "sha256": "89a9a0aa40a8158d2a739270115778fc1415f1a3cb207a6f17be14278872473a",
+      "source_git_blob_sha": "52643e9fc256c28a3b7cb849594fbbc89579190a",
+      "source_git_mode": "100644",
+      "bytes": 11963
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/scripts/format_result.py",
+      "sha256": "a839041c3f31a67cffda00e895bfed612cbc5748e83c41da83c17ff8f7b17302",
+      "source_git_blob_sha": "6c4057017bad85eb33d8b61d172019ce947970fd",
+      "source_git_mode": "100644",
+      "bytes": 12001
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/scripts/propagate_uncertainty.py",
+      "sha256": "6c555f3fc7095ac340d11e8dd69f29f483f309b91af4b3489cd4c5ea468ceb86",
+      "source_git_blob_sha": "0c31b26b7e753b98e3cbd33600bff8d188c34b16",
+      "source_git_mode": "100644",
+      "bytes": 28632
+    },
+    {
+      "source_path": "skills/uncertainty-and-units/scripts/uncertainty_budget.py",
+      "sha256": "162699fd5336fca43489757a1c63e81c89deb46aefb51ceb99a24682fde14b44",
+      "source_git_blob_sha": "175e9e81240b8848d5b9ab17096aa54e5f55744d",
+      "source_git_mode": "100644",
+      "bytes": 14044
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

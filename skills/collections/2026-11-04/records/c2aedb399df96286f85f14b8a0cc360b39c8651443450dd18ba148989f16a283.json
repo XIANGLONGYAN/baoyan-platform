@@ -4,7 +4,10 @@
   "source_url": "https://github.com/bighardperson/computer-science-skills-collection/blob/e9f99fd7fed597ab4bb6864a5968d29e1db4fb42/skills/ClawBrowser/SKILL.md",
   "source_path": "skills/ClawBrowser/SKILL.md",
   "source_commit": "e9f99fd7fed597ab4bb6864a5968d29e1db4fb42",
-  "retrieved_at": "2026-11-04T14:36:11.947806+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.325499+00:00",
+  "source_git_blob_sha": "728efb0ed0a32dc62b0d78d5f225992c4f71b189",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 66,
   "discovery_origins": [
     "skills.sh:initial:documents:幻灯片",
@@ -16,9 +19,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:36:11.947806+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "clawbrowser",
-  "description": "Use when the agent needs to drive a browser through the Microsoft Playwright CLI (`playwright-cli`) for navigation, form interactions, screenshots, recordings, data extraction, session management, or debugging without loading a full MCP browser. It trains the agent on the CLI commands, snapshots, and session/config habits that make Playwright CLI reliable for scripted browsing.",
+  "description": "Use when the agent needs to drive a browser through the Microsoft Playwright CLI (`playwright-cli`) for",
   "sha256": "3757adbc6451bdb48120e929031e9eb085794ac7426e3445db1c3b1f511382e8",
   "candidate_categories": [
     "information",
@@ -30,5 +39,9 @@
   "license": "NOASSERTION",
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

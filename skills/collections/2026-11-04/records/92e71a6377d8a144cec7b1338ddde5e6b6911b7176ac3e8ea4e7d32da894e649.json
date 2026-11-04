@@ -1,0 +1,74 @@
+{
+  "id": "lgili/skillex@522ee1027dd973f7a43821397a778ad7da7b5f42:skills/web-search/SKILL.md",
+  "repository": "lgili/skillex",
+  "source_url": "https://github.com/lgili/skillex/blob/522ee1027dd973f7a43821397a778ad7da7b5f42/skills/web-search/SKILL.md",
+  "source_path": "skills/web-search/SKILL.md",
+  "source_commit": "522ee1027dd973f7a43821397a778ad7da7b5f42",
+  "retrieved_at": "2026-11-04T16:38:03.867665+00:00",
+  "source_git_blob_sha": "d710eb26054cb233153e02a0f14abc46df09152c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management",
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Web Search",
+  "description": "General-purpose web search using DuckDuckGo — no API key, no registration, no payment required. Returns organic search results with titles, URLs, and snippets for any query. Activates when you say 'search the web for', 'look this up online', 'find current information about', 'search for recent news on', 'web search for', or 'find on the internet'.",
+  "sha256": "9e6ac6e3af6e294d352dbf2ea3e8b967eea2b2823e579e4911876e578fb57bff",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lgili/skillex/522ee1027dd9/skills/web-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/web-search/references/duckduckgo-api.md",
+      "sha256": "29ef58db0edcd2d3f64bac188d635a460e626392de928a08406392ffa6259189",
+      "source_git_blob_sha": "f1ee640e4c6c901c95ce1ac0b29266e8296463de",
+      "source_git_mode": "100644",
+      "bytes": 2971
+    },
+    {
+      "source_path": "skills/web-search/references/search-query-craft.md",
+      "sha256": "bbd5be7c744b379b8a53f8cbad9020ce7420d6668e7142b4a9941d4c84005610",
+      "source_git_blob_sha": "f360c8538192bae1e6095f0576c5a4feff6c4048",
+      "source_git_mode": "100644",
+      "bytes": 3201
+    },
+    {
+      "source_path": "skills/web-search/scripts/web_news_search.py",
+      "sha256": "82c4522632a4c1094301f6cb3d1c7d52984e472c20c0adce2c63d30df8dd1c28",
+      "source_git_blob_sha": "9c791843b7768ad06e2a54898da747b8028952fc",
+      "source_git_mode": "100644",
+      "bytes": 3257
+    },
+    {
+      "source_path": "skills/web-search/scripts/web_search.py",
+      "sha256": "148437ff2874d4b31714ed7c04fa608ba8676337ddcc2417b1922e7a1c237bda",
+      "source_git_blob_sha": "36f4322cb3b3805b7e70bd80aa59be84b694adc8",
+      "source_git_mode": "100644",
+      "bytes": 4471
+    },
+    {
+      "source_path": "skills/web-search/skill.json",
+      "sha256": "0de5866d85a1697f4b817659a9171d7f6068fb501ea82aa05bace96b8f187c2d",
+      "source_git_blob_sha": "f09180d90f886faa74e66f989b09a125026ddb46",
+      "source_git_mode": "100644",
+      "bytes": 987
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

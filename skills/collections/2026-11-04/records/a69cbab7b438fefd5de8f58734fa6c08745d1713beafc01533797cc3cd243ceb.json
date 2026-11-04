@@ -1,0 +1,64 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:c-level-advisor/skills/general-counsel-advisor/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/c-level-advisor/skills/general-counsel-advisor/SKILL.md",
+  "source_path": "c-level-advisor/skills/general-counsel-advisor/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:06:22.412726+00:00",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "general-counsel-advisor",
+  "description": "Legal review of contracts and term sheets (MSA, SaaS, NDA, DPA, employment), IP strategy and regulatory exposure (HIPAA, GDPR, FDA, fintech). Use whenever the user asks if a contract is risky or what to watch in a deal; not a substitute for licensed counsel.",
+  "sha256": "acbc9f4403124cae7bb97f5f43171c0a9f044056a6b32e0df5234c72fc88a4d2",
+  "candidate_categories": [
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/c-level-advisor/skills/general-counsel-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "c-level-advisor/skills/general-counsel-advisor/references/contracts_playbook.md",
+      "sha256": "11e550e9beb9b39ccd93925539d05b30af268d53eb6a2e9c297ebcb75616160f"
+    },
+    {
+      "source_path": "c-level-advisor/skills/general-counsel-advisor/references/ip_and_regulatory.md",
+      "sha256": "a0d597a8d664a7988567e4298c9179d0adb1601204360afca0a3c411e8fdfcbb"
+    },
+    {
+      "source_path": "c-level-advisor/skills/general-counsel-advisor/references/term_sheet_decoder.md",
+      "sha256": "e81217d081be863afa8d9e26968fa44d24f28f83e9533619c7c662ccf5f66ef5"
+    },
+    {
+      "source_path": "c-level-advisor/skills/general-counsel-advisor/scripts/contract_risk_scanner.py",
+      "sha256": "11fcd85501461d0499a008fbbdc19efd246cf1571d1e286ad2ade8f5b97a1ddc"
+    },
+    {
+      "source_path": "c-level-advisor/skills/general-counsel-advisor/scripts/term_sheet_analyzer.py",
+      "sha256": "ff72f10b926d100d2bc20722dc7056b0d0332373ff6221e2fcefeb958cc4f93f"
+    }
+  ],
+  "source_git_blob_sha": "3e4939402b244bc8d30c10f9f0eeb971f79041fa",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

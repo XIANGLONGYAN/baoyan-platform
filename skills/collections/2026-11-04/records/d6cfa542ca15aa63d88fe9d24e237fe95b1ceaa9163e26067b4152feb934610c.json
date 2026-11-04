@@ -1,0 +1,60 @@
+{
+  "id": "FreedomIntelligence/OpenClaw-Medical-Skills@b1f9b6e3306f8d870e23b2023057bf730090036f:skills/arxiv-search/SKILL.md",
+  "repository": "FreedomIntelligence/OpenClaw-Medical-Skills",
+  "source_url": "https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills/blob/b1f9b6e3306f8d870e23b2023057bf730090036f/skills/arxiv-search/SKILL.md",
+  "source_path": "skills/arxiv-search/SKILL.md",
+  "source_commit": "b1f9b6e3306f8d870e23b2023057bf730090036f",
+  "retrieved_at": "2026-11-04T16:01:47.250485+00:00",
+  "source_git_blob_sha": "c19b91d0ec51c6af7a3cb274196ea6aadf990777",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3092,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page4",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page5",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page6",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page7"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "arxiv-search",
+  "description": "Search arXiv physics, math, and computer science preprints using natural language queries. Powered by Valyu semantic search.",
+  "sha256": "fabb2c41856a47ab6fe234d684e22a9374d378fb105414e4331febef863de9ec",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": null,
+  "declared_skill_license": "MIT",
+  "license_evidence": "skill-frontmatter",
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/FreedomIntelligence/OpenClaw-Medical-Skills/b1f9b6e3306f/skills/arxiv-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/arxiv-search/scripts/search",
+      "sha256": "2e15cb75cff0a573c010bf575b71abf6a1802ca874510bcdb939fcb67c69d6ec",
+      "source_git_blob_sha": "a4fd2e2312c9a7b82c74a25e044d71f969a964b9",
+      "source_git_mode": "100755",
+      "bytes": 387
+    },
+    {
+      "source_path": "skills/arxiv-search/scripts/search.mjs",
+      "sha256": "437e5e70492c6577ba97867ec99755c9d33b812c16c93704ec2be7252eeabecd",
+      "source_git_blob_sha": "156bbd3dd11678dbb1cc597f106eb19fdefe5f35",
+      "source_git_mode": "100644",
+      "bytes": 3646
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

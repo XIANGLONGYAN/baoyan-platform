@@ -1,0 +1,676 @@
+{
+  "id": "skillmds/skillmd@1b0ba8642a56d8e14dc879c560158e6f3b4612df:plugins/social-media-scraping/skills/src-hunter/SKILL.md",
+  "repository": "skillmds/skillmd",
+  "source_url": "https://github.com/skillmds/skillmd/blob/1b0ba8642a56d8e14dc879c560158e6f3b4612df/plugins/social-media-scraping/skills/src-hunter/SKILL.md",
+  "source_path": "plugins/social-media-scraping/skills/src-hunter/SKILL.md",
+  "source_commit": "1b0ba8642a56d8e14dc879c560158e6f3b4612df",
+  "retrieved_at": "2026-11-04T17:23:08.449669+00:00",
+  "source_git_blob_sha": "babc89080704e27ff3c06f1c79665d015e6d8735",
+  "source_git_mode": "100644",
+  "stars_at_collection": 192,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/logic-flaws.md",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "src-hunter",
+  "description": "实战 SRC / 众测 / Bug bounty 漏洞挖掘工作流 skill。包含：5 阶段方法论（intake → recon → enum → hunt → report）、19 个攻击类 playbook（SQLi/XSS/RCE/SSRF/IDOR/CSRF/Path Traversal/File Upload/SSTI/XXE/Race/HTTP Smuggling/OAuth/JWT/SAML/GraphQL/Mobile/LLM/DoS）、305 个结构化 payload、263 个 WAF/EDR 绕过变体、2887 份 HackerOne 真实 High/Critical 已披露案例、77,000+ WooYun 案例统计、国产 OA / 中间件指纹库、银行 / 电信行业垂直 playbook。当用户提到 \"src 挖洞 / src 漏洞挖掘 / bug bounty / 众测 / hackerone / 漏洞赏金 / SRC / 任意 X 漏洞 / 渗透测试\" 或问\"如何挖某个目标 / 怎么测某个 API / 如何绕过 WAF\" 时触发。",
+  "sha256": "5625757880551c6ce40bc1a1506f7ef88fd4a9ac56d52624041c8e58ff827ef5",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/social-media-scraping/skills/src-hunter/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/skillmds/skillmd/1b0ba8642a56/plugins/social-media-scraping/skills/src-hunter/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/.claude-plugin/marketplace.json",
+      "sha256": "83044119a36c5d7369a2d56778ef73c5890e4dd0699083c696c1b8da09d6eb65",
+      "source_git_blob_sha": "023f4ff9278e8980a3516a32627bed84c55def1b",
+      "source_git_mode": "100644",
+      "bytes": 1068
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/.gitignore",
+      "sha256": "0df5a67344714a94ff6cd961b24374d5e1547e833c5d00a4e23a48cb0acaceec",
+      "source_git_blob_sha": "91039b53b7aae1e79ea295c5434aa9da953134ae",
+      "source_git_mode": "100644",
+      "bytes": 164
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/LICENSE",
+      "sha256": "5b02fedc65e661a7818e303a1e4680927ed5afa636c491b3bdf7d33f41f9f908",
+      "source_git_blob_sha": "fc4dbad9109d2fd94cc8fd630e70009d4bcd5cf4",
+      "source_git_mode": "100644",
+      "bytes": 1067
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/README.en.md",
+      "sha256": "acaffdea03855d5bb8313bb55d16019d7b8decd81f28e59b7fa08f5a5327dba6",
+      "source_git_blob_sha": "2e518c439a92fb258bab7dd8829deb600ec2257a",
+      "source_git_mode": "100644",
+      "bytes": 6292
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/README.md",
+      "sha256": "fcb508ea86de61ebc9afb2f9bb508b1531971331be52a0f04b80d0e2931566fd",
+      "source_git_blob_sha": "5c40c541c4fa779686c99c9e01f479aabafd9ca8",
+      "source_git_mode": "100644",
+      "bytes": 6373
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/dictionaries/00-index.md",
+      "sha256": "b6237b3f65ff4b43c97a7df12d5ea30f8c8f49c7429f9fbafa0f5b982fecb586",
+      "source_git_blob_sha": "50fe0056bb67b03c14ffd2312b23d09b27f10edd",
+      "source_git_mode": "100644",
+      "bytes": 2288
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/dictionaries/chinese-srcfingerprints.md",
+      "sha256": "b029599c86b9a69c93eae8cd97bb8217a95ce10267bcb273fbf48b92827e79b6",
+      "source_git_blob_sha": "562b8bdb8e86cbeddbbcffacabe38d693f12c62d",
+      "source_git_mode": "100644",
+      "bytes": 14875
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/dictionaries/default-credentials-cn.md",
+      "sha256": "65cbf20d7613944358e365152b3bc40cd8c8a0256411c9e464717ad4146e5d9f",
+      "source_git_blob_sha": "3102df931297729c6569653cefb830fd109d3d89",
+      "source_git_mode": "100644",
+      "bytes": 10137
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/industry/00-index.md",
+      "sha256": "b5df0cf51d43570e24bf69ee9ac417137134cb2144d2344cf57a1e1caeff82bd",
+      "source_git_blob_sha": "8ae6bcbe800a3cc24127ba8e11d23f78253827f1",
+      "source_git_mode": "100644",
+      "bytes": 2763
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/industry/banking-finance.md",
+      "sha256": "6a362481f7074c71c487ac436108cf58ed7564ea3ff10519154bc6cd032afbd7",
+      "source_git_blob_sha": "3e024db0105752199ae5d8eb83d90c007f9c465c",
+      "source_git_mode": "100644",
+      "bytes": 14934
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/industry/telecom-isp.md",
+      "sha256": "4142907b7d8999ecef1abd42044fa00b5bdf133c337c97cead31eb00499a733d",
+      "source_git_blob_sha": "6f9ea3038440ff248d779425ec2b8fac6b6057b1",
+      "source_git_mode": "100644",
+      "bytes": 11793
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/methodology/00-index.md",
+      "sha256": "28fbb4b5d9ac798f104ef9e4dd0366f830de59d45afa9229bed4dd59a1c6b71a",
+      "source_git_blob_sha": "4abaa11314a9cc788226056f20456af80e65d02b",
+      "source_git_mode": "100644",
+      "bytes": 2942
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/methodology/01-attack-priority.md",
+      "sha256": "a79cece936041a110da6c8fb613ffbb1f6571861c2ee70528c2fb83d8f27145f",
+      "source_git_blob_sha": "9d73a7b55c52dd2149063091a559fed29670d541",
+      "source_git_mode": "100644",
+      "bytes": 6628
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/methodology/02-bypass-toolkit.md",
+      "sha256": "195e0147d816b80fa81ccd46942e79dbda1b463c442ece03143af30f0004dc55",
+      "source_git_blob_sha": "d44f95e78a2363bbc59d4dd65973825f07a1f371",
+      "source_git_mode": "100644",
+      "bytes": 11617
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/methodology/03-evidence-discipline.md",
+      "sha256": "a132926f8529c1de23ff7bcf797a357c48b4edd515cc6067a7383e72038e767d",
+      "source_git_blob_sha": "d040fa651ccecbfa56669ba723621e30f1de8f80",
+      "source_git_mode": "100644",
+      "bytes": 7548
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/methodology/04-control-gap-hunting.md",
+      "sha256": "d6674c1c586e1352849bf7be7d1cd58fd43873f9bf6601961001918dc1acc9b8",
+      "source_git_blob_sha": "f9fecc769b3d0fa590a577a3be088373b85f34ee",
+      "source_git_mode": "100644",
+      "bytes": 9332
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/methodology/05-srctimebox-priority.md",
+      "sha256": "d305fabc822db4948280eb2e8874041acd0ad3e6b75df162768907a7db705d12",
+      "source_git_blob_sha": "40c8d779a7306fbbcb2243980c6fac6598538a26",
+      "source_git_mode": "100644",
+      "bytes": 7914
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/adcs攻击.md",
+      "sha256": "49764e95a2e121899961b1915794f9264d095343b471bca97d5317d020ed0020",
+      "source_git_blob_sha": "39c223499dd71d023a65033b6bda06f0628e148b",
+      "source_git_mode": "100644",
+      "bytes": 6300
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/exchange攻击.md",
+      "sha256": "cf4caee522f21c3ba61b32d5d6f12194238bf52b8b17ae339eb2c83adcbb626b",
+      "source_git_blob_sha": "8cb264a5e7bc1e9b9b90c2cdcd40a5776213d627",
+      "source_git_mode": "100644",
+      "bytes": 5659
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/sharepoint攻击.md",
+      "sha256": "7b70d23bb9f9513f01d168fa32a3905c064f82479c22a586f4c01693693efeeb",
+      "source_git_blob_sha": "9ba5fae6cd588a6dbffb97c2d797bed08ddf6699",
+      "source_git_mode": "100644",
+      "bytes": 2538
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/信息收集.md",
+      "sha256": "5acfd461329ca663c7ce13e21f7ba842a628baeb9ab228ed32f3087dd07c716e",
+      "source_git_blob_sha": "c51156136b3a3f7eaae24f54332ba830cfc68228",
+      "source_git_mode": "100644",
+      "bytes": 21992
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/免杀与规避.md",
+      "sha256": "2485e619ad92861fd0b5679cb7379b3080940aacac7faa370c80792d92dd970b",
+      "source_git_blob_sha": "54175af66ac126e2146110c0f6a4116b5519145c",
+      "source_git_mode": "100644",
+      "bytes": 18728
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/凭证窃取.md",
+      "sha256": "1342b24a3495cacb5a5b52cdcb651d57ca63acae27d308ced93e116957589d14",
+      "source_git_blob_sha": "e68b2591d28ad9f9d5039394a9a56a821e967f4e",
+      "source_git_mode": "100644",
+      "bytes": 34990
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/域渗透攻击.md",
+      "sha256": "d17eca3e9f70bd57f5b402b354c3fa7f0f819c45cad5172900d85ce3de9fac53",
+      "source_git_blob_sha": "69ae3782180074465d3a78df2bf0e745d69c0387",
+      "source_git_mode": "100644",
+      "bytes": 18402
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/权限提升.md",
+      "sha256": "35b9e8b08920b1bc3bdc10383d30d486da23ac32c6041bc8ee38cfad2f07bf8b",
+      "source_git_blob_sha": "272800d7d7aea50f08f74eeccb174e9d390152cb",
+      "source_git_mode": "100644",
+      "bytes": 21645
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/权限维持.md",
+      "sha256": "b7e706d1fd458c22ecda66b0a864c756c14668f6e447e4278ee93f404723309b",
+      "source_git_blob_sha": "aac47d25ee3ccd6b652f3bf868bb678ec3713746",
+      "source_git_mode": "100644",
+      "bytes": 13966
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/横向移动.md",
+      "sha256": "f5a021ef61469f424a1a7657f74cb5769040fa00fd83420d2cafdc961bb1b96a",
+      "source_git_blob_sha": "7de3fb6a31516948a97bc0ce1015be68bf12b226",
+      "source_git_mode": "100644",
+      "bytes": 21333
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/intranet/隧道代理.md",
+      "sha256": "f6d800b30cc8082bdd0229823cbd993ea52740dfeed622753fd31798537ccfa7",
+      "source_git_blob_sha": "616de867ff29ed79de7b006ee839ce6b23e56d2c",
+      "source_git_mode": "100644",
+      "bytes": 12848
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/ai安全.md",
+      "sha256": "f46fe80c1d6bad523eab76a3617513d6805f29e590945bfe32ff00b5f1c4f205",
+      "source_git_blob_sha": "1a473719c30e81613b8e4750d767ddfa7a667fec",
+      "source_git_mode": "100644",
+      "bytes": 32146
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/api安全.md",
+      "sha256": "7e6f3250a870cc70a92ac487d1dde3ffdfbe843f9ed6aaaefd1dcec5f9bc2bbd",
+      "source_git_blob_sha": "1f9e8538d0f0315ee5c85c1d6d0be2367e177d7e",
+      "source_git_mode": "100644",
+      "bytes": 46143
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/csrf跨站请求伪造.md",
+      "sha256": "902e611ac1e94675d16d9504942ded4d4ffac5e0b38c91aa64f2f6e68dcdb136",
+      "source_git_blob_sha": "fc5ce599c7efa6ae1473cd86a32aca74cf695bc1",
+      "source_git_mode": "100644",
+      "bytes": 24175
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/jwt安全.md",
+      "sha256": "ca8a4e5c96b617bf63d679aaf2173efe81c3b93e554e5f4dae69d8cf61fba93b",
+      "source_git_blob_sha": "8f3c3ffe76ead566621bbc25ced4e1c54b901409",
+      "source_git_mode": "100644",
+      "bytes": 20046
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/lfi-rfi文件包含.md",
+      "sha256": "8f3027b8f0e4f804883199186af7beb9c9e5c27fd511094ec1bbe4b00c0e9da5",
+      "source_git_blob_sha": "acdb4a5c5f17bbed175e58a27a28216ee8534e32",
+      "source_git_mode": "100644",
+      "bytes": 35915
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/rce远程代码执行.md",
+      "sha256": "3c3f90ed64fce28b1a4c1447cc06488d0f4fd79235e466a9f1a77fd07732f19a",
+      "source_git_blob_sha": "bf8e9068632429a012a20771146f2d2a6bcf84c0",
+      "source_git_mode": "100644",
+      "bytes": 38561
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/sql-nosql注入.md",
+      "sha256": "54c8bc04c2e76f4387a284b28ee6ecbeee15f4fd93a2d762af0974197dc444bd",
+      "source_git_blob_sha": "8daac69add5c5c304ee1b18b6bf872a54de139c1",
+      "source_git_mode": "100644",
+      "bytes": 63081
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/ssrf服务端请求伪造.md",
+      "sha256": "cb1d17bd8a8e7d55b64d1c6fa42c9cbf61d709f14666241d5045e97cdb793d4a",
+      "source_git_blob_sha": "34d87942ad4fd174578624197a9fa95dc16c27b3",
+      "source_git_mode": "100644",
+      "bytes": 37718
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/ssti模板注入.md",
+      "sha256": "87795a61c8b447afb6149dca45d8b4e03611a08628c3ab6544e298be550a7413",
+      "source_git_blob_sha": "a0dd0e16b91551dcd727b7110ce4fb39529a4b19",
+      "source_git_mode": "100644",
+      "bytes": 32069
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/websocket安全.md",
+      "sha256": "d09ac8509f7860073fe077090024a6d48341a1b4db56050df428f8902beede48",
+      "source_git_blob_sha": "a6fb67d86364f308bd55e4ff7059322c8c488f1b",
+      "source_git_mode": "100644",
+      "bytes": 20566
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/xss跨站脚本.md",
+      "sha256": "2e1ec33087f87e6f953be9cd4e349e7dd04c4f519bce5fa6edf028bf50db79e2",
+      "source_git_blob_sha": "b5b1d98789c08daec792c6240c4b3e987d86676f",
+      "source_git_mode": "100644",
+      "bytes": 44495
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/xxe实体注入.md",
+      "sha256": "15033e2cfc27f9e13e519bd919b887cc942b6ad306794ccf5f3409786aba9163",
+      "source_git_blob_sha": "01ee14b96819a807eaa5be2d1c0fd5427b0baa9b",
+      "source_git_mode": "100644",
+      "bytes": 24876
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/业务逻辑漏洞.md",
+      "sha256": "4979c6c25cfc88ce0a1f742a275d852a1c7231a922a67018a99be2d6fca423db",
+      "source_git_blob_sha": "37f7d360eac44462aedce180d921e22856ac46cc",
+      "source_git_mode": "100644",
+      "bytes": 25356
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/云安全漏洞.md",
+      "sha256": "06227cb4d026e2c2df16d2bb010349180cc69e2f68f9646edacdc935b18a8723",
+      "source_git_blob_sha": "616c9d7e6ba96bc1676d3bca432cfe6ec239d51a",
+      "source_git_mode": "100644",
+      "bytes": 26941
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/供应链攻击.md",
+      "sha256": "f7acc4df83c0b406475c343df09324834dcbeb86589269b1d4517275f7fd3dc6",
+      "source_git_blob_sha": "81f74b187a1b9aa8a3d19771d3efe0d4ed9ef7ef",
+      "source_git_mode": "100644",
+      "bytes": 17846
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/原型链污染.md",
+      "sha256": "8d74c1d9dbb503deb2af11a4eec5f55083ff35e51c2eec1a7d8d32e276fc4631",
+      "source_git_blob_sha": "898c47133668a35b6c4bedfd81c1ff18e0b7b952",
+      "source_git_mode": "100644",
+      "bytes": 19091
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/开放重定向.md",
+      "sha256": "da3ba98d03006743f88d94aef8abb630b2f2049937c1ce9ce2a1413ec1680453",
+      "source_git_blob_sha": "d3781de51e2888b0c0933437800ddadd1f07b6d4",
+      "source_git_mode": "100644",
+      "bytes": 13962
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/文件漏洞.md",
+      "sha256": "e587f4bfc2bf8afdbabab36161713e0456823be553949fbcadc1c43fbebc91e0",
+      "source_git_blob_sha": "8535b2d6e0d28136a0c277904029a8638312c0fb",
+      "source_git_mode": "100644",
+      "bytes": 47962
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/框架漏洞.md",
+      "sha256": "27c4743dc671f2ae9441d87f809a64f8978cfdaeeaa940f632c23937160f1c3c",
+      "source_git_blob_sha": "b72001015309d3ff869edbdf441245616169d570",
+      "source_git_mode": "100644",
+      "bytes": 68771
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/点击劫持.md",
+      "sha256": "449736c9a519b0949861d2be912192875f0afc9a350bbe5e8fa041e7619ea862",
+      "source_git_blob_sha": "87564fa6f6980a8b85de991985e3a807cefc3beb",
+      "source_git_mode": "100644",
+      "bytes": 14007
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/缓存与cdn安全.md",
+      "sha256": "e6bf45fb9851dfcaba9aa8417cbabddf0f771aeee265c38a8de96a409303b67c",
+      "source_git_blob_sha": "6f09fccfb60a38714b561c77cd1bc769ceed2b2f",
+      "source_git_mode": "100644",
+      "bytes": 17318
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/认证漏洞.md",
+      "sha256": "b7f77de2c38ee4d1b376351a5d8373f76aca74dcafa16c3a6b3c4ccad460b0c4",
+      "source_git_blob_sha": "2bb73bea0623578775fca8effe8d1226d9440832",
+      "source_git_mode": "100644",
+      "bytes": 65060
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/by-category/web/请求走私.md",
+      "sha256": "ef44b0f7fdb1489b5cbf3c9f62e9fed4b5cd8da177181e6466e810d86df315ee",
+      "source_git_blob_sha": "6c09e196d7a882556f9b787036bb36b6fa84a068",
+      "source_git_mode": "100644",
+      "bytes": 22515
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/index.md",
+      "sha256": "f783daa4aed80f5dc35b4d93de537a6aab91599e2d2e00dd3faad6eb46d8671b",
+      "source_git_blob_sha": "5c7b6861d4d7e2ade9dbb960b8876e8867fba9bc",
+      "source_git_mode": "100644",
+      "bytes": 4847
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/raw/navigation.json",
+      "sha256": "ffcb11d359554d2e8dd6f35d5121cf52ef4d26f0484fb9d5f30ff1058cd63971",
+      "source_git_blob_sha": "6acfd653dd421a64a52bc4d0a85def68f24e114f",
+      "source_git_mode": "100644",
+      "bytes": 156130
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/raw/tools.json",
+      "sha256": "4cec9f217c270c13aa341ab73d4a74b63ba685bb8a5437c7e6533663d55041e0",
+      "source_git_blob_sha": "9d3065d7a61c8aa3f5e56036a5e2128a16514c22",
+      "source_git_mode": "100644",
+      "bytes": 173565
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/raw/web.json",
+      "sha256": "25c5dcb30505f7ff7417d6bee274419fc8730855f33af1c35a89118c02d8de21",
+      "source_git_blob_sha": "bf8eff75dd138e3ecdb935bdceb91b34eabd42d1",
+      "source_git_mode": "100644",
+      "bytes": 1147930
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/web渗透.md",
+      "sha256": "39a2bbbfca07402744b4fa5ccb68ee925bc3e7bbe805dadedc09b17bac454489",
+      "source_git_blob_sha": "e642beb57c9fddb4fc49e644a4c2334b301ea80f",
+      "source_git_mode": "100644",
+      "bytes": 12908
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/windows渗透.md",
+      "sha256": "6bebbdfb5877ff550d2786f276ce8de29bc1bfef8c0a017d25bb3b193193e8a9",
+      "source_git_blob_sha": "6c2512bae0408f9d2363129568b7e866917f99e7",
+      "source_git_mode": "100644",
+      "bytes": 2084
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/信息收集.md",
+      "sha256": "c038c60912649e4a71e76f34168e744bcfe7ba50fc72f0475dc66afc3775bfaf",
+      "source_git_blob_sha": "bf6123942134dd4d7cae7eac1e96cabd64de009c",
+      "source_git_mode": "100644",
+      "bytes": 15474
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/内网渗透.md",
+      "sha256": "91b16a15984e7595ac1ae0281d7061638f54b2f272341f9041bc182832d88369",
+      "source_git_blob_sha": "31d8099103b3b817f42bea3d4d5b265988885498",
+      "source_git_mode": "100644",
+      "bytes": 15296
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/凭证窃取.md",
+      "sha256": "e9b7796010790258e403e3f034918dcfd67fa86e83843b56c0f69b668d2f402d",
+      "source_git_blob_sha": "68e79eb174098e02efe27dcb4d7e85d165576410",
+      "source_git_mode": "100644",
+      "bytes": 2757
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/域渗透.md",
+      "sha256": "8da38326c4a4cfc5d451141ec68242e067199366010e135101caaf65f6ce461d",
+      "source_git_blob_sha": "e3ebaeb24e53c5597b27e7450ea409b616a7d568",
+      "source_git_mode": "100644",
+      "bytes": 883
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/密码攻击.md",
+      "sha256": "d2586e92d896fcd39fb70f4c317b643bbcccc9243d485094481dfbc9e7ab9cd3",
+      "source_git_blob_sha": "d8b03ee5bb1eb151fb4ece02ad756427e39218be",
+      "source_git_mode": "100644",
+      "bytes": 9355
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/权限提升.md",
+      "sha256": "758c0337ef26cb7df26f16023b29c6c54498e5a36cbf190a3d9fdf3a06cb724e",
+      "source_git_blob_sha": "41fa2eca4901480241ccb23850eff79e36efafa3",
+      "source_git_mode": "100644",
+      "bytes": 2148
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/漏洞利用.md",
+      "sha256": "f5e490d5f35ce24a68f284e2cb4db3fee75dffb9b39d4ee6d3ba368f43706ae5",
+      "source_git_blob_sha": "28032ab4fcbddf74b5a387397b5ed29bdd6fe332",
+      "source_git_mode": "100644",
+      "bytes": 9572
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/系统命令.md",
+      "sha256": "5da09ab4d320b19fc3c7f2137753ceb7791b81f70f7e391313ddbb644bc86b27",
+      "source_git_blob_sha": "980a1d421802a951432c4a9e4511fe3c7f1f24a6",
+      "source_git_mode": "100644",
+      "bytes": 7906
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/红队工具.md",
+      "sha256": "d50bc7bbaf879cdad7f96619e1c178b2dab3f4af0cc42b77afb4d05dadc2c07e",
+      "source_git_blob_sha": "6bc428cd78e966d2754548d59a968aac33d210cd",
+      "source_git_mode": "100644",
+      "bytes": 799
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/编码解码.md",
+      "sha256": "b9da8bd5126c5f681ad7aaa7446b826c5405dfb15fe0a464a4985ae534e05ed1",
+      "source_git_blob_sha": "fba677b01212d4e67a9c5b0f00ec4859e064cbd9",
+      "source_git_mode": "100644",
+      "bytes": 4673
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/tools/隧道代理.md",
+      "sha256": "cf2842df7b97c820a513c27f5cb7f2b99c2376b376364cd4398ca699f586101d",
+      "source_git_blob_sha": "1d17c92c2c73c3ea99613fde7543d1eac043fee0",
+      "source_git_mode": "100644",
+      "bytes": 1122
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/payloader/waf-bypass.md",
+      "sha256": "0273517455962bb9908264f82e4708b31d541c91c2ec715e8032d6c1376728b5",
+      "source_git_blob_sha": "fdaebd8b5b262ac05c233b7edb1b4d32e8f47fbd",
+      "source_git_mode": "100644",
+      "bytes": 173699
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/00-index.md",
+      "sha256": "7dff850138018018b112518a447a089d75e2eb7a37c08c94680a78b7eb76afed",
+      "source_git_blob_sha": "eb4bcd41b8a6c8bc3296f2957201d6a95e69e768",
+      "source_git_mode": "100644",
+      "bytes": 2733
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/api-rest.md",
+      "sha256": "559270ce29945cb1b3c536291c3a7e8936d2e3483e0728b1349ad33fbb21916d",
+      "source_git_blob_sha": "291888e1ee46945b862aad513f3103f42ad11eab",
+      "source_git_mode": "100644",
+      "bytes": 46247
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/arbitrary-x-authz.md",
+      "sha256": "acbb62c6c1d993f1a628d88deb04c11dc384127aed6f190043f3bc0f9aacdfab",
+      "source_git_blob_sha": "fb92d46461924176e65166f256cb601d0b6d8860",
+      "source_git_mode": "100644",
+      "bytes": 20645
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/dos.md",
+      "sha256": "5d9b54c6d753055fd203ccc502df3b78b204455da0bc232f955ae84203f9e664",
+      "source_git_blob_sha": "b6cc4f230d93efdc36dc1fed41bc4be7ec752ced",
+      "source_git_mode": "100644",
+      "bytes": 29261
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/file-upload.md",
+      "sha256": "babfafeacae9c1ac38ae81053a7654ed136941d34313750fc2b5e94f50cb9c62",
+      "source_git_blob_sha": "2d79968e82ea2b9281f776e60a34718ef81a2bf8",
+      "source_git_mode": "100644",
+      "bytes": 45395
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/graphql.md",
+      "sha256": "7a7dab374f1c308ae2246de7e7f126c7dfb03a4aea1ba5e3ab57b9712d367b0d",
+      "source_git_blob_sha": "5198f977383c8dc94dbb9d00197ceaab8bafdb13",
+      "source_git_mode": "100644",
+      "bytes": 5579
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/http-smuggling.md",
+      "sha256": "bae967f59d22ccb06f2d0094961b48b0d7258e05010fc051c76ac0f301ec745e",
+      "source_git_blob_sha": "b9b828089fefbd046ca587e39d8fc5903253a97a",
+      "source_git_mode": "100644",
+      "bytes": 21696
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/info-disclosure.md",
+      "sha256": "357adaaf6a090473ac21a971fbb76f976a915e6a3c6925303a79ce1b39c984ad",
+      "source_git_blob_sha": "6c3413b5c02e472a749fcc6a433508c17c8dbc3a",
+      "source_git_mode": "100644",
+      "bytes": 16309
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/intranet-postexp.md",
+      "sha256": "73d9532614a19f9a76d2087dca92cd67731bc8788779c0588c3a727b57ef4931",
+      "source_git_blob_sha": "d66d669e96c011110869bec6d0aef52b355d140b",
+      "source_git_mode": "100644",
+      "bytes": 110128
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/llm-prompt-injection.md",
+      "sha256": "063082cfa2c8195eb545486a82eb8a100b4a236fa2fb81f11e60af192384e617",
+      "source_git_blob_sha": "0b510d6d84757ec941781a7cd41fa6344c4e1ba4",
+      "source_git_mode": "100644",
+      "bytes": 56473
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/mobile.md",
+      "sha256": "a56cd6ecd0472f0c1689c299f21ae056ae0c27a32b6cbde0a854f2e45ac3588e",
+      "source_git_blob_sha": "ea1e1fec86c878b40efda3601d7f3efc7841997c",
+      "source_git_mode": "100644",
+      "bytes": 13868
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/oauth-saml-jwt.md",
+      "sha256": "74f0f1b756d3cb414af042a13a93969851c1e6acd5ce821d36f84bfd043a5cdd",
+      "source_git_blob_sha": "33b98eff4479656379d69d54a4da2498597b1ba2",
+      "source_git_mode": "100644",
+      "bytes": 79055
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/path-traversal.md",
+      "sha256": "f98da7c3f908dc4320193b728319bbd59528b87899ab785400d70378660e72e0",
+      "source_git_blob_sha": "a53626c9badb7d60a8b259bd3a619222c708cdd7",
+      "source_git_mode": "100644",
+      "bytes": 32685
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/race-conditions.md",
+      "sha256": "7436049e4d5b106a7a8c176bfc0619f1a447764b99d5bc73b021a254dbf63988",
+      "source_git_blob_sha": "35a7825b8fd11a151654d076ab886cc8719a3067",
+      "source_git_mode": "100644",
+      "bytes": 7308
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/rce.md",
+      "sha256": "7d096c7ad9567e3485bf1720fd7ad17a9a53096a8970de4fdb8d8000df09ed8a",
+      "source_git_blob_sha": "c87f53e67ba89091c5edd7055dd5af7e77f0796e",
+      "source_git_mode": "100644",
+      "bytes": 123372
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/sqli.md",
+      "sha256": "ce3de87afb9969dc0db0891e03a305c2d3e6ac7bd3ce5a75db1f676de6bdf8dd",
+      "source_git_blob_sha": "d13ceaae9375f4419f1fd88f9d388d5dc28b2ccd",
+      "source_git_mode": "100644",
+      "bytes": 45461
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/ssrf-cache-host.md",
+      "sha256": "e8db89cf04375decd7c108b96a83e99aca488b92e336d82ec1c676c6eec50f03",
+      "source_git_blob_sha": "53bc1bd1488e0183b9802cac118e70c1c75efc4c",
+      "source_git_mode": "100644",
+      "bytes": 63015
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/unauth-access.md",
+      "sha256": "bb5b99cdbb790a1aa4f3fd5f2105c91f69b6c88c9629e037a554113716325069",
+      "source_git_blob_sha": "9793d466a0b1cb8a883cf8ea206ccee05216cae7",
+      "source_git_mode": "100644",
+      "bytes": 14277
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/playbooks/xss.md",
+      "sha256": "c1ed31e52c5354225efbce0d0a04d2882f78c8d3780c3a70a57759d3db5d9352",
+      "source_git_blob_sha": "3bf2b8ce572fc8a5d7d5e9034667429da24d9c03",
+      "source_git_mode": "100644",
+      "bytes": 30690
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/templates/report-submission.md",
+      "sha256": "c8d5e2e23f326afc23d4bebe59ec8f37df2f07c24178beac8a432f184c340a4f",
+      "source_git_blob_sha": "d181cbb47ca9f7073262af43776c0f6f2ec780c3",
+      "source_git_mode": "100644",
+      "bytes": 9822
+    },
+    {
+      "source_path": "plugins/social-media-scraping/skills/src-hunter/references/tools/mcp-jshook.md",
+      "sha256": "7d4e9a5b263456c74a93352ae5a358d7e3b2069c6a2a77ba06c3cc65c3a03196",
+      "source_git_blob_sha": "7c69b4e670b6ad332ff4913569aaa73a8457a2f4",
+      "source_git_mode": "100644",
+      "bytes": 16085
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

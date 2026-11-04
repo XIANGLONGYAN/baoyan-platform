@@ -1,0 +1,290 @@
+{
+  "id": "DeepJH/doubao-skill-and-info@87972f6865c21e891b4ac1f2771c3304de7d0432:skills/lark-sheets/SKILL.md",
+  "repository": "DeepJH/doubao-skill-and-info",
+  "source_url": "https://github.com/DeepJH/doubao-skill-and-info/blob/87972f6865c21e891b4ac1f2771c3304de7d0432/skills/lark-sheets/SKILL.md",
+  "source_path": "skills/lark-sheets/SKILL.md",
+  "source_commit": "87972f6865c21e891b4ac1f2771c3304de7d0432",
+  "retrieved_at": "2026-11-04T16:32:02.724467+00:00",
+  "source_git_blob_sha": "d6c271b9d3a78c2bff079cbf0f072b0898bf5c18",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 7,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-sheets",
+  "description": "表格全场景处理：本地 Excel/CSV 与在线表格（飞书、doubao.com 的 /sheets/ 链接）的创建、读写、分析、计算、建模、语义处理、可视化与美化。**只要用户输入包含表格类附件——上传 .xlsx/.xls/.csv 文件，或给出 feishu/doubao.com 的 /sheets/ 链接或 token——必须加载本技能。** 此外，用户口述数据要整理成表，或要求计算/统计/建模/预测/透视/可视化/美化/公式等任何表格操作时，也加载本技能。一切与 Excel/表格相关的任务都必须加载。本技能不负责获取外部信息，如需补充数据须先通过其他途径获得。",
+  "sha256": "40a4d352e25a02812a9449903f0b2933c86e952b005692307f710aeae286cae2",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/DeepJH/doubao-skill-and-info/87972f6865c2/skills/lark-sheets/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lark-sheets/references/guide-semantic-analysis.md",
+      "sha256": "eb1a372ee3f0d5cf185b8b2cdd8f4ed8359787bcff437775fe7d07f39dc64d55",
+      "source_git_blob_sha": "d16b9e032379e5ed4ecf2865abf4b5400ad6f4ea",
+      "source_git_mode": "100644",
+      "bytes": 5567
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-batch-update.md",
+      "sha256": "9fb533959337409b65a9b67b882aa78ad3c00dc73f0fcf2b3047438cc9536811",
+      "source_git_blob_sha": "9ebfc61ee35db15f897ff8add4faf2c4c64a6f4d",
+      "source_git_mode": "100644",
+      "bytes": 16225
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-changeset.md",
+      "sha256": "c41ab4482f6fd31d6542cbfcdd97f11253b4369873170b1341328c31dcc5b902",
+      "source_git_blob_sha": "6aec848f7a0386cc954486f54e6378849825c59c",
+      "source_git_mode": "100644",
+      "bytes": 5245
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-chart.md",
+      "sha256": "8f0ebde5c401ac32694aa97d134fa76990bbb3326dccef0eedab82275f8b13de",
+      "source_git_blob_sha": "978e7ed6eca69769922df80192aab2c7bd2ac190",
+      "source_git_mode": "100644",
+      "bytes": 21557
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-conditional-format.md",
+      "sha256": "30e7324f42d2d7c5ef55f62b2de5b6f10c123250025846479ada6c85b905e7c6",
+      "source_git_blob_sha": "811070bce8b72a3e1ba967692195dc19b8ddd2e5",
+      "source_git_mode": "100644",
+      "bytes": 11360
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-filter-view.md",
+      "sha256": "e3b55090fc928d068a3d76508696a2a4320a9e98a4f680628d249db1b4ddc129",
+      "source_git_blob_sha": "ee8d1c2dadb8baf62c43032566d1d199e3446e51",
+      "source_git_mode": "100644",
+      "bytes": 8390
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-filter.md",
+      "sha256": "39055e36c65d93ddf015c31d9c032859f71e28ca8fb86b4c92e2560563f361bd",
+      "source_git_blob_sha": "03f2f0b626a796c51366292aafc406ae735ee6f9",
+      "source_git_mode": "100644",
+      "bytes": 7387
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-float-image.md",
+      "sha256": "f977ac0127bd764d1ecde08f4dae585fb3301a016350415b0902443c08cb31e0",
+      "source_git_blob_sha": "298a86791212c10d4864a330bc4c959b516e9c08",
+      "source_git_mode": "100644",
+      "bytes": 11776
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-formula-translation.md",
+      "sha256": "4ed86894392540c9b990904187942a949091230bf5eb1beada499430d6d269c0",
+      "source_git_blob_sha": "deb4db6e084aa4a0d9a7c3ca1e269c744f46aa64",
+      "source_git_mode": "100644",
+      "bytes": 14877
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-formula-verify.md",
+      "sha256": "6d68e9b84eda4867648ff832af033b254ca7df108c4418ec8598885c8e9b6043",
+      "source_git_blob_sha": "337889b96c2e2fb023631755d6e64575e075ac2c",
+      "source_git_mode": "100644",
+      "bytes": 5988
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-history.md",
+      "sha256": "61a8f3611ceae8752cadf61b3467e4c8c6ec58c9114851022ba5a124bb56d35d",
+      "source_git_blob_sha": "0f6f12938f5fb832c0f09d033017aa7ab2d8cdf2",
+      "source_git_mode": "100644",
+      "bytes": 5251
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-pivot-table.md",
+      "sha256": "c62d180def8332f9fb29b13fb43f2c6e7e68dd116cce2179f987c67f5f7d386a",
+      "source_git_blob_sha": "4fe1696d18f5995f1065052a98ef2fcfa7b3bddb",
+      "source_git_mode": "100644",
+      "bytes": 15072
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-range-operations.md",
+      "sha256": "ab1e6bfff2f62f670aa76de775265bfc74f24c7e6a7fe8f7f8bf81573d5941c0",
+      "source_git_blob_sha": "aa154b517d3e654dcd55042e6d9ba6cdfeb1a24f",
+      "source_git_mode": "100644",
+      "bytes": 20954
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-read-data.md",
+      "sha256": "904c056fc84535c95579246ad45bbd39f8b494dd427dd920ab9ad466bc25d097",
+      "source_git_blob_sha": "206dac9584e621567aef11a4a5aecbf27a6ac769",
+      "source_git_mode": "100644",
+      "bytes": 31431
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-search-replace.md",
+      "sha256": "04982583c4c05b5ebb041d7ff6e9072a18d7db67d457c734cd263aaeca486ab0",
+      "source_git_blob_sha": "82dffeeb1dc26ab413d36e5f4c82c7220c96f034",
+      "source_git_mode": "100644",
+      "bytes": 5465
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-sheet-structure.md",
+      "sha256": "36c3b9854dc0175a9ff4a1ad21c4aae79f1d2cd0d2828629d6ffaf125da56144",
+      "source_git_blob_sha": "7cf48d0c5da67e1121dff0b1294ef07dd6a0f4f2",
+      "source_git_mode": "100644",
+      "bytes": 11999
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-sparkline.md",
+      "sha256": "0f1627da1a08670671a160bc82e05d0485a2623244dba575583bd14fcdb1866e",
+      "source_git_blob_sha": "9d33de1784a7014a4ea026ddf09c8d1db9016e0f",
+      "source_git_mode": "100644",
+      "bytes": 7552
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-visual-standards.md",
+      "sha256": "059a657c4987f28183f5c5570a05bf4c11b3a6225dac1f69ff534bde0b6d4f78",
+      "source_git_blob_sha": "6a0d043992ae700838ec2e07b4f2b0375825ed1a",
+      "source_git_mode": "100644",
+      "bytes": 18036
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-workbook.md",
+      "sha256": "ddd233617c434010dafa9d002f4f775e703dd80b81d791bfe90b7e8b7b12398e",
+      "source_git_blob_sha": "b15323273913a8aebbf83732cd4f74f7edc4d2f5",
+      "source_git_mode": "100644",
+      "bytes": 26807
+    },
+    {
+      "source_path": "skills/lark-sheets/references/lark-sheets-write-cells.md",
+      "sha256": "85eaa9cc9c91c814617d2678f0147221e7fc0d149ae632014f40fa386b192e92",
+      "source_git_blob_sha": "095cbf987514cd3dec20a1aa0053671fc84955bd",
+      "source_git_mode": "100644",
+      "bytes": 56976
+    },
+    {
+      "source_path": "skills/lark-sheets/references/ref-excel-visual-standards.md",
+      "sha256": "3aef8373a913d72b82d433c3b47659aa1ceb52c30d21bbc233be339e0ebab368",
+      "source_git_blob_sha": "f2e262fb024b33dab3c87a57a9ee46e4ebf9c1e5",
+      "source_git_mode": "100644",
+      "bytes": 16034
+    },
+    {
+      "source_path": "skills/lark-sheets/references/ref-financial-modeling-standards.md",
+      "sha256": "e49147c1c29a47bceb790a6701a0dd06dd0abb42ceb3a2b231a49f69490c9dab",
+      "source_git_blob_sha": "807f9860c12dbb3a31cfe7f4c615973ef8739763",
+      "source_git_mode": "100644",
+      "bytes": 28909
+    },
+    {
+      "source_path": "skills/lark-sheets/references/ref-xlsx-workflow.md",
+      "sha256": "f38ca2dd7716f02179c99f1930383ccf702f2c153f8a1b612268b03cd8af2567",
+      "source_git_blob_sha": "11d88c3cb7154709080b676dd4b3436d0a579ff3",
+      "source_git_mode": "100644",
+      "bytes": 17635
+    },
+    {
+      "source_path": "skills/lark-sheets/references/template-report.md",
+      "sha256": "cb98f24b106dc373d6ac0660905b7c7b66c9f19f86587adb0fd0199e931a333f",
+      "source_git_blob_sha": "687b0c26cc953831f153b634b3f536cb91204c78",
+      "source_git_mode": "100644",
+      "bytes": 10910
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/_excel_utils.py",
+      "sha256": "7ce884781f5c6a6a51705811e44312a267ae706582f34bac3e41da32d2e1fd2b",
+      "source_git_blob_sha": "963f14240e38a216d5711e68a3fb36a9d57710fc",
+      "source_git_mode": "100644",
+      "bytes": 1887
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/format_range.py",
+      "sha256": "e9ed6718d9c4c93164f56d55e9a4d2913976a44d9894e7c047e88b72a61e9e9b",
+      "source_git_blob_sha": "49aa713e83cc34bd2a16c339cd439e33ad53a256",
+      "source_git_mode": "100644",
+      "bytes": 8408
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/formula_verify.py",
+      "sha256": "2a2bd8dcfdf6178c20e0bb91ec80695aa7801f0ed4af254dff021f79d61f363c",
+      "source_git_blob_sha": "9adda317597240e7240299b4cb48973f3feee78a",
+      "source_git_mode": "100644",
+      "bytes": 6767
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/inspect_workbook.py",
+      "sha256": "7f8ebb1a2f832fbba0f5b114e60d1edb00aa3e0a017573ebdb071b65ea760a2f",
+      "source_git_blob_sha": "17f33920a1e55a0151d9a371ab50fa7bfbb9702b",
+      "source_git_mode": "100644",
+      "bytes": 8836
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/lark_detect_subtables.py",
+      "sha256": "9836f9db40364c625fe642df6ca098698d7121c01dc216fac90eaf4fc4211ea2",
+      "source_git_blob_sha": "6a4ef83396ffb67958ba1427e04ce4c4fb50ef78",
+      "source_git_mode": "100644",
+      "bytes": 19889
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/lark_inspect_workbook.py",
+      "sha256": "bd3fdccdad725cfe7d367a4042e53fdc19d87994c38c08860913d8085924e89e",
+      "source_git_blob_sha": "8ecd6279214525d73416689664f2fdfed662f321",
+      "source_git_mode": "100644",
+      "bytes": 6051
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/lark_profile_table.py",
+      "sha256": "6d561a48f859d6f62c8fd0620a381a4f1ca48365e91ae5ea710f400b2965e29f",
+      "source_git_blob_sha": "8bbf327b9526749ca9bdb8dae1d637da2438b2ae",
+      "source_git_mode": "100644",
+      "bytes": 18829
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/lark_sheet_range.py",
+      "sha256": "b1defedcb419d53308c690b7672744f108c22079a2fc939964a68a0a31754db6",
+      "source_git_blob_sha": "54d659a44b2600b069a21e4388a6df0bdd89f022",
+      "source_git_mode": "100644",
+      "bytes": 5364
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/lark_sheet_read_cli.py",
+      "sha256": "4f7ee61c6226a14222e47d7fe8102540dbcdf1b39aa596cdb0617c9c3ebfb413",
+      "source_git_blob_sha": "6ba27f39c7808d9c72636c48d3341e73b7558243",
+      "source_git_mode": "100644",
+      "bytes": 5684
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/lo_runtime.py",
+      "sha256": "05e61761dd98d2b7983370b664ff5138fdc24c1ad40e33aec9d1defd19ffa267",
+      "source_git_blob_sha": "204bfcf14cc33d793688beba3b9462f510490a8d",
+      "source_git_mode": "100644",
+      "bytes": 4245
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/preview_excel_rows.py",
+      "sha256": "7a3078df06aea15a15da2047b34e014ad8ef719b5f95b10d86f1e67b9879cfed",
+      "source_git_blob_sha": "f2f3fe2535b9d6ed6c03a0a69c93d467925b2496",
+      "source_git_mode": "100644",
+      "bytes": 3253
+    },
+    {
+      "source_path": "skills/lark-sheets/scripts/sheets_df.py",
+      "sha256": "6326edadb289ae76f693b340bd5f0e2d5151bd5127a63e48d09b12aadfef258d",
+      "source_git_blob_sha": "8e6fc89ca7eaa03b92bf4c47e1c580398dfa6b96",
+      "source_git_mode": "100644",
+      "bytes": 1102
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

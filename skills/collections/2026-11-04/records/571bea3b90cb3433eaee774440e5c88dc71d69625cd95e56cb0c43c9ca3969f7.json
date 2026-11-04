@@ -1,0 +1,108 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:engineering/agent-regression-evals/skills/agent-regression-evals/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/engineering/agent-regression-evals/skills/agent-regression-evals/SKILL.md",
+  "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:39:29.255728+00:00",
+  "source_git_blob_sha": "1da147fb98b18260446a8fd2bf97fbe0b61a26f7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "agent-regression-evals",
+  "description": "Use before shipping any agent, prompt, model or tool change, or when a pass-rate drop needs a verdict. Runs repeated trials, gates candidate vs baseline with paired statistics in regression_gate.py, checks tool-call trajectories and finds flaky cases.",
+  "sha256": "41347b539362c4c0cc65c97d0831b3a62862ef7926ede880b7c366cdb72584a8",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/engineering/agent-regression-evals/skills/agent-regression-evals/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/assets/ci_eval_gate.example.yml",
+      "sha256": "cd6e6d69563a652169917659d1eae5f2dac49ce2b632e028bb10d993b690bd41",
+      "source_git_blob_sha": "8d515842f19487b12b242fbea6f2421ec40c5abc",
+      "source_git_mode": "100644",
+      "bytes": 1707
+    },
+    {
+      "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/assets/eval_case_spec.example.json",
+      "sha256": "39e425f038f98b191fe221cd1f0e180c6ada05017a4eb3dffcf6b82f5ecb5ea4",
+      "source_git_blob_sha": "ba81dc9c717c6baf73a4cf2d3e31e61686b02b79",
+      "source_git_mode": "100644",
+      "bytes": 669
+    },
+    {
+      "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/assets/sample_baseline.jsonl",
+      "sha256": "f824020f7a67bf6b484045c98721a61a520b9b22498a67e26c2f65b9697bd400",
+      "source_git_blob_sha": "7be66709682e4e10c3632651f3d6f60fe18eaf61",
+      "source_git_mode": "100644",
+      "bytes": 3774
+    },
+    {
+      "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/assets/sample_candidate.jsonl",
+      "sha256": "9cd6dd87bac0eb6c20a5ec5c733330c9e97aa947454c567710fb5e5160de75b7",
+      "source_git_blob_sha": "4c82a3b5912c271aebb2b68a7e1927624b4cef0b",
+      "source_git_mode": "100644",
+      "bytes": 3819
+    },
+    {
+      "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/references/eval_statistics.md",
+      "sha256": "063bb8cc134e67cc387706355b53683a1f3d7c3aa5a3a56568e34b78bf515609",
+      "source_git_blob_sha": "3ab32e22232a3fa7876f510eb04547a0310e79ee",
+      "source_git_mode": "100644",
+      "bytes": 4964
+    },
+    {
+      "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/references/flaky_cases_and_quarantine.md",
+      "sha256": "e91b2072524e5fea3b4cf1ee40d904c7b9254f2b65581ef915457c819ad1a909",
+      "source_git_blob_sha": "30881f07a5165776c316013e92ccc4593bc95a0b",
+      "source_git_mode": "100644",
+      "bytes": 4935
+    },
+    {
+      "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/references/trajectory_grading.md",
+      "sha256": "760e13a7228e8a1a456d9629b540b3a23cc44e4a36c73347c63eb82b8b2ea125",
+      "source_git_blob_sha": "a0d1d41a0106e55f836267567679a6972951d8b2",
+      "source_git_mode": "100644",
+      "bytes": 4249
+    },
+    {
+      "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/scripts/flake_detector.py",
+      "sha256": "05b1df7d65c694e78d94a3c54d5ae72ba1bb16e449e5548b2bf09bd9dd782e12",
+      "source_git_blob_sha": "d0ce04ee953c6c4e9a82ea116d0d8be962ec0f0b",
+      "source_git_mode": "100644",
+      "bytes": 10005
+    },
+    {
+      "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/scripts/regression_gate.py",
+      "sha256": "feed9889f86ea8ef71f1190c000f5cb86493e9de5ccf3b354aaafed8e4f51b3c",
+      "source_git_blob_sha": "4a4f285d3d800e2a6008a79d3672e87f4fa8d550",
+      "source_git_mode": "100644",
+      "bytes": 12451
+    },
+    {
+      "source_path": "engineering/agent-regression-evals/skills/agent-regression-evals/scripts/trajectory_checker.py",
+      "sha256": "98d93af5381752553c9a69d0a800ea4a828c8048b4778ec5a5f649e4903947fc",
+      "source_git_blob_sha": "14d8da8aabb62261a550deb9e13d388e2d42ea10",
+      "source_git_mode": "100644",
+      "bytes": 10854
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

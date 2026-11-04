@@ -1,0 +1,69 @@
+{
+  "id": "pedrohcgs/claude-code-my-workflow@ae726177e23426b665e0a1eef5fb5bd83bd5b831:.claude/skills/promote-memory/SKILL.md",
+  "repository": "pedrohcgs/claude-code-my-workflow",
+  "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow/blob/ae726177e23426b665e0a1eef5fb5bd83bd5b831/.claude/skills/promote-memory/SKILL.md",
+  "source_path": ".claude/skills/promote-memory/SKILL.md",
+  "source_commit": "ae726177e23426b665e0a1eef5fb5bd83bd5b831",
+  "retrieved_at": "2026-11-04T16:35:00.831718+00:00",
+  "source_git_blob_sha": "ba67cd3e2f881cf41dbccb914eb57ffb7a364b39",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 1681,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "promote-memory",
+  "description": "Review candidate learnings in Claude Code's native auto memory (`~/.claude/projects/<project>/memory/`, machine-local) and run them through a five-critic council in parallel: generality, staleness, redundancy, evidence, format. Majority vote (3+ of 5) promotes the entry to MEMORY.md. Use when user says \"promote memory\", \"review my learnings\", \"what should graduate to MEMORY.md\", \"five-critic council\", or as monthly memory maintenance.",
+  "sha256": "a0c58dc2ac370769f86326ac5dfc4b07f4c35d4e3adcaa55d81b971bc85bc6fb",
+  "candidate_categories": [
+    "profile",
+    "mentor",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/pedrohcgs/claude-code-my-workflow/ae726177e234/.claude/skills/promote-memory/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".claude/agents/promote-memory-council.md",
+      "sha256": "02adad38229e9ae45aabe94e4ad86c22ecf7bca62002fae77d8dd48ca2c0d8c0",
+      "source_git_blob_sha": "531e81ba6c6af5b5a366b47004e852d11b740946",
+      "source_git_mode": "100644",
+      "bytes": 5195
+    },
+    {
+      "source_path": ".claude/rules/meta-governance.md",
+      "sha256": "5c29558164e93c65dda960218a5c2a63e12b0bf83644c70be5a5bc7c63547b2c",
+      "source_git_blob_sha": "156aff774fa1aa1686847789cc3f0582aa5f3b69",
+      "source_git_mode": "100644",
+      "bytes": 13425
+    },
+    {
+      "source_path": ".claude/rules/model-routing.md",
+      "sha256": "ffcad52be3e1e90c56cf0f5da3e307da99526d4a48af494bb18b60bef2a93791",
+      "source_git_blob_sha": "38f9c43ddb01f819701f4a86b51f9f16d6824af8",
+      "source_git_mode": "100644",
+      "bytes": 10969
+    },
+    {
+      "source_path": "MEMORY.md",
+      "sha256": "bea2d15f2243eefc1b0bcac404c07e3ebb4ba8ccac7d21811d5cdbc3d9280204",
+      "source_git_blob_sha": "37828ab5caa15751ac0ab1c01f2011647c387bba",
+      "source_git_mode": "100644",
+      "bytes": 24997
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

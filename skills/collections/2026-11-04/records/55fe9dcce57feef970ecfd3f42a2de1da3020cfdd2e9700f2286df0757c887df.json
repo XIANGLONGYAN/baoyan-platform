@@ -1,0 +1,119 @@
+{
+  "id": "Delores-Lin/paper-close-reading@09adf2697977737c16a8194d71630983921340fb:skills/paper-close-reading/SKILL.md",
+  "repository": "Delores-Lin/paper-close-reading",
+  "source_url": "https://github.com/Delores-Lin/paper-close-reading/blob/09adf2697977737c16a8194d71630983921340fb/skills/paper-close-reading/SKILL.md",
+  "source_path": "skills/paper-close-reading/SKILL.md",
+  "source_commit": "09adf2697977737c16a8194d71630983921340fb",
+  "retrieved_at": "2026-11-04T17:03:04.649330+00:00",
+  "source_git_blob_sha": "e14385b7f19227e59cde3c7a19220f7ded6640b1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 58,
+  "discovery_origins": [
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paper-close-reading",
+  "description": "Look up paper metadata and citation counts with the bounded Google Scholar helper or host-provided browser when requested, and explore citing papers only on request. Guide rigorous, source-grounded close reading of academic papers, technical reports, PDFs, sections, figures, tables, and appendices through either guided interactive reading or autonomous full-paper analysis. Use when the user asks to read a paper closely, continue to the next section, explain selected text, follow a three-pass reading process, inspect cited visual evidence, critique experiments, resume a multi-turn reading, or produce reusable research notes with precise source locations, methods, metrics, limitations, and task transfer.",
+  "sha256": "8e5854d5a2eac849d1e7dadb9af89c6b25e0cc596bd6da2f748cd704bdc8baaf",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "resume",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Delores-Lin/paper-close-reading/09adf2697977/skills/paper-close-reading/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paper-close-reading/agents/openai.yaml",
+      "sha256": "d7f1788d3bbf80694eb6afaa39e6d12e19203d3ff65956b7205e3ef0475a771b",
+      "source_git_blob_sha": "f619734d5909732b6200fc09d46562bfe12c7d97",
+      "source_git_mode": "100644",
+      "bytes": 263
+    },
+    {
+      "source_path": "skills/paper-close-reading/references/artifact-reading.md",
+      "sha256": "e47645ff3eb0ebaa8ac6f6b83469295b54a3503a0d446b23c83838f0c0bd9f5a",
+      "source_git_blob_sha": "57eefac7e833c04c2179ad19c8620a1d5bf23a39",
+      "source_git_mode": "100644",
+      "bytes": 1294
+    },
+    {
+      "source_path": "skills/paper-close-reading/references/critical-reading.md",
+      "sha256": "290829dccaf8f3489791611e2ff86d2c2c5b63e43cc0037131f228dfec5a7be2",
+      "source_git_blob_sha": "2d1bed77f62650abd80a87c5b5dae42f04bdc3bb",
+      "source_git_mode": "100644",
+      "bytes": 1714
+    },
+    {
+      "source_path": "skills/paper-close-reading/references/google-scholar-browser.md",
+      "sha256": "04d8318656f29bc5e7a62cac5bd955c5bffa8820f96b5a6b4fea5dcc8e2faad1",
+      "source_git_blob_sha": "defbb8e725327f15a29120fbd8a65d0e0b093b18",
+      "source_git_mode": "100644",
+      "bytes": 11560
+    },
+    {
+      "source_path": "skills/paper-close-reading/references/google-scholar-citations.md",
+      "sha256": "a414ea335e16c60cb405c999f4f53a0965a2b87b4dafb6651f855d6db9e6602f",
+      "source_git_blob_sha": "540af3e0822730b17d5845c75986a68c79c24bc2",
+      "source_git_mode": "100644",
+      "bytes": 3966
+    },
+    {
+      "source_path": "skills/paper-close-reading/references/google-scholar-citing.md",
+      "sha256": "eae126ca065ce2201b89f12cea1ca285adf20374e7a985df941ea8cbdb4881a7",
+      "source_git_blob_sha": "4ae7af132c52ed6ee3d612f5aa80f8a6ff9ffba8",
+      "source_git_mode": "100644",
+      "bytes": 6007
+    },
+    {
+      "source_path": "skills/paper-close-reading/references/google-scholar-json.md",
+      "sha256": "826f1088612d6776e9fd52b6b851cb1683019b270b44c16539fcbe8d93229275",
+      "source_git_blob_sha": "a1beaca95e014d5506875f9cf5a6cf8d0c1625db",
+      "source_git_mode": "100644",
+      "bytes": 17214
+    },
+    {
+      "source_path": "skills/paper-close-reading/references/note-template.md",
+      "sha256": "e577d9b9c909b3e1396c7a7445241d0ee65c71365f76b7753d4497d843afd478",
+      "source_git_blob_sha": "6538895f0622ce0cde509706e70c44ab034c51bd",
+      "source_git_mode": "100644",
+      "bytes": 1043
+    },
+    {
+      "source_path": "skills/paper-close-reading/scripts/scholar_download.py",
+      "sha256": "0e6a6b4a530e70cbcebd3dff3d8771c65104ad074c7ba41887fd20cd92bc4c15",
+      "source_git_blob_sha": "c74d5336bf327e65ce3980fc682907494dedef9c",
+      "source_git_mode": "100755",
+      "bytes": 8761
+    },
+    {
+      "source_path": "skills/paper-close-reading/scripts/scholar_fetch.mjs",
+      "sha256": "0a7436c394d5901a5cf457d40a542743702cdcf897572bae6d6b2aa468ee3e84",
+      "source_git_blob_sha": "9b37f1245b446987baa19fc72651be7d09bac9ae",
+      "source_git_mode": "100644",
+      "bytes": 3287
+    },
+    {
+      "source_path": "skills/paper-close-reading/scripts/scholar_lookup.py",
+      "sha256": "e0437297eec1d68e8d9159f18e952e322174d05a3c4feae0a1b78be4b9ae379e",
+      "source_git_blob_sha": "0a1e568b1d92ec18abb45110df6f2439ecc0f718",
+      "source_git_mode": "100755",
+      "bytes": 19716
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

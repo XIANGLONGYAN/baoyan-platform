@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-reasoning/theory-to-toy-cases/SKILL.md",
   "source_path": "skills/research-reasoning/theory-to-toy-cases/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:25.385748+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.219650+00:00",
+  "source_git_blob_sha": "1a2f0a1ae5af6a55180f3898200d68900704afcd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:25.385748+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "theory-to-toy-cases",
-  "description": "Turn abstract math or ML ideas into minimal examples, counterexamples, sanity checks, and tiny simulations. Use for theorem intuition, debugging derivations, constructing stress tests, converting a research idea into small checkable cases, or when a concept is too abstract or a claim needs intuition or falsification.",
+  "description": "Turn abstract math or ML ideas into minimal examples, counterexamples, sanity checks, and tiny simulations. Use",
   "sha256": "bd763186c10a48d0ec2aa35acbd86f68d3127dc134a50741bb1456a4f487f66d",
   "candidate_categories": [
     "information",
@@ -31,5 +40,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

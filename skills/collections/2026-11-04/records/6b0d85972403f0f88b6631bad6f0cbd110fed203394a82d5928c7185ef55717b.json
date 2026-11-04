@@ -1,0 +1,59 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:marketing-skill/skills/ab-test-setup/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/marketing-skill/skills/ab-test-setup/SKILL.md",
+  "source_path": "marketing-skill/skills/ab-test-setup/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:52:19.555815+00:00",
+  "source_git_blob_sha": "666264b28e33825a8dd978d7058f1d9b68d027db",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ab-test-setup",
+  "description": "Use before planning or launching any A/B, split or multivariate test, or when asked if a result is significant. Sizes the test with sample_size_calculator.py and writes the hypothesis, metric and stop rule first, so it is not called early on noise.",
+  "sha256": "4b3bbda67729fd69fe7d20431a9ef7f20595a7d229e5ac8e417ac2f0af4756bc",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/marketing-skill/skills/ab-test-setup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "marketing-skill/skills/ab-test-setup/references/sample-size-guide.md",
+      "sha256": "b46fb00f3d4147bc0b1dbe1be95db65c3c7e2cf092727afe864a2f7e5524f272",
+      "source_git_blob_sha": "c934b02c92ede50fdaf3ba0cf15549c4e8c32995",
+      "source_git_mode": "100644",
+      "bytes": 7068
+    },
+    {
+      "source_path": "marketing-skill/skills/ab-test-setup/references/test-templates.md",
+      "sha256": "28ae6fe1bf777694414d5ae24cace258740271379a2f685fa135c94680a66ff4",
+      "source_git_blob_sha": "a504421be6855ad6cf502ea34e3dfef17c3fbb2d",
+      "source_git_mode": "100644",
+      "bytes": 6250
+    },
+    {
+      "source_path": "marketing-skill/skills/ab-test-setup/scripts/sample_size_calculator.py",
+      "sha256": "d8671f6892339e716334d174f8f8a6009e1a6ae2d9bfd02d3434232447269d27",
+      "source_git_blob_sha": "310a0895be5914c0a4debf88850373dc56786672",
+      "source_git_mode": "100644",
+      "bytes": 12607
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

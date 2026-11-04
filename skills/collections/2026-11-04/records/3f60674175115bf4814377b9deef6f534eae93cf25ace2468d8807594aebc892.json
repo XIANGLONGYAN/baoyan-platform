@@ -1,0 +1,200 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/core/alterlab-link-health/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/core/alterlab-link-health/SKILL.md",
+  "source_path": "skills/core/alterlab-link-health/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:34:07.299622+00:00",
+  "source_git_blob_sha": "b4f46432e96b929e0efdc5694577c5ddf5328b08",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-link-health",
+  "description": "Audits and repairs Markdown link health across a skills repo via a four-tier pipeline (config hardening, intra-repo file-ref fixes, external URL substitutions, residual exclusions) and enforces a Tier 3 substitution guardrail that prevents regressions of previously-passing links; designed for lychee-based GitHub Actions link checkers but generalizes to markdown-link-check and similar tools. Use when the request mentions link audit, dead links, link health, lychee, broken links, link checker, markdown link audit, link-health audit, 404 audit, check-links failing, CI link-check, or 連結健檢, 死鏈, 失效連結, 斷鏈檢查. Part of the AlterLab Academic Skills suite.",
+  "sha256": "0706e9a82b904e39179b79f5ed10bc0c0d8c44b982c5cefae462e9d64c0167f6",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/core/alterlab-link-health/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/evals.json",
+      "sha256": "06a21d6b9dd79046c2bc13365c44c5fea9bab60905a96c95bad1bbc654ae1d8d",
+      "source_git_blob_sha": "e0e3d9e0a1164f206f0e1400abd42e3bf74309ba",
+      "source_git_mode": "100644",
+      "bytes": 4245
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/docs-mlc/docs/getting-started.md",
+      "sha256": "1c139724fcf7631f9aebb3cb5a3addb8e403d4dff94b0a5d2753618d26896193",
+      "source_git_blob_sha": "44acede96fd975a91ea9aeba4faa172bb972c995",
+      "source_git_mode": "100644",
+      "bytes": 232
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/docs-mlc/docs/images/diagram.png",
+      "sha256": "371fa1694c28a27ea002eb185df84b6a5293071e9bc026f3dcd573a95e3b89f6",
+      "source_git_blob_sha": "ba4739726b09ba19d0179b5a917146215c6cf2ab",
+      "source_git_mode": "100644",
+      "bytes": 16
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/docs-mlc/docs/installation.md",
+      "sha256": "768647d8bef358ad4f93e41ea16d893e559062200c73fce852455222a5982a5b",
+      "source_git_blob_sha": "03d4c250220d0409be34ea91d4c58699f6db966c",
+      "source_git_mode": "100644",
+      "bytes": 115
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/docs-mlc/markdown-link-check-output.txt",
+      "sha256": "794e8fafca4420fcb4761e46626774c537a791dd86015c5381cfd3e534093d89",
+      "source_git_blob_sha": "68236e7d91b729e317d3fba723392c98e07cb2bb",
+      "source_git_mode": "100644",
+      "bytes": 399
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/lychee-ci-log.txt",
+      "sha256": "12d2baebef3d5b98e3b813ad4e78e576bed6b774d0800c4b98d4051f69b6c052",
+      "source_git_blob_sha": "6d70e687b3db1dcebbeb200a12a1c471b7eb6212",
+      "source_git_mode": "100644",
+      "bytes": 1709
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/our-docs/.github/workflows/links.yml",
+      "sha256": "692149ada9f89c9fa0c5fef0b2dde7bad2f3c3f455c7533ad61da310690ca2c5",
+      "source_git_blob_sha": "1ef021a99f190a4a1ca190e861bb2ba292feff9f",
+      "source_git_mode": "100644",
+      "bytes": 262
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/our-docs/.lychee.toml",
+      "sha256": "95f87390cd5741cf360be8e480628e464778fe3a2028802fae96d01de31ca7d7",
+      "source_git_blob_sha": "67789c1c2c5251d199fc2813f63de340afaa39dd",
+      "source_git_mode": "100644",
+      "bytes": 72
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/our-docs/README.md",
+      "sha256": "cb398b3bd1315a3b2d2b9ba7732a802c63bb660b0511e889afc4c64e596f153a",
+      "source_git_blob_sha": "8a5104e3e481eea9a281d2e540dd360f21356741",
+      "source_git_mode": "100644",
+      "bytes": 454
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/our-docs/contributing.md",
+      "sha256": "2ecbf543b6d42368e4de3b99c457d6290357dc05383ba416b9bd126d371225d6",
+      "source_git_blob_sha": "f577cd20b16be1529d0c522fd3aa9231593090f2",
+      "source_git_mode": "100644",
+      "bytes": 52
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/our-docs/docs/guide.md",
+      "sha256": "1fae088845576ce660b5cf7cb289bcd8880f177c9fca976f41e70a4afc6da21b",
+      "source_git_blob_sha": "15682264b500e2bd4a099d9c1459ae1cd202a18d",
+      "source_git_mode": "100644",
+      "bytes": 438
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/our-docs/docs/installation.md",
+      "sha256": "cb72182f901b9339b8cbc60cca53f13f85d614244ea815e353703b1d4309eba2",
+      "source_git_blob_sha": "72fd6d9893df8f39e33cebb190f7838e067e13d1",
+      "source_git_mode": "100644",
+      "bytes": 80
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/our-docs/docs/references/api.md",
+      "sha256": "b85f9262b7ea118fd6ede5e4b480a9bb827101364822406ef8c64df67bb49b16",
+      "source_git_blob_sha": "117748da4babd0451371c5be5566ad9f69826744",
+      "source_git_mode": "100644",
+      "bytes": 88
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/evals/fixtures/residual-errors.txt",
+      "sha256": "195927b09d045baf972e33ece5a2a06c18386d03c6cda01e731c23e436ae80e8",
+      "source_git_blob_sha": "578115f5a72394969901392393c41c896a2b0fd1",
+      "source_git_mode": "100644",
+      "bytes": 1352
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/examples/pr-1-retrospective.md",
+      "sha256": "c85172ace63d15eb9c4b3346131f02dac15ba0911207bacfeaa627cb8ac69edf",
+      "source_git_blob_sha": "8d7c971e0edf18b615d925944096dd6b1f4bf10d",
+      "source_git_mode": "100644",
+      "bytes": 6714
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/playbooks/followup-pass.md",
+      "sha256": "53aba98e03bc0f9f3e5c4f4565e6640bd5f03ec890ef7a2f2384adb2b92cc000",
+      "source_git_blob_sha": "73e51c8a3f3a789bb768e6606516efd9b1c02d6f",
+      "source_git_mode": "100644",
+      "bytes": 3570
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/playbooks/full-audit.md",
+      "sha256": "f43472d2eefc7fbeedf8053e2a38d9a6aa144ff0bede5f978376b7253a88b251",
+      "source_git_blob_sha": "d305a9acbe7e5dd86c2e7d5909ce5f439f2c506e",
+      "source_git_mode": "100644",
+      "bytes": 4641
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/playbooks/post-merge.md",
+      "sha256": "6fc7e87d8a25fc2cea02ec0cdbc9fff66ad3ac915ebbe233a3d021cef079dae7",
+      "source_git_blob_sha": "a075947ee6de1e6cfa5b1ff424f0b037b72f0353",
+      "source_git_mode": "100644",
+      "bytes": 4363
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/references/known-debt-template.md",
+      "sha256": "ec291e933e21acd8c611db49d8395847abf06f0918449ff3b339118b15e222f0",
+      "source_git_blob_sha": "8a291431b523d608a51e02dbf8e09eb6676b9dd0",
+      "source_git_mode": "100644",
+      "bytes": 3745
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/references/tier1-config.md",
+      "sha256": "c53e595cf0208e9e6ce9e39c94d2e1bb67934f3b970a73a16bf15679427a6b83",
+      "source_git_blob_sha": "0fb98028baf65f6dff7bbe536fa2ef7fd386714b",
+      "source_git_mode": "100644",
+      "bytes": 6905
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/references/tier2-intra-repo.md",
+      "sha256": "99042c27f9f61405c7768aa20a3b55af089cff4c8ec82dbb029f0aabdd4a7259",
+      "source_git_blob_sha": "7b640af1b5309b5ce32c7a322e89f2502c9780db",
+      "source_git_mode": "100644",
+      "bytes": 4519
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/references/tier3-substitution.md",
+      "sha256": "d96ff517602595f8e2a927bbfe86d2f1017973ac64657f16f2b9530291508a2d",
+      "source_git_blob_sha": "368080a9db8ac005f04edd2d5fcbc109c0aa6f33",
+      "source_git_mode": "100644",
+      "bytes": 5758
+    },
+    {
+      "source_path": "skills/core/alterlab-link-health/references/tier4-exclusions.md",
+      "sha256": "039bfc9bac5f39e4472b7975c470e56b9b7b2c1f488db797b9ab179f1519e0e2",
+      "source_git_blob_sha": "ebb19a79ec5aa953a917c2a34d04d02d19b23956",
+      "source_git_mode": "100644",
+      "bytes": 4562
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,81 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-clinvar/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-clinvar/SKILL.md",
+  "source_path": "skills/databases/alterlab-clinvar/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:42:00.066341+00:00",
+  "source_git_blob_sha": "dd2bf86184994e1e886009792c27f90efcb53e5d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-clinvar",
+  "description": "Query NCBI ClinVar via the E-utilities API or FTP for the clinical significance (pathogenicity) of human germline genetic variants, searching by gene, variant, condition, or genomic position and interpreting ACMG/AMP classifications and review-status star ratings. Use when assessing whether a variant is pathogenic, likely pathogenic, VUS, likely benign, or benign, resolving conflicting interpretations, or annotating a VCF with ClinVar clinical significance. For population allele frequencies by ancestry use alterlab-gnomad; for somatic cancer mutation frequencies use alterlab-cosmic. Part of the AlterLab Academic Skills suite.",
+  "sha256": "1bc3bac0b9e9cd79aeae4101d45367991bce5d51ea938aa1dfd9d34b0c60b2d7",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-clinvar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-clinvar/evals/evals.json",
+      "sha256": "12d2ca755fa0f8e51db7d65c87e8f7dd32661a66c17a494281007f3492c41945",
+      "source_git_blob_sha": "8dacc6b85a6bddf0533b8143fdf2b442473a26ad",
+      "source_git_mode": "100644",
+      "bytes": 6082
+    },
+    {
+      "source_path": "skills/databases/alterlab-clinvar/evals/fixtures/patient_PT-0193.GRCh38.vcf",
+      "sha256": "e2d3d6cca2b213c60848f745f31584d9f02c3091c5b2f41c9830d33ed5d5ba93",
+      "source_git_blob_sha": "8a4add10db52e3bd3e0b61a3cfbd52456bfc0e8c",
+      "source_git_mode": "100644",
+      "bytes": 1868
+    },
+    {
+      "source_path": "skills/databases/alterlab-clinvar/references/api_reference.md",
+      "sha256": "bc611e5e0dacf4458c6a5e8c33f40d94067c21e2f12b8052c8ba96dea7d958be",
+      "source_git_blob_sha": "6a486d3260ede31c4edc1f3b98ef7a3285e4dcab",
+      "source_git_mode": "100644",
+      "bytes": 7708
+    },
+    {
+      "source_path": "skills/databases/alterlab-clinvar/references/clinical_significance.md",
+      "sha256": "6aa57cbbfcc4ed90b93cd8d197d5e3bc3d3abd2029f2d4a369d14cf6456b5597",
+      "source_git_blob_sha": "06f989a2bd4ff59a566f9a6a03925b818e67b055",
+      "source_git_mode": "100644",
+      "bytes": 10155
+    },
+    {
+      "source_path": "skills/databases/alterlab-clinvar/references/data_formats.md",
+      "sha256": "6dd7cce2c5d4423f09a17bdea4bd7bf03428fc669745c7d0ca43228c5db49bcd",
+      "source_git_blob_sha": "32bee6a761e3f9de5a993038bc6e886cf2249833",
+      "source_git_mode": "100644",
+      "bytes": 12774
+    },
+    {
+      "source_path": "skills/databases/alterlab-clinvar/scripts/query_clinvar.py",
+      "sha256": "9411ca4389b1e39155257ed3d1a6a216e1cf4ff8f716c71823404acb9c41336c",
+      "source_git_blob_sha": "8f92d176e43bd8c52f50e898e1847a8f0399f2ef",
+      "source_git_mode": "100644",
+      "bytes": 2432
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

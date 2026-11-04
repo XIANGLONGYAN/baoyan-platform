@@ -1,0 +1,71 @@
+{
+  "id": "modbender/skill-library-mcp@d9c8fe903b5b4e82237dbe8d0df8567783022e18:data/bocha-web-search-yikailucas/SKILL.md",
+  "repository": "modbender/skill-library-mcp",
+  "source_url": "https://github.com/modbender/skill-library-mcp/blob/d9c8fe903b5b4e82237dbe8d0df8567783022e18/data/bocha-web-search-yikailucas/SKILL.md",
+  "source_path": "data/bocha-web-search-yikailucas/SKILL.md",
+  "source_commit": "d9c8fe903b5b4e82237dbe8d0df8567783022e18",
+  "retrieved_at": "2026-11-04T17:23:30.726567+00:00",
+  "source_git_blob_sha": "80daef215732821b688e862e8e02fb505602fd2d",
+  "source_git_mode": "100755",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "bocha-web-search",
+  "description": "统一封装博查（Bocha）全系搜索接口（Web Search / AI Search / Agent Search / Reranker），使用 Node.js 脚本调用并支持标准参数与原始 JSON 透传。用户提到“博查搜索/联网搜索/AI 搜索/Agent 搜索/重排/rerank/事实核查/行业研报检索”时使用。",
+  "sha256": "2ef5a3e8d606682b17b2be8abd519ca1a488f0838f96c82991c711955e0340b5",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/modbender/skill-library-mcp/d9c8fe903b5b/data/bocha-web-search-yikailucas/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "data/bocha-web-search-yikailucas/config.example.json",
+      "sha256": "b809d65607a02336422b30578b23db1f3cdbf2e796983a4d3b6127bfe99da9e7",
+      "source_git_blob_sha": "2cdb38f8affe62b9395c6e303362c253cb327be1",
+      "source_git_mode": "100755",
+      "bytes": 43
+    },
+    {
+      "source_path": "data/bocha-web-search-yikailucas/scripts/bocha.mjs",
+      "sha256": "38d1bd485cc29870114f4d94bfd149b2102f8ee4cb87cbbbd663a9331be5c12b",
+      "source_git_blob_sha": "0c5ed0eb3870e96d19242a20e02a5612c9c44c6a",
+      "source_git_mode": "100755",
+      "bytes": 4668
+    },
+    {
+      "source_path": "data/bocha-web-search-yikailucas/scripts/bocha.sh",
+      "sha256": "cbefcfee71a10574b4a18b7cc0c7e29c711d40ce578c13047c90ea83eb7ab47e",
+      "source_git_blob_sha": "eaf89ed1f562b5782264670a65528eabbcc33314",
+      "source_git_mode": "100755",
+      "bytes": 113
+    },
+    {
+      "source_path": "data/bocha-web-search-yikailucas/scripts/search.mjs",
+      "sha256": "a33f33ceaab982ccfcfc29b666b3173f15beeae0b33ce02f8446c7bec6564bfa",
+      "source_git_blob_sha": "6d1378fc6c2c4bb47c8200fac4bcfdd24f186955",
+      "source_git_mode": "100755",
+      "bytes": 757
+    },
+    {
+      "source_path": "data/bocha-web-search-yikailucas/scripts/search.sh",
+      "sha256": "b33a33a176a525776d202de18256b943d658997727a93f0ec69759c2c30f2976",
+      "source_git_blob_sha": "2966829bdf97931dfa30f8e6d3aa6a470b549f38",
+      "source_git_mode": "100755",
+      "bytes": 114
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

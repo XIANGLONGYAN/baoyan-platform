@@ -1,0 +1,118 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/research-finance/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/research-finance/SKILL.md",
+  "source_path": "skills/research-finance/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T16:34:58.106897+00:00",
+  "source_git_blob_sha": "3cd70ccc1680a4aa42a7c59742fb55920006b30c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-finance",
+  "description": "Use for R&D program money: multi-period budgets with indirect cost split, burn and runway against milestones, or capitalize vs expense routing. Runs program_budget_planner.py, burn_runway_tracker.py and capex_vs_opex_router.py.",
+  "sha256": "a8e9678c6545d8f89d6e71e71dd7a0da94499028773b95c9e4fabfb5a6fbe523",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/research-finance/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-finance/assets/rd_program_budget_template.md",
+      "sha256": "b26d32e094c004eac660cba82ba85fc8c3e1c56b39077bc9e2192073e9d81992",
+      "source_git_blob_sha": "27533c16fe8118d0773357a5aa85b2abd8da4c96",
+      "source_git_mode": "100644",
+      "bytes": 1792
+    },
+    {
+      "source_path": "skills/research-finance/references/burn_and_portfolio.md",
+      "sha256": "98e07af1bed3466db10df2d88a3a977c610a9fea7abfeae83228b9b0d7d01b7f",
+      "source_git_blob_sha": "b6b709193324b7bd9e75911add3d90eebb355da1",
+      "source_git_mode": "100644",
+      "bytes": 2776
+    },
+    {
+      "source_path": "skills/research-finance/references/indirect_rate_modeling.md",
+      "sha256": "dfca76e9975bd3ca2e9861fe71d3af137e24e9eea5ec5151891ce0338d80c78b",
+      "source_git_blob_sha": "eb4ac078cf770f90dd86ad3e1bb74bd8f288ce7d",
+      "source_git_mode": "100644",
+      "bytes": 2459
+    },
+    {
+      "source_path": "skills/research-finance/references/rd_program_finance_canon.md",
+      "sha256": "47b02d8c8e970e436ccc3d1842de6b3f8fc8b1ad31b15c761a26dddddfbb0744",
+      "source_git_blob_sha": "9767a916a4799ebd8a515ada5c5a30782af78f25",
+      "source_git_mode": "100644",
+      "bytes": 2833
+    },
+    {
+      "source_path": "skills/research-finance/scripts/ar_evaluator.py",
+      "sha256": "29972941ac44f06fc1afc847e4977d9bf87e7294c475afc73ab7ec3b901ae820",
+      "source_git_blob_sha": "f3c3875574b281279ab036df7824a407cf9c176f",
+      "source_git_mode": "100644",
+      "bytes": 2484
+    },
+    {
+      "source_path": "skills/research-finance/scripts/burn_runway_tracker.py",
+      "sha256": "eea0b80169000f2b4507355330c34d06806736f5df572719e3b1c33077197ffd",
+      "source_git_blob_sha": "59daab1b9ebf68fcacc3a7571e0e2ec9c017c4ba",
+      "source_git_mode": "100644",
+      "bytes": 6312
+    },
+    {
+      "source_path": "skills/research-finance/scripts/capex_vs_opex_router.py",
+      "sha256": "ef39a805bd6f559c753400a2d0b60fa4c5be7edd55d1115f32592ca2b6c3141f",
+      "source_git_blob_sha": "0bd627eb7e935fdb04e2bb813ef6940699dfe8ed",
+      "source_git_mode": "100644",
+      "bytes": 7658
+    },
+    {
+      "source_path": "skills/research-finance/scripts/config_loader.py",
+      "sha256": "810c5026bc57ea3af6239b409d5dd6e81bd47fff155138fa97b98dbb1825ecff",
+      "source_git_blob_sha": "15d13972870e4ccd8c8f1578c01bb9671af613cc",
+      "source_git_mode": "100644",
+      "bytes": 3912
+    },
+    {
+      "source_path": "skills/research-finance/scripts/onboard.py",
+      "sha256": "07612151ee0539baae500bdea9b20735615b6e286b790d2cf4900472470da6de",
+      "source_git_blob_sha": "bbf7a0b3afc87f70096960dfbe53ca9a669780a8",
+      "source_git_mode": "100644",
+      "bytes": 4267
+    },
+    {
+      "source_path": "skills/research-finance/scripts/program_budget_planner.py",
+      "sha256": "5127aae1fa31cc9ecae9511d2fb9f1f6d9dd095785b164912c00502409a49fed",
+      "source_git_blob_sha": "417aa76a39c510f15b2c9e77d42c7e4983acc611",
+      "source_git_mode": "100644",
+      "bytes": 7185
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

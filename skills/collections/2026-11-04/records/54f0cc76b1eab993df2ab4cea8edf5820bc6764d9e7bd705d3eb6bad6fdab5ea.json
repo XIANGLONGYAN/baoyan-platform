@@ -1,0 +1,61 @@
+{
+  "id": "larksuite/cli@ecfe7f3f5af7bf844af858e52c21386eb68fee46:skills/lark-contact/SKILL.md",
+  "repository": "larksuite/cli",
+  "source_url": "https://github.com/larksuite/cli/blob/ecfe7f3f5af7bf844af858e52c21386eb68fee46/skills/lark-contact/SKILL.md",
+  "source_path": "skills/lark-contact/SKILL.md",
+  "source_commit": "ecfe7f3f5af7bf844af858e52c21386eb68fee46",
+  "retrieved_at": "2026-11-04T16:11:30.804732+00:00",
+  "source_git_blob_sha": "2ea45d3e7c95b39d78d27db640bf667e9a5cd0e9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 17967,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:documents:文档处理",
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-contact",
+  "description": "飞书 / Lark 通讯录:按姓名 / 邮箱解析成 open_id,或按 open_id 反查姓名 / 部门 / 邮箱 / 联系方式 / 个人状态 / 签名,以及按关键词搜索当前用户可见的机器人 / 智能体(agent)。当用户提到一个名字要下一步发消息 / 排日程,或拿到 open_id 想查具体信息时使用。不负责部门树遍历、按部门列员工、组织架构图,这类需求走原生 OpenAPI。",
+  "sha256": "79041173aad9df428f51adc0435a9bdec2b45366b2003447c18af1ea1f55e7b6",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/larksuite/cli/ecfe7f3f5af7/skills/lark-contact/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/lark-contact/references/lark-contact-get-user.md",
+      "sha256": "24ba2fbd92ec33ebf04de44a6bb10ee9af91e5808aa8d1898486d332da2c5b6e",
+      "source_git_blob_sha": "68cc16e1c2557d5c0c4e35d25fd69fe81d053c57",
+      "source_git_mode": "100644",
+      "bytes": 625
+    },
+    {
+      "source_path": "skills/lark-contact/references/lark-contact-search-bot.md",
+      "sha256": "215f79202c6532631a398f87e278146ff768d1b7bc00484741a26c1c201ed2a3",
+      "source_git_blob_sha": "132d2d6f3a0002fb95b11d7c70d8c5a85f715e5e",
+      "source_git_mode": "100644",
+      "bytes": 2522
+    },
+    {
+      "source_path": "skills/lark-contact/references/lark-contact-search-user.md",
+      "sha256": "afd023c446b4cc3837ceb9cafcf45bc7d9fef66df6f8a1c0daba66add9603671",
+      "source_git_blob_sha": "6ef3d78d1d5c25179d708b820ddbcbb2deedbf2e",
+      "source_git_mode": "100644",
+      "bytes": 5288
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

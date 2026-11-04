@@ -1,0 +1,61 @@
+{
+  "id": "reactive-resume/reactive-resume@9bcd5ea65f858f2392db78ecb7a847a5a1db2c6b:.agents/skills/fill-translations/SKILL.md",
+  "repository": "reactive-resume/reactive-resume",
+  "source_url": "https://github.com/reactive-resume/reactive-resume/blob/9bcd5ea65f858f2392db78ecb7a847a5a1db2c6b/.agents/skills/fill-translations/SKILL.md",
+  "source_path": ".agents/skills/fill-translations/SKILL.md",
+  "source_commit": "9bcd5ea65f858f2392db78ecb7a847a5a1db2c6b",
+  "retrieved_at": "2026-11-04T15:30:57.579185+00:00",
+  "source_git_blob_sha": "15967e1c0c2df08a3a4e16d83db66df9b763fb97",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 45325,
+  "discovery_origins": [
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:application tracking",
+    "skills.sh:initial:resume:academic cv",
+    "skills.sh:initial:resume:resume",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fill-translations",
+  "description": "Fill missing Reactive Resume translations across all configured web and mobile locales using parallel subagents, then prove catalog completeness. Use for “fill translations”, “complete translations”, missing locale strings, or a request to ensure translations are complete before release. Cover existing gaps unrelated to the current task unless the user explicitly narrows scope. Do not activate for ordinary prose translation or a read-only audit that forbids edits.",
+  "sha256": "590139d878a627454bd177d7078b0b54a6c23de5ee5fccb5b4033a2ae40f7118",
+  "candidate_categories": [
+    "resume",
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/reactive-resume/reactive-resume/9bcd5ea65f85/.agents/skills/fill-translations/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/fill-translations/agents/openai.yaml",
+      "sha256": "b2d74672b9ea313480706cf6b63674e854e8526ab7d55346eb235825cb61e9f8",
+      "source_git_blob_sha": "82163fd8b0531f3f596cc68dc922108f0323399f",
+      "source_git_mode": "100644",
+      "bytes": 298
+    },
+    {
+      "source_path": ".agents/skills/fill-translations/evals/evals.json",
+      "sha256": "6df42a09c6dd62515063ed3b3650b3ebc4b380d0fecf4bb3abbfb37653615bbb",
+      "source_git_blob_sha": "d6438bf0eac3e261e9a87040e8ed887ef79daa0e",
+      "source_git_mode": "100644",
+      "bytes": 2541
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

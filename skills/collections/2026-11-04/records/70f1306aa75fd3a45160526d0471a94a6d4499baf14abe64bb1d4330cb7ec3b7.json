@@ -1,0 +1,89 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/amazon-sorftime-research-mcp-skill/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/amazon-sorftime-research-mcp-skill/SKILL.md",
+  "source_path": "skills/amazon-sorftime-research-mcp-skill/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:24:42.572465+00:00",
+  "source_git_blob_sha": "c70c0e183b85ed0f59bf64261f2f223bd8e3fe75",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "amazon-analyse",
+  "description": "对亚马逊竞品Listing进行全维度穿透分析，包括文案逻辑、评论分析、关键词分析、市场动态等。分析完成后自动保存为Markdown报告文档到reports/目录。Invoke when user uses /amazon-analyse command with a product ASIN.",
+  "sha256": "4c5b657fd9f8f75614655282a684655610e64bd131fd86779d12a0477ebc290d",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/amazon-sorftime-research-mcp-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/amazon-sorftime-research-mcp-skill/README.md",
+      "sha256": "cab2897df396d72156f59d96c0d1348d61cbbaf118aa8d82db015023e9846eef",
+      "source_git_blob_sha": "b3ba7b6950174aff06e141124da47887a6ac0212",
+      "source_git_mode": "100644",
+      "bytes": 5911
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-mcp-skill/_meta.json",
+      "sha256": "7261496426c6f44ece454f27afc24f4dd92d67c08870e6ccb71ff852266341ff",
+      "source_git_blob_sha": "29029acbb1535a46a99d626975cf81e0cfa7f44b",
+      "source_git_mode": "100644",
+      "bytes": 325
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-mcp-skill/references/api-tools-reference.md",
+      "sha256": "ff30123a01aac341c51de659cbc184bb007a96797aefaa630d1e5a57417b7251",
+      "source_git_blob_sha": "d61e6594e2ad5907d2c37390580ebdef678ffb4b",
+      "source_git_mode": "100644",
+      "bytes": 4981
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-mcp-skill/references/report-management.md",
+      "sha256": "24209a2816d1cb4156d0d45dc6e98015077bdb276573032fb296286fa94673c7",
+      "source_git_blob_sha": "69e248252721ff4e2ffbb43c524f1fba09acae22",
+      "source_git_mode": "100644",
+      "bytes": 2360
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-mcp-skill/references/sorftime-mcp-api.md",
+      "sha256": "673f00ea76dd42ec31a423034e242e0c1edbfb2852f1e612477012716a6c03f6",
+      "source_git_blob_sha": "0648bd4ad8173b39df02894aa6afbc4a7ea76003",
+      "source_git_mode": "100644",
+      "bytes": 13659
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-mcp-skill/references/sorftime_mcp文档.txt",
+      "sha256": "42febea31cbf8c5e6d38270e588b656cbd4e3d16bc02b2291a5f0f37d0c4c0a5",
+      "source_git_blob_sha": "4f6ac66b85a8b932363b4a4a8e18402a954c57ec",
+      "source_git_mode": "100644",
+      "bytes": 13004
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

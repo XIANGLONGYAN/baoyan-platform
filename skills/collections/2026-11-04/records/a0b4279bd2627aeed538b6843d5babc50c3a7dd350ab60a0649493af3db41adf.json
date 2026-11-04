@@ -1,0 +1,147 @@
+{
+  "id": "Haojae/scipilot-cite-skill@413bb87da59c8528851134f03016d137a4bf7c78:SKILL.md",
+  "repository": "Haojae/scipilot-cite-skill",
+  "source_url": "https://github.com/Haojae/scipilot-cite-skill/blob/413bb87da59c8528851134f03016d137a4bf7c78/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "413bb87da59c8528851134f03016d137a4bf7c78",
+  "retrieved_at": "2026-11-04T15:30:09.871723+00:00",
+  "source_git_blob_sha": "526dee566dd736346bdc9dfa4d71849f5395e697",
+  "source_git_mode": "100644",
+  "stars_at_collection": 87,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "references/workflow.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "scipilot-cite-skill",
+  "description": "SciPilot Skills 家族的文献检索与引用插入技能。支持两种输入模式—— 模式 A：读取用户的 Word(.docx) 或 LaTeX(.tex) 论文，在正文对应章节插入引用； 模式 B：接收用户给出的一段话/一个观点/一个论断，输出能支撑它的参考文献列表 （不修改文档）。两种模式都通过 Semantic Scholar、OpenAlex、Crossref 三源 并行检索真实文献，DOI + 多源交叉验证真实性，然后按用户指定格式（IEEE/APA/ Nature/Vancouver/GB-T-7714 等）输出。每次交付前都强制运行 Gate 8 末端幻觉 门控审计，FAIL 即拒绝交付。Stage 0 必须主动询问用户的多项偏好：篇数、格式、 年限、章节、期刊分区、作者偏好、机构偏好、是否含预印本等，禁止默默用默认值。 当用户提到以下任何情况时触发此技能：添加参考文献、插入引用、找文献、 citation、reference、加引用、补充参考文献、文献检索、add references、 find papers、insert citations、找文献支撑观点、用文献支撑这段话、 support claim with literature、validate viewpoint with references， 或者用户上传了论文文件并要求增加文献引用，或者用户给一段话/观点并要求找文献 支撑。即使用户只是说\"帮我的论文加几篇参考文献\"或\"scipilot 帮我找文献\"或 \"这个观点有文献支撑吗\"，也应该触发此技能。 属于 SciPilot Skills 科研技能家族。",
+  "sha256": "1f3c75e4439b5aebb814f8c233edcd0d26bf7e7f7b5215b77c21fdf91d187443",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/Haojae/scipilot-cite-skill/413bb87da59c/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "9138113e804093683aea49033b274c7ab35babce90c3acb86eae115d44585671",
+      "source_git_blob_sha": "897e469d1446e6cfc5a71858387e01fd1129197c",
+      "source_git_mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "source_path": "assets/format_templates/apa7.json",
+      "sha256": "0db6377a9022396aed58ee5d9a7f95984f891ae70ccdd010999c5ddc360d2296",
+      "source_git_blob_sha": "78dd3e066ca8134c4848b274fadc05219d744dac",
+      "source_git_mode": "100644",
+      "bytes": 1188
+    },
+    {
+      "source_path": "assets/format_templates/gb-t-7714.json",
+      "sha256": "80c9355d6cfd23383cba90b83d92a7acf7a58a2edccd7716e8ea0a78f426834e",
+      "source_git_blob_sha": "d6584c41afefb2848f8bc6bd3954ff5ea8a43eab",
+      "source_git_mode": "100644",
+      "bytes": 1674
+    },
+    {
+      "source_path": "assets/format_templates/ieee.json",
+      "sha256": "f2c5cd57608a1e982fdfa66a54a8d560cacc1e3504f01ad771f9a396b22607c3",
+      "source_git_blob_sha": "61f0d57dcc642d7c2e2acb2ec94f4224e34282e2",
+      "source_git_mode": "100644",
+      "bytes": 1034
+    },
+    {
+      "source_path": "assets/format_templates/nature.json",
+      "sha256": "e99a0e2985b954c85548ad281ae8cd68787fd517e8559c972b048572fd7b034e",
+      "source_git_blob_sha": "381f0a34c3fa0894de974a4d9270532ed944e371",
+      "source_git_mode": "100644",
+      "bytes": 998
+    },
+    {
+      "source_path": "assets/format_templates/vancouver.json",
+      "sha256": "19e45c1f4e7511e72a0b473a256a2306d1b0b76e4a7665bbfbd9e1221ad0692e",
+      "source_git_blob_sha": "5d0fd342f174a1270bf1de119816def9ae74ee69",
+      "source_git_mode": "100644",
+      "bytes": 1034
+    },
+    {
+      "source_path": "references/api-reference.md",
+      "sha256": "7af605da923581c085e0d22ecefc764083b4c939dd0307223dcc1ace7a96638f",
+      "source_git_blob_sha": "bee62c7480fc147e307614965c8c372550a56d7d",
+      "source_git_mode": "100644",
+      "bytes": 5080
+    },
+    {
+      "source_path": "references/citation-formats.md",
+      "sha256": "4905f63695e44383a330b3faa71f9cbf0909dd25be2d6aea5661afd23a9c6cd2",
+      "source_git_blob_sha": "fb1af063180793002a6b3c4a2ea7dccbffa22af7",
+      "source_git_mode": "100644",
+      "bytes": 6863
+    },
+    {
+      "source_path": "scripts/audit_no_hallucination.py",
+      "sha256": "4daa0582b74c66aee0ab805cfa6a336f8124ccaa63ae6ce38b69d611e24874f6",
+      "source_git_blob_sha": "624bc6a595819145586d8e6ec5ec4dd82a23b79c",
+      "source_git_mode": "100644",
+      "bytes": 7452
+    },
+    {
+      "source_path": "scripts/format_citation.py",
+      "sha256": "806f0515416bc7274edf0c6dbd0ca12e3f3eaeac3d396ae8be50ff0ce62d5544",
+      "source_git_blob_sha": "6e728658d1a4720ea04eae96d3fb42ffa3629e21",
+      "source_git_mode": "100644",
+      "bytes": 8919
+    },
+    {
+      "source_path": "scripts/insert_citations_docx.py",
+      "sha256": "36a57d1d4a74182f875eb5e3bdd869374ee85f962d12876825d50430a8f239b2",
+      "source_git_blob_sha": "c39cdb88083de0beaf5d5b22a9944a5e9acc5108",
+      "source_git_mode": "100644",
+      "bytes": 8285
+    },
+    {
+      "source_path": "scripts/insert_citations_latex.py",
+      "sha256": "f7535bd42468581a94c7f0325b25dcd3483b510390b2b5966f0549170ed2ff6a",
+      "source_git_blob_sha": "8970ea90e7844539200ca4e918da31bb6512262f",
+      "source_git_mode": "100644",
+      "bytes": 10480
+    },
+    {
+      "source_path": "scripts/search_papers.py",
+      "sha256": "e9ea5562d25c3d097644c9c88c55b3e57d9841e9505c56d58dce2c480d3793ab",
+      "source_git_blob_sha": "1885acae326420efc6b222f6c8148e65d42c50e3",
+      "source_git_mode": "100644",
+      "bytes": 13130
+    },
+    {
+      "source_path": "scripts/utils.py",
+      "sha256": "a44da8c06a6c80ae9eabb188ceecd9d971350a0c9bcafb309db34153f2bbcaea",
+      "source_git_blob_sha": "44df86c4fb4eaa1a851a1fa06a8933d59ed3e08e",
+      "source_git_mode": "100644",
+      "bytes": 10090
+    },
+    {
+      "source_path": "scripts/verify_paper.py",
+      "sha256": "69e91a77b04a18d73b84e7f7dd79a9ed061f5dd0da724de5d7366d23160fa525",
+      "source_git_blob_sha": "e943f663d13ab4dcd863bbce281b4f2a443d0b79",
+      "source_git_mode": "100644",
+      "bytes": 10118
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

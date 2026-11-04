@@ -4,9 +4,10 @@
   "source_url": "https://github.com/luwill/research-skills/blob/2b6f5bc19d44faa59e06f99418af69abfe58200a/research-proposal/SKILL.md",
   "source_path": "research-proposal/SKILL.md",
   "source_commit": "2b6f5bc19d44faa59e06f99418af69abfe58200a",
-  "retrieved_at": "2026-11-04T14:14:27.915998+00:00",
+  "retrieved_at": "2026-11-04T15:27:33.994941+00:00",
   "source_git_blob_sha": "0d20be649abff376b1c639d1d3214b82cb1a2599",
   "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 880,
   "discovery_origins": [
     "web-search-initial-primary-or-linked-source"
@@ -14,14 +15,19 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:14:27.915998+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "research-proposal",
-  "description": "Use when the user asks to write or draft a PhD / doctoral research proposal, research plan, 研究计划书, or 开题报告 — a forward-looking plan of background, gap, research questions, methodology, timeline, and significance, in English or Chinese. Triggers: \"write a research proposal\", \"PhD proposal\", \"doctoral proposal\", \"研究计划书\", \"开题报告\", \"写博士研究计划\". The literature-corpus half of 开题报告 (exhaustive, reproducible retrieval with recall evidence) belongs to the lit-search skill; this skill consumes its outputs (dois.md / references.md — the default formatted list; references.bib only when lit-search ran with --bibtex). Not for backward-looking literature reviews / 综述 / surveys (use medical-imaging-review). For grant applications (国自然/NSF) it drafts and structures the CONTENT (立项依据/研究内容/…) but never fills a funder's own form system or budget tables.",
+  "description": "Use when the user asks to write or draft a PhD / doctoral research proposal, research plan",
   "sha256": "feab6d752027618d63f29dd1779e33165cb1cf99fb9228a67f9cf32a591fcc1b",
   "candidate_categories": [
     "information",
     "application_writing",
-    "language",
     "research",
     "planning"
   ],
@@ -31,5 +37,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

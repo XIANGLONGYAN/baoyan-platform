@@ -1,0 +1,177 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:27:44.588454+00:00",
+  "source_git_blob_sha": "0b014177906be8748276bdcc288e7a4f8df7f7d9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:54:30.608139+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "cibersort-immune-infiltration-analysis",
+  "description": "Use when estimating relative immune cell infiltration from a bulk expression matrix with a CIBERSORT-style nu-SVR deconvolution workflow based on an LM22 signature matrix, comparing one case group against one control group, and generating structured tables plus immune-fraction plots. NOT for single-cell RNA-seq, spatial data, clinical diagnosis, or workflows that require the original hosted CIBERSORT web service.",
+  "sha256": "60ddb05f5401d58fae688becbe29478e8b4f7e2df375731d0f1293f8d9f8b793",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/eval_report_cibersort-immune-infiltration-analysis_result.json",
+      "sha256": "dff8200923cf09003db189e9fb1ac5c52fa5634fa582a81315b27b9fa3b5a25e",
+      "source_git_blob_sha": "44ba6a9b5f73609743848bfbf53f2d57c41f35a6",
+      "source_git_mode": "100644",
+      "bytes": 19401
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/references/algorithm.md",
+      "sha256": "85ffe7fe74cbc59b3963ec3ae2dbaac62fc54053109dca465b103c6429ae7e14",
+      "source_git_blob_sha": "f3ae17c6415fd36f5e26f138154e5843bdf2b674",
+      "source_git_mode": "100644",
+      "bytes": 3799
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/references/cli-guide.md",
+      "sha256": "0b9c7844ff2dfc10d0910aea3f29853510c758d58cbca8245265eeff0127952a",
+      "source_git_blob_sha": "2988a03aec6a0a35911bee63c6ccb23c4b1ad769",
+      "source_git_mode": "100644",
+      "bytes": 7940
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/references/troubleshooting.md",
+      "sha256": "95a013fc0be0451881c065b37ae2244c252ff9c8a550519969406f2eb61d0798",
+      "source_git_blob_sha": "355375b4bb8bc5b0a9c18c12dc66ff4f15a87caa",
+      "source_git_mode": "100644",
+      "bytes": 5153
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/cli_options.R",
+      "sha256": "cba1be6207f649fcd6300d6d1afc8545b498e5ec191c74c8c51fbdcd63e88bd0",
+      "source_git_blob_sha": "147c76bb36fa48b36c02c785ad45bc30a4569172",
+      "source_git_mode": "100644",
+      "bytes": 4041
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/deconvolution.R",
+      "sha256": "3aaf9dc22072b1b7c8ef7cf0917af33aec12c34ebde36cafcce21f5225d54f0b",
+      "source_git_blob_sha": "56486bf032397da2a48750b79c3eb814650516d9",
+      "source_git_mode": "100644",
+      "bytes": 2776
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/functions.R",
+      "sha256": "1260a5928de3f8e8bc0b41527f2680c0fe2f7bdd8a8a429aeeba5ec69a3a5dcf",
+      "source_git_blob_sha": "85fae6745bd28ad5d352cfe77a2064bd0b987d72",
+      "source_git_mode": "100644",
+      "bytes": 4737
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/io.R",
+      "sha256": "f0b0e9a98750ca41f75189438819b5ee73daba68d95710e6aa25306443498d73",
+      "source_git_blob_sha": "d65e241304ad185bbc1be1827b1455515d9bec6c",
+      "source_git_mode": "100644",
+      "bytes": 6063
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/main.R",
+      "sha256": "7660a0ec4f47b7f95ef4c7579679ba99c4bdd1703699601fe059da98eaa75673",
+      "source_git_blob_sha": "166ee28f7dab1389e6b7b8ed1ee6a1d774c2196b",
+      "source_git_mode": "100644",
+      "bytes": 2689
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/recording.R",
+      "sha256": "a84413ea1d451adf6288346db8060d59e42b8857f800c6755f73a438d1b337b6",
+      "source_git_blob_sha": "5f4f7eb6838c9047e2a3288d3def3ec752114582",
+      "source_git_mode": "100644",
+      "bytes": 106
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/recording_helpers.R",
+      "sha256": "89f532cc57835cbc27a572e674792ed086f2add69e66a687089d7d85690c8bcd",
+      "source_git_blob_sha": "4f1cf454439670a85c0861ecb2d2d4090c7af5c6",
+      "source_git_mode": "100644",
+      "bytes": 2230
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/recording_reports.R",
+      "sha256": "5c62435924f7f5933f75c3738f465a9197af3fdd65f323cc7e077387cf9713d1",
+      "source_git_blob_sha": "f8923c7a458f5b61f3f127214399ead770c27b34",
+      "source_git_mode": "100644",
+      "bytes": 5632
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/run_analysis.R",
+      "sha256": "a2eb3596193c092e59000318ce4ddf2f9e48bba8665df82e84d2d273515dec30",
+      "source_git_blob_sha": "492140b1be4ed89d487de319ea48e11ace7ba855",
+      "source_git_mode": "100644",
+      "bytes": 9327
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/utils.R",
+      "sha256": "a9424343d160f7de51f1f0bd39f1675f19f4653f8f7eebb22cb91c3266e8b96c",
+      "source_git_blob_sha": "c0570004971c73595a7e87d21b74a9bcc394ff27",
+      "source_git_mode": "100644",
+      "bytes": 3204
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/scripts/visualization.R",
+      "sha256": "ddaae6f24c41802acb00b8a013d6b620057c89c0b1c975f296b55bf09f05651c",
+      "source_git_blob_sha": "e044bfc63f7382a23b4f7a2e930e10c4ef9345bf",
+      "source_git_mode": "100644",
+      "bytes": 2612
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/tests/data/LM22.txt",
+      "sha256": "8b1b4bb21fffcb10d25ecb6df9aafa3a24b527c35130b9d65e9341a6287cd36c",
+      "source_git_blob_sha": "6498011a2d16f08c8ae3c907dadf6b3a025c9322",
+      "source_git_mode": "100644",
+      "bytes": 146759
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/tests/data/expression_matrix.csv",
+      "sha256": "00b8a8daa7c18331a3e1ba3a67e559fe264c207e7e29970b7a959f81009d95d6",
+      "source_git_blob_sha": "4ee86af7556a1bdb43d41b80aabcf35137571c98",
+      "source_git_mode": "100644",
+      "bytes": 40163
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/tests/data/group_info.csv",
+      "sha256": "6e1c2c1cbf8ce18da04d70d14d40502eb39f14ad506cfaebb73ca280d33824bf",
+      "source_git_blob_sha": "852c20e75b1a0fb493475256c5d00564a19afa78",
+      "source_git_mode": "100644",
+      "bytes": 202
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/cibersort-immune-infiltration-analysis/tests/run_tests.R",
+      "sha256": "7c98a4bc5c8d42dfdeed718e797e31ec26c0e10d58bfb9bfe671f839444a93aa",
+      "source_git_blob_sha": "cb5766bf3d19caf79f8dcb2776cee2a705193e38",
+      "source_git_mode": "100644",
+      "bytes": 4212
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

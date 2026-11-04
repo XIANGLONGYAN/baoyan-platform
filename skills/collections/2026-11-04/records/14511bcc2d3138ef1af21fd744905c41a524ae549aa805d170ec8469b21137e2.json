@@ -1,0 +1,54 @@
+{
+  "id": "datawhalechina/hello-agents@36f583c233ea5cee4537ef93455702b55053af18:Co-creation-projects/lcyting-StockSage-agent/skills/资讯搜索/mx-search/SKILL.md",
+  "repository": "datawhalechina/hello-agents",
+  "source_url": "https://github.com/datawhalechina/hello-agents/blob/36f583c233ea5cee4537ef93455702b55053af18/Co-creation-projects/lcyting-StockSage-agent/skills/资讯搜索/mx-search/SKILL.md",
+  "source_path": "Co-creation-projects/lcyting-StockSage-agent/skills/资讯搜索/mx-search/SKILL.md",
+  "source_commit": "36f583c233ea5cee4537ef93455702b55053af18",
+  "retrieved_at": "2026-11-04T15:49:18.467443+00:00",
+  "source_git_blob_sha": "400c650a8c0f39ccb7a93927b4292d411001e231",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 86025,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mx-search",
+  "description": "本skill基于东方财富妙想搜索能力，基于金融场景进行信源智能筛选，用于获取涉及时效性信息或特定事件信息的任务，包括新闻、公告、研报、政策、交易规则、具体事件、各种影响分析、以及需要检索外部数据的非常识信息等。避免AI在搜索金融场景信息时，参考到非权威、及过时的信息。",
+  "sha256": "8d3285a7160914fbcc0637a56d1b9b0f4b1c274c025570ee22446c11a171bc0c",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "Co-creation-projects/lcyting-StockSage-agent/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/datawhalechina/hello-agents/36f583c233ea/Co-creation-projects/lcyting-StockSage-agent/skills/资讯搜索/mx-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "Co-creation-projects/lcyting-StockSage-agent/skills/资讯搜索/mx-search/_meta.json",
+      "sha256": "96e3315bf64092ea7b0ba71ff7cee1283a0a4993f499972a67c5375495293785",
+      "source_git_blob_sha": "92972f5109bbba5c47904c3de4131eb3e702656b",
+      "source_git_mode": "100644",
+      "bytes": 128
+    },
+    {
+      "source_path": "Co-creation-projects/lcyting-StockSage-agent/skills/资讯搜索/mx-search/mx_search.py",
+      "sha256": "f151de6020ee4757e5ade67cf1db55d6ba86c14ada3cf76a786c1148af4a8c92",
+      "source_git_blob_sha": "9861714e3b6bde30069744ffb0237fdc93425784",
+      "source_git_mode": "100644",
+      "bytes": 6812
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

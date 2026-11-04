@@ -1,0 +1,76 @@
+{
+  "id": "lgili/skillex@522ee1027dd973f7a43821397a778ad7da7b5f42:skills/research-arxiv/SKILL.md",
+  "repository": "lgili/skillex",
+  "source_url": "https://github.com/lgili/skillex/blob/522ee1027dd973f7a43821397a778ad7da7b5f42/skills/research-arxiv/SKILL.md",
+  "source_path": "skills/research-arxiv/SKILL.md",
+  "source_commit": "522ee1027dd973f7a43821397a778ad7da7b5f42",
+  "retrieved_at": "2026-11-04T16:37:27.655783+00:00",
+  "source_git_blob_sha": "fe5412e9f0890050262feefa4223fa7477adeb68",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:profile:personal knowledge management",
+    "skills.sh:expansion-2:resume:academic resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "Research ArXiv",
+  "description": "Search and summarize preprint papers from ArXiv.org using the free Atom API — no API key required. Retrieves paper titles, authors, abstracts, submission dates, and PDF links for any research query. Activates when you say 'search ArXiv', 'find papers about', 'what are recent papers on', 'search academic papers', 'find preprints about', or 'look up research on ArXiv'.",
+  "sha256": "218b5885bf8cde65f8a6412826325ab522bdd0417af898dd255dc20af6a0b13a",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lgili/skillex/522ee1027dd9/skills/research-arxiv/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-arxiv/references/arxiv-api.md",
+      "sha256": "0cf9dc1c87f44d532ae94a017c7984392bbea4bdab60b61d0b3a4d7033c23512",
+      "source_git_blob_sha": "497a554a5cc727813a15d9e7cb080f6ddac0bae2",
+      "source_git_mode": "100644",
+      "bytes": 2691
+    },
+    {
+      "source_path": "skills/research-arxiv/references/arxiv-categories.md",
+      "sha256": "13765b089f55649310f7b50a942b201c96fd8e5001cc01c0f242d29035d55ed7",
+      "source_git_blob_sha": "beb763ae848e3a6b0541b01933a3ecb6b43732a0",
+      "source_git_mode": "100644",
+      "bytes": 2201
+    },
+    {
+      "source_path": "skills/research-arxiv/scripts/arxiv_fetch.py",
+      "sha256": "58057d1b73cb0174198db595a2da4481a088f8230752787d7264055ed5dbdb90",
+      "source_git_blob_sha": "ebc0c21736265ba705454af83809ed56c974a811",
+      "source_git_mode": "100644",
+      "bytes": 4345
+    },
+    {
+      "source_path": "skills/research-arxiv/scripts/arxiv_search.py",
+      "sha256": "47790cd767d778a73aadae3de5f8ba7afbd5f35a922a7d946bbb94950c26f9cf",
+      "source_git_blob_sha": "4f9496674c4626f6d7aea2d694896e56b6c1aa93",
+      "source_git_mode": "100644",
+      "bytes": 4861
+    },
+    {
+      "source_path": "skills/research-arxiv/skill.json",
+      "sha256": "ea02e97ec7ce6bd7f5d97b3989de7d5005a36e7e6a39e9c6a651324b30230e5b",
+      "source_git_blob_sha": "86479911bd7b9982e7f02a9bc3732fdfe773f859",
+      "source_git_mode": "100644",
+      "bytes": 1030
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

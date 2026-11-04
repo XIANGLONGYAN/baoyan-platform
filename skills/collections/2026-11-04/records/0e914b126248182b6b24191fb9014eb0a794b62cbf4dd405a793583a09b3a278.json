@@ -1,0 +1,65 @@
+{
+  "id": "lamm-mit/scienceclaw@894598cd3a90891a077c254566276bd379038bad:skills/disease-research/SKILL.md",
+  "repository": "lamm-mit/scienceclaw",
+  "source_url": "https://github.com/lamm-mit/scienceclaw/blob/894598cd3a90891a077c254566276bd379038bad/skills/disease-research/SKILL.md",
+  "source_path": "skills/disease-research/SKILL.md",
+  "source_commit": "894598cd3a90891a077c254566276bd379038bad",
+  "retrieved_at": "2026-11-04T16:04:59.805079+00:00",
+  "source_git_blob_sha": "8b79e7ff20c3e38c8769fbc59251af989d61865c",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 251,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/disease-research/TOOLS_REFERENCE.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/disease-research/EXAMPLES.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "disease-research",
+  "description": "Generate comprehensive disease research reports using 100+ ToolUniverse tools. The agent creates a detailed markdown report file and progressively updates it with findings from 10 research dimensions, with full source citations. Use when users ask about diseases, syndromes, or need systematic disease analysis.",
+  "sha256": "c38a440ae42f50b0b7c46d09606d7e2cacef178799937f70d61455b0381349b5",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lamm-mit/scienceclaw/894598cd3a90/skills/disease-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/disease-research/references/tool-reference.md",
+      "sha256": "7c2829786fc09115ba64025608393302c57e655f743b54cbadb5639ccaa4a330",
+      "source_git_blob_sha": "c4a92bb4ecf777df56d13a5adda00e2fb2b745d8",
+      "source_git_mode": "100644",
+      "bytes": 17168
+    },
+    {
+      "source_path": "skills/disease-research/scripts/run.py",
+      "sha256": "a79dd19a8d2e6f70d76bf7773b9a40c5097ff53ce1ae31dd01f16483a4633ee2",
+      "source_git_blob_sha": "980f0c0fce57248b16cff93901c65adb026732ed",
+      "source_git_mode": "100755",
+      "bytes": 2157
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

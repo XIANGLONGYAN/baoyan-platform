@@ -1,0 +1,60 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/development/task-execution-engine/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/development/task-execution-engine/SKILL.md",
+  "source_path": "cli-tool/components/skills/development/task-execution-engine/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T17:03:37.755221+00:00",
+  "source_git_blob_sha": "3eb36a0c542e6b9f5a8c22cb270e351577fd0e67",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "task-execution-engine",
+  "description": "Execute implementation tasks from design documents using markdown checkboxes. Use when (1) implementing features from feature-design-assistant output, (2) resuming interrupted work, (3) batch executing tasks. Triggers on 'start implementation', 'run tasks', 'resume'.",
+  "sha256": "9d58bcb4b3570e51ed4a746fda82656967eb66cd9604cf44a6f088704da02575",
+  "candidate_categories": [
+    "resume",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/development/task-execution-engine/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/development/task-execution-engine/references/task-format.md",
+      "sha256": "e23cd14885c880a4181f6d9b29f1417e7880523814948ac5793622a7317677d7",
+      "source_git_blob_sha": "b17b746133df870fea716fc9c710de3c57916ea6",
+      "source_git_mode": "100644",
+      "bytes": 2499
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/task-execution-engine/references/workflow-guide.md",
+      "sha256": "dcd487d7a0592b6674956e7862c231745b93ac8483779c32a5d77f7ff22863c5",
+      "source_git_blob_sha": "b0aebfc5d5e9145f8e01ef5b60f5fb16d0703c5b",
+      "source_git_mode": "100644",
+      "bytes": 4043
+    },
+    {
+      "source_path": "cli-tool/components/skills/development/task-execution-engine/scripts/task_manager.py",
+      "sha256": "15779826d7f2e44e0942d43649e2b5fbf7d143a421bbf462b35940da09a2f00c",
+      "source_git_blob_sha": "ef67b6b3b1203deb9717197ad87ab81f648a196c",
+      "source_git_mode": "100644",
+      "bytes": 13867
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

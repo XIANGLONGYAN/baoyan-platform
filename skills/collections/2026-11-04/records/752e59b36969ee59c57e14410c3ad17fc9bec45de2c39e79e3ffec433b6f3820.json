@@ -1,0 +1,64 @@
+{
+  "id": "deepseek-ai/deepseek-harness@fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159:.agents/skills/record-browser-gif/SKILL.md",
+  "repository": "deepseek-ai/deepseek-harness",
+  "source_url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/.agents/skills/record-browser-gif/SKILL.md",
+  "source_path": ".agents/skills/record-browser-gif/SKILL.md",
+  "source_commit": "fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159",
+  "retrieved_at": "2026-11-04T16:35:09.490322+00:00",
+  "source_git_blob_sha": "1fa60fcb4f4b1c5f1ceb2ef197798b7fc4ec70c1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 272191,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".agents/skills/record-browser-gif/path/to/demo.gif",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "record-browser-gif",
+  "description": "Record browser or Web UI interaction demos as optimized GIFs using the available browser-control workflow, optional Playwright Videos for higher capture frame rates, and deterministic encoding, then attach the GIF to a pull request with `gh --attach`; publication requires gh v2.99.0 or later, and a GIF over 5 MiB is split into parts. Use when asked to make, record, or generate a GIF that demonstrates a browser workflow, and for every pull request that changes product-user-visible GUI behavior, which MUST include a GIF recorded from the pull request's real server and model flow.",
+  "sha256": "baacaf5ca4591280a8d3e67f256b8e9beb6a89fe2dd5c0636086621146643806",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/deepseek-ai/deepseek-harness/fcc0ad462172/.agents/skills/record-browser-gif/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/notes/archived/process/2026-08-08-browser-gif-evidence-chain.md",
+      "sha256": "fc6fe17019c2a1d4709282ac8a52daecd779a8f048af9143477fde0c975ae8ef",
+      "source_git_blob_sha": "e85c05ef214cbf03409be1512da4b127231ac4f3",
+      "source_git_mode": "100644",
+      "bytes": 6124
+    },
+    {
+      "source_path": ".agents/skills/record-browser-gif/scripts/encode_gif.py",
+      "sha256": "34aa805990361bc9838267a767160bd209f3e113d844913d4370b98af8441a47",
+      "source_git_blob_sha": "cfda42ccabd53b015e15de6e8a35306a6c0faa74",
+      "source_git_mode": "100755",
+      "bytes": 12988
+    },
+    {
+      "source_path": ".agents/skills/record-browser-gif/scripts/test_encode_gif.py",
+      "sha256": "b803ee933e13123ec4663e08243c207881c609a16abf158f944fa626e31272d5",
+      "source_git_blob_sha": "3106ef9c07699c5a462c316f148f599eb29dda53",
+      "source_git_mode": "100644",
+      "bytes": 4726
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

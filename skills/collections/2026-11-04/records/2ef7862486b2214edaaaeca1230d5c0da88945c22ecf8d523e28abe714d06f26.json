@@ -1,0 +1,62 @@
+{
+  "id": "lamm-mit/scienceclaw@894598cd3a90891a077c254566276bd379038bad:skills/research-lookup/SKILL.md",
+  "repository": "lamm-mit/scienceclaw",
+  "source_url": "https://github.com/lamm-mit/scienceclaw/blob/894598cd3a90891a077c254566276bd379038bad/skills/research-lookup/SKILL.md",
+  "source_path": "skills/research-lookup/SKILL.md",
+  "source_commit": "894598cd3a90891a077c254566276bd379038bad",
+  "retrieved_at": "2026-11-04T16:08:34.892347+00:00",
+  "source_git_blob_sha": "ca3e4d024b6d8fb4cd15365b88ba02ed2c3b7a0f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 251,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:documents:\"presentation slides\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:planning:\"study plan\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-lookup",
+  "description": "Look up current research information using Perplexity's Sonar Pro Search or Sonar Reasoning Pro models through OpenRouter. Automatically selects the best model based on query complexity. Search academic papers, recent studies, technical documentation, and general research information with citations.",
+  "sha256": "b3595acf76c10249e289a8680e2edccdbd45cb84183b5c1e0da59eedf892ad99",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/lamm-mit/scienceclaw/894598cd3a90/skills/research-lookup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-lookup/scripts/examples.py",
+      "sha256": "6e7c4d43276a1828a6e2a5c979eec14212bc1793e9ef47db7c84942043c885ed",
+      "source_git_blob_sha": "669eaceef626343a5ea503864cebcd4c03c4a0fe",
+      "source_git_mode": "100644",
+      "bytes": 5672
+    },
+    {
+      "source_path": "skills/research-lookup/scripts/lookup.py",
+      "sha256": "50c3fb188528b3d3251e7a15db908c471b4814500aed7c32b257179479bd06b3",
+      "source_git_blob_sha": "85452a2a713f71859e0e15cb0a9f307cb60f1459",
+      "source_git_mode": "100755",
+      "bytes": 5957
+    },
+    {
+      "source_path": "skills/research-lookup/scripts/research_lookup.py",
+      "sha256": "51689ca1530247af7f83071269f1a376d165ceb30b64e048033d615f9ed8bfef",
+      "source_git_blob_sha": "af1a82eb20dff858f5e5dae9736ecf4c0409f693",
+      "source_git_mode": "100755",
+      "bytes": 20067
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

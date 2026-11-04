@@ -14,7 +14,15 @@
     "skills.sh:initial:information:web research",
     "skills.sh:initial:interview:mock interview",
     "skills.sh:initial:planning:task planning",
-    "skills.sh:initial:resume:academic cv"
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
   ],
   "automatic_execution": false,
   "status": "collected",
@@ -24,7 +32,6 @@
   "description": "Merge multiple fine-tuned models using mergekit to combine capabilities without retraining. Use when creating specialized models by blending domain-specific expertise (math + coding + chat), improving performance beyond single models, or experimenting rapidly with model variants. Covers SLERP, TIES-Merging, DARE, Task Arithmetic, linear merging, and production deployment strategies.",
   "sha256": "6bfbe7cc2eab992363100a5bc85b6a9fd132813c99b1535488e148cbd898b305",
   "candidate_categories": [
-    "information",
     "research"
   ],
   "relevance_review": "preliminary_task_mapping",
@@ -47,5 +54,9 @@
       "source_path": "cli-tool/components/skills/ai-research/emerging-techniques-model-merging/references/methods.md",
       "sha256": "c5d3e7bd7fc3c0c262347c92881c7d6f7260cb13df0a0f9815c6087bccf3656f"
     }
-  ]
+  ],
+  "source_git_blob_sha": "7d64df762b5044d6eba7f3d735b06fd9a82c9146",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

@@ -1,0 +1,115 @@
+{
+  "id": "volcengine/ai-app-lab@88c983d70a098110fc839f8cd05e29fa7715e6ce:demohouse/chemistry-research-skills/skills/compute-molecular-features/SKILL.md",
+  "repository": "volcengine/ai-app-lab",
+  "source_url": "https://github.com/volcengine/ai-app-lab/blob/88c983d70a098110fc839f8cd05e29fa7715e6ce/demohouse/chemistry-research-skills/skills/compute-molecular-features/SKILL.md",
+  "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/SKILL.md",
+  "source_commit": "88c983d70a098110fc839f8cd05e29fa7715e6ce",
+  "retrieved_at": "2026-11-04T17:03:31.279578+00:00",
+  "source_git_blob_sha": "0f5a225c9bf4c2536a66fbca76657f086af57645",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2454,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "compute-molecular-features",
+  "description": "对已标准化化合物确定性计算受控二维描述符、Morgan/RDKit/MACCS 指纹和数据集质量画像。用于准备分子特征、生成指纹，或检查特征缺失、常数、异常和分布。",
+  "sha256": "1dd9a720ca3030f5b51e9d0bb60e92cae0234d0455def01b8a4095880db4d022",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "demohouse/chemistry-research-skills/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/volcengine/ai-app-lab/88c983d70a09/demohouse/chemistry-research-skills/skills/compute-molecular-features/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/agents/openai.yaml",
+      "sha256": "901d3e94f964354796fc1d12b8b932c848e12d071a71ae3d5e51a4cc3cd4f7ec",
+      "source_git_blob_sha": "8b5a529e8dabb846508b1b068c890ad29c6d2729",
+      "source_git_mode": "100644",
+      "bytes": 360
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/references/标准化Artifact消费合同.md",
+      "sha256": "0fd53a02822647677f0ad9bf1897445fbcaf0e9a9dbdb55188ac97420f5bfa69",
+      "source_git_blob_sha": "7cf7ad8f3d14eae9d155547f135a97f110010ab0",
+      "source_git_mode": "100644",
+      "bytes": 5579
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/references/输入输出与科学边界.md",
+      "sha256": "9500acea50c300f7e39d9bbeb3b66a33df139052693d91f38a380011537908d0",
+      "source_git_blob_sha": "02e8d25ac2e6a903613f77bda124c1e70f21919f",
+      "source_git_mode": "100644",
+      "bytes": 16426
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/scripts/compute_features.py",
+      "sha256": "7fafde079f64a48b86afe6f314c1c9a331d027f6f530f5fc493609703ab695eb",
+      "source_git_blob_sha": "f50a7161645ff6acf10008f9887898909f9ec5a4",
+      "source_git_mode": "100644",
+      "bytes": 55539
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/scripts/feature_dataset_contract.py",
+      "sha256": "431cb7cdb96c6e85507238e9c54a0d1530a40b2a456a5bdb19c6e88c0a355099",
+      "source_git_blob_sha": "4be8f70238177919fcc2944f1d51f60d0cbdc0a1",
+      "source_git_mode": "100644",
+      "bytes": 5711
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/scripts/feature_fingerprint_contract.py",
+      "sha256": "c1d648bcc490b403086aa7b5e3b6e952386a22b67b27d68b35a53c2f268c98c5",
+      "source_git_blob_sha": "89a5df1568105934095211fd2b2406046d6e46c0",
+      "source_git_mode": "100644",
+      "bytes": 5576
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/scripts/feature_output_contract.py",
+      "sha256": "6d3e903faffade28535a83907e04696b047f3d5ebc76f5ec17958e16fcf89621",
+      "source_git_blob_sha": "5e14b4a827b62ae0c957e7a018a3db05ce3ef376",
+      "source_git_mode": "100644",
+      "bytes": 10581
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/scripts/feature_record_contract.py",
+      "sha256": "0e752a9a66cb6804ef53646a93c360e850a0bc8b85cf0d30238aa84d254c65c8",
+      "source_git_blob_sha": "fe7f98895e9355d089b6a799812cc159de68d7cf",
+      "source_git_mode": "100644",
+      "bytes": 9881
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/scripts/requirements.txt",
+      "sha256": "e7ab7ee61777087367e4efb1573adca0440cf4a3b07793186913426d083df5ac",
+      "source_git_blob_sha": "69d3ed01bc98038b14681d3c2c72a94865555422",
+      "source_git_mode": "100644",
+      "bytes": 16
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/scripts/standardization_contract.py",
+      "sha256": "485ae5b9952101c06992d1661aa906632ab6e3e37804d727a1c673e0a6facda6",
+      "source_git_blob_sha": "720182a416cb0b05d91cb8f70d10a451685e1d6c",
+      "source_git_mode": "100644",
+      "bytes": 12318
+    },
+    {
+      "source_path": "demohouse/chemistry-research-skills/skills/compute-molecular-features/scripts/validate_output.py",
+      "sha256": "c38a5f8c534f2fa1364f28b056a3f888c75bce6cc9a5412d96af1d4f47bcc04b",
+      "source_git_blob_sha": "17b02867cabd55f2eff8dd48182df808852de166",
+      "source_git_mode": "100644",
+      "bytes": 1698
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

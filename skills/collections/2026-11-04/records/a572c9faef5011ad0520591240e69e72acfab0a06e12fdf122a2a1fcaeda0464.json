@@ -1,0 +1,61 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Data Analysis/meta-sensitivity-plot/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Data Analysis/meta-sensitivity-plot/SKILL.md",
+  "source_path": "scientific-skills/Data Analysis/meta-sensitivity-plot/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:08:32.685008+00:00",
+  "source_git_blob_sha": "16139d7faea578356170f7fa81d420d70d476ba1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "meta-sensitivity-plot",
+  "description": "Generate leave-one-out sensitivity analysis plots for meta-analysis. Input is a CSV file containing meta-analysis data; outputs are a sensitivity forest plot (PNG) and a sensitivity data table (CSV) showing pooled effect estimates after excluding each study in turn.",
+  "sha256": "e4c41b050372aadfd49cac78a2e657ef8e2c231074597bcc2dca41172be499f4",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Data Analysis/meta-sensitivity-plot/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-sensitivity-plot/meta-sensitivity-plot_audit_result_v1.json",
+      "sha256": "13f34c0e55052f304c4b94ee3d2e3d657f925a1cdc1040c31ed065b4b00f7ba0",
+      "source_git_blob_sha": "f0a142c57bab0456e7afca4ce700f7b349be7e42",
+      "source_git_mode": "100644",
+      "bytes": 12447
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-sensitivity-plot/scripts/sensitivity_analysis.R",
+      "sha256": "e98a220433a8725472a4fab5f4c7ecc36fa1e31cd32d36e5b849e903afd0b260",
+      "source_git_blob_sha": "788e7bd953a7a8dc2f6fa1d7b2d027d73c03eb7c",
+      "source_git_mode": "100644",
+      "bytes": 11568
+    },
+    {
+      "source_path": "scientific-skills/Data Analysis/meta-sensitivity-plot/scripts/sensitivity_analysis.py",
+      "sha256": "3f114a57feb552ed25c671690906fa9f9fd6388de4010fec8de832efc029bf76",
+      "source_git_blob_sha": "b710e3d084bff30506da0c93b75c85b5a45eec26",
+      "source_git_mode": "100644",
+      "bytes": 19826
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

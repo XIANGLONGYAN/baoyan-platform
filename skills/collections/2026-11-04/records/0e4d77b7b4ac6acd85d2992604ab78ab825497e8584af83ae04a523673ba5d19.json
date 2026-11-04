@@ -1,0 +1,60 @@
+{
+  "id": "TencentBlueKing/bk-ci@8105f982b4c6fbce70cf332777e3acebd92ddc51:ai/skills/business-knowledge-workflow/SKILL.md",
+  "repository": "TencentBlueKing/bk-ci",
+  "source_url": "https://github.com/TencentBlueKing/bk-ci/blob/8105f982b4c6fbce70cf332777e3acebd92ddc51/ai/skills/business-knowledge-workflow/SKILL.md",
+  "source_path": "ai/skills/business-knowledge-workflow/SKILL.md",
+  "source_commit": "8105f982b4c6fbce70cf332777e3acebd92ddc51",
+  "retrieved_at": "2026-11-04T16:29:13.609818+00:00",
+  "source_git_blob_sha": "c3f44efbb7e466ec63aef810cfe1c47704e652e9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2532,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "business-knowledge-workflow",
+  "description": "获取陌生业务知识并沉淀为 BK-CI skill 或架构文档时使用，例如阅读 iWiki、结合代码交叉验证、提炼模块边界和重写知识文档。当用户要先理解业务再写文档时优先使用。",
+  "sha256": "b0731ac8892adf91ff638843de7a1edeffb25d7bec864243d65c9624fe4e6bc6",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TencentBlueKing/bk-ci/8105f982b4c6/ai/skills/business-knowledge-workflow/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ai/skills/business-knowledge-workflow/reference/1-document-discovery.md",
+      "sha256": "048a7cab54467b712a48ff96dee14d7837fe42668779f446c044bb28744ee9c2",
+      "source_git_blob_sha": "caf5b0791e08313cb218728c8d407a9245159d3b",
+      "source_git_mode": "100644",
+      "bytes": 594
+    },
+    {
+      "source_path": "ai/skills/business-knowledge-workflow/reference/2-code-cross-check.md",
+      "sha256": "7a3854e604ad92a7302f7a4c4dc484a3fa7f70880106e7cd0cb25bcdf67ce02d",
+      "source_git_blob_sha": "d8eec8a61766eebc6bfb92b1e4e5bd26331aaa23",
+      "source_git_mode": "100644",
+      "bytes": 588
+    },
+    {
+      "source_path": "ai/skills/business-knowledge-workflow/reference/3-skill-distillation.md",
+      "sha256": "d67e3d843a63df76b48b8366138d1f98933ed50e0852616956824bb281ee2e7a",
+      "source_git_blob_sha": "7b62ee3df28fde9a1320078de848d4e9de60761d",
+      "source_git_mode": "100644",
+      "bytes": 479
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,144 @@
+{
+  "id": "zhiyuwang720-dev/CodeAuditSkill@f0b5fce1814a36889257cc52b4c5ddf8ce49ad46:skills/web-vuln-audit/SKILL.md",
+  "repository": "zhiyuwang720-dev/CodeAuditSkill",
+  "source_url": "https://github.com/zhiyuwang720-dev/CodeAuditSkill/blob/f0b5fce1814a36889257cc52b4c5ddf8ce49ad46/skills/web-vuln-audit/SKILL.md",
+  "source_path": "skills/web-vuln-audit/SKILL.md",
+  "source_commit": "f0b5fce1814a36889257cc52b4c5ddf8ce49ad46",
+  "retrieved_at": "2026-11-04T16:06:11.474885+00:00",
+  "source_git_blob_sha": "41faf67796bb838b51c2ebc10c9f8e3c3335b90f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 51,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/web-vuln-audit/poc-V-001.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/web-vuln-audit/poc-V-002.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/web-vuln-audit/poc-V-003.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/web-vuln-audit/fp-V-004.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "web-vuln-audit",
+  "description": "Web 项目安全代码审计 skill，自动识别 Go / Java / Python / PHP / JavaScript 项目类型并加载对应漏洞清单（SQL/SSRF/XSS/CSRF/反序列化/路径穿越/鉴权/命令注入/XXE 等），输出审计报告到被审计项目的 reports/ 目录。适用于：(1) 单仓库 Web 项目的中高危漏洞扫描，(2) 自动生成可复现的漏洞报告（含代码位置、复现 curl、修复建议、修复后验证），(3) 对每条漏洞并行启动子 Agent 进行可利用性验证，输出 PoC 步骤或误判说明。只审计 High/Medium，跳过 Low。",
+  "sha256": "f601e63879a7739077719108905b2efad26a600e5692a1810d7acb312c16ad70",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zhiyuwang720-dev/CodeAuditSkill/f0b5fce1814a/skills/web-vuln-audit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/web-vuln-audit/references/audit-report-template.md",
+      "sha256": "eaf296145e5b05f667cbe713a7a432efef0e560073f3f87042803f5502e606ac",
+      "source_git_blob_sha": "7dd1bbe58b13c3f5f4b28be7f2b7754fe06aee50",
+      "source_git_mode": "100644",
+      "bytes": 5941
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/example-reports/go-example.md",
+      "sha256": "ccbe8f76a49fb9b6e95acd475c9873c8f0614f928a04a0ced9394c8f76093146",
+      "source_git_blob_sha": "eaf62f183587f56d2ba22c2102e06308876b5b38",
+      "source_git_mode": "100644",
+      "bytes": 27195
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/example-reports/java-example.md",
+      "sha256": "99855cde8223c8ee1a17624701804d67fbdd2032f3846966c6409b6be66a75e1",
+      "source_git_blob_sha": "46c3a0bbba5f42c21d61a07078bc8934769b3b82",
+      "source_git_mode": "100644",
+      "bytes": 26099
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/example-reports/poc-V-009.md",
+      "sha256": "df0bd8245a012635e070b740049d741203604da24ec8adf4e438b449321078b1",
+      "source_git_blob_sha": "c6fe2b8187909f5214bcdb1bd634e969ed74817c",
+      "source_git_mode": "100644",
+      "bytes": 4053
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/false-positive-template.md",
+      "sha256": "6fc9dc569f872311a3caa7a24b651de987d3d7cd8341809510f462f7f19299da",
+      "source_git_blob_sha": "b74587d9e1d30cb7966ab84194f0352ada44ab13",
+      "source_git_mode": "100644",
+      "bytes": 3863
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/go-vuln-checklist.md",
+      "sha256": "852efc769ccbce813e57848f4615ceaaee2d54f0246593031ccf02e0947a71d7",
+      "source_git_blob_sha": "ccccdfa2d85b5c9f17e2b5026e68d06e2df36705",
+      "source_git_mode": "100644",
+      "bytes": 8536
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/java-vuln-checklist.md",
+      "sha256": "43c950f14922f66b7174f12d045bf84a18657b72a121c34282a0d3043c1012d2",
+      "source_git_blob_sha": "b73df17ef645753eb4bfa1aaee2efc65aabec385",
+      "source_git_mode": "100644",
+      "bytes": 16389
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/javascript-vuln-checklist.md",
+      "sha256": "4da2a0489381420adcae9ff6f1d0f665d74ac3e05bec37e9c049fd27466a826f",
+      "source_git_blob_sha": "6057c926084851c1fea12bd0dc787f986c0ddb5f",
+      "source_git_mode": "100644",
+      "bytes": 9563
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/php-vuln-checklist.md",
+      "sha256": "83dace2c2b74416cceb4c3352b5a7da7c10ec47c995a8bb91481cae3d355e762",
+      "source_git_blob_sha": "aadcf68ced44fb5799dc86b8cc11b98da0647b33",
+      "source_git_mode": "100644",
+      "bytes": 10290
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/poc-report-template.md",
+      "sha256": "46ee67f495406fc8626b9c9acb296271e28d21d366ef0325810c5c2c4f145c56",
+      "source_git_blob_sha": "9ff08a77f2e430a5f234155e62f6b1002d0a72cc",
+      "source_git_mode": "100644",
+      "bytes": 8291
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/project-detection.md",
+      "sha256": "4e4aad73f3a8128b0b9fa88c0d98df29a50a707086f052b13cc286e7aad115c1",
+      "source_git_blob_sha": "0e8a365f0195c802721aab8524fd5df83160e652",
+      "source_git_mode": "100644",
+      "bytes": 3712
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/python-vuln-checklist.md",
+      "sha256": "23df99cf2871642fca912df27874862f721af236bfe9084b1d163de4960bbf53",
+      "source_git_blob_sha": "697624c2079ff6d8c84ebe685099973902a0a0a0",
+      "source_git_mode": "100644",
+      "bytes": 10089
+    },
+    {
+      "source_path": "skills/web-vuln-audit/references/validation-questions.md",
+      "sha256": "c1cd0e9ad90f0bdc78c7e0af61ec26c6737a830ba68435c2e71f068570883f13",
+      "source_git_blob_sha": "34b85da89744ca615810ba95b94c657a81b9ba9b",
+      "source_git_mode": "100644",
+      "bytes": 13349
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

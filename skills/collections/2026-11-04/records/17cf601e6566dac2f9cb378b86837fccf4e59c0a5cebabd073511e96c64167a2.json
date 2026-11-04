@@ -1,0 +1,163 @@
+{
+  "id": "GCWing/OpenBitFun@7f9bae7269932a428ee74adbc6eb218e3d4fbf11:src/crates/assembly/core/builtin_skills/ppt-design/SKILL.md",
+  "repository": "GCWing/OpenBitFun",
+  "source_url": "https://github.com/GCWing/OpenBitFun/blob/7f9bae7269932a428ee74adbc6eb218e3d4fbf11/src/crates/assembly/core/builtin_skills/ppt-design/SKILL.md",
+  "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/SKILL.md",
+  "source_commit": "7f9bae7269932a428ee74adbc6eb218e3d4fbf11",
+  "retrieved_at": "2026-11-04T18:31:26.125721+00:00",
+  "source_git_blob_sha": "5373e0057c308a5309382711ba48cc6804957c58",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 3465,
+  "discovery_origins": [
+    "skillsmp:initial:documents:幻灯片"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ppt-design",
+  "description": "使用 HTML 设计与生成高质量演讲幻灯片（PPT/Deck）。当用户希望生成、设计、修改幻灯片、deck、slides、presentation、汇报、提案、pitch、课件时触发。主干：1280×720px 可编辑 HTML 幻灯片 + 唯一 editable HTML→EditableSlideScene→OOXML 管线 + 数据/信息可视化意识 + 5 种设计哲学 + 反 AI slop + 单页自包含 `slide-XX.html`。不生图；缺图用可编辑原语或占位并标注建议补图。",
+  "sha256": "6cd89c71258b4659f33635715ff2ddc5ffe285e91246eaf8ccdfc6d19e7c4a27",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "src/crates/assembly/core/builtin_skills/ppt-design/LICENSE.txt",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/GCWing/OpenBitFun/7f9bae726993/src/crates/assembly/core/builtin_skills/ppt-design/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/LICENSE.txt",
+      "sha256": "26673bff893864609be89a5eb15b929c5d1ba4aafa26f1641090df2181ce44e0",
+      "source_git_blob_sha": "f6472a1140d53683f719499ca14d6582c2b2e68c",
+      "source_git_mode": "100644",
+      "bytes": 762
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/assets/deck_index.html",
+      "sha256": "01894e81be4db9a2d586a759ffa8fec6cd6d475ba982aae092f2266f80bb80af",
+      "source_git_blob_sha": "fdbc4a4afb2fb6eae1d69c52c88e3a50c3f6fe35",
+      "source_git_mode": "100644",
+      "bytes": 8145
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/content-guidelines.md",
+      "sha256": "3c0bcf0e94b4f6cc64b11e871ba8d53607ad6ec7317f08dc3f7f5bb6708088a7",
+      "source_git_blob_sha": "140cf818c8232492e530cd01b883d46980b8f43a",
+      "source_git_mode": "100644",
+      "bytes": 8389
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/data-information-visualization.md",
+      "sha256": "7c62cea9558d956532e055e2b20e547c684ebae8024db3e8b21f517dfcc8a2b9",
+      "source_git_blob_sha": "34f2b4f9843341cca205cb90e3101a840d9660e4",
+      "source_git_mode": "100644",
+      "bytes": 21421
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/design-styles.md",
+      "sha256": "a735288ad387a29780b0153c9d6e98d711988306d520d99d20497e6266301018",
+      "source_git_blob_sha": "702d53282a5a8e7c81f0a821d50b01dad7843d1b",
+      "source_git_mode": "100644",
+      "bytes": 18484
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/editable-pptx.md",
+      "sha256": "b4120e5a05035fcf336b73de55c19864d41ef9f9d6406b9e68bb15cd5d069616",
+      "source_git_blob_sha": "0e2139f3bcc0972837e59ce69b9bfa9fe914b7ba",
+      "source_git_mode": "100644",
+      "bytes": 10838
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/scene-templates.md",
+      "sha256": "2dc4199f653b05ecfd6b6d70ae18ce9e08452585a07c05f87f6c7407af5eeea1",
+      "source_git_blob_sha": "9f923e200dce4ede0d42019909667c08352ab88b",
+      "source_git_mode": "100644",
+      "bytes": 9850
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/slide-decks.md",
+      "sha256": "1977716c9a1ee0fcbd1b852fa7cc98cd43868e9acd94eac7709c6ba289434d82",
+      "source_git_blob_sha": "fa05f160630bac868cb5f768358893cc65f3d0cb",
+      "source_git_mode": "100644",
+      "bytes": 26570
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/style-presets/bold-editorial.md",
+      "sha256": "2fbb791e9889b83d6d6e44a55f4a6c4078cdbb534c92b45711e33f0bcfbf41d1",
+      "source_git_blob_sha": "c462ddcd8668c178422c675ca67704f645ee249e",
+      "source_git_mode": "100644",
+      "bytes": 2885
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/style-presets/clean-business.md",
+      "sha256": "33f764ad900fdb2a7c436396564c265d9b119dbbb78a7d8468cb2d0b99630048",
+      "source_git_blob_sha": "5c85108469b6eddc047a7f9a278f8648c6d03bfd",
+      "source_git_mode": "100644",
+      "bytes": 2314
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/style-presets/creative-studio.md",
+      "sha256": "c0eb522776fca62c95a1be8c2279780bf0eb6a27a46fe018b0d73f46a15b8708",
+      "source_git_blob_sha": "0894f50ff9e16f1506147c19167fa3bd48f2c2a8",
+      "source_git_mode": "100644",
+      "bytes": 2265
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/style-presets/dark-neon.md",
+      "sha256": "ec1d1038a5fa09a13a4a3afd8f0af204991d830cc627e27c8c986284d15c8690",
+      "source_git_blob_sha": "7c475521275a9f41be03e78e0761483c187b56fc",
+      "source_git_mode": "100644",
+      "bytes": 2824
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/style-presets/insight-report.md",
+      "sha256": "30f2b2024aa02535aa44958a0fe92f774d92a98438f45e1874d407baebb2cd90",
+      "source_git_blob_sha": "97ac3339b8ab5fa9da3591a50633f4bb81bd0801",
+      "source_git_mode": "100644",
+      "bytes": 46060
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/style-presets/minimal-gallery.md",
+      "sha256": "9562e28c0ceafff1f049d5250db8018226e43cec26c984a376e15118a9e037e6",
+      "source_git_blob_sha": "38acbcba684c7a59b766f5e259dba57d6c30e60d",
+      "source_git_mode": "100644",
+      "bytes": 2770
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/style-presets/pink-pop.md",
+      "sha256": "14df6ddf434256bb30c8c96b747a30675c72c5b68db7fff54cb2488683561b05",
+      "source_git_blob_sha": "55b2770eb12612387ae8d0551b550e8c4c184734",
+      "source_git_mode": "100644",
+      "bytes": 2775
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/style-presets/pop-infographic.md",
+      "sha256": "dc1ea2d730a7a839c6fab3a2c4b3e2b607fda1ddd1ac9f455352e6e28b208da5",
+      "source_git_blob_sha": "e1a86f5805bcae24665d021d90fdc635999a3b0b",
+      "source_git_mode": "100644",
+      "bytes": 3120
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/style-presets/retro-pop.md",
+      "sha256": "9c52797a6daf40740fabdd966faf47701e91596fed451e0fffc3cba62a10179b",
+      "source_git_blob_sha": "75f2839aec24983090080c3755a6336a95f316ff",
+      "source_git_mode": "100644",
+      "bytes": 2626
+    },
+    {
+      "source_path": "src/crates/assembly/core/builtin_skills/ppt-design/references/style-presets/yellow-magazine.md",
+      "sha256": "324f970c8eb4761cba24c03f8ece312a9a245ae5d098fa1aeab41d95da31e7bd",
+      "source_git_blob_sha": "01c6126e4597e2f641b2f85e685de6cf8e1d25cb",
+      "source_git_mode": "100644",
+      "bytes": 2373
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

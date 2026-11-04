@@ -1,0 +1,62 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/experiment-queue/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/experiment-queue/SKILL.md",
+  "source_path": "skills/experiment-queue/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:16:22.235622+00:00",
+  "source_git_blob_sha": "49791607fcc89bd9fe94ae70a9fa640bd8d59ffb",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experiment-queue",
+  "description": "SSH job queue for multi-seed / multi-config ML experiments with OOM-aware retry, stale-screen cleanup, wave-transition race prevention, and phase-dependency enforcement. Use when user says \"batch experiments\", \"queue experiments\", \"run grid\", \"multi-seed sweep\", \"auto-chain experiments\", or when `/run-experiment` is insufficient for ≥10 jobs that need orchestration. `/auto-experiment` Phase 4 auto-routes here when a milestone declares ≥10 jobs or has `depends_on`.",
+  "sha256": "13f1b1de74ca3a3b1c165e10de8cd2cea39c9f009077f77baf81b671a2a59ed8",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/experiment-queue/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/experiment-queue/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experiment-queue/scripts/README.md",
+      "sha256": "779bc7e1dcae33f63d9faa7be43e655f3adfca5dc1305ee794130b2175050a27",
+      "source_git_blob_sha": "f85ae266fab3fe980e0b5a841b73e9df9e11c72e",
+      "source_git_mode": "100644",
+      "bytes": 4940
+    },
+    {
+      "source_path": "skills/experiment-queue/scripts/build_manifest.py",
+      "sha256": "84698b96c1854ef7d00016449c0be79d8f51c02297b659a4ffdd0942cdcd745a",
+      "source_git_blob_sha": "d913dca0bbbfc44d5af54b645cc24e891264b879",
+      "source_git_mode": "100644",
+      "bytes": 4562
+    },
+    {
+      "source_path": "skills/experiment-queue/scripts/queue_manager.py",
+      "sha256": "d091ed9eb3353d93f46cbf872c25af858dbaf1f276031ed032e31cbc6d6837aa",
+      "source_git_blob_sha": "1518420cfaa1a06101407f7e4bb4a87c2d7d274f",
+      "source_git_mode": "100644",
+      "bytes": 14477
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

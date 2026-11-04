@@ -1,0 +1,67 @@
+{
+  "id": "speech2srt/skills@6d36399018426e9354f6755dac38b9d8f97f5a9f:skills/ocr2markdown/SKILL.md",
+  "repository": "speech2srt/skills",
+  "source_url": "https://github.com/speech2srt/skills/blob/6d36399018426e9354f6755dac38b9d8f97f5a9f/skills/ocr2markdown/SKILL.md",
+  "source_path": "skills/ocr2markdown/SKILL.md",
+  "source_commit": "6d36399018426e9354f6755dac38b9d8f97f5a9f",
+  "retrieved_at": "2026-11-04T16:09:48.593724+00:00",
+  "source_git_blob_sha": "9b020ebe319875860648d392fa1f66275670ef5b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ocr2markdown",
+  "description": "Document OCR and parsing — converts PDF/images to Markdown on remote L4 GPU via Modal. Trigger when user says: OCR, PDF to markdown, parse PDF, extract text from PDF, 文档识别, PDF转Markdown, 扫描件识别. Takes local PDF/image files and returns Markdown with layout, tables, formulas, and OCR preserved.",
+  "sha256": "431eeaa80f7768c515b3a3c8c19c138fb3c802a1c56cf1e0dcaba19784093436",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/speech2srt/skills/6d3639901842/skills/ocr2markdown/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ocr2markdown/src/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skills/ocr2markdown/src/config.py",
+      "sha256": "1b37334c3fb97660ff7badc2a9231d842a728cf030c12edb102a0ba88f383e0b",
+      "source_git_blob_sha": "b9878ff651f8ee2bf187daa4343bca641d1a124b",
+      "source_git_mode": "100644",
+      "bytes": 498
+    },
+    {
+      "source_path": "skills/ocr2markdown/src/images.py",
+      "sha256": "820d683fd6b904ec32a206d81f2d956978bd2b76da023e6f7b5722f92f042e5e",
+      "source_git_blob_sha": "711a9a75310b84be22b88acbbe0a75c459f7694e",
+      "source_git_mode": "100644",
+      "bytes": 1022
+    },
+    {
+      "source_path": "skills/ocr2markdown/src/ocr2markdown.py",
+      "sha256": "a598a80b253d38ad734540e7864affec4cfee84027e5a2bf2e97a94a8ea8d190",
+      "source_git_blob_sha": "f991e65ae13515babf89c54cb8fa2b1c3a643554",
+      "source_git_mode": "100644",
+      "bytes": 3121
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

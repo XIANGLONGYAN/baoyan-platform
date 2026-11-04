@@ -1,0 +1,136 @@
+{
+  "id": "joshua-zyy/academic-paper-writer@6fceefd7fd9e62db530499dad4c7ca732e0c60c1:skills/academic-citation/SKILL.md",
+  "repository": "joshua-zyy/academic-paper-writer",
+  "source_url": "https://github.com/joshua-zyy/academic-paper-writer/blob/6fceefd7fd9e62db530499dad4c7ca732e0c60c1/skills/academic-citation/SKILL.md",
+  "source_path": "skills/academic-citation/SKILL.md",
+  "source_commit": "6fceefd7fd9e62db530499dad4c7ca732e0c60c1",
+  "retrieved_at": "2026-11-04T15:36:46.282552+00:00",
+  "source_git_blob_sha": "adb40b138a6d2a46370f9a422342a3aa6455654e",
+  "source_git_mode": "100644",
+  "stars_at_collection": 116,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-citation",
+  "description": "Search, verify, and map citations for CS/AI/ML papers. Produces VERIFIED/UNVERIFIED reference lists with Citation-to-Claim maps and Exemplar Sets. Use when: finding references for a paper section, verifying citation accuracy, building exemplar sets for introduction/related work learning, checking if existing citations are real and accurate, supplementing local literature library. Triggers on: 找引用, 文献检索, citation pass, find references, reference check, 补文献, citation verification, Exemplar Set, search papers, verify citation, 核验文献, 查引用, literature search, reference verification, citation verification with reading, 引用确认, 全文阅读验证.",
+  "sha256": "e873c4e03d7aadbfcd8675fcdee987ecd41421e59f95af5bf8431627e056310a",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/joshua-zyy/academic-paper-writer/6fceefd7fd9e/skills/academic-citation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/academic-citation/agents/citation_agent.md",
+      "sha256": "3fe1aa0d303cd412e112f7e15bc755c24a1e9b48afb12df02c1e36ec01f98ae6",
+      "source_git_blob_sha": "ec2d7ffe7f4b1bc0fd6b6d5a6167d6a834697561",
+      "source_git_mode": "100644",
+      "bytes": 9066
+    },
+    {
+      "source_path": "skills/academic-citation/agents/literature-reader-agent.md",
+      "sha256": "f73cba4645db12858f69063cbb9e5a3fbe7110d5f0ca6d3244765c636e7cc35f",
+      "source_git_blob_sha": "81542c64a177a74439e785b68ca0f5f9ce2591f2",
+      "source_git_mode": "100644",
+      "bytes": 11484
+    },
+    {
+      "source_path": "skills/academic-citation/manifest.yaml",
+      "sha256": "d393bdbd2a49a8073f0b89ffa3e1ebbbe5bbfea88575319d67e0030507fa0071",
+      "source_git_blob_sha": "7a61bb2ee898a142b4fa7dd685224cd016ab5448",
+      "source_git_mode": "100644",
+      "bytes": 1865
+    },
+    {
+      "source_path": "skills/academic-citation/references/citation-mapping.md",
+      "sha256": "f9f0fec59e5664126e30da979722c3ccec27488ed348fb2eeff5a485b0358998",
+      "source_git_blob_sha": "1365c50ec9bf05f040be52c964249daa0d425bee",
+      "source_git_mode": "100644",
+      "bytes": 2165
+    },
+    {
+      "source_path": "skills/academic-citation/references/search-strategy.md",
+      "sha256": "5b0af4e7731f1048f366b814823b18a1159c79bd9da73cc12b258a3a46e8d901",
+      "source_git_blob_sha": "acbd2fc8ba7365327e2c3fef83a6374ae41ceb0d",
+      "source_git_mode": "100644",
+      "bytes": 3018
+    },
+    {
+      "source_path": "skills/academic-citation/references/verification-protocol.md",
+      "sha256": "57747cfd691bb225e58a90990de83a6299951673c160ffb4086c36c2c581bfd0",
+      "source_git_blob_sha": "950b8ba3e8789809ae36961841d4c74f3eb9bf96",
+      "source_git_mode": "100644",
+      "bytes": 2897
+    },
+    {
+      "source_path": "skills/academic-citation/references/workflow-citation-pass.md",
+      "sha256": "1b907cd3d43cd6172e746a13bd4f0d557d821429f63f659f971e22de42032ed7",
+      "source_git_blob_sha": "ab873b19ee68c747bcad38627da0bd4517f33bd2",
+      "source_git_mode": "100644",
+      "bytes": 6157
+    },
+    {
+      "source_path": "skills/academic-citation/scripts/citation_audit.py",
+      "sha256": "3eb1544b6fd6b5628e7e86872672700539facb213b64ef66d69967e05fff4f3e",
+      "source_git_blob_sha": "c7d657240b5dce72fbfe618a43a3c4728eee111c",
+      "source_git_mode": "100644",
+      "bytes": 3568
+    },
+    {
+      "source_path": "skills/academic-citation/scripts/convert-pdfs-to-md.py",
+      "sha256": "106b039b6da6c6cfc516e7a1259d4e25e231938ef30d545cf3b8965632a6021c",
+      "source_git_blob_sha": "e3eda4f674cf5d7c841ad100930aef3f37bb3f6c",
+      "source_git_mode": "100644",
+      "bytes": 2283
+    },
+    {
+      "source_path": "skills/academic-citation/scripts/convert_pdfs_to_md_mineru_api.py",
+      "sha256": "ebc01b19ef31d315abb9b031ac14060865d94678725fc391f7cb72ce2c8ee1aa",
+      "source_git_blob_sha": "6e0fe9676163d8302234a19ab7f4ea77c099c9ec",
+      "source_git_mode": "100644",
+      "bytes": 23772
+    },
+    {
+      "source_path": "skills/academic-citation/static/core/anti-patterns.md",
+      "sha256": "24af37329fcff814e4582d8869f648a87f7b66c89e543a6e7f2b8657c897b4f0",
+      "source_git_blob_sha": "e172d73081db71c68a72604c80b19baa5370e36c",
+      "source_git_mode": "100644",
+      "bytes": 603
+    },
+    {
+      "source_path": "skills/academic-citation/static/core/output-contract.md",
+      "sha256": "8b79fc3259a4acf2f5b110060f5a658287c18143a323faeed0b50a062f6292e8",
+      "source_git_blob_sha": "d193a419eea4ebae69cd3db3bbef86b5c9af8f27",
+      "source_git_mode": "100644",
+      "bytes": 1094
+    },
+    {
+      "source_path": "skills/academic-citation/static/core/red-lines.md",
+      "sha256": "5621d8a00c8b6fc160bc9002720064f616fd94f31681424b0cccabf05b812752",
+      "source_git_blob_sha": "a56647108ad4c4cfafc9b58d4ba9433d34edef55",
+      "source_git_mode": "100644",
+      "bytes": 391
+    },
+    {
+      "source_path": "skills/academic-citation/static/core/stance.md",
+      "sha256": "84917bd9683bfb8035caa2b7606423e97708e9eb5e3285c09ab529de60dda923",
+      "source_git_blob_sha": "f8ac0071831f7cf6396a587f9218d72956c0702f",
+      "source_git_mode": "100644",
+      "bytes": 3539
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

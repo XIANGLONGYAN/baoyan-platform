@@ -1,0 +1,67 @@
+{
+  "id": "nexaforgelab/english-skill@2ac77d16b3449dd8f6ec814b93063b4f0926c6d8:speaking-partner/SKILL.md",
+  "repository": "nexaforgelab/english-skill",
+  "source_url": "https://github.com/nexaforgelab/english-skill/blob/2ac77d16b3449dd8f6ec814b93063b4f0926c6d8/speaking-partner/SKILL.md",
+  "source_path": "speaking-partner/SKILL.md",
+  "source_commit": "2ac77d16b3449dd8f6ec814b93063b4f0926c6d8",
+  "retrieved_at": "2026-11-04T16:31:03.393257+00:00",
+  "source_git_blob_sha": "2b740defba419f8f24d459cf0c9ba7ea813b6e7e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:language:english speaking",
+    "skills.sh:initial:language:英语口语",
+    "skills.sh:initial:planning:学习计划"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "speaking-partner",
+  "description": "口语伙伴Agent，模拟自由对话场景提升英语口语流利度和表达能力，适合日常口语练习",
+  "sha256": "da190c25419c6da93af411f507ff75b16c0576bb5109634d88f65ac2ed919935",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexaforgelab/english-skill/2ac77d16b344/speaking-partner/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "speaking-partner/agents/openai.yaml",
+      "sha256": "817411e260e24be9852b02c892d2e35eac6b9fc03a7be6565c585e23ef3b3bfb",
+      "source_git_blob_sha": "3bbb170c8a170604b1fa55e0c3cf0396af735cf5",
+      "source_git_mode": "100644",
+      "bytes": 295
+    },
+    {
+      "source_path": "speaking-partner/references/skill_profile.json",
+      "sha256": "6374bb8104a576b669aa86a9e83600ad20161d02e999243fba1048d4ae891aba",
+      "source_git_blob_sha": "bd32b1bbda7a3d6a7c9d5297998c11ec4d5f68fc",
+      "source_git_mode": "100644",
+      "bytes": 1080
+    },
+    {
+      "source_path": "speaking-partner/scripts/run_skill.py",
+      "sha256": "58861fef70a1d9305cdff55caca61ba7752677a8728228a070658ff48a2067a4",
+      "source_git_blob_sha": "6ebb43761e29281204ed561b4fa057cf10d0dd5f",
+      "source_git_mode": "100755",
+      "bytes": 583
+    },
+    {
+      "source_path": "speaking-partner/scripts/validate_skill.py",
+      "sha256": "4ade550bec17214b34f0a6a12dcef46cef7585625a9c65a50646e5de1871c440",
+      "source_git_blob_sha": "794ed2217a4989a856a499fc49182339f3c0450e",
+      "source_git_mode": "100755",
+      "bytes": 601
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

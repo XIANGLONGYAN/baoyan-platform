@@ -1,0 +1,65 @@
+{
+  "id": "PostHog/skills@dea686f51fe07d8ea14bf2f6d95292558994f442:skills/omnibus/working-with-autoresearch/SKILL.md",
+  "repository": "PostHog/skills",
+  "source_url": "https://github.com/PostHog/skills/blob/dea686f51fe07d8ea14bf2f6d95292558994f442/skills/omnibus/working-with-autoresearch/SKILL.md",
+  "source_path": "skills/omnibus/working-with-autoresearch/SKILL.md",
+  "source_commit": "dea686f51fe07d8ea14bf2f6d95292558994f442",
+  "retrieved_at": "2026-11-04T17:03:13.701186+00:00",
+  "source_git_blob_sha": "61af2561e94c87cee5b3ec1067400627427e1980",
+  "source_git_mode": "100644",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "working-with-autoresearch",
+  "description": "Use PostHog Autoresearch, agent-driven predictive models: ask \"who will do X in the next N days?\", let an agent train a model, then score people daily into a person property and `autoresearch_prediction` events. Use when a user wants to predict churn, activity, return, feature adoption, conversion or any event or action per person; create or validate a model from a template; start training or score now; read model quality (holdout vs realized AUC, lift, calibration, likelihood segments, coverage); steer training with suggestions; act on predictions with cohorts, feature flags, workflows or SQL; or diagnose a model that fails to train, scores everyone the same, or stops scoring. Trigger on \"autoresearch\", \"predictive model\", \"propensity score\", \"churn prediction\", \"likely to convert\", \"who will do X\", \"predicted_p_\", \"autoresearch_prediction\", \"realized AUC\", \"champion model\".",
+  "sha256": "d66c052f141328e70038171451ad2df35caa584e8557ff1a402a2289d4a94b9e",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/skills/dea686f51fe0/skills/omnibus/working-with-autoresearch/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/omnibus/working-with-autoresearch/references/defining-a-question.md",
+      "sha256": "038b3d72484910bf1547c9cc39d482f7a0ca6eb61add5309dfa565e7ca0c1022",
+      "source_git_blob_sha": "cae9473e5b02f81a3a89c7d2186bbe8f482b07c0",
+      "source_git_mode": "100644",
+      "bytes": 9704
+    },
+    {
+      "source_path": "skills/omnibus/working-with-autoresearch/references/reading-model-quality.md",
+      "sha256": "e97486f12299a13b127b69651e13f20a922c9daf2fb33d70c9fff45cbea7c336",
+      "source_git_blob_sha": "1aa17d1dce932c792a399420f63fcb02b254a691",
+      "source_git_mode": "100644",
+      "bytes": 6428
+    },
+    {
+      "source_path": "skills/omnibus/working-with-autoresearch/references/troubleshooting-and-steering.md",
+      "sha256": "a84abe19963d14b802db721ca9cf38b8cc2dcedbc0f7c878f716c1f82d928b5b",
+      "source_git_blob_sha": "4cb3ec4f703deb638619855df996da6360835e32",
+      "source_git_mode": "100644",
+      "bytes": 10552
+    },
+    {
+      "source_path": "skills/omnibus/working-with-autoresearch/references/using-predictions.md",
+      "sha256": "17d541e1870312cc1e57ab50615d1b97b36c4a11a1b7704e91d7aeb8ed223e6b",
+      "source_git_blob_sha": "3272f00a9252be42f8abce6f111ce144bf29b275",
+      "source_git_mode": "100644",
+      "bytes": 6736
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

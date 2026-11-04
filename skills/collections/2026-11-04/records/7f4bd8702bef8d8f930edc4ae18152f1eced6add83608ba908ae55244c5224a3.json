@@ -1,0 +1,65 @@
+{
+  "id": "Aidenwu0209/PaddleOCR-Skills@e73477d877a726b8233d02d0b3a8638f95cd6e96:skills/paddleocr-text-recognition/SKILL.md",
+  "repository": "Aidenwu0209/PaddleOCR-Skills",
+  "source_url": "https://github.com/Aidenwu0209/PaddleOCR-Skills/blob/e73477d877a726b8233d02d0b3a8638f95cd6e96/skills/paddleocr-text-recognition/SKILL.md",
+  "source_path": "skills/paddleocr-text-recognition/SKILL.md",
+  "source_commit": "e73477d877a726b8233d02d0b3a8638f95cd6e96",
+  "retrieved_at": "2026-11-04T16:28:05.379582+00:00",
+  "source_git_blob_sha": "4deed5af4f5e20ef94f3fb408bfff13c6ffb5614",
+  "source_git_mode": "100644",
+  "stars_at_collection": 35,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "paddleocr-text-recognition",
+  "description": "Use this skill whenever the user wants text extracted from images, photos, scans, screenshots, or scanned PDFs. Returns exact machine-readable strings with line-level text and optional bbox coordinates. Strong accuracy for CJK, small print, and handwritten text. Trigger terms: OCR, 文字识别, 图片转文字, 截图识字, 提取图中文字, 扫描识字, 识字, 纯文字, plain text extraction, 坐标, 检测框, bbox, bounding box, image to text, screenshot, photo scan, recognize text.",
+  "sha256": "1143eee7d2eb7e71ea0688d83d3d8d3cb707bbe1d2119dda86cdbb258db1e6a5",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/Aidenwu0209/PaddleOCR-Skills/e73477d877a7/skills/paddleocr-text-recognition/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/paddleocr-text-recognition/references/output_schema.md",
+      "sha256": "2e9a5a0ec2fd1680a7ac9867e755642372c01c6e047670309c5539d92aa9c038",
+      "source_git_blob_sha": "980b0dcd365ac481b48b5b52cb625f65256eca25",
+      "source_git_mode": "100644",
+      "bytes": 3094
+    },
+    {
+      "source_path": "skills/paddleocr-text-recognition/scripts/lib.py",
+      "sha256": "6771afed3ca2acc3abdcc78903bd20d8a4bf8b39ba2cf5e089f9079db09b6ca2",
+      "source_git_blob_sha": "b9be3409ba0894ca84986642ee4433745c3e031a",
+      "source_git_mode": "100644",
+      "bytes": 12257
+    },
+    {
+      "source_path": "skills/paddleocr-text-recognition/scripts/ocr_caller.py",
+      "sha256": "d9899aef178a5df5beb0e085d907539970ab673c43478146cf28f7b7ce9d6af2",
+      "source_git_blob_sha": "1fc606204b7375536c31bf716bda6b11c2978ed5",
+      "source_git_mode": "100644",
+      "bytes": 4475
+    },
+    {
+      "source_path": "skills/paddleocr-text-recognition/scripts/smoke_test.py",
+      "sha256": "0917b3f0ce067a2f2ee8940462c1dbdc6c782dff7da31ad4d4730e92107078d7",
+      "source_git_blob_sha": "84c2de1344f32d6e8eedd49fd9816d3ef4a8fafd",
+      "source_git_mode": "100644",
+      "bytes": 4147
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

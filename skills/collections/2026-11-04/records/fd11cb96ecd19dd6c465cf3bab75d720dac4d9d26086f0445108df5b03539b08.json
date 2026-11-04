@@ -4,22 +4,28 @@
   "source_url": "https://github.com/cuic19053-hue/awesome-student-ai-skills/blob/79d4d00956cc724642c58a7f6a97f5329379f6c2/SKILL.md",
   "source_path": "SKILL.md",
   "source_commit": "79d4d00956cc724642c58a7f6a97f5329379f6c2",
-  "retrieved_at": "2026-11-04T14:11:14.460966+00:00",
+  "retrieved_at": "2026-11-04T14:49:01.431919+00:00",
   "source_git_blob_sha": "3d040adec68e822b063c43842dbdb9feca94b0b4",
   "source_git_mode": "100755",
   "stars_at_collection": 154,
   "discovery_origins": [
+    "github-code:initial:保研:public-only",
+    "skills.sh:initial:application_writing:研究计划",
+    "skills.sh:initial:information:保研",
+    "skills.sh:initial:information:推免",
+    "skills.sh:initial:planning:学习计划",
     "web-search-initial-primary-or-linked-source"
   ],
   "automatic_execution": false,
-  "status": "partial",
-  "missing_resources": [
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
     {
-      "path": "scripts/list_example_candidates.py",
-      "reason": "source_curl_exit_35"
+      "retrieved_at": "2026-11-04T14:11:14.460966+00:00",
+      "status": "partial",
+      "error": null
     }
   ],
-  "prior_attempts": [],
   "name": "awesome-student-ai-skills",
   "description": "35 个大学生竞赛与立项 AI Skill 集合 | 覆盖大创/挑战杯/互联网+/国家级项目/答辩模拟等 | 零门槛即用 | Agent Skills 标准",
   "sha256": "afaedd1e463f0504ad6d5ccb2d621915f7c084b748f992e23ac5ab7b514f316f",
@@ -292,6 +298,13 @@
       "bytes": 4999
     },
     {
+      "source_path": "scripts/list_example_candidates.py",
+      "sha256": "f4e23b9f9a677fa32348cad2cfef40679a4d8e8e48c207365e63822d47b04a0c",
+      "source_git_blob_sha": "8fad3c125e6606d6f85472aa6f86e0ed0330193a",
+      "source_git_mode": "100644",
+      "bytes": 1478
+    },
+    {
       "source_path": "scripts/manage_public_source.py",
       "sha256": "e28669390a935ffe4f9cf6681c496e50ce5ecd7a91af450cf6e101d5c0d328a2",
       "source_git_blob_sha": "dd316e6be91dd10e6283970b819b1f569b49f085",
@@ -424,5 +437,8 @@
       "source_git_mode": "100644",
       "bytes": 5153
     }
-  ]
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

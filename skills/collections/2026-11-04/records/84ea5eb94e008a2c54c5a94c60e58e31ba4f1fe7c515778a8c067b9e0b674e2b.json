@@ -1,0 +1,62 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Evidence Insight/gene-info/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Evidence Insight/gene-info/SKILL.md",
+  "source_path": "scientific-skills/Evidence Insight/gene-info/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:24:23.879817+00:00",
+  "source_git_blob_sha": "b86d2c05534af682632987f69ac180b5aef7117f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "gene-info",
+  "description": "Retrieves comprehensive gene information including PubMed publication counts, NCBI summaries, and Ensembl transcript data. Supports batch processing and file input. Invoke when the user asks for gene details, publication statistics, or needs to analyze a list of genes.",
+  "sha256": "86f42ab0035a7b1ff247467dfaad8aa2cc8b08f3ae8b4861cafe85408ac1d95a",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Evidence Insight/gene-info/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Evidence Insight/gene-info/gene-info_audit_result_v2.json",
+      "sha256": "17ec285fd7e7335b7d7b61728564fcc7ed4d1c09e3ec8c8ac4d694cbfeecf885",
+      "source_git_blob_sha": "9fbd7611cf40a97e2c50631d9e6cfdaa779b312b",
+      "source_git_mode": "100644",
+      "bytes": 12327
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/gene-info/scripts/fetch_gene_info.py",
+      "sha256": "96413005644090b483af25a4fb5e3852495bdaa6247cf7af9ac5dd1ff41fbed2",
+      "source_git_blob_sha": "e50bc5bfabe0e15019e81b02692f3adfe94f0417",
+      "source_git_mode": "100644",
+      "bytes": 18309
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/gene-info/scripts/validate_skill.py",
+      "sha256": "7d717cda0a1829aff8ec0e62e5e5b7d9efd953686f4cf847791d829b84e255cb",
+      "source_git_blob_sha": "6eaa9aad4bb46ed42c5c0bbaeee7072c9253caa6",
+      "source_git_mode": "100644",
+      "bytes": 679
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

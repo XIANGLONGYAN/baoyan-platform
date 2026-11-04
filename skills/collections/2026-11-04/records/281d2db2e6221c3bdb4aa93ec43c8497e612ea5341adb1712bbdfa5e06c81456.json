@@ -1,0 +1,161 @@
+{
+  "id": "Lucaswangzcx/literature-downloader-skill@0e8f306fc5205fc90657fbd916a952fa9c9d773a:SKILL.md",
+  "repository": "Lucaswangzcx/literature-downloader-skill",
+  "source_url": "https://github.com/Lucaswangzcx/literature-downloader-skill/blob/0e8f306fc5205fc90657fbd916a952fa9c9d773a/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "0e8f306fc5205fc90657fbd916a952fa9c9d773a",
+  "retrieved_at": "2026-11-04T15:29:40.917558+00:00",
+  "source_git_blob_sha": "ed633c54a1f9a52e1f4b57dbbe8ec331148b52a1",
+  "source_git_mode": "100644",
+  "stars_at_collection": 277,
+  "discovery_origins": [
+    "skills.sh:expansion-1:research:文献检索"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "references/organization.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "literature-downloader",
+  "description": "中文文献检索、筛选、批量采集和合法全文获取助手。用于用户需要查找论文、下载可合法获取的 PDF/HTML/XML 全文、生成关键词和检索式、查询 DOI/PMID、筛选高影响因子或高分区期刊、检查开放获取、做引用链扩展、批量文献候选表、下载日志、去重清单、Zotero/BibTeX 整理，或解决文献难下载问题；禁止绕过付费墙、盗版下载、共享账号或规避版权限制。",
+  "sha256": "9531f74f03f1d4657b233682d974f23dc02aee3e5a7aebf19dd55a20637b0cf7",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Lucaswangzcx/literature-downloader-skill/0e8f306fc520/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "0eb62fc3d8e4873d431d848377a85fb7ce64b8d3ed1940ab69044a2cfaff758c",
+      "source_git_blob_sha": "49370d3c3fe0c671264702ab3d0ca060eabacb46",
+      "source_git_mode": "100644",
+      "bytes": 1061
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "59efb84f0872663f5e5d10f008d1b69964ef91d9ea8de9166bab6e29dddbe686",
+      "source_git_blob_sha": "45030743c7ab5539b12de69e266f0d79a537fa4e",
+      "source_git_mode": "100644",
+      "bytes": 238
+    },
+    {
+      "source_path": "references/batch-harvest.md",
+      "sha256": "072b00f8f46f130664939129cb529411e294134ca3e2a317a548f382875d732e",
+      "source_git_blob_sha": "ba215eb22f400e67d2a69138251fed079e2ccc23",
+      "source_git_mode": "100644",
+      "bytes": 6710
+    },
+    {
+      "source_path": "references/config_template.json",
+      "sha256": "b342af1f1cc40668591da98ae38ed870dad33fb39f779e21adb2ce9b7398ef44",
+      "source_git_blob_sha": "c8701f6258ef754c3b72f01b29d2c17b401d5e71",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": "references/full-text-access.md",
+      "sha256": "3082558de546aa707770fd23357889aa8326b2c65f3172a1eee99aa6c10701f0",
+      "source_git_blob_sha": "d300e8214e9cfd33bd0cf5955f5e3f1392b75497",
+      "source_git_mode": "100644",
+      "bytes": 2114
+    },
+    {
+      "source_path": "references/journal_metrics_template.csv",
+      "sha256": "9e68407c974f959a72ed72ac5712352ccbd35e322ac77edf803985eb2e31c0d2",
+      "source_git_blob_sha": "be1bc13a8c7fd5aa342783fe3979ecb0ddca5839",
+      "source_git_mode": "100644",
+      "bytes": 311
+    },
+    {
+      "source_path": "references/output-reporting.md",
+      "sha256": "40f0cd389987afe9eff5ebd6b893986d19418f2adb59430dd8b08ab57ab2f0fc",
+      "source_git_blob_sha": "f19b17a6c860812f8c7d983fe8742d540e0c621e",
+      "source_git_mode": "100644",
+      "bytes": 3700
+    },
+    {
+      "source_path": "references/prompt_template.md",
+      "sha256": "4adeb6a08b7d9f39c1eb9472785a7bc3cf79faf8ade051cf0040d7db5975895e",
+      "source_git_blob_sha": "f26282321b3c88e72ba0986936f2cdc142e25bca",
+      "source_git_mode": "100644",
+      "bytes": 1116
+    },
+    {
+      "source_path": "references/search-strategy.md",
+      "sha256": "62f12c0c3e9f18f7560146777be1c8862df5125bfef217e52c74bb600d471be7",
+      "source_git_blob_sha": "786a399b13ae5ec88c8d35d34eb60316679f5c94",
+      "source_git_mode": "100644",
+      "bytes": 2650
+    },
+    {
+      "source_path": "references/source-quality.md",
+      "sha256": "8d7d29e3da13724aad204089633aad70321c4ab72886f2ca3682e524b437a114",
+      "source_git_blob_sha": "4b5ac2a47d2215f23ec2c01db61977188e8b32ff",
+      "source_git_mode": "100644",
+      "bytes": 2043
+    },
+    {
+      "source_path": "scripts/download_accessible_fulltexts.py",
+      "sha256": "885b6a939eba07acb5e61263e862ccb704fdc26e168801c9b5715f0ae68133a1",
+      "source_git_blob_sha": "e701ed27ae5fbc771ceeffaad3e8fde368238df2",
+      "source_git_mode": "100644",
+      "bytes": 9287
+    },
+    {
+      "source_path": "scripts/generate_readable_report.py",
+      "sha256": "77f75183f510d7b2f0c66de1984396930be8c3d5bc9ddad6d86660df2712b482",
+      "source_git_blob_sha": "6f5fb605caf98d336c285985d9ef576e1c689c0b",
+      "source_git_mode": "100644",
+      "bytes": 17677
+    },
+    {
+      "source_path": "scripts/litplan.py",
+      "sha256": "15ea2d24f68e7d109c4843f9e791516a03c99e4b4f4bc4a081891778a917ffd8",
+      "source_git_blob_sha": "a57f226f2ae20334a983b95edf5578c35b39fe92",
+      "source_git_mode": "100644",
+      "bytes": 5314
+    },
+    {
+      "source_path": "scripts/make_student_outputs.py",
+      "sha256": "b767aafb8e0c48515599571149a145f0665767447f1993791f41aba705891358",
+      "source_git_blob_sha": "5354d9d9f9e9c320765bba1003b74cbf3c4427ab",
+      "source_git_mode": "100644",
+      "bytes": 8679
+    },
+    {
+      "source_path": "scripts/organize_final_outputs.py",
+      "sha256": "c3a3e98891511bbc130a02af0d86293623a1edd82274f67b0ca94119a0392337",
+      "source_git_blob_sha": "372868a543728e3d1cdc51ca5bc7fffc16f9950c",
+      "source_git_mode": "100644",
+      "bytes": 5316
+    },
+    {
+      "source_path": "scripts/prepare_harvest_run.py",
+      "sha256": "d6f3cd4cd8317b0e4c1526d502a80266c846f58c32ff7d036d484779ba2f1ff7",
+      "source_git_blob_sha": "a5a8edb3194ea20e181438dba00662c6f729ca29",
+      "source_git_mode": "100644",
+      "bytes": 7843
+    },
+    {
+      "source_path": "scripts/rank_candidates.py",
+      "sha256": "06c04fad1848e75f5adad014995bd6595222a9d6e7b75f960e3a160331231ab4",
+      "source_git_blob_sha": "b69d2564422469c2bfce519f544103d85ac85acb",
+      "source_git_mode": "100644",
+      "bytes": 5630
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

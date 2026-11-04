@@ -1,0 +1,67 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/genome-compare/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/genome-compare/SKILL.md",
+  "source_path": "skills/genome-compare/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:36:58.249913+00:00",
+  "source_git_blob_sha": "2d9f8aac574c307b71871527e0f7ae263ba878fc",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "genome-compare",
+  "description": "Compare your genome to George Church (PGP-1) and estimate ancestry composition",
+  "sha256": "ba4d766cc26c5b0844b4c89d2b33808e460e0193853b81f5abeb734c2e219c0b",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/genome-compare/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/genome-compare/data/aims_panel.json",
+      "sha256": "270e73fe7b7d103f807c7d3c9c133a9a4c8cb3b723ac97e3c05cbc2240f2f087",
+      "source_git_blob_sha": "27e673d58aa8960cec07da5fdb4b273974e0d00d",
+      "source_git_mode": "100644",
+      "bytes": 9344
+    },
+    {
+      "source_path": "skills/genome-compare/data/manuel_ancestry.json",
+      "sha256": "987ac4e3672e90df2526308b08b6649d8d437dbf7fd69cd1d2b159be7ac34dc8",
+      "source_git_blob_sha": "a3e629e45638b26e40eef38f48389de35ff3399f",
+      "source_git_mode": "100644",
+      "bytes": 1311
+    },
+    {
+      "source_path": "skills/genome-compare/genome_compare.py",
+      "sha256": "496464738a80197baf6c1e8eb348d900bbbc7c1dbc655f17a1a3f696503fe371",
+      "source_git_blob_sha": "e57c2831962ab6bafd97901a69b04a61cdc88b46",
+      "source_git_mode": "100644",
+      "bytes": 34475
+    },
+    {
+      "source_path": "skills/genome-compare/tests/test_genome_compare.py",
+      "sha256": "4104a51bb8f2d7a82bffa9e834860806a966df09ee2c8b580440208ffdbe5d9a",
+      "source_git_blob_sha": "a6e5541bbd577e7290fc5f280efd5281259adfb7",
+      "source_git_mode": "100644",
+      "bytes": 8795
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

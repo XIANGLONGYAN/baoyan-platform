@@ -1,0 +1,98 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Other/dicom-anonymizer/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Other/dicom-anonymizer/SKILL.md",
+  "source_path": "scientific-skills/Other/dicom-anonymizer/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:38:10.952441+00:00",
+  "source_git_blob_sha": "ce451b404583cc6ca51efec6c705b5a1044f7b02",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dicom-anonymizer",
+  "description": "De-identify DICOM medical images by removing PHI tags for research sharing, with audit logging and study-linkage preservation support.",
+  "sha256": "6a4812d12f8933e6453021f1a3d3f82ac42834dce266397b6f6ff112f6610ddb",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Other/dicom-anonymizer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Other/dicom-anonymizer/POLISH_CHANGELOG.md",
+      "sha256": "e7720a749ae17000104a0328763781e28b153c5035775e52112e82406e2962ff",
+      "source_git_blob_sha": "882969935ed8b0c5b16b958f4e6854cfbbd9d7e4",
+      "source_git_mode": "100644",
+      "bytes": 711
+    },
+    {
+      "source_path": "scientific-skills/Other/dicom-anonymizer/dicom-anonymizer_audit_result_v2.json",
+      "sha256": "2a7d45dfc9218657f768fe26c22593b10e193368a131467b6e23254a5866be0a",
+      "source_git_blob_sha": "4f9cdbb79d124dd110038d2755c80875e5cf6b84",
+      "source_git_mode": "100644",
+      "bytes": 15623
+    },
+    {
+      "source_path": "scientific-skills/Other/dicom-anonymizer/references/audit-reference.md",
+      "sha256": "c93fd9286ccb42695d876c15686e251daa76a9435eb88d1de2a92abc514488cc",
+      "source_git_blob_sha": "b92149ca0fa7f60fc25aad54c42b19ad5edd507a",
+      "source_git_mode": "100644",
+      "bytes": 1011
+    },
+    {
+      "source_path": "scientific-skills/Other/dicom-anonymizer/references/phi_tags.json",
+      "sha256": "03eeed8f12bcf03f1ef2cc07c85903051e9c3d11aa1151f3dc29461300ffeb5c",
+      "source_git_blob_sha": "ad0886e9954dce6644a4317fb184ff778e560852",
+      "source_git_mode": "100644",
+      "bytes": 1037
+    },
+    {
+      "source_path": "scientific-skills/Other/dicom-anonymizer/references/requirements.txt",
+      "sha256": "0cc2607c18b0ac2a8afe2273595c119ca58efa6954c15b73134627702b2068dc",
+      "source_git_blob_sha": "5fbf3cc8b06369557d0ff6417cbabfeaf9b51401",
+      "source_git_mode": "100644",
+      "bytes": 238
+    },
+    {
+      "source_path": "scientific-skills/Other/dicom-anonymizer/requirements.txt",
+      "sha256": "c29386f4a2eb85195a692b5bf713aee2dc9edd4e8eef50e997f0396183dfebcf",
+      "source_git_blob_sha": "04c5986155410559bd8ea5d87b72c2f05c883968",
+      "source_git_mode": "100644",
+      "bytes": 20
+    },
+    {
+      "source_path": "scientific-skills/Other/dicom-anonymizer/scripts/main.py",
+      "sha256": "717a46802efe02ae881426f0bdeec24830c215513b715821500eb26e93efbad0",
+      "source_git_blob_sha": "5827d308397dc76849444ba3464915a4c64c2615",
+      "source_git_mode": "100644",
+      "bytes": 27788
+    },
+    {
+      "source_path": "scientific-skills/Other/dicom-anonymizer/scripts/smoke_test.py",
+      "sha256": "5c32423079d3c0bee1322c8d644e6eabfbf63fb6ca1a61aca0aa68b4ea6af818",
+      "source_git_blob_sha": "4adb81dcb7835fdc69852a4d62177dff81a5234e",
+      "source_git_mode": "100644",
+      "bytes": 727
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

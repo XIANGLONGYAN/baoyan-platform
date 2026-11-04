@@ -1,0 +1,68 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/fill-docx-template/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/fill-docx-template/SKILL.md",
+  "source_path": "skills/fill-docx-template/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:55:42.409622+00:00",
+  "source_git_blob_sha": "dfd6b805bebde75b185d53f7097cc26448411c78",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fill-docx-template",
+  "description": "当用户需要基于模板填充 Word 文档（.docx）、从模板生成报告、创建包含动态数据的合同，或自动化文档生成时使用此技能。包括替换普通占位符 {name} 替换文本、使用 {name|r:x,c:y} 格式标记的智能表格填充（支持从标记行开始向下填充，保留上方内容）、插入图片、批量生成文档等。如果用户提及 .docx 模板、邮件合并功能或以编程方式填写 Word 表单，请使用此技能。",
+  "sha256": "11af7dde368b53490811c5c2cf202ca684661b4a85becbf12ff5632ccd19f8e7",
+  "candidate_categories": [
+    "outreach",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/fill-docx-template/LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/fill-docx-template/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/fill-docx-template/LICENSE.txt",
+      "sha256": "b8b4d2b9dc7e3e24a7ddd61647cd2355fabcbce0d4c5611a11fc228960702c27",
+      "source_git_blob_sha": "3561672888e27f4383f36aa6574f81ef81e17066",
+      "source_git_mode": "100644",
+      "bytes": 1069
+    },
+    {
+      "source_path": "skills/fill-docx-template/README.md",
+      "sha256": "77f48285083d948f8730e3aaf864554d77e6d0cb29ea41c89c9d1bc3b9d93469",
+      "source_git_blob_sha": "772db0c186975c79992fad63d6090ee4928d50d1",
+      "source_git_mode": "100644",
+      "bytes": 913
+    },
+    {
+      "source_path": "skills/fill-docx-template/_meta.json",
+      "sha256": "eefb8dd8a9231abd397e3f6b7c31cefce18c22a53384c0e672ff6627002921b8",
+      "source_git_blob_sha": "273847213092022aeeebb3910c3fb354a7b46794",
+      "source_git_mode": "100644",
+      "bytes": 465
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

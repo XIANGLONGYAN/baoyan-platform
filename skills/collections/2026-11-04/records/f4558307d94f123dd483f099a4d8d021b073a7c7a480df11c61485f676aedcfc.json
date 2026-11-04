@@ -1,0 +1,62 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/ai-research/optimization-gptq/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/ai-research/optimization-gptq/SKILL.md",
+  "source_path": "cli-tool/components/skills/ai-research/optimization-gptq/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T14:42:58.898712+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "optimization-gptq",
+  "description": "Post-training 4-bit quantization for LLMs with minimal accuracy loss. Use for deploying large models (70B, 405B) on consumer GPUs, when you need 4× memory reduction with <2% perplexity degradation, or for faster inference (3-4× speedup) vs FP16. Integrates with transformers and PEFT for QLoRA fine-tuning.",
+  "sha256": "073c44a28e0ba8f920eadecb53b9f2dfe9cf93440c50848e94b1707f29d462db",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/ai-research/optimization-gptq/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/ai-research/optimization-gptq/references/calibration.md",
+      "sha256": "30b6aa7c9b83f8d12b575f1b6614e742c8739e4ac65b7fdbab8ac7ca987ce394"
+    },
+    {
+      "source_path": "cli-tool/components/skills/ai-research/optimization-gptq/references/integration.md",
+      "sha256": "e5f04065bf696aeef066728447fb0d3daf487d01f2f6a8b08faa5a2f43453ae2"
+    },
+    {
+      "source_path": "cli-tool/components/skills/ai-research/optimization-gptq/references/troubleshooting.md",
+      "sha256": "c20b085b6feda47397eef85ea4a47dcf59062da26149741966bd2900805c6e59"
+    }
+  ],
+  "source_git_blob_sha": "f99fecd13819107c1518fc5695130402bd766ae9",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "bytedance/deer-flow@a46d9221f8ab029ef0b7b8caae25c10ab4153395:skills/public/github-deep-research/SKILL.md",
+  "repository": "bytedance/deer-flow",
+  "source_url": "https://github.com/bytedance/deer-flow/blob/a46d9221f8ab029ef0b7b8caae25c10ab4153395/skills/public/github-deep-research/SKILL.md",
+  "source_path": "skills/public/github-deep-research/SKILL.md",
+  "source_commit": "a46d9221f8ab029ef0b7b8caae25c10ab4153395",
+  "retrieved_at": "2026-11-04T15:39:23.764735+00:00",
+  "source_git_blob_sha": "6d55278d519911ecd38875d56fb6d2ca784f56bd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 84982,
+  "discovery_origins": [
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:information:website monitor",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/public/github-deep-research/URL",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "github-deep-research",
+  "description": "Conduct multi-round deep research on any GitHub Repo. Use when users request comprehensive analysis, timeline reconstruction, competitive analysis, or in-depth investigation of GitHub. Produces structured markdown reports with executive summaries, chronological timelines, metrics analysis, and Mermaid diagrams. Triggers on Github repository URL or open source projects.",
+  "sha256": "49bb23fd7353701e8fceec837dd8031296aa1191896cc95c228e480948e1175a",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/bytedance/deer-flow/a46d9221f8ab/skills/public/github-deep-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/public/github-deep-research/assets/report_template.md",
+      "sha256": "fdd14d2ebf049ef7bf7bb839ac76c259bd4cfa05614a22b844a4e97210f62502",
+      "source_git_blob_sha": "9ea92ae5460b0e61b70b93d77e5ebaeb0233edf4",
+      "source_git_mode": "100644",
+      "bytes": 3580
+    },
+    {
+      "source_path": "skills/public/github-deep-research/scripts/github_api.py",
+      "sha256": "c3e2172de57305b3725370ac03938a4b2df1d54be94876629fb30fee0c44f0c3",
+      "source_git_blob_sha": "058dd21afb8db34a25a253643a54eb797a88d4a4",
+      "source_git_mode": "100644",
+      "bytes": 12816
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

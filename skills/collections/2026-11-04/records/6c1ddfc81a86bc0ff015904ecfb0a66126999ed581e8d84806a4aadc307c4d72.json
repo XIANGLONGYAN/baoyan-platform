@@ -1,0 +1,72 @@
+{
+  "id": "ShaishavMaisuria/research-paper-lifecycle-skills@cf30d6452cc6fd0570dd760eb65696f4a3485398:skills/add-venue-profile/SKILL.md",
+  "repository": "ShaishavMaisuria/research-paper-lifecycle-skills",
+  "source_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/add-venue-profile/SKILL.md",
+  "source_path": "skills/add-venue-profile/SKILL.md",
+  "source_commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+  "retrieved_at": "2026-11-04T15:25:50.808735+00:00",
+  "source_git_blob_sha": "f94f5db14811a128fa5da32cba1b11e41f6d3d8c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 59,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "add-venue-profile",
+  "description": "Creates a new venue-profile YAML for venues/conferences/ from a conference CFP URL, validates it against venues/schema.yml, and preps the contribution PR. Use when the user wants to add a venue, contribute or refresh a venue profile, encode a conference's submission requirements (deadlines, page limits, blind level, template invocation, rebuttal format, submission system) as machine-readable YAML, copy a profile forward to a new year, or validate a profile before opening a pull request. Covers scaffolding the file, extracting facts from the live CFP, the DBLP/Semantic Scholar/Crossref alias table, the mandatory verified provenance block, schema validation, and PR-readiness checks.",
+  "sha256": "204cbd0c3943d291dfcb79dcc924bcd95bc0eebaa266c849a2af50c809a4b759",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShaishavMaisuria/research-paper-lifecycle-skills/cf30d6452cc6/skills/add-venue-profile/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/add-venue-profile/references/pr-checklist.md",
+      "sha256": "c5ec054a70b77d91de9ad9e3830bd1fab369fe72fb8c911b443243e4daefceb7",
+      "source_git_blob_sha": "59e2568d740fad95f745b26b0c6b51661f8bda9a",
+      "source_git_mode": "100644",
+      "bytes": 3810
+    },
+    {
+      "source_path": "skills/add-venue-profile/references/profile-walkthrough.md",
+      "sha256": "aefaec25359184eae5ab227ecc41fdd09ae73310435b678503b9bab84ef8cf0b",
+      "source_git_blob_sha": "43c6f5da4d95242626b0c7fb9e9aaf521f7f8112",
+      "source_git_mode": "100644",
+      "bytes": 10947
+    },
+    {
+      "source_path": "skills/add-venue-profile/scripts/fetch_cfp.py",
+      "sha256": "0899d156e0391aefeac3f6cc8c844e48aa3254097acc0ef836aa71a710aafdc3",
+      "source_git_blob_sha": "87698ebe83b5550a3de0edd031936c9d62e807a6",
+      "source_git_mode": "100644",
+      "bytes": 12243
+    },
+    {
+      "source_path": "skills/add-venue-profile/scripts/init_profile.py",
+      "sha256": "1dfe5ba13fa98f49795fc25c2515a6f4ac5bc0f96d1ed773238d7dfaed44eaad",
+      "source_git_blob_sha": "97a209fe56ed1ca46be7164e0212f2b42d096974",
+      "source_git_mode": "100644",
+      "bytes": 11236
+    },
+    {
+      "source_path": "skills/add-venue-profile/scripts/validate_profile.py",
+      "sha256": "bccf10b9bea70715ed6a8eb78eb5f2fef3e786bb6691e82f80ee2f3549d6dbb4",
+      "source_git_blob_sha": "4aa8c7937dda4a6e04f250433eccda77ffa91e1b",
+      "source_git_mode": "100644",
+      "bytes": 22461
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

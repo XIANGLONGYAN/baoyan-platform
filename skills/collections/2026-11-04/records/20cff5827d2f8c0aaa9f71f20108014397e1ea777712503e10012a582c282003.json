@@ -1,0 +1,54 @@
+{
+  "id": "anthropics/claude-for-legal@4a6c651889c97cc9140580363c73e0eb17379c2b:legal-builder-hub/skills/skill-installer/SKILL.md",
+  "repository": "anthropics/claude-for-legal",
+  "source_url": "https://github.com/anthropics/claude-for-legal/blob/4a6c651889c97cc9140580363c73e0eb17379c2b/legal-builder-hub/skills/skill-installer/SKILL.md",
+  "source_path": "legal-builder-hub/skills/skill-installer/SKILL.md",
+  "source_commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+  "retrieved_at": "2026-11-04T15:55:43.221187+00:00",
+  "source_git_blob_sha": "e66db54860d60bd705c060314703173204e9726b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 9893,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "skill-installer",
+  "description": "Install a community skill from a watched registry. Reads the allowlist first, fetches, shows the RAW SKILL.md (not just a summary), runs structural trust checks, runs skills-qa, and only writes files after explicit user approval. Use when the user says \"install [skill]\", picks install from browse, or provides a direct skill URL.",
+  "sha256": "7b1db008f35ae3b3cc1fb57bf92c9d48a396f9a896eeaa7cec8587363e3a4b53",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "legal-builder-hub/skills/skill-installer/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/anthropics/claude-for-legal/4a6c651889c9/legal-builder-hub/skills/skill-installer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "legal-builder-hub/skills/skill-installer/references/allowlist.md",
+      "sha256": "b70c3a3c50c0377a7207dfcf0cd55d7f2bf1771b1584f3f3cecdf9ed4b5e8dca",
+      "source_git_blob_sha": "e35cc73dd9bc0c782b9d8618aa0d5b3a28ac4ded",
+      "source_git_mode": "100644",
+      "bytes": 6646
+    },
+    {
+      "source_path": "legal-builder-hub/skills/skill-installer/references/freshness.md",
+      "sha256": "4a4d67fe190d21797a2dce03f71892f913cd93075d47c76338fe51b404b7cba9",
+      "source_git_blob_sha": "eae5513b8de46c1dec65854faff111a6582a0500",
+      "source_git_mode": "100644",
+      "bytes": 4657
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

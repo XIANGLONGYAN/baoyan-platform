@@ -1,0 +1,108 @@
+{
+  "id": "nekoneko0831/paper-lens-codex@46672db4e1bc7bf87def2591c9a18b1af5858b56:.codex/skills/paper-lens/SKILL.md",
+  "repository": "nekoneko0831/paper-lens-codex",
+  "source_url": "https://github.com/nekoneko0831/paper-lens-codex/blob/46672db4e1bc7bf87def2591c9a18b1af5858b56/.codex/skills/paper-lens/SKILL.md",
+  "source_path": ".codex/skills/paper-lens/SKILL.md",
+  "source_commit": "46672db4e1bc7bf87def2591c9a18b1af5858b56",
+  "retrieved_at": "2026-11-04T15:54:34.715409+00:00",
+  "source_git_blob_sha": "e2a50e7b0cb196c72d6d0617c5dd620b8ebe836d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 36,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".codex/skills/paper-lens/figures/xxx.png",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "paper-lens",
+  "description": "论文阅读助手：速览/精读/学习/展示四模式阅读 + 批量检索/批量下载。当用户提供论文 PDF、要求分析/阅读论文、说「帮我读这篇论文」「精读文档」「全文关键点梳理」「搜索/检索论文」、或粘贴多个 arXiv 链接时触发。",
+  "sha256": "1abc19cb413289f9d352ccc37db02d6db565819cebcffbba3367d8f501297760",
+  "candidate_categories": [
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/nekoneko0831/paper-lens-codex/46672db4e1bc/.codex/skills/paper-lens/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".codex/skills/paper-lens/references/batch-download.md",
+      "sha256": "ff4443f6fa47ad9749d6a44bba568d331ace50aa6604d2df0465771580321443",
+      "source_git_blob_sha": "6e275d601297afb428f16684a61790282b42c520",
+      "source_git_mode": "100644",
+      "bytes": 3285
+    },
+    {
+      "source_path": ".codex/skills/paper-lens/references/batch-search.md",
+      "sha256": "84eadee72b8cdb93a8a49982ae15d821a664978d95634e048d468a982a67b09a",
+      "source_git_blob_sha": "66ed6da6b28dabd8a887f1fae93ccf025eb2f572",
+      "source_git_mode": "100644",
+      "bytes": 2339
+    },
+    {
+      "source_path": ".codex/skills/paper-lens/references/deep-learn.md",
+      "sha256": "6b6a6f240a9991d91e6afad006ed4467af52ef71453e8a502e222f56a69d3322",
+      "source_git_blob_sha": "007cfda77257b12ffa9ddc09f4e5cf7890aa5416",
+      "source_git_mode": "100644",
+      "bytes": 14490
+    },
+    {
+      "source_path": ".codex/skills/paper-lens/references/export-pdf.md",
+      "sha256": "5745539daae7a05357401beca00e1baaaac92251f09e7bc011033a082f55765a",
+      "source_git_blob_sha": "aff0be2fb1869334f3721d7523e429d444605f5e",
+      "source_git_mode": "100644",
+      "bytes": 2002
+    },
+    {
+      "source_path": ".codex/skills/paper-lens/references/paper-reading.md",
+      "sha256": "68488130c4050eb42c42634d7cb55f02d07898d4dcd22da51bb747dca46d8c7f",
+      "source_git_blob_sha": "7f764b78bb836f5fcba19e73963f8837acf93b67",
+      "source_git_mode": "100644",
+      "bytes": 7344
+    },
+    {
+      "source_path": ".codex/skills/paper-lens/references/present.md",
+      "sha256": "d21819126148b101fe1b26f1393e7903de7fdede2d19ca827b15d22b1b7d81aa",
+      "source_git_blob_sha": "88b66e807ce3885874e8f2ed3c07e17e84a676e4",
+      "source_git_mode": "100644",
+      "bytes": 11821
+    },
+    {
+      "source_path": ".codex/skills/paper-lens/references/speed-read.md",
+      "sha256": "6171e15fdee9e4293ceba5d3cec72ff2537d96f8f6989c2324eec70d8561ad1b",
+      "source_git_blob_sha": "2b3165136e5df844bfaa0c4068cd101719808747",
+      "source_git_mode": "100644",
+      "bytes": 3815
+    },
+    {
+      "source_path": ".codex/skills/paper-lens/scripts/extract_figures.py",
+      "sha256": "b86a44faddf3be5cd814e17534e40cc1b12b9667739e7f9508b8b77503546522",
+      "source_git_blob_sha": "58c827f1ceaed1be9ba18df2d8e41b5b0e9bfea5",
+      "source_git_mode": "100644",
+      "bytes": 8883
+    },
+    {
+      "source_path": ".codex/skills/paper-lens/scripts/md_to_pdf.py",
+      "sha256": "73aea0ee60c321c4b6fb7c44f5ce698930700024b8079540ed555ee761abd7fe",
+      "source_git_blob_sha": "4afbbb138f09c45592a3c2a72594767ab2f5fee1",
+      "source_git_mode": "100644",
+      "bytes": 17417
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

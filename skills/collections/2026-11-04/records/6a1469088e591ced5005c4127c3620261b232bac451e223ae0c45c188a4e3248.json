@@ -1,0 +1,84 @@
+{
+  "id": "crazymsn/academic-skills@f9595015b7f717502cc64bf03eb44f5f14b6cd68:academic-skills/exa-search/SKILL.md",
+  "repository": "crazymsn/academic-skills",
+  "source_url": "https://github.com/crazymsn/academic-skills/blob/f9595015b7f717502cc64bf03eb44f5f14b6cd68/academic-skills/exa-search/SKILL.md",
+  "source_path": "academic-skills/exa-search/SKILL.md",
+  "source_commit": "f9595015b7f717502cc64bf03eb44f5f14b6cd68",
+  "retrieved_at": "2026-11-04T15:54:49.867482+00:00",
+  "source_git_blob_sha": "221009413fd071af562aaf7a33e3fb6aaf7cfe2b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 23,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "academic-skills/exa-search/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "exa-search",
+  "description": "Web toolkit powered by Exa, tuned for scientific and technical content. Use this skill when the user needs to search the web or fetch/extract URL content. Covers: web search (semantic lookups, research, current info — with optional research-paper category and academic domain filtering) and URL extraction (fetching pages, articles, academic PDFs in batch). Use this skill for web-related tasks when the user wants high-quality search or scholarly filtering via category=research paper. Triggers on requests to search, look up, fetch a page, or extract an article.",
+  "sha256": "15f709781d0a0b64e6a354f8c9c60a8d0898a8295f41547e60d4abcd676476d5",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "academic-skills/exa-search/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/crazymsn/academic-skills/f9595015b7f7/academic-skills/exa-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "academic-skills/exa-search/references/web-extract.md",
+      "sha256": "2695e614351f027e9152d034190c3ca56df5d268a8619984faa5b4765640ab7d",
+      "source_git_blob_sha": "30cd51b33ab0584586a4731f43598303d02fbcb4",
+      "source_git_mode": "100644",
+      "bytes": 2028
+    },
+    {
+      "source_path": "academic-skills/exa-search/references/web-search.md",
+      "sha256": "fb5d3e1087832b128e1e068f12a8ee04d4d0e8ca9db8eabfa086940ef50fca94",
+      "source_git_blob_sha": "6f991fef2a9d30868de9c42ca68d1a7cf37060d0",
+      "source_git_mode": "100644",
+      "bytes": 5366
+    },
+    {
+      "source_path": "academic-skills/exa-search/scripts/exa_extract.py",
+      "sha256": "31528f4b86c23ca1b0943360e81f800690787cd33c6a57c8b88bedf7db8cc6a4",
+      "source_git_blob_sha": "48bc95da1c458b59f682f7889596c2b82b5f3795",
+      "source_git_mode": "100644",
+      "bytes": 3399
+    },
+    {
+      "source_path": "academic-skills/exa-search/scripts/exa_search.py",
+      "sha256": "d167a2952e6a91f42f8019b445cca4b445939af1bc7d12e338436ecc53312012",
+      "source_git_blob_sha": "3be060587a681161d185f3b2d7ef0004a6fbb640",
+      "source_git_mode": "100644",
+      "bytes": 5783
+    },
+    {
+      "source_path": "academic-skills/exa-search/tests/test_exa_search.py",
+      "sha256": "6196f63a9592adee158c5f3b4c1a28b726b98240600bf684c2313b21b0b715d9",
+      "source_git_blob_sha": "ecc475c4e29daaf213549c2c74ca27ee9294d9d3",
+      "source_git_mode": "100644",
+      "bytes": 8283
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

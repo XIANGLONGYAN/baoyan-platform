@@ -1,0 +1,67 @@
+{
+  "id": "nexaforgelab/english-skill@2ac77d16b3449dd8f6ec814b93063b4f0926c6d8:confidence-training/SKILL.md",
+  "repository": "nexaforgelab/english-skill",
+  "source_url": "https://github.com/nexaforgelab/english-skill/blob/2ac77d16b3449dd8f6ec814b93063b4f0926c6d8/confidence-training/SKILL.md",
+  "source_path": "confidence-training/SKILL.md",
+  "source_commit": "2ac77d16b3449dd8f6ec814b93063b4f0926c6d8",
+  "retrieved_at": "2026-11-04T16:28:55.736108+00:00",
+  "source_git_blob_sha": "142c00f344a31f0402df80c58ee3bcaefde051a8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 10,
+  "discovery_origins": [
+    "skills.sh:initial:language:english speaking",
+    "skills.sh:initial:language:英语口语",
+    "skills.sh:initial:planning:学习计划"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "confidence-training",
+  "description": "口语自信训练，通过心理建设、肢体语言、语音语调等综合训练，帮助用户克服英语表达恐惧",
+  "sha256": "004801fa121862b92b3de93aacd18f741169936af6b64d29a41b0a84deabb365",
+  "candidate_categories": [
+    "language"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/nexaforgelab/english-skill/2ac77d16b344/confidence-training/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "confidence-training/agents/openai.yaml",
+      "sha256": "2fcc29ebb9086b98fa40b75e9413b67c22f6481a0024619e4d7cb814c21b6d1c",
+      "source_git_blob_sha": "0dcf11e8fc1857e77dd66d8842de5580eb4bb5a5",
+      "source_git_mode": "100644",
+      "bytes": 311
+    },
+    {
+      "source_path": "confidence-training/references/skill_profile.json",
+      "sha256": "b0f27926a2a1c7d870f4a8c3ad690419f6324fed2d3a4e15ed5ba20cbd0882b7",
+      "source_git_blob_sha": "fd62d4442cec452dcd6233c5be5fc11aef854850",
+      "source_git_mode": "100644",
+      "bytes": 1080
+    },
+    {
+      "source_path": "confidence-training/scripts/run_skill.py",
+      "sha256": "58861fef70a1d9305cdff55caca61ba7752677a8728228a070658ff48a2067a4",
+      "source_git_blob_sha": "6ebb43761e29281204ed561b4fa057cf10d0dd5f",
+      "source_git_mode": "100755",
+      "bytes": 583
+    },
+    {
+      "source_path": "confidence-training/scripts/validate_skill.py",
+      "sha256": "4ade550bec17214b34f0a6a12dcef46cef7585625a9c65a50646e5de1871c440",
+      "source_git_blob_sha": "794ed2217a4989a856a499fc49182339f3c0450e",
+      "source_git_mode": "100755",
+      "bytes": 601
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

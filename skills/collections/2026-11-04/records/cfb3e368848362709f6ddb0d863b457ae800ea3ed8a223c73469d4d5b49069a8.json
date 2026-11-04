@@ -1,0 +1,132 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/productivity-tools/skills/notion-sdk/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/productivity-tools/skills/notion-sdk/SKILL.md",
+  "source_path": "plugins/productivity-tools/skills/notion-sdk/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:34:24.571643+00:00",
+  "source_git_blob_sha": "f4cd0f48c6f6e7a8c1d99cbd72afb4b73ade7d7d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "notion-sdk",
+  "description": "Control Notion via Python SDK. TRIGGERS - Notion API, create page, query database, add blocks.",
+  "sha256": "439783b002ccdcccf7bd4ac12b46bc25787a83116eed7272558c3fd5e2abddde",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/productivity-tools/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/productivity-tools/skills/notion-sdk/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/references/block-types.md",
+      "sha256": "811ad213273f1295cb1e3d449a6f83ef6acfc49cf99118ed2e1502b2dac717c7",
+      "source_git_blob_sha": "eb256cffd3e19da19cc07adaee453a47cf4029b4",
+      "source_git_mode": "100644",
+      "bytes": 6462
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/references/evolution-log.md",
+      "sha256": "4a865878655dfafc636da83a1f852faf836e85ad559722aa96c2db72623153b4",
+      "source_git_blob_sha": "8475c6f5dda0b6236dfbbd86450a3516fed886c6",
+      "source_git_mode": "100644",
+      "bytes": 683
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/references/pagination.md",
+      "sha256": "8cbcd38f85ae14167b74ad719b545d2f0972e6db7096821f4df3fbf7f47d2d33",
+      "source_git_blob_sha": "d111ba6622f112e42ccd290c970a9c9bc6c47944",
+      "source_git_mode": "100644",
+      "bytes": 5039
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/references/property-types.md",
+      "sha256": "9d444b77486deff8092c166c6780a189370ead54e78a42f2327e11a91765635d",
+      "source_git_blob_sha": "3ca9ec28cd9a0bf2c97a6567cb8ca9f9d8ebb68a",
+      "source_git_mode": "100644",
+      "bytes": 5638
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/references/rich-text.md",
+      "sha256": "871d98f1df5e12b7e55fd2d830cca2f191c4d7a5aff00698c09037b59f9cc832",
+      "source_git_blob_sha": "341147b2d926c8404dcbfa4b9b4911de8660f83a",
+      "source_git_mode": "100644",
+      "bytes": 4136
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/scripts/add_blocks.py",
+      "sha256": "fce77b42e48393fc6c9558017ee7b3ddc2a146b09845dcb462f5c9759e454d2b",
+      "source_git_blob_sha": "e6e0ac6a0faebae05a39221b4be9079f10d8bf41",
+      "source_git_mode": "100644",
+      "bytes": 5306
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/scripts/create_page.py",
+      "sha256": "0a4fee9d670a5799041599b5dd98e7b3cfb2e9e36a72b41e27ff3a8bc3efe199",
+      "source_git_blob_sha": "8ce9a4a2bb7d23b462d819ebde41a933dbdee192",
+      "source_git_mode": "100644",
+      "bytes": 4463
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/scripts/notion_wrapper.py",
+      "sha256": "45f4ea8eae8fa5f6318df4911c4c2c17e16801f15c914b08bb57a0350f3f2bc6",
+      "source_git_blob_sha": "af4aaf4654f0c65465b06e22bf533a7755a18a74",
+      "source_git_mode": "100644",
+      "bytes": 3464
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/scripts/query_database.py",
+      "sha256": "3db0ca28564ae2b165c762c8659270a47da4d088aec7d7478ecd2f0310d656b9",
+      "source_git_blob_sha": "8088d7c2214d3f25bec79d46e46ce89f093d0311",
+      "source_git_mode": "100644",
+      "bytes": 5775
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/tests/test_block_builders.py",
+      "sha256": "e60aa0a1f7e75521f1a5eac8f3d7248bb09097c47001a23a202999c775c4864f",
+      "source_git_blob_sha": "925d3b853a927e890d07ebf38b0f960ebf78eea7",
+      "source_git_mode": "100644",
+      "bytes": 15540
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/tests/test_client.py",
+      "sha256": "f28904fa6c7bcf9d9a66a77808523e8b1d1acfbf1322036281c1a207819e99fa",
+      "source_git_blob_sha": "cafe110d4ec747ea0cefcd34fccaee6c71e8bf7c",
+      "source_git_mode": "100644",
+      "bytes": 8643
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/tests/test_filter_builders.py",
+      "sha256": "19d2774ea72cd9a220d2ef5a3c6bd0c8ccc99a6d64c0530ca6d54d964074f94e",
+      "source_git_blob_sha": "b85f42241c404ada11d4c78f765eab9bd8fd483d",
+      "source_git_mode": "100644",
+      "bytes": 13820
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/tests/test_integration.py",
+      "sha256": "b7fbcbfe4fdae72758db9d1857cddf7915908e463066b4b8de39a09a849e7af6",
+      "source_git_blob_sha": "ef8719769b9cf68cca4a92a686065be7214e009e",
+      "source_git_mode": "100644",
+      "bytes": 10865
+    },
+    {
+      "source_path": "plugins/productivity-tools/skills/notion-sdk/tests/test_property_builders.py",
+      "sha256": "4552c73fb8c7e60a1a9fec421feca876df1625ab805dcabc416009a6a8762223",
+      "source_git_blob_sha": "bba3b16dbdd6c4f7c6b2facbc3109c513fb09a52",
+      "source_git_mode": "100644",
+      "bytes": 14987
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

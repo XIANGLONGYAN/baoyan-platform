@@ -1,0 +1,149 @@
+{
+  "id": "EtherealMingo/university-teacher-skills@7770729dae8226637355e78e2d0f5a10c2e52c49:skills/k12-teacher-skills/k12-lesson-differentiation/SKILL.md",
+  "repository": "EtherealMingo/university-teacher-skills",
+  "source_url": "https://github.com/EtherealMingo/university-teacher-skills/blob/7770729dae8226637355e78e2d0f5a10c2e52c49/skills/k12-teacher-skills/k12-lesson-differentiation/SKILL.md",
+  "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/SKILL.md",
+  "source_commit": "7770729dae8226637355e78e2d0f5a10c2e52c49",
+  "retrieved_at": "2026-11-04T17:03:50.830758+00:00",
+  "source_git_blob_sha": "54b33517008a4c0d5ffe332923dbcc4800f21a77",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 18,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/k12-teacher-skills/k12-lesson-differentiation/scripts/render_lesson_docx.py",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "k12-lesson-differentiation",
+  "description": "把一节已有的 K-12 课程（数学、ELA、科学或社会学科）改编为面向不同熟练水平学生（低于 / 达到 / 超出年级水平）的版本。在向教师提出任何关于课程、层级或学生水平的澄清问题之前，先加载本技能。由明确要求分层、分级或搭支架的请求触发，也由\"我班上学生水平参差不齐\"这类隐含信号触发。在单个输出轮次中产出 1 份面向教师的分层教案 + 3 份可直接发给学生的小组层级文档，全部为可编辑 Word 文档，由内置脚本从同一份素材源 JSON 渲染生成（共享内容只写一次，各层级之间不会漂移）。连接 Learning Commons 知识图谱时使用它；不连接也能工作。本技能改编教师带来或点名的课程。不用于从零创建新课——要求分层或分级材料的新课请求归 k12-lesson-plan-creation，一个材料包完成。不用于批改、量规、评估反馈或测验。Triggers: “我班上学生水平差距很大，帮我把这节课分成三个层次。” “这节分数课太难了，帮我给基础弱的学生搭点支架。” “能把这份教案按不同阅读水平改编一下吗？” “我有几个学有余力的学生，这节课能不能给他们加点挑战？”",
+  "sha256": "68f3aee3bb049b769554a05c35dbd1c5fb1846051436573971d5f350f200edc3",
+  "candidate_categories": [
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/k12-teacher-skills/k12-lesson-differentiation/LICENSE",
+  "declared_skill_license": "Copyright 2026 Anthropic, PBC · Copyright 2026 Learning Commons · SPDX-License-Identifier: Apache-2.0. Complete terms in LICENSE and NOTICE.",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/EtherealMingo/university-teacher-skills/7770729dae82/skills/k12-teacher-skills/k12-lesson-differentiation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "source_git_blob_sha": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "source_git_mode": "100644",
+      "bytes": 11357
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/NOTICE",
+      "sha256": "649801521f6c04ba05677caf2d58d29a5a92d20841334b929fa7ddc1553b02a4",
+      "source_git_blob_sha": "b29ba1e87edbe8f96dcffbca2daccae769cec863",
+      "source_git_mode": "100644",
+      "bytes": 208
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/references/NOTICE",
+      "sha256": "4c63b0236167174a760bc32cec65f25c1df88e5783d2953d5dcbfee3e8164c65",
+      "source_git_blob_sha": "e259f74bf0b6b8dae1d0ac26f39c8b592327f113",
+      "source_git_mode": "100644",
+      "bytes": 294
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/references/ela.md",
+      "sha256": "e561d1f9a3c9905ccb418603802d173c95c3b16f4f670caec85e827d52a8b47b",
+      "source_git_blob_sha": "2c8f4cd311a58eb6e8d3857bea8952d59dd801ef",
+      "source_git_mode": "100644",
+      "bytes": 24617
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/references/example_differentiation.json",
+      "sha256": "51c8558b5bf6e31c43eacce1f1b5eef62b256d899b9c8c0f46014c87177f6054",
+      "source_git_blob_sha": "5370906eb79934ff78d40ffc097635a54864347c",
+      "source_git_mode": "100644",
+      "bytes": 15459
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/references/learning-commons-kg.md",
+      "sha256": "3ad12e44da3d961892a5d87b02c9f2d375d9f99a3b4bc34bc5cb48706fab10c6",
+      "source_git_blob_sha": "ced091935d4b60fea7f65090d92c6c4f6e37bb94",
+      "source_git_mode": "100644",
+      "bytes": 12771
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/references/math.md",
+      "sha256": "ec9eb226410fbdb00ac8014c317cd461b22b48b71b28d8b0b778611eef7ff4c1",
+      "source_git_blob_sha": "fa0ee723072b6c7ffc8c48af0fea263530776e02",
+      "source_git_mode": "100644",
+      "bytes": 19181
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/references/output.md",
+      "sha256": "5b1ee963c1cd6d9be7ccc1c6750b12051b3e3bba102136df5e7bfc48bece5a07",
+      "source_git_blob_sha": "545daa53dcfab5e481fa48a303c7fd65a6113d5c",
+      "source_git_mode": "100644",
+      "bytes": 16047
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/references/science.md",
+      "sha256": "334e4ab070a2e26f16fb533dc5fae772e931d38b875b4c7dc562c68aa4632d6e",
+      "source_git_blob_sha": "5282346d3b494a62f1d0b59a124eb65a62e42321",
+      "source_git_mode": "100644",
+      "bytes": 21939
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/references/social_studies.md",
+      "sha256": "aa274d1b899a246cf9fe7bfe294e079ec8cd6eb94bdbbe7a12821a3de2f89e1b",
+      "source_git_blob_sha": "45510bf72fb861f121e451063c6c8f3415753841",
+      "source_git_mode": "100644",
+      "bytes": 21390
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/scripts/lesson_common.py",
+      "sha256": "cb5e33b03ddebf19a82cb76e84237077d565a872bfa6a81918d3e0d7dca9e2ce",
+      "source_git_blob_sha": "c16e16589a626eb83774b4accfa8f41ac9060670",
+      "source_git_mode": "100644",
+      "bytes": 33326
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/scripts/render_all.sh",
+      "sha256": "03f4397c31f9f9a5b50beac5f001b77f6cd923c72611bdaba2410e47ce42cec2",
+      "source_git_blob_sha": "48f9d8560ece8bfd23c920f147770bb248358435",
+      "source_git_mode": "100755",
+      "bytes": 2132
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/scripts/render_documents.py",
+      "sha256": "b448cc28fda0c8a24364e83c73e9b29ef1f6c7d53748dc3dd7854f571030b442",
+      "source_git_blob_sha": "20445fc37028634e17934e1d5956c5628fe3148f",
+      "source_git_mode": "100644",
+      "bytes": 4677
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/scripts/render_lesson_html.py",
+      "sha256": "037501bf3b72eb1caea00d52ed23f50310f59c786230ba9c62520602a96cc4de",
+      "source_git_blob_sha": "edb7f95cd85e6d47545dab8c0cfb76781f2c66b0",
+      "source_git_mode": "100644",
+      "bytes": 17148
+    },
+    {
+      "source_path": "skills/k12-teacher-skills/k12-lesson-differentiation/scripts/theme.css",
+      "sha256": "89edea0fa28473d61f1a18a950af7cf8d836b20b071f5a42322275ac57d4b5a6",
+      "source_git_blob_sha": "ebe1fe761a4889e50668b3bdab25499647c6cf0a",
+      "source_git_mode": "100644",
+      "bytes": 5293
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "wanshuiyin/Auto-claude-code-research-in-sleep@f76ec8d6b77792e2242cca049e08d0cbb7d54e19:skills/experiment-queue/SKILL.md",
+  "repository": "wanshuiyin/Auto-claude-code-research-in-sleep",
+  "source_url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/f76ec8d6b77792e2242cca049e08d0cbb7d54e19/skills/experiment-queue/SKILL.md",
+  "source_path": "skills/experiment-queue/SKILL.md",
+  "source_commit": "f76ec8d6b77792e2242cca049e08d0cbb7d54e19",
+  "retrieved_at": "2026-11-04T14:44:28.723358+00:00",
+  "stars_at_collection": 18628,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:documents:幻灯片",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:面试",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:research:论文阅读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "experiment-queue",
+  "description": "SSH job queue for multi-seed/multi-config ML experiments with OOM-aware retry, stale-screen cleanup, and wave-transition race prevention. Use when user says \"batch experiments\", \"队列实验\", \"run grid\", \"multi-seed sweep\", \"auto-chain experiments\", or when /run-experiment is insufficient for 10+ jobs that need orchestration.",
+  "sha256": "6da32285f905d77664334bba7f7bbc2c069814ff5c3bc266ecc00f6c77d77208",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/wanshuiyin/Auto-claude-code-research-in-sleep/f76ec8d6b777/skills/experiment-queue/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/experiment-queue/scripts/build_manifest.py",
+      "sha256": "2fe0d13d2bba863e9bbde65f8a746f1c0f46b7e2c08e16107786fad6980a5820"
+    },
+    {
+      "source_path": "skills/experiment-queue/scripts/queue_manager.py",
+      "sha256": "9b53e554bda3fec88d9d293e323e26f531d8c074b7544a8ca7b4c3b529ab0129"
+    },
+    {
+      "source_path": "skills/shared-references/compute-env-contract.md",
+      "sha256": "293606bcf6281712e0f5e1a05be9b67e001f2e5b567e2a956e2099de9c648974"
+    },
+    {
+      "source_path": "skills/shared-references/external-cadence.md",
+      "sha256": "d0d8e92c9c8f5e60555c8ddf32cf15c78d0bdc61a367ef35d8b0fef8dab906f3"
+    }
+  ],
+  "source_git_blob_sha": "d9cddd766f06b766535c29af15e004ce2fcc8a8e",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

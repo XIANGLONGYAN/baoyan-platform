@@ -1,0 +1,153 @@
+{
+  "id": "LeoYeAI/agent-master-skills@aa96a06b8685e8d15fc97763701493c211f49d46:skills/amazon-sorftime-research-market-skill/SKILL.md",
+  "repository": "LeoYeAI/agent-master-skills",
+  "source_url": "https://github.com/LeoYeAI/agent-master-skills/blob/aa96a06b8685e8d15fc97763701493c211f49d46/skills/amazon-sorftime-research-market-skill/SKILL.md",
+  "source_path": "skills/amazon-sorftime-research-market-skill/SKILL.md",
+  "source_commit": "aa96a06b8685e8d15fc97763701493c211f49d46",
+  "retrieved_at": "2026-11-04T15:24:15.981717+00:00",
+  "source_git_blob_sha": "51c08e1014d141e084b69051d422d4d2d2cc21e3",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2177,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "product-research",
+  "description": "基于Sorftime MCP的深度选品调研。通过LLM Agent执行多维度分析：数据采集→属性标注→交叉分析→竞品VOC→壁垒评估→选品决策评估。交互式执行，输出Markdown报告和Dashboard看板。",
+  "sha256": "fe745c48d425c54302721ab403542741d794ed05eddba59b8037a600f6369f72",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/LeoYeAI/agent-master-skills/aa96a06b8685/skills/amazon-sorftime-research-market-skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/README.md",
+      "sha256": "0ea266b3c87cc09b691c62d45bbedc91df713a20e4d9cecf302739e695329b56",
+      "source_git_blob_sha": "b0dbd2c7a5e42e7a9215d7805098767def96e65b",
+      "source_git_mode": "100644",
+      "bytes": 1979
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/_meta.json",
+      "sha256": "1a000e91341537e17b452bd15b67f122943435b4247dd8d45bc89cc35de590bc",
+      "source_git_blob_sha": "956e357c54d601c84212a89a3628aa82f152ac57",
+      "source_git_mode": "100644",
+      "bytes": 331
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/references/api-quick-reference.md",
+      "sha256": "a86b711538c8c047088c6e2bed37b439d265e51798075641dd3ef156e3e3821d",
+      "source_git_blob_sha": "6a3805a68d0755dd0626a3a040ab3f1cfad47a39",
+      "source_git_mode": "100644",
+      "bytes": 2802
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/references/api-reference.md",
+      "sha256": "7dee419ad327729fbd43c63b587a83ab1dc5ce52ffb1ae7a329d7c96d5d4a517",
+      "source_git_blob_sha": "7fdbac21dfefc220e5a038038caa0182b1c7609d",
+      "source_git_mode": "100644",
+      "bytes": 5634
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/references/prompt_templates.md",
+      "sha256": "0e7bf62f700f8341e36928467685fdff95cfbd6966da05a6ce37a85e903ea91d",
+      "source_git_blob_sha": "b97b7b6502c5253dbee226bc9b6a1b96ce8daf30",
+      "source_git_mode": "100644",
+      "bytes": 11987
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/references/sorftime-mcp-api.md",
+      "sha256": "c7c19e0b1476f764eeb89a43ccf632690b4b3934a818800ae9cd30d94dfa656a",
+      "source_git_blob_sha": "6a4dafe4fac521bb7c473cc265a326adde68b281",
+      "source_git_mode": "100644",
+      "bytes": 14225
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/references/troubleshooting.md",
+      "sha256": "d909ccafa39894dbbd8d856969457d5a8f7a8b9c6a726fe80be8fb84f62e77dd",
+      "source_git_blob_sha": "e2b264ed536f2b1317b7195479d7bb9feebb842f",
+      "source_git_mode": "100644",
+      "bytes": 5295
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/scripts/api_client.py",
+      "sha256": "0eff24af40133dacf1935c671cd9e4aeabdddc138a42392b7d33cf413216bcab",
+      "source_git_blob_sha": "3b3c85d8de5f3c7f1c5673c89abff42ab1598bca",
+      "source_git_mode": "100644",
+      "bytes": 25155
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/scripts/collect_data.py",
+      "sha256": "c498ecd0de802677a37f7c61a2a28508d5e26b2a35e0232872b630bbae926abb",
+      "source_git_blob_sha": "992c8002476c41b4a245254064443e7fc84a3cc6",
+      "source_git_mode": "100644",
+      "bytes": 20499
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/scripts/fix_data_json.py",
+      "sha256": "3f98bfa3973f2092ca8deac3853a90e129fc8bd1b2c3d3e706b9c02531159198",
+      "source_git_blob_sha": "e1476331f1eb8f53ef3dc88512dde9a6cb6276a4",
+      "source_git_mode": "100644",
+      "bytes": 4796
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/scripts/get_reviews.py",
+      "sha256": "ada0a36291a6759fedd930c6539ac04a01951e794218f79e880b996517b11f4d",
+      "source_git_blob_sha": "5fe951bbce42d47f2387b77de7372bccec6792be",
+      "source_git_mode": "100644",
+      "bytes": 4549
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/scripts/render_dashboard.py",
+      "sha256": "f46e6c693e290ecf85f8a677be36fd43c6502ffd93da27ae06bf20c1815a9462",
+      "source_git_blob_sha": "0feb2491d817aa1d6619a133c43709e0a5e7f057",
+      "source_git_mode": "100644",
+      "bytes": 28552
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/scripts/run_analysis.py",
+      "sha256": "f35a7acf689f4ddd5bdbdcf149d2e171b7f5c9741b031003ccf3eddc74b6e2c8",
+      "source_git_blob_sha": "2943eee544d9413f5fcacfaee006fd53590c0097",
+      "source_git_mode": "100644",
+      "bytes": 21426
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/scripts/validate_data.py",
+      "sha256": "94779b7d111e1750039cbd538043f8a500385d1ae6b68e6fe9499114996bf81d",
+      "source_git_blob_sha": "6596786fe2e2d88d58cd295ce63126777cb4f321",
+      "source_git_mode": "100644",
+      "bytes": 8155
+    },
+    {
+      "source_path": "skills/amazon-sorftime-research-market-skill/scripts/verify_reviews.py",
+      "sha256": "43d79aff5b3b780f3cff7b41b2c23518df3b7660ed38a8f43a901a4dc8476220",
+      "source_git_blob_sha": "678aaa13fd14e3d08c77093696817c37740a6572",
+      "source_git_mode": "100644",
+      "bytes": 2735
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

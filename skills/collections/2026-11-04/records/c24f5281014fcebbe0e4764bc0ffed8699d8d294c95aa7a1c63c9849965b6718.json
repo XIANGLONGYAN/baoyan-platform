@@ -1,0 +1,125 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/SKILL.md",
+  "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T15:16:03.126837+00:00",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "roc-diagnostic-performance",
+  "description": "Use when evaluating diagnostic biomarker performance from case-control expression data with logistic regression and ROC curves, exporting coefficient and AUC tables together with a ROC PDF. NOT for: survival analysis, time-to-event outcomes, multiclass classification, calibration curves, decision-curve analysis, or nomogram construction.",
+  "sha256": "95efa32955722be9b758624f7ac4d80106e3e676c1d5e4e202175dd0b59b1a22",
+  "candidate_categories": [
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/eval_report_roc-diagnostic-performance_result.json",
+      "sha256": "9353da0d390083df569308d52c30664a0ca06f461305d211e6bd18b39f9237c3"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/references/algorithm.md",
+      "sha256": "4467bc057a9515bfdaa183e225cff05301e188865865e84f0d9714c333681b1f"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/references/cli-guide.md",
+      "sha256": "21f95276b37f2a337bf8123be2f9760e6239061ed46822f3d29f9fb841a53523"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/references/troubleshooting.md",
+      "sha256": "afb8d03571ca52db740288f1dd0579a848c501f9b9764c9a54f3986d62e86d5d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/scripts/cli.R",
+      "sha256": "3258390aadbb718de059cb76c0520adf688f622e528cd27fa93e8cf7110e70c4"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/scripts/functions.R",
+      "sha256": "362d78ea63ce38f59d59a3b0019b14f28c5b5e45846bf63481fd86850a1b5e90"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/scripts/io.R",
+      "sha256": "263379117d7a90c00c4fcee8d4f5822f88c191eb4afde90fca07b9fcab08d8b4"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/scripts/main.R",
+      "sha256": "25286a98b43e905e1db7fe03e98e35beb30e61026187d2e4c754697b4337a52d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/scripts/plotting.R",
+      "sha256": "30b55ca0086c7c3ef4b8d7e88706c0547b78cb377fbc95edb947c4151642ab01"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/scripts/run_analysis.R",
+      "sha256": "ae3e263e3bfedb6a457b5f51ef32bcfad5d7472180c9112fff2b953fcb1548e6"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/scripts/utils.R",
+      "sha256": "b25696d30ff20a98c81f69e6022a7382d575c7b9c70d238c64de0212415addba"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/scripts/validation.R",
+      "sha256": "1ec454808a1678ec91916030e9987f50cb4908dec6438447cc3e804591b2fd25"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/tests/data/sample_expression_matrix.csv",
+      "sha256": "8144abd7277dfae9ef78ecc977c1db4bcafd2a8da15582eb0559f4e442068bc9"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/tests/data/sample_group_info.csv",
+      "sha256": "948382bf67fbdee9f0a7f855e25e31b8fd8f1687105b7267f4122bafb38012a6"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/tests/expected_output/data/analysis_data.rds",
+      "sha256": "f8ce7048d83c4cc292feb1985d892f122f459ef8fb40460c595908a4e20649d8"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/tests/expected_output/data/roc_model.rds",
+      "sha256": "ecc87f62a852f217cb5fbd8e30988c793c0e261364cecfa9405db51187a29dea"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/tests/expected_output/session_info.txt",
+      "sha256": "6bc538040932d90f51db3ddff31afb6547794c9605bb6a8f425f41476ccd5cfe"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/tests/expected_output/table/model_coefficients.csv",
+      "sha256": "38e34733dc5867bde016cba54a54fab769a4f14182089cfec4b0292b9763559d"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/tests/expected_output/table/roc_auc_summary.csv",
+      "sha256": "dffa8c22a0d2e522be2a2a8cd8ee10d1af74f728160c062ade2db3997818e89a"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/tests/run_smoke_test.R",
+      "sha256": "cef550088f0f3fafb9726e23b585936ff00538ed0924451ac12cb94521f0ba6c"
+    },
+    {
+      "source_path": "awesome-med-research-skills/Data Analysis/roc-diagnostic-performance/tests/run_smoke_test.sh",
+      "sha256": "f3efe51ae24a61b2346d932495f77178a0607bb9d5408da1529721067fa8d971"
+    }
+  ],
+  "source_git_blob_sha": "be78c85eb64579a34b984e969a8d08dc64495362",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

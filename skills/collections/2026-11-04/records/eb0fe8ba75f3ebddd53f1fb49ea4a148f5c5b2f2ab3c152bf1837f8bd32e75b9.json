@@ -1,0 +1,58 @@
+{
+  "id": "alirezarezvani/claude-skills@c85b17e1fb621ba760478baaacc4fcb9be225e74:c-level-agents/skills/execute/SKILL.md",
+  "repository": "alirezarezvani/claude-skills",
+  "source_url": "https://github.com/alirezarezvani/claude-skills/blob/c85b17e1fb621ba760478baaacc4fcb9be225e74/c-level-agents/skills/execute/SKILL.md",
+  "source_path": "c-level-agents/skills/execute/SKILL.md",
+  "source_commit": "c85b17e1fb621ba760478baaacc4fcb9be225e74",
+  "retrieved_at": "2026-11-04T15:34:18.769573+00:00",
+  "source_git_blob_sha": "7c22d16ecb345cf6556e30ec0e15d8e016a7d061",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 29275,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "c-level-agents/skills/execute/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/coo-advisor/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "c-level-agents/skills/execute/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/strategic-alignment/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "c-level-agents/skills/execute/${CLAUDE_PLUGIN_ROOT}/vendor/c-level-advisor/change-management/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "execute",
+  "description": "Use for /c-level-agents:execute, or to turn an approved decision into a 90-day plan with weekly milestones and owners.",
+  "sha256": "842d56ffc6b9ea6d4cd83221d8af5cb7af87369fbf1c7b1d4e70cf9f25ff4a67",
+  "candidate_categories": [
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/alirezarezvani/claude-skills/c85b17e1fb62/c-level-agents/skills/execute/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "c-level-agents/agents/cs-coo-advisor.md",
+      "sha256": "e27179611e078b42f9a3f2248dfbdbd921e4d8e96eb5abbb05e6d405febae062",
+      "source_git_blob_sha": "ef7c4a295580a856e52d0a935a866c41b514d137",
+      "source_git_mode": "100644",
+      "bytes": 5094
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

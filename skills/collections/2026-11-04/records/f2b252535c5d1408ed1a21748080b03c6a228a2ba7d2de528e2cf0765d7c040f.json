@@ -1,0 +1,118 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/pydicom/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/pydicom/SKILL.md",
+  "source_path": "skills/pydicom/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:45:47.496968+00:00",
+  "source_git_blob_sha": "0838076f751c64e4669a3d5e3ab5b94847e36e58",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pydicom",
+  "description": "Reads, inspects, writes, transforms, and preflights local DICOM datasets and pixel data. Applies to DICOM metadata, transfer syntaxes, compression plugins, frames, private elements, JSON, and bounded de-identification review.",
+  "sha256": "e42c35688a3dc7e0faaf1d1e88c8883eabc60ad291d348bfe5aee89a64c95b01",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/pydicom/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pydicom/references/common_tags.md",
+      "sha256": "2b86d28e957afff7aa8d9525737219e7708e68ee44e31a2cf10b1f5ed8e17f15",
+      "source_git_blob_sha": "ab7143b7435e979c34056f328783b1f0b5a7bf3b",
+      "source_git_mode": "100644",
+      "bytes": 13364
+    },
+    {
+      "source_path": "skills/pydicom/references/transfer_syntaxes.md",
+      "sha256": "3377e2f070e442b36f01e14be6cbda64dbfddb6e61cb8d9ae03aaf775d3186c6",
+      "source_git_blob_sha": "ae41b62a2caf20e359dfa7cce0ee40e53229e5fa",
+      "source_git_mode": "100644",
+      "bytes": 15166
+    },
+    {
+      "source_path": "skills/pydicom/scripts/__init__.py",
+      "sha256": "fecf71e36c1caf5edc7470964188e93742dc8e4d69a977e04df910382898a96d",
+      "source_git_blob_sha": "faff79b2dfc0543dc7f804135620f3afd5f22687",
+      "source_git_mode": "100644",
+      "bytes": 60
+    },
+    {
+      "source_path": "skills/pydicom/scripts/_common.py",
+      "sha256": "58d1f8379afdef3b1e746d0a2ecb826b4c5e6126730e62fcf66a65f469a6a6bf",
+      "source_git_blob_sha": "a5a31982e41fffe1468c9d1b09d86058716ab42a",
+      "source_git_mode": "100644",
+      "bytes": 29812
+    },
+    {
+      "source_path": "skills/pydicom/scripts/anonymize_dicom.py",
+      "sha256": "d4591456fab314b180eaee01d961dd50a65ef8a00428246650a650db0cb73b38",
+      "source_git_blob_sha": "386f93bd4da21d062167b7d3e60ade9137cbef7a",
+      "source_git_mode": "100755",
+      "bytes": 26110
+    },
+    {
+      "source_path": "skills/pydicom/scripts/deidentification_audit.py",
+      "sha256": "20fed508c9bd4bd502eda9e0e506de55a833a7b0b1ebd95105a039195429e79a",
+      "source_git_blob_sha": "4c9e28cf8a90081b938b15a986f3f0d2207b378f",
+      "source_git_mode": "100755",
+      "bytes": 13090
+    },
+    {
+      "source_path": "skills/pydicom/scripts/dicom_inventory.py",
+      "sha256": "dc087b39070fe975e48a454b43f2e243c0a0cfcd60890d05117fef0e2b2dbc79",
+      "source_git_blob_sha": "758e1d9f044ce20cd36022283695fa70233bbe28",
+      "source_git_mode": "100755",
+      "bytes": 13774
+    },
+    {
+      "source_path": "skills/pydicom/scripts/dicom_to_image.py",
+      "sha256": "ca717623e48a7f613482d7d78e2e314b3305a03633855569a0d2f58129ffd198",
+      "source_git_blob_sha": "428aa72e52f3d34839a27377071c92b191f5bed3",
+      "source_git_mode": "100755",
+      "bytes": 16946
+    },
+    {
+      "source_path": "skills/pydicom/scripts/extract_metadata.py",
+      "sha256": "823479be9a052c06894b66570b0165f846daf3d08c8211856ef7c8ae632ce336",
+      "source_git_blob_sha": "df1e9097b501af6c77d1208af1ccd5e666cf1998",
+      "source_git_mode": "100755",
+      "bytes": 11846
+    },
+    {
+      "source_path": "skills/pydicom/scripts/pixel_frame_planner.py",
+      "sha256": "e5d708da90ad1b8df52ea18b0e1116f202a22f5d01f20c772da31c2576d0da6c",
+      "source_git_blob_sha": "1082370fd5bf700c0f02efb1581c28d9083f3b1f",
+      "source_git_mode": "100755",
+      "bytes": 10659
+    },
+    {
+      "source_path": "skills/pydicom/scripts/transfer_syntax_inspector.py",
+      "sha256": "952e06fc095a02846013e3c270accf4e340453a2ae0665743688629acb58202a",
+      "source_git_blob_sha": "9b54806e0391b1509e45ad6a9e4e938cd0225f06",
+      "source_git_mode": "100755",
+      "bytes": 7881
+    },
+    {
+      "source_path": "skills/pydicom/scripts/uid_mapping_validator.py",
+      "sha256": "262cfe53ed911b6d41985455819653b1d3c799f08c95df49c31682616f44bbc1",
+      "source_git_blob_sha": "d062238b5078cd0ddeb3b30630821b1ee3d7c581",
+      "source_git_mode": "100755",
+      "bytes": 8681
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

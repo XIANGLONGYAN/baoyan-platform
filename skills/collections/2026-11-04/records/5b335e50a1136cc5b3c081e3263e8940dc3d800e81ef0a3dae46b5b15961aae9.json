@@ -1,0 +1,41 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/productivity-tools/skills/amazon-photos-album-download/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/productivity-tools/skills/amazon-photos-album-download/SKILL.md",
+  "source_path": "plugins/productivity-tools/skills/amazon-photos-album-download/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:33:44.927791+00:00",
+  "source_git_blob_sha": "2420af48c82fbdcf5e28881d011bf3808d9a97da",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "amazon-photos-album-download",
+  "description": "Download the original photo and video files from a public Amazon Photos shared album (an amazon.com/amazon.ca /photos/share/<id> link) via Amazon Drive's own JSON API, no login required. Drives headless Chrome with Playwright, lists the album nodes, and pulls size-verified originals. Use when you need a local copy of every file in a shared Amazon Photos album, to re-process or re-host them (e.g. convert HEIC to JPEG, build a gallery). TRIGGERS - amazon photos download, download shared album, amazon photos share link, pull amazon album, amazon drive share, save amazon photos.",
+  "sha256": "eec6528a1efcdfe9fb731aca37467c585f8b1f1d566333225cb3a3387cc32842",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/productivity-tools/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/productivity-tools/skills/amazon-photos-album-download/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/productivity-tools/skills/amazon-photos-album-download/scripts/download-album.ts",
+      "sha256": "0a6b210b5e586fe98765b8bb47ff8d299793124905879f0f2e9010c42bf6888c",
+      "source_git_blob_sha": "206a43a9a2fac6ca52c88ebf9104f645b70c155d",
+      "source_git_mode": "100644",
+      "bytes": 5500
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

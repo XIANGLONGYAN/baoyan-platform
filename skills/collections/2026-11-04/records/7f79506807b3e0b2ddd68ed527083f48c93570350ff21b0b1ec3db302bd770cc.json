@@ -1,0 +1,253 @@
+{
+  "id": "Rss3208/Visiomaster@0d49002c542dd8948d63a6e2a0c167006b04240e:SKILL.md",
+  "repository": "Rss3208/Visiomaster",
+  "source_url": "https://github.com/Rss3208/Visiomaster/blob/0d49002c542dd8948d63a6e2a0c167006b04240e/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "0d49002c542dd8948d63a6e2a0c167006b04240e",
+  "retrieved_at": "2026-11-04T17:24:02.317015+00:00",
+  "source_git_blob_sha": "836dd6126034f3bf974f386aa81c41c17c7bd1f4",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 848,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "scripts/scene_autofix.py",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "visiomaster",
+  "description": "Windows-first Visio diagram reconstruction workflow for flowcharts, architecture diagrams, and paper-style module figures. Reuses ppt-master style analysis and composition discipline on the front half, but outputs editable Visio .vsdx plus exported .svg and .png through a scene.json to Visio pipeline. Use when the user wants a diagram recreated as editable Visio shapes instead of a pasted screenshot or PPT-only result.",
+  "sha256": "027df0eca61c05bfdb4b4ec68ba71c82092033520dd59a8472c80ffdb3461235",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Rss3208/Visiomaster/0d49002c542d/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE",
+      "sha256": "6afb98a72579acd4b930dbe107702faf629871e5a75d4165131384356f71bcae",
+      "source_git_blob_sha": "bdc1c2734a25c1e8f0f24b8bbb08476216912958",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "sha256": "2726d6bb74aeba0f37f2342c9ba7e59aec09fec3042237c0ed3b580a0a8400fc",
+      "source_git_blob_sha": "8b627060579d06adb6dc9f5488ae5e29b461e5e1",
+      "source_git_mode": "100644",
+      "bytes": 285
+    },
+    {
+      "source_path": "references/full-scene-regeneration-prompt.md",
+      "sha256": "fd43230e7c30ebfefa994dfd3c85d8c7381f3a57e79ca63bc50d4a2b11ceea30",
+      "source_git_blob_sha": "c838701814c3142c8d53d390a4c195e75c9a3cf1",
+      "source_git_mode": "100644",
+      "bytes": 2542
+    },
+    {
+      "source_path": "references/renderer-effective-fields.json",
+      "sha256": "1fe5e9614b4d467367495f80b4c14664394ea87e166a41e9c921fe77ae364cd3",
+      "source_git_blob_sha": "30caeb5b77910ce4cafab88cd76e6aa66f5d7041",
+      "source_git_mode": "100644",
+      "bytes": 5199
+    },
+    {
+      "source_path": "references/review-contract.md",
+      "sha256": "7589352ce1eeb34518d1b27034aba0fe84ead91b82787143e2d85927e0670494",
+      "source_git_blob_sha": "cf1931437f241d14129648bb809dc5d714556474",
+      "source_git_mode": "100644",
+      "bytes": 11849
+    },
+    {
+      "source_path": "references/reviewer-two-image-prompt.md",
+      "sha256": "be84f064246de53764ef9d19b6dd39b3a8c3b262e33d00f40429a3acff0be3f0",
+      "source_git_blob_sha": "3e6b1d1d3c182e3bffe934936503498861ba9427",
+      "source_git_mode": "100644",
+      "bytes": 4856
+    },
+    {
+      "source_path": "references/scene-schema.md",
+      "sha256": "e6d3f918e04c131cb8b114f426b36e11b2f2fc97a99ac23f1b998e2958ff24fc",
+      "source_git_blob_sha": "eed6642f736ad98437978d39905189030ad212a3",
+      "source_git_mode": "100644",
+      "bytes": 83736
+    },
+    {
+      "source_path": "references/visio-component-map.md",
+      "sha256": "44ef505bb7627e25c4665a6bba0a00480ca8b2aba4957ab7adb9d217389927ed",
+      "source_git_blob_sha": "c4e3753d3b292d97572f3922cf1520ea8f1627a0",
+      "source_git_mode": "100644",
+      "bytes": 21756
+    },
+    {
+      "source_path": "references/visio-export-flow.md",
+      "sha256": "8cef920099890ac9c07ed61728c7dd9c5c94cbd801561cb2493fac4f5f50fa3b",
+      "source_git_blob_sha": "090bfb049ac2fb486d5753f67809a45b03fa4885",
+      "source_git_mode": "100644",
+      "bytes": 1353
+    },
+    {
+      "source_path": "scripts/check_visio_env.py",
+      "sha256": "5067fb06d37992f51c74648dc08108d959b83d103ff1ba549620d963b9b833d8",
+      "source_git_blob_sha": "f19c45d61384af17cefcf9e21fe9830caa03fae8",
+      "source_git_mode": "100644",
+      "bytes": 3239
+    },
+    {
+      "source_path": "scripts/enumerate_visio_masters.py",
+      "sha256": "14050d11e6a70dede4587830e13f57758d3f90920e894d15cb874466207dd4a6",
+      "source_git_blob_sha": "347f2c2f0a5db5f040f582035f68459b3823af61",
+      "source_git_mode": "100644",
+      "bytes": 4237
+    },
+    {
+      "source_path": "scripts/font_inventory.py",
+      "sha256": "dca1d6246446d369a442f12c6c75d2847de7651c729304b85c9d78bf754ad094",
+      "source_git_blob_sha": "5815e199edd0955131067553a2072e861ae8829b",
+      "source_git_mode": "100644",
+      "bytes": 1769
+    },
+    {
+      "source_path": "scripts/font_utils.py",
+      "sha256": "87562f373b87197ecab4c768c6e0da8712077df321130e4fd1c29d51a78667d9",
+      "source_git_blob_sha": "f3906e26b8601946ff54c6894d45364491c2d11a",
+      "source_git_mode": "100644",
+      "bytes": 11941
+    },
+    {
+      "source_path": "scripts/image_to_scene.py",
+      "sha256": "93076aa7804cc663eb9943dae74b10f77835a570cdd48b9d3badf443dfe1e7c6",
+      "source_git_blob_sha": "618e52fd69a8f93b6f33eebdb9ad098f505aa77b",
+      "source_git_mode": "100644",
+      "bytes": 8307
+    },
+    {
+      "source_path": "scripts/make_review_assets.py",
+      "sha256": "19988f61a5cbfe16c308c120c22ce7b42f63f7e951d06286d6aa6b132af3fa2b",
+      "source_git_blob_sha": "f73a0e177a5695ba1c3e167c2273fa7b05c45c14",
+      "source_git_mode": "100644",
+      "bytes": 23052
+    },
+    {
+      "source_path": "scripts/prepare_regeneration_packet.py",
+      "sha256": "e602aa1111865bee4d8aa70fd4495568d6862806f9c0bfbd725f20f642c7fc3b",
+      "source_git_blob_sha": "840379383348ad69ebdf92140121ab42dbcfbd3a",
+      "source_git_mode": "100644",
+      "bytes": 16853
+    },
+    {
+      "source_path": "scripts/review_checklist_gate.py",
+      "sha256": "499851196044d35f8d2f3b5fd39a80ebccc18c1c6e00109c524b9f7d0baf8a2a",
+      "source_git_blob_sha": "a1258a0a5d000753947ae7cc8e6282f5d1f34590",
+      "source_git_mode": "100644",
+      "bytes": 7251
+    },
+    {
+      "source_path": "scripts/review_findings_to_repair_plan.py",
+      "sha256": "2dd228b628eb3de5dc91ab76bc7c0cdeda8eedcfcbaaf44c4cd400178a30c169",
+      "source_git_blob_sha": "07e4be3c11efcbf190df62526ea8dde043b8aff1",
+      "source_git_mode": "100644",
+      "bytes": 18086
+    },
+    {
+      "source_path": "scripts/round_noop_gate.py",
+      "sha256": "b84a1eb6f392f8e631552ad09a57c4f7db8df4de5433ccd52d349691fd61d75c",
+      "source_git_blob_sha": "fbe1aa7693e12987113d3c2858afcd5096589263",
+      "source_git_mode": "100644",
+      "bytes": 14896
+    },
+    {
+      "source_path": "scripts/scene_audit.py",
+      "sha256": "c911e113aab1a4b1d37589fcb614d9ed646f3593fbab3792a85cdddd4ab079a0",
+      "source_git_blob_sha": "33b222c8aaf3e6731ce9c28ce3ef6f50affae994",
+      "source_git_mode": "100644",
+      "bytes": 81765
+    },
+    {
+      "source_path": "scripts/scene_complexity.py",
+      "sha256": "730c602c522c48221a25f29c5ef7f275fcfc214b06f132016d6556430caabc83",
+      "source_git_blob_sha": "7f872f029950da20911bad00d70cc62ac578a3df",
+      "source_git_mode": "100644",
+      "bytes": 12675
+    },
+    {
+      "source_path": "scripts/scene_to_visio.py",
+      "sha256": "65c443372a7378983b16c5cd9ed214cba3d7910c454cfac0f27e2583f1aa716d",
+      "source_git_blob_sha": "9829ff9a8956719492e893ed7f6db8b080cf03da",
+      "source_git_mode": "100644",
+      "bytes": 279175
+    },
+    {
+      "source_path": "scripts/scene_validate.py",
+      "sha256": "773c24fc5f96ed41fc811ba4e49d7a07bd8cfc5fc8f4556dd4e3c95ef5e473c0",
+      "source_git_blob_sha": "1f8f6bce70ba29a7a32f1b0449030945d7500dde",
+      "source_git_mode": "100644",
+      "bytes": 211727
+    },
+    {
+      "source_path": "scripts/stage_source_image.py",
+      "sha256": "363ac4d604a337a517a52e8e57337ff99061179d524246d5b07326c7bad70ada",
+      "source_git_blob_sha": "9191a19f6ea67cedf65f780d89252aafd563cb44",
+      "source_git_mode": "100644",
+      "bytes": 3265
+    },
+    {
+      "source_path": "templates/examples/basic_flow.scene.json",
+      "sha256": "c5d3219067214a932b724be34ae78bbfd2642322f80484d718bfb49c521080e7",
+      "source_git_blob_sha": "3c7c40260f20f957d7ad6044b2f0b2e08099ce6a",
+      "source_git_mode": "100644",
+      "bytes": 1667
+    },
+    {
+      "source_path": "templates/examples/gan_loop_feedback.scene.json",
+      "sha256": "e94e833a4258eeaa9e88b2f1ee49a7d93a96b8d3e5d209e84933f4d504acccfb",
+      "source_git_blob_sha": "0729d9f0ba8feeffd035e80d8c0d5df6bbf99169",
+      "source_git_mode": "100644",
+      "bytes": 6523
+    },
+    {
+      "source_path": "templates/examples/gan_tfr_full.scene.json",
+      "sha256": "400885d319bd4da29fa914b9054bcc1bd7f10dea725e72e118a6308c8ad1ec3f",
+      "source_git_blob_sha": "ec11f6b8c13a1bb6716b77a1e1678c8d3eb4707d",
+      "source_git_mode": "100644",
+      "bytes": 10188
+    },
+    {
+      "source_path": "templates/examples/multimodal_paper_components.scene.json",
+      "sha256": "9af9b9142f366572bd632d9210e092246593e7648f9570bc0de1ca9aabed3c16",
+      "source_git_blob_sha": "1260dff774b0816c34589d3aae1b650f94af0a26",
+      "source_git_mode": "100644",
+      "bytes": 3221
+    },
+    {
+      "source_path": "templates/style_profiles.json",
+      "sha256": "b33b76ba7cc3a7aee3ef6465ddfbb126a6c51f8b5fca50f3530a92d6dcf0c719",
+      "source_git_blob_sha": "16e3c34aabe66d1e6ecdd2a6da831ed9f8692532",
+      "source_git_mode": "100644",
+      "bytes": 30077
+    },
+    {
+      "source_path": "templates/visio_components.json",
+      "sha256": "d94f2b50ed123a4ac8ddee1cec676000d9e51fb424d3ea4bbe6892d22841f142",
+      "source_git_blob_sha": "521f1ab45c7bcbb859ae07389061dea26a97c9f4",
+      "source_git_mode": "100644",
+      "bytes": 34947
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

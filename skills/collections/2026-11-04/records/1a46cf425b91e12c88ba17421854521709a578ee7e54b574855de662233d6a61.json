@@ -1,0 +1,83 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Evidence Insight/scholar-evaluation/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Evidence Insight/scholar-evaluation/SKILL.md",
+  "source_path": "scientific-skills/Evidence Insight/scholar-evaluation/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:31:23.795683+00:00",
+  "source_git_blob_sha": "2a8ebddfb594f456a4e9c9056631c4d3c85087ab",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scholar-evaluation",
+  "description": "Implements the ScholarEval framework to evaluate scholarly documents; trigger when the user provides a PDF/DOCX/TXT file or pasted text and requests critique, scoring, or quality assessment.",
+  "sha256": "52e41c5356791cd46c49b31820e4f2e5cc0c3763e3892bc54ba55feb1ac1e8f3",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Evidence Insight/scholar-evaluation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Evidence Insight/scholar-evaluation/references/evaluation_framework.md",
+      "sha256": "2cd25382ef9c73e502949d54bad22b71224b850c38a595ff79558f3ea29f626d",
+      "source_git_blob_sha": "230c982c796205094e2c8fbfd842d89448cad98a",
+      "source_git_mode": "100644",
+      "bytes": 2133
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/scholar-evaluation/requirements.txt",
+      "sha256": "a12c8426137ff5790e142ee7964e085e90230b02cdcc4fbd44de1a88646aa98d",
+      "source_git_blob_sha": "77259e807495fea0d9ba9677b10c40732b32b156",
+      "source_git_mode": "100644",
+      "bytes": 25
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/scholar-evaluation/scholar-evaluation_audit_result_v1.json",
+      "sha256": "c722c9fe57401601c3fbcfbc30e5f65e1416583eaba17fe61cacae8f2725f428",
+      "source_git_blob_sha": "3dda8f0a19258a499b1f37dc5f7725f313c5f724",
+      "source_git_mode": "100644",
+      "bytes": 13084
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/scholar-evaluation/scores.json",
+      "sha256": "3b3b94cf323a5071b3e464e98f11cf1bac89450aa9aea1ed6936e730977a2878",
+      "source_git_blob_sha": "f81c89afe7e3624ead3db94ce8b399bb57ec5ea5",
+      "source_git_mode": "100644",
+      "bytes": 188
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/scholar-evaluation/scripts/calculate_scores.py",
+      "sha256": "6830ec100dd5149fd3a45652054eb22178de8cd0dae59324924118ded843a311",
+      "source_git_blob_sha": "aaaf54e2980ace1e65acb258d33cbe5baf063fe3",
+      "source_git_mode": "100644",
+      "bytes": 2248
+    },
+    {
+      "source_path": "scientific-skills/Evidence Insight/scholar-evaluation/scripts/extract_text.py",
+      "sha256": "967df00c4664c28a8a583b984a2bcbd456d5157ccb6fc369f9463b5430c590b3",
+      "source_git_blob_sha": "9e02782a9f31e6c4a7ccb98003bb32e6fe6b5595",
+      "source_git_mode": "100644",
+      "bytes": 3384
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

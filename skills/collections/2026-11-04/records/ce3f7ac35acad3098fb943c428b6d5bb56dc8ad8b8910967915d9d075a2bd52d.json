@@ -1,0 +1,81 @@
+{
+  "id": "PostHog/posthog@bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca:.agents/skills/writing-evals/SKILL.md",
+  "repository": "PostHog/posthog",
+  "source_url": "https://github.com/PostHog/posthog/blob/bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca/.agents/skills/writing-evals/SKILL.md",
+  "source_path": ".agents/skills/writing-evals/SKILL.md",
+  "source_commit": "bb2f4be7c3209cf28ab3608846b6fa9fd91fb7ca",
+  "retrieved_at": "2026-11-04T16:27:10.492701+00:00",
+  "source_git_blob_sha": "bb0640f3caa3895e6a8bf9cb2750f6e9fba93114",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40631,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:language:english speaking"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "writing-evals",
+  "description": "Teaches how to write and run evals on the `products/posthog_ai/eval_harness/` harness — sandboxed agent suites that execute the real coding agent in a Docker or Modal sandbox against a seeded Hedgebox project, and one-shot suites that score a single in-process model invocation per case. Use when adding or changing eval suites, cases, scorers, seeders, or synthesizers under `products/posthog_ai/evals/` or `products/*/evals/`, when touching the harness under `products/posthog_ai/eval_harness/`, or when running or debugging those evals (`hogli evals`). Covers suite kinds and discovery, case anatomy, the seeder/synthesizer split, the one-branch scorer patterns, and how to read results. Not for the LLM Analytics product's evaluation features.",
+  "sha256": "9ac86a9038e369587df6381213cdd71ad2110db84fba6babe944cfdf123c10a0",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/posthog/bb2f4be7c320/.agents/skills/writing-evals/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".agents/skills/writing-evals/references/authoring-reference.md",
+      "sha256": "0d42f9d98b6fe0a76c38725377c4af329cfc89100ba1b47781d1ed30c94102bf",
+      "source_git_blob_sha": "6d810596b5d24b088dd1391ca859c88053bfae45",
+      "source_git_mode": "100644",
+      "bytes": 8805
+    },
+    {
+      "source_path": ".agents/skills/writing-evals/references/running-evals.md",
+      "sha256": "b8bb30b569ad134c951df1185669c58d5ce9fcfc83f7864bcf01875baa8d70de",
+      "source_git_blob_sha": "a511dba35d1e06dc312eb127404fd0b140c0404b",
+      "source_git_mode": "100644",
+      "bytes": 8309
+    },
+    {
+      "source_path": "docs/internal/ai-offline-evaluation-reporting.md",
+      "sha256": "0bb13e0e40415438de11b740c845d737768bfbbe0cc9d38836b7eea3ac36cfc8",
+      "source_git_blob_sha": "919779c2216d775add96233cb0a8b4b0e48ffd15",
+      "source_git_mode": "100644",
+      "bytes": 71246
+    },
+    {
+      "source_path": "products/posthog_ai/eval_harness/README.md",
+      "sha256": "e978f82e6dd6d11db1a11df0d07c35fbf8f635b8e30dc25005954bad3092f3bd",
+      "source_git_blob_sha": "118bbc65af88e7ccfcc743375b758b4fbf77ad0b",
+      "source_git_mode": "100644",
+      "bytes": 44952
+    },
+    {
+      "source_path": "products/posthog_ai/eval_harness/harness/AGENTS.md",
+      "sha256": "7da80fe8ae51c27cd420c642b7d52abd9dca25b62e789b9ea2b137eba6b613eb",
+      "source_git_blob_sha": "f3357ea5ae6385da644af4cd7d38007bff9d48b4",
+      "source_git_mode": "100644",
+      "bytes": 14933
+    },
+    {
+      "source_path": "products/posthog_ai/evals/AGENTS.md",
+      "sha256": "c95111161e8651955cf527b694a5d4dc09397dfdda180a64b81c7309e3446074",
+      "source_git_blob_sha": "068e4967280b84b247bac5e9645f4a73ce5486ed",
+      "source_git_mode": "100644",
+      "bytes": 13770
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

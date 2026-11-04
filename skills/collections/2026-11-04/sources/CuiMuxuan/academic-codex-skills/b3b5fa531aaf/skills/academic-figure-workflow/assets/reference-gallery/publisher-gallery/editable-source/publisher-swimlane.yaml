@@ -1,0 +1,107 @@
+schema_version: "2"
+profile: journal_double
+backend: drawio
+figure:
+  id: fig_publisher_swimlane
+  kind: workflow
+  claim_anchor_id: GALLERY_SWIMLANE
+  caption: "A three-lane analysis workflow showing ownership of data, computation, and reporting."
+diagram:
+  page_name: Ownership by stage
+  node_budget: 12
+  layout:
+    topology: swimlane
+    direction: vertical
+    mode: manual
+    engine: builtin
+    padding_mm: 5
+    rank_gap_mm: 5
+    lane_gap_mm: 5
+    node_gap_mm: 6
+  nodes:
+    - id: ingest
+      label: Ingest
+      role: external
+      shape: document
+      lane: 01_data
+      emphasis: terminal
+      x: 10
+      y: 5
+    - id: qc
+      label: Quality control
+      role: core
+      shape: decision
+      lane: 01_data
+      x: 10
+      y: 29
+      min_size: {width_mm: 43, height_mm: 17}
+    - id: transform
+      label: Transform
+      role: data
+      shape: process
+      lane: 02_compute
+      x: 73
+      y: 54
+    - id: infer
+      label: Infer
+      role: model
+      shape: process
+      lane: 02_compute
+      emphasis: primary
+      x: 73
+      y: 78
+    - id: audit
+      label: Audit trail
+      role: risk
+      shape: note
+      lane: 02_compute
+      x: 73
+      y: 103
+    - id: publish
+      label: Publish figure
+      role: external
+      shape: document
+      lane: 03_report
+      emphasis: terminal
+      x: 136
+      y: 128
+      min_size: {width_mm: 31, height_mm: 18}
+  groups:
+    - id: 01_data
+      label: Data
+      role: data
+    - id: 02_compute
+      label: Computation
+      role: core
+    - id: 03_report
+      label: Reporting
+      role: model
+  edges:
+    - source: ingest
+      target: qc
+      kind: data
+    - source: qc
+      target: transform
+      kind: control
+    - source: transform
+      target: infer
+      kind: data
+    - source: infer
+      target: audit
+      kind: evidence
+    - source: infer
+      target: publish
+      kind: success
+      label: trace
+      source_port: left
+      target_port: left
+    - source: audit
+      target: publish
+      kind: evidence
+visual_review:
+  status: approved
+  reviewer: publisher-gallery-review
+  passes: 2
+  evidence: exports/fig_publisher_swimlane-preview.png
+  checks: [lane-ownership, cross-lane-routing, semantic-shapes, final-size-readability, accessibility]
+  remaining_defects: []

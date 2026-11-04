@@ -1,0 +1,136 @@
+{
+  "id": "digoal/blog@6292591811ef24162e36ba38c17d33b0b120dd73:skills/state-trend-advisor/SKILL.md",
+  "repository": "digoal/blog",
+  "source_url": "https://github.com/digoal/blog/blob/6292591811ef24162e36ba38c17d33b0b120dd73/skills/state-trend-advisor/SKILL.md",
+  "source_path": "skills/state-trend-advisor/SKILL.md",
+  "source_commit": "6292591811ef24162e36ba38c17d33b0b120dd73",
+  "retrieved_at": "2026-11-04T15:27:37.579395+00:00",
+  "source_git_blob_sha": "6b0bb4be95f80941c3db871d4e478b4c945d000f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 8604,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:information:推免",
+    "skillsmp:initial:language:自我介绍",
+    "skillsmp:initial:mentor:保研",
+    "skillsmp:initial:mentor:导师",
+    "skillsmp:initial:profile:个人知识库",
+    "skillsmp:initial:research:论文阅读",
+    "skillsmp:initial:resume:学术简历"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/state-trend-advisor/svg/<report-slug",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T15:18:22.188086+00:00",
+      "status": "partial",
+      "error": null
+    }
+  ],
+  "name": "state-trend-advisor",
+  "description": "国家趋势与顺势而为分析助手。围绕国家最新五年规划、重大政策文件与近期重大新闻，做\"势—道—术\"三层推演，面向投资、创业方向、商业思路、产品思路、就业择业、学习规划六大场景输出图文并茂的分析报告。Use this skill when the user asks to \"分析国家政策\"、\"顺着国家走\"、\"势头上赚钱\"、\"五年规划解读\"、\"国家趋势分析\"、\"顺势而为\"、\"国势分析\"、\"国家导向分析\"、\"国家战略解读\"、\"政策红利分析\"、\"产业政策机会\"、或任何希望结合国家政策与趋势做投资/创业/职业/学习决策的场景。默认聚焦中国（可配置为其他国家），输入用户特点（擅长的领域、特长、爱好等），未输入则按普通人处理，输出 markdown 报告到当前项目的 markdown 目录，图文并茂。",
+  "sha256": "2174a19ad2265464cda388172452a7094afa9ae11e336d8fb1335f693d2f07e1",
+  "candidate_categories": [
+    "mentor",
+    "documents",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/digoal/blog/6292591811ef/skills/state-trend-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/state-trend-advisor/agents/openai.yaml",
+      "sha256": "a3447130585f383663e655a9492f81d8bda2a47b4925306cb52897bc6862f82c",
+      "source_git_blob_sha": "f4c1b9671378eec59765b4eb99f18747b8340673",
+      "source_git_mode": "100644",
+      "bytes": 440
+    },
+    {
+      "source_path": "skills/state-trend-advisor/assets/svg/opportunity-matrix.svg",
+      "sha256": "486271396241d95d90c521e384c663ca362bf1c44ec5ca87e3995f49544153ae",
+      "source_git_blob_sha": "afe7bce48505c72ea3bddced024e155067378f66",
+      "source_git_mode": "100644",
+      "bytes": 5434
+    },
+    {
+      "source_path": "skills/state-trend-advisor/assets/svg/timeline.svg",
+      "sha256": "5067acd20f106008ce73a6920da3faee46fe26bcac86e988fe77b33adf3338f9",
+      "source_git_blob_sha": "f27c3551a842e47d4d069ca2783b9beab0ee66ad",
+      "source_git_mode": "100644",
+      "bytes": 6363
+    },
+    {
+      "source_path": "skills/state-trend-advisor/assets/svg/trend-radar.svg",
+      "sha256": "39632d91b4fce4ff7f557ea1e03dafd24559c8c4bedf291d13679833d6c3fc03",
+      "source_git_blob_sha": "f21549066a92ec36d20422188462bee6212b3f83",
+      "source_git_mode": "100644",
+      "bytes": 4394
+    },
+    {
+      "source_path": "skills/state-trend-advisor/assets/svg/value-chain.svg",
+      "sha256": "cfdcf84b2460159d5b1462db1a2ed70d9bea5f5e8a59ae4d6898f038c40a4961",
+      "source_git_blob_sha": "3e12f906bfe03472dead5f134bc4d5ca43c69e4c",
+      "source_git_mode": "100644",
+      "bytes": 8564
+    },
+    {
+      "source_path": "skills/state-trend-advisor/references/historical-case-bank.md",
+      "sha256": "c6a06cea1dbc8a73f37cdcc4dd074673155e36d3edf5a7b6537bc0b66ecde36b",
+      "source_git_blob_sha": "a2af7b56d5de1cea0a02626e4a35977467129d70",
+      "source_git_mode": "100644",
+      "bytes": 7415
+    },
+    {
+      "source_path": "skills/state-trend-advisor/references/policy-signal-taxonomy.md",
+      "sha256": "c09b22194dc685b2c157a5f4d2d18754ec7ae2f7cf02ec7a1de112bc52a16fee",
+      "source_git_blob_sha": "accf8847a70081272853b7000c54a9c7ef4cba63",
+      "source_git_mode": "100644",
+      "bytes": 5506
+    },
+    {
+      "source_path": "skills/state-trend-advisor/references/scenario-templates.md",
+      "sha256": "cfe026f758c6bc54b5fb5634ca30cd98d7be977b3d9177e7a1fccde43605fca3",
+      "source_git_blob_sha": "648b3b2d83f7e1bac8b5fc99c25044b5da4c6b0a",
+      "source_git_mode": "100644",
+      "bytes": 6366
+    },
+    {
+      "source_path": "skills/state-trend-advisor/references/theoretical-foundations.md",
+      "sha256": "eb68cbddafce83ed9d192d0db1a1ff9b2217c1fe7215d4cd2acd2ef244806437",
+      "source_git_blob_sha": "6d5d0642f7e7edaa0e81f3bbd4071666e5fa12b6",
+      "source_git_mode": "100644",
+      "bytes": 7402
+    },
+    {
+      "source_path": "skills/state-trend-advisor/references/trend-analysis-framework.md",
+      "sha256": "81a7c71c4307cce5e26e2434acd10a2a16af5b5dca990ffc65cd576d2688c0b7",
+      "source_git_blob_sha": "05300283a59659e236330d8ef5b3d62ef0e519bb",
+      "source_git_mode": "100644",
+      "bytes": 5676
+    },
+    {
+      "source_path": "skills/state-trend-advisor/references/user-profile-mapping.md",
+      "sha256": "d6a2af46b6483847d35ada385883551b24efbf682d4e394f6d0df381ece1ba3c",
+      "source_git_blob_sha": "37bfd4c37d7e9506d24ed8db1035b77360b07921",
+      "source_git_mode": "100644",
+      "bytes": 4983
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

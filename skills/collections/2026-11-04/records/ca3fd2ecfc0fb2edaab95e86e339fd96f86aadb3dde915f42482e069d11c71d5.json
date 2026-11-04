@@ -1,0 +1,59 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/pester-migration/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/pester-migration/SKILL.md",
+  "source_path": "skills/pester-migration/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T15:49:29.483638+00:00",
+  "source_git_blob_sha": "311b77f7865bdc2643c501b176982f39d4c5cc0b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pester-migration",
+  "description": "Pester migration skill for upgrading PowerShell Pester test suites across major versions — v3→v4, v4→v5, and v5→v6. Covers the Discovery/Run two-phase model, moving setup into BeforeAll, $PSScriptRoot vs $MyInvocation, mock changes (Assert-MockCalled → Should -Invoke, removed fall-through), Invoke-Pester parameters → PesterConfiguration, data-driven -ForEach/-TestCases, and the v6 breaking changes. Use when the user asks to upgrade, migrate, or modernize Pester tests, fix *.Tests.ps1 files that broke after bumping the Pester version, or convert legacy Should / Invoke-Pester syntax.",
+  "sha256": "eeb7c170eb8e547b951725e2a4202ac7bdfacca411f3e369f4c2ef7dd44d1c8c",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/pester-migration/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pester-migration/references/v3-to-v4.md",
+      "sha256": "ca910a5133e62469bfe659227e32fe82b5e3b4df56ab485883bc98526242073e",
+      "source_git_blob_sha": "7aa74d0176d77a74b37e098e84455880bc5f95b1",
+      "source_git_mode": "100644",
+      "bytes": 3766
+    },
+    {
+      "source_path": "skills/pester-migration/references/v4-to-v5.md",
+      "sha256": "a0e26b4bda7fd3d64ca2c857df36bdac727400cc5bbc9f864947432e52f3e3ed",
+      "source_git_blob_sha": "8513de590164faacc3a8d4f82d9f5c91a4ad1ba2",
+      "source_git_mode": "100644",
+      "bytes": 11342
+    },
+    {
+      "source_path": "skills/pester-migration/references/v5-to-v6.md",
+      "sha256": "f02716bfabd144fa85a84df9596028361bb498f44df2d0ab1d5e136e31707909",
+      "source_git_blob_sha": "7eff52699e5cfaeea9eeef217774b81a03945fc7",
+      "source_git_mode": "100644",
+      "bytes": 10519
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

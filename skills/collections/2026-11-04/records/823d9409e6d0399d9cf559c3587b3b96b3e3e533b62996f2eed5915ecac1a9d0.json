@@ -1,0 +1,269 @@
+{
+  "id": "HaonanAlex/MGMT-Paper-Skills@971d2f510dc849b3fbf55836f78f6f2847203a1f:mgmt-paper-charts/SKILL.md",
+  "repository": "HaonanAlex/MGMT-Paper-Skills",
+  "source_url": "https://github.com/HaonanAlex/MGMT-Paper-Skills/blob/971d2f510dc849b3fbf55836f78f6f2847203a1f/mgmt-paper-charts/SKILL.md",
+  "source_path": "mgmt-paper-charts/SKILL.md",
+  "source_commit": "971d2f510dc849b3fbf55836f78f6f2847203a1f",
+  "retrieved_at": "2026-11-04T18:32:22.559065+00:00",
+  "source_git_blob_sha": "d7ffb56dac8f2980c115bca4055569362a7fa467",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 131,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:导师"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mgmt-paper-charts",
+  "description": "经济学/金融学/管理学研究专用图表模板集，覆盖 12 种经管高频图表（系数图 / 事件研究 / Bin scatter / 边际效应 / 政策门槛响应 / 处理组地图 / Sankey 资金流 / 董事网络 / 政策事件时间序列 / 层次聚类热图 / 元分析森林图 / 多回归对比表），各 × Stata / R / Python 三语言模板。支持《经济研究》《管理世界》《Journal of Finance》《Management Science》4 种期刊样式切换。当用户需要绘制经管学术图表、对比多回归、做事件研究可视化、画政策评估处理组分布、或绘制金融网络时调用本 Skill。",
+  "sha256": "14dc32be51efa916ec5f67bb0590ecd7810a2391b6eef7f7a7faea2362a4462d",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "mgmt-paper-charts/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/HaonanAlex/MGMT-Paper-Skills/971d2f510dc8/mgmt-paper-charts/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "mgmt-paper-charts/LICENSE",
+      "sha256": "e09b0918bb812173ec8eacdf3206a3b9071e453224bcf15443a0409c637f24bd",
+      "source_git_blob_sha": "11b1a7ccaf6422cc12fe2a8e4b54fffec0b105ee",
+      "source_git_mode": "100644",
+      "bytes": 10717
+    },
+    {
+      "source_path": "mgmt-paper-charts/NOTICE",
+      "sha256": "341e00dba634731ccbe297546faf2abb99b16fd7b3566860ce04ed82c61bf709",
+      "source_git_blob_sha": "61d65feabbabcc9f8f5a9de57b109fb0068137ec",
+      "source_git_mode": "100644",
+      "bytes": 413
+    },
+    {
+      "source_path": "mgmt-paper-charts/README.md",
+      "sha256": "7d079e869229e5131909a7977fcb2b137f2913d00195e1f337f0dd0f94ae0046",
+      "source_git_blob_sha": "df548c8286ee8f214bc080d062ee59f522183a21",
+      "source_git_mode": "100644",
+      "bytes": 1223
+    },
+    {
+      "source_path": "mgmt-paper-charts/references/chart-types-overview.md",
+      "sha256": "a64331c916bb43380cf08fb8adb6870cc8cd3a68dd751bbc4ff5fab29bd31c8b",
+      "source_git_blob_sha": "12e705b77f2b04717a1f1ebf036b6c77717c91f5",
+      "source_git_mode": "100644",
+      "bytes": 7238
+    },
+    {
+      "source_path": "mgmt-paper-charts/references/color-palettes.md",
+      "sha256": "270f28d558b0785a74b6bc5e7883bfff8e4e98b5b8848cb9a6cf15ac59d08dd8",
+      "source_git_blob_sha": "69e5cca3b71bc82ee8708b8563ea3d3d085a526f",
+      "source_git_mode": "100644",
+      "bytes": 3616
+    },
+    {
+      "source_path": "mgmt-paper-charts/references/common-mistakes.md",
+      "sha256": "153fbbc98d022f42979749e8cdef4fb82574de14a66faeb8f84a66fe948b8a44",
+      "source_git_blob_sha": "95faf5f4559f87f0ab1a4746ec3d65f38461bd9b",
+      "source_git_mode": "100644",
+      "bytes": 5701
+    },
+    {
+      "source_path": "mgmt-paper-charts/references/journal-styles.md",
+      "sha256": "7a0c0815af84df7c2f8f4bea5acb7a132012181e86755694edb88ec52da69aaa",
+      "source_git_blob_sha": "bc81a52dbc4a834a67f9b38cf4f16119b3216882",
+      "source_git_mode": "100644",
+      "bytes": 5056
+    },
+    {
+      "source_path": "mgmt-paper-charts/references/workflow-stata-r-python.md",
+      "sha256": "fd542dbb1f55617dcbd3e8f4936892885f42a9bc951aa3821eb86647dc59b564",
+      "source_git_blob_sha": "36039ef2d1435eb6b8d36e74011a9b3854d2b00d",
+      "source_git_mode": "100644",
+      "bytes": 5444
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/python/bin_scatter.py",
+      "sha256": "8aa666ad6bc5829b3f9a03cb9ab63d1a0ac0ff258a0ff3501b266d836fbe991c",
+      "source_git_blob_sha": "1585961b3ae0ff01ffb415aa32eb274ff2aa2a60",
+      "source_git_mode": "100644",
+      "bytes": 1713
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/python/coefplot.py",
+      "sha256": "d0123508dcaa678f2979d86e52f4419e64821897d702fe937ecb60921d0918e9",
+      "source_git_blob_sha": "6f10771dcad0b09eaf40ea8a8efa529080bea09e",
+      "source_git_mode": "100644",
+      "bytes": 1848
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/python/event_study.py",
+      "sha256": "fe467f88032dc9bf0157afa67daac3029f9f0b0eb8a8743fd32ecb1b39378ac2",
+      "source_git_blob_sha": "dcef58f8103a92ddd464eecfbc8679a31f9daf3f",
+      "source_git_mode": "100644",
+      "bytes": 1864
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/python/heatmap_clustered.py",
+      "sha256": "e2cbcfb413b7436a2ee1671f775890920bb2f59012a0ff56c66df5b8c1cb62c3",
+      "source_git_blob_sha": "a7ac2eb83531458cd60162b29e2541a38637a749",
+      "source_git_mode": "100644",
+      "bytes": 1731
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/python/network_directors.py",
+      "sha256": "9e5b381f99db8029a6c7693960140b04a2ce177ba9a18d896b0c942b7b3d0fd6",
+      "source_git_blob_sha": "80427437e144ba3af91867ce6c898723ab97c5fc",
+      "source_git_mode": "100644",
+      "bytes": 1881
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/python/sankey.py",
+      "sha256": "2651dd23bb023046d14125deca0c9520e76722d43a5ec58ee96696217ae93413",
+      "source_git_blob_sha": "10d35c26848342dd9a4a34364a40427cca44cda1",
+      "source_git_mode": "100644",
+      "bytes": 2751
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/python/time_series_policy_events.py",
+      "sha256": "e71b36aa145c1643e6339449b3664b6cd21912f7ae016e3bd43cf5b4cdd4e961",
+      "source_git_blob_sha": "b8411b31570efb967a459c55b9e0f58a4e8521c4",
+      "source_git_mode": "100644",
+      "bytes": 1585
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/python/treatment_map.py",
+      "sha256": "cea1966bcc2aa98d8b78c7277bbdfa43928c1fac74a93bb636606d403d893b91",
+      "source_git_blob_sha": "9085da7620bbcc7222f77c2c86bf4e0211f755d1",
+      "source_git_mode": "100644",
+      "bytes": 2204
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/r/bin_scatter.R",
+      "sha256": "35f147df5bb09ddd799e974ac18db38aecdc46b010c5079bbf7aff9fd5f8960f",
+      "source_git_blob_sha": "0885b18b2655ca0cdeb8527443197beab3323f5c",
+      "source_git_mode": "100644",
+      "bytes": 2022
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/r/coefplot.R",
+      "sha256": "bf0439bd2eac735d9949341c3414fb07609d1751d087c25ae18430d7619436d6",
+      "source_git_blob_sha": "f81557b37d2d019a97f15db068c27a5832bb0f48",
+      "source_git_mode": "100644",
+      "bytes": 3090
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/r/event_study.R",
+      "sha256": "a339fc34a388d13bfe7602a1d89868a19d7101a7622fa14042f02ccbf18d00f5",
+      "source_git_blob_sha": "0b02d895b9834d9ed8523d3887729ca356744d3e",
+      "source_git_mode": "100644",
+      "bytes": 2862
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/r/forest_plot.R",
+      "sha256": "4e7558c6a73e9244aff18d4104e1293c4080471236eb99c83efbc7392ec62f06",
+      "source_git_blob_sha": "71b0647ba463b671eac37de4247cb49f49144f8d",
+      "source_git_mode": "100644",
+      "bytes": 2660
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/r/marginal_effects.R",
+      "sha256": "d10c1863de11e6692409d39b8217a9bf10752e339f97cd9d9303bbf105a6f0e2",
+      "source_git_blob_sha": "0386e954b2cb9751ca8deebe455a6ce2834903e7",
+      "source_git_mode": "100644",
+      "bytes": 2228
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/r/network_boards.R",
+      "sha256": "5fa873fa92ff1bc2b548a694a42e4df14004dde8fccfcc91d592ab1813d9eba2",
+      "source_git_blob_sha": "b444351f36d9e9ab5fb07459bf73105c9ad28d8c",
+      "source_git_mode": "100644",
+      "bytes": 2699
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/r/treatment_map_china.R",
+      "sha256": "3cfea0056a4a2ff371f2e01dad2222ddad9690e250821bf07bd2bceae2760949",
+      "source_git_blob_sha": "53190097395eb484941d5a78f7f93dbbaf4648fa",
+      "source_git_mode": "100644",
+      "bytes": 2827
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/stata/binscatter.do",
+      "sha256": "c4f8d4e97954b623df238d04f7087f190ad9ae032613fd101d6473bc2df4fa7c",
+      "source_git_blob_sha": "dc8bfd9d7633ebeb7a1823df254e82e867bfe204",
+      "source_git_mode": "100644",
+      "bytes": 1729
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/stata/bunching.do",
+      "sha256": "7e1b80936c5e6f3f9c44bdfdb2959fa251b0752fe24227a2fd68775f495fd5d4",
+      "source_git_blob_sha": "b29f80033f1a25bac4236e0c27e2fb856e9ec27d",
+      "source_git_mode": "100644",
+      "bytes": 2310
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/stata/coefplot.do",
+      "sha256": "47b154ae8345445797876923e35a6b2b222f1a02cf64fdfa9ef673398b6d9d96",
+      "source_git_blob_sha": "49b0c103650aede828b218928c21ddfccf09cd66",
+      "source_git_mode": "100644",
+      "bytes": 2114
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/stata/eventdd.do",
+      "sha256": "2b354ee9c8678ee05208f6c13f1d4e4ef97f45e2fe098aa27e31dafe2fc781d2",
+      "source_git_blob_sha": "ecdefcf49d0a6ca196b58f83092b79a0e82767a0",
+      "source_git_mode": "100644",
+      "bytes": 1983
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/stata/margins_plot.do",
+      "sha256": "cec57a5297e7f96e6b64429a14fb91b328b1f16997095747f7782e8b3a906052",
+      "source_git_blob_sha": "db7ef4353228bc007e9dfff3e57e9e63adadea31",
+      "source_git_mode": "100644",
+      "bytes": 1780
+    },
+    {
+      "source_path": "mgmt-paper-charts/templates/stata/multiple_regs_table.do",
+      "sha256": "322f9f3b134bb5bbcd7fecb4391329b6cdd0c76283a82bbaf4a705529ef912c3",
+      "source_git_blob_sha": "761e098879d6fee16074f5fe5a61728edad5c574",
+      "source_git_mode": "100644",
+      "bytes": 2492
+    },
+    {
+      "source_path": "mgmt-paper-charts/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "mgmt-paper-charts/tests/conftest.py",
+      "sha256": "18567e210a03c32ad1e3c7afbdc0e9e419c7de637dda72fb8632ea4a1b57ac3b",
+      "source_git_blob_sha": "ee40a7ac5a13c346bd8b8dea2a652f01ff8c973b",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "mgmt-paper-charts/tests/test_python_templates_run.py",
+      "sha256": "ae12dcc6c2f3694f6b060ba7401cea729db328ccebcc56dcc516dea2deba6028",
+      "source_git_blob_sha": "20a1804bb68b1476342ecd023d4e8dfd1023e3cf",
+      "source_git_mode": "100644",
+      "bytes": 1444
+    },
+    {
+      "source_path": "mgmt-paper-charts/tests/test_skill_structure.py",
+      "sha256": "e4bc7805fac72c21dbe3bf33abb03add8a03b6dd67349eca6778c57367d8b41a",
+      "source_git_blob_sha": "ad52ba0ee487d060a210ba1c2072e6f4396b63e3",
+      "source_git_mode": "100644",
+      "bytes": 3838
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

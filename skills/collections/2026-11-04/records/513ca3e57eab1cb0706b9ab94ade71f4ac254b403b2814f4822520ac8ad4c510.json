@@ -1,0 +1,89 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:product-team/research-summarizer/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/product-team/research-summarizer/SKILL.md",
+  "source_path": "product-team/research-summarizer/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:13:44.321226+00:00",
+  "source_git_blob_sha": "c2e9743df55f0a67e96b7f31c85a79c0bdc1e4aa",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-summarizer",
+  "description": "Synthesize raw user research (interviews, surveys, tickets) into themed findings and decision-ready briefs. Use when synthesizing user interviews, building a findings brief, or communicating research to stakeholders.",
+  "sha256": "2db9569c2de56fb77fa660ac3897675b5166ac4870266474b39742c82718c787",
+  "candidate_categories": [
+    "information",
+    "interview",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/product-team/research-summarizer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "product-team/research-summarizer/references/communicating-research-findings.md",
+      "sha256": "19b8721c8930475909081a68d5eebe902090332e9d7f5cc0e36847c717041ce2",
+      "source_git_blob_sha": "6a6fbc2260f7418db5e1ee9232b299a58dda9668",
+      "source_git_mode": "100644",
+      "bytes": 6298
+    },
+    {
+      "source_path": "product-team/research-summarizer/references/insight-quality-and-bias.md",
+      "sha256": "e27ee5d88e5b43febd7f0ea3e1f6ffa2045da81ed6ff8fb964f0f9a559e3616a",
+      "source_git_blob_sha": "6eeb0efad53ff63ceb5f52b9ab9ca49c432249a3",
+      "source_git_mode": "100644",
+      "bytes": 7718
+    },
+    {
+      "source_path": "product-team/research-summarizer/references/research-synthesis-frameworks.md",
+      "sha256": "4a7570f6f0fb740a313911410e23f712ec289921dbcc9f24e634b8787b9d7bd7",
+      "source_git_blob_sha": "513c42ac65a272218ff5e168178833a56e2c7d3d",
+      "source_git_mode": "100644",
+      "bytes": 6114
+    },
+    {
+      "source_path": "product-team/research-summarizer/scripts/findings_brief_generator.py",
+      "sha256": "505bf2e2236f52468d55e3b6663e4f27c49496e04900e3f486c7f6a9bf81c520",
+      "source_git_blob_sha": "0572a1fb7239e1f2e8747dd34a7b9ce27ca925ba",
+      "source_git_mode": "100644",
+      "bytes": 5847
+    },
+    {
+      "source_path": "product-team/research-summarizer/scripts/insight_quality_scorer.py",
+      "sha256": "6e336bb33472049c7b913066a6bf5995ad2e7f07427d42956876e6750dfab9ad",
+      "source_git_blob_sha": "8ecebb233eef0c4f4e754100b47277b258cd0058",
+      "source_git_mode": "100644",
+      "bytes": 7782
+    },
+    {
+      "source_path": "product-team/research-summarizer/scripts/research_synthesis_organizer.py",
+      "sha256": "1515232a23b71ad701db493ed07a1c658fb3edbf820a3c572ad869ebea9466fb",
+      "source_git_blob_sha": "7b4a17674b4bbb7045d7271bd692edd56c284f5b",
+      "source_git_mode": "100644",
+      "bytes": 7872
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

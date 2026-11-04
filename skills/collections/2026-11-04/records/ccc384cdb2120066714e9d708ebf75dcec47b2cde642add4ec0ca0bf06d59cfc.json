@@ -1,0 +1,53 @@
+{
+  "id": "AkaliKong/PaperClaw@d9344cf681c574b487330d7ebaef93d87cf16dd5:skills/arxiv-paper-search/SKILL.md",
+  "repository": "AkaliKong/PaperClaw",
+  "source_url": "https://github.com/AkaliKong/PaperClaw/blob/d9344cf681c574b487330d7ebaef93d87cf16dd5/skills/arxiv-paper-search/SKILL.md",
+  "source_path": "skills/arxiv-paper-search/SKILL.md",
+  "source_commit": "d9344cf681c574b487330d7ebaef93d87cf16dd5",
+  "retrieved_at": "2026-11-04T16:02:42.077668+00:00",
+  "source_git_blob_sha": "5647299c100e29899d6bab93c416bc5ce104f6bf",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 22,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "arxiv-paper-search",
+  "description": "This skill should be used when the user wants to search for academic papers on arXiv. It supports searching by keywords, author, title, abstract, and categories with customizable time ranges. Use this skill when users ask to find papers, search for research, look up academic articles, or query arXiv for specific topics like \"RAG papers\", \"LLM research\", or \"find papers by author X\".",
+  "sha256": "c203a5eb636bf3549d8a3b1a45a2986447b1357f00dac3b1b447d04769317469",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AkaliKong/PaperClaw/d9344cf681c5/skills/arxiv-paper-search/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/arxiv-paper-search/README.md",
+      "sha256": "6beea97d503bbc2073c2c781b20a75254ec3d82b3779672cdb3fea40145838a9",
+      "source_git_blob_sha": "e0a9814a50b070affa97d4996559e596d9f72925",
+      "source_git_mode": "100644",
+      "bytes": 1369
+    },
+    {
+      "source_path": "skills/arxiv-paper-search/scripts/arxiv_search.py",
+      "sha256": "23b6a369290776fa8a49483c26b8c898b31c2f45c8eed0b70a88b67cd3a2ca01",
+      "source_git_blob_sha": "cff12c255950d5a119e7ec506175bd073946c5e6",
+      "source_git_mode": "100644",
+      "bytes": 15073
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

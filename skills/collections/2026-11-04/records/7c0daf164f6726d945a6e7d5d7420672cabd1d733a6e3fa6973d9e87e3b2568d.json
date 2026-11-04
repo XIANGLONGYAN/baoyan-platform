@@ -1,0 +1,58 @@
+{
+  "id": "ShaishavMaisuria/research-paper-lifecycle-skills@cf30d6452cc6fd0570dd760eb65696f4a3485398:skills/draft-survey/SKILL.md",
+  "repository": "ShaishavMaisuria/research-paper-lifecycle-skills",
+  "source_url": "https://github.com/ShaishavMaisuria/research-paper-lifecycle-skills/blob/cf30d6452cc6fd0570dd760eb65696f4a3485398/skills/draft-survey/SKILL.md",
+  "source_path": "skills/draft-survey/SKILL.md",
+  "source_commit": "cf30d6452cc6fd0570dd760eb65696f4a3485398",
+  "retrieved_at": "2026-11-04T15:26:16.532328+00:00",
+  "source_git_blob_sha": "16ceba7a26f71ae5ba060bc0874a5a6271b60b05",
+  "source_git_mode": "100644",
+  "stars_at_collection": 59,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "draft-survey",
+  "description": "Turns a topic into a ranked reading list of the best papers plus a two-column, arXiv-ready literature-review/survey draft grounded in verified citations. Use when a researcher says \"write a survey on X\", \"do a literature review of X\", \"give me a ranked reading list on X\", \"what should I read on X first\", \"draft a survey paper for arXiv\", or \"two-column related-work survey on X\". Searches across DBLP/Crossref/Semantic Scholar/arXiv, ranks candidates by citation impact, venue strength, recency, and citation-graph centrality, clusters them into a taxonomy, verifies every reference, and writes an original-prose survey (intro, taxonomy, per-theme synthesis, open problems) where each claim cites a real, resolved paper. Never fabricates citations, never copies source text — original synthesis only; the author stays the author. Trigger words - survey, literature review, reading list, ranked papers, what to read, arxiv survey, two-column review.",
+  "sha256": "64e9db25b1cc98f25b1cf1c6910711bbcc7430f4406df3a3b0ddacff1755603d",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ShaishavMaisuria/research-paper-lifecycle-skills/cf30d6452cc6/skills/draft-survey/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/draft-survey/references/ranking-criteria.md",
+      "sha256": "ca1e408d9b8d05701febbc2323eaa3f98c355e15f07184f1c95c395e9fa81cf3",
+      "source_git_blob_sha": "bdf852cc701588c6605bca590f4375095a74ddab",
+      "source_git_mode": "100644",
+      "bytes": 2144
+    },
+    {
+      "source_path": "skills/draft-survey/scripts/rank_papers.py",
+      "sha256": "dc194893a857e0b552db3b020036e343800daa681b369585ee2fc4043ce89730",
+      "source_git_blob_sha": "453809a631707e0c766772d65777e62ffdc1a419",
+      "source_git_mode": "100644",
+      "bytes": 4354
+    },
+    {
+      "source_path": "skills/paper-profile/references/paper-memory-convention.md",
+      "sha256": "4623619b3abe6e106ac26c0d133c029b5f7d4dbf16d99a1e7275b501bee9b086",
+      "source_git_blob_sha": "9b0936353417b3fa2b481bc87a9d3d35152c397f",
+      "source_git_mode": "100644",
+      "bytes": 3764
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

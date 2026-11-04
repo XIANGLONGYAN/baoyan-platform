@@ -1,0 +1,43 @@
+{
+  "id": "PostHog/skills@dea686f51fe07d8ea14bf2f6d95292558994f442:skills/omnibus/configuring-experiment-rollout/SKILL.md",
+  "repository": "PostHog/skills",
+  "source_url": "https://github.com/PostHog/skills/blob/dea686f51fe07d8ea14bf2f6d95292558994f442/skills/omnibus/configuring-experiment-rollout/SKILL.md",
+  "source_path": "skills/omnibus/configuring-experiment-rollout/SKILL.md",
+  "source_commit": "dea686f51fe07d8ea14bf2f6d95292558994f442",
+  "retrieved_at": "2026-11-04T16:46:45.672488+00:00",
+  "source_git_blob_sha": "bdb11d278dd48305d471622b4ce5600e0519003b",
+  "source_git_mode": "100644",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "skills.sh:expansion-1:interview:interview feedback"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "configuring-experiment-rollout",
+  "description": "Configures the rollout shape of a PostHog experiment — the variant split (50/50, 80/20, A/B/C ratios), the overall rollout percentage that gates how many users enter the experiment, and the disambiguation when a percentage like \"roll out to 25%\" could mean either. Use when the user mentions a rollout percentage, variant split, or traffic distribution; gives a ratio like 60/40, 70/30, or 80/20; asks \"who sees the test variant?\"; wants to increase, decrease, or change the rollout or split on a draft or running experiment; weighs equal vs uneven splits; or proposes a mid-experiment split change (often an anti-pattern that needs reset or end-and-restart).",
+  "sha256": "6c2cd84a942a8ea464a89ebacd2c9700d153fce465b397c43a368156ac7a2a00",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/PostHog/skills/dea686f51fe0/skills/omnibus/configuring-experiment-rollout/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/omnibus/configuring-experiment-rollout/references/changing-distribution-after-launch.md",
+      "sha256": "48aba44b2024e5c39a99c8054aecc8592a1bfad2ff7d49a48666d916eec85da9",
+      "source_git_blob_sha": "0b5610a5a549ad34795ade690dbf76030fc8e144",
+      "source_git_mode": "100644",
+      "bytes": 5515
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

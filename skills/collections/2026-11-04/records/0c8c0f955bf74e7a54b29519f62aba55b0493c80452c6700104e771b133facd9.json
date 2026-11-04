@@ -1,0 +1,79 @@
+{
+  "id": "digoal/skills@ea5e09f18df4842f9aaf42c9596ae26a70d0e81a:investor-news-impact/SKILL.md",
+  "repository": "digoal/skills",
+  "source_url": "https://github.com/digoal/skills/blob/ea5e09f18df4842f9aaf42c9596ae26a70d0e81a/investor-news-impact/SKILL.md",
+  "source_path": "investor-news-impact/SKILL.md",
+  "source_commit": "ea5e09f18df4842f9aaf42c9596ae26a70d0e81a",
+  "retrieved_at": "2026-11-04T15:50:01.920234+00:00",
+  "source_git_blob_sha": "ef200320bfcca8663af1bddc3c86fc2d5e2c4226",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 41,
+  "discovery_origins": [
+    "skills.sh:expansion-2:research:论文精读"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "investor-news-impact/diagrams/xxx.svg",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "investor-news-impact",
+  "description": "面向投资者的近 3 天新闻抓取与影响分析技能。触发场景 - 用户要求「抓取最近新闻」「生成投研日报」「分析新闻对 XX 行业或公司的影响」「今天或最近有什么重要新闻」时启用。若用户提供行业名则只抓该行业, 否则并发抓取「中美关系、地缘局势、美联储、民生数据、高科技、生物医疗、云计算产业、AI 产业链」8 个默认主题, 按分类总结, 推演对行业和上市公司的影响, 图文并茂输出到当前项目 markdown 目录。",
+  "sha256": "0f7ebcd4a850b0cbcc19605b242808805df2d21194902cd79d19d861073a2656",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "GPL-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/digoal/skills/ea5e09f18df4/investor-news-impact/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "investor-news-impact/.DS_Store",
+      "sha256": "c83e897d1f3873411a8878b667f0d8369f34db33db4e638ef672a04627219687",
+      "source_git_blob_sha": "4d14013aea2074131eadc0bd1d5f4a695372708b",
+      "source_git_mode": "100644",
+      "bytes": 6148
+    },
+    {
+      "source_path": "investor-news-impact/agents/openai.yaml",
+      "sha256": "dc4bbdbe9593b566073a06fb7145285ec1cb12b1632a1cf8433a0d9d1a19780c",
+      "source_git_blob_sha": "3fa6b39f7c26cc7d37352d542c781b922c030c4d",
+      "source_git_mode": "100644",
+      "bytes": 494
+    },
+    {
+      "source_path": "investor-news-impact/references/diagram-patterns.md",
+      "sha256": "7ff3fe4f1f81db0b0c4bb570c326c8ee5283c3d2cc341c96e9759d2367b309ec",
+      "source_git_blob_sha": "06cdd978d69a79f9865b0709c115ab7334b1eeb5",
+      "source_git_mode": "100644",
+      "bytes": 4355
+    },
+    {
+      "source_path": "investor-news-impact/references/impact-framework.md",
+      "sha256": "d9d4c0502fa6ddc8565f1b73d3cb11f05859fbdb438535c914dbe21f35dba3ff",
+      "source_git_blob_sha": "900d1fed703118236ac1e4266852da1c93b2d9f5",
+      "source_git_mode": "100644",
+      "bytes": 8212
+    },
+    {
+      "source_path": "investor-news-impact/references/topics.md",
+      "sha256": "f4775740972bcd38b7044db90c609aa59577a296dcd08cd422716d49f44ba758",
+      "source_git_blob_sha": "a1e406e085c5ce5142cac57862bbf1ce3f21b015",
+      "source_git_mode": "100644",
+      "bytes": 5627
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

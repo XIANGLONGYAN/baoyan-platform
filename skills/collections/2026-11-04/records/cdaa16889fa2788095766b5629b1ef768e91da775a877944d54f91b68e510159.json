@@ -1,0 +1,302 @@
+{
+  "id": "asgeirtj/system_prompts_leaks@79447393f49792cf0b77ccd9ec03af302d0c8eb2:OpenAI/Codex/plugins/documents/skills/documents/SKILL.md",
+  "repository": "asgeirtj/system_prompts_leaks",
+  "source_url": "https://github.com/asgeirtj/system_prompts_leaks/blob/79447393f49792cf0b77ccd9ec03af302d0c8eb2/OpenAI/Codex/plugins/documents/skills/documents/SKILL.md",
+  "source_path": "OpenAI/Codex/plugins/documents/skills/documents/SKILL.md",
+  "source_commit": "79447393f49792cf0b77ccd9ec03af302d0c8eb2",
+  "retrieved_at": "2026-11-04T15:32:36.554456+00:00",
+  "source_git_blob_sha": "476a414b840791f2c9b26a986275411bb2df2df9",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 70752,
+  "discovery_origins": [
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:documents:pdf",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:profile:resume extraction",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "documents",
+  "description": "Create, edit, redline, and comment on `.docx`, Word, and Google Docs-targeted document artifacts inside the container, with a strict render-and-verify workflow. Use `render_docx.py` to generate page PNGs (and optional PDF) for visual QA, then iterate until layout is flawless before delivering the final document.",
+  "sha256": "bec2d577656b5ab336601870796b9920e49b868800b11f5b59f244f3bdb055e4",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "CC0-1.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/asgeirtj/system_prompts_leaks/79447393f497/OpenAI/Codex/plugins/documents/skills/documents/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/examples/end_to_end_smoke_test.md",
+      "sha256": "f22a157a989b179c0837ee125e224989d53f6d69430ab27fd47bc52a2bb7ddd8",
+      "source_git_blob_sha": "54b60b328c1b98c530da7f0eb7da3df7b9277b20",
+      "source_git_mode": "100644",
+      "bytes": 930
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/ooxml/comments.md",
+      "sha256": "92b0eb16648d904794849bdafe1839c92546183b07086e0152569ee3189f8581",
+      "source_git_blob_sha": "997d0f1e7725157355cf97f93c09d3b5f688cf3f",
+      "source_git_mode": "100644",
+      "bytes": 1879
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/ooxml/hyperlinks_and_fields.md",
+      "sha256": "470b6c722d12f614fdd8bd9da66aa9983a3f5c4494c76b5def6ebec668327af6",
+      "source_git_blob_sha": "c3d32c20902eaeb08a8b75ccc4288203ee277efd",
+      "source_git_mode": "100644",
+      "bytes": 2505
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/ooxml/rels_and_content_types.md",
+      "sha256": "0ced7d74f478f6b0ce22648c0f3191b89e863c86af3347288872bb2444e1e365",
+      "source_git_blob_sha": "c1481871a9476dbdfdcc88ae0b68f36c99e08a48",
+      "source_git_mode": "100644",
+      "bytes": 1381
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/ooxml/tracked_changes.md",
+      "sha256": "ce323acd138ed056b3a3fcee8825db14737fc881a4a10af1f74fead0e4e2d77c",
+      "source_git_blob_sha": "fcf451c3825acf8a590422e00624a4a5564c6a07",
+      "source_git_mode": "100644",
+      "bytes": 1653
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/references/template-elicitation.md",
+      "sha256": "2353c874fc94c7a87116a1ecda4c8119fa3ba5e0e053e6b82115be42bbc6eabc",
+      "source_git_blob_sha": "0d178f26c511f875b06df1b6705917c76a9e616c",
+      "source_git_mode": "100644",
+      "bytes": 1482
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/accessibility_a11y.md",
+      "sha256": "de0497cb7a985230f1242bd5431c83bbc4e991936ef0ce55b2586689c52ee116",
+      "source_git_blob_sha": "a357037bd13770d928753ee73946cd3d82cac964",
+      "source_git_mode": "100644",
+      "bytes": 1964
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/captions_crossrefs.md",
+      "sha256": "fcc7e8fcf1ab2aaecd79aeb18ee73a0c516838dc9a341caf510a55a392f76a0c",
+      "source_git_blob_sha": "ea050a3db5f455dd72db312b3541e7210af03043",
+      "source_git_mode": "100644",
+      "bytes": 3801
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/clean_tracked_changes.md",
+      "sha256": "0b786ff321b3bd2fe80c69f67caabdb311843f9583ec8da45423c44760a6562b",
+      "source_git_blob_sha": "3049332a6eee6d08f8a0d3889c125f006894eed0",
+      "source_git_mode": "100644",
+      "bytes": 1659
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/comments_manage.md",
+      "sha256": "0d7481ea7dc02d30b2c449570404663ff3843988c4296238e91a732707965014",
+      "source_git_blob_sha": "72a65bdf35eb3222a4144207cd89e12a4c3f4a6a",
+      "source_git_mode": "100644",
+      "bytes": 2931
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/compare_diff.md",
+      "sha256": "7d4b790e225c85fbcdfb35f38a13bd00af7c4e46cad4cc8e4c1a38364ca1afdd",
+      "source_git_blob_sha": "aa50e186407474226ae60fc147c974b5fc6dac0a",
+      "source_git_mode": "100644",
+      "bytes": 1172
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/create_edit.md",
+      "sha256": "86ba7b6913e9c9a167c34dccefdc8dcccf4b076b2155495029dbc718891cd0fb",
+      "source_git_blob_sha": "b60b050e81861d86f085030772058b6c77bb4a6e",
+      "source_git_mode": "100644",
+      "bytes": 1732
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/equations.md",
+      "sha256": "e923076cc8363473b32faae51eaf989b2a6789d51364980fd0094645648eeab8",
+      "source_git_blob_sha": "9ebfc05be070d57949213ae55e025d8c353578d6",
+      "source_git_mode": "100644",
+      "bytes": 4573
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/fields_update.md",
+      "sha256": "298b2ade30401511271d499ac5c1f4610a7a5f07f8741612759e41deb4ac036d",
+      "source_git_blob_sha": "ea94179a300418e869fa640b7cc2d412bc8c052d",
+      "source_git_mode": "100644",
+      "bytes": 2356
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/fixtures_edge_cases.md",
+      "sha256": "8f6876d3e21ae5fd7ceb698209bdedae510d608e1a43484ddaafcf862c907777",
+      "source_git_blob_sha": "582d52ebcaa064791dba650cee4712688460b71f",
+      "source_git_mode": "100644",
+      "bytes": 1707
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/footnotes_endnotes.md",
+      "sha256": "c81995c6a552102c01ad222a68e23b2367441bfb47b96d100889268df76b1109",
+      "source_git_blob_sha": "bf6b6dce1c6d70b9daa9c46c3e6a604f3c3f3d96",
+      "source_git_mode": "100644",
+      "bytes": 1850
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/forms_content_controls.md",
+      "sha256": "3e01b8299b3a81ef5a5d42101b783cf238c1cfc1f5aafb196faf16b8e1dd5d76",
+      "source_git_blob_sha": "5e53ffeca0ebb731368a2df15ac54227c47a433b",
+      "source_git_mode": "100644",
+      "bytes": 2055
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/headings_numbering.md",
+      "sha256": "2f6567db7da989c0616954606511247e5a6f1f53a13377e132474f3438ed9fdb",
+      "source_git_blob_sha": "def6af704057e29936d48e7d47a4197370f6c30f",
+      "source_git_mode": "100644",
+      "bytes": 1848
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/images_figures.md",
+      "sha256": "5f2a5d7e1da9902812cf5b027897228b86e01daeb659b438351ab1234a2e6290",
+      "source_git_blob_sha": "2906293d423ff7bbb09dc1d3134e0d551560f7c8",
+      "source_git_mode": "100644",
+      "bytes": 1381
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/multi_doc_merge.md",
+      "sha256": "3f515b84a9221ecc80ecf1794bf54c3415fbd60d3b14477d96b8ef1eaee5c0d1",
+      "source_git_blob_sha": "3e7f7deea075bb980b3465eb59aba04c5b573277",
+      "source_git_mode": "100644",
+      "bytes": 1506
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/navigation_internal_links.md",
+      "sha256": "73bd1a3a9eff83f2c92b209e6e4643df7afe033f27559babf233547f073f6705",
+      "source_git_blob_sha": "7b52584e6f7346694e5c0bd85ac2e7e5a94e6c7d",
+      "source_git_mode": "100644",
+      "bytes": 2090
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/privacy_scrub_metadata.md",
+      "sha256": "595a9cd9ac3865d99901ef41d914ffa6ec87a611c8cff56417b0e740f1c2ca0b",
+      "source_git_blob_sha": "587342567d95c5bc3482f7863b9525db76ef1e85",
+      "source_git_mode": "100644",
+      "bytes": 842
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/protection_restrict_editing.md",
+      "sha256": "b009fddecd27766b7797b73352ec1e1c07ee256e06a804758a3dd380da1ff841",
+      "source_git_blob_sha": "e7b3a4054b642832de71b0e5909bc18d12fad720",
+      "source_git_mode": "100644",
+      "bytes": 1196
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/read_review.md",
+      "sha256": "4dac3a2f758c7c75dd970714fa5ce473537da532ef1c60206c491a5419fb6ba2",
+      "source_git_blob_sha": "c449a84cea1c4d256537104b2808d668c00f5c1c",
+      "source_git_mode": "100644",
+      "bytes": 2520
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/redaction_anonymization.md",
+      "sha256": "78a141b1e7f03bbb2abd447867e237805fabee1c8fa342a6df17e046f0567416",
+      "source_git_blob_sha": "8caeba2de19cd24cdd665cd3aa2f195f62230d9c",
+      "source_git_mode": "100644",
+      "bytes": 2360
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/sections_layout.md",
+      "sha256": "2e0477b867378479674e6879492f4f142741f97b214184a5668b1e7ec19e0d0a",
+      "source_git_blob_sha": "c1cfacf7e909a8a629ec90fd6665d837e5c04dc7",
+      "source_git_mode": "100644",
+      "bytes": 2222
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/style_lint_normalize.md",
+      "sha256": "7bf45ba1e7a90022f1c0435d112c7f20e5f48ae88f898f433f6683447ada07ec",
+      "source_git_blob_sha": "7aa8351601853025ff9a63c7a94a8593acf7f247",
+      "source_git_mode": "100644",
+      "bytes": 2565
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/tables_spreadsheets.md",
+      "sha256": "b8e412d299aaedfb92e86cdda1384ffc0c58ff4b341d3242fd90542fc0479807",
+      "source_git_blob_sha": "a3ac5aceffbc2ec7c85602a0a7ee4de6646d8463",
+      "source_git_mode": "100644",
+      "bytes": 1117
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/templates_style_packs.md",
+      "sha256": "35305fefcfa66e2b60f0570fa492489fc72f6a9716f79ed6447c30344c1d35ba",
+      "source_git_blob_sha": "61ed86800f904fe8d67230b3b01f3b0b137b2ee9",
+      "source_git_mode": "100644",
+      "bytes": 1264
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/toc_workflow.md",
+      "sha256": "eb15be31e0eea099a2ab809b97df60afc0a0ac764b4a0b6fb8d9490e78b58c77",
+      "source_git_blob_sha": "4defcd8be894ba3c75b6cf49e455289abc510874",
+      "source_git_mode": "100644",
+      "bytes": 1947
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/verify_render.md",
+      "sha256": "c6ce10e1824c2892a7dd277c6a502445f82f498ecef1ad39a1080c22dbc83c3e",
+      "source_git_blob_sha": "7b5ee6fb38437730bf2724e78e00421f3cab7e1a",
+      "source_git_mode": "100644",
+      "bytes": 2427
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/tasks/watermarks_background.md",
+      "sha256": "56428905e8907e1d7c8277ecb99731c657b20b1b5743e2c2e7d5cfb349707e0a",
+      "source_git_blob_sha": "46c765b24d6cb453826830f7e9150695594f143d",
+      "source_git_mode": "100644",
+      "bytes": 1331
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/template-create.md",
+      "sha256": "90e44754e4bbc7eeb8986e4603228e7119e5f9520cc636dc47d7d330d567f6be",
+      "source_git_blob_sha": "57c6f39e329a5340648e8f4ac94dcb636dc052b4",
+      "source_git_mode": "100644",
+      "bytes": 5090
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/template-distill.md",
+      "sha256": "deb365e7952dda8eb0429b17aee0222127d59ad17097190c929c3791c40b90a3",
+      "source_git_blob_sha": "41cc253db811b4721c8888b7824b666e0a78bd33",
+      "source_git_mode": "100644",
+      "bytes": 4288
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/troubleshooting/libreoffice_headless.md",
+      "sha256": "75fae2e3069b84d112e61a8d97d5776002492d083fe351a746571af1339b19d8",
+      "source_git_blob_sha": "8fad2a825956f0114f45e2549a4d4b1b0079afbc",
+      "source_git_mode": "100644",
+      "bytes": 1625
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/troubleshooting/run_splitting.md",
+      "sha256": "ea38419c1f9b69de4eacb808863c5b501b3304bc884ea9df54a16bff1fdac1fb",
+      "source_git_blob_sha": "aec948ac8306df4bee98e3ca9961945c68560bfb",
+      "source_git_mode": "100644",
+      "bytes": 823
+    },
+    {
+      "source_path": "OpenAI/Codex/plugins/documents/skills/documents/writing_quality.md",
+      "sha256": "a396921a08af5d317077cc750482cd4cc039f2990fdb06fbf3110b52f6c35207",
+      "source_git_blob_sha": "84649e9225c6e2c8ad54ed8a31035c99f8c27fa6",
+      "source_git_mode": "100644",
+      "bytes": 19105
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

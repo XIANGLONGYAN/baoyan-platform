@@ -1,0 +1,96 @@
+{
+  "id": "rookie-ricardo/erduo-skills@1fb6ec5df76c01dc43fb71631b8ae6121b9251df:skills/web-to-markdown/SKILL.md",
+  "repository": "rookie-ricardo/erduo-skills",
+  "source_url": "https://github.com/rookie-ricardo/erduo-skills/blob/1fb6ec5df76c01dc43fb71631b8ae6121b9251df/skills/web-to-markdown/SKILL.md",
+  "source_path": "skills/web-to-markdown/SKILL.md",
+  "source_commit": "1fb6ec5df76c01dc43fb71631b8ae6121b9251df",
+  "retrieved_at": "2026-11-04T17:23:50.961684+00:00",
+  "source_git_blob_sha": "609b3be4d7f1bfd3ec9e08d510b6730111002009",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 936,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "web-to-markdown",
+  "description": "Convert a web URL into cleaned Markdown with deterministic routing. Use when Codex needs to read article-like content from links and should apply source-aware fetch strategies: default to r.jina.ai for general pages (including X/Twitter), use defuddle.md for YouTube links, and use browser-impersonated extraction for WeChat/Zhihu/Feishu pages with Mozilla Readability cleanup.",
+  "sha256": "da910cfe5b1c7356a1a94ecb8ba5895119cf1dd29e1fc0fb407a95f6adbd7c7f",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/rookie-ricardo/erduo-skills/1fb6ec5df76c/skills/web-to-markdown/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/web-to-markdown/agents/openai.yaml",
+      "sha256": "380d773e379766d3cf7adc7474751bd854429cbc7069819e987705e29f64d030",
+      "source_git_blob_sha": "f1aa3a9ce960db2e13b257e8d737b2ea25d1f328",
+      "source_git_mode": "100644",
+      "bytes": 220
+    },
+    {
+      "source_path": "skills/web-to-markdown/package-lock.json",
+      "sha256": "70c0b7be16b7f1abb59cfc7ef1de3cdccc9bdf9247bd0be70943c7508f5c529d",
+      "source_git_blob_sha": "746d4034fa1915782d7508cf32470f9205074a44",
+      "source_git_mode": "100644",
+      "bytes": 89467
+    },
+    {
+      "source_path": "skills/web-to-markdown/package.json",
+      "sha256": "1dec347bfeeaa3460933402f6dd14026b4c07ee0cc8217e6dd87cb78c051af5b",
+      "source_git_blob_sha": "b90f38bc0471d3fec3e0244829f9ccb92c98daeb",
+      "source_git_mode": "100644",
+      "bytes": 768
+    },
+    {
+      "source_path": "skills/web-to-markdown/references/routing-and-notes.md",
+      "sha256": "b49f325a42771a25f5e0e062919a3cb50163ad8a76b0c9adfec33a167c536f4d",
+      "source_git_blob_sha": "d1f564dd987eca71112139277d49b333521ed400",
+      "source_git_mode": "100644",
+      "bytes": 2038
+    },
+    {
+      "source_path": "skills/web-to-markdown/scripts/fetch_generic_fallback.mjs",
+      "sha256": "fc01f0f5294e2cbd27003a1e58eef54cd71818cf476c6843053ba1ee887a218f",
+      "source_git_blob_sha": "f24caf861545c5801044fc1e80ada070292aefa4",
+      "source_git_mode": "100644",
+      "bytes": 9523
+    },
+    {
+      "source_path": "skills/web-to-markdown/scripts/fetch_special_sites.mjs",
+      "sha256": "2d92e4d1015a3dbbaad4e898346cc48662c91b6bfdf37119eb0b9c70894e21e2",
+      "source_git_blob_sha": "764871fea873c8d31114097f409bfcda70768327",
+      "source_git_mode": "100644",
+      "bytes": 13900
+    },
+    {
+      "source_path": "skills/web-to-markdown/scripts/fetch_special_sites_http.mjs",
+      "sha256": "fc3e455f1fce9eb3d2e8e3f6b522876dbc17d9c4ccddc62e54f31c4a48facb77",
+      "source_git_blob_sha": "21c4a9c47d74df49fe61a0cad9f3ed74d785dd6a",
+      "source_git_mode": "100644",
+      "bytes": 3909
+    },
+    {
+      "source_path": "skills/web-to-markdown/scripts/url_to_markdown.mjs",
+      "sha256": "2f02d66648a51ab0b858360ccc09e75ae7cbb846e96268d8f9c44c9dfceee3c7",
+      "source_git_blob_sha": "91e51a4a55b8e37dc15857d38acf57019840b3aa",
+      "source_git_mode": "100644",
+      "bytes": 7705
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

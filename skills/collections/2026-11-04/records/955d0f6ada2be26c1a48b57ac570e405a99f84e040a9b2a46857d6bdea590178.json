@@ -1,0 +1,78 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:firecrawl-research/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/firecrawl-research/SKILL.md",
+  "source_path": "firecrawl-research/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T15:22:35.849765+00:00",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "firecrawl-research",
+  "description": "This skill should be used when the user requests to research topics using FireCrawl, enrich notes with web sources, search and scrape information, or write scientific/academic papers. It extracts research topics from markdown files, creates research documents with scraped sources, generates BibTeX bibliographies from research results, and provides Pandoc/MyST templates for academic writing with citation management.",
+  "sha256": "f5afba45e96c4f3ae84548a0eaf4ee2eb599624a549a1839266505effb707507",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/firecrawl-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "firecrawl-research/.claude-plugin/plugin.json",
+      "sha256": "85b49ff53ba3930f22a20ae2b5a0d3e9a1b59d1523b575df8bee37a721d1290b"
+    },
+    {
+      "source_path": "firecrawl-research/.env.example",
+      "sha256": "4ee0f5c449d4bfda09b5c89eb5aed20193f0373c472727c8bd1fc3af83d53163"
+    },
+    {
+      "source_path": "firecrawl-research/assets/references.bib",
+      "sha256": "a00752921b2922871ca11133cea922cd9d0cbf6887256c3177d26ac047a0d4c2"
+    },
+    {
+      "source_path": "firecrawl-research/assets/templates/myst-scientific-paper.md",
+      "sha256": "9101ed1bd55e90bbbdc1747d6be130c9a54988784b12ef420d6742f07189844b"
+    },
+    {
+      "source_path": "firecrawl-research/assets/templates/pandoc-scholarly-paper.md",
+      "sha256": "583217049518dcb9d6b19327f25e0aab9fd953ed748153d0a1f3f2703eaed7ac"
+    },
+    {
+      "source_path": "firecrawl-research/requirements.txt",
+      "sha256": "51f92e3a87787a41a7c470f678ecdb8e6966ce75efae90b349f2db0b00ee43bc"
+    },
+    {
+      "source_path": "firecrawl-research/scripts/convert_academic.py",
+      "sha256": "d30c8cf6fa6c9370dd4c90aacc1c5e38fecb3511c85c4dd585baee77d246141f"
+    },
+    {
+      "source_path": "firecrawl-research/scripts/firecrawl_research.py",
+      "sha256": "4936d0945a58edd50ee65f2a01cf13622d073dd0afe96f745b8f8d3383838859"
+    },
+    {
+      "source_path": "firecrawl-research/scripts/generate_bibliography.py",
+      "sha256": "4d2c7841398cad55a952a174bd9916148e8b84e0038c168a0f09d370e5ab6756"
+    }
+  ],
+  "source_git_blob_sha": "9c2825bfc1847f24a3003a9f900c74c82256f3dc",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,68 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-jaspar/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-jaspar/SKILL.md",
+  "source_path": "skills/databases/alterlab-jaspar/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:44:50.767915+00:00",
+  "source_git_blob_sha": "dd077c78e1241a0136ad4489cc06a2b467e88097",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-jaspar",
+  "description": "Query JASPAR for transcription factor binding site (TFBS) profiles (PWMs/PFMs), searching by TF name, species, or class, scanning DNA sequences for binding sites, and comparing matrices. Use when doing motif analysis, regulatory genomics, transcription factor binding prediction, or interpreting regulatory/non-coding GWAS variants. Part of the AlterLab Academic Skills suite.",
+  "sha256": "0155665891325f333ee911aebe926c3a1b1e3345e00b4119c2b05f08860b2286",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "CC0-1.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-jaspar/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-jaspar/evals/evals.json",
+      "sha256": "7dbccf99a63061c01cedf4e229e00ebda1b3296bcac50164b35b5f8751e77b92",
+      "source_git_blob_sha": "27583b3b843dfc2ce2e3694c6802d97d32c2b953",
+      "source_git_mode": "100644",
+      "bytes": 4966
+    },
+    {
+      "source_path": "skills/databases/alterlab-jaspar/evals/fixtures/gwas_snp_ref_alt.fa",
+      "sha256": "9be191e5b6b8f322abbbbce7e32efff5f7d71fb431882236769b856f617c4388",
+      "source_git_blob_sha": "010d1d914d158ba03f3a829bbfdc4ace2c036978",
+      "source_git_mode": "100644",
+      "bytes": 260
+    },
+    {
+      "source_path": "skills/databases/alterlab-jaspar/references/api_reference.md",
+      "sha256": "9324aaa102369136d91af9fc94cd719573d9ca2c576045383c33f7ab36c869cf",
+      "source_git_blob_sha": "d087a1ef05c948f6c2893aad6b376453758fe1fb",
+      "source_git_mode": "100644",
+      "bytes": 6568
+    },
+    {
+      "source_path": "skills/databases/alterlab-jaspar/scripts/query_jaspar.py",
+      "sha256": "ed53635f0bfb12c2b16563e317ed10549be18ad2d7dfdd1b11a9c1de724554dc",
+      "source_git_blob_sha": "05fff826a806cbcff60220beab12c0ec858afb61",
+      "source_git_mode": "100644",
+      "bytes": 3588
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

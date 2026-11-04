@@ -1,0 +1,68 @@
+{
+  "id": "mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57:skills/detecting-malicious-npm-packages/SKILL.md",
+  "repository": "mukul975/Anthropic-Cybersecurity-Skills",
+  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/detecting-malicious-npm-packages/SKILL.md",
+  "source_path": "skills/detecting-malicious-npm-packages/SKILL.md",
+  "source_commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+  "retrieved_at": "2026-11-04T16:12:11.351768+00:00",
+  "source_git_blob_sha": "9e25f06c3e6fe0343de1ac2d7739217d3febb6f1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 35562,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "detecting-malicious-npm-packages",
+  "description": "Triage npm packages and lockfiles for install-script malware, credential exfiltration, and worming behavior using GuardDog, manual tarball inspection, and dynamic detonation with network/filesystem monitoring. Use when vetting a new dependency, reviewing a package.json/package-lock.json during code review, checking lockfiles against a supply-chain advisory's known-bad versions, or investigating a host suspected of installing a trojanized package.",
+  "sha256": "5cb5048c9b108a29713ed1077654d4e07583717fddec21c4d964438eabea5b6f",
+  "candidate_categories": [
+    "information",
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/detecting-malicious-npm-packages/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/mukul975/Anthropic-Cybersecurity-Skills/54a798831d22/skills/detecting-malicious-npm-packages/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/detecting-malicious-npm-packages/LICENSE",
+      "sha256": "a941b58ef0ba43a31e24ae7ece1b743a585efed9e37792b9ca063e0798be1cbe",
+      "source_git_blob_sha": "d8851182d0218e298f8b852802581c545c60b897",
+      "source_git_mode": "100644",
+      "bytes": 11255
+    },
+    {
+      "source_path": "skills/detecting-malicious-npm-packages/references/api-reference.md",
+      "sha256": "53e1f8305fa88cfafa8b25a5b08a4469699cee1d6632c6f24577ccbaa707efce",
+      "source_git_blob_sha": "48367522d29f9a6ef9c55f8e5dc127349342aa56",
+      "source_git_mode": "100644",
+      "bytes": 2262
+    },
+    {
+      "source_path": "skills/detecting-malicious-npm-packages/references/standards.md",
+      "sha256": "2f4669830d6befb78755ab190b318a7c383133f2a6fa008fcb7adf69ba90b679",
+      "source_git_blob_sha": "4514e7b645b5870c326bece373b086e3d06c1b1e",
+      "source_git_mode": "100644",
+      "bytes": 1519
+    },
+    {
+      "source_path": "skills/detecting-malicious-npm-packages/scripts/agent.py",
+      "sha256": "833bc78085a4cf27f76eccdc415deff209f48779ceb2e2297791f9416fcd23af",
+      "source_git_blob_sha": "5368edeb9c91161fcb3effff20f2618d27611f0e",
+      "source_git_mode": "100644",
+      "bytes": 6367
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

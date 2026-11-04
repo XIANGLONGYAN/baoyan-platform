@@ -1,0 +1,43 @@
+{
+  "id": "composite/korean-skills@ce840b705b6d1b502636121bd3e1ef6bc34ec2c9:skills/kordoc-detect-format/SKILL.md",
+  "repository": "composite/korean-skills",
+  "source_url": "https://github.com/composite/korean-skills/blob/ce840b705b6d1b502636121bd3e1ef6bc34ec2c9/skills/kordoc-detect-format/SKILL.md",
+  "source_path": "skills/kordoc-detect-format/SKILL.md",
+  "source_commit": "ce840b705b6d1b502636121bd3e1ef6bc34ec2c9",
+  "retrieved_at": "2026-11-04T16:30:42.529168+00:00",
+  "source_git_blob_sha": "f74f1880988e15a33d9c0efda539bd367041d5ba",
+  "source_git_mode": "100644",
+  "stars_at_collection": 4,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "kordoc-detect-format",
+  "description": "Use when identifying whether a Korean document file is HWP, HWPX, PDF, or unknown with `npx` and kordoc. Trigger for triage requests such as checking file type before parsing, validating uploads, routing mixed office files, or using `kordoc:detect_format` on local documents.",
+  "sha256": "7fbdc68557e589d9123b27e0fb6c63d1df3a639509758c1daa581f6cc6e5ccee",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/composite/korean-skills/ce840b705b6d/skills/kordoc-detect-format/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/kordoc-detect-format/agents/openai.yaml",
+      "sha256": "50835e7a45e41a67783b2c88582e31864bd86048568a7839afdcf118cadc2c7a",
+      "source_git_blob_sha": "9ea596e899b531940d6a5c365203652ddb8c5926",
+      "source_git_mode": "100644",
+      "bytes": 226
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

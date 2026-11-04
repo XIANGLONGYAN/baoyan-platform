@@ -1,0 +1,88 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/faculty-life/alterlab-syllabus-ai-policy/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/faculty-life/alterlab-syllabus-ai-policy/SKILL.md",
+  "source_path": "skills/faculty-life/alterlab-syllabus-ai-policy/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:51:37.254881+00:00",
+  "source_git_blob_sha": "abf2cd847f3bf123f58226b5b4760d6f98e8ebdd",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-syllabus-ai-policy",
+  "description": "Drafts course-level generative-AI use policies and syllabus statements: assigns each graded task a permitted/restricted/prohibited tier (modeled on Cornell's prohibit/allow-with-attribution/encourage framework), writes the disclosure clause with current APA (2025: cite the shared chat or the tool) and MLA generative-AI citation templates, and adds assessment-integrity, accessibility, and equity language bound to the institution's own academic-integrity code. Ships scripts/policy_builder.py to emit a paste-ready statement and scripts/policy_lint.py to flag a vague or self-contradicting draft. Use when the request mentions a syllabus AI policy, a course statement on ChatGPT or generative AI, an academic-integrity clause for AI tools, an AI-disclosure rule, or per-assignment permitted/prohibited AI tiers. For full course/backward design, syllabus, or rubrics use alterlab-teaching-design; for human-subjects AI-tool ethics use alterlab-research-ethics. Part of the AlterLab Academic Skills suite.",
+  "sha256": "e966d0258971431b4c74cae662700fa7c319069ee729106142ae1f97d6bee555",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/faculty-life/alterlab-syllabus-ai-policy/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/faculty-life/alterlab-syllabus-ai-policy/evals/evals.json",
+      "sha256": "ca1a3ebebb2ef4ed7df042877d1b17b4f09ade46335c462e24709d9ab01cbaf9",
+      "source_git_blob_sha": "f3cf0e90f2ce82886e196edc5671a11f7359252a",
+      "source_git_mode": "100644",
+      "bytes": 7390
+    },
+    {
+      "source_path": "skills/faculty-life/alterlab-syllabus-ai-policy/evals/fixtures/course_assessment.md",
+      "sha256": "a731985a4ff50967a201fef9d93a046b1eea5c7e558aec3f77b87d84f26b1f9d",
+      "source_git_blob_sha": "c64d2c411f82cf1d62f0ed8f2bca39fc42f2d1bf",
+      "source_git_mode": "100644",
+      "bytes": 661
+    },
+    {
+      "source_path": "skills/faculty-life/alterlab-syllabus-ai-policy/references/disclosure_and_citation.md",
+      "sha256": "cc629b078fc881076d63c5e25b3f04c43c61475226a86919cc26ac6cad09e7db",
+      "source_git_blob_sha": "14cd4a4e4a5cbef9b1c0da4f4731878c414b964d",
+      "source_git_mode": "100644",
+      "bytes": 5037
+    },
+    {
+      "source_path": "skills/faculty-life/alterlab-syllabus-ai-policy/references/integrity_accessibility.md",
+      "sha256": "dfe1af174a4ba164eed188a80c8ffec672c87abbb865ac6d521751261600ad7f",
+      "source_git_blob_sha": "27f0e8ab546eafab3206d012e8b9901bc4187ed7",
+      "source_git_mode": "100644",
+      "bytes": 4073
+    },
+    {
+      "source_path": "skills/faculty-life/alterlab-syllabus-ai-policy/references/tier_framework.md",
+      "sha256": "c479909c6809f16f273f58488ad77be5e031566637868754bded527218e0f86f",
+      "source_git_blob_sha": "4aa0f3d0c269f91fb70460b39bc078920917ad0c",
+      "source_git_mode": "100644",
+      "bytes": 5619
+    },
+    {
+      "source_path": "skills/faculty-life/alterlab-syllabus-ai-policy/scripts/policy_builder.py",
+      "sha256": "28f61c339d58345ef3c33b149eb8699a29674b3b672ab350564f2a5be01c3853",
+      "source_git_blob_sha": "d73d4fe54c87c7e103317e751dfb9bab42061ddc",
+      "source_git_mode": "100644",
+      "bytes": 10292
+    },
+    {
+      "source_path": "skills/faculty-life/alterlab-syllabus-ai-policy/scripts/policy_lint.py",
+      "sha256": "3f03531eaf152a3f17a4e48775a07c37a1cfee97be5d825c39c7740b180f35c8",
+      "source_git_blob_sha": "27a5339b4cb9608f62e91a4f1d585f9c7548a0ed",
+      "source_git_mode": "100644",
+      "bytes": 8679
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

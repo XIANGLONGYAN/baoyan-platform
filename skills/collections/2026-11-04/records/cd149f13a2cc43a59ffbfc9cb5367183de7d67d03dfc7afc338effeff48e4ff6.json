@@ -1,0 +1,57 @@
+{
+  "id": "Pitkil/MySkills@9b42b4bc5d8df224eee816cbf08f0a606df85bab:collections/video-paper-workflow/aris/skills/experiment-queue/SKILL.md",
+  "repository": "Pitkil/MySkills",
+  "source_url": "https://github.com/Pitkil/MySkills/blob/9b42b4bc5d8df224eee816cbf08f0a606df85bab/collections/video-paper-workflow/aris/skills/experiment-queue/SKILL.md",
+  "source_path": "collections/video-paper-workflow/aris/skills/experiment-queue/SKILL.md",
+  "source_commit": "9b42b4bc5d8df224eee816cbf08f0a606df85bab",
+  "retrieved_at": "2026-11-04T18:30:30.403781+00:00",
+  "source_git_blob_sha": "d9cddd766f06b766535c29af15e004ce2fcc8a8e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "collections/video-paper-workflow/aris/skills/shared-references/external-cadence.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "experiment-queue",
+  "description": "SSH job queue for multi-seed/multi-config ML experiments with OOM-aware retry, stale-screen cleanup, and wave-transition race prevention. Use when user says \"batch experiments\", \"队列实验\", \"run grid\", \"multi-seed sweep\", \"auto-chain experiments\", or when /run-experiment is insufficient for 10+ jobs that need orchestration.",
+  "sha256": "6da32285f905d77664334bba7f7bbc2c069814ff5c3bc266ecc00f6c77d77208",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "collections/video-paper-workflow/aris/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Pitkil/MySkills/9b42b4bc5d8d/collections/video-paper-workflow/aris/skills/experiment-queue/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "collections/video-paper-workflow/aris/skills/experiment-queue/scripts/build_manifest.py",
+      "sha256": "2fe0d13d2bba863e9bbde65f8a746f1c0f46b7e2c08e16107786fad6980a5820",
+      "source_git_blob_sha": "ec52fb749d0c1e25908f54a90759e1d438579057",
+      "source_git_mode": "100644",
+      "bytes": 4562
+    },
+    {
+      "source_path": "collections/video-paper-workflow/aris/skills/experiment-queue/scripts/queue_manager.py",
+      "sha256": "9b53e554bda3fec88d9d293e323e26f531d8c074b7544a8ca7b4c3b529ab0129",
+      "source_git_blob_sha": "5c5d09420b3f9e4aad82d55ddbb69a5fcb9f5d82",
+      "source_git_mode": "100644",
+      "bytes": 15116
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

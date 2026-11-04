@@ -1,0 +1,651 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:skill-studio/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/skill-studio/SKILL.md",
+  "source_path": "skill-studio/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:56:20.808005+00:00",
+  "source_git_blob_sha": "26a75d825dd8ddb47dba5f19fcfbd124bb64a68a",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skill-studio/src/skill_studio/exporters/registry.py",
+      "reason": "source_curl_exit_28"
+    },
+    {
+      "path": "skill-studio/tests/test_voice_commands.py",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "skill-studio",
+  "description": "Interview-driven automation design tool. This skill should be used when the user wants to design a new skill, agent, automation, shortcut, or any other automatable workflow. Runs a coverage-driven JTBD interview (text or voice), then exports a one-page markdown spec plus an SVG design map. Can also analyze Claude Code sessions (current or by ID) to extract workflows, subagent patterns, and skill usage, then propose new skills based on observed patterns. Use this skill whenever the user mentions analyzing a session, extracting workflows, proposing skills from past work, reviewing what tools or agents were used, or turning a session into a skill. Triggers on \"analyze this session\", \"what skills could I build from this\", \"propose skills from session\", \"what workflows did I use\", \"what did I do in this session\", \"extract patterns\", \"turn this into a skill\".",
+  "sha256": "68b980c71a6925d4105845ddc43f4d726879fabc9c52e847ab51d0522eb96909",
+  "candidate_categories": [
+    "profile",
+    "interview",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skill-studio/LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/skill-studio/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skill-studio/.claude-plugin/plugin.json",
+      "sha256": "40fbae84b28a26543725fe824f7eb38c7277e63561bb49d481f2c01af3b0213f",
+      "source_git_blob_sha": "e8c04a340f8471dd54427e5be3bda981e911789f",
+      "source_git_mode": "100644",
+      "bytes": 294
+    },
+    {
+      "source_path": "skill-studio/.env.example",
+      "sha256": "a2f3cf3771a4e724c12a53f675b0539ac5f8efaeefa98a479f0b02c168537356",
+      "source_git_blob_sha": "7cd3a74e61698c8deb6c3fb16a8b154ff7b360fb",
+      "source_git_mode": "100644",
+      "bytes": 732
+    },
+    {
+      "source_path": "skill-studio/.gitignore",
+      "sha256": "dad169c0195cdcc498459688f9168b7e75d777b85f2a3d929e888d544f585b38",
+      "source_git_blob_sha": "429582aafbf239089a08de4292a658d2012ebf80",
+      "source_git_mode": "100644",
+      "bytes": 618
+    },
+    {
+      "source_path": "skill-studio/CONTRIBUTING.md",
+      "sha256": "f024fad0371c61bb33cb55fba688b14b5655ac81392aa86c32c5043358fe75c3",
+      "source_git_blob_sha": "1e4d4c2a21f6e7e9f076d3123649f6ebb85a7f4e",
+      "source_git_mode": "100644",
+      "bytes": 2859
+    },
+    {
+      "source_path": "skill-studio/LICENSE",
+      "sha256": "66f2d0fb627c6335f78f6c802b46c7e3f5a0c5f94881ae32138d0ae17eb1b591",
+      "source_git_blob_sha": "1ac1f6c6dfdb2a94d3eb88152e006bce3b2421c2",
+      "source_git_mode": "100644",
+      "bytes": 1082
+    },
+    {
+      "source_path": "skill-studio/README.md",
+      "sha256": "f49c43583f56685ee89ae6631b9a3924eeba53b4cbae767ca7ee1d44c876e335",
+      "source_git_blob_sha": "31c00a83bf420836e0f3ccbc152c0f12b437808a",
+      "source_git_mode": "100644",
+      "bytes": 10333
+    },
+    {
+      "source_path": "skill-studio/assets/design.md.j2",
+      "sha256": "608bdac1414f77ba9bf16be7e447add64d620bf57e87a4e0d519023f235620a0",
+      "source_git_blob_sha": "7d543dc5d294c7f4961dd30a383226be4f177ed2",
+      "source_git_mode": "100644",
+      "bytes": 1882
+    },
+    {
+      "source_path": "skill-studio/assets/design.svg.j2",
+      "sha256": "e9a52eb5c24089d0d1b91d331de4e370c162751a9abef7cd3ac6f6d246869e86",
+      "source_git_blob_sha": "c763ba5299a386af27c6c5edffdcd5f04a4fa4aa",
+      "source_git_mode": "100644",
+      "bytes": 4281
+    },
+    {
+      "source_path": "skill-studio/pyproject.toml",
+      "sha256": "85eebec38c87494a979eb1ab240dae686bc2364e241edc25bcddc6906e88fa32",
+      "source_git_blob_sha": "86f1368ab42969567f20dff44030d65eab8e7a3e",
+      "source_git_mode": "100644",
+      "bytes": 1712
+    },
+    {
+      "source_path": "skill-studio/references/presets_and_modes.md",
+      "sha256": "ef6441984e14beccee3803543921e538f7bd23d01abc533e0176cc529e721bf2",
+      "source_git_blob_sha": "9eb0bcfa991f70fba0a3d56b1a99355732455f22",
+      "source_git_mode": "100644",
+      "bytes": 199
+    },
+    {
+      "source_path": "skill-studio/references/schema.md",
+      "sha256": "68562bd609f31a84a21a59f9227284d243d24f7e0c9f2c3ef25139a157f88221",
+      "source_git_blob_sha": "5dafebfc91c1a5053c32b9cf6d8984b11b488608",
+      "source_git_mode": "100644",
+      "bytes": 241
+    },
+    {
+      "source_path": "skill-studio/requirements.txt",
+      "sha256": "efcea1a2f4145bee170ae60c268540bbe5a69e255d617828e45d69bfb7dfa98f",
+      "source_git_blob_sha": "b836fabfcd8ada58eebb91fb4413bfaa72ba50a2",
+      "source_git_mode": "100644",
+      "bytes": 137
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/anthropic_client.py",
+      "sha256": "649fdece40187ea82764a43fce3af2f11eed03e46d83c34550cf5cf90151f456",
+      "source_git_blob_sha": "314f0eb986f3db5223cad1b4d86da4aae31448a1",
+      "source_git_mode": "100644",
+      "bytes": 1049
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/cli.py",
+      "sha256": "5b283f871716d91d9ec1860316ea836ab3bc638d53b59a9218afd450e7f5e077",
+      "source_git_blob_sha": "2131390e166b6acc2a112f008e54873a98210545",
+      "source_git_mode": "100644",
+      "bytes": 13505
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/exporters/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/exporters/base.py",
+      "sha256": "5dc042dedebd6c8a479413f1a28d1f7caf9c9c2bbca83238392c0018ea4baeb1",
+      "source_git_blob_sha": "adaf7f4073ee1e0693b23b7391929171f5df0958",
+      "source_git_mode": "100644",
+      "bytes": 249
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/exporters/md_svg.py",
+      "sha256": "ec124ac9a030ce8e7fc25cfe5a2fb1c145db715dd797d5effa0b01a971857c9d",
+      "source_git_blob_sha": "32f7149a66d49e2714dfffbf601791369081991f",
+      "source_git_mode": "100644",
+      "bytes": 994
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/ingest/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/ingest/proposer.py",
+      "sha256": "45a566b1db6845e5074c0cf53fb0f7cc3099906c6df173a1ace2c24766798461",
+      "source_git_blob_sha": "2e28673d562fd5b68d56727f260725a5406420ec",
+      "source_git_mode": "100644",
+      "bytes": 4725
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/ingest/transcript.py",
+      "sha256": "d1f080cec8dd1182c0b8c3eb35bc56b88a11cf418bb84ccc3543b6891f2cecea",
+      "source_git_blob_sha": "59f0043bdf05167d51b4753d7d3b5e8c55be7d4b",
+      "source_git_mode": "100644",
+      "bytes": 12691
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/init_wizard.py",
+      "sha256": "3fdd0d93e1d9a6d895f507a1be15267e5ffdf3978d8bb976767d96641c569676",
+      "source_git_blob_sha": "ba56aa18070081116dd3631fe5f0f19327530bfb",
+      "source_git_mode": "100644",
+      "bytes": 8720
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/combined.py",
+      "sha256": "e473c04f74c41efbe8c48b9dd1234ca274f2d80dc899ce90e7bbce60fc0772c2",
+      "source_git_blob_sha": "51114c991c0caaa6fee628a3bd314254e48b6270",
+      "source_git_mode": "100644",
+      "bytes": 2445
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/coverage.py",
+      "sha256": "d517d1e1bcd2e0f01fe632abb9bfbdd6cfc9fefaabee4116cbfa8fad39be731a",
+      "source_git_blob_sha": "1b681f21e12879a356bc0d705c126dda7c7b6842",
+      "source_git_mode": "100644",
+      "bytes": 3112
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/director.py",
+      "sha256": "bc77d0150c736c70a76eb7393ee8119a83f40dafa264a70b86f92991a5ab4a4d",
+      "source_git_blob_sha": "e987571a2a880178d2b4b4f96b4cc6cb51db9d27",
+      "source_git_mode": "100644",
+      "bytes": 5187
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/extractor.py",
+      "sha256": "bf6d09787ea8f661cdfb57fe1ff606d12c2ddc52a1dc1c9fa1f22afefb75bb68",
+      "source_git_blob_sha": "fd6ec188535c748c7c376da568c6ea5d44b3fee1",
+      "source_git_mode": "100644",
+      "bytes": 1332
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/frame_suggester.py",
+      "sha256": "6fbe219f0f98f4c763874d1223269b4d32479a5262c2bf3ea1139130473c3823",
+      "source_git_blob_sha": "c6eda993dd76e388bca2692e45804fa248f023b1",
+      "source_git_mode": "100644",
+      "bytes": 746
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/frameworks/__init__.py",
+      "sha256": "f9499357b45b7180d6e0f433d8521247f30852c4ea568515641ac57fe80ee5bc",
+      "source_git_blob_sha": "24c9d66031827d042d7f2b6cc6bb283d6b972e35",
+      "source_git_mode": "100644",
+      "bytes": 456
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/frameworks/forces.yaml",
+      "sha256": "400903476cb07a0596e7e1d9d2c4ef74e7edbd97c0c12da94649f45cee682e0c",
+      "source_git_blob_sha": "fc377846d620ecd70b98ea80761a5331e65fd875",
+      "source_git_mode": "100644",
+      "bytes": 2142
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/loop.py",
+      "sha256": "1f3eee5c2035db65890771ee070a08e08de2505c79cb5d28f030511ee774a662",
+      "source_git_blob_sha": "16dd5c70de2fdc5109485a3986729ba892debb45",
+      "source_git_mode": "100644",
+      "bytes": 4404
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/merge.py",
+      "sha256": "4121df15e5e5609a8a731dec7b2e18e4cbae00299cd99d9b563c444d0b65df61",
+      "source_git_blob_sha": "12432374ef6998cb52e6f1e6c95e0ae3d3bf3921",
+      "source_git_mode": "100644",
+      "bytes": 2776
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/modes.py",
+      "sha256": "86640c68f95b00ddbf991c0629912a90f9a7362bcc379dea3c8ad8ea54f25a60",
+      "source_git_blob_sha": "c4f12cfd3e0fd04fb27206c96c4b1d6831ae8cb6",
+      "source_git_mode": "100644",
+      "bytes": 1423
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/phases.py",
+      "sha256": "8f34ce64ddbf715a68817302ab8affd5e5b295cab06be21c721d603760c3bf47",
+      "source_git_blob_sha": "c2a0759947914d84541497d003751a19140dd6d4",
+      "source_git_mode": "100644",
+      "bytes": 649
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/question_picker.py",
+      "sha256": "53717ca295ada73a8561ffe652f5bef0d02f0ae9d29969cf0f52aa38776ae5ff",
+      "source_git_blob_sha": "a8fdcdb64d7fb13a2ff8afe5e3c4df6063808333",
+      "source_git_mode": "100644",
+      "bytes": 4151
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/subjects.py",
+      "sha256": "0bd6c4bbd866e5b4d656eac4e9dfdbf74bf62127bc00d628fc17704083293f4b",
+      "source_git_blob_sha": "3d7c0aaeb4e3c4a1373b1ea4d96e551ec2768d2f",
+      "source_git_mode": "100644",
+      "bytes": 2662
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/interview/updater.py",
+      "sha256": "9bd4dcdeb33dd5a9a5ba3d8fba3f0ba208d238e15baf6a2af5a8116744ac01a8",
+      "source_git_blob_sha": "56e3f2db838942f8418d0731e4a17870a9ee34bb",
+      "source_git_mode": "100644",
+      "bytes": 1040
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/llm_provider.py",
+      "sha256": "835dbb2f5f5598513eff3924e06ff68d5967e6eb5e73157fdf6d6291c4b422d7",
+      "source_git_blob_sha": "567d2e3cb0ee4964e645753f96e4cd26ce97e6e3",
+      "source_git_mode": "100644",
+      "bytes": 2800
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/paths.py",
+      "sha256": "f5dba9205c5ac62e23788a300d2b0a2d7655cdb3667a0ff562f21b8d8ac2b510",
+      "source_git_blob_sha": "d0bfdc5a1e7568efaadb301ac0d74cd779d0f8ea",
+      "source_git_mode": "100644",
+      "bytes": 1987
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/presets/__init__.py",
+      "sha256": "6f0c771cf4469123f37c3ac68c8a8bb27c8ae87119f49cfe10063493ed4cbccd",
+      "source_git_blob_sha": "19a8e771eaa6d471ce5fd2114f24091149fddfae",
+      "source_git_mode": "100644",
+      "bytes": 721
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/presets/ai_agent.yaml",
+      "sha256": "eb28fc835d84134da724df66b119bf65738724f973e23f779010547f3b934608",
+      "source_git_blob_sha": "8fa8c5ae02d62b48758166aae8f745218ec61bd3",
+      "source_git_mode": "100644",
+      "bytes": 452
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/presets/custom.yaml",
+      "sha256": "a8edd66db6ca2aa1e51570288e8fa750156cd07c704e6391544274496a28bcfc",
+      "source_git_blob_sha": "297d54b7a8cf1c8233a2a70ad88b704a9c4f0468",
+      "source_git_mode": "100644",
+      "bytes": 415
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/presets/knowledge_work.yaml",
+      "sha256": "8111c21a5371c7c97c9231ae4e841931b93e34f46abe03719a0fbb25ec9f628e",
+      "source_git_blob_sha": "8cb3bf6a52d9699293753fba46dcaf9cd7ab971b",
+      "source_git_mode": "100644",
+      "bytes": 492
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/presets/life_automation.yaml",
+      "sha256": "8505ff13f96a1192ab79cdd0d620bcda6410532ec8828ab617ab7a85d2ea0065",
+      "source_git_blob_sha": "b9778ad039c44c9fa0a5601ad977ea65eba39e01",
+      "source_git_mode": "100644",
+      "bytes": 467
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/schema.py",
+      "sha256": "d3788e106f93e895675b98f699113a3662925635a414297796c5eeaac4afd9ba",
+      "source_git_blob_sha": "4bf5e904234d4632dc5924a63ea0303a7d69322b",
+      "source_git_mode": "100644",
+      "bytes": 3260
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/setup.py",
+      "sha256": "19717b1a5a45a840a4f20f07b37d24dfb9c2c69d05f0707ef2a4dc46ea2f9950",
+      "source_git_blob_sha": "0f182b58bed14736cc8de5b1c2483e0e81a28c60",
+      "source_git_mode": "100644",
+      "bytes": 4401
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/sops_helper.py",
+      "sha256": "1ed0010b436c29eb44a77d4f37dfcc21fd4a842b7ba4e5634ec7cc92db60b1a1",
+      "source_git_blob_sha": "a3b50426c234d8bf77ffa44a4d7c1befcf315dc5",
+      "source_git_mode": "100644",
+      "bytes": 1500
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/storage.py",
+      "sha256": "30ddda60d28225bdeb1c59137c3e22dce91f6cda510173692025571a24a0884e",
+      "source_git_blob_sha": "edc9ac0167671a8a4f160123ba8854dc7be9eaec",
+      "source_git_mode": "100644",
+      "bytes": 2374
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/synthesis.py",
+      "sha256": "bc64125c66bf2ac6321b4567ab11af28cf64b0057a9ee4417f233905940df187",
+      "source_git_blob_sha": "07c027af7ea469cb2033b00b1f1a0076c056694f",
+      "source_git_mode": "100644",
+      "bytes": 4569
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/voice/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-studio/src/skill_studio/voice/pipecat_interview.py",
+      "sha256": "d6457e340f456c75f271a8f1ea58be97b1e3812eb3266c3d2268740ad72f470d",
+      "source_git_blob_sha": "1bc952ba3f8b39d438737680e221900d9bad1fde",
+      "source_git_mode": "100644",
+      "bytes": 18703
+    },
+    {
+      "source_path": "skill-studio/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": "skill-studio/tests/fixtures/sample_design.json",
+      "sha256": "79dff6775309ff0b5266cb8cea9685989951930c9ba7cd4ffda1e7d0eddf844d",
+      "source_git_blob_sha": "186a4da14c5c990b0190f528bcd08210432996e4",
+      "source_git_mode": "100644",
+      "bytes": 1888
+    },
+    {
+      "source_path": "skill-studio/tests/test_anthropic_client.py",
+      "sha256": "2d3367c4b6ff9bac5e3958f1651d71cbc322118ba8cb2e5b20d6e405c0fa9bc6",
+      "source_git_blob_sha": "e8115d0d03b1fc9f5c133751d2f9f0b04ed51353",
+      "source_git_mode": "100644",
+      "bytes": 717
+    },
+    {
+      "source_path": "skill-studio/tests/test_bugfixes.py",
+      "sha256": "cf651485d88f6bcccf9a274e985c8db57e99c3aa4fd602efca3e5745ca192c1d",
+      "source_git_blob_sha": "5f19e10732c1bf993106853f748e3565c7a0989c",
+      "source_git_mode": "100644",
+      "bytes": 2733
+    },
+    {
+      "source_path": "skill-studio/tests/test_cli.py",
+      "sha256": "b25cdb24fc49bd8cfa9d83e54fda604e89fd5bc6a9d0917acb9c891c17981d94",
+      "source_git_blob_sha": "a51c047614142e1bed17fb350e3720f59f054945",
+      "source_git_mode": "100644",
+      "bytes": 1924
+    },
+    {
+      "source_path": "skill-studio/tests/test_cli_state_ops.py",
+      "sha256": "00941aa6bc9937cff523ca5a00cde5626604e7f2eecf50ee75f098442b0696dc",
+      "source_git_blob_sha": "414cc6af54df1a2f769f0b3438e961d1d5053c7b",
+      "source_git_mode": "100644",
+      "bytes": 6739
+    },
+    {
+      "source_path": "skill-studio/tests/test_combined.py",
+      "sha256": "308147f094506e96f590e1ae3c2df9a1a8c8413e83ec2d4f75383ec897f557f3",
+      "source_git_blob_sha": "e4d514efc858a8417315a48d9c51857db2a33c54",
+      "source_git_mode": "100644",
+      "bytes": 2549
+    },
+    {
+      "source_path": "skill-studio/tests/test_coverage.py",
+      "sha256": "fb86bb2593b3130534652b102cd36b986e72640344f2bc97af8a7e9137e7de9b",
+      "source_git_blob_sha": "d1a2d8776d1006f5d1737abcd80b8e7fdbd15ddb",
+      "source_git_mode": "100644",
+      "bytes": 1074
+    },
+    {
+      "source_path": "skill-studio/tests/test_director.py",
+      "sha256": "b4cdb926c441df8d07b84509adbb0b0035182c56f6455d1ba8f1523b598aec16",
+      "source_git_blob_sha": "f8ab8e186ea2682be3211e63c21dd32f4ef941e7",
+      "source_git_mode": "100644",
+      "bytes": 4209
+    },
+    {
+      "source_path": "skill-studio/tests/test_e2e_text_interview.py",
+      "sha256": "129ca1104289705754f9936afb2e3e4d667bc1d3f18e0a72ae855ba227022fc4",
+      "source_git_blob_sha": "cd8c8abea24f2b218968c0cda630cb8a2a0fc720",
+      "source_git_mode": "100644",
+      "bytes": 1529
+    },
+    {
+      "source_path": "skill-studio/tests/test_exporter_registry.py",
+      "sha256": "5ea783859e95b20523e0729d888fec4d9cbe509b0b91f6d9308c10895a9c86e9",
+      "source_git_blob_sha": "d2ffe23175bf486db992cfc45fe6c710ecb78e6d",
+      "source_git_mode": "100644",
+      "bytes": 361
+    },
+    {
+      "source_path": "skill-studio/tests/test_extractor.py",
+      "sha256": "b17e48d0ce21f855aea372a279452fc8e1c24e15fb4dcfeca22faaa09d8cdcc6",
+      "source_git_blob_sha": "11ae55ad7e835896e0df174a3dde920429b656ae",
+      "source_git_mode": "100644",
+      "bytes": 3321
+    },
+    {
+      "source_path": "skill-studio/tests/test_frame_suggester.py",
+      "sha256": "2f704faff7c3c5512fcb663fa87f69119b37a39534d64e20dd0010485b76c9f0",
+      "source_git_blob_sha": "18f12bee4fb48343115c1e3bcc85a5e255981f41",
+      "source_git_mode": "100644",
+      "bytes": 876
+    },
+    {
+      "source_path": "skill-studio/tests/test_frameworks.py",
+      "sha256": "2c25b81e8a3984b47653f0095e2868bbe03474268261212a063a9c36b45b6e6e",
+      "source_git_blob_sha": "cab1aa6aa3d9ca9fde2b61f96c6d9db9c4e1c66d",
+      "source_git_mode": "100644",
+      "bytes": 1093
+    },
+    {
+      "source_path": "skill-studio/tests/test_ingest.py",
+      "sha256": "6e12356779ce94bacd30f4323e5cdbb065e57dff19628388c9432765e29e6beb",
+      "source_git_blob_sha": "53c7d9229d834a03c8f3b231eaaf7e9211f8a664",
+      "source_git_mode": "100644",
+      "bytes": 4877
+    },
+    {
+      "source_path": "skill-studio/tests/test_init_wizard.py",
+      "sha256": "17be712487a67bc3527e828b9e306aa6c612d57bdc9a59cf64f7917116bff557",
+      "source_git_blob_sha": "4629c17f8c5785aa7f80c2db4ada08d7306a5622",
+      "source_git_mode": "100644",
+      "bytes": 3763
+    },
+    {
+      "source_path": "skill-studio/tests/test_interview_integration.py",
+      "sha256": "7e0bc77b5d3de65715a845ffe117063edb6809227ec0f3979656d2893129e981",
+      "source_git_blob_sha": "681b703a8a1d9716c4830f6e2c621d1f49c572f3",
+      "source_git_mode": "100644",
+      "bytes": 4968
+    },
+    {
+      "source_path": "skill-studio/tests/test_llm_provider.py",
+      "sha256": "95815e9ff7c52910a9309204264a04fdf6d5d20e5bb6c5562c8cfc22cae92c54",
+      "source_git_blob_sha": "5cb27f55b0c6b307ce91714ebf3be2577f68e06f",
+      "source_git_mode": "100644",
+      "bytes": 3950
+    },
+    {
+      "source_path": "skill-studio/tests/test_loop.py",
+      "sha256": "eadfa4846d006d94b451ded3839b1301995c46315956186aea60b99aee95cb2b",
+      "source_git_blob_sha": "f5881e15509d19d4819a7539b98a087e44bcc399",
+      "source_git_mode": "100644",
+      "bytes": 3574
+    },
+    {
+      "source_path": "skill-studio/tests/test_loop_persist.py",
+      "sha256": "fa946ff9f12c205b46bb1cb14d65420f609476ff61fa701131876b2339c78e9a",
+      "source_git_blob_sha": "4347fa54baceff4f50409fe82ab944622fb8a6be",
+      "source_git_mode": "100644",
+      "bytes": 3069
+    },
+    {
+      "source_path": "skill-studio/tests/test_md_svg_exporter.py",
+      "sha256": "05d228072cddc977aca14a7e5d30f7344503e71b475499fa114efb3547713508",
+      "source_git_blob_sha": "cbbd88151be558621a475585385ca5b958356907",
+      "source_git_mode": "100644",
+      "bytes": 1102
+    },
+    {
+      "source_path": "skill-studio/tests/test_merge.py",
+      "sha256": "1c58f4c9f7ac9427798111235819ff087f9a473c006a1edbd75402a2d100b6a4",
+      "source_git_blob_sha": "ff00b0e0f8b057a92c7a256b03db56ecbf7134cb",
+      "source_git_mode": "100644",
+      "bytes": 1026
+    },
+    {
+      "source_path": "skill-studio/tests/test_modes.py",
+      "sha256": "464df0eec8f4bbd17aca37b61c9e762a83d4455b7c6be029743bee13ecb21fba",
+      "source_git_blob_sha": "05c8c405b8b2e68fd240a8bbc89d5cf3da4716bb",
+      "source_git_mode": "100644",
+      "bytes": 901
+    },
+    {
+      "source_path": "skill-studio/tests/test_phases.py",
+      "sha256": "d0475553c34e0df821da91b15feec14911507c154331b71b9efa1c44a6d6b9ce",
+      "source_git_blob_sha": "0a8356f1708632441ad95ad22e0daf5eb8b90025",
+      "source_git_mode": "100644",
+      "bytes": 822
+    },
+    {
+      "source_path": "skill-studio/tests/test_presets.py",
+      "sha256": "56edaa4a3ef53c919475cf6cb8825a741c2c967351b188727e26cd07b9babed7",
+      "source_git_blob_sha": "7113bda23da8204a05b313ac02260019bd82310b",
+      "source_git_mode": "100644",
+      "bytes": 596
+    },
+    {
+      "source_path": "skill-studio/tests/test_question_picker.py",
+      "sha256": "ccf7d706745464a3ccfc0a47fcd8b0619b9532c65d0c8af4e0adaf2487995ddb",
+      "source_git_blob_sha": "4103fb45696a72a3d13e8af6c3d1f00d34c658fd",
+      "source_git_mode": "100644",
+      "bytes": 1311
+    },
+    {
+      "source_path": "skill-studio/tests/test_question_picker_dedup.py",
+      "sha256": "38c0939afed72619b1bacb11e646d4c8208cea171ffc468873f1227e4508f084",
+      "source_git_blob_sha": "1d8cec9620301d5ff8b599912a767c1e0ed91bb2",
+      "source_git_mode": "100644",
+      "bytes": 3095
+    },
+    {
+      "source_path": "skill-studio/tests/test_schema.py",
+      "sha256": "d2c6275c167d944af70e833ebb1721d2499dcf6effebbee8b0f535c1ed630f07",
+      "source_git_blob_sha": "627cc3694579c1697bfc87592f822c8cb29ff053",
+      "source_git_mode": "100644",
+      "bytes": 1021
+    },
+    {
+      "source_path": "skill-studio/tests/test_setup.py",
+      "sha256": "97f0b94c1100c2cc7b2e917a044b0cb92cdff8053b4512d1c8832b2e45011ddd",
+      "source_git_blob_sha": "8f39f01a1f5f6655ca00cee0dbb5e6b87c4ee96e",
+      "source_git_mode": "100644",
+      "bytes": 4272
+    },
+    {
+      "source_path": "skill-studio/tests/test_sops_helper.py",
+      "sha256": "7d92e24a0803667aafd40d12329a2fba71b4a162e317c1a809ec8ed9fcd3642a",
+      "source_git_blob_sha": "65d2a747a14f4619099134474a17b594a1b163c6",
+      "source_git_mode": "100644",
+      "bytes": 1140
+    },
+    {
+      "source_path": "skill-studio/tests/test_storage.py",
+      "sha256": "70bf58bc30997779132a9453acee22a3ab5cee69433a596bac9c5f4c2d8adef7",
+      "source_git_blob_sha": "e27206464f95eed07f663b3129add38aabe73c0d",
+      "source_git_mode": "100644",
+      "bytes": 2882
+    },
+    {
+      "source_path": "skill-studio/tests/test_subjects.py",
+      "sha256": "6f42b81869598e30e4f351dc6071a6bd5e2503f5e72c6de27095b9bf6df11091",
+      "source_git_blob_sha": "b14c7ea5cdf357ff0d28e1444a2e9309b5e8ed06",
+      "source_git_mode": "100644",
+      "bytes": 1379
+    },
+    {
+      "source_path": "skill-studio/tests/test_synthesis.py",
+      "sha256": "ce44117fb608f3af8fb684ea2df365bd39e12b9242969ae44b8fe182c0be2d0e",
+      "source_git_blob_sha": "2b82ad8742b246acbba5b764af0caabec43b2289",
+      "source_git_mode": "100644",
+      "bytes": 4645
+    },
+    {
+      "source_path": "skill-studio/tests/test_updater.py",
+      "sha256": "75c2c35f4bb272511be6752210d90543a938cebb31b1da0f86783c51bb85fb4a",
+      "source_git_blob_sha": "1973aff83f2fe52e9afd41044b8634268926b251",
+      "source_git_mode": "100644",
+      "bytes": 1976
+    },
+    {
+      "source_path": "skill-studio/tests/test_voice_interview.py",
+      "sha256": "4c40f29050e51ba9bda7b3c0cc7f636c2e43b4907c50eeeb488e9cdcfc4c15d4",
+      "source_git_blob_sha": "b0db15f1a36615f96091de8d884ba1d710c3862c",
+      "source_git_mode": "100644",
+      "bytes": 3084
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

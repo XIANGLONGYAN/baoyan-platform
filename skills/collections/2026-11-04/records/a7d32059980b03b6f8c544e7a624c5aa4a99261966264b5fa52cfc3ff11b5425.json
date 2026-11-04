@@ -1,0 +1,97 @@
+{
+  "id": "Nero1688/claude-academic-skills@f05579525cc7d2daaa61608e101499f291a72c1c:skills/literature-matrix-builder/SKILL.md",
+  "repository": "Nero1688/claude-academic-skills",
+  "source_url": "https://github.com/Nero1688/claude-academic-skills/blob/f05579525cc7d2daaa61608e101499f291a72c1c/skills/literature-matrix-builder/SKILL.md",
+  "source_path": "skills/literature-matrix-builder/SKILL.md",
+  "source_commit": "f05579525cc7d2daaa61608e101499f291a72c1c",
+  "retrieved_at": "2026-11-04T15:43:40.560773+00:00",
+  "source_git_blob_sha": "900092daa5a9db36e6e55bf7eaabe5a9ca0d3c60",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 13,
+  "discovery_origins": [
+    "skills.sh:expansion-2:planning:deadline tracker",
+    "skills.sh:expansion-2:planning:申请时间线"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "literature-matrix-builder",
+  "description": "文獻語料庫與文獻比較矩陣建置器。把一堆 PDF 變成有結構的文獻資料夾＋一張可比較的 Excel 矩陣：自動從 PDF 抓 DOI、查 CrossRef（免金鑰）取回書目與摘要、**建檔當下就做撤稿查核**（引用撤稿論文是實質學術風險，在進文獻庫時就攔截）、產生 APA7 參考文獻，再組成含理論視角／研究情境／方法／IV／DV／中介調節／主要發現／限制／與本研究關聯／可引用金句的橫向比較表，並自動列出哪幾篇的綜整欄還沒填。何時用：讀文獻讀到散亂、要建文獻庫、要寫文獻回顧前先把文獻排開來比、口試前要交文獻整理表。觸發詞：文獻矩陣、文獻表格、文獻整理、撤稿、撤稿查核、retraction、論文被撤、文獻比較、文獻回顧表、literature matrix、synthesis matrix、文獻資料夾、建文獻庫、APA7 產生、DOI 查詢、CrossRef、抓書目、參考文獻整理、摘要整理、文獻 Excel、讀書筆記表。與 citation-verifier／check-citations 劃界：那兩支做『引用查核』（內文與清單對不對得上、文獻是否真實存在），本 skill 做『文獻庫建置與橫向比較』；查引用真偽找那兩支。與 phd-researcher 劃界：那支做系統性回顧方法論（PRISMA 流程、偏誤風險、meta-analysis），本 skill 只做語料庫與矩陣這件工具活；要做正式 SR/MA 找那支，本 skill 產出的矩陣可餵給它。",
+  "sha256": "a64cd78451b4173087451554a8eda709eae73f458b8fde9db5a784f85eaf28e5",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Nero1688/claude-academic-skills/f05579525cc7/skills/literature-matrix-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/literature-matrix-builder/ATTRIBUTION.md",
+      "sha256": "cf43dff614a45d51cfda9be9de13c7ce3f08bf0ffe2241426d70cc016e1ac499",
+      "source_git_blob_sha": "b2b27a034f80b43f1fe44cab6aefb49fd5d7b6df",
+      "source_git_mode": "100644",
+      "bytes": 2794
+    },
+    {
+      "source_path": "skills/literature-matrix-builder/evals/evals.json",
+      "sha256": "228917fcc0944d903de2a51ba96e24597a886738bbd321c2d061f052b37a7192",
+      "source_git_blob_sha": "a77022cd44ede25169b1d2bc4b1e00584d10e7fd",
+      "source_git_mode": "100644",
+      "bytes": 7966
+    },
+    {
+      "source_path": "skills/literature-matrix-builder/references/matrix-columns.md",
+      "sha256": "62422ddfe2bda457cb70de5dd12947e4ffeff393b87733d551e73087270d1e6c",
+      "source_git_blob_sha": "d3e6dd0d2d64d389568278a841448882e1bb482f",
+      "source_git_mode": "100644",
+      "bytes": 4393
+    },
+    {
+      "source_path": "skills/literature-matrix-builder/references/screening-cascade.md",
+      "sha256": "b9e1205de5ca8ed4979a4eda167a74450d4626e742ef9c1f57a4e6c865c3e22a",
+      "source_git_blob_sha": "08b7901597fcf18c99dbd84b183f7972524e5f4b",
+      "source_git_mode": "100644",
+      "bytes": 17901
+    },
+    {
+      "source_path": "skills/literature-matrix-builder/references/screening-criteria-template.json",
+      "sha256": "2a1fa2d19ebc04dbcb3ae77bb91c81833b8f0bf6f5f8f7268fbafb631f06eb9b",
+      "source_git_blob_sha": "4671bc0325fc4eacab85a41ece90b6a0f7f3798d",
+      "source_git_mode": "100644",
+      "bytes": 1493
+    },
+    {
+      "source_path": "skills/literature-matrix-builder/scripts/README.md",
+      "sha256": "2e990c8f9528ed6206c1b2874f7e80233cff2afebc2de4b18221bbe0e8aaeec9",
+      "source_git_blob_sha": "f84135c159aee623357254896a2aebc59e25f737",
+      "source_git_mode": "100644",
+      "bytes": 2424
+    },
+    {
+      "source_path": "skills/literature-matrix-builder/scripts/litmatrix.py",
+      "sha256": "6b8f2799460d09c4270de025e3b9ff4a63fb8aecf8918939907d9bb60b30537e",
+      "source_git_blob_sha": "ff8443b25ad4b1657186911472579db83f355961",
+      "source_git_mode": "100644",
+      "bytes": 21048
+    },
+    {
+      "source_path": "skills/literature-matrix-builder/scripts/screen_cascade.py",
+      "sha256": "9a8d319f8eeeea849505968af2c29f7a9607826230aa14cf59a8e8844fd55f23",
+      "source_git_blob_sha": "600bddec6ebe372d8ca58f05e39591cf058a87d6",
+      "source_git_mode": "100644",
+      "bytes": 37336
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

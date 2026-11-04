@@ -1,0 +1,70 @@
+{
+  "id": "curiositech/port-daddy@ab50e228e16cbb974797044802c1e82b51cb2a85:skills/node-memory-leak-hunting/SKILL.md",
+  "repository": "curiositech/port-daddy",
+  "source_url": "https://github.com/curiositech/port-daddy/blob/ab50e228e16cbb974797044802c1e82b51cb2a85/skills/node-memory-leak-hunting/SKILL.md",
+  "source_path": "skills/node-memory-leak-hunting/SKILL.md",
+  "source_commit": "ab50e228e16cbb974797044802c1e82b51cb2a85",
+  "retrieved_at": "2026-11-04T18:32:13.776536+00:00",
+  "source_git_blob_sha": "1295474c13ffeb52480f928015282f4fb81193be",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 3,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page3",
+    "github-code:direct-code-expansion:resume:\"academic cv\" filename:SKILL.md:page2"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "node-memory-leak-hunting",
+  "description": "Use when a Node.js process is growing memory unbounded in production, hits OOM, restarts on schedule, or shows monotonic RSS in Grafana. Triggers: heap snapshot diff (Comparison mode in Chrome DevTools), v8.writeHeapSnapshot, --heapsnapshot-signal=SIGUSR2, clinic doctor / clinic heap, Allocation sampling vs Allocation instrumentation timeline, --max-old-space-size, retainers / dominators, EventEmitter listener leak, closures over big objects, Buffer.allocUnsafe, intern caches that never evict. NOT for CPU profiling (use clinic doctor for the smoke signal then a CPU-specific skill), Go pprof, browser-side memory leaks, or worker_threads-only debugging.",
+  "sha256": "ba6b831f1b4b383544d0753b26bdd2a1892b3d64f9484e853df6677a34a17499",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/curiositech/port-daddy/ab50e228e16c/skills/node-memory-leak-hunting/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/node-memory-leak-hunting/CHANGELOG.md",
+      "sha256": "9c3e9322e608160ed7962ef5cf1839bfd18751a06a600eb301c9fa2358cddc46",
+      "source_git_blob_sha": "dd27ed232c9e3d2860f515c09d90a330ef06955b",
+      "source_git_mode": "100644",
+      "bytes": 744
+    },
+    {
+      "source_path": "skills/node-memory-leak-hunting/examples/sample-input.json",
+      "sha256": "e4ab13560ea58f6871caba25d8e5b0dc924fa4a33cfa7431b8ed308d0994b9bf",
+      "source_git_blob_sha": "df8b5531366a8d8c116aa4c2ce3385dac1e5838e",
+      "source_git_mode": "100644",
+      "bytes": 317
+    },
+    {
+      "source_path": "skills/node-memory-leak-hunting/schemas/leak-hunt-plan.schema.json",
+      "sha256": "879fc393eb7d2a4020d9abb5b0b4d1fce8ae11529a89d5b75c9b79983573d3fd",
+      "source_git_blob_sha": "09a26c0748c1d71307fef2c4dced3db4d8c0ec0b",
+      "source_git_mode": "100644",
+      "bytes": 2532
+    },
+    {
+      "source_path": "skills/node-memory-leak-hunting/scripts/node_memory_leak_hunting_audit.mjs",
+      "sha256": "8e6c4a4755e53c755ae3e4a7ac554e663f733e0752089cf4f98ca94db1f650ae",
+      "source_git_blob_sha": "bc14e477a84537390894a2ca8930a51ea4181a10",
+      "source_git_mode": "100644",
+      "bytes": 8940
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

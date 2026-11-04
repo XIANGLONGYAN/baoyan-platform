@@ -1,0 +1,42 @@
+{
+  "$schema": "https://clous.app/schemas/capability-planning-matrix.json",
+  "team": "Platform Engineering",
+  "assessment_date": "2026-01-22",
+  "people": [
+    {
+      "name": "Alice Example",
+      "role": "Senior Backend Engineer",
+      "level": "L5"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Backend",
+      "skills": [
+        {
+          "name": "Python",
+          "team_coverage": {
+            "expert": [
+              "Alice Example"
+            ],
+            "proficient": [],
+            "learning": [],
+            "none": []
+          },
+          "criticality": "high",
+          "roadmap_need": "high",
+          "gap": ""
+        }
+      ]
+    }
+  ],
+  "training_plan": [
+    {
+      "skill": "Go",
+      "priority": "high",
+      "action": "2 engineers to complete Go training by Q2",
+      "budget": "$2,000",
+      "timeline": "12 weeks"
+    }
+  ]
+}

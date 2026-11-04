@@ -1,0 +1,87 @@
+{
+  "id": "borghei/Claude-Skills@2c12c7efaad13a70bdea6e205698a6c4f93a0682:research/patent/SKILL.md",
+  "repository": "borghei/Claude-Skills",
+  "source_url": "https://github.com/borghei/Claude-Skills/blob/2c12c7efaad13a70bdea6e205698a6c4f93a0682/research/patent/SKILL.md",
+  "source_path": "research/patent/SKILL.md",
+  "source_commit": "2c12c7efaad13a70bdea6e205698a6c4f93a0682",
+  "retrieved_at": "2026-11-04T16:34:52.921513+00:00",
+  "source_git_blob_sha": "9ac3d8ceb6d346062c4d4706122be8677aa428ff",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1045,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:information:\"deadline monitor\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:interview:\"mock interview\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:mentor:\"advisor selection\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:profile:\"document extraction\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page2",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page3"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "patent",
+  "description": "Patent research and IP landscape: prior-art search, claim mapping, landscape analysis, and freedom-to-operate. Use when conducting a prior-art search, mapping an IP landscape, evaluating patentability, or running an FTO analysis.",
+  "sha256": "5949e72776d78898113a0f8a8a14db7eddfa8989e8e2ae2f35966d5b4ce52f12",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT + Commons Clause",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/borghei/Claude-Skills/2c12c7efaad1/research/patent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "research/patent/references/claim-mapping-and-landscape.md",
+      "sha256": "95d477ea8d10ae311e6a0ca6d906088a53a9212ad33aa950ae388f7f343b9dcb",
+      "source_git_blob_sha": "47284d16860b7aa39b0f5ed0919ca06c27564716",
+      "source_git_mode": "100644",
+      "bytes": 6934
+    },
+    {
+      "source_path": "research/patent/references/freedom-to-operate-and-patentability.md",
+      "sha256": "f8d5fe909e1f1e39759e7190453449f29fb774ac320d654ae32d16cc98e956bb",
+      "source_git_blob_sha": "1a92339d146fabdb4f06ab6f2b1af850c0318509",
+      "source_git_mode": "100644",
+      "bytes": 8199
+    },
+    {
+      "source_path": "research/patent/references/prior-art-search-strategy.md",
+      "sha256": "93f93aafbd004b219fa9306e2e0c6c2a5dc67adb6e5197db61857884f0ff5b2a",
+      "source_git_blob_sha": "b0602a520a902dc45b5459c655c8ebd782fa2938",
+      "source_git_mode": "100644",
+      "bytes": 6333
+    },
+    {
+      "source_path": "research/patent/scripts/claim_landscape_mapper.py",
+      "sha256": "7072b90d4368a0065c38e686dccea692bd73d3057f0c5eaf707805500aa4501c",
+      "source_git_blob_sha": "465b140b2c10595612e6b2efb842af17d84c2b9e",
+      "source_git_mode": "100644",
+      "bytes": 7560
+    },
+    {
+      "source_path": "research/patent/scripts/patentability_scorer.py",
+      "sha256": "aebdcb6f224693efe91353c817ff35b799322a9b93f34c02d9ad2b550b86387e",
+      "source_git_blob_sha": "585d07f713b9089f202c106ec2c75ce86619c909",
+      "source_git_mode": "100644",
+      "bytes": 10316
+    },
+    {
+      "source_path": "research/patent/scripts/prior_art_search_planner.py",
+      "sha256": "0f660b6b38f9b6954683729d85dd83135e0d4f275685f5aec94f75a7a4f9c93f",
+      "source_git_blob_sha": "e34b74d2d38354f6416004b1ef2db51f7abc2d99",
+      "source_git_mode": "100644",
+      "bytes": 7165
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

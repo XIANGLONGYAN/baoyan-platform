@@ -1,0 +1,79 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/underwriting-expert/health-verification/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/underwriting-expert/health-verification/SKILL.md",
+  "source_path": "DianJin-SKILLS/underwriting-expert/health-verification/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:37:27.204942+00:00",
+  "source_git_blob_sha": "64db36d4c329a27cbed7ed120ea5422a6e955d4c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "insurance-underwriting-health-verification",
+  "description": "对投保申请进行全面核保健康审核，涵盖客户自述语音解析、术语标准化、健康告知逐项核对与疾病核保规则匹配。对健康告知及客户自述语音进行语义解析、术语标准化与交叉矛盾校验，基于多维度风险评分（健康/财务/家庭）、风险因素加权评估，输出综合风险等级与核保结论建议。当需要审核投保申请、评估投保风险、判断是否可承保、核对健康告知、评估客户风险等级时触发。适用于核保人员新单审核、代理人投保预检、健康告知评估、客户风险画像生成场景。 触发词：健康告知、客户自述、告知矛盾、术语标准化。",
+  "sha256": "e911e43c13099b90be45387c9d0fe640b9bb22af6a3637c5a1a512acb1e47666",
+  "candidate_categories": [
+    "profile",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/underwriting-expert/health-verification/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/health-verification/.env.example",
+      "sha256": "12ef91f7ef028238e2b19d75cdaf3a261ca774fab57527c3078be0868a99bda3",
+      "source_git_blob_sha": "e795f4cd6a1b9dca9ad2f14909e86b829add6e53",
+      "source_git_mode": "100644",
+      "bytes": 116
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/health-verification/config.json",
+      "sha256": "feaa7aab1ddff5dec83b5412843f2b83db6bc570398b4d9a0ae8d3b7fdbb4674",
+      "source_git_blob_sha": "115da93b983eb74e01ca0a939a9e8552085ce75e",
+      "source_git_mode": "100644",
+      "bytes": 1046
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/health-verification/references/output-template.md",
+      "sha256": "4b3579a92961116caa20e7b69541fb2ebf1063f8602490f7fcc213ea0a0bfeb6",
+      "source_git_blob_sha": "5dd4d5641705fda5622f7a8aa1ec84ac76448bca",
+      "source_git_mode": "100644",
+      "bytes": 2679
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/health-verification/references/underwriting-rules.md",
+      "sha256": "d35937c93015627c5d70da92b5d92f1ee5c53aa9af75d087a246a3d9f26d25a1",
+      "source_git_blob_sha": "17a081f2b4fea23be02a920434ffc81ec1047b93",
+      "source_git_mode": "100644",
+      "bytes": 3599
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/health-verification/requirements.txt",
+      "sha256": "7c6af4a8784b68256b768deba6f7c44c17f54bd2ff8c623edb41ff7be846950f",
+      "source_git_blob_sha": "e69a43cebcce4b34d3a834723329cc037c6da150",
+      "source_git_mode": "100644",
+      "bytes": 146
+    },
+    {
+      "source_path": "DianJin-SKILLS/underwriting-expert/health-verification/scripts/validate_input.py",
+      "sha256": "8b42fa53b6b4743642827b55e74c93f05399ceba29b3526d610616c83b070e5b",
+      "source_git_blob_sha": "77270ebea23022c37b3ea96efd98958dacd8cd5f",
+      "source_git_mode": "100755",
+      "bytes": 2056
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

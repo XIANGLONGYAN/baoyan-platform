@@ -1,0 +1,65 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/databases/alterlab-clinicaltrials/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/databases/alterlab-clinicaltrials/SKILL.md",
+  "source_path": "skills/databases/alterlab-clinicaltrials/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:41:44.090725+00:00",
+  "source_git_blob_sha": "332e78548ef4db7dcf4d4d7105b4bfc58437e5ef",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/databases/alterlab-clinicaltrials/PHASE2",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "alterlab-clinicaltrials",
+  "description": "Query ClinicalTrials.gov via its API v2 to search trials by condition, drug, location, recruitment status, or phase and retrieve trial details by NCT ID. Use when finding interventional or observational studies, checking trial status and eligibility for patient matching, or exporting clinical trial records for research. Part of the AlterLab Academic Skills suite.",
+  "sha256": "6c755a066f1173612850eb280e1fdf3e4c12f7f0e3de88708b9486e012635b43",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/databases/alterlab-clinicaltrials/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/databases/alterlab-clinicaltrials/evals/evals.json",
+      "sha256": "6a76a360941209b58ac71caa358373df2360dae93ba9e38fede5fc5aac4a6fc6",
+      "source_git_blob_sha": "b1f8e5cba00b2ed5b95ef567c92226791fe96a96",
+      "source_git_mode": "100644",
+      "bytes": 4201
+    },
+    {
+      "source_path": "skills/databases/alterlab-clinicaltrials/references/api_reference.md",
+      "sha256": "2be16b390257a28ea35eaed00a9592e9b4931598bc0fe9f7295ee65e788a401c",
+      "source_git_blob_sha": "3561c1a1f590cfa947770bc28f944aad6d7379de",
+      "source_git_mode": "100644",
+      "bytes": 11776
+    },
+    {
+      "source_path": "skills/databases/alterlab-clinicaltrials/scripts/query_clinicaltrials.py",
+      "sha256": "12a59feee0e8892a42f4ce2bc3700b2bfbd4df78b9a756914b51fe2d7fd31c98",
+      "source_git_blob_sha": "dd6ed7a921f624337bcf429fd16c70d738761612",
+      "source_git_mode": "100644",
+      "bytes": 7573
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

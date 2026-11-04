@@ -1,0 +1,61 @@
+{
+  "id": "zjunlp/Mechanist@40537589e8fda9583d4d299f4a65dcdc1ddf74f7:skills/research-lit/SKILL.md",
+  "repository": "zjunlp/Mechanist",
+  "source_url": "https://github.com/zjunlp/Mechanist/blob/40537589e8fda9583d4d299f4a65dcdc1ddf74f7/skills/research-lit/SKILL.md",
+  "source_path": "skills/research-lit/SKILL.md",
+  "source_commit": "40537589e8fda9583d4d299f4a65dcdc1ddf74f7",
+  "retrieved_at": "2026-11-04T16:19:57.176949+00:00",
+  "source_git_blob_sha": "985c101f5e011d46e2c13414d24a1f35a330bb72",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 79,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:application_writing:\"research proposal\" filename:SKILL.md:page1",
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research-lit",
+  "description": "Search and analyze research papers, find related work, summarize key ideas. Use when user says \"find papers\", \"related work\", \"literature review\", \"what does this paper say\", or needs to understand academic papers.",
+  "sha256": "1c9ca8abca2a36b24844f80627a3a0c187c2685baa938af8d4d4b48a15299ea2",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/zjunlp/Mechanist/40537589e8fd/skills/research-lit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-lit/scripts/deepxiv_fetch.py",
+      "sha256": "3991e8c41e229d7546425db374fc235392de9c8fbe1f56ed81dd5b0cd9e94394",
+      "source_git_blob_sha": "3c6ab1b27701e959bcb431106c331cf2e0c204e9",
+      "source_git_mode": "100644",
+      "bytes": 5848
+    },
+    {
+      "source_path": "skills/research-lit/scripts/exa_search.py",
+      "sha256": "3f83c289b01d618612b6c648ad0229f470dfbb938d38e83f384b6413455ac694",
+      "source_git_blob_sha": "441bb12eda7f9a702e018693bc59cffebb001bf0",
+      "source_git_mode": "100644",
+      "bytes": 9179
+    },
+    {
+      "source_path": "skills/research-lit/scripts/semantic_scholar_fetch.py",
+      "sha256": "3fe3f81adc3aed268bcb8711c2d9b3f54ac645a3d54edc67c262a18e4999e8bb",
+      "source_git_blob_sha": "66a4d59c06f751af4c4d38433deac21217fb9379",
+      "source_git_mode": "100644",
+      "bytes": 7617
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

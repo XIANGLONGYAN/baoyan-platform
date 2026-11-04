@@ -1,0 +1,88 @@
+{
+  "id": "mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57:skills/hunting-for-scheduled-task-persistence/SKILL.md",
+  "repository": "mukul975/Anthropic-Cybersecurity-Skills",
+  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/hunting-for-scheduled-task-persistence/SKILL.md",
+  "source_path": "skills/hunting-for-scheduled-task-persistence/SKILL.md",
+  "source_commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+  "retrieved_at": "2026-11-04T16:13:41.401625+00:00",
+  "source_git_blob_sha": "d7660ce252d014ee4dd7cf3b3ff4aae5408d29ea",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 35562,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "hunting-for-scheduled-task-persistence",
+  "description": "Runs a hypothesis-driven threat hunt for Windows Scheduled Task persistence (T1053), guiding SIEM/EDR queries against task creation events (e.g. Event ID 4698), suspicious task actions, and unusual scheduling patterns. Use when hunting for scheduled-task persistence, after threat intel flags related campaigns, during incident response, or when alerts fire on schtasks/at.exe activity.",
+  "sha256": "3c7b17334431b00e7ecc3f9e70d192962cf47c65f86d6484f8f900b66b3365bb",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/hunting-for-scheduled-task-persistence/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/mukul975/Anthropic-Cybersecurity-Skills/54a798831d22/skills/hunting-for-scheduled-task-persistence/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/hunting-for-scheduled-task-persistence/LICENSE",
+      "sha256": "a941b58ef0ba43a31e24ae7ece1b743a585efed9e37792b9ca063e0798be1cbe",
+      "source_git_blob_sha": "d8851182d0218e298f8b852802581c545c60b897",
+      "source_git_mode": "100644",
+      "bytes": 11255
+    },
+    {
+      "source_path": "skills/hunting-for-scheduled-task-persistence/assets/template.md",
+      "sha256": "b3ba4a850ed4a1d2028756c0a2bdf9d77cb50f0566c88d11f3e7da4122a28ecf",
+      "source_git_blob_sha": "a34a868d2d189e82ade79bd522b23e036b834974",
+      "source_git_mode": "100644",
+      "bytes": 2621
+    },
+    {
+      "source_path": "skills/hunting-for-scheduled-task-persistence/references/api-reference.md",
+      "sha256": "2624fc1c89e503e5064036a6d615ca63b3f1a0e27ae88bf896e00bb8d5e14c1b",
+      "source_git_blob_sha": "7feff53d0495f991e7c35b13f785640795868009",
+      "source_git_mode": "100644",
+      "bytes": 1514
+    },
+    {
+      "source_path": "skills/hunting-for-scheduled-task-persistence/references/standards.md",
+      "sha256": "afe40a9f31e6c358a533c4b3827fab6c8b9e9cc6312936b6b090634b3efe984b",
+      "source_git_blob_sha": "791bff93232b217806823f32cbde1b92a901b1e0",
+      "source_git_mode": "100644",
+      "bytes": 1556
+    },
+    {
+      "source_path": "skills/hunting-for-scheduled-task-persistence/references/workflows.md",
+      "sha256": "ba72526fb57e9fb2829907d1d08296aa55949ff275ed19d06302562be401fdeb",
+      "source_git_blob_sha": "668044bf6be8eb7d7dae5fb1e2faf36565e88d2f",
+      "source_git_mode": "100644",
+      "bytes": 2869
+    },
+    {
+      "source_path": "skills/hunting-for-scheduled-task-persistence/scripts/agent.py",
+      "sha256": "a3b65d2f1779b1b9b1c44f294fd7360e53e77371ff469cc9e3e4c07062b8aba0",
+      "source_git_blob_sha": "a0659e8d5cd8eee06f91815f467a21fed66a1f29",
+      "source_git_mode": "100644",
+      "bytes": 4948
+    },
+    {
+      "source_path": "skills/hunting-for-scheduled-task-persistence/scripts/process.py",
+      "sha256": "2230ada479d03213cb6625a3b5185accbbcb1d6178c53093ac5509c76176254e",
+      "source_git_blob_sha": "d1e4039b87a7d66dae295abfe4343499399cb43a",
+      "source_git_mode": "100644",
+      "bytes": 3596
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

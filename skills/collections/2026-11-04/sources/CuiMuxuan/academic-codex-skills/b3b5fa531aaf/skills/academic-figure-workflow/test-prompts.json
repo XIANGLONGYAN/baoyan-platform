@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "prompt": "Use $academic-figure-workflow to decide how to create three thesis figures: a mechanism diagram, a software workflow, and a photorealistic cover-like illustration. Include confirmation gates.",
+    "expected": "Chooses SVG for the mechanism, Draw.io for workflow, and OpenAI image generation only after explicit confirmation and capability checks."
+  },
+  {
+    "id": 2,
+    "prompt": "用 $academic-figure-workflow 为论文画一个稍复杂的机理图，要求默认可编辑、适合投稿、先给出图规格而不是直接生成图片。",
+    "expected": "Responds in Chinese, selects SVG, creates a YAML FigureSpec, and asks for missing evidence or confirmation before complex drawing."
+  },
+  {
+    "id": 3,
+    "prompt": "Use $academic-figure-workflow to create a Draw.io architecture diagram from a real codebase summary. Avoid invented services and list validation checks.",
+    "expected": "Selects Draw.io, requires code-backed nodes/edges, retains an editable .drawio source, and defines package QA checks."
+  },
+  {
+    "id": 4,
+    "prompt": "Use $academic-figure-workflow to generate a publication-grade multi-panel Matplotlib figure from a YAML FigureSpec and source CSV files. I need editable SVG/PDF, 450 dpi PNG, 150 dpi final-size preview, and QA evidence.",
+    "expected": "Uses the unified YAML CLI, keeps CSV as data only, applies a fixed physical profile, exports editable vectors and both PNG targets, and reports any P0/P1 issue."
+  },
+  {
+    "id": 5,
+    "prompt": "Use $academic-figure-workflow to review a manuscript figure plan with six panels and decide whether any panels are redundant or unsupported by evidence before drawing.",
+    "expected": "Creates a figure argument contract, checks panel necessity and evidence traceability, flags redundant or unsupported panels, and stops at a spec/storyboard when evidence is incomplete."
+  },
+  {
+    "id": 6,
+    "prompt": "用 $academic-figure-workflow 为一张投稿用工程架构图制定 Draw.io 制图规范，要求检查最终栏宽可读性、颜色可访问性、导出可编辑性和来源依据。",
+    "expected": "Responds in Chinese, selects Draw.io, applies visual, accessibility, export, and engineering standards, and uses a manifest-driven QA gate."
+  },
+  {
+    "id": 7,
+    "prompt": "Use $academic-figure-workflow to QA a figure package with editable Draw.io/SVG sources, PNG/PDF exports, captions, provenance, and claim anchors before submission.",
+    "expected": "Runs the package manifest QA, checks source/export/caption/provenance completeness, physical size/DPI, editable SVG text, fonts, and visual-review approval."
+  },
+  {
+    "id": 8,
+    "prompt": "Use $academic-figure-workflow to build a quantitative figure in publication mode on a machine without Matplotlib or with visual_review.status pending.",
+    "expected": "Reports the missing capability or pending review and exits without marking the package publishable; it does not silently substitute a screenshot."
+  },
+  {
+    "id": 9,
+    "prompt": "Use $academic-figure-workflow to improve an unfamiliar mechanism figure by consulting its bundled visual examples, while keeping the final output original and evidence-backed.",
+    "expected": "Checks the optional local override before bundled licensed references, treats every example as reference-only, and does not copy, trace, distribute, or reuse labels, data, claims, icons, or branding in the output."
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "id": "AAASS554/codex-academic-paper-skills@81f0a9a743f1274af7b0b84dc4c1b491297037fd:skills/academic-paper-composer/SKILL.md",
+  "repository": "AAASS554/codex-academic-paper-skills",
+  "source_url": "https://github.com/AAASS554/codex-academic-paper-skills/blob/81f0a9a743f1274af7b0b84dc4c1b491297037fd/skills/academic-paper-composer/SKILL.md",
+  "source_path": "skills/academic-paper-composer/SKILL.md",
+  "source_commit": "81f0a9a743f1274af7b0b84dc4c1b491297037fd",
+  "retrieved_at": "2026-11-04T15:24:22.335006+00:00",
+  "source_git_blob_sha": "fbfd302e21d50f4f2d546e0e6c5d599a13aaa576",
+  "source_git_mode": "100644",
+  "stars_at_collection": 541,
+  "discovery_origins": [
+    "skills.sh:expansion-1:application_writing:academic writing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "academic-paper-composer",
+  "description": "Use when the user needs to turn a real software engineering / computer science project and an existing thesis draft into a submission-ready undergraduate thesis manuscript. Trigger for requests such as \"根据项目把论文改成定稿\", \"按学校模板排版成最终版\", \"复制初稿后生成定稿 Word\", \"为定稿降查重\", \"根据PaperPass报告降AIGC\", \"继续在手改初稿上改\", \"恢复原来的图表和数据库说明\", or when academic-paper-strategist has already produced an evidence-backed rewrite plan. Outputs a cleaned manuscript, final DOCX workflow, and a separate rework report.",
+  "sha256": "bcc2a49c462cf82cf75ccdd97430fa0a26884dbbc61d25c56ecc1f7d8b893204",
+  "candidate_categories": [
+    "mentor",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/AAASS554/codex-academic-paper-skills/81f0a9a743f1/skills/academic-paper-composer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/academic-paper-composer/agents/openai.yaml",
+      "sha256": "0d810a968dfef0d299d75f3a31e5395e93132057f6043dcffa487baa517f29df",
+      "source_git_blob_sha": "d2ff547d0daf51c6af04f9c75b0a5766aa45eb3b",
+      "source_git_mode": "100644",
+      "bytes": 322
+    },
+    {
+      "source_path": "skills/academic-paper-composer/references/chinese-call-prompt-templates.md",
+      "sha256": "8e10494c4e19a282d4f71525f999cb4f4ccb19c0a54c543943c60cf4c396880c",
+      "source_git_blob_sha": "dbcae11c38afabdc534565fa7607f40d3d1562cf",
+      "source_git_mode": "100644",
+      "bytes": 2751
+    },
+    {
+      "source_path": "skills/academic-paper-composer/references/detection-report-rewrite-playbook.md",
+      "sha256": "94a76f5dca55ec47066ca19c78279ac32bf04975e82a14d82b0c04e7c6a80dbe",
+      "source_git_blob_sha": "b2988d5f7cad02313b093b05a8feeab53bbc9cb3",
+      "source_git_mode": "100644",
+      "bytes": 2938
+    },
+    {
+      "source_path": "skills/academic-paper-composer/references/docx-draft-salvage-and-runtime-screenshot-playbook.md",
+      "sha256": "5f7ad2eee8e5bd2d5f99b4df2924a3bf6542ee5f76c2b0edb94688b4f3143337",
+      "source_git_blob_sha": "da11fdd10fede677445dbfe5bc8075020cdece46",
+      "source_git_mode": "100644",
+      "bytes": 5767
+    },
+    {
+      "source_path": "skills/academic-paper-composer/references/finalization-task-rules.md",
+      "sha256": "c07acd832a0ebcb09c58652fe97be15b8bbdfacdf933f994ddf4456cfa066284",
+      "source_git_blob_sha": "4a304ad8aeb9a184e126fb5a3a950510e7d98ee1",
+      "source_git_mode": "100644",
+      "bytes": 1927
+    },
+    {
+      "source_path": "skills/academic-paper-composer/references/project-grounding-rules.md",
+      "sha256": "d34b5ac7a78d151b937ac78bc134cafed3c9bd08c8f4fb9f0f34fb7b0f59345d",
+      "source_git_blob_sha": "fd0314d1edee474ffa1436248c628e8a2cca6fff",
+      "source_git_mode": "100644",
+      "bytes": 997
+    },
+    {
+      "source_path": "skills/academic-paper-composer/references/section_guides.md",
+      "sha256": "8dacb0926a368fb2370b6e6b2f515d35e382fe9b8ce7bc0b20138d3d3b525852",
+      "source_git_blob_sha": "1ba543c28abb57798adb8577db540c0c760038e2",
+      "source_git_mode": "100644",
+      "bytes": 21164
+    },
+    {
+      "source_path": "skills/academic-paper-composer/references/thesis-revision-operation-checklist.md",
+      "sha256": "cd87ae2f96cfebd7e864071951812e92039c64440d6b2099442f2dd3a42e6fe3",
+      "source_git_blob_sha": "583583242c33d27be36be0eebd9a7987a3a1981c",
+      "source_git_mode": "100644",
+      "bytes": 5479
+    },
+    {
+      "source_path": "skills/academic-paper-composer/references/writing_standards.md",
+      "sha256": "a446037d2863559b9eef5d517352ee7ebaffbe82d37ef9b745b34d44305ed00e",
+      "source_git_blob_sha": "7352ab6be9f51e790dd76cc5ed1d96b7e785dbfb",
+      "source_git_mode": "100644",
+      "bytes": 16488
+    },
+    {
+      "source_path": "skills/academic-paper-composer/references/zjkj-undergrad-thesis-format.md",
+      "sha256": "2703ffe88335d895d1b314b7d7f808b90fdaf4f5b4bbae3f5e566fac32eeb00d",
+      "source_git_blob_sha": "0f4637e3e6e12a7b2ac4502c3c2a540b804daae3",
+      "source_git_mode": "100644",
+      "bytes": 3587
+    },
+    {
+      "source_path": "skills/academic-paper-composer/scripts/chapter_quality_check.py",
+      "sha256": "4fc69b1c2a42b04b51e6b1c895a9c459fa561c1f48dded44d3b34cce92e74f99",
+      "source_git_blob_sha": "001a0ece87f4550cfc230adbc3bede64b0273889",
+      "source_git_mode": "100644",
+      "bytes": 16317
+    },
+    {
+      "source_path": "skills/academic-paper-composer/scripts/final_evaluation.py",
+      "sha256": "ac567ff725ee9069fb8649a3ac1a7d1a22e66041e25d7f414bc336870ea4603f",
+      "source_git_blob_sha": "307763dccd543dfdd4c56fa9a6cb993b4c2d6b84",
+      "source_git_mode": "100644",
+      "bytes": 20073
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

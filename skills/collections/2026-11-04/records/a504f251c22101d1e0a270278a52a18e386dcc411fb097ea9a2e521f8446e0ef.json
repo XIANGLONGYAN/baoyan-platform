@@ -1,0 +1,93 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/SKILL.md",
+  "source_path": "plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:36:07.528500+00:00",
+  "source_git_blob_sha": "da72c8dfeb5471a061ac344b8e19af2d55d47ca6",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sharpe-ratio-non-iid-corrections",
+  "description": "Sharpe ratio inference for ONE strategy under non-Normal, serially correlated returns. Implements the ρ-corrected (AR(1), skew, kurtosis) Sharpe variance of López de Prado, Lipton & Zoonekynd (2026, Eq 2-3) and the single-test tools built on it: PSR, MinTRL, critical Sharpe ratio and test power. Numba JIT. Use when computing Sharpe significance, a Sharpe confidence band, minimum track record length or power with autocorrelation and fat tails. TRIGGERS - PSR, probabilistic sharpe ratio, MinTRL, minimum track record length, sharpe variance, non-iid sharpe, autocorrelated sharpe, sharpe significance, sharpe power.",
+  "sha256": "cd53f46a20a415f4b2d25509837f61d0416694567cf2d763c3278986f92ee618",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/quant-research/skills/adaptive-wfo-epoch/SKILL.md",
+    "plugins/quant-research/skills/opendeviation-eval-metrics/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/references/how-to-use-the-sharpe-ratio-2026.md",
+      "sha256": "59f2636a6dcbf0f9d579cef366e8416285522f39e9aa31e1021fe5ab7c188057",
+      "source_git_blob_sha": "5a5dfb80ed6325613e29f24cbf256fd7d09a40f6",
+      "source_git_mode": "100644",
+      "bytes": 34645
+    },
+    {
+      "source_path": "plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/references/lopez-de-prado-sharpe-2026.pdf",
+      "sha256": "0dbdb0f60279be31ae67c02aa7e2a84f0810e87ecab011b4f59ef6b7a94311dd",
+      "source_git_blob_sha": "bf6211f49c3988f72da21f256fc7f8f3f960b248",
+      "source_git_mode": "100644",
+      "bytes": 1885225
+    },
+    {
+      "source_path": "plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/references/media/fig-p12-01.png",
+      "sha256": "0dc61a418adb226d43be29b0ee54bb5e35e51c89833699d8134b58456267617d",
+      "source_git_blob_sha": "05b7e48b67847f0eb98a4b57c63805ce065aa27f",
+      "source_git_mode": "100644",
+      "bytes": 152950
+    },
+    {
+      "source_path": "plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/references/media/fig-p12-02.png",
+      "sha256": "619b9dd5e54b9d2da3c6a07325d10b305a16b6d7e4fdb9f5ae15e3938c1fd64d",
+      "source_git_blob_sha": "f5826808db37494b1f9868ff2f7b78914fc9ff8d",
+      "source_git_mode": "100644",
+      "bytes": 163668
+    },
+    {
+      "source_path": "plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/references/media/fig-p13-01.png",
+      "sha256": "4538481f320c3baa5b591d8a8e2364baa19aac5df36c70e0069bee0d0513eb36",
+      "source_git_blob_sha": "2a186d3416335afb91aba42038a4ff4e03240e5e",
+      "source_git_mode": "100644",
+      "bytes": 155304
+    },
+    {
+      "source_path": "plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/references/media/fig-p13-02.png",
+      "sha256": "d1f7dac3b8e9dc968d1766345361d6cb62cd83511b4b7297f53f36c159334589",
+      "source_git_blob_sha": "620ae00b3bc622bae65ddc844635c1ab4d6f32c7",
+      "source_git_mode": "100644",
+      "bytes": 161413
+    },
+    {
+      "source_path": "plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/references/sharpe-paper-tracker.md",
+      "sha256": "74e5001381491dbd9d0e8cef644320fad224fc2d1604ac64b836ac70f836e590",
+      "source_git_blob_sha": "edd9f52035786b7de87e4cfd0a892c378d20e2c8",
+      "source_git_mode": "100644",
+      "bytes": 5600
+    },
+    {
+      "source_path": "plugins/quant-research/skills/sharpe-ratio-non-iid-corrections/references/sharpe_numba.py",
+      "sha256": "3c9140f025fa78de3c3a161b34b328e2c5d1cf410c50f86d4d45ccceb77a8fd8",
+      "source_git_blob_sha": "88fc2b595243c4bfc5c5adcc6f3fc41041ad3433",
+      "source_git_mode": "100644",
+      "bytes": 15721
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

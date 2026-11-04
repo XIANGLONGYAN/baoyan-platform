@@ -1,0 +1,114 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/corporate-banker/submit-credit-application/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/corporate-banker/submit-credit-application/SKILL.md",
+  "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:33:42.062288+00:00",
+  "source_git_blob_sha": "45425fd22a2fdc5f071e9e7a3b632e568cbd333d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "submit-credit-application",
+  "description": "授信申请提交辅助技能。自动盘点客户档案中的笔记与材料,对照银行贷前尽调材料标准评估完备性,检查案件冲突与授信到期状态,生成结构化评估报告并引导客户经理确认提交。当用户需要提交授信申请、发起审批流程、续贷申请、追加授信或评估材料是否齐全时使用此技能。触发词包括:\"提交授信申请\"、\"发起审批\"、\"submit credit\"、\"续贷申请\"、\"追加授信\"、\"评估材料\"、\"授信申请提交\"、\"发起授信流程\"。不适用于:贷后管理、风险分类调整、不良资产处置、授信审批决策、或无具体客户背景的泛泛咨询。",
+  "sha256": "b432335d731bb501886a9adf72395447330051c572a69ad0f5ae0f3fd74557a5",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/corporate-banker/submit-credit-application/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/PROVENANCE.md",
+      "sha256": "802e352b181c083d6b51210f4a8a26dc70e7cb95c2b5f69c836d24bfce0ac488",
+      "source_git_blob_sha": "5af0d97464e7e7fdf8be1f03c0fe3dcbb7cad686",
+      "source_git_mode": "100644",
+      "bytes": 8989
+    },
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/assets/credit-application-template.md",
+      "sha256": "15ce302c3dda566a8856c3a86e5b381d2144af8cbd0798887eb6bac828ff661d",
+      "source_git_blob_sha": "20a356fee913cfbe75b4fc0ae6fe362355b941c8",
+      "source_git_mode": "100644",
+      "bytes": 4321
+    },
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/provenance/01-regulatory-review/README.md",
+      "sha256": "48c20421be07106dea272ecba311da7d0e698ce2059ae8525a590ae56bdd0a2d",
+      "source_git_blob_sha": "9e1ba624ccffe4b4c38b6691448e451580378ec8",
+      "source_git_mode": "100644",
+      "bytes": 1181
+    },
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/provenance/02-expert-interview/README.md",
+      "sha256": "3076037071cc74ba8ca146b054cbf68ef381259b27c2793adb37457c35452213",
+      "source_git_blob_sha": "403dd857b3e29eb6aefa27d8110984ff3f0921bd",
+      "source_git_mode": "100644",
+      "bytes": 1435
+    },
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/provenance/03-process-design/README.md",
+      "sha256": "cd4760fade06798dda8bbc721436e184a2fd26cb93d43d3d9e6131b778107cb8",
+      "source_git_blob_sha": "971a4232e9bc3758871bd46179d3b836b233219d",
+      "source_git_mode": "100644",
+      "bytes": 1753
+    },
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/provenance/04-skill-synthesis/README.md",
+      "sha256": "638bfe22c794fcd3ea33370c84d2998965d18a9d182e44f5098673175ed21a67",
+      "source_git_blob_sha": "392d2f556f283cf6e2d8c9c01eac8a9a77a6c364",
+      "source_git_mode": "100644",
+      "bytes": 2769
+    },
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/references/material-checklist.md",
+      "sha256": "4bf8cf10410f43197ed9fff2998fd69eb62e0f663f074f13b231375ab33a7dee",
+      "source_git_blob_sha": "632cf18181a3970e912107839d42a7260c6bd06b",
+      "source_git_mode": "100644",
+      "bytes": 5950
+    },
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/scripts/requirements.txt",
+      "sha256": "5ebeca0f3c6d319e98a560ef89b21f711c131467289587cab37aecff29f5ab4f",
+      "source_git_blob_sha": "d7677d815503ee488411a13fc643d6a5fe8cfb92",
+      "source_git_mode": "100644",
+      "bytes": 21
+    },
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/scripts/validate_credit_application.py",
+      "sha256": "2061255510d46b69214477615ba132894d34d74030160a69fc88c05233b68ce3",
+      "source_git_blob_sha": "2034038beeede61d1b43189553ed6717b0ca87d5",
+      "source_git_mode": "100644",
+      "bytes": 1689
+    },
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/tests/golden/standard-credit-application.md",
+      "sha256": "ac7b5866330a377902c4735ef489b96a9fc648661364a674d6591073e57db1ac",
+      "source_git_blob_sha": "f854c69a3ee3949e43322d57598aa3720d395e1f",
+      "source_git_mode": "100644",
+      "bytes": 3220
+    },
+    {
+      "source_path": "DianJin-SKILLS/corporate-banker/submit-credit-application/tests/test_cases.yaml",
+      "sha256": "9ae4eeae34f10849e1c553d5e6eab41fa54bf4e4c3d8575660d25463b22c0554",
+      "source_git_blob_sha": "d863004e7c8830eb4b152c28f02cb1fe414d4655",
+      "source_git_mode": "100644",
+      "bytes": 6103
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

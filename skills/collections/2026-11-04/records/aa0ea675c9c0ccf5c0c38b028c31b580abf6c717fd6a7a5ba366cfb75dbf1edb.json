@@ -1,0 +1,55 @@
+{
+  "id": "glebis/claude-skills@1dd68ceeb2a8674febc9bcd898584c77927b363f:gws/SKILL.md",
+  "repository": "glebis/claude-skills",
+  "source_url": "https://github.com/glebis/claude-skills/blob/1dd68ceeb2a8674febc9bcd898584c77927b363f/gws/SKILL.md",
+  "source_path": "gws/SKILL.md",
+  "source_commit": "1dd68ceeb2a8674febc9bcd898584c77927b363f",
+  "retrieved_at": "2026-11-04T17:23:22.549818+00:00",
+  "source_git_blob_sha": "cef3e11ae79375c91b8dc9b9a1a38951c45a20aa",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 407,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "gws",
+  "description": "This skill should be used when interacting with Google Workspace services via the gws CLI — Gmail (search, triage, send, labels, filters, drafts), Calendar (agenda, events, Meet conferencing), Drive (upload, list, share, download), Sheets (read, append), Docs, Tasks, Chat (send), People/Contacts, and cross-service workflows (standup, meeting prep, weekly digest, email-to-task). Triggers on queries like \"check my email\", \"search Gmail\", \"send email\", \"calendar agenda\", \"create calendar event\", \"upload to Drive\", \"read spreadsheet\", \"create a task\", \"triage inbox\", \"find contact\", \"post to Chat\".",
+  "sha256": "eb2e7af73bdb6ca546fb80c6ee482fc25aeb1978f634f6e2c242723aab15f3dd",
+  "candidate_categories": [
+    "information",
+    "outreach",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/glebis/claude-skills/1dd68ceeb2a8/gws/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "gws/.claude-plugin/plugin.json",
+      "sha256": "5ca72d35749dc8dc37f91d6b1fe7abc6bcf06644ab79ab3094a7d8945d4a9441",
+      "source_git_blob_sha": "29b10a65e86db347dfa2d686780e5b8f34907a49",
+      "source_git_mode": "100644",
+      "bytes": 290
+    },
+    {
+      "source_path": "gws/references/api_reference.md",
+      "sha256": "0944aecdd04de6548d222091cdc94440761749c2e897f3f3412b53664e61d7a4",
+      "source_git_blob_sha": "190fd1059290b65b2b02aaffcba8625e6ee5d0ba",
+      "source_git_mode": "100644",
+      "bytes": 13140
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

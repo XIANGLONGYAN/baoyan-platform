@@ -1,0 +1,64 @@
+{
+  "id": "MiniMax-AI/minimax-code@3c21163c85a9684030cb147bfef48c6284fa3c46:packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-vc/SKILL.md",
+  "repository": "MiniMax-AI/minimax-code",
+  "source_url": "https://github.com/MiniMax-AI/minimax-code/blob/3c21163c85a9684030cb147bfef48c6284fa3c46/packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-vc/SKILL.md",
+  "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-vc/SKILL.md",
+  "source_commit": "3c21163c85a9684030cb147bfef48c6284fa3c46",
+  "retrieved_at": "2026-11-04T16:06:45.527392+00:00",
+  "source_git_blob_sha": "8d67fbf683ac2cc96223bc27ce1abcd73fa54bd0",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2172,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lark-vc",
+  "description": "飞书视频会议：查询会议记录、获取会议纪要产物（总结、待办、章节、逐字稿）。1. 查询已经结束的会议数量或详情时使用本技能(如历史日期｜ 昨天 | 上周 | 今天已经开过的会议等场景)，查询未开始的会议日程使用 lark-calendar 技能。2. 支持通过关键词、时间范围、组织者、参与者、会议室等筛选条件搜索会议记录。3. 获取或整理会议纪要时使用本技能。",
+  "sha256": "d0e548a68ac859974a2ed63e781585d02b1c522aef713d0fffa1055052af21b2",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-calendar/SKILL.md",
+    "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-minutes/SKILL.md",
+    "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-shared/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/MiniMax-AI/minimax-code/3c21163c85a9/packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-vc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-vc/references/lark-vc-notes.md",
+      "sha256": "9e2b5163dcbd8bd934ce8bf5e21f37585004759fee242923562fcf7ac18b980c",
+      "source_git_blob_sha": "7e082f9cc11e07c1615276d05d52887d88f61273",
+      "source_git_mode": "100644",
+      "bytes": 5634
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-vc/references/lark-vc-recording.md",
+      "sha256": "c486b428751ae39d87c6659902b31cfbbb5e8164dcebe64aa4a2af45601015fc",
+      "source_git_blob_sha": "de86ff31c8ae52b9bcf1ec72b08fb0ad2925657a",
+      "source_git_mode": "100644",
+      "bytes": 4995
+    },
+    {
+      "source_path": "packages/local-runtime/assets/skills/lark-tools/cli-skills/lark-vc/references/lark-vc-search.md",
+      "sha256": "405a978dccbce985c221e8f66a405ba06f0f754d0c843b1a4ae0b692aca43f49",
+      "source_git_blob_sha": "a6b114df511d826a828a2aecdd3bdcf97ff9d393",
+      "source_git_mode": "100644",
+      "bytes": 6326
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

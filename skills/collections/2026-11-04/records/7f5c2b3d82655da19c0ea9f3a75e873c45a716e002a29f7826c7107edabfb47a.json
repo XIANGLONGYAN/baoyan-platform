@@ -1,0 +1,165 @@
+{
+  "id": "lovstudio/skills@4abe08f86068d13b3c7af7159565d6defaaf1fa5:skills/search-twitter/SKILL.md",
+  "repository": "lovstudio/skills",
+  "source_url": "https://github.com/lovstudio/skills/blob/4abe08f86068d13b3c7af7159565d6defaaf1fa5/skills/search-twitter/SKILL.md",
+  "source_path": "skills/search-twitter/SKILL.md",
+  "source_commit": "4abe08f86068d13b3c7af7159565d6defaaf1fa5",
+  "retrieved_at": "2026-11-04T16:33:50.829536+00:00",
+  "source_git_blob_sha": "f84ab200981e0a84b6002581e14de0290e7a45e6",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 72,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lov-search-twitter",
+  "description": "搜索并恢复公开 X/Twitter 帖子的逐字正文、原帖链接与截图证据，区分现存原帖、归档、嵌入卡片、媒体引文和未恢复项；适用于“找这人的推特原文”“汇总 X 全文”与 “recover deleted tweets”。",
+  "sha256": "05c3e5a5cf2b0a4ee60647d72aaf9ce878d04e48e7b7fce0a8ca41056c3060ef",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/search-twitter/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/lovstudio/skills/4abe08f86068/skills/search-twitter/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/search-twitter/.gitignore",
+      "sha256": "0ee39de8cd941bdd57ed5d06c882ab7f5db378a762718ccd4e3fc023751d4df4",
+      "source_git_blob_sha": "0d389cebca99d1c76fae3cf172976ee3efee1747",
+      "source_git_mode": "100644",
+      "bytes": 84
+    },
+    {
+      "source_path": "skills/search-twitter/CHANGELOG.md",
+      "sha256": "78193a48dcd1b1c05738ff66da0c0da6de0b8b01104569306ce44bae61dc650c",
+      "source_git_blob_sha": "4c437144864d7485d5aaf289b88d80ac994bd7b9",
+      "source_git_mode": "100644",
+      "bytes": 272
+    },
+    {
+      "source_path": "skills/search-twitter/LICENSE",
+      "sha256": "3577ef5e65c0dc01bb54c3059f1e76f99c121cdec08bfc95d18bb7715ec9a64d",
+      "source_git_blob_sha": "96fe3d14f5094ba07cbfc83bd09921a70668477f",
+      "source_git_mode": "100644",
+      "bytes": 1072
+    },
+    {
+      "source_path": "skills/search-twitter/README.md",
+      "sha256": "6bebcc4d5c678a902f2757e2c8c42d3508139cb36bff07b70c92d845458a457a",
+      "source_git_blob_sha": "12b8ac0ecb125aa7006b125bdda1f1aff8f954cc",
+      "source_git_mode": "100644",
+      "bytes": 2763
+    },
+    {
+      "source_path": "skills/search-twitter/cases/cases.json",
+      "sha256": "7ca29228706bbd0070a0968e37ec71b173572251a2b9e56cb5781e78495d5f03",
+      "source_git_blob_sha": "9196796fce8afd52a0d1c8c1656dcde2bd30fa7c",
+      "source_git_mode": "100644",
+      "bytes": 1473
+    },
+    {
+      "source_path": "skills/search-twitter/pricing-card.yaml",
+      "sha256": "b5c429b92a1361a066bda66a36fc1234ab5194a726c4bc1ee876f82eb487adf5",
+      "source_git_blob_sha": "f25b2a7dceaceba781a2e87a387fcb67ae6fd141",
+      "source_git_mode": "100644",
+      "bytes": 748
+    },
+    {
+      "source_path": "skills/search-twitter/references/discovery-playbook.md",
+      "sha256": "6ff7020efda1de09c20d0a1396ad2296d113061baf1e17b6a251106840045519",
+      "source_git_blob_sha": "91fc1a592f29c0a51b3c6ae056eac8e122bcf5b4",
+      "source_git_mode": "100644",
+      "bytes": 2116
+    },
+    {
+      "source_path": "skills/search-twitter/references/evidence-model.md",
+      "sha256": "0662fa6f7338a907cd825f356a85d2fa8554b621689e312d34036ae3c94e4c29",
+      "source_git_blob_sha": "e1f5ee693fef240e6592e50d6818613756d808a6",
+      "source_git_mode": "100644",
+      "bytes": 2495
+    },
+    {
+      "source_path": "skills/search-twitter/references/skill-card-standard.md",
+      "sha256": "bf07e7e49921707b89c8e9b562d49669b710839fcba99be1729767a2daba9a26",
+      "source_git_blob_sha": "668e30a8f5cefb779651ff75d23bd75c122dee7c",
+      "source_git_mode": "100644",
+      "bytes": 660
+    },
+    {
+      "source_path": "skills/search-twitter/references/skill-composition.md",
+      "sha256": "dd2a1ac9d0f808275060aba92093f2ec6dab8ac105c8034279eceb92e68c377b",
+      "source_git_blob_sha": "581c85cf39e83beea400ffe234a972f921921dd1",
+      "source_git_mode": "100644",
+      "bytes": 2708
+    },
+    {
+      "source_path": "skills/search-twitter/references/user-profile.md",
+      "sha256": "763b6558feae12fd90cc59917938b8e9c57a8aa161173e7249da82209362904c",
+      "source_git_blob_sha": "5d4d9d282f4f90cf1fdb350a9d5c7ff99656b771",
+      "source_git_mode": "100644",
+      "bytes": 2779
+    },
+    {
+      "source_path": "skills/search-twitter/scripts/profile_store.py",
+      "sha256": "f1184f9ac4630691b5d8f6af90ed3c4171d1a2bb14769642249e8ea73658fb0e",
+      "source_git_blob_sha": "a8aede299fc4a4fbeed75f723f198cb21371e410",
+      "source_git_mode": "100644",
+      "bytes": 8521
+    },
+    {
+      "source_path": "skills/search-twitter/scripts/search_twitter.py",
+      "sha256": "5dc83b2f0657262f6db64bd0a4eda6c025bced09d575dfef1d3410c22ceabf78",
+      "source_git_blob_sha": "dff3e9eb25068754102bc6c53ba192e5d9b7d097",
+      "source_git_mode": "100755",
+      "bytes": 18220
+    },
+    {
+      "source_path": "skills/search-twitter/scripts/validate_skill.py",
+      "sha256": "61cb89a6252b3ad81d500e1608d25f9d2f4e40c80fec06f1dd59b61cbb0716ef",
+      "source_git_blob_sha": "9754283c645f795424d87977bcb326faa20b499b",
+      "source_git_mode": "100755",
+      "bytes": 26796
+    },
+    {
+      "source_path": "skills/search-twitter/skill-card.md",
+      "sha256": "536d3073bd0f752f140a16bc7fc80f40166bbfca680fb439a4bc0b0ae0e48f87",
+      "source_git_blob_sha": "e531c7d73ba97464a392de35ada729ab3965912b",
+      "source_git_mode": "100644",
+      "bytes": 3480
+    },
+    {
+      "source_path": "skills/search-twitter/skill-card.yaml",
+      "sha256": "8689f34c9066356b0e56ad812ea7c9af18b09237604a7ddc37fe0423bf195136",
+      "source_git_blob_sha": "69741d4e77e7e920fa0c1efcf7f329ff15fc1df6",
+      "source_git_mode": "100644",
+      "bytes": 5857
+    },
+    {
+      "source_path": "skills/search-twitter/skill.yaml",
+      "sha256": "ab90c21213d94b0fd0e62eee6015548ab4c9d003b0726a7de558c776a153df74",
+      "source_git_blob_sha": "4077ebf1cdf44c0671c1b6013369cc6c718ad921",
+      "source_git_mode": "100644",
+      "bytes": 1629
+    },
+    {
+      "source_path": "skills/search-twitter/tests/test_search_twitter.py",
+      "sha256": "1b07336dd7147b72ff5fd1567ba22ca1660aecf480d00d917b72c534e2dfc38a",
+      "source_git_blob_sha": "2f221b198466281d3a45af47b2ae8fecf72324a4",
+      "source_git_mode": "100644",
+      "bytes": 4697
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

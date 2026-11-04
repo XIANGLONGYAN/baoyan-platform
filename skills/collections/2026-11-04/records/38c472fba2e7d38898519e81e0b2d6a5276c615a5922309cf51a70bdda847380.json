@@ -1,0 +1,81 @@
+{
+  "id": "Aperivue/medsci-skills@cc462bc2069064b557c2fea12a1f83ed1fe67f66:skills/orchestrate/SKILL.md",
+  "repository": "Aperivue/medsci-skills",
+  "source_url": "https://github.com/Aperivue/medsci-skills/blob/cc462bc2069064b557c2fea12a1f83ed1fe67f66/skills/orchestrate/SKILL.md",
+  "source_path": "skills/orchestrate/SKILL.md",
+  "source_commit": "cc462bc2069064b557c2fea12a1f83ed1fe67f66",
+  "retrieved_at": "2026-11-04T16:01:49.177009+00:00",
+  "source_git_blob_sha": "1e807827400b36eefd16806905f792103018da74",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 365,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "orchestrate",
+  "description": "Use when the user describes a research goal without naming a skill, or the task spans several skills. Classifies the request, plans the order and routes to the right medsci-skills skill(s) instead of producing their output itself.",
+  "sha256": "0dbfa8b0365ccf02f61430022d0063020799ccc81d65575e148296f19c4a7484",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Aperivue/medsci-skills/cc462bc20690/skills/orchestrate/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/orchestrate/references/data_flow_contract.md",
+      "sha256": "e9417a8a6194cb887c024d09f92f8069d5c2eca99e599a3e95078d3eacc39144",
+      "source_git_blob_sha": "2f4b7f90ecd2e94791b013eb520341063bd27756",
+      "source_git_mode": "100644",
+      "bytes": 2346
+    },
+    {
+      "source_path": "skills/orchestrate/references/dialogue_nodes.md",
+      "sha256": "6a9259da0e00be5c4048c0571c2df65e851be4ca34b7aaa81605e4693042b228",
+      "source_git_blob_sha": "c64976bf01ca13321801f9cb2d33dd7c48a5da0b",
+      "source_git_mode": "100644",
+      "bytes": 11062
+    },
+    {
+      "source_path": "skills/orchestrate/references/report_template.md",
+      "sha256": "a319f7f4ee6159f5b7dd719271ce4584a74423bff5e6099701352b7a4455d6e5",
+      "source_git_blob_sha": "b54ae47dc2e83b99bcb49289567ae6a2ce2e6bce",
+      "source_git_mode": "100644",
+      "bytes": 4174
+    },
+    {
+      "source_path": "skills/orchestrate/references/report_template_ko.md",
+      "sha256": "c60f1f21138f1bf552995e26a28d0e9fe5d0dbc87e4ee546246417ba07dee568",
+      "source_git_blob_sha": "ea2949bf1aa95d59b168aeaf5d7e4096a23a7ebe",
+      "source_git_mode": "100644",
+      "bytes": 3228
+    },
+    {
+      "source_path": "skills/orchestrate/skill.yml",
+      "sha256": "f6f73324be90d8fa025192846a00ec607b33bcba9d9fdf99c726d4f5ad167b93",
+      "source_git_blob_sha": "d86cc1fa46d577b9407f0ac04677d91c53bc2000",
+      "source_git_mode": "100644",
+      "bytes": 1801
+    },
+    {
+      "source_path": "skills/orchestrate/tests/test_qc_gate_contract.py",
+      "sha256": "b4c21574cd08812fe9f2e09492fdd8b2c2aca9421106fa068f2a5ff770e52770",
+      "source_git_blob_sha": "8d9767516991b0cc11e1d9c1b9a908313e5a489c",
+      "source_git_mode": "100644",
+      "bytes": 9223
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,128 @@
+{
+  "id": "aliyun/qwen-dianjin@e109a7d2da9899de597b81bea015fbf1b056a74a:DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/SKILL.md",
+  "repository": "aliyun/qwen-dianjin",
+  "source_url": "https://github.com/aliyun/qwen-dianjin/blob/e109a7d2da9899de597b81bea015fbf1b056a74a/DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/SKILL.md",
+  "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/SKILL.md",
+  "source_commit": "e109a7d2da9899de597b81bea015fbf1b056a74a",
+  "retrieved_at": "2026-11-04T16:34:16.898329+00:00",
+  "source_git_blob_sha": "1affc86e9e7d69d28537143cd268c1bb8935fa48",
+  "source_git_mode": "100644",
+  "stars_at_collection": 636,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:材料解析"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "credit-risk-extraction",
+  "description": "历史报告信贷风险分析框架提取技能。基于企业基本情况描述和已知风险情况，输出企业标签画像与风险结构化分析两大部分，遵循GB/T 4754-2017国标行业分类标准，将抽象风险转化为数据可验证的具体规则。当用户提供企业信贷报告、风险评价文本、授信材料，或要求进行企业风险分析、生成风险提取报告时使用此技能。触发词包括:\"风险分析\"、\"风险提取\"、\"风险结构化\"、\"标签画像\"、\"信贷报告分析\"。Do NOT triggering for:贷后风险监测（请使用loan-risk-monitor）、反欺诈多模态核验（请使用vlm-verifier）、要求输出风险分级或审批意见。",
+  "sha256": "c9efa7cce718a3442daf2c83d7ccc3aac38e4197895147c1c08bf08af9ef268c",
+  "candidate_categories": [
+    "information",
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aliyun/qwen-dianjin/e109a7d2da98/DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/PROVENANCE.md",
+      "sha256": "199371fe69ba1d6f750b02d5a71e6530310c1f65691a1405bd8ddb80f9207b1f",
+      "source_git_blob_sha": "aae8e89c8dedcd49ab80899058185481a287a180",
+      "source_git_mode": "100644",
+      "bytes": 9248
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/assets/risk-extraction-report-template.md",
+      "sha256": "0178a537185cb4733860a7fe298d273283be2a954e5a7a7a230757b841933a21",
+      "source_git_blob_sha": "7333f8b2e713549fb9c31a039bf1e2e28a4b05c9",
+      "source_git_mode": "100644",
+      "bytes": 2685
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/provenance/01-framework-design/README.md",
+      "sha256": "a6eac6ec2d57b0e7fb66e92a9dfaff26c00042d048bd288ea34094a933845b91",
+      "source_git_blob_sha": "b41069b38b1850567fdbf0a45c2f824edafd2d81",
+      "source_git_mode": "100644",
+      "bytes": 1482
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/provenance/02-expert-interview/README.md",
+      "sha256": "eebf9e0b6b79c3bcb0c869a31c3673ed815214c020c3bf9683dfdc372b073132",
+      "source_git_blob_sha": "dd26cc0a328961785118f5b2c6c2b56010e3cbcc",
+      "source_git_mode": "100644",
+      "bytes": 1343
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/provenance/03-regulatory-analysis/README.md",
+      "sha256": "d07430db8a6867e31ae371bd0f0b94cd953bbcc279a0ea2751477d7b68f6646a",
+      "source_git_blob_sha": "7eec95019f2dc1ba80fcb928783d9fedb3356d88",
+      "source_git_mode": "100644",
+      "bytes": 1358
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/provenance/04-skill-synthesis/README.md",
+      "sha256": "769d023a183d0ca7638f82b161b36766d5221db86fda816e308e248fc5b2d4ba",
+      "source_git_blob_sha": "22bae9e3d4e0cab422a0d7eb2742635afbae45bb",
+      "source_git_mode": "100644",
+      "bytes": 2171
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/references/data-sources-priority.md",
+      "sha256": "b3beda976c6034f3c2f996d7a089a077dfa532e6351ac5cef24ab6d12bb8aade",
+      "source_git_blob_sha": "0303332a994de3fb2af1bfbb673f913ee8a39ffc",
+      "source_git_mode": "100644",
+      "bytes": 1484
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/references/scenario-rules.md",
+      "sha256": "274b2a79c54d92c2b798c3c2dddeaad7d0e3a267756edf553b3b1055c7bb61e5",
+      "source_git_blob_sha": "d8745844884a5aa244f6693264152d7de461449f",
+      "source_git_mode": "100644",
+      "bytes": 2172
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/references/tag-system.md",
+      "sha256": "0a92fdab95336f60051dab6caeed444733ab54f41d4a0305f05173abcbb18723",
+      "source_git_blob_sha": "ce9dfd98dbee0626bb9bfdac06c715bcf001c0f4",
+      "source_git_mode": "100644",
+      "bytes": 3452
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/scripts/requirements.txt",
+      "sha256": "2e58aaf7d837e60a7aecc7a7c5cbdc72f24052cf05783a27626fa1d518dd90f2",
+      "source_git_blob_sha": "015ab1cb21cf2de1cd0641bd16268968787cd3a4",
+      "source_git_mode": "100644",
+      "bytes": 134
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/scripts/validate_risk_extraction.py",
+      "sha256": "c32d62f4b3f25b61d3dae8a985aec09b2f0fff731e606f3bfd13e2b3ea2eb179",
+      "source_git_blob_sha": "db4403a57cddc2517db89101c84868295026a9ff",
+      "source_git_mode": "100644",
+      "bytes": 12402
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/tests/golden/standard-risk-extraction-report.md",
+      "sha256": "4f198da1305558bdc12376de78a91c0b7a0be82043837187a620175b038c3020",
+      "source_git_blob_sha": "c866bb0be70a9732cca2019e101e4e14dafafe31",
+      "source_git_mode": "100644",
+      "bytes": 5036
+    },
+    {
+      "source_path": "DianJin-SKILLS/credit-risk-manager/credit-risk-extraction/tests/test_cases.yaml",
+      "sha256": "4924020d33e8173a71d1af06cb9795d8b5dc139868889c1cff204321efd8c8d4",
+      "source_git_blob_sha": "35ca179536373bb36e1489bbaf0fb243c35a1aa4",
+      "source_git_mode": "100644",
+      "bytes": 6182
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

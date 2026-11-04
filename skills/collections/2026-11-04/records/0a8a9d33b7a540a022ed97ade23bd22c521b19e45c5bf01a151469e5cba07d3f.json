@@ -1,0 +1,1352 @@
+{
+  "id": "microsoft/hve-core@55352bb8e9f0622ff40f5c6afa80363adaf6b07f:.github/skills/experimental/mural/SKILL.md",
+  "repository": "microsoft/hve-core",
+  "source_url": "https://github.com/microsoft/hve-core/blob/55352bb8e9f0622ff40f5c6afa80363adaf6b07f/.github/skills/experimental/mural/SKILL.md",
+  "source_path": ".github/skills/experimental/mural/SKILL.md",
+  "source_commit": "55352bb8e9f0622ff40f5c6afa80363adaf6b07f",
+  "retrieved_at": "2026-11-04T15:42:53.328761+00:00",
+  "source_git_blob_sha": "69104dee4fc5d013dff5826e20f898dd2e340dc2",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1603,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:pptx"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "mural",
+  "description": "Mural workspace, room, mural, and widget workflows via the Mural REST API exposed through a Python CLI. Use when you need to read or write Mural content or automate widget creation.",
+  "sha256": "4b8b48caf5ad51d6efec0c178c5931360e20b06b1c2be674902eb279186b99d5",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/microsoft/hve-core/55352bb8e9f0/.github/skills/experimental/mural/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": ".github/skills/experimental/mural/.env.example",
+      "sha256": "284b270352cda30979c0d6b6fe8fa3dd0767341c7eaee37bd9b8ab681d19ec99",
+      "source_git_blob_sha": "302ebba9c80479974bffcde945b0aabd6d071d55",
+      "source_git_mode": "100644",
+      "bytes": 714
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/SECURITY.md",
+      "sha256": "8334ea4a31c9a22f884c444392519defeee85da5b220e6db50432add10cf8536",
+      "source_git_blob_sha": "7ccc658bde00646050f14b813393d103d9a3dd57",
+      "source_git_mode": "100644",
+      "bytes": 55414
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/assets/destinations/registry.yml",
+      "sha256": "c81e78c16237faf2e50bd8bdd113e970c7cbe5cd7e615b5b7c9b19db13e2e825",
+      "source_git_blob_sha": "1d4997e60c9a76a6211a8a3059175dde3d22f8b7",
+      "source_git_mode": "100644",
+      "bytes": 2209
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/assets/dt-sections.default.yml",
+      "sha256": "c5c2af2f3e79dfcef3b056ed91236dfdb757ff09e804f269b78abbfac5e836c4",
+      "source_git_blob_sha": "9e0d2f0f6a876fd387b3bd48e64108de5657e227",
+      "source_git_mode": "100644",
+      "bytes": 1411
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/pyproject.toml",
+      "sha256": "0489dac0918d87428516c81bdd04aa7fd40e8cbc74e8b40d08b3ed62e156f14d",
+      "source_git_blob_sha": "411b89bc5bed9b5be1f2a79138597bfb82cfdc73",
+      "source_git_mode": "100644",
+      "bytes": 1163
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/references/bootstrap.md",
+      "sha256": "21a39c51b9cc5bc57d0e7ddf7a2647610e0ba58fecb5429de02172133805da8e",
+      "source_git_blob_sha": "96812b738b249cb045bc14e38c1eaf3a70038109",
+      "source_git_mode": "100644",
+      "bytes": 4567
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/references/destinations.md",
+      "sha256": "87bc36ce1f4434166e7fab76647da05f104ea8abd69e3451e7cf65dbefd8342b",
+      "source_git_blob_sha": "d8cc96cf299e7f5d6a657192a32ba991177166c4",
+      "source_git_mode": "100644",
+      "bytes": 4942
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/references/human-record.md",
+      "sha256": "2d3b2b54ad8da47c529a4ae9f4af2bd7ae08523c36da592927660dddcd66fc2f",
+      "source_git_blob_sha": "e92de713131cd4dcc37a53953ba03883b91f8445",
+      "source_git_mode": "100644",
+      "bytes": 3919
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/references/log-hygiene.md",
+      "sha256": "84a67fbcb162c4fab45dad05277d039728cc34c7e259539ac564652c4008a4d9",
+      "source_git_blob_sha": "22d5ed06319dd49a20071d195bb3ddeceed88c9c",
+      "source_git_mode": "100644",
+      "bytes": 3989
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/references/seeding-patterns.md",
+      "sha256": "fc33aab18e34381e066c1058baba8e6d2b5ac153fd39ab8eb18614acb72b13a5",
+      "source_git_blob_sha": "28f3d2d9d5bd4d657a09126f564e261a48a4a3e0",
+      "source_git_mode": "100644",
+      "bytes": 12066
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/references/writeback-hygiene.md",
+      "sha256": "75b7be2d2d444fc07ce68b25b355e75c6f2dfbcb6e3736b409cdee4596bce112",
+      "source_git_blob_sha": "52130ba830a9fde03e94f3d410920d1776c10656",
+      "source_git_mode": "100644",
+      "bytes": 4437
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/references/writing-style.md",
+      "sha256": "32f486cc416af02c95fb1887b77474f84155aab063e9e78c7696fab054d2ed3f",
+      "source_git_blob_sha": "453c5d030388765b62f6e35ab21e38ae17d9d2d2",
+      "source_git_mode": "100644",
+      "bytes": 4674
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/__init__.py",
+      "sha256": "39237bce3b7e8cfe99ab96c93f8da8b644f9511a05a5a0d2ce455ab8ef520e13",
+      "source_git_blob_sha": "bb430d743ceb6461a8411cf4e2946b6a6c333c17",
+      "source_git_mode": "100644",
+      "bytes": 41436
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/__main__.py",
+      "sha256": "884782a0253fc5b2e7f398306d4acf89862cbc3a8c26be5dd92c6c3e9fee5838",
+      "source_git_blob_sha": "df800af356d672c51029afe2d27e138ec6fac5f7",
+      "source_git_mode": "100644",
+      "bytes": 247
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_area_helpers.py",
+      "sha256": "02274950f771c22503421fc9508c9150d77280a82c0d8a067ef48e64c0d9dd69",
+      "source_git_blob_sha": "d055aa45443c59b1adf458cb79d5214906f855ad",
+      "source_git_mode": "100644",
+      "bytes": 9645
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_backends.py",
+      "sha256": "fb1dcd98d0a0ac81258296a3656c21a2f25cea1b8a05feb2a259bc2902cbc6f3",
+      "source_git_blob_sha": "f8a16739d4af33bd967a290b6382ee03efcc98a3",
+      "source_git_mode": "100644",
+      "bytes": 11006
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_cli_auth.py",
+      "sha256": "644fe125f73fc31fa130151495b450044ab39815c3e1f62efe4fe1831dd73a03",
+      "source_git_blob_sha": "07196f92acd98436270ff72496ef65e1b6c624de",
+      "source_git_mode": "100644",
+      "bytes": 61983
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_commands.py",
+      "sha256": "a8a6747e80491fa0ed4ad6014e9897e18891288c5766e021776b59907dd3e455",
+      "source_git_blob_sha": "dd32fd486e2811ed76e7fce38c333ffd449bb244",
+      "source_git_mode": "100644",
+      "bytes": 71207
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_constants.py",
+      "sha256": "9a90e4adca18bb5c36fb60230599f4582a058c7fe0ac55e5c275ec6ba054cf16",
+      "source_git_blob_sha": "b710fc4010fd11c790488960c9fb9dd1052bf331",
+      "source_git_mode": "100644",
+      "bytes": 10467
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_credentials.py",
+      "sha256": "3d60a6ddbfe4330d8dc9b569e7e788782ebb59116a262d5b556ea1335b9894ae",
+      "source_git_blob_sha": "02aca0ea6b9bbc091125712476a95d84a71598e3",
+      "source_git_mode": "100644",
+      "bytes": 19760
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_destinations.py",
+      "sha256": "3cd392e11aa3b3ec01daeba71b56b07e537ef0c4d4b83d0364b18b66349e72e7",
+      "source_git_blob_sha": "16a7ce24efca0910b13d261afc8753786b0ca4fe",
+      "source_git_mode": "100644",
+      "bytes": 12607
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_doctor.py",
+      "sha256": "c475dca2322f06a783c2733a9ee86e49585edfd56e637011fe64b3ca929cffef",
+      "source_git_blob_sha": "31d8acaf1951b84b15e8dec7ff96842e2c5363a9",
+      "source_git_mode": "100644",
+      "bytes": 7004
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_exceptions.py",
+      "sha256": "1688cb50c543f63e8821ef31204a0edaab9fd006a0fe729f2a1f7f2bf2b9be28",
+      "source_git_blob_sha": "8fd55bc73725977369a23e37b65973c264800994",
+      "source_git_mode": "100644",
+      "bytes": 6619
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_geometry.py",
+      "sha256": "9ee4f553599126a2c72b2d73d8a4e0cfc9c512a27c586b41992e8866c746fbd0",
+      "source_git_blob_sha": "de94c6f4fc9cfc500554b4e9dbd9dd59872e550c",
+      "source_git_mode": "100644",
+      "bytes": 26697
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_layout.py",
+      "sha256": "6454d3445a1fad48466e33293add89bc73bb84d71c87b19448e816aa6f999d9e",
+      "source_git_blob_sha": "aec33b9c24bd7194d9ccfd57e33ea77cc56aca74",
+      "source_git_mode": "100644",
+      "bytes": 13898
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_oauth.py",
+      "sha256": "4d0790fd90d32352f0a7208e05fad720c69cbc829c78290bff5e1b75daf09283",
+      "source_git_blob_sha": "aa2004be990de64514ff3abc53ca2a91c828d368",
+      "source_git_mode": "100644",
+      "bytes": 24667
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_operations.py",
+      "sha256": "55d6bf9a1dc659aac4680c27554a4a175c7fa640093381082339fd67e4ad1378",
+      "source_git_blob_sha": "5a0289cf1abef46150cecf6c1428c18d989ccf16",
+      "source_git_mode": "100644",
+      "bytes": 71009
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_output.py",
+      "sha256": "4478a83467eb84ef6890b1ade2b6ef24f0dea5fbad0ec9989d9a1e9e770aad30",
+      "source_git_blob_sha": "757ef397bb14b52a4008b2bfb4bbb3477313ca98",
+      "source_git_mode": "100644",
+      "bytes": 15646
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_parser.py",
+      "sha256": "0e202fe8f6210ae0b2c978072cb4e8584938f125414cff4ea476b640881db590",
+      "source_git_blob_sha": "237de6e8757b1a7feecde7d34eddf005fbc175c8",
+      "source_git_mode": "100644",
+      "bytes": 49107
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_protocols.py",
+      "sha256": "819f843975d5d2c675c221994aa29d1eef21b8597bf4300029147bca9fe3fe2f",
+      "source_git_blob_sha": "f745bc2513c70c0ff00e79244f60760b5ad5b7da",
+      "source_git_mode": "100644",
+      "bytes": 1331
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_signals.py",
+      "sha256": "bae26583d81c4c9775fab6628a6e833f336bafd347497f6b685e49308951c582",
+      "source_git_blob_sha": "102a0d27b59983b8af50d70ec49b6c28cc748516",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_state.py",
+      "sha256": "ec39c55debc89649faaea63fc5723beac2d4267726b8530dd3bbf22d170b0792",
+      "source_git_blob_sha": "71d345cd70797af6cda84267c61f71e2bc5e389e",
+      "source_git_mode": "100644",
+      "bytes": 3733
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_tag_helpers.py",
+      "sha256": "a1ecee198e0c4127031a5ce96a3f6b22b546cc2cb5a0bc8a4cb928c8c10f21d9",
+      "source_git_blob_sha": "37bbd14ab8b6e53f819aaa17a0608037236deca6",
+      "source_git_mode": "100644",
+      "bytes": 9882
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_transport.py",
+      "sha256": "e3dc8880d50e2d0a7c7a8b15906e88cd55d6392f2aedc1eb6db7edb718c9d430",
+      "source_git_blob_sha": "2c5ac1a640fcc4e9395e1817cb5c0ca9793e2456",
+      "source_git_mode": "100644",
+      "bytes": 22536
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/scripts/mural/_validation.py",
+      "sha256": "6acd631c2c3b7435fc8546193d7f3fffbba88252230b201229e80c197fec8a31",
+      "source_git_blob_sha": "d7d6e08a5edd59a1a49f8ea9c3d8813b7fccdcca",
+      "source_git_mode": "100644",
+      "bytes": 23660
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/conftest.py",
+      "sha256": "d63fca11fe0dac44f598591943bbd4931f80c06ab30ef9e6955d2c823f2b95c9",
+      "source_git_blob_sha": "fd58537191d11bd26fa270bc408c5c1b91b3face",
+      "source_git_mode": "100644",
+      "bytes": 7240
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/README.md",
+      "sha256": "09afec90a3cbd802bd5574eb86f0c6a36b7c8f631cd82dd62b16bee02846869e",
+      "source_git_blob_sha": "6c1aa72bcea724d973a61661d13d2439ae07030c",
+      "source_git_mode": "100644",
+      "bytes": 2163
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_build_authorize_url/seed_01_typical.bin",
+      "sha256": "25e16071e0eb5b5a06dd7c8c5619fdc439b5c16958c6236c7f557e14757a5614",
+      "source_git_blob_sha": "868629c99ecbf24eeeb27fe179e7c42f072fe3ce",
+      "source_git_mode": "100644",
+      "bytes": 26
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_build_authorize_url/seed_02_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_build_authorize_url/seed_03_unicode.bin",
+      "sha256": "6220cee22e0813355a5ffb8e585e0ffce4bcb186ed996b7652aefad20a785640",
+      "source_git_blob_sha": "2756573831f6b50d21b334d69f3a3dced52a7417",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_build_authorize_url/seed_04_long.bin",
+      "sha256": "85e62acd750c4eb56b7b6a1d66dca5bfaac5f062608a1a893410d0288936c09a",
+      "source_git_blob_sha": "7759f1eb036d096353ed418d6d1efb11b8299ef9",
+      "source_git_mode": "100644",
+      "bytes": 256
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_build_authorize_url/seed_05_special.bin",
+      "sha256": "47bfd9a58f2ab26d6ee4f6677cd339eca7390dd6d10da5e64b91220fb1257ef0",
+      "source_git_blob_sha": "dd8efe3fe6ad2bb6f2f9d16d5dcf91acd93f6af6",
+      "source_git_mode": "100644",
+      "bytes": 9
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_build_authorize_url/seed_06_invalid_utf8.bin",
+      "sha256": "7260da181cc952b2a568e214a50e99a75448e8d5c5f01d46da0dae0eae99409c",
+      "source_git_blob_sha": "3b498db158844cd34da28d41a23d6efd57122fa0",
+      "source_git_mode": "100644",
+      "bytes": 3
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_error_payload/seed_01_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_error_payload/seed_02_valid_json.bin",
+      "sha256": "c106d8034a399a3c3ef0f4e2b24727911ab7b36a74b0069ce41fca72e5084dc7",
+      "source_git_blob_sha": "ae2252bfdd83aed6ae9fdb0864b64b945d252be9",
+      "source_git_mode": "100644",
+      "bytes": 46
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_error_payload/seed_03_string_message.bin",
+      "sha256": "0203f9f9448c0efd0874d9d50edae31e6902a974cc94c50cc60c5fc5eab00f99",
+      "source_git_blob_sha": "d96929714f40c0ae5e5c0cdbd19404df6c88cccd",
+      "source_git_mode": "100644",
+      "bytes": 28
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_error_payload/seed_04_nested.bin",
+      "sha256": "d3267467ea3ebce9a11622e13d12155753036ccb1111f835b96c454e7156af28",
+      "source_git_blob_sha": "73f532a9f387a22cf769e61a446289f7b95e259a",
+      "source_git_mode": "100644",
+      "bytes": 32
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_error_payload/seed_05_invalid_utf8.bin",
+      "sha256": "f81b31ef2977663fd503b3864b58652dec3da5336e921e03a393c23c3a10ce40",
+      "source_git_blob_sha": "eb4b75b598afb7d87784834f5f836f0f01030e1e",
+      "source_git_mode": "100644",
+      "bytes": 10
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_error_payload/seed_06_large.bin",
+      "sha256": "e075f2f51cad23d0537186cfcd50f911ea954f9c2e32a437f45327f1b7899bbb",
+      "source_git_blob_sha": "6d1c7e6fac93e621235c6d97eafd91efe7c3b2da",
+      "source_git_mode": "100644",
+      "bytes": 256
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_field/seed_01.bin",
+      "sha256": "5cf25b50c3b6851d7c62e9d0484b88ee80ca1b08d0f4bac4544d8c1579820b84",
+      "source_git_blob_sha": "fba46040340e3d6fc1e75d762fa94d748ad43af3",
+      "source_git_mode": "100644",
+      "bytes": 21
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_field/seed_02.bin",
+      "sha256": "f9b0078b5df596d2ea19010c001bbd009e651de2c57e8fb7e355f31eb9d3f739",
+      "source_git_blob_sha": "eba61a783dede5520e03655a7239b8c6062740a8",
+      "source_git_mode": "100644",
+      "bytes": 5
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_field/seed_03_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_field/seed_04_filled.bin",
+      "sha256": "d815dba8ba0b0806d6781197e85c11ae3d05a4cc6384001bbf7c686ac89c948a",
+      "source_git_blob_sha": "6164f48a1713de2516c19b23547ad374c6ab1bf3",
+      "source_git_mode": "100644",
+      "bytes": 64
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_field/seed_05_path.bin",
+      "sha256": "f3a9e45fa3005be19b7ea8e174db4abef93b0ea2c132bcf4fc947243279c7bc0",
+      "source_git_blob_sha": "693c8e2e2e2046d9488997f850bb7bd49b14fe23",
+      "source_git_mode": "100644",
+      "bytes": 31
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_extract_field/seed_06_binary.bin",
+      "sha256": "8c2a2c574ac471ce87590c13f0efdb42bd2cb19bb18493379d45bfcc9060b657",
+      "source_git_blob_sha": "a4c419628e2f2d1db15d3a4ded0293f032a3e23e",
+      "source_git_mode": "100644",
+      "bytes": 4
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_loopback_callback_request/valid_callback.bin",
+      "sha256": "20d7c2e657f5f54274c6bab98ca0c40ccdbe9667b022bea3ffd52c09d010955b",
+      "source_git_blob_sha": "6a9a1785080d674f6a6e0d4b12e87352bcab8bf3",
+      "source_git_mode": "100644",
+      "bytes": 87
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_json_arg/seed_01_valid.bin",
+      "sha256": "5041bf1f713df204784353e82f6a4a535931cb64f1f4b4a5aeaffcb720918b22",
+      "source_git_blob_sha": "9758f8161c9652d953d109cac63c71047844cf17",
+      "source_git_mode": "100644",
+      "bytes": 7
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_json_arg/seed_02_valid.bin",
+      "sha256": "3d3d5d505d907525c538a4131d465a62c9c86beadb85b50a2f1fee62a3b6e07f",
+      "source_git_blob_sha": "a477baa4d2572d23daa3e2b6848119de9f25f7ad",
+      "source_git_mode": "100644",
+      "bytes": 22
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_json_arg/seed_03_array.bin",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "source_git_blob_sha": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc",
+      "source_git_mode": "100644",
+      "bytes": 2
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_json_arg/seed_04_invalid.bin",
+      "sha256": "7ccfa1fbf3940e6f0c0375d87c0f9235a50514e14cb427bdfaf5077987b26ccf",
+      "source_git_blob_sha": "a696bd254eba0da1f028c4e415f97545c76c0a78",
+      "source_git_mode": "100644",
+      "bytes": 8
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_json_arg/seed_05_unclosed.bin",
+      "sha256": "99f9c196945ef9c8b6b4675ba686f89bf9e78295d2d8b6991961c8fdabc20473",
+      "source_git_blob_sha": "9cf97d35ff9012d81e17039ef11630265ea576b0",
+      "source_git_mode": "100644",
+      "bytes": 9
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_json_arg/seed_06_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_pagination_cursor/seed_01_valid.bin",
+      "sha256": "a83b33fa9d32acd14a1e7acb2831960b4d31b179e717ad389714d9e3425634e2",
+      "source_git_blob_sha": "680625d768f756ecad6de23ac0c2b37b196eaac9",
+      "source_git_mode": "100644",
+      "bytes": 15
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_pagination_cursor/seed_02_valid.bin",
+      "sha256": "5e5ca08e523041e362e51e8143af9e7aa108a7f74a2343a8cecd990b71fed49d",
+      "source_git_blob_sha": "a39d9bcd7314f64d30d668d661023754ae1671e1",
+      "source_git_mode": "100644",
+      "bytes": 18
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_pagination_cursor/seed_03_valid.bin",
+      "sha256": "e46e1b007615093f0fe4d0f37b596ea6c1ffde12714e6a18c51f406c251e0965",
+      "source_git_blob_sha": "1c7bb0f8f9581f4aa03199f7cfd627cfd022568b",
+      "source_git_mode": "100644",
+      "bytes": 20
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_pagination_cursor/seed_04_invalid.bin",
+      "sha256": "24f63d41226b359097b8282f99edc0aad59d8e7c2ccc3303a1bdc3ae493a3bbc",
+      "source_git_blob_sha": "39f97e5385c7f42a0b32a84750d4e85c25caa3df",
+      "source_git_mode": "100644",
+      "bytes": 16
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_pagination_cursor/seed_05_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_pagination_cursor/seed_06_not_json.bin",
+      "sha256": "d7e924568e9c1fcd2de171d6f7f3bad2622837a62a51340ebe76ec0e4c0d340f",
+      "source_git_blob_sha": "61ba3389569715a2b7aeb8d774d977e5e2256ff4",
+      "source_git_mode": "100644",
+      "bytes": 8
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_rate_limit_headers/seed_01_typical.bin",
+      "sha256": "4b298119e0bc7f83445cbbe2f476cac958dc887347970281197dfee75a771dc9",
+      "source_git_blob_sha": "ef126e33c9efd6fdfe790abfe4ffcbaa321ab8bc",
+      "source_git_mode": "100644",
+      "bytes": 4
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_rate_limit_headers/seed_02_zero_remaining.bin",
+      "sha256": "3f4f823782049a79c23692274f77f1c6f2e8ba4c1005f1c9e41a2e0a037d06af",
+      "source_git_blob_sha": "79db9e13ced2c743b68a5bcd04fd2cf7e5cfe97d",
+      "source_git_mode": "100644",
+      "bytes": 4
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_rate_limit_headers/seed_03_negative.bin",
+      "sha256": "82cd4fd21619c7f1e98888d72611e08ab8fd1db08fc19e2874db688c6946b477",
+      "source_git_blob_sha": "be2ba30180924b22cf6e4e5cb2f8bf4ada81d17d",
+      "source_git_mode": "100644",
+      "bytes": 6
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_rate_limit_headers/seed_04_garbage.bin",
+      "sha256": "14d98269872bc047a2c8c4e5ec53ba59c4a6474fea2d6b497ef117bf9c9a4ff5",
+      "source_git_blob_sha": "b9f8d112023bd35e5805ed5f0f92a7dfbe5d791a",
+      "source_git_mode": "100644",
+      "bytes": 11
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_rate_limit_headers/seed_05_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_token_response/seed_01_valid_json.bin",
+      "sha256": "d4f907e83030eb3c9bc19f27fb360c1abfac2d4de5e32c159926cdabaf724b10",
+      "source_git_blob_sha": "7829a0bf809e6047c977e0228430af76c0b7f05a",
+      "source_git_mode": "100644",
+      "bytes": 62
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_token_response/seed_02_invalid_json.bin",
+      "sha256": "beb5a9436bcb96f14303463692b2b7619c0a318872f93c71bcae6d947f911c7b",
+      "source_git_blob_sha": "bc9cdad88e811cf7261f2850e10af5cc14384f98",
+      "source_git_mode": "100644",
+      "bytes": 26
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_token_response/seed_03_array_payload.bin",
+      "sha256": "f6bd10506e9a4daed7c03eda2f2fde54be3bd58eee49dab471c18a888ffbdb6f",
+      "source_git_blob_sha": "fde6c1d7452d62545a6b5d4deb11e52dbaa0ac67",
+      "source_git_mode": "100644",
+      "bytes": 9
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_token_response/seed_04_html_body.bin",
+      "sha256": "ac309e3c1866bb06e36570633f73ecf851203b2512317c815e451fdbd9b0df34",
+      "source_git_blob_sha": "a5d097a62f9a17aff32a2a54ef6ce42e89f1ff43",
+      "source_git_mode": "100644",
+      "bytes": 36
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_token_response/seed_05_null_payload.bin",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "source_git_blob_sha": "ec747fa47ddb81e9bf2d282011ed32aa4c59f932",
+      "source_git_mode": "100644",
+      "bytes": 4
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_parse_token_response/seed_06_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_profile_from_credential_path/seed_01_standard.bin",
+      "sha256": "bbd0e4a19154dff37f2880b842106cd2b43047b07e4b8bedad26145cdfbadfc0",
+      "source_git_blob_sha": "0d67918248cafab8464c48ad20c2899076cb812b",
+      "source_git_mode": "100644",
+      "bytes": 15
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_profile_from_credential_path/seed_02_random.bin",
+      "sha256": "90e0964fefb75cd5b193477faca7b51a2415b633289443bf143ebebc6e49436a",
+      "source_git_blob_sha": "e728b5633c60fc05c4edacfdc189422ac19178ca",
+      "source_git_mode": "100644",
+      "bytes": 10
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_profile_from_credential_path/seed_03_no_extension.bin",
+      "sha256": "d5c3379dc4469f698c56a477358102a33c6a10a066e2c83e71eb7abae85a0daa",
+      "source_git_blob_sha": "86a9c76e2c6841406474fb5a76d765ac4c14f9de",
+      "source_git_mode": "100644",
+      "bytes": 8
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_profile_from_credential_path/seed_04_dotted.bin",
+      "sha256": "1167e0d21871203f01c64fe2af03b24a9a011e8c683edf680ec2363f48185089",
+      "source_git_blob_sha": "d5b64c3685adbbd82150b208bd1a4b0e44611c63",
+      "source_git_mode": "100644",
+      "bytes": 18
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_redact/seed_01_plain.bin",
+      "sha256": "e35edcfe130c3375846b90b6d396e4008985d115e5bc7a78db162d9781a824f0",
+      "source_git_blob_sha": "8c37ee326e091df3e16ade955e0ef38b91ce05e1",
+      "source_git_mode": "100644",
+      "bytes": 35
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_redact/seed_02_bearer.bin",
+      "sha256": "5df958b256a497f7080efaec4e2f0101d850fde0c3a2056c535b9dbdff83a16a",
+      "source_git_blob_sha": "ef62c28851276df1bd7ed094bb83fcd066f39b9a",
+      "source_git_mode": "100644",
+      "bytes": 45
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_redact/seed_03_tokens.bin",
+      "sha256": "732741b8c813adb67bca50d9bc3194f360880baf75cbca885486cf381791e2d8",
+      "source_git_blob_sha": "960d83dd08701fd287542a0d5fb886eb15c4fba7",
+      "source_git_mode": "100644",
+      "bytes": 66
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_redact/seed_04_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_redact/seed_05_pkce.bin",
+      "sha256": "70b0f38517d05c95d3ecd825ad7d894cb816aace628b4ca405e3761f64d03ce9",
+      "source_git_blob_sha": "58c1414f288c7b12286459fd9b857af2409730a6",
+      "source_git_mode": "100644",
+      "bytes": 49
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_redact/seed_06_binary.bin",
+      "sha256": "fea1bee51c6fc57510ece9309dce1737b2bd6196789ce3dbabb064fda6ceb7aa",
+      "source_git_blob_sha": "7d875c7dd9d75b681419b22b2027c4932768c6df",
+      "source_git_mode": "100644",
+      "bytes": 31
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_resolve_credential_file/seed_01_default.bin",
+      "sha256": "37a8eec1ce19687d132fe29051dca629d164e2c4958ba141d5f4133a33f0688f",
+      "source_git_blob_sha": "331d858ce9b12fa6720414196a9dd6e0b6a0faaa",
+      "source_git_mode": "100644",
+      "bytes": 7
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_resolve_credential_file/seed_02_explicit.bin",
+      "sha256": "d2c0f2f770acb0d16cd16e789955dee980a5be8684a05245a5f1c533ead769cc",
+      "source_git_blob_sha": "355e4ed8a2553ac8d6354533a49a8af364d6acf2",
+      "source_git_mode": "100644",
+      "bytes": 22
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_resolve_credential_file/seed_03_xdg.bin",
+      "sha256": "486cf33aa3fc192990dd20345cfc3e1880f44e27c7e5194238c7efe520f936eb",
+      "source_git_blob_sha": "6a89b4de0ad444f85019c07fcb99c672647e08cc",
+      "source_git_mode": "100644",
+      "bytes": 14
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_resolve_credential_file/seed_04_appdata.bin",
+      "sha256": "09d0036ebf6973300059299513ef12ba6dfcd5d379ffa3b658a9740b471d873f",
+      "source_git_blob_sha": "2889f13317e89414e1198bda6727e361d9af3701",
+      "source_git_mode": "100644",
+      "bytes": 28
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_resolve_credential_file/seed_05_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_unwrap_value_envelope/seed_01_envelope_dict.bin",
+      "sha256": "80e41753228ef942329f8ea3e9b2828b129de98a448f2ccf746ed6f1dd736e23",
+      "source_git_blob_sha": "a5329420584991aa03f6629fa5754fe7202e694a",
+      "source_git_mode": "100644",
+      "bytes": 24
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_unwrap_value_envelope/seed_02_value_string.bin",
+      "sha256": "2556bcc5a9cd628c9683c1f1f34d4a0d549fa4f7db9cd3d9ef38c3a28524ed57",
+      "source_git_blob_sha": "ca113dca101bf75df4cb0a5acb323a41614b120e",
+      "source_git_mode": "100644",
+      "bytes": 15
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_unwrap_value_envelope/seed_03_value_list.bin",
+      "sha256": "dfab932e027926ea7354051a743493506b411e8ac4102da35fc450558f5a4d2e",
+      "source_git_blob_sha": "6e3ebdcf71c52d100c62fcb8abeff86c0dc29259",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_unwrap_value_envelope/seed_04_extra_keys.bin",
+      "sha256": "2be581f7c0d4b7030111786f570ca82270400b055b17dde2fecdc70dc9338418",
+      "source_git_blob_sha": "8c933a81b16957dbab547355ce30fe2ed1a14143",
+      "source_git_mode": "100644",
+      "bytes": 17
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_unwrap_value_envelope/seed_05_passthrough_dict.bin",
+      "sha256": "68c2934e9c553fb2bcf491f4cd07154423eedea0fff56b68c8b978ab34e96057",
+      "source_git_blob_sha": "20b86ee183262b89bbbc939494de51502af23e32",
+      "source_git_mode": "100644",
+      "bytes": 16
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_unwrap_value_envelope/seed_06_scalar.bin",
+      "sha256": "da3a456ba70b340ad4038f5748ed4b17f832208abfec2d454ea1f9f4b6985ceb",
+      "source_git_blob_sha": "3c9738537e855a818c0338cac4283b98e1800f16",
+      "source_git_mode": "100644",
+      "bytes": 6
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_area_layout/seed_01_free.bin",
+      "sha256": "ad95d5fa651ba86d8923fe1238d24a4f1988a752acfe426ac72ac7c04471bc17",
+      "source_git_blob_sha": "d5ff0576ae3eb2118f1c843595a46ad35d2074c3",
+      "source_git_mode": "100644",
+      "bytes": 4
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_area_layout/seed_02_column.bin",
+      "sha256": "881d5fb60090f59aabba4f287d7596317ca7091d00c2180b6cbc8ab018b9febd",
+      "source_git_blob_sha": "954330323e76093ad10f0e08d5c8dc75b5785829",
+      "source_git_mode": "100644",
+      "bytes": 6
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_area_layout/seed_03_row.bin",
+      "sha256": "634768dae1474506e4bf7d341890542b09987d7e6aea5d446c02e37581a56954",
+      "source_git_blob_sha": "2f62b385e079aea393a495e1db7072080a5c5efb",
+      "source_git_mode": "100644",
+      "bytes": 3
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_area_layout/seed_04_invalid.bin",
+      "sha256": "0f2a693e93e2ed7008feb5b7714bbab236e3907e64188199e3be1ae367f49c40",
+      "source_git_blob_sha": "74ef37654ef8dbf4726c8945a425d00cdc8c06d8",
+      "source_git_mode": "100644",
+      "bytes": 4
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_area_layout/seed_05_uppercase.bin",
+      "sha256": "19f1fa5ec989d121d8d2714dbed4db965eaaa6eef40df756c8a2526cedcbd0a3",
+      "source_git_blob_sha": "78dd4d8af7db92bd950ad5332af4bfef22746301",
+      "source_git_mode": "100644",
+      "bytes": 4
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_area_layout/seed_06_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_asset_url/seed_01_valid.bin",
+      "sha256": "3c8ab346209983581a0fcaab3d567557fca756959950caf0d54775bf1524ddad",
+      "source_git_blob_sha": "9512e2419ba9f9b1d14ba7f31cbfa7f32d8f184a",
+      "source_git_mode": "100644",
+      "bytes": 61
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_asset_url/seed_02_valid.bin",
+      "sha256": "ed5e7e7098ed42ce5f797797564a1ebeee08740b9ee28af824c9de0e7ae21316",
+      "source_git_blob_sha": "784c239a0b29c7bc16d6be5b1be4ac9404a6f357",
+      "source_git_mode": "100644",
+      "bytes": 39
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_asset_url/seed_03_valid.bin",
+      "sha256": "4edb06bfe87b49ec5bc07d2b798e1edadf43267273ead35a978a6b76009b0034",
+      "source_git_blob_sha": "fc0cdb38d1ca9cbf92ad501a00c83d048ebf8487",
+      "source_git_mode": "100644",
+      "bytes": 43
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_asset_url/seed_04_http.bin",
+      "sha256": "ea9ac3ee152db2d63bceeec0080b6c04a2145ef090cca3c9a50d318f6acc30ec",
+      "source_git_blob_sha": "d6e3da47d6705020ef101c3d78eece98b859cb2b",
+      "source_git_mode": "100644",
+      "bytes": 43
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_asset_url/seed_05_wrong_host.bin",
+      "sha256": "41e55d75e238a3d39800faa212dbb0c605e8957f1cd19b0a2f681e1c2b19b321",
+      "source_git_blob_sha": "efe4d6b9548942757373734e32feac314c1af788",
+      "source_git_mode": "100644",
+      "bytes": 26
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_asset_url/seed_06_file.bin",
+      "sha256": "0e7a5a5c10cbe88ac2d4e8f32981f0b9271944b9db74bc7cd502b9f72c04f880",
+      "source_git_blob_sha": "9d0ebb3d084a6313fc4b4752e52200a112076b74",
+      "source_git_mode": "100644",
+      "bytes": 18
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_hyperlink/seed_01_valid_https.bin",
+      "sha256": "aafdfe6e7b3d5481cca252194f22615fabdde79d80224a729df5ebf65ffa7bea",
+      "source_git_blob_sha": "87ea9ab1bf2dbfe8ac8411a6fb12cf11b2f772de",
+      "source_git_mode": "100644",
+      "bytes": 28
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_hyperlink/seed_02_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_hyperlink/seed_03_javascript_scheme.bin",
+      "sha256": "d0ee0421cce9521da249939cc55632a0cee6ec36d5f5a1940e0c47800007a0ea",
+      "source_git_blob_sha": "fbf19391ce14a7ff089c1f978b46505ff695c6c3",
+      "source_git_mode": "100644",
+      "bytes": 19
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_hyperlink/seed_04_unicode.bin",
+      "sha256": "76227d4730f883c8349080d9de7b5413944ca2ba98cf4f4269faa5973958d922",
+      "source_git_blob_sha": "38aa51aed611ca6d5215b87e102232515d4e6ee9",
+      "source_git_mode": "100644",
+      "bytes": 37
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_hyperlink/seed_05_relative_path.bin",
+      "sha256": "71faa6ecce2c060f35ad2f8e9e67b0d6bd2f89bccf3100001c893b1efbb1e549",
+      "source_git_blob_sha": "04f4a801ffd7775ac7d5027d6d7b7dc00466c982",
+      "source_git_mode": "100644",
+      "bytes": 19
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_mural_id/seed_01_valid.bin",
+      "sha256": "a1d7779733c15c36ed8911b47b39f2e514c66d43f4429c3214d8dd2e1d569f73",
+      "source_git_blob_sha": "806d21cf4ff7c4a2c764b4283e0a57114770dad4",
+      "source_git_mode": "100644",
+      "bytes": 23
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_mural_id/seed_02_valid.bin",
+      "sha256": "43a84953747271002e749ff31ba3884a0f4390cd571769c27571c702d0412bb5",
+      "source_git_blob_sha": "6f9dcbbacf2949d13a47aa98c47ab2e7390df969",
+      "source_git_mode": "100644",
+      "bytes": 15
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_mural_id/seed_03_valid.bin",
+      "sha256": "11a8317e61b5628dbce550fe85fe3272b7d2442cbd714e115c7153cda6df1b33",
+      "source_git_blob_sha": "2d5dbc10a9135a1086424eee455f1dcde6cf8736",
+      "source_git_mode": "100644",
+      "bytes": 19
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_mural_id/seed_04_traversal.bin",
+      "sha256": "7fef78f53440346c04dac510d59620d42ec06e3441b45b527edb53a0e4624058",
+      "source_git_blob_sha": "8c8fd8cce7e5f160e154a65fc364658c5379ac9d",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_mural_id/seed_05_no_dot.bin",
+      "sha256": "effb3d9961916f229a97ac1e68503990eb76f1b971f720a5e1d57d4a1859171a",
+      "source_git_blob_sha": "1ddedd3fad6d762682d5d05ae4d61e423c5bb40f",
+      "source_git_mode": "100644",
+      "bytes": 11
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_mural_id/seed_06_null.bin",
+      "sha256": "44c416df26a651babaf89bfc61e8c0f0f7d1e5a33fa67fab4c173196eb15184a",
+      "source_git_blob_sha": "f8b73fa7732b9efaa9eb74b268161ceb37f0b840",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_profile/seed_01_minimal_valid.bin",
+      "sha256": "9a87752eaba5406a20d908a787b3c7454abfc1866326ea2dc4d92f12d6c1f0c4",
+      "source_git_blob_sha": "7e5f7f18fac07abb5466828e1439fb8aa3db70a8",
+      "source_git_mode": "100644",
+      "bytes": 11
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_profile/seed_02_bool_expires.bin",
+      "sha256": "8707b6f03809b6d4adc6ea69750bcbf21c240dbbce9c2e26dbd2ec6d573fc01c",
+      "source_git_blob_sha": "e1c5548c5a653141a94e378227661302218c6c54",
+      "source_git_mode": "100644",
+      "bytes": 11
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_profile/seed_03_string_expires.bin",
+      "sha256": "3ae9410c395657b2a324c40a147477fe6834a7bdc06a8e128250b5aed25c5626",
+      "source_git_blob_sha": "2b5379f9d90fbf11ba2c5df3d81deddecd6d7aab",
+      "source_git_mode": "100644",
+      "bytes": 11
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_profile/seed_04_missing_field.bin",
+      "sha256": "08c5d8bc3f78578bb63da74897cf38412113900e23782926734a560e39b075b4",
+      "source_git_blob_sha": "5cb8b8e7373f6d2ff468f59f74dd1de9e37a1c4e",
+      "source_git_mode": "100644",
+      "bytes": 11
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_profile/seed_05_empty_dict.bin",
+      "sha256": "fd217932912fe6a2b367ed0424348d24380274628438827774cb875662afb01a",
+      "source_git_blob_sha": "79459ae9ccea8a9b17c432257aacce96ee83bbcf",
+      "source_git_mode": "100644",
+      "bytes": 11
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_profile_name/seed_01_default.bin",
+      "sha256": "37a8eec1ce19687d132fe29051dca629d164e2c4958ba141d5f4133a33f0688f",
+      "source_git_blob_sha": "331d858ce9b12fa6720414196a9dd6e0b6a0faaa",
+      "source_git_mode": "100644",
+      "bytes": 7
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_profile_name/seed_02_complex.bin",
+      "sha256": "a2719f40b1a723009ec972c7063979fc2bdbe91db329e52321e05c9edf642f69",
+      "source_git_blob_sha": "ccb2ca14e29868762666529d869cf8c0fe9d2acd",
+      "source_git_mode": "100644",
+      "bytes": 11
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_profile_name/seed_03_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_profile_name/seed_04_traversal.bin",
+      "sha256": "7fef78f53440346c04dac510d59620d42ec06e3441b45b527edb53a0e4624058",
+      "source_git_blob_sha": "8c8fd8cce7e5f160e154a65fc364658c5379ac9d",
+      "source_git_mode": "100644",
+      "bytes": 13
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_profile_name/seed_05_long.bin",
+      "sha256": "7a538607fdaab9296995929f451565bbb8142e1844117322aafd2b3d76b01aff",
+      "source_git_blob_sha": "44834e586734f02dc8b2ad01cb131424550edd1b",
+      "source_git_mode": "100644",
+      "bytes": 42
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_redirect_uri/seed_01_valid_localhost.bin",
+      "sha256": "fc4708d5557ad43a21b52cfb68d89340b2723f96114a66dbe5796d872bfdca17",
+      "source_git_blob_sha": "c25d284be8599aca75e667b957d3471a19296197",
+      "source_git_mode": "100644",
+      "bytes": 30
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_redirect_uri/seed_02_valid_127.bin",
+      "sha256": "835ab64e249f106d52a6bc3f542a563a46bfcc416717d562342912089b2131d2",
+      "source_git_blob_sha": "0c80b5c2c6f4eea25c69dff09dcf17ddea752b53",
+      "source_git_mode": "100644",
+      "bytes": 30
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_redirect_uri/seed_03_https.bin",
+      "sha256": "a6e655b5baf2b7e72c8902bd1c42e04cd6b1c4e42d8a0ab6aaf894beee03ec82",
+      "source_git_blob_sha": "d0a4de2ee2c3e4d5b46b5d6afd0751b167d1ac8f",
+      "source_git_mode": "100644",
+      "bytes": 31
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_redirect_uri/seed_04_wrong_host.bin",
+      "sha256": "3de0accc4c5b08f2074f37ed025af9f5162e0be44bfb495348c771f5fe94d309",
+      "source_git_blob_sha": "43a7eccbd39589a0b2ff0b8686c132fe90733408",
+      "source_git_mode": "100644",
+      "bytes": 33
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_redirect_uri/seed_05_no_port.bin",
+      "sha256": "2485737d9db1d630f8b8e6c0c624e6710f96a61af2decc57131abf524d6e6fed",
+      "source_git_blob_sha": "c89bf15b3d3984b0be5b151e4fe4376ea9cd437d",
+      "source_git_mode": "100644",
+      "bytes": 25
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_redirect_uri/seed_06_query_fragment.bin",
+      "sha256": "ec2c2ff6f21c1ad94dbaac8983d67eab6507cac6df5db7d0d0c419d20e78f521",
+      "source_git_blob_sha": "cf4f46f4b8a5696895962ca125f99c701edbe80b",
+      "source_git_mode": "100644",
+      "bytes": 39
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_tag_text/seed_01_short_tag.bin",
+      "sha256": "602fae580f5863abfb31bf356decfdc73bf1224a62aacf6b4829ffa2dbe58390",
+      "source_git_blob_sha": "4d944060479dc271b99e7163c658e3254fc987b8",
+      "source_git_mode": "100644",
+      "bytes": 4
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_tag_text/seed_02_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_tag_text/seed_03_at_limit.bin",
+      "sha256": "2f521e2a7d0bd812cbc035f4ed6806eb8d851793b04ba147e8f66b72f5d1f20f",
+      "source_git_blob_sha": "2bd896003a3dd021353b59400a18a86387385c5f",
+      "source_git_mode": "100644",
+      "bytes": 25
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_tag_text/seed_04_over_limit.bin",
+      "sha256": "c0f8bd4dbc2b0c03107c1c37913f2a7501f521467f45dd0fef6958e9a4692719",
+      "source_git_blob_sha": "b7fb329529e18c5e517d83f3b0dd318ec25f8eb0",
+      "source_git_mode": "100644",
+      "bytes": 41
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_validate_tag_text/seed_05_emoji.bin",
+      "sha256": "108b8eae492dbe385c402bba9b655396f384ff4bb4fb68bd0f1e8853a0e6e90b",
+      "source_git_blob_sha": "d58b56d68212f4fbe8d1908706ec36042b575bd3",
+      "source_git_mode": "100644",
+      "bytes": 8
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_verify_pkce/seed_01_long.bin",
+      "sha256": "9ab974f87ab6ccf0ce0e5c45abda461ca33706bd017e6ff49372a98cdac5ff67",
+      "source_git_blob_sha": "768d2bdb7d57df1a6311d87155d5335bf60170ae",
+      "source_git_mode": "100644",
+      "bytes": 128
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_verify_pkce/seed_02_short.bin",
+      "sha256": "9bd65adcfeda2efbf01884e517a5f1f3a38b27bedc75fb3761b129e03bad5c14",
+      "source_git_blob_sha": "9a1ce50be15b1851f4934db729505c0417ffb370",
+      "source_git_mode": "100644",
+      "bytes": 19
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_verify_pkce/seed_03_a64.bin",
+      "sha256": "d53eda7a637c99cc7fb566d96e9fa109bf15c478410a3f5eb4d4c4e26cd081f6",
+      "source_git_blob_sha": "acdc746399905e5ea0d9d4163d2b3c4d04b05123",
+      "source_git_mode": "100644",
+      "bytes": 64
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_verify_pkce/seed_04_empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source_git_mode": "100644",
+      "bytes": 0
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_verify_pkce/seed_05_binary.bin",
+      "sha256": "8ca9f8c269c0a4b1d8bf0efc67d97df8ad5e0ea93630fd9099860d36c0fe75ea",
+      "source_git_blob_sha": "79fc2f1585d76ded57b44a614c6d0766c540b740",
+      "source_git_mode": "100644",
+      "bytes": 3
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/corpus/fuzz_verify_pkce/seed_06_null.bin",
+      "sha256": "b8095e5195596c842c8b79a97d709e5974f7c6cbce3a81029e36b6bb934ef430",
+      "source_git_blob_sha": "5f150e22929f3d3a292f6d5142ac4a7d8341c4c2",
+      "source_git_mode": "100644",
+      "bytes": 15
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/fixtures/arrows/sample.json",
+      "sha256": "8901dbdddaed0224ece4d5bc777b495e2670119affa6c3e034541da23e40fa4d",
+      "source_git_blob_sha": "a3af15b7225d470d68519ca73cd97e5a63b9fd21",
+      "source_git_mode": "100644",
+      "bytes": 1440
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/fixtures/assurance/ev06-scenarios.json",
+      "sha256": "7ad86c741de9ae6ed8bb440694d86583ef07a420a037928d1d607b835b71a96e",
+      "source_git_blob_sha": "fbbc53bb5365556f58c082f8f08ba5cafd966948",
+      "source_git_mode": "100644",
+      "bytes": 3385
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/fixtures/clusters/all_noise.json",
+      "sha256": "8b38eb17c59064b80dc9f64e41c04bf300a26eb4596e33b205873b99e20844e3",
+      "source_git_blob_sha": "d46c75f6f87230a46377206148690c690e112258",
+      "source_git_mode": "100644",
+      "bytes": 345
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/fixtures/clusters/expected/all_noise.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "source_git_blob_sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "source_git_mode": "100644",
+      "bytes": 3
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/fixtures/clusters/expected/tight_cluster.json",
+      "sha256": "589a1dcd17e372afcba5c90b73c53573b7c39cc9c746e9f128297cef0f05593f",
+      "source_git_blob_sha": "e716de2406c690b4881dcca55c4779fd2835c63f",
+      "source_git_mode": "100644",
+      "bytes": 51
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/fixtures/clusters/expected/two_clusters.json",
+      "sha256": "9ee70abcf7374dab195eb64b769a71490f355390002fd1b797d194534118ce4c",
+      "source_git_blob_sha": "f316f40351be126de7ff87892d59596e5a6a0bc5",
+      "source_git_mode": "100644",
+      "bytes": 69
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/fixtures/clusters/tight_cluster.json",
+      "sha256": "a08868a6e973dbfc6e68c0d9970b84c0c3c515927470b5038d57941c36a6728f",
+      "source_git_blob_sha": "2a4468bf911dbd8ac9568026a04460ebc46fd290",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/fixtures/clusters/two_clusters.json",
+      "sha256": "8f581d7a5b7ee97f791975ae2c98580a57460da37f18720a2c288c552326c04f",
+      "source_git_blob_sha": "86b57ac53e2cf7a94703cbaf386b092007b5c5a5",
+      "source_git_mode": "100644",
+      "bytes": 523
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/fuzz_harness.py",
+      "sha256": "3a2e3b5e2bd14e11ea0829dca1b7790b29bf1ea327c80a98d865f982172acbd1",
+      "source_git_blob_sha": "8aa5c21888e34d06154c88ecf36892dd4865ee1c",
+      "source_git_mode": "100644",
+      "bytes": 28805
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_bootstrap_config.py",
+      "sha256": "98a48ee141c36fd21c4e8a21b09fbe7272b606e195cfc092de3f20760406c09d",
+      "source_git_blob_sha": "8313e2b2a1b689e279ed5547f3f474761c06fed5",
+      "source_git_mode": "100644",
+      "bytes": 4535
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_cluster_regression.py",
+      "sha256": "c0ef0fa776ac03d227c215eefdf0540cc8be8a77c13b105244af88d6247bda5c",
+      "source_git_blob_sha": "04f4034861bc9bb640ea626f39129efff98093cf",
+      "source_git_mode": "100644",
+      "bytes": 2173
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_constants.py",
+      "sha256": "b24dd0cc30e517d560db0f54cb40e82607512534e9db811363fae65e4a335a50",
+      "source_git_blob_sha": "a86d260ef72fc4529f04dfbd25d5f2d52fa448c0",
+      "source_git_mode": "100644",
+      "bytes": 1558
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_credential_storage.py",
+      "sha256": "96f9e65795560b6a29f8a62c46eb1723a117b72a4f9f27424503b33e7cf378cd",
+      "source_git_blob_sha": "76f458851c00f0d8daf76b70e1544f059eeba438",
+      "source_git_mode": "100644",
+      "bytes": 47856
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_destinations.py",
+      "sha256": "6ea65e6d0a015f5457d3e43205ec66f2afc1465bdabb8ee2cb8cc6b3c8de225a",
+      "source_git_blob_sha": "c7b1f791ef9d065016b85574101ed10df82b7089",
+      "source_git_mode": "100644",
+      "bytes": 15328
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_doctor.py",
+      "sha256": "10fdab4374b1c40bd69dace64abf35f7b5a2704f664ffab23918476deba754fc",
+      "source_git_blob_sha": "f74bb4125155d54a326834a3450fd77122fc0333",
+      "source_git_mode": "100644",
+      "bytes": 18287
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_ev06_assurance.py",
+      "sha256": "25010c745111bc184f3251f43a1a1e23380273d8465ab287b423feb0f0ae4144",
+      "source_git_blob_sha": "85c201a1e17499827521f7315310b39e6fdeacc7",
+      "source_git_mode": "100644",
+      "bytes": 14062
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_handler_shape_parity.py",
+      "sha256": "e918c5bdfcc4e3a10838e36eb58a20deaaf51f7b4a8a4c3687c23c519e007270",
+      "source_git_blob_sha": "bd46099b7298f7585ddc432f6c8bc8bc1f9130e2",
+      "source_git_mode": "100644",
+      "bytes": 9192
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_logout_transparency.py",
+      "sha256": "a93fc5f19fc33c1d0d62301b6935279a75d9a0daa71d09265c8d68ec7db98b5e",
+      "source_git_blob_sha": "123bf3048883c7400abb4678e50dac2a04e6647a",
+      "source_git_mode": "100644",
+      "bytes": 14806
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_main_entry_point.py",
+      "sha256": "642f5ae6006697756b66525edc23e58f4a05997a54efaf7d18987c91b6d6778d",
+      "source_git_blob_sha": "ea9f7e5590fc624c38a8c03c909336accc9782ae",
+      "source_git_mode": "100644",
+      "bytes": 1578
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_mural_commands.py",
+      "sha256": "b904e9aa3541bae59192b08e7a463a6fd88a02cfdc09cfc7daa39940ec71ac62",
+      "source_git_blob_sha": "03ef42ea2aa727153033f6c2fc38e388378fab5a",
+      "source_git_mode": "100644",
+      "bytes": 110281
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_mural_helpers.py",
+      "sha256": "11af0d7823bfaa59275fca9c4ef1b0e208998025c05f306a2f899eae0d1a0a25",
+      "source_git_blob_sha": "e2a19b74a948e79bb78bc9e83d0de450b66dcee4",
+      "source_git_mode": "100644",
+      "bytes": 122428
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_mural_main.py",
+      "sha256": "ea1c137bc583fcedfaa14049c1b4c92a3120ca64534b9c96784d7dd9be643b76",
+      "source_git_blob_sha": "4acab815f475d222b9b37b8a405e046b36374dc5",
+      "source_git_mode": "100644",
+      "bytes": 6575
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_mural_oauth.py",
+      "sha256": "9e4190b7e6074e61e49d15b77928b0aa5ed7a6d729ef3d23d4907b2fb55d5ec2",
+      "source_git_blob_sha": "f6dbe0852ccc28ad994c7d814214d11595f9b7b0",
+      "source_git_mode": "100644",
+      "bytes": 31300
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_mural_transport.py",
+      "sha256": "fb236f322f2c3b46482d99bdcb867c83280f8f8d18ab10c87a03a6a3614cedc0",
+      "source_git_blob_sha": "9738ad096ac6f6ca3ed38207fd1b50ad6aab480d",
+      "source_git_mode": "100644",
+      "bytes": 36976
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_probe_client_credentials.py",
+      "sha256": "af321ae03c94718bc121d56ffaf7c019f2091ae0b52025dfcaacbc038e6ce533",
+      "source_git_blob_sha": "ad02d87cd05a4404fe754e91a239693e20cd0a23",
+      "source_git_mode": "100644",
+      "bytes": 9303
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_redaction.py",
+      "sha256": "8ea709e17005275fb7388dc3c95e5bc09e9eda9bfaa9c87c479634b6cf62e45f",
+      "source_git_blob_sha": "37fe28048946ede7f23fa55422eec84e4ba2b740",
+      "source_git_mode": "100644",
+      "bytes": 28272
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_secretstorage_crypto.py",
+      "sha256": "1197e72c4cd86b4d3cd27ef725e54f17671a7b606ed3fee1c433e7ec0d7f8947",
+      "source_git_blob_sha": "e5ea32198a44a8e57032af8387a520e4d603ea85",
+      "source_git_mode": "100644",
+      "bytes": 2966
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_skill_doc_sync.py",
+      "sha256": "535fe0f0c125fb1e61b03c61d504fc28eb6dbcaa68ae2765deb7b5295cc9a181",
+      "source_git_blob_sha": "b9fd514400a3c458a4f73d0bc5e62a4ce999f231",
+      "source_git_mode": "100644",
+      "bytes": 2092
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_spatial_commands.py",
+      "sha256": "e9116ca5896104a55aaf2b375f3ef19f4baad1601efded7a084db3ec2895c3f3",
+      "source_git_blob_sha": "3779635ff35f75a0e113bcc9d243dd1b191d98aa",
+      "source_git_mode": "100644",
+      "bytes": 26497
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_stderr_color.py",
+      "sha256": "e67be604cdf0fda634ba909f709be00f55c5f36a432365620c15fe713b2f1408",
+      "source_git_blob_sha": "f5ea293a41c21453f4d733456043d538a39cc26d",
+      "source_git_mode": "100644",
+      "bytes": 9440
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_typed_path_routing.py",
+      "sha256": "42e3a0f42c4b947f74366d4faed4f043719cdcd8d3337a041d0d7f91c87692f9",
+      "source_git_blob_sha": "6d3348ec0639ec82cb2d895aadd904fefb06cd23",
+      "source_git_mode": "100644",
+      "bytes": 11482
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_unwrap_value_envelope.py",
+      "sha256": "622dc63c41c49039596b7d336d42606f028e3e5358213238bd717e45a8af4fdb",
+      "source_git_blob_sha": "1d9bf2284b653263c8ea855eba03787b3e23d826",
+      "source_git_mode": "100644",
+      "bytes": 2979
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_validate_client_secret.py",
+      "sha256": "a07ed9ed161351f96ea8600b5e78c40b4d2a77cdecc518678b9cad403d87e4b9",
+      "source_git_blob_sha": "72706cf09466424b81030bab760038ff88ca7e6f",
+      "source_git_mode": "100644",
+      "bytes": 2501
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/tests/test_widget_create_bulk_dispatch.py",
+      "sha256": "3069abe230a36965dce4a573efb6080eaf445be6247198a2ed0fd24f04d6b07b",
+      "source_git_blob_sha": "4bc24dc42b9d3b27d34f03b65d8d10cb2751b304",
+      "source_git_mode": "100644",
+      "bytes": 12367
+    },
+    {
+      "source_path": ".github/skills/experimental/mural/uv.lock",
+      "sha256": "b6bb013e54557be5c76642a26f0df35d9806abc2dd82af7b5d47fc38bdf612eb",
+      "source_git_blob_sha": "9049d7a72e2b68e6bdf4676cd35352249b9dd473",
+      "source_git_mode": "100644",
+      "bytes": 148417
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,72 @@
+{
+  "id": "UnicomAI/wanwu@bee2737925dae3033d7ca57dfbb7ed9dff983831:configs/microservice/bff-service/configs/agent-skills/ontology/smart-search-tables/SKILL.md",
+  "repository": "UnicomAI/wanwu",
+  "source_url": "https://github.com/UnicomAI/wanwu/blob/bee2737925dae3033d7ca57dfbb7ed9dff983831/configs/microservice/bff-service/configs/agent-skills/ontology/smart-search-tables/SKILL.md",
+  "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-search-tables/SKILL.md",
+  "source_commit": "bee2737925dae3033d7ca57dfbb7ed9dff983831",
+  "retrieved_at": "2026-11-04T15:48:00.304664+00:00",
+  "source_git_blob_sha": "fa612b024352e33af7a72a8569c9b1b25ca5c46f",
+  "source_git_mode": "100755",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2384,
+  "discovery_origins": [
+    "skillsmp:initial:application_writing:个人陈述",
+    "skillsmp:initial:documents:幻灯片",
+    "skillsmp:initial:planning:申请管理",
+    "skillsmp:initial:profile:个人知识库"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "smart-search-tables",
+  "description": "找表/找数端到端编排：在元数据型知识网络下用 ontology bkn object-type query 检索表/视图实例， 再在职责型知识网络下检索相关部门职责与治理边界，最后汇总为中文结论 （候选表 + 职责要点 + 下一步）。当用户问「表在哪、哪个视图、数据资产归属、谁负责这类数据」时使用。 所有 ontology CLI 执行均委托 ontology-core 完成；本 skill 不直接执行 CLI。",
+  "sha256": "6cc828fa20ada63005f37445a7da8a8d2d671113ffebf8c5efa2380d0fe6590e",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "configs/microservice/bff-service/configs/agent-skills/ontology/ontology-core/SKILL.md",
+    "configs/microservice/bff-service/configs/agent-skills/ontology/smart-ask-data/SKILL.md",
+    "configs/microservice/bff-service/configs/agent-skills/ontology/smart-data-analysis/SKILL.md"
+  ],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/UnicomAI/wanwu/bee2737925da/configs/microservice/bff-service/configs/agent-skills/ontology/smart-search-tables/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-search-tables/config.json",
+      "sha256": "a106be14c90396d1aeaa0012c16ecd809ef46734c5c4efa3a23b05c141de7ddb",
+      "source_git_blob_sha": "d60f89c6749993de6ee92863bf81bc6d8b18eaaf",
+      "source_git_mode": "100755",
+      "bytes": 2460
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-search-tables/references/duty-search.md",
+      "sha256": "ff48ed7c21b3eecc6bb2f18d83a29504c0521cf408c1dcaa94097bdf983f905c",
+      "source_git_blob_sha": "a1500215f1ac4fe26c1e99b96052e15d185c4ce2",
+      "source_git_mode": "100755",
+      "bytes": 3889
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-search-tables/references/metadata-search.md",
+      "sha256": "0142804889107f05c9f11c3fa64371f61a19b042f51d4383a8f00924decfdce3",
+      "source_git_blob_sha": "8c73f3286eadbc5131fd3045c86a9d1f41c3e9d2",
+      "source_git_mode": "100755",
+      "bytes": 4308
+    },
+    {
+      "source_path": "configs/microservice/bff-service/configs/agent-skills/ontology/smart-search-tables/references/tool-examples.md",
+      "sha256": "cbc97b836eec0b3bbd9f7acdf9cbf27d32d7017fa9c2891580dd9005c74bf135",
+      "source_git_blob_sha": "4259b550936c823ec725c2e1e8c88789b02b504f",
+      "source_git_mode": "100755",
+      "bytes": 4170
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

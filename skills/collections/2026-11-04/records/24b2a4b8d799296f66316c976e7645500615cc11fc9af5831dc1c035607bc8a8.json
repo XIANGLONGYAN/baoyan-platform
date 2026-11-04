@@ -1,0 +1,91 @@
+{
+  "id": "Aperivue/medsci-skills@cc462bc2069064b557c2fea12a1f83ed1fe67f66:skills/replicate-study/SKILL.md",
+  "repository": "Aperivue/medsci-skills",
+  "source_url": "https://github.com/Aperivue/medsci-skills/blob/cc462bc2069064b557c2fea12a1f83ed1fe67f66/skills/replicate-study/SKILL.md",
+  "source_path": "skills/replicate-study/SKILL.md",
+  "source_commit": "cc462bc2069064b557c2fea12a1f83ed1fe67f66",
+  "retrieved_at": "2026-11-04T15:38:15.255218+00:00",
+  "source_git_blob_sha": "3239207ab5483bc5ff4d821e63fd2ba08f9f0283",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 365,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1",
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "replicate-study",
+  "description": "Use when applying a published cohort study's methodology to a different database. Extracts the design from the source paper, maps variables to the target database with a harmonization table, generates the analysis code and reports every forced deviation.",
+  "sha256": "b1f3d1b6092f9fe57da0192d6f9502fe9397b04115854208010517b0d70d8bb8",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Aperivue/medsci-skills/cc462bc20690/skills/replicate-study/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/replicate-study/references/harmonization_3country.csv",
+      "sha256": "eb14510d0c2b9a70a6684dc152bfc2e40dae16eced557f68fe10f7b84a73fc9f",
+      "source_git_blob_sha": "f72ecca2fcadcfc379aa3c8148e8d27f48ceb036",
+      "source_git_mode": "100644",
+      "bytes": 12796
+    },
+    {
+      "source_path": "skills/replicate-study/references/harmonization_knhanes_nhanes.csv",
+      "sha256": "ecc9301ee2437e29df267e9a50e87923cb7114729152843bb8f52c72d05e7952",
+      "source_git_blob_sha": "f9312012820e6f40752384b4576200792c9d419f",
+      "source_git_mode": "100644",
+      "bytes": 12013
+    },
+    {
+      "source_path": "skills/replicate-study/references/methodology_extraction_template.md",
+      "sha256": "8a7eba48826c92fe04523a2a489b272dd9a1f31ceaddb188aadc5973414e3f19",
+      "source_git_blob_sha": "77569b66f3302b1dcbebf5ca7bedb4a5504de323",
+      "source_git_mode": "100644",
+      "bytes": 3168
+    },
+    {
+      "source_path": "skills/replicate-study/skill.yml",
+      "sha256": "d7569cdfd0ca3f79fc22ddfbc9411da60722d68670793bd8ff5281ec2f2c3284",
+      "source_git_blob_sha": "79e9ae7f251e8016fc04330dd452be03a710ecb4",
+      "source_git_mode": "100644",
+      "bytes": 1409
+    },
+    {
+      "source_path": "skills/replicate-study/tests/fixtures/main_alcohol_rows/harmonization_3country.csv",
+      "sha256": "d9ffa15d14be3c30a6e55cc6af330ebe0b5fc2ca7704245e9866e02134bb66ae",
+      "source_git_blob_sha": "78c251f491098f63956cddc09affc093a299e995",
+      "source_git_mode": "100644",
+      "bytes": 516
+    },
+    {
+      "source_path": "skills/replicate-study/tests/fixtures/main_alcohol_rows/harmonization_knhanes_nhanes.csv",
+      "sha256": "fc1a02eb49dad238ab37493ecee5112827996b5d367eb6c99d0869a9ac687c89",
+      "source_git_blob_sha": "2fdd151b5112fac7345775550e43c6d9a327d719",
+      "source_git_mode": "100644",
+      "bytes": 404
+    },
+    {
+      "source_path": "skills/replicate-study/tests/test_alcohol_harmonization.py",
+      "sha256": "fbc7ff37200c767897eea86cae665ff64ac73c807057785a0cb43a87ec038e44",
+      "source_git_blob_sha": "954223e922a15e696362cf2d2a14dd6867f951af",
+      "source_git_mode": "100644",
+      "bytes": 5689
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

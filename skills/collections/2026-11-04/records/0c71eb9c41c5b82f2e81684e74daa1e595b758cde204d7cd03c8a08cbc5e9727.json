@@ -1,0 +1,129 @@
+{
+  "id": "github/awesome-copilot@7e408815ddcb64889a3683799a85399331cfd4ef:skills/dotnet-mcp-builder/SKILL.md",
+  "repository": "github/awesome-copilot",
+  "source_url": "https://github.com/github/awesome-copilot/blob/7e408815ddcb64889a3683799a85399331cfd4ef/skills/dotnet-mcp-builder/SKILL.md",
+  "source_path": "skills/dotnet-mcp-builder/SKILL.md",
+  "source_commit": "7e408815ddcb64889a3683799a85399331cfd4ef",
+  "retrieved_at": "2026-11-04T17:40:01.549381+00:00",
+  "source_git_blob_sha": "048513a35da34683604aa16aec4800541c01aa7e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 40787,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "dotnet-mcp-builder",
+  "description": "Build Model Context Protocol (MCP) servers in C#/.NET against the current ModelContextProtocol 2.x NuGet packages. Helps with cases the model gets wrong without guidance — stale versions (0.x preview or 1.x-era defaults), the v2 stateless-by-default HTTP flip, the 2026-07-28 spec deprecations (roots/sampling/logging), MCP Apps and Tasks extension packages, elicitation URL mode, per-session HTTP wiring, OAuth and reverse-proxy deploy specifics, and debugging MapMcp / STDIO / Streamable-HTTP errors. Also covers STDIO and Streamable HTTP transports (SSE is deprecated), tools, prompts, resources, completions, and a basic .NET MCP client. Trigger when the user says or implies any .NET MCP server work: ModelContextProtocol, McpServerTool, MapMcp, WithStdioServerTransport, \"MCP server in C#\", \"MCP tool in dotnet\", \"expose this as MCP\", or names a primitive (prompt/resource/elicitation/MCP App) in a .NET context. Skip for MCP work in other languages.",
+  "sha256": "7860696a124e61fc1fa6bb38f9c79f6be6eda130e245a814e41f0e7030d09619",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/github/awesome-copilot/7e408815ddcb/skills/dotnet-mcp-builder/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/client.md",
+      "sha256": "02af4e0b048266bd56f6855e0e5a86bdbcdc907da30d06cf6cd1e93735928f0a",
+      "source_git_blob_sha": "f6c8d00c3c2ce4167a4c56caec54027b34dffba8",
+      "source_git_mode": "100644",
+      "bytes": 6354
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/elicitation.md",
+      "sha256": "ab425003e17b6b2da827a8985d27c6936c1816ac1a00767803f2bb830dd47a43",
+      "source_git_blob_sha": "9c089acab81ae1a06ae7372497cd1ed45d11b793",
+      "source_git_mode": "100644",
+      "bytes": 8018
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/mcp-apps.md",
+      "sha256": "c6cc92762e3fd2f0a9c446636a05560608e69a31d0df81947c84d80ecc6f0ac4",
+      "source_git_blob_sha": "59ae6291db76ff134d095af38e4e02713f875cbe",
+      "source_git_mode": "100644",
+      "bytes": 10037
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/packages.md",
+      "sha256": "e61bc69ab8e93b998f1f0bbb8e2066dc4dcf66a42ff8a1d9a68cb3901a312925",
+      "source_git_blob_sha": "d6a9fd3cf0141b6c2c32f68bbfa1545ffe6408cd",
+      "source_git_mode": "100644",
+      "bytes": 5288
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/prompt-primitive.md",
+      "sha256": "5c69b32ec009d7910145b5c7e56b8f8ef36cb695ea85dde51defcfad2729f3f3",
+      "source_git_blob_sha": "6b6d1220429b5cdeaf1c56128e88e2c9b65e467f",
+      "source_git_mode": "100644",
+      "bytes": 5084
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/resource-primitive.md",
+      "sha256": "ce2d174129cfe5c6cbf5e4756d8ac8e95f29541f73b1e383fd3272e40d66a929",
+      "source_git_blob_sha": "8bbe810225ad7b9c4f9cc833677544bf03fbfc4e",
+      "source_git_mode": "100644",
+      "bytes": 6211
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/roots.md",
+      "sha256": "2e5c331339632987f5a315f2c74ffa6de2c483b36742a35976e09427b16486ad",
+      "source_git_blob_sha": "ed2745096280acf7d923066f3b68b842c410989c",
+      "source_git_mode": "100644",
+      "bytes": 4045
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/sampling.md",
+      "sha256": "4b16fb8dee85503ea5ef7d2f33beef6834eeeec9f81378cf3536c1c152c367e6",
+      "source_git_blob_sha": "4822833b84c66c2b4c5f0bf183590aa36af677d9",
+      "source_git_mode": "100644",
+      "bytes": 5567
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/server-features.md",
+      "sha256": "b66add3553c7ba6593c06f722c839bbf0e6f6af8b5a0160b30c9095a7d643b19",
+      "source_git_blob_sha": "63aad860a5e06b50e02c3d3d7155d95e8b62a8d0",
+      "source_git_mode": "100644",
+      "bytes": 6749
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/testing.md",
+      "sha256": "226faa2ae829942ca0ffb8a1077844fb4156b47f2e614f901dae1847e5ff4f79",
+      "source_git_blob_sha": "4f880a2973e10f10be5b38075a5a2d2a057a50b4",
+      "source_git_mode": "100644",
+      "bytes": 6233
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/tool-primitive.md",
+      "sha256": "c828858d0738b8a360c54f71bf1389f907d21fdc8531b53401da9553469f084c",
+      "source_git_blob_sha": "2da9ac842e36f556bc7caf6ab54d4f64367584fc",
+      "source_git_mode": "100644",
+      "bytes": 8604
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/transport-http.md",
+      "sha256": "ca0b7143fd7df0c3ab72567cf129eac843814917f4d6f155fc2a0eda6ce6cfce",
+      "source_git_blob_sha": "dee8761e7b8da10a7f640c0ff532e0ff09ada04b",
+      "source_git_mode": "100644",
+      "bytes": 8626
+    },
+    {
+      "source_path": "skills/dotnet-mcp-builder/references/transport-stdio.md",
+      "sha256": "82de8655504fa2c1ca939f07c736afee82c214b507666b1923f6e4610421d203",
+      "source_git_blob_sha": "d97bc905d778fa553d498f38b0bb7f55f435a216",
+      "source_git_mode": "100644",
+      "bytes": 5208
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

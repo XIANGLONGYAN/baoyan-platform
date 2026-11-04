@@ -1,0 +1,96 @@
+{
+  "id": "lovstudio/skills@4abe08f86068d13b3c7af7159565d6defaaf1fa5:skills/html2pptx/SKILL.md",
+  "repository": "lovstudio/skills",
+  "source_url": "https://github.com/lovstudio/skills/blob/4abe08f86068d13b3c7af7159565d6defaaf1fa5/skills/html2pptx/SKILL.md",
+  "source_path": "skills/html2pptx/SKILL.md",
+  "source_commit": "4abe08f86068d13b3c7af7159565d6defaaf1fa5",
+  "retrieved_at": "2026-11-04T16:29:17.774164+00:00",
+  "source_git_blob_sha": "8f7ae61c50eff9502ad95ad6c6e3a3861503ec9e",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 72,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:documents:文档处理",
+    "skills.sh:initial:mentor:advisor selection"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "lov-html2pptx",
+  "description": "Convert HTML into a high-fidelity PPTX deck using a real browser engine (Playwright/Chromium). Each `.slide` element in the HTML becomes one pptx page (rendered as a 16:9 1920×1080 retina image), so any CSS layout — flex/grid, webfonts, gradients, SVG — survives intact. Also ships a local live editor (`edit_html.py`) so the user can tweak HTML in the browser and one-click export PPTX. Trigger when the user asks to \"用 HTML 做 PPT\", \"html 转 pptx\", \"html2pptx\", \"html slides\", \"html 幻灯片\", \"把这个 html 导出成 ppt\", \"edit html and export ppt\", \"build a deck from html\", or hands you an HTML file with `.slide` sections.",
+  "sha256": "82660ad8f9c3ac310d431093e8c0c4ace969c6838c44cb9903ce38c630fe830c",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/lovstudio/skills/4abe08f86068/skills/html2pptx/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/html2pptx/.gitignore",
+      "sha256": "f7a4b128142515905b55367f6c21a3ee084b1f879f5ce4e8fb1597f77eae9872",
+      "source_git_blob_sha": "69ce30e1699dbe45131114d2499d619168058559",
+      "source_git_mode": "100644",
+      "bytes": 78
+    },
+    {
+      "source_path": "skills/html2pptx/CHANGELOG.md",
+      "sha256": "16d16af8996bc17edb7dbec7f859792b90ee95ab1f641ee2cac71593bf8d8a55",
+      "source_git_blob_sha": "093c9da69d36ee839918706223e256074a04d0cb",
+      "source_git_mode": "100644",
+      "bytes": 785
+    },
+    {
+      "source_path": "skills/html2pptx/README.md",
+      "sha256": "48f24f8066e8c9442211694981d068802c6236f5e5152c25ed4680ecae77cbd0",
+      "source_git_blob_sha": "bfdec14fdc4f59bfa2f6af72666f0c4ca388ed83",
+      "source_git_mode": "100644",
+      "bytes": 3056
+    },
+    {
+      "source_path": "skills/html2pptx/references/example.html",
+      "sha256": "6af7f263eaad90135956adb7246439c5297e147b4fdb3ba602462729453a4074",
+      "source_git_blob_sha": "5db1c717f897df37f54f0ef2f0810104c09b4325",
+      "source_git_mode": "100644",
+      "bytes": 3721
+    },
+    {
+      "source_path": "skills/html2pptx/scripts/edit_html.py",
+      "sha256": "2ba118bd52a6c450482cd802cf79d2797217867ad3ee86fa0c04683020d1047d",
+      "source_git_blob_sha": "0edcc618c6e9b8387bdf89c3074bbbb8f7b22d94",
+      "source_git_mode": "100644",
+      "bytes": 12536
+    },
+    {
+      "source_path": "skills/html2pptx/scripts/html2pptx.py",
+      "sha256": "8f20370fccfbf0a71fe744f7bd8f1c509101c924c0edaaeef9cd74639eb3fd0e",
+      "source_git_blob_sha": "13e68cf9458ccbcea9a889afc114b5f4d2057f82",
+      "source_git_mode": "100644",
+      "bytes": 8012
+    },
+    {
+      "source_path": "skills/html2pptx/skill.yaml",
+      "sha256": "cbf386562db5c0d8f46d781869656adf650e632f9b2efb8ca38c8d0392fec048",
+      "source_git_blob_sha": "972ebf0631bdffd3cc17df4b744d15506ce8df52",
+      "source_git_mode": "100644",
+      "bytes": 830
+    },
+    {
+      "source_path": "skills/html2pptx/tests/test_warm_academic_palette.py",
+      "sha256": "deef1580154f0e33ab055fa4a95af39fc3dc56fb7065323bcd01d094652f0a5e",
+      "source_git_blob_sha": "6a50737b49f00c6f246768272d8b5691427798be",
+      "source_git_mode": "100644",
+      "bytes": 1206
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

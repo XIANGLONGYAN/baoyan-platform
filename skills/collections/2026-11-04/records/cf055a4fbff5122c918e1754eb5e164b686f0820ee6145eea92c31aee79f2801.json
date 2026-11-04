@@ -1,0 +1,81 @@
+{
+  "id": "aipoch/medical-research-skills@686e09dfdb45d9fa1a08664f06bb93769b3c9d91:scientific-skills/Other/image-ocr/SKILL.md",
+  "repository": "aipoch/medical-research-skills",
+  "source_url": "https://github.com/aipoch/medical-research-skills/blob/686e09dfdb45d9fa1a08664f06bb93769b3c9d91/scientific-skills/Other/image-ocr/SKILL.md",
+  "source_path": "scientific-skills/Other/image-ocr/SKILL.md",
+  "source_commit": "686e09dfdb45d9fa1a08664f06bb93769b3c9d91",
+  "retrieved_at": "2026-11-04T16:41:39.553668+00:00",
+  "source_git_blob_sha": "2d2306947ae75c20f88236f547fb80e8e42f6a3d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2018,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:personal statement",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "scientific-skills/Other/image-ocr/image-ocr_audit_result_v2.json",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "image-ocr",
+  "description": "Extract text from images with Tesseract OCR; use it when you need to recognize text from PNG/JPEG/TIFF/BMP images, select a language model, or run OCR via natural-language requests (e.g., \"Interpret the image at C:\\path\\image.png\").",
+  "sha256": "23ef9c700d70dc76c9be95ffaac3f955ab27f454cee9b8dc7015646795f1d8ef",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/aipoch/medical-research-skills/686e09dfdb45/scientific-skills/Other/image-ocr/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scientific-skills/Other/image-ocr/artifacts/ocr_config.json",
+      "sha256": "f8988124e454979da1a572c07ce0bf782c910206e3b4c2845834dfdd8941983b",
+      "source_git_blob_sha": "a79d08735fd2b5c20d48345ab287dc04ad89638d",
+      "source_git_mode": "100644",
+      "bytes": 130
+    },
+    {
+      "source_path": "scientific-skills/Other/image-ocr/references/ocr-troubleshooting.md",
+      "sha256": "655c16284b0dbf81a58974908dcde0c182cf3dad4204bc637c307db766104043",
+      "source_git_blob_sha": "cefac8a57ec53745abd63a45d103174910204f33",
+      "source_git_mode": "100644",
+      "bytes": 586
+    },
+    {
+      "source_path": "scientific-skills/Other/image-ocr/scripts/image_ocr.py",
+      "sha256": "97d2c3418a718f76d7c2c5305fdc3d75274c679ed05a173db5ce18efd43cdcb3",
+      "source_git_blob_sha": "87cf135365368de0ed0606b57921dbe8e15d2a90",
+      "source_git_mode": "100644",
+      "bytes": 4735
+    },
+    {
+      "source_path": "scientific-skills/Other/image-ocr/scripts/ocr_config.json",
+      "sha256": "f2dc6acb5919128adf17b9c6dad16b956073d197a1312865cc6e0781218a1a45",
+      "source_git_blob_sha": "d53b57684c0b4c54efa08ed6e1212df5df3d32b7",
+      "source_git_mode": "100644",
+      "bytes": 140
+    },
+    {
+      "source_path": "scientific-skills/Other/image-ocr/scripts/validate_skill.py",
+      "sha256": "f5897e88fac149aab5cb1e6fe9703fdd69b1500eb049d7baf802c5277f3e2af8",
+      "source_git_blob_sha": "dbb47b887b23763709495904a96ed4308de2b8a4",
+      "source_git_mode": "100644",
+      "bytes": 6474
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

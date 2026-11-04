@@ -4,7 +4,10 @@
   "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/test-prep/gre-learning-planner/SKILL.md",
   "source_path": "skills/test-prep/gre-learning-planner/SKILL.md",
   "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
-  "retrieved_at": "2026-11-04T14:33:35.507736+00:00",
+  "retrieved_at": "2026-11-04T15:27:35.225390+00:00",
+  "source_git_blob_sha": "3c51e3f9666681699319f1ad5918d431e233d176",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
   "stars_at_collection": 11,
   "discovery_origins": [
     "skills.sh:initial:application_writing:research proposal",
@@ -17,9 +20,15 @@
   "automatic_execution": false,
   "status": "metadata-only",
   "missing_resources": [],
-  "prior_attempts": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T14:33:35.507736+00:00",
+      "status": "metadata-only",
+      "error": null
+    }
+  ],
   "name": "gre-learning-planner",
-  "description": "Build a personalised GRE study plan — diagnostic baseline, Verbal/Quant/Writing time allocation, weekly schedule, vocabulary pipeline, official practice-test milestones, and coordination with grad-school application deadlines. Use this skill whenever the user asks how to prepare for the GRE (\"GRE study plan\", \"8 weeks to the GRE, where do I start\", \"target 325+, currently 310\", \"how do I balance verbal and quant prep\", \"when should I take the GRE for fall applications\"), wants to know whether/when to retake, or wants their GRE prep integrated with PhD application timelines. Routes actual practice to gre-verbal-reasoning, gre-reading-comprehension, gre-quant-coach, gre-issue-essay, and gre-vocabulary-builder. For IELTS planning use ielts-learning-planner.",
+  "description": "Build a personalised GRE study plan — diagnostic baseline, Verbal/Quant/Writing time allocation, weekly schedule, vocabulary",
   "sha256": "8cf2e0ba1ce729533334f89b82d24a6cbb601450da7a7f1b7c88bde260138747",
   "candidate_categories": [
     "application_writing",
@@ -31,5 +40,9 @@
   "license": null,
   "source_license_path": null,
   "declared_skill_license": "",
-  "snapshot_limit": "license_requires_review"
+  "snapshot_limit": "license_requires_review",
+  "description_is_short_metadata_excerpt": true,
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
 }

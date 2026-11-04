@@ -1,0 +1,66 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/security/security-threat-model/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/security/security-threat-model/SKILL.md",
+  "source_path": "cli-tool/components/skills/security/security-threat-model/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T17:23:33.850664+00:00",
+  "source_git_blob_sha": "5c127f4ce648345e8ba3c003fccfa0f6259b0bb8",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "security-threat-model",
+  "description": "Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the user explicitly asks to threat model a codebase or path, enumerate threats/abuse paths, or perform AppSec threat modeling. Do not trigger for general architecture summaries, code review, or non-security design work.",
+  "sha256": "7b884137b3df35f78064bcadfa404f785f6d7f97e290b13a4f74e6bd91e8196d",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "cli-tool/components/skills/security/security-threat-model/LICENSE.txt",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/security/security-threat-model/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/security/security-threat-model/LICENSE.txt",
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "source_git_blob_sha": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+      "source_git_mode": "100644",
+      "bytes": 10776
+    },
+    {
+      "source_path": "cli-tool/components/skills/security/security-threat-model/agents/openai.yaml",
+      "sha256": "3319b59736312abceca614e341c0e59cae47263e3b58a22b2b5ddf1e5fc8c227",
+      "source_git_blob_sha": "d8b04e20a62688188f19bd396ae6b923841ddf8e",
+      "source_git_mode": "100644",
+      "bytes": 254
+    },
+    {
+      "source_path": "cli-tool/components/skills/security/security-threat-model/references/prompt-template.md",
+      "sha256": "81a59aa3fb3ac3a739d6a26ab38e4015965f215581ee54becef21a2b121ec29b",
+      "source_git_blob_sha": "b6affb0d2f873ffe398f7a8df00095dc0ff01f59",
+      "source_git_mode": "100644",
+      "bytes": 12642
+    },
+    {
+      "source_path": "cli-tool/components/skills/security/security-threat-model/references/security-controls-and-assets.md",
+      "sha256": "d536cfa9acad2523dc39134bcf33b9566c29dd9a57b407cbc9901637230c6b98",
+      "source_git_blob_sha": "63d1455aeacfc97eaca4e371040dbadfbd791635",
+      "source_git_mode": "100644",
+      "bytes": 1680
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

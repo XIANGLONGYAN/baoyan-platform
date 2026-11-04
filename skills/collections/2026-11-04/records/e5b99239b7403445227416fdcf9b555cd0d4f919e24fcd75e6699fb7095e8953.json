@@ -1,0 +1,58 @@
+{
+  "id": "ailabs-393/ai-labs-claude-skills@1a12bc7aadcc7b211f77a7455db454b77a71f827:dist/skills/nutritional-specialist/SKILL.md",
+  "repository": "ailabs-393/ai-labs-claude-skills",
+  "source_url": "https://github.com/ailabs-393/ai-labs-claude-skills/blob/1a12bc7aadcc7b211f77a7455db454b77a71f827/dist/skills/nutritional-specialist/SKILL.md",
+  "source_path": "dist/skills/nutritional-specialist/SKILL.md",
+  "source_commit": "1a12bc7aadcc7b211f77a7455db454b77a71f827",
+  "retrieved_at": "2026-11-04T15:19:31.446777+00:00",
+  "source_git_blob_sha": "bd74cdb049859c75c2af471181558a59372730ad",
+  "source_git_mode": "100644",
+  "stars_at_collection": 463,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "nutritional-specialist",
+  "description": "This skill should be used whenever users ask food-related questions, meal suggestions, nutrition advice, recipe recommendations, or dietary planning. On first use, the skill collects comprehensive user preferences (allergies, dietary restrictions, goals, likes/dislikes) and stores them in a persistent database. All subsequent food-related responses are personalized based on these stored preferences.",
+  "sha256": "101a337c8b3a01fb7745c7e55ba4b4e9c9eed82533049e8a3d262c4a3a4b20cd",
+  "candidate_categories": [
+    "application_writing",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/ailabs-393/ai-labs-claude-skills/1a12bc7aadcc/dist/skills/nutritional-specialist/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "dist/skills/nutritional-specialist/index.js",
+      "sha256": "f3a7d191bfeaf80c49c08baed8de1baaf3c2b5b6c3312c68934eeee482ad56e1",
+      "source_git_blob_sha": "86363fa20f412f47cd6776c04fddb2bc379448f7",
+      "source_git_mode": "100644",
+      "bytes": 273
+    },
+    {
+      "source_path": "dist/skills/nutritional-specialist/package.json",
+      "sha256": "52a2f73acc3e9c1f62001912b453606455d402689817bf41492c6f99d35511b2",
+      "source_git_blob_sha": "a148d3dce78990bad4b3716a65ad27adc6d2120d",
+      "source_git_mode": "100644",
+      "bytes": 234
+    },
+    {
+      "source_path": "dist/skills/nutritional-specialist/scripts/preferences_manager.py",
+      "sha256": "236905de136545a2568d6501e3ab5f2aa3c537b445e71dee3ed3931c5b5be6f6",
+      "source_git_blob_sha": "a77736bc37058e5775f23918f12b9775aadcb842",
+      "source_git_mode": "100644",
+      "bytes": 4167
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

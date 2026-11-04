@@ -1,0 +1,225 @@
+{
+  "id": "TsCarpe/claude-sdlc-skills@17dcf12985bf5306d81fb5c76f1e64e842c70526:skills/sdlc-intent/SKILL.md",
+  "repository": "TsCarpe/claude-sdlc-skills",
+  "source_url": "https://github.com/TsCarpe/claude-sdlc-skills/blob/17dcf12985bf5306d81fb5c76f1e64e842c70526/skills/sdlc-intent/SKILL.md",
+  "source_path": "skills/sdlc-intent/SKILL.md",
+  "source_commit": "17dcf12985bf5306d81fb5c76f1e64e842c70526",
+  "retrieved_at": "2026-11-04T15:42:01.191454+00:00",
+  "source_git_blob_sha": "aa42d59112198cc91796a12a59e5ab41b92c18a8",
+  "source_git_mode": "100644",
+  "stars_at_collection": 66,
+  "discovery_origins": [
+    "skills.sh:expansion-1:profile:document understanding"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "sdlc-intent",
+  "description": "Digests and health-checks product requirement documents (PRD). Stage 1 produces a structured digest (roles, concepts, feature map, flow diagrams, state machines) to build shared understanding; stage 2 audits the requirement against a seven-layer defect taxonomy (six in-document consistency layers plus an external-reference layer for missing-content defects) and produces a graded issue report plus a PM clarification checklist. Use when the user shares a requirement/PRD document (Feishu/wiki link or local file) and wants to understand it, prepare for design, or find problems before development. 触发词：需求文档、需求梳理、需求体检、需求评审、产品需求、帮我理解这个需求、PRD digest、requirement audit.",
+  "sha256": "b3bbf05dcd036ca86eb9bf61d2a9d6010e12cb1d537c78f99e7a0b5a32aa6c05",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/TsCarpe/claude-sdlc-skills/17dcf12985bf/skills/sdlc-intent/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/sdlc-intent/evals/README.md",
+      "sha256": "08b3c6844ddc4ee98268d2339ca79903a4ff96629205070e458aff6f5e59e707",
+      "source_git_blob_sha": "e766f14cd898f3c4d06df8df7c035a50862bff31",
+      "source_git_mode": "100644",
+      "bytes": 2042
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-1-full-prd.md",
+      "sha256": "d7d3280664ccf4238f7cca224ac8e78781ee3796dc29186ed7869e074465a990",
+      "source_git_blob_sha": "092db6c19b66cb5ec60301803e30b624f4d2214c",
+      "source_git_mode": "100644",
+      "bytes": 1829
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-10-constraint-hypothesis.md",
+      "sha256": "f49d7d714aa1561db5e96d8a1139860022fff2c8db085c46de730285a040d418",
+      "source_git_blob_sha": "fc8380f489bc6756240e6780a8f9acf46635e3e9",
+      "source_git_mode": "100644",
+      "bytes": 2424
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-11-choice-questions.md",
+      "sha256": "e560c0fdc728fde203e4c897700e600fe1d51ab0f06d82bcfdd817b8f4907934",
+      "source_git_blob_sha": "2c281bc1e515d3bd030f94c1f2bd68fd78cf00ba",
+      "source_git_mode": "100644",
+      "bytes": 2711
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-12-next-step-handoff.md",
+      "sha256": "a67c5dfbec9893bdd162b9b80a9394c435aae3b68e916c7ad7dd4dfd05ddd0e8",
+      "source_git_blob_sha": "3d926799923477a828a5d7f551f0dad6409a40c5",
+      "source_git_mode": "100644",
+      "bytes": 1336
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-13-section-reconciliation.md",
+      "sha256": "2c0733de93bba9c839eb56d32eb56e414def5d65c6caa38605a51837511a5595",
+      "source_git_blob_sha": "605c5f50554de54184a228ba21f0c36b3a7c13d4",
+      "source_git_mode": "100644",
+      "bytes": 1398
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-2-comment-conflict.md",
+      "sha256": "aabf3b4027c0058b65dc1f1f00b127b0ab644f22edd82f5a67ade66b62320419",
+      "source_git_blob_sha": "349c7ef411006f660bf994907084ed7e22d18986",
+      "source_git_mode": "100644",
+      "bytes": 1663
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-3-local-no-version.md",
+      "sha256": "1a596568f8a8a94da43fa4abd3d9e1858ef3d2272dee9ccfbec1bcc30349f0e5",
+      "source_git_blob_sha": "582f61a14e4a3ba1c0d777e1c5995b74a2daa5df",
+      "source_git_mode": "100644",
+      "bytes": 882
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-4-prototype-attachment-gap.md",
+      "sha256": "bc095db8f1e8819ccc47b2392b6f1089acadbbb7e404e73f5736dec00fb0148b",
+      "source_git_blob_sha": "82ab4af87eed81967ba80d307330cce7969582a1",
+      "source_git_mode": "100644",
+      "bytes": 1700
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-5-doc-pipeline.md",
+      "sha256": "2ac465b308be6e95e598c56d3eadf9ca669f41771062016483fd43f0e1831190",
+      "source_git_blob_sha": "4ebb63a32f2f68f92196225cb518923e3a5a3288",
+      "source_git_mode": "100644",
+      "bytes": 2404
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-6-missing-defects.md",
+      "sha256": "6e9087fc2f4cb2593510d2e085b40905500621a4c3ed9a72ca42ca50f691be2e",
+      "source_git_blob_sha": "3c1a2b0f1d3a674622d5a7104effd761911f6b93",
+      "source_git_mode": "100644",
+      "bytes": 2554
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-7-ref-tables.md",
+      "sha256": "88fc4d95c5686439a35e8ddca11cac94f0f6437cc026493c2b845b1a1bd3d3a0",
+      "source_git_blob_sha": "e8c22c911b049ae2950351b4b85071741b41e811",
+      "source_git_mode": "100644",
+      "bytes": 1988
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-8-perspectives.md",
+      "sha256": "1b207f4815be3e74b06937ac05d4d330497d9829dae74347704eb84b4862a920",
+      "source_git_blob_sha": "b03f182ed8b9852eae7b77c08c934d165c21fd99",
+      "source_git_mode": "100644",
+      "bytes": 3202
+    },
+    {
+      "source_path": "skills/sdlc-intent/evals/eval-9-risk-tiering.md",
+      "sha256": "a496d4e2fd68960788f3e8c7116341d232940694275f1b1aa686110416838051",
+      "source_git_blob_sha": "0fe86b2b34b08aeddc258f5acc466838e338545f",
+      "source_git_mode": "100644",
+      "bytes": 1722
+    },
+    {
+      "source_path": "skills/sdlc-intent/references/digest-template.md",
+      "sha256": "12af0a738298c05d7c5a11da4070f36e0fc8d4e1023e7d4ab3ceabb917768f4e",
+      "source_git_blob_sha": "43a40cecf279ba4296f3db30755fbc107c259925",
+      "source_git_mode": "100644",
+      "bytes": 11196
+    },
+    {
+      "source_path": "skills/sdlc-intent/references/dimensions.md",
+      "sha256": "2a2772acd562ea6ece1b83fc0fe61af37e6df2be6af268351afba817ff74c197",
+      "source_git_blob_sha": "564dc3f8010f04b63584f28b70d0b3cb08becf38",
+      "source_git_mode": "100644",
+      "bytes": 17465
+    },
+    {
+      "source_path": "skills/sdlc-intent/references/doc-pipeline.md",
+      "sha256": "efe132d0a5600203b128bcf7e2df8e4e3428c4bb0bebe25a84a33e5f08b3ee6c",
+      "source_git_blob_sha": "4838e6b3464e9203d74b2d5fa9a5907c9fc511ad",
+      "source_git_mode": "100644",
+      "bytes": 13492
+    },
+    {
+      "source_path": "skills/sdlc-intent/references/incremental-guide.md",
+      "sha256": "21475d1fb3cba64b1e2717c2e6f65f2d3ce6c3762f7ca358b0b5658504dc7647",
+      "source_git_blob_sha": "ead00ac773eee6f3e691a60812bc7d4c3349b73c",
+      "source_git_mode": "100644",
+      "bytes": 3948
+    },
+    {
+      "source_path": "skills/sdlc-intent/references/missed-patterns.md",
+      "sha256": "8e0b9a82ca5c98193adeffcb1294e3798b30ab3cf88a06f405a806328dedad80",
+      "source_git_blob_sha": "e354be992316f0d84205309cbc2ccec26739eed1",
+      "source_git_mode": "100644",
+      "bytes": 2708
+    },
+    {
+      "source_path": "skills/sdlc-intent/references/perspectives.md",
+      "sha256": "3abd484fc05d287ca99e23c375e3042153da8d57bd3909fa21bab9c0a684cafb",
+      "source_git_blob_sha": "1166d110faa337d8e11149bdca4e9c2d644318d2",
+      "source_git_mode": "100644",
+      "bytes": 3885
+    },
+    {
+      "source_path": "skills/sdlc-intent/references/ref-tables.md",
+      "sha256": "f656e33cd0772761aa1c59e2056ca075cff4a4ea1ec3789a258770a1ef51dcbf",
+      "source_git_blob_sha": "bc38c0e6f623823c068d9d7c744cdc3d9a57de2a",
+      "source_git_mode": "100644",
+      "bytes": 3882
+    },
+    {
+      "source_path": "skills/sdlc-intent/references/report-template.md",
+      "sha256": "246cf643d68a157336db613663516a34f896cd9d228a892c1a38aef8ff51419e",
+      "source_git_blob_sha": "47c8ef364c25d7f4983c44df35e6f6ec6843a468",
+      "source_git_mode": "100644",
+      "bytes": 11622
+    },
+    {
+      "source_path": "skills/sdlc-intent/references/risk-tiering.md",
+      "sha256": "3340654caa47ae357b3b27c25ab02e3c0a59f3037a70233beb00dccc4ac5aae8",
+      "source_git_blob_sha": "b47fefe11cadb82167ac0a421848895776931934",
+      "source_git_mode": "100644",
+      "bytes": 5317
+    },
+    {
+      "source_path": "skills/sdlc-intent/scripts/list_clauses.py",
+      "sha256": "59a667c0d5c19fca3642a9fa650ba805cc6b8698c7744c5a1c1f9fda2e559dc9",
+      "source_git_blob_sha": "8b06c0074b7465a68e0ec6b725e2385b81ace70e",
+      "source_git_mode": "100644",
+      "bytes": 3405
+    },
+    {
+      "source_path": "skills/sdlc-intent/scripts/parse_doc.py",
+      "sha256": "c28fbdb188c277e2c2f38a19359ed08b5c0bdb702162baa42066fb067236d735",
+      "source_git_blob_sha": "dd9b39bfe0a77bd3e9c88f57cf9b68c71235e598",
+      "source_git_mode": "100644",
+      "bytes": 61185
+    },
+    {
+      "source_path": "skills/sdlc-intent/scripts/resolve_anchors.py",
+      "sha256": "529cdd8e2bcd921b06c4e038e9ad5ae1c428d3b61df366e582e711ba87322752",
+      "source_git_blob_sha": "03d58a81a10cbdb4c6e28afaa9ac494c44d9523d",
+      "source_git_mode": "100644",
+      "bytes": 7761
+    },
+    {
+      "source_path": "skills/sdlc-intent/scripts/scan_refs.py",
+      "sha256": "160ccb8560beb3b2089b4d9dc87abb33841b99005f9667b0991430082e5430e2",
+      "source_git_blob_sha": "24b4a1c1c854d6f479ccd5b78d3b4c83e63520a5",
+      "source_git_mode": "100755",
+      "bytes": 11612
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "Pitkil/MySkills@9b42b4bc5d8df224eee816cbf08f0a606df85bab:collections/video-paper-workflow/ai-research-skills/18-multimodal/segment-anything/SKILL.md",
+  "repository": "Pitkil/MySkills",
+  "source_url": "https://github.com/Pitkil/MySkills/blob/9b42b4bc5d8df224eee816cbf08f0a606df85bab/collections/video-paper-workflow/ai-research-skills/18-multimodal/segment-anything/SKILL.md",
+  "source_path": "collections/video-paper-workflow/ai-research-skills/18-multimodal/segment-anything/SKILL.md",
+  "source_commit": "9b42b4bc5d8df224eee816cbf08f0a606df85bab",
+  "retrieved_at": "2026-11-04T17:55:57.152996+00:00",
+  "source_git_blob_sha": "47526d145b42e61b47fc2dbd17478176d98f7c78",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "github-code:initial:保研:public-only"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "collections/video-paper-workflow/ai-research-skills/18-multimodal/segment-anything/checkpoint=\"sam_vit_h_4b8939.pth\"",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "collections/video-paper-workflow/ai-research-skills/18-multimodal/segment-anything/checkpoint=\"sam_vit_b_01ec64.pth\"",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "segment-anything-model",
+  "description": "Foundation model for image segmentation with zero-shot transfer. Use when you need to segment any object in images using points, boxes, or masks as prompts, or automatically generate all object masks in an image.",
+  "sha256": "6ac5c2f96cf7d0ae5f787164678701266930129aa06cc21818f20f77dacb6a71",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "collections/video-paper-workflow/ai-research-skills/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/Pitkil/MySkills/9b42b4bc5d8d/collections/video-paper-workflow/ai-research-skills/18-multimodal/segment-anything/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/18-multimodal/segment-anything/references/advanced-usage.md",
+      "sha256": "73a46290ac6986333e5ef65b785afc7c9463d6835d8a67c5f74f418fa284fb39",
+      "source_git_blob_sha": "95d2da2d1f6393ac5ea02c165be05f78c83906c2",
+      "source_git_mode": "100644",
+      "bytes": 15803
+    },
+    {
+      "source_path": "collections/video-paper-workflow/ai-research-skills/18-multimodal/segment-anything/references/troubleshooting.md",
+      "sha256": "cbab544d97ddc3813b4f74c805086579e7bd51547ccf9830dd44fa5936b07b4e",
+      "source_git_blob_sha": "434e95bcd4c8ff50832045ebb7e7927d26903430",
+      "source_git_mode": "100644",
+      "bytes": 11914
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

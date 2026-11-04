@@ -1,0 +1,65 @@
+{
+  "id": "crazymsn/academic-skills@f9595015b7f717502cc64bf03eb44f5f14b6cd68:academic-skills/opentrons-integration/SKILL.md",
+  "repository": "crazymsn/academic-skills",
+  "source_url": "https://github.com/crazymsn/academic-skills/blob/f9595015b7f717502cc64bf03eb44f5f14b6cd68/academic-skills/opentrons-integration/SKILL.md",
+  "source_path": "academic-skills/opentrons-integration/SKILL.md",
+  "source_commit": "f9595015b7f717502cc64bf03eb44f5f14b6cd68",
+  "retrieved_at": "2026-11-04T16:06:46.495947+00:00",
+  "source_git_blob_sha": "0d614ad992bb6c8f9807f3768bec3d5a9871556b",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 23,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "academic-skills/opentrons-integration/scripts/serial_dilution_template.py",
+      "reason": "source_curl_exit_28"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "opentrons-integration",
+  "description": "Official Opentrons Protocol API for OT-2 and Flex robots. Use when writing protocols specifically for Opentrons hardware with full access to Protocol API v2 features. Best for production Opentrons protocols, official API compatibility. For multi-vendor automation or broader equipment control use pylabrobot.",
+  "sha256": "d7dd240ade9d39691b89f2f4a79c2745da03d696b1b00467bcc0dcdc4c80eed2",
+  "candidate_categories": [
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "Unknown",
+  "path": "skills/collections/2026-11-04/sources/crazymsn/academic-skills/f9595015b7f7/academic-skills/opentrons-integration/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "academic-skills/opentrons-integration/references/api_reference.md",
+      "sha256": "b4162502b68085b97c8c1bbcbeff332c95bc1bb2fd53e049a00a11cf41718d86",
+      "source_git_blob_sha": "a487e245091344da3658956099c1b008897823b8",
+      "source_git_mode": "100644",
+      "bytes": 13117
+    },
+    {
+      "source_path": "academic-skills/opentrons-integration/scripts/basic_protocol_template.py",
+      "sha256": "686fa264c76047d1ad3d0dbed7db9d78039a5ab3ae42ade5528d83dc9874f890",
+      "source_git_blob_sha": "b47a4435cec07b189f9b51ab1e17326f92070386",
+      "source_git_mode": "100644",
+      "bytes": 1537
+    },
+    {
+      "source_path": "academic-skills/opentrons-integration/scripts/pcr_setup_template.py",
+      "sha256": "fcff6cf747aaff92a16033b67e906b0a3b223b54012fe6b9424dbdb0ff74621e",
+      "source_git_blob_sha": "eb0a292884f38bca68c13285f96ba1eadac77486",
+      "source_git_mode": "100644",
+      "bytes": 4538
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

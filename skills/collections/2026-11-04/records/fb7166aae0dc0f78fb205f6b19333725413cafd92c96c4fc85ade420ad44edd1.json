@@ -1,0 +1,623 @@
+{
+  "id": "O0000-code/paper-deck-reveal@7a3e807e8e31f7f385abe9c59f8fbd19dfca93a4:SKILL.md",
+  "repository": "O0000-code/paper-deck-reveal",
+  "source_url": "https://github.com/O0000-code/paper-deck-reveal/blob/7a3e807e8e31f7f385abe9c59f8fbd19dfca93a4/SKILL.md",
+  "source_path": "SKILL.md",
+  "source_commit": "7a3e807e8e31f7f385abe9c59f8fbd19dfca93a4",
+  "retrieved_at": "2026-11-04T16:05:54.544886+00:00",
+  "source_git_blob_sha": "1269b032ac22a3b3a24397011ab427ed81451b60",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "assets/reveal/plugin/notes/speaker-view.html",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "paper-deck-reveal",
+  "description": "把一篇学术论文（尤其实证心理学）做成可放映、投影就绪的 reveal.js HTML 汇报成片，含可内嵌幻灯片的「分步交互式实验演示」、去 AI 味演讲者备注、演讲者双屏，全程离线零 CDN。当用户要把论文/文献做成组会汇报、读书会、文献精读、journal club 的幻灯/deck/演示，说「把这篇论文做成 HTML 汇报」「做个能放映的 deck」「复刻实验流程给观众看」「写这篇汇报的演讲稿」，或英文说 \"present this paper as a deck / slides for journal club / turn this paper into an interactive presentation\" 时都触发，即便只说「帮我汇报这篇论文」。判别：要内嵌活交互、离线 HTML 放映、论文级排版→本 skill；要内容密集的 .pptx 报告成片→deck-craft（同仓 pptx 轨姊妹 skill）；轻量或单文件 .pptx→pptx。不适用：单图表、营销/商业 deck。",
+  "sha256": "b7ef708064b2fdf38f9e75e1c1b76fb9ec338b678ffd60a2f86e492c7cb5029b",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE.txt",
+  "declared_skill_license": "Apache-2.0. LICENSE.txt has complete terms",
+  "path": "skills/collections/2026-11-04/sources/O0000-code/paper-deck-reveal/7a3e807e8e31/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "LICENSE.txt",
+      "sha256": "4b402ac96b9b4db88d7473910a57afe2eca5cb1552018d141c7a179f21e6b665",
+      "source_git_blob_sha": "a9a7cf351981e60fa34bdc10376f72bb502f9724",
+      "source_git_mode": "100644",
+      "bytes": 11346
+    },
+    {
+      "source_path": "assets/deck_edit_overlay.js",
+      "sha256": "974133d130bbcaf51f76bf0c40f1bf1393dd6c026766021b7db7df4c0a4beef0",
+      "source_git_blob_sha": "4976e22bd51e3c377a056c5438882427a1672bf9",
+      "source_git_mode": "100644",
+      "bytes": 71185
+    },
+    {
+      "source_path": "assets/deck_scaffold.html",
+      "sha256": "d8b9e5b4dc715bb691930984c8abb89539ae0ccadb63053b9b9acfd9191cd517",
+      "source_git_blob_sha": "d092b1ff6f653cd7ea5802c6d55e1582c495f6f2",
+      "source_git_mode": "100644",
+      "bytes": 5231
+    },
+    {
+      "source_path": "assets/fonts/Fraunces-400.woff2",
+      "sha256": "fa7949ff6b0094025a72b6cb88c6e6c914dba96d34284fb3fec9c092ebc4f311",
+      "source_git_blob_sha": "b32001f828c59bb66efbafcb4eb41d013257df0f",
+      "source_git_mode": "100644",
+      "bytes": 17980
+    },
+    {
+      "source_path": "assets/fonts/Fraunces-500.woff2",
+      "sha256": "93cb3b583effc712b0380d36212d6e3d1c94bf80660d31d0249853e557754526",
+      "source_git_blob_sha": "28d55b473adaf313ad2a199720672f29b10a53df",
+      "source_git_mode": "100644",
+      "bytes": 17980
+    },
+    {
+      "source_path": "assets/fonts/Fraunces-600.woff2",
+      "sha256": "0a53e3b0f613dc4c06b4b6b673aac53512f89731740527ac7b7cf12594255d43",
+      "source_git_blob_sha": "2046e958d936d6f231f7c7c2fccada26bac6b171",
+      "source_git_mode": "100644",
+      "bytes": 18120
+    },
+    {
+      "source_path": "assets/fonts/Fraunces-Italic-400.woff2",
+      "sha256": "1ec8b45b685dff95992e1579b4d16ac8d327ab6e5cc9bb47570b4e4733b4f003",
+      "source_git_blob_sha": "87ce8054b44a32a4a01a00a9ec5f921550632838",
+      "source_git_mode": "100644",
+      "bytes": 22844
+    },
+    {
+      "source_path": "assets/fonts/Inter-400.woff2",
+      "sha256": "2301bb030a2bcaa9c763cc4771bd717aac16709c29eaba00673fcbe7cdf99a59",
+      "source_git_blob_sha": "d228a4af2fcc51e12c8a744e6c35d2363bd4b98a",
+      "source_git_mode": "100644",
+      "bytes": 21564
+    },
+    {
+      "source_path": "assets/fonts/Inter-500.woff2",
+      "sha256": "eebf14aba456b89b7e899584e076588a92e422a45b37fb5fa36ce17519a3e8c5",
+      "source_git_blob_sha": "21db79416d8d50282a37c2a564aef73d4f80fe64",
+      "source_git_mode": "100644",
+      "bytes": 22760
+    },
+    {
+      "source_path": "assets/fonts/Inter-600.woff2",
+      "sha256": "3022fadde78fd30c384797bcef8bebc18c96083527a850f62a58d8957a8b208f",
+      "source_git_blob_sha": "da1c039b755d138290ee1291ec4c42b9f0703f1b",
+      "source_git_mode": "100644",
+      "bytes": 22820
+    },
+    {
+      "source_path": "assets/fonts/Inter-700.woff2",
+      "sha256": "7b43cb86a0e63bbb55376b4ea60d8cc9527a1421c367aa09962725e0c5140f5f",
+      "source_git_blob_sha": "775f7575e653614760dba82fd9dffaddb939770f",
+      "source_git_mode": "100644",
+      "bytes": 22904
+    },
+    {
+      "source_path": "assets/fonts/Inter-Italic-400.woff2",
+      "sha256": "7ea9d2f1274cebee837f0c6eebb426c18fbb2333a6b6da4d02ec5cf47db7fb8e",
+      "source_git_blob_sha": "9e98286ff4db8fd160712170c288138d8ada1ca4",
+      "source_git_mode": "100644",
+      "bytes": 25040
+    },
+    {
+      "source_path": "assets/fonts/LICENSE-Fraunces.txt",
+      "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+      "source_git_blob_sha": "22fa7ce5733434d0c634f6e55116f410858e938c",
+      "source_git_mode": "100644",
+      "bytes": 4391
+    },
+    {
+      "source_path": "assets/fonts/LICENSE-Inter.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "source_git_blob_sha": "9b2ca37b3ffc77391d8b2ebef4a974ef32bf46ea",
+      "source_git_mode": "100644",
+      "bytes": 4380
+    },
+    {
+      "source_path": "assets/fonts/fonts.css",
+      "sha256": "ee30503b39d1f8f1e3c1b8f4efcc47450cbf6ab45d0b0f7d45fd5a4182809a02",
+      "source_git_blob_sha": "e73948071f96f752015650a300dc30fb41bbb4a7",
+      "source_git_mode": "100644",
+      "bytes": 1885
+    },
+    {
+      "source_path": "assets/increment_points_template.md",
+      "sha256": "9b36ea1d7d0d170cc7cc5254ad9eba767b5b3a6dfb7245d1507c87c0320056c4",
+      "source_git_blob_sha": "4ee04f7b004b5e4520ae96c45eca92435bc60147",
+      "source_git_mode": "100644",
+      "bytes": 6776
+    },
+    {
+      "source_path": "assets/interactive_template/_stimuli.example.js",
+      "sha256": "20c3ee3dfa509f867421286921e7c7f143deca3f19cf90ba131f52c82da70c5d",
+      "source_git_blob_sha": "ea0abe17699476b65f284fca00e85dc6fb943207",
+      "source_git_mode": "100644",
+      "bytes": 4455
+    },
+    {
+      "source_path": "assets/interactive_template/faithful.html",
+      "sha256": "50e913c4eaec31a08e508d0a37e5c2a2b577fbaba9da480c80d019b569199876",
+      "source_git_blob_sha": "03512f2a1cee8317ecf85c7b19e266f2b7f2c0f3",
+      "source_git_mode": "100644",
+      "bytes": 29311
+    },
+    {
+      "source_path": "assets/interactive_template/faithful_choice.html",
+      "sha256": "c51e7d3654725936280e00c9f09e65475307b0b35a701b0ae27f306595fdc5aa",
+      "source_git_blob_sha": "0f64596d730871b9685255b25cc308611aae7350",
+      "source_git_mode": "100644",
+      "bytes": 19150
+    },
+    {
+      "source_path": "assets/interactive_template/iframe_nav.js",
+      "sha256": "96690c930d2bc648b7df78980db85645eef89f3649ea6c25b633e73c36dee45a",
+      "source_git_blob_sha": "e17511e0db01ae42703ce004c316ea374a7d5817",
+      "source_git_mode": "100644",
+      "bytes": 3486
+    },
+    {
+      "source_path": "assets/interactive_template/speaker_sync.js",
+      "sha256": "92bcb7e8a1a369988886dc64fee427c58a668f768020baaf1c7f58627cc23bdc",
+      "source_git_blob_sha": "73d8253685327af59dba7f4a34d84c685e9c0d80",
+      "source_git_mode": "100644",
+      "bytes": 4259
+    },
+    {
+      "source_path": "assets/md_templates/methods.md",
+      "sha256": "e1e6bb57d0b8a832cb455b7cd12ab1d4e555e27ec4bb88a41c74fcd94360fcd1",
+      "source_git_blob_sha": "8fd9bd6902affb805993e07d7025564992965b47",
+      "source_git_mode": "100644",
+      "bytes": 5626
+    },
+    {
+      "source_path": "assets/md_templates/multi_study.md",
+      "sha256": "cb56db1be77068bf447e1a12247640d90251adc4f576d5a6801669bf95ca1e12",
+      "source_git_blob_sha": "fbc2a699b87471cedc63dfc8433a0f505a12b45a",
+      "source_git_mode": "100644",
+      "bytes": 11830
+    },
+    {
+      "source_path": "assets/md_templates/position.md",
+      "sha256": "45005e8e0eaf67f52d289f5af2c232a4a9e6a2b6059ce0d75568b24d2f23ebb6",
+      "source_git_blob_sha": "1543145604c3c2da4927e6e4d93774a5dae3306e",
+      "source_git_mode": "100644",
+      "bytes": 5338
+    },
+    {
+      "source_path": "assets/md_templates/review.md",
+      "sha256": "ae9520a08f70a974db91a62218fa5d400ec3fd36eec776bf796651abcd995f94",
+      "source_git_blob_sha": "d5414211dce41e69d1ab2a89a641f34b9f368fc2",
+      "source_git_mode": "100644",
+      "bytes": 5310
+    },
+    {
+      "source_path": "assets/md_templates/single_study.md",
+      "sha256": "0e538987c43f987af2356a85be4df66948e4cadb3e8066d20086035db6dd71dc",
+      "source_git_blob_sha": "50ec717a1e47b02e9e1b71999061060b05a0e7f6",
+      "source_git_mode": "100644",
+      "bytes": 12348
+    },
+    {
+      "source_path": "assets/md_templates/theoretical.md",
+      "sha256": "61e1b162c4dc26ce87427f785258428595906acf720e4a20d98ccaa6e79ae2fe",
+      "source_git_blob_sha": "dfc43061f02710b93221d472fac7d9fa77d2ddb5",
+      "source_git_mode": "100644",
+      "bytes": 5609
+    },
+    {
+      "source_path": "assets/reveal/LICENSE",
+      "sha256": "34014800f4126ac2525e224166f099f26628612e95c41f76d70841b63138c989",
+      "source_git_blob_sha": "38ff0eb4258f99016db33f771449e453c6414979",
+      "source_git_mode": "100644",
+      "bytes": 1108
+    },
+    {
+      "source_path": "assets/reveal/dist/reset.css",
+      "sha256": "1aa8e84c9cabcbfe4d95b19879fe48b9c2c5e6d54574cbe679bc22edb9fe12b6",
+      "source_git_blob_sha": "e2385390fcfc822ff958ef79065dfc52963f646b",
+      "source_git_mode": "100644",
+      "bytes": 871
+    },
+    {
+      "source_path": "assets/reveal/dist/reveal.css",
+      "sha256": "68f915a11ebf7203c0446576b7e952ff61c5dd02134a8a226ffaf62ed42136d2",
+      "source_git_blob_sha": "3b30889928c6e4d91fdc8e53a46c82ebbdf6c701",
+      "source_git_mode": "100644",
+      "bytes": 54097
+    },
+    {
+      "source_path": "assets/reveal/dist/reveal.js",
+      "sha256": "9f81264d8b0cb17ca8a4a27d7bb5bf8be59df498b90201bc9f491071f000f769",
+      "source_git_blob_sha": "e7e0e1c504ea09b68aa15c4e73f092a2397ab51c",
+      "source_git_mode": "100644",
+      "bytes": 112128
+    },
+    {
+      "source_path": "assets/reveal/plugin/notes/notes.esm.js",
+      "sha256": "8d3b85056cf4d4aac5af1ac5b67cce3441deff5283f1be6444d2678cdc9256fb",
+      "source_git_blob_sha": "bdc33596a462daf8042fd56ccd9e84547924975e",
+      "source_git_mode": "100644",
+      "bytes": 68951
+    },
+    {
+      "source_path": "assets/reveal/plugin/notes/notes.js",
+      "sha256": "df1201d19d03241a2897d39c3d38768177df1cbd4bde06327b321cb83461ae89",
+      "source_git_blob_sha": "5ad1c09a82d61ec31fa21b852faa31fcc48fa8ed",
+      "source_git_mode": "100644",
+      "bytes": 69167
+    },
+    {
+      "source_path": "assets/reveal/plugin/notes/plugin.js",
+      "sha256": "9085e91063d1362b60dbf8cb65264f62ec3f2595cb2b4f3f6f86bb4885786945",
+      "source_git_blob_sha": "7577aebc774f296d1d0c102e60c763c4bd422918",
+      "source_git_mode": "100644",
+      "bytes": 7078
+    },
+    {
+      "source_path": "assets/reveal_focus_patch.js",
+      "sha256": "efcf8a344c0ffaac08e1ff575f09e1e32b18530fc592b2b131e3766ec8c42fa4",
+      "source_git_blob_sha": "e44a17ac30cbc3886b207a17ec292b1d23b145c5",
+      "source_git_mode": "100644",
+      "bytes": 3467
+    },
+    {
+      "source_path": "assets/section_templates.html",
+      "sha256": "ae8b8387867123b6680703da70d0828751fb760d3a6fda39b44b9829662a7709",
+      "source_git_blob_sha": "c79991c08e493fbd1a176ee228d2230772da4f19",
+      "source_git_mode": "100644",
+      "bytes": 35370
+    },
+    {
+      "source_path": "assets/theme.css",
+      "sha256": "7efab3806637b82a615ef03714f8ee56bcbe7e3da629dda9c82d520f4564b899",
+      "source_git_blob_sha": "dbb13996b6c4d28c5c17915a219194b71dbcce49",
+      "source_git_mode": "100644",
+      "bytes": 106614
+    },
+    {
+      "source_path": "assets/tokens.css",
+      "sha256": "25db842e3f8760c6faaddccf2857523020b47c833bb1727617d372de02bc1cee",
+      "source_git_blob_sha": "3dc899b68e35979bb2cd8dff00384b294a3cf7d8",
+      "source_git_mode": "100644",
+      "bytes": 4601
+    },
+    {
+      "source_path": "assets/worldviews/fonts/IBMPlexMono-400.woff2",
+      "sha256": "c36f509c0a8f9f85f29cb44bc8701d8a9e0b14c499e77a884f789ead7093a7ac",
+      "source_git_blob_sha": "52b6c7595dd5e2106676e7c52fcff18539607879",
+      "source_git_mode": "100644",
+      "bytes": 10052
+    },
+    {
+      "source_path": "assets/worldviews/fonts/IBMPlexMono-500.woff2",
+      "sha256": "a76f53ca6612e7b3828eec2311098675b7f9849ae4169a8bcef6302aec02a6c0",
+      "source_git_blob_sha": "3308bce2432c298817ed344eeac33007c83cecd0",
+      "source_git_mode": "100644",
+      "bytes": 10060
+    },
+    {
+      "source_path": "assets/worldviews/fonts/IBMPlexMono-Italic-400.woff2",
+      "sha256": "2665f5fbbb334780fa135c7f1dc6e2459061a2d6d44c32b7c1fdbc34cde65ede",
+      "source_git_blob_sha": "dfb09fbd1ca7c49d001f806776e2c2c077380690",
+      "source_git_mode": "100644",
+      "bytes": 11568
+    },
+    {
+      "source_path": "assets/worldviews/fonts/IBMPlexSans-Italic-400.woff2",
+      "sha256": "134dc0ee94e70cf5d52f608a7ac4b864c9b00bdf69779b8919712ce89da253b1",
+      "source_git_blob_sha": "9426b4b2b2c319703f9e9f80632671a674d2d415",
+      "source_git_mode": "100644",
+      "bytes": 19284
+    },
+    {
+      "source_path": "assets/worldviews/fonts/IBMPlexSans-Variable.woff2",
+      "sha256": "056e4e2459f57a0033c8c9c844ff19d6e42ac8602027803d4345823bcc939818",
+      "source_git_blob_sha": "e5ebabbddc52459948f27539fb06d60db5fc2929",
+      "source_git_mode": "100644",
+      "bytes": 40240
+    },
+    {
+      "source_path": "assets/worldviews/fonts/LICENSE-IBMPlex.txt",
+      "sha256": "a894e22ed2fd9ec9da2ee20103af8253a3cf695b7b3acce9290896dbff15e4f9",
+      "source_git_blob_sha": "32eb72e9e59bb77f329b5054d44ad31fb0f6f9b4",
+      "source_git_mode": "100644",
+      "bytes": 4899
+    },
+    {
+      "source_path": "assets/worldviews/fonts/LICENSE-Spectral.txt",
+      "sha256": "6df9374cc60c5b64f15280ff4cc43596f0dbcafb46d3bbfd48385f5f78da60f2",
+      "source_git_blob_sha": "cbc186d28aecd033ac1824ec7bb7483f1a5e74c0",
+      "source_git_mode": "100644",
+      "bytes": 4392
+    },
+    {
+      "source_path": "assets/worldviews/fonts/Spectral-300.woff2",
+      "sha256": "3a318b69ad8c6e194679e2828e6cb16ead1ae4df1f3e56c3fe96d01ab64037b9",
+      "source_git_blob_sha": "2eec980e3472e8de4572d7772de64a19693c2def",
+      "source_git_mode": "100644",
+      "bytes": 14872
+    },
+    {
+      "source_path": "assets/worldviews/fonts/Spectral-400.woff2",
+      "sha256": "bcb83e9c56d40c5111a2bdbc3d8bdabf66bd31337e968f1c223b61879b8d3cad",
+      "source_git_blob_sha": "d4ce9e98928a46eb35c2b6ff772ce0752d02958e",
+      "source_git_mode": "100644",
+      "bytes": 14028
+    },
+    {
+      "source_path": "assets/worldviews/fonts/Spectral-500.woff2",
+      "sha256": "79ce505722da87b9a2fa21a16cd0d7f426f1624fd16413e11be377bc9e922a3b",
+      "source_git_blob_sha": "c62fded750352e4f77c22f303a7663bd8145b661",
+      "source_git_mode": "100644",
+      "bytes": 15084
+    },
+    {
+      "source_path": "assets/worldviews/fonts/Spectral-600.woff2",
+      "sha256": "1fb6ca29fc243e8bfdfce12d8d6806f322bcc62d38036986812be28fb1f41f0a",
+      "source_git_blob_sha": "aa66f8f1c24282bd0612774269b63647bb2d70e0",
+      "source_git_mode": "100644",
+      "bytes": 15164
+    },
+    {
+      "source_path": "assets/worldviews/fonts/Spectral-Italic-400.woff2",
+      "sha256": "7cfafd3583aecfe216f860d7a1c5689e86f7f92681946ca582d042c1c96b37d7",
+      "source_git_blob_sha": "9ef6373e973e7adbc19ee1a8dbef96f8d6c7b92e",
+      "source_git_mode": "100644",
+      "bytes": 14988
+    },
+    {
+      "source_path": "assets/worldviews/fonts/Spectral-Italic-500.woff2",
+      "sha256": "a0533b33ddd6bedf5dd9fc6762b44cc536cff6f408a115146f5f003c2c7edd96",
+      "source_git_blob_sha": "60175ec2292a66f3057741aceeda978ff0e69cb3",
+      "source_git_mode": "100644",
+      "bytes": 16212
+    },
+    {
+      "source_path": "assets/worldviews/fonts/Spectral-Italic-600.woff2",
+      "sha256": "8d4f3594c930ffab6e0c23eb400af6ac1cee5c4e8934cb6a087cbd351b42cbbc",
+      "source_git_blob_sha": "3748d73e7c5ba19600dc2c5cb538a3b4c4cd6657",
+      "source_git_mode": "100644",
+      "bytes": 16272
+    },
+    {
+      "source_path": "assets/worldviews/w3_dossier/components.html",
+      "sha256": "ca50bff2f70d46ce7b92c53c10b4d031d63d5ffa4508951f99132f74646018a0",
+      "source_git_blob_sha": "a653cab58e181628ed70c9137ab8d6b79f67444f",
+      "source_git_mode": "100644",
+      "bytes": 27714
+    },
+    {
+      "source_path": "assets/worldviews/w3_dossier/theme-w3.css",
+      "sha256": "a899b129a29033fead83eadb1b5e8114993d31ec8d751eb2f7da4282e0b085c6",
+      "source_git_blob_sha": "d400625f4fdbbd311b30ef3d43758e00851ec847",
+      "source_git_mode": "100644",
+      "bytes": 19488
+    },
+    {
+      "source_path": "assets/worldviews/w3_dossier/tokens-w3.css",
+      "sha256": "5841b6aa83658c091a4aed488af55416656ac1d021d5d36bc73f87c382925c90",
+      "source_git_blob_sha": "d0906f8a839519acca20612d8c472fcc98d66694",
+      "source_git_mode": "100644",
+      "bytes": 9015
+    },
+    {
+      "source_path": "references/accent_presets.md",
+      "sha256": "96b0f4352a0f39b77ad886326448fd1b2ae950688fabf22c0b965ab3d343a0ac",
+      "source_git_blob_sha": "0d780ecea0e25e88cb931d24b7c2c17b9895b265",
+      "source_git_mode": "100644",
+      "bytes": 19750
+    },
+    {
+      "source_path": "references/creative_stance.md",
+      "sha256": "40c1472059892741634c7c81d08a1315be6d1fdd083186d7eec06e58f8e1b9ef",
+      "source_git_blob_sha": "3f71240ad6f69de676559004a03b566b4238ae2f",
+      "source_git_mode": "100644",
+      "bytes": 20698
+    },
+    {
+      "source_path": "references/design_spec.md",
+      "sha256": "c49b9c467376295176f446d27ad5a3199b4f75427d376756010e3b9f306da75b",
+      "source_git_blob_sha": "68a4537d714ed066d3475d4620627ebe54aa8da7",
+      "source_git_mode": "100644",
+      "bytes": 37080
+    },
+    {
+      "source_path": "references/design_system.md",
+      "sha256": "a244c0c8155976e77ff3448ba3193f4e07ed52785e511e18aff64e7a979d8653",
+      "source_git_blob_sha": "6972ee44ecd5822d8a6627338b08e2e098907d53",
+      "source_git_mode": "100644",
+      "bytes": 14333
+    },
+    {
+      "source_path": "references/interactive_components.md",
+      "sha256": "2bc7044cb06d36ae5e80dfb1cced02e6f91c2083112d5baae9cda6dd4eb7fa55",
+      "source_git_blob_sha": "e1bd0ff2e03a0318755bdb5381521032395ee7e8",
+      "source_git_mode": "100644",
+      "bytes": 36005
+    },
+    {
+      "source_path": "references/page_types_and_layout.md",
+      "sha256": "441dbd7df345bb50de3d177058939ed8aacea7b2d06a5f509f4fdd05f3cc243b",
+      "source_git_blob_sha": "955e70c5093ab658d52368ffd55e13022f770e74",
+      "source_git_mode": "100644",
+      "bytes": 18079
+    },
+    {
+      "source_path": "references/paper_correctness.md",
+      "sha256": "739a1e339c47ad4084d211280f6b60e2a8226bc7475e5cc57131ed99ddcf7cbe",
+      "source_git_blob_sha": "5276e5f15cf19a0d25deef174fc455176fe072ad",
+      "source_git_mode": "100644",
+      "bytes": 29268
+    },
+    {
+      "source_path": "references/paper_decomposition.md",
+      "sha256": "412543815a46bff35da1a971600431af2490a9687414e8b82a875595db8edadd",
+      "source_git_blob_sha": "b6a63a29dfa5c9bbc047575e7c8539894912c2ce",
+      "source_git_mode": "100644",
+      "bytes": 39913
+    },
+    {
+      "source_path": "references/pipeline.md",
+      "sha256": "0e2a3a0c0cfc68209b762da8f9cc605269807d9053e8abe1a18a131a39b47acd",
+      "source_git_blob_sha": "5e93197942581282a70e624fcd5926d5e09961e5",
+      "source_git_mode": "100644",
+      "bytes": 26617
+    },
+    {
+      "source_path": "references/render_qa.md",
+      "sha256": "03cb26c211d783de29970490c03eab439ff5aed70288d22e1548473dde0ad549",
+      "source_git_blob_sha": "4942f77aeca56207ba0676bb63dc2eb5342299f3",
+      "source_git_mode": "100644",
+      "bytes": 29824
+    },
+    {
+      "source_path": "references/reuse_spectrum.md",
+      "sha256": "9dda5fd9d0c517013f0729e4d63e9cff2f603b0467923af96861814bfba9dc44",
+      "source_git_blob_sha": "9fcc069a81b46d1e6c86807eeef80add366550e0",
+      "source_git_mode": "100644",
+      "bytes": 9711
+    },
+    {
+      "source_path": "references/science_invariants.md",
+      "sha256": "eba0386842935d0f3035ec23cf7ec69a187dea032890bc0a18e9bbf3b16063af",
+      "source_git_blob_sha": "01eb2de3cf30b2720d61acb442e70fe6a82e95fe",
+      "source_git_mode": "100644",
+      "bytes": 10273
+    },
+    {
+      "source_path": "references/self_test_two_papers.md",
+      "sha256": "5764d73eca2ea62acc29bb1e4bb2b2b878437504e53dff96d06fecd22bdba505",
+      "source_git_blob_sha": "680b6a2070276b02e8d899c1fd38952c12d24bc6",
+      "source_git_mode": "100644",
+      "bytes": 13920
+    },
+    {
+      "source_path": "references/speaker_dual_screen.md",
+      "sha256": "a142b5df897978fb92c8bdb9e5e01acf4a622ef2a23cfc5e04798a1717b50284",
+      "source_git_blob_sha": "2a2433962321bcde7867f47ba1f6e91edc1be493",
+      "source_git_mode": "100644",
+      "bytes": 11550
+    },
+    {
+      "source_path": "references/speaker_notes_method.md",
+      "sha256": "acb4b650740d01f630af8d97f043c6deff461a32ff7948b218dacefe653d6b61",
+      "source_git_blob_sha": "f8e43af06723d599359789b8bbe05425cf57493f",
+      "source_git_mode": "100644",
+      "bytes": 23023
+    },
+    {
+      "source_path": "references/worldviews/_index.md",
+      "sha256": "639094d81f541f9ac9e7a39c904cb521e5e0817c9109b328b22555378b13d5ca",
+      "source_git_blob_sha": "7e77294fb8548217036fbf3be398075a1f355b78",
+      "source_git_mode": "100644",
+      "bytes": 2091
+    },
+    {
+      "source_path": "references/worldviews/_recipe_format.md",
+      "sha256": "f5ea68766537a9fb8d5b0540bb55f44067c0deca1b107422763294ad951c376e",
+      "source_git_blob_sha": "fe1a663f3eca3b16427ff279095657ca3e9c2644",
+      "source_git_mode": "100644",
+      "bytes": 3720
+    },
+    {
+      "source_path": "references/worldviews/w3_dossier.md",
+      "sha256": "43013031b21269c63839aa543a74e9036692e33f7ab7bdaa908dc94178ed8acf",
+      "source_git_blob_sha": "205dd8b521bc9be8541ad6805ac69ea9cb0ef8ca",
+      "source_git_mode": "100644",
+      "bytes": 24377
+    },
+    {
+      "source_path": "scripts/accent_tools.py",
+      "sha256": "ae1d48beda492b433a87b3d189f9de66f8a9a0fdd6857bc07275097d0a77132b",
+      "source_git_blob_sha": "3b927996149a2aee126099b5a59800463017f81e",
+      "source_git_mode": "100644",
+      "bytes": 21546
+    },
+    {
+      "source_path": "scripts/acquire_stimuli.py",
+      "sha256": "cdd1b240f421ae2aec31b6590e926a989ab31e7100ff7a0161abeec8b6864c4f",
+      "source_git_blob_sha": "a057891a5535a711842d90a0bbed3d8d822c063c",
+      "source_git_mode": "100644",
+      "bytes": 7529
+    },
+    {
+      "source_path": "scripts/check_notes_voice.py",
+      "sha256": "7b3d3e0292049cbfc50c5ea3c376080094a44febd8e3e2f4c338d57c8c1643bd",
+      "source_git_blob_sha": "6e158324ba9566f6a49f81db14f8d82f5dbf5e48",
+      "source_git_mode": "100644",
+      "bytes": 8045
+    },
+    {
+      "source_path": "scripts/contact_sheet.py",
+      "sha256": "6acbc028ebc3eb3a74670992b21952e9619fe1baf683f3d6f719065f6640ae40",
+      "source_git_blob_sha": "42908e3bb4e72be3d9aa8ebdfc0a3fa486be28f9",
+      "source_git_mode": "100644",
+      "bytes": 4619
+    },
+    {
+      "source_path": "scripts/extract_stimuli.py",
+      "sha256": "51cb920d0407f4313189c6f4fb0b99b5c8f1731a52fc0f645fcfd9dfb6801324",
+      "source_git_blob_sha": "faf295ea30f58e767c883d13f708fef1b78bae9d",
+      "source_git_mode": "100644",
+      "bytes": 14926
+    },
+    {
+      "source_path": "scripts/inject_edit_ids.py",
+      "sha256": "0fb511b97a0002ce63f9bc61d5cecd43e8075579695b98e25060399e773c1fc8",
+      "source_git_blob_sha": "5c294cbdd2107c9c6545facc73e3ba61954a73c7",
+      "source_git_mode": "100644",
+      "bytes": 12607
+    },
+    {
+      "source_path": "scripts/render_qa.mjs",
+      "sha256": "230d81545392b8540d70d73d944d900322a94fb06092ee0a8d20e9d59960ee2f",
+      "source_git_blob_sha": "0d6c89a0c019b6ac546866e4096cd341735a855d",
+      "source_git_mode": "100644",
+      "bytes": 29537
+    },
+    {
+      "source_path": "scripts/replace_notes_from_md.py",
+      "sha256": "17dcc17f805094f4620f6f58982c1c78378533c280f4116756a68e9107001311",
+      "source_git_blob_sha": "ea5ad053b3f12b2a4a3f1285b2098cc2189655a4",
+      "source_git_mode": "100644",
+      "bytes": 14019
+    },
+    {
+      "source_path": "scripts/stat_italic_lint.py",
+      "sha256": "55b6f545375b536a3c4531e72a87a211e067a2c76dc04bc446c7efd177ceee1b",
+      "source_git_blob_sha": "f43eca38db5e4e8f4c1425eea7761aacec65a86a",
+      "source_git_mode": "100644",
+      "bytes": 9411
+    },
+    {
+      "source_path": "scripts/stitch_panels.py",
+      "sha256": "aefe7cc4f136c835d2567ed3dc2a68588cdc6fae1bd568b4418ab293ad9d80d2",
+      "source_git_blob_sha": "58a699b48d31ecbb643b7ae452cd85e038b8a05f",
+      "source_git_mode": "100644",
+      "bytes": 5301
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

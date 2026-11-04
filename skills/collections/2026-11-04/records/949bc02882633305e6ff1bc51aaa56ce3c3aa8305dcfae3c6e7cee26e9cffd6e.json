@@ -1,0 +1,90 @@
+{
+  "id": "aAAaqwq/AGI-Super-Team@efcc1a149b82534f95d170fb53464cd672150b74:skills/search-layer/SKILL.md",
+  "repository": "aAAaqwq/AGI-Super-Team",
+  "source_url": "https://github.com/aAAaqwq/AGI-Super-Team/blob/efcc1a149b82534f95d170fb53464cd672150b74/skills/search-layer/SKILL.md",
+  "source_path": "skills/search-layer/SKILL.md",
+  "source_commit": "efcc1a149b82534f95d170fb53464cd672150b74",
+  "retrieved_at": "2026-11-04T15:40:28.760090+00:00",
+  "source_git_blob_sha": "8d8720c59d1514b451a7646bfae3520a6ae956e7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 114,
+  "discovery_origins": [
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:简历解析"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/search-layer/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    },
+    {
+      "path": "skills/search-layer/url",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "search-layer",
+  "description": "四源同级：Brave (`web_search`) + Exa + Tavily + Grok。按意图自动选策略、调权重、做合成。",
+  "sha256": "33e99154bba8b261895321561db623500218d80553c02d631620a426b6857415",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/aAAaqwq/AGI-Super-Team/efcc1a149b82/skills/search-layer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/search-layer/references/authority-domains.json",
+      "sha256": "d95fb14d3244d10894479f59a734904c9de7b760102a99d24597cf952cb1f517",
+      "source_git_blob_sha": "5ec84979f94d60e3dcdf42eef7570c3b9bdf30cc",
+      "source_git_mode": "100644",
+      "bytes": 2681
+    },
+    {
+      "source_path": "skills/search-layer/references/intent-guide.md",
+      "sha256": "066b3fd5e1767d06c99d54440e64494a391ac76cb0119f76493c294020ac682b",
+      "source_git_blob_sha": "efcbbdc2b2a5ba19939e29ea3ea043e4eb199168",
+      "source_git_mode": "100644",
+      "bytes": 4905
+    },
+    {
+      "source_path": "skills/search-layer/scripts/chain_tracker.py",
+      "sha256": "3b69b731e46c1978bff3fab2f05d63928d0c910595352986fa3d2af85c40fb80",
+      "source_git_blob_sha": "f534a7bcdab7e58fb6d5335c2401bf727a469b2b",
+      "source_git_mode": "100644",
+      "bytes": 7140
+    },
+    {
+      "source_path": "skills/search-layer/scripts/fetch_thread.py",
+      "sha256": "671bf79efd0450a43553d74fb8f6c90b8db34d12d540a77634ede27d727b9b3c",
+      "source_git_blob_sha": "c1f1efa492bd31dd1f8e05ed22d529054688c6e6",
+      "source_git_mode": "100644",
+      "bytes": 35914
+    },
+    {
+      "source_path": "skills/search-layer/scripts/relevance_gate.py",
+      "sha256": "249a3aa8137646b478ca8936e51f1ad007320b6ff768b074ccd5474cec103434",
+      "source_git_blob_sha": "2a59d5ebc3c268f4f4d0ffe4dc309be4ae1e292a",
+      "source_git_mode": "100644",
+      "bytes": 8809
+    },
+    {
+      "source_path": "skills/search-layer/scripts/search.py",
+      "sha256": "96da9e677d18e4f712d791ab8e5ccea29b4cd7b4a459d402d7aea71bd32b4ffd",
+      "source_git_blob_sha": "034cc3ec0a7833ebe72a9518b041bdf109890f2d",
+      "source_git_mode": "100644",
+      "bytes": 32115
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

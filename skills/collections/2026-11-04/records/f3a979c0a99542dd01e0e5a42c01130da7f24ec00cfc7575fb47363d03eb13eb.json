@@ -1,0 +1,53 @@
+{
+  "id": "oaustegard/claude-skills@4884ed18fd6fdea32a1805c42ef7b0619d133634:fetching-blocked-urls/SKILL.md",
+  "repository": "oaustegard/claude-skills",
+  "source_url": "https://github.com/oaustegard/claude-skills/blob/4884ed18fd6fdea32a1805c42ef7b0619d133634/fetching-blocked-urls/SKILL.md",
+  "source_path": "fetching-blocked-urls/SKILL.md",
+  "source_commit": "4884ed18fd6fdea32a1805c42ef7b0619d133634",
+  "retrieved_at": "2026-11-04T16:20:45.411464+00:00",
+  "source_git_blob_sha": "c33ca29ff236ed2d6ed22939dc41374b701101ca",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 158,
+  "discovery_origins": [
+    "github-code:direct-code-expansion:research:\"literature review\" filename:SKILL.md:page1"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "fetching-blocked-urls",
+  "description": "Retrieve clean markdown from URLs when web_fetch fails. Converts pages via Jina AI reader service with automatic retry. Use when web_fetch or curl returns 403, blocked, paywall, timeout, JavaScript-rendering errors, or empty content or user explicitly suggests using jina.",
+  "sha256": "5ac330ff442bfc61c44fc7e53d82073184be35fe5ed215e0b17242357147d0b3",
+  "candidate_categories": [
+    "information",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/oaustegard/claude-skills/4884ed18fd6f/fetching-blocked-urls/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "fetching-blocked-urls/CHANGELOG.md",
+      "sha256": "55ec96a1a1f3d9d1246e9126982c6460d6a8ef14599682411291952df80ef649",
+      "source_git_blob_sha": "5780d60d24ff9cd6efbf5546ec00ddd59c058e8f",
+      "source_git_mode": "100644",
+      "bytes": 283
+    },
+    {
+      "source_path": "fetching-blocked-urls/README.md",
+      "sha256": "855e37e95f6a52ec56b3a17a308898752a373c6fc16ac81b1d9f0df1a97b7dde",
+      "source_git_blob_sha": "6c5a538b4a1004b124c0c793068ae7150f147a19",
+      "source_git_mode": "100644",
+      "bytes": 298
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

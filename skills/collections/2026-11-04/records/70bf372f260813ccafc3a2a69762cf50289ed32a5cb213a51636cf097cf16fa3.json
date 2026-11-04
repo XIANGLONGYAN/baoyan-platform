@@ -1,0 +1,120 @@
+{
+  "id": "terrylica/cc-skills@656a36aeb2f38b3c073883177908debe8c91a5eb:plugins/doc-tools/skills/pandoc-pdf-generation/SKILL.md",
+  "repository": "terrylica/cc-skills",
+  "source_url": "https://github.com/terrylica/cc-skills/blob/656a36aeb2f38b3c073883177908debe8c91a5eb/plugins/doc-tools/skills/pandoc-pdf-generation/SKILL.md",
+  "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/SKILL.md",
+  "source_commit": "656a36aeb2f38b3c073883177908debe8c91a5eb",
+  "retrieved_at": "2026-11-04T16:32:39.250247+00:00",
+  "source_git_blob_sha": "fc3d1268135ab9399e071b4f734716f9910a58d2",
+  "source_git_mode": "100644",
+  "stars_at_collection": 2,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pandoc-pdf-generation",
+  "description": "PDF generation from markdown via Pandoc/XeLaTeX. TRIGGERS - markdown for PDF, print document, pandoc",
+  "sha256": "5484411e61067a39f647ef96e8168e8fc7d4c37f370c10b4987d0005cf803cf2",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "plugins/doc-tools/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/terrylica/cc-skills/656a36aeb2f3/plugins/doc-tools/skills/pandoc-pdf-generation/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/assets/build-pdf-example.sh",
+      "sha256": "421543c33f80ca82b956ab9bf4138b3cc3129ec0cb30f0442c7305af3a574beb",
+      "source_git_blob_sha": "373725818aaf0f300e9cb28323ba39c23087d92a",
+      "source_git_mode": "100644",
+      "bytes": 5223
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/assets/build-pdf.sh",
+      "sha256": "0b031d6e01be71b0e39318911e4d3987cc9d421d21d6ba2d01d44163a5967c96",
+      "source_git_blob_sha": "c101ecb04b91527f009223dac58459ff90f7e8f9",
+      "source_git_mode": "100755",
+      "bytes": 7694
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/assets/hide-details-for-pdf.lua",
+      "sha256": "4a79c301a791e54ab90edaefcaeeff867a5700ede66e1976b5d62f576681e634",
+      "source_git_blob_sha": "f8a7247ebfc88d895f8ceaf175eab2ffbc6b6a9b",
+      "source_git_mode": "100644",
+      "bytes": 2229
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/assets/table-spacing-template.tex",
+      "sha256": "a19470642e3a89f2efbf80f85d9d9e982029f8990bab86aa47fc0ea72e56726b",
+      "source_git_blob_sha": "d57cfc6496013cdfac72a0cfd0322347fe5816a9",
+      "source_git_mode": "100644",
+      "bytes": 6067
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/references/bibliography-citations.md",
+      "sha256": "46fc6b13694619ccf43b82fb64a6d82e3741d7fb985018603ee99cd6cfcf3190",
+      "source_git_blob_sha": "b838418fb516b4f8c00a80db523af6addd34c311",
+      "source_git_mode": "100644",
+      "bytes": 2199
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/references/core-principles.md",
+      "sha256": "3583839dd0f70879c63501074fc20a7d4bbbee25558de046bf741b4d4a3a8aea",
+      "source_git_blob_sha": "b225a2d62f04c0cbc708ad1e9ac0c8192af7a3fb",
+      "source_git_mode": "100644",
+      "bytes": 8102
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/references/document-patterns.md",
+      "sha256": "f05700d3cec6cc0828b33cccdc7cac620c81bd5333ef16bad05e52d40ca7e3e2",
+      "source_git_blob_sha": "a3b57363f5df993a27a54fd6ced316e2f9a267b5",
+      "source_git_mode": "100644",
+      "bytes": 2568
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/references/evolution-log.md",
+      "sha256": "4a865878655dfafc636da83a1f852faf836e85ad559722aa96c2db72623153b4",
+      "source_git_blob_sha": "8475c6f5dda0b6236dfbbd86450a3516fed886c6",
+      "source_git_mode": "100644",
+      "bytes": 683
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/references/latex-parameters.md",
+      "sha256": "8f82ecd66e724bc033f393df81e3861d4c2f4a990b5b1aba328fed532f9fb485",
+      "source_git_blob_sha": "832a73d44e3e8dacf75c241d25d1aae5eab6ab73",
+      "source_git_mode": "100644",
+      "bytes": 13493
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/references/markdown-for-pdf.md",
+      "sha256": "bb57e505bfa0083d3715cfb904470826b25678e8922161862fa0205548d79809",
+      "source_git_blob_sha": "d697aa38f780c8c1b38731a3a518d9d6489ebf19",
+      "source_git_mode": "100644",
+      "bytes": 5414
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/references/troubleshooting-pandoc.md",
+      "sha256": "4bf045ddb7743faef4e450e73388d0b06d45919927c70cc105df6c91e36a979d",
+      "source_git_blob_sha": "734084fa13f547649a2cd8d754802836f6a5dede",
+      "source_git_mode": "100644",
+      "bytes": 6389
+    },
+    {
+      "source_path": "plugins/doc-tools/skills/pandoc-pdf-generation/references/yaml-structure.md",
+      "sha256": "3cd52d958d47da238b93d95f6c516c351530f06f1e572d5f4abef3aeb21744cd",
+      "source_git_blob_sha": "b9989d6f703924fa642b8138c66fa59dc4beeb14",
+      "source_git_mode": "100644",
+      "bytes": 873
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,65 @@
+{
+  "id": "zhaoxuya520/reverse-skill@cab634bd855fc287f6e420c1f36fd1a6b9245960:skills/firmware-pentest/SKILL.md",
+  "repository": "zhaoxuya520/reverse-skill",
+  "source_url": "https://github.com/zhaoxuya520/reverse-skill/blob/cab634bd855fc287f6e420c1f36fd1a6b9245960/skills/firmware-pentest/SKILL.md",
+  "source_path": "skills/firmware-pentest/SKILL.md",
+  "source_commit": "cab634bd855fc287f6e420c1f36fd1a6b9245960",
+  "retrieved_at": "2026-11-04T16:23:16.380896+00:00",
+  "source_git_blob_sha": "19e49f51d10a300641a06abba81e0d958a0204f7",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 44099,
+  "discovery_origins": [
+    "skillsmp:initial:interview:模拟面试",
+    "skillsmp:initial:outreach:套磁",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "firmware-pentest",
+  "description": "固件 / IoT 渗透链。从拿到一坨 .bin / .img 开始，闭环走完逆向 → 提取 → 模拟 → 利用。 方法论遵循 OWASP FSTM 九阶段；工具链以 binwalk v3、unblob、EMBA、Firmadyne、AFL++ 为主。 适用场景：路由器/摄像头/智能家居固件审计、固件升级包逆向、IoT CVE 复现、嵌入式 0day 挖掘。 触发关键词：固件、firmware、IoT、binwalk、unblob、UART、JTAG、squashfs、UBI、JFFS2、Firmadyne、QEMU 全系统仿真、EMBA、固件渗透、路由器固件、嵌入式漏洞利用、bootloader、NVRAM、FAT、firmware analysis toolkit。",
+  "sha256": "803512f2a83e1bc5731bab71dcce1f7d27a237a7b298e125c397e5d226feecd3",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/zhaoxuya520/reverse-skill/cab634bd855f/skills/firmware-pentest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/field-journal/precedent-pentest.md",
+      "sha256": "80fabd62390057329c48334f3b5987b265b9864a5a6c029419865247b0dadca5",
+      "source_git_blob_sha": "378ff61f5eaaaf4f73aeabe129f31789ee04a1d3",
+      "source_git_mode": "100644",
+      "bytes": 25617
+    },
+    {
+      "source_path": "skills/firmware-pentest/references/emba-automated-analysis.md",
+      "sha256": "fa4a933cb9920b259d4399cd9aa3dac569ca8b818291c179e5854803f0cc08f9",
+      "source_git_blob_sha": "c12f6cb877749b457eff58b9e4aa388a1764e5a7",
+      "source_git_mode": "100644",
+      "bytes": 6483
+    },
+    {
+      "source_path": "skills/firmware-pentest/references/emulation-and-fuzz.md",
+      "sha256": "e5760bb6c7b48fb561226163f6642c528afed3ba79ee62f412e3482bff4447c3",
+      "source_git_blob_sha": "0e0503bb70768fbb477dd35d165fd3c10d375c23",
+      "source_git_mode": "100644",
+      "bytes": 8770
+    },
+    {
+      "source_path": "skills/firmware-pentest/references/extraction-methodology.md",
+      "sha256": "218610a581207c91d49b4cfb8280ae0b4fb8c1e33fa945b87f9c679e0daac61b",
+      "source_git_blob_sha": "e5d0d058529fdd776b86342bef28b4721596a247",
+      "source_git_mode": "100644",
+      "bytes": 6933
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "unmapped-candidate-retained",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

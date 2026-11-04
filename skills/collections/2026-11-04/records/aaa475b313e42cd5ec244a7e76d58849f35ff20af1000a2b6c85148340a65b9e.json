@@ -1,0 +1,106 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/bioinformatics/alterlab-rnaseq-quant/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/bioinformatics/alterlab-rnaseq-quant/SKILL.md",
+  "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:23:40.112435+00:00",
+  "source_git_blob_sha": "e6f8024e8200282f9b695f07f338ae5f65bcd5ba",
+  "source_git_mode": "100644",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-rnaseq-quant",
+  "description": "Quantifies bulk RNA-seq transcript abundance with salmon 2.x (the Rust rewrite; selective alignment or --sketch) and kallisto (v0.52.0, kb-python workflow), builds a decoy-aware gentrome index, runs quant with --gcBias -l A, then imports estimates via tximport/tximeta with a tx2gene map and hands differential expression to alterlab-pydeseq2. Warns that salmon 2.0 cannot read C++/pufferfish indices (rebuild every index), that --validateMappings is now accepted-but-ignored, and that 'salmon alevin' was REMOVED (single-cell now uses piscem + alevin-fry). Use when quantifying RNA-seq transcript abundance, running salmon or kallisto, building a decoy-aware index, or wiring tximport to DESeq2; for differential expression use alterlab-pydeseq2, for FASTQ-to-VCF variant calling use alterlab-nf-core-sarek. Part of the AlterLab Academic Skills suite.",
+  "sha256": "0f759d0cff8a088caac7ead3052dc89913538b77ddec1e7be6cf2573f3322aca",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/bioinformatics/alterlab-rnaseq-quant/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/evals/evals.json",
+      "sha256": "7fc98b216203b6e918479ca2be80290c76d98f570469c1ab35741a3cc0d16eb1",
+      "source_git_blob_sha": "298bc2e5ed980dfd1343d0a4a1e3cc7814a2e656",
+      "source_git_mode": "100644",
+      "bytes": 6110
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/references/decoy_index.md",
+      "sha256": "57ef362503181a5c9e5fe72022c53579f91163043fd5c514f003f808fb82ef7f",
+      "source_git_blob_sha": "c8341100a10f834d5fe7d7da7280d7244a791d3c",
+      "source_git_mode": "100644",
+      "bytes": 2361
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/references/kallisto_kb.md",
+      "sha256": "e008a2eb9f59904d09914ef4192675bb817cfd1002b297fde8509958d0453c12",
+      "source_git_blob_sha": "91e5726edb28da9335b20759d3d745febc8556ef",
+      "source_git_mode": "100644",
+      "bytes": 2462
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/references/salmon_quant.md",
+      "sha256": "02dc7cf49f145ec14a0a665002b8eb0e2b7a1d09a5ad02a289336c1fbfe3378c",
+      "source_git_blob_sha": "ce6b2949f9d3c5854e316c408053a46524e29ede",
+      "source_git_mode": "100644",
+      "bytes": 3091
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/references/single_cell_alevin.md",
+      "sha256": "a48bf1f1074c2b0971d84eec410d2ff9720b0fa3fe5d4e26ea547595b9e9809c",
+      "source_git_blob_sha": "f331b472a27e940873740e3ad4f0850ddbeecd62",
+      "source_git_mode": "100644",
+      "bytes": 1757
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/references/tool_versions.md",
+      "sha256": "56ad4fa4b6355c181eefbe3e382836af1030cf156107061ce087066b320dcee3",
+      "source_git_blob_sha": "da65798cfda43a12d34dd2eed5b6eae45b5ee6c9",
+      "source_git_mode": "100644",
+      "bytes": 4610
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/references/tximport_handoff.md",
+      "sha256": "f790f081f807452a88c8df41e41b5c3f9656886b8248596d661c985aa8dba9e5",
+      "source_git_blob_sha": "285a2f2ca8c5f8c4a87fbfa9b12ac7189ea52099",
+      "source_git_mode": "100644",
+      "bytes": 3565
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/scripts/build_tx2gene.py",
+      "sha256": "ba0b2a8bfe99105198cb6960a747992e0a961ab35301104877721d664e04567e",
+      "source_git_blob_sha": "662aa5e218b72f90c6ccc657ff218fe3bc2f6344",
+      "source_git_mode": "100644",
+      "bytes": 4276
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/scripts/import_quant.py",
+      "sha256": "41d59ff9ab9bb2862e984fb2ce6f4fd20d76973de7375085f94016a065856c57",
+      "source_git_blob_sha": "cf6826d0a72f578c205274983efed958591d4ffe",
+      "source_git_mode": "100644",
+      "bytes": 9500
+    },
+    {
+      "source_path": "skills/bioinformatics/alterlab-rnaseq-quant/scripts/make_decoys.py",
+      "sha256": "94b22ca904da7d7a81d637449066819868fa10a71123722e272650f649a382fd",
+      "source_git_blob_sha": "b5e8d6a64051f34c0d1f4f3e226ce9a19ea6f558",
+      "source_git_mode": "100644",
+      "bytes": 4724
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,67 @@
+{
+  "id": "wmy2981/skills@b912cad568c5318302041688b2749d93bc90b734:calendar-api/SKILL.md",
+  "repository": "wmy2981/skills",
+  "source_url": "https://github.com/wmy2981/skills/blob/b912cad568c5318302041688b2749d93bc90b734/calendar-api/SKILL.md",
+  "source_path": "calendar-api/SKILL.md",
+  "source_commit": "b912cad568c5318302041688b2749d93bc90b734",
+  "retrieved_at": "2026-11-04T17:24:09.152484+00:00",
+  "source_git_blob_sha": "cd00ce47d9ecc69127b2aed75511c40512a9f24d",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-2:information:rss"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "calendar-api",
+  "description": "Chinese calendar query tool — retrieves comprehensive traditional calendar information for any date, including lunar calendar, Heavenly Stems and Earthly Branches (干支), solar terms (节气), festivals, auspicious/inauspicious activities (宜忌), zodiac (生肖), constellation (星座), fetal god (胎神), Peng Zu's hundred taboos (彭祖百忌), 28 mansions (星宿), Buddhist/Taoist calendar, and more. Triggered whenever the user asks about the Chinese calendar: \"what's the lunar date today\", \"today's 宜忌\", \"what solar term is it\", \"is today auspicious\", \"Chinese zodiac for this year\", \"constellation\", \"今天农历几号\", \"今天宜做什么\", \"黄历\", \"万年历\", \"今天什么节气\". Trigger even for casual one-line questions.",
+  "sha256": "0c94c28c6a7935f0a1b783dfd540c5fa5f880e857ccd12587d23f98fb150d07f",
+  "candidate_categories": [
+    "information",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/wmy2981/skills/b912cad568c5/calendar-api/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "calendar-api/.claude-plugin/plugin.json",
+      "sha256": "d4ba2751133e82069240e55c8759445e8739d8027cc16aee21ee8bd6c476d996",
+      "source_git_blob_sha": "54567338735555c8481ac572fc40b44a874f9e94",
+      "source_git_mode": "100644",
+      "bytes": 1038
+    },
+    {
+      "source_path": "calendar-api/references/api_doc.md",
+      "sha256": "c6c17d34fe88b37fd4695e2188ae1e6f35578fc2006e05748af8100bc501f0b3",
+      "source_git_blob_sha": "2b483951f2ae5ce8a746c367b53ce2ffb3cb67e6",
+      "source_git_mode": "100644",
+      "bytes": 19345
+    },
+    {
+      "source_path": "calendar-api/scripts/.env.example",
+      "sha256": "b2b9e70018fb801fc425a912025db02a7447894d4976f295598481ce72b7f775",
+      "source_git_blob_sha": "2812b232180ec404ebd7963e16079f8cc86e3647",
+      "source_git_mode": "100644",
+      "bytes": 150
+    },
+    {
+      "source_path": "calendar-api/scripts/getzdday.py",
+      "sha256": "f0c1a9c359784f55b6c080e7843f358bbfe23914c0d5c410131d983082a65bfa",
+      "source_git_blob_sha": "782a9c23ffb9e1e7f737ba620c427514a6d622ae",
+      "source_git_mode": "100644",
+      "bytes": 6285
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

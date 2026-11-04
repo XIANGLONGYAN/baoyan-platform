@@ -1,0 +1,62 @@
+{
+  "id": "davila7/claude-code-templates@cc3f5356409d09bd7596496eb9b265b2225e195f:cli-tool/components/skills/scientific/pubchem-database/SKILL.md",
+  "repository": "davila7/claude-code-templates",
+  "source_url": "https://github.com/davila7/claude-code-templates/blob/cc3f5356409d09bd7596496eb9b265b2225e195f/cli-tool/components/skills/scientific/pubchem-database/SKILL.md",
+  "source_path": "cli-tool/components/skills/scientific/pubchem-database/SKILL.md",
+  "source_commit": "cc3f5356409d09bd7596496eb9b265b2225e195f",
+  "retrieved_at": "2026-11-04T15:18:29.647798+00:00",
+  "stars_at_collection": 33117,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:decision making",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:interview:mock interview",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:resume:academic cv",
+    "skillsmp:initial:decision:offer comparison",
+    "skillsmp:initial:decision:决策分析",
+    "skillsmp:initial:interview:mock interview",
+    "skillsmp:initial:language:english speaking",
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:planning:study plan",
+    "skillsmp:initial:research:literature review",
+    "skillsmp:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pubchem-database",
+  "description": "Query PubChem via PUG-REST API/PubChemPy (110M+ compounds). Search by name/CID/SMILES, retrieve properties, similarity/substructure searches, bioactivity, for cheminformatics.",
+  "sha256": "5ae16d7d3fe5f17a50538a4253ec4fb827de2267aaa34c6471ff82ba2528e22d",
+  "candidate_categories": [
+    "information"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/davila7/claude-code-templates/cc3f5356409d/cli-tool/components/skills/scientific/pubchem-database/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "cli-tool/components/skills/scientific/pubchem-database/references/api_reference.md",
+      "sha256": "dc9dea9c5f5f464fcae0ed75ea9ecb90493745a3595247c9fa501a5bf6163193"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pubchem-database/scripts/bioactivity_query.py",
+      "sha256": "a5cf060d4884731d164a8ed1fb1c63b4c36481456a4940ad6716556b642fb8ea"
+    },
+    {
+      "source_path": "cli-tool/components/skills/scientific/pubchem-database/scripts/compound_search.py",
+      "sha256": "16af82faa526668c2297b49cff292f2c77fcfa41e4f1dd56338f85bea0e3e88c"
+    }
+  ],
+  "source_git_blob_sha": "bae7f5dd81ac77c3a77dcf2e82a61443fca57da7",
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

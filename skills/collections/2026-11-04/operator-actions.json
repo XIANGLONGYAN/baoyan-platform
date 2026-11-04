@@ -1,0 +1,81 @@
+[
+  {
+    "reason": "Apply exact-source-path, symlink-alias and conservative metadata fixes plus indexed resource lookup; immutable source/cache/checkpoints preserved",
+    "jobs": [
+      {
+        "pid": 31616,
+        "script": "skills/collection-tools/collect.py",
+        "manifest": "market-repositories.json",
+        "action": "terminate-for-tested-collector-upgrade"
+      },
+      {
+        "pid": 32088,
+        "script": "skills/collection-tools/collect.py",
+        "manifest": "web-repositories.json",
+        "action": "terminate-for-tested-collector-upgrade"
+      },
+      {
+        "pid": 47788,
+        "script": "skills/collection-tools/collect.py",
+        "manifest": "github-code-baoyan-repositories.json",
+        "action": "terminate-for-tested-collector-upgrade"
+      },
+      {
+        "pid": 54319,
+        "script": "skills/collection-tools/collect.py",
+        "manifest": "skillsmp-repositories.json",
+        "action": "terminate-for-tested-collector-upgrade"
+      },
+      {
+        "pid": 57671,
+        "script": "skills/collection-tools/scan_unmatched.py",
+        "manifest": null,
+        "action": "terminate-for-tested-collector-upgrade"
+      }
+    ]
+  },
+  {
+    "change": "scope-classifier-v3 and single-source-version execution queue",
+    "input_manifest_occurrences": 7226,
+    "execution_tasks": 7068,
+    "source_or_version_records_deleted": 0,
+    "all_discovery_origins_preserved": true,
+    "jobs_stopped_for_upgrade": [
+      {
+        "pid": 61227,
+        "script": "skills/collection-tools/collect.py",
+        "reason": "correct archive-wrapper false task mappings; preserve all raw records and files"
+      },
+      {
+        "pid": 64524,
+        "script": "skills/collection-tools/collect.py",
+        "reason": "correct archive-wrapper false task mappings; preserve all raw records and files"
+      },
+      {
+        "pid": 64547,
+        "script": "skills/collection-tools/collect.py",
+        "reason": "correct archive-wrapper false task mappings; preserve all raw records and files"
+      },
+      {
+        "pid": 64575,
+        "script": "skills/collection-tools/collect.py",
+        "reason": "correct archive-wrapper false task mappings; preserve all raw records and files"
+      },
+      {
+        "pid": 68324,
+        "script": "skills/collection-tools/scan_unmatched.py",
+        "reason": "correct archive-wrapper false task mappings; preserve all raw records and files"
+      },
+      {
+        "pid": 74569,
+        "script": "skills/collection-tools/collect.py",
+        "reason": "correct archive-wrapper false task mappings; preserve all raw records and files"
+      },
+      {
+        "pid": 86859,
+        "script": "skills/collection-tools/collect.py",
+        "reason": "correct archive-wrapper false task mappings; preserve all raw records and files"
+      }
+    ]
+  }
+]

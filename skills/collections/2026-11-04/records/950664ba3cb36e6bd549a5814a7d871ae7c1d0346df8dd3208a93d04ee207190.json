@@ -1,0 +1,90 @@
+{
+  "id": "findinfinitelabs/chuuk@5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd:.claude/skills/bible-epub-processing/SKILL.md",
+  "repository": "findinfinitelabs/chuuk",
+  "source_url": "https://github.com/findinfinitelabs/chuuk/blob/5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd/.claude/skills/bible-epub-processing/SKILL.md",
+  "source_path": ".claude/skills/bible-epub-processing/SKILL.md",
+  "source_commit": "5289d3a4f5acd92c3b1c05d2caf44aaaf778c4fd",
+  "retrieved_at": "2026-11-04T16:29:54.421295+00:00",
+  "source_git_blob_sha": "c00fa2bcf7d72b75ab5b97ba77eaccc778dcfd52",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:document parsing"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": ".claude/skills/scripture-reference-parsing/SKILL.md",
+      "reason": "linked_resource_absent_in_source_tree"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "bible-epub-processing",
+  "description": "Parse JW.org NWT EPUBs to extract individual Bible verses for verse previews, parallel-corpus building, and Bible-coverage analytics. Use when working with NWT EPUB files, building parallel Chuukese↔English Bible data, or wiring scripture preview features.",
+  "sha256": "d1f97f9c6d92b4858f71e37dffb2d19ff9ac683e403d1f0651edb2ef5a30ff75",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/findinfinitelabs/chuuk/5289d3a4f5ac/.claude/skills/bible-epub-processing/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "app.py",
+      "sha256": "0866abf475866ae388347e3074c3cb3c76719d4e116da021b0bce394626a916c",
+      "source_git_blob_sha": "0140617bd7f4b3e82019d9ee99dbd4ea460b8f5c",
+      "source_git_mode": "100644",
+      "bytes": 276862
+    },
+    {
+      "source_path": "config/bible_books.json",
+      "sha256": "24c32ad7b7819b34b68b924f3432a1f9c3797421103496f4c062ff5a216e2f75",
+      "source_git_blob_sha": "a5abdcff0fa538a516d1a52bb9b3a7e689c47cc9",
+      "source_git_mode": "100644",
+      "bytes": 7379
+    },
+    {
+      "source_path": "config/scripture_books.json",
+      "sha256": "252299976a41925c3b86f3b1c45b5cad30428267234087d4e56c945b6cf3bde6",
+      "source_git_blob_sha": "e6e5daa80c6ed140e0bd3f09f9086fa3df00b7bb",
+      "source_git_mode": "100644",
+      "bytes": 7587
+    },
+    {
+      "source_path": "scripts/extract_brochure_sentences.py",
+      "sha256": "fbdd8d1e416e0148ea197d48f87cfd32a34f74291c61abfa1c81c8ea977f8893",
+      "source_git_blob_sha": "a148c02a1602dba1060a8e02ec583ef340fedf9c",
+      "source_git_mode": "100644",
+      "bytes": 5958
+    },
+    {
+      "source_path": "src/training/ai_training_generator.py",
+      "sha256": "9b0071c6301db0b7280c9dd5eb6ea2a70f95a8a3517ce71148ea1a801b7e08a7",
+      "source_git_blob_sha": "8d47bace8f3a5c1ac0ab955c74f0a95efab47664",
+      "source_git_mode": "100644",
+      "bytes": 27651
+    },
+    {
+      "source_path": "src/utils/nwt_epub_parser.py",
+      "sha256": "d6c4f11d72f68c72f66f84eee66d99b266fc281a7a7ecbca8cb9a556ba3d8835",
+      "source_git_blob_sha": "7e9e7e04e6d9949caff823322229488e7941133e",
+      "source_git_mode": "100644",
+      "bytes": 5445
+    },
+    {
+      "source_path": "src/utils/scripture_parser.py",
+      "sha256": "013894bc6e0375fd3ebbad0f7eed440b82625c3e441054798c287d37653fd3a7",
+      "source_git_blob_sha": "4ee0f9ac5fdbba217320e8b35155c2b2df831c6a",
+      "source_git_mode": "100644",
+      "bytes": 8083
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

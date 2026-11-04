@@ -1,0 +1,53 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/social-science-workflow/alterlab-abm-mesa/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/social-science-workflow/alterlab-abm-mesa/SKILL.md",
+  "source_path": "skills/social-science-workflow/alterlab-abm-mesa/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T15:55:08.089585+00:00",
+  "source_git_blob_sha": "4ca5922bb58eb21fc6a5758c33a9c4764f88780f",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "scope-expansion:existing-frontmatter"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-abm-mesa",
+  "description": "Builds agent-based models of social systems with Mesa 3 — the current AgentSet API (model.agents.shuffle_do('step'), auto-assigned unique_id, mandatory super().__init__(rng=...)), cell spaces (mesa.discrete_space OrthogonalMooreGrid / classic mesa.space grids), the DataCollector, batch_run parameter sweeps, and SolaraViz — for emergence, segregation, diffusion, opinion dynamics, and cooperation models. It uses the Mesa 3.x API (the old mesa.time schedulers like RandomActivation are removed) and treats the model as a generative theory to be validated, not just run. Use when the request mentions an agent-based model, Mesa, simulating interacting agents, or emergent macro behavior from micro rules. For discrete-event (queueing/process) simulation prefer alterlab-simpy; for reinforcement learning prefer alterlab-stable-baselines3. Part of the AlterLab Academic Skills suite.",
+  "sha256": "8297ce6288af38d1a384ae3f9c0465dc740cc8f8720b1ed351273ddbb6391b55",
+  "candidate_categories": [
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/social-science-workflow/alterlab-abm-mesa/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/social-science-workflow/alterlab-abm-mesa/evals/evals.json",
+      "sha256": "83e359a26c7076989569c7ee725630c898bdceafbe28c0986ac0c42bca79a994",
+      "source_git_blob_sha": "5b55d68d1341a24eabf3149017d51b8b924045ec",
+      "source_git_mode": "100644",
+      "bytes": 3180
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-abm-mesa/references/mesa_patterns.md",
+      "sha256": "727d73b639709873a3f74a2cfbeb4cb937b8b80d4c0b6e4deaebeffcaabd541d",
+      "source_git_blob_sha": "218dfebe809aca2a71e92ac059d6b0f5b3e52a5f",
+      "source_git_mode": "100644",
+      "bytes": 5477
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

@@ -1,0 +1,122 @@
+{
+  "id": "yluiop123/skills@f9d18a1f37eda20ce57b5bc37e78d53634fe18aa:skills/pdf-toc/SKILL.md",
+  "repository": "yluiop123/skills",
+  "source_url": "https://github.com/yluiop123/skills/blob/f9d18a1f37eda20ce57b5bc37e78d53634fe18aa/skills/pdf-toc/SKILL.md",
+  "source_path": "skills/pdf-toc/SKILL.md",
+  "source_commit": "f9d18a1f37eda20ce57b5bc37e78d53634fe18aa",
+  "retrieved_at": "2026-11-04T16:09:22.805529+00:00",
+  "source_git_blob_sha": "35e9979c1f1ec96cc4c4e7ad1f743e9c9932f8f1",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v3",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-2:documents:扫描识别"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-toc",
+  "description": "PDF bookmarks / table of contents (TOC / Outline) generator for text and scanned PDFs, single file or folder batch. Triggers include “add a table of contents to xxx.pdf” and “add bookmarks to the PDFs in xxx folder”. 给 PDF 添加/替换目录：用户说“请给 xxx.pdf 增加目录”“请给 xxx 里的 pdf 文件增加目录”“给这本书加书签”“批量给扫描书加目录”时触发。Agent 自动读取目录和页码、在宿主中确认核对方式，生成新的带目录 PDF 并汇报结果，绝不修改原文件。",
+  "sha256": "1654d18776498600620d93e2d0bda337f66a15e2d84767f06813892de4bf678a",
+  "candidate_categories": [
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "skills/pdf-toc/LICENSE",
+  "declared_skill_license": "MIT",
+  "license_evidence": "bundled-source-license",
+  "path": "skills/collections/2026-11-04/sources/yluiop123/skills/f9d18a1f37ed/skills/pdf-toc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/pdf-toc/CLI.md",
+      "sha256": "1b9bd05b2a734c03dae416ce85f8749ef1a720fc74cfb67e1c6b7a405e0fbb2c",
+      "source_git_blob_sha": "4a86ddf30e3fea818d899f34a40b3b0edb986d38",
+      "source_git_mode": "100644",
+      "bytes": 10800
+    },
+    {
+      "source_path": "skills/pdf-toc/LICENSE",
+      "sha256": "2ba20f11c798f4b0e58f6a11f45684f4001fc70d6b738d3950c18ac491b71b9b",
+      "source_git_blob_sha": "7ee134f4c905f3d0c883261bf0246368ea6ceb47",
+      "source_git_mode": "100644",
+      "bytes": 1066
+    },
+    {
+      "source_path": "skills/pdf-toc/README.md",
+      "sha256": "f5c47f45f9691b71fe829372b06fc070bccf69e38c8640fa26ab1702be1b9d5b",
+      "source_git_blob_sha": "31460b67d699d41683d9d4ed140c88596da4db01",
+      "source_git_mode": "100644",
+      "bytes": 4804
+    },
+    {
+      "source_path": "skills/pdf-toc/README.zh-CN.md",
+      "sha256": "88ac5d8c5bd312cd524278929394925bc150b17e1e96e0e5b9fb6a9697780b4d",
+      "source_git_blob_sha": "d2d26dabc35b31073f9248377016a6c30fdde252",
+      "source_git_mode": "100644",
+      "bytes": 5437
+    },
+    {
+      "source_path": "skills/pdf-toc/examples/batch.json",
+      "sha256": "86954cbe73c3fe7b0bbbd75952a0be762f8da792ca01f6b6827eb93fd2275dff",
+      "source_git_blob_sha": "4d3056908895ce1b0c9a8f170871e59633e8d7de",
+      "source_git_mode": "100644",
+      "bytes": 312
+    },
+    {
+      "source_path": "skills/pdf-toc/examples/book.en.toc.md",
+      "sha256": "59fa99c3c4c1b2e49ba70efdc31842393efe9a90d83fd57770b822afa44eafa0",
+      "source_git_blob_sha": "0cc37a1fac1282c5e8e84175031053a31245a258",
+      "source_git_mode": "100644",
+      "bytes": 213
+    },
+    {
+      "source_path": "skills/pdf-toc/examples/book.toc.json",
+      "sha256": "8f1dd6cb858d6d6abd939e7cc13ba4d82aacf2aa557d0be4c0d9133cb550d247",
+      "source_git_blob_sha": "f1ac7f00d925d9eab2457a049d8d40819265652f",
+      "source_git_mode": "100644",
+      "bytes": 468
+    },
+    {
+      "source_path": "skills/pdf-toc/examples/book.toc.md",
+      "sha256": "8c1caf5ea9f35309915aa50b79bc08eff036b2ee9119860b019fb8a2a7db1616",
+      "source_git_blob_sha": "5e0ba775db5eb2587d726e0ccc69f2e6b40c63a4",
+      "source_git_mode": "100644",
+      "bytes": 248
+    },
+    {
+      "source_path": "skills/pdf-toc/examples/chinese-history.toc.md",
+      "sha256": "6ec996b8b793598313314794931239b841292981d8bb9e2f057292605c71f0e8",
+      "source_git_blob_sha": "94a05d50178f977270e6d7a4a681f21193fb049b",
+      "source_git_mode": "100644",
+      "bytes": 3370
+    },
+    {
+      "source_path": "skills/pdf-toc/scripts/pdf_toc.py",
+      "sha256": "c0de98bf473671b885911f07a81e3a6af45bc335da5bea9d138b90afcf97d75f",
+      "source_git_blob_sha": "bf69e9740b3321b89db0b588b15447fa7c8b9bc3",
+      "source_git_mode": "100644",
+      "bytes": 101010
+    },
+    {
+      "source_path": "skills/pdf-toc/tests/e2e_local.py",
+      "sha256": "5dbdf2ada1428994ada4ea612b0140c2f92f17c56f8511e4518d280038d2bda1",
+      "source_git_blob_sha": "34d418c5018a1bec616cc3bf3ce6ca54de3ee445",
+      "source_git_mode": "100644",
+      "bytes": 3989
+    },
+    {
+      "source_path": "skills/pdf-toc/tests/test_pdf_toc.py",
+      "sha256": "8ab48906d4070ff03924f875ffdec99e8763a85cf483acfa028e4400b8348019",
+      "source_git_blob_sha": "ae0e6f5b0d9a90918717d7b5867885193f835f81",
+      "source_git_mode": "100644",
+      "bytes": 9850
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

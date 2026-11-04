@@ -1,0 +1,55 @@
+{
+  "id": "openakita/openakita@5f5b38da728274f0fd06461a481851be7c0bca6a:skills/baidu-video-notes/SKILL.md",
+  "repository": "openakita/openakita",
+  "source_url": "https://github.com/openakita/openakita/blob/5f5b38da728274f0fd06461a481851be7c0bca6a/skills/baidu-video-notes/SKILL.md",
+  "source_path": "skills/baidu-video-notes/SKILL.md",
+  "source_commit": "5f5b38da728274f0fd06461a481851be7c0bca6a",
+  "retrieved_at": "2026-11-04T16:33:18.109514+00:00",
+  "source_git_blob_sha": "811605ab486e2ed072a7f3d80533ec5663a91003",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 2011,
+  "discovery_origins": [
+    "skills.sh:initial:documents:文字识别",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:profile:personal knowledge"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "openakita/skills@baidu-video-notes",
+  "description": "AI Video Notes skill for video content analysis and note generation. Extract key information from videos for learning, meetings, and content summarization. Use when user wants to analyze video content or generate notes from videos.",
+  "sha256": "d793282fa19d9256ebd0975e0a71a0e4d058f41611bd819af7e7af2efa401cb1",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/openakita/openakita/5f5b38da7282/skills/baidu-video-notes/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/baidu-video-notes/agents/openai.yaml",
+      "sha256": "902326cab6c52e5dbebf188eed0147ea0cf3964937c6bf5d2e2bde60a78dc3e5",
+      "source_git_blob_sha": "ccd0537e177cbc737daa675b478bbf240b9dfc42",
+      "source_git_mode": "100644",
+      "bytes": 346
+    },
+    {
+      "source_path": "skills/baidu-video-notes/scripts/video_notes.py",
+      "sha256": "e2accf21f4fd11ca76814c2764c35ca9d2bf5d5282a21effa50e977661445ddb",
+      "source_git_blob_sha": "5c988decad4f3849e25eed1ff2fefbfb7b269a2e",
+      "source_git_mode": "100644",
+      "bytes": 2092
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

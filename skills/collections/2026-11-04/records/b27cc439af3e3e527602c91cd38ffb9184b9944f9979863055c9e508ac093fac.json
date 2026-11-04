@@ -1,0 +1,171 @@
+{
+  "id": "Paul-Jeo/nature-skills@c171989db699bd601d4373912b3fb8db96ecc95b:skills/nature-paper2ppt/SKILL.md",
+  "repository": "Paul-Jeo/nature-skills",
+  "source_url": "https://github.com/Paul-Jeo/nature-skills/blob/c171989db699bd601d4373912b3fb8db96ecc95b/skills/nature-paper2ppt/SKILL.md",
+  "source_path": "skills/nature-paper2ppt/SKILL.md",
+  "source_commit": "c171989db699bd601d4373912b3fb8db96ecc95b",
+  "retrieved_at": "2026-11-04T16:09:02.028443+00:00",
+  "source_git_blob_sha": "dc0723eb4bcdd2c03b17fc47ca7df592a515ac56",
+  "source_git_mode": "100644",
+  "stars_at_collection": 0,
+  "discovery_origins": [
+    "skills.sh:expansion-1:documents:学术PPT"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "nature-paper2ppt",
+  "description": "Build a complete Nature-style Chinese PPTX presentation from a scientific paper, preprint, PDF, article text, figure legends, or reading notes. Use for journal club, group meeting, thesis seminar, paper sharing, conference or defense decks, and Chinese requests such as 论文做PPT、论文汇报、组会PPT、文献汇报、学术汇报、做幻灯片、读书报告PPT. It classifies paper type, builds an evidence-led story, selects key figures, writes Chinese slide content and speaker notes, creates the actual .pptx, and runs corrective QA for complete figure crops, stable alignment, text overflow, and de-templated Chinese academic expression. Also trigger when improving weak paper-to-PPT output with cropped figures, loose alignment, obvious AI-style wording, or heavy manual rework.",
+  "sha256": "945136f112001f3584360956a3dc8c98575bc426b7252e2fd0ccc4abc30e77a8",
+  "candidate_categories": [
+    "profile",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/Paul-Jeo/nature-skills/c171989db699/skills/nature-paper2ppt/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/nature-paper2ppt/README.md",
+      "sha256": "495072ca7c8fa262d0863072a42f546acdfc560a2565304e0de8bc0589b6f969",
+      "source_git_blob_sha": "adb2a6d749ff21b2c7dfa489772839c73aaf5507",
+      "source_git_mode": "100644",
+      "bytes": 1851
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/README_EN.md",
+      "sha256": "d4d93ae95a9c644da4106899c3db7872809c06e6b4f129ccfd7ad1777b3d4528",
+      "source_git_blob_sha": "862de83df8f736598c1968a84d585424b26915a5",
+      "source_git_mode": "100644",
+      "bytes": 2139
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/agents/openai.yaml",
+      "sha256": "611c00819a6b0e60d1fff37020787b671c65d5b7a176d072b3784b4c9e254371",
+      "source_git_blob_sha": "68af2e4a422ca40f984ba260abdbbabedac982ab",
+      "source_git_mode": "100644",
+      "bytes": 254
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/manifest.yaml",
+      "sha256": "4ce5380b647ac994523d353722aad5a12f4272f2b07535c9b2cad4266f9a9596",
+      "source_git_blob_sha": "bb90f439ad27fe5af8b622020a4fda657e756411",
+      "source_git_mode": "100644",
+      "bytes": 2860
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/references/design-and-layout.md",
+      "sha256": "88fff91892d4b50b3c35ddff4c49e26cc6332b203613bf70e62d8f627b214b69",
+      "source_git_blob_sha": "5e01d93f639609404f3917735511b8bb4a71cb10",
+      "source_git_mode": "100644",
+      "bytes": 14768
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/references/figure-assets.md",
+      "sha256": "c7555cff1fba65cb319381611691289426ef0c76a0d59e43c505e949f270eb72",
+      "source_git_blob_sha": "2124fa96e07806675c56a03fe7910bf328e7a230",
+      "source_git_mode": "100644",
+      "bytes": 4693
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/references/self-review.md",
+      "sha256": "29889803beea2a71b607c8d129c812377594d41157ff99d1deadcea110ec714e",
+      "source_git_blob_sha": "335f5b3024a3806b770af9792f988f45f7814654",
+      "source_git_mode": "100644",
+      "bytes": 6919
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/scripts/audit_pptx_quality.py",
+      "sha256": "019601dd790975e1cfac7fde5d97519dc6a3316f39033e1853d3ae42e0fff513",
+      "source_git_blob_sha": "7f4f873eb90e778dc2a1db0e7ee52ea5493f888d",
+      "source_git_mode": "100755",
+      "bytes": 13114
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/static/core/output-and-quality.md",
+      "sha256": "c47f65c4eba502ed8f13d846e8c41967b358a1c00c34ff6b8d914963e219ff87",
+      "source_git_blob_sha": "d68ba94875bf11ae237d8bcb8279d0702898a2a8",
+      "source_git_mode": "100644",
+      "bytes": 5020
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/static/core/principles.md",
+      "sha256": "db5e1f9dbafbe7db4e0aa3cf824237b2b0927519fe8ca17d99aeebd918fdfce8",
+      "source_git_blob_sha": "5aa13a5a2ba2fa46896b28a3d24dc6c3bab260d7",
+      "source_git_mode": "100644",
+      "bytes": 3005
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/static/core/toolchain.md",
+      "sha256": "11770fe6bb7fee8e63129d06c7bf6c67cb86464c818d4018e6df7a0ee9b96306",
+      "source_git_blob_sha": "9e8e84319164e325e020afe57a7e747662826f90",
+      "source_git_mode": "100644",
+      "bytes": 2601
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/static/core/workflow.md",
+      "sha256": "dc45acf8610a1ab23dfad12c32eac25c5887768322034e671d8e0169c1344bb5",
+      "source_git_blob_sha": "959b329f23f348ce06f3a3ea44565ea61303796e",
+      "source_git_mode": "100644",
+      "bytes": 6350
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/static/fragments/paper_type/clinical.md",
+      "sha256": "ff9bb3f7d5f3171b7ae9681ba5414f76c7374d9518642abefe72722444a6e90d",
+      "source_git_blob_sha": "fc078a7c88d8442ec3a5e1a774a9c2e18e6c2ccf",
+      "source_git_mode": "100644",
+      "bytes": 1210
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/static/fragments/paper_type/discovery.md",
+      "sha256": "f6fc8d6f48602c4d6ff362a93da8b38828bd16ec40167f2fabcd85aac3e62a53",
+      "source_git_blob_sha": "f386495a82f8d2e9c72093bb5fe08317033049a0",
+      "source_git_mode": "100644",
+      "bytes": 1300
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/static/fragments/paper_type/materials.md",
+      "sha256": "97549f8a11af1bbcc8b5cfa5cf11a649121c3c43b947a9620f993212bb504fa3",
+      "source_git_blob_sha": "7f075b4e420b24a039a263f68993b7835a0c863d",
+      "source_git_mode": "100644",
+      "bytes": 1221
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/static/fragments/paper_type/methods.md",
+      "sha256": "33dcdea40998c33d06cea7a58d5a64e9cd00850111eb01a13c629979d119e025",
+      "source_git_blob_sha": "c314cda6d1717a4464e2d244af896918393e449f",
+      "source_git_mode": "100644",
+      "bytes": 1275
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/static/fragments/paper_type/resource.md",
+      "sha256": "e2af211b516a86c5823085cac9e872df0c52964b5139c202d92ffb011fa76493",
+      "source_git_blob_sha": "38e65e7c264ffaa2b2cb76cb3bdbb3c314dbda08",
+      "source_git_mode": "100644",
+      "bytes": 1162
+    },
+    {
+      "source_path": "skills/nature-paper2ppt/static/fragments/paper_type/review.md",
+      "sha256": "55e34ef7858d73f753c5ea8aa72a627dbeccb9327b81de63691d8dbb6eb144c0",
+      "source_git_blob_sha": "e698678af62af652c1d7af51a3565e7e697b990a",
+      "source_git_mode": "100644",
+      "bytes": 1035
+    },
+    {
+      "source_path": "skills/nature-shared/core/terminology-ledger.md",
+      "sha256": "c8ff387fc55439dbec9835d624fb1c1e544cca06ae8d007f8e4f726f68080784",
+      "source_git_blob_sha": "d59c6c838638949e035b8c6f76054a05b633e9e3",
+      "source_git_mode": "100644",
+      "bytes": 2768
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}

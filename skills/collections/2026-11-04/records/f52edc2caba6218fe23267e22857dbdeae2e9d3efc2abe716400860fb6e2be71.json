@@ -1,0 +1,88 @@
+{
+  "id": "mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57:skills/scanning-container-images-with-grype/SKILL.md",
+  "repository": "mukul975/Anthropic-Cybersecurity-Skills",
+  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/blob/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/scanning-container-images-with-grype/SKILL.md",
+  "source_path": "skills/scanning-container-images-with-grype/SKILL.md",
+  "source_commit": "54a798831d2266a3ca61ce68a7acb80b81160d57",
+  "retrieved_at": "2026-11-04T16:20:51.580225+00:00",
+  "source_git_blob_sha": "48c2d45cc018beb7e9836bf9b3fd4ce6de25d984",
+  "source_git_mode": "100644",
+  "snapshot_policy_version": "2026-11-04-v2",
+  "stars_at_collection": 35562,
+  "discovery_origins": [
+    "skillsmp:initial:mentor:advisor selection",
+    "skillsmp:initial:outreach:professor outreach",
+    "skillsmp:initial:planning:study plan"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scanning-container-images-with-grype",
+  "description": "Scans container images, filesystems, and SBOMs for known CVEs with Anchore Grype, matching Syft-generated SBOM packages against NVD, GitHub Advisories, and OS-specific feeds with configurable severity thresholds and failure gates. Use when Grype or Syft is the chosen toolchain, when scanning an existing SBOM rather than an image, or when gating a build on severity. Keywords: Grype, Syft, SBOM, NVD, GitHub Advisory, --fail-on, severity threshold. Do not use when the toolchain is Trivy - use scanning-docker-images-with-trivy.",
+  "sha256": "7f581d7da0bb79eed97b224619afeb3e543e27b5a39b018c3138250778a97c5b",
+  "candidate_categories": [
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "skills/scanning-container-images-with-grype/LICENSE",
+  "declared_skill_license": "Apache-2.0",
+  "path": "skills/collections/2026-11-04/sources/mukul975/Anthropic-Cybersecurity-Skills/54a798831d22/skills/scanning-container-images-with-grype/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/scanning-container-images-with-grype/LICENSE",
+      "sha256": "a941b58ef0ba43a31e24ae7ece1b743a585efed9e37792b9ca063e0798be1cbe",
+      "source_git_blob_sha": "d8851182d0218e298f8b852802581c545c60b897",
+      "source_git_mode": "100644",
+      "bytes": 11255
+    },
+    {
+      "source_path": "skills/scanning-container-images-with-grype/assets/template.md",
+      "sha256": "c58c38389a0e130b55b8b5bcd760605bafe5df5110a9f41c9b45e0c024af6c0e",
+      "source_git_blob_sha": "fdd1aa18b028b2619b8e4587aa98d2aa108a0f99",
+      "source_git_mode": "100644",
+      "bytes": 2160
+    },
+    {
+      "source_path": "skills/scanning-container-images-with-grype/references/api-reference.md",
+      "sha256": "efe021849e0caa87314c40d806dfd224d4a5535c065768788e93cf7302a04359",
+      "source_git_blob_sha": "3a5a08d0aea7496468e2db07aec8bf1f62b23ea7",
+      "source_git_mode": "100644",
+      "bytes": 1769
+    },
+    {
+      "source_path": "skills/scanning-container-images-with-grype/references/standards.md",
+      "sha256": "e3ba86d1fc7eb73aeb666fd6ddec8bbdb58333052cf99b6afe238b17a2d06128",
+      "source_git_blob_sha": "9272e482463659b0149b993467e4c6fc7e8c11df",
+      "source_git_mode": "100644",
+      "bytes": 2544
+    },
+    {
+      "source_path": "skills/scanning-container-images-with-grype/references/workflows.md",
+      "sha256": "d946c402c3c17af9750e34f65dd892f03165f808ad8500db9d967ac908b96773",
+      "source_git_blob_sha": "245429fdd7e5d47a5169d3df04f7bdafca338702",
+      "source_git_mode": "100644",
+      "bytes": 4102
+    },
+    {
+      "source_path": "skills/scanning-container-images-with-grype/scripts/agent.py",
+      "sha256": "132f4916833405b8b4af675c94c69a3e9542c9b39fbd9e06d71ed02e6c9c71a3",
+      "source_git_blob_sha": "22d48843de2b73fa9f25403eea19c4efb6d13502",
+      "source_git_mode": "100644",
+      "bytes": 4972
+    },
+    {
+      "source_path": "skills/scanning-container-images-with-grype/scripts/process.py",
+      "sha256": "2dde9274587337b63b8369f00d94361f3a729ec7356d9564c0f2013bfed0beb8",
+      "source_git_blob_sha": "64cd08c558eb9d1edadc387e842e6de95c24c1ab",
+      "source_git_mode": "100644",
+      "bytes": 6517
+    }
+  ],
+  "scope_label_version": "unit-name-and-description-v3",
+  "scope_relation": "task-mapped-candidate",
+  "scope_mapping_evidence": "Existing Skill unit name and frontmatter; archive wrapper directories excluded."
+}
