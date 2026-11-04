@@ -1,0 +1,71 @@
+{
+  "id": "skillhub.cn/user_0eae50e6/anxin-marc-index-audit@1.0.0@sha256:38f60b6ff839ae7ddf07a57252cd6b5410d4468494f283b699423af85d608f22:SKILL.md",
+  "repository": "skillhub.cn/user_0eae50e6/anxin-marc-index-audit",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:38f60b6ff839ae7ddf07a57252cd6b5410d4468494f283b699423af85d608f22",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/anxin-marc-index-audit?namespace=user_0eae50e6",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=anxin-marc-index-audit&namespace=user_0eae50e6&version=1.0.0",
+  "publisher": "user_0eae50e6",
+  "retrieved_at": "2026-11-04T20:02:20.809735+00:00",
+  "name": "anxin-marc-index-audit",
+  "description": "面向学位论文标引员与数据加工岗，提供一个在本机运行的标引审核工作台（本地 HTTP 服务 + 浏览器界面）。导入一个或多个 Access 数据包（.mdb）后，可逐条审核题名、专业、学位、授予单位、导师、第四版分类号（中图法）与关键词：支持中图法选号检索（关键词 / 分类号 / 号段三种查法）、关键词数量与格式校验（细则 3-8 个）、批量改分类号与关键词、单条撤销、导出审核明细 CSV 与统计 TXT。核心设计是原始包只读——工具只在每个包旁建立 _审核工作区 工作副本，所有编辑写副本，导出时各自回写各自的原包、多包互不合并。触发场景：要审核学位论文标引数据、要批量校对中图法分类号与关键词、要按中图法选号、要生成标引审核明细、要一次处理多个 .mdb 标引包。",
+  "candidate_categories": [
+    "mentor",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/anxin-marc-index-audit/file?path=SKILL.md&version=1.0.0&namespace=user_0eae50e6",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/user_0eae50e6/anxin-marc-index-audit/1.0.0-38f60b6ff839/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/user_0eae50e6/anxin-marc-index-audit/1.0.0-38f60b6ff839/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/user_0eae50e6/anxin-marc-index-audit/1.0.0-38f60b6ff839/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "38f60b6ff839ae7ddf07a57252cd6b5410d4468494f283b699423af85d608f22",
+  "sha256": "78d832e1dd7f80321923faa9fa7bcd72bd1d944b821a3e72f30fe6f09b00c7c0",
+  "provider_sha256": "78d832e1dd7f80321923faa9fa7bcd72bd1d944b821a3e72f30fe6f09b00c7c0",
+  "resource_files": [
+    {
+      "source_path": "references/使用说明.md",
+      "sha256": "e62781576f1bf6722cc88aa6f829169e8dcbde9954d5309f073c6920ce2680bb",
+      "bytes": 6977,
+      "provider_sha256": "e62781576f1bf6722cc88aa6f829169e8dcbde9954d5309f073c6920ce2680bb"
+    },
+    {
+      "source_path": "scripts/audit_tool.py",
+      "sha256": "931b6b9b800adb7ad3acb6e283b56bbbd634a4c2bb2baff1d841760bcb68627a",
+      "bytes": 303150,
+      "provider_sha256": "931b6b9b800adb7ad3acb6e283b56bbbd634a4c2bb2baff1d841760bcb68627a"
+    },
+    {
+      "source_path": "scripts/make_sample.py",
+      "sha256": "0fc449947798e458bc2ddc86c368d153ef39b22bd235fbeeb6f455cd876cf4ac",
+      "bytes": 4896,
+      "provider_sha256": "0fc449947798e458bc2ddc86c368d153ef39b22bd235fbeeb6f455cd876cf4ac"
+    },
+    {
+      "source_path": "scripts/start_server.py",
+      "sha256": "1d6002795a917cc67cc8c3c01067d5ffd47d5be72ce7c511d6aa6030cc5ca8d4",
+      "bytes": 3106,
+      "provider_sha256": "1d6002795a917cc67cc8c3c01067d5ffd47d5be72ce7c511d6aa6030cc5ca8d4"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "52cc00634d3bf1cb588ba8925b3eb4e1b2bdf0d025a06d21428252dac0ac0996",
+      "bytes": 115,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:导师"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

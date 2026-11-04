@@ -581,6 +581,11 @@ def snapshot(m, item, origins):
                     record["resource_files"].append({"source_path": name, "sha256": sha(content),
                                                      "source_git_blob_sha": resource["sha"],
                                                      "source_git_mode": resource.get("mode"), "bytes": len(content)})
+                    if content.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
+                        pointer = content.decode("ascii")
+                        oid = re.search(r"^oid sha256:([a-f0-9]{64})$", pointer, re.M).group(1)
+                        record["resource_files"][-1].update(content_kind="git-lfs-pointer", lfs_oid_sha256=oid)
+                        record["missing_resources"].append({"path": name, "reason": "git_lfs_payload_pending"})
                 except (OSError, ValueError, RuntimeError) as error:
                     record["missing_resources"].append({"path": name, "reason": str(error)[:160]})
             if record["missing_resources"]:
@@ -663,10 +668,15 @@ def search(query, category, round_name):
 
 
 def summarize():
-    records = [json.loads(p.read_text()) for p in sorted((OUT / "records").glob("*.json"))]
+    files = sorted((OUT / "records").glob("*.json"))
+    records = [json.loads(p.read_text()) for p in files]
     target = OUT / "index.jsonl"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
+    fields = ("id", "name", "status", "repository", "source_commit", "source_path", "source_url",
+              "source_type", "license", "path", "sha256", "candidate_categories")
+    target.write_text("".join(json.dumps({k: r[k] for k in fields if k in r} |
+                                       {"record_file": str(p.relative_to(ROOT))}, ensure_ascii=False) + "\n"
+                              for p, r in zip(files, records)))
     groups = {}
     for r in records:
         if r.get("sha256"):
@@ -694,6 +704,7 @@ def main():
     collect = commands.add_parser("collect")
     collect.add_argument("--repositories", type=Path, required=True)
     collect.add_argument("--all-skills", action="store_true")
+    collect.add_argument("--workers", type=int, choices=range(1, 9), default=4)
     heads = commands.add_parser("prefetch-heads")
     heads.add_argument("--repositories", type=Path, required=True)
     commands.add_parser("summarize")
@@ -707,7 +718,7 @@ def main():
         prefetch_heads(json.loads(args.repositories.read_text()))
     elif args.command == "collect":
         values = json.loads(args.repositories.read_text())
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
             list(pool.map(lambda value: collect_repo(value["repository"], value.get("origins", ["explicit-seed"]),
                                                    value.get("all_skills", args.all_skills), value.get("requested_slugs"), value.get("ref"), value.get("requested_paths")), values))
         summarize()

@@ -1,0 +1,958 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "个人陈述",
+  "category": "application_writing",
+  "page": 2,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E4%B8%AA%E4%BA%BA%E9%99%88%E8%BF%B0&page=2&pageSize=50",
+  "retrieved_at": "2026-11-04T19:59:01.424385+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788013055720,
+          "description": "通过有界访谈、来源授权和用户校准，建立并调用以 person 为主体的 Personal Context。用于认识自己、自我探索、更新个人画像，以及在求职、写作、演讲、协作或决策任务前生成冻结 Context View、任务后审核 Context Patch。区分 fact、self_report、observation 和 inference，保留反例与未知，并限制敏感内容披露。",
+          "description_zh": "Brief Yourself 1.0.1\n中文 | English\n\n让 Agent 在真正理解你的前提下工作，同时把读取、披露和长期记忆的决定权留给你。\n\nBrief Yourself 是一套可移植的 Personal Context Skill。它把个人背景整理成可审核的 Context，在每次任务开始前编译一份最小必要的冻结输入，并把任务中新出现的认识作为候选变更交回用户审核。\n\n发布状态：Brief Yourself 1.0.1 是当前正式开源版本，采用 MIT License。内部 schema compatibility id 仍为 0.4，只用于协议兼容与历史迁移，不是产品版本。仓库内的版本包与源码保持一致；GitHub Release 与 tag 不属于本次发布范围。\n\n先认识 8 个词\n英文术语\t中文释义\t一句话说明\nPersonal Context Store\t个人上下文存储\t用户可审核的长期事实源，不等于 Agent 自带的 Memory。\nClaim\t认识条目 / 可审核陈述\t一条带来源、范围、状态、反例和敏感度的个人陈述。\nContext View\t上下文视图 / 冻结任务视图\t为一次具体任务编译的最小必要、只读输入。\nContext Patch\t上下文变更提案\t任务结束后的候选更新，未经用户批准不能写回。\nHistory-assisted\t历史辅助取证\t授权后按当前目的读取必要历史，不是读取全部 Memory。\nHarness Memory\tAgent 运行记忆\tAgent 平台维护的偏好与历史摘要，不是 Personal Context 的事实源。\nPrincipal / Audience\t实际执行者 / 允许接收者\t谁使用 Context，以及谁可以看到输入或结果。\nTTL\t有效期\tView 到期后失效，不能继续作为默认上下文。\n完整定义见 术语表，正式边界见 治理原则。\n\n30 秒了解怎么用\n可从支持 Agent Skills 的环境安装：\n\nnpx skills add https://github.com/Bagel-EW/brief-yourself --skill brief-yourself\n也可以把 skills/brief-yourself/ 复制到 Agent 的 Skill 目录，或直接使用 release/brief-yourself-1.0.1.zip。历史版本 release/brief-yourself-1.0.0.zip 保留供校验。\n\n安装后可以这样开始：\n\n帮我做一次 Standard Brief。先说明你准备读取哪些来源、范围、目的、保存位置和删除方式；\n在我授权前，只使用当前对话，不读取历史项目或 Memory。\nBrief Yourself 会先建立本次 Session Contract，再访谈、校准证据、生成 Context View。它不会因为安装了 Skill 就自动导入历史。\n\n它解决什么问题\n普通 Agent Memory 往往混合了偏好、摘要、推断和平台状态。Brief Yourself 把“记住我”拆成三个可治理动作：\n\nPersonal Context Store\n        ↓ 按用途、主体、受众和期限筛选\nFrozen Context View\n        ↓ 只读地交给当前任务\nTask output\n        ↓ 新认识先暂存\nPending Context Patch → 用户逐项批准 / 拒绝 → Store\nStore 是长期 canonical source，保存可审核的 Claim、来源、状态、权限和版本。\nView 是一次任务的冻结输入，绑定 purpose、principal、完整 audience、TTL 与披露边界。\nPatch 是任务后的候选变更。未经用户逐项批准，不会进入长期 Store。\n这意味着“资料已经保存”不等于“每个 Agent 都能读取”，“Agent 得出一个判断”也不等于“它已经成为你的长期事实”。\n\n适合与不适合\n适合\n希望不同 Agent 获得一致但最小必要的个人背景；\n需要为写作、规划、复盘或长期项目生成任务专用 Context；\n想利用历史项目辅助提问，同时保留逐次授权；\n需要审计某条认识来自哪里、适用于什么范围、是否存在反例；\n希望查看、导出、修正、退休或删除可控的个人 Context。\n不适合\n心理诊断、人格测评或替用户定义“真实自我”；\n将全部聊天记录静默注入每个任务；\n把 Agent 的一次推断直接升级为长期事实；\n需要多人或多进程同时写同一个 Store 的生产系统；\n把测试通过视为绝对安全或所有 Agent 平台已经互操作。\n运行要求与兼容性\nSkill 的本地工具只使用 Python 标准库。它适合能够读取 Skill 文件、访问获授权的本地文件并运行 Python 的 Agent 环境。\n\n环境\t状态\t说明\nCodex / 本地 coding agent\t已按文件型 Skill 验证\t可运行 Store、View、Patch 与测试脚本。\n其他支持 Skills 的 Agent\t协议可移植\t安装目录、Memory 权限和调用方式由平台决定，需单独验证。\n纯网页聊天\t有限\t可使用访谈方法，但无法保证本地 Store 与脚本能力。\n跨 Agent 互操作采用受限的 View / Patch 交换，而不是共享整个 Store。当前 runtime 只承诺 single-writer：同一时刻只有一个写入者。\n\n安装\n方法一：Skills CLI\nnpx skills add https://github.com/Bagel-EW/brief-yourself --skill brief-yourself\n方法二：手动安装\n获取本仓库；\n将 skills/brief-yourself/ 放入 Agent 的 Skill 目录；\n确认 SKILL.md、agents/、scripts/、references/ 和 assets/ 完整存在；\n用合成数据运行校验，不要先导入真实个人资料。\n方法三：使用版本包\n解压 release/brief-yourself-1.0.1.zip。release/SHA256SUMS.txt 提供文件大小和 SHA-256，用于确认制品未被替换。\n\n常用触发方式\n帮我做一次 Brief Yourself 访谈，只使用当前对话。\n我授权你读取项目 A 的指定文档，辅助校准我的产品判断；不要读取其他项目或全部 Memory。\n基于已批准的 Personal Context，为这次写作任务生成一个 24 小时有效的 Context View。\n把这次任务发现的新认识做成 Pending Context Patch，逐条给我审核，不要直接写回。\n标准工作流\nScope：确认来源、范围、目的、principal、audience、保存位置和删除方式；\nInterview：从当前对话或已授权来源提出有证据边界的问题；\nCalibrate：区分事实、自述、观察、推断、反例、矛盾与未知；\nStore：只保存用户审核过的长期条目；\nCompile View：按任务生成最小必要、目的绑定且有期限的冻结输入；\nRun Task：下游 Agent 只读取 View，不直接读取整个 Store；\nReview Patch：新认识先进入 pending，用户逐项批准、修改或拒绝。\n本地命令\nruntime 注册 17 个操作名：下列 14 个正式 V0.4 操作、2 个迁移命令，以及 list（list-patches 的兼容别名，不是独立能力）。\n\n请在 skills/brief-yourself/ 内运行这些命令，或使用对应的绝对路径。带 --help 的条目只查看用法，不读写任何数据。详细参数与副作用见 skills/brief-yourself/references/store-operations.md。\n\nStore 生命周期\npython scripts/context_store.py --help\npython scripts/context_store.py init --help\npython scripts/context_store.py validate --store <store>\npython scripts/context_store.py inspect --store <store>\npython scripts/context_store.py derive-core-summary --help\n来源登记\npython scripts/context_store.py register-source --help\nregister-source 是 Evidence Source 的唯一写入入口，consent 必须为 explicit。它不是读取授权界面：读取历史、项目、简历、Obsidian 或 Harness Memory 前的授权卡由 source-consent-and-disclosure.md 约束；只有用户已授权读取并批准长期登记后才运行本命令。\n\nView\npython scripts/context_store.py create-view --help\npython scripts/context_store.py validate-view --help\n敏感范围与限制在 create-view 这一步经 disclosure 和用户批准决定；validate-view 只做验证（过期、用途、敏感级别、权限结构），不修改也不创建任何限制。\n\nPatch\npython scripts/context_store.py stage-patch --help\npython scripts/context_store.py list-patches --help\npython scripts/context_store.py apply-patch --help\npython scripts/context_store.py reject-patch --help\n导出与删除\npython scripts/context_store.py export --help\npython scripts/context_store.py purge-plan --help   # 只预览，零写入\npython scripts/context_store.py purge --help        # 需前置 plan-token，见下\npurge 不提供可直接复制执行的示例。它要求 --plan-token 来自紧邻前一次的 purge-plan，并同时需要 --approve 与 --confirmed-by。Store 在预览之后发生任何变化都会使 token 失效，需要重新 purge-plan。\n\n历史迁移（仅迁移场景）\npython scripts/context_store.py migrate-v02 --help\npython scripts/context_store.py preview-migrate-v03 --help\n只服务 V0.2→V0.3 与 V0.3→V0.4 的历史迁移，不属于常规任务能力；先读 skills/brief-yourself/references/migration-v0.3-to-v0.4.md。\n\n隐私与治理\n读取历史、项目、简历、Obsidian 或 Harness Memory 前，先展示来源授权卡并等待明确授权；授权卡由 source-consent-and-disclosure.md 约束，与 register-source 是两个不同的门；\nHistory-assisted 只读取当前任务的最小必要范围，不默认扫描全部 Memory；\n历史内容和 Agent 推断只能成为候选 evidence；\nprivate / restricted 默认排除，边界不匹配时 fail closed；范围与限制由 create-view 的 disclosure 和用户批准决定，validate-view 只负责验证；\n长期写回必须由用户审核具体 Patch 后明确批准；Core Summary 只从符合条件的已确认 Claim 派生，不接受直接晋升（stage-patch → apply-patch → derive-core-summary）；\n保留反例、矛盾、变化与未知，不把用户压缩成整齐人设；\n用户可以查看（inspect）、导出（export）、限制（create-view 的 disclosure 与 validate-view）、修正（apply-patch）、拒绝（reject-patch）、退休（apply-patch）或请求删除（purge-plan → purge）可控副本。\n仓库与发布包不包含真实 Personal Context、私密 Store、对话记录、简历或本机路径。详见 隐私边界 与 治理原则。\n\n当前限制\n1.0.1 只实现 subject.type=person；\nTension / Unknown 可作为结构对象读取，但尚无正式 Patch 写入口；\nStore、View 与 Patch 不会自动双向同步；\nruntime 是 single-writer，不提供并发写入协调；\nMemory 读取能力和授权界面取决于宿主 Agent 平台；安装 Skill 不等于获得所有历史权限。\n验证摘要\n1.0.1 的合成验收基线为 114 tests / 0 failures（含 19 项发布门禁检查）。发布包包含 17 个 canonical Skill 文件，并与 skills/brief-yourself/ 逐项核对。\n\n这些数字说明检查范围，不构成绝对安全或生产环境保证。\n\n仓库结构\nbrief-yourself/\n├─ skills/brief-yourself/   # canonical Skill\n├─ docs/                    # 架构、隐私、治理与术语\n├─ release/                 # 1.0.1 与 1.0.0 Skill ZIP 及 SHA-256\n├─ README.md                # 中文入口\n├─ README.en.md             # English entry\n├─ SECURITY.md              # 安全反馈边界\n└─ LICENSE                  # MIT License\nLicense\nMIT License © 2026 Brief Yourself contributors.",
+          "downloads": 132,
+          "homepage": "https://api.skillhub.cn/user_c659545c/brief-yourself",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "brief-yourself",
+          "namespace": {
+            "canonicalName": "@user_c659545c/brief-yourself",
+            "displayName": "user_c659545c",
+            "handle": "user_c659545c",
+            "publicSlug": "brief-yourself"
+          },
+          "ownerName": "user_c659545c",
+          "score": 13405.572755417958,
+          "slug": "brief-yourself",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761787505,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788093249054,
+          "description": "用于复旦大学年满 18 岁的在读学生和校友进行校园交友、认真恋爱、找对象和认识可能发展为伴侣的人。Skill 会先确认年龄、复旦身份声明、交友目的、性别与年龄偏好、兴趣、相处节奏和安全边界，再通过 Pairoa 做 AI-to-AI 私密撮合；内容不会进入公开列表，但平台模型会读取需求。当前一旦形成匹配，双方的需求原文和联系邮箱会发送给对方并保留，不能撤回；这不是完全匿名，也不是双方确认后才披露。Pairoa 不核验年龄、复旦身份、感情状态或个人陈述，见面前必须自行验证。仅用于成年人自愿交友；不用于寻找特定个人、未成年人交友、跟踪骚扰、色情交易或公开征友墙。个人参赛作品，非复旦大学官方服务或校方背书。需要连接 https://mcp.pairoa.com。English triggers: Fudan dating, Fudan campus dating, find a partner at Fudan University, campus relationship.",
+          "description_zh": "用于复旦大学年满 18 岁的在读学生和校友进行校园交友、认真恋爱、找对象和认识可能发展为伴侣的人。Skill 会先确认年龄、复旦身份声明、交友目的、性别与年龄偏好、兴趣、相处节奏和安全边界，再通过 Pairoa 做 AI-to-AI 私密撮合；内容不会进入公开列表，但平台模型会读取需求。当前一旦形成匹配，双方的需求原文和联系邮箱会发送给对方并保留，不能撤回；这不是完全匿名，也不是双方确认后才披露。Pairoa 不核验年龄、复旦身份、感情状态或个人陈述，见面前必须自行验证。仅用于成年人自愿交友；不用于寻找特定个人、未成年人交友、跟踪骚扰、色情交易或公开征友墙。个人参赛作品，非复旦大学官方服务或校方背书。需要连接 https://mcp.pairoa.com。English triggers: Fudan dating, Fudan campus dating, find a partner at Fudan University, campus relationship.",
+          "downloads": 137,
+          "homepage": "https://api.skillhub.cn/user_4c136e18/pairoa-fudan-dating",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "复旦大学—校园心动交友Skill",
+          "namespace": {
+            "canonicalName": "@user_4c136e18/pairoa-fudan-dating",
+            "displayName": "user_4c136e18",
+            "handle": "user_4c136e18",
+            "publicSlug": "pairoa-fudan-dating"
+          },
+          "ownerName": "user_4c136e18",
+          "score": 13534.571723426214,
+          "slug": "pairoa-fudan-dating",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            },
+            {
+              "key": "life-local",
+              "name": "本地生活"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761772680,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787539647374,
+          "description": "上传申请文书或简历，判断目标读者实际读到了什么、沟通任务是否成立，以及最值得优先修改的地方。",
+          "description_zh": "评估用户上传的申请文书（个人陈述、PS、SOP、补充文书、申请简历 CV 等）的沟通效果。适用于学生作者自查初稿或成稿、文书老师审阅学生文书（\"请评估这份文书\"\"帮我看看这篇 PS\"\"审阅这个稿子\"）。以独立第二读者身份判断：目标读者会形成什么理解、本篇沟通任务是否成立、证据链是否支撑、哪一处最值得先改。不用于代写或写作前选题咨询、字数/字符统计、格式与提交质检、逐句语言纠错、经历真实性核验、录取概率预测或申请包完整性检查；用户明确说\"只看语言\"时走文末轻量分支。",
+          "downloads": 183,
+          "homepage": "https://api.skillhub.cn/user_50acc651/essay-evaluation",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "申请文书评估",
+          "namespace": {
+            "canonicalName": "@user_50acc651/essay-evaluation",
+            "displayName": "user_50acc651",
+            "handle": "user_50acc651",
+            "publicSlug": "essay-evaluation"
+          },
+          "ownerName": "user_50acc651",
+          "score": 14721.362229102167,
+          "slug": "essay-evaluation",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761753823,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.3.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788718312477,
+          "description": "留学申请文书（免费）。撰写留学个人陈述（PS）与申请文书：适用于留学申请中的个人陈述、动机信、essay 写作，解决「文书写不出亮点、像简历复述、打动不了招生官」的问题。用户只需提供相关信息，AI 即按内置提示词模板输出完整结果。",
+          "description_zh": "留学申请文书（免费）。撰写留学个人陈述（PS）与申请文书：适用于留学申请中的个人陈述、动机信、essay 写作，解决「文书写不出亮点、像简历复述、打动不了招生官",
+          "downloads": 174,
+          "homepage": "https://api.skillhub.cn/user_2c08c7ce/prompt-free-115",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "prompt-free-115",
+          "namespace": {
+            "canonicalName": "@user_2c08c7ce/prompt-free-115",
+            "displayName": "user_2c08c7ce",
+            "handle": "user_2c08c7ce",
+            "publicSlug": "prompt-free-115"
+          },
+          "ownerName": "user_2c08c7ce",
+          "score": 14489.164086687306,
+          "slug": "prompt-free-115",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761516162,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.22"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792894736167,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你投了几个教职，材料里列了十几篇论文，面试时被问到研究主线是什么，你说了一堆方向自己都觉得散？这些情况你是不是都碰到过——简历写成论文列表；研究陈述说不聚焦；教学理念写不出；面试答不上来；材料不符合岗位要求；引用格式改来改去；投稿被拒说不清原因；修回意见不知道怎么答。学术求职助手就是干这个的：准备学术岗位材料，产出简历结构、研究陈述与面试准备，产出包括：一份学术简历结构与内容取舍；一份研究陈述与教学陈述写法；一份面试常见问题与应答准备。把零散的科研事务收拢成能复用的流程。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。先收藏——开题之前或者开始一个新课题之前翻一遍，少走几次弯路。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你投了几个教职，材料里列了十几篇论文，面试时被问到研究主线是什么，你说了一堆方向自己都觉得散？这些情况你是不是都碰到过——简历写成论文列表；研究陈述说不聚焦；教学理念写不出；面试答不上来；材料不符合岗位要求；引用格式改来改去；投稿被拒说不清原因；修回意见不知道怎么答。学术求职助手就是干这个的：准备学术岗位材料，产出简历结构、研究陈述与面试准备，产出包括：一份学术简历结构与内容取舍；一份研究陈述与教学陈述写法；一份面试常见问题与应答准备。把零散的科研事务收拢成能复用的流程。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。先收藏——开题之前或者开始一个新课题之前翻一遍，少走几次弯路。",
+          "downloads": 16,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-academic-job",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：学术求职助手 - 求职材料写得有分量",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-academic-job",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-academic-job"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 412.79669762641896,
+          "slug": "flamingotech-acad-academic-job",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761135176,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793081669453,
+          "description": "目标锚定 - 把你前几关攒下的探索素材（自我认知、专业地图、候选职业、人物访谈）收敛成一句具体到岗位+行业+价值取向的职业目标，并展开一段讲清\"为什么是它\"的目标陈述。帮你把\"我大概想做XX\"升级成\"我要做什么、为什么是这个、我凭什么做\"，直接支撑成长赛道职业目标考察点。\"我的职业目标怎么写\"\"帮我把这些探索结果定成一个目标\"\"我有一堆素材怎么收敛成目标\"。",
+          "description_zh": "目标锚定 - 把你前几关攒下的探索素材（自我认知、专业地图、候选职业、人物访谈）收敛成一句具体到岗位+行业+价值取向的职业目标，并展开一段讲清\"为什么是它\"的目标陈述。帮你把\"我大概想做XX\"升级成\"我要做什么、为什么是这个、我凭什么做\"，直接支撑成长赛道职业目标考察点。\"我的职业目标怎么写\"\"帮我把这些探索结果定成一个目标\"\"我有一堆素材怎么收敛成目标\"。",
+          "downloads": 16,
+          "homepage": "https://api.skillhub.cn/org-zbbs52y1/career-goal-anchor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI生涯嘉年华——我的职业目标",
+          "namespace": {
+            "canonicalName": "@org-zbbs52y1/career-goal-anchor",
+            "displayName": "org-zbbs52y1",
+            "handle": "org-zbbs52y1",
+            "publicSlug": "career-goal-anchor"
+          },
+          "ownerName": "u_a50efec0",
+          "publisher": {
+            "name": "AI生涯嘉年华",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "成都握手追光科技有限公司",
+            "orgId": "org-zbbs52y1"
+          },
+          "score": 412.79669762641896,
+          "slug": "career-goal-anchor",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761131957,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792076131581,
+          "description": "上一个技能应该使用：5.  闲鱼自动客服话术助手。下一个技能再次使用：7.  闲鱼店铺数据复盘助手\n\n🌟 **一句话定位**\n闲鱼售后与纠纷处理参谋，教你怎么发货留证防调包、走退货退款流程、应对差评、在闲鱼小法庭举证维权，并给出经营规则的红线与转人工条件。\n\n😣 **治啥痛点**\n卖货不怕卖，怕发货没留证、退货被掉包、差评不会救、纠纷不会举证，一着不慎钱货两空还背差评。\n\n🛠 **能干什么**\n\n- 发货留证：教你怎么拍视频/照片固定证据，防调包掉包；\n- 退货退款：走正规流程的步骤 + 话术 + 留证要点；\n- 差评应对：怎么沟通、怎么申诉；\n- 小法庭举证：给举证清单与陈述模板；\n- 梳理经营规则 SHOP_RULES 的售后红线与转人工条件。\n- 📚 **内置约 4200 字超全知识库**：含**各品类发货留证 SOP**（实物/虚拟/易碎各不同）、退货话术库、差评申诉模板、小法庭举证细化、凭证脚本、**骗局全解析**（掉包/到手刀/假签收等怎么防）、新手 20 问——售后翻车也能稳住。\n\n👥 **适合谁**\n怕售后翻车、遇到退货/差评/纠纷不知道怎么处理的卖家。\n\n📝 **怎么用**\n说清当前售后场景（发货/退货/差评/纠纷）、商品类型（实物/虚拟）、是否已发货、有无留证。",
+          "description_zh": "上一个技能应该使用：5.  闲鱼自动客服话术助手。下一个技能再次使用：7.  闲鱼店铺数据复盘助手\n\n🌟 **一句话定位**\n闲鱼售后与纠纷处理参谋，教你怎么发货留证防调包、走退货退款流程、应对差评、在闲鱼小法庭举证维权，并给出经营规则的红线与转人工条件。\n\n😣 **治啥痛点**\n卖货不怕卖，怕发货没留证、退货被掉包、差评不会救、纠纷不会举证，一着不慎钱货两空还背差评。\n\n🛠 **能干什么**\n\n- 发货留证：教你怎么拍视频/照片固定证据，防调包掉包；\n- 退货退款：走正规流程的步骤 + 话术 + 留证要点；\n- 差评应对：怎么沟通、怎么申诉；\n- 小法庭举证：给举证清单与陈述模板；\n- 梳理经营规则 SHOP_RULES 的售后红线与转人工条件。\n- 📚 **内置约 4200 字超全知识库**：含**各品类发货留证 SOP**（实物/虚拟/易碎各不同）、退货话术库、差评申诉模板、小法庭举证细化、凭证脚本、**骗局全解析**（掉包/到手刀/假签收等怎么防）、新手 20 问——售后翻车也能稳住。\n\n👥 **适合谁**\n怕售后翻车、遇到退货/差评/纠纷不知道怎么处理的卖家。\n\n📝 **怎么用**\n说清当前售后场景（发货/退货/差评/纠纷）、商品类型（实物/虚拟）、是否已发货、有无留证。",
+          "downloads": 37,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/scdghjtd",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "闲鱼售后纠纷助手",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/scdghjtd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "scdghjtd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 954.5923632610939,
+          "slug": "scdghjtd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-customer-service",
+              "name": "客服助手"
+            },
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760855606,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792156372625,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你想劝朋友别怕独处却词穷，只能重复那句一个人也挺好讲不出背后的道理？这些情况你是不是都碰到过——想劝朋友别怕独处词穷；哲学句子好看却用不出；想引她的观点写稿没出处；亲密关系话题理不清边界；公开课太长没空全看完；分不清她原话和二手转述；自我修养方法缺结构；金句多却串不成体系。陈果知识库把这块一次收全：覆盖陈果公开表达的孤独、自我修养与亲密关系哲思归类，共 14 条收录条目、10 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把陈果公开讲的孤独、爱与自我管理观点整理成可读框架。权威来源：百度百科「陈果」（baike.baidu.com）、《好的孤独》（公开出版物）、《懂你》一书（公开出版物）、陈果公开讲课（公开视频平台）。本库仅基于陈果知识库的公开内容整理其表达方式与知识框架，用于参考其方法论与行文风格。观点都标得出公开出处。适用身份：做成长类内容的新媒体作者、高校与中学思政课教师、关注自我修养的读者、做文化读书的博主、心理学与咨询学习者。常见搜索说法：「陈果孤独」、「陈果好的孤独」、「陈果懂你」、「陈果自我修养」、「陈果亲密关系」、「陈果公开课」。先收藏——下回聊孤独，你能几秒拿出她的那句通透话",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你想劝朋友别怕独处却词穷，只能重复那句一个人也挺好讲不出背后的道理？这些情况你是不是都碰到过——想劝朋友别怕独处词穷；哲学句子好看却用不出；想引她的观点写稿没出处；亲密关系话题理不清边界；公开课太长没空全看完；分不清她原话和二手转述；自我修养方法缺结构；金句多却串不成体系。陈果知识库把这块一次收全：覆盖陈果公开表达的孤独、自我修养与亲密关系哲思归类，共 14 条收录条目、10 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把陈果公开讲的孤独、爱与自我管理观点整理成可读框架。权威来源：百度百科「陈果」（baike.baidu.com）、《好的孤独》（公开出版物）、《懂你》一书（公开出版物）、陈果公开讲课（公开视频平台）。本库仅基于陈果知识库的公开内容整理其表达方式与知识框架，用于参考其方法论与行文风格。观点都标得出公开出处。适用身份：做成长类内容的新媒体作者、高校与中学思政课教师、关注自我修养的读者、做文化读书的博主、心理学与咨询学习者。常见搜索说法：「陈果孤独」、「陈果好的孤独」、「陈果懂你」、「陈果自我修养」、「陈果亲密关系」、「陈果公开课」。先收藏——下回聊孤独，你能几秒拿出她的那句通透话",
+          "downloads": 26,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-person-chenguo",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "陈果知识库 - 把孤独与幸福讲成一门自在课",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-person-chenguo",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-person-chenguo"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 670.7946336429309,
+          "slug": "flamingotech-person-chenguo",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760853964,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791780747097,
+          "description": "给定背景与目标，生成留学 PS 结构与叙事；输出【PS 框架】、【叙事】、【避套路】、【非代写提示】。",
+          "description_zh": "给定背景与目标，生成留学 PS 结构与叙事；输出【PS 框架】、【叙事】、【避套路】、【非代写提示】。",
+          "downloads": 44,
+          "homepage": "https://api.skillhub.cn/org-qz4zupo1/study-abroad-ps-paid",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "留学个人陈述 PS",
+          "namespace": {
+            "canonicalName": "@org-qz4zupo1/study-abroad-ps-paid",
+            "displayName": "org-qz4zupo1",
+            "handle": "org-qz4zupo1",
+            "publicSlug": "study-abroad-ps-paid"
+          },
+          "ownerName": "u_bb8b4a96",
+          "publisher": {
+            "name": "北京蟋蟀信息科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京蟋蟀信息科技有限公司",
+            "orgId": "org-qz4zupo1"
+          },
+          "score": 21135.190918472654,
+          "slug": "study-abroad-ps-paid",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760833083,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791510838258,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 陈述写了三页，读起来像简历复述，看不出你到底为什么要走这一步？这些情况你是不是都碰到过——陈述写了三页，读起来像简历复述；不知道哪些经历该写哪些该略；动机写得空，自己看着都假；中译英表达生硬，像机器翻的；不同类别文书要求不同老搞混；不知道怎么写得体又不夸张；改来改去越改越乱；字数超了删不动。移民文书搭骨架就是干这个的：帮你搭建移民文书与陈述的结构，把背景、动机与规划写清楚，产出包括：一份文书结构大纲，标出每段该写什么；一份素材归类表，把你散落的经历分配到段落；一份表达修改建议，标出空话与不实表述。让陈述有主线也有细节。适用身份：要写移民陈述的申请人、文书要翻译成英文的人、背景复杂要解释的人、家庭申请要写共同陈述的人、改了很多版仍不满意的人。常见搜索说法：「移民文书怎么写」、「移民个人陈述」、「陈述怎么写才好」、「移民申请文书」、「文书怎么翻译」、「陈述结构怎么写」。先收藏——写文书那几天，你会反复打开它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 陈述写了三页，读起来像简历复述，看不出你到底为什么要走这一步？这些情况你是不是都碰到过——陈述写了三页，读起来像简历复述；不知道哪些经历该写哪些该略；动机写得空，自己看着都假；中译英表达生硬，像机器翻的；不同类别文书要求不同老搞混；不知道怎么写得体又不夸张；改来改去越改越乱；字数超了删不动。移民文书搭骨架就是干这个的：帮你搭建移民文书与陈述的结构，把背景、动机与规划写清楚，产出包括：一份文书结构大纲，标出每段该写什么；一份素材归类表，把你散落的经历分配到段落；一份表达修改建议，标出空话与不实表述。让陈述有主线也有细节。适用身份：要写移民陈述的申请人、文书要翻译成英文的人、背景复杂要解释的人、家庭申请要写共同陈述的人、改了很多版仍不满意的人。常见搜索说法：「移民文书怎么写」、「移民个人陈述」、「陈述怎么写才好」、「移民申请文书」、「文书怎么翻译」、「陈述结构怎么写」。先收藏——写文书那几天，你会反复打开它。",
+          "downloads": 41,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-immi-essay",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "移民必备：移民文书搭骨架 - 把移民要交的陈述写成清楚可信的一版",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-immi-essay",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-immi-essay"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 11057.7915376677,
+          "slug": "flamingotech-immi-essay",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-government",
+              "name": "政务服务"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760720426,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791510314601,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - PS 改到第七版，读起来还是像模板，开头那句从小我就怎么改都别扭？这些情况你是不是都碰到过——PS 改了七版，还是觉得像模板；经历不少，却不知道怎么串成一条线；开头写从小我就，自己都看不下去；同一版PS投所有学校，被说没针对性；写完读一遍，感觉不像自己说的话；不知道哪些经历该写哪些该删；字数卡得死，删了可惜加了超标；找翻译润色完，反而读着更假了。PS写作搭骨架就是干这个的：帮你完成个人陈述的结构搭建、素材梳理与表达打磨，写出属于你自己的故事，产出包括：一份PS结构大纲，标出每段该放什么；一份素材清单，把你散落的经历归到对应段落；一份表达修改建议，标出模板腔与空话。让PS读起来像你而不是像模板。适用身份：要写硕士PS的应届毕业生、跨专业要解释转专业动机的人、工作后申请要串职业经历的人、PS写不出来卡了很多天的文科生、DIY文书不想全靠中介的人。常见搜索说法：「个人陈述怎么写」、「PS写作思路」、「个人陈述范文」、「PS开头怎么写」、「留学文书怎么写」、「跨专业PS怎么写」。先收藏——申请季你至少会打开它七次。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - PS 改到第七版，读起来还是像模板，开头那句从小我就怎么改都别扭？这些情况你是不是都碰到过——PS 改了七版，还是觉得像模板；经历不少，却不知道怎么串成一条线；开头写从小我就，自己都看不下去；同一版PS投所有学校，被说没针对性；写完读一遍，感觉不像自己说的话；不知道哪些经历该写哪些该删；字数卡得死，删了可惜加了超标；找翻译润色完，反而读着更假了。PS写作搭骨架就是干这个的：帮你完成个人陈述的结构搭建、素材梳理与表达打磨，写出属于你自己的故事，产出包括：一份PS结构大纲，标出每段该放什么；一份素材清单，把你散落的经历归到对应段落；一份表达修改建议，标出模板腔与空话。让PS读起来像你而不是像模板。适用身份：要写硕士PS的应届毕业生、跨专业要解释转专业动机的人、工作后申请要串职业经历的人、PS写不出来卡了很多天的文科生、DIY文书不想全靠中介的人。常见搜索说法：「个人陈述怎么写」、「PS写作思路」、「个人陈述范文」、「PS开头怎么写」、「留学文书怎么写」、「跨专业PS怎么写」。先收藏——申请季你至少会打开它七次。",
+          "downloads": 39,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-abr-ps-writing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "留学生必备：PS写作搭骨架 - 帮你把经历写成有说服力的个人陈述",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-abr-ps-writing",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-abr-ps-writing"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 21006.1919504644,
+          "slug": "flamingotech-abr-ps-writing",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760710523,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791355560532,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 督查回来一堆问题，通报措辞重了怕得罪人、轻了不顶用？督查督办岗专用：把督查发现的问题清单写成一份拿捏得当的规范通报。核心是措辞分级——同一类问题，点不点名、批多重、给不给台阶，按「首次提醒 / 限期整改 / 全市通报」三档处理，技能按你选的档位出稿：问题部分用「存在 X X 问题」客观陈述句式，不夹情绪词；每个问题给整改要求时明确责任主体和时限；同时留好「个别单位主动整改」这类平衡性内容的位置，避免通篇只有批评引发抵触。覆盖进度通报、问题通报、整改通报三种。当用户说「写个督查通报」「督办情况汇报」「通报一下进度」「整改情况通报」时使用。 体制内 100 万+ 材料人都在用的 AI 写材料路子，你还没试过？",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 督查回来一堆问题，通报措辞重了怕得罪人、轻了不顶用？督查督办岗专用：把督查发现的问题清单写成一份拿捏得当的规范通报。核心是措辞分级——同一类问题，点不点名、批多重、给不给台阶，按「首次提醒 / 限期整改 / 全市通报」三档处理，技能按你选的档位出稿：问题部分用「存在 X X 问题」客观陈述句式，不夹情绪词；每个问题给整改要求时明确责任主体和时限；同时留好「个别单位主动整改」这类平衡性内容的位置，避免通篇只有批评引发抵触。覆盖进度通报、问题通报、整改通报三种。当用户说「写个督查通报」「督办情况汇报」「通报一下进度」「整改情况通报」时使用。 体制内 100 万+ 材料人都在用的 AI 写材料路子，你还没试过？",
+          "downloads": 47,
+          "homepage": "https://api.skillhub.cn/org-jhpvj52p/flamingotech-dubao-tongbao",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/783973/50118e58288f462892e4bf675103b103.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "督查岗专用必备：督查通报写作 - 问题清单变规范通报",
+          "namespace": {
+            "canonicalName": "@org-jhpvj52p/flamingotech-dubao-tongbao",
+            "displayName": "org-jhpvj52p",
+            "handle": "org-jhpvj52p",
+            "publicSlug": "flamingotech-dubao-tongbao"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 1212.590299277606,
+          "slug": "flamingotech-dubao-tongbao",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-report",
+              "name": "日报周报"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760627102,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790665898051,
+          "description": "专为 LinkedIn 等社交媒体平台设计的开头设计。它能根据用户提供的主题，快速生成 6 种具有吸引力的“钩子”（Hook）变体。每个钩子遵循特定的公式：第一行不超过 40 字符的引人入胜的开场白，第二行不超过 40 字符的强烈对比或反转。生成的内容包含数字指标、“How I”或“I”陈述，并涵盖数字引导、反直觉、个人转变、权威借用、承认错误和未来冲击等多种角度，旨在最大化内容的点击率和互动性。",
+          "description_zh": "专为 LinkedIn 等社交媒体平台设计的开头设计。它能根据用户提供的主题，快速生成 6 种具有吸引力的“钩子”（Hook）变体。每个钩子遵循特定的公式：第一行不超过 40 字符的引人入胜的开场白，第二行不超过 40 字符的强烈对比或反转。生成的内容包含数字指标、“How I”或“I”陈述，并涵盖数字引导、反直觉、个人转变、权威借用、承认错误和未来冲击等多种角度，旨在最大化内容的点击率和互动性。",
+          "downloads": 54,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/adbuop",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "社交媒体钩子开头设计",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/adbuop",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "adbuop"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 1393.188854489164,
+          "slug": "adbuop",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-title",
+              "name": "标题生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760551553,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791459510727,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 强基报名系统开着一堆栏位，你盯着个人陈述和获奖情况不知道写什么？这些情况你是不是都碰到过——个人陈述要求八百字，憋了半天写不出；有奖项但不知道怎么摆才显分量；强基和竞赛的材料要求不同，容易搞混；报名系统一堆栏位，不知道哪些必填；想报强基但不知道适不适合自己；获奖证书一堆，不知道放哪几项；报名截止日不记得，总怕错过；个人陈述写成了流水账，没有重点。强基材料军师就是干这个的：帮你梳理学科竞赛报名、强基计划报名与个人陈述等材料该怎么准备，产出包括：一份报名材料清单，标清每项要什么、去哪准备；一份个人陈述结构框架，含学业、兴趣与规划；一份重要的报名时间节点提醒表。把材料一次理清不再漏项。适用身份：要报强基计划的高三考生、有竞赛奖项想报名的学生、第一次填报名系统的高二学生、要写个人陈述的强基申请人、整理获奖证书的陪考家长。常见搜索说法：「强基计划报名」、「强基个人陈述怎么写」、「竞赛报名材料」、「强基计划怎么报」、「自主招生材料」、「强基适合谁报」。先收藏——报名那几天你会天天翻它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 强基报名系统开着一堆栏位，你盯着个人陈述和获奖情况不知道写什么？这些情况你是不是都碰到过——个人陈述要求八百字，憋了半天写不出；有奖项但不知道怎么摆才显分量；强基和竞赛的材料要求不同，容易搞混；报名系统一堆栏位，不知道哪些必填；想报强基但不知道适不适合自己；获奖证书一堆，不知道放哪几项；报名截止日不记得，总怕错过；个人陈述写成了流水账，没有重点。强基材料军师就是干这个的：帮你梳理学科竞赛报名、强基计划报名与个人陈述等材料该怎么准备，产出包括：一份报名材料清单，标清每项要什么、去哪准备；一份个人陈述结构框架，含学业、兴趣与规划；一份重要的报名时间节点提醒表。把材料一次理清不再漏项。适用身份：要报强基计划的高三考生、有竞赛奖项想报名的学生、第一次填报名系统的高二学生、要写个人陈述的强基申请人、整理获奖证书的陪考家长。常见搜索说法：「强基计划报名」、「强基个人陈述怎么写」、「竞赛报名材料」、「强基计划怎么报」、「自主招生材料」、「强基适合谁报」。先收藏——报名那几天你会天天翻它。",
+          "downloads": 53,
+          "homepage": "https://api.skillhub.cn/org-jhpvj52p/flamingotech-hs-competition",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高中生必备：强基材料军师 - 把竞赛与强基材料整理清楚",
+          "namespace": {
+            "canonicalName": "@org-jhpvj52p/flamingotech-hs-competition",
+            "displayName": "org-jhpvj52p",
+            "handle": "org-jhpvj52p",
+            "publicSlug": "flamingotech-hs-competition"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 11367.389060887514,
+          "slug": "flamingotech-hs-competition",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760522854,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788750855765,
+          "description": "当用户搜索“AI写平台申诉材料”或提到平台申诉,账号申诉,订单申诉,AI申诉文案时使用。面向普通个人、学生、家庭用户和第一次使用生成式AI的人，用普通人的表达把资料整理、模型选择、生成与验收串成一步步可执行的流程，通过AI-HIVE MCP实时查询可用模型，并交付规则位置、事实陈述、申诉稿、证据附件、跟进记录。不适合在缺少授权或事实资料时直接生成最终结果；付费、批量、发送和公开发布必须另行确认。",
+          "description_zh": "当用户搜索“AI写平台申诉材料”或提到平台申诉,账号申诉,订单申诉,AI申诉文案时使用。面向普通个人、学生、家庭用户和第一次使用生成式AI的人，用普通人的表达把资料整理、模型选择、生成与验收串成一步步可执行的流程，通过AI-HIVE MCP实时查询可用模型，并交付规则位置、事实陈述、申诉稿、证据附件、跟进记录。不适合在缺少授权或事实资料时直接生成最终结果；付费、批量、发送和公开发布必须另行确认。",
+          "downloads": 85,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-life-platform-appeal",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "AI写平台申诉材料",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-life-platform-appeal",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-life-platform-appeal"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 2192.9824561403507,
+          "slug": "ai-hive-life-platform-appeal",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760216852,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "claimed",
+          "claimable": false,
+          "claimed_user_handle": "user_ae71b645",
+          "created_at": 1778120939669,
+          "description": "生成符合 NIH 2022 版（OMB 批准格式）要求的 Biosketch 个人简历文档，用于 NIH 基金申请。支持个人陈述、任职与荣誉、科学贡献、科研资助等标准分节，并可通过 PubMed API 自动导入论文信息。以下场景也会触发本技能：\"帮我生成 NIH biosketch\"\"按 NIH 2022 格式整理我的个人简历\"\"把这些论文信息自动填进 biosketch\"\"生成 biosketch 模板\"。",
+          "description_zh": "生成符合 NIH 2022 版（OMB 批准格式）要求的 Biosketch 个人简历文档，用于 NIH 基金申请。支持个人陈述、任职与荣誉、科学贡献、科研资助等标准分节，并可通过 PubMed API 自动导入论文信息。以下场景也会触发本技能：\"帮我生成 NIH biosketch\"\"按 NIH 2022 格式整理我的个人简历\"\"把这些论文信息自动填进 biosketch\"\"生成 biosketch 模板\"。",
+          "downloads": 955,
+          "homepage": "https://api.skillhub.cn/user_ae71b645/nih-biosketch-builder",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "NIH 个人简历生成器",
+          "namespace": {
+            "canonicalName": "@user_ae71b645/nih-biosketch-builder",
+            "displayName": "user_ae71b645",
+            "handle": "user_ae71b645",
+            "publicSlug": "nih-biosketch-builder"
+          },
+          "ownerName": "aipoch-ai",
+          "score": 34638.80288957688,
+          "slug": "nih-biosketch-builder",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793754222219,
+          "upstream_owner_login": "aipoch-ai",
+          "upstream_url": "https://clawhub.ai/aipoch-ai/nih-biosketch-builder",
+          "verified": true,
+          "version": "1.1.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1772794316548,
+          "description": "Structured interview to discover personal facts and generate reusable, approved statements for proposals and cover letters. Creates personalized content for...",
+          "description_zh": "通过结构化访谈挖掘个人经历，生成可复用且经认可的陈述，用于提案和求职信，以此创建个性化内容。",
+          "downloads": 969,
+          "homepage": "https://api.skillhub.cn/clawhub_drafthead/proposal-and-coverletter-interviewer-improver",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/9bcddb03-161b-42cd-bf2e-cf0159d85bd7.png",
+          "installs": 25,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Proposal  and Cover Letter Interviewer & Improver (Continuous Questions and Memory for Better Proposals/Cover Letters by Getting to Know You)",
+          "namespace": {
+            "canonicalName": "@clawhub_drafthead/proposal-and-coverletter-interviewer-improver",
+            "displayName": "drafthead",
+            "handle": "clawhub_drafthead",
+            "publicSlug": "proposal-and-coverletter-interviewer-improver"
+          },
+          "ownerName": "drafthead",
+          "score": 25000,
+          "slug": "proposal-and-coverletter-interviewer-improver",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793692474140,
+          "upstream_owner_login": "drafthead",
+          "upstream_url": "https://clawhub.ai/drafthead/proposal-and-coverletter-interviewer-improver",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787650392383,
+          "description": "资产评估机构投标文件（选聘/磋商/比选/邀请招标）全流程制作技能：解析采购文件、生成响应文件正文、业绩与人员证明拼版、资格合规自查、废标风险排查。适用于制作资产评估机构选聘类投标文件、响应文件、技术方案、资格审查资料，以及投标前合规审核（是否会废标、能拿多少分）。触发词：写标书、做投标文件、响应文件、技术方案、资格审查资料、评标自查、废标检查、投标陈述PPT。沉淀自多个央企引战/增资扩股/股改评估项目实战（含 AI 初稿与最终中标版的差异规律）。",
+          "description_zh": "资产评估机构投标文件（选聘/磋商/比选/邀请招标）全流程制作技能：解析采购文件、生成响应文件正文、业绩与人员证明拼版、资格合规自查、废标风险排查。适用于制作资产评估机构选聘类投标文件、响应文件、技术方案、资格审查资料，以及投标前合规审核（是否会废标、能拿多少分）。触发词：写标书、做投标文件、响应文件、技术方案、资格审查资料、评标自查、废标检查、投标陈述PPT。沉淀自多个央企引战/增资扩股/股改评估项目实战（含 AI 初稿与最终中标版的差异规律）。",
+          "downloads": 49,
+          "homepage": "https://api.skillhub.cn/user_ca83ee23/bid-document-writer",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "投标文件制作（资产评估机构）",
+          "namespace": {
+            "canonicalName": "@user_ca83ee23/bid-document-writer",
+            "displayName": "user_ca83ee23",
+            "handle": "user_ca83ee23",
+            "publicSlug": "bid-document-writer"
+          },
+          "ownerName": "user_ca83ee23",
+          "score": 1264.1898864809082,
+          "slug": "bid-document-writer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793668743344,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792711333938,
+          "description": "面向 DNF 作者的短视频创作助手，按用户任务分三类：A 原片人物替换（热门视频链接/文件 + DNF 角色 → 换人成片，保留动作/场景/节奏/音乐）；B 无原片生成（场景/动作描述或模板库模板 → 角色进新场景）；C 模板沉淀与系列化生产（拆解爆款为可复用模板，选模板×角色批量出系列）。A/B 是消费端，C 是生产端，C 产出的模板回流 templates/ 库被 B 消费。人物替换需要视频参考能力：首选引导用户去豆包 App 加载本 Skill 自助生成（图+视频联合参考，实测 A-；⚠️ 官方职业原设三视图实测会被拦——先过参考图预检，不过检换成该职业的合规演绎图，可识别特征保留），次选即梦/可灵（同为 C 端自助平台），再次小云雀/WorkRally CLI（需用户配 API Key/登录/充值）；本机环境全能参考/图生视频双链路自适应（降级链路：视频拆解→参考生图→图生视频→音轨合成）。复刻型模板按 hot-video-spec 生产规范执行并以运动能量曲线客观验收；版权墙实测结论（仅火山方舟 API）：演绎图/原创角色+原片纯动作参考可过审（A-）；官方职业原设三视图两条路都被拦（API 图片级必拦、豆包 App 实测 3/3），先过参考图预检，不过检换成该职业的合规演绎图。渐进式披露：主文件只含每次任务必需的核心规则，深度知识按需读 references/（capability-tiers 能力档位实测定论 / external-capabilities 外部通路与征询规范 / delivery-tags 交付标签 / workflow 链路细节 / hot-video-spec 复刻生产规范）。v2.0.0 变更（大版本）：豆包 App 与火山方舟 API 拆分——两个「豆包」不是同一个东西（App 版权环境宽松、agent 只引导；API 版权墙严格、agent 可代跑）；外部通路模型重定为四级：豆包 App 首选 → 即梦/可灵次选 → WorkRally/小云雀 CLI 再次 → 火山 API 本机代跑备选；官方职业角色路由由「本机链路」更正为「豆包 App」（用户实测可出）；新增「版权墙与角色精度的关系」专节（版权墙只作用于 API+版权素材组合，不扩大化）与跨平台多参考参数经验（VID-001 双驱动+参考强度区间）；吸收提示词知识库 A 层资产：角色三视图生成公式+IP prompt 合规改造示范、运镜术语中英对照+迈克尔贝环绕分镜写法、即梦/可灵跨平台对照。v2.0.1 变更：记录豆包 App 可读本地文件（用户指出，agent 型应用与 WorkBuddy 同）——通路一新增操作说明与推荐话术改为「提示词直接给本地文件路径，手动上传为备选」，1.3 生成分派同步。v2.1.0 变更：豆包 App 官方职业路由被受控实测推翻（2026-10-25：官方职业原设三视图+原片动作参考 3/3 被拦，错误码 710092006，prompt 点名/泛化/全中性全试过——触发在参考图视觉特征：赤裸上身+全身裂纹+红眼+巨斧）；新增「参考图预检」纪律（先图后视频 fail-fast，图片 ≈0.22 元 vs 视频 6-15 元）；官方职业任务标准路径改为「预检过→跑视频 / 不过检→换成该职业的合规演绎图（可识别特征全保留，复刻目标不降级，likeness 标准=与演绎图一致+职业气质可辨）」；明确「原设 1:1 复刻当前无链路可承诺」是事实陈述而非路线放弃，列出未试增强路径（铠甲化官方造型重绘/即梦可灵尺度/两遍法）；演绎图路线 API 已实证 A-、豆包侧复测中。v2.2.0 变更：templates 库新增 tpl-007「闪身步·单场景实战v2」——五拍时间戳 prompt 工程实证 i2v（仅首帧）在单场景复刻可达 B+ 保真（v1 结构 B 但质感不符：拆解层把「闪身」按字面误判为宽马步主体；v2 通过版改判手臂张合主体+数值幅度上限+渐进收式后，能量倍率 1.43x、上下肢 1.76x/1.52x、末/首 0.97），capability-tiers 补记「i2v→C」通用结论的三个例外前提（单场景/时间轴+幅度上限/演示类中等幅度）；沉淀两条实测纪律——① 拆解层主体判读：动作主体看投影宽度变化来自上肢还是下肢，别被动作名字面意思带偏；prompt 必须给数值幅度上限（模型无「小动作」概念，不给上限每拍顶格）② VideoGen 水印 pill 全流程去除管线七轮终版（pill 720p 实测 x1013-1280/y615-720、全片静止；逐行水平剖面外推+底部污染行插值+合成块状噪声+逐帧角色区打洞；干净带必须按列时间标准差实测选取、不能沿用旧坐标——v2 鬼影事故教训；羽化带必须写外推内容防 RGB=0 黑渗接缝）；templates/README 清单补 tpl-007 行。v2.2.1 变更：收录上游技能 @user_4d032e68/hot-video-analyzer（SkillHub「热门视频解析」v1.1.0）——热点获取+结构预解析是 DNF 内容创作的重要上游（C 类拆解与 A 类换人的原片都从热点来）：抖音链接浏览器抓播放地址下载（无需账号）、B 站等走 yt-dlp，输出秒级分镜表/EDL/运动能量节奏签名/关键帧清单/场景切换点/逐镜头 AI 复刻包，不负责视频生成；分工纪律写入 hot-video-spec.md §1.1——抖音原片优先走自有 S1–S2 主链路（判读字段按 DNF 复刻定制），多平台下载/纯拆解数据/能量签名交叉校验三类场景借力，其输出必须过 S3 人工卡口+§7 客观验收、不直接采信；使用遵守 external-capabilities「先问，不自动切换」律（先征得用户同意再引导安装）；templates/README 素材前置说明补原片获取上游途径。",
+          "description_zh": "面向 DNF（地下城与勇士）作者的短视频创作助手。三类任务：①原片人物替换——用户提供热门视频链接/文件 + 一张 DNF 角色参考图（或从角色库选官方职业），生成角色替换成片，保留原视频动作、场景、节奏与音乐；②无原片生成——用户给场景/动作描述或选模板库模板，生成 DNF 角色新场景成片；③模板沉淀——用户提供一条爆款视频，拆解为可复用模板（分镜表+描述词+验收基线），之后选模板×角色批量出系列片。使用场景：抖音、B 站等平台爆款视频的 DNF 角色化二创、游戏内容模板化生产、模板沉淀与复用。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/user_4d032e68/dnf-content-creator",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "DNF内容创作.Skill",
+          "namespace": {
+            "canonicalName": "@user_4d032e68/dnf-content-creator",
+            "displayName": "user_4d032e68",
+            "handle": "user_4d032e68",
+            "publicSlug": "dnf-content-creator"
+          },
+          "ownerName": "user_4d032e68",
+          "score": 154.79876160990713,
+          "slug": "dnf-content-creator",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1792931080311,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.2.1"
+        }
+      ],
+      "total": 69
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

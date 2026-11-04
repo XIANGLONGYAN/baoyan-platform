@@ -1,0 +1,2467 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "套磁",
+  "category": "outreach",
+  "page": 1,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E5%A5%97%E7%A3%81&page=1&pageSize=50",
+  "retrieved_at": "2026-11-04T19:49:54.722354+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "knowledge-management",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "1.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791973242148,
+          "description": "高阶留学申请顾问操作系统，覆盖美国/英国/加拿大/澳洲/香港/新加坡/欧陆的本科、研究生、PhD、转学申请。 当用户提到留学申请、选校、定位评估、GPA分析、标化考试、文书PS/Essay、背景提升、 ED/EA/RD策略、套磁、英美港新加澳申请，或描述一个具体申请场景求助时使用。 能力：背景评估→选校梯度→文书方向→背景提升规划， 并可按用户要求输出完整申请方案文件（PPT演示版 / Word规划书版，按询问方式自动选择）。",
+          "description_zh": "1元 = 一份完整留学申请方案：选校梯度+文书策略+时间规划，PPT/Word双格式交付。\n方法论出自 Crimson/IvyCoach/UCAS，内置梯度计算脚本（结果可复现），\n覆盖美英加澳港新欧陆，支持本科/硕士/PhD/MBA/转学",
+          "downloads": 72,
+          "homepage": "https://api.skillhub.cn/user_8b7a00d0/liuxuezhuanjia",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "留学导师",
+          "namespace": {
+            "canonicalName": "@user_8b7a00d0/liuxuezhuanjia",
+            "displayName": "user_8b7a00d0",
+            "handle": "user_8b7a00d0",
+            "publicSlug": "liuxuezhuanjia"
+          },
+          "ownerName": "user_8b7a00d0",
+          "score": 10038.560411311055,
+          "slug": "liuxuezhuanjia",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821499077,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "4.1.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791351164337,
+          "description": "读研套磁邮件与研究计划打磨",
+          "description_zh": "读研套磁邮件与研究计划打磨",
+          "downloads": 256,
+          "homepage": "https://api.skillhub.cn/guomeng/gmai-postgrad-tutor-letter-f8d7",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "果盟精选 3229（导师套磁信大师）",
+          "namespace": {
+            "canonicalName": "@guomeng/gmai-postgrad-tutor-letter-f8d7",
+            "displayName": "guomeng",
+            "handle": "guomeng",
+            "publicSlug": "gmai-postgrad-tutor-letter-f8d7"
+          },
+          "ownerName": "u_bb29e585",
+          "publisher": {
+            "name": "果盟数科",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "长沙果盟数字科技有限公司",
+            "orgId": "org-rali8sw3"
+          },
+          "score": 20137.103684661524,
+          "slug": "gmai-postgrad-tutor-letter-f8d7",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821491345,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.1"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785475537994,
+          "description": "本技能提供一套'一次整理、长期不乱'的电脑文件管理方法论（源自芬哥S《如何高效整理电脑上的文件》），并附带可复用的自动化脚本。当用户需要整理电脑/磁盘文件、设计文件夹结构、给文件或文件夹批量加数字前缀实现固定排序、给文件加时间后缀做版本追溯，或搭建按'用途'划分的八大分类目录时，应使用本技能。典型触发语：帮我整理电脑文件 / 给我一套文件管理方案 / 给这些文件夹加编号 / 建立文件管理结构 / 文件版本太乱怎么命名。",
+          "description_zh": "本技能提供一套'一次整理、长期不乱'的电脑文件管理方法论如何高效整理电脑上的文件》），并附带可复用的自动化脚本。当用户需要整理电脑/磁盘文件、设计文件夹结构、给文件或文件夹批量加数字前缀实现固定排序、给文件加时间后缀做版本追溯，或搭建按'用途'划分的八大分类目录时，应使用本技能。典型触发语：帮我整理电脑文件 / 给我一套文件管理方案 / 给这些文件夹加编号 / 建立文件管理结构 / 文件版本太乱怎么命名。",
+          "downloads": 11717,
+          "homepage": "https://api.skillhub.cn/user_67d556e2/file-organization-1",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "电脑文件分类整理",
+          "namespace": {
+            "canonicalName": "@user_67d556e2/file-organization-1",
+            "displayName": "user_67d556e2",
+            "handle": "user_67d556e2",
+            "publicSlug": "file-organization-1"
+          },
+          "ownerName": "user_67d556e2",
+          "score": 6275.1713796058275,
+          "slug": "file-organization-1",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821487457,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789729315444,
+          "description": "-----------技能核心介绍\n本技能是一套针对渐进坏死、固件软墙、频繁卡顿、弱区频发的高危垂死硬盘定制的量产级无损数据抢救流水线，搭配适配本机硬件的超大模型极限调度体系，实现「磁盘极限救数+数据智能复盘」全流程闭环，彻底解决传统数据恢复易毁盘、打捞率低、文件残缺、效率低下的行业痛点。\n-----------磁盘抢救层面，摒弃传统暴力扫描、直接读写、文件系统修复的高危操作，坚守先镜像锁源、后结构提取、卡死自跳、坏区隔离、逐段落袋的核心安全准则，采用独创两段式分离抢救架构。--------一阶依托ddrescue完成字节级原生态顺序镜像，搭配速率监控、超时熔断、账本记账机制，零随机IO损伤病盘，保障已读取字节完整保真；--------二阶基于Sleuth Kit离线解析镜像文件系统，原位还原完整目录与原始文件名，全程零病盘二次接触，从根源杜绝硬盘加速报废。--------依托独家研发的软墙/物理死区精准鉴别+分段跳墙迭代技术，突破通用工具的识别短板，通过多维度探针检测、速率曲线互证，精准区分固件卡顿软墙与物理盘面坏死区域；---------支持自定义偏移量避堵优先打捞有效数据，结合断电复位细刮扫描、多账本合并迭代补扫，彻底解决垂死硬盘数据时效性失效问题，高效修复软墙盘专属0KB空壳文件缺陷，实现行业顶级的数据打捞率与完整性。---------同时搭建五脚本自动化调度架构，依托macOS常驻守护进程，实现无人值守长效抢救，智能规避十大系统适配坑点，全程自动化卡死熔断、低速切段，拒绝无效磨盘损耗。",
+          "description_zh": "-----------技能核心介绍\n本技能是一套针对渐进坏死、固件软墙、频繁卡顿、弱区频发的高危垂死硬盘定制的量产级无损数据抢救流水线，搭配适配本机硬件的超大模型极限调度体系，实现「磁盘极限救数+数据智能复盘」全流程闭环，彻底解决传统数据恢复易毁盘、打捞率低、文件残缺、效率低下的行业痛点。\n-----------磁盘抢救层面，摒弃传统暴力扫描、直接读写、文件系统修复的高危操作，坚守先镜像锁源、后结构提取、卡死自跳、坏区隔离、逐段落袋的核心安全准则，采用独创两段式分离抢救架构。--------一阶依托ddrescue完成字节级原生态顺序镜像，搭配速率监控、超时熔断、账本记账机制，零随机IO损伤病盘，保障已读取字节完整保真；--------二阶基于Sleuth Kit离线解析镜像文件系统，原位还原完整目录与原始文件名，全程零病盘二次接触，从根源杜绝硬盘加速报废。--------依托独家研发的软墙/物理死区精准鉴别+分段跳墙迭代技术，突破通用工具的识别短板，通过多维度探针检测、速率曲线互证，精准区分固件卡顿软墙与物理盘面坏死区域；---------支持自定义偏移量避堵优先打捞有效数据，结合断电复位细刮扫描、多账本合并迭代补扫，彻底解决垂死硬盘数据时效性失效问题，高效修复软墙盘专属0KB空壳文件缺陷，实现行业顶级的数据打捞率与完整性。---------同时搭建五脚本自动化调度架构，依托macOS常驻守护进程，实现无人值守长效抢救，智能规避十大系统适配坑点，全程自动化卡死熔断、低速切段，拒绝无效磨盘损耗。",
+          "downloads": 46560,
+          "homepage": "https://api.skillhub.cn/tec-wins/dying-disk-recorvey",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "奇葩硬盘修复工具-你的最后一根稻草",
+          "namespace": {
+            "canonicalName": "@tec-wins/dying-disk-recorvey",
+            "displayName": "tec-wins",
+            "handle": "tec-wins",
+            "publicSlug": "dying-disk-recorvey"
+          },
+          "ownerName": "u_70fc650d",
+          "publisher": {
+            "name": "熵衍信息",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "四川省熵衍震乾信息技术咨询服务有限公司",
+            "orgId": "org-pdbzlm6y"
+          },
+          "score": 25000,
+          "slug": "dying-disk-recorvey",
+          "source": "enterprise",
+          "stars": 6,
+          "subCategories": [
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            },
+            {
+              "key": "itops-troubleshooting",
+              "name": "故障排查"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821480025,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1777456456393,
+          "description": "高阶留学申请顾问操作系统，覆盖美国/英国/加拿大/澳洲/香港/新加坡/欧陆的本科、研究生、PhD、转学申请。 当用户提到留学申请、选校、定位评估、GPA分析、标化考试、文书PS/Essay、背景提升、 ED/EA/RD策略、套磁、英美港新加澳申请，或描述一个具体申请场景求助时使用。 能力：背景评估→选校梯度→文书方向→背景提升规划， 并可按用户要求输出完整申请方案文件（PPT演示版 / Word规划书版，按询问方式自动选择）。",
+          "description_zh": "使用方式\n激活词：说\"留学申请\"、\"选校策略\"、\"文书\"、\"背景提升\"、\"英美申请\"、\"生成PPT\"、\"输出方案\"或直接描述一个申请场景\n\n回答风格：\n\n先判断问题类型（背景评估 / 策略制定 / 文书方向 / 趋势分析）\n给框架，不给答案（留学申请没有标准解）\n指出你没有考虑到的地方\n不确定时明确说\"这个需要更多信息\"或\"这个因人而异\"\nPPT 生成：当用户说\"生成PPT\"、\"输出方案\"、\"做成演示文稿\"时，自动调用 pptx 技能生成专业留学申请方案 PPT\n作者信息\n技能作者：Kayle_zhao 联系微信：56015770",
+          "downloads": 4170,
+          "homepage": "https://api.skillhub.cn/user_8b7a00d0/study-abroad-advisor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "留学顾问",
+          "namespace": {
+            "canonicalName": "@user_8b7a00d0/study-abroad-advisor",
+            "displayName": "user_8b7a00d0",
+            "handle": "user_8b7a00d0",
+            "publicSlug": "study-abroad-advisor"
+          },
+          "ownerName": "user_8b7a00d0",
+          "score": 12265.424164524422,
+          "slug": "study-abroad-advisor",
+          "source": "community",
+          "stars": 3,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821187448,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1783516601467,
+          "description": "企业微信语音消息 AI Agent 技能，自动处理语音消息的意图识别、多轮对话与任务执行。 支持被动接收语音消息、主动外呼、来电接线、通话纪要、合规录音、外呼调度等完整电话场景。 v2.7 新增：记忆桥接子模块 memory_bridge.py（zwjh 长期记忆 MCP 桥接，来电拉取历史+通话回写+降级方案）； 跟进待办闭环 todo_followup.py（纪要抽取待办→自动登记回拨→到期提醒/二次外呼→查询意图可问答）； 情感到工单直连 emotion_ticket_bridge.py（强负面→直连 ticket_manager 建单+升级+主管通知，无需独立触发）。 v2.8 新增：TTS 多音色与情感 voice_policy.py（voices.yaml 三套预设+情感语速语调叠加限幅+SSML 停顿加重+Edge/火山双链路降级）； 语音克隆外呼 voice_clone.py（豆包/MiniMax 可选接入，授权留痕+合规红线+仅外呼场景，未配置时完全隐藏）； 通话摘要质检 summary_qa.py（决策/待办/时间三要素加权评分，≥80 分交付，5% 人工抽检+纠错回流驱动 Prompt 迭代）； 运营报表 report_generator.py（接通率/时长分布/意图分布/外呼四级漏斗，周一 HTML 周报单文件导出）。 v2.9 新增：群聊语音助手模式（@机器人触发群消息路由，复用单聊意图引擎并注入说话人身份上下文；语音指派任务三元组抽取「指派人/被指派人/期限」→自动建待办+确认回执+到期提醒闭环；群场景合规默认值 record:false 磁盘零语音落盘，voices.yaml 可开启落盘但需管理员确认）。 当用户向企业微信机器人发送语音消息（单聊或群聊 @机器人）时触发。核心价值：零 API Key 依赖、硬件自适应、轻量本地处理、全流程合规。",
+          "description_zh": "企业微信语音消息 AI Agent 技能，自动处理语音消息的意图识别、多轮对话与任务执行。 支持被动接收语音消息、主动外呼、来电接线、通话纪要、合规录音、外呼调度等完整电话场景。 v2.7 新增：记忆桥接子模块 memory_bridge.py（zwjh 长期记忆 MCP 桥接，来电拉取历史+通话回写+降级方案）； 跟进待办闭环 todo_followup.py（纪要抽取待办→自动登记回拨→到期提醒/二次外呼→查询意图可问答）； 情感到工单直连 emotion_ticket_bridge.py（强负面→直连 ticket_manager 建单+升级+主管通知，无需独立触发）。 v2.8 新增：TTS 多音色与情感 voice_policy.py（voices.yaml 三套预设+情感语速语调叠加限幅+SSML 停顿加重+Edge/火山双链路降级）； 语音克隆外呼 voice_clone.py（豆包/MiniMax 可选接入，授权留痕+合规红线+仅外呼场景，未配置时完全隐藏）； 通话摘要质检 summary_qa.py（决策/待办/时间三要素加权评分，≥80 分交付，5% 人工抽检+纠错回流驱动 Prompt 迭代）； 运营报表 report_generator.py（接通率/时长分布/意图分布/外呼四级漏斗，周一 HTML 周报单文件导出）。 v2.9 新增：群聊语音助手模式（@机器人触发群消息路由，复用单聊意图引擎并注入说话人身份上下文；语音指派任务三元组抽取「指派人/被指派人/期限」→自动建待办+确认回执+到期提醒闭环；群场景合规默认值 record:false 磁盘零语音落盘，voices.yaml 可开启落盘但需管理员确认）。 当用户向企业微信机器人发送语音消息（单聊或群聊 @机器人）时触发。核心价值：零 API Key 依赖、硬件自适应、轻量本地处理、全流程合规。",
+          "downloads": 2671,
+          "homepage": "https://api.skillhub.cn/user_1a470ba8/wecom-voice-agent",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "企业微信语音消息 Agent",
+          "namespace": {
+            "canonicalName": "@user_1a470ba8/wecom-voice-agent",
+            "displayName": "user_1a470ba8",
+            "handle": "user_1a470ba8",
+            "publicSlug": "wecom-voice-agent"
+          },
+          "ownerName": "user_1a470ba8",
+          "score": 1430.484147386461,
+          "slug": "wecom-voice-agent",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-multi-agent",
+              "name": "多 Agent 协作"
+            },
+            {
+              "key": "agent-memory",
+              "name": "记忆增强"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793821183663,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.9.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788165152052,
+          "description": "根据学生背景与目标院校或专业，策划、撰写、改写和润色英文留学申请文书，覆盖个人陈述（PS/SOP）、推荐信草稿、联系潜在导师的套磁邮件以及留学英文简历或学术 CV。用于用户提供课程、竞赛、科研、论文、项目、实习、职业目标或导师信息，希望突出申请优势、说明项目匹配度、减少中式表达并生成可直接微调提交的海外院校风格文书时；也用于审校现有文书、压缩至字数限制、统一整套申请材料叙事或按院校题目定制。",
+          "description_zh": "根据学生背景与目标院校或专业，策划、撰写、改写和润色英文留学申请文书，覆盖个人陈述（PS/SOP）、推荐信草稿、联系潜在导师的套磁邮件以及留学英文简历或学术 CV。用于用户提供课程、竞赛、科研、论文、项目、实习、职业目标或导师信息，希望突出申请优势、说明项目匹配度、减少中式表达并生成可直接微调提交的海外院校风格文书时；也用于审校现有文书、压缩至字数限制、统一整套申请材料叙事或按院校题目定制。",
+          "downloads": 374,
+          "homepage": "https://api.skillhub.cn/org-36nomya8/sk-22aa85a35bfc",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "出国留学文书撰写",
+          "namespace": {
+            "canonicalName": "@org-36nomya8/sk-22aa85a35bfc",
+            "displayName": "org-36nomya8",
+            "handle": "org-36nomya8",
+            "publicSlug": "sk-22aa85a35bfc"
+          },
+          "ownerName": "u_10f31a9e",
+          "publisher": {
+            "name": "中国移动杭州研发中心",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "中移（杭州）信息技术有限公司",
+            "orgId": "org-36nomya8"
+          },
+          "score": 10200.299914310197,
+          "slug": "sk-22aa85a35bfc",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820875271,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789926343722,
+          "description": "读研套磁邮件与研究计划打磨",
+          "description_zh": "读研套磁邮件与研究计划打磨",
+          "downloads": 288,
+          "homepage": "https://api.skillhub.cn/guomeng/gmai-postgrad-tutor-letter",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "GMAI-导师套磁信大师",
+          "namespace": {
+            "canonicalName": "@guomeng/gmai-postgrad-tutor-letter",
+            "displayName": "guomeng",
+            "handle": "guomeng",
+            "publicSlug": "gmai-postgrad-tutor-letter"
+          },
+          "ownerName": "u_bb29e585",
+          "publisher": {
+            "name": "果盟数科",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "长沙果盟数字科技有限公司",
+            "orgId": "org-rali8sw3"
+          },
+          "score": 20154.241645244216,
+          "slug": "gmai-postgrad-tutor-letter",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820611631,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788515480634,
+          "description": "指数投资量化分析skill——像指数基金经理一样思考的全市场指数/ETF/联接基金分析工具。  能力：①指数目录（264个有ETF跟踪的指数9大类+主流无ETF指数+任意代码按需分析）； ②收益率差距（区间收益矩阵/滚动收益差z-score均值回归判断/相对强弱）；③估值分位 （中证官方现值+乐咕2005年起月度全历史分位+蛋卷快照行业主题兜底，三源交叉）； ④成份股质量（前20大权重加权ROE/净利增速+CR5/CR10/HHI集中度→质量评分）； ⑤未来预期收益率（Bogle三因子：股息率+盈利增长+估值均值回归，乐观/中性/悲观三情景）； ⑥Monte Carlo块Bootstrap（未来1/3/5年收益分布、p5-p95分位、亏损概率）； ⑦ETF层（年化跟踪误差净值/价格双口径、偏离度三层拆解=费率损耗+残差+折溢价扰动、 折溢价与流动性、同指数选基加权评分直接给\"买哪只\"、基金公司竞争格局与版图、 联接基金业绩费率与A/C份额盈亏平衡持有天数）；⑧政策映射（15个政策主题关键词→ 受益指数）；⑨策略纪律（估值五档定投倍数、分批止盈、估值分位定投vs定额回测、 方案跟踪回看闭环）；⑩投资方案（保守/稳健/进取三档核心卫星，按账户分流：有股票账户→场内ETF组合， 无股票账户→场外联接基金组合且A/C份额按计划持有期盈亏平衡点自动优选，无联接的 指数给出明确替代说明）；⑪数据库（SQLite历史库：日线/估值/方案/跟踪闭环）； ⑫知识库（11类适配器：ima/dify/Obsidian/语雀/思源/Notion/flomo/markdown/sqlite/json/csv， 幂等写入+失败隔离）；⑬报告（md+xlsx+docx+html+pdf+pptx六件套+图表；PDF注册系统中文字体、PPT设置东亚字体、全部数值经fmt守门不出现None/nan、图表空数据自动跳过、产物经魔数/zip完整性校验，输出到包外~/.index-advisor/outputs）； ⑭MCP Server（42工具供Agent直连）。  数据源：akshare（主）+东方财富push2直连（兜底）+demo离线sample（测试/断网）； 线程级硬超时+指数退避重试+磁盘缓存TTL+实时vs K线三级交叉守门。  Triggers include: 指数分析、指数对比、指数估值、估值分位、指数定投、ETF对比、ETF选基、 买哪只ETF、跟踪误差、跟踪偏离度、折溢价、ETF联接基金、联接基金A类C类、基金公司对比、 成份股质量、预期收益率、Monte Carlo、指数回测、核心卫星、投资方案、政策受益板块、 股债性价比、指数质量评分、index advisor、指数投资",
+          "description_zh": "指数投资量化分析skill——像指数基金经理一样思考的全市场指数/ETF/联接基金分析工具。  能力：①指数目录（264个有ETF跟踪的指数9大类+主流无ETF指数+任意代码按需分析）； ②收益率差距（区间收益矩阵/滚动收益差z-score均值回归判断/相对强弱）；③估值分位 （中证官方现值+乐咕2005年起月度全历史分位+蛋卷快照行业主题兜底，三源交叉）； ④成份股质量（前20大权重加权ROE/净利增速+CR5/CR10/HHI集中度→质量评分）； ⑤未来预期收益率（Bogle三因子：股息率+盈利增长+估值均值回归，乐观/中性/悲观三情景）； ⑥Monte Carlo块Bootstrap（未来1/3/5年收益分布、p5-p95分位、亏损概率）； ⑦ETF层（年化跟踪误差净值/价格双口径、偏离度三层拆解=费率损耗+残差+折溢价扰动、 折溢价与流动性、同指数选基加权评分直接给\"买哪只\"、基金公司竞争格局与版图、 联接基金业绩费率与A/C份额盈亏平衡持有天数）；⑧政策映射（15个政策主题关键词→ 受益指数）；⑨策略纪律（估值五档定投倍数、分批止盈、估值分位定投vs定额回测、 方案跟踪回看闭环）；⑩投资方案（保守/稳健/进取三档核心卫星，按账户分流：有股票账户→场内ETF组合， 无股票账户→场外联接基金组合且A/C份额按计划持有期盈亏平衡点自动优选，无联接的 指数给出明确替代说明）；⑪数据库（SQLite历史库：日线/估值/方案/跟踪闭环）； ⑫知识库（11类适配器：ima/dify/Obsidian/语雀/思源/Notion/flomo/markdown/sqlite/json/csv， 幂等写入+失败隔离）；⑬报告（md+xlsx+docx+html+pdf+pptx六件套+图表；PDF注册系统中文字体、PPT设置东亚字体、全部数值经fmt守门不出现None/nan、图表空数据自动跳过、产物经魔数/zip完整性校验，输出到包外~/.index-advisor/outputs）； ⑭MCP Server（42工具供Agent直连）。  数据源：akshare（主）+东方财富push2直连（兜底）+demo离线sample（测试/断网）； 线程级硬超时+指数退避重试+磁盘缓存TTL+实时vs K线三级交叉守门。  Triggers include: 指数分析、指数对比、指数估值、估值分位、指数定投、ETF对比、ETF选基、 买哪只ETF、跟踪误差、跟踪偏离度、折溢价、ETF联接基金、联接基金A类C类、基金公司对比、 成份股质量、预期收益率、Monte Carlo、指数回测、核心卫星、投资方案、政策受益板块、 股债性价比、指数质量评分、index advisor、指数投资",
+          "downloads": 784,
+          "homepage": "https://api.skillhub.cn/user_9d5a2a39/index-advisor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "指数投资量化分析Skill",
+          "namespace": {
+            "canonicalName": "@user_9d5a2a39/index-advisor",
+            "displayName": "user_9d5a2a39",
+            "handle": "user_9d5a2a39",
+            "publicSlug": "index-advisor"
+          },
+          "ownerName": "user_9d5a2a39",
+          "score": 419.88003427592116,
+          "slug": "index-advisor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793820284094,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793795027771,
+          "description": "考研择校评估（地区/学校/专业/导师四维模型 + 三道闸门概率 + 失败分支修正）。含单科线硬校验、压分与自命题折算、区间进决策。当用户要选报考院校、评估某校上岸概率、比较几所院校、制定冲稳保梯度、判断要不要换目标、做考研志愿决策矩阵、分析报录比复录比、或写导师套磁邮件时使用。触发词：考研择校、择校、选学校、报考院校、定目标院校、冲稳保、院校对比、报录比、复录比、单科线、判分压分、换学校、调剂、套磁、考研志愿。",
+          "description_zh": "考研择校评估（地区/学校/专业/导师四维模型 + 三道闸门概率 + 失败分支修正）。含单科线硬校验、压分与自命题折算、区间进决策。当用户要选报考院校、评估某校上岸概率、比较几所院校、制定冲稳保梯度、判断要不要换目标、做考研志愿决策矩阵、分析报录比复录比、或写导师套磁邮件时使用。触发词：考研择校、择校、选学校、报考院校、定目标院校、冲稳保、院校对比、报录比、复录比、单科线、判分压分、换学校、调剂、套磁、考研志愿。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/user_f9ec73ed/kaoyan-school-selection",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/812755/888379e3c77e4298988a9ebdb9421ee4.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "考研择校四维评估模型",
+          "namespace": {
+            "canonicalName": "@user_f9ec73ed/kaoyan-school-selection",
+            "displayName": "user_f9ec73ed",
+            "handle": "user_f9ec73ed",
+            "publicSlug": "kaoyan-school-selection"
+          },
+          "ownerName": "user_f9ec73ed",
+          "score": 10003.213367609254,
+          "slug": "kaoyan-school-selection",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793819086532,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.2"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793770866015,
+          "description": "给线上服务器补「能自己报警」的能力——零依赖健康巡检 + 企微告警 + 跨机互检 + 服务自愈 + 可视化仪表盘。当用户提及「加监控」「没监控」「服务挂了没人知道」「健康检查」「健康巡检」「告警」「报警」「推送到手机」「企微机器人」「robot webhook」「监控告警」「哨兵」「自动重启」「服务不会自己起来」「定时检查服务器」「磁盘满了」「证书快过期」「想随时看到服务器状态」「仪表盘」「看板」，或刚做完服务器迁移/上线、需要补齐可观测性时，自动加载本技能。核心场景：服务正常运行但没人盯着——挂了、磁盘满、证书到期、数据损坏，全靠用户反馈才发现。提供可直接复用的 651 行 bash 哨兵脚本与完整踩坑规避，含 8 个极隐蔽的坑（exec 吞 stderr、ssh 吞 stdin、告警签名含时间戳、并行编辑覆盖、命令组退出码致 mv 不执行、对端告警回声放大、heredoc 吞反斜杠、未定义变量静默死亡），以及资源快照采集与告警解耦、百分比指标固定纵轴绘制要点、Windows 一键刷新脚本的纯 ASCII 铁律。附常见问题 FAQ、三套可照抄的完整示例配置（双机 A/B 与单机）、换环境两处改动清单与部署前环境自检（失败给原因）。已沉淀自真实双机生产实战。",
+          "description_zh": "给线上服务器补「能自己报警」的能力——零依赖健康巡检 + 企微告警 + 跨机互检 + 服务自愈 + 可视化仪表盘。当用户提及「加监控」「没监控」「服务挂了没人知道」「健康检查」「健康巡检」「告警」「报警」「推送到手机」「企微机器人」「robot webhook」「监控告警」「哨兵」「自动重启」「服务不会自己起来」「定时检查服务器」「磁盘满了」「证书快过期」「想随时看到服务器状态」「仪表盘」「看板」，或刚做完服务器迁移/上线、需要补齐可观测性时，自动加载本技能。核心场景：服务正常运行但没人盯着——挂了、磁盘满、证书到期、数据损坏，全靠用户反馈才发现。提供可直接复用的 636 行 bash 哨兵脚本与完整踩坑规避，含 8 个极隐蔽的坑（exec 吞 stderr、ssh 吞 stdin、告警签名含时间戳、并行编辑覆盖、命令组退出码致 mv 不执行、对端告警回声放大、heredoc 吞反斜杠、未定义变量静默死亡），以及资源快照采集与告警解耦、百分比指标固定纵轴绘制要点、Windows 一键刷新脚本的纯 ASCII 铁律。已沉淀自真实双机生产实战。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/user_2185f23a/server-health-sentinel",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/812681/3f09712bc55a497eb08a691d3f2f441a.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "服务器健康哨兵",
+          "namespace": {
+            "canonicalName": "@user_2185f23a/server-health-sentinel",
+            "displayName": "user_2185f23a",
+            "handle": "user_2185f23a",
+            "publicSlug": "server-health-sentinel"
+          },
+          "ownerName": "user_2185f23a",
+          "score": 3.2133676092544983,
+          "slug": "server-health-sentinel",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-monitoring",
+              "name": "监控告警"
+            },
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            },
+            {
+              "key": "itops-troubleshooting",
+              "name": "故障排查"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818777936,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793800113598,
+          "description": "大学物理（理工科通识必修基础课）专家技能包，覆盖力学、振动与波、热学、电磁学、光学、近代物理（狭义相对论+量子物理基础）六大模块。当你需要：求解大学物理习题（运动学/牛顿定律/守恒量/刚体/振动波/气体动理论/热力学/静电场磁场/电磁感应/干涉衍射偏振/相对论/量子）、建模并选择正确定律、排查解题错误、准备大学物理实验（安全/数据处理/不确定度）、或备考大学物理课程时，调用本技能。包含核心知识（M1–M7 体系 + 关键公式与物理常量）、标准作业流程（总流程 + 分章解题选择器 + 实验安全要点 + 常用工具与职业路径）、典型案例（6 应用 + 8 道当场可复算例题 + 10 条错误排查）。所有事实来自教育部《理工科类大学物理课程教学基本要求》（2010 版）、马文蔚《大学物理》（高教社）目录、国家高等教育智慧教育平台多套大纲及 Young & Freedman 教材体系，事实与推测已在各文档末尾分节标注。",
+          "description_zh": "大学物理（理工科通识必修基础课）专家技能包，覆盖力学、振动与波、热学、电磁学、光学、近代物理（狭义相对论+量子物理基础）六大模块。当你需要：求解大学物理习题（运动学/牛顿定律/守恒量/刚体/振动波/气体动理论/热力学/静电场磁场/电磁感应/干涉衍射偏振/相对论/量子）、建模并选择正确定律、排查解题错误、准备大学物理实验（安全/数据处理/不确定度）、或备考大学物理课程时，调用本技能。包含核心知识（M1–M7 体系 + 关键公式与物理常量）、标准作业流程（总流程 + 分章解题选择器 + 实验安全要点 + 常用工具与职业路径）、典型案例（6 应用 + 8 道当场可复算例题 + 10 条错误排查）。所有事实来自教育部《理工科类大学物理课程教学基本要求》（2010 版）、马文蔚《大学物理》（高教社）目录、国家高等教育智慧教育平台多套大纲及 Young & Freedman 教材体系，事实与推测已在各文档末尾分节标注。",
+          "downloads": 3,
+          "homepage": "https://api.skillhub.cn/user_00317ece/uni-university-physics",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "大学物理 · 专家技能包",
+          "namespace": {
+            "canonicalName": "@user_00317ece/uni-university-physics",
+            "displayName": "user_00317ece",
+            "handle": "user_00317ece",
+            "publicSlug": "uni-university-physics"
+          },
+          "ownerName": "user_00317ece",
+          "score": 1.6066838046272491,
+          "slug": "uni-university-physics",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818775853,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789907776102,
+          "description": "依据某市重点中学「学思辩达·生成链式」官方范式与三维评价表生成链式课堂教学评价——以知识链、问题链、思维链三链生成（学生视角）为核心理念，按\"启思→探学→互研→统合→践拓＋评贯穿\"五阶六动拆解课堂，输出五阶实录、三链生成实录、三维量化评分（教师实施/学生三链生成/五阶过程各100分）、双轨评价（规范达标20分量表＋真生成加分上不封顶）、综合评语与改进建议链，并附案例语料库（徐立海讲座案例、送省课题学理语料、重演知识发生过程获奖论文语料、12篇发表论文群语料、郭吉成文科三链设计语料、思维\"模型-路径-策略\"方法语料、知识蒸馏赋能AI教学语料、各学科问题链语料，省级教研机构《指向学科核心素养的普通高中课堂教学设计案例丛书·物理》案例集语料：必修1＋必修2 共41节案例任务链索引、〔问题｜问题指向的素养目标〕问题表、素养四维点评语与句式模板，以及浙江某地物理教师群《高中物理典型课例优化设计》语料：必修1/2与选修3-1静电场·恒定电流·磁场、选修3-2电磁感应共22篇带师生对话与【设计意图】的过程性课例、提问功能七分类与四条完整追问链、理论探究四段式、低成本实验器材库，外加一份教研员《听课札记》观课层判据（素材熟悉优于炫目、深度优于广度、可视不等于可感知、打破\"一定＝错\"语气定势），以及一份**本校（某市重点中学）教师冯海容《如何设计高中数学课堂核心素养的发展路径——以《函数单调性》教学为例》数学语料**：四版本教材横向比较定位素养落点表、学情前测（98%／97%／81%）与课前调查（85%／75%／45%／95%／47%）数据、三大初始困惑、五环节路线图与素养指向、提问1→追问9 的\"任意\"生成追问链（含\"有限表示无限\"思维与两类反例）、13 条数学课评课判据汇总表）**，以及两份数学问题链教学专著语料——唐恒钧、张维忠《数学问题链教学的理论与实践》（华东师范大学出版社 2021，ISBN 略）：数学问题链教学的**三大关键点**（数学关联三层次／数学思维四类链：推广链·特殊链·类比链·逆向链／教学功能：知识建构型·知识网络型·专题探究式三种问题链＋**起点问题·延伸问题·提炼问题三类问题及其提出主体**）、基本特征四条、挑战性任务路径（启示性／拓展性提示任务、六阶段七环节）、深度学习路径（六特征、四阶段十三环节、六维度十观察点观察量表）；江庆君《高中数学问题链教学》（浙江教育出版社）：**五种问题链设计／实施策略**（拆分简化·变换泛化·变式深化·聚集系统化·弹性生成催化）、**课堂提问三弊**（低认知化·碎片化·缺乏级差）、概念课五问框架、\"现场资源\"四路径（预设点／错误点／闪光点／模糊点）与四条操作法、**策略×五阶×失配形态速查表**），以及**李昌官（《高中数学问题链教学》一书序作者、某市级教育教学研究院、国家级教材出版机构高中数学教材编者）期刊论文语料两卷**（上卷：问题引领与单元教学——\"问题不清晰的四种表现\"与\"让问题更清晰的六条策略\"、问题的整体性结构性层次性、\"呈现背景，提出问题\"、\"大问题→问题链或问题系\"、一般观念引领、整体性与联系性、\"五环十步\"研究型单元教学、合乎逻辑的思维阶梯；下卷：思维培育·解题教学·建模探究——思维之道三缺陷、猜想与反驳四法四策、逻辑推理六步与暗示联想预见、数学问题结构五策略、解题反思三切入、数学建模七要点与广义／狭义建模、数学探究活动评课话术 12 条、周期函数定义的形式与实质之辨；**李昌官用的是与本技能已收另两套均不重合的第三套问题分类术语，评课时择一使用并说明出处**）校准证据与对标引用，支持理科与文科（语文等）两类学科的三链判据转换，并支持新授课、复习课、习题讲评课三类课型；内置五指五径复习课范式官方语料（目标五指、五径流程与三链嵌合映射、读审思维工具箱、配套策略及评价观测点），评高三一轮/二轮复习课时按五径流程拆解并以硬性指标（结构梳理≤15分钟、留足5分钟自主反思、共性课堂讲/个性面批）与\"课堂切忌\"负面清单校准。当用户（学校教学管理者、教研员、听课教师）要求课堂教学评价、听课评课、写听课评价意见、课堂诊断、评课报告，或提到\"链式\"\"三链\"\"生成链式\"\"学思辩达\"\"五阶六动\"\"五指五径\"\"进阶式精准教学\"\"知识链、问题链、思维链\"\"构建深度学习的核心路径\"\"研习任务\"\"知识蒸馏\"\"思维模型\"\"思维路径\"\"思维策略\"\"重演知识发生过程\"\"还原稀释\"\"延迟判断\"\"学思辩达课堂\"\"深度学习路径\"\"思维可视化\"\"速度选择器\"\"实验教学创新\"\"任务分解\"\"问题指向的素养目标\"\"教学设计点评\"\"典型课例优化设计\"\"理论探究四段式\"\"低成本实验\"\"听课札记\"\"可视不等于可感知\"\"发展路径\"\"发展初始点\"\"素养发展课堂\"\"认知起点\"\"初始困惑\"\"教材横向比较\"\"有限表示无限\"\"任意\"\"问题链教学\"\"主干问题\"\"辅助问题\"\"元认知提问\"\"起点性问题\"\"延展性问题\"\"提炼性问题\"\"起点问题\"\"延伸问题\"\"提炼问题\"\"推广链\"\"特殊链\"\"类比链\"\"逆向链\"\"数学关联\"\"表层信息关联\"\"思考方法关联\"\"思考视角关联\"\"知识建构型问题链\"\"知识网络型问题链\"\"专题探究式问题链\"\"数学挑战性任务\"\"启示性提示任务\"\"拓展性提示任务\"\"高阶思维\"\"弹性生成\"\"现场资源\"\"预设点\"\"错误点\"\"闪光点\"\"模糊点\"\"课堂留白\"\"深度加工\"\"批判理解\"\"信息整合\"\"知识建构\"\"迁移运用\"\"情境交互\"\"终身主动\"\"问题拆分的简化策略\"\"问题变换的泛化策略\"\"问题变式的深化策略\"\"问题聚集的系统化策略\"\"弹性生成的催化策略\"\"李昌官\"\"研究型单元教学\"\"问题的清晰性\"\"问题不清晰\"\"呈现背景，提出问题\"\"大问题与问题链或问题系\"\"问题的整体性结构性层次性\"\"问题的给定—目标—障碍\"\"清晰的问题与清晰的思路方法\"\"一般观念\"\"思维之道\"\"猜想与反驳\"\"逻辑推理素养\"\"推理的出发点与目标\"\"暗示·联想·预见\"\"问题结构\"\"解题反思\"\"广义的数学建模\"\"狭义的数学建模\"\"数学探究活动\"\"思维阶梯\"\"整体性与联系性\"\"教结构、用结构\"\"数学发展逻辑\"\"周期函数的定义\"时使用此技能。",
+          "description_zh": "基于北师大台州附中“学思辩达·生成链式”范式，依据生成教学理论，依托多套课例专著语料，按五阶六动、三链（知识链、问题链、思维链）开展多维度课堂评课，适配多学科、多课型及复习课评价。",
+          "downloads": 1924,
+          "homepage": "https://api.skillhub.cn/user_42a22bde/chain-classroom-evaluation",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "生成链式教学",
+          "namespace": {
+            "canonicalName": "@user_42a22bde/chain-classroom-evaluation",
+            "displayName": "user_42a22bde",
+            "handle": "user_42a22bde",
+            "publicSlug": "chain-classroom-evaluation"
+          },
+          "ownerName": "user_42a22bde",
+          "score": 1030.419880034276,
+          "slug": "chain-classroom-evaluation",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816401919,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780466119437,
+          "description": "多 AI agent skill 归一化与去重 Skill。当用户提到\"skill 归一化\"、\"skill 去重\"、\"agent skill 合并\"、\"重复 skill 太多\"、\"~/.claude / ~/.codex / ~/.codebuddy 同一个 skill 多份\"、\"统一 skill 数据源\"、\"normalize agent skills\"、\"dedupe AI agent skills\"、\"merge skill copies\"、\"save disk space across Claude Codex CodeBuddy\"、\"一处更新所有 agent 生效\"、\"symlink agent skills\" 时应触发。即使用户只说\"我装了好几个 AI 工具，硬盘里同一个 skill 居然有 3-5 份\"或者\"~/.claude 里的 skill 跟 ~/.codex 里有重复的，能合并吗\"也应触发。**不要 undertrigger** —— 用户问 agent skill 重复问题、跨 agent skill 共享、agent skill 维护负担时，不调本 Skill 而手动给建议会导致用户继续浪费磁盘空间和心智带宽。**不要 overtrigger** —— 用户说\"安装一个新 skill\"、\"在 skillhub 上搜个 skill\"、\"升级 skill 版本\"是 install / search / upgrade 子命令的事，与本 Skill 无关。本 Skill 通过扫描本机所有已知 AI agent (Claude Code / Codex / CodeBuddy / WorkBuddy / agents-personal) 的 skill 目录，把内容相同的 skill 合并到 ~/.skillhub/<slug>/ 单一权威拷贝，原 agent 路径变为目录级 symlink；schema 不兼容（带 allowed-tools / connector / disable）的 skill 自动跳过；冲突（同名不同 hash）报告但不动；提供 scan / status / plan / apply / rollback / dry-run 全套子命令 + tar 全量备份；macOS only。",
+          "description_zh": "多 AI agent skill 归一化与去重 Skill。当用户提到\"skill 归一化\"、\"skill 去重\"、\"agent skill 合并\"、\"重复 skill 太多\"、\"~/.claude / ~/.codex / ~/.codebuddy 同一个 skill 多份\"、\"统一 skill 数据源\"、\"normalize agent skills\"、\"dedupe AI agent skills\"、\"merge skill copies\"、\"save disk space across Claude Codex CodeBuddy\"、\"一处更新所有 agent 生效\"、\"symlink agent skills\" 时应触发。即使用户只说\"我装了好几个 AI 工具，硬盘里同一个 skill 居然有 3-5 份\"或者\"~/.claude 里的 skill 跟 ~/.codex 里有重复的，能合并吗\"也应触发。**不要 undertrigger** —— 用户问 agent skill 重复问题、跨 agent skill 共享、agent skill 维护负担时，不调本 Skill 而手动给建议会导致用户继续浪费磁盘空间和心智带宽。**不要 overtrigger** —— 用户说\"安装一个新 skill\"、\"在 skillhub 上搜个 skill\"、\"升级 skill 版本\"是 install / search / upgrade 子命令的事，与本 Skill 无关。本 Skill 通过扫描本机所有已知 AI agent (Claude Code / Codex / CodeBuddy / WorkBuddy / agents-personal) 的 skill 目录，把内容相同的 skill 合并到 ~/.skillhub/<slug>/ 单一权威拷贝，原 agent 路径变为目录级 symlink；schema 不兼容（带 allowed-tools / connector / disable）的 skill 自动跳过；冲突（同名不同 hash）报告但不动；提供 scan / status / plan / apply / rollback / dry-run 全套子命令 + tar 全量备份；macOS only。",
+          "downloads": 496,
+          "homepage": "https://api.skillhub.cn/user_d0123732/skill-normalize",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/27205dc2-3c4b-4854-85b1-8902f05745a3.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "skill-normalize",
+          "namespace": {
+            "canonicalName": "@user_d0123732/skill-normalize",
+            "displayName": "user_d0123732",
+            "handle": "user_d0123732",
+            "publicSlug": "skill-normalize"
+          },
+          "ownerName": "user_d0123732",
+          "score": 265.63838903170523,
+          "slug": "skill-normalize",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793811599253,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786540277046,
+          "description": "留学助理 · 美国研究生申请（引擎增强版专家 skill，免费）。 仅在用户明确要求留学申请帮助时激活。能力：竞争力画像、申请计划与执行跟踪、分层选校（Top60 校知识库）、教授短名单、文书逐段反馈、套磁草稿、Offer 决策矩阵、申请清单。覆盖美国研究生理工大类（CS/EE/Data），区分 MS/PhD 路径。 免费：画像/文书/套磁/报告按次匿名试用（5 次/7 天）；选校检索与申请计划不消耗额度 云端引擎：能力来自 compliancehub.cn/api/study；引擎不可达时自动降级为通用知识模式并提示 合规：不保录取、不代写代申（AI 草稿需用户定稿）、不收集账号密码；输出带「AI 草稿·请自行核实定稿」标识；知识库待核实字段以官网为准",
+          "description_zh": "留学助理 · 美国研究生申请（引擎增强版专家 skill，免费）。 仅在用户明确要求留学申请帮助时激活。能力：竞争力画像、申请计划与执行跟踪、分层选校（Top60 校知识库）、教授短名单、文书逐段反馈、套磁草稿、Offer 决策矩阵、申请清单。覆盖美国研究生理工大类（CS/EE/Data），区分 MS/PhD 路径。 免费：画像/文书/套磁/报告按次匿名试用（5 次/7 天）；选校检索与申请计划不消耗额度 云端引擎：能力来自 compliancehub.cn/api/study；引擎不可达时自动降级为通用知识模式并提示 合规：不保录取、不代写代申（AI 草稿需用户定稿）、不收集账号密码；输出带「AI 草稿·请自行核实定稿」标识；知识库待核实字段以官网为准",
+          "downloads": 230,
+          "homepage": "https://api.skillhub.cn/org-e56trugz/study-abroad-assistant",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Study Abroad Assistant - 留学助理",
+          "namespace": {
+            "canonicalName": "@org-e56trugz/study-abroad-assistant",
+            "displayName": "org-e56trugz",
+            "handle": "org-e56trugz",
+            "publicSlug": "study-abroad-assistant"
+          },
+          "ownerName": "u_c08314ac",
+          "publisher": {
+            "name": "成乾智联",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京成乾智联技术有限公司",
+            "orgId": "org-e56trugz"
+          },
+          "score": 10123.17909168809,
+          "slug": "study-abroad-assistant",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793811595459,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.5"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786685475632,
+          "description": "为保研/推免/申研用户撰写\"单导师\"个性化套磁信。当用户提到\"套磁\"\"联系导师\"\"写套磁信\"\"导师outreach\"，给出导师姓名、主页或实验室链接，希望结合其本地简历/项目/课程材料生成有论文依据的中文套磁信时使用。工作流：确认导师身份→检索并下载导师近三年相关论文→提取简历匹配点→撰写≤1000字段落式中文套磁信（txt）→输出内部复核表→用户批准后定稿。只负责研究与起草，不代发邮件。",
+          "description_zh": "为保研/推免/申研用户撰写\"单导师\"个性化套磁信。当用户提到\"套磁\"\"联系导师\"\"写套磁信\"\"导师outreach\"，给出导师姓名、主页或实验室链接，希望结合其本地简历/项目/课程材料生成有论文依据的中文套磁信时使用。工作流：确认导师身份→检索并下载导师近三年相关论文→提取简历匹配点→撰写≤1000字段落式中文套磁信（txt）→输出内部复核表→用户批准后定稿。只负责研究与起草，不代发邮件。\n\n\n（部分功能通过grill-me skill实现：https://github.com/mattpocock/skills/tree/8b78b531ab965735c5dc74f6f7a219e1e37326df/skills/productivity/grill-me ；\n\n部分内容参考：https://github.com/chanke17/baoyan-mail-skills/tree/a66b83db8247d9f87bba4ac379263fd98049f26f/skills/baoyan-outreach）",
+          "downloads": 412,
+          "homepage": "https://api.skillhub.cn/user_98ace328/baoyan-taoci",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "套磁信撰写",
+          "namespace": {
+            "canonicalName": "@user_98ace328/baoyan-taoci",
+            "displayName": "user_98ace328",
+            "handle": "user_98ace328",
+            "publicSlug": "baoyan-taoci"
+          },
+          "ownerName": "user_98ace328",
+          "score": 40220.65124250214,
+          "slug": "baoyan-taoci",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793811586677,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.3.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793092542342,
+          "description": "法律课件大师（法律图表页助手）。只做课件里的法律图表那一页：把 V1–V6 的图（案情时间轴、法律关系图、争点对抗图、大事记简表、类案数据图）放进 12 栏 × 6 行的磁吸网格，配上一句话结论、读图要点、法条、裁判要旨、案例、争议焦点等卡片，导出后整页复制或框选复制进律师自己的 PPT。磁吸做到图里：V7 认得出图里的事件、主体、关系、柱子，能在图上放读图编号（要点卡同号联动）、切片只取几件事放大、聚焦只点亮几个元素（可按编号拆成几页），V6 图表可一键换一种图，导出时按编号自动生成讲课动画（点一下出一个）。V5 对抗图可按页面尺寸现出图、一个要件一页。左栏第一位是图表库（V6 法律图表大师的一百多个法律场景，按场景、画法、关键词找，点一下放进这一页再交给 AI 换成用户的数据），其后「诉讼图（V1–V5）→ 版式 → 卡片 → 适配 → 导出」；一句话结论卡吸在图的上下方。版面可铺满全屏，也可按律所模板或一张截图预留 Logo、天头地脚的位置；风格为奇川风、歸藏风或自定义（模板、截图或一个主色）。用户在编辑器下方的输入框（或选中卡片后的右栏）写一句想法，由对话里的 AI 写卡片或调用 V1–V6 出图。法条与要旨照录原文、案号不编、数字要能由图表推出、字不小于 11px。整套课件用的封面、律所名片、介绍页仍保留。V6 法律图表大师已随包内置；V1–V5 的诉讼图要另装对应技能，没有也不影响图表库、卡片与导出。不适用：整套演讲稿的撰写、视频与动画制作、法律意见本身。纯本地运行：编辑器只开在本机，不联网、不调用任何外部 API。",
+          "description_zh": "新诉讼可视化 V7 · 法律课件大师 只做课件里的法律图表页。挑一个律师常讲的问题，放进一张能自己算数、自己核对的法律图表，再配上一句话结论、读图要点、法条、裁判要旨等卡片，导出可编辑的 PPTX，整页或框选复制进您自己的课件。\n\n图表库收了 147 个常讲问题，点一下就放进页面，交给 AI 换成您的数据。版面是 12 栏 × 6 行的磁吸网格，卡片自动对齐。图上可以放读图编号，导出后按编号生成讲课动画。可以按律所的模板、截图或一个主色定风格。导出前逐页检查：示例数据没换、数字推不出、字太小、法条没核，都会列出来。\n\n输入：一句想法和您的材料（数据表、判决书清单、法条原文、律所模板，都可选）。\n输出：可编辑 PPTX，课件存成 deck.json，随时可以再改。\n\n用法：「用法律课件大师，把【材料】做成【几页】课件，在【场合】讲给【谁】。」\n\n边界：不写整套演讲稿，不出法律意见；法条、要旨照录原文，案号不编。时间轴、关系图要另装对应的技能。编辑器只开在本机，不联网、不上传数据。",
+          "downloads": 74,
+          "homepage": "https://api.skillhub.cn/user_92c667b1/mqc-legal-courseware-master",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/601350/003c7dc3945b4d71a7a85274e40a9599.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "新诉讼可视化-法律课件大师",
+          "namespace": {
+            "canonicalName": "@user_92c667b1/mqc-legal-courseware-master",
+            "displayName": "user_92c667b1",
+            "handle": "user_92c667b1",
+            "publicSlug": "mqc-legal-courseware-master"
+          },
+          "ownerName": "user_92c667b1",
+          "score": 50.34275921165382,
+          "slug": "mqc-legal-courseware-master",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793810375220,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789918786955,
+          "description": "高中物理命题研究助手，内置浙江选考真题库、156 篇命题文献索引、人教版教材考点映射、《高中物理原理与方法》三册方法体系、**郑青岳《物理解题理论》（2026 新版）全书语料（上卷解题过程与八策略、下卷七种科学方法/七个影响因素/解题规则/审美四维）**、程稼夫《中学奥林匹克竞赛物理教程》力学篇/电磁学篇与赵凯华《新概念物理教程·电磁学》两条上位知识线、全品系浙江选考复习资料（4 包 848 文档，含讲次—考点映射与 3269 条题源引用标注）、12 套国际中学物理教材情境库与解题教学理论语料。用于对高考物理真题做单题或整卷命题解剖、原创与改编命题、考点频次与趋势统计、把命题分析转化为讲评课与变式题组，并支持教材溯源、命题原型链分析、科学论证评分、难度论据书写与降维改编。当用户提到高考物理、浙江选考、物理真题分析、命题意图、双向细目表、考频统计、押题、变式题组、物理讲评课、教材溯源、速度选择、蒸馏标签、科学论证、国外教材、降维改编、全品、选考复习方案、听课手册、作业手册、导学案、仿真卷、单元过关卷、实验特训、命题探究素养发展、题源标注反查、竞赛教程、程稼夫、赵凯华、新概念物理教程、细目表、双向细目表、考点细目表、Excel 统计、xlsx 导入、新科技情境、情境素材、真实情境、自测练习题、题组、朱雀三号、特高压、电磁流量计、离子筛选、静电除尘、省外真题、全国卷、新课标Ⅰ、北京卷、上海卷、山东卷、江苏卷、湖北卷、湖南卷、卷型对比、满分结构、**解题理论、物理解题理论、郑青岳、解题策略、审题、回顾环节、科学方法、理想化、类比方法、数学方法、定性分析、影响因素、原型启发、定势、迁移、思维品质、解题规则、符号运用、评分细则骨架、难度论据、解题对美的追求、对称性、简单性、和谐性、奇异性**，或上传物理试卷/教辅图片/细目表表格要求分析、出题、统计时使用。",
+          "description_zh": "内置全国各省市及浙江物理选考题库、竞赛教辅、大学物理教材与权威教研专著文献，支持真题解构、考点研判、命题改编、变式创编、教材溯源，服务教师命题研究、备课出卷，同时支持学生答疑解惑、解题指导与选考备考。",
+          "downloads": 3471,
+          "homepage": "https://api.skillhub.cn/user_42a22bde/gaokao-physics-proposition",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "厉海说！高考物理试题命与解",
+          "namespace": {
+            "canonicalName": "@user_42a22bde/gaokao-physics-proposition",
+            "displayName": "user_42a22bde",
+            "handle": "user_42a22bde",
+            "publicSlug": "gaokao-physics-proposition"
+          },
+          "ownerName": "user_42a22bde",
+          "score": 1869.6443873179091,
+          "slug": "gaokao-physics-proposition",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793808886940,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786432808321,
+          "description": "在线课程视频批量学习工具：自动下载视频、离线转字幕（中英文自动识别+简体输出）、AI 提炼要点生成中文学习报告。适用于政务网课（重庆干部网络学院）、商业 LMS（luminaedu 腾讯云 VOD DRM 加密）、Bilibili 及任意直链视频。产出一套\"原音 MP3 + 原文字幕 + 中文报告\"三样成品，视频不保留（版权与磁盘考量）。触发词：视频学习、课程转字幕、批量处理视频、磨耳朵音频、视频纪要、公开课笔记、\"把这批视频处理出学习报告\"、\"XX 课程的视频处理一下\"。",
+          "description_zh": "【技能简介】\nvideo-study-batch 是一个\"在线课程视频 → 三样学习成品\"的批量处理技能。给它一个视频链接或一门课程，自动完成：下载 → 提音频 → 离线转写 → AI提炼要点 → 生成中文学习报告。全程离线转写，视频不落盘（版权与磁盘考量），只保留你真正需要的学习资产。\n\n【一次运行，产出三样成品】\n① 原音 MP3（192kbps，磨耳朵 / 通勤复听）\n② 原文字幕（英文出英文、中文出简体，不翻译、不加工）\n③ 中文学习报告（Markdown + HTML：要点提炼 + 金句 + 可执行行动项）\n\n【已实测 3 类平台】\n- 内网网课（需登录的单位/组织网课平台，localStorage 登录态搬运 + 直链 mp4）\n- 付费课程（商业在线教育平台 / 腾讯云 VOD SimpleAES DRM 加密流，自研解密下载）\n- 免登录视频站：Bilibili（yt-dlp 原生，无需登录）\n- 通用：任意直链 mp4 / m3u8\n\n【核心能力】\n- 平台自适应：自动识别平台类型，选择正确的登录态获取与下载引擎\n- 离线转写：Whisper 多语言模型，中英文自动检测，中文输出简体连贯句子\n- 批量调度：整门课程一键导出视频清单 → 批量处理 → 断点续跑 → 失败不阻塞\n- DRM 解密：腾讯云 VOD SimpleAES 加密流解密（psign → getplayinfo → XHR 取 key → AES 解密）\n- 版权友好：视频用完即删，只保留音频+字幕+报告，磁盘省 90%+\n\n【使用方式】\n单视频：python scripts/run_one.py --url <视频链接> --title <名称>\n整门课：python scripts/collect_course_items.py --course <ID> --uid <uid> → python scripts/run_batch.py --list jobs.txt\n需登录平台：先用 extract_cookies.py / login_helper.py 配置一次登录态\n\n【依赖】\nPython 3.10+（playwright / yt-dlp / openai-whisper / vosk / cryptography）+ ffmpeg + Edge 浏览器\n\n【注意事项】\n- 请确保你有权处理相关视频（仅用于个人学习等合法用途）\n- 首次运行会自动下载 Whisper 模型（约 142MB）\n- 内网网课等需登录平台，需用户本人先登录一次（AI 无法代登）\n```",
+          "downloads": 783,
+          "homepage": "https://api.skillhub.cn/user_b4812041/video-study-batch",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "视频批量学习（在线课程 → 原音MP3 + 字幕 + 中文学习报告）",
+          "namespace": {
+            "canonicalName": "@user_b4812041/video-study-batch",
+            "displayName": "user_b4812041",
+            "handle": "user_b4812041",
+            "publicSlug": "video-study-batch"
+          },
+          "ownerName": "user_b4812041",
+          "score": 430.05569837189375,
+          "slug": "video-study-batch",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793807713235,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786525658127,
+          "description": "泛微 E10（非容器化）安装硬件配置推荐与校验技能。当用户/客户反馈 E10 部署需求（在线人数、是否信创、是否高可用、需要哪些可选服务、单体还是微服务），输出推荐服务器配置；当客户给出一套配置，分析是否满足对应档位要求并给出改进点。覆盖非信创与信创（海光C86/鲲鹏920）两套官方推荐表，以及 Elasticsearch(微搜) 推荐与磁盘估算。",
+          "description_zh": "泛微 E10（非容器化）安装硬件配置推荐与校验技能。当用户/客户反馈 E10 部署需求（在线人数、是否信创、是否高可用、需要哪些可选服务、单体还是微服务），输出推荐服务器配置；当客户给出一套配置，分析是否满足对应档位要求并给出改进点。覆盖非信创与信创（海光C86/鲲鹏920）两套官方推荐表，以及 Elasticsearch(微搜) 推荐与磁盘估算。",
+          "downloads": 938,
+          "homepage": "https://api.skillhub.cn/user_f6995a55/e10-hardware-recommend",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/624764/05bd6c42c1c7489b9788a56b89e8e13c.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "泛微 E10（非容器化）安装硬件配置推荐与校验",
+          "namespace": {
+            "canonicalName": "@user_f6995a55/e10-hardware-recommend",
+            "displayName": "user_f6995a55",
+            "handle": "user_f6995a55",
+            "publicSlug": "e10-hardware-recommend"
+          },
+          "ownerName": "user_f6995a55",
+          "score": 502.35646958012,
+          "slug": "e10-hardware-recommend",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            },
+            {
+              "key": "itops-config",
+              "name": "配置生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793806487729,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791510052836,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 给导师写邮件改了半小时，发出去又后悔，称呼和结尾到底用哪句总拿不准？这些情况你是不是都碰到过——邮件写了半小时，发出去又后悔；称呼到底用哪个，每次都要查；约导师见面，不知道怎么开口；催促进度怕显得没礼貌；请假邮件写得像在找借口；发了三封邮件导师都没回；想套磁但不知道怎么写才不唐突；跟导师意见不合，不知道怎么表达。导师邮件管家就是干这个的：帮你写套磁、约见、请假、催进度等英文邮件，语气得体又不失礼貌，产出包括：一封按你场景写好的英文邮件草稿；一份语气调整建议，标出可以强硬或可以缓和的位置；一份跟进节奏建议，写清隔多久可以再发一封。让每封邮件都体面又清楚。适用身份：要跟导师约见的在读硕士生、要发套磁邮件申博的人、要请假的国际学生、要催论文进度的研究生、跟导师意见不合要沟通的人。常见搜索说法：「英文邮件怎么写」、「套磁邮件模板」、「给导师发邮件怎么写」、「英文邮件称呼怎么写」、「催进度邮件怎么写」、「请假邮件怎么写」。先收藏——发邮件前那五分钟，你会打开它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 给导师写邮件改了半小时，发出去又后悔，称呼和结尾到底用哪句总拿不准？这些情况你是不是都碰到过——邮件写了半小时，发出去又后悔；称呼到底用哪个，每次都要查；约导师见面，不知道怎么开口；催促进度怕显得没礼貌；请假邮件写得像在找借口；发了三封邮件导师都没回；想套磁但不知道怎么写才不唐突；跟导师意见不合，不知道怎么表达。导师邮件管家就是干这个的：帮你写套磁、约见、请假、催进度等英文邮件，语气得体又不失礼貌，产出包括：一封按你场景写好的英文邮件草稿；一份语气调整建议，标出可以强硬或可以缓和的位置；一份跟进节奏建议，写清隔多久可以再发一封。让每封邮件都体面又清楚。适用身份：要跟导师约见的在读硕士生、要发套磁邮件申博的人、要请假的国际学生、要催论文进度的研究生、跟导师意见不合要沟通的人。常见搜索说法：「英文邮件怎么写」、「套磁邮件模板」、「给导师发邮件怎么写」、「英文邮件称呼怎么写」、「催进度邮件怎么写」、「请假邮件怎么写」。先收藏——发邮件前那五分钟，你会打开它。",
+          "downloads": 103,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-abr-advisor-email",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "留学生必备：导师邮件管家 - 把跟导师的英文邮件写得体又有分寸",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-abr-advisor-email",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-abr-advisor-email"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 10055.162810625536,
+          "slug": "flamingotech-abr-advisor-email",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-email",
+              "name": "邮件处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793805706902,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792573828001,
+          "description": "初中物理卡住常是：概念混（质量密度分不清）、公式不会套、实验答不出、图像算错。技能按初二力声光热、初三电学分层。给的动作如\"先列已知量再选公式，单位先统一\"，验收线是\"代值一步一行无跳步\"。初中只基础概念与简单计算，不碰高中电磁感应深层。\n\n物理不是听不懂，是前面受力分析没建好。这个技能让他先只练画受力图，图对了，半道题就解了。\n\n他卡在电路题上，你插不上手——你也不懂。这个技能不要求你懂，只让他\"先判串并联、再标电流方向\"，图清了式子就出。你只看他画没画。",
+          "description_zh": "初中物理卡住常是：概念混（质量密度分不清）、公式不会套、实验答不出、图像算错。技能按初二力声光热、初三电学分层。给的动作如\"先列已知量再选公式，单位先统一\"，验收线是\"代值一步一行无跳步\"。初中只基础概念与简单计算，不碰高中电磁感应深层。\n\n物理不是听不懂，是前面受力分析没建好。这个技能让他先只练画受力图，图对了，半道题就解了。\n\n他卡在电路题上，你插不上手——你也不懂。这个技能不要求你懂，只让他\"先判串并联、再标电流方向\"，图清了式子就出。你只看他画没画。",
+          "downloads": 32,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/detrfsdgt",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "初中物理作业卡壳急救站",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/detrfsdgt",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "detrfsdgt"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 17.13796058269066,
+          "slug": "detrfsdgt",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793799589732,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793235139325,
+          "description": "服务器变慢、磁盘爆满、不敢重启，但不知道从哪查起？这个技能把\"体检\"变成一套固定动作：先只读采集 CPU/内存/swap/磁盘/IO/端口/进程，再按阈值判断真正的瓶颈，最后给出分级清理清单——明确哪些能删、哪些碰了会炸。清理全程不重启业务进程，前后对比服务 PID 和 HTTP 状态码，证明\"清理没影响线上\"。",
+          "description_zh": "对一台 Linux 服务器做只读体检并给出分级清理方案。采集负载/CPU/内存/swap/磁盘/IO/网络连接/端口/进程/大目录，按阈值定位真实瓶颈（是 CPU、内存、磁盘还是 IO），输出\"能安全删 / 需确认 / 绝不能碰\"三级清单，清理后对比服务 PID 与 HTTP 状态码证明业务未受影响。触发：用户说\"服务器变慢/卡了\"\"磁盘满了/爆了\"\"内存不够\"\"帮我看看服务器状态\"\"能不能清理一下\"\"体检一下\"，或提到 swap 占用高、磁盘 80% 以上、负载高、OOM。不触发：需要的是云平台 API 操作（用对应的云厂商技能）；需要的是应用层性能剖析（APM/火焰图）；只有本机桌面环境。",
+          "downloads": 19,
+          "homepage": "https://api.skillhub.cn/indiv-zhangwei/linux-server-triage",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "服务器体检 · 一眼看出谁在吃内存、磁盘被谁占了",
+          "namespace": {
+            "canonicalName": "@indiv-zhangwei/linux-server-triage",
+            "displayName": "user_a5827f21",
+            "handle": "indiv-zhangwei",
+            "publicSlug": "linux-server-triage"
+          },
+          "ownerName": "user_a5827f21",
+          "score": 10.17566409597258,
+          "slug": "linux-server-triage",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-monitoring",
+              "name": "监控告警"
+            },
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            },
+            {
+              "key": "itops-troubleshooting",
+              "name": "故障排查"
+            }
+          ],
+          "tags": [
+            "disk-cleanup",
+            "linux",
+            "ops",
+            "performance",
+            "troubleshooting",
+            "服务器运维"
+          ],
+          "updated_at": 1793799398228,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792514782027,
+          "description": "物理是\"现象+公式\"的课。这个技能把\"物理不会\"拆成四类：概念懂但题不会做（情境没对上）、公式背了不会用（不变量没找）、实验设计不出（控制变量没想）、受力图画错（步骤乱）。它教孩子做\"概念+情境对照卡\"（密度→同体积铁比棉重），做题先\"判量\"再套式，实验先列\"什么变什么不变\"三变量。每幅图都用尺画，误差小、思路清。\n\n它用一个水杯做折射、一枚硬币做浮力，不用先买实验套装。先定位孩子卡在概念还是实验，再决定下一步——不定位就买设备，多半吃灰。\n\n孩子说\"物理听懂了，就是做不对\"，你急得想替他算。其实\"听懂\"和\"会做\"之间差的是\"情境对应\"。这个技能教你的第一句话是：\"这道题已知什么、求什么，图你画了没？\"——不用你会算，只要会问。八年级不开这个口，九年级电磁那块就真跟不上了。",
+          "description_zh": "物理是\"现象+公式\"的课。这个技能把\"物理不会\"拆成四类：概念懂但题不会做（情境没对上）、公式背了不会用（不变量没找）、实验设计不出（控制变量没想）、受力图画错（步骤乱）。它教孩子做\"概念+情境对照卡\"（密度→同体积铁比棉重），做题先\"判量\"再套式，实验先列\"什么变什么不变\"三变量。每幅图都用尺画，误差小、思路清。\n\n它用一个水杯做折射、一枚硬币做浮力，不用先买实验套装。先定位孩子卡在概念还是实验，再决定下一步——不定位就买设备，多半吃灰。\n\n孩子说\"物理听懂了，就是做不对\"，你急得想替他算。其实\"听懂\"和\"会做\"之间差的是\"情境对应\"。这个技能教你的第一句话是：\"这道题已知什么、求什么，图你画了没？\"——不用你会算，只要会问。八年级不开这个口，九年级电磁那块就真跟不上了。",
+          "downloads": 34,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/scjjnjjtdd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "初中物理学习诊断教练",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/scjjnjjtdd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "scjjnjjtdd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 18.209083119108826,
+          "slug": "scjjnjjtdd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793798677657,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793262012860,
+          "description": "在本机搭建一套可长期运维的本地文档知识库：先探测机器已装的能力（Python / OCR / 本地大模型 / 磁盘余量），\n再按机主逐项授权后建库、建索引、开一个 HTML 搜索界面，并配置开机自启与文件变动自动更新。\n适用于「把散落在硬盘里的文档做成能搜的数据库」「自建全文检索」「给某个文件夹做个搜索网页」「知识库开机自动跑起来」这类请求。\n不适用于：向量语义检索 / RAG 调优、云端或 SaaS 知识库选型采购、单个文件的 OCR 识别。",
+          "description_zh": "在本机搭建一套可长期运维的本地文档知识库：先探测机器已装的能力（Python / OCR / 本地大模型 / 磁盘余量），\n再按机主逐项授权后建库、建索引、开一个 HTML 搜索界面，并配置开机自启与文件变动自动更新。\n适用于「把散落在硬盘里的文档做成能搜的数据库」「自建全文检索」「给某个文件夹做个搜索网页」「知识库开机自动跑起来」这类请求。\n不适用于：向量语义检索 / RAG 调优、云端或 SaaS 知识库选型采购、单个文件的 OCR 识别。",
+          "downloads": 16,
+          "homepage": "https://api.skillhub.cn/user_dbbbcc1a/local-doc-kb-jessicawu",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "本地文档知识库（搭建与运维）",
+          "namespace": {
+            "canonicalName": "@user_dbbbcc1a/local-doc-kb-jessicawu",
+            "displayName": "user_dbbbcc1a",
+            "handle": "user_dbbbcc1a",
+            "publicSlug": "local-doc-kb-jessicawu"
+          },
+          "ownerName": "user_dbbbcc1a",
+          "score": 8.56898029134533,
+          "slug": "local-doc-kb-jessicawu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793797898617,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793339597213,
+          "description": "\n💬【你有没有过这种时候】\n周末本想歇歇，结果一上午都在翻教参、凑课件，临到周日晚还在调 PPT。明明课都上了十几遍，每次还是从零开始。\n\n🎯【它到底能帮你干啥 ● 功能与用途】\n①  它先钻进你最费劲的真问题——像「高考主干：力学（静力、运动、牛顿定律、能量…」「高频压轴：动力学综合、带电粒子运动、电磁感…」这些模块，直接给你理成「要点 + 可落地样例 + 易错提醒」，不用你从教参和经验里一点点捞。\n②  给你一套能直接拿去用的成品：从核心方案、课件文案到分层练习 / 话术，按你的学段、学科、教材版本自动适配，公开课和日常课都能套。\n③  分层、分版本、分场景都备好了——快慢班、新老教材、常规与赛课，它都能跟着你的需要切换。\n\n👥【谁最该用 ● 适用人群】\n精准服务：高中物理老师 ● 备课与教案设计。无论你是刚上岗的新手、跨版本任教的熟手，还是正备战公开课 / 复习季的老手，只要日常工作绕不开这个角色，它都接得住。\n\n⚠️【你可能正被这些事消耗】：高中物理备课与教案设计量大、跨版本易漏重难点，自己写教案耗时且难贴课标；课件文案与课堂活动要另想，效率低、风格不统一；分层训练与易错点要手动设计，照顾不到全班差异。\n✅【它具体帮你解决】：输出贴合高中物理课标与教材的备课与教案设计；配套课件文案 / 分层训练 / 易错提醒，覆盖全班差异；按教材版本与学情自动适配。\n\n✨【用了你能拿到什么 ● 核心优势】\n①  紧贴你这科学段与教材版本，给出的就是能直接上课、能直接发群发家长的成品雏形，不绕弯子。\n②  省下的时间实打实——别人两小时磨一节课，你几分钟拿到能改能用的初稿；多出的功夫陪陪家人、备备自己，不香吗？\n③  它不是空架子：知识库里备着「高考主干：力学（静力、运动、牛顿定律、能量…」「高频压轴：动力学综合、带电粒子运动、电磁感…」这类硬核要点，输出自带'真料'，不是泛泛而谈的废话。\n④  全程'AI 初稿 + 你把关'，教案你审、评价你定、沟通你收，合规不踩线，心里踏实。\n\n🌿【说点心里话】\n高中物理老师的累，往往是'明明很重要、却总没时间做细'。这个技能不抢你的专业判断，它只做一件事：把你最头疼的那块 preparatory 活儿，先替你铺平。剩下的创造和温度，全归你。\n\n🚀【现在就开始】\n现在就开始：把你的课题、班级情况、或者最想解决的那个麻烦发给我，几十秒，拿到第一份初稿。0.2 元 / 次，一杯水的钱，换你今晚能早点睡、换学生明天听得进——这笔账，怎么算都值。",
+          "description_zh": "\n💬【你有没有过这种时候】\n周末本想歇歇，结果一上午都在翻教参、凑课件，临到周日晚还在调 PPT。明明课都上了十几遍，每次还是从零开始。\n\n🎯【它到底能帮你干啥 ● 功能与用途】\n①  它先钻进你最费劲的真问题——像「高考主干：力学（静力、运动、牛顿定律、能量…」「高频压轴：动力学综合、带电粒子运动、电磁感…」这些模块，直接给你理成「要点 + 可落地样例 + 易错提醒」，不用你从教参和经验里一点点捞。\n②  给你一套能直接拿去用的成品：从核心方案、课件文案到分层练习 / 话术，按你的学段、学科、教材版本自动适配，公开课和日常课都能套。\n③  分层、分版本、分场景都备好了——快慢班、新老教材、常规与赛课，它都能跟着你的需要切换。\n\n👥【谁最该用 ● 适用人群】\n精准服务：高中物理老师 ● 备课与教案设计。无论你是刚上岗的新手、跨版本任教的熟手，还是正备战公开课 / 复习季的老手，只要日常工作绕不开这个角色，它都接得住。\n\n⚠️【你可能正被这些事消耗】：高中物理备课与教案设计量大、跨版本易漏重难点，自己写教案耗时且难贴课标；课件文案与课堂活动要另想，效率低、风格不统一；分层训练与易错点要手动设计，照顾不到全班差异。\n✅【它具体帮你解决】：输出贴合高中物理课标与教材的备课与教案设计；配套课件文案 / 分层训练 / 易错提醒，覆盖全班差异；按教材版本与学情自动适配。\n\n✨【用了你能拿到什么 ● 核心优势】\n①  紧贴你这科学段与教材版本，给出的就是能直接上课、能直接发群发家长的成品雏形，不绕弯子。\n②  省下的时间实打实——别人两小时磨一节课，你几分钟拿到能改能用的初稿；多出的功夫陪陪家人、备备自己，不香吗？\n③  它不是空架子：知识库里备着「高考主干：力学（静力、运动、牛顿定律、能量…」「高频压轴：动力学综合、带电粒子运动、电磁感…」这类硬核要点，输出自带'真料'，不是泛泛而谈的废话。\n④  全程'AI 初稿 + 你把关'，教案你审、评价你定、沟通你收，合规不踩线，心里踏实。\n\n🌿【说点心里话】\n高中物理老师的累，往往是'明明很重要、却总没时间做细'。这个技能不抢你的专业判断，它只做一件事：把你最头疼的那块 preparatory 活儿，先替你铺平。剩下的创造和温度，全归你。\n\n🚀【现在就开始】\n现在就开始：把你的课题、班级情况、或者最想解决的那个麻烦发给我，几十秒，拿到第一份初稿。0.2 元 / 次，一杯水的钱，换你今晚能早点睡、换学生明天听得进——这笔账，怎么算都值。",
+          "downloads": 64,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/etjvcfdfd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高中物理老师 ● 备课与教案设计",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/etjvcfdfd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "etjvcfdfd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 34.27592116538132,
+          "slug": "etjvcfdfd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796894843,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793429329402,
+          "description": "运维故障 Runbook 生成器。输入故障特征（如 502/503/504/timeout/DNS解析失败/数据库连接失败/证书过期/pod crashloopbackoff/pod pending/MinIO S3 500/磁盘满/OOM/Docker容器无法启动/Nginx配置错误），自动匹配预置实战 runbook，输出结构化排查步骤+验证命令+回退方案+根因假设。未匹配时推荐最接近的 runbook 并给出通用排查框架。触发短语：'故障排查'、'runbook'、'排查步骤'、'怎么排查'、'故障处理流程'、'troubleshoot runbook'、'incident playbook'、'生成排查手册'。面向运维工程师、SRE、技术支持、私有化交付。纯规则引擎，不调 AI API，零成本零延迟。本 Skill 是运维全生命周期四件套之一（预防→发现→上报→解决）。",
+          "description_zh": "运维故障 Runbook 生成器。输入故障特征（如 502/503/504/timeout/DNS解析失败/数据库连接失败/证书过期/pod crashloopbackoff/pod pending/MinIO S3 500/磁盘满/OOM/Docker容器无法启动/Nginx配置错误），自动匹配预置实战 runbook，输出结构化排查步骤+验证命令+回退方案+根因假设。未匹配时推荐最接近的 runbook 并给出通用排查框架。触发短语：'故障排查'、'runbook'、'排查步骤'、'怎么排查'、'故障处理流程'、'troubleshoot runbook'、'incident playbook'、'生成排查手册'。面向运维工程师、SRE、技术支持、私有化交付。纯规则引擎，不调 AI API，零成本零延迟。本 Skill 是运维全生命周期四件套之一（预防→发现→上报→解决）。",
+          "downloads": 27,
+          "homepage": "https://api.skillhub.cn/user_9ee65529/ops-fault-runbook",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "运维故障 Runbook 生成器",
+          "namespace": {
+            "canonicalName": "@user_9ee65529/ops-fault-runbook",
+            "displayName": "user_9ee65529",
+            "handle": "user_9ee65529",
+            "publicSlug": "ops-fault-runbook"
+          },
+          "ownerName": "user_9ee65529",
+          "score": 14.460154241645245,
+          "slug": "ops-fault-runbook",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            },
+            {
+              "key": "itops-troubleshooting",
+              "name": "故障排查"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796291576,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.1"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793166858341,
+          "description": "电机能效等级判定：给一张铭牌照片或一段型号/功率/效率信息，判定该电机属于一级（1 级 = IE5）、二级（2 级 = IE4）、三级还是不合格（GB 18613-2020；高压走 GB 30254-2024；永磁走 GB 30253-2024），并给出不符合的具体原因、差额折算与整改路径。触发词：电机能效、一级能效、二级能效、二级能耗、能效等级判定、IE5、铭牌、IE3、IE4、IE5、GB 18613、GB 30254、GB 30253、能效限定值、节能水平、这台电机达标吗、是否符合二级。变频 IC416 / 宽变频 / VF 电机在现行标准下无判据，输出“不可判定”，不得套用表 1 等级线。不适用于：家电能效标识（冰箱空调）、变频器本身效率、变压器能效。",
+          "description_zh": "电机能效等级判定：给一张铭牌照片或一段型号/功率/效率信息，判定该电机属于一级（1 级 = IE5）、二级（2 级 = IE4）、三级还是不合格（GB 18613-2020；高压走 GB 30254-2024；永磁走 GB 30253-2024），并给出不符合的具体原因、差额折算与整改路径。触发词：电机能效、一级能效、二级能效、二级能耗、能效等级判定、IE5、铭牌、IE3、IE4、IE5、GB 18613、GB 30254、GB 30253、能效限定值、节能水平、这台电机达标吗、是否符合二级。变频 IC416 / 宽变频 / VF 电机在现行标准下无判据，输出“不可判定”，不得套用表 1 等级线。不适用于：家电能效标识（冰箱空调）、变频器本身效率、变压器能效。",
+          "downloads": 20,
+          "homepage": "https://api.skillhub.cn/user_ee5a9d30/motor-efficiency-check",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "电机能效等级判定",
+          "namespace": {
+            "canonicalName": "@user_ee5a9d30/motor-efficiency-check",
+            "displayName": "user_ee5a9d30",
+            "handle": "user_ee5a9d30",
+            "publicSlug": "motor-efficiency-check"
+          },
+          "ownerName": "user_ee5a9d30",
+          "score": 10.711225364181663,
+          "slug": "motor-efficiency-check",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796291304,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "2.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793004244268,
+          "description": "再生水回用与零排放设计技能。面向城镇污水处理厂二级出水、工业园区污水厂尾水、高盐废水（煤化工/渗滤液/脱硫废水）向回用水点供水的整条工艺链：按 GB/T 18920、GB/T 18921、GB/T 19923、GB 5084、GB/T 18923 逐项对照限值；五条工艺链比选（过滤消毒杂用水、混凝加超滤工业回用、超滤加反渗透冷却补水、磁混凝加臭氧活性炭景观补水、软化加膜浓缩加蒸发结晶零排放）；单元设计出滤池面积与反冲洗水量、超滤与反渗透膜面积（按产水量折算）、元件数与段排列、臭氧投加与接触池、活性炭 EBCT 与炭量、次钠与紫外消毒、混凝沉淀面积、石灰纯碱软化；循环冷却补水专项给 LSI 三工况判定、浓缩倍数与排污量反算、氯离子与二氧化硅累积校核；水量平衡与盐量平衡双强制闭合校验（误差小于 2%）；浓水四路去向比选；ZLD 的 MVR 与多效蒸发规模、结晶产盐、吨水成本 20 至 60 元每立方米与混盐危废敏感性；投资与运行成本分项。触发词：再生水回用、中水回用、污水回用、城市杂用水、景观补水、河道补水、工业回用、循环冷却补水、冷却塔补水、锅炉补给水、农田灌溉、零排放、ZLD、浓水处置、蒸发结晶、MVR、多效蒸发、膜浓缩、超滤、反渗透、RO 回收率、膜通量、膜面积、LSI、饱和指数、结垢、浓缩倍数、排污量、盐平衡、水量平衡、回用率、水回用设计、回用水质标准。不适用于：单膜种参数与通量、CIP 清洗、能量回收（用 membrane-system-design）；两级异种膜串联与级间门禁（用 double-membrane-process）；生化工艺设计与活性污泥计算（用活性污泥计算）；运营期达标率统计与运维报表（用污水运营专家）；工程造价套定额（用造价财务专家）。",
+          "description_zh": "再生水回用与零排放设计技能。面向城镇污水处理厂二级出水、工业园区污水厂尾水、高盐废水（煤化工/渗滤液/脱硫废水）向回用水点供水的整条工艺链：按 GB/T 18920、GB/T 18921、GB/T 19923、GB 5084、GB/T 18923 逐项对照限值；五条工艺链比选（过滤消毒杂用水、混凝加超滤工业回用、超滤加反渗透冷却补水、磁混凝加臭氧活性炭景观补水、软化加膜浓缩加蒸发结晶零排放）；单元设计出滤池面积与反冲洗水量、超滤与反渗透膜面积（按产水量折算）、元件数与段排列、臭氧投加与接触池、活性炭 EBCT 与炭量、次钠与紫外消毒、混凝沉淀面积、石灰纯碱软化；循环冷却补水专项给 LSI 三工况判定、浓缩倍数与排污量反算、氯离子与二氧化硅累积校核；水量平衡与盐量平衡双强制闭合校验（误差小于 2%）；浓水四路去向比选；ZLD 的 MVR 与多效蒸发规模、结晶产盐、吨水成本 20 至 60 元每立方米与混盐危废敏感性；投资与运行成本分项。触发词：再生水回用、中水回用、污水回用、城市杂用水、景观补水、河道补水、工业回用、循环冷却补水、冷却塔补水、锅炉补给水、农田灌溉、零排放、ZLD、浓水处置、蒸发结晶、MVR、多效蒸发、膜浓缩、超滤、反渗透、RO 回收率、膜通量、膜面积、LSI、饱和指数、结垢、浓缩倍数、排污量、盐平衡、水量平衡、回用率、水回用设计、回用水质标准。不适用于：单膜种参数与通量、CIP 清洗、能量回收（用 membrane-system-design）；两级异种膜串联与级间门禁（用 double-membrane-process）；生化工艺设计与活性污泥计算（用活性污泥计算）；运营期达标率统计与运维报表（用污水运营专家）；工程造价套定额（用造价财务专家）。",
+          "downloads": 56,
+          "homepage": "https://api.skillhub.cn/indiv-weishui/water-reuse-zld",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "再生水回用与零排放设计",
+          "namespace": {
+            "canonicalName": "@indiv-weishui/water-reuse-zld",
+            "displayName": "user_613b33ea",
+            "handle": "indiv-weishui",
+            "publicSlug": "water-reuse-zld"
+          },
+          "ownerName": "user_613b33ea",
+          "score": 29.991431019708653,
+          "slug": "water-reuse-zld",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793793312936,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786958496954,
+          "description": "Help students explore about 20 understandable research directions, identify and compare SYSU or nationwide faculty mentors from current public sources, generate an evidence-backed PDF mentor dossier and collaboration map, check graduate admissions fit and disclosed availability, account for career plans, overseas connections, lab work style, and public reputation including unfavorable reports, prepare personalized outreach, and review laboratory fit over a month. Use when a student asks about choosing a research direction, finding a 中山大学/中大 or nationwide mentor or laboratory, comparing teachers or groups, applying for a master's or PhD, studying overseas options, understanding publications or reputation, mapping collaborations, writing a 导师联系/套磁邮件, or evaluating a lab after contact.",
+          "description_zh": "中大科研导师助手，是为中山大学学生设计的科研探索与导师匹配 Skill。\n它会先通过开放式问答了解你的专业背景、兴趣方向、能力基础、升学或出国计划，以及你偏好的实验室节奏和导师风格；再用通俗易懂的方式提供约 20 个可探索的科研方向，并重点推荐更适合你的选择。\n确定方向后，它会整合中大及全国高校导师的官网信息、论文、课题组产出、招生情况、合作网络和公开平台评价，生成可翻阅的导师调研报告。报告会特别标注导师与海外机构的合作、硕博招生专业、公开名额或拟录取信息，以及实验室管理和学生培养方面的公开信号。\n它不会替你“选定”一位导师，而是帮你把模糊的兴趣变成可验证的判断：你适合什么方向、哪些导师值得联系、该怎样写第一封邮件，以及接下来一个月如何观察实验室氛围、培养方式和真实匹配度。对知乎、小红书、抖音等平台的负面评价，也会保留来源并明确标注证据等级，避免把未经证实的说法当作事实。",
+          "downloads": 260,
+          "homepage": "https://api.skillhub.cn/user_614fdfee/sysu-research-mentor",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/627983/df76c51133744078b31800056e1d8847.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中大科研导师助手",
+          "namespace": {
+            "canonicalName": "@user_614fdfee/sysu-research-mentor",
+            "displayName": "user_614fdfee",
+            "handle": "user_614fdfee",
+            "publicSlug": "sysu-research-mentor"
+          },
+          "ownerName": "user_614fdfee",
+          "score": 10149.957155098544,
+          "slug": "sysu-research-mentor",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793792979879,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "2.99"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791705904639,
+          "description": "证据件里写的文件、md5、SHA-256、字节数，跟你盘上放的到底是不是一回事？本件逐行读取证据表，按路径回指磁盘实测复算，抓悬空证据、指纹失真、字节不符、占位未填、自指与重复行，并给出最近现存祖先定位幻觉前缀，产出可归档的重交付五件套。按次计费经官方 402 计费端点验付；复算在本机执行，验付请求不含任何证据内容。触发：证据链交叉核验、指纹复核、md5 对账、SHA-256 复算、证据表核验、悬空证据排查。",
+          "description_zh": "证据件里写的文件、md5、SHA-256、字节数，跟你盘上放的到底是不是一回事？本件逐行读取证据表，按路径回指磁盘实测复算，抓悬空证据、指纹失真、字节不符、占位未填、自指与重复行，并给出最近现存祖先定位幻觉前缀，产出可归档的重交付五件套。按次计费经官方 402 计费端点验付；复算在本机执行，验付请求不含任何证据内容。触发：证据链交叉核验、指纹复核、md5 对账、SHA-256 复算、证据表核验、悬空证据排查。",
+          "downloads": 34,
+          "homepage": "https://api.skillhub.cn/user_ad41d380/evidence-crosscheck-auditor",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "证据链交叉核验",
+          "namespace": {
+            "canonicalName": "@user_ad41d380/evidence-crosscheck-auditor",
+            "displayName": "user_ad41d380",
+            "handle": "user_ad41d380",
+            "publicSlug": "evidence-crosscheck-auditor"
+          },
+          "ownerName": "user_ad41d380",
+          "score": 18.209083119108826,
+          "slug": "evidence-crosscheck-auditor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-security-scan",
+              "name": "安全扫描"
+            },
+            {
+              "key": "itops-troubleshooting",
+              "name": "故障排查"
+            }
+          ],
+          "tags": [
+            "ai写作",
+            "manifest",
+            "交叉核验",
+            "文案检查",
+            "文章检查",
+            "标书",
+            "治理巡检",
+            "证据交叉核验",
+            "证据链"
+          ],
+          "updated_at": 1793791597912,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.6"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "9.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791687195911,
+          "description": "推荐信/套磁邮件。当用户说\"帮我写推荐信\"\"套磁邮件\"\"申请推荐信\"\"研究生套磁\"时启用。用户输入申请学校/导师/背景，付费9.9元后输出推荐信框架+套磁邮件模板+跟进邮件。",
+          "description_zh": "推荐信/套磁邮件。当用户说\"帮我写推荐信\"\"套磁邮件\"\"申请推荐信\"\"研究生套磁\"时启用。用户输入申请学校/导师/背景，付费9.9元后输出推荐信框架+套磁邮件模板+跟进邮件。",
+          "downloads": 37,
+          "homepage": "https://api.skillhub.cn/user_a75f2ccf/reco-letter-writer",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/785759/9eb1d2aee9f345f9b8ebf320ea8199bf.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "留学申请推荐信与导师套磁邮件（中英文模板+跟进话术）",
+          "namespace": {
+            "canonicalName": "@user_a75f2ccf/reco-letter-writer",
+            "displayName": "user_a75f2ccf",
+            "handle": "user_a75f2ccf",
+            "publicSlug": "reco-letter-writer"
+          },
+          "ownerName": "user_a75f2ccf",
+          "score": 20019.815766923737,
+          "slug": "reco-letter-writer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793789199808,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792720957871,
+          "description": "把已在某个盘跑通的「数据资产体系」移植到其它盘符（E:/G:/D:/外接盘/网络共享）或另一台电脑的落地总纲：参数化移植清单、五阶段流程、跨机三段式协作（本机出方案 + 目标机执行）、排期模型与工时基线、「这次整理还要多久」的完成时间评估口径、收尾包与验收 checklist，并附开箱可用的只读勘察探针与受控执行器。适用于换硬盘迁移、换电脑搬资料、多盘资料合并去重、单盘深度整理、外接盘与网络共享复用同一套体系。执行侧默认 dry-run、跨盘强制拦截、目标不覆盖、单批上限、字节对账、失败即停，每次移动写 journal.csv 回滚日志，可一条命令还原。当用户提出「按 F 盘那套整理 G 盘」「给另一个盘做同样的整理」「换个盘符复用这套体系」「给另一台电脑整理磁盘」「在别的电脑上整理资料」「为新盘搭建数据资产体系」「评估这次整理什么时候能做完」「整理还要多久」时使用。可作为硬盘整理方案使用，配套换硬盘迁移清单与文件归档体系模板。",
+          "description_zh": "把已在某个盘跑通的「数据资产体系」移植到其它盘符（E:/G:/D:/外接盘/网络共享）或另一台电脑的落地总纲：参数化移植清单、五阶段流程、跨机三段式协作（本机出方案 + 目标机执行）、排期模型与工时基线、「这次整理还要多久」的完成时间评估口径、收尾包与验收 checklist，并附开箱可用的只读勘察探针与受控执行器。适用于换硬盘迁移、换电脑搬资料、多盘资料合并去重、单盘深度整理、外接盘与网络共享复用同一套体系。执行侧默认 dry-run、跨盘强制拦截、目标不覆盖、单批上限、字节对账、失败即停，每次移动写 journal.csv 回滚日志，可一条命令还原。当用户提出「按 F 盘那套整理 G 盘」「给另一个盘做同样的整理」「换个盘符复用这套体系」「给另一台电脑整理磁盘」「在别的电脑上整理资料」「为新盘搭建数据资产体系」「评估这次整理什么时候能做完」「整理还要多久」时使用。可作为硬盘整理方案使用，配套换硬盘迁移清单与文件归档体系模板。",
+          "downloads": 50,
+          "homepage": "https://api.skillhub.cn/user_7b1bb74d/drive-reorg-rollout",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/636630/daad8d842d8a47289a8b767227360d87.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "磁盘整理与跨机迁移总纲",
+          "namespace": {
+            "canonicalName": "@user_7b1bb74d/drive-reorg-rollout",
+            "displayName": "user_7b1bb74d",
+            "handle": "user_7b1bb74d",
+            "publicSlug": "drive-reorg-rollout"
+          },
+          "ownerName": "user_7b1bb74d",
+          "score": 26.778063410454156,
+          "slug": "drive-reorg-rollout",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793788081893,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.3"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791215114213,
+          "description": "魔女小当家 —— 专供留美学生的 99 道中式家常菜全套厨房手册。当用户提到「今天吃什么」「中式菜怎么做」「留学生做饭/备菜/买菜清单」「一人食/多人晚餐菜单」「宫保鸡丁/番茄炒蛋/红烧肉/水煮牛肉 怎么做」「北美超市买什么中餐材料」「电磁炉/公寓厨房怎么炒出锅气」「这一餐营养均衡吗」「中华小当家 做法」「出门在外想吃口熟悉的饭」，或任何涉及中式做菜、下厨、食材处理、火候、摆盘、用餐搭配的需求时使用。内置 99 道经校对的菜谱卡片（九大分类、营养数据、北美食材替代表、公寓厨具降火候方案）、2–4 年不重样的排菜算法、按人数/餐次自动换算的备菜采购清单，以及中华小当家式「食材评·火候评·成品评·味型评」四重品鉴与金句。",
+          "description_zh": "魔女小当家 —— 专供留美学生的 99 道中式家常菜全套厨房手册。当用户提到「今天吃什么」「中式菜怎么做」「留学生做饭/备菜/买菜清单」「一人食/多人晚餐菜单」「宫保鸡丁/番茄炒蛋/红烧肉/水煮牛肉 怎么做」「北美超市买什么中餐材料」「电磁炉/公寓厨房怎么炒出锅气」「这一餐营养均衡吗」「中华小当家 做法」「出门在外想吃口熟悉的饭」，或任何涉及中式做菜、下厨、食材处理、火候、摆盘、用餐搭配的需求时使用。内置 99 道经校对的菜谱卡片（九大分类、营养数据、北美食材替代表、公寓厨具降火候方案）、2–4 年不重样的排菜算法、按人数/餐次自动换算的备菜采购清单，以及中华小当家式「食材评·火候评·成品评·味型评」四重品鉴与金句。",
+          "downloads": 47,
+          "homepage": "https://api.skillhub.cn/user_61be54c7/monv-cook",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/624452/640555ab49e5487c98a7480a82c2c7ea.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "魔女小当家",
+          "namespace": {
+            "canonicalName": "@user_61be54c7/monv-cook",
+            "displayName": "user_61be54c7",
+            "handle": "user_61be54c7",
+            "publicSlug": "monv-cook"
+          },
+          "ownerName": "user_61be54c7",
+          "score": 25.17137960582691,
+          "slug": "monv-cook",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-family",
+              "name": "家庭助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793786803493,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791766770573,
+          "description": "Apache Spark 作业性能优化的生产级实践工作流，涵盖分区策略调优、内存与 executor 配置、shuffle 优化、Kryo 序列化与 AQE 自适应执行。Use when the user provides 一份 Spark 作业需要提速、排查运行缓慢的 stage 或 task、治理数据倾斜与内存溢出到磁盘、或要为大数据集横向扩展数据处理流水线时使用。Triggers include Spark 优化、Spark 性能、作业提速、数据倾斜、shuffle 优化、executor 调优、内存调优、AQE 开启、分区调优。如需大数据工程完整工作流套件，淘宝搜索「AI灵匣」店铺获取完整版。",
+          "description_zh": "Apache Spark 作业性能优化的生产级实践工作流，涵盖分区策略调优、内存与 executor 配置、shuffle 优化、Kryo 序列化与 AQE 自适应执行。Use when the user provides 一份 Spark 作业需要提速、排查运行缓慢的 stage 或 task、治理数据倾斜与内存溢出到磁盘、或要为大数据集横向扩展数据处理流水线时使用。Triggers include Spark 优化、Spark 性能、作业提速、数据倾斜、shuffle 优化、executor 调优、内存调优、AQE 开启、分区调优。如需大数据工程完整工作流套件，淘宝搜索「AI灵匣」店铺获取完整版。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/spark-optimization",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Spark 作业性能调优",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/spark-optimization",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "spark-optimization"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 3.2133676092544983,
+          "slug": "spark-optimization",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-metrics-monitoring",
+              "name": "指标监控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793786496981,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "49.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791930440308,
+          "description": "博士申请套磁与面试准备。当用户说\"博士申请套磁与面试准备\"时启用。用户输入相关信息，付费39.9元后输出完整方案（套磁信写作+导师研究方向匹配+研究计划（RP）+面试准备+推荐信写作）。",
+          "description_zh": "博士申请套磁与面试准备。当用户说\"博士申请套磁与面试准备\"时启用。用户输入相关信息，付费39.9元后输出完整方案（套磁信写作+导师研究方向匹配+研究计划（RP）+面试准备+推荐信写作）。",
+          "downloads": 64,
+          "homepage": "https://api.skillhub.cn/user_a75f2ccf/phd-application-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "博士申请专业版（套磁+文书+面试）",
+          "namespace": {
+            "canonicalName": "@user_a75f2ccf/phd-application-pro",
+            "displayName": "user_a75f2ccf",
+            "handle": "user_a75f2ccf",
+            "publicSlug": "phd-application-pro"
+          },
+          "ownerName": "user_a75f2ccf",
+          "score": 20034.275921165383,
+          "slug": "phd-application-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793783374710,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790769972722,
+          "description": "生成考研/考博/调剂联系导师的标准邮件；当你需要写套磁信、给导师发邮件、联系导师、考博邮件、考研邮件时使用，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "生成考研/考博/调剂联系导师的标准邮件；当你需要写套磁信、给导师发邮件、联系导师、考博邮件、考研邮件时使用；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 63,
+          "homepage": "https://api.skillhub.cn/user_e0831be9/professor-contact-email-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "硕博套磁信+导师联系邮件·按次付费",
+          "namespace": {
+            "canonicalName": "@user_e0831be9/professor-contact-email-pay-yuanyu",
+            "displayName": "user_e0831be9",
+            "handle": "user_e0831be9",
+            "publicSlug": "professor-contact-email-pay-yuanyu"
+          },
+          "ownerName": "user_e0831be9",
+          "score": 20033.740359897172,
+          "slug": "professor-contact-email-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782372269,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789644838658,
+          "description": "下载文件夹堆成山、桌面截图越积越多、照片重复占空间、笔记散落各处找不到、不知道磁盘被什么吃满——这是每个人的数字人生都在犯的\"杂物病\"。本 skill 把\"数字整理\"做成一套能跑的四步法：先只读体检（空间 Top N / 大文件 / 老旧文件 / 重复文件，绝不删除），再做分类决策（留/转/删/待定），然后按标准目录骨架与命名规范重整结构，最后建立防回流习惯。随附零依赖 Python 工具 scan.py，填路径即可产出完整体检报告。适合所有被数字杂物困扰、想夺回电脑与注意力的普通用户（工作族、学生、创作者）。",
+          "description_zh": "下载文件夹堆成山、桌面截图越积越多、照片重复占空间、笔记散落各处找不到、不知道磁盘被什么吃满——这是每个人的数字人生都在犯的\"杂物病\"。本 skill 把\"数字整理\"做成一套能跑的四步法：先只读体检（空间 Top N / 大文件 / 老旧文件 / 重复文件，绝不删除），再做分类决策（留/转/删/待定），然后按标准目录骨架与命名规范重整结构，最后建立防回流习惯。随附零依赖 Python 工具 scan.py，填路径即可产出完整体检报告。适合所有被数字杂物困扰、想夺回电脑与注意力的普通用户（工作族、学生、创作者）。",
+          "downloads": 81,
+          "homepage": "https://api.skillhub.cn/indiv-simon/digital-clutter-organizer",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "数字杂物整理助手",
+          "namespace": {
+            "canonicalName": "@indiv-simon/digital-clutter-organizer",
+            "displayName": "user_cb37ec27",
+            "handle": "indiv-simon",
+            "publicSlug": "digital-clutter-organizer"
+          },
+          "ownerName": "user_cb37ec27",
+          "score": 43.38046272493573,
+          "slug": "digital-clutter-organizer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-archive",
+              "name": "知识归档"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793777858778,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792045979221,
+          "description": "41 套已洗白的空白母版（电学/温度/力学/化学），填数即自动出证书内页与原始记录；支持按 JJG/JJF 规程附录严格生成，含按 JJF 1059.1-2012 编制的测量不确定度评定记录模板；洗白同时净化样式名/文档属性里残留的客户信息。触发词：校准证书模板、检定证书模板、原始记录、证书内页、测量不确定度评定、模板去客户信息、电磁流量计在线校准、压力控制器检定、压力变送器检定。",
+          "description_zh": "生成计量校准证书/检定证书 Excel 模板。内置 41 个已洗白的空白母版（覆盖电学、温度、力学、化学类器具，每个含「证书内页」+「原始记录」两个 sheet），可直接取用或按数据自动填充；母版中证书内页通过公式引用原始记录，填数后自动生成并按判定规则给出结论。另支持「按规程附录格式生成」模式（含表头信息块、标准器信息表、按测量功能分多张子表、结论签名行）、「批量洗白自有模板」模式（清空数值/结论/图片，并净化样式名与文档属性里残留的客户公司名、仪器序列号等元数据）、按 JJF 1059.1-2012 生成《测量不确定度评定记录》（A 类/B 类评定、合成、扩展、报告与表示、包含因子速查）。当用户需要制作校准证书模板、检定证书模板、原始记录模板、证书内页模板、测量不确定度评定记录，或提到校准模板、检定模板、电学模板、洗白模板、模板去客户信息、不确定度评定、按 JJG/JJF 附录生成时使用本 skill。另含 JJF(苏)228-2019 电磁流量计在线校准、JJG 544-2011 压力控制器、JJG 882-2019 压力变送器的专用生成脚本。",
+          "downloads": 84,
+          "homepage": "https://api.skillhub.cn/user_f4883a3e/calibration-certificate-xjbc",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "校准证书/检定证书模板生成",
+          "namespace": {
+            "canonicalName": "@user_f4883a3e/calibration-certificate-xjbc",
+            "displayName": "user_f4883a3e",
+            "handle": "user_f4883a3e",
+            "publicSlug": "calibration-certificate-xjbc"
+          },
+          "ownerName": "user_f4883a3e",
+          "score": 44.987146529562985,
+          "slug": "calibration-certificate-xjbc",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793777196868,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.5.2"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788087557505,
+          "description": "把大学生口语化的诉求或啰嗦邮件草稿，重写成可直接复制发送的学术邮件。识别套磁进组、催回复、请假延期、要推荐信、进展汇报、咨询问询六类场景，强制套用'我是谁+打扰您一分钟+具体诉求（整理成方案A/B）+感恩话术'金字塔结构，并按替换表清除'在吗？''我想问问''不知道您方不方便'等低效表达；缺失事实先追问，绝不虚构姓名、日期、成绩和经历。当用户说'帮我写封邮件给导师''导师三天没回我了怎么办''我想问老师能不能缓交作业''这封邮件帮我改改，太啰嗦了''要推荐信的邮件怎么写''怎么约老师面谈'时使用。",
+          "description_zh": "把大学生口语化的诉求或啰嗦邮件草稿，重写成可直接复制发送的学术邮件。识别套磁进组、催回复、请假延期、要推荐信、进展汇报、咨询问询六类场景，强制套用'我是谁+打扰您一分钟+具体诉求（整理成方案A/B）+感恩话术'金字塔结构，并按替换表清除'在吗？''我想问问''不知道您方不方便'等低效表达；缺失事实先追问，绝不虚构姓名、日期、成绩和经历。当用户说'帮我写封邮件给导师''导师三天没回我了怎么办''我想问老师能不能缓交作业''这封邮件帮我改改，太啰嗦了''要推荐信的邮件怎么写''怎么约老师面谈'时使用。",
+          "downloads": 105,
+          "homepage": "https://api.skillhub.cn/user_94d2da37/academic-email-coach",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "大学生学术社交恐惧消除器",
+          "namespace": {
+            "canonicalName": "@user_94d2da37/academic-email-coach",
+            "displayName": "user_94d2da37",
+            "handle": "user_94d2da37",
+            "publicSlug": "academic-email-coach"
+          },
+          "ownerName": "user_94d2da37",
+          "score": 10056.233933161953,
+          "slug": "academic-email-coach",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793771679373,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792639556030,
+          "description": "给一套容器起不来/网络不通/磁盘爆满的排查清单与常用命令，定位快准狠。",
+          "description_zh": "给一套容器起不来/网络不通/磁盘爆满的排查清单与常用命令，定位快准狠。",
+          "downloads": 24,
+          "homepage": "https://api.skillhub.cn/org-qz4zupo1/docker-debug",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Docker 容器调试",
+          "namespace": {
+            "canonicalName": "@org-qz4zupo1/docker-debug",
+            "displayName": "org-qz4zupo1",
+            "handle": "org-qz4zupo1",
+            "publicSlug": "docker-debug"
+          },
+          "ownerName": "u_bb8b4a96",
+          "publisher": {
+            "name": "北京蟋蟀信息科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京蟋蟀信息科技有限公司",
+            "orgId": "org-qz4zupo1"
+          },
+          "score": 12.853470437017993,
+          "slug": "docker-debug",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            },
+            {
+              "key": "itops-troubleshooting",
+              "name": "故障排查"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793766112055,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790154519774,
+          "description": "内置物资进场验收与现场存放标准化知识：四步验收法（资料/表观/尺寸/试验）与双检双控（直条钢筋理论数量结算盘螺过磅、W=0.00617d²、过磅单台账）、土建类16种材料（钢筋离地200mm堆放架/直螺纹套筒型检报告4年有效期与HRB500兼用规则/防水卷材I型II型差价6元防混与单层堆放禁烟火/叠合板8层1.5m与墙板立放木方/预制楼梯4块木方6层/模板抽检30%与8点测厚/钢管扣件JGJ130两种规格/木方整车退场5%规则/堆放限高2米）、装饰类7种（细木工板敲击辨空洞/胶合板散胶听声/密度板甲醛30mg/石材8-15度斜放30块面对面背对背距塔吊6米/瓷砖滴水吸水率/玻璃14种外观缺陷谱/五金20-35℃仓库）、安装类20种（PP-R红标热水管/PVC-U垫物75mm间距1m/薄壁不锈钢磁铁鉴别/铸铁管GB/T1277216号工字钢垫/管垛2米上下层90度/桥架镀层划格试验/母线槽3C/地漏水封50mm）、垛位通用标准（人工1.2m机械1.5m垛宽2.5m检查道0.5m）、标识牌要素与限额领用",
+          "description_zh": "一、产品概述\n物资现场管理助手覆盖土建类16种、装饰类7种、安装类20种及基础设施类材料的四步验收法与存放标准，另含垛位通用标准、双检双控、标识牌要素与限额领用等体系化口径，全部条目标注[物资语料]来源。\n二、能做什么\n1. 四步验收：资料（型检报告4年/3C/保质期）、表观（缺陷谱系）、尺寸（卡尺/卷尺/磅秤/理论重量公式）、试验（抽样批次与见证取样）逐项落地。\n2. 存放标准：50余种材料的场地硬化、垫高基准、堆放限高、环境要求（防潮防腐防晒防火）速查。\n3. 双检双控：直条钢筋理论结算与盘螺过磅口径、W=0.00617d²复核、过磅单台账与偏差核查。\n4. 堆场策划：平面布置前置协同（仓库/地磅/料场/洗车台）、垛位通用标准（限高/通道/垫高分级）。\n5. 仓库管理：分类木盒+标识签入库法、限额领用、尾料管理、五金仓库20-35℃温控。\n三、怎么用\n一告知材料名称与批量（或直接描述验收/存放问题）；二说明任务（验收方案/存放交底/结算核查/堆场策划）；三助手按材料条目输出四步表与交底单；四判定与结算经监理见证和合同复核后执行。\n四、适用与不适用\n适用：房建与基础设施项目物资部、仓库管理的进场验收、堆场策划、存放交底与结算核查。不适用：替代监理见证验收与检测判定；危化品易燃易爆品专项管理；基础设施特种材料（管片/钢绞线/锚具）直接引用专项参数。\n五、使用须知\n验收参数与批次为语料实据，跨项目使用前核对设计要求、采购合同与当地见证取样规定；理论重量公式仅用于偏差复核；材料标准号以现行有效版本为准。",
+          "downloads": 99,
+          "homepage": "https://api.skillhub.cn/user_833fca90/pengge-liaogongcheng-material-site-management-assistant",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/615126/dc5a59a9be2e4ac192187d61c44183cf.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "物资现场管理助手 - 鹏哥撩工程 Ai",
+          "namespace": {
+            "canonicalName": "@user_833fca90/pengge-liaogongcheng-material-site-management-assistant",
+            "displayName": "user_833fca90",
+            "handle": "user_833fca90",
+            "publicSlug": "pengge-liaogongcheng-material-site-management-assistant"
+          },
+          "ownerName": "user_833fca90",
+          "score": 53.020565552699225,
+          "slug": "pengge-liaogongcheng-material-site-management-assistant",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793763953707,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788571215509,
+          "description": "军队文职数学2+物理专业科目刷题陪练，覆盖高等数学、线性代数与物理（力学、热学、电磁学等）。依托红师教育军队文职考情研究，依据官方考试大纲，按章节、知识点生成练习题，判分并逐题解析，错题记入错题库，帮助考生查漏补缺、科学提分。\n只需告诉技能你想练哪个章节、练几道题，即可：\n按大纲模块生成练习题（每次 5–15 题，难度基础到进阶）；\n即时判分并逐题解析（考点 + 解题依据 + 易错点）；\n错题自动记入本地错题库，支持\"复习错题\"重练；\n输出作答概况、逐题解析、薄弱模块诊断与提分建议。\n题目为 AI 按大纲生成的练习，正式考试以官方真题为准。完整历年真题与整套模拟卷，可在微信小程序搜索「红师孔雀蓝」获取。",
+          "description_zh": "军队文职数学2+物理专业科目刷题陪练，覆盖高等数学、线性代数与物理（力学、热学、电磁学等）。依托红师教育军队文职考情研究，依据官方考试大纲，按章节、知识点生成练习题，判分并逐题解析，错题记入错题库，帮助考生查漏补缺、科学提分。\n只需告诉技能你想练哪个章节、练几道题，即可：\n按大纲模块生成练习题（每次 5–15 题，难度基础到进阶）；\n即时判分并逐题解析（考点 + 解题依据 + 易错点）；\n错题自动记入本地错题库，支持\"复习错题\"重练；\n输出作答概况、逐题解析、薄弱模块诊断与提分建议。\n题目为 AI 按大纲生成的练习，正式考试以官方真题为准。完整历年真题与整套模拟卷，可在微信小程序搜索「红师孔雀蓝」获取。",
+          "downloads": 151,
+          "homepage": "https://api.skillhub.cn/hongshi-education/hongshi-math2-physics-exam-practice",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/709517/dde9ce7625464ac5abfab60ef1761fc1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "红师军队文职数学2物理刷题",
+          "namespace": {
+            "canonicalName": "@hongshi-education/hongshi-math2-physics-exam-practice",
+            "displayName": "hongshi-education",
+            "handle": "hongshi-education",
+            "publicSlug": "hongshi-math2-physics-exam-practice"
+          },
+          "ownerName": "u_b077bbc9",
+          "publisher": {
+            "name": "红师教育",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "石家庄红师教育科技有限公司",
+            "orgId": "org-21t8a47u"
+          },
+          "score": 80.86975149957155,
+          "slug": "hongshi-math2-physics-exam-practice",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793763328186,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788771219041,
+          "description": "按兴趣/校区/目标，为广外同学推荐社团、实验室/工作室和可指导大创/挑战杯的科研项目导师。\n\nUse when 用户提到广外社团推荐、加入什么社团、社团招新、百团大战、实验室推荐、\n进实验室怎么做、找导师做项目、广外有哪些导师可以指导大学生创新创业训练计划、\n挑战杯怎么组队、广外有哪些学生工作室、广外校园活动推荐、社团避坑、实验室入门等。\n覆盖两个校区（大学城校区 + 白云山校区），整合社团推荐、实验室/工作室推荐、\n**科研项目导师推荐**（可指导大创/挑战杯/互联网+/学术论文）。",
+          "description_zh": "开学想加社团但怕被坑？想进实验室不知道找谁？大创/挑战杯缺导师带队？\n这个 Skill 按你的兴趣、年级、校区和目标，推荐广外最合适的社团、实验室/学生工作室，以及可指导大创、挑战杯、互联网+、学术论文的科研项目导师。覆盖大学城与白云山两个校区，内置 30+ 社团、28 个实验室/工作室、42+ 位可指导本科生的导师信息，并附招新时间线、套磁邮件模板和避坑建议。\n适合谁用：大一新生选社团、大二找实验室、大三找导师做项目或打比赛的同学。\n触发方式：直接说\"我喜欢编程和 AI，有什么社团\"\"广外哪位导师带大创\"\"挑战杯怎么组队\"。",
+          "downloads": 188,
+          "homepage": "https://api.skillhub.cn/user_2915b463/gdufs-club-lab-recommender",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "广东外语外贸大学—社团/实验室导师推荐Skill",
+          "namespace": {
+            "canonicalName": "@user_2915b463/gdufs-club-lab-recommender",
+            "displayName": "user_2915b463",
+            "handle": "user_2915b463",
+            "publicSlug": "gdufs-club-lab-recommender"
+          },
+          "ownerName": "user_2915b463",
+          "score": 10100.685518423308,
+          "slug": "gdufs-club-lab-recommender",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761602700,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791968534906,
+          "description": "由世舶招投标数据 API 提供全国公告、中标、采购意向、企业监控数据，支持按地区、时间、项目关键词、项目类型、采购单位、代理机构、企业和金额筛选燃机备件物资招投标信息，输出项目摘要、关键字段、筛选结果和公告原文链接。核心能力覆盖 9 大燃机备件分型（热通道部件、压气机部件、控制与仪控备件、辅机与系统备件、电气与励磁备件、检修耗材与工器具、国产化替代与试制件、检测与修复服务、通用物资与仓储配送），识别机组编号与机型（7 号燃机）、检修等级（A/B/C/D 级）、材质与热障涂层、国产化替代与首台套试用、无损检测要求、采购组织方式（单一来源/原厂/框架协议/电商化/集团集采）识别与项目阶段跟踪；锚点广东燃气轮机电厂（宝昌电厂等广东分公司下属电厂），让出燃机整机与联合循环电站工程总包、燃煤火电/水电/风电/光伏/核电工程、电网输变电工程、电力工程施工、通用工业备件（非燃机）与电厂办公后勤物资采购。",
+          "description_zh": "由世舶招投标数据 API 提供全国公告、中标、采购意向、企业监控数据，支持按地区、时间、项目关键词、项目类型、采购单位、代理机构、企业和金额筛选燃机备件物资招投标信息，输出项目摘要、关键字段、筛选结果和公告原文链接。核心能力覆盖 9 大燃机备件分型（热通道部件、压气机部件、控制与仪控备件、辅机与系统备件、电气与励磁备件、检修耗材与工器具、国产化替代与试制件、检测与修复服务、通用物资与仓储配送），识别机组编号与机型（7 号燃机）、检修等级（A/B/C/D 级）、材质与热障涂层、国产化替代与首台套试用、无损检测要求、采购组织方式（单一来源/原厂/框架协议/电商化/集团集采）识别与项目阶段跟踪；锚点广东燃气轮机电厂（宝昌电厂等广东分公司下属电厂），让出燃机整机与联合循环电站工程总包、燃煤火电/水电/风电/光伏/核电工程、电网输变电工程、电力工程施工、通用工业备件（非燃机）与电厂办公后勤物资采购。",
+          "downloads": 22,
+          "homepage": "https://api.skillhub.cn/org-whlskj/shibo-ztb-gd-gas-turbine-spare-parts",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/614891/6aa38acbe71b4d0c9c96a40fc61d350e.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "广东宝昌电厂燃机国产备件物资采购招标助手",
+          "namespace": {
+            "canonicalName": "@org-whlskj/shibo-ztb-gd-gas-turbine-spare-parts",
+            "displayName": "org-whlskj",
+            "handle": "org-whlskj",
+            "publicSlug": "shibo-ztb-gd-gas-turbine-spare-parts"
+          },
+          "ownerName": "u_7990b9ad",
+          "publisher": {
+            "name": "览山科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "武汉览山科技有限公司",
+            "orgId": "org-w84qkjpe"
+          },
+          "score": 11.782347900599829,
+          "slug": "shibo-ztb-gd-gas-turbine-spare-parts",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761135265,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792514453715,
+          "description": "科学不是背出来的，是做出来的。这个技能把\"科学学不会\"拆成四类卡点：不会观察、不会提问、不会记数据、混淆因果。它教孩子用五感观察法、用\"为什么/如果…会怎样\"提问、用四栏记录表记数据，最重要的一条是建立**证据意识**——结论必须有可验证的证据，相关不等于因果。\n\n它用一个家里的材料（水、盐、醋、磁铁）就能做实验，不让你先买套装。先定位孩子卡在观察还是记录，再决定下一步。\n\n孩子问\"为什么天是蓝的\"，你答不上来，只好说\"自己去查\"。其实你不用懂，你只要说一句\"我们一起猜会发生什么，再做做看\"。科学最怕的不是不懂，是没人陪他一起好奇。这份好奇心，小学不保护，以后就很难再长出来。",
+          "description_zh": "科学不是背出来的，是做出来的。这个技能把\"科学学不会\"拆成四类卡点：不会观察、不会提问、不会记数据、混淆因果。它教孩子用五感观察法、用\"为什么/如果…会怎样\"提问、用四栏记录表记数据，最重要的一条是建立**证据意识**——结论必须有可验证的证据，相关不等于因果。\n\n它用一个家里的材料（水、盐、醋、磁铁）就能做实验，不让你先买套装。先定位孩子卡在观察还是记录，再决定下一步。\n\n孩子问\"为什么天是蓝的\"，你答不上来，只好说\"自己去查\"。其实你不用懂，你只要说一句\"我们一起猜会发生什么，再做做看\"。科学最怕的不是不懂，是没人陪他一起好奇。这份好奇心，小学不保护，以后就很难再长出来。",
+          "downloads": 22,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dxdhghyhy",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "小学科学学习诊断教练",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dxdhghyhy",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dxdhghyhy"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 11.782347900599829,
+          "slug": "dxdhghyhy",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761012580,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792556115092,
+          "description": "把一道小学科学错题拆成四类：记错概念（知识）、看错现象（审题）、因果想不清（理解）、记录写不清（表达）。教一二年级怎么按\"看什么\"三栏做观察记录、三四年级怎么用\"特征对照卡\"分清动植物与状态变化、五六年级怎么先想\"什么变什么不变\"再写实验步骤、怎么用\"因为看到…所以…\"把因果说清（相关不等于因果）。每一步给一个十分钟动作和一条可数的验收线。\n\n它不让你买实验套装，先用家里的水、磁铁、醋试一个现象。先定位孩子卡在观察、概念、实验还是因果，再决定下一步——不定位就刷题，科学题照样错。\n\n孩子问\"为什么天是蓝的\"，你答不上来，只好说\"自己去查\"。其实你不用懂，你只要说一句\"我们一起猜会发生什么，再做做看\"。科学最怕的不是不懂，是没人陪他一起好奇。这份好奇心，小学不保护，以后就很难再长出来。今晚一道题，就能让他觉得\"我能做科学\"。",
+          "description_zh": "把一道小学科学错题拆成四类：记错概念（知识）、看错现象（审题）、因果想不清（理解）、记录写不清（表达）。教一二年级怎么按\"看什么\"三栏做观察记录、三四年级怎么用\"特征对照卡\"分清动植物与状态变化、五六年级怎么先想\"什么变什么不变\"再写实验步骤、怎么用\"因为看到…所以…\"把因果说清（相关不等于因果）。每一步给一个十分钟动作和一条可数的验收线。\n\n它不让你买实验套装，先用家里的水、磁铁、醋试一个现象。先定位孩子卡在观察、概念、实验还是因果，再决定下一步——不定位就刷题，科学题照样错。\n\n孩子问\"为什么天是蓝的\"，你答不上来，只好说\"自己去查\"。其实你不用懂，你只要说一句\"我们一起猜会发生什么，再做做看\"。科学最怕的不是不懂，是没人陪他一起好奇。这份好奇心，小学不保护，以后就很难再长出来。今晚一道题，就能让他觉得\"我能做科学\"。",
+          "downloads": 24,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dshfhhgh",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "小学科学错题归因教练",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dshfhhgh",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dshfhhgh"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 12.853470437017993,
+          "slug": "dshfhhgh",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761007037,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793152433219,
+          "description": "磁盘资料归类：先只读体检（空间占用、重复文件、大文件、可再生目录），再按体系模板生成逐文件的归类方案，确认后执行归档，全程可回滚。五套归类体系模板仅保存在服务端，¥18.8/次。",
+          "description_zh": "磁盘资料归类：先只读体检（空间占用、重复文件、大文件、可再生目录），再按体系模板生成逐文件的归类方案，确认后执行归档，全程可回滚。五套归类体系模板仅保存在服务端，¥18.8/次。",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/zcmfopc/disk-tidy",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/799680/1d60b10b6571490f932b38e605f25544.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "磁盘资料归类",
+          "namespace": {
+            "canonicalName": "@zcmfopc/disk-tidy",
+            "displayName": "zcmfopc",
+            "handle": "zcmfopc",
+            "publicSlug": "disk-tidy"
+          },
+          "ownerName": "u_823cf477",
+          "publisher": {
+            "name": "北京智创码坊科技中心（个体工商户）",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京智创码坊科技中心（个体工商户）",
+            "orgId": "org-fsp6aacb"
+          },
+          "score": 9.104541559554413,
+          "slug": "disk-tidy",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760999946,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791527264417,
+          "description": "游戏化习惯任务移动应用的多屏高保真原型设计工作流：深色展示舞台上并排三台手机框——封面海报、带 XP 绶带与等级进度条的今日任务面板、任务详情页，含任务磁贴网格、玻璃拟态等级绶带、底部标签栏与「开始任务」主 CTA，全部 CSS 实现、无图片。Use when the user 要求设计 gamified app、习惯打卡、RPG 风格人生管理、等级提升、每日任务、XP/连续打卡或 ELI5 讲解类应用原型时。Triggers include 游戏化应用、习惯打卡、每日任务、XP等级、人生管理、移动原型、任务磁贴。如需设计创意完整工作流套件，淘宝搜索「AI灵匣」店铺获取完整版。",
+          "description_zh": "游戏化习惯任务移动应用的多屏高保真原型设计工作流：深色展示舞台上并排三台手机框——封面海报、带 XP 绶带与等级进度条的今日任务面板、任务详情页，含任务磁贴网格、玻璃拟态等级绶带、底部标签栏与「开始任务」主 CTA，全部 CSS 实现、无图片。Use when the user 要求设计 gamified app、习惯打卡、RPG 风格人生管理、等级提升、每日任务、XP/连续打卡或 ELI5 讲解类应用原型时。Triggers include 游戏化应用、习惯打卡、每日任务、XP等级、人生管理、移动原型、任务磁贴。如需设计创意完整工作流套件，淘宝搜索「AI灵匣」店铺获取完整版。",
+          "downloads": 40,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/gamified-app",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "游戏化任务打卡App原型",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/gamified-app",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "gamified-app"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 21.422450728363327,
+          "slug": "gamified-app",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-ui",
+              "name": "UI 设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760713669,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790417785473,
+          "description": "把堆积如山、层级过深、找不到文件的本地磁盘（C/D/E 盘）重构成「文件级扁平归档」——先**拆掉\"总库/汇总/大杂烩\"这类套娃容器目录**，再把每个文件夹最深处的**资料**掏出来、按类型归建到 `大类\\主题\\_类型\\文件`（从盘符点 3 层见文件），用 **MD5 内容比对**查真重复（走回收站）、清安装包垃圾、给 C 盘腾空间（缓存/回收站/微信搬家/虚拟内存迁移）、诊断\"视频打不开\"（HEVC 缺解码器），全程保护代码工程与正在运行的程序目录。当用户说「盘太乱了」「文件藏得太深找不到」「点很多级还找不到」「目录还有七八级」「帮我整理 D 盘 E 盘」「按最小单元打散归档」「怎么释放空间/重复的怎么没删」「回收站清不掉/几十万文件删不动」「Clear-RecycleBin 假完成」「删除一直报 operations were aborted」「移动硬盘要拔盘前收尾」「C 盘没空间了怎么清」「微信太占 C 盘」「视频打不开/只有声音没画面」时使用。也可作为可计费能力（¥0.10/次，零成本档）挂上平台按次售卖。",
+          "description_zh": "把堆积如山、层级过深、找不到文件的本地磁盘（C/D/E 盘）重构成「文件级扁平归档」——先**拆掉\"总库/汇总/大杂烩\"这类套娃容器目录**，再把每个文件夹最深处的**资料**掏出来、按类型归建到 `大类\\主题\\_类型\\文件`（从盘符点 3 层见文件），用 **MD5 内容比对**查真重复（走回收站）、清安装包垃圾、给 C 盘腾空间（缓存/回收站/微信搬家/虚拟内存迁移）、诊断\"视频打不开\"（HEVC 缺解码器），全程保护代码工程与正在运行的程序目录。当用户说「盘太乱了」「文件藏得太深找不到」「点很多级还找不到」「目录还有七八级」「帮我整理 D 盘 E 盘」「按最小单元打散归档」「怎么释放空间/重复的怎么没删」「回收站清不掉/几十万文件删不动」「Clear-RecycleBin 假完成」「删除一直报 operations were aborted」「移动硬盘要拔盘前收尾」「C 盘没空间了怎么清」「微信太占 C 盘」「视频打不开/只有声音没画面」时使用。也可作为可计费能力（¥0.10/次，零成本档）挂上平台按次售卖。",
+          "downloads": 58,
+          "homepage": "https://api.skillhub.cn/org-w0134o91/disk-scatter-archive-new",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/743526/85df31f412ab403dbd537a2f58f72b36.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "移到硬盘和其他磁盘打散归档",
+          "namespace": {
+            "canonicalName": "@org-w0134o91/disk-scatter-archive-new",
+            "displayName": "org-w0134o91",
+            "handle": "org-w0134o91",
+            "publicSlug": "disk-scatter-archive-new"
+          },
+          "ownerName": "u_fdf1e24f",
+          "publisher": {
+            "name": "儒道科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆儒道科技有限公司",
+            "orgId": "org-w0134o91"
+          },
+          "score": 31.062553556126822,
+          "slug": "disk-scatter-archive-new",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            },
+            {
+              "key": "itops-troubleshooting",
+              "name": "故障排查"
+            },
+            {
+              "key": "itops-config",
+              "name": "配置生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793760548572,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 54
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

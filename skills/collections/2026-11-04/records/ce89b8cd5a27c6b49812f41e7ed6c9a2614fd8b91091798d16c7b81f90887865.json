@@ -1,0 +1,79 @@
+{
+  "id": "skillhub.cn/user_3a3083e9/gaoxiao-shangxue-gonglue@1.0.0@sha256:9ec8683f916b60cc37a26f95cc586eced063ac80badaaa0d6ac03338ef8dcfeb:SKILL.md",
+  "repository": "skillhub.cn/user_3a3083e9/gaoxiao-shangxue-gonglue",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "1.0.0@sha256:9ec8683f916b60cc37a26f95cc586eced063ac80badaaa0d6ac03338ef8dcfeb",
+  "source_version": "1.0.0",
+  "source_url": "https://skillhub.cn/skills/gaoxiao-shangxue-gonglue?namespace=user_3a3083e9",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=gaoxiao-shangxue-gonglue&namespace=user_3a3083e9&version=1.0.0",
+  "publisher": "user_3a3083e9",
+  "retrieved_at": "2026-11-04T20:08:47.901998+00:00",
+  "name": "高校上学攻略",
+  "description": "全国高校上学攻略生成工具。当用户提出“生成XX大学上学攻略”“XX高校求学攻略”“全国高校上学攻略”“整理XX学校入学/学习/毕业规则”等需求，或询问某高校的报到须知、转专业、保研推免、毕业学位、就业考研考公政策时使用本技能。自动校名消歧义、判定院校类型分支、并行检索官方文件，固定输出六大模块攻略，缺失信息如实标注并启用通用兜底规则。",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/gaoxiao-shangxue-gonglue/file?path=SKILL.md&version=1.0.0&namespace=user_3a3083e9",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/user_3a3083e9/gaoxiao-shangxue-gonglue/1.0.0-9ec8683f916b/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/user_3a3083e9/gaoxiao-shangxue-gonglue/1.0.0-9ec8683f916b/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/user_3a3083e9/gaoxiao-shangxue-gonglue/1.0.0-9ec8683f916b/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "9ec8683f916b60cc37a26f95cc586eced063ac80badaaa0d6ac03338ef8dcfeb",
+  "sha256": "963bbd713d4d159459d8137a3b7dd9003fca99a32ccc8df85d47c2a6eab74b74",
+  "provider_sha256": "963bbd713d4d159459d8137a3b7dd9003fca99a32ccc8df85d47c2a6eab74b74",
+  "resource_files": [
+    {
+      "source_path": "_skillhub_meta.json",
+      "sha256": "ec3601a21aedc0285bf29e67967cba29d3644e7311699b11ce0f1013f3b088b8",
+      "bytes": 1460,
+      "provider_sha256": "ec3601a21aedc0285bf29e67967cba29d3644e7311699b11ce0f1013f3b088b8"
+    },
+    {
+      "source_path": "scripts/publish_skill.py",
+      "sha256": "f9598f0c5f3c97a1f7d252963e31413131006ce03823b15ca3c250741f5b6d16",
+      "bytes": 7263,
+      "provider_sha256": "f9598f0c5f3c97a1f7d252963e31413131006ce03823b15ca3c250741f5b6d16"
+    },
+    {
+      "source_path": "references/fallback-rules.md",
+      "sha256": "2ed4411ba9b75662c37e68313f622d3f33fed30ad3b494ac2c8917fef66a2cb5",
+      "bytes": 3273,
+      "provider_sha256": "2ed4411ba9b75662c37e68313f622d3f33fed30ad3b494ac2c8917fef66a2cb5"
+    },
+    {
+      "source_path": "references/output-template.md",
+      "sha256": "a878f364b97508d80cc555ef1ae3792c387f3ec939dda7d236ff3db617bdfccc",
+      "bytes": 6786,
+      "provider_sha256": "a878f364b97508d80cc555ef1ae3792c387f3ec939dda7d236ff3db617bdfccc"
+    },
+    {
+      "source_path": "references/retrieval-playbook.md",
+      "sha256": "92a1e35535bf0010c3f879cfce0213a4118b3f6252166f552c1bcf60c2e9e161",
+      "bytes": 5380,
+      "provider_sha256": "92a1e35535bf0010c3f879cfce0213a4118b3f6252166f552c1bcf60c2e9e161"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "19a29c6c3101d0270ab1016b32edf1108fa242a9207bf928fa9eff262719a760",
+      "bytes": 117,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:保研",
+    "tencent-skillhub:推免"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

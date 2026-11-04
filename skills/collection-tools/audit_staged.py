@@ -3,6 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import io
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "skills/collections/2026-11-04/"
@@ -28,8 +30,41 @@ cache = {}
 issues = []
 checked_skills = 0
 checked_resources = 0
+package_skills = 0
+lfs_payloads = 0
+known_missing_lfs_payloads = 0
+
+
+def staged_bytes(path):
+    oid = staged.get(path)
+    return subprocess.check_output(["git", "cat-file", "blob", oid], cwd=ROOT) if oid else None
+
+
 for r in records:
     if r["status"] not in ("collected", "partial"):
+        continue
+    if r.get("source_type") == "marketplace-package":
+        package_skills += 1
+        checked_skills += 1
+        blob = staged_bytes(r["source_archive"])
+        if blob is None or hashlib.sha256(blob).hexdigest() != r["source_package_sha256"]:
+            issues.append({"id": r["id"], "issue": "original_package_not_staged_or_changed"})
+            continue
+        archive = zipfile.ZipFile(io.BytesIO(blob))
+        expected = archive.read(r["source_archive_member"])
+        if staged_bytes(r["path"]) != expected or hashlib.sha256(expected).hexdigest() != r["sha256"]:
+            issues.append({"id": r["id"], "issue": "package_skill_not_staged_or_changed"})
+        if r.get("provider_sha256") and hashlib.sha256(expected).hexdigest() != r["provider_sha256"]:
+            issues.append({"id": r["id"], "issue": "provider_skill_hash_mismatch"})
+        for resource in r.get("resource_files", []):
+            checked_resources += 1
+            content = archive.read(resource["source_path"])
+            local = resource.get("path") or r["source_root"] + resource["source_path"]
+            digest = hashlib.sha256(content).hexdigest()
+            if staged_bytes(local) != content or digest != resource["sha256"]:
+                issues.append({"id": r["id"], "resource": resource["source_path"], "issue": "package_resource_changed_or_missing"})
+            if resource.get("provider_sha256") and digest != resource["provider_sha256"]:
+                issues.append({"id": r["id"], "resource": resource["source_path"], "issue": "provider_resource_hash_mismatch"})
         continue
     key = r["repository"].lower().replace("/", "--")
     if key not in cache:
@@ -51,8 +86,20 @@ for r in records:
         if not original or staged.get(resource_path) != original:
             issues.append({"id": r["id"], "resource": resource["source_path"], "issue": "resource_not_staged_or_not_original"})
         checked_resources += 1
+        if resource.get("content_kind") == "git-lfs-pointer":
+            payload = staged_bytes(resource.get("payload_path")) if resource.get("payload_path") else None
+            declared_gap = r["status"] == "partial" and any(gap.get("path") == resource["source_path"] and gap.get("reason") == "git_lfs_payload_pending" for gap in r.get("missing_resources", []))
+            if payload is None and declared_gap:
+                known_missing_lfs_payloads += 1
+            elif payload is None or hashlib.sha256(payload).hexdigest() != resource.get("lfs_oid_sha256"):
+                issues.append({"id": r["id"], "resource": resource["source_path"], "issue": "lfs_payload_missing_or_changed"})
+            else:
+                lfs_payloads += 1
 
 result = {"staged_records": len(records), "staged_skill_originals_checked": checked_skills,
+          "marketplace_package_skills_checked": package_skills,
+          "lfs_payloads_checked": lfs_payloads,
+          "declared_missing_lfs_payloads": known_missing_lfs_payloads,
           "staged_resource_originals_checked": checked_resources, "issues": issues,
           "meaning": "Original-byte and presence check only; not a suitability or execution test.",
           "goal_complete": False}

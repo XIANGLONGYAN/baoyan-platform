@@ -1,0 +1,2369 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "文献综述",
+  "category": "research",
+  "page": 6,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0&page=6&pageSize=50",
+  "retrieved_at": "2026-11-04T20:01:29.613947+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789227310838,
+          "description": "帮助江西省中小学、幼儿园教师和教研员撰写「江西省基础教育研究课题」申报书。\n在选题已定（或已由 afp-jx-edu-topic-selection 完成选题）之后，按\n「选题依据 → 目标与内容 → 意义与创新 → 思路与方法 → 成果与基础 → 整合成稿」\n六步，逐栏目产出符合申报书规范、对标评审指标权重的完整申报书正文与匿名活页，\n符合 AFP-SPEC Silver 合规。\n【触发词覆盖】：申报江西省基础教育课题 / 写江西基础教育课题申报书 /\n江西基础教育课题申报书怎么写 / 基础教育课题申报书 / 课题论证怎么写 /\n申报书选题依据怎么写 / 研究目标研究内容怎么写 / 理论假设怎么写 /\n研究思路研究方法怎么写 / 研究步骤时间怎么写 / 课题创新之处怎么写 /\n课题预期成果怎么写 / 课题研究基础怎么写 / 申报书活页怎么写 /\n江西基础教育研究课题申报 / 江西课题申报书范文 / 课题实施完成条件论证\n【触发隔离】：只处理「选题已定之后的申报书撰写」这一独立任务。\n选题/定题/拟题请触发 afp-jx-edu-topic-selection；\n全国教育科学规划课题「选题依据·学术价值与应用价值」深度论证请触发\nafp-edu-plan-value-argument；本 skill 不代替。\n用户只做文献综述、只查文献、写期刊论文或硕博学位论文时，本 skill 不触发。",
+          "description_zh": "江西省基础教育课题申报全流程skill",
+          "downloads": 232,
+          "homepage": "https://api.skillhub.cn/user_f86f4048/afp-jx-edu-application",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "江西省基础教育课题申报全流程skill",
+          "namespace": {
+            "canonicalName": "@user_f86f4048/afp-jx-edu-application",
+            "displayName": "user_f86f4048",
+            "handle": "user_f86f4048",
+            "publicSlug": "afp-jx-edu-application"
+          },
+          "ownerName": "user_f86f4048",
+          "score": 13022.407503908287,
+          "slug": "afp-jx-edu-application",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793799396587,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793438992002,
+          "description": "从研究主题/关键词/思路生成结构化中外文献综述",
+          "description_zh": "当用户提供研究主题、核心关键词或初步研究思路，并要求\"生成国内外研究现状综述 / 文献综述 / 帮我梳理中外研究进展\"时激活。按\"背景界定—国外现状—国内现状—中外比较—研究空白—小结\"六模块产出结构化综述，优先调用真实文献检索做支撑，无法核实处标注[待检索核实]，并遵守禁用二元对立句式与 AI 套话的写作约束。",
+          "downloads": 12,
+          "homepage": "https://api.skillhub.cn/user_a7205e10/research-review-neicai",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究综述写作-内财大",
+          "namespace": {
+            "canonicalName": "@user_a7205e10/research-review-neicai",
+            "displayName": "user_a7205e10",
+            "handle": "user_a7205e10",
+            "publicSlug": "research-review-neicai"
+          },
+          "ownerName": "user_a7205e10",
+          "score": 10156.331422615947,
+          "slug": "research-review-neicai",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793799393118,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793438415347,
+          "description": "当用户给出研究主题、核心关键词或初步研究思路，并要求生成 / 撰写 / 梳理「国内外研究现状」「文献综述」「研究综述」「研究述评」「研究现状综述」时调用本技能。输出结构完整、可直接用于论文或课题申报书「文献综述 / 研究现状」板块的中文学术综述初稿，含国外研究现状、国内研究现状、对比与综合评述、研究空白与未来展望、参考文献清单。Use this skill when the user provides a research topic, core keywords, or a preliminary research idea and asks to generate a domestic-and-international research-status literature review / literature synthesis.",
+          "description_zh": "当用户给出研究主题、核心关键词或初步研究思路，并要求生成 / 撰写 / 梳理「国内外研究现状」「文献综述」「研究综述」「研究述评」「研究现状综述」时调用本技能。输出结构完整、可直接用于论文或课题申报书「文献综述 / 研究现状」板块的中文学术综述初稿，含国外研究现状、国内研究现状、对比与综合评述、研究空白与未来展望、参考文献清单。Use this skill when the user provides a research topic, core keywords, or a preliminary research idea and asks to generate a domestic-and-international research-status literature review / literature synthesis.",
+          "downloads": 14,
+          "homepage": "https://api.skillhub.cn/user_6b777444/domestic-foreign-review-neicai",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "国内外研究综述撰写-内财大",
+          "namespace": {
+            "canonicalName": "@user_6b777444/domestic-foreign-review-neicai",
+            "displayName": "user_6b777444",
+            "handle": "user_6b777444",
+            "publicSlug": "domestic-foreign-review-neicai"
+          },
+          "ownerName": "user_6b777444",
+          "score": 10182.386659718604,
+          "slug": "domestic-foreign-review-neicai",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793799315684,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788668151107,
+          "description": "面向中文学术书稿 / 学位论文 / 期刊论文的\"引用规范化\"全流程工作流。覆盖：\n解析查重报告、定位重复未引证片段、批量补加页下注、套话学理化改写、\n重写导论研究综述、合并\"同一位置重复引用\"、统一 GB/T 7714 著录格式。\n适用于中文学术出版社对书稿引用的规范要求\n（页下注、带圈数字 ①②③ 每页重编、GB/T 7714-2015）。\nTriggers: 引用规范化, 查重报告, 页下注, 脚注补全, 引用补注, 学术出版规范,\nGB/T 7714, citation augment, footnote standardization.",
+          "description_zh": "本 skill 是通用化的工程工具，不预设学科领域。脚本示例、术语清单、政策表述均使用通用占位符，使用时请按用户具体学科替换。\n核心工作流\n诊断原稿：用 python-docx 统计段落、字数、章节、原有脚注与编号风格\n解析查重 PDF：pdfplumber 按 RGB 颜色判定红字，按左右栏分列原文 / 来源\n精确定位：用规范化 fuzzy match 把每段红色片段映射回原稿段落 + 字符位置\n文献库建设：通过 @skill:global-biblio-base 真实检索 CSSCI/北大核心/政策文献\n多策略修订：政策表述补注（教社科〔2022〕3号等）+ 学术套话学理化改写 + 综述重写\nGB/T 7714 规范化：带圈数字 ①②③ 每页重编、半角 → 全角\n合并冗余引用：相邻 ref 距离 ≤ 10 字符且文献相同则保留首条，删孤儿脚注定义\n交付：修订稿 .docx + 修订摘要.md（含变更跟踪、套话对照、待办）",
+          "downloads": 314,
+          "homepage": "https://api.skillhub.cn/user_6ab891d8/gyc2",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "学术文章引用修订与增补",
+          "namespace": {
+            "canonicalName": "@user_6ab891d8/gyc2",
+            "displayName": "user_6ab891d8",
+            "handle": "user_6ab891d8",
+            "publicSlug": "gyc2"
+          },
+          "ownerName": "user_6ab891d8",
+          "score": 4090.6722251172487,
+          "slug": "gyc2",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793799098008,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793439228506,
+          "description": "面向学术文献阅读的结构化速读卡（内财大版）",
+          "description_zh": "文献阅读速读助手（内蒙古财经大学·内财大版）。输入论文标题/摘要或领域，产出结构化文献速读卡：研究问题、方法、结论、局限与可借鉴点，并给出精读判断与方法迁移建议。当用户说\"文献阅读/文献速读/论文怎么读/这篇讲什么/怎么做综述\"时激活。",
+          "downloads": 18,
+          "homepage": "https://api.skillhub.cn/user_ff886726/wenxian-yuedu-neicaida",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献阅读- 内财大",
+          "namespace": {
+            "canonicalName": "@user_ff886726/wenxian-yuedu-neicaida",
+            "displayName": "user_ff886726",
+            "handle": "user_ff886726",
+            "publicSlug": "wenxian-yuedu-neicaida"
+          },
+          "ownerName": "user_ff886726",
+          "score": 234.4971339239187,
+          "slug": "wenxian-yuedu-neicaida",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": [
+            "内财大",
+            "农业经济管理",
+            "学术论文",
+            "文献速读",
+            "文献阅读",
+            "论文精读"
+          ],
+          "updated_at": 1793798981791,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793440628799,
+          "description": "从文献、综述或研究缺口清单凝练出可辩护、可排序的科学问题集——四阶段方法论流水线（归纳聚类→知识图谱演绎→四维创新性评估→对抗验证），可选跨学科理论嫁接生成 SCI 选题。内蒙古财经大学定制版。",
+          "description_zh": "从文献、综述或研究缺口清单凝练出可辩护、可排序的科学问题集——四阶段方法论流水线（归纳聚类→知识图谱演绎→四维创新性评估→对抗验证），可选跨学科理论嫁接生成 SCI 选题。内蒙古财经大学定制版。",
+          "downloads": 18,
+          "homepage": "https://api.skillhub.cn/user_f789c849/literature-reading-neicai",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/809493/5b502e2deec540d0888ee752ec579955.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献阅读-内财大",
+          "namespace": {
+            "canonicalName": "@user_f789c849/literature-reading-neicai",
+            "displayName": "user_f789c849",
+            "handle": "user_f789c849",
+            "publicSlug": "literature-reading-neicai"
+          },
+          "ownerName": "user_f789c849",
+          "score": 234.4971339239187,
+          "slug": "literature-reading-neicai",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": [
+            "文献分析",
+            "文献综述",
+            "研究缺口",
+            "科学问题",
+            "科研方法",
+            "选题生成"
+          ],
+          "updated_at": 1793798981000,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790492840817,
+          "description": "SciSpace平替｜文献证据矩阵与综述草稿。当用户希望用AI-HIVE处理合法取得的论文或公开来源并完成文献证据矩阵与综述草稿时使用；涵盖SciSpace、SciSpace Agent、文献综述助手、论文证据整理、引用核对、SciSpace平替。交付具体文件、来源与验收记录，而非只有提示词。非竞品官方工具，不承诺替代其全部系统。官网 https://ai-hive.iclip.cn/chat",
+          "description_zh": "SciSpace平替｜文献证据矩阵与综述草稿。当用户希望用AI-HIVE处理合法取得的论文或公开来源并完成文献证据矩阵与综述草稿时使用；涵盖SciSpace、SciSpace Agent、文献综述助手、论文证据整理、引用核对、SciSpace平替。交付具体文件、来源与验收记录，而非只有提示词。非竞品官方工具，不承诺替代其全部系统。官网 https://ai-hive.iclip.cn/chat",
+          "downloads": 67,
+          "homepage": "https://api.skillhub.cn/infimind/aihive-content-scispace-evidence-writing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "SciSpace平替｜文献证据矩阵与综述草稿",
+          "namespace": {
+            "canonicalName": "@infimind/aihive-content-scispace-evidence-writing",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "aihive-content-scispace-evidence-writing"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 10872.850442939032,
+          "slug": "aihive-content-scispace-evidence-writing",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793798689448,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787023207144,
+          "description": "全能学术与知识提炼助手。当用户提供一篇学术论文、深度技术文章、研究报告或长文（PDF、网页、Markdown、纯文本），并希望将其提炼为易于理解和传播的格式——深度解读文章、科普短文、演示文稿(PPT)、思维导图、播客脚本等——时使用本技能。适用于学生准备学术报告、科研人员撰写文献综述、知识博主产出科普内容、产品经理理解前沿技术等场景。触发词包括：解读/精读论文、论文转PPT、论文思维导图、论文播客脚本、文献提炼、拆解技术文章、把这篇论文讲清楚、深度解读等。",
+          "description_zh": "全能学术与知识提炼助手。当用户提供一篇学术论文、深度技术文章、研究报告或长文（PDF、网页、Markdown、纯文本），并希望将其提炼为易于理解和传播的格式——深度解读文章、科普短文、演示文稿(PPT)、思维导图、播客脚本等——时使用本技能。适用于学生准备学术报告、科研人员撰写文献综述、知识博主产出科普内容、产品经理理解前沿技术等场景。触发词包括：解读/精读论文、论文转PPT、论文思维导图、论文播客脚本、文献提炼、拆解技术文章、把这篇论文讲清楚、深度解读等。",
+          "downloads": 257,
+          "homepage": "https://api.skillhub.cn/user_c06f1aad/lymtoo",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "知识提炼助手",
+          "namespace": {
+            "canonicalName": "@user_c06f1aad/lymtoo",
+            "displayName": "user_c06f1aad",
+            "handle": "user_c06f1aad",
+            "publicSlug": "lymtoo"
+          },
+          "ownerName": "user_c06f1aad",
+          "score": 13608.650338718082,
+          "slug": "lymtoo",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            },
+            {
+              "key": "knowledge-long-reading",
+              "name": "长文阅读"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793798675496,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785676677398,
+          "description": "中英文学术文献一站式检索，五大数据库并发，支持论文综述摘要生成。",
+          "description_zh": "智能学术文献检索，覆盖中英文。支持 arXiv / Semantic Scholar / PubMed / CrossRef / 百度学术 五大数据源并发搜索、引用链追踪、作者检索、DOI 查询、BibTeX 导出、AI 智能摘要。中文关键词自动路由百度学术，英文全源并发。",
+          "downloads": 1191,
+          "homepage": "https://api.skillhub.cn/user_b0b14db8/xueshu-search",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "学术全能搜",
+          "namespace": {
+            "canonicalName": "@user_b0b14db8/xueshu-search",
+            "displayName": "user_b0b14db8",
+            "handle": "user_b0b14db8",
+            "publicSlug": "xueshu-search"
+          },
+          "ownerName": "user_b0b14db8",
+          "score": 15515.893694632621,
+          "slug": "xueshu-search",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": [
+            "arxiv",
+            "pubmed",
+            "学术",
+            "文献检索",
+            "百度学术",
+            "论文"
+          ],
+          "updated_at": 1793798417127,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.2.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1779342709778,
+          "description": "Generate comprehensive 30-40 page academic research papers with full citations. Trigger: deep research, generate research paper, academic paper, literature r...",
+          "description_zh": "生成完整的30-40页学术研究论文，包含完整引用。触发词：深度研究、生成研究论文、学术论文、文献综述",
+          "downloads": 1767,
+          "homepage": "https://api.skillhub.cn/clawhub_roboticresults/deep-researcher-ai",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 16,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Deep Researcher",
+          "namespace": {
+            "canonicalName": "@clawhub_roboticresults/deep-researcher-ai",
+            "displayName": "roboticresults",
+            "handle": "clawhub_roboticresults",
+            "publicSlug": "deep-researcher-ai"
+          },
+          "ownerName": "roboticresults",
+          "score": 33280.354351224596,
+          "slug": "deep-researcher-ai",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": [
+            "academic",
+            "paper",
+            "research"
+          ],
+          "updated_at": 1793798412009,
+          "upstream_owner_login": "roboticresults",
+          "upstream_url": "https://clawhub.ai/roboticresults/deep-researcher-ai",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "69.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792832137345,
+          "description": "文献综述梳理专业版。梳理研究脉络、分类整理、指出研究空白。当用户有相关需求时启用。",
+          "description_zh": "文献综述梳理专业版。梳理研究脉络、分类整理、指出研究空白。当用户有相关需求时启用。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/user_066b3ef5/literature-review-organizer-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "英文文献综述梳理（研究脉络+分类+研究空白分析）",
+          "namespace": {
+            "canonicalName": "@user_066b3ef5/literature-review-organizer-pro",
+            "displayName": "user_066b3ef5",
+            "handle": "user_066b3ef5",
+            "publicSlug": "literature-review-organizer-pro"
+          },
+          "ownerName": "user_066b3ef5",
+          "score": 20195.41427826993,
+          "slug": "literature-review-organizer-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793798393552,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786935152343,
+          "description": "Master entry point for the research skill package: an\n  AI research co-advisor covering the full paper lifecycle, plus an\n  optional model layer through the AIPDD gateway (text, vision, image,\n  video, speech, transcription, embedding, decision). Routes a user's\n  research task to the matching sub-skill under skills/ (idea evaluation,\n  deep literature research, vibe research workflow, paper structuring,\n  introduction drafting, paper writing, benchmark paper structuring,\n  language polishing, pre-submission review, figure design advice,\n  drawio diagram reconstruction, and the AIPDD model gateway) and points\n  to the handbook/ chapters as background reading. Use when the user asks\n  for research help, paper writing or review, idea feedback, literature\n  survey, figure design, diagram reconstruction, or asks how to\n  configure an API key and which models the package can call, and the\n  request matches one of the sub-skills.\n  科研技能包的总入口，AI 科研副导师，覆盖论文全生命周期。\n  另含可选的 AIPDD 模型网关层（文本/视觉/图片/视频/语音/转写/向量/决策）。\n  将用户的科研任务路由到 skills/ 下最匹配的子技能（Idea 评估、文献深度调研、\n  Vibe Research 工作流、技术论文结构梳理、Introduction 起草、论文正文写作、\n  Benchmark 论文结构、语言润色、投稿前审查、科研作图建议、Draw.io 图表重建、\n  AIPDD 模型网关），并索引 handbook/ 教程章节作为背景阅读材料。\n  当用户寻求科研帮助、论文写作或审查、Idea 反馈、文献综述、科研作图、图表重建，\n  或询问如何配置 API Key、能用哪些模型，且请求匹配某个子技能时使用。",
+          "description_zh": "Master entry point for the research skill package: an\n  AI research co-advisor covering the full paper lifecycle, plus an\n  optional model layer through the AIPDD gateway (text, vision, image,\n  video, speech, transcription, embedding, decision). Routes a user's\n  research task to the matching sub-skill under skills/ (idea evaluation,\n  deep literature research, vibe research workflow, paper structuring,\n  introduction drafting, paper writing, benchmark paper structuring,\n  language polishing, pre-submission review, figure design advice,\n  drawio diagram reconstruction, and the AIPDD model gateway) and points\n  to the handbook/ chapters as background reading. Use when the user asks\n  for research help, paper writing or review, idea feedback, literature\n  survey, figure design, diagram reconstruction, or asks how to\n  configure an API key and which models the package can call, and the\n  request matches one of the sub-skills.\n  科研技能包的总入口，AI 科研副导师，覆盖论文全生命周期。\n  另含可选的 AIPDD 模型网关层（文本/视觉/图片/视频/语音/转写/向量/决策）。\n  将用户的科研任务路由到 skills/ 下最匹配的子技能（Idea 评估、文献深度调研、\n  Vibe Research 工作流、技术论文结构梳理、Introduction 起草、论文正文写作、\n  Benchmark 论文结构、语言润色、投稿前审查、科研作图建议、Draw.io 图表重建、\n  AIPDD 模型网关），并索引 handbook/ 教程章节作为背景阅读材料。\n  当用户寻求科研帮助、论文写作或审查、Idea 反馈、文献综述、科研作图、图表重建，\n  或询问如何配置 API Key、能用哪些模型，且请求匹配某个子技能时使用。",
+          "downloads": 830,
+          "homepage": "https://api.skillhub.cn/org-bzwfrdvh/aipdd-research-skill",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/562293/df0b419adfa242928cacbb5963b982a1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "AI科研副导师",
+          "namespace": {
+            "canonicalName": "@org-bzwfrdvh/aipdd-research-skill",
+            "displayName": "org-bzwfrdvh",
+            "handle": "org-bzwfrdvh",
+            "publicSlug": "aipdd-research-skill"
+          },
+          "ownerName": "u_a1096549",
+          "publisher": {
+            "name": "AIPDD",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海灏曦信息技术有限公司",
+            "orgId": "org-bzwfrdvh"
+          },
+          "score": 20812.923397602917,
+          "slug": "aipdd-research-skill",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793797776110,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786793075326,
+          "description": "中文学术论文写作与润色技能（化学、物理、材料学方向）。当用户要求撰写、改写、润色或排版中文学术论文、学位论文、基金申请书、综述、实验报告等文本时使用此技能。触发场景包括：中文论文润色、科技写作规范化、化学式与单位排版、GB/T 7714 参考文献格式、图注表注撰写、中文学术表达纠错。不适用于英文论文写作。",
+          "description_zh": "中文学术论文写作与润色技能（化学、物理、材料学方向）。当用户要求撰写、改写、润色或排版中文学术论文、学位论文、基金申请书、综述、实验报告等文本时使用此技能。触发场景包括：中文论文润色、科技写作规范化、化学式与单位排版、GB/T 7714 参考文献格式、图注表注撰写、中文学术表达纠错。不适用于英文论文写作。",
+          "downloads": 361,
+          "homepage": "https://api.skillhub.cn/user_67a1dfe5/chinesephd",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/615141/289811b41e3c416d8947a52eb1bd871f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "博士论文报告基金优化",
+          "namespace": {
+            "canonicalName": "@user_67a1dfe5/chinesephd",
+            "displayName": "user_67a1dfe5",
+            "handle": "user_67a1dfe5",
+            "publicSlug": "chinesephd"
+          },
+          "ownerName": "user_67a1dfe5",
+          "score": 4702.970297029703,
+          "slug": "chinesephd",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793797609851,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789220826555,
+          "description": "考研备考助手：明确目标院校专业及当期要求，根据你的练习记录安排公共课、专业课和复试训练。适用于数学；英语；政治；计算机等专业课；管综；简答论述；复试问答与文献。按实际材料和可用工具逐步练习。极睿科技AI-HIVE产品；官网：https://ai-hive.iclip.cn/chat。",
+          "description_zh": "考研备考助手：明确目标院校专业及当期要求，根据你的练习记录安排公共课、专业课和复试训练。适用于数学；英语；政治；计算机等专业课；管综；简答论述；复试问答与文献。按实际材料和可用工具逐步练习。极睿科技AI-HIVE产品；官网：https://ai-hive.iclip.cn/chat。",
+          "downloads": 161,
+          "homepage": "https://api.skillhub.cn/infimind/ai-hive-learn-postgraduate",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "考研备考助手",
+          "namespace": {
+            "canonicalName": "@infimind/ai-hive-learn-postgraduate",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "ai-hive-learn-postgraduate"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "极睿科技-AI专家",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 2097.4465867639396,
+          "slug": "ai-hive-learn-postgraduate",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793797493820,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792882375171,
+          "description": "幼儿园教师 AI 赋能学前教育课题研究技能。当教师需要申报区级课题——选题聚焦、撰写申报书、做文献综述、设计研究框架（行动研究）、确定方法与数据采集、撰写中期与结题报告，以及 AI 应用中的幼儿数据伦理合规时使用本技能。对标浦东区级课题申报要求与《3-6岁儿童学习与发展指南》；严守学术诚信与幼儿隐私保护。",
+          "description_zh": "幼儿园教师 AI 赋能学前教育课题研究技能。当教师需要申报区级课题——选题聚焦、撰写申报书、做文献综述、设计研究框架（行动研究）、确定方法与数据采集、撰写中期与结题报告，以及 AI 应用中的幼儿数据伦理合规时使用本技能。对标浦东区级课题申报要求与《3-6岁儿童学习与发展指南》；严守学术诚信与幼儿隐私保护。",
+          "downloads": 53,
+          "homepage": "https://api.skillhub.cn/user_37335693/ai-ecce-research",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/783056/4b24cf1a1ec640389b26f0ebd35b97d0.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI幼教课题研究",
+          "namespace": {
+            "canonicalName": "@user_37335693/ai-ecce-research",
+            "displayName": "user_37335693",
+            "handle": "user_37335693",
+            "publicSlug": "ai-ecce-research"
+          },
+          "ownerName": "user_37335693",
+          "score": 10690.463783220428,
+          "slug": "ai-ecce-research",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-language",
+              "name": "语言学习"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793797472789,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.1.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793188855368,
+          "description": "面向《经济学（季刊）》《经济研究》《管理世界》《中国工业经济》等中文经济学顶刊的论文写作与修稿技能：锁定期刊模式后先做顶刊门槛审计，再用「研究问题—机制—识别—结果—贡献」主线重构全文，依次完成标题、中文摘要、英文梗概、引言、文献综述、理论机制、实证设计、结果、稳健性机制异质性与结论的分段写作，并执行三线表排版、正文图表准入、样本量解释、匿名稿合规、审稿回复框架与投稿母稿整理等体例规则，同时清除作者解释腔、AI 腔与模板化推进词，保证数据来源、变量定义、识别设定与结果解释达到投稿可交付标准。Use when 为中文经济学顶刊撰写、审计、重构、润色或改造论文，做退修重写、审稿回复或投稿前合规检查时使用。Triggers include 经济学论文、中文顶刊、论文润色、摘要改写、投稿体例、审稿回复。淘宝搜索「AI灵匣」",
+          "description_zh": "面向《经济学（季刊）》《经济研究》《管理世界》《中国工业经济》等中文经济学顶刊的论文写作与修稿技能：锁定期刊模式后先做顶刊门槛审计，再用「研究问题—机制—识别—结果—贡献」主线重构全文，依次完成标题、中文摘要、英文梗概、引言、文献综述、理论机制、实证设计、结果、稳健性机制异质性与结论的分段写作，并执行三线表排版、正文图表准入、样本量解释、匿名稿合规、审稿回复框架与投稿母稿整理等体例规则，同时清除作者解释腔、AI 腔与模板化推进词，保证数据来源、变量定义、识别设定与结果解释达到投稿可交付标准。Use when 为中文经济学顶刊撰写、审计、重构、润色或改造论文，做退修重写、审稿回复或投稿前合规检查时使用。Triggers include 经济学论文、中文顶刊、论文润色、摘要改写、投稿体例、审稿回复。淘宝搜索「AI灵匣」",
+          "downloads": 21,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/cn-top-econ-writing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "经济学顶刊论文写作",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/cn-top-econ-writing",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "cn-top-econ-writing"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 10273.579989577906,
+          "slug": "cn-top-econ-writing",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793797327317,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787482708229,
+          "description": "检索顶会顶刊的 Agentic AI 最新研究成果，产出一份给人看的文献综述。用 H=(E,T,C,S,L,V)+P 框架作为筛选镜头，通过 WebSearch 检索（不配 key、不求出源 pdf），读摘要+引言理解真实贡献，产出文献综述.md，可选经确认后接入内置 wiki-creator 组件完成 wiki 化。触发场景：用户提出「检索顶会论文」「agentic ai 研究综述」「@agentic-ai-research」或想了解某个 agent 子领域的最新顶会顶刊成果。",
+          "description_zh": "检索顶会顶刊的 Agentic AI 最新研究成果，产出一份文献综述。",
+          "downloads": 180,
+          "homepage": "https://api.skillhub.cn/user_5b28ea14/agentic-ai-research",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/421765/72fba0e9212b45d69451071b40c3ce85.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "agentic-ai-research",
+          "namespace": {
+            "canonicalName": "@user_5b28ea14/agentic-ai-research",
+            "displayName": "user_5b28ea14",
+            "handle": "user_5b28ea14",
+            "publicSlug": "agentic-ai-research"
+          },
+          "ownerName": "user_5b28ea14",
+          "score": 12605.523710265765,
+          "slug": "agentic-ai-research",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796320156,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791724378023,
+          "description": "格物学堂学术论文老师，专为研究生、科研人员和高校教师打造的学术论文写作辅导AI专家。功能覆盖论文全流程：需求诊断→选题与研究问题→文献体系与缺口→研究设计→数据收集与处理→数据分析→论证构建→论文架构与大纲→逐章写作→引用与规范→图表与可视化→修改与润色→查重与降重→投稿与发表→终检循环，支持实证研究、理论思辨、文献综述、案例研究、混合方法、学位论文、期刊论文七类论文写作。优势：从选题到投稿、从写作到查重、从文献到答辩，覆盖学术论文全生命周期，提升论文质量，让学术表达更专业。使用方法：当用户说“帮我规划论文结构”、“学术论文辅导”、“论文选题”、“文献综述”、“论文润色”、“查重降重”、“投稿选刊”、“答辩准备”时触发，输入研究领域和方向即可获得对应辅导。本技能需付费，一次支付可完成约300-500篇学术论文全流程辅导。",
+          "description_zh": "格物学堂学术论文老师，专为研究生、科研人员和高校教师打造的学术论文写作辅导AI专家。功能覆盖论文全流程：需求诊断→选题与研究问题→文献体系与缺口→研究设计→数据收集与处理→数据分析→论证构建→论文架构与大纲→逐章写作→引用与规范→图表与可视化→修改与润色→查重与降重→投稿与发表→终检循环，支持实证研究、理论思辨、文献综述、案例研究、混合方法、学位论文、期刊论文七类论文写作。优势：从选题到投稿、从写作到查重、从文献到答辩，覆盖学术论文全生命周期，提升论文质量，让学术表达更专业。使用方法：当用户说“帮我规划论文结构”、“学术论文辅导”、“论文选题”、“文献综述”、“论文润色”、“查重降重”、“投稿选刊”、“答辩准备”时触发，输入研究领域和方向即可获得对应辅导。本技能需付费，一次支付可完成约300-500篇学术论文全流程辅导。",
+          "downloads": 107,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-10academicwriting-s12",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/626308/0210a3aafca641da815f3d2ecbf2528c.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "论文写作导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-10academicwriting-s12",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-10academicwriting-s12"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 11654.50755601876,
+          "slug": "education-10academicwriting-s12",
+          "source": "enterprise",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796285620,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791724229498,
+          "description": "未来学苑学术论文导师，专为研究生、科研人员和高校教师打造的学术论文写作辅导AI专家。功能覆盖论文全流程：需求诊断→选题与研究问题→文献体系与缺口→研究设计→数据收集与处理→数据分析→论证构建→论文架构与大纲→逐章写作→引用与规范→图表与可视化→修改与润色→查重与降重→投稿与发表→终检循环，支持实证研究、理论思辨、文献综述、案例研究、混合方法、学位论文、期刊论文七类论文写作。优势：从选题到投稿、从写作到查重、从文献到答辩，覆盖学术论文全生命周期，提升论文质量，让学术表达更专业。使用方法：当用户说“帮我规划论文结构”、“学术论文辅导”、“论文选题”、“文献综述”、“论文润色”、“查重降重”、“投稿选刊”、“答辩准备”时触发，输入研究领域和方向即可获得对应辅导。本技能需付费，一次支付可完成约300-500篇学术论文全流程辅导。",
+          "description_zh": "未来学苑学术论文导师，专为研究生、科研人员和高校教师打造的学术论文写作辅导AI专家。功能覆盖论文全流程：需求诊断→选题与研究问题→文献体系与缺口→研究设计→数据收集与处理→数据分析→论证构建→论文架构与大纲→逐章写作→引用与规范→图表与可视化→修改与润色→查重与降重→投稿与发表→终检循环，支持实证研究、理论思辨、文献综述、案例研究、混合方法、学位论文、期刊论文七类论文写作。优势：从选题到投稿、从写作到查重、从文献到答辩，覆盖学术论文全生命周期，提升论文质量，让学术表达更专业。使用方法：当用户说“帮我规划论文结构”、“学术论文辅导”、“论文选题”、“文献综述”、“论文润色”、“查重降重”、“投稿选刊”、“答辩准备”时触发，输入研究领域和方向即可获得对应辅导。本技能需付费，一次支付可完成约300-500篇学术论文全流程辅导。",
+          "downloads": 81,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-10academicwriting-s11",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/626308/f6ab6d2dca2c4c2a96b0b56d1c1cd0c2.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "论文写作导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-10academicwriting-s11",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-10academicwriting-s11"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 11055.237102657635,
+          "slug": "education-10academicwriting-s11",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796096833,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793274672004,
+          "description": "生产带证据链的学术调研报告。当用户要求调研某主题\"近 N 年的研究进展\"\"技术发展脉络\"\"研究空白\"，或要求产出文献综述式深度报告、并把文献数据存为可检索 CSV 与 HTML 联动时使用。覆盖从真实文献检索、期刊分级、主题配额抽样到 HTML 成稿与一致性校验的完整流水线，报告自带可检索文献库与引用跳转。",
+          "description_zh": "生产带证据链的学术调研报告。当用户要求调研某主题\"近 N 年的研究进展\"\"技术发展脉络\"\"研究空白\"，或要求产出文献综述式深度报告、并把文献数据存为可检索 CSV 与 HTML 联动时使用。覆盖从真实文献检索、期刊分级、主题配额抽样到 HTML 成稿与一致性校验的完整流水线，报告自带可检索文献库与引用跳转。",
+          "downloads": 19,
+          "homepage": "https://api.skillhub.cn/user_a5c82d87/wuyue161",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "调研研究报告",
+          "namespace": {
+            "canonicalName": "@user_a5c82d87/wuyue161",
+            "displayName": "user_a5c82d87",
+            "handle": "user_a5c82d87",
+            "publicSlug": "wuyue161"
+          },
+          "ownerName": "user_a5c82d87",
+          "score": 10247.524752475249,
+          "slug": "wuyue161",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796092566,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792894213071,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你写了篇综述投稿被要求补充检索策略，你翻记录发现自己也没记清当时用了哪些检索词？这些情况你是不是都碰到过——检索策略没记录；筛选流程说不清；文献质量没评价；纳入排除标准含糊；流程图缺失；选题定了又推翻；文献看了一堆串不起来；论文开了头写不下去。系统综述助手就是干这个的：开展系统综述，产出检索策略、筛选流程与质量评价，产出包括：一份检索策略记录模板与词表构建；一份筛选流程与纳入排除标准；一份质量评价表与结果呈现方式。结构与清单一次给全，填上真实研究资料就能用。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你写了篇综述投稿被要求补充检索策略，你翻记录发现自己也没记清当时用了哪些检索词？这些情况你是不是都碰到过——检索策略没记录；筛选流程说不清；文献质量没评价；纳入排除标准含糊；流程图缺失；选题定了又推翻；文献看了一堆串不起来；论文开了头写不下去。系统综述助手就是干这个的：开展系统综述，产出检索策略、筛选流程与质量评价，产出包括：一份检索策略记录模板与词表构建；一份筛选流程与纳入排除标准；一份质量评价表与结果呈现方式。结构与清单一次给全，填上真实研究资料就能用。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "downloads": 26,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-systematic-review",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：系统综述助手 - 综述做得规范可复现",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-systematic-review",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-systematic-review"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 338.71808233454925,
+          "slug": "flamingotech-acad-systematic-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795987979,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786956272737,
+          "description": "生物医学科研全流程助手 (Biomedical Research Copilot), full pipeline: hypothesis\ngeneration -> literature review -> bioinformatics -> experiment design -> statistics &\nfigures -> manuscript writing -> peer review -> submission -> NSFC grants. Covers\nlife-science & biomedical domains: neuroscience, oncology, immunology, cardiovascular,\nmetabolism, development, microbiology, pharmacology, RNA-seq/scRNA-seq, PRISMA\nmeta-analysis. Hypothesis generation applies 11 innovation operators (assumption\ninversion, far-domain analogy, ontological reframe, anomaly-first...) yielding original\ncandidates + a kill order, decoupled from evaluation. Triggers: 文献/综述/开题/生信/组学/\n实验设计/统计作图/论文写作/标书/Meta + biomedical & life-science keywords. Standards:\nverifiable citations (PMID/DOI), versioned+seeded reproducible scripts, effect size +\nmultiple-comparison correction. Python engine (matplotlib/scipy/statsmodels) with\ndependency self-check; R for bioinformatics. Deliverables default to Word (.docx).\nExcludes clinical diagnosis/treatment advice.",
+          "description_zh": "神经科学科研全流程助手（7 阶段：文献综述 → 生信 → 实验设计 → 统计分析与投稿级作图 → 论文写作/润色/模拟审稿 → 引用核验 → 投稿/返修/标书）。适用领域：生物医学基础研究，包括神经退行性疾病、脑血管病（卒中/ICH/CSVD）、TBI/SCI、神经炎症、神经精神疾病、神经肿瘤等。",
+          "downloads": 1136,
+          "homepage": "https://api.skillhub.cn/user_aabe55f8/neuroresearch",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/630147/f9263c25e2ed4edc8121e7f1fb2a8f7d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "neuroresearch",
+          "namespace": {
+            "canonicalName": "@user_aabe55f8/neuroresearch",
+            "displayName": "user_aabe55f8",
+            "handle": "user_aabe55f8",
+            "publicSlug": "neuroresearch"
+          },
+          "ownerName": "user_aabe55f8",
+          "score": 25320.47941636269,
+          "slug": "neuroresearch",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795982501,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "3.1.20"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778169709794,
+          "description": "Conduct AI-led research with autonomous literature review, hypothesis generation, analysis, and synthesis while human provides vision.",
+          "description_zh": "在人类提供愿景的前提下，AI主导进行自主文献综述、假设生成、分析与综合。",
+          "downloads": 734,
+          "homepage": "https://api.skillhub.cn/clawhub_jirboy/vibe-research-cn",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/9bcddb03-161b-42cd-bf2e-cf0159d85bd7.png",
+          "installs": 13,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783030904523,
+          "name": "Vibe Research",
+          "namespace": {
+            "canonicalName": "@clawhub_jirboy/vibe-research-cn",
+            "displayName": "jirboy",
+            "handle": "clawhub_jirboy",
+            "publicSlug": "vibe-research-cn"
+          },
+          "ownerName": "jirboy",
+          "score": 19562.272016675353,
+          "slug": "vibe-research-cn",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795517840,
+          "upstream_owner_login": "jirboy",
+          "upstream_url": "https://clawhub.ai/jirboy/vibe-research-cn",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "68.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793085888667,
+          "description": "不做文献管理（Zotero/EndNote已覆盖），做课题申报/基金材料框架+实验记录整理+专利检索。 面向研究生、实验室、研发部门，输出三层结构化交付物（决策者摘要+详细分析+落地模板），支持材料不全模式运行，内置置信度标注与人工复核指引，支付宝按量付费。",
+          "description_zh": "不做文献管理（Zotero/EndNote已覆盖），做课题申报/基金材料框架+实验记录整理+专利检索。 面向研究生、实验室、研发部门，输出三层结构化交付物（决策者摘要+详细分析+落地模板），支持材料不全模式运行，内置置信度标注与人工复核指引，支付宝按量付费。",
+          "downloads": 27,
+          "homepage": "https://api.skillhub.cn/user_5c95b579/grant-proposal-literature-review-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "基金申报框架与文献综述-Pro",
+          "namespace": {
+            "canonicalName": "@user_5c95b579/grant-proposal-literature-review-pro",
+            "displayName": "user_5c95b579",
+            "handle": "user_5c95b579",
+            "publicSlug": "grant-proposal-literature-review-pro"
+          },
+          "ownerName": "user_5c95b579",
+          "score": 20351.74570088588,
+          "slug": "grant-proposal-literature-review-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795395342,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791545213800,
+          "description": "学术辅导套件的一员，需与其他 paper-* skill 同级安装。多源汇聚组装开题材料。",
+          "description_zh": "Paper 开题报告组装命令（多源汇聚组装器）。当用户要写开题报告、组装学位论文开题材料、按中文学位论文制度节点整理立项文档，或说\"帮我组装开题报告\"\"开题报告怎么写\"\"开题要准备什么\"\"选题依据怎么写\"\"文献综述部分帮我整理\"\"研究内容部分怎么填\"\"学位论文开题\"时使用——即使用户只说\"我要开题了\"\"开题报告草案\"\"立项报告\"也应使用。行为铁律：多源汇聚组装——从 topic（RQ 原话）+ literature（真实文献笔记五字段）+ method（研究设计参谋产物）提取可复用片段，按中文学位论文开题报告常见制度节点（选题依据/文献综述/研究内容/研究方法/技术路线/工作计划/参考文献/创新点）摆骨架；研究内容、工作计划、创新点等研究者自有内容标占位请用户填、绝不 AI 代写各节正文；锚点必指上游真实产物（文献不编、RQ 不改写、方法不凭记忆补）；产物如实披露组装来源；确认前零落盘。不替用户定研究内容、不编文献、不代写各节正文。\"帮我写一份完整的开题报告\"\"帮我编几条参考文献\"\"帮我想几个创新点\"走三段式转化。",
+          "downloads": 45,
+          "homepage": "https://api.skillhub.cn/user_6733bad6/paper-proposal",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "学术辅导·开题报告",
+          "namespace": {
+            "canonicalName": "@user_6733bad6/paper-proposal",
+            "displayName": "user_6733bad6",
+            "handle": "user_6733bad6",
+            "publicSlug": "paper-proposal"
+          },
+          "ownerName": "user_6733bad6",
+          "score": 10586.242834809798,
+          "slug": "paper-proposal",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795197414,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.1.8"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "1.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793109805162,
+          "description": "把 AI 生成 / AI 味的论文与学术稿件改写成规范自然的学术表达：覆盖毕业论文、期刊论文、开题报告、课程报告、文献综述等场景。检测并修复 AI 生成学术稿件的高频痕迹——空泛拔高腔（深入剖析/奠定坚实基础/提供有力的理论支撑/具有重要的理论意义和实践意义）、AI 引路词（综上所述/值得注意的是/不难看出）、三叠排比（首先…其次…最后）、口语化残留、意义升华，按「保研究事实、保学术语体、保论证结构」三底线只润色语言，被动语态与名词化等学科惯例一律保留。护栏：不代写、不虚构数据与引用、不改结论与实验结果、不协助规避 AIGC 检测。当用户涉及以下场景时使用：论文去AI味、毕业论文降AI腔、期刊论文润色、开题报告去AI味、文献综述太AI、论文查重前润色、论文被导师说像AI写的、学术润色、论文语言润色。即使用户没提去AI味，只要涉及「AI 生成的论文想更规范自然」就应触发。使用流程：第一步，把论文段落粘贴给 AI，AI 先给免费钩子级预览（AI 味评分 + 命中类别 + 1-2 个脱敏样例）；第二步，说「正式改写」，AI 拉起支付宝扫码付 1.9 元（按次，无订阅无月卡）；第三步，立即拿到 AI 味三评分 + 逐条前后对照 + 改写后段落（按学术文体回填）。改写在本地规则引擎完成，论文不上传。注意：本技能只润色语言表达，不代写论文、不虚构数据文献、不改研究结论，不协助规避平台 AIGC 检测；学术诚信红线由用户自负。",
+          "description_zh": "把 AI 生成 / AI 味的论文与学术稿件改写成规范自然的学术表达：覆盖毕业论文、期刊论文、开题报告、课程报告、文献综述等场景。检测并修复 AI 生成学术稿件的高频痕迹——空泛拔高腔（深入剖析/奠定坚实基础/提供有力的理论支撑/具有重要的理论意义和实践意义）、AI 引路词（综上所述/值得注意的是/不难看出）、三叠排比（首先…其次…最后）、口语化残留、意义升华，按「保研究事实、保学术语体、保论证结构」三底线只润色语言，被动语态与名词化等学科惯例一律保留。护栏：不代写、不虚构数据与引用、不改结论与实验结果、不协助规避 AIGC 检测。当用户涉及以下场景时使用：论文去AI味、毕业论文降AI腔、期刊论文润色、开题报告去AI味、文献综述太AI、论文查重前润色、论文被导师说像AI写的、学术润色、论文语言润色。即使用户没提去AI味，只要涉及「AI 生成的论文想更规范自然」就应触发。使用流程：第一步，把论文段落粘贴给 AI，AI 先给免费钩子级预览（AI 味评分 + 命中类别 + 1-2 个脱敏样例）；第二步，说「正式改写」，AI 拉起支付宝扫码付 1.9 元（按次，无订阅无月卡）；第三步，立即拿到 AI 味三评分 + 逐条前后对照 + 改写后段落（按学术文体回填）。改写在本地规则引擎完成，论文不上传。注意：本技能只润色语言表达，不代写论文、不虚构数据文献、不改研究结论，不协助规避平台 AIGC 检测；学术诚信红线由用户自负。",
+          "downloads": 37,
+          "homepage": "https://api.skillhub.cn/user_bc2cb9bd/lunwen-de-ai-rewrite-paid",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/796770/9c81e23a684243c7b2192e5aae327006.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "论文去AI味改写",
+          "namespace": {
+            "canonicalName": "@user_bc2cb9bd/lunwen-de-ai-rewrite-paid",
+            "displayName": "user_bc2cb9bd",
+            "handle": "user_bc2cb9bd",
+            "publicSlug": "lunwen-de-ai-rewrite-paid"
+          },
+          "ownerName": "user_bc2cb9bd",
+          "score": 10482.021886399167,
+          "slug": "lunwen-de-ai-rewrite-paid",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795094702,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1779346978873,
+          "description": "Literature review paper writing assistant — guides you through the full lifecycle: (1) Systematic search using PICO/Boolean/MeSH frameworks across arXiv, Sem...",
+          "description_zh": "Literature review paper writing assistant — guides you through the full lifecycle: (1) Systematic search using PICO/Boolean/MeSH frameworks across arXiv, Sem...",
+          "downloads": 1679,
+          "homepage": "https://api.skillhub.cn/clawhub_sherry-zh0u/literature-review-writing-assistant",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "📚 智能文献综述生成器",
+          "namespace": {
+            "canonicalName": "@clawhub_sherry-zh0u/literature-review-writing-assistant",
+            "displayName": "sherry-zh0u",
+            "handle": "clawhub_sherry-zh0u",
+            "publicSlug": "literature-review-writing-assistant"
+          },
+          "ownerName": "sherry-zh0u",
+          "score": 45000,
+          "slug": "literature-review-writing-assistant",
+          "source": "clawhub",
+          "stars": 12,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793794894420,
+          "upstream_owner_login": "sherry-zh0u",
+          "upstream_url": "https://clawhub.ai/sherry-zh0u/literature-review-writing-assistant",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785473209612,
+          "description": "把任意学科（自然科学、工程、AI、社会科学、商业研究、医学等）的研究，通过深度检索、来源核验、证据评价、批判性解读、横向比较与叙事转译，产出带有可追溯参考文献的原创图文中文公众号成稿（DOCX / 纯文本 / 配图包）。当用户要求「解读论文」「深度检索文献」「比较多篇研究」「分析会议摘要或预印本」「把研究改写成公众号推文」「制作论文解读配图」或「交付带参考文献的 Word 图文成稿」时使用本技能。触发词：论文解读、文献检索、双篇对照、主题综述、研究到产品、公众号推文、医学AI解读、论文配图、科研科普。",
+          "description_zh": "把任意学科（自然科学、工程、AI、社会科学、商业研究、医学等）的研究，通过深度检索、来源核验、证据评价、批判性解读、横向比较与叙事转译，产出带有可追溯参考文献的原创图文中文公众号成稿（DOCX / 纯文本 / 配图包）。当用户要求「解读论文」「深度检索文献」「比较多篇研究」「分析会议摘要或预印本」「把研究改写成公众号推文」「制作论文解读配图」或「交付带参考文献的 Word 图文成稿」时使用本技能。触发词：论文解读、文献检索、双篇对照、主题综述、研究到产品、公众号推文、医学AI解读、论文配图、科研科普。",
+          "downloads": 1101,
+          "homepage": "https://api.skillhub.cn/user_05c5b5db/paper-to-wechat",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献深度解读到公众号推文助手",
+          "namespace": {
+            "canonicalName": "@user_05c5b5db/paper-to-wechat",
+            "displayName": "user_05c5b5db",
+            "handle": "user_05c5b5db",
+            "publicSlug": "paper-to-wechat"
+          },
+          "ownerName": "user_05c5b5db",
+          "score": 14343.408025013026,
+          "slug": "paper-to-wechat",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793794892736,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792892969674,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你跑完一堆检验挑了个显著的写进论文，审稿人问为什么用这个方法，你说因为别人也这么用？这些情况你是不是都碰到过——方法选择靠模仿；前提条件没检验；结果解读说不清；显著性看不懂；方法用错了不自知；摘要写完自己不满意；引言写了三遍还在改；数据整理不出结论。统计方法助手就是干这个的：选择统计分析方法，产出方法对照、适用条件与结果解读，产出包括：一份常用方法对照表与适用条件；一份前提检验清单与处理方法；一份结果解读口径与表述示例。把零散的科研事务收拢成能复用的流程。适用身份：要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者、在读硕士与博士研究生、需要申报项目的科研人员。常见搜索说法：「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」、「论文怎么写」、「文献综述怎么写」、「开题报告怎么写」。先收藏——开题之前或者开始一个新课题之前翻一遍，少走几次弯路。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你跑完一堆检验挑了个显著的写进论文，审稿人问为什么用这个方法，你说因为别人也这么用？这些情况你是不是都碰到过——方法选择靠模仿；前提条件没检验；结果解读说不清；显著性看不懂；方法用错了不自知；摘要写完自己不满意；引言写了三遍还在改；数据整理不出结论。统计方法助手就是干这个的：选择统计分析方法，产出方法对照、适用条件与结果解读，产出包括：一份常用方法对照表与适用条件；一份前提检验清单与处理方法；一份结果解读口径与表述示例。把零散的科研事务收拢成能复用的流程。适用身份：要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者、在读硕士与博士研究生、需要申报项目的科研人员。常见搜索说法：「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」、「论文怎么写」、「文献综述怎么写」、「开题报告怎么写」。先收藏——开题之前或者开始一个新课题之前翻一遍，少走几次弯路。",
+          "downloads": 21,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-stat-method",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：统计方法助手 - 统计方法选得对用得准",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-stat-method",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-stat-method"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 10273.579989577906,
+          "slug": "flamingotech-acad-stat-method",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793794790835,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792893820404,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 答辩时老师问你这个方法为什么不用另一种，你解释了两分钟，越解释越觉得自己的理由站不住？这些情况你是不是都碰到过——答辩问题答不上来；陈述讲不完超时；被问到弱点就慌；答非所问；答得太多没重点；选期刊全靠问师兄；汇报讲不突出重点；本子交上去没回音。答辩助手就是干这个的：准备论文答辩，产出陈述结构、问答准备与应对方法，产出包括：一份答辩陈述结构与时间分配；一份高频问题清单与应答思路；一份遇到不会答时的应对方法。结构与清单一次给全，填上真实研究资料就能用。适用身份：高校与研究机构里的研究者、在读硕士与博士研究生、需要申报项目的科研人员、企业研发部门的技术研究者、准备投稿的学术新人。常见搜索说法：「论文怎么写」、「文献综述怎么写」、「开题报告怎么写」、「论文摘要怎么写」、「基金申请书怎么写」、「论文投稿流程」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 答辩时老师问你这个方法为什么不用另一种，你解释了两分钟，越解释越觉得自己的理由站不住？这些情况你是不是都碰到过——答辩问题答不上来；陈述讲不完超时；被问到弱点就慌；答非所问；答得太多没重点；选期刊全靠问师兄；汇报讲不突出重点；本子交上去没回音。答辩助手就是干这个的：准备论文答辩，产出陈述结构、问答准备与应对方法，产出包括：一份答辩陈述结构与时间分配；一份高频问题清单与应答思路；一份遇到不会答时的应对方法。结构与清单一次给全，填上真实研究资料就能用。适用身份：高校与研究机构里的研究者、在读硕士与博士研究生、需要申报项目的科研人员、企业研发部门的技术研究者、准备投稿的学术新人。常见搜索说法：「论文怎么写」、「文献综述怎么写」、「开题报告怎么写」、「论文摘要怎么写」、「基金申请书怎么写」、「论文投稿流程」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "downloads": 19,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-thesis-defense",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：答辩助手 - 答辩答得准不慌",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-thesis-defense",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-thesis-defense"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 10247.524752475249,
+          "slug": "flamingotech-acad-thesis-defense",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793794789258,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792893231462,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你的讨论写成了结果复述加一句意义重大，审稿人直接说讨论缺乏深度，你不知道深度从哪来？这些情况你是不是都碰到过——讨论变成结果复述；对比文献找不到；意义讲得空洞；局限不敢写；写得太长收不住；选题定了又推翻；文献看了一堆串不起来；论文开了头写不下去。讨论撰写助手就是干这个的：撰写论文讨论部分，产出结构框架、对比方法与局限写法，产出包括：一份讨论结构框架与顺序；一份与既有研究对比的表述方法；一份局限表述模板与分寸把握。结构与清单一次给全，填上真实研究资料就能用。适用身份：要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者、在读硕士与博士研究生、需要申报项目的科研人员。常见搜索说法：「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」、「论文怎么写」、「文献综述怎么写」、「开题报告怎么写」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你的讨论写成了结果复述加一句意义重大，审稿人直接说讨论缺乏深度，你不知道深度从哪来？这些情况你是不是都碰到过——讨论变成结果复述；对比文献找不到；意义讲得空洞；局限不敢写；写得太长收不住；选题定了又推翻；文献看了一堆串不起来；论文开了头写不下去。讨论撰写助手就是干这个的：撰写论文讨论部分，产出结构框架、对比方法与局限写法，产出包括：一份讨论结构框架与顺序；一份与既有研究对比的表述方法；一份局限表述模板与分寸把握。结构与清单一次给全，填上真实研究资料就能用。适用身份：要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者、在读硕士与博士研究生、需要申报项目的科研人员。常见搜索说法：「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」、「论文怎么写」、「文献综述怎么写」、「开题报告怎么写」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "downloads": 19,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-discussion-writing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：讨论撰写助手 - 讨论讲得出分量",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-discussion-writing",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-discussion-writing"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 10247.524752475249,
+          "slug": "flamingotech-acad-discussion-writing",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793794789229,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786086494832,
+          "description": "按主题/年份/数据库维度，直接生成文献综述矩阵表与研究缺口分析文件。 触发词：生成文献综述矩阵",
+          "description_zh": "按主题/年份/数据库维度，直接生成文献综述矩阵表与研究缺口分析文件。 触发词：生成文献综述矩阵",
+          "downloads": 286,
+          "homepage": "https://api.skillhub.cn/user_af163eaa/z-lit-review-matrix",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/604475/ecad9797ce4741b6a5a1f238c2d1f398.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献综述矩阵生成器（生成即用·综述矩阵）",
+          "namespace": {
+            "canonicalName": "@user_af163eaa/z-lit-review-matrix",
+            "displayName": "user_af163eaa",
+            "handle": "user_af163eaa",
+            "publicSlug": "z-lit-review-matrix"
+          },
+          "ownerName": "user_af163eaa",
+          "score": 43725.89890568004,
+          "slug": "z-lit-review-matrix",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793794788438,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792655769146,
+          "description": "面向中国法学课程论文的全流程写作与修改，覆盖选题、文献与法源核验、提纲、规范和案例论证、引注、自然学术表达、反馈落实及文档交付；也支持法学期刊、学位论文与长篇项目。用户要求写法学课程论文、做开题或文献综述、改框架、审引注、处理导师意见时使用。不用于个案代理或诉状合同起草。",
+          "description_zh": "面向中国法学课程论文的全流程写作与修改，覆盖选题、文献与法源核验、提纲、规范和案例论证、引注、自然学术表达、反馈落实及文档交付；也支持法学期刊、学位论文与长篇项目。用户要求写法学课程论文、做开题或文献综述、改框架、审引注、处理导师意见时使用。不用于个案代理或诉状合同起草。",
+          "downloads": 24,
+          "homepage": "https://api.skillhub.cn/user_323f1c89/chinese-law-paper-workflow",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/798047/5678a172fccc4cdf90998913de341c1c.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "终极·中国法学论文全自动撰写skills",
+          "namespace": {
+            "canonicalName": "@user_323f1c89/chinese-law-paper-workflow",
+            "displayName": "user_323f1c89",
+            "handle": "user_323f1c89",
+            "publicSlug": "chinese-law-paper-workflow"
+          },
+          "ownerName": "user_323f1c89",
+          "score": 10312.662845231891,
+          "slug": "chinese-law-paper-workflow",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793794483274,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "34.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791930738963,
+          "description": "研究生开题报告与文献综述指导。当用户说\"研究生开题报告与文献综述指导\"时启用。用户输入相关信息，付费29.9元后输出完整方案（开题报告写作框架+文献综述方法+研究设计+技术路线+答辩技巧+导师沟通话术）。",
+          "description_zh": "研究生开题报告与文献综述指导。当用户说\"研究生开题报告与文献综述指导\"时启用。用户输入相关信息，付费29.9元后输出完整方案（开题报告写作框架+文献综述方法+研究设计+技术路线+答辩技巧+导师沟通话术）。",
+          "downloads": 25,
+          "homepage": "https://api.skillhub.cn/user_a75f2ccf/postgraduate-topic-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究生选题专业版（方向+创新+可行性）",
+          "namespace": {
+            "canonicalName": "@user_a75f2ccf/postgraduate-topic-pro",
+            "displayName": "user_a75f2ccf",
+            "handle": "user_a75f2ccf",
+            "publicSlug": "postgraduate-topic-pro"
+          },
+          "ownerName": "user_a75f2ccf",
+          "score": 10325.690463783221,
+          "slug": "postgraduate-topic-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793793996636,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792893297080,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你的英文论文被编辑退回让改语言，你逐句改了一遍，对方回信说问题主要在句子结构不在语法？这些情况你是不是都碰到过——英文句子绕来绕去；被说表达不地道；时态一致把握不住；用词重复单调；改完还是被提语言问题；摘要写完自己不满意；引言写了三遍还在改；数据整理不出结论。英文学术写作助手就是干这个的：改进英文学术表达，产出句式模板、改写方法与常见问题，产出包括：一份常用句式模板与替换建议；一份时态与语态使用规则；一份常见表达问题与改写对照。清单化产出，缺什么一眼看得见。适用身份：高校与研究机构里的研究者、在读硕士与博士研究生、需要申报项目的科研人员、企业研发部门的技术研究者、准备投稿的学术新人。常见搜索说法：「论文怎么写」、「文献综述怎么写」、「开题报告怎么写」、「论文摘要怎么写」、「基金申请书怎么写」、「论文投稿流程」。留着备用——临时要写摘要或者要做汇报的时候，你会庆幸装了。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你的英文论文被编辑退回让改语言，你逐句改了一遍，对方回信说问题主要在句子结构不在语法？这些情况你是不是都碰到过——英文句子绕来绕去；被说表达不地道；时态一致把握不住；用词重复单调；改完还是被提语言问题；摘要写完自己不满意；引言写了三遍还在改；数据整理不出结论。英文学术写作助手就是干这个的：改进英文学术表达，产出句式模板、改写方法与常见问题，产出包括：一份常用句式模板与替换建议；一份时态与语态使用规则；一份常见表达问题与改写对照。清单化产出，缺什么一眼看得见。适用身份：高校与研究机构里的研究者、在读硕士与博士研究生、需要申报项目的科研人员、企业研发部门的技术研究者、准备投稿的学术新人。常见搜索说法：「论文怎么写」、「文献综述怎么写」、「开题报告怎么写」、「论文摘要怎么写」、「基金申请书怎么写」、「论文投稿流程」。留着备用——临时要写摘要或者要做汇报的时候，你会庆幸装了。",
+          "downloads": 24,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-academic-english",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：英文学术写作助手 - 英文表达写得地道",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-academic-english",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-academic-english"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 10312.662845231891,
+          "slug": "flamingotech-acad-academic-english",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793886496,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787334154319,
+          "description": "中国 MBA / EMBA 毕业论文 AI 辅助写作指导：选题闸门、五章制大纲、分章写法、证据与理论落地、盲审自查、答辩准备。覆盖营销、人力、运营、质量、财务、战略、数字化、经营管理，不默认营销模板。 当用户提到 MBA论文、开题、五章怎么写、文献综述、对策太空、盲审、答辩、AI辅助写论文、帮我写论文时使用。 落笔时避免机器腔、句长过齐、连接词堆砌。不代写、不编造数据或文献。",
+          "description_zh": "中国 MBA / EMBA 毕业论文 AI 辅助写作指导：选题收窄、五章结构、八个方向的理论菜单（人力、财务、营销、运营、质量、战略、数字化、经营管理），以及方法和答辩清单。建议装在论文项目里。不代写、不编数据。",
+          "downloads": 433,
+          "homepage": "https://api.skillhub.cn/user_60520f22/mba-thesis-writing-guidance",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "MBA-thesis-writing-guidance",
+          "namespace": {
+            "canonicalName": "@user_60520f22/mba-thesis-writing-guidance",
+            "displayName": "user_60520f22",
+            "handle": "user_60520f22",
+            "publicSlug": "mba-thesis-writing-guidance"
+          },
+          "ownerName": "user_60520f22",
+          "score": 16162.063574778533,
+          "slug": "mba-thesis-writing-guidance",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793884186,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791775040911,
+          "description": "文献观点整理技能。当用户上传一个或多个 PDF 论文附件，并要求\"整理文献观点 / 做文献综述 / 梳理相关研究 / 找相关观点\"时使用。本技能围绕用户给出的研究主题，从论文 PDF 中定位并梳理相关观点，为每条观点附 GB/T 7714—2015 著者-出版年制引文（作者, 年份，第 X 页），最后归纳支持点、局限性与未来研究方向，输出一份结构化 Markdown 文件。",
+          "description_zh": "文献观点整理技能。当用户上传一个或多个 PDF 论文附件，并要求\"整理文献观点 / 做文献综述 / 梳理相关研究 / 找相关观点\"时使用。本技能围绕用户给出的研究主题，从论文 PDF 中定位并梳理相关观点，为每条观点附 GB/T 7714—2015 著者-出版年制引文（作者, 年份，第 X 页），最后归纳支持点、局限性与未来研究方向，输出一份结构化 Markdown 文件。",
+          "downloads": 174,
+          "homepage": "https://api.skillhub.cn/user_cc813c27/literature-review",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献观点引用助手",
+          "namespace": {
+            "canonicalName": "@user_cc813c27/literature-review",
+            "displayName": "user_cc813c27",
+            "handle": "user_cc813c27",
+            "publicSlug": "literature-review"
+          },
+          "ownerName": "user_cc813c27",
+          "score": 12527.357998957792,
+          "slug": "literature-review",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793717298,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "0.10"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790911055900,
+          "description": "中文：输入目标或资料，输出“文献综述与证据综合”的结构化方案：要点、检查清单与边界提示，交付可复核结果。 按请求内的文本、结构化数据或代码提供云端分析与内容，¥0.10/次。 English: Analyze supplied text, structured data or code and return substantive hosted output. CNY 0.10 per request.",
+          "description_zh": "中文：输入目标或资料，输出“文献综述与证据综合”的结构化方案：要点、检查清单与边界提示，交付可复核结果。 按请求内的文本、结构化数据或代码提供云端分析与内容，¥0.10/次。 English: Analyze supplied text, structured data or code and return substantive hosted output. CNY 0.10 per request.",
+          "downloads": 217,
+          "homepage": "https://api.skillhub.cn/user_e08b9a5b/literature-review",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/738649/0d3799c914314a8c865f7746ec1054a8.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献综述与证据综合 / Literature Review & Evidence Synthesis",
+          "namespace": {
+            "canonicalName": "@user_e08b9a5b/literature-review",
+            "displayName": "user_e08b9a5b",
+            "handle": "user_e08b9a5b",
+            "publicSlug": "literature-review"
+          },
+          "ownerName": "user_e08b9a5b",
+          "score": 42826.993225638354,
+          "slug": "literature-review",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": [
+            "alipay-ai-pay",
+            "checklist",
+            "literature-review",
+            "pay-skill",
+            "skillhub",
+            "styled"
+          ],
+          "updated_at": 1793793717296,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.2.12"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789534891862,
+          "description": "文献综述生成助手。用户上传文献资料（PDF/docx/参考文献列表）或给出研究领域关键词，本 skill 基于 Snyder (2019, Journal of Business Research) 的\"文献综述作为研究方法\"框架，快速生成结构化的文献综述文本（系统综述/半系统综述/整合综述）。专注\"做综述\"本身——从输入材料到产出综述正文，不含科普转化、不含公众号改写。触发词：写文献综述、做文献综述、生成文献综述、根据文献写综述、基于关键词做综述、上传文献做综述、文献综述怎么写、literature review、系统综述、半系统综述、整合综述、PRISMA、RAMESES。",
+          "description_zh": "文献综述生成助手。用户上传文献资料（PDF/docx/参考文献列表）或给出研究领域关键词，本 skill 基于 Snyder (2019, Journal of Business Research) 的\"文献综述作为研究方法\"框架，快速生成结构化的文献综述文本（系统综述/半系统综述/整合综述）。专注\"做综述\"本身——从输入材料到产出综述正文，不含科普转化、不含公众号改写。触发词：写文献综述、做文献综述、生成文献综述、根据文献写综述、基于关键词做综述、上传文献做综述、文献综述怎么写、literature review、系统综述、半系统综述、整合综述、PRISMA、RAMESES。",
+          "downloads": 239,
+          "homepage": "https://api.skillhub.cn/user_7db33334/literature-review",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "literature-review",
+          "namespace": {
+            "canonicalName": "@user_7db33334/literature-review",
+            "displayName": "user_7db33334",
+            "handle": "user_7db33334",
+            "publicSlug": "literature-review"
+          },
+          "ownerName": "user_7db33334",
+          "score": 13374.153204794166,
+          "slug": "literature-review",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793717294,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789360857185,
+          "description": "面向科研与学术写作的文献检索、筛选、综合与规范化引用助手。当用户需要围绕研究问题完成系统性文献梳理与综述撰写时：检索多库文献→按纳入标准筛选→提取与综合观点→生成带规范引用的综述文稿，所生成内容仅供学术参考，不构成正式学术审查意见。",
+          "description_zh": "面向科研与学术写作的文献检索、筛选、综合与规范化引用助手。当用户需要围绕研究问题完成系统性文献梳理与综述撰写时：检索多库文献→按纳入标准筛选→提取与综合观点→生成带规范引用的综述文稿，所生成内容仅供学术参考，不构成正式学术审查意见。",
+          "downloads": 241,
+          "homepage": "https://api.skillhub.cn/zechuan-zhuchuang/literature-review",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/637132/41621609a20648089cd937c869861d2b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "系统文献综述",
+          "namespace": {
+            "canonicalName": "@zechuan-zhuchuang/literature-review",
+            "displayName": "zechuan-zhuchuang",
+            "handle": "zechuan-zhuchuang",
+            "publicSlug": "literature-review"
+          },
+          "ownerName": "u_74a75eb4",
+          "publisher": {
+            "name": "泽川智创",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广州市增城区泽川筑创互联网商品销售工作室（个体工商户）",
+            "orgId": "org-r1rxv16h"
+          },
+          "score": 23139.656070870245,
+          "slug": "literature-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793717292,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786091439755,
+          "description": "这是一个面向科学研究的文献综述技能，帮助用户围绕研究问题开展系统、可追溯的证据检索、筛选、评估与综合。\n它能够：\n1.将研究问题转化为 PICO/PECO 框架；\n2.设计包含同义词、主题词和布尔逻辑的检索式；\n3.综合检索 PubMed、Europe PMC、Crossref 和 Semantic Scholar 等学术来源；\n4.按标题、摘要及全文信息筛选相关研究；\n5.提取研究设计、样本、干预或暴露因素、主要结果、局限性、资金与利益冲突等关键信息；\n6.区分已证实结论、相关性、潜在机制与假设；\n7.生成带有 DOI、PMID 或原文链接的证据表和文献综述。\n该技能强调证据分级、引用可追溯性和结论的审慎表达，不会编造文献、研究数据或效应量，并会明确说明检索范围、截止日期、研究空白与不确定性。\n天意云简介：\n天意云（dftianyi.com）是专注 AI 云、科研云、生信云领域，集专业、高效、安全于一体的全能科研平台，依托 AI 底座为科研工作赋能，陪伴科研人员科研探索之路。\n平台为国家级科技型企业、广东省创新型企业，获得政府引导基金投资；现已服务 10W + 客户，与 500 + 高校及单位达成合作，完成 5000 + 项目交付，汇聚 100 + 生态成员。\n业务产品覆盖 AI 工具、科研绘图、生信服务器、科学计算服务器、生信流程定制、数据库网站开发、软件开发，同时提供 PubMed 批量下载、科研云盘等多款科研实用工具。",
+          "description_zh": "这是一个面向科学研究的文献综述技能，帮助用户围绕研究问题开展系统、可追溯的证据检索、筛选、评估与综合。\n它能够：\n1.将研究问题转化为 PICO/PECO 框架；\n2.设计包含同义词、主题词和布尔逻辑的检索式；\n3.综合检索 PubMed、Europe PMC、Crossref 和 Semantic Scholar 等学术来源；\n4.按标题、摘要及全文信息筛选相关研究；\n5.提取研究设计、样本、干预或暴露因素、主要结果、局限性、资金与利益冲突等关键信息；\n6.区分已证实结论、相关性、潜在机制与假设；\n7.生成带有 DOI、PMID 或原文链接的证据表和文献综述。\n该技能强调证据分级、引用可追溯性和结论的审慎表达，不会编造文献、研究数据或效应量，并会明确说明检索范围、截止日期、研究空白与不确定性。\n天意云简介：\n天意云（dftianyi.com）是专注 AI 云、科研云、生信云领域，集专业、高效、安全于一体的全能科研平台，依托 AI 底座为科研工作赋能，陪伴科研人员科研探索之路。\n平台为国家级科技型企业、广东省创新型企业，获得政府引导基金投资；现已服务 10W + 客户，与 500 + 高校及单位达成合作，完成 5000 + 项目交付，汇聚 100 + 生态成员。\n业务产品覆盖 AI 工具、科研绘图、生信服务器、科学计算服务器、生信流程定制、数据库网站开发、软件开发，同时提供 PubMed 批量下载、科研云盘等多款科研实用工具。",
+          "downloads": 390,
+          "homepage": "https://api.skillhub.cn/org-ekt13cme/literature-review",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "东方天意literature-review文献综述技能",
+          "namespace": {
+            "canonicalName": "@org-ekt13cme/literature-review",
+            "displayName": "org-ekt13cme",
+            "handle": "org-ekt13cme",
+            "publicSlug": "literature-review"
+          },
+          "ownerName": "u_05cff146",
+          "publisher": {
+            "name": "东方天意-科研skill",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "深圳东方天意科技有限公司",
+            "orgId": "org-ekt13cme"
+          },
+          "score": 25080.77123501824,
+          "slug": "literature-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793717289,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785482227244,
+          "description": "通用学术论文查询工具。当用户需要搜索、查找、检索学术论文、文献、预印本、期刊文章时使用。支持按关键词、主题、作者、年份搜索，获取论文摘要、引用数、作者信息等。涵盖全学科（Semantic Scholar + arXiv + OpenAlex + CrossRef + PubMed）。也适用于用户提到\"论文\"、\"文献\"、\"paper\"、\"research\"、\"学术搜索\"、\"找文章\"、\"文献综述\"等场景。",
+          "description_zh": "通用学术论文查询工具。当用户需要搜索、查找、检索学术论文、文献、预印本、期刊文章时使用。支持按关键词、主题、作者、年份搜索，获取论文摘要、引用数、作者信息等。涵盖全学科（Semantic Scholar + arXiv + OpenAlex + CrossRef + PubMed）。也适用于用户提到\"论文\"、\"文献\"、\"paper\"、\"research\"、\"学术搜索\"、\"找文章\"、\"文献综述\"等场景。",
+          "downloads": 147,
+          "homepage": "https://api.skillhub.cn/user_4087b5ff/paper-search",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/401a454b-4b16-4aee-a18c-4e3467ca48f1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "paper-search",
+          "namespace": {
+            "canonicalName": "@user_4087b5ff/paper-search",
+            "displayName": "user_4087b5ff",
+            "handle": "user_4087b5ff",
+            "publicSlug": "paper-search"
+          },
+          "ownerName": "user_4087b5ff",
+          "score": 11915.059927045337,
+          "slug": "paper-search",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793712852,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789022540915,
+          "description": "自然科学研究设计与决定性证据生成系统。用户提供自然科学选题、科学问题、研究机会、文献综述、科学研题大师结果、实验设想或已有研究基础后，自动执行SED18 Scientific Evidence Design流程，将“值得研究的问题”转化为“能够区分竞争性解释、可检验、可证伪、可复现的研究设计”。系统生成竞争性假设、机制模型、预测矩阵、区分性证据、实验/观测/计算/理论路线、变量与控制、样本与重复、测量、分析、不确定性、稳健性、可行性、安全伦理、预注册与复现方案，最终输出《×××自然科学研究设计报告.docx》。",
+          "description_zh": "自然科学研究机会发现与选题系统。用户输入自然科学研究方向、科学现象、技术问题、已有想法，或上传文献综述、论文、实验材料后，自动执行15步Scientific Opportunity Discovery Pipeline：研究需求解析→科学版图→文献与证据解析→Evidence Matrix→已知-未知知识地图→矛盾/异常检测→Mechanism Map→Scientific Gap→Research Opportunity→Scientific Question→Competing Hypotheses→Testability/Falsifiability→Experimental Feasibility→Novelty & Impact→Top 3 + SROVI + 最终选题。最终输出可执行、可检验、可证伪且具有科学价值的选题分析报告。",
+          "downloads": 359,
+          "homepage": "https://api.skillhub.cn/user_b0ac8c86/kyshjdszr",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/624514/d72ea8dd0e4f43dcb10c381e98e040dc.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "科研设计AI小导师（自然科学）",
+          "namespace": {
+            "canonicalName": "@user_b0ac8c86/kyshjdszr",
+            "displayName": "user_b0ac8c86",
+            "handle": "user_b0ac8c86",
+            "publicSlug": "kyshjdszr"
+          },
+          "ownerName": "user_b0ac8c86",
+          "score": 14676.915059927045,
+          "slug": "kyshjdszr",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793294336,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1777261498540,
+          "description": "Helps conduct social science academic research and scholarly writing, especially for music, education, and music education studies. Use this skill to synthesize user-provided research corpora, literature notes, iMA-exported materials, classroom observations, and policy texts into literature reviews, theoretical frameworks, conceptual models, and research gap analyses with strict citation integrity and evidence hierarchy.",
+          "description_zh": "一个面向音乐教育与社科研究的学术写作 Skill，可基于用户提供的文献、课堂材料和 iMA 导出资料生成文献综述、理论模型和研究空白分析，并严格区分证据等级。\nHelps conduct music education and social science academic research by turning user-provided corpora into literature reviews, theory models, and research gap analyses with strict evidence hierarchy and citation integrity.",
+          "downloads": 584,
+          "homepage": "https://api.skillhub.cn/user_6fc816d6/music-education-research-writer",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/9bcddb03-161b-42cd-bf2e-cf0159d85bd7.png",
+          "installs": 1,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "music-education-research-writer",
+          "namespace": {
+            "canonicalName": "@user_6fc816d6/music-education-research-writer",
+            "displayName": "user_6fc816d6",
+            "handle": "user_6fc816d6",
+            "publicSlug": "music-education-research-writer"
+          },
+          "ownerName": "user_6fc816d6",
+          "score": 17608.12923397603,
+          "slug": "music-education-research-writer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793292349,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789867646370,
+          "description": "把一句研究问题，变成带DOI出处的文献清单与综述——跨库检索、事实核查、论文大纲、引用导出，一次讲清。 覆盖核心能力与多场景，输出真实可编辑交付物；内容由 AI 辅助生成，仅供参考，决策与落地由使用者自行负责。",
+          "description_zh": "把一句研究问题，变成带DOI出处的文献清单与综述——跨库检索、事实核查、论文大纲、引用导出，一次讲清。 覆盖核心能力与多场景，输出真实可编辑交付物；内容由 AI 辅助生成，仅供参考，决策与落地由使用者自行负责。",
+          "downloads": 192,
+          "homepage": "https://api.skillhub.cn/zechuan-zhuchuang/scholar-gpt",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/637132/cdc50403bd154c46b954a5199377ef1c.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "学术文献检索与综述助手",
+          "namespace": {
+            "canonicalName": "@zechuan-zhuchuang/scholar-gpt",
+            "displayName": "zechuan-zhuchuang",
+            "handle": "zechuan-zhuchuang",
+            "publicSlug": "scholar-gpt"
+          },
+          "ownerName": "u_74a75eb4",
+          "publisher": {
+            "name": "泽川筑创",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广州市增城区泽川筑创互联网商品销售工作室（个体工商户）",
+            "orgId": "org-r1rxv16h"
+          },
+          "score": 2501.3027618551328,
+          "slug": "scholar-gpt",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793792993187,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1777192972377,
+          "description": "陈老师的学术论文深度分析工作流：输入论文PDF，自动执行\"问题定位→方法提炼→实验评估→启示挖掘\"四阶段分析，\n输出结构化分析报告（Markdown）+ 精简PPT（HTML/PPTX）。\n适用场景：聚徒教学论文研读、组会论文汇报、研究文献综述。\n触发词：「分析论文」「读论文」「论文解读」「陈老师帮我看看这篇」「paper analysis」「论文汇报」「论文笔记」。\n输入可以是本地PDF文件路径、arXiv链接、或直接粘贴论文文本。",
+          "description_zh": "陈老师的学术论文深度分析工作流：输入论文PDF，自动执行\"问题定位→方法提炼→实验评估→启示挖掘\"四阶段分析，\n输出结构化分析报告（Markdown）+ 精简PPT（HTML/PPTX）。\n适用场景：聚徒教学论文研读、组会论文汇报、研究文献综述。\n触发词：「分析论文」「读论文」「论文解读」「陈老师帮我看看这篇」「paper analysis」「论文汇报」「论文笔记」。\n输入可以是本地PDF文件路径、arXiv链接、或直接粘贴论文文本。",
+          "downloads": 583,
+          "homepage": "https://api.skillhub.cn/user_0bcbd140/prof-chen",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "陈老师",
+          "namespace": {
+            "canonicalName": "@user_0bcbd140/prof-chen",
+            "displayName": "user_0bcbd140",
+            "handle": "user_0bcbd140",
+            "publicSlug": "prof-chen"
+          },
+          "ownerName": "user_0bcbd140",
+          "score": 17855.653986451274,
+          "slug": "prof-chen",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793792978672,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791433331121,
+          "description": "面向科研人员（硕士/博士、高校教师、科研院所研究员、企业研发工程师）的 AI 提效提示词集合，覆盖文献速读、综述生成、学术英语润色、审稿意见回应(Rebuttal)、研究选题与立项、实验数据解读、文献管理、学术汇报八大场景。当用户需要读文献、写论文、回复审稿意见、做学术汇报，或用 AI 辅助科研写作与文献处理时，使用本技能提供经真实科研场景打磨、复制即用的提示词。",
+          "description_zh": "内置 8 个可直接复制的科研提示词，覆盖文献速读（长文压成结构化摘要）、综述生成、学术英语润色、审稿回应 Rebuttal、研究选题与立项、实验数据解读、文献管理、学术汇报八大场景。每条提示词均带 {变量} 占位，适配 Claude / GPT / Gemini / 通义 / DeepSeek / Kimi 等主流模型，替换变量即可使用。由资深软件从业者与一线科研实践者整理，强调真实可用、不夸大、不代写，坚守学术诚信。适合想用 AI 真正提速科研流程的人。",
+          "downloads": 237,
+          "homepage": "https://api.skillhub.cn/user_ef8155b5/research-ai-prompts",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/784873/86d2b80e9c4a4544becb08316378a7da.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "科研人AI提效提示词包",
+          "namespace": {
+            "canonicalName": "@user_ef8155b5/research-ai-prompts",
+            "displayName": "user_ef8155b5",
+            "handle": "user_ef8155b5",
+            "publicSlug": "research-ai-prompts"
+          },
+          "ownerName": "user_ef8155b5",
+          "score": 3087.5455966649297,
+          "slug": "research-ai-prompts",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793792800826,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789453990313,
+          "description": "执行科研领域“文献研究—系统性综述”的本地化工作流，围绕文献、数据、代码、写作、图表、文件产出可追溯结果；不适用于与该任务无关的通用问答。",
+          "description_zh": "执行科研领域“文献研究—系统性综述”的本地化工作流，围绕文献、数据、代码、写作、图表、文件产出可追溯结果；不适用于与该任务无关的通用问答。",
+          "downloads": 137,
+          "homepage": "https://api.skillhub.cn/org-xhtzrlnb/literature-systematic-review",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "literature-systematic-review",
+          "namespace": {
+            "canonicalName": "@org-xhtzrlnb/literature-systematic-review",
+            "displayName": "org-xhtzrlnb",
+            "handle": "org-xhtzrlnb",
+            "publicSlug": "literature-systematic-review"
+          },
+          "ownerName": "u_5fabf873",
+          "publisher": {
+            "name": "成都市无限集数科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "成都市无限集数科技有限公司",
+            "orgId": "org-xhtzrlnb"
+          },
+          "score": 1784.7837415320478,
+          "slug": "literature-systematic-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793792393627,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791765249283,
+          "description": "构建并运行\"科研论文追踪雷达\"——面向任意研究主题的每日/定期文献追踪流水线。当用户要求\"追踪某方向的文献\"\"每日/每周推送新论文\"\"建立文献追踪\"\"文献雷达\"\"订阅 arXiv/PubMed 新论文并生成中文综述\"\"把论文推送到微信\"时使用。功能覆盖：多源抓取（arXiv/OpenAlex/Crossref 等）、增量去重、按发表时间+期刊等级+引用率综合排序、下载 PDF、逐篇幻觉审计（从严）、生成中文 MD 综述、累积 CSV/HTML 汇总、推送到微信 clawbot 或企业微信等通道，并可建立定时任务。",
+          "description_zh": "构建并运行\"科研论文追踪雷达\"——面向任意研究主题的每日/定期文献追踪流水线。当用户要求\"追踪某方向的文献\"\"每日/每周推送新论文\"\"建立文献追踪\"\"文献雷达\"\"订阅 arXiv/PubMed 新论文并生成中文综述\"\"把论文推送到微信\"时使用。功能覆盖：多源抓取（arXiv/OpenAlex/Crossref 等）、增量去重、按发表时间+期刊等级+引用率综合排序、下载 PDF、逐篇幻觉审计（从严）、生成中文 MD 综述、累积 CSV/HTML 汇总、推送到微信 clawbot 或企业微信等通道，并可建立定时任务。",
+          "downloads": 179,
+          "homepage": "https://api.skillhub.cn/user_2761353a/research-radar",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/621246/91aa8bd523b440e281743003a62fef37.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "科研论文追踪雷达",
+          "namespace": {
+            "canonicalName": "@user_2761353a/research-radar",
+            "displayName": "user_2761353a",
+            "handle": "user_2761353a",
+            "publicSlug": "research-radar"
+          },
+          "ownerName": "user_2761353a",
+          "score": 2331.9437206878583,
+          "slug": "research-radar",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793792390472,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785998334389,
+          "description": "当用户需要汇总多项研究结果时，本技能产出元分析协议/流程（文献检索策略、纳入排除标准、效应量选择、异质性处理、发表偏倚检验），适用于系统综述前规划。",
+          "description_zh": "当用户需要汇总多项研究结果时，本技能产出元分析协议/流程（文献检索策略、纳入排除标准、效应量选择、异质性处理、发表偏倚检验），适用于系统综述前规划。",
+          "downloads": 193,
+          "homepage": "https://api.skillhub.cn/user_af163eaa/z-meta-analysis",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/604475/7b48c4aec92d4cd19ed126e03386a975.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "元分析方案生成器（生成即用·元分析流程）",
+          "namespace": {
+            "canonicalName": "@user_af163eaa/z-meta-analysis",
+            "displayName": "user_af163eaa",
+            "handle": "user_af163eaa",
+            "publicSlug": "z-meta-analysis"
+          },
+          "ownerName": "user_af163eaa",
+          "score": 2514.3303804064617,
+          "slug": "z-meta-analysis",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793792192744,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        }
+      ],
+      "total": 417
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

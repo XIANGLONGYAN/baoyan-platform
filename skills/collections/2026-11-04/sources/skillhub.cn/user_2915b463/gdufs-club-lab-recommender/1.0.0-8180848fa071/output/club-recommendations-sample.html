@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="N3jCTlsh1kdR3Rw7U0ahel">
+<head data-page-node-id="SEVGP89AjZl6JZ37rqCB4P">
+  <meta charset="UTF-8" data-page-node-id="jncwc59rps11IHGvk87TwY">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="MED9v8YSNJk966PFklJk1X">
+  <title>广外社团实验室 + 科研项目导师推荐</title>
+  <style>
+    :root {
+      --gdufs-blue: #003DA5;
+      --accent-orange: #F5A623;
+      --bg-light: #F5F7FA;
+      --text-dark: #1A1A2E;
+      --border-radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg-light); color: var(--text-dark);
+      margin: 0; padding: 24px; line-height: 1.6;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, var(--gdufs-blue), #1a5dc8);
+      color: white; padding: 32px; border-radius: var(--border-radius);
+      box-shadow: 0 4px 16px rgba(0, 61, 165, 0.15);
+      margin-bottom: 24px;
+    }
+    .header h1 { margin: 0 0 8px 0; font-size: 28px; }
+    .header .subtitle { opacity: 0.9; font-size: 14px; }
+    .quick-stats { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .quick-stats div {
+      background: rgba(255,255,255,0.15); padding: 8px 16px;
+      border-radius: 8px; font-size: 13px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .nav-card {
+      background: white; padding: 24px; border-radius: var(--border-radius);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      cursor: pointer; transition: all 0.2s;
+      border-left: 4px solid var(--gdufs-blue);
+    }
+    .nav-card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .nav-card .icon { font-size: 32px; }
+    .nav-card .label { font-size: 18px; font-weight: 600; margin: 12px 0 4px; }
+    .nav-card .desc { font-size: 13px; color: #666; }
+    .nav-card.highlight { border-left-color: var(--accent-orange); }
+    .detail-section {
+      background: white; padding: 32px; border-radius: var(--border-radius);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: none;
+    }
+    .detail-section.active { display: block; }
+    .section-title {
+      font-size: 22px; color: var(--gdufs-blue);
+      margin: 0 0 20px 0; border-bottom: 2px solid var(--gdufs-blue);
+      padding-bottom: 12px;
+    }
+    .result-card {
+      background: var(--bg-light); padding: 20px; border-radius: var(--border-radius);
+      margin-bottom: 16px; border-left: 4px solid var(--accent-orange);
+    }
+    .result-card .name { font-size: 18px; font-weight: 600; color: var(--text-dark); }
+    .result-card .meta { font-size: 13px; color: #888; margin: 6px 0; }
+    .result-card .tags { margin: 8px 0; }
+    .result-card .tag {
+      display: inline-block; padding: 3px 10px;
+      background: rgba(0, 61, 165, 0.1); color: var(--gdufs-blue);
+      border-radius: 12px; font-size: 12px; margin-right: 6px; margin-bottom: 4px;
+    }
+    .match-score {
+      display: inline-block; padding: 4px 12px; background: var(--accent-orange);
+      color: white; border-radius: 16px; font-size: 14px; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .mentor-card {
+      background: linear-gradient(135deg, #fafbff, #ffffff);
+      padding: 20px; border-radius: var(--border-radius);
+      margin-bottom: 16px; border: 1px solid #e0e8f5;
+    }
+    .mentor-card .name { font-size: 18px; font-weight: 600; color: var(--gdufs-blue); }
+    .mentor-card .title { font-size: 13px; color: #666; margin: 4px 0; }
+    .mentor-card .contact {
+      background: #fffbf0; padding: 8px 12px; border-radius: 8px;
+      font-size: 13px; margin-top: 12px; border-left: 3px solid var(--accent-orange);
+    }
+    .filter-bar {
+      background: white; padding: 16px 20px; border-radius: var(--border-radius);
+      margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    }
+    .filter-bar label { font-size: 13px; color: #666; }
+    .filter-bar select, .filter-bar input {
+      padding: 6px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px;
+    }
+    .input-form {
+      background: white; padding: 24px; border-radius: var(--border-radius);
+      margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .input-form .form-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .input-form label { font-size: 13px; color: #666; display: block; margin-bottom: 6px; }
+    .input-form input, .input-form select {
+      width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px;
+      font-size: 14px;
+    }
+    .input-form button {
+      background: var(--gdufs-blue); color: white; border: none;
+      padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 14px;
+      margin-top: 16px;
+    }
+    .input-form button:hover { background: #1a5dc8; }
+    @media (max-width: 480px) {
+      body { padding: 12px; }
+      .header { padding: 20px; }
+      .header h1 { font-size: 22px; }
+      .nav-grid { grid-template-columns: 1fr; }
+    }
+    .footer { text-align: center; color: #888; font-size: 12px; margin-top: 32px; padding: 20px; }
+    .result-row { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .result-content { flex: 1; min-width: 0; }
+    pre {
+      background: #f5f5f5; padding: 16px; border-radius: 8px;
+      font-size: 13px; overflow-x: auto; white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body data-page-node-id="yI1FbxkCDoeTdnSBUapmXd">
+  <div class="container" data-page-node-id="5HGD7SrZPah5XFI0p6tbQO">
+    <div class="header" data-page-node-id="QGZeLfWKw4Hrfb9x91QoOX">
+      <h1 data-page-node-id="wEsn0xUDNTyAwNEowjmuaf">🎯 广外社团实验室 + 科研项目导师推荐</h1>
+      <div class="subtitle" data-page-node-id="EBhnl9i8LBjoRlCgsV61R4">覆盖大学城校区 + 白云山校区 · 整合社团/实验室/导师三类资源 · 数据截至 2026-09</div>
+      <div class="quick-stats" data-page-node-id="J3Z8jBerOWUlpNunZCo9Bp">
+        <div data-page-node-id="URhcXrBnIW3xtwTKeXGFAS">📚 28+ 实验室 / 工作室</div>
+        <div data-page-node-id="PAE8K0iHdm7np2AzkhcoFF">🎪 30+ 社团</div>
+        <div data-page-node-id="2vazvrOk9Ew0vd1kFxEowW">👨‍🏫 42+ 科研项目导师</div>
+        <div data-page-node-id="ddkoTyhIzoR26rFwslcayB">🏛️ 15 学院覆盖</div>
+      </div>
+    </div>
+
+    <div class="nav-grid" data-page-node-id="56wznp5wzrjQBVB2LprACO">
+      <div class="nav-card highlight" onclick="showSection('clubs')" data-page-node-id="4bhvGrLwmTGINUzGmzF7os">
+        <div class="icon" data-page-node-id="CCg9tutpX1mCe3DxJQ5UwT">🎪</div>
+        <div class="label" data-page-node-id="P1ad6vdbAtg3PPySAjm9Jf">社团推荐</div>
+        <div class="desc" data-page-node-id="5FKzZBgvadHE7AL6zFSEOC">按兴趣/校区匹配 Top 5 社团，附招新方式</div>
+      </div>
+      <div class="nav-card highlight" onclick="showSection('labs')" data-page-node-id="Mau444wz5EP9COBS78yyNR">
+        <div class="icon" data-page-node-id="sTBQk00k2EqBq71twuKpgr">🔬</div>
+        <div class="label" data-page-node-id="3UbwWAKZEeMhfckgvCkhDN">实验室推荐</div>
+        <div class="desc" data-page-node-id="CWVEjWMmthd3r7QXyGKE7I">按学院/研究方向匹配实验室、工作室、研究中心</div>
+      </div>
+      <div class="nav-card highlight" onclick="showSection('mentors')" data-page-node-id="yAPOEBibrXk5vo36fDOCVf">
+        <div class="icon" data-page-node-id="DhYl2DIrE7JRktEHM9uN4X">👨‍🏫</div>
+        <div class="label" data-page-node-id="XdZ3BWgURk2NJjD9m6y7iR">科研项目导师 ⭐</div>
+        <div class="desc" data-page-node-id="exD72nOIhp9wsgij3HdRV8">可指导大创/挑战杯/互联网+/学术论文的导师，含联系方式</div>
+      </div>
+      <div class="nav-card" onclick="showSection('experiences')" data-page-node-id="v0S4td5gtiMYt1qkDMNJgW">
+        <div class="icon" data-page-node-id="2ayo6CDI7v915F6xc8K2gN">📋</div>
+        <div class="label" data-page-node-id="cJCAqd33QOyFqi1WjYf8cM">加入经验 + 套磁邮件</div>
+        <div class="desc" data-page-node-id="r2kRlCEPoxM5M7VKaqWKNs">必问清单 + 实验室入门 + 套磁邮件模板</div>
+      </div>
+    </div>
+
+    <div class="input-form" data-page-node-id="RtRntrQdn8r0KEzPr6zSM6">
+      <h3 data-page-node-id="HVLBZZK2Hp6DyGpjyPOibJ">📝 输入你的偏好（重新计算推荐）</h3>
+      <div class="form-row" data-page-node-id="1tnHr2ZplKLuWCrD3QKfc7">
+        <div data-page-node-id="s4d5A95ATKtLZsDsvLuMNN">
+          <label data-page-node-id="xABef1uVOgcNctvgu679fd">兴趣标签（逗号分隔，权重可选）</label>
+          <input type="text" id="interests" placeholder="如：编程:5,数据:4,AI:5" value="编程:5,数据:4,AI:5" data-page-node-id="DYYOj7Do8tH9XxVduKFX63">
+        </div>
+        <div data-page-node-id="EY7V95R8lXA3rrBHR7vVkg">
+          <label data-page-node-id="hHMnCzFWOSVEul6p34ARe2">校区</label>
+          <select id="campus" data-page-node-id="HzcSouHcY14dkIJoCvqcUa">
+            <option data-page-node-id="AgM3yfzwdjBxhMVQFv1v9j">大学城</option>
+            <option data-page-node-id="jEIxRAeJs9El3OUuXspdJV">白云山</option>
+            <option data-page-node-id="t96qncREhzGeTorfKC4Vv8">不限</option>
+          </select>
+        </div>
+        <div data-page-node-id="snksh7DXKvNIh2jsnHBdTl">
+          <label data-page-node-id="I4cbIwu9SzSC5nntkSpgoQ">目标</label>
+          <select id="goal" data-page-node-id="yWQWihKFSiepaYn6tPTecy">
+            <option value="科研经历" data-page-node-id="iVs3x7GxgCQjRAKVRTlqEG">科研经历</option>
+            <option value="评奖加分" data-page-node-id="x5HapG3pzbBHPsQugku25e">评奖加分</option>
+            <option value="学技能" data-page-node-id="ZZM9sIR7l4CUANl4TESEFE">学技能</option>
+            <option value="交朋友" data-page-node-id="dFt9O9gHifZWA4bmWReTA2">交朋友</option>
+            <option value="就业背书" data-page-node-id="AK8GV1LqnJ8GchdoeqBlUx">就业背书</option>
+          </select>
+        </div>
+        <div data-page-node-id="5xGEBzzVwYCakzvVakQmyb">
+          <label data-page-node-id="YxnpDLVk5Qo22xMKqZhxDd">年级</label>
+          <select id="grade" data-page-node-id="egck6Qie5mUo1hCYaRgEJa">
+            <option data-page-node-id="1QRtqSos2oU9hFmuB1hvV2">大一</option>
+            <option data-page-node-id="cw6yZAdY3QPR7ZbqGvts70">大二</option>
+            <option data-page-node-id="9TVEML7oH1KyYVAtromwYb">大三</option>
+            <option data-page-node-id="0cwpM3ztrIfoavYKzf0RzT">大四</option>
+            <option data-page-node-id="LCCb1GZmKCAO1xKoWFPR7W">研究生</option>
+          </select>
+        </div>
+      </div>
+      <button onclick="recommend()" data-page-node-id="Ubth12hpu0mtq6ySEEzepI">🎯 生成推荐</button>
+    </div>
+
+    <div id="section-clubs" class="detail-section active" data-page-node-id="TBB79W30Q5zlf4RlHGolF8">
+      <h2 class="section-title" data-page-node-id="PWMybA7nWWougGtpE8YM70">🎪 社团推荐</h2>
+      <div class="filter-bar" data-page-node-id="sRT32XcmNQ778TWy18Lt9T">
+        <label data-page-node-id="BfGHQWSSBPGWyEJAzJbWIE">筛选：</label>
+        <select id="club-filter" onchange="filterResults('clubs')" data-page-node-id="KTbxdBwilSOKN33B5uZXcQ">
+          <option value="all" data-page-node-id="4c2rMf1bJlR2jkrVN5URNJ">全部</option>
+          <option value="大学城" data-page-node-id="gk6rZxK3FBE26qsCdv8UuC">仅大学城</option>
+          <option value="白云山" data-page-node-id="9PFHQxwHcEIf3qLHAfEGbJ">仅白云山</option>
+          <option value="两校区" data-page-node-id="tERYKKPivsYXB38trfcBBg">两校区都行</option>
+        </select>
+      </div>
+      <div id="club-results" data-page-node-id="ABgijO3CiQhju1CCq1uQ4o"></div>
+    </div>
+
+    <div id="section-labs" class="detail-section" data-page-node-id="D0o6OuLfQdA3dJgtZJCxxm">
+      <h2 class="section-title" data-page-node-id="p3ngXtK0ZHMa8d0BBKRvnW">🔬 实验室 / 工作室 / 研究中心</h2>
+      <div id="lab-results" data-page-node-id="Zt2exbTlAG4uiqNWWbAcOB"></div>
+    </div>
+
+    <div id="section-mentors" class="detail-section" data-page-node-id="6hBb1JFzcdWPrbGcJ0GRQe">
+      <h2 class="section-title" data-page-node-id="6ashFa4Y4tONVCqYflT5Xt">👨‍🏫 科研项目导师（42+ 位 · ⭐ 核心模块）</h2>
+      <div class="filter-bar" data-page-node-id="Bvv5uGc6O9ykbgXLHl81bM">
+        <label data-page-node-id="RpOLBniGmfu3yv0kuhxSQP">学院：</label>
+        <select id="mentor-college-filter" onchange="filterResults('mentors')" data-page-node-id="4JLhfozKarsLcf0284M73w">
+          <option value="all" data-page-node-id="DDzLoAM5mXYX3QSeE7AGCw">全部学院</option>
+          <option value="信息科学与技术学院" data-page-node-id="EOmbjbJw4hVy6FFSEEnbUw">信息学院</option>
+          <option value="经济贸易学院" data-page-node-id="rMKSfwtHuROH4gOWmccViS">经贸学院</option>
+          <option value="商学院" data-page-node-id="gkaXg8OXVHyjq6CtVRAXog">商学院</option>
+          <option value="会计学院" data-page-node-id="aGcgNYEsqw5iwYPNgLgsWl">会计学院</option>
+          <option value="金融学院" data-page-node-id="ZI2NYJGAT5GlvFscy9zUOK">金融学院</option>
+          <option value="法学院" data-page-node-id="zaFalmoGcnhxRD3mim77qa">法学院</option>
+          <option value="新闻与传播学院" data-page-node-id="6378W6QUQ2Hzdz3oXTQq1l">新闻学院</option>
+          <option value="英语语言文化学院" data-page-node-id="JPxoH5xqQ9SGvgFGb0pB7Y">英文学院</option>
+          <option value="英语教育学院" data-page-node-id="qgLeOHRauEzG67nTOn7Ax8">英语教育学院</option>
+          <option value="中国语言文化学院" data-page-node-id="sae57v2SrWHOsbLHED9z0f">中文学院</option>
+          <option value="马克思主义学院" data-page-node-id="lDG0tJEBBD6B08SBziz2pO">马克思主义学院</option>
+          <option value="艺术学院" data-page-node-id="CvrBrSVZo0BBvimCtr0Sc0">艺术学院</option>
+          <option value="创新创业学院" data-page-node-id="y7fa0SAO6mcAk7sd79RHHq">创业学院</option>
+        </select>
+      </div>
+      <div id="mentor-results" data-page-node-id="FNgjjMTQHQeq3Y9mYuOO7s"></div>
+    </div>
+
+    <div id="section-experiences" class="detail-section" data-page-node-id="NeAYGu2UCa1fxHxK0g8YAF">
+      <h2 class="section-title" data-page-node-id="RfLz9s7GmYcnjz5CjMChn5">📋 加入经验 + 套磁邮件</h2>
+      <h3 data-page-node-id="JVjWGW15mSS5lRanlmCBaJ">加入社团前必问的 10 个问题</h3>
+      <ol data-page-node-id="dMYiMOzF6HwEoFeufnlE0z">
+        <li data-page-node-id="0faqZq7ru97bhkPtTBZ1nK">这个社团的核心活动是什么？</li>
+        <li data-page-node-id="F5aM6PEhU73LH8b5feDBQ8">每周/每月需要投入多少时间？</li>
+        <li data-page-node-id="kVxQqVI3r1J6uLHLQ6hqYE">社团有"老人带新人"的机制吗？</li>
+        <li data-page-node-id="wMht69GolrnNjLIXMqUJ4Y">一学期/一学年下来，普通成员能获得什么？</li>
+        <li data-page-node-id="ulznlGsHFqEFMMoRBuQP7x">社团是否有"评奖加分"渠道？</li>
+        <li data-page-node-id="n3uckCdvkSjLXK3D8bJ5cp">是否需要交社费？交多少？</li>
+        <li data-page-node-id="etI2bMOhEGyutmLQOHvgem">社团的活跃度如何？</li>
+        <li data-page-node-id="xJCpowV8rF1oxYuUy1cIhY">社团里有没有"水群"但实际不活动的现象？</li>
+        <li data-page-node-id="xHRggu5cIIrH6nXVAV8K0i">加入后能否自由退出？退出机制是什么？</li>
+        <li data-page-node-id="atEHqSqSHmQg75lEwSyWJu">是否需要购买社团周边/装备？</li>
+      </ol>
+      <h3 data-page-node-id="9AbiE7nEwwniUd1EOhZwlZ">实验室入门指南</h3>
+      <ol data-page-node-id="iBVosRf0WeionJiRzvw2zS">
+        <li data-page-node-id="MWz7QmBPl79vdRCl4Kgj2T"><strong data-page-node-id="eTyBtPlQfCz66Ykk4iM1TE">选导师</strong>：研究方向匹配 + 在研项目 + 招本科生 + 在读硕博评价</li>
+        <li data-page-node-id="2vAZBRBmrpQHeMX616Uz82"><strong data-page-node-id="DiTQLaOWg0VCGXf3HMCwWb">套磁邮件</strong>：自我介绍 + 研究兴趣 + 可投入时间 + 附简历</li>
+        <li data-page-node-id="gTQ1H4ONCthgUhQDG4STY6"><strong data-page-node-id="DCZJ4B73lsxSRCx2DOHHHE">准备什么</strong>：GPA 3.0+、编程基础、文献检索、英语阅读</li>
+        <li data-page-node-id="hbj5MnbfjBwMsMC3TNtjnd"><strong data-page-node-id="mdxAl1onurq4HDXDVI8dFl">常见回复</strong>：欢迎加入 / 建议先读文献 / 名额满了 / 考虑考虑 / 不回复</li>
+      </ol>
+      <h3 data-page-node-id="hBhc9KEUATgPh9t1Ao17E7">套磁邮件模板</h3>
+      <pre data-page-node-id="UXnmjS8d5d4Fe5oP7M6JLO">尊敬的 XX 老师：
+
+您好！我是广东外语外贸大学 XX 学院 XX 专业 XX 级本科生 XXX。
+
+我在贵院官网上了解到您在 XX 方向的研究工作（举 1-2 个具体方向/项目），对您的研究很感兴趣。我曾在 XX 课程/项目中接触过 XX（简述经验，1-2 句）。
+
+我希望能加入您的课题组，承担一些力所能及的工作（如大创项目、文献调研、数据整理等）。我每周可以投入 X 小时，寒暑假也可以持续工作。
+
+附件是我的简历（含 GPA、核心课程、已有项目/技能）。
+
+非常感谢您抽空阅读，期待您的回复！
+
+学生 XXX
+学号 XXXX
+邮箱 XXXX</pre>
+    </div>
+
+    <div class="footer" data-page-node-id="SRSFausDLCB85m80Tcn5h4">
+      数据来源：广外各学院官网 + 广外研究生院导师风采 + 校团委挑战杯获奖名单 + 教务部大学生创新创业训练计划项目展<br data-page-node-id="WgLLtzJ6bOh6V5ApTgyvmR">
+      本 Skill 不收录任何个人隐私信息；联系方式均为公开邮箱。
+    </div>
+  </div>
+
+  <script>
+    const CLUBS = [{"name":"QuantaCenter 量子信息技术服务中心","type":"学生工作室","campus":"大学城","tags":{"编程":5,"数据":4,"科研":3,"就业":4,"AI":3},"source":"信息学院"},{"name":"校数学建模协会","type":"学生社团","campus":"大学城","tags":{"数学":5,"数据":4,"科研":4,"比赛":5},"source":"校级"},{"name":"校机器人协会","type":"学生社团","campus":"大学城","tags":{"编程":5,"硬件":4,"科研":3,"比赛":5},"source":"校级"},{"name":"大学生创新创业实践中心","type":"校级基地","campus":"大学城","tags":{"创业":5,"商赛":5,"编程":3},"source":"创业学院"},{"name":"校辩论队","type":"学生社团","campus":"两校区","tags":{"主持":5,"法学":3,"思维":4,"比赛":5},"source":"校级"},{"name":"霏阳吉他协会","type":"学生社团","campus":"大学城","tags":{"音乐":5,"文艺":3,"朋友":3},"source":"校级"},{"name":"校街舞协会","type":"学生社团","campus":"大学城","tags":{"舞蹈":5,"文艺":4,"朋友":3},"source":"校级"},{"name":"校摄影协会","type":"学生社团","campus":"两校区","tags":{"摄影":5,"文艺":3,"设计":2},"source":"校级"},{"name":"校主持队","type":"学生社团","campus":"大学城","tags":{"主持":5,"文学":3,"朋友":3},"source":"校级"},{"name":"校青年志愿者协会","type":"学生社团","campus":"两校区","tags":{"志愿":5,"公益":4,"朋友":3},"source":"校级"},{"name":"校红十字会","type":"学生社团","campus":"两校区","tags":{"志愿":5,"公益":4},"source":"校级"},{"name":"联合利华俱乐部","type":"学生社团","campus":"大学城","tags":{"商赛":5,"营销":4,"就业":4},"source":"校级"},{"name":"CCF 广外学生分会","type":"学生社团","campus":"大学城","tags":{"编程":5,"科研":3,"比赛":4},"source":"信息学院"},{"name":"网络空间安全协会","type":"学生社团","campus":"大学城","tags":{"编程":5,"AI":3},"source":"信息学院"},{"name":"法学院辩论队","type":"学生社团","campus":"大学城","tags":{"法学":5,"主持":5},"source":"法学院"}];
+
+    const LABS = [{"name":"计算语言学实验室（语言工程与计算广东省重点实验室）","type":"省级重点实验室","campus":"大学城","tags":{"AI":5,"数据":4,"科研":5,"编程":3},"source":"信息学院"},{"name":"广州市非通用语种智能处理重点实验室","type":"市级重点实验室","campus":"大学城","tags":{"AI":5,"数据":4,"科研":5,"外语":3},"source":"信息学院"},{"name":"广东省网络空间内容安全工程技术研究中心","type":"省级工程中心","campus":"大学城","tags":{"AI":4,"数据":4,"科研":5,"法学":2},"source":"信息学院"},{"name":"数据说工作室","type":"学生工作室","campus":"大学城","tags":{"数据":5,"编程":4,"科研":3,"比赛":5},"source":"数统+经贸"},{"name":"广东法治研究院","type":"智库","campus":"大学城","tags":{"法学":5,"科研":5,"国际":3},"source":"法学院"},{"name":"土地法制研究院","type":"研究院","campus":"大学城","tags":{"法学":5,"科研":5,"社会调研":3},"source":"法学院"},{"name":"多语种国际舆情研究中心","type":"研究中心","campus":"大学城","tags":{"外语":5,"科研":5,"国际":4,"文学":2},"source":"新闻学院"},{"name":"政府传播与国际舆情研究中心","type":"研究中心","campus":"大学城","tags":{"科研":5,"社会调研":4,"管理":3},"source":"新闻学院"},{"name":"社会文化理论与外语教育教学研究中心","type":"研究中心","campus":"大学城","tags":{"外语":5,"教育":5,"科研":5},"source":"英语教育学院"},{"name":"广外双语认知与发展实验室","type":"实验室","campus":"大学城","tags":{"外语":5,"科研":5,"教育":3},"source":"英文学院"},{"name":"南粤古驿道艺术文化研究中心","type":"研究中心","campus":"大学城","tags":{"艺术":5,"文化":4,"科研":3},"source":"艺术学院"}];
+
+    const MENTORS = [{"name":"刘景发","title":"教授、博导、云山杰出学者","college":"信息科学与技术学院","campus":"大学城","tags":{"AI":5,"数据":5,"科研":5,"编程":4},"contact":"jfliu@gdufs.edu.cn"},{"name":"李霞","title":"教授、博导、副院长","college":"信息科学与技术学院","campus":"大学城","tags":{"AI":5,"数据":4,"科研":5,"外语":3},"contact":"xiali@gdufs.edu.cn"},{"name":"蒋盛益","title":"教授、博导、院长","college":"信息科学与技术学院","campus":"大学城","tags":{"AI":5,"数据":5,"科研":5,"管理":3},"contact":"通过学院官网"},{"name":"彭三城","title":"教授、博导、云山杰出学者","college":"信息科学与技术学院","campus":"大学城","tags":{"AI":4,"数据":3,"科研":5,"法学":2},"contact":"通过学院官网"},{"name":"冯然","title":"教授","college":"商学院","campus":"大学城","tags":{"数据":4,"营销":4,"商赛":4,"科研":3},"contact":"carolfung@oamail.gdufs.edu.cn"},{"name":"谢俊","title":"教授","college":"商学院","campus":"大学城","tags":{"管理":5,"科研":4},"contact":"通过学院官网"},{"name":"杨菁菁","title":"教授、副院长","college":"金融学院","campus":"大学城","tags":{"数据":4,"管理":4,"科研":4,"商赛":3},"contact":"通过学院官网"},{"name":"庄明明","title":"副教授","college":"会计学院","campus":"大学城","tags":{"数据":4,"管理":4,"科研":4},"contact":"通过学院官网"},{"name":"李晓宇","title":"讲师","college":"法学院","campus":"大学城","tags":{"法学":5,"科研":3,"比赛":4},"contact":"1017196614@qq.com"},{"name":"于凤瑞","title":"教授","college":"法学院","campus":"大学城","tags":{"法学":5,"科研":4,"社会调研":3},"contact":"通过学院官网"},{"name":"曾丽红","title":"教授、博导、云山杰出学者","college":"新闻与传播学院","campus":"大学城","tags":{"管理":4,"科研":5,"数据":4,"比赛":5},"contact":"通过学院官网"},{"name":"侯迎忠","title":"教授、博导、院长","college":"新闻与传播学院","campus":"大学城","tags":{"管理":4,"科研":5,"国际":4},"contact":"通过学院官网"},{"name":"罗坤瑾","title":"教授、副院长","college":"新闻与传播学院","campus":"大学城","tags":{"管理":4,"科研":5,"数据":3},"contact":"通过学院官网"},{"name":"朱颖","title":"教授、副院长","college":"新闻与传播学院","campus":"大学城","tags":{"科研":4,"管理":4,"国际":4},"contact":"通过学院官网"},{"name":"唐佳梅","title":"教授","college":"新闻与传播学院","campus":"大学城","tags":{"外语":5,"科研":4,"社会调研":3},"contact":"通过学院官网"},{"name":"李峻岭","title":"教授","college":"新闻与传播学院","campus":"大学城","tags":{"主持":5,"科研":3,"比赛":4},"contact":"通过学院官网"},{"name":"欧阳护华","title":"教授、博导","college":"英语语言文化学院","campus":"白云山","tags":{"外语":5,"教育":5,"科研":5,"国际":4},"contact":"198310517@oamail.gdufs.edu.cn"},{"name":"梁利娟","title":"教授","college":"英语语言文化学院","campus":"白云山","tags":{"外语":5,"科研":5,"教育":4},"contact":"通过学院官网"},{"name":"杨洋","title":"教授、云山青年学者","college":"英语语言文化学院","campus":"白云山","tags":{"外语":5,"科研":5,"教育":3},"contact":"通过学院官网"},{"name":"董金伟","title":"教授、前院长","college":"英语教育学院","campus":"大学城","tags":{"外语":5,"教育":5,"科研":4,"管理":3},"contact":"dongjinwei@gdufs.edu.cn"},{"name":"秦丽莉","title":"教授、博导、云山杰出学者","college":"英语教育学院","campus":"大学城","tags":{"外语":5,"教育":5,"科研":5,"AI":3},"contact":"qinlili@gdufs.edu.cn"},{"name":"杨贝","title":"教授","college":"英语教育学院","campus":"大学城","tags":{"外语":5,"科研":5,"教育":3},"contact":"bei_yang@gdufs.edu.cn"},{"name":"袁瑾","title":"教授","college":"中国语言文化学院","campus":"白云山","tags":{"文学":5,"科研":4,"比赛":5},"contact":"通过学院官网"},{"name":"毛国民","title":"教授、院长","college":"马克思主义学院","campus":"大学城","tags":{"科研":5,"管理":4,"国际":3},"contact":"mgm520520@gdufs.edu.cn"},{"name":"薛俊强","title":"教授、云山杰出学者","college":"马克思主义学院","campus":"大学城","tags":{"科研":5,"教育":3},"contact":"xuejunqiang503@126.com"},{"name":"曾荣","title":"教授、云山学者","college":"马克思主义学院","campus":"大学城","tags":{"科研":5,"文学":3,"教育":3},"contact":"通过学院官网"},{"name":"朱倩渝","title":"副教授","college":"马克思主义学院（创新创业学院）","campus":"大学城","tags":{"商赛":5,"比赛":5,"科研":3,"管理":3},"contact":"2545355065@qq.com"},{"name":"王凯宏","title":"教授、院长","college":"艺术学院","campus":"大学城","tags":{"艺术":5,"科研":4,"比赛":4},"contact":"通过学院官网"},{"name":"关雪仑","title":"教授、副院长","college":"艺术学院","campus":"大学城","tags":{"设计":5,"艺术":5,"比赛":4,"科研":3},"contact":"通过学院官网"},{"name":"唐艺芸","title":"讲师","college":"亚非语言文化学院","campus":"白云山","tags":{"外语":5,"科研":3},"contact":"通过学院官网"},{"name":"周栋","title":"教授","college":"高级翻译学院","campus":"白云山","tags":{"外语":5,"科研":4,"国际":3},"contact":"通过学院官网"},{"name":"刘海春","title":"教授、博导、副校长","college":"创新创业学院","campus":"大学城","tags":{"商赛":5,"比赛":5,"教育":5},"contact":"通过学院官网"}];
+
+    let currentUserTags = {};
+
+    function showSection(name) {
+      document.querySelectorAll('.detail-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('section-' + name).classList.add('active');
+    }
+
+    function parseInterests(s) {
+      const result = {};
+      s.split(',').forEach(item => {
+        item = item.trim();
+        if (!item) return;
+        if (item.includes(':')) {
+          const [k, v] = item.split(':');
+          result[k.trim()] = parseInt(v.trim()) || 3;
+        } else {
+          result[item] = 3;
+        }
+      });
+      return result;
+    }
+
+    function cosineSim(a, b) {
+      const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+      let dot = 0, na = 0, nb = 0;
+      keys.forEach(k => {
+        const av = a[k] || 0, bv = b[k] || 0;
+        dot += av * bv;
+        na += av * av;
+        nb += bv * bv;
+      });
+      if (na === 0 || nb === 0) return 0;
+      return dot / (Math.sqrt(na) * Math.sqrt(nb));
+    }
+
+    function recommend() {
+      const interestsStr = document.getElementById('interests').value || '编程:5,数据:4,AI:5';
+      currentUserTags = parseInterests(interestsStr);
+      const campus = document.getElementById('campus').value;
+      const goal = document.getElementById('goal').value;
+
+      const score = (item) => {
+        let s = cosineSim(currentUserTags, item.tags);
+        if (goal === '科研经历') {
+          if (item.tags.科研 >= 4) s *= 1.2;
+        } else if (goal === '评奖加分') {
+          if ((item.tags.比赛 || 0) >= 4) s *= 1.15;
+        } else if (goal === '学技能') {
+          if ((item.tags.编程 || 0) >= 3) s *= 1.15;
+        } else if (goal === '交朋友') {
+          if (!item.tags.科研) s *= 1.1;
+        }
+        return s;
+      };
+
+      const filterCampus = (items) => campus === '不限' ? items : items.filter(i => i.campus === campus || i.campus === '两校区');
+
+      const clubs = filterCampus(CLUBS).map(c => ({...c, score: score(c)})).sort((a, b) => b.score - a.score).slice(0, 5);
+      const labs = filterCampus(LABS).map(l => ({...l, score: score(l)})).sort((a, b) => b.score - a.score).slice(0, 5);
+      const mentors = filterCampus(MENTORS).map(m => ({...m, score: score(m)})).sort((a, b) => b.score - a.score).slice(0, 8);
+
+      renderClubs(clubs);
+      renderLabs(labs);
+      renderMentors(mentors);
+      showSection('clubs');
+    }
+
+    function renderClubs(clubs) {
+      const html = clubs.map(c => `
+        <div class="result-card">
+          <div class="result-row">
+            <div class="result-content">
+              <div class="name">${c.name}</div>
+              <div class="meta">${c.type} · ${c.campus} · ${c.source}</div>
+              <div class="tags">${Object.entries(c.tags).slice(0, 4).map(([k, v]) => `<span class="tag">${k}(${v})</span>`).join('')}</div>
+            </div>
+            <div class="match-score">${(c.score * 100).toFixed(0)}%</div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('club-results').innerHTML = html || '<p style="color:#888;">暂无匹配结果，请调整输入。</p>';
+    }
+
+    function renderLabs(labs) {
+      const html = labs.map(l => `
+        <div class="result-card">
+          <div class="result-row">
+            <div class="result-content">
+              <div class="name">${l.name}</div>
+              <div class="meta">${l.type} · ${l.campus} · ${l.source}</div>
+              <div class="tags">${Object.entries(l.tags).slice(0, 4).map(([k, v]) => `<span class="tag">${k}(${v})</span>`).join('')}</div>
+            </div>
+            <div class="match-score">${(l.score * 100).toFixed(0)}%</div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('lab-results').innerHTML = html || '<p style="color:#888;">暂无匹配结果，请调整输入。</p>';
+    }
+
+    function renderMentors(mentors) {
+      const html = mentors.map(m => `
+        <div class="mentor-card">
+          <div class="result-row">
+            <div class="result-content">
+              <div class="name">${m.name}</div>
+              <div class="title">${m.title}</div>
+              <div style="margin:8px 0;">
+                <span class="tag" style="background:var(--gdufs-blue); color:white;">${m.college}</span>
+                <span class="tag" style="background:rgba(245,166,35,0.15); color:#a06d00;">${m.campus}</span>
+              </div>
+              <div class="tags">${Object.entries(m.tags).slice(0, 4).map(([k, v]) => `<span class="tag">${k}(${v})</span>`).join('')}</div>
+              <div class="contact">📧 <strong>联系方式</strong>：${m.contact}</div>
+            </div>
+            <div class="match-score">${(m.score * 100).toFixed(0)}%</div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('mentor-results').innerHTML = html || '<p style="color:#888;">暂无匹配结果，请调整输入。</p>';
+    }
+
+    function filterResults(type) {
+      if (type === 'clubs') {
+        const filter = document.getElementById('club-filter').value;
+        const items = filter === 'all' ? CLUBS : CLUBS.filter(c => c.campus === filter);
+        const scored = items.map(c => ({...c, score: cosineSim(currentUserTags, c.tags)})).sort((a, b) => b.score - a.score);
+        renderClubs(scored.slice(0, 8));
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      recommend();
+    });
+  </script>
+</body>
+</html>

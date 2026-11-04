@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="-apple-system, 'PingFang SC', sans-serif">
+  <rect width="680" height="320" fill="#f5f7fa"/>
+  <rect x="20" y="20" width="640" height="280" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+
+  <text x="340" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">微调模型的正确架构：fact 与 style 分离（RAG）</text>
+
+  <!-- 外部数据 -->
+  <rect x="48" y="90" width="150" height="64" rx="10" fill="#e8f0fe" stroke="#4285f4"/>
+  <text x="123" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#1a56db">外部数据 (fact)</text>
+  <text x="123" y="138" text-anchor="middle" font-size="12" fill="#445">{行情 API / 手动粘贴}</text>
+
+  <!-- 拼进 prompt -->
+  <rect x="265" y="90" width="150" height="64" rx="10" fill="#fef3c7" stroke="#d97706"/>
+  <text x="340" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#92400e">拼进 user prompt</text>
+  <text x="340" y="138" text-anchor="middle" font-size="12" fill="#78350f">数据 + 问题</text>
+
+  <!-- 微调模型 -->
+  <rect x="482" y="90" width="150" height="64" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="557" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#166534">微调模型 (style)</text>
+  <text x="557" y="138" text-anchor="middle" font-size="12" fill="#14532d">{口吻 / 框架}</text>
+
+  <!-- 箭头 -->
+  <line x1="198" y1="122" x2="261" y2="122" stroke="#9ca3af" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="415" y1="122" x2="478" y2="122" stroke="#9ca3af" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 输出 -->
+  <rect x="265" y="200" width="150" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="340" y="226" text-anchor="middle" font-size="14" font-weight="600" fill="#5b21b6">解读输出</text>
+  <text x="340" y="246" text-anchor="middle" font-size="12" fill="#4c1d95">用口吻把事实讲清楚</text>
+  <line x1="557" y1="154" x2="557" y2="190" stroke="#9ca3af" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="557" y1="190" x2="415" y2="200" stroke="#9ca3af" stroke-width="2" marker-end="url(#a)"/>
+
+  <text x="123" y="250" text-anchor="middle" font-size="12" fill="#6b7280">LoRA 负责"像不像"</text>
+  <text x="557" y="250" text-anchor="middle" font-size="12" fill="#6b7280">基座负责"对不对"</text>
+
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+</svg>

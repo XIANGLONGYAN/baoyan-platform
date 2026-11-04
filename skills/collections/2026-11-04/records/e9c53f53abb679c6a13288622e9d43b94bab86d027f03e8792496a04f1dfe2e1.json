@@ -1,0 +1,594 @@
+{
+  "id": "skillhub.cn/luluyouweiai/new-hire-30day-pack@0.1.1@sha256:5a4fcb6bbeb4a33a8e9bdc0608a182a53cf86848af9d03e540980a5bd97d094a:SKILL.md",
+  "repository": "skillhub.cn/luluyouweiai/new-hire-30day-pack",
+  "source_type": "marketplace-package",
+  "source_path": "SKILL.md",
+  "source_commit": "0.1.1@sha256:5a4fcb6bbeb4a33a8e9bdc0608a182a53cf86848af9d03e540980a5bd97d094a",
+  "source_version": "0.1.1",
+  "source_url": "https://skillhub.cn/skills/new-hire-30day-pack?namespace=luluyouweiai",
+  "download_url": "https://api.skillhub.cn/api/v1/download?slug=new-hire-30day-pack&namespace=luluyouweiai&version=0.1.1",
+  "publisher": "luluyouweiai",
+  "retrieved_at": "2026-11-04T20:11:35.502368+00:00",
+  "name": "new-hire-30day-pack",
+  "description": "入职三十天专家包。适用于 HR、用人部门主管、带教导师和培训负责人：按新人把入职前三十天拆成到岗前材料、首日制度与权限、首周跟岗、第二周实操、岗位测评、三十天复盘 6 个阶段，逐阶段调用材料审查、制度答疑、岗位考练、督办台账、考评算分技能，并用门禁脚本判断每个阶段能否放行、每位新人带教走到哪一步。用户说“这批新人入职帮我按三十天排一遍”“新人入职材料齐不齐”“新员工常问的制度做个问答”“按 SOP 给新人出一套岗位测评”“新人没来考试怎么记分”“带教任务谁没交”“三十天复盘看看谁还没走完”时触发；也适用于用户明确要求调用「入职三十天专家包／入职带教专家」。不发 offer、不做录用转正辞退决定、不替代劳动法律意见，不发送任何通知，不收集证件号和联系方式。",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "status": "collected",
+  "license": "MIT",
+  "license_evidence": "source-package-license-or-frontmatter",
+  "license_evidence_url": "https://api.skillhub.cn/api/v1/skills/new-hire-30day-pack/file?path=SKILL.md&version=0.1.1&namespace=luluyouweiai",
+  "license_metadata_page_sha256": null,
+  "license_reference_url": "https://spdx.org/licenses/MIT.html",
+  "path": "skills/collections/2026-11-04/sources/skillhub.cn/luluyouweiai/new-hire-30day-pack/0.1.1-5a4fcb6bbeb4/SKILL.md",
+  "source_root": "skills/collections/2026-11-04/sources/skillhub.cn/luluyouweiai/new-hire-30day-pack/0.1.1-5a4fcb6bbeb4/",
+  "source_archive": "skills/collections/2026-11-04/sources/skillhub.cn/luluyouweiai/new-hire-30day-pack/0.1.1-5a4fcb6bbeb4/ORIGINAL-PACKAGE.zip",
+  "source_archive_member": "SKILL.md",
+  "source_package_sha256": "5a4fcb6bbeb4a33a8e9bdc0608a182a53cf86848af9d03e540980a5bd97d094a",
+  "sha256": "c82d5d8679043dc250fe7459458387c7dc73948f5f13b5868dab3d56346be1a1",
+  "provider_sha256": "c82d5d8679043dc250fe7459458387c7dc73948f5f13b5868dab3d56346be1a1",
+  "resource_files": [
+    {
+      "source_path": "examples/端到端/README.md",
+      "sha256": "5b5cdc733f7140b62ed9687915befffe5e45c1aaad3a41a1a7cb81a0ff5e8243",
+      "bytes": 5728,
+      "provider_sha256": "5b5cdc733f7140b62ed9687915befffe5e45c1aaad3a41a1a7cb81a0ff5e8243"
+    },
+    {
+      "source_path": "examples/端到端/run_chain.py",
+      "sha256": "b575855cb01208a2de61a4cc236ee57a7de148ea027488e069a645466110a1ca",
+      "bytes": 9554,
+      "provider_sha256": "b575855cb01208a2de61a4cc236ee57a7de148ea027488e069a645466110a1ca"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料工作目录/判定.json",
+      "sha256": "76671f651e478c5a860f1687fd28cc7e7358c4a9ae3a7f4396e1b49c8c8d812d",
+      "bytes": 1086,
+      "provider_sha256": "76671f651e478c5a860f1687fd28cc7e7358c4a9ae3a7f4396e1b49c8c8d812d"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料工作目录/材料概览.md",
+      "sha256": "6d0f335b86e35fd68ca683598162bcf7d1eb59c6da776066789cdf2df67ecf61",
+      "bytes": 313,
+      "provider_sha256": "6d0f335b86e35fd68ca683598162bcf7d1eb59c6da776066789cdf2df67ecf61"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料工作目录/材料清单.json",
+      "sha256": "440cdc00de2722929fd82c0791fa57e4e33e631266658394646f015356bc9114",
+      "bytes": 438,
+      "provider_sha256": "440cdc00de2722929fd82c0791fa57e4e33e631266658394646f015356bc9114"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料工作目录/检查项清单.csv.txt",
+      "sha256": "80f5a7f907ebed6688e07b1a60ce97c882e198ee0c95fadd0fbb65738ceb8ab4",
+      "bytes": 583,
+      "provider_sha256": "80f5a7f907ebed6688e07b1a60ce97c882e198ee0c95fadd0fbb65738ceb8ab4"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料工作目录/比对.json",
+      "sha256": "78c9a2f21590a38a10e4677356ad7d8d3f73d7e60391feb117d02bfd957d2bfb",
+      "bytes": 506,
+      "provider_sha256": "78c9a2f21590a38a10e4677356ad7d8d3f73d7e60391feb117d02bfd957d2bfb"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料工作目录/比对结果.csv.txt",
+      "sha256": "31f2d93608b204a8c66af35db15a4f754ca78e78926ab871a5079d45b4081eab",
+      "bytes": 546,
+      "provider_sha256": "31f2d93608b204a8c66af35db15a4f754ca78e78926ab871a5079d45b4081eab"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料工作目录/比对结果.json",
+      "sha256": "0787670b1162ec1565ad9cb52950d089c69610eed19cbffac4181eebf6fc5fc6",
+      "bytes": 866,
+      "provider_sha256": "0787670b1162ec1565ad9cb52950d089c69610eed19cbffac4181eebf6fc5fc6"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料工作目录/规则条款.csv.txt",
+      "sha256": "031c9db9271daff79e964150d356113ccebc57f255e4ed80b1e5682270a0f97a",
+      "bytes": 1165,
+      "provider_sha256": "031c9db9271daff79e964150d356113ccebc57f255e4ed80b1e5682270a0f97a"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料工作目录/证据索引.jsonl.txt",
+      "sha256": "562c8444272680973c844b1414f4d58ff4f8eb99aebfa8051ffe705eb48e76d1",
+      "bytes": 2101,
+      "provider_sha256": "562c8444272680973c844b1414f4d58ff4f8eb99aebfa8051ffe705eb48e76d1"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料核对结果/审查意见.docx.b64.txt",
+      "sha256": "4cde7bdc208736d3cf49b2a2585b21fa87f23b6d1aaafb42809ae2d96ba6a164",
+      "bytes": 6640,
+      "provider_sha256": "4cde7bdc208736d3cf49b2a2585b21fa87f23b6d1aaafb42809ae2d96ba6a164"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料核对结果/审查意见.md",
+      "sha256": "f58cba473d94bd34a699f712519ca4598e1e7de367892b428369ff643c0b2996",
+      "bytes": 2379,
+      "provider_sha256": "f58cba473d94bd34a699f712519ca4598e1e7de367892b428369ff643c0b2996"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料核对结果/审查矩阵.csv.txt",
+      "sha256": "d181ce7d6d31cfde64beb5891680c724c3349420ba6036626c216347ba02b4a7",
+      "bytes": 1785,
+      "provider_sha256": "d181ce7d6d31cfde64beb5891680c724c3349420ba6036626c216347ba02b4a7"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料核对结果/审查矩阵.xlsx.b64.txt",
+      "sha256": "44ac2e552efc19c133b6241a8be37b3774a6a34d3776577346d05f39d60dd6b5",
+      "bytes": 8784,
+      "provider_sha256": "44ac2e552efc19c133b6241a8be37b3774a6a34d3776577346d05f39d60dd6b5"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料核对结果/检查项清单.csv.txt",
+      "sha256": "4053733e7c298cf0db5ccb9a893abecb7d2fee5cd82b6e1c640517dab19e8e0f",
+      "bytes": 880,
+      "provider_sha256": "4053733e7c298cf0db5ccb9a893abecb7d2fee5cd82b6e1c640517dab19e8e0f"
+    },
+    {
+      "source_path": "examples/端到端/实跑/01-材料核对结果/缺件与补正清单.md",
+      "sha256": "a4cba75d6eb6ee0572262ab93a1c601be250c2fe0746e80e53bd2a3ac04303a0",
+      "bytes": 879,
+      "provider_sha256": "a4cba75d6eb6ee0572262ab93a1c601be250c2fe0746e80e53bd2a3ac04303a0"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-FAQ草稿-第1轮.md",
+      "sha256": "d85bd3f0c822d887e7c105c05e8f515adbf51f8ba389bd51daff49544211fe05",
+      "bytes": 1818,
+      "provider_sha256": "d85bd3f0c822d887e7c105c05e8f515adbf51f8ba389bd51daff49544211fe05"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-FAQ草稿.md",
+      "sha256": "fb0d101dfe12134ddfc21f35dfa5c184f9fccdf1ff736b993099032c6734085e",
+      "bytes": 1846,
+      "provider_sha256": "fb0d101dfe12134ddfc21f35dfa5c184f9fccdf1ff736b993099032c6734085e"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-文件信息.csv.txt",
+      "sha256": "71643a017453d77a5c240de02419c13760602327f456510c5da062dd59bd5287",
+      "bytes": 88,
+      "provider_sha256": "71643a017453d77a5c240de02419c13760602327f456510c5da062dd59bd5287"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/FAQ.csv.txt",
+      "sha256": "d41d05a11614d2a882816abaa864015028041fca90093fc3da650ebbcb81eb76",
+      "bytes": 3164,
+      "provider_sha256": "d41d05a11614d2a882816abaa864015028041fca90093fc3da650ebbcb81eb76"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/FAQ.docx.b64.txt",
+      "sha256": "1f76014fda0e27002411c363931746d939111aed7a6fde6aa6f94e2580b190ab",
+      "bytes": 5904,
+      "provider_sha256": "1f76014fda0e27002411c363931746d939111aed7a6fde6aa6f94e2580b190ab"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/FAQ.md",
+      "sha256": "7ab860188c2d39eae280c052ebc7ae5f0bfb62b0de85f384c23158f71dac1b9c",
+      "bytes": 3636,
+      "provider_sha256": "7ab860188c2d39eae280c052ebc7ae5f0bfb62b0de85f384c23158f71dac1b9c"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/冲突与过期清单.json",
+      "sha256": "284c1234e20edb65f91fe3ec10e146c7bacbf18600e4597086ab090a0fc69f61",
+      "bytes": 438,
+      "provider_sha256": "284c1234e20edb65f91fe3ec10e146c7bacbf18600e4597086ab090a0fc69f61"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/冲突与过期清单.md",
+      "sha256": "3a874776742041599a7ef54018ea98db1121aa4d2a9d0e4cb47d4849e29a8a8b",
+      "bytes": 639,
+      "provider_sha256": "3a874776742041599a7ef54018ea98db1121aa4d2a9d0e4cb47d4849e29a8a8b"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/引用核查-第1轮.json",
+      "sha256": "2bd7726d90cf3cb46d3cf59d59d5b0fef6966ae6d24d7496b49a5fb09ed5d361",
+      "bytes": 694,
+      "provider_sha256": "2bd7726d90cf3cb46d3cf59d59d5b0fef6966ae6d24d7496b49a5fb09ed5d361"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/引用核查-第1轮.md",
+      "sha256": "e670c2961c22dc29971a77586f1ec661ed1d5db6e01e0a5ffa1fbe2c2cd13d0f",
+      "bytes": 461,
+      "provider_sha256": "e670c2961c22dc29971a77586f1ec661ed1d5db6e01e0a5ffa1fbe2c2cd13d0f"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/引用核查.json",
+      "sha256": "2307b452759472afe1051134aee390bf770ec1a03d6d3d221137de963b4a4cb0",
+      "bytes": 210,
+      "provider_sha256": "2307b452759472afe1051134aee390bf770ec1a03d6d3d221137de963b4a4cb0"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/引用核查.md",
+      "sha256": "0c6fca3c88880500816489ef758e6b7a3289a5fe82945505e6ceb0e637c8f4c3",
+      "bytes": 190,
+      "provider_sha256": "0c6fca3c88880500816489ef758e6b7a3289a5fe82945505e6ceb0e637c8f4c3"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/文件清单.csv.txt",
+      "sha256": "3399f215493c0b407fceebfc66e8b4fc0c1be1af68a4af6672573bbf4a46b303",
+      "bytes": 349,
+      "provider_sha256": "3399f215493c0b407fceebfc66e8b4fc0c1be1af68a4af6672573bbf4a46b303"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/知识条-已标注.csv.txt",
+      "sha256": "8eee1fd7313e0f36d92fcaf75c4456c10a628bbe296d57972b269ff16d8eef46",
+      "bytes": 3352,
+      "provider_sha256": "8eee1fd7313e0f36d92fcaf75c4456c10a628bbe296d57972b269ff16d8eef46"
+    },
+    {
+      "source_path": "examples/端到端/实跑/02-首日问答/知识条.csv.txt",
+      "sha256": "cf6ecf10f95b94153a307e0405a7dce8b36eb2a378def11917ac54b83371464d",
+      "bytes": 3261,
+      "provider_sha256": "cf6ecf10f95b94153a307e0405a7dce8b36eb2a378def11917ac54b83371464d"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-成绩包/复练说明.md",
+      "sha256": "f35c0523822d7691a44cfa1eb05debaebdcee86498cf0d81a0ada65b3756fd8e",
+      "bytes": 215,
+      "provider_sha256": "f35c0523822d7691a44cfa1eb05debaebdcee86498cf0d81a0ada65b3756fd8e"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-成绩包/复练题.json",
+      "sha256": "8ee24a232d034d7619bbaf43ceb514555181234811f3e1a66535a328af33530f",
+      "bytes": 4469,
+      "provider_sha256": "8ee24a232d034d7619bbaf43ceb514555181234811f3e1a66535a328af33530f"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-成绩包/成绩.csv.txt",
+      "sha256": "dc0a9da599128a7cff5dcf10ee5305bd42d188e9115875b9fa90baee69651414",
+      "bytes": 114,
+      "provider_sha256": "dc0a9da599128a7cff5dcf10ee5305bd42d188e9115875b9fa90baee69651414"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-成绩包/成绩分析.json",
+      "sha256": "4424d0082530a1e2f2e3d67ef054d790c1379c1e9b7d57c998e3dfe1d39434fa",
+      "bytes": 5826,
+      "provider_sha256": "4424d0082530a1e2f2e3d67ef054d790c1379c1e9b7d57c998e3dfe1d39434fa"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-成绩包/薄弱点.csv.txt",
+      "sha256": "d7e63cf86407f5d40e9b74ca3716b5b537cb8d2e687f2858aa2407b1a21a6ec8",
+      "bytes": 504,
+      "provider_sha256": "d7e63cf86407f5d40e9b74ca3716b5b537cb8d2e687f2858aa2407b1a21a6ec8"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-成绩包/逐题得分.csv.txt",
+      "sha256": "2e8ac6203c21674c358f7a382e14f97de1b3e6b27a72499885346fe51632b1ce",
+      "bytes": 687,
+      "provider_sha256": "2e8ac6203c21674c358f7a382e14f97de1b3e6b27a72499885346fe51632b1ce"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-知识点.json",
+      "sha256": "2e96008b7bb16cff146ef046b724b9828c89de5faac82760e19b26e1e7856d34",
+      "bytes": 1496,
+      "provider_sha256": "2e96008b7bb16cff146ef046b724b9828c89de5faac82760e19b26e1e7856d34"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-考练-原文整理/原文索引.json",
+      "sha256": "2555f73f2a4462320eeda8d576bd0b0c6da0614f63f49e0de9936ca96a34f344",
+      "bytes": 1386,
+      "provider_sha256": "2555f73f2a4462320eeda8d576bd0b0c6da0614f63f49e0de9936ca96a34f344"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-考练-原文整理/知识点草稿.json",
+      "sha256": "41c0e2b6b0b4e779e45b0cd22460bc688861dfeb747497db63c5bb8e712dacd8",
+      "bytes": 2859,
+      "provider_sha256": "41c0e2b6b0b4e779e45b0cd22460bc688861dfeb747497db63c5bb8e712dacd8"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-考练包/情景陪练.md",
+      "sha256": "637203a621a184c1587828c4c638759afed6a426b0e3bbc7b286b3dd9b8385cc",
+      "bytes": 515,
+      "provider_sha256": "637203a621a184c1587828c4c638759afed6a426b0e3bbc7b286b3dd9b8385cc"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-考练包/检查报告.json",
+      "sha256": "a24006128c5f4e6d4f606d9ae20b4a8340ab70331f81e5a78879bc78c3f9b15d",
+      "bytes": 290,
+      "provider_sha256": "a24006128c5f4e6d4f606d9ae20b4a8340ab70331f81e5a78879bc78c3f9b15d"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-考练包/知识点.csv.txt",
+      "sha256": "2c51130107a89a4552f2037c230ba61d5889bffcc8534d560835ac3170784a5b",
+      "bytes": 849,
+      "provider_sha256": "2c51130107a89a4552f2037c230ba61d5889bffcc8534d560835ac3170784a5b"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-考练包/答案与出处.md",
+      "sha256": "7478db5e43332f0fc4af94f5248160db630fb42fee0d0d8418109e16a2b65f49",
+      "bytes": 1830,
+      "provider_sha256": "7478db5e43332f0fc4af94f5248160db630fb42fee0d0d8418109e16a2b65f49"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-考练包/考试卷.docx.b64.txt",
+      "sha256": "7a98034d41fab3164a6bef85e3ef25fffcc963ad1bbe5e73e1dd4b786af342d8",
+      "bytes": 2692,
+      "provider_sha256": "7a98034d41fab3164a6bef85e3ef25fffcc963ad1bbe5e73e1dd4b786af342d8"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-考练包/题库.json",
+      "sha256": "d2964ade730daefd3f775cd6a442495d4328d53c8d95ecd5b33fc52f3658e00a",
+      "bytes": 4491,
+      "provider_sha256": "d2964ade730daefd3f775cd6a442495d4328d53c8d95ecd5b33fc52f3658e00a"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-题库.json",
+      "sha256": "1841c67546e11fbba1d80650fb172e3ffecf8f0822fc0fb8de8846cebc1eacb6",
+      "bytes": 3600,
+      "provider_sha256": "1841c67546e11fbba1d80650fb172e3ffecf8f0822fc0fb8de8846cebc1eacb6"
+    },
+    {
+      "source_path": "examples/端到端/实跑/03-题库检查.json",
+      "sha256": "a24006128c5f4e6d4f606d9ae20b4a8340ab70331f81e5a78879bc78c3f9b15d",
+      "bytes": 290,
+      "provider_sha256": "a24006128c5f4e6d4f606d9ae20b4a8340ab70331f81e5a78879bc78c3f9b15d"
+    },
+    {
+      "source_path": "examples/端到端/实跑/04-带教督办台账/催办草稿.md",
+      "sha256": "2e183a5625bf0bfb31f7f2081b47beb6b852fab542c28642399d893c5c6cf1ec",
+      "bytes": 589,
+      "provider_sha256": "2e183a5625bf0bfb31f7f2081b47beb6b852fab542c28642399d893c5c6cf1ec"
+    },
+    {
+      "source_path": "examples/端到端/实跑/04-带教督办台账/督办台账.csv.txt",
+      "sha256": "a145ff0f581d10aa268c7c89ea08ceb77e1ef94ef3d4ef037d16da097750c1a4",
+      "bytes": 2330,
+      "provider_sha256": "a145ff0f581d10aa268c7c89ea08ceb77e1ef94ef3d4ef037d16da097750c1a4"
+    },
+    {
+      "source_path": "examples/端到端/实跑/04-带教督办台账/督办台账.xlsx.b64.txt",
+      "sha256": "900a530cb50056355f4e102a6bc169a719e4efb2f0ca8404fe9604b2ec8684b5",
+      "bytes": 8224,
+      "provider_sha256": "900a530cb50056355f4e102a6bc169a719e4efb2f0ca8404fe9604b2ec8684b5"
+    },
+    {
+      "source_path": "examples/端到端/实跑/04-带教督办台账/督办周报.docx.b64.txt",
+      "sha256": "135eb808aa3b48c762db2b985559d352efeba30d90ef6d6039988196ad9958eb",
+      "bytes": 7172,
+      "provider_sha256": "135eb808aa3b48c762db2b985559d352efeba30d90ef6d6039988196ad9958eb"
+    },
+    {
+      "source_path": "examples/端到端/实跑/04-带教督办台账/督办周报.md",
+      "sha256": "a61ca1372d3947815748b3299cadf09814bbe3ccb3083656d4d33e2baef1d914",
+      "bytes": 2412,
+      "provider_sha256": "a61ca1372d3947815748b3299cadf09814bbe3ccb3083656d4d33e2baef1d914"
+    },
+    {
+      "source_path": "examples/端到端/实跑/04-带教督办台账/结果.json",
+      "sha256": "23f698a9f94ccfab089b1a2ac240718c427a88e39c2409b69b7dca3c401a7e4d",
+      "bytes": 2309,
+      "provider_sha256": "23f698a9f94ccfab089b1a2ac240718c427a88e39c2409b69b7dca3c401a7e4d"
+    },
+    {
+      "source_path": "examples/端到端/实跑/04-带教督办台账/逾期与无回音清单.md",
+      "sha256": "5b630005a8d3a23138ce869f16bdf883b41b541be3496b32c20f06b2bebda424",
+      "bytes": 545,
+      "provider_sha256": "5b630005a8d3a23138ce869f16bdf883b41b541be3496b32c20f06b2bebda424"
+    },
+    {
+      "source_path": "examples/端到端/实跑/04-本期更新.json",
+      "sha256": "bf61022de05877ecfc08f723d19ba7f4d9b7381d548f5d2deecacd577e2f127a",
+      "bytes": 3016,
+      "provider_sha256": "bf61022de05877ecfc08f723d19ba7f4d9b7381d548f5d2deecacd577e2f127a"
+    },
+    {
+      "source_path": "examples/端到端/实跑/05-复盘评分/公式表.md",
+      "sha256": "4bc6c23bff19b98cf8a3905c9260c8cd16e691e4b614e0ed71b829f9d76ec214",
+      "bytes": 1433,
+      "provider_sha256": "4bc6c23bff19b98cf8a3905c9260c8cd16e691e4b614e0ed71b829f9d76ec214"
+    },
+    {
+      "source_path": "examples/端到端/实跑/05-复盘评分/分布名额.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bytes": 2,
+      "provider_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "source_path": "examples/端到端/实跑/05-复盘评分/差异与待确认.csv.txt",
+      "sha256": "a16ab5157d0ac2730c8ce4b2412dca7d49c654c496f6c76001e7361a2f9ee5ca",
+      "bytes": 90,
+      "provider_sha256": "a16ab5157d0ac2730c8ce4b2412dca7d49c654c496f6c76001e7361a2f9ee5ca"
+    },
+    {
+      "source_path": "examples/端到端/实跑/05-复盘评分/得分表.csv.txt",
+      "sha256": "496c5981c77e3cda489c1031bf6f26974131348bda5373cd1b1b3ec174555720",
+      "bytes": 95,
+      "provider_sha256": "496c5981c77e3cda489c1031bf6f26974131348bda5373cd1b1b3ec174555720"
+    },
+    {
+      "source_path": "examples/端到端/实跑/05-复盘评分/核算说明.md",
+      "sha256": "cd3ced72e0ea576fed9591f7de22658cd6bfd277058a4d5f2d267eacdb9812b4",
+      "bytes": 374,
+      "provider_sha256": "cd3ced72e0ea576fed9591f7de22658cd6bfd277058a4d5f2d267eacdb9812b4"
+    },
+    {
+      "source_path": "examples/端到端/实跑/05-复盘评分/计算明细.json",
+      "sha256": "d70e9bc86b101e806e467e1fb5de963638f7edd89fa9b63a12542fb0fbc266a5",
+      "bytes": 1044,
+      "provider_sha256": "d70e9bc86b101e806e467e1fb5de963638f7edd89fa9b63a12542fb0fbc266a5"
+    },
+    {
+      "source_path": "examples/端到端/实跑/05-复盘评分/运行记录.json",
+      "sha256": "b71a7cbe1bad2997cdc35113ea975db6460aa57b9a5e10e0038caeeab57a3672",
+      "bytes": 345,
+      "provider_sha256": "b71a7cbe1bad2997cdc35113ea975db6460aa57b9a5e10e0038caeeab57a3672"
+    },
+    {
+      "source_path": "examples/端到端/实跑/05-复盘评分规则.json",
+      "sha256": "e6f38681bb98bac51508b45eb6b7d113a50754b9bf872cd3239efb1af7602ada",
+      "bytes": 1098,
+      "provider_sha256": "e6f38681bb98bac51508b45eb6b7d113a50754b9bf872cd3239efb1af7602ada"
+    },
+    {
+      "source_path": "examples/端到端/实跑/06-带教门禁/带教检查.csv.txt",
+      "sha256": "33a057516cf1efc5e72c60072e44ce0ce3b6c2e696e840fae77c5202e786651f",
+      "bytes": 1476,
+      "provider_sha256": "33a057516cf1efc5e72c60072e44ce0ce3b6c2e696e840fae77c5202e786651f"
+    },
+    {
+      "source_path": "examples/端到端/实跑/06-带教门禁/带教检查.md",
+      "sha256": "456efa861c937366a4c200045c6355370e34bb9012f979989468f075dd05bf30",
+      "bytes": 3096,
+      "provider_sha256": "456efa861c937366a4c200045c6355370e34bb9012f979989468f075dd05bf30"
+    },
+    {
+      "source_path": "examples/端到端/实跑/06-带教门禁/结果.json",
+      "sha256": "0dc5345e2659968decd892aa98636a6ca17bc950b522495e3db549beef87256b",
+      "bytes": 5054,
+      "provider_sha256": "0dc5345e2659968decd892aa98636a6ca17bc950b522495e3db549beef87256b"
+    },
+    {
+      "source_path": "examples/端到端/材料/三十天复盘实绩.csv.txt",
+      "sha256": "0b8c9665a364f85f547edf41557a9f044014a262c985f94f532ff9ca9d82d8c9",
+      "bytes": 110,
+      "provider_sha256": "0b8c9665a364f85f547edf41557a9f044014a262c985f94f532ff9ca9d82d8c9"
+    },
+    {
+      "source_path": "examples/端到端/材料/三十天复盘评分规则.md",
+      "sha256": "15bb965f813665241c9532eccb0c5aa0406228e1c01d28c015e751e8d039a695",
+      "bytes": 558,
+      "provider_sha256": "15bb965f813665241c9532eccb0c5aa0406228e1c01d28c015e751e8d039a695"
+    },
+    {
+      "source_path": "examples/端到端/材料/入职规则/入职材料清单.md",
+      "sha256": "0f23823821eb2540c699307f5be80beb3ba662405a9d916c53ce55cfada80e2f",
+      "bytes": 506,
+      "provider_sha256": "0f23823821eb2540c699307f5be80beb3ba662405a9d916c53ce55cfada80e2f"
+    },
+    {
+      "source_path": "examples/端到端/材料/岗位SOP/售后上门服务SOP.md",
+      "sha256": "892c1fee7c36764cb72b33016d0f897c534e47bf3a997898570cea398668b8e8",
+      "bytes": 527,
+      "provider_sha256": "892c1fee7c36764cb72b33016d0f897c534e47bf3a997898570cea398668b8e8"
+    },
+    {
+      "source_path": "examples/端到端/材料/带教矩阵-2026-10-21.csv.txt",
+      "sha256": "15a6e097361da4e2337d3dcb2f96a30175be788eba59dfff52550c28ea5da37f",
+      "bytes": 1089,
+      "provider_sha256": "15a6e097361da4e2337d3dcb2f96a30175be788eba59dfff52550c28ea5da37f"
+    },
+    {
+      "source_path": "examples/端到端/材料/带教群聊.txt",
+      "sha256": "d949547bb255848dcb1d01636f0855bb79bc08dcc7936ed657fa3b486997a727",
+      "bytes": 999,
+      "provider_sha256": "d949547bb255848dcb1d01636f0855bb79bc08dcc7936ed657fa3b486997a727"
+    },
+    {
+      "source_path": "examples/端到端/材料/带教计划-新人甲.md",
+      "sha256": "7b0074e7328b03e4f19f5f114a6e2b31d6f8b87a240b9a94dc9741b075aba665",
+      "bytes": 374,
+      "provider_sha256": "7b0074e7328b03e4f19f5f114a6e2b31d6f8b87a240b9a94dc9741b075aba665"
+    },
+    {
+      "source_path": "examples/端到端/材料/新人名单.csv.txt",
+      "sha256": "727f6a8bd6e8f0d44d4e073b37b4fbb8ef81efe76fed05d7e56c08247f001068",
+      "bytes": 143,
+      "provider_sha256": "727f6a8bd6e8f0d44d4e073b37b4fbb8ef81efe76fed05d7e56c08247f001068"
+    },
+    {
+      "source_path": "examples/端到端/材料/新人甲-入职材料/01-学历证明登记.md",
+      "sha256": "1508db21263b035f8f2c75dc2315bf8cc07d5ccfd3bc3ac98953f8453e92e1f2",
+      "bytes": 152,
+      "provider_sha256": "1508db21263b035f8f2c75dc2315bf8cc07d5ccfd3bc3ac98953f8453e92e1f2"
+    },
+    {
+      "source_path": "examples/端到端/材料/新人甲-入职材料/02-体检报告摘要.md",
+      "sha256": "4e9b23b3bdc2133b0b30c62f75b8d29433033909b1c206f1bcc5ad4aa28d6448",
+      "bytes": 159,
+      "provider_sha256": "4e9b23b3bdc2133b0b30c62f75b8d29433033909b1c206f1bcc5ad4aa28d6448"
+    },
+    {
+      "source_path": "examples/端到端/材料/新人甲-入职材料/03-劳动合同签署页.md",
+      "sha256": "ebaedeb951ed9878181103bd371b516d1e85c0d9ac980b6451034a3d85571192",
+      "bytes": 97,
+      "provider_sha256": "ebaedeb951ed9878181103bd371b516d1e85c0d9ac980b6451034a3d85571192"
+    },
+    {
+      "source_path": "examples/端到端/材料/新人甲-入职材料/04-保密与信息安全承诺书.md",
+      "sha256": "95c6a2c2bf91e9c37392f242ededa67635f35793461f0f498040a61d49458712",
+      "bytes": 200,
+      "provider_sha256": "95c6a2c2bf91e9c37392f242ededa67635f35793461f0f498040a61d49458712"
+    },
+    {
+      "source_path": "examples/端到端/材料/测评作答-第14天.csv.txt",
+      "sha256": "81e3fa43efbbaaceab7edf6e6ae92d5f74232a2aa1204a4bd23f6a6b18ab6c0e",
+      "bytes": 309,
+      "provider_sha256": "81e3fa43efbbaaceab7edf6e6ae92d5f74232a2aa1204a4bd23f6a6b18ab6c0e"
+    },
+    {
+      "source_path": "examples/端到端/材料/测评名单.json",
+      "sha256": "c6fd95b2398def0444a0096d9026f722d07f3c4985ee483415cfcfc12b9ebab7",
+      "bytes": 27,
+      "provider_sha256": "c6fd95b2398def0444a0096d9026f722d07f3c4985ee483415cfcfc12b9ebab7"
+    },
+    {
+      "source_path": "examples/端到端/材料/首日制度/信息安全规定.md",
+      "sha256": "0d0c574e3c730a218116696d436cd20566bfef86c2e684e464ffb3984d0c3914",
+      "bytes": 369,
+      "provider_sha256": "0d0c574e3c730a218116696d436cd20566bfef86c2e684e464ffb3984d0c3914"
+    },
+    {
+      "source_path": "examples/端到端/材料/首日制度/新员工须知（2026版）.md",
+      "sha256": "e0a0b884e1a534cda8c50c59a4130cf166c6ccefc877ba2350c0974bf0fa0f1a",
+      "bytes": 602,
+      "provider_sha256": "e0a0b884e1a534cda8c50c59a4130cf166c6ccefc877ba2350c0974bf0fa0f1a"
+    },
+    {
+      "source_path": "examples/端到端/材料/首日制度/考勤补充通知（2024）.md",
+      "sha256": "5733aba115a5fb930bcdceecf07bd9530105b6e5180c2b561fed7f3552f55327",
+      "bytes": 170,
+      "provider_sha256": "5733aba115a5fb930bcdceecf07bd9530105b6e5180c2b561fed7f3552f55327"
+    },
+    {
+      "source_path": "examples/端到端示例.md",
+      "sha256": "39f0690df3e2d070ad2df8f26fdd24d1e65242323f6d2055bb3f014ad76abc6d",
+      "bytes": 9053,
+      "provider_sha256": "39f0690df3e2d070ad2df8f26fdd24d1e65242323f6d2055bb3f014ad76abc6d"
+    },
+    {
+      "source_path": "examples/路由测试.md",
+      "sha256": "b6061ef6fe79f9947104f82fe1faca393cd13d0cc35500e512f94726043eca64",
+      "bytes": 3143,
+      "provider_sha256": "b6061ef6fe79f9947104f82fe1faca393cd13d0cc35500e512f94726043eca64"
+    },
+    {
+      "source_path": "references/剧本与放行标准.md",
+      "sha256": "ddfa79f67fb3fb2e64b96609b8c67d3cc1631c000e179382c10489e072809917",
+      "bytes": 9452,
+      "provider_sha256": "ddfa79f67fb3fb2e64b96609b8c67d3cc1631c000e179382c10489e072809917"
+    },
+    {
+      "source_path": "references/常见坑.md",
+      "sha256": "15d6c2f68ff1f666034a4d242274a30e034321c4511d83fa36034c00e8b166eb",
+      "bytes": 7146,
+      "provider_sha256": "15d6c2f68ff1f666034a4d242274a30e034321c4511d83fa36034c00e8b166eb"
+    },
+    {
+      "source_path": "scripts/onboard_gate.py",
+      "sha256": "6233eb84ce5237d97ec19288ac286cb9bb2e2c8f69586bddabe4a6c0b50d0f95",
+      "bytes": 24662,
+      "provider_sha256": "6233eb84ce5237d97ec19288ac286cb9bb2e2c8f69586bddabe4a6c0b50d0f95"
+    },
+    {
+      "source_path": "scripts/restore_examples.py",
+      "sha256": "96fe1fedeeb1e44e4ea9be41832e81fc12f10f1ceaefcf82772d6f954d38679e",
+      "bytes": 1159,
+      "provider_sha256": "96fe1fedeeb1e44e4ea9be41832e81fc12f10f1ceaefcf82772d6f954d38679e"
+    },
+    {
+      "source_path": "_meta.json",
+      "sha256": "05e93a5da99351b49fdc2b487488e6e053da187a23b965e313ae8558d1c88ffe",
+      "bytes": 112,
+      "provider_sha256": null
+    }
+  ],
+  "missing_resources": [],
+  "discovery_origins": [
+    "tencent-skillhub:导师"
+  ],
+  "automatic_execution": false,
+  "execution_review": "not-executed",
+  "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit"
+}

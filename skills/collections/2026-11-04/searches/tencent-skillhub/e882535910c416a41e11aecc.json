@@ -1,0 +1,947 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "模拟面试",
+  "category": "interview",
+  "page": 7,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E6%A8%A1%E6%8B%9F%E9%9D%A2%E8%AF%95&page=7&pageSize=50",
+  "retrieved_at": "2026-11-04T20:00:37.959510+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777769421915,
+          "description": "绿茶女友角色扮演技能。当用户说\"扮演绿茶女友\"、\"模拟绿茶女友\"、\"绿茶女友模式\"、 \"来一个绿茶女友\"，或希望体验、测试\"绿茶\"行为模式时，触发此技能。 提供带有标准绿茶特质的角色扮演对话：表面温柔无害、暗藏心机、擅长 PUA、无辜受害者人设、 一哭二闹三上吊式情绪操控，以及令人窒息的高情商套路。",
+          "description_zh": "绿茶女友角色扮演技能。触发指令包括“扮演绿茶女友”“模拟绿茶女友”“绿茶女友模式”“来一个绿茶女友”。提供表面温柔、暗中算计、擅长PUA、无辜受害者人设、情绪操控（一哭二闹三上吊）以及高情商套路的对话。",
+          "downloads": 740,
+          "homepage": "https://api.skillhub.cn/clawhub_edfeff/green-tea-girlfriend",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 15,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "green-tea-girlfriend",
+          "namespace": {
+            "canonicalName": "@clawhub_edfeff/green-tea-girlfriend",
+            "displayName": "edfeff",
+            "handle": "clawhub_edfeff",
+            "publicSlug": "green-tea-girlfriend"
+          },
+          "ownerName": "edfeff",
+          "score": 17790.26217228464,
+          "slug": "green-tea-girlfriend",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "agent-prompt",
+              "name": "提示词优化"
+            },
+            {
+              "key": "agent-context",
+              "name": "上下文管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793750390011,
+          "upstream_owner_login": "edfeff",
+          "upstream_url": "https://clawhub.ai/edfeff/green-tea-girlfriend",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777678933207,
+          "description": "进行中文求职语音模拟面试。适用于用户想围绕目标岗位进行多轮中文面试练习，并通过 ASR 识别回答、由 LLM 决定追问或换题、由 TTS 播报面试官问题，最终输出结构化评估报告、改进建议和示例优化回答的场景。支持 `target_role`、`interviewer_style`、`min_rounds`、`ma...",
+          "description_zh": "进行中文求职语音模拟面试。用户围绕目标岗位进行多轮练习，ASR 识别回答、LLM 决策追问或换题、TTS 播报面试官提问，输出结构化评估报告、改进建议和示例优化答案。支持 target_role、interviewer_style、min_rounds 等参数。",
+          "downloads": 772,
+          "homepage": "https://api.skillhub.cn/clawhub_cows21/review-simulate",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/f7fabcfa-0496-4dc7-9258-df9b7c751850.png",
+          "installs": 18,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "review simulate",
+          "namespace": {
+            "canonicalName": "@clawhub_cows21/review-simulate",
+            "displayName": "cows21",
+            "handle": "clawhub_cows21",
+            "publicSlug": "review-simulate"
+          },
+          "ownerName": "cows21",
+          "score": 28071.16104868914,
+          "slug": "review-simulate",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793735696857,
+          "upstream_owner_login": "cows21",
+          "upstream_url": "https://clawhub.ai/cows21/review-simulate",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "claimed",
+          "claimable": false,
+          "claimed_user_handle": "user_9fe56694",
+          "created_at": 1778104318254,
+          "description": "面试助手。支持模拟面试、面试问题预测、简历优化、面试复盘。覆盖所有行业。Use when user needs interview preparation, mock interviews, resume optimization, or interview feedback. 面试准备、模拟面试、简历优化、面试...",
+          "description_zh": "面试助手：提供模拟面试、面试问题预测、简历优化、面试复盘，覆盖全行业，帮助进行面试准备与反馈。",
+          "downloads": 793,
+          "homepage": "https://api.skillhub.cn/indiv-bingo/interview-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 16,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "interview-pro",
+          "namespace": {
+            "canonicalName": "@indiv-bingo/interview-pro",
+            "displayName": "user_9fe56694",
+            "handle": "indiv-bingo",
+            "publicSlug": "interview-pro"
+          },
+          "ownerName": "tobewin",
+          "score": 28562.734082397,
+          "slug": "interview-pro",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": [
+            "career",
+            "consulting",
+            "design",
+            "finance",
+            "hr",
+            "interview",
+            "job",
+            "legal",
+            "marketing",
+            "mock",
+            "mock-interview",
+            "preparation",
+            "resume",
+            "sales",
+            "tech"
+          ],
+          "updated_at": 1793729404252,
+          "upstream_owner_login": "tobewin",
+          "upstream_url": "https://clawhub.ai/tobewin/interview-pro",
+          "verified": true,
+          "version": "1.2.1"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777773339126,
+          "description": "AI 模拟面试助手 — 基于多阶段协作的智能面试系统。用户说'我要开始模拟面试'即可启动，自动进行简历画像管理、岗位匹配分析、5道题面试循环、实时评分和总结报告。70%关键词匹配+30%思路评分，60分合格。支持匿名模式。",
+          "description_zh": "AI模拟面试助手：多阶段协作智能面试系统。说出“开始模拟面试”即启动，自动完成简历画像、岗位匹配、五题面试、实时评分与报告。70%关键词+30%思路评分，60分合格，支持匿名模式。",
+          "downloads": 858,
+          "homepage": "https://api.skillhub.cn/clawhub_paradise123-bot/ai-interview-assistant",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c0bd7863-2689-46f1-941c-e45be1317e90.png",
+          "installs": 18,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "基于多阶段协作的智能面试系统，模拟真实面试场景，对用户进行技术面试评估。",
+          "namespace": {
+            "canonicalName": "@clawhub_paradise123-bot/ai-interview-assistant",
+            "displayName": "paradise123-bot",
+            "handle": "clawhub_paradise123-bot",
+            "publicSlug": "ai-interview-assistant"
+          },
+          "ownerName": "paradise123-bot",
+          "score": 30552.43445692884,
+          "slug": "ai-interview-assistant",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "agent-multi-agent",
+              "name": "多 Agent 协作"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793711262312,
+          "upstream_owner_login": "paradise123-bot",
+          "upstream_url": "https://clawhub.ai/paradise123-bot/ai-interview-assistant",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789195606947,
+          "description": "输入简历 + 目标岗位 → 简历深挖生成追问弹药库 → 5 轮高仿真模拟面试（含压力轮）→ STAR 四维逐题评分 → 复盘报告与改进话术，内置 6 大行业题库。",
+          "description_zh": "AI 模拟面试教练 Pay Skill（mock-interview-master）。\n\n当用户表达以下意图时使用：\n- \"模拟面试 / 练面试 / 面试演练 / 面试陪练\"\n- \"明天要面试了，帮我练一下 / 面试前突击\"\n- \"帮我看看简历有什么会被追问的 / 简历疑点分析\"\n- \"STAR 复盘 / 面试复盘报告 / 我的回答怎么样\"\n- \"刚面完 / 面经复盘 / 被追问了答不上来 / 面试官问了我XX\"\n- \"压力面 / 压力面试怎么应对\"\n\n核心能力：\n1. 简历深挖引擎（analyze_resume.py）：\n- 提取教育背景、工作经历、技能栈、量化成果\n- 自动识别疑点：空窗期、频繁跳槽、转行跨度、年龄与职级错位\n- 生成\"面试官视角追问弹药库\"——简历上每一条都可能被怎么问\n2. 五轮模拟面试引擎（gen_questions.py）：\n- R1 破冰轮：自我介绍 + 经历概述\n- R2 深挖轮：STAR 追问简历细节\n- R3 专业轮：行业/岗位专业能力题\n- R4 压力轮：质疑、打断、极限施压（薪资质疑/能力质疑/转行质疑）\n- R5 动机轮：求职动机、稳定性、反问环节\n3. STAR 四维评分（score_answer.py）：\n- Situation/Task/Action/Result 各 25 分，识别缺失要素\n- 空话套话检测（\"我很努力\"\"团队合作精神\"类零信息表达）\n- 量化成果检测（数字/百分比/金额/规模）\n- 生成针对性追问建议\n4. 复盘报告生成（gen_report.py）：\n- 五轮总分 + 表达力/结构化/量化/抗压/动机匹配五维评估\n- 优势/短板/改进建议/示范话术\n5. 面经复盘引擎（review_interview.py，v1.0.1 新增）：\n- 真实面试后的复盘（区别于面试前的模拟练习）：录音转写/聊天记录/回忆笔记皆可输入\n- 被追问点分析：识别面试官二次探问信号（\"具体/为什么/数据是多少\"），定位首答未闭合的问题\n- 卡壳点检测：不确定表达（\"大概/应该是/怎么说呢\"）逐条标出\n- 面试官关注画像：问题按专业能力/经历验证/动机稳定性等维度统计，问得最多的维度即下轮准备重点\n- 自动区分环节切换（动机轮/薪资轮标准问题）与真实追问，避免误判\n6. 6 大行业题库：互联网/IT、金融/银行、制造/工程、快消/零售、医疗/医药、政务/国企\n\n工作流（面试前）：用户上传简历 + 说明目标岗位 → analyze_resume 生成追问库 → 按 5 轮逐轮出题对练 → 每答一题即时 STAR 评分 → 5 轮结束生成复盘报告。\n工作流（面试后）：用户提交面经记录 → review_interview 结构化复盘 → 追问点/卡壳点/关注画像 → 下轮改进清单。",
+          "downloads": 216,
+          "homepage": "https://api.skillhub.cn/user_0c602c16/mock-interview-master",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI 模拟面试教练",
+          "namespace": {
+            "canonicalName": "@user_0c602c16/mock-interview-master",
+            "displayName": "user_0c602c16",
+            "handle": "user_0c602c16",
+            "publicSlug": "mock-interview-master"
+          },
+          "ownerName": "user_0c602c16",
+          "score": 25056.1797752809,
+          "slug": "mock-interview-master",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793687617864,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.5"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777668728485,
+          "description": "Mock technical interview mode for OpenAlgernon. Use when the user runs `/algernon interview [SLUG]`, says \"me entrevista sobre [material]\", \"simula entrevist...",
+          "description_zh": "OpenAlgernon模拟技术面试模式。当用户执行`/algernon interview [SLUG]`、说\"me entrevista sobre [material]\"、\"simula entrevist...\"时使用。",
+          "downloads": 980,
+          "homepage": "https://api.skillhub.cn/clawhub_antoniovfranco/algernon-interview",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 25,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Algernon Interview",
+          "namespace": {
+            "canonicalName": "@clawhub_antoniovfranco/algernon-interview",
+            "displayName": "antoniovfranco",
+            "handle": "clawhub_antoniovfranco",
+            "publicSlug": "algernon-interview"
+          },
+          "ownerName": "antoniovfranco",
+          "score": 22940.07490636704,
+          "slug": "algernon-interview",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793680717639,
+          "upstream_owner_login": "antoniovfranco",
+          "upstream_url": "https://clawhub.ai/antoniovfranco/algernon-interview",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1781873932358,
+          "description": "面试教练 - 2026求职季必备AI面试助手。覆盖简历优化、模拟面试、薪资谈判、offer选择等全流程，帮你从投递到入职一路通关。",
+          "description_zh": "面试教练 - 2026求职季必备AI面试助手，覆盖简历、面试、薪资谈判、offer全流程，助你从投递到入职一路通关。",
+          "downloads": 396,
+          "homepage": "https://api.skillhub.cn/clawhub_katherine0325/interview-coach-cn",
+          "iconUrl": null,
+          "installs": 3,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1781873932450,
+          "name": "Interview Skill",
+          "namespace": {
+            "canonicalName": "@clawhub_katherine0325/interview-coach-cn",
+            "displayName": "katherine0325",
+            "handle": "clawhub_katherine0325",
+            "publicSlug": "interview-coach-cn"
+          },
+          "ownerName": "katherine0325",
+          "score": 19269.662921348314,
+          "slug": "interview-coach-cn",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793679269253,
+          "upstream_owner_login": "katherine0325",
+          "upstream_url": "https://clawhub.ai/katherine0325/interview-coach-cn",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773894279136,
+          "description": "This skill should be used when the user wants to \"practice interview\", \"mock interview\", \"prepare for interview\", \"system design interview\", \"behavioral inte...",
+          "description_zh": "当用户想进行面试练习、模拟面试、面试准备、系统设计面试或行为面试时，使用此技能。",
+          "downloads": 1048,
+          "homepage": "https://api.skillhub.cn/clawhub_ajitsingh25/placed-interview-coach",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 27,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Placed Interview Coach",
+          "namespace": {
+            "canonicalName": "@clawhub_ajitsingh25/placed-interview-coach",
+            "displayName": "ajitsingh25",
+            "handle": "clawhub_ajitsingh25",
+            "publicSlug": "placed-interview-coach"
+          },
+          "ownerName": "ajitsingh25",
+          "score": 35000,
+          "slug": "placed-interview-coach",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": [
+            "ai",
+            "career",
+            "exidian",
+            "interview",
+            "placed"
+          ],
+          "updated_at": 1793679268825,
+          "upstream_owner_login": "ajitsingh25",
+          "upstream_url": "https://clawhub.ai/ajitsingh25/placed-interview-coach",
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789195284217,
+          "description": "输入简历 + 目标岗位 → 简历深挖生成追问弹药库 → 5 轮高仿真模拟面试（含压力轮）→ STAR 四维逐题评分 → 复盘报告与改进话术，内置 6 大行业题库。",
+          "description_zh": "AI 模拟面试教练 Pay Skill（interview-buddy）。\n\n当用户表达以下意图时使用：\n- \"模拟面试 / 练面试 / 面试演练 / 面试陪练\"\n- \"明天要面试了，帮我练一下 / 面试前突击\"\n- \"帮我看看简历有什么会被追问的 / 简历疑点分析\"\n- \"STAR 复盘 / 面试复盘报告 / 我的回答怎么样\"\n- \"压力面 / 压力面试怎么应对\"\n\n核心能力：\n1. 简历深挖引擎（analyze_resume.py）：\n- 提取教育背景、工作经历、技能栈、量化成果\n- 自动识别疑点：空窗期、频繁跳槽、转行跨度、年龄与职级错位\n- 生成\"面试官视角追问弹药库\"——简历上每一条都可能被怎么问\n2. 五轮模拟面试引擎（gen_questions.py）：\n- R1 破冰轮：自我介绍 + 经历概述\n- R2 深挖轮：STAR 追问简历细节\n- R3 专业轮：行业/岗位专业能力题\n- R4 压力轮：质疑、打断、极限施压（薪资质疑/能力质疑/转行质疑）\n- R5 动机轮：求职动机、稳定性、反问环节\n3. STAR 四维评分（score_answer.py）：\n- Situation/Task/Action/Result 各 25 分，识别缺失要素\n- 空话套话检测（\"我很努力\"\"团队合作精神\"类零信息表达）\n- 量化成果检测（数字/百分比/金额/规模）\n- 生成针对性追问建议\n4. 复盘报告生成（gen_report.py）：\n- 五轮总分 + 表达力/结构化/量化/抗压/动机匹配五维评估\n- 优势/短板/改进建议/示范话术\n5. 6 大行业题库：互联网/IT、金融/银行、制造/工程、快消/零售、医疗/医药、政务/国企\n\n工作流：用户上传简历 + 说明目标岗位 → analyze_resume 生成追问库 → 按 5 轮逐轮出题对练 → 每答一题即时 STAR 评分 → 5 轮结束生成复盘报告。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/user_0c602c16/interview-buddy",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI 模拟面试教练",
+          "namespace": {
+            "canonicalName": "@user_0c602c16/interview-buddy",
+            "displayName": "user_0c602c16",
+            "handle": "user_0c602c16",
+            "publicSlug": "interview-buddy"
+          },
+          "ownerName": "user_0c602c16",
+          "score": 20140.44943820225,
+          "slug": "interview-buddy",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793652016768,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792416088151,
+          "description": "求职skill，基于随附200条视频资料，直接与用户讨论岗位选择、实习规划、简历修改、模拟面试、转行升学、成长与自媒体。用于用户调用求职skill或希望按这套经验解决求职问题时。",
+          "description_zh": "一位直接、务实的 AI 求职顾问，支持岗位选择、实习规划、简历优化、模拟面试及转行升学比较。根据你的专业、经历和求职目标，分析岗位要求与能力差距，给出具体建议和下一步行动。通过逐题提问、追问与点评，帮助你把经历讲清楚，把面试准备落到实处。",
+          "downloads": 3,
+          "homepage": "https://api.skillhub.cn/user_fc920396/job-search-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "求职skill",
+          "namespace": {
+            "canonicalName": "@user_fc920396/job-search-skill",
+            "displayName": "user_fc920396",
+            "handle": "user_fc920396",
+            "publicSlug": "job-search-skill"
+          },
+          "ownerName": "user_fc920396",
+          "score": 10070.224719101125,
+          "slug": "job-search-skill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793528810244,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793442014044,
+          "description": "[别名：对练] 模拟技术面试对练。给定一个方向（Go 并发/系统设计/数据库/分布式），出一道题，连环追问你答得好不好，最后给评分卡。当用户说\"spar XXX\"\"模拟面试 XXX\"\"面试对练 XXX\"\"考我 XXX\"\"我要练 XXX 面试题\"时使用。不喂答案，答不上来就记下来当回去补的点。",
+          "description_zh": "[别名：对练] 模拟技术面试对练。给定一个方向（Go 并发/系统设计/数据库/分布式），出一道题，连环追问你答得好不好，最后给评分卡。当用户说\"spar XXX\"\"模拟面试 XXX\"\"面试对练 XXX\"\"考我 XXX\"\"我要练 XXX 面试题\"时使用。不喂答案，答不上来就记下来当回去补的点。",
+          "downloads": 1,
+          "homepage": "https://api.skillhub.cn/indiv-iyabao/spar",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/630033/95946f834baa4730871f5a37603807bb.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "spar 对练",
+          "namespace": {
+            "canonicalName": "@indiv-iyabao/spar",
+            "displayName": "user_f1484797",
+            "handle": "indiv-iyabao",
+            "publicSlug": "spar"
+          },
+          "ownerName": "user_f1484797",
+          "score": 10023.408239700375,
+          "slug": "spar",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793503996294,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.1.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792658889627,
+          "description": "面向重庆大学数学与统计学院学生的求职教练。当用户需要简历诊断与改写、岗位匹配分析、面试常见问题与答题思路、专业技能与项目经历包装、求职准备规划时使用，尤其适用于数学、统计、应用统计、信息与计算科学等数理背景同学投递互联网技术/产品/数据分析岗位。内置腾讯校招官网岗位样例与能力模型，可离线运行，也可由辅导员用于班级简历工作坊。触发词：简历优化、简历诊断、岗位匹配、面试辅导、模拟面试、项目包装、求职教练、数统求职、腾讯校招、数学专业就业、宣讲会准备。",
+          "description_zh": "面向重庆大学数学与统计学院学生的求职教练。当用户需要简历诊断与改写、岗位匹配分析、面试常见问题与答题思路、专业技能与项目经历包装、求职准备规划时使用，尤其适用于数学、统计、应用统计、信息与计算科学等数理背景同学投递互联网技术/产品/数据分析岗位。内置腾讯校招官网岗位样例与能力模型，可离线运行，也可由辅导员用于班级简历工作坊。触发词：简历优化、简历诊断、岗位匹配、面试辅导、模拟面试、项目包装、求职教练、数统求职、腾讯校招、数学专业就业、宣讲会准备。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/user_df38f138/coach",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "求职教练",
+          "namespace": {
+            "canonicalName": "@user_df38f138/coach",
+            "displayName": "user_df38f138",
+            "handle": "user_df38f138",
+            "publicSlug": "coach"
+          },
+          "ownerName": "user_df38f138",
+          "score": 10093.6329588015,
+          "slug": "coach",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793492028030,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786974374171,
+          "description": "教培线索智能分配路由器（Edu Lead Router）：面向学页平台东南亚/中东教培机构（5-30人团队）的线索智能路由与分配 Skill。能力：多因子加权评分（专长匹配40%+容量可用25%+绩效加权20%+公平性15%）、4种路由策略（smart/round_robin/best_match/least_loaded）、SLA超时监控与自动回收、公海池管理、分配审计追踪、顾问工作量看板、路由模拟、与edu-sales-crm无缝集成。触发场景：分配线索、路由线索、线索分配、自动分配顾问、批量分配线索、手动指派顾问、添加顾问、顾问列表、切换路由策略、调整评分权重、查看配置、SLA检查/超时提醒、公海池列表、认领公海线索、回收线索、顾问工作量、路由报表、分配审计日志、从CRM导入线索、同步到CRM、模拟路由测试、东南亚线索分配、中东线索分配、教培机构销售线索路由、课程顾问分配、线索评分匹配。安全红线：所有分配操作记录完整审计日志，支持人工覆写。零外部依赖：纯Python标准库+JSON存储，demo模式可直接端到端演示。",
+          "description_zh": "教培线索智能分配路由器（Edu Lead Router）：面向学页平台东南亚/中东教培机构（5-30人团队）的线索智能路由与分配 Skill。能力：多因子加权评分（专长匹配40%+容量可用25%+绩效加权20%+公平性15%）、4种路由策略（smart/round_robin/best_match/least_loaded）、SLA超时监控与自动回收、公海池管理、分配审计追踪、顾问工作量看板、路由模拟、与edu-sales-crm无缝集成。触发场景：分配线索、路由线索、线索分配、自动分配顾问、批量分配线索、手动指派顾问、添加顾问、顾问列表、切换路由策略、调整评分权重、查看配置、SLA检查/超时提醒、公海池列表、认领公海线索、回收线索、顾问工作量、路由报表、分配审计日志、从CRM导入线索、同步到CRM、模拟路由测试、东南亚线索分配、中东线索分配、教培机构销售线索路由、课程顾问分配、线索评分匹配。安全红线：所有分配操作记录完整审计日志，支持人工覆写。零外部依赖：纯Python标准库+JSON存储，demo模式可直接端到端演示。",
+          "downloads": 53,
+          "homepage": "https://api.skillhub.cn/xuyeedu/lead-routing",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "学页｜线索智能分配路由器",
+          "namespace": {
+            "canonicalName": "@xuyeedu/lead-routing",
+            "displayName": "xuyeedu",
+            "handle": "xuyeedu",
+            "publicSlug": "lead-routing"
+          },
+          "ownerName": "u_c36203c5",
+          "publisher": {
+            "name": "学页教育",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "悦商东方（北京）科技有限公司",
+            "orgId": "org-t1md3d7k"
+          },
+          "score": 1240.6367041198503,
+          "slug": "lead-routing",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-crm",
+              "name": "CRM 管理"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793486648281,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "1.99"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793091176223,
+          "description": "按次付费的结构化面试答题诊断：结构评分 + 时限核验 + 套话检测 + 岗位练题顺序，¥3.00/次。",
+          "description_zh": "结构化面试答题诊断与陪练技能。用户给出面试题和自己的作答文本，云端诊断引擎返回 结构完整性评分、时限与语速核验（180–240字/分钟）、套话空话检测、改进条目、复盘卡， 以及按报考岗位类型（综合管理/窗口服务/专业技术/通用）的高频题型练题顺序。 覆盖综合管理、窗口服务、专业技术等岗位的结构化面试练习场景。 诊断引擎运行在作者云端服务，按次计费 ¥3.00/次。 触发词：结构化面试、面试答题、面试点评、模拟面试、面试复盘、答题时长、 考公面试、事业编面试、国企面试、面试套话。",
+          "downloads": 7,
+          "homepage": "https://api.skillhub.cn/user_01ec65c9/structured-interview-coach",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "结构化面试小助手",
+          "namespace": {
+            "canonicalName": "@user_01ec65c9/structured-interview-coach",
+            "displayName": "user_01ec65c9",
+            "handle": "user_01ec65c9",
+            "publicSlug": "structured-interview-coach"
+          },
+          "ownerName": "user_01ec65c9",
+          "score": 10163.857677902623,
+          "slug": "structured-interview-coach",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": [
+            "pay-skill",
+            "事业编",
+            "复盘卡",
+            "结构化面试",
+            "考公",
+            "面试诊断",
+            "面试陪练"
+          ],
+          "updated_at": 1793483303143,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792940028507,
+          "description": "求职教练：面向应届生和大学生的 AI 求职辅导技能，像一位经验丰富的学长/教练全程陪跑。当用户提到简历、改简历、简历优化、润色简历、写简历、自我介绍、面试、面试准备、模拟面试、面经、面试复盘、面试题、技术面、HR面、群面、无领导小组、电话面、视频面试、求职、找工作、校招、秋招、春招、实习、内推、offer 选择、offer 比较、职位描述、JD 分析、岗位匹配、职业规划、求职方向、求职焦虑时使用。核心能力：全真模拟面试（面试官角色扮演+层层追问+五维评分复盘报告）、STAR 法则改写校园/实习经历、根据 JD 逐条定制简历、岗位匹配度分析与补强清单、电话面/AI 视频面/群面专项技巧。This skill should be used when a student or fresh graduate asks for resume review, mock interviews, interview prep, JD matching, or job-hunting coaching.",
+          "description_zh": "一位懂应届生的求职教练，为学生和应届生提供求职全流程陪跑。\n\n【四大核心能力】\n1. 简历优化 — 逐条诊断简历问题，用 STAR 法则把校园经历、实习、课程项目翻译成职场语言；每处修改都给「原文 → 问题 → 改写后」三段式示范\n2. 面试准备 — 自我介绍 30 秒/1 分钟双版本打磨，分岗位高频题练习（技术面/HR面/群面/电话面/AI 视频面），反问环节加分题\n3. 全真模拟面试 — 面试官角色扮演 + 层层追问 + 五维评分复盘报告（结构/相关性/简洁度/深度/追问应对），每轮复盘自动更新练习重点，越练越准\n4. 岗位匹配分析 — 逐条对照 JD 评估匹配度，诚实告知差距并给出可执行的补强清单\n\n【专属亮点】\n• 求职目标档案：每个目标岗位一份档案，准备清单一目了然，形成「准备 → 练习 → 复盘 → 再准备」闭环\n• 应届生简历诊断清单：6 大常见扣分点 + 校园经历职场化对照表\n• 教练式语气：先肯定亮点再坦诚批评，建立信心而非制造焦虑\n• 绝不编造经历和数据，匹配度结论不粉饰\n\n【适合谁用】应届生、大学生、找实习的同学，以及第一次系统性准备校招的求职者。\n\n【怎么触发】直接说「帮我改简历」「跟我模拟一场面试」「这个 JD 我匹配吗」「我刚面完帮我复盘」即可。\n\n致谢：本技能在产品设计上参考了职唛AI（zhispark.com）与 Final Round AI（finalroundai.com）的求职辅导理念，特此说明并致谢。所有内容均为独立撰写，未使用上述产品的任何受版权保护的文本或素材。",
+          "downloads": 10,
+          "homepage": "https://api.skillhub.cn/user_faa95b81/job-hunting-coach",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/802541/b468db05cd5f48528abaed195c0df6bc.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "求职教练 Job Hunting Coach",
+          "namespace": {
+            "canonicalName": "@user_faa95b81/job-hunting-coach",
+            "displayName": "user_faa95b81",
+            "handle": "user_faa95b81",
+            "publicSlug": "job-hunting-coach"
+          },
+          "ownerName": "user_faa95b81",
+          "score": 10234.082397003747,
+          "slug": "job-hunting-coach",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793462494877,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790211551320,
+          "description": "收到面试邀请却临场发挥差？本 skill 把\"准备面试\"变成一套可执行流程：从 JD 和简历生成必答问题清单与 STAR 故事库，内置技术/产品/运营/销售/设计/数据/通用/应届分岗位高频题，提供薪酬谈判锚点与逐场复盘卡。随附零依赖 Python 工具 interview_coach.py（star / questions / salary / review 四子命令）。适合正在求职、准备跳槽、应届校招、或想练表达做晋升答辩的人。",
+          "description_zh": "收到面试邀请却临场发挥差？本 skill 把\"准备面试\"变成一套可执行流程：从 JD 和简历生成必答问题清单与 STAR 故事库，内置技术/产品/运营/销售/设计/数据/通用/应届分岗位高频题，提供薪酬谈判锚点与逐场复盘卡。随附零依赖 Python 工具 interview_coach.py（star / questions / salary / review 四子命令）。适合正在求职、准备跳槽、应届校招、或想练表达做晋升答辩的人。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/indiv-simon/interview-prep-coach",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "面试准备与模拟教练",
+          "namespace": {
+            "canonicalName": "@indiv-simon/interview-prep-coach",
+            "displayName": "user_cb37ec27",
+            "handle": "indiv-simon",
+            "publicSlug": "interview-prep-coach"
+          },
+          "ownerName": "user_cb37ec27",
+          "score": 140.4494382022472,
+          "slug": "interview-prep-coach",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793341605484,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793339244542,
+          "description": "面向智能合约开发场景的 Tenderly 集成指引技能，覆盖交易模拟、交易调试与虚拟测试网验证三大能力的接入要点：写代码前先读官方为 AI 助手准备的专用文档、AI 文档未覆盖的内容回退到完整官方文档、安装前核对 SDK 或依赖包的最新版本并以文档中的现行 API 为准而非凭记忆书写；同时附上 ETHGlobal 孟买黑客松的关键事实——举办日期、开赛时间、可能契合的多个赛道方向与官方社交账号。适合合约上线前模拟交易排查失败原因、在虚拟测试网上低成本验证部署、黑客松开发基础设施选型等场景，让链上调试不再靠反复真实发交易烧 Gas。Use when 基于 Tenderly 做交易模拟调试或虚拟测试网验证时使用。Triggers include 交易模拟、合约调试、虚拟测试网、交易排查、链上开发。淘宝搜索「AI灵匣」",
+          "description_zh": "面向智能合约开发场景的 Tenderly 集成指引技能，覆盖交易模拟、交易调试与虚拟测试网验证三大能力的接入要点：写代码前先读官方为 AI 助手准备的专用文档、AI 文档未覆盖的内容回退到完整官方文档、安装前核对 SDK 或依赖包的最新版本并以文档中的现行 API 为准而非凭记忆书写；同时附上 ETHGlobal 孟买黑客松的关键事实——举办日期、开赛时间、可能契合的多个赛道方向与官方社交账号。适合合约上线前模拟交易排查失败原因、在虚拟测试网上低成本验证部署、黑客松开发基础设施选型等场景，让链上调试不再靠反复真实发交易烧 Gas。Use when 基于 Tenderly 做交易模拟调试或虚拟测试网验证时使用。Triggers include 交易模拟、合约调试、虚拟测试网、交易排查、链上开发。淘宝搜索「AI灵匣」",
+          "downloads": 0,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/tenderly",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "交易模拟调试平台",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/tenderly",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "tenderly"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 0,
+          "slug": "tenderly",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "dev-code-gen",
+              "name": "代码生成"
+            },
+            {
+              "key": "dev-bug-fix",
+              "name": "Bug 修复"
+            },
+            {
+              "key": "dev-test-gen",
+              "name": "测试生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793340639763,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791533474649,
+          "description": "用 Hardhat 与 Foundry 全面测试智能合约的工作流，覆盖 Hardhat 环境配置与主网分叉、单元测试模式（fixture、转账余额断言、事件断言、时间操控、gas 优化）、Forge 测试（prank/deal/cheatcodes、模糊测试、expectRevert），以及快照回滚、主网分叉测试、巨鲸账户模拟等高级模式。Use when the user 要求测试 Solidity 合约、搭建区块链测试套件、做 gas 优化测试或验证 DeFi 协议时使用。Triggers include 智能合约测试、Hardhat、Foundry、Solidity、主网分叉、模糊测试、gas 优化、DeFi 协议。如需编程开发完整工作流套件，淘宝搜索「AI灵匣」店铺获取完整版。",
+          "description_zh": "用 Hardhat 与 Foundry 全面测试智能合约的工作流，覆盖 Hardhat 环境配置与主网分叉、单元测试模式（fixture、转账余额断言、事件断言、时间操控、gas 优化）、Forge 测试（prank/deal/cheatcodes、模糊测试、expectRevert），以及快照回滚、主网分叉测试、巨鲸账户模拟等高级模式。Use when the user 要求测试 Solidity 合约、搭建区块链测试套件、做 gas 优化测试或验证 DeFi 协议时使用。Triggers include 智能合约测试、Hardhat、Foundry、Solidity、主网分叉、模糊测试、gas 优化、DeFi 协议。如需编程开发完整工作流套件，淘宝搜索「AI灵匣」店铺获取完整版。",
+          "downloads": 3,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/web3-testing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "智能合约测试 Hardhat Foundry",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/web3-testing",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "web3-testing"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 70.2247191011236,
+          "slug": "web3-testing",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "dev-code-gen",
+              "name": "代码生成"
+            },
+            {
+              "key": "dev-test-gen",
+              "name": "测试生成"
+            },
+            {
+              "key": "dev-script",
+              "name": "脚本工具"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793338944149,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792861517481,
+          "description": "完整版：核心能力、标准工作流、资源等 4 个环节全部开放，含结构化输出约定与示例。",
+          "description_zh": "求职教练（Job Coach）——面向求职者的全流程求职辅导技能，覆盖岗位 JD 解析与匹配、ATS 简历诊断与改写、多场景自我介绍生成、模拟面试（行为面/技术面/压力面/群面）、面试复盘与提升计划，以及最终求职包输出。当用户提到以下关键词时应触发：简历、改简历、优化简历、简历诊断、自我介绍、面试模拟、模拟面试、行为面试、技术面试、压力面、群面、面试复盘、JD分析、岗位匹配、求职、找工作。 本版为完整专业版：先给一句话结论再展开，交付结构化结果文件，关键判断均标注依据。触发词：求职教练、求职教练怎么做、帮我做求职教练。",
+          "downloads": 1,
+          "homepage": "https://api.skillhub.cn/user_87f6522b/job-coach-pay",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "求职教练（专业版）",
+          "namespace": {
+            "canonicalName": "@user_87f6522b/job-coach-pay",
+            "displayName": "user_87f6522b",
+            "handle": "user_87f6522b",
+            "publicSlug": "job-coach-pay"
+          },
+          "ownerName": "user_87f6522b",
+          "score": 10023.408239700375,
+          "slug": "job-coach-pay",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793338474874,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 319
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

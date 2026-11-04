@@ -1,0 +1,27 @@
+{
+  "channel": "skillsmp-public-api",
+  "query": "保研",
+  "category": "mentor",
+  "round": "pagination-followup",
+  "page": 3,
+  "limit": 50,
+  "http_status": "429",
+  "retrieved_at": "2026-11-04T19:50:32.990812+00:00",
+  "url": "https://skillsmp.com/api/v1/skills/search?q=%E4%BF%9D%E7%A0%94&limit=50&page=3",
+  "response": {
+    "success": false,
+    "error": {
+      "code": "DAILY_QUOTA_EXCEEDED",
+      "message": "Daily API quota of 50 requests exceeded. Resets at midnight UTC. Sign up and configure an API key to use the account's successful-search allowance. Current plan limits and usage are shown at https://skillsmp.com/usage.",
+      "remaining": 0,
+      "resetAt": "2026-11-05T00:00:00.000Z",
+      "retryAfter": 14968,
+      "nextAction": "configure_api_key",
+      "checkoutAvailable": true,
+      "accountUrl": "https://skillsmp.com/usage",
+      "apiKeyUrl": "https://skillsmp.com/developers#api-key",
+      "pricingUrl": "https://skillsmp.com/pricing"
+    }
+  },
+  "pagination_scope": "Continue hasNext while within documented anonymous 50/day quota"
+}

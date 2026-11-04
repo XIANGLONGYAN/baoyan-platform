@@ -1,0 +1,26 @@
+interface:
+  display_name: "Resume HR Diagnose"
+  short_description: "Senior-HR-perspective resume diagnosis against a JD; 2-phase flow (diagnose first, rewrite only on user confirmation); 5-dimension diagnosis; refuses to fabricate; Chinese resume only."
+  default_prompt: "Use $quseit-resume-hr-diagnose to diagnose my existing resume against a specific job description from a senior in-house HR perspective. Diagnose first; only rewrite after I confirm."
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "hermes"
+    - "openai"
+    - "claude"
+    - "generic"
+  activation:
+    mode: "manual"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "bash"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
+  degradation:
+    openai: "metadata-adapter"
+    claude: "neutral-source-plus-adapter"
+    generic: "neutral-source"
+    hermes: "neutral-source"

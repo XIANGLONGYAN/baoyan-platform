@@ -1,0 +1,68 @@
+{
+  "_comment": "MEM论文工具包配置 — 修改此文件适配你的环境",
+  "_platform": "auto | windows | mac | linux",
+
+  "platform": "auto",
+
+  "paths": {
+    "_comment": "所有路径相对于 base_dir，或使用绝对路径",
+
+    "base_dir": {
+      "_comment": "论文工作区根目录（默认当前目录）",
+      "value": ".",
+      "env_var": "MEM_THESIS_BASE",
+      "example_windows": "D:\\论文\\MEM",
+      "example_mac_linux": "~/论文/MEM"
+    },
+
+    "workspace": {
+      "_comment": "原始资料库（论文PDF、公司数据、学校模板）",
+      "value": "00_原始资料库",
+      "subdirs": ["papers", "company_raw", "reference"]
+    },
+
+    "dev": {
+      "_comment": "开发库（草稿、过程文件、评审记录）",
+      "value": "01_开发库",
+      "subdirs": ["drafts", "analysis", "review"]
+    },
+
+    "controlled": {
+      "_comment": "受控库（经过评审的定稿版本）",
+      "value": "02_受控库"
+    },
+
+    "release": {
+      "_comment": "产品库（导师确认/答辩通过的最终版本）",
+      "value": "03_产品库"
+    },
+
+    "memory": {
+      "_comment": "项目日志",
+      "value": "memory"
+    }
+  },
+
+  "skills_dir": {
+    "_comment": "学术技能所在目录（自动检测或手动指定）。脚本会遍历下面全部候选，选「能匹配到的依赖最多」的那个并打印选择过程，所以顺序不重要；相对路径按本工具包根目录解析。要强制指定就把 value 改成绝对路径。",
+    "value": "auto",
+    "candidates": [
+      "skills/",
+      "../skills/",
+      "../../skills/",
+      "~/.workbuddy/skills/",
+      "~/.openclaw/workspace/skills/",
+      "~/.openclaw/skills/",
+      "~/.claude/skills/",
+      "~/.config/claude/skills/",
+      "~/.codex/skills/",
+      "~/.hermes/skills/"
+    ]
+  },
+
+  "output_dir": {
+    "_comment": "报告/PPT等交付物输出目录",
+    "value": "outputs",
+    "subdirs": ["literature_review", "proposal", "chapters", "defense", "final"]
+  }
+}

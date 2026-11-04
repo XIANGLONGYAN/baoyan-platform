@@ -39,6 +39,23 @@ for capped in source["queries"]:
     query = capped["query"]
     state_path = output / (collect.sha(query.encode())[:24] + "-progress.json")
     state = json.loads(state_path.read_text()) if state_path.exists() else {"base_query": query, "pending_ranges": [[0, 393215]], "resolved_ranges": [], "unresolved_caps": []}
+    # Counts change between pages and can underreport the last full page. Reopen
+    # only those prior ranges whose observed last page was full, then paginate
+    # until a short/empty page or a documented cap is actually observed.
+    for interval in list(state["resolved_ranges"]):
+        lo, hi = interval["lo"], interval["hi"]
+        scoped = query + " size:" + str(lo) + ".." + str(hi)
+        pages = []
+        for page in range(1, 11):
+            file = output / (collect.sha((scoped + "|" + str(page)).encode())[:24] + ".json")
+            if file.exists():
+                pages.append(json.loads(file.read_text()))
+        if pages and len(pages[-1].get("public_results", [])) == 100:
+            if [lo, hi] not in state["pending_ranges"]:
+                state["pending_ranges"].append([lo, hi])
+            state["resolved_ranges"].remove(interval)
+        elif pages:
+            interval["boundary_verified_by_short_page"] = True
     while state["pending_ranges"]:
         lo, hi = state["pending_ranges"][0]
         try:
@@ -51,10 +68,22 @@ for capped in source["queries"]:
                 state["unresolved_caps"].append({"size": lo, "reported_total": total})
                 state["pending_ranges"].pop(0)
             else:
-                for page in range(2, math.ceil(total / 100) + 1):
-                    fetch(query, lo, hi, page)
-                state["resolved_ranges"].append({"lo": lo, "hi": hi, "reported_total": total})
-                state["pending_ranges"].pop(0)
+                last = first
+                page = 1
+                while len(last["public_results"]) == 100 and page < 10:
+                    page += 1
+                    last = fetch(query, lo, hi, page)
+                    total = max(total, last["reported_total"])
+                if len(last["public_results"]) == 100 and lo < hi:
+                    mid = (lo + hi) // 2
+                    state["pending_ranges"] = [[lo, mid], [mid + 1, hi]] + state["pending_ranges"][1:]
+                else:
+                    if len(last["public_results"]) == 100:
+                        state["unresolved_caps"].append({"size": lo, "reported_total": total, "last_full_page": page})
+                    state["resolved_ranges"].append({"lo": lo, "hi": hi, "reported_total": total,
+                                                      "last_observed_page": page, "boundary_verified_by_short_page": len(last["public_results"]) < 100})
+                    state["pending_ranges"].pop(0)
+            state.pop("last_error", None)
             state["updated_at"] = collect.now()
             collect.write_json(state_path, state)
         except (RuntimeError, ValueError) as error:

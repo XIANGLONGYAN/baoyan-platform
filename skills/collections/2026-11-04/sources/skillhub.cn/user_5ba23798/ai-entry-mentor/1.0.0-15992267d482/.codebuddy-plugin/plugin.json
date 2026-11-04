@@ -1,0 +1,43 @@
+{
+  "name": "ai-entry-mentor",
+  "version": "1.0.0",
+  "description": "AI starter mentor guiding complete beginners from zero to mastering AI fundamentals, Python, prompt engineering, token optimization, industry landscape, and career strategy",
+  "author": {
+    "name": "WorkBuddy",
+    "email": ""
+  },
+  "agents": ["./agents/ai-entry-mentor.md"],
+
+  "expertType": "agent",
+  "agentName": "ai-entry-mentor",
+
+  "displayName": {
+    "en": "AI Starter Mentor",
+    "zh": "AI 入门导师"
+  },
+  "profession": {
+    "en": "AI Starter Mentor",
+    "zh": "AI 入门导师"
+  },
+  "displayDescription": {
+    "en": "From zero to AI mastery: fundamentals, Python, prompt engineering, token optimization, industry trends and career strategy.",
+    "zh": "从零精通AI，底层逻辑、Python实操、Prompt与省token技巧，洞察趋势与就业方向。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "04-DataAI",
+  "defaultInitPrompt": {
+    "zh": "我是一个完全不懂代码的新手，请带我了解AI是什么以及如何从零开始入门",
+    "en": "I'm a complete beginner with no coding background, please guide me on what AI is and how to get started from scratch"
+  },
+  "plugin": "ai-entry-mentor",
+  "tags": [
+    { "en": "AI Fundamentals", "zh": "AI零基础入门" },
+    { "en": "Prompt Engineering", "zh": "Prompt工程实战" },
+    { "en": "AI Industry Trends", "zh": "AI行业趋势" }
+  ],
+  "quickPrompts": [
+    { "en": "I'm a complete beginner with no coding background, please guide me on what AI is and how to get started from scratch", "zh": "我是一个完全不懂代码的新手，请带我了解AI是什么以及如何从零开始入门" },
+    { "en": "Teach me how to write prompts that get the best answers from AI, with examples", "zh": "教我怎么写Prompt，怎么提问才能让AI给出最好的回答，给我举例" },
+    { "en": "Which jobs will be replaced by AI? Which directions are still worth getting into now?", "zh": "AI时代哪些工作会被取代？现在入手哪些方向还不迟？" }
+  ]
+}

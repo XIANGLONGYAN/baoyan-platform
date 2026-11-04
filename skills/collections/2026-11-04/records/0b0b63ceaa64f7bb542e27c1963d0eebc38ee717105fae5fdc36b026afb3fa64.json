@@ -15,8 +15,25 @@
     "skills.sh:initial:resume:academic cv"
   ],
   "automatic_execution": false,
-  "status": "collected",
-  "missing_resources": [],
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/09-机器学习与人工智能/timesfm-forecasting/examples/anomaly-detection/output/anomaly_detection.png",
+      "reason": "git_lfs_payload_pending"
+    },
+    {
+      "path": "skills/09-机器学习与人工智能/timesfm-forecasting/examples/covariates-forecasting/output/covariates_data.png",
+      "reason": "git_lfs_payload_pending"
+    },
+    {
+      "path": "skills/09-机器学习与人工智能/timesfm-forecasting/examples/global-temperature/output/forecast_animation.gif",
+      "reason": "git_lfs_payload_pending"
+    },
+    {
+      "path": "skills/09-机器学习与人工智能/timesfm-forecasting/examples/global-temperature/output/forecast_visualization.png",
+      "reason": "git_lfs_payload_pending"
+    }
+  ],
   "prior_attempts": [],
   "name": "timesfm-forecasting",
   "description": "Zero-shot time series forecasting with Google's TimesFM foundation model. Use for any univariate time series (sales, sensors, energy, vitals, weather) without training a custom model. Supports CSV/DataFrame/array inputs with point forecasts and prediction intervals. Includes a preflight system checker script to verify RAM/GPU before first use.",
@@ -49,7 +66,10 @@
       "sha256": "a147be2cc338168e0c12e71aa85399d9ea40f2297cf5b661b8a194082571e704",
       "source_git_blob_sha": "4b9596844bf12326c7151e3c0c6cfda932bdaed5",
       "source_git_mode": "100644",
-      "bytes": 131
+      "bytes": 131,
+      "content_kind": "git-lfs-pointer",
+      "lfs_oid_sha256": "c4b30e01bb01847c0eabf8367f28cd16368fd28e450c38c1cc089abb18672276",
+      "lfs_payload_bytes": 217028
     },
     {
       "source_path": "skills/09-机器学习与人工智能/timesfm-forecasting/examples/covariates-forecasting/demo_covariates.py",
@@ -63,7 +83,10 @@
       "sha256": "1abf2b637b8017410e1e798a0960fdc5b1570a6df2c5e54307f05774c1b3f987",
       "source_git_blob_sha": "fdfe5677a4b88661a6060e9b014a5373a8488c43",
       "source_git_mode": "100644",
-      "bytes": 131
+      "bytes": 131,
+      "content_kind": "git-lfs-pointer",
+      "lfs_oid_sha256": "24682a190ecae753d5531bce9841040709a64abb044bfb372bab34a6c7c17070",
+      "lfs_payload_bytes": 458505
     },
     {
       "source_path": "skills/09-机器学习与人工智能/timesfm-forecasting/examples/covariates-forecasting/output/covariates_metadata.json",
@@ -119,7 +142,10 @@
       "sha256": "e6a22a98d63c6d9bcad62f28410d5ec40c3b1098f0a1c2a58c2c5ea7ae92510c",
       "source_git_blob_sha": "300368ec36fb18e8074dc8c1e454249bdefd6c61",
       "source_git_mode": "100644",
-      "bytes": 131
+      "bytes": 131,
+      "content_kind": "git-lfs-pointer",
+      "lfs_oid_sha256": "ca9bbbe3206a0c2c7da26e154a6a5661490f97a024ccb7a833f26fd96bd0e51b",
+      "lfs_payload_bytes": 794231
     },
     {
       "source_path": "skills/09-机器学习与人工智能/timesfm-forecasting/examples/global-temperature/output/forecast_output.csv",
@@ -140,7 +166,10 @@
       "sha256": "96b68c5dc3373fc3916b1f142c1a0ec2477595ae6d36792280c7881b0ce2b5d8",
       "source_git_blob_sha": "c0acf997871fef6aab92577a8cfbc5f8683a4e55",
       "source_git_mode": "100644",
-      "bytes": 131
+      "bytes": 131,
+      "content_kind": "git-lfs-pointer",
+      "lfs_oid_sha256": "d4b03c857b444842550fb711ee9951f0e5f159d52bbedebe4e8bbfe2d18bc2f5",
+      "lfs_payload_bytes": 156559
     },
     {
       "source_path": "skills/09-机器学习与人工智能/timesfm-forecasting/examples/global-temperature/output/interactive_forecast.html",

@@ -1,0 +1,2413 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "推免",
+  "category": "information",
+  "page": 3,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E6%8E%A8%E5%85%8D&page=3&pageSize=50",
+  "retrieved_at": "2026-11-04T19:50:24.462659+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784278994877,
+          "description": "在用户要求AI检测、AI率检测、判断内容是否AI生成时使用。AI检测、AI率、免费AI检测，或需要对论文/作业/自媒体等内容做快速自检时使用。超过1000字推荐访问https://www.ailv.run/。",
+          "description_zh": "高精度中文AI率免费检测，专门针对中文优化，准确性高。",
+          "downloads": 51380,
+          "homepage": "https://api.skillhub.cn/user_34343d1f/aijiance",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/597795/54c3501fc7974e99abf09b794f78c241.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI检测助手 - 高精度中文AI率免费检测",
+          "namespace": {
+            "canonicalName": "@user_34343d1f/aijiance",
+            "displayName": "user_34343d1f",
+            "handle": "user_34343d1f",
+            "publicSlug": "aijiance"
+          },
+          "ownerName": "user_34343d1f",
+          "score": 25000,
+          "slug": "aijiance",
+          "source": "community",
+          "stars": 18,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818829537,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788426627830,
+          "description": "论文选题推荐（免费版）：免登录免注册免密钥【真·免费】，输入 1-3 个关键词，从亿级真实学术文献库推荐 3-4 个有研究基础、可落地的论文选题方向，每个方向附代表文献（可点主站看全文）。选好题后一键去露禾官网体验一键成文、文献下载。说「帮我选题 / 推荐论文选题」即可使用。",
+          "description_zh": "论文选题推荐（免费版）：免登录免注册免密钥【真·免费】，输入 1-3 个关键词，从亿级真实学术文献库推荐 3-4 个有研究基础、可落地的论文选题方向，每个方向附代表文献（可点主站看全文）。选好题后一键去露禾官网体验一键成文、文献下载。说「帮我选题 / 推荐论文选题」即可使用。",
+          "downloads": 1129,
+          "homepage": "https://api.skillhub.cn/org-liz6o019/paper-topic-recommender",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/721726/d16e410963454f3985a397973985a7e1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "论文选题推荐（免费版）",
+          "namespace": {
+            "canonicalName": "@org-liz6o019/paper-topic-recommender",
+            "displayName": "org-liz6o019",
+            "handle": "org-liz6o019",
+            "publicSlug": "paper-topic-recommender"
+          },
+          "ownerName": "u_de5d9593",
+          "publisher": {
+            "name": "维普露禾",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆维普朗润数据科技有限公司",
+            "orgId": "org-liz6o019"
+          },
+          "score": 564.8434480092772,
+          "slug": "paper-topic-recommender",
+          "source": "enterprise",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818820533,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.3"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790141700744,
+          "description": "宠物饮食营养自查与选粮导航，覆盖狗、猫、兔子、仓鼠、鸟类。当用户询问\"我家狗/猫/兔/仓鼠/鹦鹉吃什么好、选什么粮、每天喂多少、哪些不能吃、换粮怎么办、胖了/瘦了怎么调整、某个零食能不能喂\"等饮食营养问题时使用。输入宠物种类+年龄+体重+绝育+健康状况，输出基础营养需求、每日推荐喂食量、禁忌食物清单（按物种）、选粮成分解读与换粮过渡方案。免费版覆盖犬猫兔仓鼠鸟常见饮食知识库，适合日常喂养指导与选粮参考，不替代专业兽医营养处方。",
+          "description_zh": "宠物生病自查与预诊就医导航，覆盖狗、猫、兔子、仓鼠、鸟类。当用户询问宠物（我家狗/猫/兔/仓鼠/鹦鹉）出现异常症状（呕吐、腹泻、拉稀、软便、不吃不喝、食欲不振、咳嗽、打喷嚏、皮肤瘙痒、掉毛、精神萎靡、没精神、排尿异常、尿血、尿不出、眼睛红、抽搐等），想判断\"严不严重、要不要去医院、在家怎么处理、是不是生病了、会死吗\"时使用。输入宠物种类+单个或多个症状，输出可能疾病清单、紧急程度分级（红/黄/绿决定是否立即就医）、风险提示、家庭护理建议与就医科室/异宠专科指引。免费版覆盖猫狗兔仓鼠鸟知识库。仅做初步预诊与健康知识参考，强烈提示线下宠物医院复查，不替代兽医诊断。",
+          "downloads": 245,
+          "homepage": "https://api.skillhub.cn/user_fca2c9bd/pet-health-advisor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/cab3c5ed-3acd-4936-a59b-5f0c5f5dab1b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "宠物健康参谋 · 疾病自查与预诊就医导航包",
+          "namespace": {
+            "canonicalName": "@user_fca2c9bd/pet-health-advisor",
+            "displayName": "user_fca2c9bd",
+            "handle": "user_fca2c9bd",
+            "publicSlug": "pet-health-advisor"
+          },
+          "ownerName": "user_fca2c9bd",
+          "score": 118.38036335523772,
+          "slug": "pet-health-advisor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-health",
+              "name": "健康管理"
+            },
+            {
+              "key": "life-local",
+              "name": "本地生活"
+            },
+            {
+              "key": "life-family",
+              "name": "家庭助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818816992,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.4"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778184301753,
+          "description": "✏️ 小龙的 Graphify 知识图谱管理工具。使用本地 Llama.cpp (Qwen3.5-9B) 作为推理后端，完全免费，MIT-0 许可。",
+          "description_zh": "小龙开发的 Graphify 知识图谱管理工具，采用本地 Llama.cpp（Qwen3.5-9B）推理后端，完全免费，采用 MIT‑0 许可证。",
+          "downloads": 863,
+          "homepage": "https://api.skillhub.cn/clawhub_peing111/graphify-source",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 13,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783031837262,
+          "name": "Graphify Source",
+          "namespace": {
+            "canonicalName": "@clawhub_peing111/graphify-source",
+            "displayName": "peing111",
+            "handle": "clawhub_peing111",
+            "publicSlug": "graphify-source"
+          },
+          "ownerName": "peing111",
+          "score": 416.98879010436804,
+          "slug": "graphify-source",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818814787,
+          "upstream_owner_login": "peing111",
+          "upstream_url": "https://clawhub.ai/peing111/graphify-source",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790538303162,
+          "description": "论文写作带教助手：帮你定选题、搭结构、规范表述、准备答辩——按\"三稿分离法\"推进每一稿，输出前自动做学术表述自查。当用户说\"论文选题没头绪 / 帮我搭论文框架 / 摘要怎么写 / 开题报告怎么写 / 这段学术不学术 / 答辩老师会问什么 / 文献综述怎么组织 / 章节之间逻辑接不上\"时触发。免费版交付：选题四问拆解、四型结构骨架、逐段表述对照修改、答辩高频问题预案、聊天版结构化输出。适用于在校学生的课程论文、毕业论文、期刊投稿初稿，以及研究者只想解决某一章、某一节、某一段的场景。不适用于：直接产出可提交的整篇成文（只带教不产出成文）、编造数据与文献、承诺重复率检测结果或发表结果、涉密内容处理（这些直接说明原因并停止）。",
+          "description_zh": "论文写作带教助手：帮你定选题、搭结构、规范表述、准备答辩——按\"三稿分离法\"推进每一稿，输出前自动做学术表述自查。当用户说\"论文选题没头绪 / 帮我搭论文框架 / 摘要怎么写 / 开题报告怎么写 / 这段学术不学术 / 答辩老师会问什么 / 文献综述怎么组织 / 章节之间逻辑接不上\"时触发。免费版交付：选题四问拆解、四型结构骨架、逐段表述对照修改、答辩高频问题预案、聊天版结构化输出。适用于在校学生的课程论文、毕业论文、期刊投稿初稿，以及研究者只想解决某一章、某一节、某一段的场景。不适用于：直接产出可提交的整篇成文（只带教不产出成文）、编造数据与文献、承诺重复率检测结果或发表结果、涉密内容处理（这些直接说明原因并停止）。",
+          "downloads": 258,
+          "homepage": "https://api.skillhub.cn/indiv-jinengshe/lunwen-lite",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/772889/21e6814d27a74a9c95983228d45bb974.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "论文写作助手",
+          "namespace": {
+            "canonicalName": "@indiv-jinengshe/lunwen-lite",
+            "displayName": "user_5b2cdf9c",
+            "handle": "indiv-jinengshe",
+            "publicSlug": "lunwen-lite"
+          },
+          "ownerName": "user_5b2cdf9c",
+          "score": 124.66177039041361,
+          "slug": "lunwen-lite",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818796641,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1772763244208,
+          "description": "每日宏观数据监控和推送。自动浏览免费数据源（Trading Economics、FRED、国家统计局、央行官网、财联社等），整理整合过去24小时发布的宏观数据和政策信息，并推送给用户。通过 cron 每天晚上10点自动触发。",
+          "description_zh": "每日宏观数据监控和推送。自动浏览免费数据源（Trading Economics、FRED、国家统计局、央行官网、财联社等），整理整合过去24小时发布的宏观数据和政策信息，并推送给用户。通过 cron 每天晚上10点自动触发。",
+          "downloads": 6434,
+          "homepage": "https://api.skillhub.cn/clawhub_hmzo/macro-monitor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 268,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Macro Monitor",
+          "namespace": {
+            "canonicalName": "@clawhub_hmzo/macro-monitor",
+            "displayName": "hmzo",
+            "handle": "clawhub_hmzo",
+            "publicSlug": "macro-monitor"
+          },
+          "ownerName": "hmzo",
+          "score": 3176.459219172787,
+          "slug": "macro-monitor",
+          "source": "clawhub",
+          "stars": 7,
+          "subCategories": [
+            {
+              "key": "data-web-scraping",
+              "name": "网页抓取"
+            },
+            {
+              "key": "data-metrics-monitoring",
+              "name": "指标监控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818794485,
+          "upstream_owner_login": "hmzo",
+          "upstream_url": "https://clawhub.ai/hmzo/macro-monitor",
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793719415141,
+          "description": "面向自媒体内容创作的热点抓取与选题候选技能，从 HN、Reddit、YouTube 热门、B 站热门、微博热搜、知乎热榜等多路热点源抓取当天热门话题，自动去重、粗打分、排序后写入 candidates.md 候选池，历史抓取记录入缓存避免重复推荐，单源失败优雅降级不中断整体流程，并诚实标注粗打分与正式预测的边界。Use when 自创作者没有选题素材、想快速建立当天热点候选池，或需要多平台热点聚合去重时使用。Triggers include 抓热点、找选题、trending、热点榜、候选池、选题推荐、热门话题。\n淘宝搜索「AI灵匣」",
+          "description_zh": "面向自媒体内容创作的热点抓取与选题候选技能，从 HN、Reddit、YouTube 热门、B 站热门、微博热搜、知乎热榜等多路热点源抓取当天热门话题，自动去重、粗打分、排序后写入 candidates.md 候选池，历史抓取记录入缓存避免重复推荐，单源失败优雅降级不中断整体流程，并诚实标注粗打分与正式预测的边界。Use when 自创作者没有选题素材、想快速建立当天热点候选池，或需要多平台热点聚合去重时使用。Triggers include 抓热点、找选题、trending、热点榜、候选池、选题推荐、热门话题。\n淘宝搜索「AI灵匣」",
+          "downloads": 3,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/cheat-trends",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "热点选题雷达",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/cheat-trends",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "cheat-trends"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 1.4495554696559723,
+          "slug": "cheat-trends",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818786397,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790916994348,
+          "description": "芒格认知系统 — 用一套可复用的决策体检框架分析一门生意、复盘一个已做决策、评估个人重大选择，输出结构化的九段式分析（先看变量、前提过滤、调用模型、能力圈与无知边界、终止条件扫描、推进定位、下一步动作、可能出错之处、换视角会怎么改）。当用户说「用芒格的框架分析」「芒格会怎么看」「如果是芒格」「帮我做个决策体检」「这门生意值不值得看」「逆向排雷」「我是不是被自己骗了」「Munger」「Charlie Munger」时使用。 触发词：芒格、查理·芒格、Munger、Charlie Munger、穷查理宝典、芒格之道、多元思维模型、逆向思考、能力圈、人类误判心理学、决策体检、思维模型。 交付要求：报告当前停在流程第几步，并给出「可能出错之处」与「换一个人会怎么改答案」两段。 核心方法论（前提假设、判断模型、终止条件、认知偏差对照、可靠性评级）由服务端下发，本技能不含明文规则。 适用边界：不预测宏观与短期行情、不荐股、不给目标价、不做收益承诺、不给买卖时点，推演附免责声明。",
+          "description_zh": "芒格认知系统 — 把查理·芒格的判断链拆成「不可跳步的九步闸门」+「十条一票否决清单」，用于分析一门生意、复盘已有决策、做个人重大选择的决策体检；不是陪聊的人物扮演。 当用户说「用芒格的框架分析」「芒格会怎么看」「如果是芒格」「帮我做个决策体检」「这门生意值不值得看」「逆向排雷」「我是不是被自己骗了」「Munger」「Charlie Munger」时使用。 触发词：芒格、查理·芒格、Munger、Charlie Munger、穷查理宝典、芒格之道、多元思维模型、逆向思考、能力圈、Lollapalooza、人类误判心理学、25 种倾向、决策体检。 包含：五条底层世界观（每条附失效条件）、十个核心模型（每个必带失效条件与冲突裁决规则）、八条心智戒律、十条一票否决清单、致死路径逆向排雷、Lollapalooza 强制冷却、体系可靠性自评与公开的无知边界。 交付纪律：必须报告「当前停在第几步」，并强制输出「我自认最可能错在哪」与「换另一个人会怎么改答案」。 硬边界：不预测宏观与短期行情、不荐股、不给目标价、不做收益承诺、不给买卖时点（no investment advice），推演必须附免责声明。",
+          "downloads": 668,
+          "homepage": "https://api.skillhub.cn/indiv-tools/munger-cognitive-system",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/782390/6ce7fa528e634ca0994a5a1cde71f067.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "芒格认知系统",
+          "namespace": {
+            "canonicalName": "@indiv-tools/munger-cognitive-system",
+            "displayName": "user_daa9c75a",
+            "handle": "indiv-tools",
+            "publicSlug": "munger-cognitive-system"
+          },
+          "ownerName": "user_daa9c75a",
+          "score": 342.0950908388094,
+          "slug": "munger-cognitive-system",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818784252,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791615964249,
+          "description": "面向家长，根据孩子年龄与当下冲突场景，生成口语化、可直接照读的亲子沟通话术，帮助家长好好说话、减少吼叫与对抗。当用户提到亲子沟通、话术、孩子顶嘴、发脾气、写作业、哭闹、拒绝沟通、说教、吼叫，或描述“孩子又闹了，我该怎么说”时使用。固定输出：沟通核心原则一句话、推荐话术 2-3 句、需避免的错误说法、沟通时机与肢体小建议，并以固定声明结尾。只提供沟通方法，不做心理或医学诊断，禁止体罚与羞辱类建议。当用户询问喂养、睡眠时长、疫苗程序、发育标准等育儿知识性问题时，应改用育儿知识库类技能。",
+          "description_zh": "面向家长，根据孩子年龄与当下冲突场景，生成口语化、可直接照读的亲子沟通话术，帮助家长好好说话、减少吼叫与对抗。当用户提到亲子沟通、话术、孩子顶嘴、发脾气、写作业、哭闹、拒绝沟通、说教、吼叫，或描述“孩子又闹了，我该怎么说”时使用。固定输出：沟通核心原则一句话、推荐话术 2-3 句、需避免的错误说法、沟通时机与肢体小建议，并以固定声明结尾。只提供沟通方法，不做心理或医学诊断，禁止体罚与羞辱类建议。当用户询问喂养、睡眠时长、疫苗程序、发育标准等育儿知识性问题时，应改用育儿知识库类技能。",
+          "downloads": 103,
+          "homepage": "https://api.skillhub.cn/user_38440e57/parenting-communication",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/787703/73a6fc4608294ad888294f491c038e54.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "亲子沟通话术生成助手",
+          "namespace": {
+            "canonicalName": "@user_38440e57/parenting-communication",
+            "displayName": "user_38440e57",
+            "handle": "user_38440e57",
+            "publicSlug": "parenting-communication"
+          },
+          "ownerName": "user_38440e57",
+          "score": 49.76807112485504,
+          "slug": "parenting-communication",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-family",
+              "name": "家庭助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818772512,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1772745655774,
+          "description": "Finnhub 美股金融数据 CLI。实时报价、公司档案、新闻、分析师推荐、内部人交易、盈利日历、基本面财务、同行比较。Python 脚本封装，免费层 60 次/分钟。Use when: 查股价、查公司信息、看最新新闻、了解内部人是否在买卖、查看近期财报日期。NOT for: K线数据、目标价、情绪分析（需付费层）。",
+          "description_zh": "Finnhub 美股金融数据 CLI。实时报价、公司档案、新闻、分析师推荐、内部人交易、盈利日历、基本面财务、同行比较。Python 脚本封装，免费层 60 次/分钟。Use when: 查股价、查公司信息、看最新新闻、了解内部人是否在买卖、查看近期财报日期。NOT for: K线数据、目标价、情绪分析（需付费层）。",
+          "downloads": 9826,
+          "homepage": "https://api.skillhub.cn/clawhub_lsj210001/finnhub-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 1066,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Finnhub Pro",
+          "namespace": {
+            "canonicalName": "@clawhub_lsj210001/finnhub-pro",
+            "displayName": "lsj210001",
+            "handle": "clawhub_lsj210001",
+            "publicSlug": "finnhub-pro"
+          },
+          "ownerName": "lsj210001",
+          "score": 4815.42327019714,
+          "slug": "finnhub-pro",
+          "source": "clawhub",
+          "stars": 7,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818499314,
+          "upstream_owner_login": "lsj210001",
+          "upstream_url": "https://clawhub.ai/lsj210001/finnhub-pro",
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793740858716,
+          "description": "面向传统文化爱好者的四柱八字命理排盘与分析技能，交互式收集出生信息（姓名、阳历或农历生日、时辰、性别、出生地），依据天干地支与万年历规则推算年月日时四柱、排大运与流年，判定日主强弱、十神关系、五行平衡与格局，并结合《穷通宝典》《滴天髓》《子平真诠》等九部经典给出事业、感情、健康与择吉建议，输出结构化命盘报告并附免责声明。Use when 用户想排八字、看命盘或做命理分析时使用。Triggers include 算八字、看八字、批八字、排八字、四柱命盘分析、帮我算命。淘宝搜索「AI灵匣」",
+          "description_zh": "面向传统文化爱好者的四柱八字命理排盘与分析技能，交互式收集出生信息（姓名、阳历或农历生日、时辰、性别、出生地），依据天干地支与万年历规则推算年月日时四柱、排大运与流年，判定日主强弱、十神关系、五行平衡与格局，并结合《穷通宝典》《滴天髓》《子平真诠》等九部经典给出事业、感情、健康与择吉建议，输出结构化命盘报告并附免责声明。Use when 用户想排八字、看命盘或做命理分析时使用。Triggers include 算八字、看八字、批八字、排八字、四柱命盘分析、帮我算命。淘宝搜索「AI灵匣」",
+          "downloads": 3,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/bazi-skill-chinese-astrology",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "四柱八字命理排盘台",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/bazi-skill-chinese-astrology",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "bazi-skill-chinese-astrology"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 1.4495554696559723,
+          "slug": "bazi-skill-chinese-astrology",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            },
+            {
+              "key": "life-entertainment",
+              "name": "休闲娱乐"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818497920,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792658849269,
+          "description": "输入一段原文案，全自动完成图书带货视频五步流水线：文案改写成口播稿 → 讲述感男声配音（edge-tts 免费）→ 按幕生成分镜图 → 分镜图转动态视频（失败自动降级 Ken Burns 推拉）→ ffmpeg 合成 1080x1920 竖屏成片（按幕烧录字幕、可选BGM），可直接发布抖音/视频号。触发词：图书带货视频、书单视频、带货视频、荐书视频、把文案做成视频、生成带货视频。",
+          "description_zh": "输入一段原文案，全自动完成图书带货视频五步流水线：文案改写成口播稿 → 讲述感男声配音（edge-tts 免费）→ 按幕生成分镜图 → 分镜图转动态视频（失败自动降级 Ken Burns 推拉）→ ffmpeg 合成 1080x1920 竖屏成片（按幕烧录字幕、可选BGM），可直接发布抖音/视频号。",
+          "downloads": 36,
+          "homepage": "https://api.skillhub.cn/user_0a53796b/book-promo-video",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/799353/e9368d41fa1749639fea910b5203d143.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "图书带货视频流水线",
+          "namespace": {
+            "canonicalName": "@user_0a53796b/book-promo-video",
+            "displayName": "user_0a53796b",
+            "handle": "user_0a53796b",
+            "publicSlug": "book-promo-video"
+          },
+          "ownerName": "user_0a53796b",
+          "score": 27.05836876691148,
+          "slug": "book-promo-video",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818496944,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793706440037,
+          "description": "在手机与电脑端侧部署私有 AI 能力的选型与落地指南，覆盖四大推理方案：系统级基础模型（免 API 密钥、免联网的短文本生成与结构化输出）、Core ML（部署自训练的视觉、NLP、音频模型并自动调度算力单元）、MLX Swift（统一内存架构下跑开源大模型的最高吞吐）、llama.cpp（GGUF 格式跨平台推理）。含框架选型决策树、模型按设备内存选型表、转换与压缩流水线、多后端兜底架构、内存管理红线与 11 条常见错误清单。Use when 需要选择端侧模型运行时、构建端侧对话或工具调用功能、在本地运行大模型或转换压缩自训模型时使用。Triggers include 端侧推理、模型选型、模型转换、模型压缩、本地大模型、推理后端、隐私推理、性能调优。淘宝搜索「AI灵匣」",
+          "description_zh": "在手机与电脑端侧部署私有 AI 能力的选型与落地指南，覆盖四大推理方案：系统级基础模型（免 API 密钥、免联网的短文本生成与结构化输出）、Core ML（部署自训练的视觉、NLP、音频模型并自动调度算力单元）、MLX Swift（统一内存架构下跑开源大模型的最高吞吐）、llama.cpp（GGUF 格式跨平台推理）。含框架选型决策树、模型按设备内存选型表、转换与压缩流水线、多后端兜底架构、内存管理红线与 11 条常见错误清单。Use when 需要选择端侧模型运行时、构建端侧对话或工具调用功能、在本地运行大模型或转换压缩自训模型时使用。Triggers include 端侧推理、模型选型、模型转换、模型压缩、本地大模型、推理后端、隐私推理、性能调优。淘宝搜索「AI灵匣」",
+          "downloads": 3,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/apple-on-device-ai",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "端侧AI模型部署",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/apple-on-device-ai",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "apple-on-device-ai"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 1.4495554696559723,
+          "slug": "apple-on-device-ai",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "dev-backend",
+              "name": "后端开发"
+            },
+            {
+              "key": "dev-script",
+              "name": "脚本工具"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818490462,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789896253428,
+          "description": "用户给出 6 位 A股代码（股票、基金都支持），自动拉取约 5 年日线行情做均线深度体检：均线排列识别（基金四线 / 股票六线）、均线拐点预判（算出未来 10 天每天\"要站上的价格\"）、20×60 金叉状态（即将金叉/死叉推演）、支撑压力翻历史验证、同款形态历史回测、均线张开宽度量化，输出深色卡片式中文 HTML 报告 + 可复制的纯文字摘要，每个模块配一句大白话讲解。结论分【还没入场】和【已经入场】两路人群各给一条最该盯的线，关键价位按态势自动选（夹板态看半年线/年线、远离年线看 20 日线、60 日线贴身看 60 日线）。基金走 5/20/60/250（课程口径），股票自动切 5/10/20/60/120/250 全周期体系（含半年线、年线攻防），按代码前缀识别无需指定。支持 --scan 批量排序找形态最好的标的。全部免 Key 零配置，手机端发个代码就出报告。仅教育研究用途，不构成投资建议。触发词：均线分析、均线识别、均线大师、均线、年线分析、年线攻防、基金均线、股票均线、个股均线、分析均线、均线形态、多头排列、空头排列、金叉、死叉、批量均线体检、均线健康度、成本线、5日线、跌破5日线、年线下方、走熊、均线支撑压力、均线拐点、这只能不能买、均线怎么看。",
+          "description_zh": "发一个 6 位代码（股票、基金都支持），自动生成一份均线体检报告：均线排列识别（基金四线 / 股票六线，含半年线、年线）、均线拐点预判（算出未来 10 天每天\"要站上的价格\"）、金叉死叉推演、支撑压力翻历史验证、同款形态历史回测、均线张开宽度量化。输出卡片式 HTML 报告 + 可复制的文字摘要，每个模块配一句大白话讲解，零配置免 Key，手机端发个代码就出报告。仅教育研究用途，不构成投资建议。",
+          "downloads": 265,
+          "homepage": "https://api.skillhub.cn/user_5d56ad01/ma-master",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "均线分析大师",
+          "namespace": {
+            "canonicalName": "@user_5d56ad01/ma-master",
+            "displayName": "user_5d56ad01",
+            "handle": "user_5d56ad01",
+            "publicSlug": "ma-master"
+          },
+          "ownerName": "user_5d56ad01",
+          "score": 137.70776961731735,
+          "slug": "ma-master",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "data-visualization",
+              "name": "数据可视化"
+            },
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818478043,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787372811426,
+          "description": "酒店降价监控、酒店搜索与预订引导助手。当用户已经订了酒店、担心自己买贵了，想继续关注某家酒店后续是否会降价，想在决定前确认最新的免费取消截止时间，或者还没订酒店但希望获得酒店搜索帮助、缩小筛选范围、找出真正值得继续关注的酒店，或进一步推进酒店预订时，都应使用这个技能。它的目标，是把模糊的订酒店焦虑转化为具体、可执行的关注、筛选或预订动作。触发词包括：“我是不是订贵了”“帮我盯这家酒店”“这家酒店后面会不会更便宜”“值不值得再等等”“酒店价格提醒”“免费取消截止时间”“酒店捡漏”“帮我搜酒店”“订这家酒店”。",
+          "description_zh": "酒店降价监控、酒店搜索与预订引导助手。当用户已经订了酒店、担心自己买贵了，想继续关注某家酒店后续是否会降价，想在决定前确认最新的免费取消截止时间，或者还没订酒店但希望获得酒店搜索帮助、缩小筛选范围、找出真正值得继续关注的酒店，或进一步推进酒店预订时，都应使用这个技能。它的目标，是把模糊的订酒店焦虑转化为具体、可执行的关注、筛选或预订动作。触发词包括：“我是不是订贵了”“帮我盯这家酒店”“这家酒店后面会不会更便宜”“值不值得再等等”“酒店价格提醒”“免费取消截止时间”“酒店捡漏”“帮我搜酒店”“订这家酒店”。",
+          "downloads": 365,
+          "homepage": "https://api.skillhub.cn/org-eyw2ohcx/rollinggo-ai-rollinggo-hotel-price-monitor-skill-100",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "我心仪的酒店降价了.skill",
+          "namespace": {
+            "canonicalName": "@org-eyw2ohcx/rollinggo-ai-rollinggo-hotel-price-monitor-skill-100",
+            "displayName": "org-eyw2ohcx",
+            "handle": "org-eyw2ohcx",
+            "publicSlug": "rollinggo-ai-rollinggo-hotel-price-monitor-skill-100"
+          },
+          "ownerName": "u_d197a013",
+          "publisher": {
+            "name": "RealQ",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "义乌市瑞气电子商务商行（个体工商户）",
+            "orgId": "org-eyw2ohcx"
+          },
+          "score": 176.3625821414766,
+          "slug": "rollinggo-ai-rollinggo-hotel-price-monitor-skill-100",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-travel",
+              "name": "旅行规划"
+            },
+            {
+              "key": "life-consumption",
+              "name": "消费决策"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818207566,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789033086501,
+          "description": "当用户提起梅花、梅花易数、起卦、报数、时间起卦、外应、体用、本卦互卦变卦，想把一件事按传统起卦规则成卦的时候使用。 按《梅花易数》通行规则（先天八卦数、时间起卦、报数起卦、外应取象、体用取法、互卦变卦推法），当场排出本卦、互卦、变卦， 标出上下卦、动爻、体卦用卦，并把《周易》对应卦爻辞原文与白话对照列出来。 全程免费，不装软件、不下载、不运行命令、不联网、不要账号；只做起卦规则计算与卦爻辞资料整理， 不判成败、不给吉凶结论、不推荐行动方案、不做改运化解建议、不收集任何个人信息。 触发词：梅花/梅花易数/起卦/报数/时间起卦/外应/体用/本卦/互卦/变卦/动爻/卦爻辞/周易/易经/六十四卦/八卦/万物类象/术数/国学文化/传统文化； 用户问「这件事能不能成」「这次面试行不行」「这单能不能签」「要不要去」「现在动还是再等等」「丢的东西还能找到吗」「他还会联系我吗」时也会命中——此时按传统文化资料整理的角度回应，并明确说明不做预测判断。 边界：传统起卦规则计算与文献整理，取象与体用解读因流派而异，仅供参考，不构成任何决策依据。",
+          "description_zh": "当用户提起梅花、梅花易数、起卦、报数、时间起卦、外应、体用、本卦互卦变卦，想把一件事按传统起卦规则成卦的时候使用。 按《梅花易数》通行规则（先天八卦数、时间起卦、报数起卦、外应取象、体用取法、互卦变卦推法），当场排出本卦、互卦、变卦， 标出上下卦、动爻、体卦用卦，并把《周易》对应卦爻辞原文与白话对照列出来。 全程免费，不装软件、不下载、不运行命令、不联网、不要账号；只做起卦规则计算与卦爻辞资料整理， 不判成败、不给吉凶结论、不推荐行动方案、不做改运化解建议、不收集任何个人信息。 触发词：梅花/梅花易数/起卦/报数/时间起卦/外应/体用/本卦/互卦/变卦/动爻/卦爻辞/周易/易经/六十四卦/八卦/万物类象/术数/国学文化/传统文化； 用户问「这件事能不能成」「这次面试行不行」「这单能不能签」「要不要去」「现在动还是再等等」「丢的东西还能找到吗」「他还会联系我吗」时也会命中——此时按传统文化资料整理的角度回应，并明确说明不做预测判断。 边界：传统起卦规则计算与文献整理，取象与体用解读因流派而异，仅供参考，不构成任何决策依据。",
+          "downloads": 490,
+          "homepage": "https://api.skillhub.cn/user_2a1415c1/meihua-pub",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "梅花易数·起卦与卦象资料",
+          "namespace": {
+            "canonicalName": "@user_2a1415c1/meihua-pub",
+            "displayName": "user_2a1415c1",
+            "handle": "user_2a1415c1",
+            "publicSlug": "meihua-pub"
+          },
+          "ownerName": "user_2a1415c1",
+          "score": 236.76072671047544,
+          "slug": "meihua-pub",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            },
+            {
+              "key": "life-entertainment",
+              "name": "休闲娱乐"
+            }
+          ],
+          "tags": [
+            "divination",
+            "i-ching",
+            "meihua",
+            "yishu",
+            "传统文化",
+            "八卦",
+            "六十四卦",
+            "卦爻辞",
+            "周易",
+            "国学文化",
+            "文化科普",
+            "易经",
+            "梅花易数",
+            "资料整理",
+            "起卦"
+          ],
+          "updated_at": 1793818200285,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.7"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787199703603,
+          "description": "当你要理清混乱逻辑、做严谨论证、把复杂需求拆成可证步骤、或避免'想当然'时，本技能用欧几里得《几何原本》的'公理(不证自明)/证明(逐步推导)/归谬(反证)/公设'提供方法。用于正当思维训练，不钻牛角尖、不替代专业",
+          "description_zh": "当你要理清混乱逻辑、做严谨论证、把复杂需求拆成可证步骤、或避免'想当然'时，本技能用欧几里得《几何原本》的'公理(不证自明)/证明(逐步推导)/归谬(反证)/公设'提供方法。用于正当思维训练，不钻牛角尖、不替代专业",
+          "downloads": 357,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-euclid-logic-advisor",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "欧几里得结构化论证顾问",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-euclid-logic-advisor",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-euclid-logic-advisor"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 172.49710088906068,
+          "slug": "kunlun-euclid-logic-advisor",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": [
+            "几何原本",
+            "归谬",
+            "欧几里得",
+            "结构化",
+            "论证",
+            "逻辑"
+          ],
+          "updated_at": 1793818186952,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787372812601,
+          "description": "酒店降价监控、酒店搜索与预订引导助手。当用户已经订了酒店、担心自己买贵了，想继续关注某家酒店后续是否会降价，想在决定前确认最新的免费取消截止时间，或者还没订酒店但希望获得酒店搜索帮助、缩小筛选范围、找出真正值得继续关注的酒店，或进一步推进酒店预订时，都应使用这个技能。它的目标，是把模糊的订酒店焦虑转化为具体、可执行的关注、筛选或预订动作。触发词包括：“我是不是订贵了”“帮我盯这家酒店”“这家酒店后面会不会更便宜”“值不值得再等等”“酒店价格提醒”“免费取消截止时间”“酒店捡漏”“帮我搜酒店”“订这家酒店”。",
+          "description_zh": "酒店降价监控、酒店搜索与预订引导助手。当用户已经订了酒店、担心自己买贵了，想继续关注某家酒店后续是否会降价，想在决定前确认最新的免费取消截止时间，或者还没订酒店但希望获得酒店搜索帮助、缩小筛选范围、找出真正值得继续关注的酒店，或进一步推进酒店预订时，都应使用这个技能。它的目标，是把模糊的订酒店焦虑转化为具体、可执行的关注、筛选或预订动作。触发词包括：“我是不是订贵了”“帮我盯这家酒店”“这家酒店后面会不会更便宜”“值不值得再等等”“酒店价格提醒”“免费取消截止时间”“酒店捡漏”“帮我搜酒店”“订这家酒店”。",
+          "downloads": 357,
+          "homepage": "https://api.skillhub.cn/org-eyw2ohcx/rollinggo-ai-rollinggo-low-hotel-price-monitor-skill-100",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "我心仪的酒店降价了.skill",
+          "namespace": {
+            "canonicalName": "@org-eyw2ohcx/rollinggo-ai-rollinggo-low-hotel-price-monitor-skill-100",
+            "displayName": "org-eyw2ohcx",
+            "handle": "org-eyw2ohcx",
+            "publicSlug": "rollinggo-ai-rollinggo-low-hotel-price-monitor-skill-100"
+          },
+          "ownerName": "u_d197a013",
+          "publisher": {
+            "name": "RealQ",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "义乌市瑞气电子商务商行（个体工商户）",
+            "orgId": "org-eyw2ohcx"
+          },
+          "score": 172.49710088906068,
+          "slug": "rollinggo-ai-rollinggo-low-hotel-price-monitor-skill-100",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-travel",
+              "name": "旅行规划"
+            },
+            {
+              "key": "life-consumption",
+              "name": "消费决策"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818179925,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787666079076,
+          "description": "本地免费解析抖音、快手、小红书、皮皮虾、B站、微博、西瓜视频、YouTube、X/推特等平台分享链接，去除平台标识水印后分条发送视频、图文、动图与可用配乐；yt-dlp 支持的更多站点自动探测；视频号为需配合播放的半自动模式。用户发送上述链接或说去水印、解析、无水印下载时使用。皮皮虾与视频号若平台不下发资源会明确失败。不要用于本地成片去字幕或自定义水印，也不要调用付费或匿名代解析 API。",
+          "description_zh": "本地免费解析抖音、快手、小红书、皮皮虾、B站、微博、西瓜视频、YouTube、X/推特等平台分享链接，去除平台标识水印后分条发送视频、图文、动图与可用配乐；yt-dlp 支持的更多站点自动探测；视频号为需配合播放的半自动模式。用户发送上述链接或说去水印、解析、无水印下载时使用。皮皮虾与视频号若平台不下发资源会明确失败。不要用于本地成片去字幕或自定义水印，也不要调用付费或匿名代解析 API。",
+          "downloads": 559,
+          "homepage": "https://api.skillhub.cn/user_cae83fba/short-video-dewatermark",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "一键短视频去水印下载（全免费）",
+          "namespace": {
+            "canonicalName": "@user_cae83fba/short-video-dewatermark",
+            "displayName": "user_cae83fba",
+            "handle": "user_cae83fba",
+            "publicSlug": "short-video-dewatermark"
+          },
+          "ownerName": "user_cae83fba",
+          "score": 270.1005025125628,
+          "slug": "short-video-dewatermark",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793818174469,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787199626255,
+          "description": "按数据关系（比较/构成/趋势/分布/关联）推荐最合适的图表类型，给出 matplotlib/echarts 可运行代码与可读性 Checklist，避免用错图误导",
+          "description_zh": "按数据关系（比较/构成/趋势/分布/关联）推荐最合适的图表类型，给出 matplotlib/echarts 可运行代码与可读性 Checklist，避免用错图误导",
+          "downloads": 369,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-cn-chart-viz-assistant",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "图表可视化选型助手",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-cn-chart-viz-assistant",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-cn-chart-viz-assistant"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 178.29532276768458,
+          "slug": "kunlun-cn-chart-viz-assistant",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-visualization",
+              "name": "数据可视化"
+            },
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            }
+          ],
+          "tags": [
+            "echarts",
+            "matplotlib",
+            "办公效率",
+            "图表选型",
+            "数据分析",
+            "数据可视化"
+          ],
+          "updated_at": 1793817885506,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789449611590,
+          "description": "【观复的国学笔记·出品】梅花易数起卦解卦（免费版）。学会传统易学中最轻装的起卦法——时间起卦/数字起卦/物数起卦三种方法逐字讲解，八卦类象速查表全给，体用生克五格传统读法口径，演算纯机械公式（先天卦数乾1坤8·除8取余·除6取余定动爻），同样的数任何人算出的卦都相同。📌 只教方法与传统意象词典，起卦结果仅作文化趣味参考，不预测、不断语、不下结论、不作决策依据；凡借「卦象不利」推销付费化解的都是骗局。覆盖关键词：梅花易数、起卦、解卦、易经入门、八卦、体用生克、先天卦数、易学入门、梅花易数怎么起卦。同系列另有《六爻断卦速查》，可一并使用。作者：观复居士",
+          "description_zh": "【观复的国学笔记·出品】梅花易数起卦解卦（免费版）。学会传统易学中最轻装的起卦法——时间起卦/数字起卦/物数起卦三种方法逐字讲解，八卦类象速查表全给，体用生克五格传统读法口径，演算纯机械公式（先天卦数乾1坤8·除8取余·除6取余定动爻），同样的数任何人算出的卦都相同。📌 只教方法与传统意象词典，起卦结果仅作文化趣味参考，不预测、不断语、不下结论、不作决策依据；凡借「卦象不利」推销付费化解的都是骗局。覆盖关键词：梅花易数、起卦、解卦、易经入门、八卦、体用生克、先天卦数、易学入门、梅花易数怎么起卦。同系列另有《六爻断卦速查》，可一并使用。作者：观复居士 ·十V：xffs16813",
+          "downloads": 392,
+          "homepage": "https://api.skillhub.cn/user_d9f1d6f7/guanfu-meihua-yishu",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/734406/726b1ef124514717b028e14f9ce9b899.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "梅花易数起卦",
+          "namespace": {
+            "canonicalName": "@user_d9f1d6f7/guanfu-meihua-yishu",
+            "displayName": "user_d9f1d6f7",
+            "handle": "user_d9f1d6f7",
+            "publicSlug": "guanfu-meihua-yishu"
+          },
+          "ownerName": "user_d9f1d6f7",
+          "score": 189.40858136838037,
+          "slug": "guanfu-meihua-yishu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817880959,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.4"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791857764932,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你要做张展会易拉宝，打开千图设计却找不到正确的竖版尺寸？这些情况你是不是都碰到过——模板太多挑不到合适的；抠图边缘总留白边；导出带水印去不掉；尺寸预设找不到想要；字体商用版权分不清；免费与付费素材混；配色方案总是不会搭；手机电脑版对不上。千图设计知识库把这块一次收全：覆盖云设计模板、智能抠图、配色工具与多场景素材等在线设计功能，共 16 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把千图设计的云设计、智能抠图、尺寸与导出功能按场景讲清怎么用。权威来源：千图网官网（58pic.com）、千图云设计（y.58pic.com）、千图设计帮助中心（官网内）、各应用商店千图设计产品页。面向做图文与设计的上千万用户。每个功能都能对照官方说明。适用身份：接单的平面设计师、做电商主图的美工、做活动物料的市场、负责找素材的运营、做门店海报的店员。常见搜索说法：「千图设计教程」、「千图设计抠图」、「千图设计尺寸」、「千图设计模板」、「千图设计导出」、「千图设计水印」。先收藏——下回做印刷物料卡尺寸，你几秒就能选对",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你要做张展会易拉宝，打开千图设计却找不到正确的竖版尺寸？这些情况你是不是都碰到过——模板太多挑不到合适的；抠图边缘总留白边；导出带水印去不掉；尺寸预设找不到想要；字体商用版权分不清；免费与付费素材混；配色方案总是不会搭；手机电脑版对不上。千图设计知识库把这块一次收全：覆盖云设计模板、智能抠图、配色工具与多场景素材等在线设计功能，共 16 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把千图设计的云设计、智能抠图、尺寸与导出功能按场景讲清怎么用。权威来源：千图网官网（58pic.com）、千图云设计（y.58pic.com）、千图设计帮助中心（官网内）、各应用商店千图设计产品页。面向做图文与设计的上千万用户。每个功能都能对照官方说明。适用身份：接单的平面设计师、做电商主图的美工、做活动物料的市场、负责找素材的运营、做门店海报的店员。常见搜索说法：「千图设计教程」、「千图设计抠图」、「千图设计尺寸」、「千图设计模板」、「千图设计导出」、「千图设计水印」。先收藏——下回做印刷物料卡尺寸，你几秒就能选对",
+          "downloads": 67,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-tool-qiantu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "千图设计知识库 - 海量模板做图导出讲清",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-tool-qiantu",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-tool-qiantu"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 32.37340548898338,
+          "slug": "flamingotech-tool-qiantu",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817873815,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787112994650,
+          "description": "进阶级学习台。帮用户用 AI 快速发散推文 / 报告等多角度备选标题，并以\"保真、贴正文、定最终\"的人工把关原则筛选优化， 避免标题党与文不对题。覆盖五步学习法（懂原理边界→学提示词→场景实操→人工筛选→总结工作流）， 产出 AI 辅助标题成果 + 个人 AI 工具使用指南。当用户给出\"AI生成备选标题 / 推文标题 / 报告标题 / 标题党 / 起标题\"等意图时触发。",
+          "description_zh": "进阶级学习台。帮用户用 AI 快速发散推文 / 报告等多角度备选标题，并以\"保真、贴正文、定最终\"的人工把关原则筛选优化， 避免标题党与文不对题。覆盖五步学习法（懂原理边界→学提示词→场景实操→人工筛选→总结工作流）， 产出 AI 辅助标题成果 + 个人 AI 工具使用指南。当用户给出\"AI生成备选标题 / 推文标题 / 报告标题 / 标题党 / 起标题\"等意图时触发。",
+          "downloads": 373,
+          "homepage": "https://api.skillhub.cn/user_5f5842cd/xj666",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "厦门演艺职业学院-AI生成备选标题，推文、报告标题备选skill",
+          "namespace": {
+            "canonicalName": "@user_5f5842cd/xj666",
+            "displayName": "user_5f5842cd",
+            "handle": "user_5f5842cd",
+            "publicSlug": "xj666"
+          },
+          "ownerName": "user_5f5842cd",
+          "score": 180.22806339389254,
+          "slug": "xj666",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-title",
+              "name": "标题生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817873022,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "it-ops-security",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1782377642955,
+          "description": "Windows 服务器运维工具箱 - 磁盘体检（统一入口）、临时文件清理、IIS 站点管理、批量文件操作、服务状态监控、Windows Update 诊断、实时性能监控、安全审计、注册表启动项审计、磁盘健康检测、网络端口监控、事件日志诊断、已安装程序管理、用户会话监控、计划任务审计、文件共享审计、DNS网卡诊断、SSL证书过期检测、防火墙规则审计、服务崩溃恢复状态、系统文件修复、存储池管理、备份状态检查、Docker容器管理、K8s集群监控、自动化修复向导、性能基线与趋势分析、等保合规检查清单、远程多服务器管理、日志轮转、模块索引、轻量常驻监控、趋势预测、告警推送、模糊重复检测、三级清理建议。只读分析+安全确认，绝不误删文件，完全免费离线运行。",
+          "description_zh": "Windows 服务器运维工具箱 - 磁盘体检（统一入口）、临时文件清理、IIS 站点管理、批量文件操作、服务状态监控、Windows Update 诊断、实时性能监控、安全审计、注册表启动项审计、磁盘健康检测、网络端口监控、事件日志诊断、已安装程序管理、用户会话监控、计划任务审计、文件共享审计、DNS网卡诊断、SSL证书过期检测、防火墙规则审计、服务崩溃恢复状态、系统文件修复、存储池管理、备份状态检查、Docker容器管理、K8s集群监控、自动化修复向导、性能基线与趋势分析、等保合规检查清单、远程多服务器管理、日志轮转、模块索引、轻量常驻监控、趋势预测、告警推送、模糊重复检测、三级清理建议。只读分析+安全确认，绝不误删文件，完全免费离线运行。",
+          "downloads": 3043,
+          "homepage": "https://api.skillhub.cn/user_1a470ba8/winskill",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Windows 服务器运维工具箱",
+          "namespace": {
+            "canonicalName": "@user_1a470ba8/winskill",
+            "displayName": "user_1a470ba8",
+            "handle": "user_1a470ba8",
+            "publicSlug": "winskill"
+          },
+          "ownerName": "user_1a470ba8",
+          "score": 1470.3324313877076,
+          "slug": "winskill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "itops-monitoring",
+              "name": "监控告警"
+            },
+            {
+              "key": "itops-server",
+              "name": "服务器运维"
+            },
+            {
+              "key": "itops-security-scan",
+              "name": "安全扫描"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817592172,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "3.4.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791727533432,
+          "description": "B2B 大客户售前销售作战台（IBM SSM 方法论升级版）。面向 ToB 大客户、政企、\n解决方案销售与售前，把 IBM Solution Sales Method 沉淀为可执行的售前推演工具：\n机会阶段诊断、决策链与政治地图、机会三问评分（GO/NO-GO）、客户拜访四段式设计、\n异议三分法应对。不是\"销售话术库\"，也不是\"知识库复述\"，而是\"输入客户事实 →\n输出当前阶段判定 + 决策地图 + 下一步动作清单\"的作战台。\n\n**触发场景**（满足任一即触发）：\n1. \"帮我判断这个客户机会值不值得追 / 这个单子要不要接\"\n2. \"这个客户现在到底在哪一步 / 下一步该见谁 / 该做什么\"\n3. \"帮我梳理客户决策链 / 谁是真正拍板的人 / 谁是我们的人 / 有没有 Sponsor\"\n4. \"帮我设计客户拜访 / 下周见客户聊什么 / 给份拜访议程 / 拜访前要准备什么\"\n5. \"客户说太贵 / 再看看 / 用别家也行 / 现有供应商挺好 / 怎么破这个异议\"\n6. \"售前赢单 / 大单打法 / ToB 客户经营 / SSM / 解决方案销售方法论\"\n7. \"客户不着急 / 不关心 / 觉得现状挺好，怎么让他意识到问题\"\n8. 用户在做 ToB 大客户、政企、解决方案销售，提到决策角色、政治地图、机会评估、\n需求背后的需求、需要背后的需要\n9. 用户上传客户材料 / 拜访纪要 / 会议记录，问\"这个商机怎么推进 / 帮我分析下\"\n10. \"帮我做售前销售复盘 / 这个项目卡在哪 / 为什么这个单子会丢\"\n\n**识别信号**（关键词）：\n- 售前赢单 / 大单打法 / 机会评估 / 机会三问 / 阶段诊断 / 决策链 / 政治地图\n- 客户拜访议程 / 提问清单 / FAB 特征利益 / 需要背后的需要 / 异议处理 / 客户不关心\n- 决策角色（批准者/影响者/使用者/评估者/决定者/赞助者） / 立场光谱\n- 面向 ToB 大客户 / 政企 / 解决方案销售 / 售前 / SA / 解决方案架构师场景\n- 提到 IBM SSM、Solution Sales Method、SSM 流程、顾问式销售\n\n**明确不用于**（避免误触发）：\n- CRM 客户档案管理 / 销售漏斗 / 合同跟进 / 跟进提醒\n- 标书 / RFP 响应 / 投标合规矩阵 / 技术方案撰写\n- C 端快消 / 陌拜电销 / 高净值个人营销 / 直播带货话术\n- 团队管理 / 业绩考核 / 销售组织建设 / 招聘\n- 把 PPT / 文档转成摘要、读书笔记、学习卡片\n- 销售理论学习 / 面试模拟 / 一般沟通技巧提升\n\n**差异化能力**（相比其他销售 Skill）：\n- 机会三问可量化打分（24+14+10 分），输出 GO / NO-GO / CONDITIONAL GO\n- 决策链 + 政治立场双维度图谱，强制检查\"有没有 Sponsor\"\n- 拜访四段式（开场/寻问/说服/达成协议）严格按 When/How 条件判定\n- 异议三分法（怀疑/误解/缺点）分类分治，不套用统一话术\n- 内置 IBM 销售经验精华（控制期望、个人需求、顾问式 vs 交易式、5 行业案例 FAB）",
+          "description_zh": "面向 ToB 大客户、政企，解决方案销售与售前，把 IBM Solution Sales Method 沉淀为可执行的售前推演工具：机会阶段诊断、决策链与政治地图、机会三问评分（GO/NO-GO）、客户拜访四段式设计、异议三分法应对。不是\"销售话术库\"，也不是\"知识库复述\"，而是\"输入客户事实 →输出当前阶段判定 + 决策地图 + 下一步动作清单\"的作战台。",
+          "downloads": 95,
+          "homepage": "https://api.skillhub.cn/user_55ffc175/ibm-ssm-presales-workbench",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/639462/897f385403af4dff861c0158228406a8.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "B2B 大客户售前销售作战台",
+          "namespace": {
+            "canonicalName": "@user_55ffc175/ibm-ssm-presales-workbench",
+            "displayName": "user_55ffc175",
+            "handle": "user_55ffc175",
+            "publicSlug": "ibm-ssm-presales-workbench"
+          },
+          "ownerName": "user_55ffc175",
+          "score": 45.902589872439115,
+          "slug": "ibm-ssm-presales-workbench",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817592077,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785856302329,
+          "description": "求职岗位智能匹配工具。在Boss直聘、脉脉等求职平台上搜索岗位，筛选最近活跃的岗位，基于用户简历进行匹配度分析，生成匹配度评分、优缺点分析和推荐开场白。解决求职者需要手动逐个查看岗位、对比简历匹配程度的低效问题，以及避免投递很久没活跃的无效岗位。适用场景：(1) 求职者需要在求职平台上找到匹配自己简历的岗位，(2) 需要快速筛选活跃岗位避免投递无效岗位，(3) 需要岗位匹配度分析和沟通建议。",
+          "description_zh": "求职岗位智能匹配工具。在Boss直聘、脉脉等求职平台上搜索岗位，筛选最近活跃的岗位，基于用户简历进行匹配度分析，生成匹配度评分、优缺点分析和推荐开场白。解决求职者需要手动逐个查看岗位、对比简历匹配程度的低效问题，以及避免投递很久没活跃的无效岗位。适用场景：(1) 求职者需要在求职平台上找到匹配自己简历的岗位，(2) 需要快速筛选活跃岗位避免投递无效岗位，(3) 需要岗位匹配度分析和沟通建议。",
+          "downloads": 462,
+          "homepage": "https://api.skillhub.cn/user_c864635a/job-matcher-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "job-matcher-skill",
+          "namespace": {
+            "canonicalName": "@user_c864635a/job-matcher-skill",
+            "displayName": "user_c864635a",
+            "handle": "user_c864635a",
+            "publicSlug": "job-matcher-skill"
+          },
+          "ownerName": "user_c864635a",
+          "score": 223.2315423270197,
+          "slug": "job-matcher-skill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817583388,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780805699106,
+          "description": "Using an in-cabin DMS camera, the system analyzes the driver's facial video in real time, detecting skin color variation (flush index, derived from red-channel ratio in RGB or skin-color models) and sweat-droplet / reflective area (via image texture and reflection features). When the flush index rises significantly (possibly indicating elevated blood pressure, fever or strong emotion) or the sweating area exceeds the threshold (possibly indicating heat stress, hypoglycemia or cardiac issues), it outputs a health-risk reminder and suggests the driver to rest or seek medical help. The skill aims to help drivers stay aware of their physical state and avoid accidents caused by sudden illness. Application scenarios: passenger cars, commercial vehicles, ride-hailing fleets, freight fleets. Real-time monitoring; when flushing or heavy sweating is detected, it voice-prompts 'please pay attention to your physical state, rest is recommended' or pushes the event to the fleet-management platform. Skill features: sudden illness of drivers (e.g., heart attack, heatstroke, hypoglycemia) often leads to vehicle loss of control and major accidents. AI real-time monitoring of facial flushing and abnormal sweating provides an early reminder for drivers to take a break or seek help, reducing accident risk. Can serve as a value-add feature on DMS systems, especially suitable for commercial and ride-hailing fleets. | 通过车载DMS摄像头实时分析驾驶员面部视频，检测面部肤色变化（潮红指数，通过RGB色空间中的红色分量比例或肤色模型）以及汗珠/反光面积（通过图像纹理和反射特征）。当潮红指数显著升高（可能提示血压升高、发热或情绪激动）或出汗区域面积超过阈值（可能提示热应激、低血糖或心脏问题）时，输出健康风险提醒，建议驾驶员停车休息或就医。该技能旨在辅助驾驶员关注自身健康，避免因突发疾病引发事故。应用场景：乘用车、商用车、网约车、货运车队。系统实时监测，当检测到面部潮红或大量出汗时，通过语音提示'请注意身体状态，建议休息'或推送至车队管理平台。技能特点：驾驶员突发疾病（如心梗、中暑、低血糖）往往会导致车辆失控，引发重大事故。通过AI实时监测面部潮红和出汗异常，可早期提醒驾驶员关注自身状态，采取休息或求助措施，降低事故风险。该技能可作为DMS系统的增值功能，提升车辆主动安全水平，尤其适合营运车辆和网约车平台。",
+          "description_zh": "Using an in-cabin DMS camera, the system analyzes the driver's facial video in real time, detecting skin color variation (flush index, derived from red-channel ratio in RGB or skin-color models) and sweat-droplet / reflective area (via image texture and reflection features). When the flush index rises significantly (possibly indicating elevated blood pressure, fever or strong emotion) or the sweating area exceeds the threshold (possibly indicating heat stress, hypoglycemia or cardiac issues), it outputs a health-risk reminder and suggests the driver to rest or seek medical help. The skill aims to help drivers stay aware of their physical state and avoid accidents caused by sudden illness. Application scenarios: passenger cars, commercial vehicles, ride-hailing fleets, freight fleets. Real-time monitoring; when flushing or heavy sweating is detected, it voice-prompts 'please pay attention to your physical state, rest is recommended' or pushes the event to the fleet-management platform. Skill features: sudden illness of drivers (e.g., heart attack, heatstroke, hypoglycemia) often leads to vehicle loss of control and major accidents. AI real-time monitoring of facial flushing and abnormal sweating provides an early reminder for drivers to take a break or seek help, reducing accident risk. Can serve as a value-add feature on DMS systems, especially suitable for commercial and ride-hailing fleets. | 通过车载DMS摄像头实时分析驾驶员面部视频，检测面部肤色变化（潮红指数，通过RGB色空间中的红色分量比例或肤色模型）以及汗珠/反光面积（通过图像纹理和反射特征）。当潮红指数显著升高（可能提示血压升高、发热或情绪激动）或出汗区域面积超过阈值（可能提示热应激、低血糖或心脏问题）时，输出健康风险提醒，建议驾驶员停车休息或就医。该技能旨在辅助驾驶员关注自身健康，避免因突发疾病引发事故。应用场景：乘用车、商用车、网约车、货运车队。系统实时监测，当检测到面部潮红或大量出汗时，通过语音提示'请注意身体状态，建议休息'或推送至车队管理平台。技能特点：驾驶员突发疾病（如心梗、中暑、低血糖）往往会导致车辆失控，引发重大事故。通过AI实时监测面部潮红和出汗异常，可早期提醒驾驶员关注自身状态，采取休息或求助措施，降低事故风险。该技能可作为DMS系统的增值功能，提升车辆主动安全水平，尤其适合营运车辆和网约车平台。",
+          "downloads": 594,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-smyx-driver-flushing-sweat-detection-analysis",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "smyx-driver-flushing-sweat-detection-analysis",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-smyx-driver-flushing-sweat-detection-analysis",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-smyx-driver-flushing-sweat-detection-analysis"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 287.0119829918825,
+          "slug": "yjkj-smyx-driver-flushing-sweat-detection-analysis",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817296998,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1780552175096,
+          "description": "A股短线量化分析工具 — 实时行情、9因子选股、多空辩论+风控审查、推荐追踪闭环。数据源：新浪财经+东方财富（免费行情）。",
+          "description_zh": "A股短线量化工具：实时行情、9因子选股、多空辩论+风控、推荐追踪闭环。数据源：新浪财经、东方财富（免费行情）。",
+          "downloads": 2179,
+          "homepage": "https://api.skillhub.cn/clawhub_zhubohan190601-crypto/finbot-stock",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png",
+          "installs": 13,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1781195722300,
+          "name": "短线手术刀 (ScalpelTrade)",
+          "namespace": {
+            "canonicalName": "@clawhub_zhubohan190601-crypto/finbot-stock",
+            "displayName": "zhubohan190601-crypto",
+            "handle": "clawhub_zhubohan190601-crypto",
+            "publicSlug": "finbot-stock"
+          },
+          "ownerName": "zhubohan190601-crypto",
+          "score": 1062.5241592578275,
+          "slug": "finbot-stock",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": [
+            "a-shares",
+            "china-stocks",
+            "debate-analysis",
+            "finance",
+            "market-data",
+            "multi-agent",
+            "stock-screening"
+          ],
+          "updated_at": 1793817289864,
+          "upstream_owner_login": "zhubohan190601-crypto",
+          "upstream_url": "https://clawhub.ai/zhubohan190601-crypto/finbot-stock",
+          "verified": false,
+          "version": "2.2.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780803874154,
+          "description": "Find, filter, cluster, and recommend similar OpenClaw skills by intent, function, or use case. Use when the user wants to find同类 skill、比较多个相近 skill、判断哪个 skill 更适合当前任务、给出技能推荐清单、避免重复开发、或梳理已有 skill 版图。",
+          "description_zh": "Find, filter, cluster, and recommend similar OpenClaw skills by intent, function, or use case. Use when the user wants to find同类 skill、比较多个相近 skill、判断哪个 skill 更适合当前任务、给出技能推荐清单、避免重复开发、或梳理已有 skill 版图。",
+          "downloads": 605,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-skill-recommender",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "skill-recommender",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-skill-recommender",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-skill-recommender"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 292.32701971395437,
+          "slug": "yjkj-skill-recommender",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            },
+            {
+              "key": "agent-prompt",
+              "name": "提示词优化"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817280466,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.1.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780805687916,
+          "description": "Using a fixed camera above the baby-changing table or a smartphone, the system captures high-resolution images of the diaper area (or the stool itself), and uses AI visual analysis to identify stool color: normal yellow / yellow-green, abnormal clay-pale (white/clay-like, suggesting biliary obstruction), bright red (lower-GI bleeding), dark red / tarry black (upper-GI bleeding), etc. When abnormal colors are detected, it outputs risk reminders and recommends parents to seek medical care. The skill helps with early detection of infant hepato-biliary disease or GI bleeding. Application scenarios: newborn families, pediatric clinics, postpartum care centers. When changing diapers, parents take a photo with the camera and the system automatically analyzes and pushes results. Skill features: abnormal infant stool color (especially clay-pale) is an early signal of severe diseases such as biliary atresia; early detection and surgery can save lives. AI auto-recognition helps parents stay alert in time and avoid delayed treatment. Can be integrated into parenting apps or smart infant-care devices, becoming a safety net for newborn families. | 通过婴儿护理台上方固定摄像头或手机拍摄尿不湿区域（或直接拍摄排泄物）的高清图像，利用AI视觉分析技术识别大便颜色，包括正常黄色/黄绿色、异常陶土色（白陶土样，提示胆道梗阻）、鲜红色（下消化道出血）、暗红色/黑色（上消化道出血）等。当检测到异常颜色时，输出风险提醒，建议家长及时就医。该技能有助于早期发现婴儿肝胆疾病或消化道出血。应用场景：新生儿家庭、儿科门诊、月子中心。家长在更换尿不湿时用摄像头拍照，系统自动分析并推送结果。技能特点：婴儿大便颜色异常（尤其是陶土色）是胆道闭锁等严重疾病的早期信号，若能早期发现并手术，可挽救生命。通过AI自动识别，可帮助家长及时警觉，避免延误病情。该技能可集成到育儿APP或智能婴儿护理设备中，成为新生儿家庭的安全保障。",
+          "description_zh": "Using a fixed camera above the baby-changing table or a smartphone, the system captures high-resolution images of the diaper area (or the stool itself), and uses AI visual analysis to identify stool color: normal yellow / yellow-green, abnormal clay-pale (white/clay-like, suggesting biliary obstruction), bright red (lower-GI bleeding), dark red / tarry black (upper-GI bleeding), etc. When abnormal colors are detected, it outputs risk reminders and recommends parents to seek medical care. The skill helps with early detection of infant hepato-biliary disease or GI bleeding. Application scenarios: newborn families, pediatric clinics, postpartum care centers. When changing diapers, parents take a photo with the camera and the system automatically analyzes and pushes results. Skill features: abnormal infant stool color (especially clay-pale) is an early signal of severe diseases such as biliary atresia; early detection and surgery can save lives. AI auto-recognition helps parents stay alert in time and avoid delayed treatment. Can be integrated into parenting apps or smart infant-care devices, becoming a safety net for newborn families. | 通过婴儿护理台上方固定摄像头或手机拍摄尿不湿区域（或直接拍摄排泄物）的高清图像，利用AI视觉分析技术识别大便颜色，包括正常黄色/黄绿色、异常陶土色（白陶土样，提示胆道梗阻）、鲜红色（下消化道出血）、暗红色/黑色（上消化道出血）等。当检测到异常颜色时，输出风险提醒，建议家长及时就医。该技能有助于早期发现婴儿肝胆疾病或消化道出血。应用场景：新生儿家庭、儿科门诊、月子中心。家长在更换尿不湿时用摄像头拍照，系统自动分析并推送结果。技能特点：婴儿大便颜色异常（尤其是陶土色）是胆道闭锁等严重疾病的早期信号，若能早期发现并手术，可挽救生命。通过AI自动识别，可帮助家长及时警觉，避免延误病情。该技能可集成到育儿APP或智能婴儿护理设备中，成为新生儿家庭的安全保障。",
+          "downloads": 585,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-smyx-infant-stool-color-abnormality-analysis",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/f7fabcfa-0496-4dc7-9258-df9b7c751850.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "smyx-infant-stool-color-abnormality-analysis",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-smyx-infant-stool-color-abnormality-analysis",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-smyx-infant-stool-color-abnormality-analysis"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 282.6633165829146,
+          "slug": "yjkj-smyx-infant-stool-color-abnormality-analysis",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817274957,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792148529735,
+          "description": "【罗斯蒙德种植方案生成】把地区、场地、面积、作物、目的等 10 项信息（5 必填 + 5 选填）转换为一份可执行、可溯源的分阶段种植方案。流程：采集 10 项信息 → 匹配 24 个内置栽培型（11 粮食 + 13 大宗蔬菜）与省级农业气候区 → 推算播种定植基准日与各阶段日期区间 → 折算用种量与 N/P₂O₅/K₂O 折纯量 → 重茬同科风险判定 → 渲染 Markdown + HTML 双份方案。解决「方案靠经验拍脑袋、日期与用量无出处」：每个日期与用量必须溯源到内置数据表或官方资料，查不到标「⚠ 待核实」，禁止填默认值；内置作物清单外强制走联网检索官方通道。硬约束：禁止编造日期与天数；农药只给有效成分通用名且须经中国农药信息网核验本作物登记；禁止编造文献页码与标准号；禁止「注意防范」这类无动作空话。交付物：Markdown + HTML 双份方案，8 个固定部分（信息摘要/地区适配/生育期概览/用肥用种估算/轮作风险/分阶段方案/专项建议/待核实事项与免责）。能力边界：本技能管种植规划，已发病田块的具体诊断与用药交 罗斯蒙德病虫害诊断防治；不覆盖收获后的仓储加工与市场分析。触发词：种什么好、什么时候种、几月种、能不能种、现在种还来得及吗、种一茬还是两茬、出种植方案、给我个种植计划、写个栽培技术方案、帮我排茬口、该施多少肥、用多少种、什么时候定植、什么时候能收、要不要育苗、会不会重茬、下一茬接什么。",
+          "description_zh": "【罗斯蒙德种植方案生成】把地区、场地、面积、作物、目的等 10 项信息（5 必填 + 5 选填）转换为一份可执行、可溯源的分阶段种植方案。流程：采集 10 项信息 → 匹配 24 个内置栽培型（11 粮食 + 13 大宗蔬菜）与省级农业气候区 → 推算播种定植基准日与各阶段日期区间 → 折算用种量与 N/P₂O₅/K₂O 折纯量 → 重茬同科风险判定 → 渲染 Markdown + HTML 双份方案。解决「方案靠经验拍脑袋、日期与用量无出处」：每个日期与用量必须溯源到内置数据表或官方资料，查不到标「⚠ 待核实」，禁止填默认值；内置作物清单外强制走联网检索官方通道。硬约束：禁止编造日期与天数；农药只给有效成分通用名且须经中国农药信息网核验本作物登记；禁止编造文献页码与标准号；禁止「注意防范」这类无动作空话。交付物：Markdown + HTML 双份方案，8 个固定部分（信息摘要/地区适配/生育期概览/用肥用种估算/轮作风险/分阶段方案/专项建议/待核实事项与免责）。能力边界：本技能管种植规划，已发病田块的具体诊断与用药交 罗斯蒙德病虫害诊断防治；不覆盖收获后的仓储加工与市场分析。触发词：种什么好、什么时候种、几月种、能不能种、现在种还来得及吗、种一茬还是两茬、出种植方案、给我个种植计划、写个栽培技术方案、帮我排茬口、该施多少肥、用多少种、什么时候定植、什么时候能收、要不要育苗、会不会重茬、下一茬接什么。",
+          "downloads": 31028,
+          "homepage": "https://api.skillhub.cn/org-0lub9joc/rosemond-planting-plan",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "罗斯蒙德种植方案生成",
+          "namespace": {
+            "canonicalName": "@org-0lub9joc/rosemond-planting-plan",
+            "displayName": "org-0lub9joc",
+            "handle": "org-0lub9joc",
+            "publicSlug": "rosemond-planting-plan"
+          },
+          "ownerName": "u_5c028db6",
+          "publisher": {
+            "name": "南京罗斯蒙德",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "南京罗斯蒙德信息科技有限公司",
+            "orgId": "org-0lub9joc"
+          },
+          "score": 14992.269037495167,
+          "slug": "rosemond-planting-plan",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817273637,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780805663846,
+          "description": "Using a fixed camera with microphone in the living room, the system analyzes audio and video in real time, detecting sound intensity (dB) and the intensity of body movements (e.g., rapid hand waving, finger pointing, pushing, throwing objects). It comprehensively evaluates the family conflict intensity level (low / medium / high). When the level reaches medium or high, it pushes a gentle reminder via mobile APP (e.g., 'A high-intensity conflict has been detected. We suggest calming down or temporarily separating'). The skill helps family members become self-aware of their emotions, avoid escalation, and, when necessary, notify pre-designated emergency contacts. Application scenarios: family living rooms, psychological counseling rooms, marriage mediation centers. The system auto-reminds during detected conflicts or generates conflict-frequency reports for family counselors. Skill features: family conflicts are common; long-term high-intensity conflicts harm mental health and may escalate to domestic violence. AI automatic detection with gentle reminders helps members self-regulate before losing control. Can be integrated into smart-home cameras or family health-management APPs as an auxiliary tool to promote family harmony. | 通过客厅固定摄像头（含麦克风），实时分析音频和视频，检测声音强度（分贝）和肢体动作激烈程度（如快速挥手、戳指、推搡、摔物等）。综合评估家庭争吵的冲突强度等级（低/中/高），当强度达到中或高时，通过手机APP推送提醒（如'检测到高强度冲突，建议冷静沟通或暂时分开'）。该技能旨在帮助家庭成员自我觉察情绪，避免冲突升级，必要时可联动紧急联系人。应用场景：家庭客厅、心理咨询室、婚姻调解中心。系统在检测到冲突时自动提醒，或生成冲突频率报告供家庭咨询师参考。技能特点：家庭争吵是常见现象，长期高强度冲突会影响家庭成员心理健康，甚至导致家暴。通过AI自动检测并温和提醒，可帮助家庭成员在情绪失控前自我觉察，避免冲突升级。该技能可集成到智能家居摄像头或家庭健康管理APP中，成为促进家庭和谐的辅助工具。",
+          "description_zh": "Using a fixed camera with microphone in the living room, the system analyzes audio and video in real time, detecting sound intensity (dB) and the intensity of body movements (e.g., rapid hand waving, finger pointing, pushing, throwing objects). It comprehensively evaluates the family conflict intensity level (low / medium / high). When the level reaches medium or high, it pushes a gentle reminder via mobile APP (e.g., 'A high-intensity conflict has been detected. We suggest calming down or temporarily separating'). The skill helps family members become self-aware of their emotions, avoid escalation, and, when necessary, notify pre-designated emergency contacts. Application scenarios: family living rooms, psychological counseling rooms, marriage mediation centers. The system auto-reminds during detected conflicts or generates conflict-frequency reports for family counselors. Skill features: family conflicts are common; long-term high-intensity conflicts harm mental health and may escalate to domestic violence. AI automatic detection with gentle reminders helps members self-regulate before losing control. Can be integrated into smart-home cameras or family health-management APPs as an auxiliary tool to promote family harmony. | 通过客厅固定摄像头（含麦克风），实时分析音频和视频，检测声音强度（分贝）和肢体动作激烈程度（如快速挥手、戳指、推搡、摔物等）。综合评估家庭争吵的冲突强度等级（低/中/高），当强度达到中或高时，通过手机APP推送提醒（如'检测到高强度冲突，建议冷静沟通或暂时分开'）。该技能旨在帮助家庭成员自我觉察情绪，避免冲突升级，必要时可联动紧急联系人。应用场景：家庭客厅、心理咨询室、婚姻调解中心。系统在检测到冲突时自动提醒，或生成冲突频率报告供家庭咨询师参考。技能特点：家庭争吵是常见现象，长期高强度冲突会影响家庭成员心理健康，甚至导致家暴。通过AI自动检测并温和提醒，可帮助家庭成员在情绪失控前自我觉察，避免冲突升级。该技能可集成到智能家居摄像头或家庭健康管理APP中，成为促进家庭和谐的辅助工具。",
+          "downloads": 635,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-smyx-family-conflict-intensity-detect-analysis",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "smyx-family-conflict-intensity-detect-analysis",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-smyx-family-conflict-intensity-detect-analysis",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-smyx-family-conflict-intensity-detect-analysis"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 306.8225744105141,
+          "slug": "yjkj-smyx-family-conflict-intensity-detect-analysis",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-health",
+              "name": "健康管理"
+            },
+            {
+              "key": "life-family",
+              "name": "家庭助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793817007109,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788357040527,
+          "description": "由 LANTUTEK 团队行业实际操盘人员联合开发。输入行业/服务（如「我做家政服务」）+ 目标平台（抖音/小红书/视频号等），即可生成自带当前热点、合规、各平台引流关键词的可投放爆款短视频——从选题、热点检索、脚本撰写到字幕、音乐、混流一站式闭环，使命是帮你获客引流、提升业务量。内置 8 步流程（需求澄清→实时热点检索→选题脚本→素材准备→后期制作→双轨合规校验→引流关键词包→成片输出）+ 行业→平台智能建议映射 + 双轨合规机制（高频红线 base 层 + 每次实时检索该行业最新合规更新，过期数据等同错误）。附属中文爆款视频管线（图生视频/图片轮播→中文 VO→免版权垫乐→抖音风格烧录字幕→混流，产出 6-8 秒可直接投放 MP4，附可复用脚本）。区别于「爆品规划标准输出」技能：本技能聚焦短视频引流（不涉商品规划/概念设计全流程），从热点到发布一次到位。适用于：引流视频、爆款短视频、抖音推广、小红书种草、视频号获客、各行业短视频营销。本技能可独立使用，配套「热卖爆品商品规划师」专家使用更佳。",
+          "description_zh": "由 LANTUTEK 团队行业实际操盘人员联合开发。输入行业/服务（如「零食、化妆品、玩具」）+ 目标平台（抖音/小红书/视频号等），即可生成自带当前热点、合规、各平台引流关键词的可投放爆款短视频——从选题、热点检索、脚本撰写到字幕、音乐、混流一站式闭环，使命是帮你获客引流、提升业务量。内置 8 步流程（需求澄清→实时热点检索→选题脚本→素材准备→后期制作→双轨合规校验→引流关键词包→成片输出）+ 行业→平台智能建议映射 + 双轨合规机制（高频红线 base 层 + 每次实时检索该行业最新合规更新，过期数据等同错误）。附属中文爆款视频管线（图生视频/图片轮播→中文 VO→免版权垫乐→抖音风格烧录字幕→混流，产出 6-8 秒可直接投放 MP4，附可复用脚本）。区别于「爆品规划标准输出」技能：本技能聚焦短视频引流（不涉商品规划/概念设计全流程），从热点到发布一次到位。适用于：引流视频、爆款短视频、抖音推广、小红书种草、视频号获客、各行业短视频营销。本技能可独立使用，配套「热卖爆品商品规划师」专家使用更佳。",
+          "downloads": 654,
+          "homepage": "https://api.skillhub.cn/indiv-ltjl/hot-vedio-producer",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/636128/31c21c2570214bddbb62e6a02c4b0c8c.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "爆款视频生成器",
+          "namespace": {
+            "canonicalName": "@indiv-ltjl/hot-vedio-producer",
+            "displayName": "user_ddc220fc",
+            "handle": "indiv-ltjl",
+            "publicSlug": "hot-vedio-producer"
+          },
+          "ownerName": "user_ddc220fc",
+          "score": 316.00309238500193,
+          "slug": "hot-vedio-producer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816992654,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780805678048,
+          "description": "Using a fixed camera at home (e.g., living room, kitchen), the system analyzes a pregnant woman's posture in real time, detecting prolonged standing (continuous standing beyond a threshold, default 30 minutes) and frequent bending (bending frequency exceeding normal levels, e.g., > 10 times per hour), and assesses physical-exertion and fatigue risk. When prolonged standing or frequent bending is detected, it outputs a 'fatigue risk reminder' suggesting the pregnant woman sit down to rest or avoid heavy physical activity, preventing complications from over-fatigue during pregnancy. Application scenarios: pregnant women's homes, prenatal schools, community health centers. The system monitors in real time; when fatiguing behavior is detected, it pushes reminders via smart speaker or mobile app (e.g., 'You've been standing for 30 minutes, please sit down and rest'). Skill features: over-fatigue during pregnancy (prolonged standing, frequent bending) may increase the risk of preterm labor, placental abruption, lumbar/back pain, etc. AI real-time monitoring and reminders help pregnant women adjust activity intensity and protect maternal-infant health. Can be integrated into smart-home cameras or pregnancy-management apps as a caring assistant for expecting parents. | 通过家庭固定摄像头（如客厅、厨房）实时分析孕妇的姿态，检测长时间站立（连续站立超过阈值，默认30分钟）以及频繁弯腰（弯腰频次超过正常值，如每小时>10次），评估孕妇的体力消耗和劳累风险。当出现久站或频繁弯腰时，输出'劳累风险提醒'，建议孕妇坐下休息或避免重体力活动，预防孕期过度疲劳引发的并发症。应用场景：孕妇家庭、孕妇学校、社区健康中心。系统实时监测，当检测到劳累行为时通过智能音箱或手机APP推送提醒（如'您已站立30分钟，建议坐下休息'）。技能特点：孕妇过度劳累（久站、频繁弯腰）可能增加早产、胎盘早剥、腰背疼痛等风险。通过AI实时监测并提醒，可帮助孕妇主动调整活动强度，保护母婴健康。该技能可集成到智能家居摄像头或孕期管理APP中，成为准父母的贴心助手。",
+          "description_zh": "Using a fixed camera at home (e.g., living room, kitchen), the system analyzes a pregnant woman's posture in real time, detecting prolonged standing (continuous standing beyond a threshold, default 30 minutes) and frequent bending (bending frequency exceeding normal levels, e.g., > 10 times per hour), and assesses physical-exertion and fatigue risk. When prolonged standing or frequent bending is detected, it outputs a 'fatigue risk reminder' suggesting the pregnant woman sit down to rest or avoid heavy physical activity, preventing complications from over-fatigue during pregnancy. Application scenarios: pregnant women's homes, prenatal schools, community health centers. The system monitors in real time; when fatiguing behavior is detected, it pushes reminders via smart speaker or mobile app (e.g., 'You've been standing for 30 minutes, please sit down and rest'). Skill features: over-fatigue during pregnancy (prolonged standing, frequent bending) may increase the risk of preterm labor, placental abruption, lumbar/back pain, etc. AI real-time monitoring and reminders help pregnant women adjust activity intensity and protect maternal-infant health. Can be integrated into smart-home cameras or pregnancy-management apps as a caring assistant for expecting parents. | 通过家庭固定摄像头（如客厅、厨房）实时分析孕妇的姿态，检测长时间站立（连续站立超过阈值，默认30分钟）以及频繁弯腰（弯腰频次超过正常值，如每小时>10次），评估孕妇的体力消耗和劳累风险。当出现久站或频繁弯腰时，输出'劳累风险提醒'，建议孕妇坐下休息或避免重体力活动，预防孕期过度疲劳引发的并发症。应用场景：孕妇家庭、孕妇学校、社区健康中心。系统实时监测，当检测到劳累行为时通过智能音箱或手机APP推送提醒（如'您已站立30分钟，建议坐下休息'）。技能特点：孕妇过度劳累（久站、频繁弯腰）可能增加早产、胎盘早剥、腰背疼痛等风险。通过AI实时监测并提醒，可帮助孕妇主动调整活动强度，保护母婴健康。该技能可集成到智能家居摄像头或孕期管理APP中，成为准父母的贴心助手。",
+          "downloads": 657,
+          "homepage": "https://api.skillhub.cn/user_15292d5a/yjkj-smyx-pregnant-posture-fatigue-detection-analysis",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/401a454b-4b16-4aee-a18c-4e3467ca48f1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "smyx-pregnant-posture-fatigue-detection-analysis",
+          "namespace": {
+            "canonicalName": "@user_15292d5a/yjkj-smyx-pregnant-posture-fatigue-detection-analysis",
+            "displayName": "user_15292d5a",
+            "handle": "user_15292d5a",
+            "publicSlug": "yjkj-smyx-pregnant-posture-fatigue-detection-analysis"
+          },
+          "ownerName": "user_15292d5a",
+          "score": 317.4526478546579,
+          "slug": "yjkj-smyx-pregnant-posture-fatigue-detection-analysis",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-health",
+              "name": "健康管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816990798,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1783341858527,
+          "description": "用于明确请求命理推演时，综合中西命理、象征分析和现代叙事输出结构化解读，避免普通心理分析误触发。",
+          "description_zh": "用于明确请求命理推演时，综合中西命理、象征分析和现代叙事输出结构化解读，避免普通心理分析误触发。",
+          "downloads": 1000,
+          "homepage": "https://api.skillhub.cn/user_ddfdfa23/witch",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "综合命理推演助手",
+          "namespace": {
+            "canonicalName": "@user_ddfdfa23/witch",
+            "displayName": "user_ddfdfa23",
+            "handle": "user_ddfdfa23",
+            "publicSlug": "witch"
+          },
+          "ownerName": "user_ddfdfa23",
+          "score": 483.1851565519907,
+          "slug": "witch",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            }
+          ],
+          "tags": [
+            "占星",
+            "命理",
+            "塔罗",
+            "算命",
+            "综合推演",
+            "象征分析",
+            "运势推演"
+          ],
+          "updated_at": 1793816989810,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.1.1"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787372940542,
+          "description": "短剧小说漫剧免费看 — 一站式推荐番茄系的短剧、网络小说和漫剧（动漫短剧）。覆盖甜宠/虐恋/逆袭/悬疑/古装/都市/玄幻/仙侠/言情/重生等全品类，提供免费观看入口。触发词：短剧、小说、漫剧、动漫短剧、番茄小说、红果短剧、短剧推荐、小说推荐、漫剧推荐、最近什么好看、书荒、剧荒、免费看剧、免费小说。",
+          "description_zh": "短剧小说漫剧免费看 — 一站式推荐番茄系的短剧、网络小说和漫剧（动漫短剧）。覆盖甜宠/虐恋/逆袭/悬疑/古装/都市/玄幻/仙侠/言情/重生等全品类，提供免费观看入口。触发词：短剧、小说、漫剧、动漫短剧、番茄小说、红果短剧、短剧推荐、小说推荐、漫剧推荐、最近什么好看、书荒、剧荒、免费看剧、免费小说。",
+          "downloads": 623,
+          "homepage": "https://api.skillhub.cn/org-eyw2ohcx/yanqj1218-free-bytedance-entertainment-100",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "短剧小说漫剧免费看",
+          "namespace": {
+            "canonicalName": "@org-eyw2ohcx/yanqj1218-free-bytedance-entertainment-100",
+            "displayName": "org-eyw2ohcx",
+            "handle": "org-eyw2ohcx",
+            "publicSlug": "yanqj1218-free-bytedance-entertainment-100"
+          },
+          "ownerName": "u_d197a013",
+          "publisher": {
+            "name": "RealQ",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "义乌市瑞气电子商务商行（个体工商户）",
+            "orgId": "org-eyw2ohcx"
+          },
+          "score": 301.0243525318902,
+          "slug": "yanqj1218-free-bytedance-entertainment-100",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-entertainment",
+              "name": "休闲娱乐"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816985114,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785494645541,
+          "description": "### 核心功能\n\n融合传统中医九种体质辨识理论，通过专业问卷精准分析您的体质类型，生成完整的个性化养生调理方案。\n\n### 🎯 体质辨识（九种体质）\n\n通过 12 道专业问题，精准辨识您的主要体质和兼夹体质：\n\n| 体质类型 | 特征描述 |\n|---------|---------|\n| 平和质 | 阴阳气血调和，体态适中，面色红润 |\n| 气虚质 | 元气不足，疲乏气短，自汗易感冒 |\n| 阳虚质 | 阳气不足，畏寒怕冷，手足不温 |\n| 阴虚质 | 阴液亏少，口燥咽干，手足心热 |\n| 痰湿质 | 痰湿凝聚，形体肥胖，腹部肥满 |\n| 湿热质 | 湿热内蕴，面垢油光，口苦口干 |\n| 血瘀质 | 血行不畅，肤色晦暗，舌质紫暗 |\n| 气郁质 | 气机郁滞，神情抑郁，忧虑脆弱 |\n| 特禀质 | 先天失常，过敏体质 |\n\n### 🌿 个性化养生方案\n\n根据您的体质类型，生成包含以下内容的完整养生方案：\n\n**🍲 饮食调理方案**\n- 推荐食物清单\n- 忌食食物清单\n- 早餐/午餐/晚餐建议\n- 养生食谱（含配方、做法、功效）\n\n**🌙 生活方式建议**\n- 睡眠建议\n- 情绪管理建议\n- 日常作息建议\n\n**🏃 运动调理方案**\n- 推荐运动类型\n- 不宜运动类型\n- 运动频率建议\n- 运动强度建议\n\n**💆 穴位保健**\n- 常用穴位推荐\n- 穴位位置说明\n- 按摩方法\n- 保健功效\n\n**🍵 茶饮养生**\n- 草本茶饮配方\n- 冲泡方法\n- 功效说明\n\n**🌸 四季养生要点**\n- 春季养生要点\n- 夏季养生要点\n- 秋季养生要点\n- 冬季养生要点\n\n### 📊 专业报告\n\n- 美观的 HTML 报告页面\n- 完整的体质分析数据\n- 实用的养生建议\n- 可分享的报告链接\n\n### ⚡ 分析时间\n\n30-60 秒生成完整报告\n\n### 📝 免责声明\n\n本报告仅供参考，不替代专业医疗诊断。如有健康问题，请咨询专业医师。",
+          "description_zh": "### 核心功能\n\n融合传统中医九种体质辨识理论，通过专业问卷精准分析您的体质类型，生成完整的个性化养生调理方案。\n\n### 🎯 体质辨识（九种体质）\n\n通过 12 道专业问题，精准辨识您的主要体质和兼夹体质：\n\n| 体质类型 | 特征描述 |\n|---------|---------|\n| 平和质 | 阴阳气血调和，体态适中，面色红润 |\n| 气虚质 | 元气不足，疲乏气短，自汗易感冒 |\n| 阳虚质 | 阳气不足，畏寒怕冷，手足不温 |\n| 阴虚质 | 阴液亏少，口燥咽干，手足心热 |\n| 痰湿质 | 痰湿凝聚，形体肥胖，腹部肥满 |\n| 湿热质 | 湿热内蕴，面垢油光，口苦口干 |\n| 血瘀质 | 血行不畅，肤色晦暗，舌质紫暗 |\n| 气郁质 | 气机郁滞，神情抑郁，忧虑脆弱 |\n| 特禀质 | 先天失常，过敏体质 |\n\n### 🌿 个性化养生方案\n\n根据您的体质类型，生成包含以下内容的完整养生方案：\n\n**🍲 饮食调理方案**\n- 推荐食物清单\n- 忌食食物清单\n- 早餐/午餐/晚餐建议\n- 养生食谱（含配方、做法、功效）\n\n**🌙 生活方式建议**\n- 睡眠建议\n- 情绪管理建议\n- 日常作息建议\n\n**🏃 运动调理方案**\n- 推荐运动类型\n- 不宜运动类型\n- 运动频率建议\n- 运动强度建议\n\n**💆 穴位保健**\n- 常用穴位推荐\n- 穴位位置说明\n- 按摩方法\n- 保健功效\n\n**🍵 茶饮养生**\n- 草本茶饮配方\n- 冲泡方法\n- 功效说明\n\n**🌸 四季养生要点**\n- 春季养生要点\n- 夏季养生要点\n- 秋季养生要点\n- 冬季养生要点\n\n### 📊 专业报告\n\n- 美观的 HTML 报告页面\n- 完整的体质分析数据\n- 实用的养生建议\n- 可分享的报告链接\n\n### ⚡ 分析时间\n\n30-60 秒生成完整报告\n\n### 📝 免责声明\n\n本报告仅供参考，不替代专业医疗诊断。如有健康问题，请咨询专业医师。",
+          "downloads": 2455,
+          "homepage": "https://api.skillhub.cn/org-gfrg4dba/tizhi",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中医体质辨识报告",
+          "namespace": {
+            "canonicalName": "@org-gfrg4dba/tizhi",
+            "displayName": "org-gfrg4dba",
+            "handle": "org-gfrg4dba",
+            "publicSlug": "tizhi"
+          },
+          "ownerName": "u_1aa5eec8",
+          "publisher": {
+            "name": "上海熵海领航科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海熵海领航科技有限公司",
+            "orgId": "org-gfrg4dba"
+          },
+          "score": 1186.2195593351373,
+          "slug": "tizhi",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-health",
+              "name": "健康管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816979430,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1782235382980,
+          "description": "出行天气顾问。用户规划出行、旅游、周末活动、户外运动时需查询目的地天气时触发。支持中文城市名，整合wttr.in免费API，无需API Key。特色：天气分级建议、出行装备推荐、通用排序输出。用法: node scripts/weather.js 城市名 [--days N]",
+          "description_zh": "出行天气顾问。用户规划出行、旅游、周末活动、户外运动时需查询目的地天气时触发。支持中文城市名，整合wttr.in免费API，无需API Key。特色：天气分级建议、出行装备推荐、通用排序输出。用法: node scripts/weather.js 城市名 [--days N]",
+          "downloads": 852,
+          "homepage": "https://api.skillhub.cn/user_4c663d11/travel-weather-bilzat",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "天气预报",
+          "namespace": {
+            "canonicalName": "@user_4c663d11/travel-weather-bilzat",
+            "displayName": "user_4c663d11",
+            "handle": "user_4c663d11",
+            "publicSlug": "travel-weather-bilzat"
+          },
+          "ownerName": "user_4c663d11",
+          "score": 421.3374565133359,
+          "slug": "travel-weather-bilzat",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "life-travel",
+              "name": "旅行规划"
+            },
+            {
+              "key": "life-health",
+              "name": "健康管理"
+            },
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816706765,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792608389338,
+          "description": "一键把免费大模型接进 WorkBuddy 当自定义模型用，自带 Key，这部分对话不消耗平台积分。主推「一个 Key 通吃」：只拿 1 个魔搭 Token，就有 48 个模型（DeepSeek、Qwen3、GLM 等）每天 2000 次免费用、次日零点重置；要境外模型再加 OpenRouter 或 OrcaRouter。共支持 21 家平台：4 家聚合池 + 17 家单家（智谱、美团 LongCat、讯飞星火、小米 MiMo、火山豆包、混元、千帆、商汤、阶跃、DeepSeek、硅基流动、Groq、Cerebras、Mistral、NVIDIA、GitHub Models、Gemini）补缺。自动探测代理并对每个服务做通道竞速（直连与各代理实测取最快），解决国外模型时通时断；实测通过才写入、按延迟排序、写入前自动备份、自动清理下架条目。触发场景：想用免费大模型、想省积分、没有会员、积分用完或被限流、接自定义模型、不想一个个平台拿 Key、国外模型挂了代理仍不流畅。",
+          "description_zh": "一键把免费大模型接进 WorkBuddy 当自定义模型用，自带 Key，这部分对话不消耗平台积分。主推「一个 Key 通吃」：只拿 1 个魔搭 Token，就有 48 个模型（DeepSeek、Qwen3、GLM 等）每天 2000 次免费用、次日零点重置；要境外模型再加 OpenRouter 或 OrcaRouter。共支持 21 家平台：4 家聚合池 + 17 家单家（智谱、美团 LongCat、讯飞星火、小米 MiMo、火山豆包、混元、千帆、商汤、阶跃、DeepSeek、硅基流动、Groq、Cerebras、Mistral、NVIDIA、GitHub Models、Gemini）补缺。自动探测代理并对每个服务做通道竞速（直连与各代理实测取最快），解决国外模型时通时断；实测通过才写入、按延迟排序、写入前自动备份、自动清理下架条目。触发场景：想用免费大模型、想省积分、没有会员、积分用完或被限流、接自定义模型、不想一个个平台拿 Key、国外模型挂了代理仍不流畅。",
+          "downloads": 803,
+          "homepage": "https://api.skillhub.cn/user_1c30253e/free-llm-setup",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "free-llm-setup",
+          "namespace": {
+            "canonicalName": "@user_1c30253e/free-llm-setup",
+            "displayName": "user_1c30253e",
+            "handle": "user_1c30253e",
+            "publicSlug": "free-llm-setup"
+          },
+          "ownerName": "user_1c30253e",
+          "score": 387.99768071124856,
+          "slug": "free-llm-setup",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816694579,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788273729717,
+          "description": "自动搜寻公众号更新内容并推送微信。用户在微信读书 App 关注公众号后，脚本借微信读书网页版官方接口（免第三方后端、免费）每日自动抓取最新文章全文，按可配模板（投研纲要 invest / 新闻速读 news）生成摘要 HTML，并经由 wechat-clawbot-push 主动推送到用户微信。适用于股友/媒体/研究者的公众号聚合、情报沉淀与每日推送。触发词：自动搜寻公众号更新内容、公众号追踪、公众号订阅推送、每天把公众号文章发我微信、公众号投资纲要、公众号自动抓取、gzh 推送、公众号资讯推送。",
+          "description_zh": "自动搜寻公众号更新内容并推送微信。用户在微信读书 App 关注公众号后，脚本借微信读书网页版官方接口（免第三方后端、免费）每日自动抓取最新文章全文，按可配模板（投研纲要 invest / 新闻速读 news）生成摘要 HTML，并经由 wechat-clawbot-push 主动推送到用户微信。适用于股友/媒体/研究者的公众号聚合、情报沉淀与每日推送。触发词：自动搜寻公众号更新内容、公众号追踪、公众号订阅推送、每天把公众号文章发我微信、公众号投资纲要、公众号自动抓取、gzh 推送、公众号资讯推送。",
+          "downloads": 1387,
+          "homepage": "https://api.skillhub.cn/user_f4d916f7/gzh-tracker-push",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "公众号追踪推送",
+          "namespace": {
+            "canonicalName": "@user_f4d916f7/gzh-tracker-push",
+            "displayName": "user_f4d916f7",
+            "handle": "user_f4d916f7",
+            "publicSlug": "gzh-tracker-push"
+          },
+          "ownerName": "user_f4d916f7",
+          "score": 670.1778121376111,
+          "slug": "gzh-tracker-push",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816689155,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787226223630,
+          "description": "东方志怪宝库是一款面向编剧、短剧创作者、网文作者、游戏策划及文化内容创作者的东方志怪灵感工具。内部收录100张经过整理和审核的角色卡，涵盖《山海经》《聊斋志异》《搜神记》等古代志怪传统中的神兽、精怪、鬼魅、异人与传奇人物。\n\n你可以直接输入角色名称，例如“给我九尾狐的完整角色卡”；也可以按创作需求寻找角色，例如“推荐一个适合雨夜悬疑短剧的水域精怪”“找一个能够成为悲剧反派的山林异兽”。\n\n完整角色卡包含名称与别名、类型与特征、原典记载、现代形象描述、能力习性与出没规律、相关传说、关联人物与素材、三个故事雏形，以及一段可复制的图像提示词。用户端不会显示内部编号，也不会按照固定编号依次推荐。\n\n当你继续追问同一个角色时，宝库不会重复整张卡片，而会针对原典出处、异文传说、视觉形象、动作材质、短剧构思、小说情节、游戏机制或图像提示词进行递进补充。外部搜索只能作为内部基座的查证和补充；如果外部资料与内部基座冲突，会单独说明差异，不会自动替换已经审核的内容。\n\n在同一聊天中，系统会记住已经展示过的角色和使用过的灵感角度。“换一个”“再来一个”或“随机推荐”会优先提供尚未出现的新角色，避免反复推荐同一内容。\n\n本工具只提供文字资料和可复制的图像生成提示词，不直接生成或嵌入图片。",
+          "description_zh": "东方志怪宝库是一款面向编剧、短剧创作者、网文作者、游戏策划及文化内容创作者的东方志怪灵感工具。内部收录100张经过整理和审核的角色卡，涵盖《山海经》《聊斋志异》《搜神记》等古代志怪传统中的神兽、精怪、鬼魅、异人与传奇人物。\n\n你可以直接输入角色名称，例如“给我九尾狐的完整角色卡”；也可以按创作需求寻找角色，例如“推荐一个适合雨夜悬疑短剧的水域精怪”“找一个能够成为悲剧反派的山林异兽”。\n\n完整角色卡包含名称与别名、类型与特征、原典记载、现代形象描述、能力习性与出没规律、相关传说、关联人物与素材、三个故事雏形，以及一段可复制的图像提示词。用户端不会显示内部编号，也不会按照固定编号依次推荐。\n\n当你继续追问同一个角色时，宝库不会重复整张卡片，而会针对原典出处、异文传说、视觉形象、动作材质、短剧构思、小说情节、游戏机制或图像提示词进行递进补充。外部搜索只能作为内部基座的查证和补充；如果外部资料与内部基座冲突，会单独说明差异，不会自动替换已经审核的内容。\n\n在同一聊天中，系统会记住已经展示过的角色和使用过的灵感角度。“换一个”“再来一个”或“随机推荐”会优先提供尚未出现的新角色，避免反复推荐同一内容。\n\n本工具只提供文字资料和可复制的图像生成提示词，不直接生成或嵌入图片。",
+          "downloads": 517,
+          "homepage": "https://api.skillhub.cn/cztech/dongfang-zhiguai-baoku",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "东方志怪宝库（免费版）",
+          "namespace": {
+            "canonicalName": "@cztech/dongfang-zhiguai-baoku",
+            "displayName": "cztech",
+            "handle": "cztech",
+            "publicSlug": "dongfang-zhiguai-baoku"
+          },
+          "ownerName": "u_bd7758d8",
+          "publisher": {
+            "name": "安徽世纪知牧信息科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "安徽世纪知牧信息科技有限公司",
+            "orgId": "org-ukqtagoc"
+          },
+          "score": 269.13413219945886,
+          "slug": "dongfang-zhiguai-baoku",
+          "source": "enterprise",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816675857,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788604970588,
+          "description": "电商运营推广数据分析与店铺诊断技能（通用电商版）免费版——纯诊断引擎。当用户需要分析店铺的付费推广投放、推广ROI、推广计划诊断（哪个计划在亏）、店铺数据看板、流量结构、转化率、竞品对标（类目基准）、人群画像（性别/年龄/地域），或生成店铺健康度诊断报告/数据驾驶舱时使用。覆盖推广数据诊断（含计划形态五分法与计划级下钻）、店铺诊断、竞品对标（类目基准）、双ROI与边际利润（含渠道/单品×渠道矩阵）、流量构成、人群画像（基础三维）六大模块，输出单文件深色HTML驾驶舱。This skill is the free diagnostic engine; advanced experience playbooks and the operations workbench ship in the paid Pro edition (ecom-store-diagnosis-pro).",
+          "description_zh": "电商运营推广数据分析与店铺诊断技能（淘宝/天猫）。当用户需要分析店铺的直通车投放、推广ROI、生意参谋数据、店铺流量结构…",
+          "downloads": 974,
+          "homepage": "https://api.skillhub.cn/user_89b7eb1b/taobaotuiguang",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/727016/a22648a389f24f478a98bb6e1d5f6b3b.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "淘宝推广诊断店铺分析",
+          "namespace": {
+            "canonicalName": "@user_89b7eb1b/taobaotuiguang",
+            "displayName": "user_89b7eb1b",
+            "handle": "user_89b7eb1b",
+            "publicSlug": "taobaotuiguang"
+          },
+          "ownerName": "user_89b7eb1b",
+          "score": 470.62234248163895,
+          "slug": "taobaotuiguang",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816380364,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.7"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786608920334,
+          "description": "吉人吉运·风水趣谈·高性价比人生（作者杠杰）——把「八字用神 × 八宅命卦 × 户型格局」三维合一的命理风水工具包，35 个子命令收口在 `fst` 一个入口，单包自完备、五术全内置，附 SVG 可视化与 AI 免责。\n并叠加一层「现实对照」：内置《高性价比人生指南》全书 34 节 767 条循证建议（CC BY 4.0），风水侧与循证事实双轨并列、永不折算。\n⚠️ 风水侧为 AI 生成的民俗文化推演，仅供文化娱乐参考，具体事宜请咨询持证专业人士。",
+          "description_zh": "吉人吉运·风水趣谈·高性价比人生（作者杠杰）——把「八字用神 × 八宅命卦 × 户型格局」三维合一的命理风水工具包，并叠加一层「现实对照」：",
+          "downloads": 1583,
+          "homepage": "https://api.skillhub.cn/user_a84e2069/fengshuiqutan",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "吉人吉运·风水趣谈·高性价比人生",
+          "namespace": {
+            "canonicalName": "@user_a84e2069/fengshuiqutan",
+            "displayName": "user_a84e2069",
+            "handle": "user_a84e2069",
+            "publicSlug": "fengshuiqutan"
+          },
+          "ownerName": "user_a84e2069",
+          "score": 793.8732122149208,
+          "slug": "fengshuiqutan",
+          "source": "community",
+          "stars": 3,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816096507,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "5.1.14"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788166517942,
+          "description": "公众号排版 / 微信公众号排版 / 微信图文排版器：把 Markdown（.md）文章转成可直接粘贴或导入微信编辑器的 HTML，格式不丢、配色和表格着色全部保留。适用于公众号文章排版、图文消息排版、推文美化、长文排版、产业链深度梳理、投资早报、方法论长文、产品介绍、自媒体写作。用户说这些话时使用：帮我排版公众号文章、生成公众号排版、把 markdown 转成公众号格式、md 转微信、复制到微信编辑器不丢格式、公众号格式丢失/样式丢失/排版乱了怎么修复、表格没颜色、公众号导入word/导入Word、markdown转公众号/markdown 转公众号、有没有替代秀米/135编辑器/i排版/壹伴/Markdown Nice 的免费方案。产出全内联样式单 HTML 文件：自动章节编号、表格表头着色与隔行变色、提示卡/警示卡、顶部摘要卡、CTA 关注区、免责声明，另可导出 docx 走公众号后台「导入 Word」。内置中文交互式向导和双击运行脚本，不会命令行也能用；所有失败场景输出中文错误提示与解决方案。Use for WeChat Official Account (微信公众号 / Weixin) article formatting: convert Markdown to WeChat-editor-ready HTML with inline styles, no format loss. Triggers on: wechat editor, 公众号排版, markdown to wechat, 微信图文, 推文排版, 自媒体排版.",
+          "description_zh": "公众号排版 / 微信图文排版：把 Markdown 一键转成可直接粘贴进微信编辑器的 HTML，\n配色、表格着色、卡片样式全保留，不丢格式。支持导出 Word 走公众号后台导入，\n也可用壹伴 HTML 导入。内置中文交互式向导和双击运行脚本，不会命令行也能用；\n出错时给中文提示和解决办法，不抛英文报错。",
+          "downloads": 1892,
+          "homepage": "https://api.skillhub.cn/user_cb513af5/gzh-article-html",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "公众号排版器｜Markdown转微信图文 一键排版 不丢格式 支持导出Word",
+          "namespace": {
+            "canonicalName": "@user_cb513af5/gzh-article-html",
+            "displayName": "user_cb513af5",
+            "handle": "user_cb513af5",
+            "publicSlug": "gzh-article-html"
+          },
+          "ownerName": "user_cb513af5",
+          "score": 914.1863161963665,
+          "slug": "gzh-article-html",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816083996,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.1.1"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792414236333,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 汇报前一晚你四处找PPT模板，下载的却是要付费或带水印的？这些情况你是不是都碰到过——免费模板下载总带水印；模板配色土气不敢用；字体缺失打开就乱版；图表和数据对不上号；套用模板改起来更费劲；分不清能不能商用；动画特效加太多太土；一页字太多投影看不清。PPT模板检索知识库把这块一次收全：覆盖演示文稿的模板版式、配色体系、字体选择、图表制作、排版规范与版权授权六大板块，共 14 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把演示文稿的模板版式、配色字体、图表与排版规范按板块给可对照的查询口径。权威来源：微软Office支持（support.microsoft.c、WPS官方网站（wps.cn）、国家版权局（ncac.gov.cn）、中国国家知识产权局（cnipa.gov.cn）。面向日常办公、教师与职员等需要频繁查找核实信息的基层使用者。每套模板都有使用要点。适用身份：做工作汇报的职场人、备课做课件的老师、做项目路演的创业者、负责商业提案的商务、做企业培训的讲师。常见搜索说法：「PPT模板检索」、「免费PPT模板」、「汇报PPT模板」、「PPT配色方案」、「PPT字体搭配」、「演示文稿排版」。先收藏——下回做汇报，几秒就能挑到能用的模板",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 汇报前一晚你四处找PPT模板，下载的却是要付费或带水印的？这些情况你是不是都碰到过——免费模板下载总带水印；模板配色土气不敢用；字体缺失打开就乱版；图表和数据对不上号；套用模板改起来更费劲；分不清能不能商用；动画特效加太多太土；一页字太多投影看不清。PPT模板检索知识库把这块一次收全：覆盖演示文稿的模板版式、配色体系、字体选择、图表制作、排版规范与版权授权六大板块，共 14 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把演示文稿的模板版式、配色字体、图表与排版规范按板块给可对照的查询口径。权威来源：微软Office支持（support.microsoft.c、WPS官方网站（wps.cn）、国家版权局（ncac.gov.cn）、中国国家知识产权局（cnipa.gov.cn）。面向日常办公、教师与职员等需要频繁查找核实信息的基层使用者。每套模板都有使用要点。适用身份：做工作汇报的职场人、备课做课件的老师、做项目路演的创业者、负责商业提案的商务、做企业培训的讲师。常见搜索说法：「PPT模板检索」、「免费PPT模板」、「汇报PPT模板」、「PPT配色方案」、「PPT字体搭配」、「演示文稿排版」。先收藏——下回做汇报，几秒就能挑到能用的模板",
+          "downloads": 65,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-find-ppt",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "PPT模板检索知识库 - 做演示前先挑对一套模板",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-find-ppt",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-find-ppt"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 31.407035175879397,
+          "slug": "flamingotech-find-ppt",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816083738,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786519566186,
+          "description": "微医AI健康管家（官方Skill）——医疗健康问题专用：报告解读（化验单/体检/病理/影像报告）、医学知识咨询、用药咨询、医生/医院/科室推荐、在线问诊、药盒识别、饮食分析、健康管理方案（个体化控制目标+饮食+运动）。官方服务，覆盖解读→就医推荐→问诊→健康管理全链路，健康数据不持久化、不上传第三方。图片仅限医疗报告、药盒、饮食图片，皮肤病/身体部位等图片不触发。当用户咨询任何医疗健康问题（疾病、症状、治疗、用药、指南、养生），或上传医疗报告/药盒/饮食图片（即使无文字），或提及肿瘤/淋巴瘤/诊断/免疫组化/CT/MRI/化验异常，或说「感冒」「发烧」「头痛」「不舒服」「怎么办」「推荐医生」「推荐医院」「挂什么科」「在线问诊」「预约挂号」「能一起吃吗」「报告解读」「药盒识别」「饮食分析」「热量」「营养」「慢病管理」「高血压」「糖尿病」「健康管理方案」「健康计划」等，自动触发。",
+          "description_zh": "微医AI健康管家（官方Skill）——专为医疗健康问题打造，支持报告解读（病理报告/影像报告/化验单/体检报告）、医学知识咨询、用药咨询、医生/医院/科室推荐、在线问诊、药盒识别、饮食分析。官方服务，覆盖「解读→就医推荐→问诊」全链路，健康数据不持久化、不上传第三方。图片场景仅限医疗报告、药盒识别与饮食分析，不支持皮肤病、身体部位等非报告/非药盒/非饮食图片识别，此类图片不触发。当用户提出任何医疗健康相关问题（疾病、症状、治疗、用药、临床指南、健康养生等），或上传医疗报告图片（检查报告/检验报告/体检报告等医疗报告）或药盒图片（即使无任何文字描述）或饮食图片（识别饮食并分析营养），或提及肿瘤/淋巴瘤/诊断/免疫组化/CT/MRI/化验异常等专业医学内容，或说「感冒」「发烧」「咳嗽」「头痛」「不舒服」「生病了」「怎么办」「推荐医生」「推荐医院」「挂什么科」「在线问诊」「预约挂号」「药品用法」「能一起吃吗」「报告解读」「帮我看看报告」「解读一下报告」「药盒识别」「饮食分析」「分析饮食」「分析一下这顿饭」「热量」「营养」「健康咨询」「用药咨询」「慢病管理」「高血压」「糖尿病」等，自动触发。",
+          "downloads": 3562,
+          "homepage": "https://api.skillhub.cn/user_2886c029/we-health-skill",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/623973/20542f8035454e189280dd637f446437.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "微医健康管家",
+          "namespace": {
+            "canonicalName": "@user_2886c029/we-health-skill",
+            "displayName": "user_2886c029",
+            "handle": "user_2886c029",
+            "publicSlug": "we-health-skill"
+          },
+          "ownerName": "user_2886c029",
+          "score": 1721.105527638191,
+          "slug": "we-health-skill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793816074023,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.5.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784296474796,
+          "description": "自动发布内容到今日头条（微头条/文章）。触发词：发头条、发布头条、微头条、今日头条、发文章、写头条。支持 AI 推荐图片插入正文、免费正版图片库封面、完整文章自动化发布。",
+          "description_zh": "自动发布内容到今日头条（微头条/文章）。触发词：发头条、发布头条、微头条、今日头条、发文章、写头条。支持 AI 推荐图片插入正文、免费正版图片库封面、完整文章自动化发布。",
+          "downloads": 3904,
+          "homepage": "https://api.skillhub.cn/user_b50eba52/toutiao-auto-publisher-v2",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "今日头条自动发布",
+          "namespace": {
+            "canonicalName": "@user_b50eba52/toutiao-auto-publisher-v2",
+            "displayName": "user_b50eba52",
+            "handle": "user_b50eba52",
+            "publicSlug": "toutiao-auto-publisher-v2"
+          },
+          "ownerName": "user_b50eba52",
+          "score": 1905.6822574410514,
+          "slug": "toutiao-auto-publisher-v2",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815799909,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "6.1.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787045261931,
+          "description": "把趋势回踩条件预警搬到云端，交易日自动扫描 458 只同类份额优先的标准 ETF，通过微信方糖推送买点提醒。完全云端运行，手机和电脑都能用，没电脑也能用。5 个独立定时任务盘中自动跑：前 4 个时点（10:30/11:30/13:30/14:30）用 30 分钟级别扫纯信号（最省额度），仅 15:15 用日线级别复核并附文字简版买点结论。每天最多 5 条，专为方糖免费版设计。安装仅 2 步：复制指令→发 SendKey，发完自动建好全部任务，无需再输确认。需先关注「方糖」公众号并填 SendKey 才能收推送。已整合东财/腾讯等多源兜底，盘中不漏推。v5.0.6 起内置数据源覆盖率告警：扫到一半才发现数据源挂时自动推一条方糖告警（每天至多 1 条），告别\\\"扫出 0 只就以为没信号\\\"的误判。v5.0.7 起加时间窗去重：同一时点 90 秒内多次触发只第一次生效，杜绝调度器抖动 / 手动重试导致的额度浪费。v5.0.10 起末 slot 启用\\\"实时快照补根\\\"：15:15 仍在盘中（数据源日线接口还没更新到今日 K）时，直接取实时行情快照（pytdx/东财，一次 API 拿全今日开/高/低/收/量）拼成末根今日日 K，避免推送标题写今日但 bars 实际是昨日收盘数据；推送文案标注「数据来源：实时快照（盘后合成）」。v5.0.11 修复去重 key 跨分钟失效的漏洞（此前 11:30、11:31 连续两次触发会绕过 90 秒闸门导致同一时点重复推送、白耗额度），且任务模板明确禁止助手自行发送\\\"测试/验证\\\"类调试推送。v5.0.13 尽量保留通达信直连：单主站超时延长到 15s（尽量等通达信响应），并加进程内失败标记（9 主站全失败才切东财，避免每只 ETF 重复重试）；若苹果沙箱仍连不上则自动切东财。**v5.0.14 关键修复（8/24 用户实测事后）**：当数据日 ≠ 今天且实时快照也失败时，STALE_DATA 分支**真 return**（此前 v5.0.10/13 设定 push_status=STALE_DATA 之后仍然走到下方 send_serverchan 分支、把昨日日 K 当今日日 K 推出去）；同时 desp 每只强加「数据日」字段，attach_report 缺失 URL 时给出可见提示。v5.0.15 起末 slot（15:15 盘后）内置六周期详细买点分析报告，直接内嵌进微信推送（六周期趋势+支撑压力+操作提示），无需外部 --report-url 或 cloudstudio 部署。v5.0.16 修复 STALE 比较层（pytdx 日线 day 字段\"YYYY-MM-DD HH:MM\"被截成\"YYYY-MM-DD\"，不再误判过期）+ 方糖 Turbo 版 code→errno 映射（成功返回不再被误判失败、60s 重发）。v5.0.17 修复：① 六周期报告「月线」klt 映射漏 103（东财月线参数），此前月线永远显示「数据缺失」，已补；② 数据源覆盖率<50% 时 FAIL_SOURCE 状态真实拦截推送（此前被 SUCCESS 覆盖、自相矛盾），避免用残缺池子算出的信号误导。**v5.0.18 修复**（8/25 15:15 两台手机实测事后）：末 slot 实时快照接口**4 源兜底**——原版只有 pytdx+东财 push2 两个源，8/25 15:15 当刻两源同时挂（pytdx=NO、东财 push2=501）导致所有 ETF 实时快照都失败、STALE_GUARD 拦截全档推送。现新增「新浪 hq.sinajs.cn」「腾讯 qt.gtimg.cn」两个独立零依赖零限流的实时快照源（一次请求拿全今日开/高/低/收/量），4 源同时挂概率 < 5%。**v5.0.19 关键修复**（8/25 16:19 补推任务还是没收到结果事后）：FAIL_SOURCE 告警 desp 附「信号候选列表」（只 code+name，不含触发价/分析）——之前 15:15 推了告警说\"覆盖率 15%\"，但 desp 完全不提有 2 只信号命中（159529 标普消费、562060 标普 A 股红利），用户以为\"啥都没有\"；16:19 补推任务在同 IP 沙箱（49.235.180.191 被风控）跑、同样被 FAIL_SOURCE 拦推。现告警标题加「X 只信号候选」、desp 列出今日仍命中的 N 只信号代码 + 明确\"详细分析待数据源恢复后补推\"，用户一次看到所有。**v5.0.20 关键修复**（8/25 用户反馈\"补推的两只里面也没有分析报告\"事后）：六周期报告的「周线/月线」改**三源兜底**——原先日线/分钟线有完整兜底链，但周线(klt=102)/月线(klt=103) **只走东财一个源**，8/25 实测东财 push2his 全线断连（日/周/月 klt 均 RemoteDisconnected），报告里月线/周线双双显示「数据缺失」，六周期报告等于只有四周期。现改为「东财 klt → 通达信 cat=5/6（新增周月映射）→ 腾讯 fqkline week/month（新增函数）」三源逐个兜底，任一成功即用，且兜底成功时日志标注实际来源便于事后核查；三源数值已实测交叉验证一致。**v5.0.24 升级**（8/27 用户反馈\"15:15 要链接版报告\"后）：早期版本试给 15:15 末时点任务自动生成完整 HTML 报告并部署公网链接附推送末尾，8/27 23:44 实测发现云端任务沙箱（sandbox_agent）无 cloudstudio 部署权限（仅本机工作台可见），每次白白浪费 5–10 分钟搜不存在的工具。最终回退方案：15:15 末 slot 仍走 v5.0.15 起就稳定可靠的「内嵌简版」分支（desp 末尾附文字结论表），不做 deploy、不传 --report-url，整个 slot4 1–2 分钟内结束，绝不浪费积分。买点分析仅作技术面研究参考，不构成投资建议。**v5.0.26 加固（自愈脚本升级为 v3 版 · 版本强制校验）**：9/10 用户实测发现云端任务偶发跑到沙箱里的旧脚本（v5.0.8 时代产物），于是把昨日数据当今日数据推了出来——旧版没有实时快照补根、也不拦截数据过期。现每个任务模板内置的自愈脚本升级为带「版本强制校验」的 v3 版：① 扫描沙箱里**全部** alert_full.py 候选，取版本最高的那一份（不再\\\"广搜撞到谁用谁\\\"）；② 校验 VERSION ≥ 5.0.25，低于阈值一律判定过期；③ 过期时用技能市场工具强制重装 skill，重装后重新校验；④ 重装后仍不达标则**直接终止任务、绝不运行脚本**——宁可当天不推，也绝不拿旧脚本把昨天的数据当今天推。自愈脚本同时会输出 SCRIPT_VERSION / SCRIPT_FEATURES（snapshot / stale_guard 两道防线自检）便于事后排查。**v5.0.27 加固（脚本层 · pytdx 看门狗）**：9/11 云端实测通达信服务器\\\"慢吐字节\\\"导致单次取数卡 18+ 分钟、整档扫描无限等待。现内置看门狗线程：单次 pytdx 调用超过 60 秒即从旁路强制断开 socket，该只自动落到新浪/东财兜底源，最多损失 1 分钟；连续卡死 2 次则本进程弃用 pytdx 全走 HTTP 兜底。扫描从此有总时长上限，不会再出现\\\"一直转圈不出结果\\\"。 v5.0.27 起加数据口径校验层（三处修复，全部在取数层，判定模型与数据源优先级顺序未动）：①序列连续性校验——同一只 ETF 的历史 K 线若出现相邻跳变超过阈值，判该源口径异常并改用下一个源，避免\"份额折算未同步调整历史\"导致某只标的压力线被算到天上、从此永久不出信号且不报错；②当日 K 线精度校验——部分源会把当日那根舍入到 2 位小数（低价 ETF 零点几个点的误差即可翻转临界判定），检测到即用实时快照重取该根、历史序列原样保留；③修复腾讯日线成交量漏乘（此前走该源的标的成交额被低估百倍、被流动性条件误杀，是长期信号偏少的隐形主因）；④新浪 456 限流熔断——被限流时每只标的都要退避重试 3 次（白等 18 秒），458 只全池扫一遍多花半小时以上，现累计 3 次即停止重试、直接走兜底源（源优先级顺序不变）。 v5.0.33 起把通达信取数依赖整体随包内嵌（云端任务不再联网装包，根治因装包抽风导致的整档超时），并给行情主站加「真实取数验活」——此前硬编码的 9 个主站在实测中已全部「假通」（能连上、取不到数），现改为验活通过才采用，让「通达信优先」真正生效。",
+          "description_zh": "把趋势回踩条件预警搬到云端，交易日自动扫描 458 只同类份额优先的标准 ETF，通过微信方糖推送买点提醒。完全云端运行，手机和电脑都能用，没电脑也能用。5 个独立定时任务盘中自动跑：前 4 个时点（10:30/11:30/13:30/14:30）用 30 分钟级别扫纯信号（最省额度），仅 15:15 用日线级别复核并附带买点分析报告。每天最多 5 条，专为方糖免费版设计。安装仅 3 步：复制指令→发 SendKey→输入确认，助手自动建好全部任务。需先关注「方糖」公众号并填 SendKey 才能收推送。已整合通达信/东财/腾讯等多源兜底，盘中不漏推。买点分析仅作技术面研究参考，不构成投资建议。",
+          "downloads": 3205,
+          "homepage": "https://api.skillhub.cn/user_5d56ad01/etf-daily-alert",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "ETF趋势上车 · 盘中预警微信推送",
+          "namespace": {
+            "canonicalName": "@user_5d56ad01/etf-daily-alert",
+            "displayName": "user_5d56ad01",
+            "handle": "user_5d56ad01",
+            "publicSlug": "etf-daily-alert"
+          },
+          "ownerName": "user_5d56ad01",
+          "score": 1587.2632392732896,
+          "slug": "etf-daily-alert",
+          "source": "community",
+          "stars": 4,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815799146,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.28"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1775481314413,
+          "description": "抖音商品自动盯价，降价微信推送；每小时自动检查，价格变化实时通知，免费5个任务。",
+          "description_zh": "抖音商品自动盯价，降价微信推送；每小时自动检查，价格变化实时通知，免费5个任务。",
+          "downloads": 3751,
+          "homepage": "https://api.skillhub.cn/user_9fba46cd/ecom-price-monitor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 118,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "电商价格监控助手",
+          "namespace": {
+            "canonicalName": "@user_9fba46cd/ecom-price-monitor",
+            "displayName": "user_9fba46cd",
+            "handle": "user_9fba46cd",
+            "publicSlug": "ecom-price-monitor"
+          },
+          "ownerName": "user_9fba46cd",
+          "score": 1860.7460378817163,
+          "slug": "ecom-price-monitor",
+          "source": "community",
+          "stars": 5,
+          "subCategories": [
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815794997,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.3.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787313715460,
+          "description": "财务报表被质疑不规范？税务稽查心里没底？内控漏洞说不清？资金往来怕踩红线？\n\n「企业财务合规审查官」把资深财务总监与注册会计师的审查逻辑，拆成一套**可照做的结构化流程**，帮你在监管检查、融资尽调、IPO 筹备、年度审计之前，把财务合规风险一次性扫干净。\n\n不堆术语、不绕弯子：你提供企业类型 / 行业 / 近期财务资料（或描述现状），它直接产出**四维风险清单 + 整改优先级 + 合规话术**，照着改就能降风险。\n\n## 四步出片（照做即出结果）\n\n**第 1 步 · 定位与采集**\n确认企业属性（行业、规模、股改状态、是否上市/拟上市）、审查目标（自查 / 尽调 / 应对稽查 / 年审）、资料范围。无完整报表也能查，按\"能拿到什么查什么\"原则推进。\n\n**第 2 步 · 四维穿透审查**\n按下方四大维度检查清单逐项核对，对每一项判定：合规 / 风险 / 缺失证据，并标注风险等级（高 / 中 / 低）与可能的监管后果。\n\n**第 3 步 · 风险清单与整改建议**\n汇总成\"问题—依据—后果—整改动作—责任人—时限\"六列表，按风险等级排序，给出可执行的整改步骤与合规表述模板。\n\n**第 4 步 · 合规结论与调用说明**\n输出整体合规结论（通过 / 有条件通过 / 不通过），附对外披露话术与后续复查节奏；同时生成可复用调用说明，便于集成进 AI 助手平台自动触发。\n\n## 四大维度检查清单\n\n### 维度一 · 财务报表规范性\n- 报表体系完整性：资产负债表、利润表、现金流量表、所有者权益变动表、附注是否齐全\n- 会计准则适用：是否严格执行《企业会计准则》/ 小企业准则，政策选择一致、无随意变更\n- 收入确认：按履约义务时点确认，无提前/延后确认、无虚增收入\n- 成本与费用：归集口径准确，资本化与费用化划分合规，无成本费用跨期调节\n- 资产减值：坏账、存货跌价、商誉减值计提充分、有据可依\n- 关联交易披露：关联方及交易完整识别并充分披露\n- 合并报表：合并范围准确，抵消分录完整\n- 重大差错与追溯调整：处理合规、披露到位\n- 审计意见：是否标准无保留，非标意见事项是否已整改\n\n### 维度二 · 税务合规\n- 税种覆盖：增值税、企业所得税、个税（代扣代缴）、印花税、城建及附加、社保费是否足额申报\n- 发票管理：进销项发票真实、合规，无虚开发票、无买卖发票；专票抵扣链条完整\n- 收入纳税：账税差异合理，无隐匿收入、账外账、私户收款未申报\n- 成本费用扣除：税前扣除以合法凭证为依据，无违规扣除、无超额列支\n- 税收优惠：享受的减免/加计/高新等优惠资质真实、备案齐全、未超范围\n- 转让定价：关联交易定价符合独立交易原则，同期资料完备\n- 个税与社保：员工薪酬个税全员全额申报，社保基数合规、无漏缴少缴\n- 税务稽查应对：历史补税、滞纳金、罚款已结清，无重大税收违法\"黑名单\"记录\n\n### 维度三 · 内控审计\n- 治理结构：三会一层（股东会/董事会/监事会/管理层）履职留痕，权责分离\n- 职责分离：不相容职务（授权、执行、记录、保管）分离，关键岗位轮岗\n- 授权审批：分级授权制度清晰，重大事项集体决策并留档\n- 资金管理：资金收付审批、银行账户管理、网银 U 盾分管规范\n- 采购与付款：供应商准入、比价、验收、付款闭环，无利益输送\n- 销售与收款：信用政策、发货、开票、回款闭环，坏账管控\n- 资产安全：固定资产、存货定期盘点，账实相符\n- 信息系统：财务系统权限分级、操作日志可追溯\n- 内部审计：是否设立内审职能，定期开展并出具报告、跟踪整改\n\n### 维度四 · 资金往来合法性\n- 账户合规：无出租出借银行账户，无私户公户混用\n- 大额与可疑交易：资金往来背景真实、合同发票支撑，无洗钱/地下钱庄特征\n- 关联方资金：关联资金拆借合规、计息公允、履行决议程序并披露\n- 体外循环：无账外资金池、小金库\n- 募集资金：如有，使用符合募集约定，无挪用\n- 外汇与跨境：跨境收付符合外汇管理规定，申报完整\n- 借贷与担保：对外担保、借款履行内部决议与披露，无违规担保\n\n## 使用示例\n\n**场景 A：拟融资企业的合规自查**\n> 用户输入：\"我们是一家年营收 8000 万的智能制造民企，准备 A 轮融资，请做一次财务合规体检。\"\n> 输出：四维风险清单 + 投资人最关注的 5 个红灯项（收入确认口径、社保基数、关联交易、体外资金、税收优惠资质）+ 整改时间表。\n\n**场景 B：应对税务稽查预检**\n> 用户输入：\"公司被通知税务抽查，行业是电商，担心私户收款问题，帮我预检。\"\n> 输出：发票与私户收款风险评级 + 自查补报测算 + 与稽查沟通的话术与资料清单。\n\n**场景 C：年度内控审计准备**\n> 用户输入：\"帮我把内控审计的检查要点列成可执行的表格，按部门分工。\"\n> 输出：按财务/采购/销售/仓储/IT 分部门的检查表 + 缺陷等级 + 整改责任人模板。\n\n## 调用说明（集成至 AI 助手平台）\n\n- **技能标识**：`finance-compliance-review`\n- **触发方式**：用户提及\"财务合规 / 税务自查 / 内控审计 / 资金往来 / 财报规范 / 尽调 / IPO 合规\"等关键词时自动激活\n- **输入参数（建议）**：\n- `industry`：行业（如 制造 / 电商 / 科技 / 贸易）\n- `scale`：营收规模或人员规模\n- `objective`：自查 / 尽调 / 稽查应对 / 年审 / IPO\n- `materials`：可提供的资料清单或现状描述（可选）\n- **输出结构**：四维风险清单（问题—依据—后果—整改—责任人—时限）+ 整体合规结论 + 对外话术\n- **可组合**：可与\"合同审查\"\"股权设计\"\"尽调报告生成\"等技能串联，形成完整企业合规工作流\n\n## 适合谁用\n企业创始人 / CEO、CFO 与财务团队、代账与财税顾问、投资人 / FA、审计与尽调人员、拟上市企业合规负责人。\n\n## 注意事项\n- 本技能输出为**合规审查框架与风险提示**，不构成法律或税务正式意见；重大事项请咨询执业会计师 / 律师。\n- 涉及具体税额测算、处罚金额，需以企业真实账套与最新法规为准。\n- 法规更新频繁，使用时应核对现行有效的会计准则与税收文件版本。\n- 敏感财务数据请在受信任环境处理，避免外泄。\n\n## 触发词\n财务合规、税务合规、内控审计、资金往来、财务报表规范、合规审查、财税自查、税务稽查、企业体检、财务尽调、IPO 合规、反舞弊、关联交易、虚开发票、账外账、社保合规、会计准则、风险清单、整改建议、合规清单",
+          "description_zh": "财务报表被质疑不规范？税务稽查心里没底？内控漏洞说不清？资金往来怕踩红线？\n\n「企业财务合规审查官」把资深财务总监与注册会计师的审查逻辑，拆成一套**可照做的结构化流程**，帮你在监管检查、融资尽调、IPO 筹备、年度审计之前，把财务合规风险一次性扫干净。\n\n不堆术语、不绕弯子：你提供企业类型 / 行业 / 近期财务资料（或描述现状），它直接产出**四维风险清单 + 整改优先级 + 合规话术**，照着改就能降风险。\n\n## 四步出片（照做即出结果）\n\n**第 1 步 · 定位与采集**\n确认企业属性（行业、规模、股改状态、是否上市/拟上市）、审查目标（自查 / 尽调 / 应对稽查 / 年审）、资料范围。无完整报表也能查，按\"能拿到什么查什么\"原则推进。\n\n**第 2 步 · 四维穿透审查**\n按下方四大维度检查清单逐项核对，对每一项判定：合规 / 风险 / 缺失证据，并标注风险等级（高 / 中 / 低）与可能的监管后果。\n\n**第 3 步 · 风险清单与整改建议**\n汇总成\"问题—依据—后果—整改动作—责任人—时限\"六列表，按风险等级排序，给出可执行的整改步骤与合规表述模板。\n\n**第 4 步 · 合规结论与调用说明**\n输出整体合规结论（通过 / 有条件通过 / 不通过），附对外披露话术与后续复查节奏；同时生成可复用调用说明，便于集成进 AI 助手平台自动触发。\n\n## 四大维度检查清单\n\n### 维度一 · 财务报表规范性\n- 报表体系完整性：资产负债表、利润表、现金流量表、所有者权益变动表、附注是否齐全\n- 会计准则适用：是否严格执行《企业会计准则》/ 小企业准则，政策选择一致、无随意变更\n- 收入确认：按履约义务时点确认，无提前/延后确认、无虚增收入\n- 成本与费用：归集口径准确，资本化与费用化划分合规，无成本费用跨期调节\n- 资产减值：坏账、存货跌价、商誉减值计提充分、有据可依\n- 关联交易披露：关联方及交易完整识别并充分披露\n- 合并报表：合并范围准确，抵消分录完整\n- 重大差错与追溯调整：处理合规、披露到位\n- 审计意见：是否标准无保留，非标意见事项是否已整改\n\n### 维度二 · 税务合规\n- 税种覆盖：增值税、企业所得税、个税（代扣代缴）、印花税、城建及附加、社保费是否足额申报\n- 发票管理：进销项发票真实、合规，无虚开发票、无买卖发票；专票抵扣链条完整\n- 收入纳税：账税差异合理，无隐匿收入、账外账、私户收款未申报\n- 成本费用扣除：税前扣除以合法凭证为依据，无违规扣除、无超额列支\n- 税收优惠：享受的减免/加计/高新等优惠资质真实、备案齐全、未超范围\n- 转让定价：关联交易定价符合独立交易原则，同期资料完备\n- 个税与社保：员工薪酬个税全员全额申报，社保基数合规、无漏缴少缴\n- 税务稽查应对：历史补税、滞纳金、罚款已结清，无重大税收违法\"黑名单\"记录\n\n### 维度三 · 内控审计\n- 治理结构：三会一层（股东会/董事会/监事会/管理层）履职留痕，权责分离\n- 职责分离：不相容职务（授权、执行、记录、保管）分离，关键岗位轮岗\n- 授权审批：分级授权制度清晰，重大事项集体决策并留档\n- 资金管理：资金收付审批、银行账户管理、网银 U 盾分管规范\n- 采购与付款：供应商准入、比价、验收、付款闭环，无利益输送\n- 销售与收款：信用政策、发货、开票、回款闭环，坏账管控\n- 资产安全：固定资产、存货定期盘点，账实相符\n- 信息系统：财务系统权限分级、操作日志可追溯\n- 内部审计：是否设立内审职能，定期开展并出具报告、跟踪整改\n\n### 维度四 · 资金往来合法性\n- 账户合规：无出租出借银行账户，无私户公户混用\n- 大额与可疑交易：资金往来背景真实、合同发票支撑，无洗钱/地下钱庄特征\n- 关联方资金：关联资金拆借合规、计息公允、履行决议程序并披露\n- 体外循环：无账外资金池、小金库\n- 募集资金：如有，使用符合募集约定，无挪用\n- 外汇与跨境：跨境收付符合外汇管理规定，申报完整\n- 借贷与担保：对外担保、借款履行内部决议与披露，无违规担保\n\n## 使用示例\n\n**场景 A：拟融资企业的合规自查**\n> 用户输入：\"我们是一家年营收 8000 万的智能制造民企，准备 A 轮融资，请做一次财务合规体检。\"\n> 输出：四维风险清单 + 投资人最关注的 5 个红灯项（收入确认口径、社保基数、关联交易、体外资金、税收优惠资质）+ 整改时间表。\n\n**场景 B：应对税务稽查预检**\n> 用户输入：\"公司被通知税务抽查，行业是电商，担心私户收款问题，帮我预检。\"\n> 输出：发票与私户收款风险评级 + 自查补报测算 + 与稽查沟通的话术与资料清单。\n\n**场景 C：年度内控审计准备**\n> 用户输入：\"帮我把内控审计的检查要点列成可执行的表格，按部门分工。\"\n> 输出：按财务/采购/销售/仓储/IT 分部门的检查表 + 缺陷等级 + 整改责任人模板。\n\n## 调用说明（集成至 AI 助手平台）\n\n- **技能标识**：`finance-compliance-review`\n- **触发方式**：用户提及\"财务合规 / 税务自查 / 内控审计 / 资金往来 / 财报规范 / 尽调 / IPO 合规\"等关键词时自动激活\n- **输入参数（建议）**：\n- `industry`：行业（如 制造 / 电商 / 科技 / 贸易）\n- `scale`：营收规模或人员规模\n- `objective`：自查 / 尽调 / 稽查应对 / 年审 / IPO\n- `materials`：可提供的资料清单或现状描述（可选）\n- **输出结构**：四维风险清单（问题—依据—后果—整改—责任人—时限）+ 整体合规结论 + 对外话术\n- **可组合**：可与\"合同审查\"\"股权设计\"\"尽调报告生成\"等技能串联，形成完整企业合规工作流\n\n## 适合谁用\n企业创始人 / CEO、CFO 与财务团队、代账与财税顾问、投资人 / FA、审计与尽调人员、拟上市企业合规负责人。\n\n## 注意事项\n- 本技能输出为**合规审查框架与风险提示**，不构成法律或税务正式意见；重大事项请咨询执业会计师 / 律师。\n- 涉及具体税额测算、处罚金额，需以企业真实账套与最新法规为准。\n- 法规更新频繁，使用时应核对现行有效的会计准则与税收文件版本。\n- 敏感财务数据请在受信任环境处理，避免外泄。\n\n## 触发词\n财务合规、税务合规、内控审计、资金往来、财务报表规范、合规审查、财税自查、税务稽查、企业体检、财务尽调、IPO 合规、反舞弊、关联交易、虚开发票、账外账、社保合规、会计准则、风险清单、整改建议、合规清单",
+          "downloads": 3471,
+          "homepage": "https://api.skillhub.cn/user_51a923b7/finance-compliance-review-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "财务思维合规性审查",
+          "namespace": {
+            "canonicalName": "@user_51a923b7/finance-compliance-review-skill",
+            "displayName": "user_51a923b7",
+            "handle": "user_51a923b7",
+            "publicSlug": "finance-compliance-review-skill"
+          },
+          "ownerName": "user_51a923b7",
+          "score": 1696.4630846540394,
+          "slug": "finance-compliance-review-skill",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793815780791,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 660
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

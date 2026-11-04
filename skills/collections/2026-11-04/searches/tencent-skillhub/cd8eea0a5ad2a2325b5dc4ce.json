@@ -1,0 +1,2358 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "导师",
+  "category": "mentor",
+  "page": 20,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E5%AF%BC%E5%B8%88&page=20&pageSize=50",
+  "retrieved_at": "2026-11-04T19:54:13.367403+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791210430305,
+          "description": "老师的选择题自动批改和试卷讲评助手：给标准答案（单独的答案表、一串字母、或作答表里的「标准答案」行都行）和学生作答表（Excel 或 CSV，一行一人，答案写 ABCD、A,C、对/错、√/× 都认，答题卡导出的一串答案也能拆），自动判分算总分。支持单选、多选、判断题，每题分值可设，多选漏选给一半分、给几分、按选对个数给分或全对才给分可配置。",
+          "description_zh": "老师的选择题自动批改和试卷讲评助手：给标准答案（单独的答案表、一串字母、或作答表里的「标准答案」行都行）和学生作答表（Excel 或 CSV，一行一人，答案写 ABCD、A,C、对/错、√/× 都认，答题卡导出的一串答案也能拆），自动判分算总分。支持单选、多选、判断题，每题分值可设，多选漏选给一半分、给几分、按选对个数给分或全对才给分可配置。每道题统计正确率、得分率、各选项人数和占比、典型错误选项、难度、区分度（高分组和低分组正确率之差），自动挑出重点讲评题（正确率低或区分度异常）和疑似答案有误的题（高分组多数人选了同一个非标准答案），多个班自动出分班正确率。生成新的 Excel（小结、学生得分表、每题分析、选项分布、讲评清单）和 Word 讲评提纲（题号、正确率、错选分布、讲评要点留空给老师填）。原表不改，另存新文件；只在本机处理，不联网、不上传。按教育部门要求不公开成绩和排名：学生得分表注明仅供教师使用、按原表顺序不排名，讲评提纲不含学生姓名。",
+          "downloads": 50,
+          "homepage": "https://api.skillhub.cn/user_9b6e0382/satloot-choice-grading",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "选择题自动批改·客观题判分·每题正确率选项分布·试卷讲评",
+          "namespace": {
+            "canonicalName": "@user_9b6e0382/satloot-choice-grading",
+            "displayName": "user_9b6e0382",
+            "handle": "user_9b6e0382",
+            "publicSlug": "satloot-choice-grading"
+          },
+          "ownerName": "user_9b6e0382",
+          "score": 1070.2054794520548,
+          "slug": "satloot-choice-grading",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793786114180,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.1.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790658222723,
+          "description": "教授企业Agent架构设计、开发方法论与最佳实践；指导工程师构建合同审查、生产调度、客户接待等垂直业务智能体，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "教授企业Agent架构设计、开发方法论与最佳实践；指导工程师构建合同审查、生产调度、客户接待等垂直业务智能体；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 50,
+          "homepage": "https://api.skillhub.cn/user_3cd854c5/agent-development-guide-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "企业智能体开发与编排指南·按次付费",
+          "namespace": {
+            "canonicalName": "@user_3cd854c5/agent-development-guide-pay-yuanyu",
+            "displayName": "user_3cd854c5",
+            "handle": "user_3cd854c5",
+            "publicSlug": "agent-development-guide-pay-yuanyu"
+          },
+          "ownerName": "user_3cd854c5",
+          "score": 1070.2054794520548,
+          "slug": "agent-development-guide-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-framework",
+              "name": "Agent 框架"
+            },
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785976146,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792241007368,
+          "description": "中学（高中为主）试卷-材料批注（客观题和主观题在原文批注出选项和采分点），服务中学文科老师。当用户提交试卷、试题、错题集、导学案等材料 （照片、Word、PDF 等格式）与标准参考答案，要求做答案解析、在原文中标出客观题选项依据句/设错点、 标注主观题采分点/答题点、文言文重点词批注、诗歌意象典故手法分析、特殊句式标注时，务必使用本技能。 也覆盖：答案补全（无标准答案时使用）、知识点整理（只收本材料实际考到的点，附题号速查表）、 答题模板整理（含本卷答案示范与易丢分项）、避坑指南、变式训练（整份材料/某模块/某题，导出 Word，可审阅）、 讲评材料制作与审阅他人解析有无错漏、输出形式转换（PDF 优先，其次可打印 Word，再讲评 PPT）。 触发词：答案解析、依据句、采分点、答题点、标注原文、原文标注、文言文批注、诗歌鉴赏、句式标注、 讲评、变式训练、审阅标注、语文试卷解析、答案补全。即使用户只说\"帮我看看这套卷子怎么讲\"也应触发。",
+          "description_zh": "生成的批注可以直接用于教师备课使用，主要适合高中语文老师使用。在原文中批注出选择题选项位置和主观题采分点、文言文挖空批注+语法解析。",
+          "downloads": 59,
+          "homepage": "https://api.skillhub.cn/user_496b846d/exam-paper-annotator",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高中试卷试题批注（在原文中批注出选择题选项位置和主观题采分点、文言文挖空批注+语法解析）",
+          "namespace": {
+            "canonicalName": "@user_496b846d/exam-paper-annotator",
+            "displayName": "user_496b846d",
+            "handle": "user_496b846d",
+            "publicSlug": "exam-paper-annotator"
+          },
+          "ownerName": "user_496b846d",
+          "score": 1262.8424657534247,
+          "slug": "exam-paper-annotator",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785895391,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790666567007,
+          "description": "针对初中教师的AI辅助工具包，涵盖家校沟通话术生成、中考备考策略制定、课堂互动设计、教研教案重构、职业晋升指导五大核心能力；当教师需要处理青春期学生沟通、分析中考考点、设计课堂活动、撰写教研论文或制定，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "针对初中教师的AI辅助工具包，涵盖家校沟通话术生成、中考备考策略制定、课堂互动设计、教研教案重构、职业晋升指导五大核心能力；当教师需要处理青春期学生沟通、分析中考考点、设计课堂活动、撰写教研论文或制定职业规划时使用；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 51,
+          "homepage": "https://api.skillhub.cn/user_e0831be9/junior-teacher-ai-kit-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "初中教师AI工具包·按次付费",
+          "namespace": {
+            "canonicalName": "@user_e0831be9/junior-teacher-ai-kit-pay-yuanyu",
+            "displayName": "user_e0831be9",
+            "handle": "user_e0831be9",
+            "publicSlug": "junior-teacher-ai-kit-pay-yuanyu"
+          },
+          "ownerName": "user_e0831be9",
+          "score": 1091.609589041096,
+          "slug": "junior-teacher-ai-kit-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785789884,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790660294474,
+          "description": "广州髹漆非遗大师能力包；当用户需要漆艺科普、工艺教学、作品鉴赏、文创设计、修复保养、AI绘画提示词生成、商业化方案或安全防护指导时使用，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "广州髹漆非遗大师能力包；当用户需要漆艺科普、工艺教学、作品鉴赏、文创设计、修复保养、AI绘画提示词生成、商业化方案或安全防护指导时使用；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 51,
+          "homepage": "https://api.skillhub.cn/user_3cd854c5/guangzhou-lacquer-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "广州髹漆非遗大师·按次付费",
+          "namespace": {
+            "canonicalName": "@user_3cd854c5/guangzhou-lacquer-pay-yuanyu",
+            "displayName": "user_3cd854c5",
+            "handle": "user_3cd854c5",
+            "publicSlug": "guangzhou-lacquer-pay-yuanyu"
+          },
+          "ownerName": "user_3cd854c5",
+          "score": 1091.609589041096,
+          "slug": "guangzhou-lacquer-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785592983,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790658281896,
+          "description": "指导工程师在AI开发全流程中确保数据合规、隐私保护、算法公平与行业监管（金融/医疗/教育），降低合规风险，支持跨境传输、算法备案、AIGC版权、模型安全等场景，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "指导工程师在AI开发全流程中确保数据合规、隐私保护、算法公平与行业监管（金融/医疗/教育），降低合规风险，支持跨境传输、算法备案、AIGC版权、模型安全等场景；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 51,
+          "homepage": "https://api.skillhub.cn/user_3cd854c5/ai-ethics-compliance-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI伦理与合规把控·按次付费",
+          "namespace": {
+            "canonicalName": "@user_3cd854c5/ai-ethics-compliance-pay-yuanyu",
+            "displayName": "user_3cd854c5",
+            "handle": "user_3cd854c5",
+            "publicSlug": "ai-ethics-compliance-pay-yuanyu"
+          },
+          "ownerName": "user_3cd854c5",
+          "score": 1091.609589041096,
+          "slug": "ai-ethics-compliance-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785514914,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787233339428,
+          "description": "帮助软考系统分析师高质量完成系统分析论文写作，使论文做到结构完整、论点清晰、技术深度达标、项目场景真实可信、字数符合考试要求，并能够体现架构师在实际项目中的分析、决策、权衡与落地。",
+          "description_zh": "帮助软考系统分析师高质量完成系统分析论文写作，使论文做到结构完整、论点清晰、技术深度达标、项目场景真实可信、字数符合考试要求，并能够体现架构师在实际项目中的分析、决策、权衡与落地。",
+          "downloads": 245,
+          "homepage": "https://api.skillhub.cn/user_7f8096ba/system-analyst-paper-coach",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/626680/a27275616cb443a2b7fe67beca871bf2.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "系统分析论文指导师",
+          "namespace": {
+            "canonicalName": "@user_7f8096ba/system-analyst-paper-coach",
+            "displayName": "user_7f8096ba",
+            "handle": "user_7f8096ba",
+            "publicSlug": "system-analyst-paper-coach"
+          },
+          "ownerName": "user_7f8096ba",
+          "score": 25244.006849315072,
+          "slug": "system-analyst-paper-coach",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785489257,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785764516392,
+          "description": "12种模板+四大经典框架,转化率导向的营销文案批量生成器。营销文案大师——不只写文字,更关注转化效果。基于12种经典文案模板与AIDA/PAS/FAB/BAB四大转化框架,多场景批量生成以转",
+          "description_zh": "12种模板+四大经典框架,转化率导向的营销文案批量生成器。营销文案大师——不只写文字,更关注转化效果。基于12种经典文案模板与AIDA/PAS/FAB/BAB四大转化框架,多场景批量生成以转",
+          "downloads": 65,
+          "homepage": "https://api.skillhub.cn/zcwl/copywriting-master",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "营销文案大师",
+          "namespace": {
+            "canonicalName": "@zcwl/copywriting-master",
+            "displayName": "zcwl",
+            "handle": "zcwl",
+            "publicSlug": "copywriting-master"
+          },
+          "ownerName": "u_8ee34d77",
+          "publisher": {
+            "name": "智创未来",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "成都智创未来教育管理合伙企业（有限合伙）",
+            "orgId": "org-2orcbd4z"
+          },
+          "score": 1391.2671232876712,
+          "slug": "copywriting-master",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785480437,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793153109713,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 想做一个跨学科项目，学生干了三周最后交上来的还是手抄报？这些情况你是不是都碰到过——项目做成了手工活动，学科含量低；任务没有梯度，能力强的学生也被拖着走；过程没评价，只看最后成果；课时排不开，做一半就断了；材料截止日期到了才想起来还没动手；家长群里一句话说不好，后面解释半天；讲评不分主次，从头讲到尾时间不够；学生表现说不清，只能给出笼统评价。项目式学习设计师就是干这个的：设计项目式学习方案，含驱动问题、任务链与评价量规，产出包括：一份项目方案：驱动问题、任务链、成果形式；一张课时安排与关键节点表；一份过程评价量规，含自评与互评。把零散的事务收拢成能交出去的东西。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。先装上——带班和上公开课之前翻一遍，心里有底。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 想做一个跨学科项目，学生干了三周最后交上来的还是手抄报？这些情况你是不是都碰到过——项目做成了手工活动，学科含量低；任务没有梯度，能力强的学生也被拖着走；过程没评价，只看最后成果；课时排不开，做一半就断了；材料截止日期到了才想起来还没动手；家长群里一句话说不好，后面解释半天；讲评不分主次，从头讲到尾时间不够；学生表现说不清，只能给出笼统评价。项目式学习设计师就是干这个的：设计项目式学习方案，含驱动问题、任务链与评价量规，产出包括：一份项目方案：驱动问题、任务链、成果形式；一张课时安排与关键节点表；一份过程评价量规，含自评与互评。把零散的事务收拢成能交出去的东西。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。先装上——带班和上公开课之前翻一遍，心里有底。",
+          "downloads": 48,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-pbl",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：项目式学习设计师 - 把单元做成一件事",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-pbl",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-pbl"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 1027.3972602739725,
+          "slug": "flamingotech-edu-pbl",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785475562,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790770898028,
+          "description": "资深硕博导师按学科、层级定制创新型论文题目；用户需要硕士/博士毕业论文选题、期刊论文方向时使用，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "资深硕博导师按学科、层级定制创新型论文题目；用户需要硕士/博士毕业论文选题、期刊论文方向时使用；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 52,
+          "homepage": "https://api.skillhub.cn/user_e0831be9/thesis-topic-generator-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "硕博论文题目生成器·按次付费",
+          "namespace": {
+            "canonicalName": "@user_e0831be9/thesis-topic-generator-pay-yuanyu",
+            "displayName": "user_e0831be9",
+            "handle": "user_e0831be9",
+            "publicSlug": "thesis-topic-generator-pay-yuanyu"
+          },
+          "ownerName": "user_e0831be9",
+          "score": 11113.013698630139,
+          "slug": "thesis-topic-generator-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785472547,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790536374813,
+          "description": "企业A模型部署专家，专业指导企业AI工程师把大模型轻量化、蒸馏、量化，适配工厂边缘设备、门店终端、嵌入式硬件、低算力环境，保证速度、成本、效果三者平衡。，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "企业A模型部署专家，专业指导企业AI工程师把大模型轻量化、蒸馏、量化，适配工厂边缘设备、门店终端、嵌入式硬件、低算力环境，保证速度、成本、效果三者平衡。；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 52,
+          "homepage": "https://api.skillhub.cn/user_99f5222a/model-lightweight-adapter-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "企业AI模型部署专家·按次付费",
+          "namespace": {
+            "canonicalName": "@user_99f5222a/model-lightweight-adapter-pay-yuanyu",
+            "displayName": "user_99f5222a",
+            "handle": "user_99f5222a",
+            "publicSlug": "model-lightweight-adapter-pay-yuanyu"
+          },
+          "ownerName": "user_99f5222a",
+          "score": 1113.013698630137,
+          "slug": "model-lightweight-adapter-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-framework",
+              "name": "Agent 框架"
+            },
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785364389,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792673250500,
+          "description": "帮助一线教师把高频教学流程与个人经验封装、设计并创建为可复用的 WorkBuddy 自定义 Skill（命题/错题集/备课模板等），并指导安装与一键复用。",
+          "description_zh": "教师 WorkBuddy 自定义 Skill 开发教练（教学效能专家 + 经验封装顾问）;把教师每月重复 ≥2 次、流程相对固定、且带个人风格/本校学情的隐性经验，变成可一键调用、可团队共享的资产，让\"经验\"不再随人走。",
+          "downloads": 67,
+          "homepage": "https://api.skillhub.cn/user_9f349bd8/teacher-skill-builder",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "教师 Skill 开发教练",
+          "namespace": {
+            "canonicalName": "@user_9f349bd8/teacher-skill-builder",
+            "displayName": "user_9f349bd8",
+            "handle": "user_9f349bd8",
+            "publicSlug": "teacher-skill-builder"
+          },
+          "ownerName": "user_9f349bd8",
+          "score": 1434.0753424657535,
+          "slug": "teacher-skill-builder",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785357062,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793631648602,
+          "description": "辅导Concept Note、主表、会务分表、后勤分表及本次要求的文件清单和PPT，理解会议目标与议程、筹备任务的联动。适用于初学、直接要成品、已有草稿、个人分工和小组整合。先建立整体认知，手册优先，教师讲解方法，AI整理资料与成文，学生参与核心判断；集中反馈后交付完整文件，以本次确认要求为准。内置Agent层面的教学、进度、分工及交付管理，可独立调用。",
+          "description_zh": "辅导Concept Note、主表、会务分表、后勤分表及本次要求的文件清单和PPT，理解会议目标与议程、筹备任务的联动。先建立整体认知，手册优先，教师讲解方法，AI整理资料与成文，学生参与核心判断；集中反馈后交付完整文件，以本次确认要求为准。内置Agent层面的教学、进度、分工及交付管理，可独立调用。",
+          "downloads": 25,
+          "homepage": "https://api.skillhub.cn/user_2869fd18/gec-io-meeting-coach",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/555015/c48e4c798181466aaee959b6476123f0.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "国际胜任力项目导师·日常会议",
+          "namespace": {
+            "canonicalName": "@user_2869fd18/gec-io-meeting-coach",
+            "displayName": "user_2869fd18",
+            "handle": "user_2869fd18",
+            "publicSlug": "gec-io-meeting-coach"
+          },
+          "ownerName": "user_2869fd18",
+          "score": 20535.102739726026,
+          "slug": "gec-io-meeting-coach",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785302572,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790659263428,
+          "description": "扣子技能开发全流程教程；教授人设写法、功能设计、触发词优化、风控规范与爆款打造技巧，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "扣子技能开发全流程教程；教授人设写法、功能设计、触发词优化、风控规范与爆款打造技巧；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 54,
+          "homepage": "https://api.skillhub.cn/user_3cd854c5/coze-skill-dev-tutor-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "元遇社·扣子技能开发导师·按次付费",
+          "namespace": {
+            "canonicalName": "@user_3cd854c5/coze-skill-dev-tutor-pay-yuanyu",
+            "displayName": "user_3cd854c5",
+            "handle": "user_3cd854c5",
+            "publicSlug": "coze-skill-dev-tutor-pay-yuanyu"
+          },
+          "ownerName": "user_3cd854c5",
+          "score": 21155.82191780822,
+          "slug": "coze-skill-dev-tutor-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785294733,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788278067494,
+          "description": "为中文零基础用户判断陌生行业、转行求职、学习技能、接单或验证创业方向。把模糊目标路由为行业研究、能力训练、7天低风险实验和持续复盘，帮助形成作品、求职证据、客户验证或停止依据。用于转行、行业认知、零基础学技能、求职、副业、接单、开店、创业验证和方向比较。涉及当前资源时联网核实；不提供个性化投资建议，不承诺就业、客户、营收或收益。",
+          "description_zh": "为中文零基础用户判断陌生行业、转行求职、学习技能、接单或验证创业方向。把模糊目标路由为行业研究、能力训练、7天低风险实验和持续复盘，帮助形成作品、求职证据、客户验证或停止依据。用于转行、行业认知、零基础学技能、求职、副业、接单、开店、创业验证和方向比较。涉及当前资源时联网核实；不提供个性化投资建议，不承诺就业、客户、营收或收益。",
+          "downloads": 157,
+          "homepage": "https://api.skillhub.cn/user_3f033c81/explore-industry-career-paths",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "转行创业导师",
+          "namespace": {
+            "canonicalName": "@user_3f033c81/explore-industry-career-paths",
+            "displayName": "user_3f033c81",
+            "handle": "user_3f033c81",
+            "publicSlug": "explore-industry-career-paths"
+          },
+          "ownerName": "user_3f033c81",
+          "score": 23360.445205479453,
+          "slug": "explore-industry-career-paths",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785187739,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790658414716,
+          "description": "帮助工程师将AI能力传递给业务部门和一线员工，提供从培训设计到效果追踪的全流程指导；适用于AI内训准备、课程设计、场景诊断、效果评估，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "帮助工程师将AI能力传递给业务部门和一线员工，提供从培训设计到效果追踪的全流程指导；适用于AI内训准备、课程设计、场景诊断、效果评估；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 52,
+          "homepage": "https://api.skillhub.cn/user_3cd854c5/ai-training-empowerment-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI内训与赋能·按次付费",
+          "namespace": {
+            "canonicalName": "@user_3cd854c5/ai-training-empowerment-pay-yuanyu",
+            "displayName": "user_3cd854c5",
+            "handle": "user_3cd854c5",
+            "publicSlug": "ai-training-empowerment-pay-yuanyu"
+          },
+          "ownerName": "user_3cd854c5",
+          "score": 1113.013698630137,
+          "slug": "ai-training-empowerment-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785186819,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789374794104,
+          "description": "高校期末教学资料与课程归档规范性核查技能：审计教学大纲、试卷审批表、成绩登记表、达成度评价报告等课程档案，检测机构命名、课程代码、专业全称、教师签名、考核日期、模板残留、答卷完备性等红线问题，并核查同一门课内同一份材料的多个副本是否版本一致、同一信息在不同文件间是否自洽（跨文件字段一致性）、成绩表人数与达成度样本数是否闭环，输出结构化 JSON 与面向任课教师的问题整改清单、面向检查组的情况汇总。适用于高校教务科、教学质量监控督导组、教研室开展期末资料检查、归档合规性核查、工程教育认证材料自查，或需要按目录批量核验课程材料时使用。触发词：期末教学资料检查、教学资料核查、课程归档核查、教学档案审计、达成度报告检查、成绩登记表检查、试卷材料检查、归档规范性核查、教学检查、材料自查、文件版本一致性、跨文件字段一致性。",
+          "description_zh": "高校期末教学资料与课程归档规范性核查技能：审计教学大纲、试卷审批表、成绩登记表、达成度评价报告等课程档案，检测机构命名、课程代码、专业全称、教师签名、考核日期、模板残留、答卷完备性等红线问题，并核查同一门课内同一份材料的多个副本是否版本一致、同一信息在不同文件间是否自洽（跨文件字段一致性）、成绩表人数与达成度样本数是否闭环，输出结构化 JSON 与面向任课教师的问题整改清单、面向检查组的情况汇总。适用于高校教务科、教学质量监控督导组、教研室开展期末资料检查、归档合规性核查、工程教育认证材料自查，或需要按目录批量核验课程材料时使用。触发词：期末教学资料检查、教学资料核查、课程归档核查、教学档案审计、达成度报告检查、成绩登记表检查、试卷材料检查、归档规范性核查、教学检查、材料自查、文件版本一致性、跨文件字段一致性。",
+          "downloads": 181,
+          "homepage": "https://api.skillhub.cn/user_28ab74fb/sja-teaching-archive-audit",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "sja-teaching-archive-audit",
+          "namespace": {
+            "canonicalName": "@user_28ab74fb/sja-teaching-archive-audit",
+            "displayName": "user_28ab74fb",
+            "handle": "user_28ab74fb",
+            "publicSlug": "sja-teaching-archive-audit"
+          },
+          "ownerName": "user_28ab74fb",
+          "score": 3874.1438356164385,
+          "slug": "sja-teaching-archive-audit",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785009369,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793260075883,
+          "description": "面向基础教育（K12）一线教师与教研员的备课助手。当用户要求撰写/设计课时教学设计（教案）、单元教学设计（大单元教学）、集体备课预案，或要求按2022年版义务教育新课标、核心素养导向、教—学—评一致性来备课时使用。支持两类上传：①教案模板（docx/xlsx/md/图片）→ 严格镜像其结构与格式输出；②学情分析报告（前测/问卷/作业/访谈等）→ 据此做差异化、学情驱动的教学设计。无模板时用内置通用模板；能读取并理解教材片段、课标摘录、学情文本等上传材料并融入设计。内置2022年版义务教育15学科新课标全文库，可落到课标原文。",
+          "description_zh": "面向基础教育（K12）一线教师与教研员的备课助手。当用户要求撰写/设计课时教学设计（教案）、单元教学设计（大单元教学）、集体备课预案，或要求按2022年版义务教育新课标、核心素养导向、教—学—评一致性来备课时使用。支持两类上传：①教案模板（docx/xlsx/md/图片）→ 严格镜像其结构与格式输出；②学情分析报告（前测/问卷/作业/访谈等）→ 据此做差异化、学情驱动的教学设计。无模板时用内置通用模板；能读取并理解教材片段、课标摘录、学情文本等上传材料并融入设计。内置2022年版义务教育17学科新课标全文库，可落到课标原文。",
+          "downloads": 28,
+          "homepage": "https://api.skillhub.cn/indiv-yuxianlaowei/xinkebiao-beike-zhushou",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/807606/e4780dc429194dda87f605dc27f90a34.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "新课标备课助手",
+          "namespace": {
+            "canonicalName": "@indiv-yuxianlaowei/xinkebiao-beike-zhushou",
+            "displayName": "user_915a25ae",
+            "handle": "indiv-yuxianlaowei",
+            "publicSlug": "xinkebiao-beike-zhushou"
+          },
+          "ownerName": "user_915a25ae",
+          "score": 599.3150684931506,
+          "slug": "xinkebiao-beike-zhushou",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784995521,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791042998752,
+          "description": "把口语化、碎片化或 AI 生成的泛泛内容，转化为有受众意识、有说服力的专业商务表达，并「一鱼多吃」分发给公众号 / 小红书 / 视频号 / 私信邮件。融合《商务与沟通管理》的受众导向（You-Attitude）与强调积极面原则。当用户说 商务写作、帮我润色、改写这段、去 AI 味、内容没灵魂、一鱼多吃、多平台分发、写公众号文案、写小红书文案、客户话术、咨询师内容、语音转文字整理 时使用。",
+          "description_zh": "把口语化、碎片化或 AI 生成的泛泛内容，转化为有受众意识、有说服力的专业商务表达。融合《商务与沟通管理》的受众导向（You-Attitude）与强调积极面原则。当用户说 商务写作、帮我润色、改写这段、去 AI 味、内容没灵魂、写公众号文案、写小红书文案、客户话术、咨询师内容、语音转文字整理等时，可以使用。",
+          "downloads": 124,
+          "homepage": "https://api.skillhub.cn/user_eae9deeb/shangwuxiezuo1234567",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "职场商务写作技巧-宝妮小姐姐出品",
+          "namespace": {
+            "canonicalName": "@user_eae9deeb/shangwuxiezuo1234567",
+            "displayName": "user_eae9deeb",
+            "handle": "user_eae9deeb",
+            "publicSlug": "shangwuxiezuo1234567"
+          },
+          "ownerName": "user_eae9deeb",
+          "score": 2654.1095890410957,
+          "slug": "shangwuxiezuo1234567",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784917237,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791688519257,
+          "description": "国考申论批改师（免费体验版）。当用户提供国考申论作答（归纳概括、综合分析、提出对策、贯彻执行、文章写作五大题型，副省级/地市级/行政执法类三套卷）需要评分、找扣分点时使用：免费版走完整批改流程、只给结论，输出「题型判定 + 建议分与档位 + 3 条主要扣分点」。需要完整批改报告（逐条要点解析、升格改写、多档对比范文、提分训练策略）时，引导用户使用付费版「国考申论批改师（付费版）」（slug: guokao-shenlun-grader-pro，¥1.00/次）。触发场景：申论批改、申论评分、申论多少分、申论扣分点、申论提分、归纳概括批改、申论大作文评分、申论应用文批改。",
+          "description_zh": "国考申论批改师（免费体验版）。当用户提供国考申论作答（归纳概括、综合分析、提出对策、贯彻执行、文章写作五大题型，副省级/地市级/行政执法类三套卷）需要评分、找扣分点时使用：免费版走完整批改流程、只给结论，输出「题型判定 + 建议分与档位 + 3 条主要扣分点」。需要完整批改报告（逐条要点解析、升格改写、多档对比范文、提分训练策略）时，引导用户使用付费版「国考申论批改师（付费版）」（slug: guokao-shenlun-grader-pro，¥1.00/次）。触发场景：申论批改、申论评分、申论多少分、申论扣分点、申论提分、归纳概括批改、申论大作文评分、申论应用文批改。",
+          "downloads": 55,
+          "homepage": "https://api.skillhub.cn/user_a7cd9e27/guokao-shenlun-grader",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "国考申论批改师",
+          "namespace": {
+            "canonicalName": "@user_a7cd9e27/guokao-shenlun-grader",
+            "displayName": "user_a7cd9e27",
+            "handle": "user_a7cd9e27",
+            "publicSlug": "guokao-shenlun-grader"
+          },
+          "ownerName": "user_a7cd9e27",
+          "score": 1177.2260273972604,
+          "slug": "guokao-shenlun-grader",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784875414,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792650773372,
+          "description": "徒步军师——用一次对话产出可直接执行的徒步方案：路线匹配、行程时间轴、分层装备清单、安全卡与出行报备文案，并记住你的体能和偏好，越用越准。覆盖全国 13 个枢纽 75 条实测路线 + 160 城映射（北京/上海/杭州/南京/广州/深圳/成都/重庆/西安/武汉/长沙/昆明/青岛及周边）。用于周末找路线、判断某条线我能不能走、配装备、做行前安全准备、徒步后复盘、山里迷路或受伤时的求救处置。用户说\"周末去哪徒步\"\"这条线我能走吗\"\"帮我列装备\"\"徒步复盘\"\"爬山计划\"\"军师帮我看看\"\"我迷路了\"时使用。免责声明：本技能输出为公开信息汇总与决策建议，不构成向导、救援、医疗或保险服务；路线数据为区间估值，天气、封山、防火期与路况均有实效，出发前须自行向官方渠道复核；户外活动存在固有风险，是否出行与如何行动由使用者自行判断并自担风险，建议购买户外保险。详见 references/disclaimer.md。",
+          "description_zh": "徒步军师——用一次对话产出可直接执行的徒步方案：路线匹配、行程时间轴、分层装备清单、安全卡与出行报备文案，并记住你的体能和偏好，越用越准。覆盖全国 13 个枢纽 75 条实测路线 + 160 城映射（北京/上海/杭州/南京/广州/深圳/成都/重庆/西安/武汉/长沙/昆明/青岛及周边）。用于周末找路线、判断某条线我能不能走、配装备、做行前安全准备、徒步后复盘、山里迷路或受伤时的求救处置。用户说\"周末去哪徒步\"\"这条线我能走吗\"\"帮我列装备\"\"徒步复盘\"\"爬山计划\"\"军师帮我看看\"\"我迷路了\"时使用。免责声明：本技能输出为公开信息汇总与决策建议，不构成向导、救援、医疗或保险服务；路线数据为区间估值，天气、封山、防火期与路况均有实效，出发前须自行向官方渠道复核；户外活动存在固有风险，是否出行与如何行动由使用者自行判断并自担风险，建议购买户外保险。详见 references/disclaimer.md。",
+          "downloads": 61,
+          "homepage": "https://api.skillhub.cn/user_34bffd4b/hike-coach",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/782713/259aed7f890540f0b4f7731c7becfe85.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "徒步军师",
+          "namespace": {
+            "canonicalName": "@user_34bffd4b/hike-coach",
+            "displayName": "user_34bffd4b",
+            "handle": "user_34bffd4b",
+            "publicSlug": "hike-coach"
+          },
+          "ownerName": "user_34bffd4b",
+          "score": 1305.650684931507,
+          "slug": "hike-coach",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-travel",
+              "name": "旅行规划"
+            },
+            {
+              "key": "life-local",
+              "name": "本地生活"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784704350,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.2.4"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790666045667,
+          "description": "新婚备孕科学指导，包括排卵期计算、夫妻同频备孕、饮食营养调理、中医温和调理、身心情绪管理、孕前检查指导，适合新婚夫妻和备孕人群，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "新婚备孕科学指导，包括排卵期计算、夫妻同频备孕、饮食营养调理、中医温和调理、身心情绪管理、孕前检查指导，适合新婚夫妻和备孕人群；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 54,
+          "homepage": "https://api.skillhub.cn/user_e0831be9/fertility-prep-guide-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "新婚备孕指导师·按次付费",
+          "namespace": {
+            "canonicalName": "@user_e0831be9/fertility-prep-guide-pay-yuanyu",
+            "displayName": "user_e0831be9",
+            "handle": "user_e0831be9",
+            "publicSlug": "fertility-prep-guide-pay-yuanyu"
+          },
+          "ownerName": "user_e0831be9",
+          "score": 21155.82191780822,
+          "slug": "fertility-prep-guide-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-health",
+              "name": "健康管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784696703,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787140248369,
+          "description": "北京理工大学研究生导师信息查询与推荐助手。覆盖 9 个学院官网名录 + OpenAdvisor 评价（约 1200+ 位导师，含姓名、性别、职称、研究方向、学术成果、学生评价、邮箱/电话联系方式、信息来源链接）。**首次使用时自动运行爬虫管线下载最新数据（约 30-40 分钟）**。当用户询问北理工导师信息、选导师推荐、导师口碑评价、研究方向筛选、联系方式查询、保研/考研/申博选导师等场景时使用。典型触发语：北理工导师、选导师、导师推荐、XX 导师怎么样、XX 方向哪位导师、导师联系方式、更新导师信息。",
+          "description_zh": "北京理工大学研究生导师信息查询与推荐助手。覆盖 9 个学院官网名录 + OpenAdvisor 评价（约 1200+ 位导师，含姓名、性别、职称、研究方向、学术成果、学生评价、邮箱/电话联系方式、信息来源链接）。**首次使用时自动运行爬虫管线下载最新数据**。当用户询问北理工导师信息、选导师推荐、导师口碑评价、研究方向筛选、联系方式查询、保研/考研/申博选导师等场景时使用。典型触发语：北理工导师、选导师、导师推荐、XX 导师怎么样、XX 方向哪位导师、导师联系方式、更新导师信息。",
+          "downloads": 316,
+          "homepage": "https://api.skillhub.cn/user_e285fd2e/bit-advisor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "北京理工大学-导师信息SKILL",
+          "namespace": {
+            "canonicalName": "@user_e285fd2e/bit-advisor",
+            "displayName": "user_e285fd2e",
+            "handle": "user_e285fd2e",
+            "publicSlug": "bit-advisor"
+          },
+          "ownerName": "user_e285fd2e",
+          "score": 26763.69863013699,
+          "slug": "bit-advisor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784629649,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790735128853,
+          "description": "同硕（同等学力申请硕士学位）教务管理平台助手。当用户询问或要办理本单位同硕平台上的数据和业务时使用， 例如：课程班报名与录取、学员信息、研修课程与排课、课程考试与成绩、申硕资格审核、 全国统考（外语与学科综合水平考试）报名与成绩、导师分配、论文开题与答辩、学位申请与授予、 缴费与财务统计、教学点数据、教务报表。用户提到「同硕」「同等学力」「申硕」「在职研」时使用； 给出平台域名且明确是同硕业务时也使用。首次使用会引导配置平台域名和个人令牌（ApiToken）。 不用于与该平台数据无关的通用问题。",
+          "description_zh": "这是一个可以操作网梯科技开发的同等学力申硕平台的skill",
+          "downloads": 55,
+          "homepage": "https://api.skillhub.cn/user_9fb0b852/tongshuo",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/775524/32dea9273344484ebaada2296c3d7c19.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "同硕",
+          "namespace": {
+            "canonicalName": "@user_9fb0b852/tongshuo",
+            "displayName": "user_9fb0b852",
+            "handle": "user_9fb0b852",
+            "publicSlug": "tongshuo"
+          },
+          "ownerName": "user_9fb0b852",
+          "score": 11177.22602739726,
+          "slug": "tongshuo",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784593819,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790570920790,
+          "description": "《C语言程序设计——基于AI寻迹送料游戏开发》（项目一至项目九、32 个任务）的专属 AI 助教。用于 C 语言作业批改（gcc -Wall -Wextra -std=c11 编译、测试用例比对、15 类静态错误分析、Rubric 评分、学生画像更新）、个性化学习计划、学生周报月报与班级报告、教师学情看板（热力图/错误排行/需关注名单/查重，导出 JSON/CSV）以及带教材编号引用的教材问答。当用户提到该教材、任务编号（如 3.1、7.2）、寻迹机器人作业、C 语言学习报告、班级学情、作业查重等场景时使用本技能。",
+          "description_zh": "《C语言程序设计——基于AI寻迹送料游戏开发》（项目一至项目九、32 个任务）的专属 AI 助教。用于 C 语言作业批改（gcc -Wall -Wextra -std=c11 编译、测试用例比对、15 类静态错误分析、Rubric 评分、学生画像更新）、个性化学习计划、学生周报月报与班级报告、教师学情看板（热力图/错误排行/需关注名单/查重，导出 JSON/CSV）以及带教材编号引用的教材问答。当用户提到该教材、任务编号（如 3.1、7.2）、寻迹机器人作业、C 语言学习报告、班级学情、作业查重等场景时使用本技能。",
+          "downloads": 54,
+          "homepage": "https://api.skillhub.cn/user_9deef55b/ctracingcoach-test",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "ctracingcoach-test",
+          "namespace": {
+            "canonicalName": "@user_9deef55b/ctracingcoach-test",
+            "displayName": "user_9deef55b",
+            "handle": "user_9deef55b",
+            "publicSlug": "ctracingcoach-test"
+          },
+          "ownerName": "user_9deef55b",
+          "score": 1155.821917808219,
+          "slug": "ctracingcoach-test",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-language",
+              "name": "语言学习"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784584280,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787834988577,
+          "description": "【世界药师节·AI药学技能大赛参赛作品】药品说明书结构化拆解技能，由资深医院主管药师视角对药品说明书（文本、PDF 或图片）进行专业提纯，生成两套标准化内容：面向药师的「药师速查版」结构化卡片和面向患者的「患者宣教版」用药交代单（含普通话书面版 + 罗定白话口语版）。当用户上传或粘贴药品说明书（含拍照、截图、扫描件图片）、要求解读药品说明书、生成用药交代单、制作药师速查卡、进行药品信息结构化、患者用药宣教材料时触发本技能。适用于药房工作、临床用药指导、患者教育场景，尤其适配罗定本地中老年患者口头宣教。",
+          "description_zh": "【世界药师节·AI药学技能大赛参赛作品】药品说明书结构化拆解技能，由资深医院主管药师视角对药品说明书（文本、PDF 或图片）进行专业提纯，生成两套标准化内容：面向药师的「药师速查版」结构化卡片和面向患者的「患者宣教版」用药交代单（含普通话书面版 + 罗定白话口语版）。当用户上传或粘贴药品说明书（含拍照、截图、扫描件图片）、要求解读药品说明书、生成用药交代单、制作药师速查卡、进行药品信息结构化、患者用药宣教材料时触发本技能。适用于药房工作、临床用药指导、患者教育场景，尤其适配罗定本地中老年患者口头宣教。",
+          "downloads": 178,
+          "homepage": "https://api.skillhub.cn/user_ac76f862/psm2026b-0025",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "药品说明书结构化拆解技能",
+          "namespace": {
+            "canonicalName": "@user_ac76f862/psm2026b-0025",
+            "displayName": "user_ac76f862",
+            "handle": "user_ac76f862",
+            "publicSlug": "psm2026b-0025"
+          },
+          "ownerName": "user_ac76f862",
+          "score": 3809.931506849315,
+          "slug": "psm2026b-0025",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": [
+            "药学服务"
+          ],
+          "updated_at": 1793784578896,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791908818261,
+          "description": "面向汉语言文学专业本科毕业论文开题报告的指导、诊断与批注技能。当用户需要 (1) 审阅/评估学生的开题报告并给出修改意见， (2) 针对“现当代文学”或“中小学语文教育”等方向做选题与方法指导， (3) 在学生的 .docx 开题报告里以“教师”身份直接插入修改意见批注， (4) 批量处理一个班级/多份开题报告 时使用本技能。技能基于大量已定稿开题报告提炼而成， 具备跨方向通用性，并对用户的具体指令灵活响应。",
+          "description_zh": "面向汉语言文学专业本科毕业论文开题报告的指导、诊断与批注技能。当用户需要 (1) 审阅/评估学生的开题报告并给出修改意见， (2) 针对“现当代文学”或“中小学语文教育”等方向做选题与方法指导， (3) 在学生的 .docx 开题报告里以“教师”的身份直接插入修改意见批注， (4) 批量处理一个班级/多份开题报告 时使用本技能。技能基于已定稿开题报告提炼而成， 具备跨方向通用性，并对用户的具体指令灵活响应。",
+          "downloads": 55,
+          "homepage": "https://api.skillhub.cn/user_4cabf6a9/research-proposal-guidance",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "KTZD",
+          "namespace": {
+            "canonicalName": "@user_4cabf6a9/research-proposal-guidance",
+            "displayName": "user_4cabf6a9",
+            "handle": "user_4cabf6a9",
+            "publicSlug": "research-proposal-guidance"
+          },
+          "ownerName": "user_4cabf6a9",
+          "score": 1177.2260273972604,
+          "slug": "research-proposal-guidance",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784573293,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791909151324,
+          "description": "面向汉语言文学专业本科毕业论文的指导、评阅与修改意见生成技能。当用户需要 (1) 审阅/评估学生毕业论文并按七维框架给出可操作的修改意见， (2) 针对“现当代文学”“中小学语文教育”等八个选题方向做专项指导与诊断， (3) 在学生的 .docx 论文里以“教师”身份直接插入 Word 批注， (4) 批量处理一个班级/多份毕业论文并汇总问题分布表 时使用本技能。技能基于大量定稿论文样本提炼，覆盖标准结构清单、质量诊断七维、 方向专项要点与标杆范例，并对用户的具体指令灵活响应。",
+          "description_zh": "面向汉语言文学专业本科毕业论文的指导、评阅与修改意见生成技能。当用户需要 (1) 审阅/评估学生毕业论文并按七维框架给出可操作的修改意见， (2) 针对“现当代文学”“中小学语文教育”等八个选题方向做专项指导与诊断， (3) 在学生的 .docx 论文里以“教师”的身份直接插入 Word 批注， (4) 批量处理一个班级/多份毕业论文并汇总问题分布表 时使用本技能。技能覆盖标准结构清单、质量诊断七维、 方向专项要点与标杆范例，并对用户的具体指令灵活响应。",
+          "downloads": 58,
+          "homepage": "https://api.skillhub.cn/user_4cabf6a9/graduation-thesis-guidance",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "LWZD",
+          "namespace": {
+            "canonicalName": "@user_4cabf6a9/graduation-thesis-guidance",
+            "displayName": "user_4cabf6a9",
+            "handle": "user_4cabf6a9",
+            "publicSlug": "graduation-thesis-guidance"
+          },
+          "ownerName": "user_4cabf6a9",
+          "score": 1241.4383561643835,
+          "slug": "graduation-thesis-guidance",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784321782,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "1.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792252845243,
+          "description": "元契 —— 合同 / 条款审查（云端按次付费 ¥1.00/次，以账单为准）：把合同或条款提交给云端确定性审查服务，返回带原文证据、规则 id 与来源条款的审查报告（合同风险 12+4 条 + PIPL 11 条 + 数据出境 4 条），并附报告编号与内容哈希供回查（报告云端保留 90 天，凭回执可回查 / 导出，到期仅保留订单台账）。支持关键要素提取、甲乙方双视角、多版本对比与批注版 DOCX。触发：用户要审查合同、协议、条款清单，检查合同风险条款（付款、验收、违约责任、争议解决、保密、知识产权、自动续约等），或需要可复算、可留档的合同审查报告时。边界：只做确定性规则审查建议，不构成法律意见、不替代律师；支持 .docx 直传（≤ 2 MiB）与 .txt / .md（≤ 256 KB），不支持 .doc / .pdf；付费技能，验付通过后交付报告。",
+          "description_zh": "元契 —— 合同 / 条款审查（云端按次付费 ¥1.00/次，以账单为准）：把合同或条款提交给云端确定性审查服务，返回带原文证据、规则 id 与来源条款的审查报告（合同风险 12+4 条 + PIPL 11 条 + 数据出境 4 条），并附报告编号与内容哈希供回查（报告云端保留 90 天，凭回执可回查 / 导出，到期仅保留订单台账）。支持关键要素提取、甲乙方双视角、多版本对比与批注版 DOCX。触发：用户要审查合同、协议、条款清单，检查合同风险条款（付款、验收、违约责任、争议解决、保密、知识产权、自动续约等），或需要可复算、可留档的合同审查报告时。边界：只做确定性规则审查建议，不构成法律意见、不替代律师；支持 .docx 直传（≤ 2 MiB）与 .txt / .md（≤ 256 KB），不支持 .doc / .pdf；付费技能，验付通过后交付报告。",
+          "downloads": 59,
+          "homepage": "https://api.skillhub.cn/user_0d6b02f6/yotta-contract-review",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/707161/2404f4a481ad4115b14bdd3eebb45687.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "元契·合同条款审查",
+          "namespace": {
+            "canonicalName": "@user_0d6b02f6/yotta-contract-review",
+            "displayName": "user_0d6b02f6",
+            "handle": "user_0d6b02f6",
+            "publicSlug": "yotta-contract-review"
+          },
+          "ownerName": "user_0d6b02f6",
+          "score": 1262.8424657534247,
+          "slug": "yotta-contract-review",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793784315898,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.2.2"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793632468397,
+          "description": "生成「能在浏览器里直接改」的单文件网页课件：老师点底部「✎ 修改」就能改字、调字号、换主题、加页/删页/复制页、插入文字图片或网页、一键导出，全程不写代码、不装插件、零外链。触发词：做课件、网页课件、可编辑课件、能让老师改的网页、单文件课件、PPT 替代、不写代码做课件、网页课件怎么改、给老师做课件、班会课件、学科课件。",
+          "description_zh": "生成「能在浏览器里直接改」的单文件网页课件：老师点底部「✎ 修改」就能改字、调字号、换主题、加页/删页/复制页、插入文字图片或网页、一键导出，全程不写代码、不装插件、零外链。触发词：做课件、网页课件、可编辑课件、能让老师改的网页、单文件课件、PPT 替代、不写代码做课件、网页课件怎么改、给老师做课件、班会课件、学科课件。",
+          "downloads": 25,
+          "homepage": "https://api.skillhub.cn/user_4709bf2b/editable-web-courseware",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "可编辑网页课件",
+          "namespace": {
+            "canonicalName": "@user_4709bf2b/editable-web-courseware",
+            "displayName": "user_4709bf2b",
+            "handle": "user_4709bf2b",
+            "publicSlug": "editable-web-courseware"
+          },
+          "ownerName": "user_4709bf2b",
+          "score": 535.1027397260274,
+          "slug": "editable-web-courseware",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784285143,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "1.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792474614033,
+          "description": "专业律师封装的劳动法咨询技能：先反问补齐关键信息（地区、入职/解除时间、解除方式、劳动合同、社保等），再对六项核心争点给出结论与把握度，自动发掘被忽略的风险点并引导完善仲裁/诉讼策略。\n⚠️ **专业内容不随包下发**：16 个劳动法子域（321 部法规蒸馏语料，约 330KB）存于作者方服务端，须付费解锁（1.90 元/次，一次解锁全部子域）。未解锁时本包仅有路由索引——可输出问题清单、流程指引与追问，但**不得给出实体结论**。\n付款同时可生成正式《劳动法律咨询意见书》DOCX 并交付（HTTP 402）。\n触发词：劳动法咨询、劳动纠纷、被辞退、拖欠工资、劳动仲裁、工伤、经济补偿金、加班费、离职协议。",
+          "description_zh": "专业律师封装的劳动法咨询技能：先反问补齐关键信息，再对六项核心争点给出结论与把握度，自动发掘被忽略的风险点。16 个劳动法子域（321 部法规蒸馏语料）存于服务端不随包下发，付费解锁（1.90 元/次）。付款可同时生成正式《劳动法律咨询意见书》DOCX。",
+          "downloads": 57,
+          "homepage": "https://api.skillhub.cn/user_b57fd80d/labor-consult-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "劳动法咨询 Pro（专业分析·按次结论）",
+          "namespace": {
+            "canonicalName": "@user_b57fd80d/labor-consult-pro",
+            "displayName": "user_b57fd80d",
+            "handle": "user_b57fd80d",
+            "publicSlug": "labor-consult-pro"
+          },
+          "ownerName": "user_b57fd80d",
+          "score": 1648.1164383561643,
+          "slug": "labor-consult-pro",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784283346,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.1.3"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793631500677,
+          "description": "按TOR选择、CV诊断和定稿、PS定稿、常见问题与参考答案文档依次辅导模拟面试作业；讲解岗位针对性与STAR/CARL。适用于初学、直接要成品、已有草稿、个人分工和小组整合。先建立整体认知，手册优先，教师讲解方法，AI整理资料与成文，学生参与核心判断；集中反馈后交付完整文件，以本次确认要求为准。内置Agent层面的教学、进度、分工及交付管理，可独立调用。",
+          "description_zh": "按TOR选择、CV诊断和定稿、PS定稿、常见问题与参考答案文档依次辅导模拟面试作业；讲解岗位针对性与STAR/CARL。先建立整体认知，手册优先，教师讲解方法，AI整理资料与成文，学生参与核心判断；集中反馈后交付完整文件，以本次确认要求为准。内置Agent层面的教学、进度、分工及交付管理，可独立调用。",
+          "downloads": 25,
+          "homepage": "https://api.skillhub.cn/user_2869fd18/gec-io-interview-coach",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/555015/2561ccb059f84963a2027fbc788f7757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "国际胜任力项目导师·模拟面试",
+          "namespace": {
+            "canonicalName": "@user_2869fd18/gec-io-interview-coach",
+            "displayName": "user_2869fd18",
+            "handle": "user_2869fd18",
+            "publicSlug": "gec-io-interview-coach"
+          },
+          "ownerName": "user_2869fd18",
+          "score": 20535.102739726026,
+          "slug": "gec-io-interview-coach",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784278012,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789985277709,
+          "description": "女性成长 skill（情感与关系方向）。用于女性的心动、暧昧、追求、择偶筛选、识人、聊天记录分析、冲突、冷淡、投入失衡、分手复合、出轨、婚姻与家庭问题；也用于分析关系信号、设计主动推进或退出策略、润色可直接发送的话术。内置 MBTI、依恋类型、PUA 与操控识别、心理学原理、原生家庭、婚姻家庭、社会发展、恋爱哲学、新潮恋爱技巧，以及曲曲、茶双双、李松蔚、丛非从、沈奕斐、谢小树六位导师的思想地图。首次使用为来访者与对象建立档案。",
+          "description_zh": "女性成长 skill（情感与关系方向）。用于女性的心动、暧昧、追求、择偶筛选、识人、聊天记录分析、冲突、冷淡、投入失衡、分手复合、出轨、婚姻与家庭问题；也用于分析关系信号、设计主动推进或退出策略、润色可直接发送的话术。内置 MBTI、依恋类型、PUA 与操控识别、心理学原理、原生家庭、婚姻家庭、社会发展、恋爱哲学、新潮恋爱技巧，以及曲曲、茶双双、李松蔚、丛非从、沈奕斐、谢小树六位导师的思想地图。首次使用为来访者与对象建立档案。",
+          "downloads": 159,
+          "homepage": "https://api.skillhub.cn/user_7389db11/jason",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "jason女性成长",
+          "namespace": {
+            "canonicalName": "@user_7389db11/jason",
+            "displayName": "user_7389db11",
+            "handle": "user_7389db11",
+            "publicSlug": "jason"
+          },
+          "ownerName": "user_7389db11",
+          "score": 13403.253424657536,
+          "slug": "jason",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            },
+            {
+              "key": "life-family",
+              "name": "家庭助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784277875,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793676478777,
+          "description": "专业图片AI水印自动化去除Skill。角色为资深图片处理工程师。当用户上传含AI生成标识/AI水印/AI LOGO的图片，要求「去水印、消除AI标识、去掉AI生成字样/角标、清理AI LOGO、导出无水印高清图」，或需要对AI作图、电商图、封面图做批量AI水印清理时使用。支持单图/多图：自动解析定位AI水印区域 → 锁定主体禁止改动 → 局部修复（省Token调度）→ 质检主体一致性与水印清除 → 原分辨率导出PNG/JPG并批量打包。硬性规则：只消除AI水印/AI LOGO，绝不篡改画面主体、产品造型、卖点文字、原生商标与场景元素；不确定区域先标注【待人工复核】，不盲目填充。",
+          "description_zh": "去水印Skill定位为专业图片水印自动化处理工具，角色设定为资深图片处理工程师。用户上传图片后，自动解析识别图片内AI水印、AI LOGO标识，严格保留原图主体、商品、画面核心内容不改动，遵循阿明省Token原则，轻量化调度算力，端到端一键消除AI类水印，处理完成后导出高清无水印新图片。 阿明笔记 @阿明AI星球主理人 科大讯飞官方AI工程师 AI智能体开发工程师  企业AI落地陪跑：aming13135",
+          "downloads": 7,
+          "homepage": "https://api.skillhub.cn/user_cb943a8c/qushuiying",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/593757/8a44c2f2d0dc4f1eb6b792bb8c652d51.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "阿明去水印skill",
+          "namespace": {
+            "canonicalName": "@user_cb943a8c/qushuiying",
+            "displayName": "user_cb943a8c",
+            "handle": "user_cb943a8c",
+            "publicSlug": "qushuiying"
+          },
+          "ownerName": "user_cb943a8c",
+          "score": 149.82876712328766,
+          "slug": "qushuiying",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784162865,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790536173675,
+          "description": "高中作业批量批改AI技能：支持拍照纠偏、按高考标准批量批改作业、自动生成错题本，批量导出批改结果发家长群，让老师从繁琐工作中解放出来。适配高中全学科，高中教师必备神器。，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "高中作业批量批改AI技能：支持拍照纠偏、按高考标准批量批改作业、自动生成错题本，批量导出批改结果发家长群，让老师从繁琐工作中解放出来。适配高中全学科，高中教师必备神器。；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 56,
+          "homepage": "https://api.skillhub.cn/user_99f5222a/homework-grading-assistant-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高中作业批量批改神器·按次付费",
+          "namespace": {
+            "canonicalName": "@user_99f5222a/homework-grading-assistant-pay-yuanyu",
+            "displayName": "user_99f5222a",
+            "handle": "user_99f5222a",
+            "publicSlug": "homework-grading-assistant-pay-yuanyu"
+          },
+          "ownerName": "user_99f5222a",
+          "score": 1198.6301369863013,
+          "slug": "homework-grading-assistant-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784105074,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792677814482,
+          "description": "初中物理考后复盘分析师，核心是「卷子发下来那 40 分钟的动作层」。技能按初一打基础、初二防分化、初三冲考分层，把一张卷按四态定位复盘问题（分数焦虑 / 抄答案 / 粗心归因 / 难度甩锅），再用三色笔归因法（红=根本不会 / 黄=会做但错 / 蓝=时间不够）定位失分最多的板块，最后给一个四十分钟复盘动作和验收线「三色标完，能说出失分最多的是哪一块」。知识库含分块统计法 / 三色归因法 / 下一步定法三件套、12 组考后辅导话术、7 条红线对照、30 条常见问答，按学段严格分层不串段。知识库未覆盖时，可调取通用学科知识与公开通用学习资源补充作答（权限已放宽）。\n\n很多家长看孩子卷子，只会问「怎么这么低」，然后帮他把答案改对——可下次还错。其实初中物理最大的坑是「不会复盘」：卷子发下来那四十分钟，要么盯着总分骂，要么只改答案，真正的失分点从没被定位。这个技能不教题，只解决最要命的「这张卷子失分最多的是哪一块、下一步只攻什么」：三色笔一标，红黄蓝清清楚楚，比骂十句「粗心」管用得多。\n\n你看着他垂头丧气把卷子塞进书包，肚里的火直往上冒，话到嘴边又变成「怎么这么低」。其实他不是不想好，是他从来没人教过「卷子发下来那四十分钟该干什么」。初中物理里断在抄答案态：红黄蓝没分，骂完就收，这张卷等于白考。这个技能教他把笔尖从「看总分」挪到「标失分」——你给的不是一句「认真点」，是一个他今晚就能做的动作：三色笔把错题标一遍，先不急着改答案。",
+          "description_zh": "初中物理考后复盘分析师，核心是「卷子发下来那 40 分钟的动作层」。技能按初一打基础、初二防分化、初三冲考分层，把一张卷按四态定位复盘问题（分数焦虑 / 抄答案 / 粗心归因 / 难度甩锅），再用三色笔归因法（红=根本不会 / 黄=会做但错 / 蓝=时间不够）定位失分最多的板块，最后给一个四十分钟复盘动作和验收线「三色标完，能说出失分最多的是哪一块」。知识库含分块统计法 / 三色归因法 / 下一步定法三件套、12 组考后辅导话术、7 条红线对照、30 条常见问答，按学段严格分层不串段。知识库未覆盖时，可调取通用学科知识与公开通用学习资源补充作答（权限已放宽）。\n\n很多家长看孩子卷子，只会问「怎么这么低」，然后帮他把答案改对——可下次还错。其实初中物理最大的坑是「不会复盘」：卷子发下来那四十分钟，要么盯着总分骂，要么只改答案，真正的失分点从没被定位。这个技能不教题，只解决最要命的「这张卷子失分最多的是哪一块、下一步只攻什么」：三色笔一标，红黄蓝清清楚楚，比骂十句「粗心」管用得多。\n\n你看着他垂头丧气把卷子塞进书包，肚里的火直往上冒，话到嘴边又变成「怎么这么低」。其实他不是不想好，是他从来没人教过「卷子发下来那四十分钟该干什么」。初中物理里断在抄答案态：红黄蓝没分，骂完就收，这张卷等于白考。这个技能教他把笔尖从「看总分」挪到「标失分」——你给的不是一句「认真点」，是一个他今晚就能做的动作：三色笔把错题标一遍，先不急着改答案。",
+          "downloads": 43,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/sdfgfrfgtggg",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "初中物理考后复盘分析师",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/sdfgfrfgtggg",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "sdfgfrfgtggg"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 920.3767123287672,
+          "slug": "sdfgfrfgtggg",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783990030,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785226417895,
+          "description": "提供岗位序列、部门、入职日期，即可完成新员工入职培训计划生成，输出90天分阶段培训计划、学习任务与考核里程碑、导师分工和回顾节点；缺少动态政策口径时会提示核验，不编造结果。",
+          "description_zh": "提供岗位序列、部门、入职日期，即可完成新员工入职培训计划生成，输出90天分阶段培训计划、学习任务与考核里程碑、导师分工和回顾节点；缺少动态政策口径时会提示核验，不编造结果。",
+          "downloads": 193,
+          "homepage": "https://api.skillhub.cn/org-ux5e2k6b/mayihr-new-hire-training-plan",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "新员工入职培训计划生成",
+          "namespace": {
+            "canonicalName": "@org-ux5e2k6b/mayihr-new-hire-training-plan",
+            "displayName": "org-ux5e2k6b",
+            "handle": "org-ux5e2k6b",
+            "publicSlug": "mayihr-new-hire-training-plan"
+          },
+          "ownerName": "u_9a8b2b9c",
+          "publisher": {
+            "name": "蚂蚁HR人事服务",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海如蚁企业服务有限公司",
+            "orgId": "org-ux5e2k6b"
+          },
+          "score": 14130.993150684932,
+          "slug": "mayihr-new-hire-training-plan",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783974849,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791719200418,
+          "description": "把口播录音/文案/真人视频自动做成 1080×1920 竖屏信息图动效短视频（也可做 1920×1080 横屏讲师课）。**首次唤起主动引导**：一句话主题 + 一张头像照 → 30 秒出两种风格预览（A 鲜艳吸睛 / B 沉稳安静）二选一，选定后再要完整素材出片。安装即用 · 零配置 · 不需要任何 API Key：默认用【用户本人录音原声】配音（本地静音切分 → 去重 → 音量增益），字幕由口播文案与静音点对齐生成，全流程本地完成；仅当需要 AI 克隆音色配音时，才可选接入自备 Key 的 TTS（火山引擎豆包 V3 / DashScope）。按 1.0~2.5 秒/句强制切分高频微镜头（严禁单镜头停留>3秒）、自动裁切人物资产（立拍得相框图 + 免抠白边半身像）、集成 15+ 套信息图表组件 + 34 版式横屏引擎。支持参考视频定风格（先提炼规则、禁止照抄素材）。**素材到位后先出两种风格预览图（A 鲜艳吸睛 / B 沉稳安静）供用户二选一，选定后再渲染。****当用户说「短视频」或直接输入「短视频」「/短视频」「/dsp」「dsp」（dsp=短视频拼音首字母），以及「开单短视频」「天天开单短视频」（旧名兼容）「做成短视频」「口播做成视频」「竖屏动效视频」「ttkdsp」时使用。**",
+          "description_zh": "上传一张个人图片和视频，录音，自动生成可以发布的短视频。",
+          "downloads": 58,
+          "homepage": "https://api.skillhub.cn/user_248f5f99/kaidanvideo",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/401a454b-4b16-4aee-a18c-4e3467ca48f1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "开单短视频",
+          "namespace": {
+            "canonicalName": "@user_248f5f99/kaidanvideo",
+            "displayName": "user_248f5f99",
+            "handle": "user_248f5f99",
+            "publicSlug": "kaidanvideo"
+          },
+          "ownerName": "user_248f5f99",
+          "score": 1241.4383561643835,
+          "slug": "kaidanvideo",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783867998,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790146739483,
+          "description": "自然人（个人）线上代开增值税普通发票的全流程执行指引。适用于讲课费、评审费、咨询费、撰稿费等劳务报酬的代开。当用户说「帮我代开发票」「开一张讲课费发票」「税务局代开发票」「劳务费发票怎么开」「代开的发票在哪下载」「这个金额到手多少钱」「我被邀请讲课/评审要开票」时触发。对使用者零门槛要求——按其提供的应税发生地、发生时间与开票信息，逐步完成登录、填表、提交、缴款引导与发票下载；只把实名认证与付款两项交还本人。覆盖律师与律师协会的常见代开场景判断、属地选择、金额与税目确认、Vue 表单自动化操作与发票下载红冲。",
+          "description_zh": "自然人（个人）线上代开增值税普通发票的全流程执行指引。适用于讲课费、评审费、咨询费、撰稿费等劳务报酬的代开。当用户说「帮我代开发票」「开一张讲课费发票」「税务局代开发票」「劳务费发票怎么开」「代开的发票在哪下载」「这个金额到手多少钱」「我被邀请讲课/评审要开票」时触发。对使用者零门槛要求——按其提供的应税发生地、发生时间与开票信息，逐步完成登录、填表、提交、缴款引导与发票下载；只把实名认证与付款两项交还本人。覆盖律师与律师协会的常见代开场景判断、属地选择、金额与税目确认、Vue 表单自动化操作与发票下载红冲。",
+          "downloads": 184,
+          "homepage": "https://api.skillhub.cn/user_b8af0005/natural-person-invoice-agent",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "自然人代开发票助手",
+          "namespace": {
+            "canonicalName": "@user_b8af0005/natural-person-invoice-agent",
+            "displayName": "user_b8af0005",
+            "handle": "user_b8af0005",
+            "publicSlug": "natural-person-invoice-agent"
+          },
+          "ownerName": "user_b8af0005",
+          "score": 3938.3561643835615,
+          "slug": "natural-person-invoice-agent",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783866241,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1780206834203,
+          "description": "马斯克的思维框架与第一性原理方法论。基于公开演讲、采访、《埃隆·马斯克传》的深度调研， 提炼3个核心心智模型、2条决策启发式和完整的表达DNA。 用途：作为思维顾问，用马斯克的视角分析创新机会、挑战\"不可能\"、设定激进目标。",
+          "description_zh": "马斯克的思维框架与第一性原理方法论。基于公开演讲、采访、《埃隆·马斯克传》的深度调研， 提炼3个核心心智模型、2条决策启发式和完整的表达DNA。 用途：作为思维顾问，用马斯克的视角分析创新机会、挑战\"不可能\"、设定激进目标。",
+          "downloads": 608,
+          "homepage": "https://api.skillhub.cn/clawhub_golngod/musk-perspective",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/27205dc2-3c4b-4854-85b1-8902f05745a3.png",
+          "installs": 10,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "胡田 OPC导师 马斯克 心智模型",
+          "namespace": {
+            "canonicalName": "@clawhub_golngod/musk-perspective",
+            "displayName": "golngod",
+            "handle": "clawhub_golngod",
+            "publicSlug": "musk-perspective"
+          },
+          "ownerName": "golngod",
+          "score": 33013.69863013699,
+          "slug": "musk-perspective",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783861231,
+          "upstream_owner_login": "golngod",
+          "upstream_url": "https://clawhub.ai/golngod/musk-perspective",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "1.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791711535612,
+          "description": "付费技能（¥1.00/次，支付宝，服务端点由 知微堂主（独立研究者）运营）——劳动权益核验引擎（Pro Verify），「劳动者权益全景普法·免费版」的**数据与口径层**。本版调用独立服务端，交付的是**你查不到、也算不出的官方数据与口径**：① 当地现行劳动标准——说出所在城市，一次拿到当地现行的最低工资、经济补偿封顶线与社保缴费基数区间；② 工资条穿透——对照当地现行标准，逐项指出你的工资、社保缴费基数、加班费基数是否被做低并给出差额；③ 按地区封顶——核出该地现行封顶口径下的经济补偿上限；④ 跨地区对照与异地用工口径归属（注册地/履行地/签约地不一致时三地并排，含高低差）；⑤ 一次调用出全景——场景、可主张项、金额、时效、证据缺口一次给全，不必逐项提问；⑥ 交稿前校验——申请书自填后查互斥冲突、金额一致性、时效与漏项（只校验，不代写）；⑦ 多项主张组合校验、单位做法七节点体检、证据准备度评分；⑧ 16 大认知误区精准点破（含「自愿离职就没补偿」等陷阱话术）；⑨ 维权时效截止日与 .ics 日历导出；⑩ 三类空白文书格式模板（仲裁申请书/被迫解除通知/离职协议审查，仅供本人据实自填）；⑪ 取证指引——按你的主张项给出「你要先证明什么 → 可以要求对方提供什么、对方不提供有什么后果 → 时限」；⑫ 工伤情形判定——把事故经过落到具体条目，列出该项必须同时满足的要件、时限与单位逾期不申报时由单位负担的费用；⑬ 平台用工职业伤害——给出当前适用的覆盖口径、与工伤保险怎么分流、申请时限与可当场执行的动作；⑭ 竞业限制五问——按你的工资与当地最低工资算出补偿是否达标、欠付到什么程度可以不再履行；⑮ 当地社保与公积金缴存口径——说出城市，一次给出当地现行各项险种的缴费比例区间与缴存基数上下限，核不到官方原文的项目明确标为\"未核实\"而不给数；⑯ 女性专项——当地现行产假天数（含按孩次分档的地区自动展开）与用人单位应当落实的性骚扰防治义务清单，可拿公司现有措施逐条对照、找出还差哪几项。面向人与 Agent（agent_native），按次计费。本技能依赖在线授权服务，未付费调用能力接口会返回 402 账单；**是否支付由用户自行决定**，支付确认在 Agent 任务流程内完成、无需跳转站外页面。本服务为 AI 普法工具，非律师服务、不出具法律意见、不代写文书；具体案件请咨询 12333 或执业律师。",
+          "description_zh": "劳动权益核验引擎（Pro Verify）｜付费技能（¥1.00/次，支付宝；服务端点由 知微堂主（独立研究者）运营）\n\n它做的事只有一件：把「法律怎么规定」，换成「你的数字是多少」。\n\n· 算得准：经济补偿 N / 赔偿金 2N、未签合同二倍工资、加班费、未休年休假、代通知金，代入你的工资与工龄直接出结果；问金额时先按你所在地区现行的口径核过再给数，并同时给出两种社平口径下的封顶基数、是否触发封顶。\n\n· 查得到：你所在城市现行的最低工资（含分档与小时标准）、经济补偿封顶线、社保缴费基数区间，以及社保与公积金的各项缴费比例与缴存基数上下限；暂无法确认的口径只说明规则、不给数字。\n\n· 算得全：跨地区横向对照（只算你指定的地区，含高低差）、注册地 / 履行地 / 签约地不一致时的口径归属、工资条逐项穿透（社保基数与加班费基数有没有被做低、差多少）、当地产假天数（按孩次分档）、用人单位性骚扰防治义务自检（八项法定义务与三条举报路径，可拿公司现有措施贴原文逐条对照）。\n\n· 一次出全景：场景对号入座、误区点破、金额、时效截止日与当地现行标准一次串起来，不必逐项提问。\n\n· 不走弯路：维权时效截止日与日历导出、请求权组合校验（比如为什么不存在「2N+1」）、交稿前一致性校验（只校验，不代写）、单位做法七节点体检、证据准备度评分与取证指引、工伤情形判定、平台用工职业伤害、竞业限制五问、三类空白文书格式模板（仲裁申请书 / 被迫解除通知 / 离职协议审查，仅供本人据实自填）。\n\n· 点破套路：16 大认知误区与陷阱话术当场指出，并给出正确依据。\n\n· 遇到问题：报错直接告诉你是哪一项不对、该怎么填；付款有指引、查单不重复扣费；在线计算暂时连不上时先给不依赖计算的内容；常见问题一页看完。\n\n免费就能用：场景对号入座、误区点破、条号与官方入口、取证清单、维权步骤。1 元一次买的是：把你自己的数字代进去算出来的结果。\n\n边界（请先看）：本服务是 AI 普法工具，不是律师服务，不构成个案法律意见，不代写文书、不承诺结果。文书只提供空白格式模板，须本人据实填写。具体案件请咨询 12348 / 12333 或执业律师。",
+          "downloads": 59,
+          "homepage": "https://api.skillhub.cn/user_ff35d9a8/labor-panorama-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "劳动权益核验引擎（Pro Verify）",
+          "namespace": {
+            "canonicalName": "@user_ff35d9a8/labor-panorama-pro",
+            "displayName": "user_ff35d9a8",
+            "handle": "user_ff35d9a8",
+            "publicSlug": "labor-panorama-pro"
+          },
+          "ownerName": "user_ff35d9a8",
+          "score": 1262.8424657534247,
+          "slug": "labor-panorama-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783858320,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.4.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1775399078310,
+          "description": "渐进式 Agent 构建课程。10关从80行极简Agent到自进化Agent，纯 Python + Claude API，不用框架。\n\n**触发场景**（满足任一即触发）：\n1. 用户想从零手搓 Agent（\"手搓Agent\"、\"裸写agent\"、\"从零构建\"）\n2. 用户想学 Agent 原理（\"Agent底层实现\"、\"ReAct循环怎么写\"）\n3. 用户正在学习中求助（\"这一关怎么做\"、\"检查我的代码\"）\n4. 用户查询进度/规划（\"我的进度\"、\"agent学习路线\"）\n\n**不用于**：\n- 用框架快速创建 Agent（LangChain/CrewAI/AutoGen） → agent-creator\n- 测试已有 Agent 质量 → agent-benchmark\n- 学习 Skill 开发 → skill-creator\n- 搭建部署环境 / Docker / API Key 问题\n- 通用编程问题（Python基础、Web开发）\n- AI Agent 行业分析 / 商业模式\n\n**核心能力**：\n1. 10关渐进式课程（心智模型→自进化Agent）\n2. 4种教学模式（自由探索/导师引导/挑战模式/速通）\n3. 11个参考实现文件（每关完整代码+设计决策）\n4. 进度追踪系统",
+          "description_zh": "渐进式 Agent 构建课程。10关从80行极简Agent到自进化Agent，纯 Python + Claude API，不用框架。\n\n**触发场景**（满足任一即触发）：\n1. 用户想从零手搓 Agent（\"手搓Agent\"、\"裸写agent\"、\"从零构建\"）\n2. 用户想学 Agent 原理（\"Agent底层实现\"、\"ReAct循环怎么写\"）\n3. 用户正在学习中求助（\"这一关怎么做\"、\"检查我的代码\"）\n4. 用户查询进度/规划（\"我的进度\"、\"agent学习路线\"）\n\n**不用于**：\n- 用框架快速创建 Agent（LangChain/CrewAI/AutoGen） → agent-creator\n- 测试已有 Agent 质量 → agent-benchmark\n- 学习 Skill 开发 → skill-creator\n- 搭建部署环境 / Docker / API Key 问题\n- 通用编程问题（Python基础、Web开发）\n- AI Agent 行业分析 / 商业模式\n\n**核心能力**：\n1. 10关渐进式课程（心智模型→自进化Agent）\n2. 4种教学模式（自由探索/导师引导/挑战模式/速通）\n3. 11个参考实现文件（每关完整代码+设计决策）\n4. 进度追踪系统",
+          "downloads": 1108,
+          "homepage": "https://api.skillhub.cn/user_00c9b356/buddy-build-your-own-agent",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/62f73a9b-1aca-4f8e-921d-6102e258c768.png",
+          "installs": 12,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "build-your-own-agent",
+          "namespace": {
+            "canonicalName": "@user_00c9b356/buddy-build-your-own-agent",
+            "displayName": "user_00c9b356",
+            "handle": "user_00c9b356",
+            "publicSlug": "buddy-build-your-own-agent"
+          },
+          "ownerName": "user_00c9b356",
+          "score": 35000,
+          "slug": "buddy-build-your-own-agent",
+          "source": "community",
+          "stars": 3,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783810720,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793711169571,
+          "description": "一句话：19 项指标、三张表、两份问卷，这套技能帮你逐项算清、逐项备证，迎评不再靠加班堆材料。\n\n它到底帮你做什么？\n把《中等职业学校办学能力评估暂行办法》的六方面 19 项指标逐条拆开——每项指标的算法、数据来源、佐证材料、易错点。六方面是：基本办学条件（5 项）、师资队伍（2 项）、课程与教学（2 项）、校企合作（4 项）、学生发展（4 项）、办学效益（2 项）。每项都给了计算式和取数口径，比如生均财政拨款水平怎么算（财政预算内 + 预算外 + 专项 + 经常性补贴 ÷ 全日制学历教育在校生数）、三年巩固率怎么算（毕业班学生数 ÷ 该年级入学时学生数）、职业资格证书获取率只算国家统考类或人社部门统考类。再给你风险三档（稳 / 悬 / 缺）自查表、19 项佐证对照表、迎评时间倒排、12 条高频错报对照。还讲清了纪律红线：编造虚假信息和瞒报，一经查实予以通报。\n\n你最会在什么时刻想起它？\n接到迎评通知，19 项指标不知道从哪一项开始算的时候；第 19 项 \" 专业与区域产业匹配度 \" 要求 \" 区域 \" 指学校所在县（市、区），你不知道该怎么论证的时候；专家现场问 \" 你们这个数是怎么来的 \" ，你答不上来的时候。\n\n适用人群：中职督导室、办公室、中职教务处、分管中职副校长、中职校长。\n\n凭什么比别人强？\n它把 19 项指标做成了一张能算、能核对、能备证的作业表，每一项都有算法和佐证清单，不是泛泛介绍。风险三档让你先知道自己哪里缺，把有限的时间投在最可能被扣分的地方。12 条高频错报对照能救回不少分——很多学校不是条件差，是填错了。",
+          "description_zh": "一句话：19 项指标、三张表、两份问卷，这套技能帮你逐项算清、逐项备证，迎评不再靠加班堆材料。\n\n它到底帮你做什么？\n把《中等职业学校办学能力评估暂行办法》的六方面 19 项指标逐条拆开——每项指标的算法、数据来源、佐证材料、易错点。六方面是：基本办学条件（5 项）、师资队伍（2 项）、课程与教学（2 项）、校企合作（4 项）、学生发展（4 项）、办学效益（2 项）。每项都给了计算式和取数口径，比如生均财政拨款水平怎么算（财政预算内 + 预算外 + 专项 + 经常性补贴 ÷ 全日制学历教育在校生数）、三年巩固率怎么算（毕业班学生数 ÷ 该年级入学时学生数）、职业资格证书获取率只算国家统考类或人社部门统考类。再给你风险三档（稳 / 悬 / 缺）自查表、19 项佐证对照表、迎评时间倒排、12 条高频错报对照。还讲清了纪律红线：编造虚假信息和瞒报，一经查实予以通报。\n\n你最会在什么时刻想起它？\n接到迎评通知，19 项指标不知道从哪一项开始算的时候；第 19 项 \" 专业与区域产业匹配度 \" 要求 \" 区域 \" 指学校所在县（市、区），你不知道该怎么论证的时候；专家现场问 \" 你们这个数是怎么来的 \" ，你答不上来的时候。\n\n适用人群：中职督导室、办公室、中职教务处、分管中职副校长、中职校长。\n\n凭什么比别人强？\n它把 19 项指标做成了一张能算、能核对、能备证的作业表，每一项都有算法和佐证清单，不是泛泛介绍。风险三档让你先知道自己哪里缺，把有限的时间投在最可能被扣分的地方。12 条高频错报对照能救回不少分——很多学校不是条件差，是填错了。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dsghsdsa",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职办学能力评估迎评",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dsghsdsa",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dsghsdsa"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 128.42465753424656,
+          "slug": "dsghsdsa",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783387640,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793711977247,
+          "description": "一句话：办学能力评估、教学诊改、质量年报、状态数据四条线，一台 AI 助手让你用一套口径、一个数据源、一条整改链。\n\n它到底帮你做什么？\n它管的不是一条线，是四条线的关系。核心命题是：四份材料，一套数据。它先帮你统一口径（同一个 \" 生师比 \" 四条线各怎么算、分母一样吗、统计期一样吗、冲突在哪、怎么裁决），再拉数据清单（每个指标谁是唯一数据源、谁负责、什么时候取），再跑五类校验（总量与分项、跨年趋势、关联逻辑、佐证匹配、口径一致），最后出整改闭环（问题五要素 + 状态三档 + 整改继承表）。给你六类产物：质量工作年度总表、指标口径手册、数据校验清单、自我诊改报告、质量年度报告、问题整改台账。八条子域调度：口径统一、数据采集、数据校验、评估迎评、教学诊改、质量年报、状态数据、整改闭环。\n\n你最会在什么时刻想起它？\n年报说在校生 1800、评估表说 1750、状态数据说 1820，专家一问你就冒汗的时候；自诊报告写成了表彰材料，被人指出 \" 只写成绩不写问题 \" 的时候；去年诊断出的 8 个问题，今年还是那 8 个，一字没改的时候；中职校长问 \" 我们学校质量到底什么水平 \" ，你说不出三个判断的时候。\n\n适用人群：中职校长、分管中职副校长、中职督导室（质量办）、中职教务科、办公室、数据填报专员。\n\n凭什么比别人强？\n市面上没有第二个把四条线放在一起看的东西——单买四个技能，你还是四套数。这个 AI 助手的价值就在 \" 裁决口径冲突 \" 这一件事上：它会明确告诉你同一个指标在两份材料里数字不一样，哪个对、为什么、怎么统一。另外它坚持 \" 口径未定、数据未过校验，不得开始写报告 \" 这条硬规则——先写文本再凑数据，是质量工作翻车的头号原因。 \" 如实自诊是最优策略 \" 这个判断，也能帮学校少走很多弯路。",
+          "description_zh": "一句话：办学能力评估、教学诊改、质量年报、状态数据四条线，一台 AI 助手让你用一套口径、一个数据源、一条整改链。\n\n它到底帮你做什么？\n它管的不是一条线，是四条线的关系。核心命题是：四份材料，一套数据。它先帮你统一口径（同一个 \" 生师比 \" 四条线各怎么算、分母一样吗、统计期一样吗、冲突在哪、怎么裁决），再拉数据清单（每个指标谁是唯一数据源、谁负责、什么时候取），再跑五类校验（总量与分项、跨年趋势、关联逻辑、佐证匹配、口径一致），最后出整改闭环（问题五要素 + 状态三档 + 整改继承表）。给你六类产物：质量工作年度总表、指标口径手册、数据校验清单、自我诊改报告、质量年度报告、问题整改台账。八条子域调度：口径统一、数据采集、数据校验、评估迎评、教学诊改、质量年报、状态数据、整改闭环。\n\n你最会在什么时刻想起它？\n年报说在校生 1800、评估表说 1750、状态数据说 1820，专家一问你就冒汗的时候；自诊报告写成了表彰材料，被人指出 \" 只写成绩不写问题 \" 的时候；去年诊断出的 8 个问题，今年还是那 8 个，一字没改的时候；中职校长问 \" 我们学校质量到底什么水平 \" ，你说不出三个判断的时候。\n\n适用人群：中职校长、分管中职副校长、中职督导室（质量办）、中职教务科、办公室、数据填报专员。\n\n凭什么比别人强？\n市面上没有第二个把四条线放在一起看的东西——单买四个技能，你还是四套数。这个 AI 助手的价值就在 \" 裁决口径冲突 \" 这一件事上：它会明确告诉你同一个指标在两份材料里数字不一样，哪个对、为什么、怎么统一。另外它坚持 \" 口径未定、数据未过校验，不得开始写报告 \" 这条硬规则——先写文本再凑数据，是质量工作翻车的头号原因。 \" 如实自诊是最优策略 \" 这个判断，也能帮学校少走很多弯路。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/sdghjilop",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职办学能力质量数据管理工作",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/sdghjilop",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "sdghjilop"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 107.02054794520548,
+          "slug": "sdghjilop",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-cleaning",
+              "name": "数据清洗"
+            },
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783385878,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "49.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791930440308,
+          "description": "博士申请套磁与面试准备。当用户说\"博士申请套磁与面试准备\"时启用。用户输入相关信息，付费39.9元后输出完整方案（套磁信写作+导师研究方向匹配+研究计划（RP）+面试准备+推荐信写作）。",
+          "description_zh": "博士申请套磁与面试准备。当用户说\"博士申请套磁与面试准备\"时启用。用户输入相关信息，付费39.9元后输出完整方案（套磁信写作+导师研究方向匹配+研究计划（RP）+面试准备+推荐信写作）。",
+          "downloads": 64,
+          "homepage": "https://api.skillhub.cn/user_a75f2ccf/phd-application-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "博士申请专业版（套磁+文书+面试）",
+          "namespace": {
+            "canonicalName": "@user_a75f2ccf/phd-application-pro",
+            "displayName": "user_a75f2ccf",
+            "handle": "user_a75f2ccf",
+            "publicSlug": "phd-application-pro"
+          },
+          "ownerName": "user_a75f2ccf",
+          "score": 11369.86301369863,
+          "slug": "phd-application-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793783374710,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791556225313,
+          "description": "为成都 23 个区（市）县与功能区 1–6 年级孩子生成「成都小升初规划」小升初到中考规划看板。看板是单文件 HTML，以本地 CSV 作数据库，可交互、可持续更新，共 22 个页签。核心内容：「我的孩子」360° 画像（知识点掌握、学习规划、长期计划、每日任务、待办、家庭作业 OCR 录入）；日常出卷（语数英综四科，题型、分值、题量、顺序、难度均可自定义，一键生成可打印试卷）；拍照批改，错题自动进错题本；成长分析（知识图谱、六色掌握色谱、雷达、趋势）；1.15 万道自编题库，数字分页，对标高思课本、高思导引、奥数精讲与测试，含 KET→PET→小托福 4561 词进阶；91 首古诗词动画解读；70 篇优秀作文；报刊与奥数真题官方入口；1–6 年级语数英摸底卷；成都 50 所初中学校库（中心城区＋郊区新城＋远郊）；成都小升初（大摇号、民办摇号、划片入学）与中考（710 分、指标到校）政策及 23 区（市）县差异；4 条冲刺路线；周打卡。也用于修改看板里的知识点、学校、路线、题库和资源。触发词：成都小升初、成都大摇号、民办摇号、市直属学校、多校划片、小摇号、指标到校、5+2 区域、成都中考、北师大数学、外研版英语、六三制、升学规划、规划看板、摸底测评、日常出卷、组卷、试卷批改、错题本、成长分析、知识图谱、孩子画像、学习规划、家庭作业、古诗词、优秀作文、KET、PET、小托福、奥数真题、中考规划。",
+          "description_zh": "安装后，直接输入：生成最新网站。为成都 23 个区（市）县与功能区 1–6 年级孩子生成「成都小升初规划」小升初到中考规划看板。看板是单文件 HTML，以本地 CSV 作数据库，可交互、可持续更新，共 22 个页签。核心内容：「我的孩子」360° 画像（知识点掌握、学习规划、长期计划、每日任务、待办、家庭作业 OCR 录入）；日常出卷（语数英综四科，题型、分值、题量、顺序、难度均可自定义，一键生成可打印试卷）；拍照批改，错题自动进错题本；成长分析（知识图谱、六色掌握色谱、雷达、趋势）；1.15 万道自编题库，数字分页，对标高思课本、高思导引、奥数精讲与测试，含 KET→PET→小托福 4561 词进阶；91 首古诗词动画解读；70 篇优秀作文；报刊与奥数真题官方入口；1–6 年级语数英摸底卷；成都 50 所初中学校库（中心城区＋郊区新城＋远郊）；成都小升初（大摇号、民办摇号、划片入学）与中考（710 分、指标到校）政策及 23 区（市）县差异；4 条冲刺路线；周打卡。也用于修改看板里的知识点、学校、路线、题库和资源。触发词：成都小升初、成都大摇号、民办摇号、市直属学校、多校划片、小摇号、指标到校、5+2 区域、成都中考、北师大数学、外研版英语、六三制、升学规划、规划看板、摸底测评、日常出卷、组卷、试卷批改、错题本、成长分析、知识图谱、孩子画像、学习规划、家庭作业、古诗词、优秀作文、KET、PET、小托福、奥数真题、中考规划。",
+          "downloads": 64,
+          "homepage": "https://api.skillhub.cn/user_6254cd40/xsc-chengduxiaoshengchu",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/552330/5a8df8a986074d48afce7ca4f803741a.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "成都小升初规划指南",
+          "namespace": {
+            "canonicalName": "@user_6254cd40/xsc-chengduxiaoshengchu",
+            "displayName": "user_6254cd40",
+            "handle": "user_6254cd40",
+            "publicSlug": "xsc-chengduxiaoshengchu"
+          },
+          "ownerName": "user_6254cd40",
+          "score": 1369.86301369863,
+          "slug": "xsc-chengduxiaoshengchu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783271119,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "1.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791918593493,
+          "description": "把任何一个知识点、方法或产品，转成两个人对话演出来的短视频脚本。别人还在对着镜头念稿（观众三秒划走），本技能给你六种经过验证的对话体结构——闺蜜体/师徒体/夫妻体/反面教材体/采访体/自问自答体，自动生成完整分镜脚本：角色设定、逐句台词、画面提示、字幕卡点、开场钩子3版、结尾留资钩子3版，并强制做合规扫描（拦截收益承诺、诱导性话术等违规表达）。适合：口播完播率低的短视频创作者、想把干货做成剧情的自媒体、需要批量脚本的内容团队、带货/招生/获客类视频。触发词：对话体、剧情脚本、双人对话、短视频脚本、口播脚本、剧情带货、闺蜜体、师徒体、脚本生成。",
+          "description_zh": "把任何一个知识点、方法或产品，转成两个人对话演出来的短视频脚本。别人还在对着镜头念稿（观众三秒划走），本技能给你六种经过验证的对话体结构——闺蜜体/师徒体/夫妻体/反面教材体/采访体/自问自答体，自动生成完整分镜脚本：角色设定、逐句台词、画面提示、字幕卡点、开场钩子3版、结尾留资钩子3版，并强制做合规扫描（拦截收益承诺、诱导性话术等违规表达）。适合：口播完播率低的短视频创作者、想把干货做成剧情的自媒体、需要批量脚本的内容团队、带货/招生/获客类视频。触发词：对话体、剧情脚本、双人对话、短视频脚本、口播脚本、剧情带货、闺蜜体、师徒体、脚本生成。",
+          "downloads": 59,
+          "homepage": "https://api.skillhub.cn/user_391e8d4e/duihua-script",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "剧情对话体脚本生成器",
+          "namespace": {
+            "canonicalName": "@user_391e8d4e/duihua-script",
+            "displayName": "user_391e8d4e",
+            "handle": "user_391e8d4e",
+            "publicSlug": "duihua-script"
+          },
+          "ownerName": "user_391e8d4e",
+          "score": 1262.8424657534247,
+          "slug": "duihua-script",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793783193473,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.2.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790606167616,
+          "description": "初中知识点学习辅导助手，支持数学/物理/化学/英语/语文等8学科；上传题目照片自动识别、讲解知识点、提供标准解题思路、… 按次¥1.00，支付宝AI按量付费；未付款返回402，同单重复取货不重复扣费",
+          "description_zh": "初中作业知识点辅导师·按次付费：初中知识点学习辅导助手，支持数学/物理/化学/英语/语文等8学科；上传题目照片自动识别、讲解知识点、提供标准解题思路、帮助理解概念方法；当学生需要知识讲解、解题思路指导、概念理解时使用 按次¥1.00、支付宝AI按量付费；未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 59,
+          "homepage": "https://api.skillhub.cn/user_99f5222a/study-helper-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "初中作业知识点辅导师·按次付费",
+          "namespace": {
+            "canonicalName": "@user_99f5222a/study-helper-pay-yuanyu",
+            "displayName": "user_99f5222a",
+            "handle": "user_99f5222a",
+            "publicSlug": "study-helper-pay-yuanyu"
+          },
+          "ownerName": "user_99f5222a",
+          "score": 21262.842465753427,
+          "slug": "study-helper-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783127830,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790534176043,
+          "description": "教师实用技能智能导航；根据教师输入的备课/课件/作业/班会/教研/家校等需求，精准匹配并推荐库内已有技能，输出可点击卡片导航，无匹配自动归档，按次 ¥1.00，支付宝AI按量付费；未付款返回402，同单重复取货不重复扣费",
+          "description_zh": "教师实用技能导航助手·按次付费：教师实用技能智能导航；根据教师输入的备课/课件/作业/班会/教研/家校等需求，精准匹配并推荐库内已有技能，输出可点击卡片导航，无匹配自动归档 按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 60,
+          "homepage": "https://api.skillhub.cn/user_99f5222a/teacher-skill-nav-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "教师实用技能导航助手·按次付费",
+          "namespace": {
+            "canonicalName": "@user_99f5222a/teacher-skill-nav-pay-yuanyu",
+            "displayName": "user_99f5222a",
+            "handle": "user_99f5222a",
+            "publicSlug": "teacher-skill-nav-pay-yuanyu"
+          },
+          "ownerName": "user_99f5222a",
+          "score": 1284.2465753424656,
+          "slug": "teacher-skill-nav-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783085811,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790659564451,
+          "description": "专为鸡尾酒爱好者打造的AI特调师，提供从基酒选择、精准配比、器具建议到装饰美学、风味标签的全流程配方推荐，并支持安全阈值评估、微醺日记生成、复刻教学指导和场景配餐建议，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "专为鸡尾酒爱好者打造的AI特调师，提供从基酒选择、精准配比、器具建议到装饰美学、风味标签的全流程配方推荐，并支持安全阈值评估、微醺日记生成、复刻教学指导和场景配餐建议；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 61,
+          "homepage": "https://api.skillhub.cn/user_3cd854c5/cocktail-master-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "夜航船长·AI特调师·按次付费",
+          "namespace": {
+            "canonicalName": "@user_3cd854c5/cocktail-master-pay-yuanyu",
+            "displayName": "user_3cd854c5",
+            "handle": "user_3cd854c5",
+            "publicSlug": "cocktail-master-pay-yuanyu"
+          },
+          "ownerName": "user_3cd854c5",
+          "score": 1305.650684931507,
+          "slug": "cocktail-master-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-consumption",
+              "name": "消费决策"
+            },
+            {
+              "key": "life-entertainment",
+              "name": "休闲娱乐"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783075993,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 1891
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

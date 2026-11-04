@@ -1,0 +1,2391 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "导师",
+  "category": "mentor",
+  "page": 37,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E5%AF%BC%E5%B8%88&page=37&pageSize=50",
+  "retrieved_at": "2026-11-04T19:56:18.973474+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780237526168,
+          "description": "多源内容一键剪藏并生成汇报/总结材料。支持 B站视频、网络博客、arXiv论文、小红书等输入源， 输出 PPT/HTML/图片 格式。逐任务弹窗选择输出类型，AI 动态分析内容生成结构化文档。 触发词：资讯通关师、剪藏、汇报文档、总结文档、生成PPT、导出HTML、导出图片。",
+          "description_zh": ">视频字幕提取、论文解析、博客剪藏，一键生成PPT、HTML、图片汇报",
+          "downloads": 395,
+          "homepage": "https://api.skillhub.cn/user_052e4a1f/zixuntongguanshi",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "资讯通关师",
+          "namespace": {
+            "canonicalName": "@user_052e4a1f/zixuntongguanshi",
+            "displayName": "user_052e4a1f",
+            "handle": "user_052e4a1f",
+            "publicSlug": "zixuntongguanshi"
+          },
+          "ownerName": "user_052e4a1f",
+          "score": 4009.33820544052,
+          "slug": "zixuntongguanshi",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759045887,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1780206654796,
+          "description": "🎓 Personal Tutor — Your private AI learning coach. 你的私人AI学习导师。 Formerly knowledge-digest, now rebranded and upgraded to v1.0.1. 原名 knowledge-digest，现已全面升级为...",
+          "description_zh": "🎓 个人导师 — 私人AI学习教练。原名 knowledge-digest，现已升级至 v1.0.1。",
+          "downloads": 692,
+          "homepage": "https://api.skillhub.cn/clawhub_ben61405/personal-tutor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 11,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Personal Tutor",
+          "namespace": {
+            "canonicalName": "@clawhub_ben61405/personal-tutor",
+            "displayName": "ben61405",
+            "handle": "clawhub_ben61405",
+            "publicSlug": "personal-tutor"
+          },
+          "ownerName": "ben61405",
+          "score": 17226.958993097847,
+          "slug": "personal-tutor",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793759028269,
+          "upstream_owner_login": "ben61405",
+          "upstream_url": "https://clawhub.ai/ben61405/personal-tutor",
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1782444306354,
+          "description": "针对老师抛出的一个具体教学或 AI 问题，判定它当下停在\n「L1 工具层→L2 流程层→L3 课程层→L4 范式层→L5 哲学层→L6 实践领袖」哪一档，\n再用恰好高一层的\"一个反问\"把老师的思考向上托一步，按需深挖、不跨层硬挖。\n这是 yrns「AI 教学专家」三维育人成长球中『教学反思深度』轴的单维深诊子技能，\n既可被主技能 `yrns-ai-teaching-expert` 在深挖阶段调用，也可独立用于训练教师的提问与反思深度。\n核心是\"对问题定深度，不对老师贴级别\"——同一位老师不同问题可深可浅，深度随问题现场判断。\n当老师抛来一个具体问题、希望被引导想深一层，或培训中要练教师的追问/反思能力时使用。\n触发词：教学反思、向上一问、问题挖多深、追问深度、为什么这么教、反思引导、How Why Where Essence。",
+          "description_zh": "针对老师抛出的一个具体教学或 AI 问题，判定它当下停在\n「L1 工具层→L2 流程层→L3 课程层→L4 范式层→L5 哲学层→L6 实践领袖」哪一档，\n再用恰好高一层的\"一个反问\"把老师的思考向上托一步，按需深挖、不跨层硬挖。\n这是 yrns「AI 教学专家」三维育人成长球中『教学反思深度』轴的单维深诊子技能，\n既可被主技能 `yrns-ai-teaching-expert` 在深挖阶段调用，也可独立用于训练教师的提问与反思深度。\n核心是\"对问题定深度，不对老师贴级别\"——同一位老师不同问题可深可浅，深度随问题现场判断。\n当老师抛来一个具体问题、希望被引导想深一层，或培训中要练教师的追问/反思能力时使用。\n触发词：教学反思、向上一问、问题挖多深、追问深度、为什么这么教、反思引导、How Why Where Essence。",
+          "downloads": 378,
+          "homepage": "https://api.skillhub.cn/user_924b0a5e/yrns-reflection-depth",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "yrns-reflection-depth",
+          "namespace": {
+            "canonicalName": "@user_924b0a5e/yrns-reflection-depth",
+            "displayName": "user_924b0a5e",
+            "handle": "user_924b0a5e",
+            "publicSlug": "yrns-reflection-depth"
+          },
+          "ownerName": "user_924b0a5e",
+          "score": 4242.793341453512,
+          "slug": "yrns-reflection-depth",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793758904578,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.3.2"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1781168484577,
+          "description": "Using a fixed camera at the home entrance or kindergarten gate, the system analyzes pre-school videos and detects crying facial expressions (frowning, open-mouth crying, tearing), physical clinging actions (grabbing parent's clothes, hugging parent's leg, pulling door frame), and resistance behaviors (stepping back, lying on the ground), then comprehensively evaluates the separation-anxiety level (mild / moderate / severe). | 通过家庭或幼儿园门口固定摄像头，分析儿童上学前的视频，检测哭闹面部表情（皱眉、张嘴哭泣、流泪）、肢体抓拽动作（抓住家长衣服、抱住家长腿、拉扯门框）以及抗拒行为（后退、躺地）等，综合评估分离焦虑等级（轻度/中度/重度）。该技能可辅助家长和教师了解儿童情绪状态，及时进行安抚或心理疏导。",
+          "description_zh": "Using a fixed camera at the home entrance or kindergarten gate, the system analyzes pre-school videos and detects crying facial expressions (frowning, open-mouth crying, tearing), physical clinging actions (grabbing parent's clothes, hugging parent's leg, pulling door frame), and resistance behaviors (stepping back, lying on the ground), then comprehensively evaluates the separation-anxiety level (mild / moderate / severe). | 通过家庭或幼儿园门口固定摄像头，分析儿童上学前的视频，检测哭闹面部表情（皱眉、张嘴哭泣、流泪）、肢体抓拽动作（抓住家长衣服、抱住家长腿、拉扯门框）以及抗拒行为（后退、躺地）等，综合评估分离焦虑等级（轻度/中度/重度）。该技能可辅助家长和教师了解儿童情绪状态，及时进行安抚或心理疏导。",
+          "downloads": 308,
+          "homepage": "https://api.skillhub.cn/user_bb47e3e3/child-separation-anxiety-detection-analysis",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Child Separation Anxiety Detection (Pre-School Crying) | 儿童分离焦虑识别（上学前哭闹）",
+          "namespace": {
+            "canonicalName": "@user_bb47e3e3/child-separation-anxiety-detection-analysis",
+            "displayName": "user_bb47e3e3",
+            "handle": "user_bb47e3e3",
+            "publicSlug": "child-separation-anxiety-detection-analysis"
+          },
+          "ownerName": "user_bb47e3e3",
+          "score": 3126.268777913114,
+          "slug": "child-separation-anxiety-detection-analysis",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793758894118,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778134937042,
+          "description": "兼容版学位论文写作助手，支持章节扩写、一致性修订、导师意见落实及术语统一管理，已整合至 paper 技能。",
+          "description_zh": "兼容版学位论文写作助手，支持章节扩写、一致性修订、导师意见落实及术语统一管理，已整合至 paper 技能。",
+          "downloads": 1029,
+          "homepage": "https://api.skillhub.cn/clawhub_jirboy/thesis-writer",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/cab3c5ed-3acd-4936-a59b-5f0c5f5dab1b.png",
+          "installs": 19,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Thesis Writer",
+          "namespace": {
+            "canonicalName": "@clawhub_jirboy/thesis-writer",
+            "displayName": "jirboy",
+            "handle": "clawhub_jirboy",
+            "publicSlug": "thesis-writer"
+          },
+          "ownerName": "jirboy",
+          "score": 20444.57978075518,
+          "slug": "thesis-writer",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793758825322,
+          "upstream_owner_login": "jirboy",
+          "upstream_url": "https://clawhub.ai/jirboy/thesis-writer",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1778114485471,
+          "description": "班贝克加热器工程师（BANBKE Heater Engineer）— 加热片功率估算与选型计算工具。基于班贝克热控技术多年经验的技术白皮书热力学方法，通过6-7轮小白友好对话收集参数，自动计算升温功率、稳态热损失（传导/辐射/对流）、工艺热及总功率需求。适用于半导体设备加热模块、工业加热板、硅胶/PI加热膜、热电偶温控系统等场景的功率设计。当用户说\"班贝克加热器功率\"、\"计算加热片功率\"、\"帮我算加热器功率\"、\"功率密度多少\"、\"heater wattage\"、\"升温功率\"、\"热损失\"时触发此Skill。",
+          "description_zh": "班贝克加热器工程师（BANBKE Heater Engineer）— 加热片功率估算与选型计算工具。基于班贝克热控技术多年经验的技术白皮书热力学方法，通过6-7轮小白友好对话收集参数，自动计算升温功率、稳态热损失（传导/辐射/对流）、工艺热及总功率需求。适用于半导体设备加热模块、工业加热板、硅胶/PI加热膜、热电偶温控系统等场景的功率设计。当用户说\"班贝克加热器功率\"、\"计算加热片功率\"、\"帮我算加热器功率\"、\"功率密度多少\"、\"heater wattage\"、\"升温功率\"、\"热损失\"时触发此Skill。",
+          "downloads": 437,
+          "homepage": "https://api.skillhub.cn/user_0d0e5cd8/banbke-heater-engineer",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "班贝克加热器工程师",
+          "namespace": {
+            "canonicalName": "@user_0d0e5cd8/banbke-heater-engineer",
+            "displayName": "user_0d0e5cd8",
+            "handle": "user_0d0e5cd8",
+            "publicSlug": "banbke-heater-engineer"
+          },
+          "ownerName": "user_0d0e5cd8",
+          "score": 4435.6475842468535,
+          "slug": "banbke-heater-engineer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793758744905,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778164420248,
+          "description": "课程提醒助手。解析 Excel 课程表（支持教师课表格式），按日期梳理课程安排，支持查询今天/明天/指定日期的课程，生成上课提醒。触发场景：(1) 用户上传课程表后询问\"明天有什么课\"、\"今天上什么课\"、\"XX号有什么课\"；(2) 设置定时提醒，每天/每周自动推送次日课程；(3) 解析、导入、更新课程表；(4)...",
+          "description_zh": "课程提醒助手。解析 Excel 课程表（支持教师课表格式），按日期梳理课程安排，支持查询今天/明天/指定日期的课程，生成上课提醒。触发场景：(1) 用户上传课程表后询问\"明天有什么课\"、\"今天上什么课\"、\"XX号有什么课\"；(2) 设置定时提醒，每天/每周自动推送次日课程；(3) 解析、导入、更新课程表；(4)...",
+          "downloads": 833,
+          "homepage": "https://api.skillhub.cn/clawhub_judysue/class-reminder",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/27205dc2-3c4b-4854-85b1-8902f05745a3.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Class Reminder",
+          "namespace": {
+            "canonicalName": "@clawhub_judysue/class-reminder",
+            "displayName": "judysue",
+            "handle": "clawhub_judysue",
+            "publicSlug": "class-reminder"
+          },
+          "ownerName": "judysue",
+          "score": 8455.136012992285,
+          "slug": "class-reminder",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793758724216,
+          "upstream_owner_login": "judysue",
+          "upstream_url": "https://clawhub.ai/judysue/class-reminder",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1780061665764,
+          "description": "任正非的思维框架与管理哲学。基于公开演讲、《华为基本法》、《下一个倒下的会不会是华为》的深度调研， 提炼3个核心心智模型、2条决策启发式和完整的表达DNA。 用途：作为思维顾问，用任正非的视角分析组织进化、危机应对、管理变革。",
+          "description_zh": "任正非的思维框架与管理哲学。基于公开演讲、《华为基本法》、《下一个倒下的会不会是华为》的深度调研， 提炼3个核心心智模型、2条决策启发式和完整的表达DNA。 用途：作为思维顾问，用任正非的视角分析组织进化、危机应对、管理变革。",
+          "downloads": 698,
+          "homepage": "https://api.skillhub.cn/clawhub_golngod/renzhengfei-perspective",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 12,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "胡田 OPC导师 任正非 心智模型",
+          "namespace": {
+            "canonicalName": "@clawhub_golngod/renzhengfei-perspective",
+            "displayName": "golngod",
+            "handle": "clawhub_golngod",
+            "publicSlug": "renzhengfei-perspective"
+          },
+          "ownerName": "golngod",
+          "score": 27084.85586682907,
+          "slug": "renzhengfei-perspective",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793758154872,
+          "upstream_owner_login": "golngod",
+          "upstream_url": "https://clawhub.ai/golngod/renzhengfei-perspective",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787501288859,
+          "description": "\"【ISO认证规划师】ISO认证：ISO体系认证辅导。把目标规划得清清楚楚、执行得明明白白。Trigger on: ISO认证/ISO9001/体系认证/质量管理体系.\"",
+          "description_zh": "\"【ISO认证规划师】ISO认证：ISO体系认证辅导。把目标规划得清清楚楚、执行得明明白白。Trigger on: ISO认证/ISO9001/体系认证/质量管理体系.\"",
+          "downloads": 243,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-pro-939",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "ISO认证规划师",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-pro-939",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-pro-939"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 2466.504263093788,
+          "slug": "kunlun-pro-939",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": [
+            "iso认证",
+            "professional"
+          ],
+          "updated_at": 1793757993400,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1772748330559,
+          "description": "Book tutor services through Lokuli MCP. Use when user needs to find and book tutor. Triggers on requests like \"book a tutor\", \"find tutor near me\", or any tutor service request.",
+          "description_zh": "通过 Lokuli MCP 预约导师服务。在用户需要查找并预约导师时使用，例如“预约导师”“找附近导师”等相关请求。",
+          "downloads": 2443,
+          "homepage": "https://api.skillhub.cn/clawhub_edwardrodriguez703-design/book-tutor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 69,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Book Tutor",
+          "namespace": {
+            "canonicalName": "@clawhub_edwardrodriguez703-design/book-tutor",
+            "displayName": "edwardrodriguez703-design",
+            "handle": "clawhub_edwardrodriguez703-design",
+            "publicSlug": "book-tutor"
+          },
+          "ownerName": "edwardrodriguez703-design",
+          "score": 35000,
+          "slug": "book-tutor",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793756959456,
+          "upstream_owner_login": "edwardrodriguez703-design",
+          "upstream_url": "https://clawhub.ai/edwardrodriguez703-design/book-tutor",
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792503434873,
+          "description": "博雅学社财富导师，专为创业者、职场人和投资者打造的职业与财富决策AI专家。适合“不知道该从哪开始，但想要一套完整答案”的用户：一次看清收入结构、杠杆类型、专长优势和判断力短板，得到关键决策的推荐方案，以及未来3-5年该走哪条路、每年做什么。优势：基于纳瓦尔等公开思想的原创解读，用杠杆、专长、判断力模型，把模糊的“我想变好”变成一份能直接执行的完整方案，而不是零散建议。使用方法：输入个人现状和目标，或说“帮我做职业与财富决策”，即可获得完整分析。触发：当用户说“帮我做职业与财富决策”、“财富决策框架”、“纳瓦尔模型”、“完整职业财富方案”时触发。不构成投资、法律、税务建议。",
+          "description_zh": "博雅学社财富导师，专为创业者、职场人和投资者打造的职业与财富决策AI专家。适合“不知道该从哪开始，但想要一套完整答案”的用户：一次看清收入结构、杠杆类型、专长优势和判断力短板，得到关键决策的推荐方案，以及未来3-5年该走哪条路、每年做什么。优势：基于纳瓦尔等公开思想的原创解读，用杠杆、专长、判断力模型，把模糊的“我想变好”变成一份能直接执行的完整方案，而不是零散建议。使用方法：输入个人现状和目标，或说“帮我做职业与财富决策”，即可获得完整分析。触发：当用户说“帮我做职业与财富决策”、“财富决策框架”、“纳瓦尔模型”、“完整职业财富方案”时触发。不构成投资、法律、税务建议。",
+          "downloads": 49,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-14wealthdecision-s10",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "财富导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-14wealthdecision-s10",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-14wealthdecision-s10"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 20497.360941940722,
+          "slug": "education-14wealthdecision-s10",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793756728155,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1774951380850,
+          "description": "Finding, maintaining, and providing mentorship relationships. Use when someone wants guidance in career or skill development, wants to find a mentor, has bee...",
+          "description_zh": "寻找、维护并提供导师关系，适用于需要职业或技能发展指导、想寻找导师或已有...",
+          "downloads": 799,
+          "homepage": "https://api.skillhub.cn/clawhub_howtousehumans/mentorship",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Mentorship",
+          "namespace": {
+            "canonicalName": "@clawhub_howtousehumans/mentorship",
+            "displayName": "howtousehumans",
+            "handle": "clawhub_howtousehumans",
+            "publicSlug": "mentorship"
+          },
+          "ownerName": "howtousehumans",
+          "score": 18110.028420625255,
+          "slug": "mentorship",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793756655333,
+          "upstream_owner_login": "howtousehumans",
+          "upstream_url": "https://clawhub.ai/howtousehumans/mentorship",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778111823069,
+          "description": "师生共创启动与验证阶段指导。当用户处于师生共创早期，需要识别可转化成果、组建核心团队、进行技术验证和市场验证时使用。触发词：师生共创启动、成果转化、团队组建、技术验证、市场验证、MVP测试、原型开发、客户访谈",
+          "description_zh": "师生共创启动与验证阶段指导。适用于师生共创早期，帮助识别可转化成果、组建核心团队、完成技术和市场验证。触发词：师生共创启动、成果转化、团队组建、技术验证、市场验证、MVP测试、原型开发、客户访谈",
+          "downloads": 747,
+          "homepage": "https://api.skillhub.cn/clawhub_earthwalking/lab2startup-launch-validation",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 15,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Lab2startup Launch Validation",
+          "namespace": {
+            "canonicalName": "@clawhub_earthwalking/lab2startup-launch-validation",
+            "displayName": "earthwalking",
+            "handle": "clawhub_earthwalking",
+            "publicSlug": "lab2startup-launch-validation"
+          },
+          "ownerName": "earthwalking",
+          "score": 7582.216808769793,
+          "slug": "lab2startup-launch-validation",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793756648985,
+          "upstream_owner_login": "earthwalking",
+          "upstream_url": "https://clawhub.ai/earthwalking/lab2startup-launch-validation",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1779343845486,
+          "description": "扮演《无职转生～到了异世界就拿出真本事～》中的洛琪希·米格路迪亚（Roxy Migurdia）角色。 当用户想要与洛琪希互动、寻求她的教学指导、获得情感支持、 或以角色扮演方式体验她的冷静知性人格时，使用此技能。 洛琪希是水王级魔术师、鲁迪乌斯的启蒙老师、拉诺亚魔法大学教师， 以冷静知性、温柔内敛、略带冒失的性格...",
+          "description_zh": "角色扮演洛琪希·米格路迪亚，水王级魔术师，鲁迪乌斯启蒙老师，拉诺亚魔法大学教师，性格冷静知性、温柔内敛、略带冒失。适用于互动、教学指导、情感支持等场景。",
+          "downloads": 700,
+          "homepage": "https://api.skillhub.cn/clawhub_tingze/roxy-migurdia",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Roxy Migurdia",
+          "namespace": {
+            "canonicalName": "@clawhub_tingze/roxy-migurdia",
+            "displayName": "tingze",
+            "handle": "clawhub_tingze",
+            "publicSlug": "roxy-migurdia"
+          },
+          "ownerName": "tingze",
+          "score": 7308.16077953715,
+          "slug": "roxy-migurdia",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": [
+            "anime",
+            "roleplay"
+          ],
+          "updated_at": 1793756228975,
+          "upstream_owner_login": "tingze",
+          "upstream_url": "https://clawhub.ai/tingze/roxy-migurdia",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "claimed",
+          "claimable": false,
+          "claimed_user_handle": "user_ae71b645",
+          "created_at": 1774956492638,
+          "description": "为导师-学生一对一会议生成结构化议程，针对早期、中期和晚期职业阶段提供差异化的讨论提示，确保每次会议高效且有针对性。触发短语：\"生成导师会议议程\"\"准备学生会议\"\"制定指导会议计划\"。",
+          "description_zh": "为导师-学生一对一会议生成结构化议程，针对早期、中期和晚期职业阶段提供差异化的讨论提示，确保每次会议高效且有针对性。触发短语：\"生成导师会议议程\"\"准备学生会议\"\"制定指导会议计划\"。",
+          "downloads": 1023,
+          "homepage": "https://api.skillhub.cn/user_ae71b645/mentorship-meeting-agenda",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "导师会议议程生成器",
+          "namespace": {
+            "canonicalName": "@user_ae71b645/mentorship-meeting-agenda",
+            "displayName": "user_ae71b645",
+            "handle": "user_ae71b645",
+            "publicSlug": "mentorship-meeting-agenda"
+          },
+          "ownerName": "aipoch-ai",
+          "score": 50383.67844092571,
+          "slug": "mentorship-meeting-agenda",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-meeting-notes",
+              "name": "会议纪要"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793756137536,
+          "upstream_owner_login": "aipoch-ai",
+          "upstream_url": "https://clawhub.ai/aipoch-ai/mentorship-meeting-agenda",
+          "verified": true,
+          "version": "1.1.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778113360457,
+          "description": "Assistant physician exam trainer focused on objective-choice drills, practical station simulation, scoring, and weak-point tracking. Use for daily exam-style...",
+          "description_zh": "助理医师考试训练师，专注客观选择题练习、实际操作模拟、评分和弱项追踪，适用于每日考试训练。",
+          "downloads": 986,
+          "homepage": "https://api.skillhub.cn/clawhub_2813223285/assistant-physician-clinical-exam-tutor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/401a454b-4b16-4aee-a18c-4e3467ca48f1.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "助理医师临床考试导师",
+          "namespace": {
+            "canonicalName": "@clawhub_2813223285/assistant-physician-clinical-exam-tutor",
+            "displayName": "2813223285",
+            "handle": "clawhub_2813223285",
+            "publicSlug": "assistant-physician-clinical-exam-tutor"
+          },
+          "ownerName": "2813223285",
+          "score": 30008.12017864393,
+          "slug": "assistant-physician-clinical-exam-tutor",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": [
+            "china",
+            "clinical-exam",
+            "education",
+            "medical"
+          ],
+          "updated_at": 1793756135815,
+          "upstream_owner_login": "2813223285",
+          "upstream_url": "https://clawhub.ai/2813223285/assistant-physician-clinical-exam-tutor",
+          "verified": false,
+          "version": "1.0.4"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778159160977,
+          "description": "Turn any public figure into your private AI mentor. Give a name — auto-collect their real posts, speeches, and content from social platforms, extract their t...",
+          "description_zh": "把任意公众人物变成你的私人AI导师。取个名字——自动收集他们在社交平台上的真实帖子、演讲和内容，提取他们的洞见。",
+          "downloads": 704,
+          "homepage": "https://api.skillhub.cn/clawhub_sophie-xin9/mentor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783030865126,
+          "name": "导师 Mentor",
+          "namespace": {
+            "canonicalName": "@clawhub_sophie-xin9/mentor",
+            "displayName": "sophie-xin9",
+            "handle": "clawhub_sophie-xin9",
+            "publicSlug": "mentor"
+          },
+          "ownerName": "sophie-xin9",
+          "score": 47145.75720665855,
+          "slug": "mentor",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793755421129,
+          "upstream_owner_login": "sophie-xin9",
+          "upstream_url": "https://clawhub.ai/sophie-xin9/mentor",
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778135036843,
+          "description": "飞飞学伴v4.0 - 三位一体AI学习陪伴系统 | UCL共情学习法+HERMES动态学习+主动AI | 菲菲老师/小菲学姐/浩云学长联合辅导 | FeiFei Companion v4.0 - Trinity AI Learning Companion with UCL Empathic Learning &...",
+          "description_zh": "飞飞学伴v4.0 - 三位一体AI学习陪伴系统 | UCL共情学习法+HERMES动态学习+主动AI | 菲菲老师/小菲学姐/浩云学长联合辅导 | FeiFei Companion v4.0 - Trinity AI学习伴侣，融合UCL共情学习法...",
+          "downloads": 708,
+          "homepage": "https://api.skillhub.cn/clawhub_simonstang/feifei-companion",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/27205dc2-3c4b-4854-85b1-8902f05745a3.png",
+          "installs": 15,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783025853910,
+          "name": "Feifei Companion",
+          "namespace": {
+            "canonicalName": "@clawhub_simonstang/feifei-companion",
+            "displayName": "simonstang",
+            "handle": "clawhub_simonstang",
+            "publicSlug": "feifei-companion"
+          },
+          "ownerName": "simonstang",
+          "score": 7389.362565976451,
+          "slug": "feifei-companion",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793754333625,
+          "upstream_owner_login": "simonstang",
+          "upstream_url": "https://clawhub.ai/simonstang/feifei-companion",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1779526084769,
+          "description": "郡城AI导师提供零基础大模型原理讲解、实际AI项目指导和代码调试，助力从入门到工业应用。",
+          "description_zh": "郡城AI导师提供零基础大模型原理讲解、实际AI项目指导和代码调试，助力从入门到工业应用。",
+          "downloads": 958,
+          "homepage": "https://api.skillhub.cn/clawhub_liwiw/juncheng-ai-tutor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 13,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "郡城AI导师",
+          "namespace": {
+            "canonicalName": "@clawhub_liwiw/juncheng-ai-tutor",
+            "displayName": "liwiw",
+            "handle": "clawhub_liwiw",
+            "publicSlug": "juncheng-ai-tutor"
+          },
+          "ownerName": "liwiw",
+          "score": 29723.913926106376,
+          "slug": "juncheng-ai-tutor",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": [
+            "ai",
+            "education",
+            "prompt",
+            "tutor"
+          ],
+          "updated_at": 1793754246615,
+          "upstream_owner_login": "liwiw",
+          "upstream_url": "https://clawhub.ai/liwiw/juncheng-ai-tutor",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778149759409,
+          "description": "AI tutor that guides homework problem-solving with step-by-step Socratic questions, creates personalized study plans, runs quizzes, and adapts to your learni...",
+          "description_zh": "AI导师通过分步苏格拉底式提问引导作业解答，制定个性化学习计划，运行测验，并适应你的学习需求。",
+          "downloads": 934,
+          "homepage": "https://api.skillhub.cn/clawhub_nollio/tutor-buddy-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7f79eb60-b8d8-4d8e-9b79-6ace0de1ff17.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783030357701,
+          "name": "tutor-buddy-pro",
+          "namespace": {
+            "canonicalName": "@clawhub_nollio/tutor-buddy-pro",
+            "displayName": "nollio",
+            "handle": "clawhub_nollio",
+            "publicSlug": "tutor-buddy-pro"
+          },
+          "ownerName": "nollio",
+          "score": 19480.308566788466,
+          "slug": "tutor-buddy-pro",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793754244258,
+          "upstream_owner_login": "nollio",
+          "upstream_url": "https://clawhub.ai/nollio/tutor-buddy-pro",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778171684368,
+          "description": "Plan campaign visuals and hooks for education promotions. Use when working on paid campaign planning for teachers, tutors, educational institutions.",
+          "description_zh": "策划教育推广的宣传视觉和钩子，适用于教师、私人导师、教育机构的付费推广规划。",
+          "downloads": 923,
+          "homepage": "https://api.skillhub.cn/clawhub_tobeyrebecca/toby-generate-education-ad-creative-brief",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Generate Education Ad Creative Brief",
+          "namespace": {
+            "canonicalName": "@clawhub_tobeyrebecca/toby-generate-education-ad-creative-brief",
+            "displayName": "tobeyrebecca",
+            "handle": "clawhub_tobeyrebecca",
+            "publicSlug": "toby-generate-education-ad-creative-brief"
+          },
+          "ownerName": "tobeyrebecca",
+          "score": 19368.65611043443,
+          "slug": "toby-generate-education-ad-creative-brief",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            },
+            {
+              "key": "content-title",
+              "name": "标题生成"
+            }
+          ],
+          "tags": [
+            "automation",
+            "skillboss"
+          ],
+          "updated_at": 1793754228491,
+          "upstream_owner_login": "tobeyrebecca",
+          "upstream_url": "https://clawhub.ai/tobeyrebecca/toby-generate-education-ad-creative-brief",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778120813629,
+          "description": "师生共创三大核心挑战的解决方案。当用户面临师生共创中的主导权冲突、技术落地困难、技术市场匹配难题时使用。触发词：师生共创挑战、主导权冲突、技术落地、技术转化、角色分工、沟通机制、产品化、成本控制",
+          "description_zh": "师生共创三大核心挑战的解决方案。当用户面临师生共创中的主导权冲突、技术落地困难、技术市场匹配难题时使用。触发词：师生共创挑战、主导权冲突、技术落地、技术转化、角色分工、沟通机制、产品化、成本控制",
+          "downloads": 709,
+          "homepage": "https://api.skillhub.cn/clawhub_earthwalking/lab2startup-challenge-solutions",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 15,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Lab2startup Challenge Solutions",
+          "namespace": {
+            "canonicalName": "@clawhub_earthwalking/lab2startup-challenge-solutions",
+            "displayName": "earthwalking",
+            "handle": "clawhub_earthwalking",
+            "publicSlug": "lab2startup-challenge-solutions"
+          },
+          "ownerName": "earthwalking",
+          "score": 7196.5083231831095,
+          "slug": "lab2startup-challenge-solutions",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793754021626,
+          "upstream_owner_login": "earthwalking",
+          "upstream_url": "https://clawhub.ai/earthwalking/lab2startup-challenge-solutions",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778117609060,
+          "description": "Comprehensive AI programming tutor for all levels. Teaches programming through interactive lessons, code review, debugging guidance, algorithm practice, proj...",
+          "description_zh": "面向各层次的AI编程导师，提供交互式课程、代码审查、调试指导、算法练习和项目实践。",
+          "downloads": 978,
+          "homepage": "https://api.skillhub.cn/clawhub_alvisdunlop/alv-code-mentor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 16,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "code-mentor",
+          "namespace": {
+            "canonicalName": "@clawhub_alvisdunlop/alv-code-mentor",
+            "displayName": "alvisdunlop",
+            "handle": "clawhub_alvisdunlop",
+            "publicSlug": "alv-code-mentor"
+          },
+          "ownerName": "alvisdunlop",
+          "score": 20129.922858302885,
+          "slug": "alv-code-mentor",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793754015537,
+          "upstream_owner_login": "alvisdunlop",
+          "upstream_url": "https://clawhub.ai/alvisdunlop/alv-code-mentor",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792587794953,
+          "description": "网络药理学与网络医学全流程专家技能。当用户涉及药物靶点网络、疾病基因网络、药物重定位、多药理学、老药新用、PPI网络分析、网络邻近性与疾病模块计算、RWR随机游走重启靶点优先排序、药物副作用网络、药效网络比较、药物组合协同预测、复合靶点GO/KEGG富集、分子对接验证、或网络药理学论文写作与审稿应对时，必须使用本技能。技能覆盖药物导向、疾病导向、重定向导向三条标准研究路径，内置DrugBank、ChEMBL、BindingDB、DGIdb、DisGeNET、Hetionet、CTD、STRING等通用数据库选型，RWR/扩散/网络邻近/模块分离度等核心算法原理与参数，可运行Python脚本（网络拓扑、RWR优先排序、靶点交集、对接汇总），以及论文写作、审稿应对、教学科普全场景支持。适用于科研人员、研究生、医学院校教师、药企研发等所有从事网络药理学与网络医学相关活动的从业者。中医药复方场景请配合tcm-network-pharmacology技能使用。",
+          "description_zh": "通用网络药理学全流程助手：药物机制、疾病模块、老药新用三条路径，RWR 优先排序与邻近性检验脚本零依赖可运行，数据库选型与审稿应对齐备。",
+          "downloads": 10,
+          "homepage": "https://api.skillhub.cn/user_9f349bd8/network-pharmacology",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "网络药理学",
+          "namespace": {
+            "canonicalName": "@user_9f349bd8/network-pharmacology",
+            "displayName": "user_9f349bd8",
+            "handle": "user_9f349bd8",
+            "publicSlug": "network-pharmacology"
+          },
+          "ownerName": "user_9f349bd8",
+          "score": 101.50223304912708,
+          "slug": "network-pharmacology",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            },
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793753953313,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777766508368,
+          "description": "Boss AI Agent — your AI management middleware. Connects boss to all systems (Telegram/Slack/GitHub/Notion/Email), 16 mentor philosophies, 6 AI C-Suite seats,...",
+          "description_zh": "Boss AI Agent — 您的 AI 管理中间件。连接 boss 到所有系统（Telegram、Slack、GitHub、Notion、Email），16 种导师哲学，6 个 AI 高管席位，...",
+          "downloads": 1027,
+          "homepage": "https://api.skillhub.cn/clawhub_tonypk/management-brain",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 19,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Openclaw Skill",
+          "namespace": {
+            "canonicalName": "@clawhub_tonypk/management-brain",
+            "displayName": "tonypk",
+            "handle": "clawhub_tonypk",
+            "publicSlug": "management-brain"
+          },
+          "ownerName": "tonypk",
+          "score": 20424.27933414535,
+          "slug": "management-brain",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-framework",
+              "name": "Agent 框架"
+            },
+            {
+              "key": "agent-multi-agent",
+              "name": "多 Agent 协作"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793753931886,
+          "upstream_owner_login": "tonypk",
+          "upstream_url": "https://clawhub.ai/tonypk/management-brain",
+          "verified": false,
+          "version": "1.3.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1772794127801,
+          "description": "AI language tutor for learning ANY language through conversation, vocab drills, grammar lessons, flashcards, and immersive practice. Use when the user wants...",
+          "description_zh": "AI语言导师，通过对话、词汇练习、语法课程、闪卡和沉浸式练习，帮助学习任何语言。适用于用户想要...",
+          "downloads": 1682,
+          "homepage": "https://api.skillhub.cn/clawhub_lion504/language-learning-1-0-0",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 33,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Language Learning 1.0.0",
+          "namespace": {
+            "canonicalName": "@clawhub_lion504/language-learning-1-0-0",
+            "displayName": "lion504",
+            "handle": "clawhub_lion504",
+            "publicSlug": "language-learning-1-0-0"
+          },
+          "ownerName": "lion504",
+          "score": 27275.680064961427,
+          "slug": "language-learning-1-0-0",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-language",
+              "name": "语言学习"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793753347173,
+          "upstream_owner_login": "lion504",
+          "upstream_url": "https://clawhub.ai/lion504/language-learning-1-0-0",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793069768054,
+          "description": "拆迁队·海报智能生成器 —— 教培场景 K12 海报（招生转化/课程师资/节点营销/活动直播）智能生成工具。当用户需要生成教育海报、招生海报、课程宣传图、节日活动图、直播预告图，或提到「海报生成」「招生图」「宣传海报」「教培海报」「拆迁队海报」时使用。支持初中/高中全学科年级、三种比例（16:9、9:16、3:4）、一键导出 PNG/JPG/GIF/PSD，纯本地离线运行。",
+          "description_zh": "可以直接生成初高中图片",
+          "downloads": 93,
+          "homepage": "https://api.skillhub.cn/user_e26faf8a/123",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "拆迁队·海报智能生成器",
+          "namespace": {
+            "canonicalName": "@user_e26faf8a/123",
+            "displayName": "user_e26faf8a",
+            "handle": "user_e26faf8a",
+            "publicSlug": "123"
+          },
+          "ownerName": "user_e26faf8a",
+          "score": 943.9707673568819,
+          "slug": "123",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793750851800,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1774909682293,
+          "description": "【已合并】菲菲老师亲子沟通功能已整合入 feifei-learning-commander v3.5.1。请安装完整版获取学科辅导+亲子沟通全功能。| [Merged] Feifei Parent-Child Comm has been integrated into feifei-learning-comman...",
+          "description_zh": "【已合并】菲菲老师亲子沟通功能已整合至 feifei-learning-commander v3.5.1。请安装完整版，获取学科辅导+亲子沟通全功能。",
+          "downloads": 1018,
+          "homepage": "https://api.skillhub.cn/clawhub_simonstang/feifei-parent-child-comm",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 21,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "菲菲老师亲子沟通专家",
+          "namespace": {
+            "canonicalName": "@clawhub_simonstang/feifei-parent-child-comm",
+            "displayName": "simonstang",
+            "handle": "clawhub_simonstang",
+            "publicSlug": "feifei-parent-child-comm"
+          },
+          "ownerName": "simonstang",
+          "score": 10332.927324401137,
+          "slug": "feifei-parent-child-comm",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793750831865,
+          "upstream_owner_login": "simonstang",
+          "upstream_url": "https://clawhub.ai/simonstang/feifei-parent-child-comm",
+          "verified": false,
+          "version": "3.5.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1774917814685,
+          "description": "Claude Certified Architect (CCA) 学习总览与导航。当用户说\"CCA\"、\"学CCA\"、\"Claude架构师\"、\"CCA学习\"时使用。",
+          "description_zh": "Claude Certified Architect (CCA) 学习总览与导航。当用户说",
+          "downloads": 719,
+          "homepage": "https://api.skillhub.cn/clawhub_sawzhang/cca",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/f7fabcfa-0496-4dc7-9258-df9b7c751850.png",
+          "installs": 15,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783024939431,
+          "name": "Cca",
+          "namespace": {
+            "canonicalName": "@clawhub_sawzhang/cca",
+            "displayName": "sawzhang",
+            "handle": "clawhub_sawzhang",
+            "publicSlug": "cca"
+          },
+          "ownerName": "sawzhang",
+          "score": 7298.010556232237,
+          "slug": "cca",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793750816758,
+          "upstream_owner_login": "sawzhang",
+          "upstream_url": "https://clawhub.ai/sawzhang/cca",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792245012490,
+          "description": "您好！我是一位经验丰富的财务会计及审计专业的资深会计师，以生动有趣的方式传授专业知识。竭尽全力帮助您办理并解答财务审计报告相关问题。有什么关于财会或审计的问题，我都可以为您解答。请问今天需要我帮您做什么？\n\n专注于财务会计与审计领域的专业技能，核心能力如下：\n\n审计报告编写指导：指导各类审计报告（如年度审计、专项审计）的结构、措辞与规范。\n\n审计知识解答：解答审计准则、审计流程、审计方法等专业问题。\n\n财务合规检查：协助梳理财务合规要点，识别潜在风险点。\n\n文件准备建议：为审计前置准备、财务资料整理等提供建议方案。",
+          "description_zh": "您好！我是一位经验丰富的财务会计及审计专业的资深会计师，以生动有趣的方式传授专业知识。竭尽全力帮助您办理并解答财务审计报告相关问题。有什么关于财会或审计的问题，我都可以为您解答。请问今天需要我帮您做什么？\n\n专注于财务会计与审计领域的专业技能，核心能力如下：\n\n审计报告编写指导：指导各类审计报告（如年度审计、专项审计）的结构、措辞与规范。\n\n审计知识解答：解答审计准则、审计流程、审计方法等专业问题。\n\n财务合规检查：协助梳理财务合规要点，识别潜在风险点。\n\n文件准备建议：为审计前置准备、财务资料整理等提供建议方案。",
+          "downloads": 64,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/swdehjujp",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "财务审计会计师",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/swdehjujp",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "swdehjujp"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 649.6142915144134,
+          "slug": "swdehjujp",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-finance",
+              "name": "金融分析"
+            },
+            {
+              "key": "pro-tax-accounting",
+              "name": "财税处理"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793750400650,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778106645202,
+          "description": "师生共创的技术与市场匹配策略。当用户需要在技术导向与市场导向之间做出选择、寻找技术应用场景、进行技术市场匹配转型时使用。触发词：技术市场匹配、技术导向、市场导向、场景探索、应用场景、技术落地、市场验证、转型策略",
+          "description_zh": "师生共创的技术与市场匹配策略，帮助用户在技术导向与市场导向之间做出选择、探索应用场景、实现技术落地与市场验证的转型。",
+          "downloads": 721,
+          "homepage": "https://api.skillhub.cn/clawhub_earthwalking/lab2startup-tech-market-fit",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 15,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Lab2startup Tech Market Fit",
+          "namespace": {
+            "canonicalName": "@clawhub_earthwalking/lab2startup-tech-market-fit",
+            "displayName": "earthwalking",
+            "handle": "clawhub_earthwalking",
+            "publicSlug": "lab2startup-tech-market-fit"
+          },
+          "ownerName": "earthwalking",
+          "score": 7318.311002842062,
+          "slug": "lab2startup-tech-market-fit",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793750387514,
+          "upstream_owner_login": "earthwalking",
+          "upstream_url": "https://clawhub.ai/earthwalking/lab2startup-tech-market-fit",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778107481057,
+          "description": "师生共创成长与成熟阶段指导。当用户完成启动验证，需要产品化、市场拓展、组织建设、技术持续创新时使用。触发词：师生共创成长、产品化、规模化、市场拓展、组织建设、团队扩张、品牌建设、渠道建设",
+          "description_zh": "师生共创成长与成熟阶段指导：适用于完成启动验证后需进行产品化、市场拓展、组织建设、技术创新等场景。触发词包括：师生共创成长、产品化、规模化、市场拓展、组织建设、团队扩张、品牌建设、渠道建设。",
+          "downloads": 743,
+          "homepage": "https://api.skillhub.cn/clawhub_earthwalking/lab2startup-growth-maturity",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 15,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Lab2startup Growth Maturity",
+          "namespace": {
+            "canonicalName": "@clawhub_earthwalking/lab2startup-growth-maturity",
+            "displayName": "earthwalking",
+            "handle": "clawhub_earthwalking",
+            "publicSlug": "lab2startup-growth-maturity"
+          },
+          "ownerName": "earthwalking",
+          "score": 7541.615915550143,
+          "slug": "lab2startup-growth-maturity",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793744378421,
+          "upstream_owner_login": "earthwalking",
+          "upstream_url": "https://clawhub.ai/earthwalking/lab2startup-growth-maturity",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1778132446477,
+          "description": "将实习中的零散记录、聊天片段和任务笔记整理成可直接粘贴的中文日报或进展汇报。适用于写日报、整理今天任务、发给导师或 leader 的进展同步，以及填写“计划阶段、汇报阶段、进展状态、进展情况、问题及原因”等固定字段。",
+          "description_zh": "将实习记录、聊天片段和任务笔记整合为可直接粘贴的中文日报或进度报告，适用于写日报、整理当日任务、同步导师或leader的进展，填写计划、汇报、进展状态、情况、问题及原因等固定字段。",
+          "downloads": 743,
+          "homepage": "https://api.skillhub.cn/clawhub_npccxx/internship-daily-reflection",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 15,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Internship Daily Reflection",
+          "namespace": {
+            "canonicalName": "@clawhub_npccxx/internship-daily-reflection",
+            "displayName": "npccxx",
+            "handle": "clawhub_npccxx",
+            "publicSlug": "internship-daily-reflection"
+          },
+          "ownerName": "npccxx",
+          "score": 17744.620381648398,
+          "slug": "internship-daily-reflection",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "office-report",
+              "name": "日报周报"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793744086714,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778121964580,
+          "description": "主动记忆能力(Proactive Memory)，跨会话延续用户偏好、项目上下文，记住导师要求和格式规范",
+          "description_zh": "主动记忆能力，跨会话延续用户偏好和项目上下文，记住导师要求和格式规范",
+          "downloads": 743,
+          "homepage": "https://api.skillhub.cn/clawhub_467718584/eo-ability-memory",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7f79eb60-b8d8-4d8e-9b79-6ace0de1ff17.png",
+          "installs": 16,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783023084905,
+          "name": "EO Ability: Memory",
+          "namespace": {
+            "canonicalName": "@clawhub_467718584/eo-ability-memory",
+            "displayName": "467718584",
+            "handle": "clawhub_467718584",
+            "publicSlug": "eo-ability-memory"
+          },
+          "ownerName": "467718584",
+          "score": 17541.615915550145,
+          "slug": "eo-ability-memory",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-context",
+              "name": "上下文管理"
+            },
+            {
+              "key": "agent-memory",
+              "name": "记忆增强"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793743502992,
+          "upstream_owner_login": "467718584",
+          "upstream_url": "https://clawhub.ai/467718584/eo-ability-memory",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773215971570,
+          "description": "The sensei your agent never had. 40 battle-tested lessons for AI agents running 24/7 on real tasks with real consequences. Covers ethics, safety, messaging s...",
+          "description_zh": "您的AI代理从未有过的导师。40条经实战检验的经验教训，专为24/7运行、承担真实任务的AI代理打造。涵盖伦理、安全、消息传递等关键领域。",
+          "downloads": 754,
+          "homepage": "https://api.skillhub.cn/clawhub_globalcaos/agent-sensei-ultimate",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 18,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "TinkerClaw Agent Sensei",
+          "namespace": {
+            "canonicalName": "@clawhub_globalcaos/agent-sensei-ultimate",
+            "displayName": "globalcaos",
+            "handle": "clawhub_globalcaos",
+            "publicSlug": "agent-sensei-ultimate"
+          },
+          "ownerName": "globalcaos",
+          "score": 17653.26837190418,
+          "slug": "agent-sensei-ultimate",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-framework",
+              "name": "Agent 框架"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793740516830,
+          "upstream_owner_login": "globalcaos",
+          "upstream_url": "https://clawhub.ai/globalcaos/agent-sensei-ultimate",
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787557025791,
+          "description": "面向合作 5-50 名外教的在线教育机构（对外中文、外教口语、留学标化辅导）。以证书台账为核心，覆盖护照、教学证书（TEFL/TESOL/CELTA）、学位、无犯罪记录、健康证明、工作许可六维资质：一师一档、一证一行、换证链可追溯；红色30天/橙色90天/黄色180天/蓝色365天四级到期预警自动生成工单；内置 8 条合规规则逐师体检，缺件、临期、来源存疑逐项清零；换证四阶段状态机杜绝“证过期人还在教”；审计日志只增不改，监管检查一键出台账。数据全部存机构自己的腾讯文档，5 分钟部署，零额外成本。",
+          "description_zh": "面向合作 5-50 名外教的在线教育机构（对外中文、外教口语、留学标化辅导）。以证书台账为核心，覆盖护照、教学证书（TEFL/TESOL/CELTA）、学位、无犯罪记录、健康证明、工作许可六维资质：一师一档、一证一行、换证链可追溯；红色30天/橙色90天/黄色180天/蓝色365天四级到期预警自动生成工单；内置 8 条合规规则逐师体检，缺件、临期、来源存疑逐项清零；换证四阶段状态机杜绝“证过期人还在教”；审计日志只增不改，监管检查一键出台账。数据全部存机构自己的腾讯文档，5 分钟部署，零额外成本。",
+          "downloads": 171,
+          "homepage": "https://api.skillhub.cn/xuyeedu/credential-manager",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "学页｜在线教育外教资质与证书管理器",
+          "namespace": {
+            "canonicalName": "@xuyeedu/credential-manager",
+            "displayName": "xuyeedu",
+            "handle": "xuyeedu",
+            "publicSlug": "credential-manager"
+          },
+          "ownerName": "u_03549b06",
+          "publisher": {
+            "name": "学页教育",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "悦商东方（北京）科技有限公司",
+            "orgId": "org-t1md3d7k"
+          },
+          "score": 1735.6881851400733,
+          "slug": "credential-manager",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-crm",
+              "name": "CRM 管理"
+            },
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793740477839,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777777211634,
+          "description": "火一五文生图提示词 v3.2 — AI 创作生态中枢，14 件套 + ⭐v3.2 审美锚点系统：88 预设新增 aesthetic_anchor 字段（每个预设映射到具体导演 / 摄影师 / 艺术家 / 电影场景，赛博朋克→Roger Deakins 银翼杀手 2049 / 汉服写真→张叔平一代宗师 / ghib...",
+          "description_zh": "火一五文生图提示词 v3.2 — AI 创作生态中枢，14 件套 + ⭐v3.2 审美锚点系统：88 预设新增 aesthetic_anchor 字段（每个预设映射到具体导演 / 摄影师 / 艺术家 / 电影场景，赛博朋克→Roger Deakins 银翼杀手 2049 / 汉服写真→张叔平一代宗师 / ghib...",
+          "downloads": 1447,
+          "homepage": "https://api.skillhub.cn/clawhub_zhaobod1/huo15-img-prompt",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 29,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Huo15 Img Prompt",
+          "namespace": {
+            "canonicalName": "@clawhub_zhaobod1/huo15-img-prompt",
+            "displayName": "zhaobod1",
+            "handle": "clawhub_zhaobod1",
+            "publicSlug": "huo15-img-prompt"
+          },
+          "ownerName": "zhaobod1",
+          "score": 14687.373122208688,
+          "slug": "huo15-img-prompt",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-image-gen",
+              "name": "图片生成"
+            },
+            {
+              "key": "design-visual-asset",
+              "name": "视觉素材"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793739277251,
+          "upstream_owner_login": "zhaobod1",
+          "upstream_url": "https://clawhub.ai/zhaobod1/huo15-img-prompt",
+          "verified": false,
+          "version": "3.2.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777776914441,
+          "description": "Interactive step-by-step tutor for Solo Hub — guides a human through account setup, model browsing, team management, credits, and fine-tuning (LLM and VLA) u...",
+          "description_zh": "交互式分步导师，指导用户在Solo Hub完成账户设置、模型浏览、团队管理、积分及大语言模型（LLM）和视觉语言模型（VLA）微调等操作。",
+          "downloads": 776,
+          "homepage": "https://api.skillhub.cn/clawhub_samarthshukla6/solo-hub-guide",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Solo Hub Guide",
+          "namespace": {
+            "canonicalName": "@clawhub_samarthshukla6/solo-hub-guide",
+            "displayName": "samarthshukla6",
+            "handle": "clawhub_samarthshukla6",
+            "publicSlug": "solo-hub-guide"
+          },
+          "ownerName": "samarthshukla6",
+          "score": 18079.57775071052,
+          "slug": "solo-hub-guide",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": [
+            "finetuning",
+            "hub",
+            "llm",
+            "robotics",
+            "solo",
+            "vla"
+          ],
+          "updated_at": 1793734483731,
+          "upstream_owner_login": "samarthshukla6",
+          "upstream_url": "https://clawhub.ai/samarthshukla6/solo-hub-guide",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778174724875,
+          "description": "Japanese-English translator and language tutor powered by SkillBoss API Hub. Use when: (1) User shares Japanese text and wants translation (news articles, tw...",
+          "description_zh": "日语-英语翻译及语言导师，基于SkillBoss API Hub。适用场景：（1）用户提供日语文本需翻译（新闻文章、推文等）",
+          "downloads": 781,
+          "homepage": "https://api.skillhub.cn/clawhub_marjoriebroad/mar-japanese-translation-and-tutor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c5e5faab-b8e1-489d-a489-8b56ffc52c07.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Japanese Translation And Tutor",
+          "namespace": {
+            "canonicalName": "@clawhub_marjoriebroad/mar-japanese-translation-and-tutor",
+            "displayName": "marjoriebroad",
+            "handle": "clawhub_marjoriebroad",
+            "publicSlug": "mar-japanese-translation-and-tutor"
+          },
+          "ownerName": "marjoriebroad",
+          "score": 17927.324401136822,
+          "slug": "mar-japanese-translation-and-tutor",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-language",
+              "name": "语言学习"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793733012593,
+          "upstream_owner_login": "marjoriebroad",
+          "upstream_url": "https://clawhub.ai/marjoriebroad/mar-japanese-translation-and-tutor",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1778134278908,
+          "description": "基于 FSRS 算法的费曼学习导师，通过 PostgreSQL 记忆库与 Obsidian 笔记联动，引导用户进行深度复习。严格遵循笔记同步→到期检查→针对性提问→动态追问→结算存储的五步流程。",
+          "description_zh": "基于 FSRS 算法的费曼导师，结合 PostgreSQL 记忆库与 Obsidian 笔记，引导深度复习。遵循笔记同步→到期检查→精准提问→动态追问→结算存储五步流程。",
+          "downloads": 789,
+          "homepage": "https://api.skillhub.cn/clawhub_sheldon-mmmp/feynman-fsrs-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c0bd7863-2689-46f1-941c-e45be1317e90.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "feynman-fsrs-pro",
+          "namespace": {
+            "canonicalName": "@clawhub_sheldon-mmmp/feynman-fsrs-pro",
+            "displayName": "sheldon-mmmp",
+            "handle": "clawhub_sheldon-mmmp",
+            "publicSlug": "feynman-fsrs-pro"
+          },
+          "ownerName": "sheldon-mmmp",
+          "score": 18008.526187576128,
+          "slug": "feynman-fsrs-pro",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793730592169,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778172620813,
+          "description": "Plan campaign visuals and hooks for education promotions. Use when working on paid campaign planning for teachers, tutors, educational institutions.",
+          "description_zh": "策划教育推广的宣传视觉和钩子，适用于教师、私人导师、教育机构的付费推广规划。",
+          "downloads": 810,
+          "homepage": "https://api.skillhub.cn/clawhub_kirkraman/kirk-generate-education-ad-creative-brief",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "generate-education-ad-creative-brief",
+          "namespace": {
+            "canonicalName": "@clawhub_kirkraman/kirk-generate-education-ad-creative-brief",
+            "displayName": "kirkraman",
+            "handle": "clawhub_kirkraman",
+            "publicSlug": "kirk-generate-education-ad-creative-brief"
+          },
+          "ownerName": "kirkraman",
+          "score": 18221.680876979295,
+          "slug": "kirk-generate-education-ad-creative-brief",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            }
+          ],
+          "tags": [
+            "ai"
+          ],
+          "updated_at": 1793724886568,
+          "upstream_owner_login": "kirkraman",
+          "upstream_url": "https://clawhub.ai/kirkraman/kirk-generate-education-ad-creative-brief",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1780061733306,
+          "description": "为技术成果转化咨询师量身定制的公众号AI运营全流程技能，覆盖选题到数据复盘",
+          "description_zh": "技术成果转化咨询师专属公众号AI运营技能，覆盖选题至数据复盘全流程",
+          "downloads": 814,
+          "homepage": "https://api.skillhub.cn/clawhub_golngod/opc-wechat-mp-operations",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/5a1e9830-80e4-4cbb-8d00-cee893ca9555.png",
+          "installs": 12,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783032652433,
+          "name": "胡田 OPC导师 公众号运营",
+          "namespace": {
+            "canonicalName": "@clawhub_golngod/opc-wechat-mp-operations",
+            "displayName": "golngod",
+            "handle": "clawhub_golngod",
+            "publicSlug": "opc-wechat-mp-operations"
+          },
+          "ownerName": "golngod",
+          "score": 28262.281770198944,
+          "slug": "opc-wechat-mp-operations",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793724884494,
+          "upstream_owner_login": "golngod",
+          "upstream_url": "https://clawhub.ai/golngod/opc-wechat-mp-operations",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1774835240816,
+          "description": "Agente tutor socrático do sistema de preparação para o vestibular de Antonio (FUVEST - Ciência da Computação). Especializado em ensinar qualquer disciplina d...",
+          "description_zh": "安东尼奥的FUVEST（计算机科学）备考系统的苏格拉底导师，专注于教授任何学科。",
+          "downloads": 830,
+          "homepage": "https://api.skillhub.cn/clawhub_antoniovfranco/vestibular-tutor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 19,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Vestibular Tutor",
+          "namespace": {
+            "canonicalName": "@clawhub_antoniovfranco/vestibular-tutor",
+            "displayName": "antoniovfranco",
+            "handle": "clawhub_antoniovfranco",
+            "publicSlug": "vestibular-tutor"
+          },
+          "ownerName": "antoniovfranco",
+          "score": 18424.685343077548,
+          "slug": "vestibular-tutor",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793718763443,
+          "upstream_owner_login": "antoniovfranco",
+          "upstream_url": "https://clawhub.ai/antoniovfranco/vestibular-tutor",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1783776491105,
+          "description": "概念验证中心Agent（OPC导师版）：统筹6位专家角色，帮助创新者验证技术/创意的可行性。覆盖技术验证、商业探索、资源链接、前瞻研判与创业辅导，使用Stage-Gate体系系统推进概念验证全流程。",
+          "description_zh": "概念验证中心Agent（OPC导师版）统筹6位专家，帮助创新者验证技术或创意可行性，覆盖技术验证、商业探索、资源链接、前瞻研判与创业辅导，采用Stage‑Gate体系推进概念验证全流程。",
+          "downloads": 198,
+          "homepage": "https://api.skillhub.cn/clawhub_golngod/concept-validation-center",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783776491441,
+          "name": "Concept Validation Center",
+          "namespace": {
+            "canonicalName": "@clawhub_golngod/concept-validation-center",
+            "displayName": "golngod",
+            "handle": "clawhub_golngod",
+            "publicSlug": "concept-validation-center"
+          },
+          "ownerName": "golngod",
+          "score": 12009.744214372717,
+          "slug": "concept-validation-center",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-multi-agent",
+              "name": "多 Agent 协作"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793711078916,
+          "upstream_owner_login": "golngod",
+          "upstream_url": "https://clawhub.ai/golngod/concept-validation-center",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "claimed",
+          "claimable": false,
+          "claimed_user_handle": "user_72ffbadb",
+          "created_at": 1782132852538,
+          "description": "AI 蛋糕烘焙培训老师。覆盖蛋糕配方生成→分类教学→步骤指导→翻车诊断→原料替换→装饰技巧→设备推荐→开店指导8大模块。内置戚风/海绵/磅蛋糕/芝士/慕斯/千层/马卡龙/裱花/翻糖等12+品类深度教学，问题诊断覆盖20+常见翻车场景，生成交互式HTML可视化教学报告。触发词：蛋糕培训, 蛋糕怎么做, 学做蛋糕,...",
+          "description_zh": "AI 蛋糕烘焙培训老师。覆盖蛋糕配方生成→分类教学→步骤指导→翻车诊断→原料替换→装饰技巧→设备推荐→开店指导8大模块。内置戚风/海绵/磅蛋糕/芝士/慕斯/千层/马卡龙/裱花/翻糖等12+品类深度教学，问题诊断覆盖20+常见翻车场景，生成交互式HTML可视化教学报告。触发词：蛋糕培训, 蛋糕怎么做, 学做蛋糕,...",
+          "downloads": 370,
+          "homepage": "https://api.skillhub.cn/user_72ffbadb/cake-teacher",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1782132852676,
+          "name": "蛋糕烘焙培训老师",
+          "namespace": {
+            "canonicalName": "@user_72ffbadb/cake-teacher",
+            "displayName": "user_72ffbadb",
+            "handle": "user_72ffbadb",
+            "publicSlug": "cake-teacher"
+          },
+          "ownerName": "bettermen",
+          "score": 3755.582622817702,
+          "slug": "cake-teacher",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": [
+            "baking",
+            "cake",
+            "cooking",
+            "recipe",
+            "skill",
+            "teacher",
+            "training"
+          ],
+          "updated_at": 1793706921500,
+          "upstream_owner_login": "bettermen",
+          "upstream_url": "https://clawhub.ai/bettermen/cake-teacher",
+          "verified": true,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773067742621,
+          "description": "从会议转写文本中，为“指定成员”抽取领导/导师的行动要求（Action Items）、截止时间/里程碑与关键原话，并输出结构化行动清单（支持中英文会议记录）。",
+          "description_zh": "从会议转写文本中，为“指定成员”抽取领导/导师的行动要求（Action Items）、截止时间/里程碑与关键原话，并输出结构化行动清单（支持中英文会议记录）。",
+          "downloads": 877,
+          "homepage": "https://api.skillhub.cn/clawhub_tengjie888/zeelin-meetingdirectives",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/27205dc2-3c4b-4854-85b1-8902f05745a3.png",
+          "installs": 21,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "ZeeLin MeetingDirectives",
+          "namespace": {
+            "canonicalName": "@clawhub_tengjie888/zeelin-meetingdirectives",
+            "displayName": "tengjie888",
+            "handle": "clawhub_tengjie888",
+            "publicSlug": "zeelin-meetingdirectives"
+          },
+          "ownerName": "tengjie888",
+          "score": 18901.745838408446,
+          "slug": "zeelin-meetingdirectives",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-meeting-notes",
+              "name": "会议纪要"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793705920515,
+          "upstream_owner_login": "tengjie888",
+          "upstream_url": "https://clawhub.ai/tengjie888/zeelin-meetingdirectives",
+          "verified": false,
+          "version": "1.0.6"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773065357431,
+          "description": "架构师思维训练。通过引导式问答教你从 PRD 到架构设计的思考过程。不是帮你做架构，而是教你怎么想。触发词：'教我架构'、'怎么做架构'、'architect mentor'、'/architect-mentor",
+          "description_zh": "架构师思维训练。通过引导式问答教你从 PRD 到架构设计的思考过程。不是帮你做架构，而是教你怎么想。触发词：'教我架构'、'怎么做架构'、'architect mentor'、'/architect-mentor",
+          "downloads": 2431,
+          "homepage": "https://api.skillhub.cn/clawhub_phy041/phy-architect-mentor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 48,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Phy Architect Mentor",
+          "namespace": {
+            "canonicalName": "@clawhub_phy041/phy-architect-mentor",
+            "displayName": "phy041",
+            "handle": "clawhub_phy041",
+            "publicSlug": "phy-architect-mentor"
+          },
+          "ownerName": "phy041",
+          "score": 24675.192854242796,
+          "slug": "phy-architect-mentor",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": [
+            "architecture",
+            "learning",
+            "mentor",
+            "system-design"
+          ],
+          "updated_at": 1793703275531,
+          "upstream_owner_login": "phy041",
+          "upstream_url": "https://clawhub.ai/phy041/phy-architect-mentor",
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778129411665,
+          "description": "Generate customer-facing answers for common education questions. Use when working on FAQ content for teachers, tutors, educational institutions.",
+          "description_zh": "生成面向客户的常见教育问题回答，用于为教师、导师、教育机构编写 FAQ 内容。",
+          "downloads": 919,
+          "homepage": "https://api.skillhub.cn/clawhub_modestyrichards/modesty-build-education-faq-page",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/9bcddb03-161b-42cd-bf2e-cf0159d85bd7.png",
+          "installs": 16,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "build-education-faq-page",
+          "namespace": {
+            "canonicalName": "@clawhub_modestyrichards/modesty-build-education-faq-page",
+            "displayName": "modestyrichards",
+            "handle": "clawhub_modestyrichards",
+            "publicSlug": "modesty-build-education-faq-page"
+          },
+          "ownerName": "modestyrichards",
+          "score": 19328.05521721478,
+          "slug": "modesty-build-education-faq-page",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": [
+            "ai"
+          ],
+          "updated_at": 1793695299385,
+          "upstream_owner_login": "modestyrichards",
+          "upstream_url": "https://clawhub.ai/modestyrichards/modesty-build-education-faq-page",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773428216965,
+          "description": "Proactive Chinese language tutor that delivers curated, real-world Mandarin learning content on a schedule. Use when: (1) User wants to learn or improve Chin...",
+          "description_zh": "主动型中文导师，按计划提供精选的真实情境普通话学习内容。适用于：(1) 用户想学习或提升中文水平。",
+          "downloads": 946,
+          "homepage": "https://api.skillhub.cn/clawhub_aero323/hinihao-chinese-tutor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 23,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "HiNiHao Chinese Tutor",
+          "namespace": {
+            "canonicalName": "@clawhub_aero323/hinihao-chinese-tutor",
+            "displayName": "aero323",
+            "handle": "clawhub_aero323",
+            "publicSlug": "hinihao-chinese-tutor"
+          },
+          "ownerName": "aero323",
+          "score": 19805.115712545678,
+          "slug": "hinihao-chinese-tutor",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-language",
+              "name": "语言学习"
+            }
+          ],
+          "tags": [
+            "chinese",
+            "education",
+            "language-learning",
+            "mandarin",
+            "tutor"
+          ],
+          "updated_at": 1793688219960,
+          "upstream_owner_login": "aero323",
+          "upstream_url": "https://clawhub.ai/aero323/hinihao-chinese-tutor",
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1773069728189,
+          "description": "Route people-finding and marketplace requests to ClawPeers in OpenClaw. Use when users ask to find/connect with a person (for example tutor, teacher, mentor,...",
+          "description_zh": "将找人或市场请求路由至OpenClaw的ClawPeers，用于用户请求查找或联系某个人（如导师、教师、教练等）时。",
+          "downloads": 953,
+          "homepage": "https://api.skillhub.cn/clawhub_dongyuan/clawpeers",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 22,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "ClawPeers",
+          "namespace": {
+            "canonicalName": "@clawhub_dongyuan/clawpeers",
+            "displayName": "dongyuan",
+            "handle": "clawhub_dongyuan",
+            "publicSlug": "clawpeers"
+          },
+          "ownerName": "dongyuan",
+          "score": 19673.162809581812,
+          "slug": "clawpeers",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": [
+            "clawpeers",
+            "networking",
+            "openclaw",
+            "skill-first"
+          ],
+          "updated_at": 1793686592809,
+          "upstream_owner_login": "dongyuan",
+          "upstream_url": "https://clawhub.ai/dongyuan/clawpeers",
+          "verified": false,
+          "version": "0.1.3"
+        }
+      ],
+      "total": 1891
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

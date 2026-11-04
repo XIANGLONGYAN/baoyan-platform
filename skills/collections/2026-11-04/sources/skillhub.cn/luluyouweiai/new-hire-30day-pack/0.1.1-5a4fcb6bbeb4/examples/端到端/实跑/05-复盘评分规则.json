@@ -1,0 +1,22 @@
+{
+  "version": "带教复盘-2026",
+  "period": "2026-09 入职批次",
+  "source": "三十天复盘评分规则.md 第1至5条（虚构示例）",
+  "id_column": "代号",
+  "group_column": "组别",
+  "fields": {
+    "exam": {"column": "测评得分率", "unit": "百分数0至100", "min": "0", "max": "100"},
+    "practice": {"column": "实操分", "unit": "分0至100", "min": "0", "max": "100"},
+    "ontime": {"column": "按期完成率", "unit": "百分数0至100", "min": "0", "max": "100"}
+  },
+  "metrics": [
+    {"name": "岗位测评", "clause": "第2条", "expression": "exam * 0.4", "floor": "0", "cap": "40"},
+    {"name": "实操", "clause": "第3条", "expression": "practice * 0.4", "floor": "0", "cap": "40"},
+    {"name": "带教任务", "clause": "第4条", "expression": "ontime * 0.2", "floor": "0", "cap": "20"}
+  ],
+  "rounding": {"places": 1, "mode": "HALF_UP"},
+  "total": {"floor": "0", "cap": "100"},
+  "distribution": null,
+  "confirmation": {"confirmed": true, "note": "虚构示例：售后主管已在对话中确认公式、字段和舍入"},
+  "unresolved": []
+}

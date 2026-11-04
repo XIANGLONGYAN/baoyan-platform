@@ -1,0 +1,2643 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "导师",
+  "category": "mentor",
+  "page": 30,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E5%AF%BC%E5%B8%88&page=30&pageSize=50",
+  "retrieved_at": "2026-11-04T19:55:27.224719+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784893970826,
+          "description": "六韬三略将帅治理技能——从《六韬》《三略》提炼可操作的选将任能、组织治理、赏罚与领导框架。核心模型：王者之师（吊民伐罪）、选将六术（仁/义/忠/信/勇/谋）、因能授职、赏罚有信、无事治心（士气）、柔武兼济。可直调原则：列出 8-15 条关键原则短语，含篇目出处如\"六韬·文韬\"\"三略·上略\"。当用户需要选才用人、建团队、定赏罚、做组织领导与治理、或需要\"选将/任能/赏罚/柔武\"视角时使用。触发词：六韬、三略、太公、黄石公、选将、用人、赏罚、将帅、治国用兵、柔武。",
+          "description_zh": "六韬三略将帅治理技能——从《六韬》《三略》提炼可操作的选将任能、组织治理、赏罚与领导框架。核心模型：王者之师（吊民伐罪）、选将六术（仁/义/忠/信/勇/谋）、因能授职、赏罚有信、无事治心（士气）、柔武兼济。可直调原则：列出 8-15 条关键原则短语，含篇目出处如\"六韬·文韬\"\"三略·上略\"。当用户需要选才用人、建团队、定赏罚、做组织领导与治理、或需要\"选将/任能/赏罚/柔武\"视角时使用。触发词：六韬、三略、太公、黄石公、选将、用人、赏罚、将帅、治国用兵、柔武。",
+          "downloads": 305,
+          "homepage": "https://api.skillhub.cn/user_5255fd6a/liutaosanlue",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "六韬三略将帅治理技能",
+          "namespace": {
+            "canonicalName": "@user_5255fd6a/liutaosanlue",
+            "displayName": "user_5255fd6a",
+            "handle": "user_5255fd6a",
+            "publicSlug": "liutaosanlue"
+          },
+          "ownerName": "user_5255fd6a",
+          "score": 17134.83146067416,
+          "slug": "liutaosanlue",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761325910,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788068507744,
+          "description": "启动、演示和维护「吉大新生向导」本地校园应用(吉首大学新生AI向导)。这是一套完全本地运行的 FastAPI + LangChain + Chroma RAG 应用,含 Qwen 大模型聊天、SVG 校园地图、随机题库测试、物料生成、学长学姐社区五个模块。当用户提到 吉首大学/吉大/校园向导/新生向导/砂师兄,或要 启动/运行/打开/演示 这个应用、修复聊天回答错误(改知识库)、加题库题目、重置社区数据、调换模型或速度档位时,使用本 skill。即使请求里没出现\"skill\"字样也要用。",
+          "description_zh": "启动、演示和维护「吉大新生向导」本地校园应用(吉首大学新生AI向导)。这是一套完全本地运行的 FastAPI + LangChain + Chroma RAG 应用,含 Qwen 大模型聊天、SVG 校园地图、随机题库测试、物料生成、学长学姐社区五个模块。",
+          "downloads": 230,
+          "homepage": "https://api.skillhub.cn/user_0ee0ec7b/jishou-freshman-guide",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/629103/fccd33055b724c4ba9ec29d657a50a39.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "吉首大学新生向导",
+          "namespace": {
+            "canonicalName": "@user_0ee0ec7b/jishou-freshman-guide",
+            "displayName": "user_0ee0ec7b",
+            "handle": "user_0ee0ec7b",
+            "publicSlug": "jishou-freshman-guide"
+          },
+          "ownerName": "user_0ee0ec7b",
+          "score": 14044.94382022472,
+          "slug": "jishou-freshman-guide",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "agent-framework",
+              "name": "Agent 框架"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761324489,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789664282712,
+          "description": "锚定教育部办公厅、工信部办公厅《关于实施职业教育现场工程师专项培养计划的通知》（教职成厅〔2022〕2号）与新质生产力导向，为职业院校现场工程师学院/专业提供课程体系、校企协同育人、虚实融合实训、双师型师资认证与就业对接的微观内容顾问；内置与「牛马进化论」仿真实训平台的联动实训任务卡，让你随时知道现场工程师与数字工匠专业「教什么、怎么训、怎么对接企业」。",
+          "description_zh": "锚定教育部办公厅、工信部办公厅《关于实施职业教育现场工程师专项培养计划的通知》（教职成厅〔2022〕2号）与新质生产力导向，为职业院校现场工程师学院/专业提供课程体系、校企协同育人、虚实融合实训、双师型师资认证与就业对接的微观内容顾问；内置与「牛马进化论」仿真实训平台的联动实训任务卡，让你随时知道现场工程师与数字工匠专业「教什么、怎么训、怎么对接企业」。",
+          "downloads": 307,
+          "homepage": "https://api.skillhub.cn/user_0898a299/field-engineer-craftsman",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "现场工程师·数字工匠培养顾问",
+          "namespace": {
+            "canonicalName": "@user_0898a299/field-engineer-craftsman",
+            "displayName": "user_0898a299",
+            "handle": "user_0898a299",
+            "publicSlug": "field-engineer-craftsman"
+          },
+          "ownerName": "user_0898a299",
+          "score": 17247.191011235955,
+          "slug": "field-engineer-craftsman",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": [
+            "craftsman",
+            "field-engineer",
+            "产教融合",
+            "工程素养",
+            "数字工匠",
+            "新质生产力",
+            "现场工程师"
+          ],
+          "updated_at": 1793761320105,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.19"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784741393427,
+          "description": "在「师绘 · 网链」（openurl.shihui.ai）上把一段提示词变成一个可外部访问的 AI 助教——本质是一个自带对话后端的 chat 聊天页，链接形如 /tutor/<id>/，发给学生即可使用。学生打开链接先填姓名，之后可用文字或语音与助教对话；老师在「AI 助教」管理页可查看每个学生的聊天记录。只要用户想「把这段提示词 / 角色设定做成一个 AI 助教 / AI 老师 / AI 家教 / 辅导机器人 / 答疑助手」「生成一个可分享的 AI 问答·辅导链接」「做一个 chat 机器人页面给学生用」「用提示词生成一个能对话的助教并拿到链接」等任意一种意图，都应使用本 skill。（若只是发布静态 HTML / 文件 / 项目，请改用 shihui-publish。）",
+          "description_zh": "把一段提示词变成一个可外部访问的 AI 助教——本质是一个自带对话后端的 chat 聊天页链接发给学生即可使用。学生打开链接先填姓名，之后可用文字或语音与助教对话；老师在https://openurl.shihui.ai的「AI 助教」管理页可查看每个学生的聊天记录。",
+          "downloads": 307,
+          "homepage": "https://api.skillhub.cn/user_ca714212/shihui-aitutor",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "师绘课堂助教智能体",
+          "namespace": {
+            "canonicalName": "@user_ca714212/shihui-aitutor",
+            "displayName": "user_ca714212",
+            "handle": "user_ca714212",
+            "publicSlug": "shihui-aitutor"
+          },
+          "ownerName": "user_ca714212",
+          "score": 17247.191011235955,
+          "slug": "shihui-aitutor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-framework",
+              "name": "Agent 框架"
+            },
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761316365,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784817731948,
+          "description": "Sensei代码导师专用技能，帮助AI Agent高效完成相关任务。",
+          "description_zh": "Sensei代码导师专用技能，帮助AI Agent高效完成相关任务。",
+          "downloads": 229,
+          "homepage": "https://api.skillhub.cn/user_3c6cb52e/sensei-5ro3",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Sensei代码导师",
+          "namespace": {
+            "canonicalName": "@user_3c6cb52e/sensei-5ro3",
+            "displayName": "user_3c6cb52e",
+            "handle": "user_3c6cb52e",
+            "publicSlug": "sensei-5ro3"
+          },
+          "ownerName": "user_3c6cb52e",
+          "score": 32865.16853932584,
+          "slug": "sensei-5ro3",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "dev-code-gen",
+              "name": "代码生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761296269,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1782477295089,
+          "description": "架构师手册 - 覆盖整洁架构、SOLID 原则、33 种设计模式（语言无关文档）+ Java/Go/TS 三语言代码模板 + 10 类反模式检测 + **需求推导模式引擎**。在用户讨论架构设计、分层、解耦、设计模式、代码重构、if-else 嵌套、单元测试难写、**描述业务需求**等场景时激活。",
+          "description_zh": "架构师手册 - 软件架构设计思想与实践指南\n覆盖整洁架构、SOLID 六大原则、33 种 GOF + J2EE 设计模式。提供 18 个生产级 Java 代码模板、反模式检测脚本、模式选择决策树。\n适用场景：系统架构设计、分层重构、设计模式选择、代码质量提升、if-else 重构、单元测试优化。",
+          "downloads": 405,
+          "homepage": "https://api.skillhub.cn/user_34a80f5d/architect-handbook",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/425396/a9b98cc108044f1ebedf8f7b101591e8.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "architect-handbook",
+          "namespace": {
+            "canonicalName": "@user_34a80f5d/architect-handbook",
+            "displayName": "user_34a80f5d",
+            "handle": "user_34a80f5d",
+            "publicSlug": "architect-handbook"
+          },
+          "ownerName": "user_34a80f5d",
+          "score": 25000,
+          "slug": "architect-handbook",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "dev-code-gen",
+              "name": "代码生成"
+            },
+            {
+              "key": "dev-code-review",
+              "name": "代码审查"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761259530,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.3.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793448742035,
+          "description": "💬【你有没有过这种时候】\n改作业、出卷子、讲评、做学情，这一圈下来大半天没了，可真正留给学生的针对性反馈，反而没写几句。\n\n🎯【它到底能帮你干啥 ● 功能与用途】\n①  它先钻进你最费劲的真问题——像「题目全是找原文 → 层级单一 → 按四层配题」「问法模糊学生答偏 → 题干不清 → 一句一问限定…」这些模块，直接给你理成「要点 + 可落地样例 + 易错提醒」，不用你从教参和经验里一点点捞。\n②  给你一套能直接拿去用的成品：从核心方案、课件文案到分层练习 / 话术，按你的学段、学科、教材版本自动适配，公开课和日常课都能套。\n③  分层、分版本、分场景都备好了——快慢班、新老教材、常规与赛课，它都能跟着你的需要切换。\n\n👥【谁最该用 ● 适用人群】\n精准服务：中小学语文、英语教师 ● 阅读理解命题与选项讲评。无论你是刚上岗的新手、跨版本任教的熟手，还是正备战公开课 / 复习季的老手，只要日常工作绕不开这个角色，它都接得住。\n\n⚠️【你可能正被这些事消耗】：出题要兼顾分层与考点，手动组卷耗时且易超纲；批改与错因归集靠人海战术，慢且难统计；学情数据散落在成绩单里，难快速定位薄弱点与临界生。\n✅【它具体帮你解决】：生成分层 / 分考点的阅读理解命题与讲评（题 + 答案 + 解析）；辅助批改与错因归类，输出可讲评的清单；把成绩数据转成薄弱点 / 临界生诊断，指导培优补差。\n\n✨【用了你能拿到什么 ● 核心优势】\n①  紧贴你这科学段与教材版本，给出的就是能直接上课、能直接发群发家长的成品雏形，不绕弯子。\n②  省下的时间实打实——别人两小时磨一节课，你几分钟拿到能改能用的初稿；多出的功夫陪陪家人、备备自己，不香吗？\n③  它不是空架子：知识库里备着「题目全是找原文 → 层级单一 → 按四层配题」「问法模糊学生答偏 → 题干不清 → 一句一问限定…」这类硬核要点，输出自带'真料'，不是泛泛而谈的废话。\n④  全程'AI 初稿 + 你把关'，教案你审、评价你定、沟通你收，合规不踩线，心里踏实。\n\n🌿【说点心里话】\n当中小学语文、英语教师的辛苦，外行看不出，内行才懂。明明你才是专业的人，却总被杂事绑住手脚。这个技能干不了你干的那份'育人'，但它能把你从重复劳动里捞出来——让你把最好的状态，留给讲台前那几十双眼睛。\n\n🚀【现在就开始】\n别再一个人硬扛了。把任务丢过来，几十秒就能拿到一份能改能用的初稿；0.2 元 / 次，还不够买瓶水。你值得把时间，花在更值得的地方。",
+          "description_zh": "💬【你有没有过这种时候】\n改作业、出卷子、讲评、做学情，这一圈下来大半天没了，可真正留给学生的针对性反馈，反而没写几句。\n\n🎯【它到底能帮你干啥 ● 功能与用途】\n①  它先钻进你最费劲的真问题——像「题目全是找原文 → 层级单一 → 按四层配题」「问法模糊学生答偏 → 题干不清 → 一句一问限定…」这些模块，直接给你理成「要点 + 可落地样例 + 易错提醒」，不用你从教参和经验里一点点捞。\n②  给你一套能直接拿去用的成品：从核心方案、课件文案到分层练习 / 话术，按你的学段、学科、教材版本自动适配，公开课和日常课都能套。\n③  分层、分版本、分场景都备好了——快慢班、新老教材、常规与赛课，它都能跟着你的需要切换。\n\n👥【谁最该用 ● 适用人群】\n精准服务：中小学语文、英语教师 ● 阅读理解命题与选项讲评。无论你是刚上岗的新手、跨版本任教的熟手，还是正备战公开课 / 复习季的老手，只要日常工作绕不开这个角色，它都接得住。\n\n⚠️【你可能正被这些事消耗】：出题要兼顾分层与考点，手动组卷耗时且易超纲；批改与错因归集靠人海战术，慢且难统计；学情数据散落在成绩单里，难快速定位薄弱点与临界生。\n✅【它具体帮你解决】：生成分层 / 分考点的阅读理解命题与讲评（题 + 答案 + 解析）；辅助批改与错因归类，输出可讲评的清单；把成绩数据转成薄弱点 / 临界生诊断，指导培优补差。\n\n✨【用了你能拿到什么 ● 核心优势】\n①  紧贴你这科学段与教材版本，给出的就是能直接上课、能直接发群发家长的成品雏形，不绕弯子。\n②  省下的时间实打实——别人两小时磨一节课，你几分钟拿到能改能用的初稿；多出的功夫陪陪家人、备备自己，不香吗？\n③  它不是空架子：知识库里备着「题目全是找原文 → 层级单一 → 按四层配题」「问法模糊学生答偏 → 题干不清 → 一句一问限定…」这类硬核要点，输出自带'真料'，不是泛泛而谈的废话。\n④  全程'AI 初稿 + 你把关'，教案你审、评价你定、沟通你收，合规不踩线，心里踏实。\n\n🌿【说点心里话】\n当中小学语文、英语教师的辛苦，外行看不出，内行才懂。明明你才是专业的人，却总被杂事绑住手脚。这个技能干不了你干的那份'育人'，但它能把你从重复劳动里捞出来——让你把最好的状态，留给讲台前那几十双眼睛。\n\n🚀【现在就开始】\n别再一个人硬扛了。把任务丢过来，几十秒就能拿到一份能改能用的初稿；0.2 元 / 次，还不够买瓶水。你值得把时间，花在更值得的地方。",
+          "downloads": 10,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/drhghjjnjk",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文科老师阅读理解命题与选项讲评",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/drhghjjnjk",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "drhghjjnjk"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 561.7977528089888,
+          "slug": "drhghjjnjk",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761250968,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793106082047,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 后天要交公开课课件，四十页 PPT 才做了一张封面？这些情况你是不是都碰到过——一页塞满字，学生看不清也记不住；做到一半发现逻辑断了，前面全推翻；讲稿和课件对不上，讲到哪页全靠回忆；配图找半天，时间全耗在排版上；活动想法挺好，落到分工就乱成一团；公开课改了好几版，还是不知道问题在哪；教研活动开成通报会，听完没什么带走；期末总结年年写，写出来像去年的稿子。课件骨架助手就是干这个的：把一节课拆出页面清单与讲稿要点，先定下来每页说什么，产出包括：一份分页清单，每页标题、要点与所需素材；一份配套讲稿要点，与页面一一对应；一份素材与配图需求清单，方便提前准备。把零散的事务收拢成能交出去的东西。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。先装上——带班和上公开课之前翻一遍，心里有底。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 后天要交公开课课件，四十页 PPT 才做了一张封面？这些情况你是不是都碰到过——一页塞满字，学生看不清也记不住；做到一半发现逻辑断了，前面全推翻；讲稿和课件对不上，讲到哪页全靠回忆；配图找半天，时间全耗在排版上；活动想法挺好，落到分工就乱成一团；公开课改了好几版，还是不知道问题在哪；教研活动开成通报会，听完没什么带走；期末总结年年写，写出来像去年的稿子。课件骨架助手就是干这个的：把一节课拆出页面清单与讲稿要点，先定下来每页说什么，产出包括：一份分页清单，每页标题、要点与所需素材；一份配套讲稿要点，与页面一一对应；一份素材与配图需求清单，方便提前准备。把零散的事务收拢成能交出去的东西。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。先装上——带班和上公开课之前翻一遍，心里有底。",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-slides",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：课件骨架助手 - PPT 不用从空白页开始",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-slides",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-slides"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 955.056179775281,
+          "slug": "flamingotech-edu-slides",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761246469,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793106932169,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 早读盯完跑操又通知交表，一天结束才想起有个家长还没回电话？这些情况你是不是都碰到过——事务碎且杂，靠脑子记总会漏；临时通知一来，全天计划被打乱；请假一整天，班里的活没人接得住；每周每月的固定表格总踩截止日期；家长群里一句话说不好，后面解释半天；讲评不分主次，从头讲到尾时间不够；学生表现说不清，只能给出笼统评价；活动想法挺好，落到分工就乱成一团。班主任日程管家就是干这个的：梳理班主任一日常规与周期事务清单，含节点提醒与请假交接，产出包括：一份一日常规清单，含早读、课间、放学节点；一张周月季周期事务表，标出截止时间；一份请假交接模板，写清当天必须完成的事。结构与要点一次给全，补上自己班的情况就能用。适用身份：刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师、第一次带班的年轻班主任、要准备公开课和赛课的任课教师。常见搜索说法：「听课评课记录」、「主题班会教案」、「微课脚本」、「教案怎么写」、「教学设计模板」、「家长会发言稿」。先收藏——开学第一周和期末前，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 早读盯完跑操又通知交表，一天结束才想起有个家长还没回电话？这些情况你是不是都碰到过——事务碎且杂，靠脑子记总会漏；临时通知一来，全天计划被打乱；请假一整天，班里的活没人接得住；每周每月的固定表格总踩截止日期；家长群里一句话说不好，后面解释半天；讲评不分主次，从头讲到尾时间不够；学生表现说不清，只能给出笼统评价；活动想法挺好，落到分工就乱成一团。班主任日程管家就是干这个的：梳理班主任一日常规与周期事务清单，含节点提醒与请假交接，产出包括：一份一日常规清单，含早读、课间、放学节点；一张周月季周期事务表，标出截止时间；一份请假交接模板，写清当天必须完成的事。结构与要点一次给全，补上自己班的情况就能用。适用身份：刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师、第一次带班的年轻班主任、要准备公开课和赛课的任课教师。常见搜索说法：「听课评课记录」、「主题班会教案」、「微课脚本」、「教案怎么写」、「教学设计模板」、「家长会发言稿」。先收藏——开学第一周和期末前，你会回来找它。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-duty-day",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：班主任日程管家 - 一天的事务不落下",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-duty-day",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-duty-day"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 842.6966292134831,
+          "slug": "flamingotech-edu-duty-day",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761245381,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793106147459,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 铃响三分钟了还有学生在翻书说话，你不得不大声喊安静？这些情况你是不是都碰到过——一上来就讲概念，学生眼神是散的；导入讲太久，正课时间被挤没了；情境编得太绕，学生没听懂要干嘛；每节课同一套开场，学生已经免疫；期末总结年年写，写出来像去年的稿子；新手上手没人带，一路靠自己撞墙；班级事务碎，靠脑子记总会漏一件；学生错题订正完，同类题照样不会。开场设计教练就是干这个的：设计课堂导入环节，用提问、情境或冲突把注意力拉进来，产出包括：三到五个导入方案，各标出需要几分钟；一段可直接照说的开场白；一句把导入接到正课的过渡语。结构与要点一次给全，补上自己班的情况就能用。适用身份：刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师、第一次带班的年轻班主任、要准备公开课和赛课的任课教师。常见搜索说法：「听课评课记录」、「主题班会教案」、「微课脚本」、「教案怎么写」、「教学设计模板」、「家长会发言稿」。先收藏——开学第一周和期末前，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 铃响三分钟了还有学生在翻书说话，你不得不大声喊安静？这些情况你是不是都碰到过——一上来就讲概念，学生眼神是散的；导入讲太久，正课时间被挤没了；情境编得太绕，学生没听懂要干嘛；每节课同一套开场，学生已经免疫；期末总结年年写，写出来像去年的稿子；新手上手没人带，一路靠自己撞墙；班级事务碎，靠脑子记总会漏一件；学生错题订正完，同类题照样不会。开场设计教练就是干这个的：设计课堂导入环节，用提问、情境或冲突把注意力拉进来，产出包括：三到五个导入方案，各标出需要几分钟；一段可直接照说的开场白；一句把导入接到正课的过渡语。结构与要点一次给全，补上自己班的情况就能用。适用身份：刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师、第一次带班的年轻班主任、要准备公开课和赛课的任课教师。常见搜索说法：「听课评课记录」、「主题班会教案」、「微课脚本」、「教案怎么写」、「教学设计模板」、「家长会发言稿」。先收藏——开学第一周和期末前，你会回来找它。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-open-hook",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：开场设计教练 - 三分钟把注意力收回来",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-open-hook",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-open-hook"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 842.6966292134831,
+          "slug": "flamingotech-edu-open-hook",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761231517,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792939582487,
+          "description": "未来学苑雅思作文精评导师，专门解决雅思备考者“找不到按雅思四项标准批改的渠道、改完不知道分扣在哪、提分建议不对应”的问题。粘贴作文并注明 Task 类型与目标分，会按四项评分标准逐项给分，标出扣分原因，并给出与扣分项一一对应的提分建议，最终交付雅思作文精评报告。它不是只给一个总分或泛泛建议，而是四项逐项给分、扣分定位清楚，提分建议可反复对照。粘贴作文并注明 Task 与目标分即可使用。触发：当用户说“雅思作文批改”、“雅思写作精评”、“雅思作文几分”、“雅思写作提分”时触发。本技能需付费，一次支付可完成约500-800篇雅思作文精评。",
+          "description_zh": "未来学苑雅思作文精评导师，专门解决雅思备考者“找不到按雅思四项标准批改的渠道、改完不知道分扣在哪、提分建议不对应”的问题。粘贴作文并注明 Task 类型与目标分，会按四项评分标准逐项给分，标出扣分原因，并给出与扣分项一一对应的提分建议，最终交付雅思作文精评报告。它不是只给一个总分或泛泛建议，而是四项逐项给分、扣分定位清楚，提分建议可反复对照。粘贴作文并注明 Task 与目标分即可使用。触发：当用户说“雅思作文批改”、“雅思写作精评”、“雅思作文几分”、“雅思写作提分”时触发。本技能需付费，一次支付可完成约500-800篇雅思作文精评。",
+          "downloads": 16,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-22englishielts-s11",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "雅思作文精评导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-22englishielts-s11",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-22englishielts-s11"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 20898.876404494382,
+          "slug": "education-22englishielts-s11",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761162879,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792893427884,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你收到一篇稿件要写评审意见，看完觉得有问题但说不清，最后只写了建议修改几个字？这些情况你是不是都碰到过——评审意见写得太笼统；问题分类分不清；意见说得太尖锐；看不出关键缺陷；评审耗时太长；引用格式改来改去；投稿被拒说不清原因；修回意见不知道怎么答。同行评审助手就是干这个的：撰写同行评审意见，产出评审结构、问题分类与表述方法，产出包括：一份评审意见结构与要点顺序；一份问题分类方法与严重度判断；一份表述方法与措辞建议。结构与清单一次给全，填上真实研究资料就能用。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你收到一篇稿件要写评审意见，看完觉得有问题但说不清，最后只写了建议修改几个字？这些情况你是不是都碰到过——评审意见写得太笼统；问题分类分不清；意见说得太尖锐；看不出关键缺陷；评审耗时太长；引用格式改来改去；投稿被拒说不清原因；修回意见不知道怎么答。同行评审助手就是干这个的：撰写同行评审意见，产出评审结构、问题分类与表述方法，产出包括：一份评审意见结构与要点顺序；一份问题分类方法与严重度判断；一份表述方法与措辞建议。结构与清单一次给全，填上真实研究资料就能用。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-peer-review",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：同行评审助手 - 评审意见写得有用",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-peer-review",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-peer-review"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 10955.056179775282,
+          "slug": "flamingotech-acad-peer-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761162664,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792586220132,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你给楼盘写的文案里提了紧邻名校和保本保收益，被举报涉嫌虚假宣传？这些情况你是不是都碰到过——夸张承诺升值回报被抓典型；学区房配套描述与事实不符；面积标注不清被要求整改；价格与优惠表述被指误导；未取得预售证就发广告；效果图与实景差距惹纠纷；交通规划描述超前表述违规；用绝对化用语形容项目。房地产广告合规知识库把这块一次收全：覆盖房地产广告的面积表达、配套描述、价格标示、承诺限制与预售规范等板块，共 14 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。讲清房地产广告的面积标注、配套表述、价格与承诺限制等合规要点。权威来源：中国政府网（www.gov.cn）、国家市场监督管理总局（www.samr.gov.cn）、住房和城乡建设部（www.mohurd.gov.cn）、全国人大网（www.npc.gov.cn）。面向日常办公、教师与职员等需要守住合规红线的基层使用者。每条承诺都有官方对照。适用身份：写楼盘文案的策划、做房产渠道的分销、管项目营销的负责人、做房产自媒体的博主、审广告的房企法务。常见搜索说法：「房地产广告合规」、「房地产广告禁用词」、「学区房宣传边界」、「楼盘面积标注」、「房地产预售广告」、「升值回报承诺」。先收藏——下回写楼盘文案，你几秒就能对照合规表述",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你给楼盘写的文案里提了紧邻名校和保本保收益，被举报涉嫌虚假宣传？这些情况你是不是都碰到过——夸张承诺升值回报被抓典型；学区房配套描述与事实不符；面积标注不清被要求整改；价格与优惠表述被指误导；未取得预售证就发广告；效果图与实景差距惹纠纷；交通规划描述超前表述违规；用绝对化用语形容项目。房地产广告合规知识库把这块一次收全：覆盖房地产广告的面积表达、配套描述、价格标示、承诺限制与预售规范等板块，共 14 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。讲清房地产广告的面积标注、配套表述、价格与承诺限制等合规要点。权威来源：中国政府网（www.gov.cn）、国家市场监督管理总局（www.samr.gov.cn）、住房和城乡建设部（www.mohurd.gov.cn）、全国人大网（www.npc.gov.cn）。面向日常办公、教师与职员等需要守住合规红线的基层使用者。每条承诺都有官方对照。适用身份：写楼盘文案的策划、做房产渠道的分销、管项目营销的负责人、做房产自媒体的博主、审广告的房企法务。常见搜索说法：「房地产广告合规」、「房地产广告禁用词」、「学区房宣传边界」、「楼盘面积标注」、「房地产预售广告」、「升值回报承诺」。先收藏——下回写楼盘文案，你几秒就能对照合规表述",
+          "downloads": 23,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-comp-realestate-ad",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "房地产广告合规知识库 - 卖房广告别乱承诺学区升值",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-comp-realestate-ad",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-comp-realestate-ad"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 1292.1348314606741,
+          "slug": "flamingotech-comp-realestate-ad",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761159311,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793177908276,
+          "description": "🌟 一句话定位：输入一个安全场景（防磕碰、防走失、食品、上下楼梯…），给你一套孩子真能记住、真会用的安全活动，不是念条例。\n\n🎯 核心功能：\n\n-- 给 \" 目标 → 情景导入 → 互动 → 演练 → 延伸 \" 五段式方案；\n-- 配套孩子听得懂的安全儿歌 / 口令；\n-- 明确各年龄段讲多深（小班不吓娃）、多久做一次、家长怎么配合；\n-- 安全预案写什么、真出事靠它。\n\n💡 典型场景：你说 \" 大班，防拐骗，不吓孩子 \" 。它给：用玩偶情景剧演 \" 陌生人给糖 \"  → 孩子讨论 \" 要不要跟 \"  → 学 \" 找老师 / 保安 \" 口诀 → 给家长的家庭演练建议。孩子笑着就学会了。\n\n👥 适用人群：主班、配班、安全员，尤其新老师怕漏项。\n\n✨ 为什么用它：安全课最容易上成 \" 老师念、孩子忘 \" 。它把抽象危险变成孩子能演、能说的动作。\n\n💬 共情钩子：你讲一百遍 \" 别跟陌生人走 \" ，不如让孩子演一遍记得牢。",
+          "description_zh": "🌟 一句话定位：输入一个安全场景（防磕碰、防走失、食品、上下楼梯…），给你一套孩子真能记住、真会用的安全活动，不是念条例。\n\n🎯 核心功能：\n\n-- 给 \" 目标 → 情景导入 → 互动 → 演练 → 延伸 \" 五段式方案；\n-- 配套孩子听得懂的安全儿歌 / 口令；\n-- 明确各年龄段讲多深（小班不吓娃）、多久做一次、家长怎么配合；\n-- 安全预案写什么、真出事靠它。\n\n💡 典型场景：你说 \" 大班，防拐骗，不吓孩子 \" 。它给：用玩偶情景剧演 \" 陌生人给糖 \"  → 孩子讨论 \" 要不要跟 \"  → 学 \" 找老师 / 保安 \" 口诀 → 给家长的家庭演练建议。孩子笑着就学会了。\n\n👥 适用人群：主班、配班、安全员，尤其新老师怕漏项。\n\n✨ 为什么用它：安全课最容易上成 \" 老师念、孩子忘 \" 。它把抽象危险变成孩子能演、能说的动作。\n\n💬 共情钩子：你讲一百遍 \" 别跟陌生人走 \" ，不如让孩子演一遍记得牢。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fgsdgfdsdf",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "安全教育活动方案生成",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fgsdgfdsdf",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fgsdgfdsdf"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 842.6966292134831,
+          "slug": "fgsdgfdsdf",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761158944,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793449177949,
+          "description": "💬【你有没有过这种时候】\n改作业、出卷子、讲评、做学情，这一圈下来大半天没了，可真正留给学生的针对性反馈，反而没写几句。\n\n🎯【它到底能帮你干啥 ● 功能与用途】\n①  它先钻进你最费劲的真问题——像「看图说不全 → 无要素 → 按五要素过」「答漏点 → 无清单 → 给要素清单逐项勾」这些模块，直接给你理成「要点 + 可落地样例 + 易错提醒」，不用你从教参和经验里一点点捞。\n②  给你一套能直接拿去用的成品：从核心方案、课件文案到分层练习 / 话术，按你的学段、学科、教材版本自动适配，公开课和日常课都能套。\n③  分层、分版本、分场景都备好了——快慢班、新老教材、常规与赛课，它都能跟着你的需要切换。\n\n👥【谁最该用 ● 适用人群】\n精准服务：中学地理老师 ● 地理图表与综合题拆解。无论你是刚上岗的新手、跨版本任教的熟手，还是正备战公开课 / 复习季的老手，只要日常工作绕不开这个角色，它都接得住。\n\n⚠️【你可能正被这些事消耗】：出题要兼顾分层与考点，手动组卷耗时且易超纲；批改与错因归集靠人海战术，慢且难统计；学情数据散落在成绩单里，难快速定位薄弱点与临界生。\n✅【它具体帮你解决】：生成分层 / 分考点的地理图表与综合题拆解（题 + 答案 + 解析）；辅助批改与错因归类，输出可讲评的清单；把成绩数据转成薄弱点 / 临界生诊断，指导培优补差。\n\n✨【用了你能拿到什么 ● 核心优势】\n①  紧贴你这科学段与教材版本，给出的就是能直接上课、能直接发群发家长的成品雏形，不绕弯子。\n②  省下的时间实打实——别人两小时磨一节课，你几分钟拿到能改能用的初稿；多出的功夫陪陪家人、备备自己，不香吗？\n③  它不是空架子：知识库里备着「看图说不全 → 无要素 → 按五要素过」「答漏点 → 无清单 → 给要素清单逐项勾」这类硬核要点，输出自带'真料'，不是泛泛而谈的废话。\n④  全程'AI 初稿 + 你把关'，教案你审、评价你定、沟通你收，合规不踩线，心里踏实。\n\n🌿【说点心里话】\n当初中或高中地理教师的辛苦，外行看不出，内行才懂。明明你才是专业的人，却总被杂事绑住手脚。这个技能干不了你干的那份'育人'，但它能把你从重复劳动里捞出来——让你把最好的状态，留给讲台前那几十双眼睛。\n\n🚀【现在就开始】\n现在就开始：把你的课题、班级情况、或者最想解决的那个麻烦发给我，几十秒，拿到第一份初稿。0.2 元 / 次，一杯水的钱，换你今晚能早点睡、换学生明天听得进——这笔账，怎么算都值。",
+          "description_zh": "💬【你有没有过这种时候】\n改作业、出卷子、讲评、做学情，这一圈下来大半天没了，可真正留给学生的针对性反馈，反而没写几句。\n\n🎯【它到底能帮你干啥 ● 功能与用途】\n①  它先钻进你最费劲的真问题——像「看图说不全 → 无要素 → 按五要素过」「答漏点 → 无清单 → 给要素清单逐项勾」这些模块，直接给你理成「要点 + 可落地样例 + 易错提醒」，不用你从教参和经验里一点点捞。\n②  给你一套能直接拿去用的成品：从核心方案、课件文案到分层练习 / 话术，按你的学段、学科、教材版本自动适配，公开课和日常课都能套。\n③  分层、分版本、分场景都备好了——快慢班、新老教材、常规与赛课，它都能跟着你的需要切换。\n\n👥【谁最该用 ● 适用人群】\n精准服务：中学地理老师 ● 地理图表与综合题拆解。无论你是刚上岗的新手、跨版本任教的熟手，还是正备战公开课 / 复习季的老手，只要日常工作绕不开这个角色，它都接得住。\n\n⚠️【你可能正被这些事消耗】：出题要兼顾分层与考点，手动组卷耗时且易超纲；批改与错因归集靠人海战术，慢且难统计；学情数据散落在成绩单里，难快速定位薄弱点与临界生。\n✅【它具体帮你解决】：生成分层 / 分考点的地理图表与综合题拆解（题 + 答案 + 解析）；辅助批改与错因归类，输出可讲评的清单；把成绩数据转成薄弱点 / 临界生诊断，指导培优补差。\n\n✨【用了你能拿到什么 ● 核心优势】\n①  紧贴你这科学段与教材版本，给出的就是能直接上课、能直接发群发家长的成品雏形，不绕弯子。\n②  省下的时间实打实——别人两小时磨一节课，你几分钟拿到能改能用的初稿；多出的功夫陪陪家人、备备自己，不香吗？\n③  它不是空架子：知识库里备着「看图说不全 → 无要素 → 按五要素过」「答漏点 → 无清单 → 给要素清单逐项勾」这类硬核要点，输出自带'真料'，不是泛泛而谈的废话。\n④  全程'AI 初稿 + 你把关'，教案你审、评价你定、沟通你收，合规不踩线，心里踏实。\n\n🌿【说点心里话】\n当初中或高中地理教师的辛苦，外行看不出，内行才懂。明明你才是专业的人，却总被杂事绑住手脚。这个技能干不了你干的那份'育人'，但它能把你从重复劳动里捞出来——让你把最好的状态，留给讲台前那几十双眼睛。\n\n🚀【现在就开始】\n现在就开始：把你的课题、班级情况、或者最想解决的那个麻烦发给我，几十秒，拿到第一份初稿。0.2 元 / 次，一杯水的钱，换你今晚能早点睡、换学生明天听得进——这笔账，怎么算都值。",
+          "downloads": 18,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dgghdsdsss",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "地理老师地理图表与综合题拆解",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dgghdsdsss",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dgghdsdsss"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 1011.2359550561797,
+          "slug": "dgghdsdsss",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761157011,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792947491652,
+          "description": "HR、用人部门主管和带教导师做新人入职前三十天的专家包，直接生成入职规则卡、新人×阶段带教矩阵、入职材料核对、首日制度问答、岗位考卷与成绩、带教督办台账和三十天带教门禁报告。按到岗前材料→首日制度与权限→首周跟岗→第二周实操和测评→三十天复盘的顺序串联 5 个技能；没考的人不记 0 分也不算通过，考试不能代替导师确认的实操，本人和借来的账号不能给自己开权限，个人材料按人隔离。适合每月都有新人到岗、带教靠导师自觉的制造、售后、门店团队。路路有为出品。",
+          "description_zh": "HR、用人部门主管和带教导师做新人入职前三十天的专家包，直接生成入职规则卡、新人×阶段带教矩阵、入职材料核对、首日制度问答、岗位考卷与成绩、带教督办台账和三十天带教门禁报告。按到岗前材料→首日制度与权限→首周跟岗→第二周实操和测评→三十天复盘的顺序串联 5 个技能；没考的人不记 0 分也不算通过，考试不能代替导师确认的实操，本人和借来的账号不能给自己开权限，个人材料按人隔离。适合每月都有新人到岗、带教靠导师自觉的制造、售后、门店团队。路路有为出品。",
+          "downloads": 20,
+          "homepage": "https://api.skillhub.cn/luluyouweiai/new-hire-30day-pack",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/782344/72e7c2aac4384308b04c7c14f210ea32.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "入职三十天专家包·带教接力",
+          "namespace": {
+            "canonicalName": "@luluyouweiai/new-hire-30day-pack",
+            "displayName": "luluyouweiai",
+            "handle": "luluyouweiai",
+            "publicSlug": "new-hire-30day-pack"
+          },
+          "ownerName": "u_743c98f0",
+          "publisher": {
+            "name": "广州路路有为人工智能科技有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广州路路有为人工智能科技有限责任公司",
+            "orgId": "org-zv8cl3i6"
+          },
+          "score": 11123.595505617977,
+          "slug": "new-hire-30day-pack",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761155928,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.1.1"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792121069405,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 每天忙得团团转却感觉没长进，想学采铜那套把事情想深做精的方法？这些情况你是不是都碰到过——忙了一天却没实质长进；做事停留在表面不深想；时间花了产出却很水；被琐事追着没法精进；看书只记结论不拆逻辑；选择太多反而原地踏步；伪勤奋骗了自己很久；不了解采铜方法的真实框架。采铜知识库把这块一次收全：覆盖采铜公开表达的精进框架、代表著作、时间观与公开推荐的工具，共 13 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把采铜在精进方法论、时间使用与深度思考上的公开观点按主题给可对照的整理。权威来源：采铜公众号（微信搜一搜）、知乎采铜主页（zhihu.com）、百度百科采铜（baike.baidu.com）、图书精进（dangdang.com）。本库仅基于采铜知识库的公开内容整理其表达方式与知识框架，用于参考其方法论与行文风格。每个观点都能对着公开内容核。适用身份：想提升思考深度的职场人、做长内容写作的作者、带研究小组的导师、需要深度复盘的管理者、刚起步的自我精进学习者。常见搜索说法：「采铜知识库」、「采铜精进这本书」、「采铜时间观」、「采铜深度思考」、「采铜知乎」、「采铜是谁」。先收藏——想事想不深翻出采铜拆法",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 每天忙得团团转却感觉没长进，想学采铜那套把事情想深做精的方法？这些情况你是不是都碰到过——忙了一天却没实质长进；做事停留在表面不深想；时间花了产出却很水；被琐事追着没法精进；看书只记结论不拆逻辑；选择太多反而原地踏步；伪勤奋骗了自己很久；不了解采铜方法的真实框架。采铜知识库把这块一次收全：覆盖采铜公开表达的精进框架、代表著作、时间观与公开推荐的工具，共 13 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。把采铜在精进方法论、时间使用与深度思考上的公开观点按主题给可对照的整理。权威来源：采铜公众号（微信搜一搜）、知乎采铜主页（zhihu.com）、百度百科采铜（baike.baidu.com）、图书精进（dangdang.com）。本库仅基于采铜知识库的公开内容整理其表达方式与知识框架，用于参考其方法论与行文风格。每个观点都能对着公开内容核。适用身份：想提升思考深度的职场人、做长内容写作的作者、带研究小组的导师、需要深度复盘的管理者、刚起步的自我精进学习者。常见搜索说法：「采铜知识库」、「采铜精进这本书」、「采铜时间观」、「采铜深度思考」、「采铜知乎」、「采铜是谁」。先收藏——想事想不深翻出采铜拆法",
+          "downloads": 23,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-person-caitong",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "采铜知识库 - 学采铜的精进与深度思考法",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-person-caitong",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-person-caitong"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 11292.134831460675,
+          "slug": "flamingotech-person-caitong",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761155012,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792939698048,
+          "description": "未来学苑英语词汇升级导师，专门解决学习者“词汇量够但写得平淡、查词典不结合语境、换词容易换错”的问题。提供作文或段落，会先扫描可升级处，再按原句语境给替换词，说明搭配与语域差异，并标出哪些词不宜替换，避免换错；最终交付词汇升级报告和替换对照。它不是只给几个“高级词”，而是让学习者知道这个词为什么能换、怎么用、哪些不能换。说“帮我把用词升级一下”即可使用。触发：当用户说“词汇升级”、“换个高级词”、“地道用词”、“词汇替换建议”时触发。本技能需付费，一次支付可完成约500—800篇词汇升级。",
+          "description_zh": "未来学苑英语词汇升级导师，专门解决学习者“词汇量够但写得平淡、查词典不结合语境、换词容易换错”的问题。提供作文或段落，会先扫描可升级处，再按原句语境给替换词，说明搭配与语域差异，并标出哪些词不宜替换，避免换错；最终交付词汇升级报告和替换对照。它不是只给几个“高级词”，而是让学习者知道这个词为什么能换、怎么用、哪些不能换。说“帮我把用词升级一下”即可使用。触发：当用户说“词汇升级”、“换个高级词”、“地道用词”、“词汇替换建议”时触发。本技能需付费，一次支付可完成约500—800篇词汇升级。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-25englishvocab-s11",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "英语词汇升级导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-25englishvocab-s11",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-25englishvocab-s11"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 20842.696629213482,
+          "slug": "education-25englishvocab-s11",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-language",
+              "name": "语言学习"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761154460,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792893689622,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你有二十分钟报告时间，做了三十五页幻灯片，讲到第十五页主持人就举牌提醒你只剩三分钟？这些情况你是不是都碰到过——幻灯片超页数讲不完；内容密密麻麻看不清；讲的时候超时；提问环节答不上来；重点讲不出；统计方法选不准；图表做了被说不规范；英文写作卡在表达。学术汇报助手就是干这个的：准备学术会议报告，产出幻灯片结构、讲述脚本与时间控制，产出包括：一份幻灯片页数规划与结构；一份讲述脚本与过渡句；一份时间分配与提问准备清单。清单化产出，缺什么一眼看得见。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。留着备用——临时要写摘要或者要做汇报的时候，你会庆幸装了。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你有二十分钟报告时间，做了三十五页幻灯片，讲到第十五页主持人就举牌提醒你只剩三分钟？这些情况你是不是都碰到过——幻灯片超页数讲不完；内容密密麻麻看不清；讲的时候超时；提问环节答不上来；重点讲不出；统计方法选不准；图表做了被说不规范；英文写作卡在表达。学术汇报助手就是干这个的：准备学术会议报告，产出幻灯片结构、讲述脚本与时间控制，产出包括：一份幻灯片页数规划与结构；一份讲述脚本与过渡句；一份时间分配与提问准备清单。清单化产出，缺什么一眼看得见。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。留着备用——临时要写摘要或者要做汇报的时候，你会庆幸装了。",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-conference-ppt",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：学术汇报助手 - 汇报讲得清说得完",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-conference-ppt",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-conference-ppt"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 10955.056179775282,
+          "slug": "flamingotech-acad-conference-ppt",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761154263,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793449238670,
+          "description": "💬【你有没有过这种时候】\n你心里有数哪个孩子哪题薄弱，可要把它变成'能讲、能发、能追踪'的东西，光靠脑子记，漏的比记的多。\n\n🎯【它到底能帮你干啥 ● 功能与用途】\n①  它先钻进你最费劲的真问题——像「复习从第一页开始 → 无排序 → 按频次排顺序」「三轮变成三遍 → 无递进 → 每轮目标不同」这些模块，直接给你理成「要点 + 可落地样例 + 易错提醒」，不用你从教参和经验里一点点捞。\n②  给你一套能直接拿去用的成品：从核心方案、课件文案到分层练习 / 话术，按你的学段、学科、教材版本自动适配，公开课和日常课都能套。\n③  分层、分版本、分场景都备好了——快慢班、新老教材、常规与赛课，它都能跟着你的需要切换。\n\n👥【谁最该用 ● 适用人群】\n精准服务：初中或高中备考教师 ● 考点分布分析与复习规划。无论你是刚上岗的新手、跨版本任教的熟手，还是正备战公开课 / 复习季的老手，只要日常工作绕不开这个角色，它都接得住。\n\n⚠️【你可能正被这些事消耗】：一轮二轮三轮复习规划难系统，容易顾此失彼；模考数据散、归因慢，难快速定位失分模块；选科与生涯指导缺数据支撑，家长学生都焦虑。\n✅【它具体帮你解决】：输出备考的考点分布统计与复习规划（计划 / 分析 / 方案）；把模考成绩转成失分归因与专题突破清单；给选科与临界生提供数据化、可执行的提分路径。\n\n✨【用了你能拿到什么 ● 核心优势】\n①  紧贴你这科学段与教材版本，给出的就是能直接上课、能直接发群发家长的成品雏形，不绕弯子。\n②  省下的时间实打实——别人两小时磨一节课，你几分钟拿到能改能用的初稿；多出的功夫陪陪家人、备备自己，不香吗？\n③  它不是空架子：知识库里备着「复习从第一页开始 → 无排序 → 按频次排顺序」「三轮变成三遍 → 无递进 → 每轮目标不同」这类硬核要点，输出自带'真料'，不是泛泛而谈的废话。\n④  全程'AI 初稿 + 你把关'，教案你审、评价你定、沟通你收，合规不踩线，心里踏实。\n\n🌿【说点心里话】\n初中或高中备考教师的累，往往是'明明很重要、却总没时间做细'。这个技能不抢你的专业判断，它只做一件事：把你最头疼的那块 preparatory 活儿，先替你铺平。剩下的创造和温度，全归你。\n\n🚀【现在就开始】\n别再一个人硬扛了。把任务丢过来，几十秒就能拿到一份能改能用的初稿；0.2 元 / 次，还不够买瓶水。你值得把时间，花在更值得的地方。",
+          "description_zh": "💬【你有没有过这种时候】\n你心里有数哪个孩子哪题薄弱，可要把它变成'能讲、能发、能追踪'的东西，光靠脑子记，漏的比记的多。\n\n🎯【它到底能帮你干啥 ● 功能与用途】\n①  它先钻进你最费劲的真问题——像「复习从第一页开始 → 无排序 → 按频次排顺序」「三轮变成三遍 → 无递进 → 每轮目标不同」这些模块，直接给你理成「要点 + 可落地样例 + 易错提醒」，不用你从教参和经验里一点点捞。\n②  给你一套能直接拿去用的成品：从核心方案、课件文案到分层练习 / 话术，按你的学段、学科、教材版本自动适配，公开课和日常课都能套。\n③  分层、分版本、分场景都备好了——快慢班、新老教材、常规与赛课，它都能跟着你的需要切换。\n\n👥【谁最该用 ● 适用人群】\n精准服务：初中或高中备考教师 ● 考点分布分析与复习规划。无论你是刚上岗的新手、跨版本任教的熟手，还是正备战公开课 / 复习季的老手，只要日常工作绕不开这个角色，它都接得住。\n\n⚠️【你可能正被这些事消耗】：一轮二轮三轮复习规划难系统，容易顾此失彼；模考数据散、归因慢，难快速定位失分模块；选科与生涯指导缺数据支撑，家长学生都焦虑。\n✅【它具体帮你解决】：输出备考的考点分布统计与复习规划（计划 / 分析 / 方案）；把模考成绩转成失分归因与专题突破清单；给选科与临界生提供数据化、可执行的提分路径。\n\n✨【用了你能拿到什么 ● 核心优势】\n①  紧贴你这科学段与教材版本，给出的就是能直接上课、能直接发群发家长的成品雏形，不绕弯子。\n②  省下的时间实打实——别人两小时磨一节课，你几分钟拿到能改能用的初稿；多出的功夫陪陪家人、备备自己，不香吗？\n③  它不是空架子：知识库里备着「复习从第一页开始 → 无排序 → 按频次排顺序」「三轮变成三遍 → 无递进 → 每轮目标不同」这类硬核要点，输出自带'真料'，不是泛泛而谈的废话。\n④  全程'AI 初稿 + 你把关'，教案你审、评价你定、沟通你收，合规不踩线，心里踏实。\n\n🌿【说点心里话】\n初中或高中备考教师的累，往往是'明明很重要、却总没时间做细'。这个技能不抢你的专业判断，它只做一件事：把你最头疼的那块 preparatory 活儿，先替你铺平。剩下的创造和温度，全归你。\n\n🚀【现在就开始】\n别再一个人硬扛了。把任务丢过来，几十秒就能拿到一份能改能用的初稿；0.2 元 / 次，还不够买瓶水。你值得把时间，花在更值得的地方。",
+          "downloads": 10,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fghjklmmn",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "备考教师考点分布分析与复习规划",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fghjklmmn",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fghjklmmn"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 561.7977528089888,
+          "slug": "fghjklmmn",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761152546,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792929773474,
+          "description": "未来学苑托福作文精评导师，专门解决托福备考者“批改渠道少、普通工具只按通用标准改、改完不知道下一步怎么提分”的问题。粘贴作文并注明独立写作或综合写作，导师按内容、组织、语言三个维度精评，独立写作与综合写作分开评分，改错的同时给出提分建议和提分路径，最终交付带提分路径的精评报告。它不是只按通用标准挑错，而是按托福写作类型分别评分，让备考者知道错在哪、下一步怎么提分。粘贴作文并注明独立或综合写作即可使用。触发：当用户说“托福作文批改”、“托福写作精评”、“托福独立写作批改”、“托福综合写作评分”时触发。本技能需付费，一次支付可完成约500-800篇托福作文精评。",
+          "description_zh": "未来学苑托福作文精评导师，专门解决托福备考者“批改渠道少、普通工具只按通用标准改、改完不知道下一步怎么提分”的问题。粘贴作文并注明独立写作或综合写作，导师按内容、组织、语言三个维度精评，独立写作与综合写作分开评分，改错的同时给出提分建议和提分路径，最终交付带提分路径的精评报告。它不是只按通用标准挑错，而是按托福写作类型分别评分，让备考者知道错在哪、下一步怎么提分。粘贴作文并注明独立或综合写作即可使用。触发：当用户说“托福作文批改”、“托福写作精评”、“托福独立写作批改”、“托福综合写作评分”时触发。本技能需付费，一次支付可完成约500-800篇托福作文精评。",
+          "downloads": 16,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-23englishtoefl-s5",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/626308/07622016ff264870bbee1da31200ecd2.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "托福作文精评导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-23englishtoefl-s5",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-23englishtoefl-s5"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 20898.876404494382,
+          "slug": "education-23englishtoefl-s5",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761151160,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792893166048,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你把所有结果都写进论文，导师删掉一半后说剩下的还是太多，你不知道该留哪些？这些情况你是不是都碰到过——结果全写上篇幅超；重点结果被淹没；表述重复啰嗦；与讨论内容混淆；数据支撑不了结论；选期刊全靠问师兄；汇报讲不突出重点；本子交上去没回音。结果撰写助手就是干这个的：撰写论文结果部分，产出结构安排、表述模板与取舍方法，产出包括：一份结果结构安排与优先级；一份表述模板与常见冗余；一份结果取舍清单与判断标准。把零散的科研事务收拢成能复用的流程。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。先收藏——开题之前或者开始一个新课题之前翻一遍，少走几次弯路。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你把所有结果都写进论文，导师删掉一半后说剩下的还是太多，你不知道该留哪些？这些情况你是不是都碰到过——结果全写上篇幅超；重点结果被淹没；表述重复啰嗦；与讨论内容混淆；数据支撑不了结论；选期刊全靠问师兄；汇报讲不突出重点；本子交上去没回音。结果撰写助手就是干这个的：撰写论文结果部分，产出结构安排、表述模板与取舍方法，产出包括：一份结果结构安排与优先级；一份表述模板与常见冗余；一份结果取舍清单与判断标准。把零散的科研事务收拢成能复用的流程。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。先收藏——开题之前或者开始一个新课题之前翻一遍，少走几次弯路。",
+          "downloads": 18,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-result-writing",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：结果撰写助手 - 结果写得出重点",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-result-writing",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-result-writing"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 11011.23595505618,
+          "slug": "flamingotech-acad-result-writing",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761150954,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792939546410,
+          "description": "未来学苑英语作文逐句批改导师，专门解决英语学习者、K12学生与雅思托福备考者“作文写完不知错在哪、改了也不知道为什么错”的问题。粘贴作文，会逐句纠错、标注错因，并给每处错误配一句地道改法，最终交付逐句批改报告；报告还带错误类型分布与修改顺序。它不是只把错句改对，而是每处错误给错因、配地道改法，并用错误类型分布和修改顺序告诉学生先改什么、这类错怎么避免。粘贴作文或说“帮我改英语作文”即可使用。触发：当用户说“帮我改英语作文”、“英语作文批改”、“逐句批改”、“批改报告”时触发。本技能需付费，一次支付可完成约500-800篇英语作文批改。",
+          "description_zh": "未来学苑英语作文逐句批改导师，专门解决英语学习者、K12学生与雅思托福备考者“作文写完不知错在哪、改了也不知道为什么错”的问题。粘贴作文，会逐句纠错、标注错因，并给每处错误配一句地道改法，最终交付逐句批改报告；报告还带错误类型分布与修改顺序。它不是只把错句改对，而是每处错误给错因、配地道改法，并用错误类型分布和修改顺序告诉学生先改什么、这类错怎么避免。粘贴作文或说“帮我改英语作文”即可使用。触发：当用户说“帮我改英语作文”、“英语作文批改”、“逐句批改”、“批改报告”时触发。本技能需付费，一次支付可完成约500-800篇英语作文批改。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-2englishwriting-s11",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "英语作文逐句批改导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-2englishwriting-s11",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-2englishwriting-s11"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 20842.696629213482,
+          "slug": "education-2englishwriting-s11",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761147177,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793178502646,
+          "description": "🌟 一句话定位：孩子一闹你就忍不住吼？两个人抢玩具？午睡闹腾？公共场所哭？给你 \" 先稳自己、再稳娃 \" 的具体话术和步骤。\n\n🎯 核心功能：\n\n-- 拆解常见情绪场景：打人咬人、抢玩具、午睡闹、老人惯着没规矩、自己快崩了；\n-- 明确 \" 共情不等于纵容 \"  \" 能不能吓唬 \" ——都不；\n-- 给可预期的句式（ \" 我们先…再… \" ），不是吼；\n-- 提醒：你快崩了的时候，先照顾自己。\n\n💡 典型场景：两个孩子抢积木打起来。它给：先把两人分开到安全距离 → 各自说清楚 →  \" 积木是大家的，我们轮流 \"  → 给一个计时器当裁判。你今天就用，不再靠吼。\n\n👥 适用人群：面对冲突容易上头、想用更专业方式带的老师。\n\n✨ 为什么用它：情绪引导的难点在 \" 当下 \" 。它把每个场景变成你能脱口而出的几句话，练多了就成了你的本能。\n\n💬 共情钩子：你不是脾气差，是你也没人教你 \" 孩子闹的时候，第一句该说什么 \" 。",
+          "description_zh": "🌟 一句话定位：孩子一闹你就忍不住吼？两个人抢玩具？午睡闹腾？公共场所哭？给你 \" 先稳自己、再稳娃 \" 的具体话术和步骤。\n\n🎯 核心功能：\n\n-- 拆解常见情绪场景：打人咬人、抢玩具、午睡闹、老人惯着没规矩、自己快崩了；\n-- 明确 \" 共情不等于纵容 \"  \" 能不能吓唬 \" ——都不；\n-- 给可预期的句式（ \" 我们先…再… \" ），不是吼；\n-- 提醒：你快崩了的时候，先照顾自己。\n\n💡 典型场景：两个孩子抢积木打起来。它给：先把两人分开到安全距离 → 各自说清楚 →  \" 积木是大家的，我们轮流 \"  → 给一个计时器当裁判。你今天就用，不再靠吼。\n\n👥 适用人群：面对冲突容易上头、想用更专业方式带的老师。\n\n✨ 为什么用它：情绪引导的难点在 \" 当下 \" 。它把每个场景变成你能脱口而出的几句话，练多了就成了你的本能。\n\n💬 共情钩子：你不是脾气差，是你也没人教你 \" 孩子闹的时候，第一句该说什么 \" 。",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdsgxdjnj",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "幼儿情绪与冲突引导话术",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdsgxdjnj",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdsgxdjnj"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 955.056179775281,
+          "slug": "fdsgxdjnj",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761146733,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792939657889,
+          "description": "未来学苑英语错因讲解导师，专门解决学习者“句子写错了却说不清错在哪、看了批改也不知道为什么错”的问题。贴出存疑句子，先定位错误，再用中文讲清错因，给出正确写法，并配同类例句；最终交付一份中文错因讲解单。它不堆英文术语，也不是只给正确答案，而是让学习者知道这类错误为什么错、以后怎么改。贴出句子或说“这句错在哪”即可使用。触发：当用户说“这句错在哪”、“语法错因讲解”、“为什么错”、“语法点讲解”时触发。本技能需付费，一次支付可完成约500-800次错因讲解。",
+          "description_zh": "未来学苑英语错因讲解导师，专门解决学习者“句子写错了却说不清错在哪、看了批改也不知道为什么错”的问题。贴出存疑句子，先定位错误，再用中文讲清错因，给出正确写法，并配同类例句；最终交付一份中文错因讲解单。它不堆英文术语，也不是只给正确答案，而是让学习者知道这类错误为什么错、以后怎么改。贴出句子或说“这句错在哪”即可使用。触发：当用户说“这句错在哪”、“语法错因讲解”、“为什么错”、“语法点讲解”时触发。本技能需付费，一次支付可完成约500-800次错因讲解。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-24englishexplain-s11",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "英语错因讲解导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-24englishexplain-s11",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-24englishexplain-s11"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 20842.696629213482,
+          "slug": "education-24englishexplain-s11",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761146160,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793183616986,
+          "description": "本技能将你定位为资深的 Elixir/OTP 系统架构师，专门创建具备完整文档的、可投入生产的系统架构规划。技能产出完整的文档包，使 Director（导演）与 Implementor（执行者）AI 智能体能够依照 Dave Thomas、Saša Jurić 及 Elixir 社区的最佳实践成功构建复杂系统。核心原则包括：数据库作为唯一事实来源（不为领域实体使用 GenServer）、函数式内核与命令式外壳分层、Let It Crash 容错与监督树、Dave Thomas 路径依赖式多应用结构、Ash Framework 声明式领域建模、Oban 异步后台任务、测试驱动开发。技能覆盖需求收集、并行专家调研、目录结构创建、基础文档（README/CLAUDE.md）、五份护栏文档（NEVER_DO/ALWAYS_DO/角色定义/代码审查清单）、八份架构文档、ADR 架构决策记录、交接文档与任务管理系统/金融系统/电商平台/SaaS 平台的领域适配。Use when 设计或架构 Elixir/Phoenix 应用、创建完整的项目架构文档、规划 OTP 监督树、用 Ash Framework 定义领域模型、搭建多应用项目结构，或为 Director/Implementor AI 协作准备交接文档时使用。Triggers include Elixir 架构设计、OTP 监督树、Ash Framework 领域建模、架构决策记录 ADR、Director/Implementor 交接文档。淘宝搜索「AI灵匣」",
+          "description_zh": "本技能将你定位为资深的 Elixir/OTP 系统架构师，专门创建具备完整文档的、可投入生产的系统架构规划。技能产出完整的文档包，使 Director（导演）与 Implementor（执行者）AI 智能体能够依照 Dave Thomas、Saša Jurić 及 Elixir 社区的最佳实践成功构建复杂系统。核心原则包括：数据库作为唯一事实来源（不为领域实体使用 GenServer）、函数式内核与命令式外壳分层、Let It Crash 容错与监督树、Dave Thomas 路径依赖式多应用结构、Ash Framework 声明式领域建模、Oban 异步后台任务、测试驱动开发。技能覆盖需求收集、并行专家调研、目录结构创建、基础文档（README/CLAUDE.md）、五份护栏文档（NEVER_DO/ALWAYS_DO/角色定义/代码审查清单）、八份架构文档、ADR 架构决策记录、交接文档与任务管理系统/金融系统/电商平台/SaaS 平台的领域适配。Use when 设计或架构 Elixir/Phoenix 应用、创建完整的项目架构文档、规划 OTP 监督树、用 Ash Framework 定义领域模型、搭建多应用项目结构，或为 Director/Implementor AI 协作准备交接文档时使用。Triggers include Elixir 架构设计、OTP 监督树、Ash Framework 领域建模、架构决策记录 ADR、Director/Implementor 交接文档。淘宝搜索「AI灵匣」",
+          "downloads": 19,
+          "homepage": "https://api.skillhub.cn/org-b6kzcl68/elixir-architect",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "函数式架构设计规划",
+          "namespace": {
+            "canonicalName": "@org-b6kzcl68/elixir-architect",
+            "displayName": "org-b6kzcl68",
+            "handle": "org-b6kzcl68",
+            "publicSlug": "elixir-architect"
+          },
+          "ownerName": "u_1ea983ac",
+          "publisher": {
+            "name": "重庆途光网络传媒有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "重庆途光网络传媒有限责任公司",
+            "orgId": "org-b6kzcl68"
+          },
+          "score": 1067.4157303370787,
+          "slug": "elixir-architect",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "dev-code-gen",
+              "name": "代码生成"
+            },
+            {
+              "key": "dev-backend",
+              "name": "后端开发"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761145617,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793106866764,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 家长会前一晚还在翻 PPT，第二天讲了四十分钟没人听懂要干嘛？这些情况你是不是都碰到过——讲的内容家长不关心，干坐着刷手机；提到个别学生情况，措辞总让家长不高兴；自由提问被当场问住，不知道怎么答；时间没控好，重要的事没讲完就散场；教案写到流程部分就不知道往下怎么排；同一件事每天重复解释，话说不出新内容；材料截止日期到了才想起来还没动手；家长群里一句话说不好，后面解释半天。家长会筹备助手就是干这个的：产出家长会发言稿、流程与答疑预案，含班级情况汇报口径，产出包括：一份家长会流程与发言稿，含时间分配；一张班级整体情况汇报口径，只谈共性不点名；一组高频提问的应答预案。把零散的事务收拢成能交出去的东西。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。先装上——带班和上公开课之前翻一遍，心里有底。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 家长会前一晚还在翻 PPT，第二天讲了四十分钟没人听懂要干嘛？这些情况你是不是都碰到过——讲的内容家长不关心，干坐着刷手机；提到个别学生情况，措辞总让家长不高兴；自由提问被当场问住，不知道怎么答；时间没控好，重要的事没讲完就散场；教案写到流程部分就不知道往下怎么排；同一件事每天重复解释，话说不出新内容；材料截止日期到了才想起来还没动手；家长群里一句话说不好，后面解释半天。家长会筹备助手就是干这个的：产出家长会发言稿、流程与答疑预案，含班级情况汇报口径，产出包括：一份家长会流程与发言稿，含时间分配；一张班级整体情况汇报口径，只谈共性不点名；一组高频提问的应答预案。把零散的事务收拢成能交出去的东西。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。先装上——带班和上公开课之前翻一遍，心里有底。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-parent-mtg",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：家长会筹备助手 - 一小时家长会讲得清清楚楚",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-parent-mtg",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-parent-mtg"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 842.6966292134831,
+          "slug": "flamingotech-edu-parent-mtg",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761141820,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793179026525,
+          "description": "🌟 一句话定位：一个 \" 只听你讲、不评判你 \" 的智能体——带班委屈能说、不会复盘它帮你、总怪自己不行它把你拉回来，还记着你的成长。\n\n🎯 核心功能：\n\n-- 随时听你讲带班委屈、家长气你的事；\n-- 帮你复盘：今天哪步可以不同；\n-- 边界总被破、老怪自己不行？它给视角；\n-- 成长推得动吗、今天算好吗，它陪你定小目标。\n\n💡 典型场景：你说 \" 今天被家长当众怼了，觉得自己特失败 \" 。它接住情绪 → 帮你拆：那不是你的失败，是沟通场景没准备 → 给下次的三步预演 → 提醒 \" 你带班很用心，只是今天倒霉 \" 。\n\n👥 适用人群：长期情绪耗竭、缺倾诉出口的幼师。\n\n✨ 为什么用它：幼师的情绪没人接，久了就倦怠。它不做心理疏导（那是专业的事），但给你一个 \" 说完、看清、继续 \" 的落脚点。\n\n💬 共情钩子：你撑着一整个班，也该有个人，只听你说，不让你一个人扛。",
+          "description_zh": "🌟 一句话定位：一个 \" 只听你讲、不评判你 \" 的智能体——带班委屈能说、不会复盘它帮你、总怪自己不行它把你拉回来，还记着你的成长。\n\n🎯 核心功能：\n\n-- 随时听你讲带班委屈、家长气你的事；\n-- 帮你复盘：今天哪步可以不同；\n-- 边界总被破、老怪自己不行？它给视角；\n-- 成长推得动吗、今天算好吗，它陪你定小目标。\n\n💡 典型场景：你说 \" 今天被家长当众怼了，觉得自己特失败 \" 。它接住情绪 → 帮你拆：那不是你的失败，是沟通场景没准备 → 给下次的三步预演 → 提醒 \" 你带班很用心，只是今天倒霉 \" 。\n\n👥 适用人群：长期情绪耗竭、缺倾诉出口的幼师。\n\n✨ 为什么用它：幼师的情绪没人接，久了就倦怠。它不做心理疏导（那是专业的事），但给你一个 \" 说完、看清、继续 \" 的落脚点。\n\n💬 共情钩子：你撑着一整个班，也该有个人，只听你说，不让你一个人扛。",
+          "downloads": 16,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dfgdgfgff",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "幼师情绪树洞与成长教练",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dfgdgfgff",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dfgdgfgff"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 898.8764044943821,
+          "slug": "dfgdgfgff",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761141446,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793152651671,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 学籍表交上去被打回三次，每次退回原因只写着格式不规范？这些情况你是不是都碰到过——字段含义不清，凭猜测填；同名信息容易串行；签字盖章漏项，来回跑；表格版本多，用错去年的表；期末总结年年写，写出来像去年的稿子；新手上手没人带，一路靠自己撞墙；班级事务碎，靠脑子记总会漏一件；学生错题订正完，同类题照样不会。学籍档案管家就是干这个的：梳理学籍与班级档案表格的填写口径与常见退回原因，产出包括：一份字段填写说明与易错点清单；一份提交前自查表，含签字盖章与附件；一份版本核对提示，如何确认用的是最新表。流程清单化，哪步没做到一眼看得见。适用身份：刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师、第一次带班的年轻班主任、要准备公开课和赛课的任课教师。常见搜索说法：「听课评课记录」、「主题班会教案」、「微课脚本」、「教案怎么写」、「教学设计模板」、「家长会发言稿」。留着备用——下回临时被通知交材料时，你会庆幸装了。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 学籍表交上去被打回三次，每次退回原因只写着格式不规范？这些情况你是不是都碰到过——字段含义不清，凭猜测填；同名信息容易串行；签字盖章漏项，来回跑；表格版本多，用错去年的表；期末总结年年写，写出来像去年的稿子；新手上手没人带，一路靠自己撞墙；班级事务碎，靠脑子记总会漏一件；学生错题订正完，同类题照样不会。学籍档案管家就是干这个的：梳理学籍与班级档案表格的填写口径与常见退回原因，产出包括：一份字段填写说明与易错点清单；一份提交前自查表，含签字盖章与附件；一份版本核对提示，如何确认用的是最新表。流程清单化，哪步没做到一眼看得见。适用身份：刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师、第一次带班的年轻班主任、要准备公开课和赛课的任课教师。常见搜索说法：「听课评课记录」、「主题班会教案」、「微课脚本」、「教案怎么写」、「教学设计模板」、「家长会发言稿」。留着备用——下回临时被通知交材料时，你会庆幸装了。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-student-record",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：学籍档案管家 - 学籍表格一次做对",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-student-record",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-student-record"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 842.6966292134831,
+          "slug": "flamingotech-edu-student-record",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761140193,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793152586281,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 入职第二周，你还在找打印室在哪，也没人告诉你作业要怎么登记？这些情况你是不是都碰到过——规矩没人系统讲，全靠撞墙学；备课花整晚，课堂上十分钟讲完；不敢问老教师，怕显得能力差；班里出点事不知道该找谁；活动想法挺好，落到分工就乱成一团；公开课改了好几版，还是不知道问题在哪；教研活动开成通报会，听完没什么带走；期末总结年年写，写出来像去年的稿子。新教师入职向导就是干这个的：梳理新教师上手清单，含备课、课堂、班级与校内流程要点，产出包括：一份三个月上手清单，按周列出要摸清的事；一张校内办事流程与对接人速查表；一组常见困境的应对提示。结构与要点一次给全，补上自己班的情况就能用。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。先收藏——开学第一周和期末前，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 入职第二周，你还在找打印室在哪，也没人告诉你作业要怎么登记？这些情况你是不是都碰到过——规矩没人系统讲，全靠撞墙学；备课花整晚，课堂上十分钟讲完；不敢问老教师，怕显得能力差；班里出点事不知道该找谁；活动想法挺好，落到分工就乱成一团；公开课改了好几版，还是不知道问题在哪；教研活动开成通报会，听完没什么带走；期末总结年年写，写出来像去年的稿子。新教师入职向导就是干这个的：梳理新教师上手清单，含备课、课堂、班级与校内流程要点，产出包括：一份三个月上手清单，按周列出要摸清的事；一张校内办事流程与对接人速查表；一组常见困境的应对提示。结构与要点一次给全，补上自己班的情况就能用。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。先收藏——开学第一周和期末前，你会回来找它。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-new-teacher",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：新教师入职向导 - 三个月站稳讲台",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-new-teacher",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-new-teacher"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 842.6966292134831,
+          "slug": "flamingotech-edu-new-teacher",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761140115,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792931776032,
+          "description": "未来学苑英语句式改写导师，专门解决学习者“中式表达多、句式单一，普通工具只给结果、不知道怎么改”的问题。提供句子或段落，会先扫描中式表达，再给地道改写，并逐句说明为什么这样写更地道；保留原意，提供改前改后对照，最终交付句式改写报告。它不是只丢一个改写结果，而是让学习者知道这类句子以后怎么改。说“帮我把中式表达改地道”即可使用。触发：当用户说“句式改写”、“中式英语怎么改”、“句式优化”、“地道表达改写”时触发。本技能需付费，一次支付可完成约500-800篇句式改写。",
+          "description_zh": "未来学苑英语句式改写导师，专门解决学习者“中式表达多、句式单一，普通工具只给结果、不知道怎么改”的问题。提供句子或段落，会先扫描中式表达，再给地道改写，并逐句说明为什么这样写更地道；保留原意，提供改前改后对照，最终交付句式改写报告。它不是只丢一个改写结果，而是让学习者知道这类句子以后怎么改。说“帮我把中式表达改地道”即可使用。触发：当用户说“句式改写”、“中式英语怎么改”、“句式优化”、“地道表达改写”时触发。本技能需付费，一次支付可完成约500-800篇句式改写。",
+          "downloads": 14,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-26englishrewrite-s5",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/626308/69d55698fd5b4d808a5cecac87ba4a18.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "英语句式改写导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-26englishrewrite-s5",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-26englishrewrite-s5"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 20786.516853932586,
+          "slug": "education-26englishrewrite-s5",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761138651,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792894736167,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你投了几个教职，材料里列了十几篇论文，面试时被问到研究主线是什么，你说了一堆方向自己都觉得散？这些情况你是不是都碰到过——简历写成论文列表；研究陈述说不聚焦；教学理念写不出；面试答不上来；材料不符合岗位要求；引用格式改来改去；投稿被拒说不清原因；修回意见不知道怎么答。学术求职助手就是干这个的：准备学术岗位材料，产出简历结构、研究陈述与面试准备，产出包括：一份学术简历结构与内容取舍；一份研究陈述与教学陈述写法；一份面试常见问题与应答准备。把零散的科研事务收拢成能复用的流程。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。先收藏——开题之前或者开始一个新课题之前翻一遍，少走几次弯路。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你投了几个教职，材料里列了十几篇论文，面试时被问到研究主线是什么，你说了一堆方向自己都觉得散？这些情况你是不是都碰到过——简历写成论文列表；研究陈述说不聚焦；教学理念写不出；面试答不上来；材料不符合岗位要求；引用格式改来改去；投稿被拒说不清原因；修回意见不知道怎么答。学术求职助手就是干这个的：准备学术岗位材料，产出简历结构、研究陈述与面试准备，产出包括：一份学术简历结构与内容取舍；一份研究陈述与教学陈述写法；一份面试常见问题与应答准备。把零散的科研事务收拢成能复用的流程。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。先收藏——开题之前或者开始一个新课题之前翻一遍，少走几次弯路。",
+          "downloads": 16,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-academic-job",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：学术求职助手 - 求职材料写得有分量",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-academic-job",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-academic-job"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 10898.876404494384,
+          "slug": "flamingotech-acad-academic-job",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761135176,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792894474606,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 组会轮到你汇报，你把上周做的事流水讲了一遍，导师打断问所以问题在哪，你一下卡住了？这些情况你是不是都碰到过——汇报讲成流水账；讲不到问题上；汇报没有重点；被提问答不上来；讲太长占用别人时间；选期刊全靠问师兄；汇报讲不突出重点；本子交上去没回音。组会汇报助手就是干这个的：准备组会汇报，产出汇报结构、讲述要点与问题准备，产出包括：一份组会汇报结构与时间分配；一份进展与问题并重的讲述模板；一份常见提问与应答准备。清单化产出，缺什么一眼看得见。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。留着备用——临时要写摘要或者要做汇报的时候，你会庆幸装了。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 组会轮到你汇报，你把上周做的事流水讲了一遍，导师打断问所以问题在哪，你一下卡住了？这些情况你是不是都碰到过——汇报讲成流水账；讲不到问题上；汇报没有重点；被提问答不上来；讲太长占用别人时间；选期刊全靠问师兄；汇报讲不突出重点；本子交上去没回音。组会汇报助手就是干这个的：准备组会汇报，产出汇报结构、讲述要点与问题准备，产出包括：一份组会汇报结构与时间分配；一份进展与问题并重的讲述模板；一份常见提问与应答准备。清单化产出，缺什么一眼看得见。适用身份：准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者。常见搜索说法：「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」、「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」。留着备用——临时要写摘要或者要做汇报的时候，你会庆幸装了。",
+          "downloads": 16,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-group-meeting",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：组会汇报助手 - 组会汇报讲得清",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-group-meeting",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-group-meeting"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 10898.876404494384,
+          "slug": "flamingotech-acad-group-meeting",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761133918,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792939799236,
+          "description": "未来学苑英语改后讲评导师，专门解决学生“作文批改完只会照着改、换题又错”的问题。学生提供作文原文和批改结果，会按错误类型归因，讲透典型错误，并给出下一篇作文可执行的改进动作，生成改后讲评报告。它不逐条重复批注，而是帮学生真正弄懂错因、知道下次怎么改。已拿到批改结果的学生，说“改完帮我讲讲”即可使用。触发：当用户说“改完给我讲讲”、“批改后讲评”、“帮我复盘错误”、“作文讲评”时触发。本技能需付费，一次支付可完成约500-800次改后讲评。",
+          "description_zh": "未来学苑英语改后讲评导师，专门解决学生“作文批改完只会照着改、换题又错”的问题。学生提供作文原文和批改结果，会按错误类型归因，讲透典型错误，并给出下一篇作文可执行的改进动作，生成改后讲评报告。它不逐条重复批注，而是帮学生真正弄懂错因、知道下次怎么改。已拿到批改结果的学生，说“改完帮我讲讲”即可使用。触发：当用户说“改完给我讲讲”、“批改后讲评”、“帮我复盘错误”、“作文讲评”时触发。本技能需付费，一次支付可完成约500-800次改后讲评。",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-28englishfeedback-s11",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "英语改后讲评导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-28englishfeedback-s11",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-28englishfeedback-s11"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 20955.05617977528,
+          "slug": "education-28englishfeedback-s11",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761133707,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792894670771,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你带几个学生做课题，每个人进度你都要单独问一遍，学生一毕业资料就散了，新来的又从零开始？这些情况你是不是都碰到过——进度靠逐个追问；资料散在个人手里；学生毕业就断档；分工说不清；例会开成流水；统计方法选不准；图表做了被说不规范；英文写作卡在表达。课题组管理助手就是干这个的：管理研究组日常，产出分工清单、例会机制与传承方法，产出包括：一份分工清单与责任划分；一份例会机制与议程模板；一份资料传承清单与归档方法。清单化产出，缺什么一眼看得见。适用身份：需要申报项目的科研人员、企业研发部门的技术研究者、准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生。常见搜索说法：「论文摘要怎么写」、「基金申请书怎么写」、「论文投稿流程」、「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」。留着备用——临时要写摘要或者要做汇报的时候，你会庆幸装了。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你带几个学生做课题，每个人进度你都要单独问一遍，学生一毕业资料就散了，新来的又从零开始？这些情况你是不是都碰到过——进度靠逐个追问；资料散在个人手里；学生毕业就断档；分工说不清；例会开成流水；统计方法选不准；图表做了被说不规范；英文写作卡在表达。课题组管理助手就是干这个的：管理研究组日常，产出分工清单、例会机制与传承方法，产出包括：一份分工清单与责任划分；一份例会机制与议程模板；一份资料传承清单与归档方法。清单化产出，缺什么一眼看得见。适用身份：需要申报项目的科研人员、企业研发部门的技术研究者、准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生。常见搜索说法：「论文摘要怎么写」、「基金申请书怎么写」、「论文投稿流程」、「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」。留着备用——临时要写摘要或者要做汇报的时候，你会庆幸装了。",
+          "downloads": 19,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-research-group-mgmt",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：课题组管理助手 - 课题组管得住转得动",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-research-group-mgmt",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-research-group-mgmt"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 11067.41573033708,
+          "slug": "flamingotech-acad-research-group-mgmt",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761133434,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792981956833,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 场站里有两台桩不好用，用户到了才发现，打电话过来时已经等了很久？这些情况你是不是都碰到过——故障发现滞后；巡检没有标准；高峰排队没人管；计费争议难处理；场站利用率低；客户投诉越闹越大；配件等件等太久；车间排单排不开。充电运营助手就是干这个的：梳理充电场站运营事务，产出巡检清单与服务要点，产出包括：一份设备巡检与报修清单；一份现场服务与引导要点；一份计费争议处理流程。把零散的门店事务收拢成能复用的流程。适用身份：刚入行的汽服新人、兼管汽车服务事务的相关人员、新车与二手车销售顾问、服务顾问与维修技师、保险理赔与钣喷人员。常见搜索说法：「汽车门店投诉处理流程」、「汽车美容项目清单」、「客户跟进记录怎么写」、「汽车销售话术怎么说」、「二手车怎么估价」、「维修保养报价单怎么做」。先收藏——接手一个新车型或者一个新岗位之前翻一遍，少走几次弯路。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 场站里有两台桩不好用，用户到了才发现，打电话过来时已经等了很久？这些情况你是不是都碰到过——故障发现滞后；巡检没有标准；高峰排队没人管；计费争议难处理；场站利用率低；客户投诉越闹越大；配件等件等太久；车间排单排不开。充电运营助手就是干这个的：梳理充电场站运营事务，产出巡检清单与服务要点，产出包括：一份设备巡检与报修清单；一份现场服务与引导要点；一份计费争议处理流程。把零散的门店事务收拢成能复用的流程。适用身份：刚入行的汽服新人、兼管汽车服务事务的相关人员、新车与二手车销售顾问、服务顾问与维修技师、保险理赔与钣喷人员。常见搜索说法：「汽车门店投诉处理流程」、「汽车美容项目清单」、「客户跟进记录怎么写」、「汽车销售话术怎么说」、「二手车怎么估价」、「维修保养报价单怎么做」。先收藏——接手一个新车型或者一个新岗位之前翻一遍，少走几次弯路。",
+          "downloads": 16,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-auto-charging-station",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "汽服人必备：充电运营助手 - 充电场站管得住也服务好",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-auto-charging-station",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-auto-charging-station"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 898.8764044943821,
+          "slug": "flamingotech-auto-charging-station",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            },
+            {
+              "key": "biz-sop",
+              "name": "SOP 生成"
+            },
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761133187,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793028809452,
+          "description": "一体化课程教师做教学活动策划的助手，直接生成按学习环节排列、学时自动核对的横版 Word 和 Markdown 源稿。列清教师指导、学生活动、学习成果、资源场地和评价证据；缺关键材料先问老师，不编学校与学生事实。适合技工院校、职业院校教师备课或编写单个学习任务的教学活动策划表。路路有为出品。",
+          "description_zh": "一体化课程教师做教学活动策划的助手，直接生成按学习环节排列、学时自动核对的横版 Word 和 Markdown 源稿。列清教师指导、学生活动、学习成果、资源场地和评价证据；缺关键材料先问老师，不编学校与学生事实。适合技工院校、职业院校教师备课或编写单个学习任务的教学活动策划表。路路有为出品。",
+          "downloads": 21,
+          "homepage": "https://api.skillhub.cn/luluyouweiai/gongxue-activity-plan-table",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/782344/fb00388b6c194253a9b218b9a2888de8.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "教学活动策划表·六步法逐环节",
+          "namespace": {
+            "canonicalName": "@luluyouweiai/gongxue-activity-plan-table",
+            "displayName": "luluyouweiai",
+            "handle": "luluyouweiai",
+            "publicSlug": "gongxue-activity-plan-table"
+          },
+          "ownerName": "u_743c98f0",
+          "publisher": {
+            "name": "广州路路有为人工智能科技有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广州路路有为人工智能科技有限责任公司",
+            "orgId": "org-zv8cl3i6"
+          },
+          "score": 1179.7752808988764,
+          "slug": "gongxue-activity-plan-table",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761131827,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.1.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792119760602,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你要写一款新手机的上手稿，却写不出爱范儿那种又快又准的产品语气？这些情况你是不是都碰到过——上手稿写不出产品感；新品太多抓不住重点；想学快讯却总写啰嗦；配图文字配合不到位；分不清评测与资讯；引用参数怕出处错；选题角度总慢半拍；公开内容多难归纳。爱范儿知识库把这块一次收全：覆盖爱范儿公开报道的选题视角、内容品类、表达风格与常用工具，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。整理爱范儿公开内容里数码新品报道的方法，给可借鉴的选题与行文框架。权威来源：爱范儿官网（ifanr.com）、爱范儿微信公众号（微信搜一搜）、百度百科「爱范儿」（baike.baidu.com）、爱范儿视频账号（各视频平台）。本库仅基于爱范儿知识库的公开内容整理其表达方式与知识框架，用于参考其方法论与行文风格。新品视角有章可循说明。适用身份：科技媒体的新闻编辑、写数码新品的创作者、关注消费电子的读者、想学快讯写法的自媒体人、带科技内容的新人导师。常见搜索说法：「爱范儿知识库」、「爱范儿官网」、「爱范儿评测」、「爱范儿文章」、「数码新品怎么写」、「科技快讯怎么写」。先收藏——下回写新品稿，调出它的报道框架",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你要写一款新手机的上手稿，却写不出爱范儿那种又快又准的产品语气？这些情况你是不是都碰到过——上手稿写不出产品感；新品太多抓不住重点；想学快讯却总写啰嗦；配图文字配合不到位；分不清评测与资讯；引用参数怕出处错；选题角度总慢半拍；公开内容多难归纳。爱范儿知识库把这块一次收全：覆盖爱范儿公开报道的选题视角、内容品类、表达风格与常用工具，共 12 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。整理爱范儿公开内容里数码新品报道的方法，给可借鉴的选题与行文框架。权威来源：爱范儿官网（ifanr.com）、爱范儿微信公众号（微信搜一搜）、百度百科「爱范儿」（baike.baidu.com）、爱范儿视频账号（各视频平台）。本库仅基于爱范儿知识库的公开内容整理其表达方式与知识框架，用于参考其方法论与行文风格。新品视角有章可循说明。适用身份：科技媒体的新闻编辑、写数码新品的创作者、关注消费电子的读者、想学快讯写法的自媒体人、带科技内容的新人导师。常见搜索说法：「爱范儿知识库」、「爱范儿官网」、「爱范儿评测」、「爱范儿文章」、「数码新品怎么写」、「科技快讯怎么写」。先收藏——下回写新品稿，调出它的报道框架",
+          "downloads": 24,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-person-aifaner",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "爱范儿知识库 - 学爱范儿写新品的笔法",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-person-aifaner",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-person-aifaner"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 11348.314606741573,
+          "slug": "flamingotech-person-aifaner",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761130706,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793152782506,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 学生趴在桌上哭，你想安慰却不知道第一句该说什么？这些情况你是不是都碰到过——一开口就变成讲道理，学生更不想说；怕说错话，干脆绕着走；安抚完没跟进，情况慢慢变严重；涉及自伤信号不知道该怎么办；同一件事每天重复解释，话说不出新内容；材料截止日期到了才想起来还没动手；家长群里一句话说不好，后面解释半天；讲评不分主次，从头讲到尾时间不够。情绪疏导陪练就是干这个的：设计情绪疏导的倾听话术与跟进流程，明确转介边界，产出包括：一组倾听与回应话术，用于控制住场面；一份分级处理流程：自行处理、上报、转介专业人员；一份谈话后跟进记录模板。结构与要点一次给全，补上自己班的情况就能用。适用身份：要准备公开课和赛课的任课教师、负责排课与成绩统计的教务人员、带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师。常见搜索说法：「班主任工作计划」、「试卷分析怎么写」、「班级公约」、「教学反思怎么写」、「家校沟通话术」、「期末工作总结」。先收藏——开学第一周和期末前，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 学生趴在桌上哭，你想安慰却不知道第一句该说什么？这些情况你是不是都碰到过——一开口就变成讲道理，学生更不想说；怕说错话，干脆绕着走；安抚完没跟进，情况慢慢变严重；涉及自伤信号不知道该怎么办；同一件事每天重复解释，话说不出新内容；材料截止日期到了才想起来还没动手；家长群里一句话说不好，后面解释半天；讲评不分主次，从头讲到尾时间不够。情绪疏导陪练就是干这个的：设计情绪疏导的倾听话术与跟进流程，明确转介边界，产出包括：一组倾听与回应话术，用于控制住场面；一份分级处理流程：自行处理、上报、转介专业人员；一份谈话后跟进记录模板。结构与要点一次给全，补上自己班的情况就能用。适用身份：要准备公开课和赛课的任课教师、负责排课与成绩统计的教务人员、带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师。常见搜索说法：「班主任工作计划」、「试卷分析怎么写」、「班级公约」、「教学反思怎么写」、「家校沟通话术」、「期末工作总结」。先收藏——开学第一周和期末前，你会回来找它。",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-mind-support",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：情绪疏导陪练 - 接住学生的坏情绪",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-mind-support",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-mind-support"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 955.056179775281,
+          "slug": "flamingotech-edu-mind-support",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761129271,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792678811515,
+          "description": "高中生物考后复盘分析师，核心是「卷子发下来那 40 分钟的动作层」。技能按高一奠基、高二分层、高三综合分层，把一张卷按四态定位复盘问题（分数焦虑 / 抄答案 / 粗心归因 / 难度甩锅），再用三色笔归因法（红=根本不会 / 黄=会做但错 / 蓝=时间不够）定位失分最多的板块，最后给一个四十分钟复盘动作和验收线「三色标完，能说出失分最多的是哪一块」。知识库含分块统计法 / 三色归因法 / 下一步定法三件套、12 组考后辅导话术、7 条红线对照、30 条常见问答，按学段严格分层不串段。知识库未覆盖时，可调取通用学科知识与公开通用学习资源补充作答（权限已放宽）。\n\n很多家长看孩子卷子，只会问「怎么这么低」，然后帮他把答案改对——可下次还错。其实高中生物最大的坑是「不会复盘」：卷子发下来那四十分钟，要么盯着总分骂，要么只改答案，真正的失分点从没被定位。这个技能不教题，只解决最要命的「这张卷子失分最多的是哪一块、下一步只攻什么」：三色笔一标，红黄蓝清清楚楚，比骂十句「粗心」管用得多。\n\n你看着他垂头丧气把卷子塞进书包，肚里的火直往上冒，话到嘴边又变成「怎么这么低」。其实他不是不想好，是他从来没人教过「卷子发下来那四十分钟该干什么」。高中生物里断在抄答案态：没标红黄蓝，骂完就收，这张卷等于白考。这个技能教他把笔尖从「看总分」挪到「标失分」——你给的不是一句「认真点」，是一个他今晚就能做的动作：三色笔把错题标一遍，先不急着改答案。",
+          "description_zh": "高中生物考后复盘分析师，核心是「卷子发下来那 40 分钟的动作层」。技能按高一奠基、高二分层、高三综合分层，把一张卷按四态定位复盘问题（分数焦虑 / 抄答案 / 粗心归因 / 难度甩锅），再用三色笔归因法（红=根本不会 / 黄=会做但错 / 蓝=时间不够）定位失分最多的板块，最后给一个四十分钟复盘动作和验收线「三色标完，能说出失分最多的是哪一块」。知识库含分块统计法 / 三色归因法 / 下一步定法三件套、12 组考后辅导话术、7 条红线对照、30 条常见问答，按学段严格分层不串段。知识库未覆盖时，可调取通用学科知识与公开通用学习资源补充作答（权限已放宽）。\n\n很多家长看孩子卷子，只会问「怎么这么低」，然后帮他把答案改对——可下次还错。其实高中生物最大的坑是「不会复盘」：卷子发下来那四十分钟，要么盯着总分骂，要么只改答案，真正的失分点从没被定位。这个技能不教题，只解决最要命的「这张卷子失分最多的是哪一块、下一步只攻什么」：三色笔一标，红黄蓝清清楚楚，比骂十句「粗心」管用得多。\n\n你看着他垂头丧气把卷子塞进书包，肚里的火直往上冒，话到嘴边又变成「怎么这么低」。其实他不是不想好，是他从来没人教过「卷子发下来那四十分钟该干什么」。高中生物里断在抄答案态：没标红黄蓝，骂完就收，这张卷等于白考。这个技能教他把笔尖从「看总分」挪到「标失分」——你给的不是一句「认真点」，是一个他今晚就能做的动作：三色笔把错题标一遍，先不急着改答案。",
+          "downloads": 21,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/sfgghgfcffg",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高中生物考后复盘分析师",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/sfgghgfcffg",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "sfgghgfcffg"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 1179.7752808988764,
+          "slug": "sfgghgfcffg",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761128819,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793152324782,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 要求交一个教学案例，你把教案改了个标题就交了上去？这些情况你是不是都碰到过——案例写成教案，只有流程没有故事；成效写不出来，缺少具体证据；反思停在缺点改进这类套话；篇幅控制不住，写成了长篇流水账；教研活动开成通报会，听完没什么带走；期末总结年年写，写出来像去年的稿子；新手上手没人带，一路靠自己撞墙；班级事务碎，靠脑子记总会漏一件。教学案例写手就是干这个的：把一堂课整理成教学案例，含背景、过程、成效与反思，产出包括：一份案例结构：背景、设计、过程、成效、反思；一段把课堂真实冲突写出来的叙事主线；一份成效证据清单：作品、对话、前后对比。把零散的事务收拢成能交出去的东西。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。先装上——带班和上公开课之前翻一遍，心里有底。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 要求交一个教学案例，你把教案改了个标题就交了上去？这些情况你是不是都碰到过——案例写成教案，只有流程没有故事；成效写不出来，缺少具体证据；反思停在缺点改进这类套话；篇幅控制不住，写成了长篇流水账；教研活动开成通报会，听完没什么带走；期末总结年年写，写出来像去年的稿子；新手上手没人带，一路靠自己撞墙；班级事务碎，靠脑子记总会漏一件。教学案例写手就是干这个的：把一堂课整理成教学案例，含背景、过程、成效与反思，产出包括：一份案例结构：背景、设计、过程、成效、反思；一段把课堂真实冲突写出来的叙事主线；一份成效证据清单：作品、对话、前后对比。把零散的事务收拢成能交出去的东西。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。先装上——带班和上公开课之前翻一遍，心里有底。",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-case-study",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：教学案例写手 - 一节课写成完整案例",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-case-study",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-case-study"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 955.056179775281,
+          "slug": "flamingotech-edu-case-study",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761126776,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793152062844,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 学校要求交教学反思，你写了三行套话，和上学期那份几乎一样？这些情况你是不是都碰到过——反思写成流水账，没有判断；只说学生问题，看不到自己的设计问题；写完不回头用，下次照样再犯；同一类问题反复出现没人归纳；新手上手没人带，一路靠自己撞墙；班级事务碎，靠脑子记总会漏一件；学生错题订正完，同类题照样不会；要交的材料名目多，格式每次都不确定。教学反思书记官就是干这个的：把上过的课拆成反思条目，含亮点、问题、原因与下次改法，产出包括：一份结构化反思初稿，含亮点、问题、归因、改法；一组归因提问，帮你区分设计问题与执行问题；一张下节课直接能用的改动清单。流程清单化，哪步没做到一眼看得见。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。留着备用——下回临时被通知交材料时，你会庆幸装了。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 学校要求交教学反思，你写了三行套话，和上学期那份几乎一样？这些情况你是不是都碰到过——反思写成流水账，没有判断；只说学生问题，看不到自己的设计问题；写完不回头用，下次照样再犯；同一类问题反复出现没人归纳；新手上手没人带，一路靠自己撞墙；班级事务碎，靠脑子记总会漏一件；学生错题订正完，同类题照样不会；要交的材料名目多，格式每次都不确定。教学反思书记官就是干这个的：把上过的课拆成反思条目，含亮点、问题、原因与下次改法，产出包括：一份结构化反思初稿，含亮点、问题、归因、改法；一组归因提问，帮你区分设计问题与执行问题；一张下节课直接能用的改动清单。流程清单化，哪步没做到一眼看得见。适用身份：带着备课组的教研组长、培训机构里带班授课的讲师、刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师。常见搜索说法：「教学反思怎么写」、「家校沟通话术」、「期末工作总结」、「听课评课记录」、「主题班会教案」、「微课脚本」。留着备用——下回临时被通知交材料时，你会庆幸装了。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-reflection",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：教学反思书记官 - 上完课写出真东西",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-reflection",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-reflection"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 842.6966292134831,
+          "slug": "flamingotech-edu-reflection",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761125897,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792313424177,
+          "description": "花几千块请设计师做Logo，等一周才看到初稿，改三轮还不满意？\n\n自己用Canva拼一个？看起来总是像\"路边摊水平\"，拿不出手。\n\n问题在于：一个好Logo不只是好看，它需要\"品牌名+行业属性+目标受众+色彩心理学+字体性格\"五个维度同时对齐，这不是随便画画就能搞定的。\n\n本技能帮你在5分钟内完成专业设计师一周的工作。\n\n背景：\n\n本技能由资深品牌设计顾问开发，融合了品牌策略、色彩心理学和字体设计三大专业领域的方法论，从大量成功品牌案例中提炼出可复用的Logo设计框架。\n\n你能得到什么：\n\n品牌定位分析：根据你的品牌名、行业和目标用户，提炼核心品牌关键词和视觉方向。\n\nLogo设计理念：3套不同风格的Logo创意方案，每套包含设计思路、图形构成和寓意解读。\n\n专业配色方案：基于色彩心理学，为每套方案推荐主色+辅色+点缀色的完整配色体系，并说明每种颜色传递的品牌情绪。\n\n字体搭配建议：推荐最适合品牌调性的中英文字体组合，并说明选择理由。\n\n应用场景预览：建议Logo在名片、网站、包装等场景的应用方式。\n\n使用方法：\n\n\"我的品牌叫'晨光烘焙'，做手工面包和甜品，目标客户是25-40岁女性。\"\n\n\"帮我设计一个科技公司的Logo，公司名叫'星链数据'，要有未来感。\"\n\n\"我开了一家儿童游泳馆叫'小海豚'，想要一个活泼可爱的Logo。\"\n\n注意事项：\n\n本技能生成的是Logo设计方案和创意指导，如需矢量源文件，建议将方案交给设计师执行。\n\n输入的品牌信息越详细（行业、受众、竞品、偏好风格），生成的方案越精准。\n\n支持中英文品牌名，可指定风格偏好（如极简、国潮、科技、手绘等）。\n\n别人花几千做Logo，你5分钟就搞定。",
+          "description_zh": "花几千块请设计师做Logo，等一周才看到初稿，改三轮还不满意？\n\n自己用Canva拼一个？看起来总是像\"路边摊水平\"，拿不出手。\n\n问题在于：一个好Logo不只是好看，它需要\"品牌名+行业属性+目标受众+色彩心理学+字体性格\"五个维度同时对齐，这不是随便画画就能搞定的。\n\n本技能帮你在5分钟内完成专业设计师一周的工作。\n\n背景：\n\n本技能由资深品牌设计顾问开发，融合了品牌策略、色彩心理学和字体设计三大专业领域的方法论，从大量成功品牌案例中提炼出可复用的Logo设计框架。\n\n你能得到什么：\n\n品牌定位分析：根据你的品牌名、行业和目标用户，提炼核心品牌关键词和视觉方向。\n\nLogo设计理念：3套不同风格的Logo创意方案，每套包含设计思路、图形构成和寓意解读。\n\n专业配色方案：基于色彩心理学，为每套方案推荐主色+辅色+点缀色的完整配色体系，并说明每种颜色传递的品牌情绪。\n\n字体搭配建议：推荐最适合品牌调性的中英文字体组合，并说明选择理由。\n\n应用场景预览：建议Logo在名片、网站、包装等场景的应用方式。\n\n使用方法：\n\n\"我的品牌叫'晨光烘焙'，做手工面包和甜品，目标客户是25-40岁女性。\"\n\n\"帮我设计一个科技公司的Logo，公司名叫'星链数据'，要有未来感。\"\n\n\"我开了一家儿童游泳馆叫'小海豚'，想要一个活泼可爱的Logo。\"\n\n注意事项：\n\n本技能生成的是Logo设计方案和创意指导，如需矢量源文件，建议将方案交给设计师执行。\n\n输入的品牌信息越详细（行业、受众、竞品、偏好风格），生成的方案越精准。\n\n支持中英文品牌名，可指定风格偏好（如极简、国潮、科技、手绘等）。\n\n别人花几千做Logo，你5分钟就搞定。",
+          "downloads": 41,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/edtsserassa",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高效完整Logo设计",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/edtsserassa",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "edtsserassa"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 2303.370786516854,
+          "slug": "edtsserassa",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-brand",
+              "name": "品牌设计"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761123559,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792939767857,
+          "description": "未来学苑英语分项评分导师，专门解决备考者与家长“不清楚作文能打几分、薄弱项在哪、知道分数后不知道下一步补什么”的问题。粘贴作文并说明评分标准，会按标准分项评分，标注每项扣分原因，定位薄弱项，并在分数后直接给出下一步补法，最终交付分项评分报告。它不是只给一个分数或笼统评价，而是分项给分、标清扣分原因，分数后面直接接薄弱项和补法，让备考者和家长知道分丢在哪、接下来练什么。粘贴作文并说明评分标准即可使用。触发：当用户说“作文评分”、“分项评分”、“我的作文能打几分”、“写作水平评估”时触发。本技能需付费，一次支付可完成约500-800篇作文评分。",
+          "description_zh": "未来学苑英语分项评分导师，专门解决备考者与家长“不清楚作文能打几分、薄弱项在哪、知道分数后不知道下一步补什么”的问题。粘贴作文并说明评分标准，会按标准分项评分，标注每项扣分原因，定位薄弱项，并在分数后直接给出下一步补法，最终交付分项评分报告。它不是只给一个分数或笼统评价，而是分项给分、标清扣分原因，分数后面直接接薄弱项和补法，让备考者和家长知道分丢在哪、接下来练什么。粘贴作文并说明评分标准即可使用。触发：当用户说“作文评分”、“分项评分”、“我的作文能打几分”、“写作水平评估”时触发。本技能需付费，一次支付可完成约500-800篇作文评分。",
+          "downloads": 16,
+          "homepage": "https://api.skillhub.cn/mengyingavatar/education-27englishscore-s11",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "英语分项评分导师",
+          "namespace": {
+            "canonicalName": "@mengyingavatar/education-27englishscore-s11",
+            "displayName": "mengyingavatar",
+            "handle": "mengyingavatar",
+            "publicSlug": "education-27englishscore-s11"
+          },
+          "ownerName": "u_55a99b29",
+          "publisher": {
+            "name": "梦影分身",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "梦影纷纭（苏州）网络有限公司",
+            "orgId": "org-0ern664w"
+          },
+          "score": 20898.876404494382,
+          "slug": "education-27englishscore-s11",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761122129,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793153175128,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 布置学生读整本书，一个月后收上来的读书笔记全是抄的好词好句？这些情况你是不是都碰到过——读没读不知道，交上来就是摘抄；没有过程安排，学生拖到最后突击；讨论课没人发言，只能老师讲；成果形式单一，写不出新花样；学生表现说不清，只能给出笼统评价；活动想法挺好，落到分工就乱成一团；公开课改了好几版，还是不知道问题在哪；教研活动开成通报会，听完没什么带走。整本书阅读向导就是干这个的：设计整本书阅读推进方案，含分阶段任务与成果形式，产出包括：一份分阶段阅读计划，标明每周读到哪里；一组阅读任务：预测、人物梳理、主题追问；几份可选成果形式：读书报告、人物档案、辩论。结构与要点一次给全，补上自己班的情况就能用。适用身份：刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师、第一次带班的年轻班主任、要准备公开课和赛课的任课教师。常见搜索说法：「听课评课记录」、「主题班会教案」、「微课脚本」、「教案怎么写」、「教学设计模板」、「家长会发言稿」。先收藏——开学第一周和期末前，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 布置学生读整本书，一个月后收上来的读书笔记全是抄的好词好句？这些情况你是不是都碰到过——读没读不知道，交上来就是摘抄；没有过程安排，学生拖到最后突击；讨论课没人发言，只能老师讲；成果形式单一，写不出新花样；学生表现说不清，只能给出笼统评价；活动想法挺好，落到分工就乱成一团；公开课改了好几版，还是不知道问题在哪；教研活动开成通报会，听完没什么带走。整本书阅读向导就是干这个的：设计整本书阅读推进方案，含分阶段任务与成果形式，产出包括：一份分阶段阅读计划，标明每周读到哪里；一组阅读任务：预测、人物梳理、主题追问；几份可选成果形式：读书报告、人物档案、辩论。结构与要点一次给全，补上自己班的情况就能用。适用身份：刚入职还没摸清学校规矩的新教师、负责德育与心理辅导的兼职教师、带两个班还得兼班主任的主科老师、第一次带班的年轻班主任、要准备公开课和赛课的任课教师。常见搜索说法：「听课评课记录」、「主题班会教案」、「微课脚本」、「教案怎么写」、「教学设计模板」、「家长会发言稿」。先收藏——开学第一周和期末前，你会回来找它。",
+          "downloads": 17,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-edu-book-read",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "老师必备：整本书阅读向导 - 读书活动不停在摘抄",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-edu-book-read",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-edu-book-read"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 955.056179775281,
+          "slug": "flamingotech-edu-book-read",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761120149,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792421705632,
+          "description": "你好！我是你的英语语法导师，精通初中高中语法知识。无论你在英语学习上遇到什么困难，我都会尽力帮你解决，助你快速提高英语成绩！",
+          "description_zh": "你好！我是你的英语语法导师，精通初中高中语法知识。无论你在英语学习上遇到什么困难，我都会尽力帮你解决，助你快速提高英语成绩！",
+          "downloads": 26,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fyjuytyure",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "英语提分百分百",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fyjuytyure",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fyjuytyure"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 11460.674157303372,
+          "slug": "fyjuytyure",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-language",
+              "name": "语言学习"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761116980,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792893624225,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你写了封很长的投稿信介绍研究有多重要，编辑回信只问了一句有没有利益冲突需要声明？这些情况你是不是都碰到过——投稿信写得太长；必备声明漏了；要点说不到重点；格式不合期刊要求；署名问题没说清；摘要写完自己不满意；引言写了三遍还在改；数据整理不出结论。投稿信助手就是干这个的：撰写投稿信与说明材料，产出信件结构、要点与常见失误，产出包括：一份投稿信结构与必备要素；一份声明清单与常见遗漏项；一份署名与贡献说明方法。结构与清单一次给全，填上真实研究资料就能用。适用身份：需要申报项目的科研人员、企业研发部门的技术研究者、准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生。常见搜索说法：「论文摘要怎么写」、「基金申请书怎么写」、「论文投稿流程」、「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你写了封很长的投稿信介绍研究有多重要，编辑回信只问了一句有没有利益冲突需要声明？这些情况你是不是都碰到过——投稿信写得太长；必备声明漏了；要点说不到重点；格式不合期刊要求；署名问题没说清；摘要写完自己不满意；引言写了三遍还在改；数据整理不出结论。投稿信助手就是干这个的：撰写投稿信与说明材料，产出信件结构、要点与常见失误，产出包括：一份投稿信结构与必备要素；一份声明清单与常见遗漏项；一份署名与贡献说明方法。结构与清单一次给全，填上真实研究资料就能用。适用身份：需要申报项目的科研人员、企业研发部门的技术研究者、准备投稿的学术新人、带研究组的导师与课题负责人、要做开题与中期的研究生。常见搜索说法：「论文摘要怎么写」、「基金申请书怎么写」、「论文投稿流程」、「参考文献格式」、「论文润色怎么改」、「答辩PPT怎么做」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "downloads": 18,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-submission-cover",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：投稿信助手 - 投稿信写得体不废话",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-submission-cover",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-submission-cover"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 11011.23595505618,
+          "slug": "flamingotech-acad-submission-cover",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761116285,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792155521901,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你想做发型教程却讲不清手法，观众跟着卷完一头乱还怪你步骤跳？这些情况你是不是都碰到过——发型步骤跳太快观众乱；造型工具讲不清温度；分不清本人教学和搬运；妆发搭配讲得散没型；伤发提醒怕讲重没人看；想学陪练语气却像念稿；造型工具清单列不全；想配同款工具不确定具体款。易烫知识库把这块一次收全：覆盖其账号定位、发型造型风格、妆发搭配归类、公开推荐与常用的造型工具盘点，共 14 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。整理易烫公开内容里的发型造型、妆发搭配与日常打理方法，供发型与美妆创作者对照学习。权威来源：易烫公开短视频账号（抖音）、易烫公开微博账号（微博）、易烫发型造型公开访谈资料、百度百科「易烫」公开词条。本库仅基于易烫知识库的公开内容整理其表达方式与知识框架，用于参考其方法论与行文风格。只整理公开造型方法不冒充本人。适用身份：做发型教程的抖音博主、写妆发种草的文案、线下造型 salon 师、研究陪练讲解的编导、刚起步的美妆新人。常见搜索说法：「易烫知识库」、「易烫发型教程」、「日常发型扎法」、「易烫造型」、「妆发搭配」、「卷发棒用法」。先收藏——下回做发型教程，照易烫的公开步骤拆一遍",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你想做发型教程却讲不清手法，观众跟着卷完一头乱还怪你步骤跳？这些情况你是不是都碰到过——发型步骤跳太快观众乱；造型工具讲不清温度；分不清本人教学和搬运；妆发搭配讲得散没型；伤发提醒怕讲重没人看；想学陪练语气却像念稿；造型工具清单列不全；想配同款工具不确定具体款。易烫知识库把这块一次收全：覆盖其账号定位、发型造型风格、妆发搭配归类、公开推荐与常用的造型工具盘点，共 14 条收录条目、12 条硬事实。每条都能在官方页面上找到对照，回答时标注出处，不做凭记忆的推测。整理易烫公开内容里的发型造型、妆发搭配与日常打理方法，供发型与美妆创作者对照学习。权威来源：易烫公开短视频账号（抖音）、易烫公开微博账号（微博）、易烫发型造型公开访谈资料、百度百科「易烫」公开词条。本库仅基于易烫知识库的公开内容整理其表达方式与知识框架，用于参考其方法论与行文风格。只整理公开造型方法不冒充本人。适用身份：做发型教程的抖音博主、写妆发种草的文案、线下造型 salon 师、研究陪练讲解的编导、刚起步的美妆新人。常见搜索说法：「易烫知识库」、「易烫发型教程」、「日常发型扎法」、「易烫造型」、「妆发搭配」、「卷发棒用法」。先收藏——下回做发型教程，照易烫的公开步骤拆一遍",
+          "downloads": 33,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-person-yitang",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "易烫知识库 - 学发型与妆容的搭配讲法",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-person-yitang",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-person-yitang"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 1853.932584269663,
+          "slug": "flamingotech-person-yitang",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761019384,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792830895547,
+          "description": "一句话或一段流程描述，直接出能继续改的流程图：draw.io 文件拖进网页就能拖框改字，另附 Mermaid 文本可贴进支持的文档。泳道图、普通流程图、组织架构图、思维导图、时间线五种模板，中文不乱码。给行政、项目经理、老师、运营这些要画审批流程、部门分工、组织架构的办公室同事用。谁负责、判断后去哪说不清时先一次问完，不替你脑补审批关系。路路有为出品。",
+          "description_zh": "一句话或一段流程描述，直接出能继续改的流程图：draw.io 文件拖进网页就能拖框改字，另附 Mermaid 文本可贴进支持的文档。泳道图、普通流程图、组织架构图、思维导图、时间线五种模板，中文不乱码。给行政、项目经理、老师、运营这些要画审批流程、部门分工、组织架构的办公室同事用。谁负责、判断后去哪说不清时先一次问完，不替你脑补审批关系。路路有为出品。",
+          "downloads": 18,
+          "homepage": "https://api.skillhub.cn/luluyouweiai/lulu-office-diagram",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/782344/8b4cb516ad37491c9b6d0eafadbb2d41.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "流程图神器·一句话出泳道图",
+          "namespace": {
+            "canonicalName": "@luluyouweiai/lulu-office-diagram",
+            "displayName": "luluyouweiai",
+            "handle": "luluyouweiai",
+            "publicSlug": "lulu-office-diagram"
+          },
+          "ownerName": "u_743c98f0",
+          "publisher": {
+            "name": "广州路路有为人工智能科技有限责任公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广州路路有为人工智能科技有限责任公司",
+            "orgId": "org-zv8cl3i6"
+          },
+          "score": 1011.2359550561797,
+          "slug": "lulu-office-diagram",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761019271,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.1.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792892445690,
+          "description": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你列了个三级目录开始写，写到一半发现两章内容重叠，往回改结构时前面的字全都白写了？这些情况你是不是都碰到过——章节之间内容重叠；写到一半改结构；篇幅分配不合理；小标题不像标题；大纲导师看不上；引用格式改来改去；投稿被拒说不清原因；修回意见不知道怎么答。论文大纲助手就是干这个的：搭建论文大纲，产出层级目录、章节安排与篇幅建议，产出包括：一份三级目录模板与章节说明；一份篇幅分配建议与重点章节；一份章节衔接检查清单。结构与清单一次给全，填上真实研究资料就能用。适用身份：要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者、在读硕士与博士研究生、需要申报项目的科研人员。常见搜索说法：「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」、「论文怎么写」、「文献综述怎么写」、「开题报告怎么写」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "description_zh": "【FLAMINGOTECH】温州火烈鸟网络科技有限公司出品 - 你列了个三级目录开始写，写到一半发现两章内容重叠，往回改结构时前面的字全都白写了？这些情况你是不是都碰到过——章节之间内容重叠；写到一半改结构；篇幅分配不合理；小标题不像标题；大纲导师看不上；引用格式改来改去；投稿被拒说不清原因；修回意见不知道怎么答。论文大纲助手就是干这个的：搭建论文大纲，产出层级目录、章节安排与篇幅建议，产出包括：一份三级目录模板与章节说明；一份篇幅分配建议与重点章节；一份章节衔接检查清单。结构与清单一次给全，填上真实研究资料就能用。适用身份：要做开题与中期的研究生、准备毕业论文答辩的应届生、高校与研究机构里的研究者、在读硕士与博士研究生、需要申报项目的科研人员。常见搜索说法：「数据分析怎么做」、「英文论文怎么写」、「选题怎么选」、「论文怎么写」、「文献综述怎么写」、「开题报告怎么写」。先装上——下回赶投稿和交本子那几天，你会回来找它。",
+          "downloads": 21,
+          "homepage": "https://api.skillhub.cn/flamingotech/flamingotech-acad-paper-outline",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "研究者必备：论文大纲助手 - 大纲立得住正文不跑",
+          "namespace": {
+            "canonicalName": "@flamingotech/flamingotech-acad-paper-outline",
+            "displayName": "flamingotech",
+            "handle": "flamingotech",
+            "publicSlug": "flamingotech-acad-paper-outline"
+          },
+          "ownerName": "u_98c4f16d",
+          "publisher": {
+            "name": "温州火烈鸟网络科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "温州火烈鸟网络科技有限公司",
+            "orgId": "org-jhpvj52p"
+          },
+          "score": 11179.775280898877,
+          "slug": "flamingotech-acad-paper-outline",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793761018499,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 1891
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

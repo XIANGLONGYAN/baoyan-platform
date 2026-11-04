@@ -1,0 +1,186 @@
+{
+  "_说明": "发布到虾友 SkillHub / 腾讯 SkillHub 时的字段对齐文件。课程学习类（skillType=course）必须带齐 author / totalChapters / freeChapters / readingStyles，否则平台详情页的章节与陪伴风格会显示为空。",
+  "slug": "lijianmei-xingcheng-coach",
+  "name": "东莞东城星城店·丽减美·减重陪练",
+  "displayName": "东莞东城星城店·丽减美·减重陪练",
+  "description": "丽减美门店培训体系的AI化陪练。把三讲基础知识、手法穴位、餐图点评、涨掉秤分析、顾客异议应答与店长经营管理共19份课件，蒸馏成一位能随时提问的门店实战导师。店长、店员、加盟商可以直接问「顾客涨秤了怎么分析」「这个身体状况能不能接」「顾客说产品贵怎么答」，AI按门店真实的话术和方法给出可落地的回答，并保留原培训体系的分寸与边界。",
+  "version": "1.0.0",
+  "skillType": "course",
+  "category": "课程学习",
+  "categoryId": "course",
+  "language": "zh-CN",
+  "tags": [
+    "减重门店",
+    "减肥培训",
+    "经络穴位",
+    "顾客管理",
+    "涨掉秤分析",
+    "饮食指导",
+    "店长管理",
+    "减肥话术"
+  ],
+  "author": "东莞东城丽减美*星城店",
+  "authorTitle": "东莞东城丽减美*星城店",
+  "coverImage": "",
+  "isFree": true,
+  "price": 0,
+  "pricing_model": "free",
+  "totalChapters": 16,
+  "freeChapters": 4,
+  "readingStyles": [
+    "mentor",
+    "strict",
+    "friend"
+  ],
+  "readingStyles_说明": {
+    "可选值（课程类）": {
+      "strict": "严师",
+      "friend": "益友",
+      "mentor": "实战导师",
+      "peer": "学霸同学"
+    },
+    "本包默认": "mentor（实战导师）为主，兼顾 strict（严师）与 friend（益友）"
+  },
+  "章节结构": [
+    {
+      "no": 1,
+      "title": "肥胖的危害",
+      "篇": "认知篇",
+      "free": true
+    },
+    {
+      "no": 2,
+      "title": "肥胖的原因与接待边界",
+      "篇": "认知篇",
+      "free": true
+    },
+    {
+      "no": 3,
+      "title": "能量的来源与消耗（含低代谢）",
+      "篇": "认知篇",
+      "free": true
+    },
+    {
+      "no": 4,
+      "title": "十大减肥方法",
+      "篇": "认知篇",
+      "free": true
+    },
+    {
+      "no": 5,
+      "title": "丽减美减重原理与三阶段",
+      "篇": "原理篇",
+      "free": false
+    },
+    {
+      "no": 6,
+      "title": "产品与仪器",
+      "篇": "原理篇",
+      "free": false
+    },
+    {
+      "no": 7,
+      "title": "经络与穴位",
+      "篇": "原理篇",
+      "free": false
+    },
+    {
+      "no": 8,
+      "title": "点穴收胃手法与精油手法",
+      "篇": "原理篇",
+      "free": false
+    },
+    {
+      "no": 9,
+      "title": "饮食原则与饥饿感管理",
+      "篇": "执行篇",
+      "free": false
+    },
+    {
+      "no": 10,
+      "title": "饮水与作息",
+      "篇": "执行篇",
+      "free": false
+    },
+    {
+      "no": 11,
+      "title": "餐图点评",
+      "篇": "执行篇",
+      "free": false
+    },
+    {
+      "no": 12,
+      "title": "涨掉秤分析七步法",
+      "篇": "执行篇",
+      "free": false
+    },
+    {
+      "no": 13,
+      "title": "顾客管理与六大防线",
+      "篇": "经营篇",
+      "free": false
+    },
+    {
+      "no": 14,
+      "title": "顾客异议应答",
+      "篇": "经营篇",
+      "free": false
+    },
+    {
+      "no": 15,
+      "title": "产品销售",
+      "篇": "经营篇",
+      "free": false
+    },
+    {
+      "no": 16,
+      "title": "店长经营管理（含时间/员工/数据）",
+      "篇": "经营篇",
+      "free": false
+    }
+  ],
+  "fileTree": [
+    {
+      "name": "SKILL.md",
+      "path": "SKILL.md",
+      "size": 25178
+    },
+    {
+      "name": "01-chapter-index.md",
+      "path": "references/01-chapter-index.md",
+      "size": 14030
+    },
+    {
+      "name": "02-reception-boundary.md",
+      "path": "references/02-reception-boundary.md",
+      "size": 12076
+    },
+    {
+      "name": "03-methods-and-acupoints.md",
+      "path": "references/03-methods-and-acupoints.md",
+      "size": 14791
+    },
+    {
+      "name": "metadata.json",
+      "path": "assets/metadata.json",
+      "size": 5192
+    },
+    {
+      "name": "dialogue-samples.md",
+      "path": "examples/dialogue-samples.md",
+      "size": 7615
+    }
+  ],
+  "校验": {
+    "freeChapters_lte_totalChapters": true,
+    "totalChapters_gte_1": true,
+    "fileTree_每项含name": true,
+    "description_长度": "≥30字（实际约200字）"
+  },
+  "合规提示": [
+    "本包内容为门店服务方法论，不构成医疗建议；涉病症判断须先建议就医。",
+    "原素材中的门店财务数据（门店月业绩、房租水电、工资、产品成本与利润测算）、客服电话与官网地址已在本包中移除，不随包发布。",
+    "话术中「不反弹」「改善酸性体质」「排出湿气」等属门店销售话语体系，对外传播需按当地广告法口径复核。",
+    "若对外公开发布，「丽减美」为品牌方商标，请先确认门店的对外分发授权范围。"
+  ]
+}

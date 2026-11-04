@@ -1,19 +1,31 @@
 {
   "goal_status": "active",
   "checkpoint": {
-    "updated_at": "2026-11-04T14:50:40.876794+00:00",
-    "records": 4412,
-    "snapshots": 2564,
-    "complete_folders": 2518,
-    "partial_folders": 46,
-    "metadata_only": 1818,
-    "failed": 30,
-    "repositories_processed": 70,
-    "same_content_source_groups": 483,
+    "updated_at": "2026-11-04T19:58:11.414642+00:00",
+    "records": 40042,
+    "skill_originals_saved": 23510,
+    "task_mapped_original_candidates": 21648,
+    "unmapped_original_candidates_retained": 1862,
+    "partial_resource_records": 1399,
+    "metadata_only": 16423,
+    "acquisition_failed": 109,
+    "same_content_source_groups": 4490,
     "duplicates_retained": true,
-    "resource_audit_complete": false,
-    "scope_mapping_review": "preliminary; collection is intentionally broad",
-    "goal_complete": false
+    "scope_mapping_review": "preliminary, not a quality ranking",
+    "goal_complete": false,
+    "search_query_counts": {
+      "initial": 50,
+      "expansion-2": 28,
+      "expansion-1": 24
+    },
+    "skillsmp_query_pages": 51,
+    "github_query_pages": 115,
+    "github_size_partition_query_pages": 161,
+    "tencent_public_query_pages": 93,
+    "source_repositories_with_saved_originals": 655,
+    "marketplace_package_originals": 1,
+    "gitee_query_pages": 8,
+    "statistics_scope": "local acquisition checkpoint; draft PR may lag until incremental snapshot push"
   },
   "previous_goal_turn_classification": "progress",
   "completed_searches": {
@@ -21,48 +33,81 @@
     "skillsmp_public_api_queries": 25,
     "gitee_api_queries": 8,
     "skills_sh_expansion_1_queries": 24,
-    "github_public_code_search_results": 100
+    "github_public_code_search_results": 100,
+    "skills_sh_expansion_2_queries": 28,
+    "github_public_code_search_queries": 20,
+    "github_public_code_search_pages": 114,
+    "github_forks_discovered": 15
   },
   "repository_manifests": [
-    "skills/collection-tools/seeds.json",
-    "skills/collection-tools/market-repositories.json",
-    "skills/collection-tools/web-repositories.json",
-    "skills/collection-tools/additional-web-repositories.json",
-    "skills/collection-tools/targeted-baoyan-repositories.json",
-    "skills/collection-tools/observed-version-repositories.json"
+    "skills/collection-tools/remaining-all-sources-v3.json"
   ],
   "queued_not_started": [
-    "skills/collection-tools/skillsmp-repositories.json",
-    "skills/collection-tools/github-code-baoyan-repositories.json"
+    "GitHub partition paths supplement for existing source versions",
+    "New source results as current search pages grow",
+    "Scope descriptor scans with corrected own-name classification"
   ],
   "live_handles_to_revalidate": [
     {
-      "session_id": 4020,
-      "job": "market source collection",
-      "log": "var/research/2026-11-04/market-collection-live.log"
+      "session_id": 66139,
+      "job": "main source queue v3",
+      "log": "var/research/2026-11-04/all-sources-v3-live.log"
     },
     {
-      "session_id": 14162,
-      "job": "initial web source collection",
-      "log": "var/research/2026-11-04/web-source-collection-live.log"
+      "session_id": 58824,
+      "job": "Tencent public search pagination",
+      "log": "var/research/2026-11-04/tencent-public-search-live.log"
     },
     {
-      "session_id": 95011,
-      "job": "exact observed repository versions from public baoyan code search",
-      "log": "var/research/2026-11-04/github-code-baoyan-collection-live.log"
+      "session_id": 32491,
+      "job": "SkillsMP next-page sources",
+      "log": "var/research/2026-11-04/skillsmp-next-source-live.log"
+    },
+    {
+      "session_id": 18741,
+      "job": "new partition sources, 2 workers",
+      "log": "var/research/2026-11-04/github-partition-source-live.log"
+    },
+    {
+      "session_id": 10271,
+      "job": "Tencent source packages and permission gaps",
+      "log": "var/research/2026-11-04/tencent-source-resolution-live.log"
+    },
+    {
+      "session_id": 56417,
+      "job": "partition boundary follow-up and retry unresolved ranges",
+      "log": "var/research/2026-11-04/capped-partition-boundary-followup-live.log"
     }
   ],
   "finished_handles": [
+    3072,
+    5404,
+    6127,
+    7310,
+    14227,
+    16352,
+    20831,
+    21999,
+    22826,
+    23283,
+    29874,
+    38538,
+    49303,
+    52070,
+    52584,
+    54939,
+    55471,
+    60265,
+    61511,
+    62086,
+    62128,
+    65799,
+    70732,
+    71368,
+    84649,
     97299,
     98191,
-    62128,
-    16352,
-    52584,
-    5404,
-    55471,
-    65799,
-    98653,
-    3072
+    98653
   ],
   "remaining": [
     "Finish discovered repository queues",
@@ -77,7 +122,11 @@
     "Expand legacy code-search beyond first 100 and add requested source paths, especially when trees are truncated",
     "Run second expansion and further expansions while new relevant source leads remain"
   ],
-  "pending_artifact_operation": null,
+  "pending_artifact_operation": {
+    "kind": "stage references then third native-package audit",
+    "session_id": 35786,
+    "state": "running original Git add; not restarted"
+  },
   "draft_pr": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/13",
   "draft_pr_attached": true,
   "first_checkpoint_audit": {
@@ -92,5 +141,55 @@
     "Process SkillsMP queued sources and expansion-1 newly found sources",
     "Resolve exact requested paths and truncated source trees from public code search",
     "Perform second/further expansion and source/resource/licensing mapping audit before completion"
-  ]
+  ],
+  "updated_at": "2026-11-04T20:13:04.793581+00:00",
+  "second_local_commit": "4f488c216bc60c44bcb25f2186b839b3659b5e33",
+  "second_checkpoint_audit": {
+    "staged_records": 32997,
+    "staged_skill_originals_checked": 18758,
+    "staged_resource_originals_checked": 72782,
+    "issues": [],
+    "meaning": "Original-byte and presence check only; not a suitability or execution test.",
+    "goal_complete": false
+  },
+  "superseded_terminated_handles": [
+    4020,
+    14162,
+    95011,
+    63337,
+    98084,
+    47901,
+    89815,
+    80234,
+    68507,
+    40099
+  ],
+  "source_queue_additions": {
+    "skillsmp_next_page_source_tasks": 498,
+    "github_partitions_current_new_tasks": 3191,
+    "github_partitions_current_existing_path_supplements": 1065,
+    "tencent_direct_market_candidates": 504
+  },
+  "access_limits": {
+    "skillsmp": "Observed HTTP429 at 保研 page3; original initial+followup query logs retained; no credential/key rotation",
+    "market_observed_ref": "SkillMD advertises e43c20ba7e; upstream returned422 no such commit",
+    "lfs": "4 source pointer resources retained; public media payload curl56, declared partial gaps"
+  },
+  "artifact_failures": [
+    {
+      "session_id": 49303,
+      "state": "failed terminal exit1",
+      "reason": "GitHub pre-receive rejected generated STAGED-INDEX.jsonl108.48MB; compact index41.04MB now; full record metadata/source originals retained",
+      "published_history_rewritten": false
+    }
+  ],
+  "published_checkpoint": {
+    "commit": "4f488c216bc60c44bcb25f2186b839b3659b5e33",
+    "draft_pr": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/13",
+    "source_records": 32997,
+    "skill_originals": 18758,
+    "resources": 72782,
+    "byte_audit_issues": 0
+  },
+  "latest_format_audit": "FORMAT-AUDIT.json"
 }

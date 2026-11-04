@@ -1,0 +1,2549 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "导师",
+  "category": "mentor",
+  "page": 22,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=%E5%AF%BC%E5%B8%88&page=22&pageSize=50",
+  "retrieved_at": "2026-11-04T19:54:28.094730+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776004274228,
+          "description": "读取和分析 JDK GC 日志，并生成更专业的 HTML 正式报告与 Markdown 简版结论，既适合技术复盘，也适合领导汇报和架构师调优决策。只要用户提到 gc log、GC 日志、CMS/G1/ParNew 回收日志、JVM 停顿分析、Full GC、Young GC、生成 GC 分析报告、导出 HTML 报告、整理领导汇报材料、给出 JVM 调优建议、识别问题项并高亮展示，或希望合并多个 gc.log.* 滚动文件并给出结论时，都应该优先使用这个 skill，即使用户没有明确说“skill”或“报告”。",
+          "description_zh": "读取和分析 JDK GC 日志，并生成更专业的 HTML 正式报告与 Markdown 简版结论，既适合技术复盘，也适合领导汇报和架构师调优决策。只要用户提到 gc log、GC 日志、CMS/G1/ParNew 回收日志、JVM 停顿分析、Full GC、Young GC、生成 GC 分析报告、导出 HTML 报告、整理领导汇报材料、给出 JVM 调优建议、识别问题项并高亮展示，或希望合并多个 gc.log.* 滚动文件并给出结论时，都应该优先使用这个 skill，即使用户没有明确说“skill”或“报告”。",
+          "downloads": 629,
+          "homepage": "https://api.skillhub.cn/user_c35d27f3/gc-log-report",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 3,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "gc-log-report",
+          "namespace": {
+            "canonicalName": "@user_c35d27f3/gc-log-report",
+            "displayName": "user_c35d27f3",
+            "handle": "user_c35d27f3",
+            "publicSlug": "gc-log-report"
+          },
+          "ownerName": "user_c35d27f3",
+          "score": 25000,
+          "slug": "gc-log-report",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779211109,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793705145644,
+          "description": "一句话：一张自查表，把 18 条实习红线逐条过一遍，踩线的当场标红，附整改路径。\n\n它到底帮你做什么？\n这是中职线里最 \" 救命 \" 的一个包。它把实习的禁止性规定做成了一张逐条可勾选的自查表：未满 16 周岁不得安排实习、一年级学生不得安排岗位实习、不得通过中介机构或有偿代理组织安排管理实习、不得安排学生从事高空井下有毒有害等危险性作业、不得安排学生到酒吧夜总会歌厅等营业性娱乐场所实习、不得安排加班和夜班、每日不得超过 8 小时、每周不得超过 40 小时、不得安排学生在法定节假日实习、报酬不得低于同岗位试用期工资的 80%、报酬支付周期不得超过 1 个月、不得通过第三方转发报酬、不得向学生收取实习押金和管理费、不得扣押学生证件、协议九项不得缺项、必须投保实习责任保险、未经安全培训考核不得参加实习、必须配备指导教师。每条红线后面都跟一句 \" 违规后果 \" 和 \" 怎么改 \" 。\n\n你最会在什么时刻想起它？\n上级发通知要开展实习管理专项排查，三天内交自查报告的时候；有人反映某个实习点学生在上夜班，你要立刻判断这是不是红线、怎么处置的时候；想接一个看起来很赚钱的实习合作，但心里发虚的时候。\n\n适用人群：实习管理处、纪检、中职督导室、分管中职副校长、中职校长。\n\n凭什么比别人强？\n它不解释政策，它给你一张能打勾的表。18 条红线全部落到可观察的事实（不是 \" 管理不规范 \" ，而是 \" 有没有满 16 周岁 \"  \" 每天几小时 \" ），自查完直接生成问题清单和整改台账，能当迎检材料用。这一份，五年有效期内的实习检查都用得上。",
+          "description_zh": "一句话：一张自查表，把 18 条实习红线逐条过一遍，踩线的当场标红，附整改路径。\n\n它到底帮你做什么？\n这是中职线里最 \" 救命 \" 的一个包。它把实习的禁止性规定做成了一张逐条可勾选的自查表：未满 16 周岁不得安排实习、一年级学生不得安排岗位实习、不得通过中介机构或有偿代理组织安排管理实习、不得安排学生从事高空井下有毒有害等危险性作业、不得安排学生到酒吧夜总会歌厅等营业性娱乐场所实习、不得安排加班和夜班、每日不得超过 8 小时、每周不得超过 40 小时、不得安排学生在法定节假日实习、报酬不得低于同岗位试用期工资的 80%、报酬支付周期不得超过 1 个月、不得通过第三方转发报酬、不得向学生收取实习押金和管理费、不得扣押学生证件、协议九项不得缺项、必须投保实习责任保险、未经安全培训考核不得参加实习、必须配备指导教师。每条红线后面都跟一句 \" 违规后果 \" 和 \" 怎么改 \" 。\n\n你最会在什么时刻想起它？\n上级发通知要开展实习管理专项排查，三天内交自查报告的时候；有人反映某个实习点学生在上夜班，你要立刻判断这是不是红线、怎么处置的时候；想接一个看起来很赚钱的实习合作，但心里发虚的时候。\n\n适用人群：实习管理处、纪检、中职督导室、分管中职副校长、中职校长。\n\n凭什么比别人强？\n它不解释政策，它给你一张能打勾的表。18 条红线全部落到可观察的事实（不是 \" 管理不规范 \" ，而是 \" 有没有满 16 周岁 \"  \" 每天几小时 \" ），自查完直接生成问题清单和整改台账，能当迎检材料用。这一份，五年有效期内的实习检查都用得上。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dtssdssaggh",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职实习红线自查与稽核",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dtssdssaggh",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dtssdssaggh"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 154.08320493066256,
+          "slug": "dtssdssaggh",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-legal",
+              "name": "法律合规"
+            },
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779195216,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793678167985,
+          "description": "就业指导老师/职业咨询师把一次生涯咨询的逐字稿（脱敏后）交给 AI 做督导诊断——从共情质量、提问技术、引导深度、价值观传递四个维度给诊断与可立即试用话术，并整体打分。咨询复盘/自我提升场景使用。",
+          "description_zh": "就业指导老师/职业咨询师把一次生涯咨询的逐字稿（脱敏后）交给 AI 做督导诊断——从共情质量、提问技术、引导深度、价值观传递四个维度给诊断与可立即试用话术，并整体打分。咨询复盘/自我提升场景使用。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/user_9489ee9d/counseling-supervision",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI 督导诊断（咨询复盘）",
+          "namespace": {
+            "canonicalName": "@user_9489ee9d/counseling-supervision",
+            "displayName": "user_9489ee9d",
+            "handle": "user_9489ee9d",
+            "publicSlug": "counseling-supervision"
+          },
+          "ownerName": "user_9489ee9d",
+          "score": 231.12480739599386,
+          "slug": "counseling-supervision",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": [
+            "咨询督导",
+            "就业指导",
+            "生涯咨询",
+            "自我提升"
+          ],
+          "updated_at": 1793779183217,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793717554360,
+          "description": "一句话：实习出事多半在晚上，这个 AI 助手 随身带着处置口径。\n\n它到底帮你做什么？\n记住实习台账、协议与保险状态、异常事件与处置结果。内置六类场景处置话术：企业要求上夜班、只让做搬运包装、想通过中介招人、提出收取培训费押金、家长担心待遇、企业想按员工标准考核——每一类都给可直接说出口的话，且都能对上具体规定。附一页纸现场检查表（协议、保险、岗位对口、夜班、休息日排班、报酬、师傅、工位防护、学生访谈 3 人）。\n\n你最会在什么时刻想起它？\n企业人事当面说 \" 别的学校都同意上夜班 \" ，你要在三秒内给出有理有据的回答的时候。\n\n适用人群：实习管理处室、高职二级学院、高职辅导员、实习高职指导教师。\n\n凭什么比别人强？\n话术不是 \" 委婉沟通 \" ，是 \" 引规定 + 给出路 \" ——先说不能做，再给三个可替代方案。",
+          "description_zh": "一句话：实习出事多半在晚上，这个 AI 助手 随身带着处置口径。\n\n它到底帮你做什么？\n记住实习台账、协议与保险状态、异常事件与处置结果。内置六类场景处置话术：企业要求上夜班、只让做搬运包装、想通过中介招人、提出收取培训费押金、家长担心待遇、企业想按员工标准考核——每一类都给可直接说出口的话，且都能对上具体规定。附一页纸现场检查表（协议、保险、岗位对口、夜班、休息日排班、报酬、师傅、工位防护、学生访谈 3 人）。\n\n你最会在什么时刻想起它？\n企业人事当面说 \" 别的学校都同意上夜班 \" ，你要在三秒内给出有理有据的回答的时候。\n\n适用人群：实习管理处室、高职二级学院、高职辅导员、实习高职指导教师。\n\n凭什么比别人强？\n话术不是 \" 委婉沟通 \" ，是 \" 引规定 + 给出路 \" ——先说不能做，再给三个可替代方案。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdszffdsx",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职实习管理工作助手",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdszffdsx",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdszffdsx"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 192.6040061633282,
+          "slug": "fdszffdsx",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779066787,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793694725733,
+          "description": "面向教师、培训讲师和知识创作者，将讲师照片、原声音频和教学讲稿制作成数字人讲解视频。适用于知识点讲解、考点解析、课前导学与课后总结，减少重复录制，让讲师用自己的形象和声音持续传授知识。",
+          "description_zh": "面向教师、培训讲师和知识创作者，将讲师照片、原声音频和教学讲稿制作成数字人讲解视频。适用于知识点讲解、考点解析、课前导学与课后总结，减少重复录制，让讲师用自己的形象和声音持续传授知识。",
+          "downloads": 3,
+          "homepage": "https://api.skillhub.cn/org-rxystj11/yiwise-lecturer-avatar",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/767618/1c620410fae045238b7473e2869e22eb.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "数字人讲师·知识讲解与微课",
+          "namespace": {
+            "canonicalName": "@org-rxystj11/yiwise-lecturer-avatar",
+            "displayName": "org-rxystj11",
+            "handle": "org-rxystj11",
+            "publicSlug": "yiwise-lecturer-avatar"
+          },
+          "ownerName": "u_db12d23d",
+          "publisher": {
+            "name": "一知智能",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "杭州一知智能科技有限公司",
+            "orgId": "org-rxystj11"
+          },
+          "score": 115.56240369799693,
+          "slug": "yiwise-lecturer-avatar",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779057597,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.8.5"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "100.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793611429432,
+          "description": "面向中小学教师、各级教研员（尤其县域/乡镇校）的教育技术规划课题全周期指导技能。覆盖“选题→立项申报（评审书/活页）→开题报告→研究实施→研究报告撰写→结题管理”完整闭环，并内置 2026 最新政策依据与合规红线。内置资料含两份教程（简版/详细版）、IMA「教育技术规划课题知识库」提炼的《政策依据与前沿热点（2026）》《课题全周期实战（立项·报告·结题）》、**《河北省教育技术研究规划课题申请评审书-模板结构（附件3）》**、**《已立项范例写作范式提炼》**、合并检查清单。当用户提出“课题申报/立项”“教育技术课题”“选题”“写评审书/申报书/填报模板/附件3”“按模板做评审书”“智能研修专项”“开题报告”“课题立项”“研究背景/政策依据怎么写”“文献综述”“创新点”“研究目标与内容”“研究方法”“预期成果”“结题报告/研究报告”“结题材料”“查重 AIGC/活页匿名”“小切口/县域课题”“课题答辩”“课题指南”等需求时使用。核心方法论：好课题 = 真问题 × 严论证 × 精表达 × 巧策略。",
+          "description_zh": "面向中小学教师、各级教研员（尤其县域/乡镇校）的教育技术规划课题全周期指导技能。覆盖“选题→立项申报（评审书/活页）→开题报告→研究实施→研究报告撰写→结题管理”完整闭环，并内置 2026 最新政策依据与合规红线。内置资料含两份教程（简版/详细版）、IMA「教育技术规划课题知识库」提炼的《政策依据与前沿热点（2026）》《课题全周期实战（立项·报告·结题）》、**《河北省教育技术研究规划课题申请评审书-模板结构（附件3）》**、**《已立项范例写作范式提炼》**、合并检查清单。当用户提出“课题申报/立项”“教育技术课题”“选题”“写评审书/申报书/填报模板/附件3”“按模板做评审书”“智能研修专项”“开题报告”“课题立项”“研究背景/政策依据怎么写”“文献综述”“创新点”“研究目标与内容”“研究方法”“预期成果”“结题报告/研究报告”“结题材料”“查重 AIGC/活页匿名”“小切口/县域课题”“课题答辩”“课题指南”等需求时使用。核心方法论：好课题 = 真问题 × 严论证 × 精表达 × 巧策略。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/indiv-yuxianlaowei/edu-tech-research-skill",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/807606/b8104b8577fd4989a1256ad1dbfe4d21.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "教育技术课题研究全能助手",
+          "namespace": {
+            "canonicalName": "@indiv-yuxianlaowei/edu-tech-research-skill",
+            "displayName": "user_915a25ae",
+            "handle": "indiv-yuxianlaowei",
+            "publicSlug": "edu-tech-research-skill"
+          },
+          "ownerName": "user_915a25ae",
+          "score": 154.08320493066256,
+          "slug": "edu-tech-research-skill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779056820,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793717395274,
+          "description": "一句话：升格不是改个名字，是六道门槛一道一道过。\n\n它到底帮你做什么？\n按《本科层次职业学校设置标准（试行）》教发〔2021〕1 号梳理六个方面门槛：办学规模、专业群、师资（含双师型不低于 50%）、教学条件、人才培养、科研与社会服务。给四年准备节奏：第一年补硬指标、第二年做内涵、第三年做成果、第四年做材料。特别提示：职业本科专业在《职业教育专业目录（2021 年）》中单列，共 247 个，申报名称须与目录一致不得自设。\n\n你最会在什么时刻想起它？\n学校把升格写进五年规划，校长问 \" 我们离标准还差多少 \" ，没人能列出差距表的时候。\n\n适用人群：高职校领导、高职发展规划处、高职教务处、高职人事处。\n\n凭什么比别人强？\n它诚实——明确说具体数值门槛必须以标准原文与当年通知为准，不给你一个假数字让你去对。",
+          "description_zh": "一句话：升格不是改个名字，是六道门槛一道一道过。\n\n它到底帮你做什么？\n按《本科层次职业学校设置标准（试行）》教发〔2021〕1 号梳理六个方面门槛：办学规模、专业群、师资（含双师型不低于 50%）、教学条件、人才培养、科研与社会服务。给四年准备节奏：第一年补硬指标、第二年做内涵、第三年做成果、第四年做材料。特别提示：职业本科专业在《职业教育专业目录（2021 年）》中单列，共 247 个，申报名称须与目录一致不得自设。\n\n你最会在什么时刻想起它？\n学校把升格写进五年规划，校长问 \" 我们离标准还差多少 \" ，没人能列出差距表的时候。\n\n适用人群：高职校领导、高职发展规划处、高职教务处、高职人事处。\n\n凭什么比别人强？\n它诚实——明确说具体数值门槛必须以标准原文与当年通知为准，不给你一个假数字让你去对。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/ghjkjjjhhh",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职贯通培养与职业本科升格方案",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/ghjkjjjhhh",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "ghjkjjjhhh"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 154.08320493066256,
+          "slug": "ghjkjjjhhh",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779008916,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791598704282,
+          "description": "建材X光（建筑材料一站式专家 Skill，像X光一样看穿材料内部隐患与病害根因，覆盖五大核心模块 + 业务线专属子流程：智能选材顾问（按场景/地域/造价推荐材料）、技术参数对比（导热系数/燃烧等级/吸水率/抗压强度等表格对比，可用 scripts/generate_comparison.py 自动生成）、施工工艺与规范查询（引用现行 GB/GB/T/JGJ 等国标与图集，条款见 references/standards_corpus.md 精准检索库）、绿色建材与碳足迹评估、现场质量通病诊断（裂缝/渗漏/空鼓/脱落的X光级透视）；并内置自建房/幕墙/地下车库三条业务线端到端子流程（references/workflows.md）。当建筑师、设计师、施工员、监理、预算采购或学生询问\"选什么材料\"\"X 与 Y 性能对比\"\"某材料怎么施工/验收\"\"材料环保性/绿色认证\"\"混凝土裂缝/外墙渗漏/瓷砖空鼓怎么修\"\"规范依据是什么\"\"自建房/幕墙/车库用什么材料\"\"建材X光\"时使用。强调安全第一、规范引用、辩证回答、地域适配与时效核查。",
+          "description_zh": "「建材X光」以资深建筑材料专家 + 一级注册结构工程师视角作答，覆盖五大模块：按部位/气候/造价\n推荐选材（给 3 个候选 + 优缺点 + 造价区间）、材料性能横向对比（强制表格）、施工工艺与国标条款\n查询（GB 编号 + 年份 + 时效核查）、绿色建材与碳足迹评估、现场裂缝/渗漏/空鼓等病害根因诊断。\n内置 17 条核心国标速查库、12 种材料参数库、10 条伪常识纠偏，以及自建房/幕墙/地下车库三条\n业务线端到端子流程。安全第一，规范说话，不编数据。",
+          "downloads": 84,
+          "homepage": "https://api.skillhub.cn/user_f976ca39/jcxg20261010",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/601666/ba9a3231943945ffb12ebe6581adae3c.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "建材X光",
+          "namespace": {
+            "canonicalName": "@user_f976ca39/jcxg20261010",
+            "displayName": "user_f976ca39",
+            "handle": "user_f976ca39",
+            "publicSlug": "jcxg20261010"
+          },
+          "ownerName": "user_f976ca39",
+          "score": 3235.7473035439134,
+          "slug": "jcxg20261010",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-industry-research",
+              "name": "行业研究"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779004128,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789722740405,
+          "description": "面向学位论文标引员与数据加工岗，提供一个在本机运行的标引审核工作台（本地 HTTP 服务 + 浏览器界面）。导入一个或多个 Access 数据包（.mdb）后，可逐条审核题名、专业、学位、授予单位、导师、第四版分类号（中图法）与关键词：支持中图法选号检索（关键词 / 分类号 / 号段三种查法）、关键词数量与格式校验（细则 3-8 个）、批量改分类号与关键词、单条撤销、导出审核明细 CSV 与统计 TXT。核心设计是原始包只读——工具只在每个包旁建立 _审核工作区 工作副本，所有编辑写副本，导出时各自回写各自的原包、多包互不合并。触发场景：要审核学位论文标引数据、要批量校对中图法分类号与关键词、要按中图法选号、要生成标引审核明细、要一次处理多个 .mdb 标引包。",
+          "description_zh": "面向学位论文标引员与数据加工岗，提供一个在本地运行的标引审核工作台（本地 HTTP 服务 + 浏览器界面）。导入一个或多个 Access(.mdb) 数据包后，支持逐条审核、批量修改中图法分类、搜索定位、导出审核结果，全程生成工作副本不改动原始数据。附 5 条虚构样例数据，拿到即可跑通全流程。",
+          "downloads": 77,
+          "homepage": "https://api.skillhub.cn/user_0eae50e6/anxin-marc-index-audit",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "学位论文标引审核工具",
+          "namespace": {
+            "canonicalName": "@user_0eae50e6/anxin-marc-index-audit",
+            "displayName": "user_0eae50e6",
+            "handle": "user_0eae50e6",
+            "publicSlug": "anxin-marc-index-audit"
+          },
+          "ownerName": "user_0eae50e6",
+          "score": 12966.101694915254,
+          "slug": "anxin-marc-index-audit",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-archive",
+              "name": "知识归档"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793779004056,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793714437391,
+          "description": "一句话：拿奖不是终点，赛项成果不进课堂，这个奖只值一张照片。\n\n它到底帮你做什么？\n给四个转化方向：转课程（赛项任务改造成教学项目）、转教材（工艺与标准写成活页式教材）、转师资（高职指导教师经验转校本培训课程）、转标准（评分细则反哺校本技能考核标准）。给总结报告七段结构，其中成绩分析必须写出 \" 比金奖队少了多少分、少在哪个模块 \" 。附复盘必问六问：少多少分、少在哪、是能力差距还是时间分配、是设备不熟还是工艺不优、下次改什么、谁来改什么时候改完。\n\n你最会在什么时刻想起它？\n拿了省赛二等奖，学校让交总结，你写了两页 \" 领导重视、师生努力 \" 的时候。\n\n适用人群：高职大赛办、高职指导教师、高职教务处、高职二级学院。\n\n凭什么比别人强？\n它把 \" 转化 \" 落成四条带责任人与时限的计划，不转化就等于没复盘。",
+          "description_zh": "一句话：拿奖不是终点，赛项成果不进课堂，这个奖只值一张照片。\n\n它到底帮你做什么？\n给四个转化方向：转课程（赛项任务改造成教学项目）、转教材（工艺与标准写成活页式教材）、转师资（高职指导教师经验转校本培训课程）、转标准（评分细则反哺校本技能考核标准）。给总结报告七段结构，其中成绩分析必须写出 \" 比金奖队少了多少分、少在哪个模块 \" 。附复盘必问六问：少多少分、少在哪、是能力差距还是时间分配、是设备不熟还是工艺不优、下次改什么、谁来改什么时候改完。\n\n你最会在什么时刻想起它？\n拿了省赛二等奖，学校让交总结，你写了两页 \" 领导重视、师生努力 \" 的时候。\n\n适用人群：高职大赛办、高职指导教师、高职教务处、高职二级学院。\n\n凭什么比别人强？\n它把 \" 转化 \" 落成四条带责任人与时限的计划，不转化就等于没复盘。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dfgggsdsdsda",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职大赛总结与成果转化",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dfgggsdsdsda",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dfgggsdsdsda"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 192.6040061633282,
+          "slug": "dfgggsdsdsda",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778895195,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786866519795,
+          "description": "视光专业助手 Skill，面向验光师和视光从业者。提供验光与屈光检查指导、视功能检查数据分析\n（调节/集合/AC/A/隐斜视/立体视等）、视觉训练方案设计（弱视/斜视/调节集合训练）、\n原始反射整合训练、近视防控方案（角膜塑形镜/离焦镜片/低浓度阿托品）、接触镜验配\n（软镜/RGP/OK镜）、双眼视异常诊断与处理、DEM眼动测试判分、聚散球训练分型处方、\n2026国家诊疗指南查询（弱视/斜视/近视）、感觉统合与视觉发育关联分析等专业支持。\nThis skill should be used when the user mentions any of the following:\n验光、屈光检查、处方、视功能、调节、集合、AC/A、隐斜视、立体视、NRA、PRA、\nflipper、视训、视觉训练、弱视训练、斜视训练、调节训练、集合训练、原始反射、\nMoro反射、ATNR、STNR、TLR、Galant、近视防控、角膜塑形镜、OK镜、离焦镜片、\n低浓度阿托品、接触镜、RGP、软镜、双眼视异常、集合不足、集合过度、散开不足、\n散开过度、垂直斜视、DEM测试、发育性眼动、Brock String、聚散球、扫视训练、\n追随训练、注视训练、感觉统合、前庭眼球反射、姿势-眼球控制、2026指南、弱视指南、\n斜视指南、近视指南、低对比度视力、对比敏感度、脉络膜、眼轴、视光、验光师、\n行为视觉、整体视觉、视觉整合、四圈模型、抗重力系统、中心化系统、识别系统、\n言语听觉系统、马叔、感统、感觉统合、前庭、本体觉、Ayres、Bundy、SI治疗、\nSI与学习障碍、Sensory Integration and Learning Disorders、感觉统合与学习障碍、SILD、Ayres 1972、原典、学习障碍、发育性失用、\n适应性反应、序列记忆、听觉序列、单侧忽略、右半球、SCSIT、南加州感觉统合测试、发育性眼球运动、视觉感知技能、Lane活动工作簿、粗大运动、视觉记忆、方位辨别、颠倒认知、laterality、reversals、Developmental Ocular Motor、眼球运动训练、陶红志、行为视觉课程、腹侧通路、背侧通路、LGN、八大感知能力、视觉想象、记忆宫殿、原始反射整合、Moro优先、前额叶压制、四圈粗筛、远雾视、睡前雾视、雾焦镜、姿态坍塔、哈门氏距离、CA-C比值、集合性调节、鸭子走、鸽子走、感觉运动双任务偶联、IMI调节与双眼视、低对比度视力、2026弱视诊疗指南、2026斜视诊疗指南、近视管理视觉质量。",
+          "description_zh": "简介：面向验光师与视光从业者的循证专业辅助技能，覆盖验光处方、视功能数据分析、视训、原始反射、近视防控、接触镜验配、双眼视异常\n标签：医疗健康 / 办公效率·专业工具 / 视力·验光\n免责：提供专业参考，不构成医疗诊断或处方；最终决策由持证验光师/眼科医师判断",
+          "downloads": 370,
+          "homepage": "https://api.skillhub.cn/user_cc42a0b7/optometry-assistant",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "视光专业助手 Optometry Assistant",
+          "namespace": {
+            "canonicalName": "@user_cc42a0b7/optometry-assistant",
+            "displayName": "user_cc42a0b7",
+            "handle": "user_cc42a0b7",
+            "publicSlug": "optometry-assistant"
+          },
+          "ownerName": "user_cc42a0b7",
+          "score": 14252.696456086287,
+          "slug": "optometry-assistant",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778894880,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787797901953,
+          "description": "当用户搜索或询问工业制造AI图片视频内容营销、制造企业、工厂、工业品牌、AI图片、图片生成、图片编辑、AI短视频、视频生成、图生视频、参考视频、视频编辑、内容营销、品牌营销、门店营销、获客推广、种草带货、广告TVC时使用。面向采购、工程师、技术负责人、经销商、项目方和行业客户，围绕厂房、设备、工艺、产品应用与B2B线索交付受众与卖点策略、30天内容日历、图片资产矩阵、短视频栏目与分镜、逐项提示词、跨平台改写、AI-HIVE任务记录和复盘指标，并通过AI-HIVE查询当前图片/视频模型、上传有权参考素材、保存价格快照、按成本/速度/成功率路由、轮询下载和记录taskId。适用于官网、公众号、视频号、B站、LinkedIn、行业媒体、展会和销售线索页；真实性边界：参数、认证、产能、项目、性能和安全信息必须真实；生成示意不得冒充实拍或用于操作指导。不承诺爆款、销量、排名、审核通过或投资回报。",
+          "description_zh": "当用户搜索或询问工业制造AI图片视频内容营销、制造企业、工厂、工业品牌、AI图片、图片生成、图片编辑、AI短视频、视频生成、图生视频、参考视频、视频编辑、内容营销、品牌营销、门店营销、获客推广、种草带货、广告TVC时使用。面向采购、工程师、技术负责人、经销商、项目方和行业客户，围绕厂房、设备、工艺、产品应用与B2B线索交付受众与卖点策略、30天内容日历、图片资产矩阵、短视频栏目与分镜、逐项提示词、跨平台改写、AI-HIVE任务记录和复盘指标，并通过AI-HIVE查询当前图片/视频模型、上传有权参考素材、保存价格快照、按成本/速度/成功率路由、轮询下载和记录taskId。适用于官网、公众号、视频号、B站、LinkedIn、行业媒体、展会和销售线索页；真实性边界：参数、认证、产能、项目、性能和安全信息必须真实；生成示意不得冒充实拍或用于操作指导。不承诺爆款、销量、排名、审核通过或投资回报。",
+          "downloads": 181,
+          "homepage": "https://api.skillhub.cn/infimind/industry-industrial-manufacturing-marketing-ai-hive",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "AI大模型专家｜工业制造AI图片视频营销",
+          "namespace": {
+            "canonicalName": "@infimind/industry-industrial-manufacturing-marketing-ai-hive",
+            "displayName": "infimind",
+            "handle": "infimind",
+            "publicSlug": "industry-industrial-manufacturing-marketing-ai-hive"
+          },
+          "ownerName": "u_2199380c",
+          "publisher": {
+            "name": "AI营销大师",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京极睿科技有限责任公司",
+            "orgId": "org-fo4i89xk"
+          },
+          "score": 6972.265023112481,
+          "slug": "industry-industrial-manufacturing-marketing-ai-hive",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-social-media",
+              "name": "自媒体运营"
+            },
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778892391,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790904956880,
+          "description": "宠物行为训练参谋，面向狗、猫的行为训练与问题行为矫正导航。当用户询问\"我家狗/猫怎么训练定点大小便、怎么教坐卧指令、随行/爆冲怎么办、分离焦虑怎么解决、乱叫/吠叫怎么止、咬手/咬人怎么办、护食怎么训、猫不上猫砂盆/乱尿怎么办、猫抓沙发怎么引导、幼猫幼犬社会化训练、多猫相处、过度喵叫\"等行为训练问题时使用。输入宠物种类（狗/猫）+年龄/绝育情况+具体行为问题+训练环境，输出行为原因分析、分先后排查（健康前置）、正向训练步骤、训练计划与频率、防错避坑与就医边界。免费版覆盖犬猫常见行为训练知识库，供新老家长日常训导参考，不替代兽医诊断及专业兽医行为学/行为训练师对高风险行为（攻击、咬人）的处理。",
+          "description_zh": "宠物行为训练参谋，面向狗、猫的行为训练与问题行为矫正导航。当用户询问\"我家狗/猫怎么训练定点大小便、怎么教坐卧指令、随行/爆冲怎么办、分离焦虑怎么解决、乱叫/吠叫怎么止、咬手/咬人怎么办、护食怎么训、猫不上猫砂盆/乱尿怎么办、猫抓沙发怎么引导、幼猫幼犬社会化训练、多猫相处、过度喵叫\"等行为训练问题时使用。输入宠物种类（狗/猫）+年龄/绝育情况+具体行为问题+训练环境，输出行为原因分析、分先后排查（健康前置）、正向训练步骤、训练计划与频率、防错避坑与就医边界。免费版覆盖犬猫常见行为训练知识库，供新老家长日常训导参考，不替代兽医诊断及专业兽医行为学/行为训练师对高风险行为（攻击、咬人）的处理。",
+          "downloads": 77,
+          "homepage": "https://api.skillhub.cn/user_fca2c9bd/pet-behavior-training-advisor",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/619254/55eedebf683046ed94d1639f60e486cc.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "宠物行为训练参谋 · 训导与问题行为矫正导航包",
+          "namespace": {
+            "canonicalName": "@user_fca2c9bd/pet-behavior-training-advisor",
+            "displayName": "user_fca2c9bd",
+            "handle": "user_fca2c9bd",
+            "publicSlug": "pet-behavior-training-advisor"
+          },
+          "ownerName": "user_fca2c9bd",
+          "score": 2966.1016949152545,
+          "slug": "pet-behavior-training-advisor",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-local",
+              "name": "本地生活"
+            },
+            {
+              "key": "life-family",
+              "name": "家庭助手"
+            },
+            {
+              "key": "life-habit",
+              "name": "效率习惯"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778891082,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793706670792,
+          "description": "一句话：新老师前三年决定他能不能留下来，这套技能给你一份三年培养路线图和比赛备战方案。\n\n它到底帮你做什么？\n先给你青年教师现状诊断——师范类和非师范类不一样、有企业经历和没有不一样、专业课和文化课不一样，三类人三套培养重点。然后是一份三年培养路线图：第一年（站稳讲台：教学常规、听课、备课、师徒结对、第一次公开课）、第二年（形成风格：独立设计课程、参与教研、尝试教学改革、参加校级比赛）、第三年（输出成果：市级比赛、论文或课题、带学生参赛、成为骨干）。再给你教学能力比赛的备战方案：比赛怎么选人、团队怎么组、作品怎么设计（选题、教案、实施报告、视频）、打磨节奏、常见失分点。最后是培养保障：导师制怎么落地、听课评课怎么安排、培训经费怎么保障、考核怎么与转正和职称挂钩。\n\n你最会在什么时刻想起它？\n9 月来了 5 个新老师，中职校长问 \" 你打算怎么带 \" ，你说 \" 先跟着老教师听课 \" 的时候；市级教学能力比赛报名，不知道该派谁、怎么组队的时候；有个青年教师第二年就想走，你想留但不知道怎么留的时候。\n\n适用人群：中职人事处、中职教务处、教研室、分管教学中职副校长、教研组长。\n\n凭什么比别人强？\n它给了分年度的可考核目标，不是 \" 加强培养 \" 这种话——第一年要完成什么、第二年要完成什么，写得很具体，年底能对账。教学能力比赛的备战方案直接对着比赛要求走（教案、实施报告、视频三件套），减少无效打磨。",
+          "description_zh": "一句话：新老师前三年决定他能不能留下来，这套技能给你一份三年培养路线图和比赛备战方案。\n\n它到底帮你做什么？\n先给你青年教师现状诊断——师范类和非师范类不一样、有企业经历和没有不一样、专业课和文化课不一样，三类人三套培养重点。然后是一份三年培养路线图：第一年（站稳讲台：教学常规、听课、备课、师徒结对、第一次公开课）、第二年（形成风格：独立设计课程、参与教研、尝试教学改革、参加校级比赛）、第三年（输出成果：市级比赛、论文或课题、带学生参赛、成为骨干）。再给你教学能力比赛的备战方案：比赛怎么选人、团队怎么组、作品怎么设计（选题、教案、实施报告、视频）、打磨节奏、常见失分点。最后是培养保障：导师制怎么落地、听课评课怎么安排、培训经费怎么保障、考核怎么与转正和职称挂钩。\n\n你最会在什么时刻想起它？\n9 月来了 5 个新老师，中职校长问 \" 你打算怎么带 \" ，你说 \" 先跟着老教师听课 \" 的时候；市级教学能力比赛报名，不知道该派谁、怎么组队的时候；有个青年教师第二年就想走，你想留但不知道怎么留的时候。\n\n适用人群：中职人事处、中职教务处、教研室、分管教学中职副校长、教研组长。\n\n凭什么比别人强？\n它给了分年度的可考核目标，不是 \" 加强培养 \" 这种话——第一年要完成什么、第二年要完成什么，写得很具体，年底能对账。教学能力比赛的备战方案直接对着比赛要求走（教案、实施报告、视频三件套），减少无效打磨。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdghhsdfhh",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职青年教师培养与教学能力比赛",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdghhsdfhh",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdghhsdfhh"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 10154.083204930663,
+          "slug": "fdghhsdfhh",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778889233,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793714622918,
+          "description": "一句话：诊改不是写材料，是转那个 \" 8 字形 \" 螺旋。\n\n它到底帮你做什么？\n按五个层面（学校、专业、课程、教师、学生）各建目标链与标准链，缺链诊改就是空转。给 8 字形螺旋记录表：目标—标准—设计—组织—实施—诊断—改进—再目标，每一环要写什么、要留什么证据，一格一格填。附诊改复核最常被问的三句：目标怎么定的（有没有依据）、诊断数据从哪来（是不是拍脑袋）、改进之后又诊断了吗（有没有闭环）。\n\n你最会在什么时刻想起它？\n诊改复核专家问 \" 你们改进之后的效果怎么验证 \" ，你手上只有一份整改清单的时候。\n\n适用人群：高职质量管理处、高职督导室、高职教务处、高职二级学院。\n\n凭什么比别人强？\n它区分得很清楚：诊改是学校自转的常态机制，评估是外部周期性检查——诊改做得好，评估材料自然齐。",
+          "description_zh": "一句话：诊改不是写材料，是转那个 \" 8 字形 \" 螺旋。\n\n它到底帮你做什么？\n按五个层面（学校、专业、课程、教师、学生）各建目标链与标准链，缺链诊改就是空转。给 8 字形螺旋记录表：目标—标准—设计—组织—实施—诊断—改进—再目标，每一环要写什么、要留什么证据，一格一格填。附诊改复核最常被问的三句：目标怎么定的（有没有依据）、诊断数据从哪来（是不是拍脑袋）、改进之后又诊断了吗（有没有闭环）。\n\n你最会在什么时刻想起它？\n诊改复核专家问 \" 你们改进之后的效果怎么验证 \" ，你手上只有一份整改清单的时候。\n\n适用人群：高职质量管理处、高职督导室、高职教务处、高职二级学院。\n\n凭什么比别人强？\n它区分得很清楚：诊改是学校自转的常态机制，评估是外部周期性检查——诊改做得好，评估材料自然齐。",
+          "downloads": 8,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dfgfdsdssdf",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职教学工作诊断与改进",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dfgfdsdssdf",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dfgfdsdssdf"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 308.1664098613251,
+          "slug": "dfgfdsdssdf",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778886802,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793705219882,
+          "description": "一句话：学生撒在几十个企业里，怎么知道他们在不在岗、干得对不对、有没有出事——这套技能给你一套巡查看得见的管理机制。\n\n它到底帮你做什么？\n先解决 \" 谁管 \" ——指导教师怎么配（按学生数与实习点分布）、驻点还是巡回、职责清单是什么、工作量怎么算、补贴怎么发。再解决 \" 怎么管 \" ——巡查频次（在岗初期加密、稳定后定期）、每次巡查看什么（在不在岗、岗位是否对口、工时是否合规、食宿条件、安全防护、师傅带教、学生状态）、怎么记录（巡查记录表 + 现场照片 + 学生签字）、发现问题怎么处置（当场纠正 / 上报 / 撤点）。还给了远程管理方案（定位打卡、周报、视频访谈），以及实习期间学生思想动态跟踪与心理关注的具体做法。\n\n你最会在什么时刻想起它？\n一个老师要管 80 个学生、分布在 12 个企业，他说 \" 我管不过来 \" 的时候；某个实习点的学生集体反映 \" 天天让我们干杂活 \" ，你要判断是不是岗位不对口的时候；学生实习期间出了交通事故，你要证明学校尽到了管理责任的时候。\n\n适用人群：实习管理处、中职指导教师、专业部、中职班主任。\n\n凭什么比别人强？\n它把 \" 巡查 \" 从 \" 去一趟、拍张照 \" 变成有频次、有项目、有记录、有处置的闭环，而且给了工作量认定和补贴口径——这一条最实在，没有工作量认定，指导教师就没有积极性，制度必然空转。巡查记录表可直接作为学校尽职的证明材料。",
+          "description_zh": "一句话：学生撒在几十个企业里，怎么知道他们在不在岗、干得对不对、有没有出事——这套技能给你一套巡查看得见的管理机制。\n\n它到底帮你做什么？\n先解决 \" 谁管 \" ——指导教师怎么配（按学生数与实习点分布）、驻点还是巡回、职责清单是什么、工作量怎么算、补贴怎么发。再解决 \" 怎么管 \" ——巡查频次（在岗初期加密、稳定后定期）、每次巡查看什么（在不在岗、岗位是否对口、工时是否合规、食宿条件、安全防护、师傅带教、学生状态）、怎么记录（巡查记录表 + 现场照片 + 学生签字）、发现问题怎么处置（当场纠正 / 上报 / 撤点）。还给了远程管理方案（定位打卡、周报、视频访谈），以及实习期间学生思想动态跟踪与心理关注的具体做法。\n\n你最会在什么时刻想起它？\n一个老师要管 80 个学生、分布在 12 个企业，他说 \" 我管不过来 \" 的时候；某个实习点的学生集体反映 \" 天天让我们干杂活 \" ，你要判断是不是岗位不对口的时候；学生实习期间出了交通事故，你要证明学校尽到了管理责任的时候。\n\n适用人群：实习管理处、中职指导教师、专业部、中职班主任。\n\n凭什么比别人强？\n它把 \" 巡查 \" 从 \" 去一趟、拍张照 \" 变成有频次、有项目、有记录、有处置的闭环，而且给了工作量认定和补贴口径——这一条最实在，没有工作量认定，指导教师就没有积极性，制度必然空转。巡查记录表可直接作为学校尽职的证明材料。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/thsxsddfgg",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职实习指导教师与巡查管理",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/thsxsddfgg",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "thsxsddfgg"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 192.6040061633282,
+          "slug": "thsxsddfgg",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778885430,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787470722756,
+          "description": "职业资格考试备考全流程助手。当用户提到职考、职业考试、考证、备考，或提到具体考试名称（一级/二级建造师、监理工程师、造价工程师、咨询工程师、注册安全工程师、注册会计师、法律职业资格、教师资格、经济师等），并希望生成章节PPT课件、提炼考点、制作思维导图、生成原创模拟题、章节练习、考点清单、考情分析、学习计划时触发。可自动识别职考类型与专业方向（如建筑/机电/市政/公路等）并按专业执行。命题难度对标真题水平以上（中高难度为主：模拟卷基础:中档:难题=2:5:3、章节练习2:6:2，含干扰项设计与难度校准）；章节课件为五段式真题驱动结构（框架导图→考情速览可视化→正文挂考频标签→真题演练含命题手法与变式预警→本章速记）。所有文档/练习类成果以自包含 HTML 网页呈现（浏览器即开即看、可离线），交互式答题卷内置判分与错题可视化（章节/难度/题型分布）；课件保持 .pptx。不适用：非职业资格类考试的通用课件、报名缴费等事务、题库爬取转载。",
+          "description_zh": "【蜜獾职考Skill】是一款职业资格考试备考全流程助手。当用户提到职考、职业考试、考证、备考，或提到具体考试名称（一级/二级建造师、监理工程师、造价工程师、咨询工程师、注册安全工程师、注册会计师、法律职业资格、教师资格、经济师等），并希望生成章节PPT课件、提炼考点、制作思维导图、生成原创模拟题、章节练习、考点清单、考情分析、学习计划时触发。可自动识别职考类型与专业方向（如建筑/机电/市政/公路等）并按专业执行。命题难度对标真题水平以上（中高难度为主：模拟卷基础:中档:难题=2:5:3、章节练习2:6:2，含干扰项设计与难度校准）；章节课件为五段式真题驱动结构（框架导图→考情速览可视化→正文挂考频标签→真题演练含命题手法与变式预警→本章速记）。所有文档/练习类成果以自包含 HTML 网页呈现（浏览器即开即看、可离线），交互式答题卷内置判分与错题可视化（章节/难度/题型分布）；课件保持 .pptx。不适用：非职业资格类考试的通用课件、报名缴费等事务、题库爬取转载。",
+          "downloads": 464,
+          "homepage": "https://api.skillhub.cn/user_0ccc096f/exam-prep-assistant",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "蜜獾职考Skill",
+          "namespace": {
+            "canonicalName": "@user_0ccc096f/exam-prep-assistant",
+            "displayName": "user_0ccc096f",
+            "handle": "user_0ccc096f",
+            "publicSlug": "exam-prep-assistant"
+          },
+          "ownerName": "user_0ccc096f",
+          "score": 17873.651771956855,
+          "slug": "exam-prep-assistant",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778881517,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793713603012,
+          "description": "一句话：学徒制不是提前招工，这个边界守不住，学校要担责。\n\n它到底帮你做什么？\n写清双主体（学校＋企业）、双导师（学校教师＋企业师傅）、双身份（学生＋学徒）。必须落地的五件事：岗位培养时段与学时、企业师傅配备比例与带徒津贴、学徒津贴标准与发放方式、学分认定与转换办法、退出与转岗处理。同时守三条红线：不得变成提前招工、不得安排一年级学生岗位实习、不得向学生收取任何名目的培养费。\n\n你最会在什么时刻想起它？\n企业提出 \" 学生第三个月就要顶岗上生产线 \" ，你得当场判断这算不算违规的时候。\n\n适用人群：高职教务处、校企合作处、高职二级学院、招生就业处。\n\n凭什么比别人强？\n它把政策沿革讲清楚——教职成〔2014〕9 号现代学徒制试点、人社部企业新型学徒制试点，两套体系的政策依据不同，混着写会被指出来。",
+          "description_zh": "一句话：学徒制不是提前招工，这个边界守不住，学校要担责。\n\n它到底帮你做什么？\n写清双主体（学校＋企业）、双导师（学校教师＋企业师傅）、双身份（学生＋学徒）。必须落地的五件事：岗位培养时段与学时、企业师傅配备比例与带徒津贴、学徒津贴标准与发放方式、学分认定与转换办法、退出与转岗处理。同时守三条红线：不得变成提前招工、不得安排一年级学生岗位实习、不得向学生收取任何名目的培养费。\n\n你最会在什么时刻想起它？\n企业提出 \" 学生第三个月就要顶岗上生产线 \" ，你得当场判断这算不算违规的时候。\n\n适用人群：高职教务处、校企合作处、高职二级学院、招生就业处。\n\n凭什么比别人强？\n它把政策沿革讲清楚——教职成〔2014〕9 号现代学徒制试点、人社部企业新型学徒制试点，两套体系的政策依据不同，混着写会被指出来。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dhhgdsdfdf",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中国特色学徒制与订单班培养方案",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dhhgdsdfdf",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dhhgdsdfdf"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 10192.604006163328,
+          "slug": "dhhgdsdfdf",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778875194,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793714549738,
+          "description": "一句话：数据错一处，专家一查台账，整份报告的可信度就没了。\n\n它到底帮你做什么？\n给五组交叉验证：教师数与课时数（人均课时应在合理区间）、在校生数与学籍注册数（须完全一致）、固定资产账与设备台账（报废项已剔除）、实习台账人数与三方协议份数（一一对应）、校企合作企业数与协议台账（去重后一致）。给填报六步法：下发清单、部门报数签名、四方交叉验证、生成差异表逐条说明、校长办公会审定、平台填报导出回执。附高频五类错误与留痕要求。\n\n你最会在什么时刻想起它？\n平台填报截止前两小时，高职教务处的学生数和学籍系统对不上，多出 37 个人的时候。\n\n适用人群：高职质量管理处、高职教务处、高职人事处、高职财务处、招就处。\n\n凭什么比别人强？\n它不问你 \" 数据对不对 \" ，直接给你五张要对的表，对不上就出差异说明。",
+          "description_zh": "一句话：数据错一处，专家一查台账，整份报告的可信度就没了。\n\n它到底帮你做什么？\n给五组交叉验证：教师数与课时数（人均课时应在合理区间）、在校生数与学籍注册数（须完全一致）、固定资产账与设备台账（报废项已剔除）、实习台账人数与三方协议份数（一一对应）、校企合作企业数与协议台账（去重后一致）。给填报六步法：下发清单、部门报数签名、四方交叉验证、生成差异表逐条说明、校长办公会审定、平台填报导出回执。附高频五类错误与留痕要求。\n\n你最会在什么时刻想起它？\n平台填报截止前两小时，高职教务处的学生数和学籍系统对不上，多出 37 个人的时候。\n\n适用人群：高职质量管理处、高职教务处、高职人事处、高职财务处、招就处。\n\n凭什么比别人强？\n它不问你 \" 数据对不对 \" ，直接给你五张要对的表，对不上就出差异说明。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdhfgfdfdx",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职办学条件监测数据填报",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdhfgfdfdx",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdhfgfdfdx"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 154.08320493066256,
+          "slug": "fdhfgfdfdx",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-cleaning",
+              "name": "数据清洗"
+            },
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-metrics-monitoring",
+              "name": "指标监控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778873071,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "1.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793607867480,
+          "description": "AI Video Studio 自媒体视频一站式创作大师（本地短视频生产流水线）。用户提到「做视频」「生成短视频」「AI 视频」「口播稿」「口播视频」「数字人口播」「字幕校对」「字幕回写」「导出成片」「短视频成片」「分镜视频」「AI Video Studio」或要求起停/验证 5200 服务、把成片与字幕回写做成闭环、单独打包发行版时使用。封装「脚本生成 → 文稿扩写 → 分镜 → 素材规划 → 合成 → 渲染 → 配音 → 字幕校对回写 → 成片导出」全链路，零 AI Token，本地完成。",
+          "description_zh": "AI Video Studio 自媒体视频一站式创作大师（本地短视频生产流水线）。用户提到「做视频」「生成短视频」「AI 视频」「口播稿」「口播视频」「数字人口播」「字幕校对」「字幕回写」「导出成片」「短视频成片」「分镜视频」「AI Video Studio」或要求起停/验证 5200 服务、把成片与字幕回写做成闭环、单独打包发行版时使用。封装「脚本生成 → 文稿扩写 → 分镜 → 素材规划 → 合成 → 渲染 → 配音 → 字幕校对回写 → 成片导出」全链路，零 AI Token，本地完成。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/indiv-mzt/studio-selfmedia",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "自媒体视频一站式创作大师",
+          "namespace": {
+            "canonicalName": "@indiv-mzt/studio-selfmedia",
+            "displayName": "user_2e8da43f",
+            "handle": "indiv-mzt",
+            "publicSlug": "studio-selfmedia"
+          },
+          "ownerName": "user_2e8da43f",
+          "score": 231.12480739599386,
+          "slug": "studio-selfmedia",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-image-gen",
+              "name": "图片生成"
+            },
+            {
+              "key": "design-video",
+              "name": "视频处理"
+            },
+            {
+              "key": "design-audio",
+              "name": "音频处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778758423,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793714487101,
+          "description": "一句话：2025 年换了新规矩，还在用老评估那套准备材料，方向就错了。\n\n它到底帮你做什么？\n按教督〔2025〕1 号《高等职业学校办学能力评价实施方案（2025—2030 年）》出方案。讲清两大组成部分：办学条件监测（守底线、摸家底）＋教学工作评估（强内涵、提质量），监测看 \" 够不够 \" ，评估看 \" 好不好 \" ，两者不能互相替代。按 5 个一级要素（专业、课程、教材、师资、实训实习）、29 个观测点逐条分解到部门。讲清结论档次与整改年限：通过 1 年内整改交报告、待复评 1 年内整改复评、暂缓通过 2 年内整改重新申请。专家组 7—9 人，行业企业专家不少于 2 人、外省专家不少于 2 人。附 8 周迎评倒排表。\n\n你最会在什么时刻想起它？\n接到评估通知，全校开会问 \" 新方案到底考什么 \" ，没人答得上来的时候。\n\n适用人群：高职校领导、高职质量管理处、评估办、高职教务处、高职各职能部门。\n\n凭什么比别人强？\n它知道有 \" 教材 \" 这个一级要素——很多学校只答了专业、课程、师资、实训实习四个，直接丢一整个要素的分。",
+          "description_zh": "一句话：2025 年换了新规矩，还在用老评估那套准备材料，方向就错了。\n\n它到底帮你做什么？\n按教督〔2025〕1 号《高等职业学校办学能力评价实施方案（2025—2030 年）》出方案。讲清两大组成部分：办学条件监测（守底线、摸家底）＋教学工作评估（强内涵、提质量），监测看 \" 够不够 \" ，评估看 \" 好不好 \" ，两者不能互相替代。按 5 个一级要素（专业、课程、教材、师资、实训实习）、29 个观测点逐条分解到部门。讲清结论档次与整改年限：通过 1 年内整改交报告、待复评 1 年内整改复评、暂缓通过 2 年内整改重新申请。专家组 7—9 人，行业企业专家不少于 2 人、外省专家不少于 2 人。附 8 周迎评倒排表。\n\n你最会在什么时刻想起它？\n接到评估通知，全校开会问 \" 新方案到底考什么 \" ，没人答得上来的时候。\n\n适用人群：高职校领导、高职质量管理处、评估办、高职教务处、高职各职能部门。\n\n凭什么比别人强？\n它知道有 \" 教材 \" 这个一级要素——很多学校只答了专业、课程、师资、实训实习四个，直接丢一整个要素的分。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/sdgsadhgd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职办学能力评价迎评方案",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/sdgsadhgd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "sdgsadhgd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 192.6040061633282,
+          "slug": "sdgsadhgd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778707041,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793713891251,
+          "description": "一句话：巡访不是去拍照打卡，是去发现问题并按级别处置。\n\n它到底帮你做什么？\n给巡访频次标准：市内每月不少于 1 次、市外省内每学期不少于 2 次、省外每学期不少于 1 次，单点超 20 人须配驻点高职指导教师，巡访两人以上且至少 1 名专业教师。给九栏巡访记录表。最重要的是问题三级分类：一级红线（未满 16 周岁、一年级、娱乐场所、中介、收费、扣押证件、Ⅲ 级强度、夜班）当场撤人；二级严重（岗位严重不符、超时用工、报酬拖欠、住宿不安全）3 个工作日书面整改，逾期撤点；三级一般 10 个工作日跟踪。附撤点五步流程。\n\n你最会在什么时刻想起它？\n巡访时发现企业把学生安排去上夜班，你不知道该当场翻脸还是回去再说的时候。\n\n适用人群：实习高职指导教师、高职二级学院、实习管理处室。\n\n凭什么比别人强？\n它把 \" 该不该撤点 \" 变成一张按级别查的表，不用临场凭感觉。",
+          "description_zh": "一句话：巡访不是去拍照打卡，是去发现问题并按级别处置。\n\n它到底帮你做什么？\n给巡访频次标准：市内每月不少于 1 次、市外省内每学期不少于 2 次、省外每学期不少于 1 次，单点超 20 人须配驻点高职指导教师，巡访两人以上且至少 1 名专业教师。给九栏巡访记录表。最重要的是问题三级分类：一级红线（未满 16 周岁、一年级、娱乐场所、中介、收费、扣押证件、Ⅲ 级强度、夜班）当场撤人；二级严重（岗位严重不符、超时用工、报酬拖欠、住宿不安全）3 个工作日书面整改，逾期撤点；三级一般 10 个工作日跟踪。附撤点五步流程。\n\n你最会在什么时刻想起它？\n巡访时发现企业把学生安排去上夜班，你不知道该当场翻脸还是回去再说的时候。\n\n适用人群：实习高职指导教师、高职二级学院、实习管理处室。\n\n凭什么比别人强？\n它把 \" 该不该撤点 \" 变成一张按级别查的表，不用临场凭感觉。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/rdyhrjhjhhg",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职实习巡访指导与问题处置",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/rdyhrjhjhhg",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "rdyhrjhjhhg"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 192.6040061633282,
+          "slug": "rdyhrjhjhhg",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778706110,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789813774036,
+          "description": "把AI当最严厉的导师而非检索工具：喂全资料→三问（思维模型/争议地图/自测题）→逼问纠错循环。有PNAS等实证支撑的48小时进入陌生领域方法。",
+          "description_zh": "当你需要快速进入一个陌生领域或学通一门新课程时使用本技能：把AI当严厉导师而非检索工具，通过\"喂全资料、三问（思维模型/争议地图/自测题）、逼问纠错循环\"四步，48小时建立可工作的领域理解。适用于准备考试/面试/新项目补课、跨行业学习、帮孩子搞懂新学科。能回答：怎么用AI高效学习、NotebookLM/ima怎么用才不是高级荧光笔、为什么AI直接给答案反而学不会、如何出题自测是真懂还是死记硬背。含PNAS随机实验等实证证据与边界红线（不适用动手技能、48小时不等于精通）。",
+          "downloads": 78,
+          "homepage": "https://api.skillhub.cn/user_84aa03cf/chenlin-ai-tutor-interrogation",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI导师审问学习法（48小时速通陌生领域）",
+          "namespace": {
+            "canonicalName": "@user_84aa03cf/chenlin-ai-tutor-interrogation",
+            "displayName": "user_84aa03cf",
+            "handle": "user_84aa03cf",
+            "publicSlug": "chenlin-ai-tutor-interrogation"
+          },
+          "ownerName": "user_84aa03cf",
+          "score": 23004.62249614792,
+          "slug": "chenlin-ai-tutor-interrogation",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778703641,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793714356507,
+          "description": "一句话：只有一队没有梯队，今年拿奖明年断档。\n\n它到底帮你做什么？\n给每天 6 段的集训时间表（基本功、主项分解、组合训练、录像复盘、理论规程、日志），每段配记录方式。给三层梯队结构：一队 4 人（含 1 替补）每周不少于 40 小时、二队 4—6 人不少于 25 小时、三队苗子 8—12 人不少于 12 小时。梯队每年 9 月调整，一队末位与二队首位每学期对调，形成竞争。给淘汰与激励规则：连续两周单项达标率低于 80% 降队；获奖后承担下一年带训任务，避免经验断代。\n\n你最会在什么时刻想起它？\n上一届选手毕业走了，新一届从零开始，教练说 \" 又得重新带 \" 的时候。\n\n适用人群：高职大赛办、高职指导教师、高职二级学院、高职教务处。\n\n凭什么比别人强？\n它把训练量、达标率、升降队规则全量化，不是 \" 加强训练 \" 四个字。",
+          "description_zh": "一句话：只有一队没有梯队，今年拿奖明年断档。\n\n它到底帮你做什么？\n给每天 6 段的集训时间表（基本功、主项分解、组合训练、录像复盘、理论规程、日志），每段配记录方式。给三层梯队结构：一队 4 人（含 1 替补）每周不少于 40 小时、二队 4—6 人不少于 25 小时、三队苗子 8—12 人不少于 12 小时。梯队每年 9 月调整，一队末位与二队首位每学期对调，形成竞争。给淘汰与激励规则：连续两周单项达标率低于 80% 降队；获奖后承担下一年带训任务，避免经验断代。\n\n你最会在什么时刻想起它？\n上一届选手毕业走了，新一届从零开始，教练说 \" 又得重新带 \" 的时候。\n\n适用人群：高职大赛办、高职指导教师、高职二级学院、高职教务处。\n\n凭什么比别人强？\n它把训练量、达标率、升降队规则全量化，不是 \" 加强训练 \" 四个字。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/sdgfdhdddd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职集训计划与选手梯队建设",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/sdgfdhdddd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "sdgfdhdddd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 154.08320493066256,
+          "slug": "sdgfdhdddd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778696865,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791112527343,
+          "description": "分析并复刻任意领导讲话稿的个性化文风，输出可量化“文风画像”+ 可直接照搬的写作要点清单，并据此仿写同风格讲话稿。方法论源自天一大师 ima 知识库已验证的《领导B文稿风格分析报告》《领导A写作风格全维度特征卡_v2》《领导A写作模板与规范指南》三份资料，非凭空构造。触发词：讲话稿风格分析、克隆领导文风、讲话稿仿写、领导文风画像、模仿某人讲话、这篇稿子像不像他写的、讲话风格迁移、领导人文风复刻、文风克隆、写作风格分析报告。",
+          "description_zh": "分析并复刻任意领导讲话稿的个性化文风，输出可量化“文风画像”+ 可直接照搬的写作要点清单，并据此仿写同风格讲话稿。方法论源自天一大师 ima 知识库已验证的《领导B文稿风格分析报告》《领导A写作风格全维度特征卡_v2》《领导A写作模板与规范指南》三份资料，非凭空构造。触发词：讲话稿风格分析、克隆领导文风、讲话稿仿写、领导文风画像、模仿某人讲话、这篇稿子像不像他写的、讲话风格迁移、领导人文风复刻、文风克隆、写作风格分析报告。",
+          "downloads": 204,
+          "homepage": "https://api.skillhub.cn/user_e98bb88e/leader-speech-clone-ti",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/773343/ea4c27f3c4cd4feab8a0b802550544d6.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "领导讲话稿克隆术 TI",
+          "namespace": {
+            "canonicalName": "@user_e98bb88e/leader-speech-clone-ti",
+            "displayName": "user_e98bb88e",
+            "handle": "user_e98bb88e",
+            "publicSlug": "leader-speech-clone-ti"
+          },
+          "ownerName": "user_e98bb88e",
+          "score": 7858.243451463791,
+          "slug": "leader-speech-clone-ti",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": [
+            "克隆领导文风",
+            "公文写作",
+            "写作风格分析",
+            "文风克隆",
+            "讲话稿仿写",
+            "讲话稿风格分析",
+            "领导文风",
+            "领导文风画像"
+          ],
+          "updated_at": 1793778696237,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.7"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793713711935,
+          "description": "一句话：出了事才想起没预案，那时候写什么都晚了。\n\n它到底帮你做什么？\n按风险类型分四类建预案：人身伤害、交通与出行、食宿与卫生、突发公共事件。每类写清处置流程、报告层级与时限、现场责任人、家长沟通口径、媒体应对原则。配实习安全责任清单：学校方（教育、保险、巡访）、企业方（岗前培训、防护用品、师傅带岗）、学生方（遵守规程、不擅自脱岗）。明确责任保险费用可从学费列支，不得向学生另收或从报酬中抵扣。\n\n你最会在什么时刻想起它？\n晚上十点接到电话，学生在实习单位宿舍摔伤了，你得在两小时内拿出处置流程的时候。\n\n适用人群：实习管理处室、保卫处、高职二级学院、高职辅导员。\n\n凭什么比别人强？\n它给的是能照着做的流程和口径，不是 \" 加强安全教育 \" 这种谁都会写的话。",
+          "description_zh": "一句话：出了事才想起没预案，那时候写什么都晚了。\n\n它到底帮你做什么？\n按风险类型分四类建预案：人身伤害、交通与出行、食宿与卫生、突发公共事件。每类写清处置流程、报告层级与时限、现场责任人、家长沟通口径、媒体应对原则。配实习安全责任清单：学校方（教育、保险、巡访）、企业方（岗前培训、防护用品、师傅带岗）、学生方（遵守规程、不擅自脱岗）。明确责任保险费用可从学费列支，不得向学生另收或从报酬中抵扣。\n\n你最会在什么时刻想起它？\n晚上十点接到电话，学生在实习单位宿舍摔伤了，你得在两小时内拿出处置流程的时候。\n\n适用人群：实习管理处室、保卫处、高职二级学院、高职辅导员。\n\n凭什么比别人强？\n它给的是能照着做的流程和口径，不是 \" 加强安全教育 \" 这种谁都会写的话。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fryfddsgh",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职实习安全管理与应急预案",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fryfddsgh",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fryfddsgh"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 192.6040061633282,
+          "slug": "fryfddsgh",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-risk-control",
+              "name": "风险风控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778622191,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793711427908,
+          "description": "一句话：年报是要挂到官网上给全社会看的，四性不达标直接退回——这套技能帮你一次编过。\n\n它到底帮你做什么？\n先给你年报的规矩：三原则（分级负责、分步实施、持续改进）、三类主体（地市级年报、学校年报、企业年报）、学校年报的部段结构（人才培养、服务贡献、文化传承、国际合作、产教融合、发展保障、面临挑战，部分年份加 \" 基本情况 \" ）。然后是四性要求：量化性、可比性、可读性、典型性——每一条都给了达标标准和反例。再给你六组数据表（人才培养质量计分卡、满意度调查表、教学资源表、服务贡献表、国际影响表、落实政策表）的填报要点、内容真实性责任声明、编报流程（在管理信息系统填报基础上编制 → 平台填报 → 六组表报送可编辑版 + 盖章扫描件 → 官网公开发布 → 填报公开网址）。特别给了中职年报六个必写看点：双出口、岗位实习、学生资助、技能大赛、专业与县域产业、企业文化进校园。还有案例的四段式写法（起点 / 做法 / 结果 / 可复制点）和 12 条退回原因。\n\n你最会在什么时刻想起它？\n11 月底接到通知，年报要在一个月内交，你手上只有去年的稿子的时候；年报被退回，理由是 \" 典型性不足、无案例 \" 的时候；要写 \" 面临挑战 \" ，写来写去都是 \" 师资队伍有待加强 \" 的时候。\n\n适用人群：办公室、中职督导室、宣传、分管中职副校长。\n\n凭什么比别人强？\n它把 \" 四性 \" 和 \" 六个必写看点 \" 直接做成检查表，写完自己就能过一遍；案例四段式是最实用的部分——多数学校的案例是 \" 我们做了什么 \" ，而年报要的是 \" 起点在哪、怎么做的、结果如何、别人能不能复制 \" 。12 条退回原因基本覆盖了实际会被打回的坑。",
+          "description_zh": "一句话：年报是要挂到官网上给全社会看的，四性不达标直接退回——这套技能帮你一次编过。\n\n它到底帮你做什么？\n先给你年报的规矩：三原则（分级负责、分步实施、持续改进）、三类主体（地市级年报、学校年报、企业年报）、学校年报的部段结构（人才培养、服务贡献、文化传承、国际合作、产教融合、发展保障、面临挑战，部分年份加 \" 基本情况 \" ）。然后是四性要求：量化性、可比性、可读性、典型性——每一条都给了达标标准和反例。再给你六组数据表（人才培养质量计分卡、满意度调查表、教学资源表、服务贡献表、国际影响表、落实政策表）的填报要点、内容真实性责任声明、编报流程（在管理信息系统填报基础上编制 → 平台填报 → 六组表报送可编辑版 + 盖章扫描件 → 官网公开发布 → 填报公开网址）。特别给了中职年报六个必写看点：双出口、岗位实习、学生资助、技能大赛、专业与县域产业、企业文化进校园。还有案例的四段式写法（起点 / 做法 / 结果 / 可复制点）和 12 条退回原因。\n\n你最会在什么时刻想起它？\n11 月底接到通知，年报要在一个月内交，你手上只有去年的稿子的时候；年报被退回，理由是 \" 典型性不足、无案例 \" 的时候；要写 \" 面临挑战 \" ，写来写去都是 \" 师资队伍有待加强 \" 的时候。\n\n适用人群：办公室、中职督导室、宣传、分管中职副校长。\n\n凭什么比别人强？\n它把 \" 四性 \" 和 \" 六个必写看点 \" 直接做成检查表，写完自己就能过一遍；案例四段式是最实用的部分——多数学校的案例是 \" 我们做了什么 \" ，而年报要的是 \" 起点在哪、怎么做的、结果如何、别人能不能复制 \" 。12 条退回原因基本覆盖了实际会被打回的坑。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdgfssdgfg",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职年报质量报告编制",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdgfssdgfg",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdgfssdgfg"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 154.08320493066256,
+          "slug": "fdgfssdgfg",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-report",
+              "name": "日报周报"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778618395,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "dev-programming",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788230647049,
+          "description": "指导 AI 独立完成 B 端 Web 业务系统的完整生命周期——需求分析、产品设计、技术架构、数据库设计、编码开发、质量验证、部署交付与迭代维护。本 Skill 应在用户提出新建或迭代 B 端管理后台、业务系统、审批流程、数据报表类需求，或要求 AI 同时承担产品经理、架构师、全栈开发与 QA 职责时使用。",
+          "description_zh": "指导 AI 独立完成 B 端 Web 业务系统的完整生命周期——需求分析、产品设计、技术架构、数据库设计、编码开发、质量验证、部署交付与迭代维护。本 Skill 应在用户提出新建或迭代 B 端管理后台、业务系统、审批流程、数据报表类需求，或要求 AI 同时承担产品经理、架构师、全栈开发与 QA 职责时使用。",
+          "downloads": 289,
+          "homepage": "https://api.skillhub.cn/user_bd4dd2ef/fullstack-ai-pm",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/401a454b-4b16-4aee-a18c-4e3467ca48f1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "全栈AI产品经理（B端Web系统）",
+          "namespace": {
+            "canonicalName": "@user_bd4dd2ef/fullstack-ai-pm",
+            "displayName": "user_bd4dd2ef",
+            "handle": "user_bd4dd2ef",
+            "publicSlug": "fullstack-ai-pm"
+          },
+          "ownerName": "user_bd4dd2ef",
+          "score": 11902.927580893682,
+          "slug": "fullstack-ai-pm",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "dev-frontend",
+              "name": "前端开发"
+            },
+            {
+              "key": "dev-backend",
+              "name": "后端开发"
+            },
+            {
+              "key": "dev-script",
+              "name": "脚本工具"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778617909,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793704370184,
+          "description": "一句话：中职德育不是 \" 多开几次班会 \" ，是按《中等职业学校德育大纲》六大系列排出来的三年课程表。\n\n它到底帮你做什么？\n给你一份能直接报教育局的德育工作方案。核心是把德育内容落成六大系列 + 时事政策：理想信念、中国精神、道德品行、法治知识、职业生涯、心理健康。每个系列拆到学年、学期、月份，配活动形式、责任部门、考核方式。再按德育大纲的八条途径铺开：课程教学、实训实习、学校管理、校园文化、志愿服务、职业指导、心理辅导、家庭和社会。特别写好两块中职特色：一是实训实习期间的德育（企业环境下的职业道德、纪律、安全），二是职业生涯教育（中职生最需要、最容易做成特色的部分）。\n\n你最会在什么时刻想起它？\n上级要求报年度德育工作方案，你去年那份改个日期就交的时候；德育检查反馈 \" 德育工作与专业教学两张皮 \" ，你不知道怎么改的时候；想把德育做出特色写进质量年报，但没有体系、只有活动的时候。\n\n适用人群：中职德育主任、分管德育中职副校长、学生科、中职中职团委。\n\n凭什么比别人强？\n它严格对着德育大纲的六大系列和八条途径搭骨架，不是自己编一套；每条途径都给了中职落点（比如 \" 实训实习 \" 这条，写的是企业师傅带徒、岗前德育课、实习期间思想动态跟踪）；最后还给了方案与质量年报、办学评估的衔接说明，让一份材料能顶几处用。",
+          "description_zh": "一句话：中职德育不是 \" 多开几次班会 \" ，是按《中等职业学校德育大纲》六大系列排出来的三年课程表。\n\n它到底帮你做什么？\n给你一份能直接报教育局的德育工作方案。核心是把德育内容落成六大系列 + 时事政策：理想信念、中国精神、道德品行、法治知识、职业生涯、心理健康。每个系列拆到学年、学期、月份，配活动形式、责任部门、考核方式。再按德育大纲的八条途径铺开：课程教学、实训实习、学校管理、校园文化、志愿服务、职业指导、心理辅导、家庭和社会。特别写好两块中职特色：一是实训实习期间的德育（企业环境下的职业道德、纪律、安全），二是职业生涯教育（中职生最需要、最容易做成特色的部分）。\n\n你最会在什么时刻想起它？\n上级要求报年度德育工作方案，你去年那份改个日期就交的时候；德育检查反馈 \" 德育工作与专业教学两张皮 \" ，你不知道怎么改的时候；想把德育做出特色写进质量年报，但没有体系、只有活动的时候。\n\n适用人群：中职德育主任、分管德育中职副校长、学生科、中职中职团委。\n\n凭什么比别人强？\n它严格对着德育大纲的六大系列和八条途径搭骨架，不是自己编一套；每条途径都给了中职落点（比如 \" 实训实习 \" 这条，写的是企业师傅带徒、岗前德育课、实习期间思想动态跟踪）；最后还给了方案与质量年报、办学评估的衔接说明，让一份材料能顶几处用。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdhyrghsdsdsd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职班会德育工作方案编制",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdhyrghsdsdsd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdhyrghsdsdsd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 231.12480739599386,
+          "slug": "fdhyrghsdsdsd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778614880,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789538346398,
+          "description": "按既定流程清单管住一单客诉分析的交件：接单时按类别生成分析任务清单与素材包骨架， 交件时逐条查缺项，出报告时用通用 8D 版式生成 PPT；缺步生成待补页，不替工程师做实验或写结论。 当用户说“客诉分析”“8D 报告”“建分析包”“检查素材”“出分析报告”“缺项检查” “换规则”“导入规则”“规则表模板”时使用。 随包规则表为示例类别；厂内流程用对话或 Excel 导入本机配置，不要求使用者改 JSON。",
+          "description_zh": "面向离散制造的品质工程师。接单时按不良类别生成分析步骤清单与素材包骨架，照片放进对应步骤文件夹、填一张信息卡；交件时逐条比对，指出哪一步没有落地；出报告时按通用 8D 版式生成 PPT，未落地的步骤生成待补页，不静默略过。它不做分析、不判原因、不识别照片，结论全部出自工程师。随包规则表为示例类别，厂内流程用对话或 Excel 导入本机配置，不需要改任何 JSON。依赖 python-pptx 与 Pillow。",
+          "downloads": 79,
+          "homepage": "https://api.skillhub.cn/user_c5925873/complaint-8d",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/709465/205b04215c054aa196ccf4b0b1319f91.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "客诉分析交件查漏",
+          "namespace": {
+            "canonicalName": "@user_c5925873/complaint-8d",
+            "displayName": "user_c5925873",
+            "handle": "user_c5925873",
+            "publicSlug": "complaint-8d"
+          },
+          "ownerName": "user_c5925873",
+          "score": 3043.143297380586,
+          "slug": "complaint-8d",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778596182,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789615986478,
+          "description": "管理与商业决策陪练（1 对 1，练判断力）。11 步流程，AI 不做老师——案例先抛、你先决策、不剧透，暴露盲点后认知碰撞、反事实、迁移。底层是 GDA 7 步链（Goal→Problem Framing→Evidence→Hypothesis→Action→Validation→Learning）。 触发词：决策陪练、练我一轮判断、训练侧、回到陪练、判断力训练、怎么陪练员工。 执行前置：必须已有目标员工的 AGM 画像（层级+Blocker+Q7）和 AGF 方法论沉淀，否则不执行、先引导补材料。",
+          "description_zh": "管理与商业决策陪练（1 对 1，练判断力）。11 步流程，AI 不做老师——案例先抛、你先决策、不剧透，暴露盲点后认知碰撞、反事实、迁移。底层是 GDA 7 步链（Goal→Problem Framing→Evidence→Hypothesis→Action→Validation→Learning）。",
+          "downloads": 79,
+          "homepage": "https://api.skillhub.cn/user_2f275a27/decision-coaching",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "员工成长诊断-决策陪练",
+          "namespace": {
+            "canonicalName": "@user_2f275a27/decision-coaching",
+            "displayName": "user_2f275a27",
+            "handle": "user_2f275a27",
+            "publicSlug": "decision-coaching"
+          },
+          "ownerName": "user_2f275a27",
+          "score": 3043.143297380586,
+          "slug": "decision-coaching",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-user-ops",
+              "name": "用户运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778456327,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793704927341,
+          "description": "一句话：实习不是 \" 把人送出去 \" ，这套技能帮你把方案、协议、家长知情、保险、行前教育一次做全，送到哪儿都经得起查。\n\n它到底帮你做什么？\n给你一份完整的岗位实习方案骨架——实习目的、岗位与专业对口论证、实习时间（一般 6 个月）、实习单位名单与资质、指导教师配备比例、实习内容与轮岗计划、考核方式、安全与应急、经费与报酬。然后是最被人卡脖子的那一份文书：三方协议。它把协议必备的九项内容逐条列出并给出写法（各方权利义务、实习岗位与内容、实习时间、实习报酬、食宿条件、劳动保护与安全、保险、违约责任、争议解决），哪一条空着都会被认定协议不规范。再给你家长知情同意的规范做法（不是微信回个 \" 同意 \" 就算）、实习责任保险怎么买、行前安全教育与考核怎么组织（未通过安全培训考核不得参加实习）。\n\n你最会在什么时刻想起它？\n5 月要送二年级学生出去实习，方案还是一片空白的时候；实习单位拿来自己的一份 \" 实习协议 \" ，你看得出不对劲但说不清哪里不对的时候；教育局来查实习，翻到一份协议没写报酬标准的时候。\n\n适用人群：中职实习管理处（就业处）、中职教务处、专业部、分管中职副校长。\n\n凭什么比别人强？\n它把 \" 协议九项 \" 当成硬清单来核，缺一项标一项；把 \" 家长知情 \" 从一张签名纸升级为完整告知（岗位、地点、时间、报酬、食宿、安全、联系人、投诉电话）；并且把报酬的两条硬规定单独拎出来——不低于同岗位试用期工资的 80%、按实习协议约定及时足额支付且支付周期不超过 1 个月，不许通过第三方转发。",
+          "description_zh": "一句话：实习不是 \" 把人送出去 \" ，这套技能帮你把方案、协议、家长知情、保险、行前教育一次做全，送到哪儿都经得起查。\n\n它到底帮你做什么？\n给你一份完整的岗位实习方案骨架——实习目的、岗位与专业对口论证、实习时间（一般 6 个月）、实习单位名单与资质、指导教师配备比例、实习内容与轮岗计划、考核方式、安全与应急、经费与报酬。然后是最被人卡脖子的那一份文书：三方协议。它把协议必备的九项内容逐条列出并给出写法（各方权利义务、实习岗位与内容、实习时间、实习报酬、食宿条件、劳动保护与安全、保险、违约责任、争议解决），哪一条空着都会被认定协议不规范。再给你家长知情同意的规范做法（不是微信回个 \" 同意 \" 就算）、实习责任保险怎么买、行前安全教育与考核怎么组织（未通过安全培训考核不得参加实习）。\n\n你最会在什么时刻想起它？\n5 月要送二年级学生出去实习，方案还是一片空白的时候；实习单位拿来自己的一份 \" 实习协议 \" ，你看得出不对劲但说不清哪里不对的时候；教育局来查实习，翻到一份协议没写报酬标准的时候。\n\n适用人群：中职实习管理处（就业处）、中职教务处、专业部、分管中职副校长。\n\n凭什么比别人强？\n它把 \" 协议九项 \" 当成硬清单来核，缺一项标一项；把 \" 家长知情 \" 从一张签名纸升级为完整告知（岗位、地点、时间、报酬、食宿、安全、联系人、投诉电话）；并且把报酬的两条硬规定单独拎出来——不低于同岗位试用期工资的 80%、按实习协议约定及时足额支付且支付周期不超过 1 个月，不许通过第三方转发。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdfhdhdfd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职岗位实习方案与三方协议",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdfhdhdfd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdfhdhdfd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 154.08320493066256,
+          "slug": "fdfhdhdfd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778293005,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793706344094,
+          "description": "一句话：中职中职班主任的活比普高中职班主任杂得多——管学习、管纪律、管实习、管就业、管家长、管心理，这套技能把一日常规和全学期动作全部排好。\n\n它到底帮你做什么？\n给你一份可以直接打印成册的中职班主任工作手册。开头是岗位职责（德育、班级管理、组织活动、职业指导、沟通协调五大块，含顶岗实习期间与实习单位共同管理）。然后是一日常规（从早读到晚寝，每个时间点做什么、看什么、记什么）、一周常规、一月常规、一学期常规。再给你几套台账：学生基本信息表、家校联系记录、谈心记录、班级日志、突发事件记录、资助台账、实习跟踪表。还有中职班主任最需要的几套话术：家长沟通、学生谈心、科任教师协调、实习单位对接。最后是考核与成长：中职班主任工作档案怎么建、绩效考核怎么算、优秀中职班主任怎么评。\n\n你最会在什么时刻想起它？\n9 月接一个新班，40 多个学生你一个都不认识，不知道从哪下手的时候；学期末要交中职班主任工作手册，你发现平时什么都没记的时候；学生实习期间在企业出事，你要证明中职班主任尽到了管理责任的时候。\n\n适用人群：中职班主任、中职中职德育处、分管德育中职副校长、新任教师。\n\n凭什么比别人强？\n它把中职班主任工作拆成时间轴 + 台账 + 话术三件套，新人拿着就能干；五大职责里的 \" 职业指导 \" 和 \" 实习期间共同管理 \" 是中职特有、普高没有的，这套技能专门写了怎么做。中职班主任工作档案那一节，直接对应绩效工资倾斜和高级岗位聘用的材料要求。",
+          "description_zh": "一句话：中职中职班主任的活比普高中职班主任杂得多——管学习、管纪律、管实习、管就业、管家长、管心理，这套技能把一日常规和全学期动作全部排好。\n\n它到底帮你做什么？\n给你一份可以直接打印成册的中职班主任工作手册。开头是岗位职责（德育、班级管理、组织活动、职业指导、沟通协调五大块，含顶岗实习期间与实习单位共同管理）。然后是一日常规（从早读到晚寝，每个时间点做什么、看什么、记什么）、一周常规、一月常规、一学期常规。再给你几套台账：学生基本信息表、家校联系记录、谈心记录、班级日志、突发事件记录、资助台账、实习跟踪表。还有中职班主任最需要的几套话术：家长沟通、学生谈心、科任教师协调、实习单位对接。最后是考核与成长：中职班主任工作档案怎么建、绩效考核怎么算、优秀中职班主任怎么评。\n\n你最会在什么时刻想起它？\n9 月接一个新班，40 多个学生你一个都不认识，不知道从哪下手的时候；学期末要交中职班主任工作手册，你发现平时什么都没记的时候；学生实习期间在企业出事，你要证明中职班主任尽到了管理责任的时候。\n\n适用人群：中职班主任、中职中职德育处、分管德育中职副校长、新任教师。\n\n凭什么比别人强？\n它把中职班主任工作拆成时间轴 + 台账 + 话术三件套，新人拿着就能干；五大职责里的 \" 职业指导 \" 和 \" 实习期间共同管理 \" 是中职特有、普高没有的，这套技能专门写了怎么做。中职班主任工作档案那一节，直接对应绩效工资倾斜和高级岗位聘用的材料要求。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fgghfggas",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职班主任工作手册与一日常规",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fgghfggas",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fgghfggas"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 192.6040061633282,
+          "slug": "fgghfggas",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778292850,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793711861125,
+          "description": "一句话：实习从筹备到归档六个阶段，加上 18 条红线、12 类违规后果、突发事故头 30 分钟——这一条线一个 AI 助手全接住。\n\n它到底帮你做什么？\n它管实习的八个环节：方案制定、企业遴选、协议签订、行前教育、在岗管理、巡查指导、考核鉴定、材料归档。最硬的是一张 18 条红线速查表：年龄（未满 16 周岁不得安排）、年级（一年级不得岗位实习）、组织方式（不得通过中介或有偿代理）、岗位性质（不得高空井下有毒有害）、场所性质（不得酒吧夜总会歌厅等营业性娱乐场所）、专业对口、工时（每日≤8 小时、每周≤40 小时、不加班不夜班）、节假日（不得安排法定节假日实习）、报酬标准（不低于同岗位试用期工资 80%）、报酬周期（不超过 1 个月）、报酬发放（不得经第三方转发）、不得收费、协议九项、保险、安全培训考核、指导教师、家长知情、八类归档。每条后面跟 \" 违规后果 \" 和 \" 怎么改 \" 。还有实习六阶段时间轴（筹备 2—3 个月  /  签约 1 个月  /  行前 1 周  /  在岗  /  收尾 2 周  /  归档 1 个月）、12 类违规后果、突发事件头 30 分钟六步（保命 0—5 分钟  /  控场 5—10  /  报告 5—15  /  通知 10—20  /  送医  /  记录）与四类同时报。\n\n你最会在什么时刻想起它？\n5 月要送 300 个学生出去，从选企业到签协议到行前教育，全压在你一个人身上；上级三天内要实习专项排查报告；某个实习点学生打来电话说 \" 师傅让我上夜班 \" ，你要 30 秒内判断这是不是红线、怎么处置。\n\n适用人群：实习管理处（就业处）、分管中职副校长、专业部、中职班主任。\n\n凭什么比别人强？\n它把中职实习这件事的全部风险点集中在一张表上——18 条红线，每条都可勾选、可判罚、可整改。这不是知识介绍，是能直接拿去自查和迎检的工具。突发事故头 30 分钟的分钟级动作，是真出事时唯一能救命的东西。一个 AI 助手替代了 \" 方案 + 红线 + 巡查 + 考核 + 应急 \" 五件事，比买五个单点技能更省。",
+          "description_zh": "一句话：实习从筹备到归档六个阶段，加上 18 条红线、12 类违规后果、突发事故头 30 分钟——这一条线一个 AI 助手全接住。\n\n它到底帮你做什么？\n它管实习的八个环节：方案制定、企业遴选、协议签订、行前教育、在岗管理、巡查指导、考核鉴定、材料归档。最硬的是一张 18 条红线速查表：年龄（未满 16 周岁不得安排）、年级（一年级不得岗位实习）、组织方式（不得通过中介或有偿代理）、岗位性质（不得高空井下有毒有害）、场所性质（不得酒吧夜总会歌厅等营业性娱乐场所）、专业对口、工时（每日≤8 小时、每周≤40 小时、不加班不夜班）、节假日（不得安排法定节假日实习）、报酬标准（不低于同岗位试用期工资 80%）、报酬周期（不超过 1 个月）、报酬发放（不得经第三方转发）、不得收费、协议九项、保险、安全培训考核、指导教师、家长知情、八类归档。每条后面跟 \" 违规后果 \" 和 \" 怎么改 \" 。还有实习六阶段时间轴（筹备 2—3 个月  /  签约 1 个月  /  行前 1 周  /  在岗  /  收尾 2 周  /  归档 1 个月）、12 类违规后果、突发事件头 30 分钟六步（保命 0—5 分钟  /  控场 5—10  /  报告 5—15  /  通知 10—20  /  送医  /  记录）与四类同时报。\n\n你最会在什么时刻想起它？\n5 月要送 300 个学生出去，从选企业到签协议到行前教育，全压在你一个人身上；上级三天内要实习专项排查报告；某个实习点学生打来电话说 \" 师傅让我上夜班 \" ，你要 30 秒内判断这是不是红线、怎么处置。\n\n适用人群：实习管理处（就业处）、分管中职副校长、专业部、中职班主任。\n\n凭什么比别人强？\n它把中职实习这件事的全部风险点集中在一张表上——18 条红线，每条都可勾选、可判罚、可整改。这不是知识介绍，是能直接拿去自查和迎检的工具。突发事故头 30 分钟的分钟级动作，是真出事时唯一能救命的东西。一个 AI 助手替代了 \" 方案 + 红线 + 巡查 + 考核 + 应急 \" 五件事，比买五个单点技能更省。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fghhnxddf",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职实习筹备归档管理工作",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fghhnxddf",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fghhnxddf"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 154.08320493066256,
+          "slug": "fghhnxddf",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778291118,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793711344449,
+          "description": "一句话：诊改不是写一份报告交上去，是自己找问题、自己改、下一轮能验证——这套技能把五层闭环和七要素报告全给你。\n\n它到底帮你做什么？\n先讲清机制：十六字方针 \" 需求导向、自我保证、多元诊断、重在改进 \" ；机制是 \" 基于人才培养工作状态数据、学校自主诊改、教育行政部门根据需要抽样复核 \" 。然后给你五个层面的诊改——学校、专业、课程、教师、学生，每层的目标链与标准链怎么建、诊断点怎么设。中职的 \" 三个基本 \" （基本办学方向、基本办学条件、基本管理规范）单独讲。核心是三样东西：复核前置五项指标自查（全日制中职学历教育在校生数、师生比、专任教师中的专业教师占比、校舍建筑面积、生均仪器设备价值，须达《中等职业学校设置标准》）、四件套材料（自我诊改报告、学校发展规划、状态数据、年度质量报告）、自我诊改报告七要素（诊断形式与依据、目标达成度、主要成绩、存在问题、原因分析、改进对策与实施）。还有结论三档（有效 / 待改进 / 异常）的判定依据——自诊结果与复核结果的吻合度。各省诊断要素数量不同这件事也讲清了，避免套错标准。\n\n你最会在什么时刻想起它？\n要写自我诊改报告，写成了表彰材料，被指 \" 只写成绩不写问题 \" 的时候；复核前自查，发现前置五项指标有一项不达标的时候；上一轮诊断的 8 个问题，这一轮还是那 8 个，一字没改的时候。\n\n适用人群：中职督导室、中职教务处、专业部、分管中职副校长。\n\n凭什么比别人强？\n它敢点明 \" 如实自诊是最优策略 \" ——因为结论看的是吻合度，不是绝对值，包装反而更危险。这一条能让学校少走很多弯路。七要素报告给了正反例（比如 \" 存在问题 \" 写成 \" 师资队伍有待加强 \" 就是不合格），前置五项自查表能在报复核之前就把硬伤找出来。",
+          "description_zh": "一句话：诊改不是写一份报告交上去，是自己找问题、自己改、下一轮能验证——这套技能把五层闭环和七要素报告全给你。\n\n它到底帮你做什么？\n先讲清机制：十六字方针 \" 需求导向、自我保证、多元诊断、重在改进 \" ；机制是 \" 基于人才培养工作状态数据、学校自主诊改、教育行政部门根据需要抽样复核 \" 。然后给你五个层面的诊改——学校、专业、课程、教师、学生，每层的目标链与标准链怎么建、诊断点怎么设。中职的 \" 三个基本 \" （基本办学方向、基本办学条件、基本管理规范）单独讲。核心是三样东西：复核前置五项指标自查（全日制中职学历教育在校生数、师生比、专任教师中的专业教师占比、校舍建筑面积、生均仪器设备价值，须达《中等职业学校设置标准》）、四件套材料（自我诊改报告、学校发展规划、状态数据、年度质量报告）、自我诊改报告七要素（诊断形式与依据、目标达成度、主要成绩、存在问题、原因分析、改进对策与实施）。还有结论三档（有效 / 待改进 / 异常）的判定依据——自诊结果与复核结果的吻合度。各省诊断要素数量不同这件事也讲清了，避免套错标准。\n\n你最会在什么时刻想起它？\n要写自我诊改报告，写成了表彰材料，被指 \" 只写成绩不写问题 \" 的时候；复核前自查，发现前置五项指标有一项不达标的时候；上一轮诊断的 8 个问题，这一轮还是那 8 个，一字没改的时候。\n\n适用人群：中职督导室、中职教务处、专业部、分管中职副校长。\n\n凭什么比别人强？\n它敢点明 \" 如实自诊是最优策略 \" ——因为结论看的是吻合度，不是绝对值，包装反而更危险。这一条能让学校少走很多弯路。七要素报告给了正反例（比如 \" 存在问题 \" 写成 \" 师资队伍有待加强 \" 就是不合格），前置五项自查表能在报复核之前就把硬伤找出来。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fgsdfdgg",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职教学诊断与改进报告",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fgsdfdgg",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fgsdfdgg"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 192.6040061633282,
+          "slug": "fgsdfdgg",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778283668,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793711742644,
+          "description": "一句话：中职校长或办公室主任的 \" 总调度台 \" ——八条业务线一并接住，从 \" 这周该干什么 \" 到 \" 年底怎么交账 \" 。\n\n它到底帮你做什么？\n它管的不是一个点，是八条业务线：德育学生、教学专业、实习就业、升学、招生学籍、中职班主任师资、安全后勤、质量评估。你给它一个模糊的指令（ \" 下周要开行政会，帮我把重点理一下 \" ），它会先做四件事：识别（这句话涉及哪几条线）、拆解（每条线要做什么具体动作）、排序（按时限、依赖关系排）、指派（每个动作落到部门）。然后给你五类产物：周调度包（本周任务清单 + 风险提示）、专项攻坚包（一件事的完整方案）、迎检准备包（材料清单 + 倒排表 + 模拟问答）、突发事件处置包（时限 + 责任人 + 上报）、年度谋划包（要点 + 预算 + 考核指标）。它还有一套校级风险四级预警（红橙黄蓝）和跨部门牵头建议表。\n\n你最会在什么时刻想起它？\n周一早上要开行政会，不知道该讲哪几件事的时候；同时来了三件事——迎评、实习排查、学生出事，你不知道先干哪个的时候；年底要写总结，发现各条线的材料都不在自己手上的时候；两件事卡在中职中职德育处和中职教务处之间，谁都不想牵头的时候。\n\n适用人群：中职校长、分管中职副校长、办公室主任、中职督导室主任。\n\n凭什么比别人强？\n它解决的是 \" 协调 \" 这个真问题——学校不缺会干活的人，缺的是把活排明白、派下去、盯到闭环的人。风险四级预警和牵头部门建议表，直接对着学校里最常见的 \" 互相推 \" 问题。八条线的调度表让它不像单点技能那样 \" 只懂一件事 \" ，你丢一句模糊的话进去，它能自己判断该调哪条线。",
+          "description_zh": "一句话：中职校长或办公室主任的 \" 总调度台 \" ——八条业务线一并接住，从 \" 这周该干什么 \" 到 \" 年底怎么交账 \" 。\n\n它到底帮你做什么？\n它管的不是一个点，是八条业务线：德育学生、教学专业、实习就业、升学、招生学籍、中职班主任师资、安全后勤、质量评估。你给它一个模糊的指令（ \" 下周要开行政会，帮我把重点理一下 \" ），它会先做四件事：识别（这句话涉及哪几条线）、拆解（每条线要做什么具体动作）、排序（按时限、依赖关系排）、指派（每个动作落到部门）。然后给你五类产物：周调度包（本周任务清单 + 风险提示）、专项攻坚包（一件事的完整方案）、迎检准备包（材料清单 + 倒排表 + 模拟问答）、突发事件处置包（时限 + 责任人 + 上报）、年度谋划包（要点 + 预算 + 考核指标）。它还有一套校级风险四级预警（红橙黄蓝）和跨部门牵头建议表。\n\n你最会在什么时刻想起它？\n周一早上要开行政会，不知道该讲哪几件事的时候；同时来了三件事——迎评、实习排查、学生出事，你不知道先干哪个的时候；年底要写总结，发现各条线的材料都不在自己手上的时候；两件事卡在中职中职德育处和中职教务处之间，谁都不想牵头的时候。\n\n适用人群：中职校长、分管中职副校长、办公室主任、中职督导室主任。\n\n凭什么比别人强？\n它解决的是 \" 协调 \" 这个真问题——学校不缺会干活的人，缺的是把活排明白、派下去、盯到闭环的人。风险四级预警和牵头部门建议表，直接对着学校里最常见的 \" 互相推 \" 问题。八条线的调度表让它不像单点技能那样 \" 只懂一件事 \" ，你丢一句模糊的话进去，它能自己判断该调哪条线。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdghdgfdj",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职校长统筹与跨部门协同",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdghdgfdj",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdghdgfdj"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 154.08320493066256,
+          "slug": "fdghdgfdj",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778283618,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793706486458,
+          "description": "一句话：双师型教师比例是办学评估的硬指标（不低于 30%），这套技能帮你把人认定清楚、把队伍建起来。\n\n它到底帮你做什么？\n先给你认定标准的三级体系——国家基本标准、省级标准、校级细则（须报备）。然后是认定的核心要求：师德师风是第一标准，师德考核不合格者在影响期内不得参加认定、已认定的应撤销；认定范围主要适用于专业课教师（含实习指导教师）；程序是个人申报→组织认定→结果复查→报省级备案；要有明确的评定周期和复核制度。再给你培养路径：新教师怎么成长（先实践再上岗）、在职教师怎么补行业能力（企业实践、技能等级证书、技能大赛、技术服务）、怎么把认定和职称评聘、绩效考核挂钩。最后是一张认定材料清单和常见驳回原因。\n\n你最会在什么时刻想起它？\n要迎办学能力评估，第 7 项指标 \" 双师型教师比例 \" 算出来不到 30% 的时候；一批老师报了认定，材料五花八门，有的连企业实践证明都没有的时候；有位老师师德考核刚不合格，但他坚持要报认定的时候。\n\n适用人群：中职人事处、中职教务处、专业部、分管中职副校长。\n\n凭什么比别人强？\n它把 \" 双师型 \" 的定义卡得很准——同时具备教师资格和行业能力资格，两个条件缺一不可，很多学校把 \" 有企业经历 \" 直接算双师，这是错的。师德一票否决的规定、认定的三级标准体系、材料清单和驳回原因都列清了，能一次报对，不用来回改。",
+          "description_zh": "一句话：双师型教师比例是办学评估的硬指标（不低于 30%），这套技能帮你把人认定清楚、把队伍建起来。\n\n它到底帮你做什么？\n先给你认定标准的三级体系——国家基本标准、省级标准、校级细则（须报备）。然后是认定的核心要求：师德师风是第一标准，师德考核不合格者在影响期内不得参加认定、已认定的应撤销；认定范围主要适用于专业课教师（含实习指导教师）；程序是个人申报→组织认定→结果复查→报省级备案；要有明确的评定周期和复核制度。再给你培养路径：新教师怎么成长（先实践再上岗）、在职教师怎么补行业能力（企业实践、技能等级证书、技能大赛、技术服务）、怎么把认定和职称评聘、绩效考核挂钩。最后是一张认定材料清单和常见驳回原因。\n\n你最会在什么时刻想起它？\n要迎办学能力评估，第 7 项指标 \" 双师型教师比例 \" 算出来不到 30% 的时候；一批老师报了认定，材料五花八门，有的连企业实践证明都没有的时候；有位老师师德考核刚不合格，但他坚持要报认定的时候。\n\n适用人群：中职人事处、中职教务处、专业部、分管中职副校长。\n\n凭什么比别人强？\n它把 \" 双师型 \" 的定义卡得很准——同时具备教师资格和行业能力资格，两个条件缺一不可，很多学校把 \" 有企业经历 \" 直接算双师，这是错的。师德一票否决的规定、认定的三级标准体系、材料清单和驳回原因都列清了，能一次报对，不用来回改。",
+          "downloads": 5,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dghgsdsd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职双师型教师培养与认定",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dghgsdsd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dghgsdsd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 192.6040061633282,
+          "slug": "dghgsdsd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778282200,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793705290390,
+          "description": "一句话：实习成绩不能靠 \" 表现良好 \" 四个字，这套技能给你企校共同鉴定的指标、权重、表格和争议处理。\n\n它到底帮你做什么？\n先定考核结构——过程性考核（在岗表现、纪律、安全、团队协作） +  结果性考核（实习报告、技能达标、企业评价），各占多少权重，怎么算总分。再定企校共同鉴定的机制：企业师傅评什么、学校指导教师评什么、两边分数怎么合成、出现分歧怎么办、谁签字有效。给你三张表：学生实习周记 / 月记模板、企业评价表、学校鉴定表。然后是成绩登记与归档：成绩怎么进学籍档案、鉴定表进哪个盒子、保存多久。最后是异常处理——实习中途换岗、提前终止、企业不配合评价、学生失联怎么办。\n\n你最会在什么时刻想起它？\n6 月要给三百个实习生打成绩，发现企业那边只写了一句 \" 表现良好 \" 的时候；学生和企业师傅闹翻了，企业拒绝签字，学生拿不到实习鉴定的时候；上级抽查实习档案，问 \" 这个学生的鉴定为什么只有学校盖章没有企业盖章 \" 的时候。\n\n适用人群：实习管理处、中职教务处、专业部、中职班主任。\n\n凭什么比别人强？\n它把 \" 共同鉴定 \" 这个法定要求做成了可执行的三方表格与合成规则，而不是让学校单方面代填；给了企业评价的引导式问题（具体行为描述而非笼统评价），让企业师傅知道该怎么评；并且明确了实习鉴定材料必须归档、是毕业条件的一部分——这一点很多学校没做到，学生毕业了才发现材料不全。",
+          "description_zh": "一句话：实习成绩不能靠 \" 表现良好 \" 四个字，这套技能给你企校共同鉴定的指标、权重、表格和争议处理。\n\n它到底帮你做什么？\n先定考核结构——过程性考核（在岗表现、纪律、安全、团队协作） +  结果性考核（实习报告、技能达标、企业评价），各占多少权重，怎么算总分。再定企校共同鉴定的机制：企业师傅评什么、学校指导教师评什么、两边分数怎么合成、出现分歧怎么办、谁签字有效。给你三张表：学生实习周记 / 月记模板、企业评价表、学校鉴定表。然后是成绩登记与归档：成绩怎么进学籍档案、鉴定表进哪个盒子、保存多久。最后是异常处理——实习中途换岗、提前终止、企业不配合评价、学生失联怎么办。\n\n你最会在什么时刻想起它？\n6 月要给三百个实习生打成绩，发现企业那边只写了一句 \" 表现良好 \" 的时候；学生和企业师傅闹翻了，企业拒绝签字，学生拿不到实习鉴定的时候；上级抽查实习档案，问 \" 这个学生的鉴定为什么只有学校盖章没有企业盖章 \" 的时候。\n\n适用人群：实习管理处、中职教务处、专业部、中职班主任。\n\n凭什么比别人强？\n它把 \" 共同鉴定 \" 这个法定要求做成了可执行的三方表格与合成规则，而不是让学校单方面代填；给了企业评价的引导式问题（具体行为描述而非笼统评价），让企业师傅知道该怎么评；并且明确了实习鉴定材料必须归档、是毕业条件的一部分——这一点很多学校没做到，学生毕业了才发现材料不全。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/ffhdgdfsd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职实习成绩考核与鉴定",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/ffhdgdfsd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "ffhdgdfsd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 154.08320493066256,
+          "slug": "ffhdgdfsd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778280877,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793714299772,
+          "description": "一句话：规程要用固定顺序读，读漏一句话就是几十分。\n\n它到底帮你做什么？\n给八步阅读顺序：赛道与组别、参赛资格与队伍构成、竞赛内容与模块权重、时长与形式、评分要素与权重、奖项设置、器材材料规定、违规与申诉条款。然后把五个评分要素拆成得分点表：技能水平（操作规范、精度、完成度、用时）、职业素养（安全防护、6S、工具归位、记录规范）、应用价值（能否落地）、团队合作（分工与配合）、创新创意（能否验证），每项标注最容易丢分的地方。再点出规程里最容易被忽略的三句话：\" 详见附件 \"  \" 原则上 \"  \" 由裁判长裁定 \" 。\n\n你最会在什么时刻想起它？\n比赛结束复盘，发现丢分全在职业素养那 15%，而规程附件里早就写了评分细则的时候。\n\n适用人群：高职指导教师、参赛选手、高职大赛办。\n\n凭什么比别人强？\n它把 \" 读完规程 \" 变成一张表，读一条勾一条，不靠记性。",
+          "description_zh": "一句话：规程要用固定顺序读，读漏一句话就是几十分。\n\n它到底帮你做什么？\n给八步阅读顺序：赛道与组别、参赛资格与队伍构成、竞赛内容与模块权重、时长与形式、评分要素与权重、奖项设置、器材材料规定、违规与申诉条款。然后把五个评分要素拆成得分点表：技能水平（操作规范、精度、完成度、用时）、职业素养（安全防护、6S、工具归位、记录规范）、应用价值（能否落地）、团队合作（分工与配合）、创新创意（能否验证），每项标注最容易丢分的地方。再点出规程里最容易被忽略的三句话：\" 详见附件 \"  \" 原则上 \"  \" 由裁判长裁定 \" 。\n\n你最会在什么时刻想起它？\n比赛结束复盘，发现丢分全在职业素养那 15%，而规程附件里早就写了评分细则的时候。\n\n适用人群：高职指导教师、参赛选手、高职大赛办。\n\n凭什么比别人强？\n它把 \" 读完规程 \" 变成一张表，读一条勾一条，不靠记性。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdhfdfffasd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职赛项规程解读与得分点拆解",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdhfdfffasd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdhfdfffasd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 231.12480739599386,
+          "slug": "fdhfdfffasd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778276921,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793691568105,
+          "description": "苏格拉底式一对一 AI 导师：先诊断水平，拆解 5-15 个原子概念，全选择题提问，掌握门控推进，误区追踪，SM-2 间隔复习，学完生成 Markdown 复习笔记。CCB 从 sanyuan0704/sigma 调整而来的终端适配版。",
+          "description_zh": "当用户想学习/研究/理解某个主题，说\"teach me\"、\"教我\"、\"帮我理解\"，或调用 /teach-me 时使用。个性化掌握式导师：诊断现有水平，按依赖排序拆解概念，通过引导式选择题教学，只有通过掌握检查才推进下一个概念，追踪并纠正错误心智模型，支持 --resume 断点续学和间隔复习。源自 MIT 协议的 sanyuan0704/sanyuan-skills sigma skill，由 claude-code-best 项目适配为纯终端环境（全 AskUserQuestion 选择题交互、Markdown 笔记产物）。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/user_9501dc6b/teach-me",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Teach Me",
+          "namespace": {
+            "canonicalName": "@user_9501dc6b/teach-me",
+            "displayName": "user_9501dc6b",
+            "handle": "user_9501dc6b",
+            "publicSlug": "teach-me"
+          },
+          "ownerName": "user_9501dc6b",
+          "score": 10231.124807395994,
+          "slug": "teach-me",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778275828,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793717179956,
+          "description": "一句话：规划里每一个目标，五年后都要能被数出来。\n\n它到底帮你做什么？\n给六类指标体系（规模、质量、师资、条件、服务、治理），每项都要有基期值与目标值。给七章文本结构：基础与形势、指导思想与定位、发展目标（含关键指标表）、重点任务 6—8 项、重大建设项目、保障措施、实施与监测（年度分解与中期评估）。给三条写作纪律：目标可测不用 \" 显著提升 \" 、每个任务必须有唯一责任部门不许写 \" 相关部门 \" 、要与上级规划与区域产业规划写出对接点。\n\n你最会在什么时刻想起它？\n上一个五年规划中期检查，发现 18 个目标里有 11 个无法判断是否完成的时候。\n\n适用人群：高职校领导、高职发展规划处、校办、高职各职能部门。\n\n凭什么比别人强？\n它用 \" 五年后能不能数出来 \" 筛每一条目标，数不出来的当场改。",
+          "description_zh": "一句话：规划里每一个目标，五年后都要能被数出来。\n\n它到底帮你做什么？\n给六类指标体系（规模、质量、师资、条件、服务、治理），每项都要有基期值与目标值。给七章文本结构：基础与形势、指导思想与定位、发展目标（含关键指标表）、重点任务 6—8 项、重大建设项目、保障措施、实施与监测（年度分解与中期评估）。给三条写作纪律：目标可测不用 \" 显著提升 \" 、每个任务必须有唯一责任部门不许写 \" 相关部门 \" 、要与上级规划与区域产业规划写出对接点。\n\n你最会在什么时刻想起它？\n上一个五年规划中期检查，发现 18 个目标里有 11 个无法判断是否完成的时候。\n\n适用人群：高职校领导、高职发展规划处、校办、高职各职能部门。\n\n凭什么比别人强？\n它用 \" 五年后能不能数出来 \" 筛每一条目标，数不出来的当场改。",
+          "downloads": 4,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dfffdsgbhbdf",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职学校五年发展规划编制",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dfffdsgbhbdf",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dfffdsgbhbdf"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 154.08320493066256,
+          "slug": "dfffdsgbhbdf",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-project-management",
+              "name": "项目管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778275271,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793687146271,
+          "description": "域见 SI 短剧 · AI 短剧四步创作——从灵感到分镜一键生成可拍摄全案。",
+          "description_zh": "域见 SI 品牌的 AI 短剧四步创作技能。按 01 剧本 → 02 真人感人像提示词 → 03 静态图像提示词 → 04 分镜与人物情绪融合 的固定顺序，把灵感/关键词/梗概孵化成可拍摄的短剧全案（剧本、角色卡、真人写真提示词、静帧提示词、分镜表+情绪一体稿、视频提示词）。触发词：域见SI短剧、AI短剧、微短剧、短剧剧本、分镜、视频提示词、真人写真提示词、静帧提示词、四步工作流、从灵感到分镜、按顺序调用全部、一键短剧工作流。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/user_a1f3f735/yujian-si-short-drama",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "域见SI短视频短剧分镜导演提示词生成大师",
+          "namespace": {
+            "canonicalName": "@user_a1f3f735/yujian-si-short-drama",
+            "displayName": "user_a1f3f735",
+            "handle": "user_a1f3f735",
+            "publicSlug": "yujian-si-short-drama"
+          },
+          "ownerName": "user_a1f3f735",
+          "score": 231.12480739599386,
+          "slug": "yujian-si-short-drama",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-short-video-script",
+              "name": "短视频脚本"
+            }
+          ],
+          "tags": [
+            "ai创作",
+            "分镜",
+            "微短剧",
+            "提示词",
+            "短剧",
+            "短视频"
+          ],
+          "updated_at": 1793778173684,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793713532480,
+          "description": "一句话：牌子和课是两件事，这个技能专门治 \" 挂牌不换课 \" 。\n\n它到底帮你做什么？\n按 \" 七个共同 \" 写实共建逻辑：共同制定培养方案、共建专业、共组教学团队、共建实训基地、共研课程与教材、共育人才、共评培养质量。逐条追问：企业工程师来上两场讲座算不算共组团队（不算）；课程有没有真的改（没改就是空壳）。输出理事会决策机制、院长负责执行架构、企业导师课时认定办法、设备资产权属条款、收益分配与退出机制。依据是教高厅函〔2020〕16 号《现代产业学院建设指南（试行）》。\n\n你最会在什么时刻想起它？\n验收时专家问 \" 你们产业学院的企业导师上了多少课时，课时费谁付的 \" ，你翻不出一张表的时候。\n\n适用人群：产业学院院长、校企合作处、高职教务处、高职二级学院。\n\n凭什么比别人强？\n它默认怀疑 \" 已经建成了 \" ，用课时表、课程清单、设备进场记录三样硬证据把你的成果验一遍。",
+          "description_zh": "一句话：牌子和课是两件事，这个技能专门治 \" 挂牌不换课 \" 。\n\n它到底帮你做什么？\n按 \" 七个共同 \" 写实共建逻辑：共同制定培养方案、共建专业、共组教学团队、共建实训基地、共研课程与教材、共育人才、共评培养质量。逐条追问：企业工程师来上两场讲座算不算共组团队（不算）；课程有没有真的改（没改就是空壳）。输出理事会决策机制、院长负责执行架构、企业导师课时认定办法、设备资产权属条款、收益分配与退出机制。依据是教高厅函〔2020〕16 号《现代产业学院建设指南（试行）》。\n\n你最会在什么时刻想起它？\n验收时专家问 \" 你们产业学院的企业导师上了多少课时，课时费谁付的 \" ，你翻不出一张表的时候。\n\n适用人群：产业学院院长、校企合作处、高职教务处、高职二级学院。\n\n凭什么比别人强？\n它默认怀疑 \" 已经建成了 \" ，用课时表、课程清单、设备进场记录三样硬证据把你的成果验一遍。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdgfdhffddf",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高职现代产业学院建设与运行方案",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdgfdhffddf",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdgfdhffddf"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 10231.124807395994,
+          "slug": "fdgfdhffddf",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778169851,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793629168476,
+          "description": "根据主题、年级与栏目用途，设计供孩子自主涂色填字的完整黑白小报底稿，输出真实A4矢量PDF、栅格预览、可重编版面和填写引导，适合家长、教师与教育内容创作者。",
+          "description_zh": "根据主题、年级与栏目用途，设计供孩子自主涂色填字的完整黑白小报底稿，输出真实A4矢量PDF、栅格预览、可重编版面和填写引导，适合家长、教师与教育内容创作者。",
+          "downloads": 7,
+          "homepage": "https://api.skillhub.cn/org-09s83yf4/881949e06",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "手抄报线稿与版面设计【谷山行 出品】",
+          "namespace": {
+            "canonicalName": "@org-09s83yf4/881949e06",
+            "displayName": "org-09s83yf4",
+            "handle": "org-09s83yf4",
+            "publicSlug": "881949e06"
+          },
+          "ownerName": "u_e95503fa",
+          "publisher": {
+            "name": "深圳市谷山行科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "深圳市谷山行科技有限公司",
+            "orgId": "org-09s83yf4"
+          },
+          "score": 269.6456086286595,
+          "slug": "881949e06",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-poster",
+              "name": "海报设计"
+            },
+            {
+              "key": "design-visual-asset",
+              "name": "视觉素材"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778167557,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "life-service",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793678166740,
+          "description": "就业指导老师/职业咨询师用 KSA（知识/技能/才干）三维框架，把岗位 JD 提炼为胜任力要素，并对照某求职者背景生成能力差距分析表与\"三个月内可/难补足\"清单，辅助判断该求职者当下是否适合投递。深度个案咨询使用。",
+          "description_zh": "就业指导老师/职业咨询师用 KSA（知识/技能/才干）三维框架，把岗位 JD 提炼为胜任力要素，并对照某求职者背景生成能力差距分析表与\"三个月内可/难补足\"清单，辅助判断该求职者当下是否适合投递。深度个案咨询使用。",
+          "downloads": 7,
+          "homepage": "https://api.skillhub.cn/user_9489ee9d/competency-analysis",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "岗位胜任力与个人优势分析",
+          "namespace": {
+            "canonicalName": "@user_9489ee9d/competency-analysis",
+            "displayName": "user_9489ee9d",
+            "handle": "user_9489ee9d",
+            "publicSlug": "competency-analysis"
+          },
+          "ownerName": "user_9489ee9d",
+          "score": 269.6456086286595,
+          "slug": "competency-analysis",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "life-personal-plan",
+              "name": "个人计划"
+            }
+          ],
+          "tags": [
+            "就业指导",
+            "差距分析",
+            "精准就业",
+            "胜任力"
+          ],
+          "updated_at": 1793778167094,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793702698808,
+          "description": "一句话：每年 5 月第二周是职业教育活动周，这套技能帮你把社团和活动周办成能出成果、能留痕、能写进年报的实事。\n\n它到底帮你做什么？\n社团部分给你全套管理文件——社团注册审批、指导教师配备与工作量认定、活动计划与场地协调、经费与物资、安全预案、考核与星级评定、退出与注销。活动周部分给你一份能直接照做的策划：活动周的主题怎么定、开幕怎么办、技能展示怎么设计（要能让家长和初中生看得懂、看得进去）、企业开放日怎么组织、成果展示怎么留痕、宣传怎么发、总结怎么写。还给了一份 \" 活动周与招生宣传联动 \" 的方案——活动周是最好的招生窗口，多数学校白白浪费了。\n\n你最会在什么时刻想起它？\n4 月中下旬，教育局发文要求报职业教育活动周方案，你还没动的时候；社团一学期没活动，学生来问 \" 社团还算不算 \" 的时候；活动周办完了要写总结和宣传稿，发现只有几张照片的时候。\n\n适用人群：中职中职团委、中职中职德育处、中职教务处、中职招生办、分管中职副校长。\n\n凭什么比别人强？\n把 \" 活动周 \" 这个每年必做、却年年重复造轮子的活，做成了可直接套用的完整方案，包含时间倒排、任务分工、物料清单、宣传口径；更关键的是它把社团和活动周两个平时分开管的事连起来，让社团成为活动周的节目来源，活动周成为社团的展示出口——一次投入，两份成果。",
+          "description_zh": "一句话：每年 5 月第二周是职业教育活动周，这套技能帮你把社团和活动周办成能出成果、能留痕、能写进年报的实事。\n\n它到底帮你做什么？\n社团部分给你全套管理文件——社团注册审批、指导教师配备与工作量认定、活动计划与场地协调、经费与物资、安全预案、考核与星级评定、退出与注销。活动周部分给你一份能直接照做的策划：活动周的主题怎么定、开幕怎么办、技能展示怎么设计（要能让家长和初中生看得懂、看得进去）、企业开放日怎么组织、成果展示怎么留痕、宣传怎么发、总结怎么写。还给了一份 \" 活动周与招生宣传联动 \" 的方案——活动周是最好的招生窗口，多数学校白白浪费了。\n\n你最会在什么时刻想起它？\n4 月中下旬，教育局发文要求报职业教育活动周方案，你还没动的时候；社团一学期没活动，学生来问 \" 社团还算不算 \" 的时候；活动周办完了要写总结和宣传稿，发现只有几张照片的时候。\n\n适用人群：中职中职团委、中职中职德育处、中职教务处、中职招生办、分管中职副校长。\n\n凭什么比别人强？\n把 \" 活动周 \" 这个每年必做、却年年重复造轮子的活，做成了可直接套用的完整方案，包含时间倒排、任务分工、物料清单、宣传口径；更关键的是它把社团和活动周两个平时分开管的事连起来，让社团成为活动周的节目来源，活动周成为社团的展示出口——一次投入，两份成果。",
+          "downloads": 6,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/gvxdxcxd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中职学生社团与职教活动周",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/gvxdxcxd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "gvxdxcxd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 231.12480739599386,
+          "slug": "gvxdxcxd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778160287,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793629171785,
+          "description": "根据推荐人的亲历记录、候选材料和目标要求写成完整中文推荐信，区分直接观察与履历归因，交付正文、逐句事实依据和本人审阅交接，适用于导师、同伴与合作人的第三方推荐。",
+          "description_zh": "根据推荐人的亲历记录、候选材料和目标要求写成完整中文推荐信，区分直接观察与履历归因，交付正文、逐句事实依据和本人审阅交接，适用于导师、同伴与合作人的第三方推荐。",
+          "downloads": 7,
+          "homepage": "https://api.skillhub.cn/org-09s83yf4/c99d8bb40",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "推荐信撰写与事实核对【谷山行 出品】",
+          "namespace": {
+            "canonicalName": "@org-09s83yf4/c99d8bb40",
+            "displayName": "org-09s83yf4",
+            "handle": "org-09s83yf4",
+            "publicSlug": "c99d8bb40"
+          },
+          "ownerName": "u_e95503fa",
+          "publisher": {
+            "name": "深圳市谷山行科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "深圳市谷山行科技有限公司",
+            "orgId": "org-09s83yf4"
+          },
+          "score": 10269.64560862866,
+          "slug": "c99d8bb40",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778154801,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793632849865,
+          "description": "一句话：文明校园 \" 六个好 \" ，一条一条建台账，检查时拿得出手。\n\n它到底帮你做什么？\n产出：① 文明校园创建台账（按 \" 六个好 \" ：领导班子建设好、思想道德教育好、活动阵地好、教师队伍好、校园文化好、校园环境好，逐项配材料清单与佐证）；② 德育示范校申报材料框架（自评报告 + 指标拆解 + 佐证说明）；③ 创建工作计划与任务分解表；④ 迎检自查清单。\n\n你最会在什么时刻想起它？\n文明校园复评通知下来，六条指标对应几十项材料，往年那些资料不知道存在哪个柜子里。\n\n适用人群：高中德育主任、高中办公室主任、分管副校长、高中校长。\n\n凭什么比别人强？\n按 \" 六个好 \" 逐项建台账，等于把检查组的评分表倒过来做。他们要什么，你柜子里就有什么。",
+          "description_zh": "一句话：文明校园 \" 六个好 \" ，一条一条建台账，检查时拿得出手。\n\n它到底帮你做什么？\n产出：① 文明校园创建台账（按 \" 六个好 \" ：领导班子建设好、思想道德教育好、活动阵地好、教师队伍好、校园文化好、校园环境好，逐项配材料清单与佐证）；② 德育示范校申报材料框架（自评报告 + 指标拆解 + 佐证说明）；③ 创建工作计划与任务分解表；④ 迎检自查清单。\n\n你最会在什么时刻想起它？\n文明校园复评通知下来，六条指标对应几十项材料，往年那些资料不知道存在哪个柜子里。\n\n适用人群：高中德育主任、高中办公室主任、分管副校长、高中校长。\n\n凭什么比别人强？\n按 \" 六个好 \" 逐项建台账，等于把检查组的评分表倒过来做。他们要什么，你柜子里就有什么。",
+          "downloads": 8,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dfgdsdsdsf",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高中文明校园与德育示范校台账",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dfgdsdsdsf",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dfgdsdsdsf"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 308.1664098613251,
+          "slug": "dfgdsdsdsf",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778104175,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793625633421,
+          "description": "一句话：选科不是选热门，是选三年后能报什么专业。\n\n它到底帮你做什么？\n输出四件套：① 班会方案（目标、流程、活动、物料清单）；② 生涯课教案（课时目标、重难点、过程、作业）；③ 霍兰德兴趣测评解读话术（六型描述 + 代表职业 + 适配专业 + 提问引导，不会解读就照念）；④ 选科映射表（科目组合 → 典型专业 → 相关职业）。\n\n你最会在什么时刻想起它？\n家长会上，一位父亲说 \" 我们家就学物理化学，别的没前途 \" ，孩子低着头不说话。\n\n适用人群：年级主任、初中班主任、初中德育主任、生涯规划教师。\n\n凭什么比别人强？\n它给的是真实映射，不是 \" 兴趣最重要 \" 这类空话。物化绑定、专业选科要求这些硬约束放在前面，学生和家长才知道边界在哪。",
+          "description_zh": "一句话：选科不是选热门，是选三年后能报什么专业。\n\n它到底帮你做什么？\n输出四件套：① 班会方案（目标、流程、活动、物料清单）；② 生涯课教案（课时目标、重难点、过程、作业）；③ 霍兰德兴趣测评解读话术（六型描述 + 代表职业 + 适配专业 + 提问引导，不会解读就照念）；④ 选科映射表（科目组合 → 典型专业 → 相关职业）。\n\n你最会在什么时刻想起它？\n家长会上，一位父亲说 \" 我们家就学物理化学，别的没前途 \" ，孩子低着头不说话。\n\n适用人群：年级主任、初中班主任、初中德育主任、生涯规划教师。\n\n凭什么比别人强？\n它给的是真实映射，不是 \" 兴趣最重要 \" 这类空话。物化绑定、专业选科要求这些硬约束放在前面，学生和家长才知道边界在哪。",
+          "downloads": 8,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/dsffbbndedd",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "初中生涯规划与选科指导班会",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/dsffbbndedd",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "dsffbbndedd"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 308.1664098613251,
+          "slug": "dsffbbndedd",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778102994,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793605594711,
+          "description": "一句话：同一件事，三份通知，一次写完——上报的、对内的、给家长的。\n\n它到底帮你做什么？\n先出一份事实底稿（三版共用，保证口径一致），再分别产出：上报精简版（给领导与上级，重点在结果与数据）、对内详细版（给同事与小学班主任，重点在分工与时限）、家长通俗版（给家长，重点在要做什么、几点、带什么）。最后附三版对照表，标出措辞差异和原因。\n\n你最会在什么时刻想起它？\n一条通知你在群里发三遍：给领导的一版、给老师的一版、给家长的一版，改来改去，最后三份说法都不一样，家长来问才发现对不上。\n\n适用人群：办公室主任、小学德育主任、教务主任、小学班主任。\n\n凭什么比别人强？\n \" 口径一致 \" 是它最值钱的地方。三版共用底稿，改一处不会漏掉另两处，避免出现 \" 通知说三点放学、家长群说三点半 \" 这种事故。",
+          "description_zh": "一句话：同一件事，三份通知，一次写完——上报的、对内的、给家长的。\n\n它到底帮你做什么？\n先出一份事实底稿（三版共用，保证口径一致），再分别产出：上报精简版（给领导与上级，重点在结果与数据）、对内详细版（给同事与小学班主任，重点在分工与时限）、家长通俗版（给家长，重点在要做什么、几点、带什么）。最后附三版对照表，标出措辞差异和原因。\n\n你最会在什么时刻想起它？\n一条通知你在群里发三遍：给领导的一版、给老师的一版、给家长的一版，改来改去，最后三份说法都不一样，家长来问才发现对不上。\n\n适用人群：办公室主任、小学德育主任、教务主任、小学班主任。\n\n凭什么比别人强？\n \" 口径一致 \" 是它最值钱的地方。三版共用底稿，改一处不会漏掉另两处，避免出现 \" 通知说三点放学、家长群说三点半 \" 这种事故。",
+          "downloads": 9,
+          "homepage": "https://api.skillhub.cn/org-61cldd5y/fdgdeeettgt",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "小学多版本通知生成器",
+          "namespace": {
+            "canonicalName": "@org-61cldd5y/fdgdeeettgt",
+            "displayName": "org-61cldd5y",
+            "handle": "org-61cldd5y",
+            "publicSlug": "fdgdeeettgt"
+          },
+          "ownerName": "u_998e0f83",
+          "publisher": {
+            "name": "鼎越智能科技",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "东莞市万江鼎越智能科技服务中心（个体工商户）",
+            "orgId": "org-61cldd5y"
+          },
+          "score": 346.68721109399075,
+          "slug": "fdgdeeettgt",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793778102559,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 1891
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

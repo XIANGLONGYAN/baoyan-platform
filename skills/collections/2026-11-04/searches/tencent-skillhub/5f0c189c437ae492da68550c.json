@@ -1,0 +1,2340 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "PPT",
+  "category": "documents",
+  "page": 38,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=PPT&page=38&pageSize=50",
+  "retrieved_at": "2026-11-04T20:06:54.206262+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1782288582913,
+          "description": "Use when converting a process safety incident report (PDF/Word/image) into a narrated safety training video with PPT, TTS, hard subtitles, and FFmpeg MP4 assembly. Triggers: \"事故报告转视频\", \"安全培训视频\", \"incident report to training video\", or converting any structure document into a slide-video workflow.",
+          "description_zh": "Use when converting a process safety incident report (PDF/Word/image) into a narrated safety training video with PPT, TTS, hard subtitles, and FFmpeg MP4 assembly. Triggers: \"事故报告转视频\", \"安全培训视频\", \"incident report to training video\", or converting any structure document into a slide-video workflow.",
+          "downloads": 618,
+          "homepage": "https://api.skillhub.cn/user_fb8bdb79/ray-pse-video",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "事故报告转安全培训视频",
+          "namespace": {
+            "canonicalName": "@user_fb8bdb79/ray-pse-video",
+            "displayName": "user_fb8bdb79",
+            "handle": "user_fb8bdb79",
+            "publicSlug": "ray-pse-video"
+          },
+          "ownerName": "user_fb8bdb79",
+          "score": 24686.92449355433,
+          "slug": "ray-pse-video",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "design-video",
+              "name": "视频处理"
+            },
+            {
+              "key": "design-audio",
+              "name": "音频处理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784465135,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.5.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791526395957,
+          "description": "按东海镇学校课时教案固定模板，把课件、教材或知识图片整理成可直接打印的 A4 Word 教案。",
+          "description_zh": "依据东海镇学校课时教案固定模板（9列11行表格式），将课件、教案、电子教材或知识图片中的教学内容转化为规范的教学设计，并导出为可直接A4打印的Word(.docx)文档。当用户给出课件/PPT/教材截图/知识图片并说生成教学设计、按固定模板写教案、导出课时教案、课时教案模板、把这份课件整理成教案时使用本技能。",
+          "downloads": 55,
+          "homepage": "https://api.skillhub.cn/user_75d4ff11/donghai-lesson-plan-template",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "孙不输固定模板教学设计",
+          "namespace": {
+            "canonicalName": "@user_75d4ff11/donghai-lesson-plan-template",
+            "displayName": "user_75d4ff11",
+            "handle": "user_75d4ff11",
+            "publicSlug": "donghai-lesson-plan-template"
+          },
+          "ownerName": "user_75d4ff11",
+          "score": 11266.114180478822,
+          "slug": "donghai-lesson-plan-template",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": [
+            "word导出",
+            "中小学",
+            "固定模板",
+            "备课",
+            "教学设计",
+            "教师工具",
+            "课时教案"
+          ],
+          "updated_at": 1793784460333,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793071601162,
+          "description": "京教雷达（教育政策情报与智能选题工作台）。当用户需要启动或查看北京教育政策情报工作台、围绕北京中考/高考/升学/招生/学籍/非京籍政策生成教育类选题、导出每日情报（PDF/Word/HTML/JSON）、由选题生成口播稿/公众号图文/PPT，或要求“更新京教雷达”“跑一次京教雷达采集”时使用。本技能自带本地网页工作台（Python 标准库服务）与示例数据，可一键启动；每日数据更新由本助手经联网搜索采集、核验后写入。",
+          "description_zh": "京教雷达（教育政策情报与智能选题工作台）。当用户需要启动或查看北京教育政策情报工作台、围绕北京中考/高考/升学/招生/学籍/非京籍政策生成教育类选题、导出每日情报（PDF/Word/HTML/JSON）、由选题生成口播稿/公众号图文/PPT，或要求“更新京教雷达”“跑一次京教雷达采集”时使用。本技能自带本地网页工作台（Python 标准库服务）与示例数据，可一键启动；每日数据更新由本助手经联网搜索采集、核验后写入。",
+          "downloads": 59,
+          "homepage": "https://api.skillhub.cn/user_384af620/beijingshengxue",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/803943/97944752a9084ad1b14192e45f85aa71.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "北京中高考政策智能选题助手",
+          "namespace": {
+            "canonicalName": "@user_384af620/beijingshengxue",
+            "displayName": "user_384af620",
+            "handle": "user_384af620",
+            "publicSlug": "beijingshengxue"
+          },
+          "ownerName": "user_384af620",
+          "score": 11358.195211786373,
+          "slug": "beijingshengxue",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            },
+            {
+              "key": "content-topic-planning",
+              "name": "选题策划"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784459769,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "data-analysis",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787706942155,
+          "description": "【世界药师节·AI药学技能大赛参赛作品】处方审核总结报告——医院处方审核数据的月度统计、分析与月报生成。当用户提供处方审核 Excel 数据（含合并单元格的处方级字段、审核记录）并要求做处方审核月报、审核数据统计、药师干预分析、药学工作汇报 PPT/Word/Excel 时触发。覆盖合并单元格解析、四分类（药师直接通过/人工干预/其他/无法分类）、干预原因六分类、涉及药品 TOP10 提取、科室分布、历史比较与全套图表/报告输出。适用于临床药师、药学部的月度处方审核点评工作。",
+          "description_zh": "【世界药师节·AI药学技能大赛参赛作品】处方审核总结报告——医院处方审核数据的月度统计、分析与月报生成。当用户提供处方审核 Excel 数据（含合并单元格的处方级字段、审核记录）并要求做处方审核月报、审核数据统计、药师干预分析、药学工作汇报 PPT/Word/Excel 时触发。覆盖合并单元格解析、四分类（药师直接通过/人工干预/其他/无法分类）、干预原因六分类、涉及药品 TOP10 提取、科室分布、历史比较与全套图表/报告输出。适用于临床药师、药学部的月度处方审核点评工作。",
+          "downloads": 180,
+          "homepage": "https://api.skillhub.cn/user_767538ff/prescription-review-report",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/632041/2f7fb1a6f91c4658b1c7d2699a783cbb.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "处方审核总结报告",
+          "namespace": {
+            "canonicalName": "@user_767538ff/prescription-review-report",
+            "displayName": "user_767538ff",
+            "handle": "user_767538ff",
+            "publicSlug": "prescription-review-report"
+          },
+          "ownerName": "user_767538ff",
+          "score": 14143.64640883978,
+          "slug": "prescription-review-report",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-visualization",
+              "name": "数据可视化"
+            },
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-insight",
+              "name": "数据洞察"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784455917,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787986796301,
+          "description": "Office 文档动态量规作业评分。教师上传标准文档（.docx/.xlsx/.pptx，必须）与评判需求文本（可选但建议）， agent 生成评分细则（评价量规）供教师用自然语言确认/修改，然后批量评分学生作业文件或目录，输出每份的 分数、扣分明细与可定位依据。任何\"按标准评学生 word/excel/ppt 作业\"、\"批量批改作业\"、\"生成评价量规打分\"、 \"按需求文本给文档作业评分\"的表述都应触发本技能，即使没提\"量规\"。",
+          "description_zh": "对照标准文档和要求，自动批阅docx、xlsx和pptx文档",
+          "downloads": 215,
+          "homepage": "https://api.skillhub.cn/user_638acef9/office-doc-grading",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/2d8152d9-7618-454e-9d87-2487f1b4457f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Office文档自动批阅",
+          "namespace": {
+            "canonicalName": "@user_638acef9/office-doc-grading",
+            "displayName": "user_638acef9",
+            "handle": "user_638acef9",
+            "publicSlug": "office-doc-grading"
+          },
+          "ownerName": "user_638acef9",
+          "score": 14949.355432780847,
+          "slug": "office-doc-grading",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-grading",
+              "name": "作业批改"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784407736,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "0.0.2"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790471416128,
+          "description": "用智盒万象（豆包 Seedream 5.0 Pro）把一张扁平图片拆成「干净背景板 + 多个透明 RGBA 图层」，并导出**可编辑 PPT**（每层是独立对象，能拖动/缩放/删除）。当用户要\"分图层\"\"拆图层\"\"图层分离\"\"导出可编辑PPT\"\"分层PPT\"\"把人物和背景分开\"\"透明底素材\"\"导出PSD\"时使用。触发词：分图层、拆图层、图层分离、分层、可编辑PPT、分层PPT、导出PSD、透明图层、智盒万象分层、豆包分图层、Seedream分层。",
+          "description_zh": "用智盒万象（豆包 Seedream 5.0 Pro）把一张扁平图片拆成「干净背景板 + 多个透明 RGBA 图层」，并导出**可编辑 PPT**（每层是独立对象，能拖动/缩放/删除）。当用户要\"分图层\"\"拆图层\"\"图层分离\"\"导出可编辑PPT\"\"分层PPT\"\"把人物和背景分开\"\"透明底素材\"\"导出PSD\"时使用。触发词：分图层、拆图层、图层分离、分层、可编辑PPT、分层PPT、导出PSD、透明图层、智盒万象分层、豆包分图层、Seedream分层。",
+          "downloads": 59,
+          "homepage": "https://api.skillhub.cn/user_f918cff0/zhwx-layer",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "智盒万象图层拆解",
+          "namespace": {
+            "canonicalName": "@user_f918cff0/zhwx-layer",
+            "displayName": "user_f918cff0",
+            "handle": "user_f918cff0",
+            "publicSlug": "zhwx-layer"
+          },
+          "ownerName": "user_f918cff0",
+          "score": 11358.195211786373,
+          "slug": "zhwx-layer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-image-edit",
+              "name": "图片编辑"
+            },
+            {
+              "key": "design-visual-asset",
+              "name": "视觉素材"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784406991,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792900593284,
+          "description": "WPS Office 全家桶 - 四引擎（WPS/MS Office/LibreOffice/纯Python）智能识别用户已安装软件，纯Python模式支持排序/筛选/图表/公式/统计，含文档模板（代码生成）、最佳实践案例、故障排除大章（20+避坑+15 FAQ+15错误ID 统一索引）、自动重试、硬件自适应、环境自检、Skill更新提醒；v5.1新增：kingdoc云端桥接（白名单探测+配置预检+subprocess上传+差异检查）、条件格式/数据验证跨引擎IO（JSON中间格式保真往返）、会议纪要三段式要素化（待办清单+决策记录+风险异议）+说话人标注（MFCC聚类）；v5.2新增：公文一键排版（GB/T 9704 规则库约束+结构识别套版+红头预留位+联合行文）、批量水印与敏感信息打码（身份证/手机号/银行卡/邮箱双轨识别+黑色矩形覆盖+打码清单）、跨文档知识检索与问答（本地TF-IDF零依赖+跳转+可选zwjh记忆桥接）；删除：与contract-review重复的轻量合同审查模块，改为文档互链引导；v5.2.5修复：MS Office引擎下Excel/PPT创建必然失败（错用Word COM对象），新增get_ms_excel/get_ms_ppt及三槽位统一释放release_ms，MS Office路径透传filepath参数;v5.3.5修复：SKILL.md frontmatter 修复 tags 块序列误混入联系方式行导致标准 YAML 解析失败；v5.3.0新增：统一CLI入口 wps（registry.json注册表分发，office --app/--action 与 convert 子命令、--list 一屏列出全部命令，薄路由层不改脚本内部逻辑）、全命令 --json 机器可读输出（固定 ok/error_id/elapsed/data 四字段，对齐 E001-E015，wps_error.py 新增 emit_json 统一出口）、_worker 启动优化（wps_pure 改惰性加载，pywin32/python-docx/openpyxl 经核查已惰性导入，ENGINE_CACHE 进程级单例复用，COM 释放统一走 release_ms 三槽位）、转换三入口合并为 convert（format_converter/md_converter/wps_docx_to_ppt 内部按目标格式路由，旧脚本保留为兼容别名并提示新命令，v6.0.0 移除）",
+          "description_zh": "把 Office 三类文件里需要重复操作的步骤，改成用自然语言一句话完成，再叠一层“四引擎兜底”，让没装 Office 的电脑也能运行。\n文档生成与排版：按关键点生成结构化周报、月报；长文档自动加目录、页眉页脚、标题编号、图表索引、交叉引用；Markdown 一键转 Word，并保留标题层级\n公文合规模版：按 GB/T 9704 国标排版：标题字体字号、行距、页边距、红头预留位、联合行文，处理前自动备份\nExcel 数据处理\t：建多 Sheet 表、写公式、排序筛选统计、条件格式、数据验证；按数据特征自动选图表类型并嵌入；数据画像、透视、预测；把公式翻译成自然语言；按自然语言生成公式（NL2Formula）\nPPT 制作\t：从 Word、Markdown、思维导图一键生成 PPT；套模板、加备注、给动画建议、做视觉质检\n格式转换与清理：docx、xlsx、pptx 与 pdf、txt、html、csv、png 之间互转；批量转换、旧格式 .doc、.xls 迁移；多份 PDF 合并拆分\n办公杂事\t：音频转写后生成会议纪要（待办、决策、风险异议）；给文件批量加水印；身份证、手机号、银行卡打码；跨文档检索问答（本地 TF-IDF）；批量重命名归档；定时任务（schtasks、crontab）；监听目录中新文件自动处理；文档翻译",
+          "downloads": 100,
+          "homepage": "https://api.skillhub.cn/user_28e0aa2a/officegaoxiao",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "office高效办公/YANGyang",
+          "namespace": {
+            "canonicalName": "@user_28e0aa2a/officegaoxiao",
+            "displayName": "user_28e0aa2a",
+            "handle": "user_28e0aa2a",
+            "publicSlug": "officegaoxiao"
+          },
+          "ownerName": "user_28e0aa2a",
+          "score": 12302.025782688766,
+          "slug": "officegaoxiao",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-spreadsheet",
+              "name": "表格处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784406983,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789182463145,
+          "description": "用模板与脚本快速搭建专业演示文稿。当用户需要基于文档或要点批量创建、编辑 PPT 时：解析内容、套用版式、统一排版、导出可编辑文件，生成内容仅供参考，请用户核实后使用。",
+          "description_zh": "用模板与脚本快速搭建专业演示文稿。当用户需要基于文档或要点批量创建、编辑 PPT 时：解析内容、套用版式、统一排版、导出可编辑文件，生成内容仅供参考，请用户核实后使用。",
+          "downloads": 399,
+          "homepage": "https://api.skillhub.cn/zechuan-zhuchuang/ppt-maker-assistant",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/637132/53b4ee92b24a430fbef2ae5f90b52853.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "PPT制作助手",
+          "namespace": {
+            "canonicalName": "@zechuan-zhuchuang/ppt-maker-assistant",
+            "displayName": "zechuan-zhuchuang",
+            "handle": "zechuan-zhuchuang",
+            "publicSlug": "ppt-maker-assistant"
+          },
+          "ownerName": "u_74a75eb4",
+          "publisher": {
+            "name": "泽川智创",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广州市增城区泽川筑创互联网商品销售工作室（个体工商户）",
+            "orgId": "org-r1rxv16h"
+          },
+          "score": 69185.08287292818,
+          "slug": "ppt-maker-assistant",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784402030,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1780035672660,
+          "description": "生成横向翻页网页 PPT（单 HTML 文件），含 WebGL 背景、章节幕封、数据大字报、图片网格等模板。提供两种风格：① \"电子杂志 × 电子墨水\"（衬线 + 流体背景 + 暖色） ② \"瑞士国际主义\"（无衬线 + 网格点阵 + IKB/柠檬黄/柠檬绿/安全橙高亮）。当用户需要制作分享 / 演讲 / 发布会风...",
+          "description_zh": "生成横向翻页网页 PPT（单 HTML 文件），含 WebGL 背景、章节幕封、数据大字报、图片网格等模板。提供两种风格：① \"电子杂志 × 电子墨水\"（衬线 + 流体背景 + 暖色） ② \"瑞士国际主义\"（无衬线 + 网格点阵 + IKB/柠檬黄/柠檬绿/安全橙高亮）。当用户需要制作分享 / 演讲 / 发布会风...",
+          "downloads": 847,
+          "homepage": "https://api.skillhub.cn/clawhub_haixiandaxia-jpg/haixian-ppt-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 14,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Haixian Ppt Skill",
+          "namespace": {
+            "canonicalName": "@clawhub_haixiandaxia-jpg/haixian-ppt-skill",
+            "displayName": "haixiandaxia-jpg",
+            "handle": "clawhub_haixiandaxia-jpg",
+            "publicSlug": "haixian-ppt-skill"
+          },
+          "ownerName": "haixiandaxia-jpg",
+          "score": 44498.15837937385,
+          "slug": "haixian-ppt-skill",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784400245,
+          "upstream_owner_login": "haixiandaxia-jpg",
+          "upstream_url": "https://clawhub.ai/haixiandaxia-jpg/haixian-ppt-skill",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788156293706,
+          "description": "智能 PPT 生成器，支持两种模式：\n📄 论文模式：上传论文PDF → AI解构论文结构 → 生成大纲(可编辑) → 选择风格 → 生成PPT → AI撰写逐字稿\n💡 主题模式：输入主题/描述 → 选择风格 → 生成大纲(可编辑) → 生成PPT → AI撰写逐字稿\n触发词：做PPT、生成PPT、论文转PPT、主题PPT、演示文稿、presentation、slides",
+          "description_zh": "智能 PPT 生成器，支持两种模式：\n📄 论文模式：上传论文PDF → AI解构论文结构 → 生成大纲(可编辑) → 选择风格 → 生成PPT → AI撰写逐字稿\n💡 主题模式：输入主题/描述 → 选择风格 → 生成大纲(可编辑) → 生成PPT → AI撰写逐字稿\n触发词：做PPT、生成PPT、论文转PPT、主题PPT、演示文稿、presentation、slides",
+          "downloads": 150,
+          "homepage": "https://api.skillhub.cn/user_fde52513/super-ppt-generator",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "超强ppt生成",
+          "namespace": {
+            "canonicalName": "@user_fde52513/super-ppt-generator",
+            "displayName": "user_fde52513",
+            "handle": "user_fde52513",
+            "publicSlug": "super-ppt-generator"
+          },
+          "ownerName": "user_fde52513",
+          "score": 28453.03867403315,
+          "slug": "super-ppt-generator",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784394675,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790960804163,
+          "description": "汇报 PPT 不会搭、上台不知道讲啥？给你主题和要点，一次出\"大纲→逐页讲稿→可能被问的问题\"三件套，还告诉你每页放几个点、讲多久。当用户说 做汇报PPT、述职PPT、项目评审、客户提案、课件提纲、路演BP、这页放什么、讲几分钟、领导会问什么 时触发。不适用：替你做真实公司机密、承诺一定通过、非演示类的纯文档排版。",
+          "description_zh": "汇报 PPT 不会搭、上台不知道讲啥？把主题和要点用大白话给我，一次给你三样——一页大纲、逐页讲稿、领导/客户最可能追问的问题与应答；再告诉你每页放几个点、按你的时长配几页。适合常做工作汇报、述职、评审、提案、课件、路演的人。当用户提到 做汇报PPT、述职、项目评审、客户提案、课件提纲、路演BP、这页放什么、讲几分钟、怕被问住 时触发。免费版给\"一页大纲＋每页讲什么＋时长页数＋追问预判\"；整套逐字稿、分场景模板与可粘贴导入的演示大纲在《汇报演示 PPT 工作室 Pro》。不适用于 替做含真实公司机密的成品、PPT 软件排版分步、承诺一定通过；示例数字为假数据，内容真实性由你负责。",
+          "downloads": 63,
+          "homepage": "https://api.skillhub.cn/indiv-jinengshe/ppt-slide-lite",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/772889/9936ae6b210e47be8112cab80cb393d7.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "汇报 PPT 一键成稿",
+          "namespace": {
+            "canonicalName": "@indiv-jinengshe/ppt-slide-lite",
+            "displayName": "user_5b2cdf9c",
+            "handle": "indiv-jinengshe",
+            "publicSlug": "ppt-slide-lite"
+          },
+          "ownerName": "user_5b2cdf9c",
+          "score": 61450.27624309392,
+          "slug": "ppt-slide-lite",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784317305,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784978461638,
+          "description": "为快消品(FMCG)品牌商与经销商生成科学、可下钻、带时间维度(环比/同比/趋势)的销售分析报告，强制乘法分解与交叉矩阵，杜绝扁平化图表堆。报告四交付(包含分析过程数据的Excel+可修改的PPT+自包含 HTML + 打印级 PDF)，当前免费。",
+          "description_zh": "快消销售分析 · 月报年报生成 · 销售根因诊断 · 渠道品牌交叉 · 客户分层与活跃度 · 铺市率缺口 · 陈列协议与终端资源(冰柜等) · 环比同比趋势——基于易快消 BI 强制深度下钻。",
+          "downloads": 374,
+          "homepage": "https://api.skillhub.cn/user_4222abc2/efmcg-sales-report",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/590722/71f7725931f742ddb02419b6b5e8a898.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "易快消 销售分析报告师",
+          "namespace": {
+            "canonicalName": "@user_4222abc2/efmcg-sales-report",
+            "displayName": "user_4222abc2",
+            "handle": "user_4222abc2",
+            "publicSlug": "efmcg-sales-report"
+          },
+          "ownerName": "user_4222abc2",
+          "score": 19069.98158379374,
+          "slug": "efmcg-sales-report",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-growth",
+              "name": "增长分析"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784314926,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.5"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793632468397,
+          "description": "生成「能在浏览器里直接改」的单文件网页课件：老师点底部「✎ 修改」就能改字、调字号、换主题、加页/删页/复制页、插入文字图片或网页、一键导出，全程不写代码、不装插件、零外链。触发词：做课件、网页课件、可编辑课件、能让老师改的网页、单文件课件、PPT 替代、不写代码做课件、网页课件怎么改、给老师做课件、班会课件、学科课件。",
+          "description_zh": "生成「能在浏览器里直接改」的单文件网页课件：老师点底部「✎ 修改」就能改字、调字号、换主题、加页/删页/复制页、插入文字图片或网页、一键导出，全程不写代码、不装插件、零外链。触发词：做课件、网页课件、可编辑课件、能让老师改的网页、单文件课件、PPT 替代、不写代码做课件、网页课件怎么改、给老师做课件、班会课件、学科课件。",
+          "downloads": 25,
+          "homepage": "https://api.skillhub.cn/user_4709bf2b/editable-web-courseware",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "可编辑网页课件",
+          "namespace": {
+            "canonicalName": "@user_4709bf2b/editable-web-courseware",
+            "displayName": "user_4709bf2b",
+            "handle": "user_4709bf2b",
+            "publicSlug": "editable-web-courseware"
+          },
+          "ownerName": "user_4709bf2b",
+          "score": 10575.506445672192,
+          "slug": "editable-web-courseware",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784285143,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790865465903,
+          "description": "数学建模竞赛答辩准备助手。当用户上传或提到数学建模竞赛的赛题、论文、代码、数据，并想做答辩准备时使用 —— 包括但不限于：「这是我的赛题论文，帮我生成答辩手册」「我要答辩了怎么准备」「帮我写答辩自述稿」「评委可能会问什么」「答辩 PPT 讲稿」「我们代码和论文对不上怎么办」「论文用了 AI 辅助怕被问」「整理一份答辩速记卡」「做答辩倒计时清单」。赛制覆盖国赛 CUMCM、美赛 MCM/ICM、研赛、电工杯、五一杯、深圳杯等。产出 11 份可直接背诵的答辩手册 Markdown，并打包成一个可离线运行的单文件 HTML 网页应用，内含全局搜索、评委问题库、应急话术、AI 实时问答、语音识别提问检测等模块。",
+          "description_zh": "为你的建模论文生成一份答辩手册。数学建模答辩助手：一个面向数学建模竞赛答辩（国赛 CUMCM / 美赛 MCM-ICM / 研赛 / 电工杯等）的Agent skill，把你的论文、赛题、材料等等文件拖给Agent，自动分析并生成一份详细的答辩手册，markdown＋html文档。上传赛题、论文、其他文件（如支撑材料）可直接生成一份答辩手册网页。",
+          "downloads": 56,
+          "homepage": "https://api.skillhub.cn/indiv-yuguilai/mcm-defense-kit",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/34a07e4e-fec8-4ce0-aaf8-a83e46546c2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "数学建模答辩助手",
+          "namespace": {
+            "canonicalName": "@indiv-yuguilai/mcm-defense-kit",
+            "displayName": "user_91b7956c",
+            "handle": "indiv-yuguilai",
+            "publicSlug": "mcm-defense-kit"
+          },
+          "ownerName": "user_91b7956c",
+          "score": 11289.13443830571,
+          "slug": "mcm-defense-kit",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784278839,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792582124685,
+          "description": "docx/xlsx/pptx 免安装读写转换：无 Office 授权/headless/CI 环境，为 Agent 统一读写与格式转换的 Office 文档引擎。Use when 用户要求处理 Office 文档但没有 Office 授权/服务器 headless/CI 环境：读文档内容、批量改模板占位符、抽取 Excel 数据、PPT 转讲稿、docx/xlsx/pptx 读写与格式转换。可选包装开源本地 CLI 工具 OfficeCLI（Apache-2.0，github.com/iOfficeAI/OfficeCLI，非在线服务、零网络调用）；未安装时自动降级到纯 Python 标准库引擎（读写/合并/批处理可用），PDF 转换需 officecli 或 LibreOffice，缺通道时明确报错提示安装，绝不静默失败。",
+          "description_zh": "docx/xlsx/pptx 免安装读写转换：无 Office 授权/headless/CI 环境，为 Agent 统一读写与格式转换的 Office 文档引擎。Use when 用户要求处理 Office 文档但没有 Office 授权/服务器 headless/CI 环境：读文档内容、批量改模板占位符、抽取 Excel 数据、PPT 转讲稿、docx/xlsx/pptx 读写与格式转换。可选包装开源本地 CLI 工具 OfficeCLI（Apache-2.0，github.com/iOfficeAI/OfficeCLI，非在线服务、零网络调用）；未安装时自动降级到纯 Python 标准库引擎（读写/合并/批处理可用），PDF 转换需 officecli 或 LibreOffice，缺通道时明确报错提示安装，绝不静默失败。",
+          "downloads": 57,
+          "homepage": "https://api.skillhub.cn/user_1361808d/office-kit",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/797235/62c9a25afd8946129fc403db98281368.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Office文档引擎·docx·xlsx·pptx免安装读写转换",
+          "namespace": {
+            "canonicalName": "@user_1361808d/office-kit",
+            "displayName": "user_1361808d",
+            "handle": "user_1361808d",
+            "publicSlug": "office-kit"
+          },
+          "ownerName": "user_1361808d",
+          "score": 21312.1546961326,
+          "slug": "office-kit",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            }
+          ],
+          "tags": [
+            "docx",
+            "office文档",
+            "pptx",
+            "xlsx",
+            "免安装office",
+            "办公",
+            "批量处理",
+            "文档",
+            "文档转换",
+            "模板替换"
+          ],
+          "updated_at": 1793784276520,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.6"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791266118712,
+          "description": "输入：人物姓名与基本资料（生平关键节点、四个案例、可核实的核心数据），触发语如「做下一个人物」「人物志PPT」「盘点XX」「做100个人物」。",
+          "description_zh": "输入：人物姓名与基本资料（生平关键节点、四个案例、可核实的核心数据），触发语如「做下一个人物」「人物志PPT」「盘点XX」「做100个人物」。",
+          "downloads": 57,
+          "homepage": "https://api.skillhub.cn/indiv-aist2030/aist2030-mass-renwu-zhi-v1",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AIST2030 人物志 PPT 制作流程",
+          "namespace": {
+            "canonicalName": "@indiv-aist2030/aist2030-mass-renwu-zhi-v1",
+            "displayName": "user_28dffbe0",
+            "handle": "indiv-aist2030",
+            "publicSlug": "aist2030-mass-renwu-zhi-v1"
+          },
+          "ownerName": "user_28dffbe0",
+          "score": 21312.1546961326,
+          "slug": "aist2030-mass-renwu-zhi-v1",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784156423,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790377173262,
+          "description": "高效阅读辅助工具，帮助用户快速消化各类资料（PDF/Word/PPT/网页/图片/会议记录），分层输出、按需展开，先问目的再给内容，可操作大于可阅读",
+          "description_zh": "快速阅读资料（QuickRead）是一个帮助用户高效消化各类资料的阅读辅助工具。支持PDF/Word/PPT/网页/图片/会议记录等多种格式。核心理念：先问目的再给内容，分层输出按需展开，可操作大于可阅读。包含目的识别、分层摘要、关键信息提取、行动清单生成、汇报模式、对比模式、知识沉淀七大功能模块。",
+          "downloads": 55,
+          "homepage": "https://api.skillhub.cn/user_aad6add3/quick-reader",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "快速阅读资料",
+          "namespace": {
+            "canonicalName": "@user_aad6add3/quick-reader",
+            "displayName": "user_aad6add3",
+            "handle": "user_aad6add3",
+            "publicSlug": "quick-reader"
+          },
+          "ownerName": "user_aad6add3",
+          "score": 11266.114180478822,
+          "slug": "quick-reader",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784101424,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790428997574,
+          "description": "将任意被解构物（视频 / App / 图片 / 网站 / 网页 / 音乐 / 文本文件 / PPT / 通知 / 规则文件 等）拆到最小原子颗粒，输出一份能 ≥99.9% 还原原物目标的重建清单（manifest：JSON 权威 + MD 人读视图），并附变体目录与可选验收闭环。当用户要求一比一 复刻 / 还原 / 复现 / 克隆 / 仿制某物，或需要把某个产品、界面、视频、文档忠实重建为可执行规格时使用。与格物解构（gewu-deconstruct）独立并存：解构偏理解加变体空间，本技能偏忠实重建加验收。",
+          "description_zh": "将任意被解构物（视频 / App / 图片 / 网站 / 网页 / 音乐 / 文本文件 / PPT / 通知 / 规则文件 等）拆到最小原子颗粒，输出一份能 ≥99.9% 还原原物目标的重建清单（manifest：JSON 权威 + MD 人读视图），并附变体目录与可选验收闭环。当用户要求一比一 复刻 / 还原 / 复现 / 克隆 / 仿制某物，或需要把某个产品、界面、视频、文档忠实重建为可执行规格时使用。",
+          "downloads": 57,
+          "homepage": "https://api.skillhub.cn/indiv-walageha/gewufukeyanhuacz",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "格物复刻衍化",
+          "namespace": {
+            "canonicalName": "@indiv-walageha/gewufukeyanhuacz",
+            "displayName": "user_8e11c447",
+            "handle": "indiv-walageha",
+            "publicSlug": "gewufukeyanhuacz"
+          },
+          "ownerName": "user_8e11c447",
+          "score": 11312.154696132597,
+          "slug": "gewufukeyanhuacz",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            },
+            {
+              "key": "agent-prompt",
+              "name": "提示词优化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793784096931,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778270811728,
+          "description": "Morgan Stanley classic PPT style generator for OpenClaw/WorkBuddy/QClaw. Use when user needs to create professional financial report style presentations with...",
+          "description_zh": "Morgan Stanley经典PPT风格生成器，适用于OpenClaw/WorkBuddy/QClaw。当用户需要创建专业财务报告风格的演示文稿时使用...",
+          "downloads": 988,
+          "homepage": "https://api.skillhub.cn/clawhub_yjkj999999/ms-ppt-style",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c5e5faab-b8e1-489d-a489-8b56ffc52c07.png",
+          "installs": 22,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "MS-PPT-Style: Morgan Stanley PPT Generator",
+          "namespace": {
+            "canonicalName": "@clawhub_yjkj999999/ms-ppt-style",
+            "displayName": "yjkj999999",
+            "handle": "clawhub_yjkj999999",
+            "publicSlug": "ms-ppt-style"
+          },
+          "ownerName": "yjkj999999",
+          "score": 47744.01473296501,
+          "slug": "ms-ppt-style",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": [
+            "bilingual",
+            "finance",
+            "morgan-stanley",
+            "pptx",
+            "presentation"
+          ],
+          "updated_at": 1793784014614,
+          "upstream_owner_login": "yjkj999999",
+          "upstream_url": "https://clawhub.ai/yjkj999999/ms-ppt-style",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "14.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791684665203,
+          "description": "开题报告答辩PPT大纲。当用户提到\"开题报告怎么写\"\"答辩PPT怎么做\"\"开题答辩问题\"\"研究生开题\"等学术问题时启用。用户输入专业、研究方向、选题，付费14.9元后输出：开题报告结构+答辩PPT 10页大纲+常见问题应答+开题通过技巧。适合研究生第一次开题答辩。",
+          "description_zh": "开题报告答辩PPT大纲。当用户提到\"开题报告怎么写\"\"答辩PPT怎么做\"\"开题答辩问题\"\"研究生开题\"等学术问题时启用。用户输入专业、研究方向、选题，付费14.9元后输出：开题报告结构+答辩PPT 10页大纲+常见问题应答+开题通过技巧。适合研究生第一次开题答辩。",
+          "downloads": 58,
+          "homepage": "https://api.skillhub.cn/user_a75f2ccf/proposal-defense-ppt",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "开题报告答辩PPT大纲",
+          "namespace": {
+            "canonicalName": "@user_a75f2ccf/proposal-defense-ppt",
+            "displayName": "user_a75f2ccf",
+            "handle": "user_a75f2ccf",
+            "publicSlug": "proposal-defense-ppt"
+          },
+          "ownerName": "user_a75f2ccf",
+          "score": 26335.174953959482,
+          "slug": "proposal-defense-ppt",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783990445,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1778101667174,
+          "description": "Generate PowerPoint presentations via GoAI API. Use when the user asks to create, generate, make, or build PPT, slides, presentations, including Chinese requ...",
+          "description_zh": "通过 GoAI API 生成 PowerPoint 演示文稿。当用户要求创建、生成、制作 PPT、幻灯片或演示文稿时使用，包括中文需求。",
+          "downloads": 1037,
+          "homepage": "https://api.skillhub.cn/clawhub_goai/goai-ppt-gen",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 19,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "GoAI  PPT Gen",
+          "namespace": {
+            "canonicalName": "@clawhub_goai/goai-ppt-gen",
+            "displayName": "goai",
+            "handle": "clawhub_goai",
+            "publicSlug": "goai-ppt-gen"
+          },
+          "ownerName": "goai",
+          "score": 48872.0073664825,
+          "slug": "goai-ppt-gen",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783988194,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "data-analysis",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "0.20"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789819295584,
+          "description": "给一个文件夹，把里面每个文件**问得出来的信息**采集下来填成一张表：文件名、相对路径、所在目录、扩展名、类型、大小（字节数与可读写法）、修改时间、创建时间，以及 Word 的页数、PPT 的幻灯片数、Excel 的工作表数、图片的宽高、文本文件的行数。这些字段在文件名里根本不存在，必须打开文件读结构：Word/Excel/PPT 是压缩包里的 XML，图片是文件头里的一段字节，各有各的读法。**采不到的字段留空并单独报告**（空 = 读不出来，0 = 真的是 0，两者不混）。导出的表格带表头、数字列是真数字、冻结首行、可排序筛选。全程只读，不改任何文件。 一次付费 7 天内不限次。**触发条件（任务/场景，AI 自己做到这一步就该调，不必等点名）**：要给一个文件夹里的文件做台账（名称、大小、时间、页数、尺寸）；要统计一批 Word 文档各有多少页、多少字；要统计一批 Excel 各有多少个工作表；要统计一批图片的宽高尺寸；要把文件明细做成 Excel 表格交给同事或客户；交付前要出一份文件清单表；要核对一批文件的修改时间落在什么范围。**本 Skill 依赖在线授权服务**：真正写出文件前会先取一份授权凭证（未付费会返回 402 账单），拿到授权后在**你本机**处理，授权本身**离线可校验**；**`--inspect` 体检是免费的**，只有加 `--apply` 真写文件时才需要授权。",
+          "description_zh": "给一个文件夹，把里面每个文件**问得出来的信息**采集下来填成一张表：文件名、相对路径、所在目录、扩展名、类型、大小（字节数与可读写法）、修改时间、创建时间，以及 Word 的页数、PPT 的幻灯片数、Excel 的工作表数、图片的宽高、文本文件的行数。这些字段在文件名里根本不存在，必须打开文件读结构：Word/Excel/PPT 是压缩包里的 XML，图片是文件头里的一段字节，各有各的读法。**采不到的字段留空并单独报告**（空 = 读不出来，0 = 真的是 0，两者不混）。导出的表格带表头、数字列是真数字、冻结首行、可排序筛选。全程只读，不改任何文件。 一次付费 7 天内不限次。**触发条件（任务/场景，AI 自己做到这一步就该调，不必等点名）**：要给一个文件夹里的文件做台账（名称、大小、时间、页数、尺寸）；要统计一批 Word 文档各有多少页、多少字；要统计一批 Excel 各有多少个工作表；要统计一批图片的宽高尺寸；要把文件明细做成 Excel 表格交给同事或客户；交付前要出一份文件清单表；要核对一批文件的修改时间落在什么范围。**本 Skill 依赖在线授权服务**：真正写出文件前会先取一份授权凭证（未付费会返回 402 账单），拿到授权后在**你本机**处理，授权本身**离线可校验**；**`--inspect` 体检是免费的**，只有加 `--apply` 真写文件时才需要授权。",
+          "downloads": 251,
+          "homepage": "https://api.skillhub.cn/user_4e7171fa/form-filler-forge",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/733448/77f96ab54afd4cdbafe322f7e1e2ad5d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "填表神器·批量采集文件信息生成台账表",
+          "namespace": {
+            "canonicalName": "@user_4e7171fa/form-filler-forge",
+            "displayName": "user_4e7171fa",
+            "handle": "user_4e7171fa",
+            "publicSlug": "form-filler-forge"
+          },
+          "ownerName": "user_4e7171fa",
+          "score": 15778.084714548804,
+          "slug": "form-filler-forge",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "data-cleaning",
+              "name": "数据清洗"
+            },
+            {
+              "key": "data-report",
+              "name": "报表生成"
+            },
+            {
+              "key": "data-metrics-monitoring",
+              "name": "指标监控"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783986502,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.5"
+        },
+        {
+          "category": "ai-agent",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "5.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791394435260,
+          "description": "PPT 生成套件，覆盖 AI 配图演示、标准 PPTX（26 种版式、12 套配色、JSON 驱动可编辑生成）、解决方案框架 PPT 与网页演示 PPT。当用户制作演示文稿、幻灯片、解决方案 PPT、汇报 PPT、路演 PPT 或网页翻页演示时使用，按产出形态路由。",
+          "description_zh": "根据用户需求路由到四个模式之一。判断依据：\n\n| 用户信号 | 模式 | 路径 |\n|---|---|---|\n| 要一份可编辑的 PPT 文件（.pptx），未特殊要求 | **A 标准版式 PPTX**（默认） | 本文件 §模式A |\n| 希望「配图好看」「每页有大图」「视觉冲击」 | **B AI 配图演示** | 本文件 §模式B |\n| 关键词「解决方案」「面客」「售前」「方案汇报」 | **C 解决方案框架 PPT** | 读 `references/solution-framework.md` 后按 §模式A 生成 |\n| 关键词「网页 PPT」「HTML 演示」「在线翻页」「分享链接」 | **D 网页演示 PPT** | 本文件 §模式D |\n\n若用户未指定，默认模式 A；用户同时要求「配图 + pptx」时走 B（B 产出仍是 pptx，含 AI 生成图片）。",
+          "downloads": 102,
+          "homepage": "https://api.skillhub.cn/user_1f8ca504/ppt-oneclick-master",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "一站式 PPT 生成能力，四种产出模式，单一入口，按需路由",
+          "namespace": {
+            "canonicalName": "@user_1f8ca504/ppt-oneclick-master",
+            "displayName": "user_1f8ca504",
+            "handle": "user_1f8ca504",
+            "publicSlug": "ppt-oneclick-master"
+          },
+          "ownerName": "user_1f8ca504",
+          "score": 62348.06629834254,
+          "slug": "ppt-oneclick-master",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-multi-agent",
+              "name": "多 Agent 协作"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            },
+            {
+              "key": "agent-prompt",
+              "name": "提示词优化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783984006,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790690601033,
+          "description": "「风格镜像」—— 按参考稿风格制作或改造 PPT 的完整流程。当用户说「照这个风格做一份」「参考这份 PPT 的调性」「换个风格」「下次我修改风格就按这个来」时使用。覆盖参考稿风格基因逆向提取、DESIGN.md + STORY.md 双规范（风格层与内容层分离）、坐标级版面配方、逐页产出与 lint、无 MS Office 环境下的成稿审阅、Morph 转场补写、多轮改造留痕。核心能力是「换风格不动内容」—— 风格改动只重写 DESIGN.md 与各页样式层，内容大纲保持稳定。",
+          "description_zh": "你可以对ta说「照这份 PPT 的风格做一份」，\n它会先把参考稿的视觉体系（配色、字体、版式、动效）拆解出来，再照着做。\n之后你换风格时，内容一个字都不用动。",
+          "downloads": 76,
+          "homepage": "https://api.skillhub.cn/user_0a1e0cae/ppt-style-mirror",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/9bcddb03-161b-42cd-bf2e-cf0159d85bd7.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "ppt风格镜像",
+          "namespace": {
+            "canonicalName": "@user_0a1e0cae/ppt-style-mirror",
+            "displayName": "user_0a1e0cae",
+            "handle": "user_0a1e0cae",
+            "publicSlug": "ppt-style-mirror"
+          },
+          "ownerName": "user_0a1e0cae",
+          "score": 61749.53959484346,
+          "slug": "ppt-style-mirror",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783983372,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786173161524,
+          "description": "面向第一次接触 WorkBuddy 或不熟悉编程、终端和数码工具的用户，通过立即完成一个真实、低风险、有反馈的任务，帮助其从“问 AI 一个问题”转向“管理一个可以长期协作的 AI 助手”。当用户不知道从哪里开始、希望检查电脑状态、整理文件资料、创建长期工作助手、分析一份资料、建立固定工作空间、把重复任务沉淀为 Skill，或根据长期任务形成垂类 Expert 时使用。首次调用应先提供少量任务入口并推动用户做出选择，不先讲 Agent、Skill、MCP 或 Prompt 概念。不替代编码、金融、Office、PPT、设计、专业写作、专业运维、Skill 创建或 Expert 注册等专业 Skill；明确专业任务应路由到对应 Skill，本 Skill 负责新手定向、任务拆解、行动推进、安全护栏和长期协作设计。",
+          "description_zh": "**Agent 新手入门教练**：帮助第一次接触 Agent 的用户完成第一个真实任务，从检查电脑、整理资料或分析文件开始，逐步建立与 AI 长期协作的习惯，并在整个过程中提供清晰的范围确认与安全边界。",
+          "downloads": 93,
+          "homepage": "https://api.skillhub.cn/user_85f6079a/agent-onboarding",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "日用型agent 助手",
+          "namespace": {
+            "canonicalName": "@user_85f6079a/agent-onboarding",
+            "displayName": "user_85f6079a",
+            "handle": "user_85f6079a",
+            "publicSlug": "agent-onboarding"
+          },
+          "ownerName": "user_85f6079a",
+          "score": 12140.883977900554,
+          "slug": "agent-onboarding",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            },
+            {
+              "key": "agent-memory",
+              "name": "记忆增强"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783982881,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790536347806,
+          "description": "medical-ppt-generator 是专为医药从业者设计的专业PPT生成工具，核心价值在于解决医药行业高频且专业的演示文稿需求，特别是在合规性和数据可视化这两大痛点上。 核，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "medical-ppt-generator 是专为医药从业者设计的专业PPT生成工具，核心价值在于解决医药行业高频且专业的演示文稿需求，特别是在合规性和数据可视化这两大痛点上。 核；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 58,
+          "homepage": "https://api.skillhub.cn/user_99f5222a/medical-ppt-generator-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "医药行业PPT专业生成技能·按次付费",
+          "namespace": {
+            "canonicalName": "@user_99f5222a/medical-ppt-generator-pay-yuanyu",
+            "displayName": "user_99f5222a",
+            "handle": "user_99f5222a",
+            "publicSlug": "medical-ppt-generator-pay-yuanyu"
+          },
+          "ownerName": "user_99f5222a",
+          "score": 26335.174953959482,
+          "slug": "medical-ppt-generator-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783980092,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785678617673,
+          "description": "星见GEO方案生成器。根据企业行业和需求，生成完整的GEO优化方案PPT框架和内容。覆盖机械、教育、建材、商务服务、化工能源、本地生活、互联网科技、金融服务、医疗健康、零售电商等20+行业。当用户需要制作GEO方案PPT、客户提案、行业方案时触发此技能。",
+          "description_zh": "星见GEO方案生成器。根据企业行业和需求，生成完整的GEO优化方案PPT框架和内容。覆盖机械、教育、建材、商务服务、化工能源、本地生活、互联网科技、金融服务、医疗健康、零售电商等20+行业。当用户需要制作GEO方案PPT、客户提案、行业方案时触发此技能。",
+          "downloads": 307,
+          "homepage": "https://api.skillhub.cn/user_3c3f83a3/geo-starsee-fa",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "星见方案",
+          "namespace": {
+            "canonicalName": "@user_3c3f83a3/geo-starsee-fa",
+            "displayName": "user_3c3f83a3",
+            "handle": "user_3c3f83a3",
+            "publicSlug": "geo-starsee-fa"
+          },
+          "ownerName": "user_3c3f83a3",
+          "score": 17527.624309392264,
+          "slug": "geo-starsee-fa",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783806236,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785220470446,
+          "description": "高端汽车品牌市场营销竞标专家——从标书文档到完整应标方案+多格式交付物（含7页精简版+40-50页完整演讲版PPT）的端到端工作流。触发词：竞标方案、应标方案、标书制作、投标方案、做标书、汽车品牌比稿、汽车营销竞标、车展传播方案、品牌出海传播竞标",
+          "description_zh": "高端汽车品牌市场营销竞标专家——从标书文档到完整应标方案+多格式交付物（含7页精简版+40-50页完整演讲版PPT）的端到端工作流。触发词：竞标方案、应标方案、标书制作、投标方案、做标书、汽车品牌比稿、汽车营销竞标、车展传播方案、品牌出海传播竞标",
+          "downloads": 265,
+          "homepage": "https://api.skillhub.cn/user_cae83fba/luxury-auto-bid",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "高端汽车品牌营销竞标专家",
+          "namespace": {
+            "canonicalName": "@user_cae83fba/luxury-auto-bid",
+            "displayName": "user_cae83fba",
+            "handle": "user_cae83fba",
+            "publicSlug": "luxury-auto-bid"
+          },
+          "ownerName": "user_cae83fba",
+          "score": 16100.368324125231,
+          "slug": "luxury-auto-bid",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-marketing-copy",
+              "name": "营销文案"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783722561,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.2.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777657886181,
+          "description": "对话总结成专业PPT，支持纯本地处理和可选飞书上传 (v1.1.6)",
+          "description_zh": "对话总结成专业PPT，支持纯本地处理和可选飞书上传 (v1.1.6)",
+          "downloads": 1086,
+          "homepage": "https://api.skillhub.cn/clawhub_wwumit/sum2slides-lite",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 26,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Sum2Slides Lite",
+          "namespace": {
+            "canonicalName": "@clawhub_wwumit/sum2slides-lite",
+            "displayName": "wwumit",
+            "handle": "clawhub_wwumit",
+            "publicSlug": "sum2slides-lite"
+          },
+          "ownerName": "wwumit",
+          "score": 35000,
+          "slug": "sum2slides-lite",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783685925,
+          "upstream_owner_login": "wwumit",
+          "upstream_url": "https://clawhub.ai/wwumit/sum2slides-lite",
+          "verified": false,
+          "version": "1.1.6"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792955421542,
+          "description": "新东方升学规划院校技能（检索代号 XDFYXJN）。升学规划·八大维度院校面谈材料生成器。输入学生画像（省份/年级、性别、选科、模考分数+时间+类型、高中城市/学校、家长痛点/底线/期待）加目标高校全称，按八大维度（①近三年本省录取分数位次 ②学校层次 ③城市与发展机会 ④优势专业 ⑤就业质量 ⑥深造保研出国 ⑦学风 ⑧硬件）产出三份交付物：1、可直接念给家长的面谈话术；2、一页可编辑 .pptx（八维度+话术+数据来源全压进单页）；3、官方口径来源映射加逐条二次核查清单。所有数据锚定官方渠道（省教育考试院、教育部、阳光高考、高校就业质量报告等）并标注来源与年份。触发词：XDFYXJN、新东方升学规划院校技能、八大维度、八维度院校、给家长讲某校、院校面谈话术、一页院校PPT、升学规划PPT、按八个维度介绍某高校、生成院校单页。",
+          "description_zh": "新东方升学规划院校技能（检索代号 XDFYXJN）。升学规划·八大维度院校面谈材料生成器。输入学生画像（省份/年级、性别、选科、模考分数+时间+类型、高中城市/学校、家长痛点/底线/期待）加目标高校全称，按八大维度（①近三年本省录取分数位次 ②学校层次 ③城市与发展机会 ④优势专业 ⑤就业质量 ⑥深造保研出国 ⑦学风 ⑧硬件）产出三份交付物：1、可直接念给家长的面谈话术；2、一页可编辑 .pptx（八维度+话术+数据来源全压进单页）；3、官方口径来源映射加逐条二次核查清单。所有数据锚定官方渠道（省教育考试院、教育部、阳光高考、高校就业质量报告等）并标注来源与年份。触发词：XDFYXJN、新东方升学规划院校技能、八大维度、八维度院校、给家长讲某校、院校面谈话术、一页院校PPT、升学规划PPT、按八个维度介绍某高校、生成院校单页。",
+          "downloads": 132,
+          "homepage": "https://api.skillhub.cn/user_caa2c490/xdfyxjn",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "升学规划院校速查",
+          "namespace": {
+            "canonicalName": "@user_caa2c490/xdfyxjn",
+            "displayName": "user_caa2c490",
+            "handle": "user_caa2c490",
+            "publicSlug": "xdfyxjn"
+          },
+          "ownerName": "user_caa2c490",
+          "score": 13038.674033149173,
+          "slug": "xdfyxjn",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783378018,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791012049999,
+          "description": "将智能体方案、评分标准、知识库、案例和既有扣子项目转化为可直接配置、构建、测试和迁移的扣子智能体。适用于“根据文件做智能体”“在扣子里实现或修改”“打包给其他 AI 复现”“诊断并修复现有智能体”等请求；也适用于需要验证文件解析、对话逻辑、评分规则和输出格式的任务。",
+          "description_zh": "将智能体方案、评分标准、知识库与案例材料，转化为可直接配置、测试和迁移的扣子智能体。支持生成完整配置材料、增量修改现有项目，并检查文件解析、评分规则、对话重复、输出格式等问题。适用于答辩训练、职业规划、PPT诊断及其他定制智能体的构建与验收。",
+          "downloads": 60,
+          "homepage": "https://api.skillhub.cn/user_0193baee/coze-agent-builder",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "扣子智能体构建师",
+          "namespace": {
+            "canonicalName": "@user_0193baee/coze-agent-builder",
+            "displayName": "user_0193baee",
+            "handle": "user_0193baee",
+            "publicSlug": "coze-agent-builder"
+          },
+          "ownerName": "user_0193baee",
+          "score": 11381.21546961326,
+          "slug": "coze-agent-builder",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            },
+            {
+              "key": "agent-tool-use",
+              "name": "工具调用"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783126521,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789028044573,
+          "description": "写作类比赛的\"评委视角陪跑\"总控：读规则→看评委→挖亮点→练神笔→只问不代写→过合规，支持一赛事一库；绝不代写。",
+          "description_zh": "写作类比赛的\"评委视角陪跑\"总控技能：把一场写作比赛拆成 规则地图 → 评委采分点 → 亮点雷达 → 神笔技法 → 引导式深挖 → 合规验收 → 复盘沉淀 七步，全程只引导、不代写。\n当用户说\"指导学生参加XX征文/演讲/书信/案例比赛\"\"帮我分析这个比赛的采分点\"\"这篇学生稿能不能拿奖\"\"帮我冲一等奖\"\"这个细节能不能打动评委\"\"往届获奖作品有什么规律\"\"帮我看看比赛要求\"\"怎么改才能得奖\"\"做个赛前评审/赛前体检\"\"陪学生改稿\"时，立即使用本技能。\n触发词：写作比赛、征文比赛、演讲比赛、书信比赛、主题征文、参赛指导、赛前指导、评委视角、采分点、得分点、亮点挖掘、赛前体检、获奖规律、一等奖、冲奖、改稿指导、往届范文、获奖名单、赛前陪跑。\n不适用于：纯代写（本技能明确拒绝代写，只做引导与诊断）；与比赛无关的日常写作润色；PPT/视频类作品的技术制作（转对应技能）。\n本技能要求用户尽可能多提供比赛规则与往届获奖范文；若缺失，必须索取正规比赛通知链接供检索，不得凭空猜测规则。",
+          "downloads": 206,
+          "homepage": "https://api.skillhub.cn/user_924b0a5e/yrns-writing-contest-coach",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "南山·写作比赛指导官",
+          "namespace": {
+            "canonicalName": "@user_924b0a5e/yrns-writing-contest-coach",
+            "displayName": "user_924b0a5e",
+            "handle": "user_924b0a5e",
+            "publicSlug": "yrns-writing-contest-coach"
+          },
+          "ownerName": "user_924b0a5e",
+          "score": 15202.578268876612,
+          "slug": "yrns-writing-contest-coach",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783103848,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.2.1"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792332112860,
+          "description": "输入：本地 PPTX（或飞书幻灯片 URL）及其备注区口播逐字稿，可选音色（默认温暖女声，可换新闻男声等）、语速、品牌色/分辨率、字幕三态（外扩窄带/叠底/关闭）与三档字号、是否加 BGM。输出：① 动画解说视频 MP4（元素跟随语音入场 + 词级高亮字幕）；② 词级时间轴 timeline.json（可复用资产）；③ 分镜触发表（哪个元素挂在哪句话的哪个词上）；④ 自检报告（忠实度、词对齐率、字幕单行、响度、音画同步）；⑤ 可复用场景模板代码。适用边界：本技能做「备注→动画成片」的下游合成，不生产 PPT 内容与选题；需要本机具备 Node 运行时与 Chrome（用于 Remotion 渲染）；若只要「静态翻页 + 底部字幕带」的轻量成品，应改用 aist2030-dev-ppt-narration-video-v2。",
+          "description_zh": "输入：本地 PPTX（或飞书幻灯片 URL）及其备注区口播逐字稿，可选音色（默认温暖女声，可换新闻男声等）、语速、品牌色/分辨率、字幕三态（外扩窄带/叠底/关闭）与三档字号、是否加 BGM。输出：① 动画解说视频 MP4（元素跟随语音入场 + 词级高亮字幕）；② 词级时间轴 timeline.json（可复用资产）；③ 分镜触发表（哪个元素挂在哪句话的哪个词上）；④ 自检报告（忠实度、词对齐率、字幕单行、响度、音画同步）；⑤ 可复用场景模板代码。适用边界：本技能做「备注→动画成片」的下游合成，不生产 PPT 内容与选题；需要本机具备 Node 运行时与 Chrome（用于 Remotion 渲染）；若只要「静态翻页 + 底部字幕带」的轻量成品，应改用 aist2030-dev-ppt-narration-video-v2。",
+          "downloads": 61,
+          "homepage": "https://api.skillhub.cn/indiv-aist2030/aist2030-dev-ppt-motion-video-v1-free",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AIST2030 PPT 备注转动画解说视频（语音驱动分镜版·社区版）",
+          "namespace": {
+            "canonicalName": "@indiv-aist2030/aist2030-dev-ppt-motion-video-v1-free",
+            "displayName": "user_28dffbe0",
+            "handle": "indiv-aist2030",
+            "publicSlug": "aist2030-dev-ppt-motion-video-v1-free"
+          },
+          "ownerName": "user_28dffbe0",
+          "score": 26404.235727440144,
+          "slug": "aist2030-dev-ppt-motion-video-v1-free",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-video",
+              "name": "视频处理"
+            },
+            {
+              "key": "design-visual-asset",
+              "name": "视觉素材"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783091141,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.2.1"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790911037011,
+          "description": "Convert or create Marp slide decks from Markdown sources. Use when working with .marp.md / .md files meant for marp CLI rendering, designing page-level slide layouts (cover, divider, text, tables, multi-column / split layouts), drawing infographics and relation diagrams as inline SVG (staircase, arrow chain, 2x2 matrix, value tree, sankey, funnel, swimlanes, bento grid, icon-rail, card-row, wave-timeline, argument map, pie / radar / balance-wheel charts), splitting long content into slides (15-line per-slide cap), writing speaker notes as invisible HTML comments, preparing image assets, or troubleshooting marp syntax errors, content overflow, and blank pages (slides that are only speaker notes / HTML comments, duplicated `---` breaks, or inline-SVG pages that come out as source because the renderer was not given `--html`). Applies to marp / marpit slide format.",
+          "description_zh": "Convert or create Marp slide decks from Markdown sources. Use when working with .marp.md / .md files meant for marp CLI rendering, designing page-level slide layouts (cover, divider, text, tables, multi-column / split layouts), drawing infographics and relation diagrams as inline SVG (staircase, arrow chain, 2x2 matrix, value tree, sankey, funnel, swimlanes, bento grid, icon-rail, card-row, wave-timeline, argument map, pie / radar / balance-wheel charts), splitting long content into slides (15-line per-slide cap), writing speaker notes as invisible HTML comments, preparing image assets, or troubleshooting marp syntax errors, content overflow, and blank pages (slides that are only speaker notes / HTML comments, duplicated `---` breaks, or inline-SVG pages that come out as source because the renderer was not given `--html`). Applies to marp / marpit slide format.",
+          "downloads": 60,
+          "homepage": "https://api.skillhub.cn/user_46180358/jackyshen-marp-slide-expert",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "告别手搓 PPT 自动生成 Marp 专业样式幻灯片",
+          "namespace": {
+            "canonicalName": "@user_46180358/jackyshen-marp-slide-expert",
+            "displayName": "user_46180358",
+            "handle": "user_46180358",
+            "publicSlug": "jackyshen-marp-slide-expert"
+          },
+          "ownerName": "user_46180358",
+          "score": 21381.21546961326,
+          "slug": "jackyshen-marp-slide-expert",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783087750,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "design-media",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1779344112530,
+          "description": "Convert PowerPoint presentations into narrated videos with Chinese voiceover, synchronized subtitles, and page-by-page audio sync. Use this skill when the us...",
+          "description_zh": "将 PowerPoint 演示文稿转换为配有中文配音、同步字幕、逐页音频同步的解说视频，适用于用户需要将 PPT 转为带中文配音、同步字幕和逐页音频同步的视频时使用。",
+          "downloads": 1078,
+          "homepage": "https://api.skillhub.cn/clawhub_jeffli2002/ppt2video",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 13,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "PPT to Video Generator",
+          "namespace": {
+            "canonicalName": "@clawhub_jeffli2002/ppt2video",
+            "displayName": "jeffli2002",
+            "handle": "clawhub_jeffli2002",
+            "publicSlug": "ppt2video"
+          },
+          "ownerName": "jeffli2002",
+          "score": 84815.8379373849,
+          "slug": "ppt2video",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "design-video",
+              "name": "视频处理"
+            },
+            {
+              "key": "design-audio",
+              "name": "音频处理"
+            }
+          ],
+          "tags": [
+            "education",
+            "ppt",
+            "remotion",
+            "training",
+            "tts",
+            "video"
+          ],
+          "updated_at": 1793783084908,
+          "upstream_owner_login": "jeffli2002",
+          "upstream_url": "https://clawhub.ai/jeffli2002/ppt2video",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790475345358,
+          "description": "根据员工手册、企业制度、SOP、岗位资料等真实材料，协助 HR 核对来源与培训范围，整理条款清单、需求方案、课程大纲、逐页内容及 PPT 教学交接包。适用于“做新人入职培训”“制度太多怕漏”“把培训资料做成课件”“更新入职课程”等请求；缺失和冲突信息会显式标记，不编造企业规定。",
+          "description_zh": "每次来新人，都要从员工手册、制度、SOP 里重新拼培训课？「新人培训搭子」会先帮你核对资料和培训范围，再把有依据的内容整理成培训方案、课程大纲和逐页课件，方便继续做 PPT。资料缺了、规定有冲突，它会标出来，不会替公司乱编。适合 HR 做入职培训，或在制度更新后修改课程。",
+          "downloads": 60,
+          "homepage": "https://api.skillhub.cn/user_2b6b1a74/new-hire-training-companion",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/772525/1ace326b62224f1996be5e056bce5d81.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "新人培训搭子",
+          "namespace": {
+            "canonicalName": "@user_2b6b1a74/new-hire-training-companion",
+            "displayName": "user_2b6b1a74",
+            "handle": "user_2b6b1a74",
+            "publicSlug": "new-hire-training-companion"
+          },
+          "ownerName": "user_2b6b1a74",
+          "score": 11381.21546961326,
+          "slug": "new-hire-training-companion",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783073263,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789024893095,
+          "description": "跨境电商选品分析器。输入目标品类+目标平台，输出市场需求、竞争格局、利润空间、合规风险、差异化机会的综合分析报告（PDF/Word/PPT/Excel多格式）。内置零依赖利润计算器脚本（profit_calc.py），单条命令完成成本拆解、净利润率评级、目标售价反推、盈亏平衡与三档敏感性分析，公式与利润测算模型逐条对齐并经文档示例验证。支持Amazon、Shopify、TikTok Shop、Temu、SHEIN、速卖通等主流B2C平台，以及阿里国际站/展会等B2B外贸场景。实时数据与方法论示例明确区分，内置行业基准对比表（退货率/资金周转周期/广告ACOS），新增Temu/SHEIN深度运营分析。当用户提到跨境电商选品、亚马逊选品、Shopify选品、TikTok Shop选品、跨境选品分析、海外电商选品、FBA选品、独立站选品、出海选品、海外市场分析、跨境利润测算、这个产品能赚多少钱、利润率多少、卖多少钱保本、目标定价、盈亏平衡、回本周期、首批备货、海外合规、B2B外贸选品、展会选品等需求时使用此技能。也支持对比多品类、多平台的选品决策场景。",
+          "description_zh": "跨境电商选品分析器。输入目标品类+目标平台，输出市场需求、竞争格局、利润空间、合规风险、差异化机会的综合分析报告（PDF/Word/PPT/Excel多格式）。内置零依赖利润计算器脚本（profit_calc.py），单条命令完成成本拆解、净利润率评级、目标售价反推、盈亏平衡与三档敏感性分析，公式与利润测算模型逐条对齐并经文档示例验证。支持Amazon、Shopify、TikTok Shop、Temu、SHEIN、速卖通等主流B2C平台，以及阿里国际站/展会等B2B外贸场景。实时数据与方法论示例明确区分，内置行业基准对比表（退货率/资金周转周期/广告ACOS），新增Temu/SHEIN深度运营分析。当用户提到跨境电商选品、亚马逊选品、Shopify选品、TikTok Shop选品、跨境选品分析、海外电商选品、FBA选品、独立站选品、出海选品、海外市场分析、跨境利润测算、这个产品能赚多少钱、利润率多少、卖多少钱保本、目标定价、盈亏平衡、回本周期、首批备货、海外合规、B2B外贸选品、展会选品等需求时使用此技能。也支持对比多品类、多平台的选品决策场景。",
+          "downloads": 400,
+          "homepage": "https://api.skillhub.cn/user_a06cc446/cross-border-ecom-product-analyzer",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7f79eb60-b8d8-4d8e-9b79-6ace0de1ff17.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "跨境电商选品分析器•5问5分钟定去留",
+          "namespace": {
+            "canonicalName": "@user_a06cc446/cross-border-ecom-product-analyzer",
+            "displayName": "user_a06cc446",
+            "handle": "user_a06cc446",
+            "publicSlug": "cross-border-ecom-product-analyzer"
+          },
+          "ownerName": "user_a06cc446",
+          "score": 19208.103130755066,
+          "slug": "cross-border-ecom-product-analyzer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782969240,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.8.0"
+        },
+        {
+          "category": "business-ops",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1788251684002,
+          "description": "精诚信息安全产品专家 —— 面向 IP-guard（溢信）、飞驰云联 Ftrans、盈高 Sefit 三款产品的售前专家技能。提供售前方案（PPT/PDF/HTML/Word/Excel）输出、需求-模块匹配与推荐、客户场景销售话术、产品实施方案撰写、友商对比（联软/绿盾蓝盾/亿格云/飞连/亚信TrustOne/江苏敏捷/固信/华途/阳途等），并内置授权名册校验与版本迭代回退能力。当用户需要为这三款产品出方案、做竞品对比、匹配模块、写话术或实施方案时使用。",
+          "description_zh": "精诚瑞宝计算机系统有限公司成立于2001年，核心价值主张：围绕客户不断增长的数据资产，从数据管理、数据安全、数据应用三大维度，提供数据全生命周期管理与数字化转型解决方案及服务。公司业务覆盖华南、华东、华北、西南，实现全国范围辐射，其中信息安全事业部是基于数据安全维度细分的核心业务单位，依托两大主线深耕数据安全领域。\n【终端安全分销】以IPguard终端数据防护为核心，构建内网信息安全整体方案生态体系，涵盖零信任、终端网络准入、终端安全管理、文件加密、内外网间数据流转通道等产品与方案；华东各大省市均配备业务对接人与技术服务团队，售后依托区域线下服务+400服务中心，为合作伙伴提供全链路支持与服务兜底。\n【安全集成】以数据安全为核心，结合客户场景提供定制化信息安全集成整体解决方案，全程为用户核心机密数据安全保驾护航，保障数据资产安全与业务合规。",
+          "downloads": 178,
+          "homepage": "https://api.skillhub.cn/user_3a3e8f0d/systex",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/640798/7f853752548642418eb75d5fdadee08b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "SYSTEX信息安全专家",
+          "namespace": {
+            "canonicalName": "@user_3a3e8f0d/systex",
+            "displayName": "user_3a3e8f0d",
+            "handle": "user_3a3e8f0d",
+            "publicSlug": "systex"
+          },
+          "ownerName": "user_3a3e8f0d",
+          "score": 14097.605893186004,
+          "slug": "systex",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782901974,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "office-efficiency",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "0.99"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792123031241,
+          "description": "中国移动风格 PPT 生成（Pay Skill，支付宝 AI 按量付费 A402，¥0.90/次）。因 SkillHub 上传会过滤 .png/.pptx 二进制素材，本技能把 6 张模板 PNG（封面/内容页底图、Logo、5G 角标）以 Base64 内嵌在 references/template-assets.md，用 scripts/materialize_assets.py 还原，随包分发、换电脑也能 100% 还原效果。当用户要做中国移动风格、移动蓝配色的汇报 PPT，或需要绘制系统架构图、模块关系图、逻辑图时，先完成支付宝按量付费履约，再还原素材并用 python-pptx 贴合模板版式生成可编辑 PPT。",
+          "description_zh": "自带蓝绿色中国移动风格ppt模板，在制作ppt时说到中国移动风格，移动风格等字样就会自动调用",
+          "downloads": 65,
+          "homepage": "https://api.skillhub.cn/user_4656c7bd/china-mobile-ppt-skill",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/583577/da401fb9bf2d486ab176263fe01bca3c.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "中国移动风格ppt技能",
+          "namespace": {
+            "canonicalName": "@user_4656c7bd/china-mobile-ppt-skill",
+            "displayName": "user_4656c7bd",
+            "handle": "user_4656c7bd",
+            "publicSlug": "china-mobile-ppt-skill"
+          },
+          "ownerName": "user_4656c7bd",
+          "score": 26496.316758747696,
+          "slug": "china-mobile-ppt-skill",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782819866,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.3"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789428441726,
+          "description": "把论文变成可直接讲的中文 PPTX 演示。当用户要做组会、答辩或会议汇报时立即出动：结构提炼→分页编排→图表化→可编辑 PPTX，强调逻辑与可读；演示为排版成果，内容以你的研究为准。",
+          "description_zh": "把论文变成可直接讲的中文 PPTX 演示。当用户要做组会、答辩或会议汇报时立即出动：结构提炼→分页编排→图表化→可编辑 PPTX，强调逻辑与可读；演示为排版成果，内容以你的研究为准。",
+          "downloads": 300,
+          "homepage": "https://api.skillhub.cn/zechuan-zhuchuang/paper-to-ppt",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/637132/6158916f2cc8433ea223db78ef07170a.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "论文转PPT",
+          "namespace": {
+            "canonicalName": "@zechuan-zhuchuang/paper-to-ppt",
+            "displayName": "zechuan-zhuchuang",
+            "handle": "zechuan-zhuchuang",
+            "publicSlug": "paper-to-ppt"
+          },
+          "ownerName": "u_74a75eb4",
+          "publisher": {
+            "name": "泽川智创",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广州市增城区泽川筑创互联网商品销售工作室（个体工商户）",
+            "orgId": "org-r1rxv16h"
+          },
+          "score": 31906.077348066297,
+          "slug": "paper-to-ppt",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782819595,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791636243656,
+          "description": "把《宏观经济学》任一知识簇（GDP 核算、收入-支出模型、IS-LM、宏观政策、AD-AS、\n失业与通胀、经济周期、经济增长等）生成**单文件、自包含、可交互**的「图解动态可视化演示系统」HTML：\n页签式结构（演示台 1…N + 即时自测 + 教学说明，**总页签 = N+2 ≥ 3**），内联手绘 SVG 图解、\n参数滑块联动实时重绘、结果卡恒等式现场验算；即时自测逐题标注**布鲁姆认知层级**\n（记忆/理解/应用/分析/评价/创造），并按教高〔2019〕8号把国家一流课程**「两性一度」**\n（高阶性/创新性/挑战度）落到**课程目标/内容/方法/评价四要素**、附**可评分自评量表**（含混合式学时建议）；\n按教高〔2020〕3号内建**宏观经济学课程思政规范**（经世济民总纲 + 四条主线，以「中国观察」小注**随参数联动**融入）。\n零外部依赖、PC/手机双端响应式、打印友好、**仅产出明文单文件**。\n面向课堂投屏、学生扫码自学与公开部署。\nTriggers: 图解宏观经济学, 动态可视化演示系统, 演示系统, 演示台, 宏观演示系统, 交互演示课件,\n参数联动演示, 即时自测, 教学说明, IS曲线演示, LM曲线演示, IS-LM演示, 乘数演示, 消费函数演示,\n财政政策演示, 货币政策演示, AD-AS演示, 总需求曲线演示, 失业演示, 通货膨胀演示, 菲利普斯曲线演示,\n经济周期演示, 索洛模型演示, 增长核算演示, 三部门循环流程图, macro demo, illustrated macro,\nmacro-sim-demo, macro-sim.\nDO NOT TRIGGER: 十段式知识点讲义/学习文档（改用 macro-knowledge-html-v4）；纯图表绘制或通用网页开发；\n要求 Word/PPT/PDF 等非交互格式；非宏观经济学科目。",
+          "description_zh": "把《宏观经济学》任一知识簇（GDP 核算、收入-支出模型、IS-LM、宏观政策、AD-AS、\n失业与通胀、经济周期、经济增长等）生成**单文件、自包含、可交互**的「图解动态可视化演示系统」HTML：\n页签式结构（演示台 1…N + 即时自测 + 教学说明，**总页签 = N+2 ≥ 3**），内联手绘 SVG 图解、\n参数滑块联动实时重绘、结果卡恒等式现场验算；即时自测逐题标注**布鲁姆认知层级**\n（记忆/理解/应用/分析/评价/创造），并按教高〔2019〕8号把国家一流课程**「两性一度」**\n（高阶性/创新性/挑战度）落到**课程目标/内容/方法/评价四要素**、附**可评分自评量表**（含混合式学时建议）。\n**本版含课程思政模块**（`.civic` / `.cnfact` / 思政折叠块，\n以及相关硬规约与校验项）。零外部依赖、PC/手机双端响应式、打印友好、**仅产出明文单文件**。\n面向课堂投屏、学生扫码自学与公开部署。\nTriggers: 图解宏观经济学, 动态可视化演示系统, 演示系统, 演示台, 宏观演示系统, 交互演示课件,\n参数联动演示, 即时自测, 教学说明, IS曲线演示, LM曲线演示, IS-LM演示, 乘数演示, 消费函数演示,\n财政政策演示, 货币政策演示, AD-AS演示, 总需求曲线演示, 失业演示, 通货膨胀演示, 菲利普斯曲线演示,\n经济周期演示, 索洛模型演示, 增长核算演示, 三部门循环流程图, macro demo, illustrated macro,\nmacro-sim-demo-plain, macro-sim plain, 纯专业版演示.\nDO NOT TRIGGER: 十段式知识点讲义/学习文档（改用 macro-knowledge-html-v4）；\n纯图表绘制或通用网页开发；要求 Word/PPT/PDF 等非交互格式；非宏观经济学科目。",
+          "downloads": 65,
+          "homepage": "https://api.skillhub.cn/user_ec53cc30/macro-sim-demo-plain",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "图解宏观经济学",
+          "namespace": {
+            "canonicalName": "@user_ec53cc30/macro-sim-demo-plain",
+            "displayName": "user_ec53cc30",
+            "handle": "user_ec53cc30",
+            "publicSlug": "macro-sim-demo-plain"
+          },
+          "ownerName": "user_ec53cc30",
+          "score": 11496.316758747698,
+          "slug": "macro-sim-demo-plain",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782778615,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1779979620550,
+          "description": "AI期末冲刺助手。上传课程资料（PDF/PPT/Word），自动提炼高频考点、生成预测题、制定3天冲刺计划、生成模拟试卷。触发词：期末复习、期末考试、冲刺复习、帮我复习、复习计划、出模拟题、总结考点、分析课件。",
+          "description_zh": "AI期末冲刺助手。上传课程资料（PDF/PPT/Word），自动提炼高频考点、生成预测题、制定3天冲刺计划、生成模拟试卷。触发词：期末复习、期末考试、冲刺复习、帮我复习、复习计划、出模拟题、总结考点、分析课件。",
+          "downloads": 756,
+          "homepage": "https://api.skillhub.cn/user_142b591c/final-sprint",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/62f73a9b-1aca-4f8e-921d-6102e258c768.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "期末冲刺助手",
+          "namespace": {
+            "canonicalName": "@user_142b591c/final-sprint",
+            "displayName": "user_142b591c",
+            "handle": "user_142b591c",
+            "publicSlug": "final-sprint"
+          },
+          "ownerName": "user_142b591c",
+          "score": 27403.314917127074,
+          "slug": "final-sprint",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-exam-prep",
+              "name": "考试备考"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782597992,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791617125706,
+          "description": "PPT 排版格式自动检查工具，纯只读扫描 .pptx 并在数秒内输出结构化版式问题报告（10 大维度、严重/警告/提示分级、0-100 评分、Markdown 或 JSON）。当用户需要 PPT 交付前自查排版、评估他人 PPT 格式一致性、或做批量幻灯片质检时使用。触发词：PPT检查、PPT排版检查、PPT自检、PPT体检、幻灯片检查、pptx格式检查、版式问题、页面对齐、字体不统一、文本框溢出、图片拉伸、交付前QA、PPT质检。",
+          "description_zh": "PPT 排版格式自动检查工具，纯只读扫描 .pptx 并在数秒内输出结构化版式问题报告（10 大维度、严重/警告/提示分级、0-100 评分、Markdown 或 JSON）。当用户需要 PPT 交付前自查排版、评估他人 PPT 格式一致性、或做批量幻灯片质检时使用。触发词：PPT检查、PPT排版检查、PPT自检、PPT体检、幻灯片检查、pptx格式检查、版式问题、页面对齐、字体不统一、文本框溢出、图片拉伸、交付前QA、PPT质检。",
+          "downloads": 64,
+          "homepage": "https://api.skillhub.cn/user_9f88e5b2/ppt-layout-check",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "PPT排版检查（交付前自检）",
+          "namespace": {
+            "canonicalName": "@user_9f88e5b2/ppt-layout-check",
+            "displayName": "user_9f88e5b2",
+            "handle": "user_9f88e5b2",
+            "publicSlug": "ppt-layout-check"
+          },
+          "ownerName": "user_9f88e5b2",
+          "score": 61473.296500920806,
+          "slug": "ppt-layout-check",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            },
+            {
+              "key": "office-automation",
+              "name": "流程自动化"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782597210,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791526292802,
+          "description": "卡片式报告看板 HTML（.page-card + 多页签 + \"全屏/Full Screen\"按钮的单文件报告，如董事会工作报告、月度/季度经营分析会看板）批量导出为 PPT 与 PDF：浏览器全屏逐页截图，再按页铺满插入目标 .pptx（支持原位替换旧图、页数不一致时增删页），最后整页图合成 PDF。当用户要求\"把看板每一页截图复制到 PPT\"\"看板转 PPT/PDF\"时使用。",
+          "description_zh": "看板转成PDF",
+          "downloads": 63,
+          "homepage": "https://api.skillhub.cn/user_c46f16f1/acl-deck-to-pptx",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "acl-deck-to-pptx",
+          "namespace": {
+            "canonicalName": "@user_c46f16f1/acl-deck-to-pptx",
+            "displayName": "user_c46f16f1",
+            "handle": "user_c46f16f1",
+            "publicSlug": "acl-deck-to-pptx"
+          },
+          "ownerName": "user_c46f16f1",
+          "score": 26450.276243093922,
+          "slug": "acl-deck-to-pptx",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793782513982,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790678970946,
+          "description": "在撰写任何 PPT、汇报材料或演讲稿之前必须使用本 skill —— 梳理写作意图、受众、结构和关键信息。在落笔前完成大纲与要点的头脑风暴与审批。Make sure to use this skill whenever the user mentions 写汇报、做 PPT、准备演讲稿、写材料、列大纲、确定汇报要点 or anything about creating presentation/report/speech content, even if they don't explicitly ask for 'brainstorming'.",
+          "description_zh": "通过自然的协作对话，帮助将零散的想法转变为完整的写作大纲与核心要点。\n适用于 PPT、汇报材料、演讲稿等正式文档。\n\n从理解写作上下文开始，然后一次问一个问题来打磨想法。一旦明确要表达什么，\n呈现大纲与每节要点，并获得用户批准。",
+          "downloads": 63,
+          "homepage": "https://api.skillhub.cn/user_4d8701e2/doc-brainstorm",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文档编写头脑风暴",
+          "namespace": {
+            "canonicalName": "@user_4d8701e2/doc-brainstorm",
+            "displayName": "user_4d8701e2",
+            "handle": "user_4d8701e2",
+            "publicSlug": "doc-brainstorm"
+          },
+          "ownerName": "user_4d8701e2",
+          "score": 11450.276243093924,
+          "slug": "doc-brainstorm",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782512580,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790428661609,
+          "description": "七套「AI的奇幻世界」16:9 PPT 模板的选择与套用技能。当用户要基于模板做 PPT、问\"有哪些 PPT 模板可选\"、或说\"用模版/套模板做 PPT\"时使用。流程：展示封面预览让用户选 → 复制所选模板填充内容。注：7 个 .pptx 模板因平台体积限制需用户自备（见 resources 说明），技能内已含预览图与逐页结构说明。",
+          "description_zh": "PPT 模板的选择与套用技能。当用户要基于模板做 PPT、问\"有哪些 PPT 模板可选\"、或说\"用模版/套模板做 PPT\"时使用。流程：展示封面预览让用户选 → 复制所选模板填充内容。注：7 个 .pptx 模板因平台体积限制需用户自备（见 resources 说明），技能内已含预览图与逐页结构说明。",
+          "downloads": 67,
+          "homepage": "https://api.skillhub.cn/user_69c0ce99/ai-ppt-templates",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/608022/942ea5ba5eb34ba6b46bf91e4fbd582e.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "PPT模版",
+          "namespace": {
+            "canonicalName": "@user_69c0ce99/ai-ppt-templates",
+            "displayName": "user_69c0ce99",
+            "handle": "user_69c0ce99",
+            "publicSlug": "ai-ppt-templates"
+          },
+          "ownerName": "user_69c0ce99",
+          "score": 41542.357274401475,
+          "slug": "ai-ppt-templates",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782484868,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "9.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790442620267,
+          "description": "职场汇报与商业答辩的 PPT 救星。基于麦肯锡金字塔原理，将杂乱口语与碎片化业务材料一键重构为结论先行、MECE 结构严密的完整演讲大纲与分页版式指南。",
+          "description_zh": "职场汇报与商业答辩的 PPT 救星。基于麦肯锡金字塔原理，将杂乱口语与碎片化业务材料一键重构为结论先行、MECE 结构严密的完整演讲大纲与分页版式指南。",
+          "downloads": 64,
+          "homepage": "https://api.skillhub.cn/user_555053b7/ppt-structure-architect",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "职场高说服力PPT架构与成稿大师",
+          "namespace": {
+            "canonicalName": "@user_555053b7/ppt-structure-architect",
+            "displayName": "user_555053b7",
+            "handle": "user_555053b7",
+            "publicSlug": "ppt-structure-architect"
+          },
+          "ownerName": "user_555053b7",
+          "score": 61473.296500920806,
+          "slug": "ppt-structure-architect",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-doc",
+              "name": "文档处理"
+            },
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782473726,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790175421259,
+          "description": "按深蓝发光科技视觉系统创建可编辑的中文演示文稿，通用创意风格，含版式配方、字体与配色契约；教学培训场景附加学习脉络与调研适配规则。",
+          "description_zh": "Create or restyle editable Chinese PPTX decks in the dark navy, luminous technology keynote style. Invoke whenever the user asks to create, generate, redesign, or format a presentation and this dark tech style fits the task, including product launches, reports, roadshows, training, courseware, and education decks; when the deck teaches or a questionnaire or learner-research file is supplied, apply the learning-progression and survey-adaptation rules. Yield to another template or explicit visual style, and do not invoke when the user specifies a different named style.",
+          "downloads": 63,
+          "homepage": "https://api.skillhub.cn/user_bfc81a26/dark-tech-ppt-style",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "深色科技风 PPT",
+          "namespace": {
+            "canonicalName": "@user_bfc81a26/dark-tech-ppt-style",
+            "displayName": "user_bfc81a26",
+            "handle": "user_bfc81a26",
+            "publicSlug": "dark-tech-ppt-style"
+          },
+          "ownerName": "user_bfc81a26",
+          "score": 26450.276243093922,
+          "slug": "dark-tech-ppt-style",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782473718,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.1.1"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791555598943,
+          "description": "面向各行业企业内训师与零基础学习者的通用课程开发技能，目标是让『人人可成师』。用户只需给出课程主题、学员对象、培训时长、痛点四项关键信息，即可在 30 分钟内拿到共 10 个配套课程工具包——课程大纲、讲师手册、学员手册、授课逐字稿、PPT课件、课程案例素材包、课程游戏/互动/活动设计包、练习测试题、工具表单、效果评估表，每个工具包都给出结构与交付标准，拿到即可照此讲课。信息缺失时采用多轮逐项引导提问并提供候选项，禁止一次性抛出全部问题；自动按时长档位（30分钟/半天/1天/2天）调整各工具包体量。输出内容中不出现任何主讲老师姓名，一律以『主讲人』『讲师』通用称谓占位；不对排版做硬性要求。触发词：课程开发、开发课程、做一门课、课程设计、内训课、TTT、讲师课程、教学工具包、讲师手册、学员手册、逐字稿、PPT课件、案例素材包、互动设计、练习测试题、工具表单、效果评估表、人人可成师、零基础做课。",
+          "description_zh": "面向各行业企业内训师与零基础学习者的通用课程开发技能，目标是让『人人可成师』。用户只需给出课程主题、学员对象、培训时长、痛点四项关键信息，即可拿到共 10 个配套课程工具包——课程大纲、讲师手册、学员手册、授课逐字稿、PPT课件、课程案例素材包、课程游戏/互动/活动设计包、练习测试题、工具表单、效果评估表，每个工具包都给出结构与交付标准，拿到即可照此讲课。信息缺失时采用多轮逐项引导提问并提供候选项，禁止一次性抛出全部问题；自动按时长档位（30分钟/半天/1天/2天）调整各工具包体量。输出内容中不出现任何主讲老师姓名，一律以『主讲人』『讲师』通用称谓占位；不对排版做硬性要求。触发词：课程开发、开发课程、做一门课、课程设计、内训课、TTT、讲师课程、教学工具包、讲师手册、学员手册、逐字稿、PPT课件、案例素材包、互动设计、练习测试题、工具表单、效果评估表、人人可成师、零基础做课。",
+          "downloads": 64,
+          "homepage": "https://api.skillhub.cn/user_bec68cd7/caoaizi-ttt-kechengkaifa",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "曹爱子TTT课程开发",
+          "namespace": {
+            "canonicalName": "@user_bec68cd7/caoaizi-ttt-kechengkaifa",
+            "displayName": "user_bec68cd7",
+            "handle": "user_bec68cd7",
+            "publicSlug": "caoaizi-ttt-kechengkaifa"
+          },
+          "ownerName": "user_bec68cd7",
+          "score": 11473.296500920811,
+          "slug": "caoaizi-ttt-kechengkaifa",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793782473282,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "office-efficiency",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790142402605,
+          "description": "把已有的 PPTX 一比一高保真转成单文件 HTML 演示稿，配色、版式、字号、圆角与底图全部照搬源稿，不重新设计。解析源文件的设计规格后生成 HTML 并截图自检，适合把做好的幻灯片变成网页版或便于分享的形态。",
+          "description_zh": "把已有的 .pptx 幻灯片 1:1 高保真转成单文件 HTML 演示稿（保配色/版式/字号/圆角/底图）。当用户说'把这个 PPT 转成 HTML''PPT 转网页版''做成 HTML 幻灯片'并且手上有现成 pptx 文件时使用。区别于 html-ppt-skill（从零创作）——本技能专治'已有 PPT 要复刻'。",
+          "downloads": 68,
+          "homepage": "https://api.skillhub.cn/user_50119a89/pptx-to-html-faithful",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "PPT 转 HTML 高保真",
+          "namespace": {
+            "canonicalName": "@user_50119a89/pptx-to-html-faithful",
+            "displayName": "user_50119a89",
+            "handle": "user_50119a89",
+            "publicSlug": "pptx-to-html-faithful"
+          },
+          "ownerName": "user_50119a89",
+          "score": 61565.37753222836,
+          "slug": "pptx-to-html-faithful",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "office-ppt",
+              "name": "PPT 生成"
+            }
+          ],
+          "tags": [
+            "ppt",
+            "办公效率"
+          ],
+          "updated_at": 1793782010402,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 2678
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}

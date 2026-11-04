@@ -1,0 +1,2314 @@
+{
+  "channel": "tencent-skillhub-public-ui-api",
+  "query": "literature review",
+  "category": "research",
+  "page": 2,
+  "page_size": 50,
+  "url": "https://api.skillhub.cn/api/skills?keyword=literature+review&page=2&pageSize=50",
+  "retrieved_at": "2026-11-04T20:02:06.447377+00:00",
+  "http_status": "200",
+  "response": {
+    "code": 0,
+    "data": {
+      "skills": [
+        {
+          "category": "professional",
+          "claim_state": "claimed",
+          "claimable": false,
+          "claimed_user_handle": "user_7aac1c21",
+          "created_at": 1779347217565,
+          "description": "Orchestrator for the full academic research pipeline: literature search -> research -> write -> integrity check -> review -> revise -> re-review -> re-revise...",
+          "description_zh": "学术研究全流程的编排器：文献检索 → 研究 → 写作 → 完整性检查 → 审阅 → 修改 → 再审阅 → 再修改……",
+          "downloads": 2219,
+          "homepage": "https://api.skillhub.cn/user_7aac1c21/academic-pipeline",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783020926633,
+          "name": "academic-pipeline-v1",
+          "namespace": {
+            "canonicalName": "@user_7aac1c21/academic-pipeline",
+            "displayName": "user_7aac1c21",
+            "handle": "user_7aac1c21",
+            "publicSlug": "academic-pipeline"
+          },
+          "ownerName": "eric-promax",
+          "score": 25000,
+          "slug": "academic-pipeline",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793808286871,
+          "upstream_owner_login": "eric-promax",
+          "upstream_url": "https://clawhub.ai/eric-promax/academic-pipeline",
+          "verified": true,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780933036533,
+          "description": "This skill is used when a student enrolled in an English for Academic Study (EAS) course wants to self-check their semester Research Paper (Literature Review) before final submission. It guides a systematic multi-dimensional review covering abstract quality, title engineering, vertical alignment, terminology consistency, evidence synthesis, tense/modality usage, APA citation accuracy, and visual data formatting. Based on Unit 14 (\"The Final Polish: From Draft to Manuscript\") of the EAS course curriculum. Trigger phrases include: \"check my paper\", \"review my research paper\", \"self-audit my term paper\", \"polish my literature review\", \"is my paper ready to submit\", or any request to proofread/evaluate an academic research paper for an EAS course.",
+          "description_zh": ">本技能专注于对英语论文进行专业评价，包括语言表达、逻辑结构、学术规范性等方面的分析，并提供修改建议，帮助用户提升论文质量。",
+          "downloads": 853,
+          "homepage": "https://api.skillhub.cn/user_a722fc01/paper-check-new",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Academic Paper Self-check",
+          "namespace": {
+            "canonicalName": "@user_a722fc01/paper-check-new",
+            "displayName": "user_a722fc01",
+            "handle": "user_a722fc01",
+            "publicSlug": "paper-check-new"
+          },
+          "ownerName": "user_a722fc01",
+          "score": 19524.341223760606,
+          "slug": "paper-check-new",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            },
+            {
+              "key": "edu-explanation",
+              "name": "知识讲解"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793807988647,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778162860883,
+          "description": "Assistance with writing literature reviews by searching for academic sources via Semantic Scholar, OpenAlex, Crossref and PubMed APIs. Use when the user need...",
+          "description_zh": "通过 Semantic Scholar、OpenAlex、Crossref 与 PubMed API搜索学术文献，帮助撰写文献综述。当用户需要查找相关文献时使用。",
+          "downloads": 1350,
+          "homepage": "https://api.skillhub.cn/clawhub_jirboy/literature-review-cn",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7422abc7-fa86-4505-a723-0575c56e7a2d.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "Literature Review",
+          "namespace": {
+            "canonicalName": "@clawhub_jirboy/literature-review-cn",
+            "displayName": "jirboy",
+            "handle": "clawhub_jirboy",
+            "publicSlug": "literature-review-cn"
+          },
+          "ownerName": "jirboy",
+          "score": 65073.69361322019,
+          "slug": "literature-review-cn",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793807988493,
+          "upstream_owner_login": "jirboy",
+          "upstream_url": "https://clawhub.ai/jirboy/literature-review-cn",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777603454482,
+          "description": "Conduct comprehensive, systematic literature reviews using multiple academic databases (PubMed, arXiv, bioRxiv, Semantic Scholar, etc.). This skill should be...",
+          "description_zh": "使用多个学术数据库（PubMed、arXiv、bioRxiv、Semantic Scholar等）进行全面的系统性文献综述。该技能应...",
+          "downloads": 1447,
+          "homepage": "https://api.skillhub.cn/clawhub_yxr191202/literature-review-2",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/64ea6fd6-ebe7-418c-af4f-2cafff71f2ec.png",
+          "installs": 24,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": 1783012821715,
+          "name": "Literature Review",
+          "namespace": {
+            "canonicalName": "@clawhub_yxr191202/literature-review-2",
+            "displayName": "yxr191202",
+            "handle": "clawhub_yxr191202",
+            "publicSlug": "literature-review-2"
+          },
+          "ownerName": "yxr191202",
+          "score": 66380.08039303261,
+          "slug": "literature-review-2",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793807391373,
+          "upstream_owner_login": "yxr191202",
+          "upstream_url": "https://clawhub.ai/yxr191202/literature-review-2",
+          "verified": false,
+          "version": "0.1.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1779526687254,
+          "description": "Create academic literature review presentation slides (PPTX) from research papers or articles. Use when the user wants to summarize academic literature into...",
+          "description_zh": "根据科研论文或文章制作学术文献综述的PPT（PPTX），适用于用户希望将学术文献概括为演示文稿的场景。",
+          "downloads": 1363,
+          "homepage": "https://api.skillhub.cn/clawhub_xxx031211/academic-literature-ppt",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 15,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "academic-literature-ppt",
+          "namespace": {
+            "canonicalName": "@clawhub_xxx031211/academic-literature-ppt",
+            "displayName": "xxx031211",
+            "handle": "clawhub_xxx031211",
+            "publicSlug": "academic-literature-ppt"
+          },
+          "ownerName": "xxx031211",
+          "score": 27675.301473872267,
+          "slug": "academic-literature-ppt",
+          "source": "clawhub",
+          "stars": 11,
+          "subCategories": [
+            {
+              "key": "edu-course-design",
+              "name": "课程设计"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793806789427,
+          "upstream_owner_login": "xxx031211",
+          "upstream_url": "https://clawhub.ai/xxx031211/academic-literature-ppt",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778175633779,
+          "description": "Write detailed, academically rigorous Chinese literature review chapters or literature review sections for theses, dissertations, and undergraduate papers fr...",
+          "description_zh": "撰写详细、学术严谨的中文文献综述章节或文献综述部分，适用于学位论文和本科毕业论文，从零开始。",
+          "downloads": 960,
+          "homepage": "https://api.skillhub.cn/clawhub_junwugit/thesis-literature-review-writer",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/60484da4-21ca-4044-b2ff-2b3a1ddcd63f.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "thesis-literature-review-writer",
+          "namespace": {
+            "canonicalName": "@clawhub_junwugit/thesis-literature-review-writer",
+            "displayName": "junwugit",
+            "handle": "clawhub_junwugit",
+            "publicSlug": "thesis-literature-review-writer"
+          },
+          "ownerName": "junwugit",
+          "score": 20719.07101384547,
+          "slug": "thesis-literature-review-writer",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793806518109,
+          "upstream_owner_login": "junwugit",
+          "upstream_url": "https://clawhub.ai/junwugit/thesis-literature-review-writer",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1783495877461,
+          "description": "智研学术探索 v1.1 — 一问即出结构化报告：结论摘要、文献综述、空白与创新、研究建议、追问方向。Crossref/PubMed + OpenClaw LLM. Use for literature search, review, research gaps, 文献检索, 学术探索.",
+          "description_zh": "智研学术探索 v1.1 — 一问即出结构化报告：结论摘要、文献综述、空白与创新、研究建议、追问方向。Crossref/PubMed + OpenClaw LLM. Use for literature search, review, research gaps, 文献检索, 学术探索.",
+          "downloads": 451,
+          "homepage": "https://api.skillhub.cn/clawhub_caoling7878-arch/zhiyan-smart-research",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0c9b068f-f22e-44e2-96fe-d2b6f5b43b07.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783495877717,
+          "name": "Zhiyan Smart Research",
+          "namespace": {
+            "canonicalName": "@clawhub_caoling7878-arch/zhiyan-smart-research",
+            "displayName": "caoling7878-arch",
+            "handle": "clawhub_caoling7878-arch",
+            "publicSlug": "zhiyan-smart-research"
+          },
+          "ownerName": "caoling7878-arch",
+          "score": 5259.044216167932,
+          "slug": "zhiyan-smart-research",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793806182711,
+          "upstream_owner_login": "caoling7878-arch",
+          "upstream_url": "https://clawhub.ai/caoling7878-arch/zhiyan-smart-research",
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787195741411,
+          "description": "协助梳理研究主题、结构化学术写作：选题聚焦、文献归类框架、综述结构（背景-脉络-争议-缺口）、论点论证与引用规范提示",
+          "description_zh": "协助梳理研究主题、结构化学术写作：选题聚焦、文献归类框架、综述结构（背景-脉络-争议-缺口）、论点论证与引用规范提示",
+          "downloads": 567,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kunlun-cn-literature-review",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献综述与论文助手",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kunlun-cn-literature-review",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kunlun-cn-literature-review"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 6330.951317552479,
+          "slug": "kunlun-cn-literature-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": [
+            "学术研究",
+            "教育",
+            "文献综述",
+            "研究方法",
+            "综述",
+            "论文写作"
+          ],
+          "updated_at": 1793805917842,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785328002966,
+          "description": "多篇论文自动识别、主题关联性分析与文献综述生成。当用户提供两篇及以上论文（PDF、文本、链接）并要求总结关联性、生成综述、分析主题联系时触发。触发词包括论文综述、文献综述、多篇论文、论文关联、总结论文、分析论文、综述生成、paper review、literature review、paper synthesis、summarize papers。该技能自动识别论文格式、提取关键信息、分析主题关联、生成结构化综述。",
+          "description_zh": "多篇论文自动识别、主题关联性分析与文献综述生成。当用户提供两篇及以上论文（PDF、文本、链接）并要求总结关联性、生成综述、分析主题联系时触发。触发词包括论文综述、文献综述、多篇论文、论文关联、总结论文、分析论文、综述生成、paper review、literature review、paper synthesis、summarize papers。该技能自动识别论文格式、提取关键信息、分析主题关联、生成结构化综述。",
+          "downloads": 407,
+          "homepage": "https://api.skillhub.cn/user_9a74d68d/2023110094",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "多论文综述生成（workbuddy）",
+          "namespace": {
+            "canonicalName": "@user_9a74d68d/2023110094",
+            "displayName": "user_9a74d68d",
+            "handle": "user_9a74d68d",
+            "publicSlug": "2023110094"
+          },
+          "ownerName": "user_9a74d68d",
+          "score": 14544.43948191157,
+          "slug": "2023110094",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793805878311,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1782957649387,
+          "description": "Academic paper reading and literature research skill for paper-reading, 论文阅读, 论文精读, 文献阅读, literature review, arXiv, DOI, PDF, paper title, or paper list task...",
+          "description_zh": "学术论文阅读与文献研究能力，涵盖论文阅读、论文精读、文献阅读、文献综述、arXiv、DOI、PDF、论文标题及论文列表等任务。",
+          "downloads": 774,
+          "homepage": "https://api.skillhub.cn/clawhub_pengheliu/mli-paper-reading",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 1,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1782957649478,
+          "name": "Mli Paper Reading",
+          "namespace": {
+            "canonicalName": "@clawhub_pengheliu/mli-paper-reading",
+            "displayName": "pengheliu",
+            "handle": "clawhub_pengheliu",
+            "publicSlug": "mli-paper-reading"
+          },
+          "ownerName": "pengheliu",
+          "score": 18642.25100491291,
+          "slug": "mli-paper-reading",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793804397620,
+          "upstream_owner_login": "pengheliu",
+          "upstream_url": "https://clawhub.ai/pengheliu/mli-paper-reading",
+          "verified": false,
+          "version": "0.1.1"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787147683691,
+          "description": "药物不良反应(ADR)文献调研一站式工作流 skill。从课题(药物+ADR表现)出发，串联检索式生成、摘要爬取、通读归纳到生成结构化 Word 文献综述与质量评价。适用于临床药师/药学研究人员做药物安全性文献调研、ADR 信号挖掘、课题立项依据、系统评价前期摸底。触发词：药物不良反应文献调研、ADR 文献综述、药物安全性综述生成、某药导致某不良反应的文献阅读、PubMed 摘要转综述、文献综述生成 Word。",
+          "description_zh": "【世界药师节·AI药学技能大赛参赛作品】 药物不良反应(ADR)文献调研一站式工作流 skill。从课题(药物+ADR表现)出发，串联检索式生成、摘要爬取、通读归纳到生成结构化 Word 文献综述与质量评价。适用于临床药师/药学研究人员做药物安全性文献调研、ADR 信号挖掘、课题立项依据、系统评价前期摸底。触发词：药物不良反应文献调研、ADR 文献综述、药物安全性综述生成、某药导致某不良反应的文献阅读、PubMed 摘要转综述、文献综述生成 Word。",
+          "downloads": 257,
+          "homepage": "https://api.skillhub.cn/user_767538ff/adr-literature-review-0095-psm2026",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/632041/65be5e1c01514987acc7cd746d7ed49b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "ADR文献综述",
+          "namespace": {
+            "canonicalName": "@user_767538ff/adr-literature-review-0095-psm2026",
+            "displayName": "user_767538ff",
+            "handle": "user_767538ff",
+            "publicSlug": "adr-literature-review-0095-psm2026"
+          },
+          "ownerName": "user_767538ff",
+          "score": 2869.5846359982133,
+          "slug": "adr-literature-review-0095-psm2026",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-base-qa",
+              "name": "知识库问答"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793804393377,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785223929467,
+          "description": "Compare and analyze multiple academic papers or documents. Generate literature review tables, identify research gaps, and summarize key findings. 当用户需要处理相关业务场景时使用。",
+          "description_zh": "Compare and analyze multiple academic papers or documents. Generate literature review tables, identify research gaps, and summarize key findings.",
+          "downloads": 544,
+          "homepage": "https://api.skillhub.cn/user_fccf428b/literature-reviewer",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "多篇研究资料对比与综述写作｜简诗 AI",
+          "namespace": {
+            "canonicalName": "@user_fccf428b/literature-reviewer",
+            "displayName": "user_fccf428b",
+            "handle": "user_fccf428b",
+            "publicSlug": "literature-reviewer"
+          },
+          "ownerName": "user_fccf428b",
+          "score": 16074.140241179097,
+          "slug": "literature-reviewer",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793803600118,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789024258096,
+          "description": "通用文献综述撰写：用户给出一个主题名称或上传一批文献，自动判断属于社会科学还是自然科学，按对应学科的综述模板（社科：概念辨析—理论视角—主题综述—述评—展望；自科：原理—研究进展—性能对比—挑战—展望，含系统综述/Meta分析变体）撰写全文，并输出一份排版良好的 Word 文献综述报告。用户提到写文献综述、研究综述、研究述评、研究进展、国内外研究现状、literature review，或上传文献要求“综述一下”时使用。",
+          "description_zh": "通用文献综述撰写：用户给出一个主题名称或上传一批文献，自动判断属于社会科学还是自然科学，按对应学科的综述模板（社科：概念辨析—理论视角—主题综述—述评—展望；自科：原理—研究进展—性能对比—挑战—展望，含系统综述/Meta分析变体）撰写全文，并输出一份排版良好的 Word 文献综述报告。用户提到写文献综述、研究综述、研究述评、研究进展、国内外研究现状、literature review，或上传文献要求“综述一下”时使用。",
+          "downloads": 431,
+          "homepage": "https://api.skillhub.cn/user_b0ac8c86/wxzsxdssk",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/624514/40c9558664094d8fba62a44ad889b2bf.jpg",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献综述AI小导师",
+          "namespace": {
+            "canonicalName": "@user_b0ac8c86/wxzsxdssk",
+            "displayName": "user_b0ac8c86",
+            "handle": "user_b0ac8c86",
+            "publicSlug": "wxzsxdssk"
+          },
+          "ownerName": "user_b0ac8c86",
+          "score": 14812.416257257704,
+          "slug": "wxzsxdssk",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793803000031,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "2.0.2"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784792309455,
+          "description": "使用 Aut Sci Write 让代理搜索学术资源、下载论文、提取PDF证据、同步Zotero引用，并生成综述或演示文稿成果。",
+          "description_zh": "使用 Aut Sci Write 让代理搜索学术资源、下载论文、提取PDF证据、同步Zotero引用，并生成综述或演示文稿成果。",
+          "downloads": 808,
+          "homepage": "https://api.skillhub.cn/user_3c6cb52e/run-academic-literature-review-and-paper-output-workflows-with-aut-sci-write",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "使用 Aut Sci Write 运行学术文献综述和论文产出工作流",
+          "namespace": {
+            "canonicalName": "@user_3c6cb52e/run-academic-literature-review-and-paper-output-workflows-with-aut-sci-write",
+            "displayName": "user_3c6cb52e",
+            "handle": "user_3c6cb52e",
+            "publicSlug": "run-academic-literature-review-and-paper-output-workflows-with-aut-sci-write"
+          },
+          "ownerName": "user_3c6cb52e",
+          "score": 9021.884769986602,
+          "slug": "run-academic-literature-review-and-paper-output-workflows-with-aut-sci-write",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793802611909,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1787634592037,
+          "description": "Find the latest and most authoritative academic literature on 紫花苜蓿 (alfalfa / Medicago sativa), covering both international (PubMed, Crossref, Semantic Scholar) and Chinese (CNKI, 万方, 维普) sources, then produce a detailed analysis report with abstracts, research highlights, an authority score, and reading recommendations per paper. Use when the user asks for alfalfa literature, recent alfalfa research, authoritative reviews, 紫花苜蓿 文献, 苜蓿 最新研究, alfalfa recent papers, or Medicago sativa review.",
+          "description_zh": "Find the latest and most authoritative academic literature on 紫花苜蓿 (alfalfa / Medicago sativa), covering both international (PubMed, Crossref, Semantic Scholar) and Chinese (CNKI, 万方, 维普) sources, then produce a detailed analysis report with abstracts, research highlights, an authority score, and reading recommendations per paper. Use when the user asks for alfalfa literature, recent alfalfa research, authoritative reviews, 紫花苜蓿 文献, 苜蓿 最新研究, alfalfa recent papers, or Medicago sativa review.",
+          "downloads": 121,
+          "homepage": "https://api.skillhub.cn/user_b3bf118a/alfalfa",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/638719/354ddaebbc9a40e089d6def979cb7b89.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "紫花苜蓿alfalfa文献",
+          "namespace": {
+            "canonicalName": "@user_b3bf118a/alfalfa",
+            "displayName": "user_b3bf118a",
+            "handle": "user_b3bf118a",
+            "publicSlug": "alfalfa"
+          },
+          "ownerName": "user_b3bf118a",
+          "score": 1351.0495757034391,
+          "slug": "alfalfa",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793802401958,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1779519878798,
+          "description": "写作小能手, a TIELab biomedical manuscript English writing skill backed by a local writing knowledge base of sentence patterns, collocations, source-style examples, and terminology. Use when students ask for 写作小能手 or need biomedical English rewriting, polishing, paragraph drafting, grant rationale/background rewriting, Results, Discussion, Abstract, title, or figure legend support with TIELab-approved wording and calibrated scientific claims. Do not use as the primary workflow for full literature review, evidence synthesis, or citation verification.",
+          "description_zh": "写作小能手, a TIELab biomedical manuscript English writing skill backed by a local writing knowledge base of sentence patterns, collocations, source-style examples, and terminology. Use when students ask for 写作小能手 or need biomedical English rewriting, polishing, paragraph drafting, grant rationale/background rewriting, Results, Discussion, Abstract, title, or figure legend support with TIELab-approved wording and calibrated scientific claims. Do not use as the primary workflow for full literature review, evidence synthesis, or citation verification.",
+          "downloads": 536,
+          "homepage": "https://api.skillhub.cn/user_13c41f80/tiel-ai-manuscript",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "manuscript production",
+          "namespace": {
+            "canonicalName": "@user_13c41f80/tiel-ai-manuscript",
+            "displayName": "user_13c41f80",
+            "handle": "user_13c41f80",
+            "publicSlug": "tiel-ai-manuscript"
+          },
+          "ownerName": "user_13c41f80",
+          "score": 15984.814649397053,
+          "slug": "tiel-ai-manuscript",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793802286796,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1785041661623,
+          "description": "检索策略/PRISMA流程/分类与批判性评述",
+          "description_zh": "检索策略/PRISMA流程/分类与批判性评述",
+          "downloads": 712,
+          "homepage": "https://api.skillhub.cn/kunlungrowth/kg-academic-literature-review",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献综述方法",
+          "namespace": {
+            "canonicalName": "@kunlungrowth/kg-academic-literature-review",
+            "displayName": "kunlungrowth",
+            "handle": "kunlungrowth",
+            "publicSlug": "kg-academic-literature-review"
+          },
+          "ownerName": "u_441b0ae9",
+          "publisher": {
+            "name": "昆仑增长",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "昆仑增长（深圳）技术有限公司",
+            "orgId": "org-zbk7xk96"
+          },
+          "score": 7949.977668602054,
+          "slug": "kg-academic-literature-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793802276473,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1780553160407,
+          "description": "Analyzes academic papers to extract key findings, methods, limitations, and comparisons, producing structured, objective summaries with APA citations for lit...",
+          "description_zh": "分析学术论文，提取关键发现、方法、局限性和比较，生成结构化、客观的摘要，并提供APA引用，适用于文献综述",
+          "downloads": 1142,
+          "homepage": "https://api.skillhub.cn/clawhub_yeon-dyjs/academic-literature-review-assistant",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/27205dc2-3c4b-4854-85b1-8902f05745a3.png",
+          "installs": 12,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Academic Literature Review Assistant",
+          "namespace": {
+            "canonicalName": "@clawhub_yeon-dyjs/academic-literature-review-assistant",
+            "displayName": "yeon-dyjs",
+            "handle": "clawhub_yeon-dyjs",
+            "publicSlug": "academic-literature-review-assistant"
+          },
+          "ownerName": "yeon-dyjs",
+          "score": 36100.93791871372,
+          "slug": "academic-literature-review-assistant",
+          "source": "clawhub",
+          "stars": 15,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793799915523,
+          "upstream_owner_login": "yeon-dyjs",
+          "upstream_url": "https://clawhub.ai/yeon-dyjs/academic-literature-review-assistant",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793438415347,
+          "description": "当用户给出研究主题、核心关键词或初步研究思路，并要求生成 / 撰写 / 梳理「国内外研究现状」「文献综述」「研究综述」「研究述评」「研究现状综述」时调用本技能。输出结构完整、可直接用于论文或课题申报书「文献综述 / 研究现状」板块的中文学术综述初稿，含国外研究现状、国内研究现状、对比与综合评述、研究空白与未来展望、参考文献清单。Use this skill when the user provides a research topic, core keywords, or a preliminary research idea and asks to generate a domestic-and-international research-status literature review / literature synthesis.",
+          "description_zh": "当用户给出研究主题、核心关键词或初步研究思路，并要求生成 / 撰写 / 梳理「国内外研究现状」「文献综述」「研究综述」「研究述评」「研究现状综述」时调用本技能。输出结构完整、可直接用于论文或课题申报书「文献综述 / 研究现状」板块的中文学术综述初稿，含国外研究现状、国内研究现状、对比与综合评述、研究空白与未来展望、参考文献清单。Use this skill when the user provides a research topic, core keywords, or a preliminary research idea and asks to generate a domestic-and-international research-status literature review / literature synthesis.",
+          "downloads": 14,
+          "homepage": "https://api.skillhub.cn/user_6b777444/domestic-foreign-review-neicai",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "国内外研究综述撰写-内财大",
+          "namespace": {
+            "canonicalName": "@user_6b777444/domestic-foreign-review-neicai",
+            "displayName": "user_6b777444",
+            "handle": "user_6b777444",
+            "publicSlug": "domestic-foreign-review-neicai"
+          },
+          "ownerName": "user_6b777444",
+          "score": 10156.31978561858,
+          "slug": "domestic-foreign-review-neicai",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793799315684,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "69.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792832137345,
+          "description": "文献综述梳理专业版。梳理研究脉络、分类整理、指出研究空白。当用户有相关需求时启用。",
+          "description_zh": "文献综述梳理专业版。梳理研究脉络、分类整理、指出研究空白。当用户有相关需求时启用。",
+          "downloads": 15,
+          "homepage": "https://api.skillhub.cn/user_066b3ef5/literature-review-organizer-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "英文文献综述梳理（研究脉络+分类+研究空白分析）",
+          "namespace": {
+            "canonicalName": "@user_066b3ef5/literature-review-organizer-pro",
+            "displayName": "user_066b3ef5",
+            "handle": "user_066b3ef5",
+            "publicSlug": "literature-review-organizer-pro"
+          },
+          "ownerName": "user_066b3ef5",
+          "score": 167.48548459133542,
+          "slug": "literature-review-organizer-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793798393552,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786935152343,
+          "description": "Master entry point for the research skill package: an\n  AI research co-advisor covering the full paper lifecycle, plus an\n  optional model layer through the AIPDD gateway (text, vision, image,\n  video, speech, transcription, embedding, decision). Routes a user's\n  research task to the matching sub-skill under skills/ (idea evaluation,\n  deep literature research, vibe research workflow, paper structuring,\n  introduction drafting, paper writing, benchmark paper structuring,\n  language polishing, pre-submission review, figure design advice,\n  drawio diagram reconstruction, and the AIPDD model gateway) and points\n  to the handbook/ chapters as background reading. Use when the user asks\n  for research help, paper writing or review, idea feedback, literature\n  survey, figure design, diagram reconstruction, or asks how to\n  configure an API key and which models the package can call, and the\n  request matches one of the sub-skills.\n  科研技能包的总入口，AI 科研副导师，覆盖论文全生命周期。\n  另含可选的 AIPDD 模型网关层（文本/视觉/图片/视频/语音/转写/向量/决策）。\n  将用户的科研任务路由到 skills/ 下最匹配的子技能（Idea 评估、文献深度调研、\n  Vibe Research 工作流、技术论文结构梳理、Introduction 起草、论文正文写作、\n  Benchmark 论文结构、语言润色、投稿前审查、科研作图建议、Draw.io 图表重建、\n  AIPDD 模型网关），并索引 handbook/ 教程章节作为背景阅读材料。\n  当用户寻求科研帮助、论文写作或审查、Idea 反馈、文献综述、科研作图、图表重建，\n  或询问如何配置 API Key、能用哪些模型，且请求匹配某个子技能时使用。",
+          "description_zh": "Master entry point for the research skill package: an\n  AI research co-advisor covering the full paper lifecycle, plus an\n  optional model layer through the AIPDD gateway (text, vision, image,\n  video, speech, transcription, embedding, decision). Routes a user's\n  research task to the matching sub-skill under skills/ (idea evaluation,\n  deep literature research, vibe research workflow, paper structuring,\n  introduction drafting, paper writing, benchmark paper structuring,\n  language polishing, pre-submission review, figure design advice,\n  drawio diagram reconstruction, and the AIPDD model gateway) and points\n  to the handbook/ chapters as background reading. Use when the user asks\n  for research help, paper writing or review, idea feedback, literature\n  survey, figure design, diagram reconstruction, or asks how to\n  configure an API key and which models the package can call, and the\n  request matches one of the sub-skills.\n  科研技能包的总入口，AI 科研副导师，覆盖论文全生命周期。\n  另含可选的 AIPDD 模型网关层（文本/视觉/图片/视频/语音/转写/向量/决策）。\n  将用户的科研任务路由到 skills/ 下最匹配的子技能（Idea 评估、文献深度调研、\n  Vibe Research 工作流、技术论文结构梳理、Introduction 起草、论文正文写作、\n  Benchmark 论文结构、语言润色、投稿前审查、科研作图建议、Draw.io 图表重建、\n  AIPDD 模型网关），并索引 handbook/ 教程章节作为背景阅读材料。\n  当用户寻求科研帮助、论文写作或审查、Idea 反馈、文献综述、科研作图、图表重建，\n  或询问如何配置 API Key、能用哪些模型，且请求匹配某个子技能时使用。",
+          "downloads": 830,
+          "homepage": "https://api.skillhub.cn/org-bzwfrdvh/aipdd-research-skill",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/562293/df0b419adfa242928cacbb5963b982a1.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "AI科研副导师",
+          "namespace": {
+            "canonicalName": "@org-bzwfrdvh/aipdd-research-skill",
+            "displayName": "org-bzwfrdvh",
+            "handle": "org-bzwfrdvh",
+            "publicSlug": "aipdd-research-skill"
+          },
+          "ownerName": "u_a1096549",
+          "publisher": {
+            "name": "AIPDD",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "上海灏曦信息技术有限公司",
+            "orgId": "org-bzwfrdvh"
+          },
+          "score": 9267.530147387226,
+          "slug": "aipdd-research-skill",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793797776110,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1781490658560,
+          "description": "Apply Keshav's three-pass method to read, analyze, summarize, or review any research paper. Use this skill whenever the user uploads or references a research paper, academic article, or conference paper and asks to read it, summarize it, review it, explain it, critique it, or extract insights from it. Also trigger when the user asks how to do a literature survey, wants to compare multiple papers, or asks questions like \"what does this paper argue?\", \"is this paper good?\", or \"what are the main contributions?\". Even if the user just says \"read this paper\" or \"tell me about this paper\", use this skill — don't just skim and summarize freehand.",
+          "description_zh": "如何阅读paper",
+          "downloads": 328,
+          "homepage": "https://api.skillhub.cn/user_2e3aa695/keshav-paper-reader",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/c0bd7863-2689-46f1-941c-e45be1317e90.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "keshav-paper-reader",
+          "namespace": {
+            "canonicalName": "@user_2e3aa695/keshav-paper-reader",
+            "displayName": "user_2e3aa695",
+            "handle": "user_2e3aa695",
+            "publicSlug": "keshav-paper-reader"
+          },
+          "ownerName": "user_2e3aa695",
+          "score": 3662.349263063868,
+          "slug": "keshav-paper-reader",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            },
+            {
+              "key": "knowledge-doc-qa",
+              "name": "文档问答"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796899383,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1779560551963,
+          "description": "Build structured medical literature search strategies from natural language research questions using PICO/PEO frameworks with progressive clarification dialogue. Supports funnel-style questioning to transform vague user queries into precise research objectives before generating search strategies. Supports PubMed, Embase, Cochrane Library, Web of Science, and arXiv. Use when: the user asks to construct search strings, build search strategies for systematic reviews, convert research questions to database queries, mentions PICO/PEO, or needs PubMed/Embase/Cochrane search syntax. Handles vague, incomplete, or ambiguous queries through structured clarification. NOT for: performing actual database searches, downloading papers, or full systematic review execution.",
+          "description_zh": "Build structured medical literature search strategies from natural language research questions using PICO/PEO frameworks with progressive clarification dialogue. Supports funnel-style questioning to transform vague user queries into precise research objectives before generating search strategies. Supports PubMed, Embase, Cochrane Library, Web of Science, and arXiv. Use when: the user asks to construct search strings, build search strategies for systematic reviews, convert research questions to database queries, mentions PICO/PEO, or needs PubMed/Embase/Cochrane search syntax. Handles vague, incomplete, or ambiguous queries through structured clarification. NOT for: performing actual database searches, downloading papers, or full systematic review execution.",
+          "downloads": 528,
+          "homepage": "https://api.skillhub.cn/user_f8be9621/medical-search-strategy-builder",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7920727c-4e7d-496a-9223-d9c6673e9e53.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "MedSearch",
+          "namespace": {
+            "canonicalName": "@user_f8be9621/medical-search-strategy-builder",
+            "displayName": "user_f8be9621",
+            "handle": "user_f8be9621",
+            "publicSlug": "medical-search-strategy-builder"
+          },
+          "ownerName": "user_f8be9621",
+          "score": 5895.4890576150065,
+          "slug": "medical-search-strategy-builder",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793796276720,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786956272737,
+          "description": "生物医学科研全流程助手 (Biomedical Research Copilot), full pipeline: hypothesis\ngeneration -> literature review -> bioinformatics -> experiment design -> statistics &\nfigures -> manuscript writing -> peer review -> submission -> NSFC grants. Covers\nlife-science & biomedical domains: neuroscience, oncology, immunology, cardiovascular,\nmetabolism, development, microbiology, pharmacology, RNA-seq/scRNA-seq, PRISMA\nmeta-analysis. Hypothesis generation applies 11 innovation operators (assumption\ninversion, far-domain analogy, ontological reframe, anomaly-first...) yielding original\ncandidates + a kill order, decoupled from evaluation. Triggers: 文献/综述/开题/生信/组学/\n实验设计/统计作图/论文写作/标书/Meta + biomedical & life-science keywords. Standards:\nverifiable citations (PMID/DOI), versioned+seeded reproducible scripts, effect size +\nmultiple-comparison correction. Python engine (matplotlib/scipy/statsmodels) with\ndependency self-check; R for bioinformatics. Deliverables default to Word (.docx).\nExcludes clinical diagnosis/treatment advice.",
+          "description_zh": "神经科学科研全流程助手（7 阶段：文献综述 → 生信 → 实验设计 → 统计分析与投稿级作图 → 论文写作/润色/模拟审稿 → 引用核验 → 投稿/返修/标书）。适用领域：生物医学基础研究，包括神经退行性疾病、脑血管病（卒中/ICH/CSVD）、TBI/SCI、神经炎症、神经精神疾病、神经肿瘤等。",
+          "downloads": 1136,
+          "homepage": "https://api.skillhub.cn/user_aabe55f8/neuroresearch",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/630147/f9263c25e2ed4edc8121e7f1fb2a8f7d.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "neuroresearch",
+          "namespace": {
+            "canonicalName": "@user_aabe55f8/neuroresearch",
+            "displayName": "user_aabe55f8",
+            "handle": "user_aabe55f8",
+            "publicSlug": "neuroresearch"
+          },
+          "ownerName": "user_aabe55f8",
+          "score": 23130.861991960697,
+          "slug": "neuroresearch",
+          "source": "community",
+          "stars": 2,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795982501,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "3.1.20"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784184150502,
+          "description": "文献速览与证据图谱：基于 PICO 与 GRADE 框架，将临床文献转化为 11 列结构化对比表与可视化证据图谱。支持双输入模式，自动识别证据空白，强制三级溯源，确保医学证据的严谨性与可追溯性。",
+          "description_zh": "文献速览与证据图谱：基于 PICO 与 GRADE 框架，将临床文献转化为 11 列结构化对比表与可视化证据图谱。支持双输入模式，自动识别证据空白，强制三级溯源，确保医学证据的严谨性与可追溯性。",
+          "downloads": 711,
+          "homepage": "https://api.skillhub.cn/baitongai/literature-quick-review-and-evidence-map-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献速览与证据图谱技能",
+          "namespace": {
+            "canonicalName": "@baitongai/literature-quick-review-and-evidence-map-skill",
+            "displayName": "baitongai",
+            "handle": "baitongai",
+            "publicSlug": "literature-quick-review-and-evidence-map-skill"
+          },
+          "ownerName": "u_a5c7c801",
+          "publisher": {
+            "name": "百通AI服务平台",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "北京赛柏蓝科技有限公司",
+            "orgId": "org-kfutt8td"
+          },
+          "score": 9055.381866904869,
+          "slug": "literature-quick-review-and-evidence-map-skill",
+          "source": "enterprise",
+          "stars": 5,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795799288,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778169709794,
+          "description": "Conduct AI-led research with autonomous literature review, hypothesis generation, analysis, and synthesis while human provides vision.",
+          "description_zh": "在人类提供愿景的前提下，AI主导进行自主文献综述、假设生成、分析与综合。",
+          "downloads": 734,
+          "homepage": "https://api.skillhub.cn/clawhub_jirboy/vibe-research-cn",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/9bcddb03-161b-42cd-bf2e-cf0159d85bd7.png",
+          "installs": 13,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783030904523,
+          "name": "Vibe Research",
+          "namespace": {
+            "canonicalName": "@clawhub_jirboy/vibe-research-cn",
+            "displayName": "jirboy",
+            "handle": "clawhub_jirboy",
+            "publicSlug": "vibe-research-cn"
+          },
+          "ownerName": "jirboy",
+          "score": 18195.623046002678,
+          "slug": "vibe-research-cn",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795517840,
+          "upstream_owner_login": "jirboy",
+          "upstream_url": "https://clawhub.ai/jirboy/vibe-research-cn",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "business-ops",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "68.00"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1793085888667,
+          "description": "不做文献管理（Zotero/EndNote已覆盖），做课题申报/基金材料框架+实验记录整理+专利检索。 面向研究生、实验室、研发部门，输出三层结构化交付物（决策者摘要+详细分析+落地模板），支持材料不全模式运行，内置置信度标注与人工复核指引，支付宝按量付费。",
+          "description_zh": "不做文献管理（Zotero/EndNote已覆盖），做课题申报/基金材料框架+实验记录整理+专利检索。 面向研究生、实验室、研发部门，输出三层结构化交付物（决策者摘要+详细分析+落地模板），支持材料不全模式运行，内置置信度标注与人工复核指引，支付宝按量付费。",
+          "downloads": 27,
+          "homepage": "https://api.skillhub.cn/user_5c95b579/grant-proposal-literature-review-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "基金申报框架与文献综述-Pro",
+          "namespace": {
+            "canonicalName": "@user_5c95b579/grant-proposal-literature-review-pro",
+            "displayName": "user_5c95b579",
+            "handle": "user_5c95b579",
+            "publicSlug": "grant-proposal-literature-review-pro"
+          },
+          "ownerName": "user_5c95b579",
+          "score": 301.4738722644037,
+          "slug": "grant-proposal-literature-review-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "biz-sales",
+              "name": "销售助手"
+            },
+            {
+              "key": "biz-ecommerce",
+              "name": "电商运营"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793795395342,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1779346978873,
+          "description": "Literature review paper writing assistant — guides you through the full lifecycle: (1) Systematic search using PICO/Boolean/MeSH frameworks across arXiv, Sem...",
+          "description_zh": "Literature review paper writing assistant — guides you through the full lifecycle: (1) Systematic search using PICO/Boolean/MeSH frameworks across arXiv, Sem...",
+          "downloads": 1679,
+          "homepage": "https://api.skillhub.cn/clawhub_sherry-zh0u/literature-review-writing-assistant",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+          "installs": 17,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "📚 智能文献综述生成器",
+          "namespace": {
+            "canonicalName": "@clawhub_sherry-zh0u/literature-review-writing-assistant",
+            "displayName": "sherry-zh0u",
+            "handle": "clawhub_sherry-zh0u",
+            "publicSlug": "literature-review-writing-assistant"
+          },
+          "ownerName": "sherry-zh0u",
+          "score": 31426.97632871818,
+          "slug": "literature-review-writing-assistant",
+          "source": "clawhub",
+          "stars": 12,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793794894420,
+          "upstream_owner_login": "sherry-zh0u",
+          "upstream_url": "https://clawhub.ai/sherry-zh0u/literature-review-writing-assistant",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792944842746,
+          "description": "Literature retrieval and organization skill for academic research. This skill should be used when the user asks to search/find/collect academic papers or literature (文献检索、找论文、文献调研、literature review, paper search), organize or summarize a set of papers, or generate literature notes and BibTeX references. Searches open academic APIs (arXiv, Semantic Scholar, Crossref, PubMed) and produces structured Markdown notes plus a .bib file.",
+          "description_zh": "Literature retrieval and organization skill for academic research. This skill should be used when the user asks to search/find/collect academic papers or literature (文献检索、找论文、文献调研、literature review, paper search), organize or summarize a set of papers, or generate literature notes and BibTeX references. Searches open academic APIs (arXiv, Semantic Scholar, Crossref, PubMed) and produces structured Markdown notes plus a .bib file.",
+          "downloads": 26,
+          "homepage": "https://api.skillhub.cn/user_9ac5b655/a10086-a",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/62f73a9b-1aca-4f8e-921d-6102e258c768.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "寻文",
+          "namespace": {
+            "canonicalName": "@user_9ac5b655/a10086-a",
+            "displayName": "user_9ac5b655",
+            "handle": "user_9ac5b655",
+            "publicSlug": "a10086-a"
+          },
+          "ownerName": "user_9ac5b655",
+          "score": 10290.308173291649,
+          "slug": "a10086-a",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793794311821,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791775040911,
+          "description": "文献观点整理技能。当用户上传一个或多个 PDF 论文附件，并要求\"整理文献观点 / 做文献综述 / 梳理相关研究 / 找相关观点\"时使用。本技能围绕用户给出的研究主题，从论文 PDF 中定位并梳理相关观点，为每条观点附 GB/T 7714—2015 著者-出版年制引文（作者, 年份，第 X 页），最后归纳支持点、局限性与未来研究方向，输出一份结构化 Markdown 文件。",
+          "description_zh": "文献观点整理技能。当用户上传一个或多个 PDF 论文附件，并要求\"整理文献观点 / 做文献综述 / 梳理相关研究 / 找相关观点\"时使用。本技能围绕用户给出的研究主题，从论文 PDF 中定位并梳理相关观点，为每条观点附 GB/T 7714—2015 著者-出版年制引文（作者, 年份，第 X 页），最后归纳支持点、局限性与未来研究方向，输出一份结构化 Markdown 文件。",
+          "downloads": 174,
+          "homepage": "https://api.skillhub.cn/user_cc813c27/literature-review",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/10f9d8ff-5e7f-434f-9992-5e71e1d4e990.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献观点引用助手",
+          "namespace": {
+            "canonicalName": "@user_cc813c27/literature-review",
+            "displayName": "user_cc813c27",
+            "handle": "user_cc813c27",
+            "publicSlug": "literature-review"
+          },
+          "ownerName": "user_cc813c27",
+          "score": 2166.145600714605,
+          "slug": "literature-review",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793717298,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "0.10"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790911055900,
+          "description": "中文：输入目标或资料，输出“文献综述与证据综合”的结构化方案：要点、检查清单与边界提示，交付可复核结果。 按请求内的文本、结构化数据或代码提供云端分析与内容，¥0.10/次。 English: Analyze supplied text, structured data or code and return substantive hosted output. CNY 0.10 per request.",
+          "description_zh": "中文：输入目标或资料，输出“文献综述与证据综合”的结构化方案：要点、检查清单与边界提示，交付可复核结果。 按请求内的文本、结构化数据或代码提供云端分析与内容，¥0.10/次。 English: Analyze supplied text, structured data or code and return substantive hosted output. CNY 0.10 per request.",
+          "downloads": 217,
+          "homepage": "https://api.skillhub.cn/user_e08b9a5b/literature-review",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/738649/0d3799c914314a8c865f7746ec1054a8.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献综述与证据综合 / Literature Review & Evidence Synthesis",
+          "namespace": {
+            "canonicalName": "@user_e08b9a5b/literature-review",
+            "displayName": "user_e08b9a5b",
+            "handle": "user_e08b9a5b",
+            "publicSlug": "literature-review"
+          },
+          "ownerName": "user_e08b9a5b",
+          "score": 22422.956677087986,
+          "slug": "literature-review",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": [
+            "alipay-ai-pay",
+            "checklist",
+            "literature-review",
+            "pay-skill",
+            "skillhub",
+            "styled"
+          ],
+          "updated_at": 1793793717296,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.2.12"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789534891862,
+          "description": "文献综述生成助手。用户上传文献资料（PDF/docx/参考文献列表）或给出研究领域关键词，本 skill 基于 Snyder (2019, Journal of Business Research) 的\"文献综述作为研究方法\"框架，快速生成结构化的文献综述文本（系统综述/半系统综述/整合综述）。专注\"做综述\"本身——从输入材料到产出综述正文，不含科普转化、不含公众号改写。触发词：写文献综述、做文献综述、生成文献综述、根据文献写综述、基于关键词做综述、上传文献做综述、文献综述怎么写、literature review、系统综述、半系统综述、整合综述、PRISMA、RAMESES。",
+          "description_zh": "文献综述生成助手。用户上传文献资料（PDF/docx/参考文献列表）或给出研究领域关键词，本 skill 基于 Snyder (2019, Journal of Business Research) 的\"文献综述作为研究方法\"框架，快速生成结构化的文献综述文本（系统综述/半系统综述/整合综述）。专注\"做综述\"本身——从输入材料到产出综述正文，不含科普转化、不含公众号改写。触发词：写文献综述、做文献综述、生成文献综述、根据文献写综述、基于关键词做综述、上传文献做综述、文献综述怎么写、literature review、系统综述、半系统综述、整合综述、PRISMA、RAMESES。",
+          "downloads": 239,
+          "homepage": "https://api.skillhub.cn/user_7db33334/literature-review",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": null,
+          "name": "literature-review",
+          "namespace": {
+            "canonicalName": "@user_7db33334/literature-review",
+            "displayName": "user_7db33334",
+            "handle": "user_7db33334",
+            "publicSlug": "literature-review"
+          },
+          "ownerName": "user_7db33334",
+          "score": 12891.916033943726,
+          "slug": "literature-review",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793717294,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789360857185,
+          "description": "面向科研与学术写作的文献检索、筛选、综合与规范化引用助手。当用户需要围绕研究问题完成系统性文献梳理与综述撰写时：检索多库文献→按纳入标准筛选→提取与综合观点→生成带规范引用的综述文稿，所生成内容仅供学术参考，不构成正式学术审查意见。",
+          "description_zh": "面向科研与学术写作的文献检索、筛选、综合与规范化引用助手。当用户需要围绕研究问题完成系统性文献梳理与综述撰写时：检索多库文献→按纳入标准筛选→提取与综合观点→生成带规范引用的综述文稿，所生成内容仅供学术参考，不构成正式学术审查意见。",
+          "downloads": 241,
+          "homepage": "https://api.skillhub.cn/zechuan-zhuchuang/literature-review",
+          "iconUrl": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/637132/41621609a20648089cd937c869861d2b.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "paid",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "系统文献综述",
+          "namespace": {
+            "canonicalName": "@zechuan-zhuchuang/literature-review",
+            "displayName": "zechuan-zhuchuang",
+            "handle": "zechuan-zhuchuang",
+            "publicSlug": "literature-review"
+          },
+          "ownerName": "u_74a75eb4",
+          "publisher": {
+            "name": "泽川智创",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "广州市增城区泽川筑创互联网商品销售工作室（个体工商户）",
+            "orgId": "org-r1rxv16h"
+          },
+          "score": 2690.9334524341225,
+          "slug": "literature-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793717292,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1786091439755,
+          "description": "这是一个面向科学研究的文献综述技能，帮助用户围绕研究问题开展系统、可追溯的证据检索、筛选、评估与综合。\n它能够：\n1.将研究问题转化为 PICO/PECO 框架；\n2.设计包含同义词、主题词和布尔逻辑的检索式；\n3.综合检索 PubMed、Europe PMC、Crossref 和 Semantic Scholar 等学术来源；\n4.按标题、摘要及全文信息筛选相关研究；\n5.提取研究设计、样本、干预或暴露因素、主要结果、局限性、资金与利益冲突等关键信息；\n6.区分已证实结论、相关性、潜在机制与假设；\n7.生成带有 DOI、PMID 或原文链接的证据表和文献综述。\n该技能强调证据分级、引用可追溯性和结论的审慎表达，不会编造文献、研究数据或效应量，并会明确说明检索范围、截止日期、研究空白与不确定性。\n天意云简介：\n天意云（dftianyi.com）是专注 AI 云、科研云、生信云领域，集专业、高效、安全于一体的全能科研平台，依托 AI 底座为科研工作赋能，陪伴科研人员科研探索之路。\n平台为国家级科技型企业、广东省创新型企业，获得政府引导基金投资；现已服务 10W + 客户，与 500 + 高校及单位达成合作，完成 5000 + 项目交付，汇聚 100 + 生态成员。\n业务产品覆盖 AI 工具、科研绘图、生信服务器、科学计算服务器、生信流程定制、数据库网站开发、软件开发，同时提供 PubMed 批量下载、科研云盘等多款科研实用工具。",
+          "description_zh": "这是一个面向科学研究的文献综述技能，帮助用户围绕研究问题开展系统、可追溯的证据检索、筛选、评估与综合。\n它能够：\n1.将研究问题转化为 PICO/PECO 框架；\n2.设计包含同义词、主题词和布尔逻辑的检索式；\n3.综合检索 PubMed、Europe PMC、Crossref 和 Semantic Scholar 等学术来源；\n4.按标题、摘要及全文信息筛选相关研究；\n5.提取研究设计、样本、干预或暴露因素、主要结果、局限性、资金与利益冲突等关键信息；\n6.区分已证实结论、相关性、潜在机制与假设；\n7.生成带有 DOI、PMID 或原文链接的证据表和文献综述。\n该技能强调证据分级、引用可追溯性和结论的审慎表达，不会编造文献、研究数据或效应量，并会明确说明检索范围、截止日期、研究空白与不确定性。\n天意云简介：\n天意云（dftianyi.com）是专注 AI 云、科研云、生信云领域，集专业、高效、安全于一体的全能科研平台，依托 AI 底座为科研工作赋能，陪伴科研人员科研探索之路。\n平台为国家级科技型企业、广东省创新型企业，获得政府引导基金投资；现已服务 10W + 客户，与 500 + 高校及单位达成合作，完成 5000 + 项目交付，汇聚 100 + 生态成员。\n业务产品覆盖 AI 工具、科研绘图、生信服务器、科学计算服务器、生信流程定制、数据库网站开发、软件开发，同时提供 PubMed 批量下载、科研云盘等多款科研实用工具。",
+          "downloads": 390,
+          "homepage": "https://api.skillhub.cn/org-ekt13cme/literature-review",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "东方天意literature-review文献综述技能",
+          "namespace": {
+            "canonicalName": "@org-ekt13cme/literature-review",
+            "displayName": "org-ekt13cme",
+            "handle": "org-ekt13cme",
+            "publicSlug": "literature-review"
+          },
+          "ownerName": "u_05cff146",
+          "publisher": {
+            "name": "东方天意-科研skill",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "深圳东方天意科技有限公司",
+            "orgId": "org-ekt13cme"
+          },
+          "score": 4354.622599374721,
+          "slug": "literature-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793793717289,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789453990313,
+          "description": "执行科研领域“文献研究—系统性综述”的本地化工作流，围绕文献、数据、代码、写作、图表、文件产出可追溯结果；不适用于与该任务无关的通用问答。",
+          "description_zh": "执行科研领域“文献研究—系统性综述”的本地化工作流，围绕文献、数据、代码、写作、图表、文件产出可追溯结果；不适用于与该任务无关的通用问答。",
+          "downloads": 137,
+          "homepage": "https://api.skillhub.cn/org-xhtzrlnb/literature-systematic-review",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "literature-systematic-review",
+          "namespace": {
+            "canonicalName": "@org-xhtzrlnb/literature-systematic-review",
+            "displayName": "org-xhtzrlnb",
+            "handle": "org-xhtzrlnb",
+            "publicSlug": "literature-systematic-review"
+          },
+          "ownerName": "u_5fabf873",
+          "publisher": {
+            "name": "成都市无限集数科技有限公司",
+            "logoUrl": null,
+            "verified": true,
+            "certifiedName": "成都市无限集数科技有限公司",
+            "orgId": "org-xhtzrlnb"
+          },
+          "score": 1529.70075926753,
+          "slug": "literature-systematic-review",
+          "source": "enterprise",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793792393627,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1780579953942,
+          "description": "Search ArXiv papers via command line with structured results in Markdown format. Use when user needs to: (1) Find latest research papers on a topic, (2) Search for papers by keywords, authors, or categories, (3) Get PDF links for academic reading, (4) Browse literature for literature review or research exploration. Supports advanced ArXiv query syntax (cat:, au:, ti:, ab:) and result export.",
+          "description_zh": "Search ArXiv papers via command line with structured results in Markdown format. Use when user needs to: (1) Find latest research papers on a topic, (2) Search for papers by keywords, authors, or categories, (3) Get PDF links for academic reading, (4) Browse literature for literature review or research exploration. Supports advanced ArXiv query syntax (cat:, au:, ti:, ab:) and result export.",
+          "downloads": 358,
+          "homepage": "https://api.skillhub.cn/user_a0a312d1/arxiv-searcher",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "arxiv-searcher",
+          "namespace": {
+            "canonicalName": "@user_a0a312d1/arxiv-searcher",
+            "displayName": "user_a0a312d1",
+            "handle": "user_a0a312d1",
+            "publicSlug": "arxiv-searcher"
+          },
+          "ownerName": "user_a0a312d1",
+          "score": 13997.32023224654,
+          "slug": "arxiv-searcher",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793791489409,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792056083850,
+          "description": "对一个领域/主题做全面、不遗漏的文献调研，输出去重后带开源标注和中文概括的分类清单 markdown。适用于\"调研/综述/梳理某方向论文\"\"找某领域有哪些工作\"\"做 literature review\"等请求。核心方法论：多数据源交叉 + 关键词广撒网 + 会议/期刊覆盖 + 双向引用雪球 + 综述入口 + 开源逐条核对 + 并行分治 + 全局去重。",
+          "description_zh": "对一个领域/主题做全面、不遗漏的文献调研，输出去重后带开源标注和中文概括的分类清单 markdown。适用于\"调研/综述/梳理某方向论文\"\"找某领域有哪些工作\"\"做 literature review\"等请求。核心方法论：多数据源交叉 + 关键词广撒网 + 会议/期刊覆盖 + 双向引用雪球 + 综述入口 + 开源逐条核对 + 并行分治 + 全局去重。",
+          "downloads": 31,
+          "homepage": "https://api.skillhub.cn/user_511c2e11/literature-survey",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "论文全面调研整理",
+          "namespace": {
+            "canonicalName": "@user_511c2e11/literature-survey",
+            "displayName": "user_511c2e11",
+            "handle": "user_511c2e11",
+            "publicSlug": "literature-survey"
+          },
+          "ownerName": "user_511c2e11",
+          "score": 10346.136668155426,
+          "slug": "literature-survey",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            },
+            {
+              "key": "knowledge-summary",
+              "name": "摘要总结"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793790891373,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "79.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1792739037746,
+          "description": "英文文献综述自动生成专业版。English Literature Review Generator Pro。当用户说\"写文献综述\"、\"生成英文文献综述\"、\"literature review\"、\"研究背景梳理\"、\"Research Gap分析\"、\"开题报告文献部分\"时启用。本Skill专门为英文论文写作提供专业级文献综述自动生成服务，对标Research Rabbit/Consensus等国际学术工具。根据论文主题，自动梳理研究脉络、总结现有研究贡献与不足、指出研究空白，覆盖经典文献+最新研究（近5年顶刊），支持APA/MLA/Chicago等规范参考文献格式。支持中英文双语交互。",
+          "description_zh": "英文文献综述自动生成专业版。English Literature Review Generator Pro。当用户说\"写文献综述\"、\"生成英文文献综述\"、\"literature review\"、\"研究背景梳理\"、\"Research Gap分析\"、\"开题报告文献部分\"时启用。本Skill专门为英文论文写作提供专业级文献综述自动生成服务，对标Research Rabbit/Consensus等国际学术工具。根据论文主题，自动梳理研究脉络、总结现有研究贡献与不足、指出研究空白，覆盖经典文献+最新研究（近5年顶刊），支持APA/MLA/Chicago等规范参考文献格式。支持中英文双语交互。",
+          "downloads": 34,
+          "homepage": "https://api.skillhub.cn/user_a75f2ccf/english-literature-review-pro",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "英文文献综述生成专业版",
+          "namespace": {
+            "canonicalName": "@user_a75f2ccf/english-literature-review-pro",
+            "displayName": "user_a75f2ccf",
+            "handle": "user_a75f2ccf",
+            "publicSlug": "english-literature-review-pro"
+          },
+          "ownerName": "user_a75f2ccf",
+          "score": 10379.633765073693,
+          "slug": "english-literature-review-pro",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [],
+          "tags": null,
+          "updated_at": 1793790576476,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "channelPricing": {
+            "currency": "CNY",
+            "payChannel": "alipay",
+            "price": "14.90"
+          },
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1791684530707,
+          "description": "论文文献综述降重改写。当用户提到\"文献综述怎么写\"\"论文降重\"\"查重率高\"\"综述改写\"\"毕业论文综述\"等学术问题时启用。用户粘贴综述段落或主题，付费14.9元后输出：改写后降重文本+查重率预估+引用规范建议+选题方向推荐。适合毕业论文被查重卡住的学生。",
+          "description_zh": "论文文献综述降重改写。当用户提到\"文献综述怎么写\"\"论文降重\"\"查重率高\"\"综述改写\"\"毕业论文综述\"等学术问题时启用。用户粘贴综述段落或主题，付费14.9元后输出：改写后降重文本+查重率预估+引用规范建议+选题方向推荐。适合毕业论文被查重卡住的学生。",
+          "downloads": 34,
+          "homepage": "https://api.skillhub.cn/user_a75f2ccf/literature-review-rewrite",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "pricing_type": "alipay",
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "论文文献综述降重改写",
+          "namespace": {
+            "canonicalName": "@user_a75f2ccf/literature-review-rewrite",
+            "displayName": "user_a75f2ccf",
+            "handle": "user_a75f2ccf",
+            "publicSlug": "literature-review-rewrite"
+          },
+          "ownerName": "user_a75f2ccf",
+          "score": 379.6337650736936,
+          "slug": "literature-review-rewrite",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793790092959,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776859436650,
+          "description": "Generates complete reference-grounded single-drug adverse-effect network-pharmacology research designs from a user-provided drug, adverse event, and desired evidence depth. Always use this skill when a user wants to design, plan, or upgrade a conventional network-pharmacology study centered on one fixed drug and one fixed adverse-effect endpoint, using drug-target prediction, adverse-event target collection, overlap analysis, PPI hub prioritization, enrichment interpretation, molecular docking, and optional orthogonal transcriptomic or literature validation. Covers five study patterns (canonical hub-first, cardiotoxicity or electrophysiology-oriented, immune-inflammatory adverse effect, organ-toxicity pathway context, translational validation) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with a recommended primary plan, dependency/evidence map, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, verified-reference pack, and self-critical risk review.",
+          "description_zh": "Generates complete reference-grounded single-drug adverse-effect network-pharmacology research designs from a user-provided drug, adverse event, and desired evidence depth. Always use this skill when a user wants to design, plan, or upgrade a conventional network-pharmacology study centered on one fixed drug and one fixed adverse-effect endpoint, using drug-target prediction, adverse-event target collection, overlap analysis, PPI hub prioritization, enrichment interpretation, molecular docking, and optional orthogonal transcriptomic or literature validation. Covers five study patterns (canonical hub-first, cardiotoxicity or electrophysiology-oriented, immune-inflammatory adverse effect, organ-toxicity pathway context, translational validation) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with a recommended primary plan, dependency/evidence map, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, verified-reference pack, and self-critical risk review.",
+          "downloads": 598,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/single-drug-adverse-effect-hub-first-network-pharmacology",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Single Drug Adverse Effect Hub First Network Pharmacology",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/single-drug-adverse-effect-hub-first-network-pharmacology",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "single-drug-adverse-effect-hub-first-network-pharmacology"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 6677.087985707905,
+          "slug": "single-drug-adverse-effect-hub-first-network-pharmacology",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793789994829,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "claimed",
+          "claimable": false,
+          "claimed_user_handle": "user_fdb96f95",
+          "created_at": 1783776229466,
+          "description": "Conducts comprehensive academic literature reviews with deep research, systematic analysis, structured synthesis, and scholarly writing following rigorous st...",
+          "description_zh": "进行深入的学术文献综述，包括深度研究、系统分析、结构化综合以及遵循严谨标准的学术写作。",
+          "downloads": 653,
+          "homepage": "https://api.skillhub.cn/user_fdb96f95/academic-literature-review",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": 1783776229710,
+          "name": "Academic Literature Review",
+          "namespace": {
+            "canonicalName": "@user_fdb96f95/academic-literature-review",
+            "displayName": "user_fdb96f95",
+            "handle": "user_fdb96f95",
+            "publicSlug": "academic-literature-review"
+          },
+          "ownerName": "yun520-1",
+          "score": 27291.201429209465,
+          "slug": "academic-literature-review",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793789716793,
+          "upstream_owner_login": "yun520-1",
+          "upstream_url": "https://clawhub.ai/yun520-1/academic-literature-review",
+          "verified": true,
+          "version": "1.0.0"
+        },
+        {
+          "category": "education",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1789569381041,
+          "description": "面向学术论文全流程的编排层技能，把人机协作（HAC）与反幻觉质量闸门固化进流水线：按 S0–S8 九阶段推进选题、检索、综述合成、大纲、分章起草、图表、修订、模拟评审与合规，强制通过引用闸门与声明-证据闸门后交付，并把底层能力路由到已有专项技能。This skill should be used when 用户要求「写论文、改论文、修订初稿、文献综述、投稿准备、rebuttal 回复、审稿意见答复、引用核验、AI 使用声明、论文质量审计、论文写作流程编排」等任务，尤其是需要「可追溯引用 + 作者保留决定权」的场景。",
+          "description_zh": "论文写作的编排层技能。不重复实现检索与排版，而是把 S0–S8 九阶段流水线、四道质量闸门（引用闸门 / 声明-证据闸门 / 标准-风格闸门 / 合规闸门）和反模式清单固化下来，把文献检索、引用格式化、成稿、润色、去 AI 味、期刊排版等环节路由到已有专项技能。核心理念：AI 是副驾驶，不是机长——修订必须输出 diff 交作者裁决，禁止静默覆盖。\nAn orchestration-layer skill for the full academic paper lifecycle. It encodes human-AI collaboration and anti-hallucination gates into a nine-stage pipeline (S0-S8) covering topic scoping, literature retrieval, review synthesis, outlining, drafting, figures, revision, simulated review and compliance, and routes concrete work to existing specialist skills. Core principle — AI is your copilot, not the pilot. Every revision returns a diff for the author to accept or reject; nothing is silently overwritten.",
+          "downloads": 143,
+          "homepage": "https://api.skillhub.cn/user_42cc5dca/paper-copilot",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a78375f1-773e-4817-b4f3-0557b6afd777.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "论文协作引擎",
+          "namespace": {
+            "canonicalName": "@user_42cc5dca/paper-copilot",
+            "displayName": "user_42cc5dca",
+            "handle": "user_42cc5dca",
+            "publicSlug": "paper-copilot"
+          },
+          "ownerName": "user_42cc5dca",
+          "score": 1596.6949531040643,
+          "slug": "paper-copilot",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "edu-tutoring",
+              "name": "学习辅导"
+            },
+            {
+              "key": "edu-question-gen",
+              "name": "题目生成"
+            },
+            {
+              "key": "edu-teaching-aid",
+              "name": "教学辅助"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793786984764,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.1"
+        },
+        {
+          "category": "content-creation",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1777641493754,
+          "description": "Academic review writer and formatting assistant for Chinese academic papers. Use this skill when users need to format, check, and refine academic literature...",
+          "description_zh": "学术综述撰写与格式排版助手。适用于中文学术论文的格式排版、文献审核与润色。",
+          "downloads": 1174,
+          "homepage": "https://api.skillhub.cn/clawhub_xf280230439-netizen/work-work",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e089b3bb-5a99-41bc-8881-40980028b748.png",
+          "installs": 27,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "work work",
+          "namespace": {
+            "canonicalName": "@clawhub_xf280230439-netizen/work-work",
+            "displayName": "xf280230439-netizen",
+            "handle": "clawhub_xf280230439-netizen",
+            "publicSlug": "work-work"
+          },
+          "ownerName": "xf280230439-netizen",
+          "score": 13331.8445734703,
+          "slug": "work-work",
+          "source": "clawhub",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "content-article",
+              "name": "文章写作"
+            },
+            {
+              "key": "content-rewrite",
+              "name": "内容改写"
+            }
+          ],
+          "tags": [
+            "research"
+          ],
+          "updated_at": 1793786982085,
+          "upstream_owner_login": "xf280230439-netizen",
+          "upstream_url": "https://clawhub.ai/xf280230439-netizen/work-work",
+          "verified": false,
+          "version": "3.3.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1779345556384,
+          "description": "药企医学事务管理研发文献分析。参考 Literature Review skill 的 evidence synthesis 部分，构建文献分析能力。",
+          "description_zh": "药企医学事务管理研发文献分析，参考文献综述技能的证据综合部分，构建文献分析能力。",
+          "downloads": 778,
+          "homepage": "https://api.skillhub.cn/clawhub_unisound-llm/unisound-literature-analysis",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a4e49550-e527-4406-b761-c4f2e607b757.png",
+          "installs": 13,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "true"
+          },
+          "last_synced_at": 1784234315057,
+          "name": "unisound-literature-analysis",
+          "namespace": {
+            "canonicalName": "@clawhub_unisound-llm/unisound-literature-analysis",
+            "displayName": "unisound-llm",
+            "handle": "clawhub_unisound-llm",
+            "publicSlug": "unisound-literature-analysis"
+          },
+          "ownerName": "unisound-llm",
+          "score": 18686.91380080393,
+          "slug": "unisound-literature-analysis",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793786980958,
+          "upstream_owner_login": "unisound-llm",
+          "upstream_url": "https://clawhub.ai/unisound-llm/unisound-literature-analysis",
+          "verified": false,
+          "version": "1.0.2"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776859507501,
+          "description": "Generates complete reference-grounded single-drug adverse-effect network-pharmacology research designs from a user-provided drug, adverse event, and desired evidence depth. Always use this skill when a user wants to design, plan, or upgrade a conventional network-pharmacology study centered on one fixed drug and one fixed adverse-effect endpoint, using drug-target prediction, adverse-event target collection, overlap analysis, PPI hub prioritization, enrichment interpretation, molecular docking, and optional orthogonal transcriptomic or literature validation. Covers five study patterns (canonical hub-first, cardiotoxicity or electrophysiology-oriented, immune-inflammatory adverse effect, organ-toxicity pathway context, translational validation) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with a recommended primary plan, dependency/evidence map, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, verified-reference pack, and self-critical risk review.",
+          "description_zh": "Generates complete reference-grounded single-drug adverse-effect network-pharmacology research designs from a user-provided drug, adverse event, and desired evidence depth. Always use this skill when a user wants to design, plan, or upgrade a conventional network-pharmacology study centered on one fixed drug and one fixed adverse-effect endpoint, using drug-target prediction, adverse-event target collection, overlap analysis, PPI hub prioritization, enrichment interpretation, molecular docking, and optional orthogonal transcriptomic or literature validation. Covers five study patterns (canonical hub-first, cardiotoxicity or electrophysiology-oriented, immune-inflammatory adverse effect, organ-toxicity pathway context, translational validation) and always outputs four workload configs (Lite / Standard / Advanced / Publication+) with a recommended primary plan, dependency/evidence map, step-by-step workflow, figure plan, validation strategy, minimal executable version, publication upgrade path, verified-reference pack, and self-critical risk review.",
+          "downloads": 632,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/single-drug-adverse-effect-pathway-anchored-network-pharmacology",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Single Drug Adverse Effect Pathway Anchored Network Pharmacology",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/single-drug-adverse-effect-pathway-anchored-network-pharmacology",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "single-drug-adverse-effect-pathway-anchored-network-pharmacology"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 7056.7217507815985,
+          "slug": "single-drug-adverse-effect-pathway-anchored-network-pharmacology",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-medical",
+              "name": "医疗健康"
+            },
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793786980454,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "knowledge-management",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1776856190207,
+          "description": "Collects candidate biomedical literature across multiple databases, adapts search logic by database, preserves source metadata, and organizes results into a structured, screening-ready candidate pool. Always use this skill when a user wants cross-database literature collection, search strategy construction, candidate paper aggregation, or first-pass evidence organization before deduplication, screening, layered reading, or review planning. Requires real and verifiable literature records only. Every formal literature item must include a real link and DOI when available; never fabricate citations, titles, authors, years, journals, abstracts, PMIDs, or DOIs. If a DOI is unavailable or cannot be verified, state that explicitly rather than inventing one.",
+          "description_zh": "Collects candidate biomedical literature across multiple databases, adapts search logic by database, preserves source metadata, and organizes results into a structured, screening-ready candidate pool. Always use this skill when a user wants cross-database literature collection, search strategy construction, candidate paper aggregation, or first-pass evidence organization before deduplication, screening, layered reading, or review planning. Requires real and verifiable literature records only. Every formal literature item must include a real link and DOI when available; never fabricate citations, titles, authors, years, journals, abstracts, PMIDs, or DOIs. If a DOI is unavailable or cannot be verified, state that explicitly rather than inventing one.",
+          "downloads": 464,
+          "homepage": "https://api.skillhub.cn/user_c7479c7a/multi-database-literature-collector",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 1,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Multi Database Literature Collector",
+          "namespace": {
+            "canonicalName": "@user_c7479c7a/multi-database-literature-collector",
+            "displayName": "user_c7479c7a",
+            "handle": "user_c7479c7a",
+            "publicSlug": "multi-database-literature-collector"
+          },
+          "ownerName": "user_c7479c7a",
+          "score": 5180.884323358642,
+          "slug": "multi-database-literature-collector",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "knowledge-organize",
+              "name": "资料整理"
+            },
+            {
+              "key": "knowledge-retrieval",
+              "name": "信息检索"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793786979986,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": true,
+          "claimed_user_handle": null,
+          "created_at": 1778151550367,
+          "description": "Deploy a scientific research team with 4 agents. Use this skill when: 1. User wants to set up a collaborative research pipeline with literature review, hypot...",
+          "description_zh": "部署一个包含4名代理的科研团队。适用场景：1. 用户希望搭建协作研究流水线，包括文献综述、假设构建等。",
+          "downloads": 1098,
+          "homepage": "https://api.skillhub.cn/clawhub_teoslayer/pilot-scientific-research-team-setup",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 16,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "Pilot Scientific Research Team Setup",
+          "namespace": {
+            "canonicalName": "@clawhub_teoslayer/pilot-scientific-research-team-setup",
+            "displayName": "teoslayer",
+            "handle": "clawhub_teoslayer",
+            "publicSlug": "pilot-scientific-research-team-setup"
+          },
+          "ownerName": "teoslayer",
+          "score": 22259.937472085752,
+          "slug": "pilot-scientific-research-team-setup",
+          "source": "clawhub",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "agent-multi-agent",
+              "name": "多 Agent 协作"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793786977806,
+          "upstream_owner_login": "teoslayer",
+          "upstream_url": "https://clawhub.ai/teoslayer/pilot-scientific-research-team-setup",
+          "verified": false,
+          "version": "1.0.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784823890507,
+          "description": "Catalysis literature search skill. Given a user-provided catalyst topic, reaction type, or material system, retrieve and organize relevant catalysis research papers from the open web (ScienceDirect, arXiv, OpenAlex, Google Scholar, etc.) and output structured literature-review information (literature matrix, supporting conclusions, and validation suggestions). Can collaborate with catalyst-design — its structured output is consumed directly as catalyst-design's input.",
+          "description_zh": "Catalysis literature search skill. Retrieves and organizes relevant catalysis papers from the open web (ScienceDirect/arXiv/OpenAlex/Google Scholar) into a structured literature matrix (title/authors/journal/year/DOI/reaction/catalyst system/key metrics/OA status/abstract highlights) + supporting conclusions + validation suggestions. Prioritizes high-IF, highly cited, recent (5–10y) literature; cites in GB/T 7714. Requires WebSearch + WebFetch.",
+          "downloads": 410,
+          "homepage": "https://api.skillhub.cn/user_dbddf65b/catalyst-search-skill",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "catalyst-search-skill",
+          "namespace": {
+            "canonicalName": "@user_dbddf65b/catalyst-search-skill",
+            "displayName": "user_dbddf65b",
+            "handle": "user_dbddf65b",
+            "publicSlug": "catalyst-search-skill"
+          },
+          "ownerName": "user_dbddf65b",
+          "score": 4801.250558284949,
+          "slug": "catalyst-search-skill",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793786976598,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.5"
+        },
+        {
+          "category": "ai-agent",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1784980744640,
+          "description": "Structure, execute, and verify AI-assisted work with proportional task classification, clarification gates, evidence standards, file preservation, privacy controls, versioning, language routing, and acceptance criteria. Use for research, literature review, experimental design, data analysis, formal documents, multi-file changes, project planning, high-impact decisions, or requests where missing information, external actions, or unverified completion could materially affect the result. Also use when users ask to establish, initialize, audit, check, or improve an AI collaboration workflow or project rules; bundled local commands can install project rules, create task briefs, and check structural completeness.",
+          "description_zh": "一套面向复杂与高影响任务的 AI 协作工作流。分别评定 C1-C4 复杂度与 I1-I4 重要度，独立\n  判断沟通语言和交付物语言，并提供信息澄清、证据管理、隐私保护、文件版本控制和交付验收\n  机制。支持中文或英文规则；仅在用户明确要求时生成双语交付物，检索、分析、计算和验收始\n  终只执行一次。适用于研究、数据分析、正式文档、多文件修改、项目规划和重要决策",
+          "downloads": 369,
+          "homepage": "https://api.skillhub.cn/user_15cbe77d/zn-ai-collaboration-workflow",
+          "iconUrl": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/a00e31c7-8d6a-4e65-84fc-16a177f95674.png",
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "AI 协作工作流",
+          "namespace": {
+            "canonicalName": "@user_15cbe77d/zn-ai-collaboration-workflow",
+            "displayName": "user_15cbe77d",
+            "handle": "user_15cbe77d",
+            "publicSlug": "zn-ai-collaboration-workflow"
+          },
+          "ownerName": "user_15cbe77d",
+          "score": 14343.456900401965,
+          "slug": "zn-ai-collaboration-workflow",
+          "source": "community",
+          "stars": 1,
+          "subCategories": [
+            {
+              "key": "agent-task-automation",
+              "name": "任务自动化"
+            },
+            {
+              "key": "agent-workflow",
+              "name": "工作流编排"
+            },
+            {
+              "key": "agent-context",
+              "name": "上下文管理"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793785001792,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.3.0"
+        },
+        {
+          "category": "professional",
+          "claim_state": "unclaimed",
+          "claimable": false,
+          "claimed_user_handle": null,
+          "created_at": 1790666748957,
+          "description": "搭建文献综述完整框架，梳理国内外研究现状、提炼研究不足、预判研究趋势；当你需要撰写文献综述、整理研究现状、分析研究空白或规划论文框架时使用，按次 ¥1.00，未付款返回402，同单取货不重复扣费",
+          "description_zh": "搭建文献综述完整框架，梳理国内外研究现状、提炼研究不足、预判研究趋势；当你需要撰写文献综述、整理研究现状、分析研究空白或规划论文框架时使用；按次¥1.00、支付宝AI按量付费，未付款返回HTTP 402账单，付款后凭Payment-Proof回查取货，同单重复取货不重复扣费。",
+          "downloads": 58,
+          "homepage": "https://api.skillhub.cn/user_e0831be9/literature-review-writer-pay-yuanyu",
+          "iconUrl": null,
+          "installs": 0,
+          "isServiceized": false,
+          "labels": {
+            "requires_api_key": "false"
+          },
+          "last_synced_at": null,
+          "name": "文献综述智能写作助手·按次付费",
+          "namespace": {
+            "canonicalName": "@user_e0831be9/literature-review-writer-pay-yuanyu",
+            "displayName": "user_e0831be9",
+            "handle": "user_e0831be9",
+            "publicSlug": "literature-review-writer-pay-yuanyu"
+          },
+          "ownerName": "user_e0831be9",
+          "score": 647.6105404198303,
+          "slug": "literature-review-writer-pay-yuanyu",
+          "source": "community",
+          "stars": 0,
+          "subCategories": [
+            {
+              "key": "pro-research",
+              "name": "科研学术"
+            }
+          ],
+          "tags": null,
+          "updated_at": 1793783379368,
+          "upstream_owner_login": null,
+          "upstream_url": null,
+          "verified": false,
+          "version": "1.0.0"
+        }
+      ],
+      "total": 128
+    },
+    "message": "success"
+  },
+  "pagination_scope": "Public keyword matches; source relevance and SKILL.md existence unverified"
+}
