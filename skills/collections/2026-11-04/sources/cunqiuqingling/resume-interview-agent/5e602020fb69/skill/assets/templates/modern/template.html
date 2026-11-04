@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{profile.name}} — Resume</title>
+  <style>
+    /* ── A4 page definition ── */
+    @page { size: A4; margin: 0; }
+
+    :root {
+      --primary: {{colors.primary}};
+      --accent: {{colors.accent}};
+      --background: {{colors.background}};
+      --panel: {{colors.panel}};
+      {{^colors.panel}}--panel: color-mix(in srgb, var(--primary) 6%, #ffffff);{{/colors.panel}}
+      --text: #1a1a2e;
+      --muted: #5b6478;
+      --line: #e2e8f0;
+
+      /* Dynamic font sizing — set by AI based on right-column section count:
+         2-3 sections → 14px body, 28px h1, 16px h3, 14px li, 11px .left-h2
+         4 sections   → 13px body, 27px h1, 15px h3, 13px li, 10.5px .left-h2
+         5 sections   → 12px body, 26px h1, 14px h3, 12px li, 10px .left-h2
+         6+ sections  → 11px body, 25px h1, 13px h3, 11px li, 9.5px .left-h2 */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+                   system-ui, -apple-system, sans-serif;
+      font-size: {{fontBody}};
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 3mm;
+    }
+
+    /* ── A4 Card ── */
+    .page {
+      width: 204mm;
+      min-height: 291mm;
+      background: #fff;
+      display: grid;
+      grid-template-columns: 28% 72%;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    /* ===== LEFT COLUMN ===== */
+    .left {
+      background: var(--panel);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      border-right: 1px solid var(--line);
+    }
+
+    .photo-box {
+      width: 80px; height: 100px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      background: #f0f2f5;
+    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-box.empty { display: none; }
+
+    .name-block { text-align: center; }
+    .name-block h1 {
+      font-size: {{fontH1}};
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+    .name-block .headline {
+      font-size: {{fontHeadline}};
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .left h2 {
+      font-size: {{fontLeftH2}};
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid var(--accent);
+      width: 100%;
+      text-align: center;
+    }
+
+    .left .block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .left .contact-line { font-size: {{fontLeftBody}}; color: #555; line-height: 1.7; text-align: center; }
+    .left .edu-line { font-size: {{fontLeftBody}}; color: #444; line-height: 1.6; text-align: center; }
+    .left .edu-line .school { font-weight: 700; color: #333; }
+    .left .edu-line .date { font-style: italic; color: #999; font-size: calc({{fontLeftBody}} - 1px); }
+
+    .left .skill-tags {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    }
+    .left .skill-tags span {
+      font-size: calc({{fontLeftBody}} - 1px);
+      padding: 2px 7px;
+      background: #fff;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      color: #444;
+      white-space: nowrap;
+    }
+
+    .left .lang-line { font-size: {{fontLeftBody}}; color: #555; line-height: 1.7; text-align: center; }
+
+    /* ===== RIGHT COLUMN ===== */
+    .right {
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 16px;
+    }
+    .density-standard .right { justify-content: flex-start; gap: 14px; }
+    .density-dense .right { gap: 8px; }
+
+    .right .section-title {
+      font-size: {{fontH3}};
+      font-weight: 700;
+      color: var(--primary);
+      padding-left: 8px;
+      border-left: 3px solid var(--accent);
+      margin-bottom: 7px;
+      letter-spacing: 0;
+    }
+
+    .right .item { margin-bottom: 10px; }
+    .right .item:last-child { margin-bottom: 0; }
+
+    .right .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .right .item-header .ih {
+      font-size: calc({{fontH3}} - 1px);
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+    .right .item-header .ih-date {
+      font-size: calc({{fontLi}} - 2px);
+      font-style: italic;
+      color: #999;
+    }
+    .right .item-sub {
+      font-size: calc({{fontLi}} - 1px);
+      color: #666;
+      margin-bottom: 3px;
+    }
+
+    /* ── Disc bullets via ::before ── */
+    .right ul { list-style: none; padding: 0; }
+    .right ul li {
+      position: relative;
+      padding-left: 13px;
+      margin-bottom: 3px;
+      font-size: {{fontLi}};
+      color: #444;
+      line-height: 1.5;
+    }
+    .right ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .right ul li:last-child { margin-bottom: 0; }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { box-shadow: none; }
+    }
+  </style>
+</head>
+<body class="density-{{contentDensity}}">
+<div class="page">
+
+  <aside class="left">
+
+    <div class="photo-box{{^profile.photo}} empty{{/profile.photo}}">
+      {{#profile.photo}}<img src="{{profile.photo}}" alt="Photo">{{/profile.photo}}
+    </div>
+
+    <div class="name-block">
+      <h1>{{profile.name}}</h1>
+      {{#profile.headline}}<div class="headline">{{profile.headline}}</div>{{/profile.headline}}
+    </div>
+
+    <div class="block">
+      <h2>{{labels.contact}}</h2>
+      <div class="contact-line">{{{contact_line}}}</div>
+    </div>
+
+    <div class="block">
+      <h2>{{labels.education}}</h2>
+      <div class="edu-line">{{{education_summary}}}</div>
+    </div>
+
+    <div class="block">
+      <h2>{{labels.skills}}</h2>
+      <div class="skill-tags">{{{skills_tags}}}</div>
+    </div>
+
+    <div class="block">
+      <h2>{{labels.languages_certs}}</h2>
+      <div class="lang-line">{{{languages_certs}}}</div>
+    </div>
+
+  </aside>
+
+  <main class="right">
+    {{{sections}}}
+  </main>
+
+</div>
+</body>
+</html>

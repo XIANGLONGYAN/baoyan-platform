@@ -1,0 +1,138 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/debugging/skills/analyze-profile/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/debugging/skills/analyze-profile/SKILL.md",
+  "source_path": "plugins/debugging/skills/analyze-profile/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:14:27.661037+00:00",
+  "source_git_blob_sha": "872ae01bc8d0c72c9098d6a99d1c2f362094ea6f",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "analyze-profile",
+  "description": "Find the cause in a captured CPU profile, heap snapshot or performance trace and report it at file:line, with no fix. It turns a Chrome trace, V8 .cpuprofile or .heapsnapshot into SQLite and narrows it to the hot path or the reference keeping memory alive. Use when: 'read this heap snapshot', 'what does this cpuprofile show', 'analyze this trace', 'what is holding this memory', or a profile, trace or snapshot is in hand with no reproduction. Skip when: the failure reproduces and needs a loop, a fix and a regression test (`/debugging:debug`), or no artifact exists yet and one must be recorded (`/app-control:drive capture`).",
+  "sha256": "b22b79aa76d2a3c7e1302c522fcf4fcf080e49a0b6b5a74c65531792e09d8915",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/debugging/skills/analyze-profile/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/evals/evals.json",
+      "sha256": "8591f6d2acd2751063a79e7bbea32b37fadd92c0d4768221836fab0b35e8071c",
+      "source_git_blob_sha": "f5e1c6bead9cc2846068083a57a0dd44d544ff05",
+      "source_git_mode": "100644",
+      "bytes": 4302
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/evals/fixtures/inventory-sync.pyspy-dump.txt",
+      "sha256": "da8a6288a96f3bae48f9a2ff10e709d910070743ae4036514043b8e63573f24d",
+      "source_git_blob_sha": "a50ee3a2351f667d148a62a2a361acbd26f40bb2",
+      "source_git_mode": "100644",
+      "bytes": 788
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/evals/fixtures/inventory/sync.py.txt",
+      "sha256": "4cb5cc95b4ec8ef49e87fae875f5792ff4c7642b67b8c2a267343387a5324999",
+      "source_git_blob_sha": "27773dcb0ff1545235474e10eaf258c170cdcfb6",
+      "source_git_mode": "100644",
+      "bytes": 969
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/reference/formats/chrome-trace.md",
+      "sha256": "ada0dc98bde5e8ff03a34c73873716fd0368220605b4abdf5e6fef004c637fb3",
+      "source_git_blob_sha": "f7be88526c13063338a056d272f4165fc903bc58",
+      "source_git_mode": "100644",
+      "bytes": 2943
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/reference/formats/cpuprofile.md",
+      "sha256": "f0d41d9074eff1bf2ae644075e43006c8dd3601ef859ec4d0416f256bf1bc606",
+      "source_git_blob_sha": "fb896d1d588850e28ecb72855fe7808ea90b2468",
+      "source_git_mode": "100644",
+      "bytes": 2863
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/reference/formats/heapsnapshot.md",
+      "sha256": "66ade293e6bc2cbbe14f8de3383de1b35d9348780e006c53b762a587e5b7bc1f",
+      "source_git_blob_sha": "7c439b1f4a59d542c2e5128838d156ac9b984e79",
+      "source_git_mode": "100644",
+      "bytes": 3792
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/reference/formats/other-formats.md",
+      "sha256": "0166014a5815850614fe91ac06aa95990a463b416daba4b8f1c01240813bee99",
+      "source_git_blob_sha": "c806aa452e66ab7cb709d018310198c6d6a3e9fb",
+      "source_git_mode": "100644",
+      "bytes": 3158
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/reference/formats/thread-dump.md",
+      "sha256": "5c9beb38a665a4bb168181a9e7ec213cb95fb3134410ea5e2a47cafceded7f1b",
+      "source_git_blob_sha": "4686c6d20790911e6c0f13a96e5bffc5d572b9ff",
+      "source_git_mode": "100644",
+      "bytes": 2555
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/scripts/fixtures/checkout.cpuprofile",
+      "sha256": "cbd680b5058c88f2f583529f56ab686a3ead7ebdec00717ce3f688352a370f88",
+      "source_git_blob_sha": "b75987acd2c0467b6e8b3d380c230ae9d7db9826",
+      "source_git_mode": "100644",
+      "bytes": 1342
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/scripts/fixtures/render.trace.json",
+      "sha256": "4b2cdc33de5576cd695d550226335d15adf082e9edc8f97a69721447ab155c05",
+      "source_git_blob_sha": "d81a596b7f43fc25fad5579d48d356a314e55541",
+      "source_git_mode": "100644",
+      "bytes": 1824
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/scripts/fixtures/session-cache.heapsnapshot",
+      "sha256": "c3aa1abc58b54d6e64b5425c03c80da5bdc3deb05f2da803e4d6192b9df75565",
+      "source_git_blob_sha": "2d0069f2214e920d6ca74a0b89d291cea7b65056",
+      "source_git_mode": "100644",
+      "bytes": 1026
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/scripts/query_profile.py",
+      "sha256": "62a826c5b960b02037bf9215608bdc9c60061575a4d4aa9d88778e961c603451",
+      "source_git_blob_sha": "3950d609739b074cf875c5de28245e76ca221e47",
+      "source_git_mode": "100755",
+      "bytes": 8781
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/scripts/test_query_profile.py",
+      "sha256": "bf1edddbce5951dd9b370f7f77b6a7009fb379f08c49ef87fb2bb159c47e3b5a",
+      "source_git_blob_sha": "7accc4a73de30b1b3f1676e92e898d0bde45f457",
+      "source_git_mode": "100644",
+      "bytes": 13060
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/scripts/test_trace_to_sqlite.py",
+      "sha256": "e638b614fa223af9d6ef20b7b30bbaffea4a0361bee94fc8edd004a2e5646929",
+      "source_git_blob_sha": "7eb67122542551ea05c12ce3e75acf0f4aad90c1",
+      "source_git_mode": "100644",
+      "bytes": 24531
+    },
+    {
+      "source_path": "plugins/debugging/skills/analyze-profile/scripts/trace_to_sqlite.py",
+      "sha256": "2018d8def5e098d674dbbd8b971d96b0015c31aaece10db32acfe7c5cd866567",
+      "source_git_blob_sha": "4a4913e00d2bb40ac9fd8ee8c1212f69204b8a4a",
+      "source_git_mode": "100755",
+      "bytes": 13528
+    }
+  ]
+}

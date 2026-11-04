@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{profile.name}} - Academic CV</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    :root { --primary: {{colors.primary}}; --accent: {{colors.accent}}; --background: {{colors.background}}; --text: #202124; --muted: #62666d; --line: #cfd4da; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { padding: 3mm; background: var(--background); color: var(--text); font-family: Georgia, "Songti SC", "STSong", "Times New Roman", serif; font-size: {{fontBody}}; line-height: 1.5; letter-spacing: 0; }
+    .page { width: 204mm; min-height: 291mm; margin: 0 auto; padding: 17mm 18mm; background: #fff; }
+    header { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; padding-bottom: 12px; border-bottom: 2px solid var(--primary); }
+    h1 { color: var(--primary); font-size: {{fontH1}}; line-height: 1.1; letter-spacing: 0; }
+    .headline { margin-top: 4px; color: var(--muted); font-size: {{fontHeadline}}; }
+    .contact { color: var(--muted); font-family: "PingFang SC", "Segoe UI", system-ui, sans-serif; font-size: {{fontLeftBody}}; text-align: right; line-height: 1.6; }
+    .photo { width: 70px; height: 86px; object-fit: cover; margin-left: 10px; border: 1px solid var(--line); }
+    .identity { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 17px; padding: 12px 0 14px; border-bottom: 1px solid var(--line); }
+    .identity h2 { margin-bottom: 4px; color: var(--primary); font-family: "PingFang SC", "Segoe UI", system-ui, sans-serif; font-size: {{fontLeftH2}}; letter-spacing: 0; }
+    .identity div { color: #4c5158; font-size: {{fontLeftBody}}; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 3px 8px; }
+    .content { padding-top: 15px; display: flex; flex-direction: column; gap: 13px; }
+    .density-sparse .content { gap: 22px; padding-top: 24px; }
+    .density-dense .content { gap: 7px; }
+    section { break-inside: avoid; }
+    .section-title { margin-bottom: 7px; color: var(--primary); border-bottom: 1px solid var(--line); font-family: "PingFang SC", "Segoe UI", system-ui, sans-serif; font-size: {{fontH3}}; text-transform: uppercase; letter-spacing: 0; }
+    .item { margin-bottom: 9px; }
+    .item-header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .ih { font-size: calc({{fontH3}} - 1px); }
+    .ih-date { color: var(--muted); font-size: calc({{fontLi}} - 1px); font-style: italic; white-space: nowrap; }
+    .item-sub { color: var(--muted); font-style: italic; font-size: calc({{fontLi}} - 1px); margin: 1px 0 3px; }
+    ul { padding-left: 18px; }
+    li { margin: 2px 0; padding-left: 2px; font-size: {{fontLi}}; }
+    li::marker { color: var(--accent); }
+    a { color: var(--primary); text-decoration-thickness: 1px; }
+    @media print { body { padding: 0; background: #fff; print-color-adjust: exact; } }
+  </style>
+</head>
+<body class="density-{{contentDensity}}">
+  <main class="page">
+    <header>
+      <div><h1>{{profile.name}}</h1><div class="headline">{{profile.headline}}</div><div class="contact">{{{contact_line}}}</div></div>
+      {{#profile.photo}}<img class="photo" src="{{profile.photo}}" alt="Photo">{{/profile.photo}}
+    </header>
+    <div class="identity">
+      <section><h2>{{labels.education}}</h2><div>{{{education_summary}}}</div></section>
+      <section><h2>{{labels.skills}}</h2><div class="skill-tags">{{{skills_tags}}}</div></section>
+      <section><h2>{{labels.languages_certs}}</h2><div>{{{languages_certs}}}</div></section>
+    </div>
+    <div class="content">{{{sections}}}</div>
+  </main>
+</body>
+</html>

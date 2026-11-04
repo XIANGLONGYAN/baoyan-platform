@@ -1,0 +1,81 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/core/alterlab-citation-verifier/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/core/alterlab-citation-verifier/SKILL.md",
+  "source_path": "skills/core/alterlab-citation-verifier/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:13:27.545344+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-citation-verifier",
+  "description": "Verifies that every bibliography entry actually exists by cross-checking Crossref, Semantic Scholar, Europe PMC, and arXiv, with Open Library for books (no API key required), plus doi.org DOI registration, fuzzy-matching title and authors (difflib ratio >= 0.70), flagging retractions recorded by Crossref (including Retraction Watch data), and emitting per-entry JSON verdicts in the AlterLab citation-hallucination taxonomy (TF/PAC/IH/PH/SH); a companion script scores whether a cited abstract supports a claim (SH). Accepts BibTeX, DOI/arXiv lists, or pasted references, and reports unverified instead of passing anything it could not check. Use when the request mentions verify citations, check references, fabricated or hallucinated references, fake DOI, retraction check, bibliography audit, reference existence check, or whether a source supports a claim. For drafting a manuscript prefer alterlab-paper-writer; for dead hyperlinks prefer alterlab-link-health. Part of the AlterLab Academic Skills suite.",
+  "sha256": "76fdccbf83b4aa1656606af9096e7cc6fc7538daa5f94c0a6e8e3929cdb819d4",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/core/alterlab-citation-verifier/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/commands/cite-check.md",
+      "sha256": "f09ba69fb3bb7f2c872e92cfce555fe2148b897a86e11b1609c21f38217637dc"
+    },
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/evals/evals.json",
+      "sha256": "91e08cd7e21526917a3a8be8b9933921bc681f4ce1307d77d90efba30630895a"
+    },
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/evals/fixtures/bibliography_24_entries.md",
+      "sha256": "52c98224b1b880a85a69cf8168af86bedb16067ebc831626c8ad9dc690a05653"
+    },
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/evals/fixtures/bibtex_edge_cases.bib",
+      "sha256": "316b3b40ecd0a20efb0e8998c1fbc46c22e2ba13fbe7fd77639ae7eae1255992"
+    },
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/evals/fixtures/bibtex_mixed_malformed.bib",
+      "sha256": "d5c65c0945eb70e3df3389dc6bfa6e6b9c7477d55f3c1f00acd70c86193822a5"
+    },
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/evals/fixtures/claim_faithfulness_adversarial.json",
+      "sha256": "dacfb6a5bc7461c970113b229bba78ac36cb2b91244e443b6b27f3a74dd1cf9c"
+    },
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/examples/caught_hallucination_walkthrough.md",
+      "sha256": "7ffa35287619900d996be03c9dfd7ee3e24b60592bdf699b81cac1fd53d4a803"
+    },
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/scripts/claim_faithfulness.py",
+      "sha256": "e51563d7fe086d78cde0485359f0626d401ff3c7468925ad8eaab3001231f63c"
+    },
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/scripts/verify_citations.py",
+      "sha256": "b50aab4b718df361abff64510528322113e811f43a663a1e026ee4d14644e3f4"
+    },
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/shared/model_env.md",
+      "sha256": "22e3cd4c50cef5e651281ce2250c77adb27f2ecbc54ce5cb09453dce5dba7aa6"
+    },
+    {
+      "source_path": "skills/core/alterlab-citation-verifier/shared/schemas/integrity_report.schema.json",
+      "sha256": "72f0b52f4c0666e64ce928c27e62592e7c511780564eab1781614308dda5206c"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/writing-tools/alterlab-citation-mgmt/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/writing-tools/alterlab-citation-mgmt/SKILL.md",
+  "source_path": "skills/writing-tools/alterlab-citation-mgmt/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:23:36.093006+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/writing-tools/alterlab-citation-mgmt/scripts/format_bibtex.py",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "alterlab-citation-mgmt",
+  "description": "Manages citations for academic research — searches Google Scholar and PubMed for papers, extracts complete metadata from DOIs, PMIDs, and arXiv IDs (CrossRef, doi.org content negotiation, NCBI E-utilities, arXiv API), validates BibTeX entries for required fields, format, and duplicates, and generates or cleans properly formatted BibTeX. Use when finding papers, converting DOIs to BibTeX, cleaning or deduplicating a .bib file, checking reference metadata in scientific writing, or building a bibliography. To prove that cited references actually exist or to flag fabricated or retracted citations prefer alterlab-citation-verifier; for Zotero library operations use alterlab-pyzotero. Part of the AlterLab Academic Skills suite.",
+  "sha256": "7fb57a54dc87c749f4efb884377d7c40df7e6c92fbdc01ad903ce15f44b24442",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "application_writing",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/writing-tools/alterlab-citation-mgmt/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/assets/bibtex_template.bib",
+      "sha256": "bf03cc646e6bc6aaba85d632b8e25b26c2830419892f3c17a7d844805d3a721e"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/assets/citation_checklist.md",
+      "sha256": "305ff79e25b2654f1a5dc2163c03e7ab14e6c9578b1ea0f2d30f97195578d2c6"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/evals/evals.json",
+      "sha256": "e20f33c1bfa03cb1698d7aafe0580d7e8bdcb08bbd44e4d75a7f44ddae327d5d"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/evals/fixtures/messy.bib",
+      "sha256": "5e6fa805fee51df7c0be4c5204b47e055d9f13f0f74e221d8e370cda8488e07c"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/evals/fixtures/references.bib",
+      "sha256": "3fc3c03c224453941850b33f00c9e3c06117425393dcbb34af12effb4a3aa055"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/bibtex_formatting.md",
+      "sha256": "89fde5b4e04112ee62dcfe086780f000906681ec7b102c094c875c3656eaed6f"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/citation_validation.md",
+      "sha256": "e6bd1a19834532e35b9dd529e08e00b45c476f4c72e10762c9b0a6ec7189d0cd"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/example_workflows.md",
+      "sha256": "daf21062542fe2a39652f1ec6aa36af5156f65b95f5751c0d5ed503f50ff5b33"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/google_scholar_search.md",
+      "sha256": "494df9be29bebca6aa4d64ebc442e945b1aa934a4e58e47ae5422069ee3f86d4"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/metadata_extraction.md",
+      "sha256": "dcff0b5320dffa03f58f2465ce80ed56b5e316cbbfd7d345408bc6aa6ca2791c"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/pubmed_search.md",
+      "sha256": "f25e7adf200fee05f83e3434e1a08b6ec25d1ee2563a19325b94e443ff7cde59"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/script_cli_reference.md",
+      "sha256": "91da51fc3ca133536e706a7d53e5a1d0eaa05d89673efb474dfcdb1eb96b5105"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/references/search_strategy_reference.md",
+      "sha256": "3b29c40d2a7c09db07f289189aad3ba33338e7d0af8646c907b51114f84eeabd"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/doi_to_bibtex.py",
+      "sha256": "45dbdbc365e63c65dc7e32945186122dd1cd7cb003ca5fbe103876952b4d9171"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/extract_metadata.py",
+      "sha256": "2d9eb5033441175ddfc9077a0c5f343d4d8de186ed171de7cfbe99e8b3156ce6"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/search_google_scholar.py",
+      "sha256": "4ba851118596e316c809c5a089542112aa48bfe4d105ec5841d7ba528316798b"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/search_pubmed.py",
+      "sha256": "5533733bc4edd0e203488a83c89c0200c4845f194e215fca0907220402eb6d97"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-citation-mgmt/scripts/validate_citations.py",
+      "sha256": "ed65df0fbc507517664287c8a27d40d48ca314835f91b1fac794914a8a5e4618"
+    }
+  ]
+}

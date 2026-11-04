@@ -1,0 +1,75 @@
+{
+  "id": "microsoft/cat-agent-skills@7cbf35929c12d6b2170f2c55751f2388054dfc84:submissions/supplier-disruption/skills/supply-knowledge-retrieve/SKILL.md",
+  "repository": "microsoft/cat-agent-skills",
+  "source_url": "https://github.com/microsoft/cat-agent-skills/blob/7cbf35929c12d6b2170f2c55751f2388054dfc84/submissions/supplier-disruption/skills/supply-knowledge-retrieve/SKILL.md",
+  "source_path": "submissions/supplier-disruption/skills/supply-knowledge-retrieve/SKILL.md",
+  "source_commit": "7cbf35929c12d6b2170f2c55751f2388054dfc84",
+  "retrieved_at": "2026-11-04T14:27:23.824712+00:00",
+  "source_git_blob_sha": "71af7988ffb8c5129e87adf345e6e4ca7e09735d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 97,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "supply-knowledge-retrieve",
+  "description": "Retrieves the ERP/MRP supply position, supplier master, BOM/where-used and open orders relevant to a disruption and attaches them plus the supplier's delivery history to the mfg.supplier-disruption.v1 contract. Use when the user says \"what does this part go into\", \"where is this used\", \"what's our on-hand and lead time\", \"is this single-source\", \"has this supplier been late before\", or after disruption-intake completes.",
+  "sha256": "744b1c4fa229bc515484dc3b356d469497ce9830b4e4ce8a846ae22f292bf8cb",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "submissions/supplier-disruption/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/microsoft/cat-agent-skills/7cbf35929c12/submissions/supplier-disruption/skills/supply-knowledge-retrieve/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "submissions/supplier-disruption/skills/supply-knowledge-retrieve/assets/LICENSE.txt",
+      "sha256": "8e347405d87fe6a3c154ae81d41fbe8b0b891fda8a8016631beb20208fed1148",
+      "source_git_blob_sha": "f990e8d754db663c48edd0850ecba5d20e535fa0",
+      "source_git_mode": "100644",
+      "bytes": 1071
+    },
+    {
+      "source_path": "submissions/supplier-disruption/skills/supply-knowledge-retrieve/contracts/mfg.supplier-disruption.v1.json",
+      "sha256": "8acb238f1b1ff956a80562039a6225e151d6ac90cd9bf48000710b544081dad7",
+      "source_git_blob_sha": "d7550c8248bda27020e0e768c2d5c7c31561e8b3",
+      "source_git_mode": "100644",
+      "bytes": 9461
+    },
+    {
+      "source_path": "submissions/supplier-disruption/skills/supply-knowledge-retrieve/references/impact-mapping-rules.md",
+      "sha256": "304cd163d6f59f13d0528f154ea7e4b0ab4716185b4665f8859219c47c4d4196",
+      "source_git_blob_sha": "8354dca0f13f0caa7c61ac935795465ff09c7fa6",
+      "source_git_mode": "100644",
+      "bytes": 4936
+    },
+    {
+      "source_path": "submissions/supplier-disruption/skills/supply-knowledge-retrieve/references/mitigation-escalation-rules.md",
+      "sha256": "e9190c179c9f9115ab7c051c1d5c9a072304c04d6777d2861261065585e1da80",
+      "source_git_blob_sha": "15702f941ff77d5cf34179ec0c4dce8fd0ceca1c",
+      "source_git_mode": "100644",
+      "bytes": 4894
+    },
+    {
+      "source_path": "submissions/supplier-disruption/skills/supply-knowledge-retrieve/references/sourcing-standards-excerpts.md",
+      "sha256": "4e0baaa425fc7db7f69795e0db130e9f6e9bf5c8b2d97e6cd792c848afe77201",
+      "source_git_blob_sha": "5c5d88d4321dafd8efdfab930d1f507c91cf8eca",
+      "source_git_mode": "100644",
+      "bytes": 3624
+    },
+    {
+      "source_path": "submissions/supplier-disruption/skills/supply-knowledge-retrieve/references/supplier-comms-standards.md",
+      "sha256": "89ae6b87f7d0f87ea132e1fcbc6ee9f29e43a389be59e3169096f40d793c1f99",
+      "source_git_blob_sha": "fed71755bf2a0cf28ba90a598f9752843fc7bf76",
+      "source_git_mode": "100644",
+      "bytes": 3110
+    }
+  ]
+}

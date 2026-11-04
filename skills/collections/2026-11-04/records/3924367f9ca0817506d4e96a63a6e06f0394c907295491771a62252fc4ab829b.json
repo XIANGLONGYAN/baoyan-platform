@@ -1,0 +1,69 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/planning/skills/setup/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/planning/skills/setup/SKILL.md",
+  "source_path": "plugins/planning/skills/setup/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:28:44.164103+00:00",
+  "source_git_blob_sha": "3221d69b1e43926402c61f21c1b707c03ab79e79",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "setup",
+  "description": "Verify and configure the planning plugin for this repository. check inspects read-only the standards index, the interview-rendering toggle and docs/conventions/planning.yaml; apply bootstraps the standards index (docs/standards/ and, on relocation, .claude/standards.yaml), and apply with key=value pairs writes docs/conventions/planning.yaml after confirmation. Use when: 'set up planning', 'is planning configured', 'configure the planning plugin', 'planning setup', 'set up standards', 'bootstrap the standards index', 'set phase_order for this repo', 'set plan_store for the team', or a planning skill reports missing or thin config. Re-runnable.",
+  "sha256": "0a71e9bea5449facd848c44090503a0f989e42546d3f2a8dfb412e70bfd33090",
+  "candidate_categories": [
+    "interview",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/planning/skills/setup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/planning/skills/setup/evals/evals.json",
+      "sha256": "f13288e660c16eb80756568d089db228b6e1a70196699e683ef3b2478000b6bc",
+      "source_git_blob_sha": "6a0c909c738cbcaa67c4179390afd4ffe2255316",
+      "source_git_mode": "100644",
+      "bytes": 7159
+    },
+    {
+      "source_path": "plugins/planning/skills/setup/scripts/parse-concern-value.sh",
+      "sha256": "ff5ebeb6089df6aa4332b4621ef8e1cd95c68e70f2b5b8af73d6724162b296b6",
+      "source_git_blob_sha": "1af99bc1f235d4682c76938bb4ad50ea42fa7f23",
+      "source_git_mode": "100755",
+      "bytes": 5082
+    },
+    {
+      "source_path": "plugins/planning/skills/setup/scripts/setup-apply.mjs",
+      "sha256": "660dc55b023f99c6efa46ceff78079df0193c77b4a850ea60c1476932bfcba53",
+      "source_git_blob_sha": "5cc6d7c5524f56fba7a03f8d074cb8c3739c0dbc",
+      "source_git_mode": "100755",
+      "bytes": 939
+    },
+    {
+      "source_path": "plugins/planning/skills/setup/scripts/setup-apply.test.sh",
+      "sha256": "113802cb57214fb168eb7011dd23e9a38ee4c1634cb1c770e535c9546230b28c",
+      "source_git_blob_sha": "41f1cc79c015af3117c4600060317b0c462af451",
+      "source_git_mode": "100755",
+      "bytes": 21153
+    },
+    {
+      "source_path": "plugins/planning/skills/setup/scripts/yaml-subset.awk",
+      "sha256": "28b6a7558620f9f2eab8ffc8e649703bf1bd9391d7c2b909211880c17adf6625",
+      "source_git_blob_sha": "69254deb171c13c760c1fb485bba65c07da91ce6",
+      "source_git_mode": "100644",
+      "bytes": 10001
+    }
+  ]
+}

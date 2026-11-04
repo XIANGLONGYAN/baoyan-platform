@@ -1,0 +1,79 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/workflows/alterlab-research-workflows/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/workflows/alterlab-research-workflows/SKILL.md",
+  "source_path": "skills/workflows/alterlab-research-workflows/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:23:03.657081+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-research-workflows",
+  "description": "Runs AlterLab's packaged multi-agent academic workflows — citation audit, peer-review panel of separate reviewers, claim stress-test, PRISMA dual-screening for systematic reviews, point-by-point rebuttal, grant mock panel, and literature map. In Claude Code they run as dynamic workflows (/alterlab-workflows:<name>) with separate agent contexts, adversarial re-checks, tallies computed in code, and an explicit complete/partial/blocked status; on claude.ai, the API, or anywhere without the Workflow runtime this skill runs the same stages as a staged playbook. Use when a research task needs many separate readers or a second, adversarial opinion at scale — auditing every citation in a manuscript, dual-screening hundreds of records, simulating a review panel or study section, drafting a response to reviewers, or mapping a field before a proposal. Part of the AlterLab Academic Skills suite.",
+  "sha256": "53c6a51a7b52bd92af46957ddc0a39498fd97e7502822b95fc5b3192875ef663",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/workflows/alterlab-research-workflows/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/workflows/alterlab-research-workflows/evals/evals.json",
+      "sha256": "4e5963bdb1c73e37e827562d664d3fbed1622ecce1f75f33cad9eb657331df82"
+    },
+    {
+      "source_path": "skills/workflows/alterlab-research-workflows/evals/fixtures/r01_resubmission_a1.md",
+      "sha256": "667a3aa057109059e451d8a6a88904135a895519fe867930769dc69a2da32d4d"
+    },
+    {
+      "source_path": "skills/workflows/alterlab-research-workflows/references/citation-audit.md",
+      "sha256": "5161998e889374c1a262e5cab158d2598919a7fb9101c10a3c972116881aa261"
+    },
+    {
+      "source_path": "skills/workflows/alterlab-research-workflows/references/claim-stress-test.md",
+      "sha256": "8fec9f1632120df0d36a5e19157deed1a5e3eb35481faf7b8fbc01f8776e5b4d"
+    },
+    {
+      "source_path": "skills/workflows/alterlab-research-workflows/references/grant-mock-panel.md",
+      "sha256": "de988b73c5141dadb2297a7e8e8d6152a615725d4f3181081ba66fb52ecba936"
+    },
+    {
+      "source_path": "skills/workflows/alterlab-research-workflows/references/literature-map.md",
+      "sha256": "4c7c2600bab6eb4d64269b5ea06cc9fb20c82b8a0ea0abfd93a749e6e8856772"
+    },
+    {
+      "source_path": "skills/workflows/alterlab-research-workflows/references/rebuttal.md",
+      "sha256": "112d86e89066c44008c72a0663293ff235fa303c027199b3e97bf52f2b2112fe"
+    },
+    {
+      "source_path": "skills/workflows/alterlab-research-workflows/references/review-panel.md",
+      "sha256": "09889cd67be285bfb4395897d0902444476574df5cd4c6fb7fa3d933a83dc572"
+    },
+    {
+      "source_path": "skills/workflows/alterlab-research-workflows/references/running-workflows.md",
+      "sha256": "0e4b997a1dd818febc967b40376fa3ca43c30aee597058bc5a54a60e214ed0a5"
+    },
+    {
+      "source_path": "skills/workflows/alterlab-research-workflows/references/systematic-review-screening.md",
+      "sha256": "2154f15095985971fd1a72c2af058a543f8744c0212e1a516b09c8e73c913fa1"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/visualization/alterlab-scientific-schematics/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/visualization/alterlab-scientific-schematics/SKILL.md",
+  "source_path": "skills/visualization/alterlab-scientific-schematics/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:22:15.545673+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-scientific-schematics",
+  "description": "Creates publication-quality scientific diagrams with no API key - Claude draws the diagram as code (SVG, TikZ/PGF, schemdraw for circuits), renders it locally to PNG/PDF with exact, editable labels, then reviews the render itself against a document-type quality threshold (journal 8.5/10, poster 7.0, ...) and revises until it passes (max 2 iterations). Use when the request is for a rendered technical or scientific diagram — CONSORT/PRISMA flowcharts, neural-network architectures, system/block diagrams, biological pathways, circuits, or other complex scientific visuals. Optional AI raster generation (Nano Banana 2 with Gemini review, via OpenRouter) when OPENROUTER_API_KEY is set. For general photos, illustrations, or artwork use alterlab-generate-image; for infographics use alterlab-infographics; for editable text-based Mermaid diagrams use alterlab-mermaid. Part of the AlterLab Academic Skills suite.",
+  "sha256": "50b00caabf636510600070177a8c2e98532fe6700dd45ff114d122180943d8c6",
+  "candidate_categories": [
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/visualization/alterlab-scientific-schematics/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/assets/consort_template.svg",
+      "sha256": "62cd4f3190ad59bd71c995f699e25606b0c967503cee982364cb2f2c0261ea69"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/evals/evals.json",
+      "sha256": "92c52e168234a2b957d3f70283dccba2fadcb7d8f294f200af762335dcf55a97"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/evals/fixtures/trial_flow_counts.md",
+      "sha256": "51fd1b73ef1fc1c571b4906818352eedeb2e2e46dee33b9fe4c970e9096bc3f9"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/references/QUICK_REFERENCE.md",
+      "sha256": "b9664a1d2811fbaad382b279ca15aa49a2ac0d724b94b65a1c2a11ae6e3ff779"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/references/README.md",
+      "sha256": "b4a83cfd87449e5f436b088230142d8e4ea1d39e4e4cb60ec7c15d26b7cacaec"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/references/ai_generation_guide.md",
+      "sha256": "0ade916c3a36809ed6b70a40c4eecb556aaea26d322880031c3dd0b3ef9ada09"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/references/best_practices.md",
+      "sha256": "e0aff6abab3db84a3635f5393d098e41920667188e0aa861580379a81d597f64"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/references/diagram_types.md",
+      "sha256": "6e0d80e0f4c84ebabf106c898a7f5cbe1a5c9046b644ba953e81861ed9293d60"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/references/generation_examples.md",
+      "sha256": "35230238f9c785dd24daa51992e953a2856530e8ef8fa2ce83ec8a7a00434378"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/references/submission_checklist.md",
+      "sha256": "0c58573d24a28f404a0ff45a3369d70effaf8971c100fdfeb1655856d36562cb"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/references/troubleshooting.md",
+      "sha256": "0670dfa6c514adf4c6c855e6205f1301d5a49b842cda6c0dcab64c7be169293e"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/scripts/example_usage.sh",
+      "sha256": "8434c8e186687ad9ac27a4b935be0a4756625213e39ab1b12ccbdd073040acc9"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/scripts/figure_tools.py",
+      "sha256": "d3a42ccf14e68ff0057051bfc6a2c3b33ed32831447c25de4b1d2ee9afdb264b"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/scripts/generate_schematic.py",
+      "sha256": "f10759d01754b239729c97072acd2893e32103cd9b57478dd66f653485502207"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-schematics/scripts/generate_schematic_ai.py",
+      "sha256": "56ae34d013ad2e61d60fd5353e5b1e574231ac5b5ed90f571b205fd8e491d4c9"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "cunqiuqingling/resume-interview-agent@5e602020fb690d410135355e13846a2af962a52e:skill/SKILL.md",
+  "repository": "cunqiuqingling/resume-interview-agent",
+  "source_url": "https://github.com/cunqiuqingling/resume-interview-agent/blob/5e602020fb690d410135355e13846a2af962a52e/skill/SKILL.md",
+  "source_path": "skill/SKILL.md",
+  "source_commit": "5e602020fb690d410135355e13846a2af962a52e",
+  "retrieved_at": "2026-11-04T14:00:54.464182+00:00",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "existing-catalog-2026-11-04"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T13:57:24.851549+00:00",
+      "status": "acquisition-failed",
+      "error": "source_network_error"
+    }
+  ],
+  "name": "resume-interview-agent",
+  "description": "Run an end-to-end, interview-driven resume/CV workflow whenever the user wants to create, revise, translate, or tailor a resume. Trigger on requests such as \"做简历\", \"帮我做简历\", \"帮我写简历\", \"生成简历\", \"resume\", \"CV\", \"create a resume\", \"write my CV\", or \"tailor my resume\". On activation, immediately start a persistent staged Q&A, continue after every answer until confirmation and delivery, and produce multilingual editable source files plus selectable templates, colors, and optional text-based PDF output. Use complete mode by default; use quick mode only when the user asks for \"简单版\", \"快速版\", or equivalent.",
+  "sha256": "b9697402edfd0d8f781be1b23f6559b2bb6faa75f749f1ab9bb11a9303a5f785",
+  "candidate_categories": [
+    "resume",
+    "language",
+    "interview",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/cunqiuqingling/resume-interview-agent/5e602020fb69/skill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skill/agents/openai.yaml",
+      "sha256": "a10ad98c194266425110c09ca0da368ecd34de5ed7ba0d36581f35ce62bc51c4"
+    },
+    {
+      "source_path": "skill/assets/templates/academic/template.html",
+      "sha256": "ec646d123538ef7150e8599a08f444685612a66065d850453e8c0ffd3cf2cb14"
+    },
+    {
+      "source_path": "skill/assets/templates/classic/template.html",
+      "sha256": "1322807bf85e0e887a4f391bf1fc5c04187d8edd936e885fe760319883a702eb"
+    },
+    {
+      "source_path": "skill/assets/templates/compact/template.html",
+      "sha256": "1959187e82454ef880335d3b30f3bc671122486d495369630e6225256482dbab"
+    },
+    {
+      "source_path": "skill/assets/templates/editorial/template.html",
+      "sha256": "1dfe3656d81abe6268f59d125abbcdef20ed6f5dbb81efbec27f220e4b300ca6"
+    },
+    {
+      "source_path": "skill/assets/templates/elegant/template.html",
+      "sha256": "f2ea38f96e7a3e09908c7582a29dbae6f5cd5aa41030d22f50cae11d4359d897"
+    },
+    {
+      "source_path": "skill/assets/templates/executive/template.html",
+      "sha256": "2f150698b91406ffc7b5561df6a9a80370027e62e8af6c3d594ea45a317d522d"
+    },
+    {
+      "source_path": "skill/assets/templates/minimal/template.html",
+      "sha256": "af4e380c51e66d6d74d43b102587016a9ba99310d5c559c9303d92a9cdcb1837"
+    },
+    {
+      "source_path": "skill/assets/templates/modern/template.html",
+      "sha256": "a6bdf6cf4defdc8ecbb7daaa09f2fe94ab022fdae2fe672ac27b31b1db92b66b"
+    },
+    {
+      "source_path": "skill/assets/templates/technical/template.html",
+      "sha256": "e92e4c5c8b00e0168e26c79b6f5958d8e889632ce7c7155429d42aa805b1de77"
+    },
+    {
+      "source_path": "skill/assets/templates/timeline/template.html",
+      "sha256": "c8cf41a77df285aba78b384853ad584305b705d99ab6bafd966d8f5fb068e91c"
+    },
+    {
+      "source_path": "skill/references/interview-questions.md",
+      "sha256": "3cb56f59cbf71ba6f1463f3d964a95fca779548e2ab131757ba9bec98be0f7ff"
+    },
+    {
+      "source_path": "skill/references/multilingual-guidelines.md",
+      "sha256": "9405fd9e7d5b090bb47d840e5f94b99cbf5cf8a924738412fd84252e499f610d"
+    },
+    {
+      "source_path": "skill/references/output-and-export.md",
+      "sha256": "21306969652da066cfa9c86c7f613757820d8288dd3667790250e2e58ae70f74"
+    },
+    {
+      "source_path": "skill/references/resume-structure.md",
+      "sha256": "f410e1609c38dea0c8d8ff86eac2f7b0f8333606fa46a75622245775d66273cb"
+    },
+    {
+      "source_path": "skill/references/style-guidelines.md",
+      "sha256": "334763e843364ddefcd95c7962110ba595f51fe49de35282c96338eee9b2076f"
+    },
+    {
+      "source_path": "skill/references/template-catalog.md",
+      "sha256": "9708951d9be22f48fba8ea3b5353b877d893f2e663cdfc0e632c156dd1eb3588"
+    },
+    {
+      "source_path": "skill/scripts/html2pdf.js",
+      "sha256": "4ee8eb420c13a1efe656596d23b699eed7c4b133076728581f09d696747ce592"
+    },
+    {
+      "source_path": "skill/scripts/validate_templates.js",
+      "sha256": "50f36dd71cca525484abba298ee499d0a10a58890146ef3624c6e1d525154b8b"
+    }
+  ]
+}

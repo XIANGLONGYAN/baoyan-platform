@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{profile.name}} - Executive Resume</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    :root { --primary: {{colors.primary}}; --accent: {{colors.accent}}; --background: {{colors.background}}; --panel: {{colors.panel}}; --text: #1d232c; --muted: #657080; --line: #d9dee5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { padding: 3mm; background: var(--background); color: var(--text); font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif; font-size: {{fontBody}}; line-height: 1.48; letter-spacing: 0; }
+    .page { width: 204mm; min-height: 291mm; margin: 0 auto; background: #fff; }
+    header { min-height: 54mm; padding: 16mm 17mm 12mm; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; color: #fff; background: var(--primary); border-bottom: 5px solid var(--accent); }
+    h1 { font-size: {{fontH1}}; line-height: 1.08; letter-spacing: 0; }
+    .headline { margin-top: 7px; color: rgba(255,255,255,.82); font-size: {{fontHeadline}}; }
+    .contact { margin-top: 10px; color: rgba(255,255,255,.9); font-size: {{fontLeftBody}}; }
+    .photo { width: 82px; height: 100px; object-fit: cover; border: 2px solid rgba(255,255,255,.75); }
+    .overview { margin: 0 17mm; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .overview h2 { margin-bottom: 5px; color: var(--primary); font-size: {{fontLeftH2}}; letter-spacing: 0; }
+    .overview > section > div { color: #4c5665; font-size: {{fontLeftBody}}; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .skill-tags span { padding: 1px 6px; background: var(--background); border-left: 2px solid var(--accent); }
+    .content { padding: 14mm 17mm 17mm; display: flex; flex-direction: column; gap: 17px; }
+    .density-sparse .content { padding-top: 20mm; gap: 24px; }
+    .density-dense .content { gap: 10px; }
+    section { break-inside: avoid; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--primary); font-size: {{fontH3}}; letter-spacing: 0; }
+    .section-title::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    .item { margin-bottom: 11px; }
+    .item-header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .ih { font-size: calc({{fontH3}} - 1px); }
+    .ih-date { color: var(--muted); font-size: calc({{fontLi}} - 1px); font-style: italic; white-space: nowrap; }
+    .item-sub { color: var(--accent); font-weight: 600; font-size: calc({{fontLi}} - 1px); margin: 2px 0 4px; }
+    ul { list-style: none; }
+    li { position: relative; padding-left: 14px; margin: 3px 0; font-size: {{fontLi}}; }
+    li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 2px; background: var(--accent); }
+    @media print { body { padding: 0; background: #fff; print-color-adjust: exact; } }
+  </style>
+</head>
+<body class="density-{{contentDensity}}">
+  <main class="page">
+    <header>
+      <div><h1>{{profile.name}}</h1><div class="headline">{{profile.headline}}</div><div class="contact">{{{contact_line}}}</div></div>
+      {{#profile.photo}}<img class="photo" src="{{profile.photo}}" alt="Photo">{{/profile.photo}}
+    </header>
+    <div class="overview">
+      <section><h2>{{labels.education}}</h2><div>{{{education_summary}}}</div></section>
+      <section><h2>{{labels.skills}}</h2><div class="skill-tags">{{{skills_tags}}}</div></section>
+      <section><h2>{{labels.languages_certs}}</h2><div>{{{languages_certs}}}</div></section>
+    </div>
+    <div class="content">{{{sections}}}</div>
+  </main>
+</body>
+</html>

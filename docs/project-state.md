@@ -2,13 +2,19 @@
 
 更新：2026-11-04（Asia/Shanghai）。当前事实以本页、Git和实际服务检查为准；产品决策见[product-context](product-context.md)，规则见[AGENTS](../AGENTS.md)。旧阶段细节保留于Git历史。
 
-## 当前活跃Goal：今晚广泛收集现成Skill（2026-11-04 21:47，Asia/Shanghai）
+## 当前活跃Goal：今晚广泛收集现成Skill（2026-11-04晚，Asia/Shanghai）
 
-已通过create_goal创建active Goal，未设token预算；具体范围与验收见[skill-collection-goal](skill-collection-goal.md)。用户明确选择“只收现成SKILL.md，含通用能力”，重复先保留，当前优先级覆盖此前建议的文字面试开发。当前分支research/skills-collection-20261104，从main a8f71b8建立；工作区是/Users/yanxianglong/Desktop/保研agent/baoyan-platform。
+create_goal状态active，未设token预算，目标见[skill-collection-goal](skill-collection-goal.md)。用户只收现成SKILL.md（含可映射国内保研的通用能力），重复先保留；本轮不开发应用、不执行第三方脚本、不改线上服务。分支research/skills-collection-20261104，工作目录/Users/yanxianglong/Desktop/保研agent/baoyan-platform。
 
-本轮扩大召回，不按星数/下载量提前淘汰，不去重或改写。保研专用与可映射学生操作的通用Skill均收；普通README/Prompt/工作流和新写指令不计为Skill。保留来源、版本、原文获取状态、必要引用资源、许可证与检索范围；只有链接不计作原文下载成功。沿既有17个候选展开，覆盖中英文、代码托管、技能市场、搜索引擎和合集入口，完成方向×渠道覆盖与两轮扩展检索。
+本轮已从17个种子展开，完成50组skills.sh CLI查询、25次SkillsMP公开API查询、8组Gitee仓库查询，以及公开网页/市场来源核对。检索命中不是原文收集量。市场首轮产生1502个仓库候选，GitHub批量核对来源头信息已完成，采集队列仍在运行；SkillsMP另有350个仓库线索待处理（与已有来源有交叠，发现记录保留）。
 
-交付：保留重复的原始库、可检索索引、覆盖与查询记录、失败/缺依赖/访问限制清单、README及可审查PR。数量是结果，不是完成配额；不能声称无限公开网络已全部穷尽。Goal仍在执行，不要标complete或擅自切到应用开发；不执行第三方脚本、不改线上服务。既有5份外部快照/6个运行Skill和17候选是起点，不是本轮完成量。下一步先展开这些候选中的全部相关SKILL.md与必要引用资源，并建立可恢复收集记录。
+截至2026-11-04T14:35:23.239820+00:00检查点，记录2952项，保存1895份原文候选（含33项引用资源部分缺失），仅元数据1041项，获取失败16项。相同内容来源分组331组，来源与文件未去重。通用项的适用映射仍为初步标记，不能把全部候选说成已验证适用，更不能视为产品接入。统计随采集增长，实时以逐条文件和重新生成的summary为准。
+
+原始资料、来源/许可/依赖、查询、缺口与索引位于[夜间集合](../skills/collections/2026-11-04/README.md)。自有收集工具在skills/collection-tools；原始外部脚本只下载不执行，无付费模型调用。Python独立CA缺失曾导致原文获取失败，已切换使用正常校验证书的系统curl并重试；没有关闭TLS校验。已核对一批本地SHA256与Git blob摘要；全量资源/相关性和两轮扩展仍未完成。
+
+采集过程可恢复记录见skills/collections/2026-11-04/progress.json。结束本轮前需重新核对工具句柄4020（market）、14162（web）是否仍活跃；日志在忽略的var/research/2026-11-04。其他种子、初轮市场查询、头信息预取、Gitee、SkillsMP、额外网页来源任务已终结；不要因日志静止或旧PID文件就重复启动活任务。若句柄已终结，再按原文/记录/缓存恢复失败或未处理项。
+
+下一步：继续发现队列，启动SkillsMP来源队列及处理市场专有/失效来源；完成潜在相关未扫描路径、依赖和失败重试、至少两轮换词/渠道/关联扩展、覆盖与缺口报告、PR。Goal仍active，不得按当前条数标complete；之前5个示例只是基线。
 
 ## 最新方向：Skill库与竞品功能覆盖（2026-11-04）
 

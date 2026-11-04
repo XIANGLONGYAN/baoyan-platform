@@ -1,0 +1,82 @@
+{
+  "id": "affaan-m/ECC@b38be6a7f6350964d59328b52f0624e1d1d552d1:skills/continuous-learning-v2/SKILL.md",
+  "repository": "affaan-m/ECC",
+  "source_url": "https://github.com/affaan-m/ECC/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/continuous-learning-v2/SKILL.md",
+  "source_path": "skills/continuous-learning-v2/SKILL.md",
+  "source_commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+  "retrieved_at": "2026-11-04T14:11:35.731590+00:00",
+  "stars_at_collection": 296914,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "continuous-learning-v2",
+  "description": "Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents. v2.1 adds project-scoped instincts to prevent cross-project contamination. Use when capturing lessons from a session, managing instincts, or promoting them into skills, commands, or agents.",
+  "sha256": "ddad12451a0d582c6ef1b197b7be193bef613cbc74eba4117fcb74fc7a4ecd00",
+  "candidate_categories": [
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/affaan-m/ECC/b38be6a7f635/skills/continuous-learning-v2/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/continuous-learning-v2/agents/observer-loop.sh",
+      "sha256": "a6d119252c8ff2eda7aa7b345c2254fd6bdaf14056f6b5bf54835a2738ff310d"
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/agents/observer.md",
+      "sha256": "320d50ff2965efeabd6f07c2be134e11da160293e958c1bc27c309d613839ad2"
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/agents/session-guardian.sh",
+      "sha256": "ee6e4c0990f8d538cae1c85aa194e01e9ca2336e5d993ef68eb608b96cb0d82c"
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/agents/start-observer.sh",
+      "sha256": "6f5beed1e96f685c09ffa7f614f9673ba68f1466a60830252b8b9138efe05e84"
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/config.json",
+      "sha256": "6f17e7a99aafe252ecd0b9212fb5f606be50b8ce1685f5a6435e46e87ffeb970"
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/hooks/observe.sh",
+      "sha256": "e7881a6a00a8c5773feda0f9deb763256e2d12fc216b31405ccc84b987128d19"
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/detect-project.sh",
+      "sha256": "43215ad15ce0c6585c13b1c45cbba6bf8df0dc459b663ddca77c0b86c459c283"
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/instinct-cli.py",
+      "sha256": "34e6d8d800ae47d08c7ba286040499444f6a6da08c00cda190548c39b45dee93"
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/lib/homunculus-dir.sh",
+      "sha256": "99dfa99ae0f7c6e2e15ed5b5bf3c46e91a5f089f4060ba93d5da5e85e04fd308"
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/migrate-homunculus.sh",
+      "sha256": "34f121c143a676d330f06209618aae8cb08f8155298cb5fa70c893314bf9b303"
+    },
+    {
+      "source_path": "skills/continuous-learning-v2/scripts/test_parse_instinct.py",
+      "sha256": "ef532da862e1482b62cabfafd9079036bd291a58327ac164d2cf67063711a51d"
+    }
+  ]
+}

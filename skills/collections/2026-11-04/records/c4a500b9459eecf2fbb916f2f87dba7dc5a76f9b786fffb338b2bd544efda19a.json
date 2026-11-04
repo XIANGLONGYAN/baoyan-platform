@@ -1,0 +1,228 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/core/alterlab-paper-writer/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/core/alterlab-paper-writer/SKILL.md",
+  "source_path": "skills/core/alterlab-paper-writer/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:15:24.168582+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-paper-writer",
+  "description": "Drafts and revises academic papers through a 12-agent pipeline with hardened LaTeX output (apa7 class, PDF compiled from LaTeX), supporting IMRaD, literature review, theoretical, case study, policy brief, and conference paper structures, APA 7.0 (default), Chicago, MLA, IEEE, and Vancouver citation formats, bilingual abstracts (English plus the author's language, e.g. Turkish or Traditional Chinese), and multi-format output (LaTeX, DOCX, PDF, Markdown). Use when the request mentions write paper, academic paper, paper outline, write abstract, revise paper, check citations, convert to LaTeX, guide my paper, parse reviews, revision roadmap, or makale yaz, akademik makale, özet yaz, makaleyi revize et, hakem yorumları, or 寫論文, 學術論文, 論文大綱, 寫摘要, 修改論文, 檢查引用, 引導我寫論文, 審查意見, 修訂路線圖. Its citation-check mode formats and inserts citations while drafting; for a standalone anti-hallucination check that cited references actually exist prefer alterlab-citation-verifier instead. Part of the AlterLab Academic Skills suite.",
+  "sha256": "b07f590099c4ff85b46f7cd0cb700e82a465577401ea8e0887b7cf21f0f3f1c9",
+  "candidate_categories": [
+    "language",
+    "research",
+    "documents",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "CC-BY-NC-4.0",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/core/alterlab-paper-writer/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/abstract_bilingual_agent.md",
+      "sha256": "e499412bf162f87652899404045ef0e72b62f51c102c2bd9e57c11c7fd66d3ff"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/argument_builder_agent.md",
+      "sha256": "3e97783956590b19de7f4430cb8014ce4a0c3c6acc908ab0483b0bab832b3a84"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/citation_compliance_agent.md",
+      "sha256": "f5ebfc8a251275c923f01898bddc8983a660a176c170f041d8175fc29d626eeb"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/draft_writer_agent.md",
+      "sha256": "01dc24c8f24fe7b04a563517f4246150645ec5bc9560fa75fcb30e9541a46740"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/formatter_agent.md",
+      "sha256": "0526061d6a7bfa55e5f1743c56a598f8dc359f649f6d968fc335030bc5cadff0"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/intake_agent.md",
+      "sha256": "7c2ab2bff64dcf186afd08c03404174b604cce4fea271784f5315c4c6a086639"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/literature_strategist_agent.md",
+      "sha256": "b0b1cc7f0c41068893094abf3cec66973119e4aca95aa85b2f54feea2e3ae74b"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/peer_reviewer_agent.md",
+      "sha256": "934d7e5b19d4e2860c87d4a57503b9d8c1558dde4fc2e4a651c2271ee35bd72e"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/revision_coach_agent.md",
+      "sha256": "c606d6cac3ac620ff82c94ee7da34c10f0e1810363aebbed1c34ad7ab9ddf419"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/socratic_mentor_agent.md",
+      "sha256": "576829405b738098dfa636e3f47f3ae39b3027ea0f44278d59e5fcebce2fa945"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/structure_architect_agent.md",
+      "sha256": "9069892c671a18ddf872e88d8789f3ea5704257de1627ffdf0ca0d248655c707"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/agents/visualization_agent.md",
+      "sha256": "dcef6671938ba443ebceaad1e177d11e25bad0114baf49df2f975ab2ed4e4ceb"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/evals/evals.json",
+      "sha256": "8899cfea2e59107d6bc79113f92d213e8f1e3aef1dfa814cf964e5131b568a06"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/evals/fixtures/manuscript_apa.md",
+      "sha256": "2635e8aec29b25a4a3bb1bdf0c0d8c8e3c1e66b3fc94437777dfc9ef1b9c6353"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/evals/fixtures/paper_competency_assessment.md",
+      "sha256": "d0f66a7c2976db30d8de5fde9c43160191be6a840d40ae0681d58d7da79b97b4"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/evals/fixtures/reviewer_comments.md",
+      "sha256": "6db44fba2ae663161b116ad22aa0fcbb85057ead770ca2cf091c37cd262267d7"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/examples/chinese_paper_example.md",
+      "sha256": "2cc5564ccdfcb16248ad1651062533ee719e7b904cb5ea5a67a2a956473f9fea"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/examples/imrad_hei_example.md",
+      "sha256": "4d8a05bade86281b57f3edd79c00f0eedcb71ae1b7ae05850be084bccc702b6e"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/examples/literature_review_example.md",
+      "sha256": "f71b4d552a76549c33d953a13f5925fd5f582cf222eded0d8001ecd218b3df40"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/examples/plan_mode_guided_writing.md",
+      "sha256": "299c6cf2d3bbca2aeaa54b646ebcdbe500584e9cdbd72a01df2fa40c5d7b656e"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/examples/revision_mode_example.md",
+      "sha256": "24ad25a55df6754b259e92b4cd1548c0ba787ea92a4d1bd92d42537f65e3784b"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/examples/revision_recovery_example.md",
+      "sha256": "838eddfd051dc3042a994ca634d4091483601dca0c63c291bc5e185f2019231c"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/abstract_writing_guide.md",
+      "sha256": "539c794257c3740f484f67a1518158904954b461a418c56d665020cc55ced85b"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/academic_writing_style.md",
+      "sha256": "e9696091f557c3497c13c1914c0683ada344b307152d0aa21d58a997d45daf80"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/apa7_chinese_citation_guide.md",
+      "sha256": "2350cca9408a7f0b544d11c468856260225f60ab99c67ae794eddfbfeb5da747"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/apa7_extended_guide.md",
+      "sha256": "19428733a032ec10c724d70e19fe22c92b754658080537c4f6112c17c01b7b08"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/citation_format_switcher.md",
+      "sha256": "cef6672abec38ac8258c4a9320b7c7e99d7f1a957d6b6dbf6a2560d02d8bd6e5"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/credit_authorship_guide.md",
+      "sha256": "f2ef80f72a413add9696c416177a5636f9a8c1d4fde5aa75295ddbda28bc6548"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/failure_paths.md",
+      "sha256": "b95c37e9ef5ccc53c66a1eacd0ec3cdb17c31d1901adcc4a844b03b7aa5ead03"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/funding_statement_guide.md",
+      "sha256": "1826f1573813061436da6a0a639df1ce10d1e8684d36dd28f5c86a3f65c141b5"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/hei_domain_glossary.md",
+      "sha256": "4a9dcf5e0c279abc28846b87d26c32c8427502201e07f3cce7be480f708ef3f2"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/journal_submission_guide.md",
+      "sha256": "e571311628ab008174e73861e2206acfbe8440f9a779f5b7a5cef391a603f8b3"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/latex_template_reference.md",
+      "sha256": "859e758f58d72cf887e2f6723c2fb52b0252945e1f7e36f0887557fa06a4e784"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/mode_selection_guide.md",
+      "sha256": "05e0f771aa12cedbe743c5b240943a216088b30e85b3008fb2749f3deac2fc26"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/paper_structure_patterns.md",
+      "sha256": "2defeaa4daa1e8c3c51f9114ad4c6a98c14669c5dc3f9234b6602595f93f3c5d"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/references/statistical_visualization_standards.md",
+      "sha256": "3931fcca545a3d46052d29de7009d02d01a9fa2a0a7221b15dd7b1b03a1a4c7c"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/bilingual_abstract_template.md",
+      "sha256": "1fffa6d11038ad6df2c3ec79616b88bff55a00013aaee28fde221df5d0013b0f"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/case_study_template.md",
+      "sha256": "36dd33266bdbc80fbeecbf526cb7160f5f5dc6efac17dffa64bc0984d9d2b716"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/conference_paper_template.md",
+      "sha256": "e96780005fa82b7894ce2200b749029156cfcd1c3a271dbde3745427c1623167"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/credit_statement_template.md",
+      "sha256": "82284069af81b78953b3653266bf21b052a37f466dd000b92e4757bb6eb03364"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/funding_statement_template.md",
+      "sha256": "f8f4a55187b43b11e575f2190779b609345ecbb1f8f67549d4d468b58efc7d58"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/imrad_template.md",
+      "sha256": "73b78dc2715ea0f5b04aaebbfa00729df3d09815b77107c057bbb01400dd98b2"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/latex_article_template.tex",
+      "sha256": "1f9112782a501b605d17ce644598cdd5e5ef250560198677266976038ccbc3c9"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/literature_review_template.md",
+      "sha256": "7db258b9e2d43b34e0da41048830cbc778030f7f4ab6a9a0a75a1c28f300f91a"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/policy_brief_template.md",
+      "sha256": "3e7e0c2858ec8f402b32008cba7124a2312f8f8ad2929da4cd575115d18651be"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/revision_tracking_template.md",
+      "sha256": "e8f8c930e822417e7ddd207b81fea84f89d142a3cc5ef961c5ffbb68faa93bbf"
+    },
+    {
+      "source_path": "skills/core/alterlab-paper-writer/templates/theoretical_paper_template.md",
+      "sha256": "d1389a34154452da695d5ac1f3d10b61db7a19d44a2cf5f8433b5f55c8cc1f05"
+    }
+  ]
+}

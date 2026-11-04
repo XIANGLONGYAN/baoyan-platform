@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{profile.name}} - Technical Resume</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    :root { --primary: {{colors.primary}}; --accent: {{colors.accent}}; --background: {{colors.background}}; --panel: {{colors.panel}}; --text: #17202b; --muted: #5e6874; --line: #dce2e8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { padding: 3mm; background: var(--background); color: var(--text); font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif; font-size: {{fontBody}}; line-height: 1.48; letter-spacing: 0; }
+    .page { width: 204mm; min-height: 291mm; margin: 0 auto; background: #fff; display: grid; grid-template-columns: 26% 74%; border-top: 4px solid var(--accent); }
+    aside { padding: 18mm 12px 14mm 16px; background: var(--panel, #f4f7f9); border-right: 1px solid var(--line); }
+    .photo { width: 76px; height: 94px; object-fit: cover; display: block; margin: 0 auto 14px; border: 2px solid var(--accent); }
+    h1 { color: var(--primary); font-size: {{fontH1}}; line-height: 1.08; letter-spacing: 0; overflow-wrap: anywhere; }
+    .headline { margin: 5px 0 16px; color: var(--muted); font-size: {{fontHeadline}}; }
+    aside section { margin-top: 18px; }
+    aside h2 { margin-bottom: 7px; padding-bottom: 4px; color: var(--primary); border-bottom: 2px solid var(--accent); font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: {{fontLeftH2}}; letter-spacing: 0; }
+    aside section > div { color: #46515e; font-size: {{fontLeftBody}}; line-height: 1.62; }
+    .skill-tags { display: flex; flex-direction: column; gap: 4px; }
+    .skill-tags span { padding: 3px 6px; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+    .content { padding: 18mm 16mm 14mm; display: flex; flex-direction: column; gap: 14px; }
+    .density-sparse .content { justify-content: flex-start; gap: 23px; padding-top: 26mm; }
+    .density-dense .content { gap: 8px; padding-top: 13mm; }
+    .content section { break-inside: avoid; }
+    .section-title { margin-bottom: 7px; padding: 5px 8px; color: var(--primary); background: var(--background); border-left: 3px solid var(--accent); font-size: {{fontH3}}; letter-spacing: 0; }
+    .item { margin-bottom: 10px; }
+    .item-header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .ih { font-size: calc({{fontH3}} - 1px); }
+    .ih-date { color: var(--muted); font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: calc({{fontLi}} - 2px); font-style: italic; white-space: nowrap; }
+    .item-sub { color: var(--muted); font-size: calc({{fontLi}} - 1px); margin: 2px 0 3px; }
+    ul { list-style: none; }
+    li { position: relative; padding-left: 14px; margin: 3px 0; font-size: {{fontLi}}; }
+    li::before { content: ">"; position: absolute; left: 0; color: var(--accent); font-family: ui-monospace, monospace; font-weight: 700; }
+    @media print { body { padding: 0; background: #fff; print-color-adjust: exact; } }
+  </style>
+</head>
+<body class="density-{{contentDensity}}">
+  <main class="page">
+    <aside>
+      {{#profile.photo}}<img class="photo" src="{{profile.photo}}" alt="Photo">{{/profile.photo}}
+      <h1>{{profile.name}}</h1><div class="headline">{{profile.headline}}</div>
+      <section><h2>{{labels.contact}}</h2><div>{{{contact_line}}}</div></section>
+      <section><h2>{{labels.education}}</h2><div>{{{education_summary}}}</div></section>
+      <section><h2>{{labels.skills}}</h2><div class="skill-tags">{{{skills_tags}}}</div></section>
+      <section><h2>{{labels.languages_certs}}</h2><div>{{{languages_certs}}}</div></section>
+    </aside>
+    <div class="content">{{{sections}}}</div>
+  </main>
+</body>
+</html>

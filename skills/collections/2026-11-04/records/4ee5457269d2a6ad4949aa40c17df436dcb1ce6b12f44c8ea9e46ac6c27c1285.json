@@ -1,0 +1,79 @@
+{
+  "id": "anthropics/knowledge-work-plugins@d900840716eb262e1feb17c6f4406c9ce0e06bcf:bio-research/skills/instrument-data-to-allotrope/SKILL.md",
+  "repository": "anthropics/knowledge-work-plugins",
+  "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/d900840716eb262e1feb17c6f4406c9ce0e06bcf/bio-research/skills/instrument-data-to-allotrope/SKILL.md",
+  "source_path": "bio-research/skills/instrument-data-to-allotrope/SKILL.md",
+  "source_commit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
+  "retrieved_at": "2026-11-04T14:00:56.998382+00:00",
+  "stars_at_collection": 34687,
+  "discovery_origins": [
+    "existing-catalog-2026-11-04"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T13:57:33.045472+00:00",
+      "status": "acquisition-failed",
+      "error": "source_network_error"
+    }
+  ],
+  "name": "instrument-data-to-allotrope",
+  "description": "Convert laboratory instrument output files (PDF, CSV, Excel, TXT) to Allotrope Simple Model (ASM) JSON format or flattened 2D CSV. Use this skill when scientists need to standardize instrument data for LIMS systems, data lakes, or downstream analysis. Supports auto-detection of instrument types. Outputs include full ASM JSON, flattened CSV for easy import, and exportable Python code for data engineers. Common triggers include converting instrument files, standardizing lab data, preparing data for upload to LIMS/ELN systems, or generating parser code for production pipelines.",
+  "sha256": "6167bf1731e568b63110a8f27e987cfe386f44e64cd2d78d9080d5d7628a79c5",
+  "candidate_categories": [
+    "information",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "bio-research/skills/instrument-data-to-allotrope/LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/anthropics/knowledge-work-plugins/d900840716eb/bio-research/skills/instrument-data-to-allotrope/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "bio-research/skills/instrument-data-to-allotrope/LICENSE.txt",
+      "sha256": "7505b489cc8ad7f16ba08343184320f1583303cfacdb9121b9b756bc073df1ab"
+    },
+    {
+      "source_path": "bio-research/skills/instrument-data-to-allotrope/references/asm_schema_overview.md",
+      "sha256": "339dc491f567d58535dc7c3db1c4bef143eae53ba964dcaf1995f91c970fd37d"
+    },
+    {
+      "source_path": "bio-research/skills/instrument-data-to-allotrope/references/field_classification_guide.md",
+      "sha256": "de83b5b6a0b16a3b3da2671efe94fb9535081154efdc55955caa3bfaf1bcd604"
+    },
+    {
+      "source_path": "bio-research/skills/instrument-data-to-allotrope/references/flattening_guide.md",
+      "sha256": "4f3602b21e6fd6c3dd384a072b983470133d2b7abe5ec46da60a1ce8b7629aab"
+    },
+    {
+      "source_path": "bio-research/skills/instrument-data-to-allotrope/references/supported_instruments.md",
+      "sha256": "eb9d30845eb05d8366d073883cd967a4ccc40eab18dfc1707c35a4100764c8bd"
+    },
+    {
+      "source_path": "bio-research/skills/instrument-data-to-allotrope/requirements.txt",
+      "sha256": "21433e5a443ee926e059dd51ef4497a208bd2f4ae04f8585205375ca12d2510c"
+    },
+    {
+      "source_path": "bio-research/skills/instrument-data-to-allotrope/scripts/convert_to_asm.py",
+      "sha256": "ac7984666cd18a7a1767209b84dadf19a36b02006bd9390a9579e049814d3e53"
+    },
+    {
+      "source_path": "bio-research/skills/instrument-data-to-allotrope/scripts/export_parser.py",
+      "sha256": "32467ff33bd588520d8a7a0acda12b2ec1b26d8058c6cd48c00ad44797a9d3b5"
+    },
+    {
+      "source_path": "bio-research/skills/instrument-data-to-allotrope/scripts/flatten_asm.py",
+      "sha256": "7ded9de71f82a88a3d9dedadb2713b5d33c9cb4d9a2014401dc6af35f90ef72d"
+    },
+    {
+      "source_path": "bio-research/skills/instrument-data-to-allotrope/scripts/validate_asm.py",
+      "sha256": "bb06708d3d2376fdd5fcca1b189440d0d7a4044b4ac949f85aab69644386ccf7"
+    }
+  ]
+}

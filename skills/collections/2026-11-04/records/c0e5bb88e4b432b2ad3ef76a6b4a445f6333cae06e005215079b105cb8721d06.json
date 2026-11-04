@@ -1,0 +1,104 @@
+{
+  "id": "microsoft/cat-agent-skills@7cbf35929c12d6b2170f2c55751f2388054dfc84:submissions/store-associate-assist/skills/product-compare/SKILL.md",
+  "repository": "microsoft/cat-agent-skills",
+  "source_url": "https://github.com/microsoft/cat-agent-skills/blob/7cbf35929c12d6b2170f2c55751f2388054dfc84/submissions/store-associate-assist/skills/product-compare/SKILL.md",
+  "source_path": "submissions/store-associate-assist/skills/product-compare/SKILL.md",
+  "source_commit": "7cbf35929c12d6b2170f2c55751f2388054dfc84",
+  "retrieved_at": "2026-11-04T14:27:04.590983+00:00",
+  "source_git_blob_sha": "bf01e0d7cc74e12d9d3ac0f1cb999d47f81155bb",
+  "source_git_mode": "100644",
+  "stars_at_collection": 97,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "product-compare",
+  "description": "Builds a side-by-side product comparison from the PIM extract with the deterministic product_compare engine. Use when the associate asks \"what's the difference between these two\", \"which should I recommend\", or names two SKUs.",
+  "sha256": "dd96dd75f360615b911e2afa01f253d126332afebac2b57729ea077aa6c77c23",
+  "candidate_categories": [
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "submissions/store-associate-assist/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/microsoft/cat-agent-skills/7cbf35929c12/submissions/store-associate-assist/skills/product-compare/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "submissions/store-associate-assist/skills/product-compare/assets/LICENSE.txt",
+      "sha256": "8e347405d87fe6a3c154ae81d41fbe8b0b891fda8a8016631beb20208fed1148",
+      "source_git_blob_sha": "f990e8d754db663c48edd0850ecba5d20e535fa0",
+      "source_git_mode": "100644",
+      "bytes": 1071
+    },
+    {
+      "source_path": "submissions/store-associate-assist/skills/product-compare/config/pim-extract.json",
+      "sha256": "78547f6bab3eca6cbe14d7ae826fff034881c36c0147a44587113daaa974f6f3",
+      "source_git_blob_sha": "2f3b78712c5de45725533314df863457987bf0d8",
+      "source_git_mode": "100644",
+      "bytes": 482
+    },
+    {
+      "source_path": "submissions/store-associate-assist/skills/product-compare/config/policy-library.json",
+      "sha256": "2fba2089e59db41acae7fce58cebe58ba68b4aed1e50a07d7ac9f2839c430d7f",
+      "source_git_blob_sha": "7bbba95452ec97455d94d409cd589e86b7a8f0b3",
+      "source_git_mode": "100644",
+      "bytes": 988
+    },
+    {
+      "source_path": "submissions/store-associate-assist/skills/product-compare/config/promo-pack.json",
+      "sha256": "5e4c8bd8fb1c3aa67276c384eb038e030c65e41a94694861c13b74c216413654",
+      "source_git_blob_sha": "06290cd21f3a20ce6ee02944dd95595da86ca5ff",
+      "source_git_mode": "100644",
+      "bytes": 450
+    },
+    {
+      "source_path": "submissions/store-associate-assist/skills/product-compare/contracts/rtl.store-associate-assist.v1.json",
+      "sha256": "5840b09e7e20b6faa1af61daf09b5e67d9d7e0621c3785211ae81a6f1146dbc8",
+      "source_git_blob_sha": "2c421992667c506bf437f46471342f96aaabfe64",
+      "source_git_mode": "100644",
+      "bytes": 1173
+    },
+    {
+      "source_path": "submissions/store-associate-assist/skills/product-compare/pim-extract.json",
+      "sha256": "78547f6bab3eca6cbe14d7ae826fff034881c36c0147a44587113daaa974f6f3",
+      "source_git_blob_sha": "2f3b78712c5de45725533314df863457987bf0d8",
+      "source_git_mode": "100644",
+      "bytes": 482
+    },
+    {
+      "source_path": "submissions/store-associate-assist/skills/product-compare/policy-library.json",
+      "sha256": "2fba2089e59db41acae7fce58cebe58ba68b4aed1e50a07d7ac9f2839c430d7f",
+      "source_git_blob_sha": "7bbba95452ec97455d94d409cd589e86b7a8f0b3",
+      "source_git_mode": "100644",
+      "bytes": 988
+    },
+    {
+      "source_path": "submissions/store-associate-assist/skills/product-compare/promo-pack.json",
+      "sha256": "5e4c8bd8fb1c3aa67276c384eb038e030c65e41a94694861c13b74c216413654",
+      "source_git_blob_sha": "06290cd21f3a20ce6ee02944dd95595da86ca5ff",
+      "source_git_mode": "100644",
+      "bytes": 450
+    },
+    {
+      "source_path": "submissions/store-associate-assist/skills/product-compare/references/assist-rules.md",
+      "sha256": "b4790b9f3d534f31a1d75f6afbb1cff8a963073916e90b623b4e93732d6ce268",
+      "source_git_blob_sha": "a5d276b9a3e0241d06431bc0174c9f8f327bcd96",
+      "source_git_mode": "100644",
+      "bytes": 1025
+    },
+    {
+      "source_path": "submissions/store-associate-assist/skills/product-compare/scripts/product_compare.py",
+      "sha256": "6076f32f22745292e320baa7c57372731d1872c62d9472bf19ea134e2315f3f0",
+      "source_git_blob_sha": "b527be2e3b600b853da67ccb99987d63ea8ecfa7",
+      "source_git_mode": "100644",
+      "bytes": 2196
+    }
+  ]
+}

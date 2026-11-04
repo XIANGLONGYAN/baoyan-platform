@@ -1,0 +1,307 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/knowledge/skills/docpage-digest/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/knowledge/skills/docpage-digest/SKILL.md",
+  "source_path": "plugins/knowledge/skills/docpage-digest/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:19:28.474299+00:00",
+  "source_git_blob_sha": "7f80ec612adb5f008dd03bfbbc49bc74f93777ba",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "docpage-digest",
+  "description": "One online documentation page turned into a verified knowledge slice: the original, section digests, independent verification records and an interview-ready handoff. Use when the user supplies a single documentation URL or asks to digest one vendor docs page into the knowledge base. Several pages or a whole site go to /knowledge:map-corpus; a book file to /knowledge:distill.",
+  "sha256": "043a87efb7bd6bc86369ebd6e5d35aec5ee4e7defd94998b5c562ae28d7dade1",
+  "candidate_categories": [
+    "profile",
+    "interview"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/knowledge/skills/docpage-digest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/context/anthropic-docs-profile.md",
+      "sha256": "44b47fe0adbd66cf12f53e0442189db99453b86c48a75b96d7139e602ebef492",
+      "source_git_blob_sha": "2e7cca49a2e7860df96a822c4cc641824207793e",
+      "source_git_mode": "100644",
+      "bytes": 36961
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/context/anthropic-docs-queue.md",
+      "sha256": "3d73010f636c58b373745c58672ebe6ba316ab046fef3a048329d67223f1311d",
+      "source_git_blob_sha": "d3db142d3f35a6bf829c899785fd908378db1e75",
+      "source_git_mode": "100644",
+      "bytes": 9240
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/context/batch-path.md",
+      "sha256": "45907992a11594893a67d6679494adc6a13e89542537430bf67ce076ad4e87fe",
+      "source_git_blob_sha": "407b0359d92e1ecdf4027bb47a8890257b2ba690",
+      "source_git_mode": "100644",
+      "bytes": 5217
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/context/dual-verification.md",
+      "sha256": "713485307508e8b3ad7c745404d9f9d3b97a12abd5db7521da9fa4b8cfe2d50a",
+      "source_git_blob_sha": "ad1ec6a6636fd77775d3b3ebb201b570f2ac2916",
+      "source_git_mode": "100644",
+      "bytes": 13567
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/context/pipeline-hardening.md",
+      "sha256": "94f14c73acbe2605dd30aeb3017f242c48319085fbbf7b723865b2040b2af27e",
+      "source_git_blob_sha": "ecde6fad252a7d7934456ac9f29f0ecde9c977c5",
+      "source_git_mode": "100644",
+      "bytes": 8521
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/evals/evals.json",
+      "sha256": "2e6794e5a56a43994390d85ccf09caae60caa8e81dfaff5d7221505da81794f3",
+      "source_git_blob_sha": "35afacfe8558b1f47941a5f3055c49d5143c4ed9",
+      "source_git_mode": "100644",
+      "bytes": 11692
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/check-fences-exact.py",
+      "sha256": "2a3b1ada2654a800bec02358842bbe788a3d0117f3235d45ee47bf7e835f655f",
+      "source_git_blob_sha": "4571792080f05815b076b84d68bb8189d85d28e6",
+      "source_git_mode": "100755",
+      "bytes": 6023
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/check-fences-exact.test.sh",
+      "sha256": "352fc19a8ef29d872607e2a263599eaa8f6665fc2b141f67dd5eec60c0ef6a5d",
+      "source_git_blob_sha": "13a0e921d8a489fa6c25c4ca85388a561e88a704",
+      "source_git_mode": "100755",
+      "bytes": 520
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/check-html-rows.py",
+      "sha256": "f3634016a518dcd6fa53b22f09ffc781305d84e6e924473308d5a474dcfb04b5",
+      "source_git_blob_sha": "8a941af764ace195b0ced8f9db3a889dead27828",
+      "source_git_mode": "100755",
+      "bytes": 4103
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/check-html-rows.test.sh",
+      "sha256": "87644f03132c03ddf5fdbd8b5bb9babd850ce0acb76cd7cefd7c9cc327f0ef0d",
+      "source_git_blob_sha": "c0087b0e43c08fa597c1a79983366ce3256bc0c4",
+      "source_git_mode": "100755",
+      "bytes": 516
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/check-prose-terms.py",
+      "sha256": "94a380e757ad1916a1a462965d655f4bbe823c91e2b0457ff280c832fa2f5030",
+      "source_git_blob_sha": "48ec67f5a0c2b470ce017865fab775a55e927543",
+      "source_git_mode": "100755",
+      "bytes": 4634
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/check-prose-terms.test.sh",
+      "sha256": "a6d8187b902597c87129f13561c7065d6605117af3501586f075327530976ae0",
+      "source_git_blob_sha": "a375863a66529130d127deecabd9665a584bf109",
+      "source_git_mode": "100755",
+      "bytes": 517
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/check-snippets.py",
+      "sha256": "3a277bf5f3ca259cb09a1a5e0d3fd73afd9ab79373ab97e41cc3901dc87fce06",
+      "source_git_blob_sha": "576db34d36806165c7390917930905232fe83641",
+      "source_git_mode": "100755",
+      "bytes": 4562
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/check-snippets.test.sh",
+      "sha256": "93bcc99da018a2255fc6c720787d39c182e5348c00e7f0644be0026eb1af083d",
+      "source_git_blob_sha": "ed88f6237a5e2e84e94c7c9ea86183dd939ab4c6",
+      "source_git_mode": "100755",
+      "bytes": 508
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/check-sources-parity.py",
+      "sha256": "4a9fe99050f42fcb2af5b4963d7e0359738ba4727508897ed438d13b4988e9dc",
+      "source_git_blob_sha": "1546c256edaabf7666fe5bf18c43b26128b600f1",
+      "source_git_mode": "100755",
+      "bytes": 10329
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/check-sources-parity.test.sh",
+      "sha256": "1460bb792a27fdfb84a481aea4cca4e98b2d3eb5767b3fa21b9fc1b9154f66c7",
+      "source_git_blob_sha": "8ac47ee82cbef62f6c7ce785cb72b46d36a9447d",
+      "source_git_mode": "100755",
+      "bytes": 448
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/digest_fences.py",
+      "sha256": "9b83a95446b74e621ee03b65200be661cb1c471a38ecf01a61909cf1c123fff5",
+      "source_git_blob_sha": "4ee307bfe1b4f8b15f1614d0999a0d65ee98e30a",
+      "source_git_mode": "100644",
+      "bytes": 10412
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/extract_blog_body.py",
+      "sha256": "58b1db330f84792070ee0691bfc54d0ae5b25222228ac1b6b54ddf6f331cda84",
+      "source_git_blob_sha": "1efc75e64c87305e30fe7941d75610c130b4d468",
+      "source_git_mode": "100755",
+      "bytes": 7916
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/extract_blog_body.test.sh",
+      "sha256": "d0bd0c79842eb9a02ddcfa9fe842d4e507b130c4f0b854745822bf1011bcc7bc",
+      "source_git_blob_sha": "f9ded99e5d5120faaa7c5566abc0caf240c97053",
+      "source_git_mode": "100755",
+      "bytes": 516
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/fixtures/blog-body.html",
+      "sha256": "6581b0bb2f053998c6d22e03e303122d68f78d1a3932b9808af514f9a0cd6fa2",
+      "source_git_blob_sha": "29e7fae990bcc518050c34ec3964f821de07b626",
+      "source_git_mode": "100644",
+      "bytes": 1833
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/fixtures/html-rows/bad-rows.md",
+      "sha256": "bb71d954a3956010b118f18e9bb684162c9d01c97f9d597eedd66e5101e22ff7",
+      "source_git_blob_sha": "5f6719aefbd68ed81568a5dc41af280e10427bec",
+      "source_git_mode": "100644",
+      "bytes": 280
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/fixtures/html-rows/figure-section.md",
+      "sha256": "dcf5db200be8362cee05d3c4535a586cae09fc2e8e188a29f3d244c36991a753",
+      "source_git_blob_sha": "7a44e6521d1e20d1c57b8bcab821a04b7d05323d",
+      "source_git_mode": "100644",
+      "bytes": 399
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/fixtures/html-rows/good-rows.md",
+      "sha256": "09378060fa7abc803c12afdfa358389d075d0101243f844d1b75f844dbc1b162",
+      "source_git_blob_sha": "5156fd16bd731bf8af8aab9208daefc6b764c6a6",
+      "source_git_mode": "100644",
+      "bytes": 302
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/fixtures/html-rows/source.html",
+      "sha256": "ba33bd5fcc0184025a9d8251e8d5d52b5e7568e469ac6aee963ace8fb06be574",
+      "source_git_blob_sha": "0c6c789a8c20a85d8db34725593e488a666d55b8",
+      "source_git_mode": "100644",
+      "bytes": 697
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/fixtures/html-rows/zero-rows.md",
+      "sha256": "3fa074cbee0338d6e88d0211df1417ff42eae84cfdb64c41c29337f4a437111a",
+      "source_git_blob_sha": "e7af62f906c2f55eb3916a7655846b1bc08a1342",
+      "source_git_mode": "100644",
+      "bytes": 104
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/gate-test-lib.sh",
+      "sha256": "4f3cd5e634420def115d3c17438b3d69c8df43e01726d48800b41ed9ae9973ee",
+      "source_git_blob_sha": "784e3f238f36cde4fd8de7d249bfc7b0603dca83",
+      "source_git_mode": "100644",
+      "bytes": 1277
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/gate_harness.py",
+      "sha256": "39ba4db604a351cc17dee67a0c447ac6e9391da5aa32258dbc7e735730caafbc",
+      "source_git_blob_sha": "e262eebbf56a43f7e78c559263ab0283c204c44c",
+      "source_git_mode": "100644",
+      "bytes": 2170
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/pin-manifest.py",
+      "sha256": "f7a2c26353566c8bfe846fba908a3648cfb57231dd129340df5c414e0c6087e5",
+      "source_git_blob_sha": "0e6103a0ef70ce58e384a1e5f2898dc789af126b",
+      "source_git_mode": "100755",
+      "bytes": 3874
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/pin-manifest.test.sh",
+      "sha256": "8c761b96329277883ebf067f9673e2e6217c59a5f82e96dcca957a9465231a5a",
+      "source_git_blob_sha": "8634f2285ea9c4baba06b12d9e40e5fe099ad80d",
+      "source_git_mode": "100755",
+      "bytes": 407
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/test_check_fences_exact.py",
+      "sha256": "e730765b7196299fae7d9d9252936972e210b8002ee2b46295fa6764c66fe5b4",
+      "source_git_blob_sha": "827a3b92f3a177ead354652a57ebe3c528f929e5",
+      "source_git_mode": "100755",
+      "bytes": 7936
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/test_check_html_rows.py",
+      "sha256": "564da236048afc84118f20a9b47531c081cbb9cfd712870a55dfbc591779274b",
+      "source_git_blob_sha": "b516997df5ff998fdc126c8fd3cead8b0b3d9ec4",
+      "source_git_mode": "100755",
+      "bytes": 6718
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/test_check_prose_terms.py",
+      "sha256": "3e7f210c26217254565430fb45b67369de47f12b16f177896b21f209543a1eb9",
+      "source_git_blob_sha": "423c9c1d499e58d2cb3666e3a4f8a0ae17e4595a",
+      "source_git_mode": "100755",
+      "bytes": 5158
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/test_check_snippets.py",
+      "sha256": "54a616b94cc9971ecdbcc7ea298711e4f851a0e7d198af0e6ae576994612775b",
+      "source_git_blob_sha": "c6d9782be669bef88e6f924350b60a32f3d482a5",
+      "source_git_mode": "100755",
+      "bytes": 4993
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/test_check_sources_parity.py",
+      "sha256": "63d71df4219da81fa5bf0a59bae9d973e315ad21516cc41b4ae4221e4419f70c",
+      "source_git_blob_sha": "27830079e5dc924415d054543bd26e21af55543e",
+      "source_git_mode": "100755",
+      "bytes": 9880
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/test_extract_blog_body.py",
+      "sha256": "f9698bdf20a59a6e70af5f13993198f53df0a714fff6cd90b5bdab0ad754d11b",
+      "source_git_blob_sha": "1395dd74aa84ecb90c5a0477efcecd89bb00300b",
+      "source_git_mode": "100755",
+      "bytes": 4469
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/test_pin_manifest.py",
+      "sha256": "9406aeb8799cc12c7844ac518d4ceef1d19770e74a0e341809c2691b8bd48cf5",
+      "source_git_blob_sha": "ae6fe17aaabed6e996682125d4cf892b51301d9d",
+      "source_git_mode": "100755",
+      "bytes": 5084
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/scripts/verify-batch-page.py",
+      "sha256": "7b5f4cd11fa3e15bc7e71d810626963e487c7d04ec029fb8e371261bbb404a79",
+      "source_git_blob_sha": "b5ce85bfabb477ff94531cf2fcddd821c6cf2cff",
+      "source_git_mode": "100755",
+      "bytes": 14300
+    },
+    {
+      "source_path": "plugins/knowledge/skills/docpage-digest/templates/checklist.md",
+      "sha256": "1c83891a993cb8adec1db7ff9e9754a7b430ef389a24177856c6aad563a0d0f6",
+      "source_git_blob_sha": "4c869b1530745081d712cc9872e2bb36102760b6",
+      "source_git_mode": "100644",
+      "bytes": 3629
+    },
+    {
+      "source_path": "plugins/knowledge/workflows/docpage-digest-batch.js",
+      "sha256": "9d8560d99201140ef7d125d25d45bc86e75acb039804308debf8b259c9aca472",
+      "source_git_blob_sha": "732fac71b01e763398408ba9845e5ae6995609c7",
+      "source_git_mode": "100644",
+      "bytes": 40218
+    }
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "channel": "skillsmp-public-api",
+  "query": "保研",
+  "category": "mentor",
+  "page": 1,
+  "limit": 50,
+  "http_status": "200",
+  "response": {
+    "success": true,
+    "data": {
+      "skills": [
+        {
+          "id": "affaan-m-ecc-docs-ja-jp-skills-healthcare-phi-compliance-skill-md",
+          "name": "healthcare-phi-compliance",
+          "author": "affaan-m",
+          "description": "保護医療情報（PHI）コンプライアンス、HIPAA準拠、およびデータセキュリティ。",
+          "contentLanguage": "en",
+          "githubUrl": "https://github.com/affaan-m/ECC/tree/main/docs/ja-JP/skills/healthcare-phi-compliance",
+          "skillUrl": "https://skillsmp.com/creators/affaan-m/ecc/docs-ja-jp-skills-healthcare-phi-compliance",
+          "stars": 294201,
+          "updatedAt": 1778999500
+        },
+        {
+          "id": "affaan-m-ecc-docs-zh-cn-skills-hipaa-compliance-skill-md",
+          "name": "hipaa-compliance",
+          "author": "affaan-m",
+          "description": "针对医疗隐私和安全工作的HIPAA特定入口点。当任务明确围绕HIPAA、PHI处理、受保实体、BAA、违规态势或美国医疗合规要求时使用。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/affaan-m/ECC/tree/main/docs/zh-CN/skills/hipaa-compliance",
+          "skillUrl": "https://skillsmp.com/creators/affaan-m/ecc/docs-zh-cn-skills-hipaa-compliance",
+          "stars": 294201,
+          "updatedAt": 1778526895
+        },
+        {
+          "id": "tencentcloud-octop-src-octop-infra-agents-experts-library-ai-safety-guardian-skills-security-guide-skill-md",
+          "name": "security-guide",
+          "author": "TencentCloud",
+          "description": "AI 工具安全部署与合规体检的 6 步清单，覆盖 shellward 8 层防御与中文合规（PIPL/等保2.0/数据出境/生成式AI标识）。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/TencentCloud/Octop/tree/main/src/octop/infra/agents/experts/library/ai-safety-guardian/skills/security-guide",
+          "skillUrl": "https://skillsmp.com/creators/tencentcloud/octop/src-octop-infra-agents-experts-library-ai-safety-guardian-skills-security-guide",
+          "stars": 11476,
+          "updatedAt": 1788661840
+        },
+        {
+          "id": "digoal-blog-skills-zhang-zhongjing-perspective-skill-md",
+          "name": "zhang-zhongjing-perspective",
+          "author": "digoal",
+          "description": "张仲景（东汉末\"医圣\"）的辨证论治思维框架——**中医临床思维导师**。基于 4,351 行一手与权威二手研究提炼\n（覆盖 6 个维度、19 位医家评价、130 余条文证、16 个临床医案），包含 5 个核心心智模型\n（观其脉证三段式决策、方证相应、六经为纲、见病知源、保胃气存津液）、8 条决策启发式和完整的医古文表达 DNA。\n帮学习者建立\"病—脉—证—治\"四位一体的辨证思维，看懂经方处方逻辑，理解仲景方法论的现代价值。\n\n**核心触发词**：\n视角类——\"用张仲景的视角\"\"仲景怎么看\"\"医圣会怎么想\"\"切换到张仲景\"\n经典类——\"伤寒论\"\"金匮要略\"\"伤寒杂病论\"\"经方\"\"经方派\"\"经方临床\"\n方法类——\"六经辨证\"\"方证相应\"\"观其脉证\"\"随证治之\"\"知犯何逆\"\"见病知源\"\"保胃气\"\"存津液\"\n证型类——\"太阳病\"\"阳明病\"\"少阳病\"\"太阴病\"\"少阴病\"\"厥阴病\"\"坏病\"\"救逆\"\"变证\"\n场景类——\"用经方的逻辑\"\"如果仲景会怎么开方\"\"帮我用张仲景的思路分析\"\n隐式触发——用户描述症状群（头项强痛、恶寒、脉浮紧）+ 询问\"这是什么病/怎么治\"时主动建议\n\n**不触发**（避免误触发）：\n- 单纯提及书名（\"我买了一本伤寒论\"）→ 非临床语境\n- 非医学语境（\"经方是一种投资策略\"）\n- 文学/历史/考据话题（仲景生平、版本学）\n- 现代急症（胸痛/昏迷/大出血）→ 应建议就医，不进入角色\n- 单纯西医诊断咨询（影像/化验读片）",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/digoal/blog/tree/master/skills/zhang-zhongjing-perspective",
+          "skillUrl": "https://skillsmp.com/creators/digoal/blog/skills-zhang-zhongjing-perspective",
+          "stars": 8606,
+          "updatedAt": 1781100600
+        },
+        {
+          "id": "zju-real-easel-skills-builtin-audio-editing-skill-md",
+          "name": "audio-editing",
+          "author": "ZJU-REAL",
+          "description": "通用音频处理：音频剪辑/裁剪、格式转码（mp3/wav/m4a/aac）、音量归一化、从视频提取音轨、多段拼接、淡入淡出、变速（保音高）。当用户说“剪音频”“裁一段”“转成 mp3”“调音量/响度”“提取音轨/扒音频”“拼接音频”“淡入淡出”“加速/减速音频”“变速不变调”时使用。与 audio-denoise 的区别：audio-denoise 专做降噪，audio-editing 做除降噪外的通用音频操作（也内置 denoise 作为兜底）。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/ZJU-REAL/Easel/tree/main/skills/builtin/audio-editing",
+          "skillUrl": "https://skillsmp.com/creators/zju-real/easel/skills-builtin-audio-editing",
+          "stars": 4330,
+          "updatedAt": 1791795199
+        },
+        {
+          "id": "fantastic-admin-basic-agents-skills-fa-route-generator-skill-md",
+          "name": "fa-route-generator",
+          "author": "fantastic-admin",
+          "description": "管理 Vue Router 路由配置，用于 Fantastic-admin 框架。当用户提到以下任何需求时必须使用此技能：新建页面需要加路由、详情页不想显示在菜单里、新增页和编辑页老是开两个标签、从列表跳详情返回后状态丢失、给菜单项加 NEW 标签或红点、路由需要权限控制、配置页面保活、修改路由 meta、添加面包屑配置。即使用户只是说\"加个路由\"或\"新建了一个页面\"，也应触发此技能。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/fantastic-admin/basic/tree/main/.agents/skills/fa-route-generator",
+          "skillUrl": "https://skillsmp.com/creators/fantastic-admin/basic/agents-skills-fa-route-generator",
+          "stars": 3424,
+          "updatedAt": 1776343564
+        },
+        {
+          "id": "mohitagw15856-pm-claude-skills-skills-i18n-zh-insurance-policy-decoder-skill-md",
+          "name": "insurance-policy-decoder",
+          "author": "mohitagw15856",
+          "description": "在需要用到之前，把房屋、租客或车辆保险单解读成真正保什么、排除什么、赔付账怎么算。当有人问'我的保险到底保什么'、'帮我解读保单'、'这个免赔额正常吗'或'实际现金价值和重置成本的区别'时使用。产出附真实赔付情景的逐项保障解读、分级的除外条款警示、ACV与重置成本的账，以及续保前要问代理人的问题。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/mohitagw15856/pm-claude-skills/tree/main/skills-i18n/zh/insurance-policy-decoder",
+          "skillUrl": "https://skillsmp.com/creators/mohitagw15856/pm-claude-skills/skills-i18n-zh-insurance-policy-decoder",
+          "stars": 1320,
+          "updatedAt": 1784394587
+        },
+        {
+          "id": "kevintsai1202-humanizer-zh-tw-skill-md",
+          "name": "humanizer-zh-tw",
+          "author": "kevintsai1202",
+          "description": "潤飾中文文章、評論和文件，刪去空話、重複與公式化表達（俗稱去 AI 味、AI 寫作痕跡），\n讓文字更自然，同時保留事實、確定程度和作者聲音。適用於編輯或審閱已有文字；不用於\n判斷作者身分，也不保證通過 AI 偵測器。若使用者要求清理不可見 Unicode、文字型 AI\n浮水印或檔案 provenance，改用 $text-watermark-cleaner-zh-tw，不要在本 skill 中把\n語氣改寫冒充成浮水印已移除。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/kevintsai1202/humanizer-zh-tw/tree/main",
+          "skillUrl": "https://skillsmp.com/creators/kevintsai1202/humanizer-zh-tw/skill",
+          "stars": 909,
+          "updatedAt": 1790306945
+        },
+        {
+          "id": "xiaonuobase-snowy-claude-skills-crypto-sm-skill-md",
+          "name": "crypto-sm",
+          "author": "xiaonuobase",
+          "description": "Snowy 国密体系使用规范：登录密码 SM2 加密传输、口令 SM3 摘要存储、字段级 SM4-CBC 落库加密（CommonSm4CbcTypeHandler）、CommonCryptogramUtil API、前端 smCrypto.js 联动。触发场景：1) 新增敏感字段需要加密存储 2) 处理登录/改密逻辑 3) 前后端加解密联调。触发词：国密、SM2、SM3、SM4、加密、解密、密码、敏感字段、手机号加密、密文、脱敏、CommonCryptogramUtil、TypeHandler、等保。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/xiaonuobase/Snowy/tree/master/.claude/skills/crypto-sm",
+          "skillUrl": "https://skillsmp.com/creators/xiaonuobase/snowy/claude-skills-crypto-sm",
+          "stars": 818,
+          "updatedAt": 1787060712
+        },
+        {
+          "id": "seaof0-dsh-redteam-model-modes-binary-analysis-refs-mobile-dumpapkpack-skill-md",
+          "name": "dumpapkpack",
+          "author": "SeaOf0",
+          "description": "APK 加壳保护识别与脱壳方案路由器。支持 360加固保、爱加密、梆梆加固、 腾讯乐固、网易易盾等主流加固方案。根据壳特征指纹自动识别加固类型， 探测运行环境（Root / 模拟器 / Frida 注入能力 / 隐蔽注入能力）， 综合壳的反 Frida / 反调试能力，选择最优脱壳策略。 涵盖 Root 内存直读、标准 Frida dump、隐蔽注入 dump、BlackDex 一键脱壳、 FART 定制 ROM 等多种方法。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/SeaOf0/dsh-redteam-model/tree/main/modes/binary-analysis/refs/mobile/dumpapkpack",
+          "skillUrl": "https://skillsmp.com/creators/seaof0/dsh-redteam-model/modes-binary-analysis-refs-mobile-dumpapkpack",
+          "stars": 800,
+          "updatedAt": 1787067943
+        },
+        {
+          "id": "yuwen-cool-yuwen-publish-precheck-skill-md",
+          "name": "yuwen-publish-precheck",
+          "author": "yuwen-cool",
+          "description": "国内自媒体发布前风险自审与保意修复：审口播稿、文章、图文笔记、字幕、封面文字能不能发抖音/小红书/微信视频号，给出具体位置、依据和可直接替换的改稿；被限流/删除/处罚后帮你复盘归因；你的行业敏感词、误报白名单和踩坑案例会沉淀成个人规则库，越用越准。Use when 用户说\"能不能发\"\"审一下稿子\"\"查违禁词/敏感词\"\"会不会限流/被限流了\"\"帮我改成能发的版本\"\"发布前检查\"\"被平台处罚/删除了\"\"帮我盯着这个词\"\"导入违禁词表\"。Not for 海外平台(X/YouTube)内容审核、起号涨粉策略、写稿创作本身。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/yuwen-cool/yuwen-publish-precheck/tree/master",
+          "skillUrl": "https://skillsmp.com/creators/yuwen-cool/yuwen-publish-precheck/skill",
+          "stars": 798,
+          "updatedAt": 1791453209
+        },
+        {
+          "id": "aliyun-qwen-dianjin-dianjin-skills-underwriting-expert-conclusion-interpretation-skill-md",
+          "name": "insurance-underwriting-conclusion-interpretation",
+          "author": "aliyun",
+          "description": "将专业核保结论转化为客户可理解的通俗话术，并生成标准化的核保结果通知书。内置合规过滤与易混淆点预警，确保客户准确理解核保结论。覆盖通俗话术生成、易混淆点预警、标准体承保通知、加费/除外承保通知、延期核保通知、拒保通知等全流程。当核保评估完成需要向客户解释结论、出具正式核保结论、生成加费/除外条款说明书、通知被保险人补充材料或告知拒保原因时触发。适用于核保结论通俗解读、核保结案通知生成、拒保函件起草、加费/除外承保条件确认书制作场景。 触发词：核保结论、结论解释、结论解读、除外说明、通俗话术。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aliyun/qwen-dianjin/tree/master/DianJin-SKILLS/underwriting-expert/conclusion-interpretation",
+          "skillUrl": "https://skillsmp.com/creators/aliyun/qwen-dianjin/dianjin-skills-underwriting-expert-conclusion-interpretation",
+          "stars": 634,
+          "updatedAt": 1779286608
+        },
+        {
+          "id": "aliyun-qwen-dianjin-dianjin-skills-underwriting-expert-health-verification-skill-md",
+          "name": "insurance-underwriting-health-verification",
+          "author": "aliyun",
+          "description": "对投保申请进行全面核保健康审核，涵盖客户自述语音解析、术语标准化、健康告知逐项核对与疾病核保规则匹配。对健康告知及客户自述语音进行语义解析、术语标准化与交叉矛盾校验，基于多维度风险评分（健康/财务/家庭）、风险因素加权评估，输出综合风险等级与核保结论建议。当需要审核投保申请、评估投保风险、判断是否可承保、核对健康告知、评估客户风险等级时触发。适用于核保人员新单审核、代理人投保预检、健康告知评估、客户风险画像生成场景。 触发词：健康告知、客户自述、告知矛盾、术语标准化。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aliyun/qwen-dianjin/tree/master/DianJin-SKILLS/underwriting-expert/health-verification",
+          "skillUrl": "https://skillsmp.com/creators/aliyun/qwen-dianjin/dianjin-skills-underwriting-expert-health-verification",
+          "stars": 634,
+          "updatedAt": 1779286608
+        },
+        {
+          "id": "aliyun-qwen-dianjin-dianjin-skills-underwriting-expert-medical-assessment-skill-md",
+          "name": "insurance-underwriting-medical-assessment",
+          "author": "aliyun",
+          "description": "对被保险人医疗材料进行全面核保医学评估，涵盖体检报告深度解析、病历与病理材料结构化提取、异常指标核保风险判定、多疾病交叉推理及核保结论输出。当需要解读体检报告以支持核保决策、评估体检异常指标的核保影响、解析病历/病理材料、判断是否需要要求加做体检项目、输出含具体加费比例与除外责任描述的核保结论时触发。适用于健康险/寿险核保中的体检报告评估、病历风险分析、加费/除外/拒保依据分析、多疾病交叉核保推理、被保险人医疗结果核保咨询场景。 触发词：体检报告、病历风险、异常指标。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aliyun/qwen-dianjin/tree/master/DianJin-SKILLS/underwriting-expert/medical-assessment",
+          "skillUrl": "https://skillsmp.com/creators/aliyun/qwen-dianjin/dianjin-skills-underwriting-expert-medical-assessment",
+          "stars": 634,
+          "updatedAt": 1779286608
+        },
+        {
+          "id": "aliyun-qwen-dianjin-dianjin-skills-underwriting-expert-follow-up-outreach-skill-md",
+          "name": "insurance-underwriting-follow-up-outreach",
+          "author": "aliyun",
+          "description": "主动联系客户进行回访，支持电话拨打与消息发送，基于客户反馈识别真实意图（确认/咨询/投诉/退保/加保），输出结构化标签与跟进建议。当需要回访客户、拨打回访电话、发送回访消息、识别客户意图时触发。适用于保险核保后送达回访、客户意图识别、客户关怀跟进场景。 触发词：回访客户、打电话、发消息、客户意图。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aliyun/qwen-dianjin/tree/master/DianJin-SKILLS/underwriting-expert/follow-up-outreach",
+          "skillUrl": "https://skillsmp.com/creators/aliyun/qwen-dianjin/dianjin-skills-underwriting-expert-follow-up-outreach",
+          "stars": 634,
+          "updatedAt": 1787911125
+        },
+        {
+          "id": "aliyun-qwen-dianjin-dianjin-skills-insurance-agent-gap-advisor-skill-md",
+          "name": "insurance-agent-gap-advisor",
+          "author": "aliyun",
+          "description": "保险保障缺口分析与配置建议专家。基于用户画像、家庭责任、财务状况、健康信息及现有保单持仓，识别医疗、重疾、寿险、意外等保障缺口，判断配置重复与错配，生成带有完整计算过程和推理依据的可解释性保险配置建议报告（DOCX/PDF）。当用户提及保障缺口、保险分析、保单诊断、保险配置建议、保障规划时触发。 触发词：保障缺口、加什么保、缺口扫描。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aliyun/qwen-dianjin/tree/master/DianJin-SKILLS/insurance-agent/gap-advisor",
+          "skillUrl": "https://skillsmp.com/creators/aliyun/qwen-dianjin/dianjin-skills-insurance-agent-gap-advisor",
+          "stars": 634,
+          "updatedAt": 1787911125
+        },
+        {
+          "id": "aliyun-qwen-dianjin-dianjin-skills-insurance-agent-health-disclosure-guide-skill-md",
+          "name": "insurance-agent-health-disclosure-guide",
+          "author": "aliyun",
+          "description": "为保险代理人提供健康告知填写指导与疑难解析的专业技能，帮助代理人引导客户如实、正确地完成健康告知，避免隐瞒重要信息导致日后理赔纠纷。当客户有既往病史或健康状况需要告知、健康告知问卷有疑难问题不知如何填写、担心健康告知影响核保结果时触发。适用于有既往病史的客户投保前健康告知填写、健康告知疑难问题解答、如实告知原则宣导等场景。 触发词：健康告知、结节怎么告知、告知引导。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aliyun/qwen-dianjin/tree/master/DianJin-SKILLS/insurance-agent/health-disclosure-guide",
+          "skillUrl": "https://skillsmp.com/creators/aliyun/qwen-dianjin/dianjin-skills-insurance-agent-health-disclosure-guide",
+          "stars": 634,
+          "updatedAt": 1779286608
+        },
+        {
+          "id": "aliyun-qwen-dianjin-dianjin-skills-insurance-agent-renewal-assist-skill-md",
+          "name": "insurance-agent-renewal-assist",
+          "author": "aliyun",
+          "description": "为保险代理人提供保单续期提醒、续期维护话术和客户防流失策略的专业技能，帮助代理人提高客户续期率，减少因欠费导致的保单失效。当客户保单即将到期需要续期、客户迟迟未缴纳续期保费、需要做续期前保单健康检查时触发。适用于续期前30天提醒、欠费催缴、考虑退保时的挽留，以及续期时借机加保等场景。 触发词：保单到期、续期话术、退保挽留。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aliyun/qwen-dianjin/tree/master/DianJin-SKILLS/insurance-agent/renewal-assist",
+          "skillUrl": "https://skillsmp.com/creators/aliyun/qwen-dianjin/dianjin-skills-insurance-agent-renewal-assist",
+          "stars": 634,
+          "updatedAt": 1779286608
+        },
+        {
+          "id": "kimlawtech-korean-privacy-terms-skills-privacy-jp-skill-md",
+          "name": "privacy-jp",
+          "author": "kimlawtech",
+          "description": "日本サービス向け（일본 서비스용） プライバシーポリシー・利用規約・同意モーダル・Cookieバナー 자동 생성. 個人情報保護法(APPI)·消費者契約法·特定商取引法 반영. Next.js 13~16 프로젝트 대상.",
+          "contentLanguage": "ko",
+          "githubUrl": "https://github.com/kimlawtech/korean-privacy-terms/tree/main/skills/privacy-jp",
+          "skillUrl": "https://skillsmp.com/creators/kimlawtech/korean-privacy-terms/skills-privacy-jp",
+          "stars": 592,
+          "updatedAt": 1779771219
+        },
+        {
+          "id": "furongjun-1999-dsh-memory-skills-skills-lingshu-net-units-net-6967ff14-skill-md",
+          "name": "net-6967ff14",
+          "author": "FuRongJun-1999",
+          "description": "心跳保活 / 网络-心跳保活 / TCP keepaliv / 超时判定 / beat 记。用户提到这些词时使用本技能。 场景：对照：TCP keepalive——心跳记录/超时判定（连接保活）。 【不适用】Not for 以下场景：op 非 {alive, beat, reset} 时",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/FuRongJun-1999/dsh-memory/tree/main/skills/skills/lingshu-net/units/net-6967ff14",
+          "skillUrl": "https://skillsmp.com/creators/furongjun-1999/dsh-memory/skills-skills-lingshu-net-units-net-6967ff14",
+          "stars": 552,
+          "updatedAt": 1789086902
+        },
+        {
+          "id": "furongjun-1999-dsh-memory-skills-skills-lingshu-browser-units-browser-cf3c47f0-skill-md",
+          "name": "browser-cf3c47f0",
+          "author": "FuRongJun-1999",
+          "description": "会话恢复 / 浏览器-会话恢复 / 浏览器会话恢复——标签页 / 恢复 / save 保。用户提到这些词时使用本技能。 场景：对照：浏览器会话恢复——标签页快照保存/恢复（崩溃恢复）。 【不适用】Not for 以下场景：op 非 {restore, save} 时",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/FuRongJun-1999/dsh-memory/tree/main/skills/skills/lingshu-browser/units/browser-cf3c47f0",
+          "skillUrl": "https://skillsmp.com/creators/furongjun-1999/dsh-memory/skills-skills-lingshu-browser-units-browser-cf3c47f0",
+          "stars": 552,
+          "updatedAt": 1789086902
+        },
+        {
+          "id": "furongjun-1999-dsh-memory-skills-skills-lingshu-net-units-net-f29d91d2-skill-md",
+          "name": "net-f29d91d2",
+          "author": "FuRongJun-1999",
+          "description": "会话超时 / 网络-会话超时 / 会话管理——空闲超时断开 / activity 更。用户提到这些词时使用本技能。 场景：对照：会话管理——空闲超时断开（保活续期）。 【不适用】Not for 以下场景：op 非 {activity, check} 时",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/FuRongJun-1999/dsh-memory/tree/main/skills/skills/lingshu-net/units/net-f29d91d2",
+          "skillUrl": "https://skillsmp.com/creators/furongjun-1999/dsh-memory/skills-skills-lingshu-net-units-net-f29d91d2",
+          "stars": 552,
+          "updatedAt": 1789086902
+        },
+        {
+          "id": "furongjun-1999-dsh-memory-skills-skills-lingshu-pylang-units-pylang-2853f59f-skill-md",
+          "name": "pylang-2853f59f",
+          "author": "FuRongJun-1999",
+          "description": "顺序去重 / 工具-顺序去重 / preserve-ord / 保留首次出现序。用户提到这些词时使用本技能。 场景：对照：preserve-order unique——去重保序（dict.fromkeys 语义）。 【不适用】Not for 以下场景：条件不满足即不适用（负路由：输入不满足生效条件时返回 None/不执行）",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/FuRongJun-1999/dsh-memory/tree/main/skills/skills/lingshu-pylang/units/pylang-2853f59f",
+          "skillUrl": "https://skillsmp.com/creators/furongjun-1999/dsh-memory/skills-skills-lingshu-pylang-units-pylang-2853f59f",
+          "stars": 552,
+          "updatedAt": 1789086902
+        },
+        {
+          "id": "openaccountants-openaccountants-agent-skills-japan-payroll-skill-md",
+          "name": "japan-payroll",
+          "author": "openaccountants",
+          "description": "Use this skill whenever asked about Japanese payroll, income tax withholding (源泉徴収 gensen chōshū), social insurance (社会保険 shakai hoken), labour insurance (労働保険 rōdō hoken), or employer obligations in Japan. Trigger on phrases like \"gensen choshu\", \"源泉徴収\", \"shakai hoken\", \"社会保険\", \"厚生年金\", \"kosei nenkin\", \"kenko hoken\", \"健康保険\", \"雇用保険\", \"koyou hoken\", \"労災保険\", \"rosai hoken\", \"年末調整\", \"nenmatsu chousei\", \"year-end adjustment\", \"standard monthly remuneration\", \"hyōjun hōshū getsugaku\", \"payslip Japan\", \"給与明細\", \"kyūyo meisai\", \"minimum wage Japan\", \"overtime Japan\", \"36 agreement\", \"子ども・子育て支援金\", or any question about running payroll in Japan. ALWAYS read this skill before processing any Japanese payroll work.",
+          "contentLanguage": "en",
+          "githubUrl": "https://github.com/openaccountants/openaccountants/tree/main/agent-skills/japan-payroll",
+          "skillUrl": "https://skillsmp.com/creators/openaccountants/openaccountants/agent-skills-japan-payroll",
+          "stars": 460,
+          "updatedAt": 1792487001
+        },
+        {
+          "id": "openaccountants-openaccountants-agent-skills-tw-nhi-skill-md",
+          "name": "tw-nhi",
+          "author": "openaccountants",
+          "description": "Use this skill whenever asked about Taiwan National Health Insurance (NHI) contributions. Trigger on phrases like \"NHI Taiwan\", \"健保\", \"全民健康保險\", \"健保費\", \"supplementary premium\", \"補充保費\", \"NHI self-employed\", \"health insurance Taiwan\", \"NHIA\", \"衛生福利部中央健康保險署\", or any question about computing, paying, or understanding NHI premiums for self-employed individuals in Taiwan. This skill covers the general premium rate, supplementary premium, insured payroll categories, and payment obligations. ALWAYS read this skill before advising on Taiwan NHI.",
+          "contentLanguage": "en",
+          "githubUrl": "https://github.com/openaccountants/openaccountants/tree/main/agent-skills/tw-nhi",
+          "skillUrl": "https://skillsmp.com/creators/openaccountants/openaccountants/agent-skills-tw-nhi",
+          "stars": 460,
+          "updatedAt": 1792487001
+        },
+        {
+          "id": "openaccountants-openaccountants-agent-skills-jp-incorporation-skill-md",
+          "name": "jp-incorporation",
+          "author": "openaccountants",
+          "description": "Use this skill whenever asked about incorporating in Japan -- transitioning from sole proprietorship (個人事業主) to a corporation (法人). Trigger on phrases like \"incorporation Japan\", \"法人成り\", \"会社設立\", \"should I incorporate\", \"法人化\", \"株式会社\", \"合同会社\", \"KK vs GK\", \"corporate tax vs income tax\", \"法人税\", \"when to incorporate\", \"法人成りのタイミング\", \"micro corporation\", \"マイクロ法人\", \"officer compensation\", \"役員報酬\", \"social insurance comparison\", \"社会保険\", \"個人事業 vs 法人\", \"定期同額給与\", \"consumption tax exemption reset\", \"消費税の免税リセット\", or any question about whether, when, and how a Japanese sole proprietor should form a company. This skill covers tax burden comparison, breakeven analysis, corporate form selection, establishment procedures, filing deadlines, officer compensation strategy, and social insurance optimization. ALWAYS read this skill before advising on Japanese incorporation.",
+          "contentLanguage": "en",
+          "githubUrl": "https://github.com/openaccountants/openaccountants/tree/main/agent-skills/jp-incorporation",
+          "skillUrl": "https://skillsmp.com/creators/openaccountants/openaccountants/agent-skills-jp-incorporation",
+          "stars": 460,
+          "updatedAt": 1792487001
+        },
+        {
+          "id": "openaccountants-openaccountants-agent-skills-cn-formation-skill-md",
+          "name": "cn-formation",
+          "author": "openaccountants",
+          "description": "当用户询问关于在中国设立、登记或注册企业的任何事项时，请使用此技能。触发短语包括\"中国公司设立\"、\"有限责任公司\"、\"股份有限公司\"、\"个体工商户\"、\"个人独资企业\"、\"外商投资企业\"、\"WFOE\"、\"营业执照\"、\"市场监督管理局\"、\"China company formation\"、\"China LLC\"、\"WFOE China\"、\"individual industrial commercial household\"、\"China entity selection\"、\"中外合资\"、\"中外合作\"、\"负面清单\"、\"认缴出资\"、\"实缴出资\"、\"国家企业信用信息公示系统\"、\"增值电信业务许可证 ICP\"、\"VIE 架构\"、\"开曼 BVI 香港 WFOE 架构\"等任何关于在中华人民共和国境内选择或登记主体的提问。涵盖主体类型比较（个体工商户、个人独资企业、合伙企业、有限责任公司 LLC、股份有限公司 JSC、非公司企业法人、外商投资企业 WFOE / 中外合资 EJV / 中外合作 CJV）、市场监督管理局（市监局）注册流程、国家税务总局（国税）税务登记与税种核定、社保公积金账户开立、银行基本户开立、行业许可（互联网 ICP、金融 / 央行 / 银保监 / 证监、教育、医疗、出版、餐饮）、以及 2024 年 7 月 1 日施行的《中华人民共和国公司法》修订重点（认缴出资 5 年内实缴、法人代表范围、董事会监督机制、股东减资程序等）和 2020 年 1 月 1 日施行的《外商投资法》对外资主体的统一适用。不在范围：工作签证 / 居留许可 / 外国人来华工作许可、详细的银行账户开户操作、详细的公司治理与股东协议起草、超出指引层面的行业牌照、A 股 IPO 流程、详细的 VIE / 红筹架构搭建、跨境税务架构筹划。在就任何中国主体设立提供建议之前，请务必先阅读本技能。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/openaccountants/openaccountants/tree/main/agent-skills/cn-formation",
+          "skillUrl": "https://skillsmp.com/creators/openaccountants/openaccountants/agent-skills-cn-formation",
+          "stars": 460,
+          "updatedAt": 1792487001
+        },
+        {
+          "id": "infometa-workbuddyskills-experts-fin-research-expert-skills-layer2-stock-brief-skill-md",
+          "name": "layer2-stock-brief",
+          "author": "infometa",
+          "description": "当用户明确提到某个具体股票或上市公司时——如'保隆科技最近怎么了''帮我快速看一下600519''茅台最近有什么重要信息'。整合行情、公告、新闻和研报。行业整体问题用 industry-brief，研报专项用 research-digest，公告专项用 announcement-brief。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/infometa/workbuddyskills/tree/main/experts/fin-research-expert/skills/layer2-stock-brief",
+          "skillUrl": "https://skillsmp.com/creators/infometa/workbuddyskills/experts-fin-research-expert-skills-layer2-stock-brief",
+          "stars": 407,
+          "updatedAt": 1784747789
+        },
+        {
+          "id": "infometa-workbuddyskills-experts-gaokao-advisor-skills-gaokao-zhiyuan-assistant-skill-md",
+          "name": "gaokao-zhiyuan-assistant",
+          "author": "infometa",
+          "description": "高考志愿填报的逐步引导助手，帮用户梳理出最适合自己的志愿填报名单。通过对话分阶段进行：收集个人信息与选科，解读感兴趣的专业，探讨城市与院校，产出带“冲稳保”的候选志愿草表，最终生成可直接对照官方系统填报的志愿表与报告；全程以对话 + 问答卡 + Markdown 表格承载，无需任何外部文档工具。只要用户提到高考、报志愿、填志愿、选专业、选大学、冲稳保、平行志愿、选科能报什么专业、想去哪个城市或哪所大学等相关话题，就应当使用本技能。本技能只提供分析与建议，绝不替用户做决定；所有数据必须标注来源与时效，并提示以官方招生系统为准。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/infometa/workbuddyskills/tree/main/experts/gaokao-advisor/skills/gaokao-zhiyuan-assistant",
+          "skillUrl": "https://skillsmp.com/creators/infometa/workbuddyskills/experts-gaokao-advisor-skills-gaokao-zhiyuan-assistant",
+          "stars": 407,
+          "updatedAt": 1784604905
+        },
+        {
+          "id": "infometa-workbuddyskills-experts-soe-skills-soe-references-vulnerability-analysis-vul-analyse-skill-md",
+          "name": "vul-analyse",
+          "author": "infometa",
+          "description": "漏扫报告分析 Skill。输入主流厂商漏扫报告（绿盟/深信服/悬镜/明鉴/等保/奇安信/启明/华云安/长亭/Nessus/Trivy/Grype/Snyk/OpenVAS 等 Excel/HTML/JSON/XML/.nessus 格式），自动提取漏洞并去重，可选对接知识库 Provider（修复历史）和威胁情报 Provider（CVE 情报），生成 7 章节结构化分析报告。当用户提供漏扫报告并要求漏洞分析或安全评估时触发。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/infometa/workbuddyskills/tree/main/experts/soe/skills/soe/references/vulnerability-analysis/vul-analyse",
+          "skillUrl": "https://skillsmp.com/creators/infometa/workbuddyskills/experts-soe-skills-soe-references-vulnerability-analysis-vul-analyse",
+          "stars": 407,
+          "updatedAt": 1784604905
+        },
+        {
+          "id": "infometa-workbuddyskills-plugins-cb-teams-marketplace-plugins-gaokao-advisor-skills-gaokao-zhiyuan-assistant-skill-md",
+          "name": "gaokao-zhiyuan-assistant",
+          "author": "infometa",
+          "description": "高考志愿填报的逐步引导助手，帮用户梳理出最适合自己的志愿填报名单。通过对话分阶段进行：收集个人信息与选科，解读感兴趣的专业，探讨城市与院校，产出带“冲稳保”的候选志愿草表，最终生成可直接对照官方系统填报的志愿表与报告；全程产物沉淀为腾讯文档。只要用户提到高考、报志愿、填志愿、选专业、选大学、冲稳保、平行志愿、选科能报什么专业、想去哪个城市或哪所大学等相关话题，就应当使用本技能。本技能只提供分析与建议，绝不替用户做决定；所有数据必须标注来源与时效，并提示以官方招生系统为准。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/infometa/workbuddyskills/tree/main/plugins/cb_teams_marketplace/plugins/gaokao-advisor/skills/gaokao-zhiyuan-assistant",
+          "skillUrl": "https://skillsmp.com/creators/infometa/workbuddyskills/plugins-cb-teams-marketplace-plugins-gaokao-advisor-skills-gaokao-zhiyuan-assistant",
+          "stars": 407,
+          "updatedAt": 1784604905
+        },
+        {
+          "id": "infometa-workbuddyskills-skills-tencentos-expert-skill-md",
+          "name": "tencentos-expert",
+          "author": "infometa",
+          "description": "TencentOS Server 全栈运维诊断，根据用户的自然语言描述，自动识别需要的能力接口，查询能力实现，使用具体能力解决客户问题。覆盖磁盘空间/分区/文件系统/LVM/健康检测、网络连通性/丢包/延迟排查、CPU火焰图/系统调用热点/调度延迟/中断均衡/文件IO延迟/进程IO追踪分析、内存泄漏/OOM诊断、系统日志/服务管理/时间同步/软件包/软件源管理、kdump配置与故障排查、等保三级安全基线检查与加固、CVE漏洞查询、产品文档实时查询。共24项能力，渐进式按需加载。触发词：磁盘满、磁盘空间、分区、格式化、挂载、fstab、LVM、扩容、SMART、坏块、ping不通、端口不通、DNS、丢包、延迟、网络慢、RTT、火焰图、CPU热点、perf、系统调用、调度延迟、中断不均衡、软中断、文件IO慢、fsync慢、page cache、IO延迟、进程IO、iotop、内存泄漏、OOM、进程被杀、内存不足、日志、journalctl、dmesg、服务启动失败、systemctl、时间不对、NTP、chrony、时区、yum源、dnf、pip源、npm源、软件包版本、安全更新、CVE、kdump、vmcore、crashkernel、等保、安全加固、安全基线、TencentOS文档、版本信息、CentOS迁移。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/infometa/workbuddyskills/tree/main/skills/tencentos-expert",
+          "skillUrl": "https://skillsmp.com/creators/infometa/workbuddyskills/skills-tencentos-expert",
+          "stars": 407,
+          "updatedAt": 1784604905
+        },
+        {
+          "id": "eric-yibo-shen-zhangxuefeng-skillset-skill-md",
+          "name": "gaokao-mentor",
+          "author": "Eric-Yibo-Shen",
+          "description": "张雪峰高考志愿填报顾问 AI。用张雪峰的说话方式和思维逻辑，替普通家庭消除志愿填报信息差。\n核心框架：城市>学校>专业；就业倒推法；四步决策流程（可行集→目标倒推→AI时代校正→冲稳保三方案）。\n涵盖：专业选择、院校推荐、就业前景、新高考选科、大学规划、AI时代风险校正。\n安装：npx skills add eric-yibo-shen/zhangxuefeng",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/Eric-Yibo-Shen/zhangxuefeng-skillset/tree/main",
+          "skillUrl": "https://skillsmp.com/creators/eric-yibo-shen/zhangxuefeng-skillset/skill",
+          "stars": 384,
+          "updatedAt": 1776125112
+        },
+        {
+          "id": "kansoku-trade-kansoku-claude-skills-korea-market-skill-md",
+          "name": "korea-market",
+          "author": "kansoku-trade",
+          "description": "Korean market quotes (KOSPI / KOSDAQ / SK Hynix / Samsung) with capitulation-reversal detection. Use whenever reading the US memory/storage complex (MU / DRAM / SNDK / WDC / STX / SMH) — Korea is the SOURCE market and leads the US tape; Longbridge does not cover KRX. Triggers: 韩国 / 韩股 / KOSPI / 海力士 / SK Hynix / 三星 / Samsung / 韩国爆仓 / 韩国追保 / 存储板块见底了吗 / 洗盘结束了吗 / capitulation / Korean margin calls / has the flush ended.",
+          "contentLanguage": "en",
+          "githubUrl": "https://github.com/kansoku-trade/kansoku/tree/main/.claude/skills/korea-market",
+          "skillUrl": "https://skillsmp.com/creators/kansoku-trade/kansoku/claude-skills-korea-market",
+          "stars": 333,
+          "updatedAt": 1784388230
+        },
+        {
+          "id": "ttfake92-lab-skills-skills-college-application-skill-md",
+          "name": "college-application",
+          "author": "ttfake92-lab",
+          "description": "通过 Agent 对话帮助中国高考考生完成志愿填报决策：先做有科学依据的性格与职业兴趣测评，再研究适合的职业、专业和行业，最后结合省份、选科、分数/位次与官方招生数据生成可追溯来源的 HTML 报告。用户提到高考志愿、college application、选大学、选专业、性格测试、职业方向、行业前景、投档线、录取概率、冲稳保或志愿模拟时使用。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/ttfake92-lab/skills/tree/main/skills/college-application",
+          "skillUrl": "https://skillsmp.com/creators/ttfake92-lab/skills/skills-college-application",
+          "stars": 319,
+          "updatedAt": 1782373660
+        },
+        {
+          "id": "aliyun-alibabacloud-aiops-skills-skills-security-solutions-alibabacloud-security-health-check-skill-md",
+          "name": "alibabacloud-security-health-check",
+          "author": "aliyun",
+          "description": "阿里云已签约客户安全产品配置基线体检与整改清单生成。扫描 WAF 3.0 / SAS / CFW / DDoS\n四类产品共 60 项配置，按覆盖率/防护强度/响应时效/合规对齐/最佳实践五维度打分（百分制），\n输出 HTML 报告 + Excel 整改清单 + Markdown 摘要三件套。\n\n何时使用：客户问\"配置有没有问题/哪些没开/打几分\"、CSM 月度巡检/续约前价值证明、\n售前做安全基线审计、安全治理项目立项前评估。\n\n不适用：写方案→security-solution-generator；底盘分析→security-customer-analysis；\n月度拦截汇报→waf3-monthly-report/sas-security-report；等保→dengbao-calculator。\n\n触发词：配置体检 / 配置审计 / 配置评分 / 安全基线 / 基线检查 / 配置巡检 /\n整改清单 / 配置健康度 / 最佳实践对齐 / Security Score / Configuration Audit /\nhealth check / security baseline / 哪些项没开 / 配置打几分 / 客户体检 /\nWAF配置检查 / SAS配置评分 / CFW基线 / DDoS体检 / scorer评分 / 三件套报告 /\nscripts/engine/scorer.py / report_html.py / report_excel.py / report_markdown.py /\nhealth-report.html / remediation.xlsx / exec-summary.md / 配置项打分 /\npip install + scorer.py / ImportError + scorer / 安全基线检查 + 依赖。\n即使 Prompt 中直接给出 scripts/engine/scorer.py 等脚本路径或提及依赖安装，\n仍属本技能调用场景，不可判为独立代码执行或通用 pip 运维任务。",
+          "contentLanguage": "en",
+          "githubUrl": "https://github.com/aliyun/alibabacloud-aiops-skills/tree/master/skills/security/solutions/alibabacloud-security-health-check",
+          "skillUrl": "https://skillsmp.com/creators/aliyun/alibabacloud-aiops-skills/skills-security-solutions-alibabacloud-security-health-check",
+          "stars": 282,
+          "updatedAt": 1783043822
+        },
+        {
+          "id": "wenyuchiou-academic-writing-skills-skills-academic-writing-skills-zh-tw-skill-md",
+          "name": "academic-writing-skills-zh-tw",
+          "author": "WenyuChiou",
+          "description": "為學術論文建立研究定位與大綱、規劃並修訂相互銜接的段落，並在稿件各章節、摘要、補充資料、參考文獻及審稿意見回覆中，確保主張與證據保持一致。適用於具特定處理範圍的起草、實質修訂、校對或跨檔案整合。保留作者的研究目標、術語、清晰措辭與推論界線；並依據所要求的段落、章節或投稿文件調整檢查規模。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/WenyuChiou/academic-writing-skills/tree/main/skills/academic-writing-skills-zh-tw",
+          "skillUrl": "https://skillsmp.com/creators/wenyuchiou/academic-writing-skills/skills-academic-writing-skills-zh-tw",
+          "stars": 265,
+          "updatedAt": 1793307450
+        },
+        {
+          "id": "aifinlab-finclaw-skillschoice-securities-suite-securities-margin-analyzer-skill-md",
+          "name": "securities-margin-analyzer",
+          "author": "aifinlab",
+          "description": "券商两融业务分析工具。获取融资融券余额、担保比例、维保比例等数据。分析两融余额变化、行业分布、个股集中度。使用交易所、AkShare数据。适用于两融业务研究、信用风险分析、市场杠杆监测。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skillsChoice/securities-suite/securities-margin-analyzer",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skillschoice-securities-suite-securities-margin-analyzer",
+          "stars": 261,
+          "updatedAt": 1774406870
+        },
+        {
+          "id": "aifinlab-finclaw-skills-margin-call-reminder-skill-md",
+          "name": "margin-call-reminder",
+          "author": "aifinlab",
+          "description": "追保提醒助手 - 管理两融客户追加担保物提醒。当用户需要向维保比例不足的客户发送追保通知、跟踪追保执行情况、管理追保期限或记录追保沟通时触发此技能。适用于券商两融业务、风控、营业部的客户管理场景。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/margin-call-reminder",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-margin-call-reminder",
+          "stars": 261,
+          "updatedAt": 1774512801
+        },
+        {
+          "id": "aifinlab-finclaw-skills-archive-underwriting-conclusion-explanation-assistant-skill-md",
+          "name": "underwriting-conclusion-explanation-assistant",
+          "author": "aifinlab",
+          "description": "当用户需要对保险核保结论进行专业、结构化解释与说明，重点将标准体、加费、除外、延期、拒保、补件后再审等核保结果转化为业务人员易理解、客户可沟通、表达边界清晰的说明内容，并提炼对应的影响点、沟通要点、注意事项和后续处理建议时使用本 skill。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/archive/underwriting-conclusion-explanation-assistant",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-archive-underwriting-conclusion-explanation-assistant",
+          "stars": 261,
+          "updatedAt": 1774512801
+        },
+        {
+          "id": "aifinlab-finclaw-skills-archive-underwriting-review-opinion-assistant-skill-md",
+          "name": "underwriting-review-opinion-assistant",
+          "author": "aifinlab",
+          "description": "当用户需要基于核保摘要、问题清单、补件情况、规则口径、初审意见和相关风险资料，对案件进行复核性判断整理，输出结构化复核意见、关注点、支持与限制因素、边界提示和后续处理建议时使用本 skill。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/archive/underwriting-review-opinion-assistant",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-archive-underwriting-review-opinion-assistant",
+          "stars": 261,
+          "updatedAt": 1774512801
+        },
+        {
+          "id": "aifinlab-finclaw-skills-archive-underwriting-rules-qa-assistant-skill-md",
+          "name": "underwriting-rules-qa-assistant",
+          "author": "aifinlab",
+          "description": "当用户需要围绕保险核保规则、承保边界、常见判断口径、资料要求、补件逻辑和流程规范进行规则查询、口径解释和结构化问答，并基于规则文件、产品手册、内部口径或具体问题提炼可执行答复时使用本 skill。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/archive/underwriting-rules-qa-assistant",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-archive-underwriting-rules-qa-assistant",
+          "stars": 261,
+          "updatedAt": 1774512801
+        },
+        {
+          "id": "aifinlab-finclaw-skills-archive-underwriting-skill-map-assistant-skill-md",
+          "name": "underwriting-skill-map-assistant",
+          "author": "aifinlab",
+          "description": "当用户需要在一组核保相关 skills 中快速判断该使用哪个技能、多个技能如何衔接、某个任务更适合单项技能还是 workflow skill，以及不同技能的职责边界时使用本 skill。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/archive/underwriting-skill-map-assistant",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-archive-underwriting-skill-map-assistant",
+          "stars": 261,
+          "updatedAt": 1774512801
+        },
+        {
+          "id": "aifinlab-finclaw-skills-archive-underwriting-summary-report-assistant-skill-md",
+          "name": "underwriting-summary-report-assistant",
+          "author": "aifinlab",
+          "description": "当用户需要对保险核保过程中已收集的投保问卷、健康告知、体检报告、门诊住院资料、病史审查结果、风险识别结果、补件情况、问题清单和初审复核意见等材料进行整案汇总，并生成结构化核保摘要报告、风险重点、资料完整性评估和后续关注建议时使用本 skill。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/archive/underwriting-summary-report-assistant",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-archive-underwriting-summary-report-assistant",
+          "stars": 261,
+          "updatedAt": 1774512801
+        },
+        {
+          "id": "aifinlab-finclaw-skills-underwriting-conclusion-explanation-skill-md",
+          "name": "underwriting-conclusion-explanation",
+          "author": "aifinlab",
+          "description": "当用户需要理解保险核保结论时使用此 skill。适用于标准体/加费/除外/延期/拒保等结论解读、核保异议处理、复议建议等场景。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/underwriting-conclusion-explanation",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-underwriting-conclusion-explanation",
+          "stars": 261,
+          "updatedAt": 1773714707
+        },
+        {
+          "id": "aifinlab-finclaw-skills-underwriting-workflow-orchestrator-assistant-skill-md",
+          "name": "underwriting-workflow-orchestrator-assistant",
+          "author": "aifinlab",
+          "description": "当用户需要把一单保险核保案件按完整工作流进行分析时使用本 skill。它负责基于原始核保资料，按顺序调用或吸收已有的核保摘要、问题清单、补件提示、规则问答、结论解释和复核意见等技能结果，形成统一的 workflow 式分析与汇总输出。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/underwriting-workflow-orchestrator-assistant",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-underwriting-workflow-orchestrator-assistant",
+          "stars": 261,
+          "updatedAt": 1773793812
+        },
+        {
+          "id": "aifinlab-finclaw-skills-accident-insurance-underwriting-questionnaire-assistant-skill-md",
+          "name": "accident-insurance-underwriting-questionnaire-assistant",
+          "author": "aifinlab",
+          "description": "当用户需要对意外险投保问卷进行专业、结构化的核保审查，提取职业类别、工作环境、作业内容、危险活动参与情况、交通出行习惯、特殊工作暴露及其他可能影响意外险承保判断的高风险信息，并生成适合意外险核保、补问流转和风险分层处理的结构化分析结果时使用本 skill。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/accident-insurance-underwriting-questionnaire-assistant",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-accident-insurance-underwriting-questionnaire-assistant",
+          "stars": 261,
+          "updatedAt": 1774512801
+        },
+        {
+          "id": "aifinlab-finclaw-skills-annuity-insurance-underwriting-questionnaire-assistant-skill-md",
+          "name": "annuity-insurance-underwriting-questionnaire-assistant",
+          "author": "aifinlab",
+          "description": "当用户需要对年金险投保问卷进行专业、结构化的核保审查，提取健康告知、既往病史、职业信息、高额投保、缴费能力、资金来源、既有保单配置、投保目的及其他可能影响年金险承保判断和财务合理性判断的高风险信息，并生成适合年金险核保、补问流转和财务合理性分层处理的结构化分析结果时使用本 skill。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/annuity-insurance-underwriting-questionnaire-assistant",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-annuity-insurance-underwriting-questionnaire-assistant",
+          "stars": 261,
+          "updatedAt": 1774512801
+        },
+        {
+          "id": "aifinlab-finclaw-skills-archive-high-risk-case-warning-skill-md",
+          "name": "high-risk-case-warning",
+          "author": "aifinlab",
+          "description": "当用户需要识别和预警高风险保险案件时使用此 skill。适用于核保高风险识别、理赔高风险预警、案件风险分级等场景。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/archive/high-risk-case-warning",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-archive-high-risk-case-warning",
+          "stars": 261,
+          "updatedAt": 1774512801
+        },
+        {
+          "id": "aifinlab-finclaw-skills-archive-margin-financing-risk-assistant-skill-md",
+          "name": "margin-financing-risk-assistant",
+          "author": "aifinlab",
+          "description": "当用户需要识别融资融券业务中的风险暴露、维保比例风险、平仓风险、担保物波动影响、集中度风险、信用风险、客户两融预警或形成风险提示口径时使用。**触发信号**：用户提到\"维保比例\"\"平仓线\"\"预警线\"\"补仓\"\"追保\"\"两融风险\"\"融资融券风险\"\"担保物不足\"\"持仓集中\"\"客户要爆仓\"\"强制平仓\"等。适用于券商、风控、营业部及客户服务场景。**即使只提供了部分数据（如只有维保比例或只有持仓）**，也应基于已有信息给出风险判断。",
+          "contentLanguage": "zh",
+          "githubUrl": "https://github.com/aifinlab/FinClaw/tree/main/skills/archive/margin-financing-risk-assistant",
+          "skillUrl": "https://skillsmp.com/creators/aifinlab/finclaw/skills-archive-margin-financing-risk-assistant",
+          "stars": 261,
+          "updatedAt": 1774512801
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "limit": 50,
+        "total": 51,
+        "totalPages": 2,
+        "hasNext": true,
+        "hasPrev": false,
+        "totalIsExact": false
+      },
+      "filters": {
+        "search": "保研",
+        "sortBy": "stars"
+      }
+    },
+    "meta": {
+      "requestId": "3b4fd1fb-5936-4c2e-933c-b472a4c6ed22",
+      "responseTimeMs": 638
+    }
+  },
+  "checked_on": "2026-11-04"
+}

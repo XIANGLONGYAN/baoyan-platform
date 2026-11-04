@@ -1,0 +1,87 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/diffdock/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/diffdock/SKILL.md",
+  "source_path": "skills/diffdock/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:26:24.724855+00:00",
+  "source_git_blob_sha": "a4c6e9c243878274345d234e189b91889812de03",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "diffdock",
+  "description": "Predicts protein-small-molecule binding poses with DiffDock and DiffDock-L from PDB or sequence plus SMILES/SDF/MOL2. Covers batch docking, pose triage, confidence interpretation, and validation. Use for molecular docking and virtual-screening pose generation, not binding-affinity prediction.",
+  "sha256": "5fafc5d9f53fa35a47c498f1cf3bad20fbee7404f248226e76e62bb327749912",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/diffdock/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/diffdock/assets/batch_template.csv",
+      "sha256": "fa759ceb9e93d6be7c972bb0150987230e1bab1cc7ca215c7f3411b9b9f5aa15",
+      "source_git_blob_sha": "fc1990e45d39711fce657495570878374302ac57",
+      "source_git_mode": "100644",
+      "bytes": 410
+    },
+    {
+      "source_path": "skills/diffdock/assets/custom_inference_config.yaml",
+      "sha256": "2fc8591df8808d025468483f00743c66dc8bad341b70a02b092e2e93df57e67d",
+      "source_git_blob_sha": "08bff6c0045a31e96ae689b6af48c9099661399a",
+      "source_git_mode": "100644",
+      "bytes": 1147
+    },
+    {
+      "source_path": "skills/diffdock/references/confidence_and_limitations.md",
+      "sha256": "766668ff5c653e42f44de6d8409cc12a68e9dc5f1bb7bfc4e47a02902a2a4d58",
+      "source_git_blob_sha": "8a16d10d6f46c1871770a0694661a0ad9f305f4c",
+      "source_git_mode": "100644",
+      "bytes": 4884
+    },
+    {
+      "source_path": "skills/diffdock/references/parameters_reference.md",
+      "sha256": "c7e5cc0c71f89f5620de973f967095eb76119d4716400d776bf4e11d155e4906",
+      "source_git_blob_sha": "972038fc233a30ac21e26ac6755e950136de69aa",
+      "source_git_mode": "100644",
+      "bytes": 5371
+    },
+    {
+      "source_path": "skills/diffdock/references/workflows_examples.md",
+      "sha256": "dcc1444c0090fcca35b4563897a505b506ac93e2168c311e1ce226e5e041b322",
+      "source_git_blob_sha": "caffe20d9e71b937f36a9ffb7abac20c7deaf4ff",
+      "source_git_mode": "100644",
+      "bytes": 4963
+    },
+    {
+      "source_path": "skills/diffdock/scripts/analyze_results.py",
+      "sha256": "c19179691697c87fae5dee610dbf83b0c7cee93ac2a3340274786af0c67ecfe5",
+      "source_git_blob_sha": "b1d98bd76027bb4884abc94427dd8b26020cc0e9",
+      "source_git_mode": "100755",
+      "bytes": 12403
+    },
+    {
+      "source_path": "skills/diffdock/scripts/prepare_batch_csv.py",
+      "sha256": "237c8b851c0967905c9af14c8abc0190ea929924f827d53afc0a44170890a5f7",
+      "source_git_blob_sha": "bdd80d51d1db98c459e04beaa1f6a36746f8ee73",
+      "source_git_mode": "100755",
+      "bytes": 10886
+    },
+    {
+      "source_path": "skills/diffdock/scripts/setup_check.py",
+      "sha256": "f3b8207c947516020fce95dd109f987cd901aa623b71a9a22cc83c802ab0becc",
+      "source_git_blob_sha": "bee573faa733f0cfa33ad8c29db07c9bb7cebfbf",
+      "source_git_mode": "100755",
+      "bytes": 8940
+    }
+  ]
+}

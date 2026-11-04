@@ -1,0 +1,101 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/visualization/alterlab-scientific-viz/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/visualization/alterlab-scientific-viz/SKILL.md",
+  "source_path": "skills/visualization/alterlab-scientific-viz/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:22:39.516781+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-scientific-viz",
+  "description": "Orchestrates matplotlib, seaborn, and plotly with opinionated publication styles to produce journal-ready figures. Use when preparing journal-submission figures that need multi-panel layouts with bold panel labels, statistical significance annotations, error bars, colorblind-safe palettes (Okabe-Ito), or specific journal formatting (Nature, Science, Cell). Does NOT cover raw low-level plotting or fine-grained control of individual plot elements; for building custom plots from scratch or tuning every artist and rcParam prefer alterlab-matplotlib instead. Part of the AlterLab Academic Skills suite.",
+  "sha256": "bcf20b93ed82f3f0fdb8b638b7118163811df5102317ce0bb88dfb901d9913b9",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/visualization/alterlab-scientific-viz/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/assets/color_palettes.py",
+      "sha256": "ee1b5903746049c9f7d82c3ee88807ee0d5f0c50204e008f5db42e245678124a"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/assets/nature.mplstyle",
+      "sha256": "862e4858a525d9e47905c07286ab354206aae8a21070ae59d1f6f750c4f84489"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/assets/presentation.mplstyle",
+      "sha256": "3810f130ddd608922cbb05c85396e3379f09672b0d5c82cf6f4fb9a647fc526c"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/assets/publication.mplstyle",
+      "sha256": "98ba2f2825a7977077c73986665534c1c56b81e488f00a5ef7c41eec9a448acc"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/evals/evals.json",
+      "sha256": "1f780c9bce911492a0566f122010f3dbfcacf0f2d86d20ca0dfe60e047d8bb38"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/evals/fixtures/dose_response/dose_response.csv",
+      "sha256": "42f0ce073a0d089406cbbf78ef8992c2c112298bc3c531cba6092db6d7143457"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/evals/fixtures/dose_response/dose_response.png",
+      "sha256": "5544e5a87a2139949ebeca165ec967b91e1dc15291888a5b4576293a72fff394"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/evals/fixtures/dose_response/plot_dose_response.py",
+      "sha256": "76585be2d2ad870639eb7d2c51a8c912e14bb6b4d9208ef9d1b8b07f6c83464f"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/references/color_palettes.md",
+      "sha256": "bd1535094ad0a400ee12045ac77794e11bd447c49bf9213a0e98d1b70390d691"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/references/common_tasks.md",
+      "sha256": "b16444c189a8c49cb3b9c40e54c76185fd3840c96140a39b9fb47dcb0d68b925"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/references/journal_requirements.md",
+      "sha256": "69157b820c78e9bca299ea6f7dcb49624ea778ec3ed619a98e82c3b60e6dc782"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/references/matplotlib_examples.md",
+      "sha256": "3fc82d7c131a047f59b62f85ee87ea099170bc4be3a135070f66469b31e5ea54"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/references/publication_guidelines.md",
+      "sha256": "c8430dfe7d374edc771c55a0d9c6e1f07ab803f16321d21941835e93944da2d1"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/references/seaborn_in_publications.md",
+      "sha256": "6173cefadf6bf5b54cbd0cd32248fdd5319e7a8b3c80dc82722a3aa92ba1a575"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/scripts/figure_export.py",
+      "sha256": "7d75f9adf74d34a8ccb5b55800cf94ffe191ba810c0e918e81619db636309d24"
+    },
+    {
+      "source_path": "skills/visualization/alterlab-scientific-viz/scripts/style_presets.py",
+      "sha256": "2ec875d6beb07cf922fe13504adccad1d80b86d39193197d34a1c7af16cbb027"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "microsoft/cat-agent-skills@7cbf35929c12d6b2170f2c55751f2388054dfc84:submissions/knowledge-source-router/SKILL.md",
+  "repository": "microsoft/cat-agent-skills",
+  "source_url": "https://github.com/microsoft/cat-agent-skills/blob/7cbf35929c12d6b2170f2c55751f2388054dfc84/submissions/knowledge-source-router/SKILL.md",
+  "source_path": "submissions/knowledge-source-router/SKILL.md",
+  "source_commit": "7cbf35929c12d6b2170f2c55751f2388054dfc84",
+  "retrieved_at": "2026-11-04T14:25:42.769051+00:00",
+  "source_git_blob_sha": "c13eed987ca6fd65bcad9abad00da59a5f4eaa69",
+  "source_git_mode": "100644",
+  "stars_at_collection": 97,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "knowledge-source-router",
+  "description": "Required whenever a knowledge request names or implies a country, asks what applies \"here,\" or compares countries. Treat Country as document metadata, not as a content-search term. Before any content search, general-knowledge answer, or clarification, use sharepoint_metadata_filter to discover and filter the Country column. Then pass every matching document URL to knowledge_search_sharepoint through scopeUrls.",
+  "sha256": "ac8defd50c46306e56e7b2cd5fdad2653f8e18d2bbf10c00ed69e9978f0b9669",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/microsoft/cat-agent-skills/7cbf35929c12/submissions/knowledge-source-router/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "submissions/knowledge-source-router/README.md",
+      "sha256": "281de94f11f6905a2bd0413e0c1ccfdda2560059c511c413076e346a935b6366",
+      "source_git_blob_sha": "97449fe401ab5c550a6635f87820f69b63d3771d",
+      "source_git_mode": "100644",
+      "bytes": 2382
+    },
+    {
+      "source_path": "submissions/knowledge-source-router/metadata.json",
+      "sha256": "510e8421f40ccca04de4bcb591e5ebbc591785e4a5d8835e1de9d569c4ef8f45",
+      "source_git_blob_sha": "620bdee821e6b2e21a8d64d7f8189f4b6e7e8a15",
+      "source_git_mode": "100644",
+      "bytes": 585
+    }
+  ]
+}

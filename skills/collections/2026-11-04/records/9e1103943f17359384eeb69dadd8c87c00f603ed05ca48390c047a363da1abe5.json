@@ -1,0 +1,83 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/alphagenome/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/alphagenome/SKILL.md",
+  "source_path": "skills/alphagenome/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:18:08.365946+00:00",
+  "source_git_blob_sha": "87117aa6afef6ce92b08120bf7c928f8208d1c8b",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alphagenome",
+  "description": "Looks up precomputed AlphaGenome Atlas effects for any GRCh38 single-nucleotide variant (AVI score with Phred and 18 SHAP feature attributions, plus raw and quantile scores for RNA-seq, DNase, ATAC, ChIP-TF, ChIP-histone, CAGE, PRO-cap, splicing, polyadenylation and contact-map tracks), scores variants or scans windows on demand with the AlphaGenome model for human and mouse (variant scoring, in silico mutagenesis, REF-versus-ALT track prediction), and builds Atlas website deep links. Use when the user mentions AlphaGenome, AlphaGenome Atlas, AVI or AlphaGenome Variant Impact, DeepMind variant effect prediction, or wants to prioritise or mechanistically interpret non-coding, regulatory, splicing, enhancer, promoter, or chromatin-accessibility effects of SNVs from a VCF, credible set, or region. Research use only; not a clinical tool.",
+  "sha256": "b133d2a9ff99652b439e0a6f00f93bad49f388be207f7e0241837e001a964947",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/alphagenome/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/alphagenome/references/atlas.md",
+      "sha256": "f5758ec1925d6706f3df4548bfd1fc70c0892181c020f45212c336cba255d269",
+      "source_git_blob_sha": "c75e94f5bde0a318d9784c9cdf9635e087d6bc64",
+      "source_git_mode": "100644",
+      "bytes": 17194
+    },
+    {
+      "source_path": "skills/alphagenome/references/interpretation.md",
+      "sha256": "3a4f86b6746f1a8239d7c175e4b40f382e95f4ec1b167ed59f4b43ca6e39ac0d",
+      "source_git_blob_sha": "457b0d20a1219ad7979a98ad92d1f4464f46b72f",
+      "source_git_mode": "100644",
+      "bytes": 8608
+    },
+    {
+      "source_path": "skills/alphagenome/references/model-api.md",
+      "sha256": "081add87e6da4045adb6526d9bc92cbadc817588a7502edea5532d7a4d5d2dfc",
+      "source_git_blob_sha": "5e0a3e9810424a8c22249534b54268769a96a849",
+      "source_git_mode": "100644",
+      "bytes": 14327
+    },
+    {
+      "source_path": "skills/alphagenome/scripts/_common.py",
+      "sha256": "46fc7074233e36c4cb341294480ce2481ced5f6cd06677847522499b3cd2e7f1",
+      "source_git_blob_sha": "644ee64bf62a46f3d53756899b07f6c8455de587",
+      "source_git_mode": "100644",
+      "bytes": 19864
+    },
+    {
+      "source_path": "skills/alphagenome/scripts/atlas_link.py",
+      "sha256": "2545ad4816fb996900bbf47268c085571a1e3091af45c32ddbf6ed428fe3b89c",
+      "source_git_blob_sha": "55e5467fecfe322db2bcdf23afb231312c253beb",
+      "source_git_mode": "100644",
+      "bytes": 7493
+    },
+    {
+      "source_path": "skills/alphagenome/scripts/atlas_query.py",
+      "sha256": "7c19884f9dd7b7115916d56d036d152efded82432f57fcea3941e34a17bf6015",
+      "source_git_blob_sha": "7881202fa996470096a7e033ddba20539f6295a9",
+      "source_git_mode": "100644",
+      "bytes": 24048
+    },
+    {
+      "source_path": "skills/alphagenome/scripts/score_variants.py",
+      "sha256": "aa2e199f7982180c672bea81db1d72ddc68c7b8c06ce3bdf4b13f63ed56ec5b7",
+      "source_git_blob_sha": "35e1f58607ed76182b7c9ea6aefafbd846b44919",
+      "source_git_mode": "100644",
+      "bytes": 11425
+    }
+  ]
+}

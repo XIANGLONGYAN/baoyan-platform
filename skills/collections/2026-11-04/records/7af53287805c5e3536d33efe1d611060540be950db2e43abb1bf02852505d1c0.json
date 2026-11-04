@@ -1,0 +1,104 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/planning/skills/design/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/planning/skills/design/SKILL.md",
+  "source_path": "plugins/planning/skills/design/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:27:00.805906+00:00",
+  "source_git_blob_sha": "d545ffb4d02ee1aa407224e1a34c9c18398245a8",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "design",
+  "description": "Resolve design decisions (types, contracts, package topology, module boundaries) in discussion rounds before /planning:plan, as design artifacts. Use when: 'design this', 'type modeling', 'figure out the abstractions', 'model this domain', 'what should the types look like', 'how should I structure this', 'where do the module boundaries go', or entering /planning:plan without exploring the design space. Skip when scanning existing code for module friction: /architecture:improve does that, and /planning:design resolves decisions before /planning:plan. Handoff gate: /planning:design-handoff.",
+  "sha256": "e3a70c9ebb24fafb074d40bf8e71d12baed9cbb7621d044f1fbd91ae54b591c6",
+  "candidate_categories": [
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/planning/skills/design/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/planning/context/authoring-formats.md",
+      "sha256": "7e47e956b0e30d13ffc5462a22e9ecb5498f6cee8b01c80207720fd22c0948b2",
+      "source_git_blob_sha": "e26bb54e28cdf9821c7ddda1e1079a99b854c2ab",
+      "source_git_mode": "100644",
+      "bytes": 2934
+    },
+    {
+      "source_path": "plugins/planning/context/problem-framing.md",
+      "sha256": "631838df1409974357cde17ce1aeddceb3473272ad592535808f65a57331090b",
+      "source_git_blob_sha": "2de5c0c66753285494983ad30db66221dd6efa40",
+      "source_git_mode": "100644",
+      "bytes": 11213
+    },
+    {
+      "source_path": "plugins/planning/context/recommendation-basis.md",
+      "sha256": "0493ae072b572cec5d375cdd1de4f284591e41200d225bd7968fae6059f927df",
+      "source_git_blob_sha": "9fb2064266d98d6002371d3f39c2322fb58d3ec2",
+      "source_git_mode": "100644",
+      "bytes": 2626
+    },
+    {
+      "source_path": "plugins/planning/context/self-answer.md",
+      "sha256": "b65e049089217553553c1e5e1b35e7c0746ee27ee7f5e2f74d2382ab24c91f7a",
+      "source_git_blob_sha": "1ccf2d17a8feee406cad3237cf781ee30f8283d4",
+      "source_git_mode": "100644",
+      "bytes": 4336
+    },
+    {
+      "source_path": "plugins/planning/skills/design/evals/evals.json",
+      "sha256": "9255fd5c478bfa3044dec4b7bfe462cf2fe96edcda18a6e0447e71b6da944362",
+      "source_git_blob_sha": "c8486bfe1d725308e6d4fb6419efcc2c8ca5092f",
+      "source_git_mode": "100644",
+      "bytes": 22970
+    },
+    {
+      "source_path": "plugins/planning/skills/design/reference/design-defaults.md",
+      "sha256": "f77a4ec8df63fd7a98128b10bdfbd117fd17209e62d9175c2d1ef2b0e8e91fe6",
+      "source_git_blob_sha": "3b77e8d07b0e3bdb309c8491b65b930ba6bf0002",
+      "source_git_mode": "100644",
+      "bytes": 6220
+    },
+    {
+      "source_path": "plugins/planning/skills/design/reference/reversibility.md",
+      "sha256": "5f9a166193aed7a794ca65841771001947600f0af7996f77155479af9daf44ef",
+      "source_git_blob_sha": "c7f4d3a15f165b59890af30f00b6e80e984ad8d2",
+      "source_git_mode": "100644",
+      "bytes": 5456
+    },
+    {
+      "source_path": "plugins/planning/skills/design/reference/type-discipline.md",
+      "sha256": "a89534517e6806a32d46fa50cee61ff44e548d83f1771a7d44b1760ff776d7b9",
+      "source_git_blob_sha": "a101e8ee32ab068314ec41396911b53055214087",
+      "source_git_mode": "100644",
+      "bytes": 3344
+    },
+    {
+      "source_path": "plugins/planning/skills/design/reference/type-discipline/typescript.md",
+      "sha256": "57531faee238461bea45d791d3c1a04b0a415fd235365b9bceb82f3813a0f9a0",
+      "source_git_blob_sha": "e9b5bcb7046e4e090ea6aa277803156909d12011",
+      "source_git_mode": "100644",
+      "bytes": 7807
+    },
+    {
+      "source_path": "plugins/planning/skills/design/templates/design-view.html",
+      "sha256": "fca31a653980db2f97c6468645ab735f709142b2a97749c30d4685f70249f777",
+      "source_git_blob_sha": "968e90ed1390fac5da98a8f4298de709de70998e",
+      "source_git_mode": "100644",
+      "bytes": 6948
+    }
+  ]
+}

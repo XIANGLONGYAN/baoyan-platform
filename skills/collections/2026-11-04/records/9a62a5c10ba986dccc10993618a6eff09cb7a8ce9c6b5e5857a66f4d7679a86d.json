@@ -1,0 +1,243 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/harness-memory/skills/audit/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/harness-memory/skills/audit/SKILL.md",
+  "source_path": "plugins/harness-memory/skills/audit/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:16:11.554437+00:00",
+  "source_git_blob_sha": "ff2de33b5498c3d97fc835f8fb971e7fec8a8047",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "audit",
+  "description": "Audit the Claude Code instruction/memory layer covering CLAUDE.md, a root AGENTS.md, CLAUDE.local.md, .claude/rules/, and auto-memory against a codified checklist derived from official Claude Code documentation. Use when: 'audit CLAUDE.md', 'audit AGENTS.md', 'memory health', 'audit rules', 'is my CLAUDE.md too long', 'prune instructions', after CLAUDE.md/rules changes or a Claude Code upgrade; actions: audit (default), fix, update, report.",
+  "sha256": "fcdc0c9155851277a25d7b7e256ae551cad1f2ce39b84f2d952d48203912e89d",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/harness-memory/skills/audit/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/harness-memory/skills/audit/context/audit.md",
+      "sha256": "8371f71bc594fc96400822eb9b7b98c07931df952c8eace56b1c10994c54d68d",
+      "source_git_blob_sha": "3dde4bd8371b3d9f63190375c5899e77bedd844b",
+      "source_git_mode": "100644",
+      "bytes": 10414
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/context/fix.md",
+      "sha256": "66b399ec11eb4c5dcf7a156443e35cbc0294903cf335cadc342ff4a93c1c7fe6",
+      "source_git_blob_sha": "48319b0e1834b74555f105d4020d554828f92b49",
+      "source_git_mode": "100644",
+      "bytes": 6040
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/context/update.md",
+      "sha256": "fe1a9cbf32fa1e47eb7d466e4ec313e26a15ada6cc51f264d2240ce4170a8db4",
+      "source_git_blob_sha": "06168b25d260bb086694f48d90893521d3d710f2",
+      "source_git_mode": "100644",
+      "bytes": 3942
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/evals/evals.json",
+      "sha256": "94629fa9fb734febfba5c9dd2eacdef47eaa4e695f5820dff18602ef13c3a36f",
+      "source_git_blob_sha": "92c260d2c2b8f05d04dca4c7dbc4ebebd5eb80dd",
+      "source_git_mode": "100644",
+      "bytes": 17383
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/evals/fixtures/init-bloated-claude-md.md",
+      "sha256": "f57b45ded9deb3ff600af4a9bbe3a88fae40866831337ae8ae2c437f02e7dfb7",
+      "source_git_blob_sha": "ee5bc9d428204ebce1e5d9b62addf8704105f8e0",
+      "source_git_mode": "100644",
+      "bytes": 14783
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/reference/criteria.md",
+      "sha256": "7b2cb14b7216d7bf32cbdfd49e4feab85b2ed9ae1662a299b97a9e3e64850bf7",
+      "source_git_blob_sha": "27b85ebcf94106e4cc22a81ed069f0804f9c025e",
+      "source_git_mode": "100644",
+      "bytes": 34700
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/reference/official-guidance.md",
+      "sha256": "2b2cfc0efd1cb307e80692b356532c46911ae1df621c8843fc4dd933cf9a4f92",
+      "source_git_blob_sha": "5420b70c9e0b585b204aedc7f60963e380687c5f",
+      "source_git_mode": "100644",
+      "bytes": 21637
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/audit-spine.sh",
+      "sha256": "c3b154a35e79f40563117e01289e5b60d6bff1f70d1e513ee278916a8c9eb4ff",
+      "source_git_blob_sha": "3f2fe9625f30258824d722804030289d7fe755c3",
+      "source_git_mode": "100755",
+      "bytes": 2975
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/audit-spine.test.sh",
+      "sha256": "a70ae1973b5d19799188e86ab96622ebfcf6b20e16d3d96e805f3792e3f5e877",
+      "source_git_blob_sha": "6eef5da37adfdce4d38554f0383d876175e9badc",
+      "source_git_mode": "100755",
+      "bytes": 4001
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/discover-instruction-surfaces.sh",
+      "sha256": "ef957b23beaa68f0597fe777e06bb791996e4acaed5c410907ecc229e553905f",
+      "source_git_blob_sha": "f0edcbda87f666e911719872bc3267aef82929d1",
+      "source_git_mode": "100755",
+      "bytes": 4854
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/discover-instruction-surfaces.test.sh",
+      "sha256": "a7bbc0c37193a2bf08b0e54fb95326a5567b16373846c3e1aadce431ec20e55d",
+      "source_git_blob_sha": "be7a410d21f7af9c24ae450b891298ca2fd404d7",
+      "source_git_mode": "100755",
+      "bytes": 18219
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/file-provenance.sh",
+      "sha256": "80676e75a83189f726753a6bee247c34f635a5afeb65cb1d7be6247b5724f150",
+      "source_git_blob_sha": "811771f0ba098d14ed3e54b5c38a37ade8ce175d",
+      "source_git_mode": "100755",
+      "bytes": 2101
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/file-provenance.test.sh",
+      "sha256": "d4f4fb2db3b7549bd12e8a27b1f54c958b18cedd888cab395f59460aae7fe7ba",
+      "source_git_blob_sha": "f44877153a85ec25386a1ee047aab2a29a7e39ab",
+      "source_git_mode": "100755",
+      "bytes": 3465
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/instruction-load-stats.sh",
+      "sha256": "ecdd04eef8322586753c2b18f99135b6d805e1c0d958551a31d4030d441e00e6",
+      "source_git_blob_sha": "b04885dc2e981ba69771cb062c98ac262c4393ac",
+      "source_git_mode": "100755",
+      "bytes": 7015
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/instruction-load-stats.test.sh",
+      "sha256": "c575a10580643c7558e8bb4850b410f77710335fcedd33e5673f07cbb2270e33",
+      "source_git_blob_sha": "be84d729fd4f31d228dd463f979a9ffcf6df3794",
+      "source_git_mode": "100755",
+      "bytes": 12862
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/lib/agents-md.sh",
+      "sha256": "e81df449d011fb2abe94d89fbec1fabdac4823940232495fe9a195e16a1cebae",
+      "source_git_blob_sha": "e32df72fb1f929b6a0075bf4dbd53bd21d1f7304",
+      "source_git_mode": "100755",
+      "bytes": 2555
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/lib/imports.sh",
+      "sha256": "865696e4698a2f8e8e8f86187a3f7a2722028423df04b92ef7a6ef4add779895",
+      "source_git_blob_sha": "69ed308e12300c2a71b5595e9993ad647267b029",
+      "source_git_mode": "100755",
+      "bytes": 4683
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/lib/rule-scope.sh",
+      "sha256": "667659248775e36fcc3cf38f32aa5263e1ca7f8ad38603e2cc1dc0567226e9e4",
+      "source_git_blob_sha": "56ee3ff6fa325a71081a074b1fd6c076a6524d6e",
+      "source_git_mode": "100755",
+      "bytes": 715
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/memory-dir-stats.sh",
+      "sha256": "6a40ea661e994ecc874be5659bc471de0de2a201277d38201b1847e23b473573",
+      "source_git_blob_sha": "ad85ddcb02d776866b4acdcc3b18fef6e0aaa6f0",
+      "source_git_mode": "100755",
+      "bytes": 5475
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/memory-dir-stats.test.sh",
+      "sha256": "8562d01ed8d721ec9ade04af327ffb11c8aba4dbcb9b2259a0a7b44217a0a190",
+      "source_git_blob_sha": "cd278914ca610637e9e769dedd340b1789101c9c",
+      "source_git_mode": "100755",
+      "bytes": 15258
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/memory-index-refs-check.sh",
+      "sha256": "0c5be16aa6d6a440f8ab0cbe49e27c170944c72a484cb43541792bf6ed8d73e5",
+      "source_git_blob_sha": "7e46a7453d94d307256a4d6a4407a754e4fe189d",
+      "source_git_mode": "100755",
+      "bytes": 2422
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/memory-index-refs-check.test.sh",
+      "sha256": "bb64fd64f9c83e52bd089ab048162f6bbf0aa3adfd085a4e245a229eed1a64b6",
+      "source_git_blob_sha": "a69fa6c8bf593befa07749e3f944f95852fceb01",
+      "source_git_mode": "100755",
+      "bytes": 3800
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/nested-agents-check.sh",
+      "sha256": "a3b5cc6ed3d7686ac88b7deea5bbccefbaeca0136a3346fbc11c27d42ff9afeb",
+      "source_git_blob_sha": "e8467e9708d6894da42f685531307ec0dfafad04",
+      "source_git_mode": "100755",
+      "bytes": 5446
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/nested-agents-check.test.sh",
+      "sha256": "3df593aadf0e37fc9332b6688106667ff51526f197e86143d1ec41a86abcbeac",
+      "source_git_blob_sha": "380abe3fc8802501ceb0c74d83ab6137430e5085",
+      "source_git_mode": "100755",
+      "bytes": 10867
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/orphan-rule-check.sh",
+      "sha256": "e3b0a17c0cfa811bae595a6cf1443fc413e4bb354d5d43632a2e43d5d3c56776",
+      "source_git_blob_sha": "fa7b42a9aff1f4177c3beec194f8d5e34f25214f",
+      "source_git_mode": "100755",
+      "bytes": 3003
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/orphan-rule-check.test.sh",
+      "sha256": "4a116a7237430be9dd114fc20cff3e015900047d28b38a330e7e1e302b720cd7",
+      "source_git_blob_sha": "5462f82effaad81a04b6ed9c51db1bd4ae4e39b5",
+      "source_git_mode": "100755",
+      "bytes": 4437
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/parse-concern-value.sh",
+      "sha256": "ff5ebeb6089df6aa4332b4621ef8e1cd95c68e70f2b5b8af73d6724162b296b6",
+      "source_git_blob_sha": "1af99bc1f235d4682c76938bb4ad50ea42fa7f23",
+      "source_git_mode": "100755",
+      "bytes": 5082
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/resolve-memory-dir.sh",
+      "sha256": "6e030dfea3303d19f2f6604965cdeb99ff9e780de816d3edab4c6f233062dd2f",
+      "source_git_blob_sha": "43584fe69b9517c691b0a8c1e17356d5e40d533b",
+      "source_git_mode": "100755",
+      "bytes": 2639
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/audit/scripts/yaml-subset.awk",
+      "sha256": "28b6a7558620f9f2eab8ffc8e649703bf1bd9391d7c2b909211880c17adf6625",
+      "source_git_blob_sha": "69254deb171c13c760c1fb485bba65c07da91ce6",
+      "source_git_mode": "100644",
+      "bytes": 10001
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/context/status.md",
+      "sha256": "130021405c6a2011eb5f8ac6c8c3298bd9723397eeabd5d832d7b3041066c911",
+      "source_git_blob_sha": "cdffdd9ce859389198b9e82e1cf5c4f7ca876977",
+      "source_git_mode": "100644",
+      "bytes": 4878
+    }
+  ]
+}

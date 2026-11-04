@@ -1,0 +1,58 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/social-science-workflow/alterlab-qualitative-analysis/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/social-science-workflow/alterlab-qualitative-analysis/SKILL.md",
+  "source_path": "skills/social-science-workflow/alterlab-qualitative-analysis/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:21:17.246839+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-qualitative-analysis",
+  "description": "Analyzes qualitative data as a dispatched pipeline module — codebook development, thematic / framework / content analysis, and inter-coder reliability computed correctly (Krippendorff's alpha as primary via the krippendorff package or a bundled stdlib nominal calculator with bootstrap CIs; Cohen's / Fleiss' kappa via statsmodels) with 95% CIs and thresholds (alpha >= .80 reliable, .667-.80 tentative). It BRANCHES by design: coefficient-based ICR for codebook / content-analytic coding, versus consensus-and-reflexivity for reflexive thematic analysis where a statistic is not the right criterion. Supports human-vs-LLM double-coding with an alpha check against a human gold standard. Use when coding interviews or open-ended text, building a codebook, or reporting intercoder reliability. For topic modeling / embeddings / supervised text classification prefer alterlab-text-as-data; for the reflexivity gate prefer alterlab-ssci-reflexivity-gate. Part of the AlterLab Academic Skills suite.",
+  "sha256": "5535e3abe318cbd803eb05910c539d6a4051a72bf7a8bc3784496098f2ffda35",
+  "candidate_categories": [
+    "interview",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/social-science-workflow/alterlab-qualitative-analysis/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/social-science-workflow/alterlab-qualitative-analysis/evals/evals.json",
+      "sha256": "cc874e7f969a2b3288f930890deac3a92824367e77d14ef6b043a6fe95d239ae"
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-qualitative-analysis/evals/fixtures/icr_coding.csv",
+      "sha256": "7e3e83234ef5b6bbc7785db79ec6a775debfae12516e009a7dcce31f2cc314b2"
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-qualitative-analysis/references/icr_and_reporting.md",
+      "sha256": "7fe6cce56fba0586b05d65e63d0c11d200d02de1ecac687cf5490562776a9144"
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-qualitative-analysis/references/reflexive_vs_codebook.md",
+      "sha256": "adf3e410f1b44dd6b77309a48b51595a02a9823ed2258cee05169c09626ef838"
+    },
+    {
+      "source_path": "skills/social-science-workflow/alterlab-qualitative-analysis/scripts/icr.py",
+      "sha256": "f8e6322bdca4f00c7f551637363625b8b679eb4f47d0587ff177750f942bab53"
+    }
+  ]
+}

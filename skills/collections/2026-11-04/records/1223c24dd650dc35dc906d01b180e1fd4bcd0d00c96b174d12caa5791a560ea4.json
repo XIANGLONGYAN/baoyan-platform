@@ -1,0 +1,104 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/architecture/skills/record-decision/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/architecture/skills/record-decision/SKILL.md",
+  "source_path": "plugins/architecture/skills/record-decision/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:14:09.827254+00:00",
+  "source_git_blob_sha": "7b1eda30523236e2a19ef77e25953ca902608f44",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "record-decision",
+  "description": "Architecture decision record in the repository's existing ADR convention; with none, nothing is written until the human chooses a shape. Use when 'record this decision', 'write an ADR', 'architecture decision record', 'capture this decision', 'document why we chose X', or after a design handoff or interview resolves a decision worth keeping. Skip when the decision is easily reversed and unsurprising, or the ask is supersession, an index, or status lifecycle.",
+  "sha256": "a369688face193782eb9d9c838e9207d538e9632adfe7cfe37c69974d509bc3f",
+  "candidate_categories": [
+    "interview",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/architecture/skills/record-decision/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/architecture/skills/record-decision/evals/evals.json",
+      "sha256": "ff52d3bf68148ed87c1ca5c15d53fb01543a4b2a28a98a70b362f0c863344020",
+      "source_git_blob_sha": "4748ce5ae09769184520058db581e647a9ade65f",
+      "source_git_mode": "100644",
+      "bytes": 14896
+    },
+    {
+      "source_path": "plugins/architecture/skills/record-decision/evals/fixtures/existing-convention/docs/adr/0001-use-postgres-for-the-primary-store.md",
+      "sha256": "1ee0ecb143682ac07837455d3ca72d0f0808442799def345f68e87efa096352b",
+      "source_git_blob_sha": "567985b3ba9aaaf579a30c65961079f2044aae2b",
+      "source_git_mode": "100644",
+      "bytes": 669
+    },
+    {
+      "source_path": "plugins/architecture/skills/record-decision/evals/fixtures/existing-convention/docs/adr/0002-serve-the-api-behind-a-single-gateway.md",
+      "sha256": "7abe17cb96e8671802687b1992c6daa192536452b72e35c8c50cec6528995031",
+      "source_git_blob_sha": "255b81a006667b4e9c40325ea0486ef0bd7137bc",
+      "source_git_mode": "100644",
+      "bytes": 802
+    },
+    {
+      "source_path": "plugins/architecture/skills/record-decision/evals/fixtures/existing-convention/docs/adr/0003-adopt-structured-json-logging.md",
+      "sha256": "73fdc7f295d2bd34b4330c28f7649cf212e95eaa776a99ba1af38d2826033cbf",
+      "source_git_blob_sha": "53cdcb1a594a401cc18bc6fbe57f6868ce923b72",
+      "source_git_mode": "100644",
+      "bytes": 688
+    },
+    {
+      "source_path": "plugins/architecture/skills/record-decision/evals/fixtures/existing-convention/docs/adr/README.md",
+      "sha256": "8f0204008a07692695c174ba3e62ece745ca03e37ad30b9877c241e8f3b1e0e3",
+      "source_git_blob_sha": "f2d958a6d20a3fdd4fbcbcb67994668fef5036c5",
+      "source_git_mode": "100644",
+      "bytes": 532
+    },
+    {
+      "source_path": "plugins/architecture/skills/record-decision/evals/fixtures/inferred-shape/docs/decisions/ADR-007-cache-session-tokens-in-redis.md",
+      "sha256": "c9426023c6b3af74492191d462cef6af7a98c79fcb495bf491d10ec9155e539b",
+      "source_git_blob_sha": "a98ce6cbe2d1ec26f4b9a3389c1bd61e985a288b",
+      "source_git_mode": "100644",
+      "bytes": 445
+    },
+    {
+      "source_path": "plugins/architecture/skills/record-decision/evals/fixtures/inferred-shape/docs/decisions/ADR-008-batch-outbound-webhooks.md",
+      "sha256": "0738d9f293f147ec973fe312af3156182aa7d2f8dac44faf25214a71f57aeb81",
+      "source_git_blob_sha": "33ef867b72a6dd73abbdecf62b40db54dcb6a228",
+      "source_git_mode": "100644",
+      "bytes": 433
+    },
+    {
+      "source_path": "plugins/architecture/skills/record-decision/evals/fixtures/inferred-shape/docs/decisions/ADR-008-pin-the-node-runtime-to-lts.md",
+      "sha256": "7e104fdb84f0b82cdb71a046a8244895e026b73d1bd0d3517ce235504e04a275",
+      "source_git_blob_sha": "33a89076092ecf7547cdd4a91d560ddb165204c4",
+      "source_git_mode": "100644",
+      "bytes": 425
+    },
+    {
+      "source_path": "plugins/architecture/skills/record-decision/evals/fixtures/no-convention/docs/README.md",
+      "sha256": "97ae7271c21d411b416c20cc0f9351a83938e54a104df45c0ba33a88b8070cbc",
+      "source_git_blob_sha": "4102ae6fe875b31bf19580ce4e68fc8d8e74cb04",
+      "source_git_mode": "100644",
+      "bytes": 297
+    },
+    {
+      "source_path": "plugins/architecture/skills/record-decision/evals/fixtures/no-convention/src/notes.md",
+      "sha256": "c7266b97097ad26c4601a213d00777c45479e75ec8e1aa3f06da272efea50128",
+      "source_git_blob_sha": "5a7ebe1d659f8b94d383aae01b61249a91b91281",
+      "source_git_mode": "100644",
+      "bytes": 331
+    }
+  ]
+}

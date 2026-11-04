@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{profile.name}} - Compact Resume</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    :root { --primary: {{colors.primary}}; --accent: {{colors.accent}}; --background: {{colors.background}}; --text: #20262f; --muted: #626b77; --line: #d8dde4; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { padding: 3mm; background: var(--background); color: var(--text); font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif; font-size: {{fontBody}}; line-height: 1.38; letter-spacing: 0; }
+    .page { width: 204mm; min-height: 291mm; margin: 0 auto; padding: 11mm 13mm; background: #fff; border: 1px solid var(--line); }
+    header { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding-bottom: 8px; border-bottom: 3px solid var(--primary); }
+    .photo { width: 54px; height: 66px; object-fit: cover; border: 1px solid var(--line); }
+    h1 { color: var(--primary); font-size: {{fontH1}}; line-height: 1; letter-spacing: 0; }
+    .headline { margin-top: 3px; color: var(--muted); font-size: {{fontHeadline}}; }
+    .contact { color: var(--muted); font-size: {{fontLeftBody}}; line-height: 1.45; text-align: right; }
+    .facts { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+    .facts section { display: grid; grid-template-columns: auto 1fr; gap: 6px; }
+    .facts h2 { color: var(--primary); font-size: {{fontLeftH2}}; letter-spacing: 0; }
+    .facts section > div { color: #4c5561; font-size: {{fontLeftBody}}; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 2px 5px; }
+    .content { padding-top: 8px; display: flex; flex-direction: column; gap: 7px; }
+    section { break-inside: avoid; }
+    .section-title { margin-bottom: 4px; padding: 2px 6px; color: #fff; background: var(--primary); font-size: {{fontH3}}; letter-spacing: 0; }
+    .item { margin-bottom: 6px; }
+    .item-header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .ih { font-size: calc({{fontH3}} - 1px); }
+    .ih-date { color: var(--muted); font-size: calc({{fontLi}} - 1px); font-style: italic; white-space: nowrap; }
+    .item-sub { color: var(--accent); font-size: calc({{fontLi}} - 1px); margin: 1px 0 2px; }
+    ul { list-style: none; }
+    li { position: relative; padding-left: 11px; margin: 1px 0; font-size: {{fontLi}}; }
+    li::before { content: ""; position: absolute; left: 1px; top: .58em; width: 4px; height: 4px; background: var(--accent); }
+    @media print { body { padding: 0; background: #fff; print-color-adjust: exact; } .page { border: 0; } }
+  </style>
+</head>
+<body class="density-{{contentDensity}}">
+  <main class="page">
+    <header>
+      {{#profile.photo}}<img class="photo" src="{{profile.photo}}" alt="Photo">{{/profile.photo}}
+      <div><h1>{{profile.name}}</h1><div class="headline">{{profile.headline}}</div></div>
+      <div class="contact">{{{contact_line}}}</div>
+    </header>
+    <div class="facts">
+      <section><h2>{{labels.education}}</h2><div>{{{education_summary}}}</div></section>
+      <section><h2>{{labels.skills}}</h2><div class="skill-tags">{{{skills_tags}}}</div></section>
+      <section><h2>{{labels.languages_certs}}</h2><div>{{{languages_certs}}}</div></section>
+    </div>
+    <div class="content">{{{sections}}}</div>
+  </main>
+</body>
+</html>

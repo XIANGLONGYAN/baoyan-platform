@@ -1,0 +1,217 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/core/alterlab-deep-research/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/core/alterlab-deep-research/SKILL.md",
+  "source_path": "skills/core/alterlab-deep-research/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:13:41.864180+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/core/alterlab-deep-research/agents/synthesis_agent.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "alterlab-deep-research",
+  "description": "Runs a 13-agent deep research pipeline for rigorous academic work on any topic across 7 modes (full research, quick brief, paper review, lit-review, fact-check, Socratic guided research dialogue, and systematic review with optional meta-analysis), covering research-question formulation, Socratic mentoring, methodology design, systematic literature search, source verification, cross-source synthesis, risk-of-bias assessment, meta-analysis, APA 7.0 report compilation, editorial and devil's-advocate review, ethics review, and post-research literature monitoring. Use when the request mentions research, deep research, literature review, systematic review, meta-analysis, PRISMA, evidence synthesis, fact-check, guide my research, help me think through, or araştırma, literatür taraması, sistematik derleme, meta-analiz, araştırmamı yönlendir, or 研究, 深度研究, 文獻回顧, 文獻探討, 系統性回顧, 後設分析, 事實查核, 引導我的研究, 幫我釐清, 幫我想想, 我不確定要研究什麼, 研究方向, 研究主題. Part of the AlterLab Academic Skills suite.",
+  "sha256": "02d40581728d0edd102e966c3a05628453e9a3704766e992f3d8bdc911913e48",
+  "candidate_categories": [
+    "information",
+    "mentor",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "CC-BY-NC-4.0",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/core/alterlab-deep-research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/bibliography_agent.md",
+      "sha256": "8fbfdd14b900fe5cb5fb2f884bef04e28ed1c1de10ed73055a2569803ddbab19"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/devils_advocate_agent.md",
+      "sha256": "cabcaf9e708d90e927f3f92f4cdbe4805c46371855cca903107d851757b591e2"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/editor_in_chief_agent.md",
+      "sha256": "4966029187c56286271733b8973f956b7fa91d1701d03869bdced50952f00ff6"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/ethics_review_agent.md",
+      "sha256": "f9d47e00b777a6bd57508bab0833ab814ba64c53370dbf01ed54199f2a89638f"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/meta_analysis_agent.md",
+      "sha256": "f6940f5055d6547432e8c9f6f09da93417974088a8da8733e6554cbb0d43e917"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/monitoring_agent.md",
+      "sha256": "ca63aeb85b95ce24b1bea96c246ca2c1c8bd88646dc601973550ca71e12edfd3"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/report_compiler_agent.md",
+      "sha256": "10ec423531d7e6ddc415a3bfc79dc37cf8118e00997c3f882a86616abf8f8e46"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/research_architect_agent.md",
+      "sha256": "6ea37f1f9e2db91dc5e5eaad24be3c2ab071e4a4e2fa837d9c9dab46889f4fff"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/research_question_agent.md",
+      "sha256": "6e76ebc0527fe77362eccf7d125c645746fdb230ea841fb67bd25134e65cf073"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/risk_of_bias_agent.md",
+      "sha256": "1f4c70607faa0488b41ed7f5d95ba31bb4c74b63344044d5b37aa9290935f4e4"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/socratic_mentor_agent.md",
+      "sha256": "3f009c90faef57d67e8bc7e76614b167e7fd295e1d0846cc18482ee805f29f31"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/agents/source_verification_agent.md",
+      "sha256": "7f23ca017ddc1395a7aa28505033f1499c050fda63eeda43e40ddc6be212dcb9"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/commands/lit-review.md",
+      "sha256": "f3587e9075e632a3cc6dd288445145c58736a1994d75f3feb695b66ecce85b13"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/evals/evals.json",
+      "sha256": "57e54c7825bf868cc2123aa81210c8f0d4cfb51376ab3e143ad8ac2fb62a02c8"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/examples/exploratory_research.md",
+      "sha256": "4df0e489181d6bec27e74df9c92e709010e3278a43159bfa2a4f43674f232329"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/examples/fact_check_mode.md",
+      "sha256": "762e7ddf28ab080eb0be777df1f6fb84cfecee16d7028e8124c984832eea85bc"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/examples/handoff_to_paper.md",
+      "sha256": "67b1d440c99558c7cff0883b6f253caa55400af22cf39c20586d90316954242a"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/examples/policy_analysis.md",
+      "sha256": "2b09755345e7cd31cfb38942fd1a6f49e91524f32f9d9edfc9c558a901b09f5f"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/examples/review_mode.md",
+      "sha256": "220a18e3d02d8a08b44ff6a0e371bd79799f7c7584ad5737f03a79f531a25e36"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/examples/socratic_guided_research.md",
+      "sha256": "c6f874fec0133813d19e8177b16cf8639c412e829d7d76190e4b8259abd1e747"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/examples/systematic_review.md",
+      "sha256": "6cf258021c935c06c0da8f3e114e97aecfc71ad4884b92ea182fe0b59160a12f"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/apa7_style_guide.md",
+      "sha256": "8cd7067d6565071e8eb0cfada3c963e0fccb3811de8fb3b654d2456b04ce6cd0"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/equator_reporting_guidelines.md",
+      "sha256": "8fe393ccbcb9d5473a817bade998b97d54b8365daa7acd21993275e5eb831a88"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/ethics_checklist.md",
+      "sha256": "6a9df190bc167bb34769393b7a88f2a3c06317ff66ccb106f4ef13959a81ca03"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/failure_paths.md",
+      "sha256": "06292c3ff6afd443359cf2ffdf39cd439092448a8bc52763f7f716b1585e3e6d"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/interdisciplinary_bridges.md",
+      "sha256": "a55b5a88f84504591828a8afc4c87214d43e4529a7d8201d88103a3c8735086f"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/irb_decision_tree.md",
+      "sha256": "8251938128d1c43c32113d2874a7279485bb5fcff4a38b1d93859ca67df2b837"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/literature_monitoring_strategies.md",
+      "sha256": "1092682d5b216f7fcdc73ea2f033db7fa5afec58a6947b21cc325147acd6fcb4"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/logical_fallacies.md",
+      "sha256": "ee745d475020bd211aa521e4d63b0b2728ae927cdeb3e1aa0d8f04eb6deea4d8"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/methodology_patterns.md",
+      "sha256": "001c4583652ba4f03d8f2195991b5982bfecbb8725e7e3cdead84db0444d978d"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/mode_selection_guide.md",
+      "sha256": "91f42f15df7573e67121435e27a70d540ae8daf976085234accbd779f9ddc924"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/orchestration_workflows.md",
+      "sha256": "ee8473e7b7b9e62c1c6427dec7ab3786fbcd72c999de5781b8352bb369804d42"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/preregistration_guide.md",
+      "sha256": "4988a347796fe5fa3374bef502f7c7dc6fa36c0c0e1bc6a9be81ee074e7b05e5"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/socratic_questioning_framework.md",
+      "sha256": "a4bd765e076a44cf8e4735c3074a5781052dd68a0d6b1fda50eba012ccaba072"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/source_quality_hierarchy.md",
+      "sha256": "a216752b712db9401bd56c132ac19025952d5ab1c6cee7642076767e4b1b856b"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/references/systematic_review_toolkit.md",
+      "sha256": "3799450f2adda0a5df6349a6559d7fd4190be3b90a65ce9639c4afba1b2f6b8e"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/shared/handoff_schemas.md",
+      "sha256": "038515cd6bd916c2f3621b2424004db7fcefb7b2e62f59318cf336409ef83941"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/templates/evidence_assessment_template.md",
+      "sha256": "eee7b990efb2237a43739c8b52b97793370a142e43b2d7907f7896922cb7b101"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/templates/literature_matrix_template.md",
+      "sha256": "e7427a4ae9db6d45fd82765b886c47bf2bde406ebe037fd105bcb20409d63b91"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/templates/preregistration_template.md",
+      "sha256": "40054e26c527ff3dd237a5eef3fee60b821cf8549e210d48a057005333c8e0d2"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/templates/prisma_protocol_template.md",
+      "sha256": "08a9217c5f428b1e84a74ebc26c833b86b165fefe56a01592a0a3069269b1627"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/templates/prisma_report_template.md",
+      "sha256": "538394f96c428cffa2763e0f896ce5609188ec08cf9d202582e2020d1effaa1e"
+    },
+    {
+      "source_path": "skills/core/alterlab-deep-research/templates/research_brief_template.md",
+      "sha256": "6a6e5995d0c610e2a7c78c3a81a835414b53a1bd9618b31fe61949431a1061f3"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "goal_status": "active",
+  "checkpoint": {
+    "updated_at": "2026-11-04T14:35:23.239820+00:00",
+    "records": 2952,
+    "snapshots": 1895,
+    "complete_folders": 1862,
+    "partial_folders": 33,
+    "metadata_only": 1041,
+    "failed": 16,
+    "repositories_processed": 49,
+    "same_content_source_groups": 331,
+    "duplicates_retained": true,
+    "resource_audit_complete": false,
+    "scope_mapping_review": "preliminary; collection is intentionally broad",
+    "goal_complete": false
+  },
+  "previous_goal_turn_classification": "progress",
+  "completed_searches": {
+    "skills_sh_initial_queries": 50,
+    "skillsmp_public_api_queries": 25,
+    "gitee_api_queries": 8
+  },
+  "repository_manifests": [
+    "skills/collection-tools/seeds.json",
+    "skills/collection-tools/market-repositories.json",
+    "skills/collection-tools/web-repositories.json",
+    "skills/collection-tools/additional-web-repositories.json",
+    "skills/collection-tools/targeted-baoyan-repositories.json",
+    "skills/collection-tools/observed-version-repositories.json"
+  ],
+  "queued_not_started": [
+    "skills/collection-tools/skillsmp-repositories.json"
+  ],
+  "live_handles_to_revalidate": [
+    {
+      "session_id": 4020,
+      "job": "market repository collection",
+      "log": "var/research/2026-11-04/market-collection-live.log"
+    },
+    {
+      "session_id": 14162,
+      "job": "initial web primary-source collection",
+      "log": "var/research/2026-11-04/web-source-collection-live.log"
+    }
+  ],
+  "finished_handles": [
+    97299,
+    98191,
+    62128,
+    16352,
+    52584,
+    5404,
+    55471,
+    65799
+  ],
+  "remaining": [
+    "Finish discovered repository queues",
+    "Process SkillsMP source queue and marketplace-specific source links",
+    "Resolve inaccessible dedicated baoyan sources without inventing retrieval success",
+    "Inspect repository tree truncation and unprocessed potentially related SKILL paths",
+    "Audit references, resources, licenses, failed retries and original file hashes",
+    "Run and record at least two expansion search rounds",
+    "Produce final coverage/gaps/report and reviewable PR; keep goal active until verified"
+  ]
+}

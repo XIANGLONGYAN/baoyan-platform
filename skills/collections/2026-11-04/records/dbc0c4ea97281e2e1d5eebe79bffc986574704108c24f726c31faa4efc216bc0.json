@@ -1,0 +1,76 @@
+{
+  "id": "affaan-m/ECC@b38be6a7f6350964d59328b52f0624e1d1d552d1:skills/ck/SKILL.md",
+  "repository": "affaan-m/ECC",
+  "source_url": "https://github.com/affaan-m/ECC/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/ck/SKILL.md",
+  "source_path": "skills/ck/SKILL.md",
+  "source_commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+  "retrieved_at": "2026-11-04T14:11:17.553150+00:00",
+  "stars_at_collection": 296914,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:decision:offer comparison",
+    "skills.sh:initial:documents:DOCX",
+    "skills.sh:initial:information:web research",
+    "skills.sh:initial:language:translation",
+    "skills.sh:initial:planning:task planning",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:resume"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ck",
+  "description": "Persistent per-project memory for Claude Code (Context Keeper) driven by deterministic Node.js /ck commands: init, save, resume, info, list, forget, and v1-to-v2 migrate, plus a SessionStart hook that injects a compact project brief. Use when context must survive across sessions, saving session state with next steps and decisions, resuming where a previous session left off, or picking up a project without re-explaining it.",
+  "sha256": "af10359be29ca95b0d22502b0f8484b149fb272f1770791682c30f8d6ae2bbc0",
+  "candidate_categories": [
+    "profile",
+    "resume",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/affaan-m/ECC/b38be6a7f635/skills/ck/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ck/commands/forget.mjs",
+      "sha256": "3c26794114322cbe12ecd7c924447e8dda9a899db7af7e2d8267dd17a21cd0b9"
+    },
+    {
+      "source_path": "skills/ck/commands/info.mjs",
+      "sha256": "f294480e80aafe155d789ab3e005891efd7aa22635f0392886c36457dd46ba75"
+    },
+    {
+      "source_path": "skills/ck/commands/init.mjs",
+      "sha256": "3ab39c2610548da4252726b7b5212ff5375314b54cd0c2e0b71a41d515ef923d"
+    },
+    {
+      "source_path": "skills/ck/commands/list.mjs",
+      "sha256": "902d5ef9370d07217492d59968fbe904a7961741c601f8a4420787d98910c2a3"
+    },
+    {
+      "source_path": "skills/ck/commands/migrate.mjs",
+      "sha256": "7703062eb780c63785870b26290bc4fc386b42eb697e24d91fa87bcb2f13d6b7"
+    },
+    {
+      "source_path": "skills/ck/commands/resume.mjs",
+      "sha256": "773a706247bfeb45d7206ec363e695cb42262cccb14851e67d194ace760b309f"
+    },
+    {
+      "source_path": "skills/ck/commands/save.mjs",
+      "sha256": "5ffe33928b309d16faeb751670eeb953507b0751666a221645bd7675a02d89e3"
+    },
+    {
+      "source_path": "skills/ck/commands/shared.mjs",
+      "sha256": "9f374525f643d0d65572f902a01ede7ae1e51a8f566b87ea5b36362568aa17e2"
+    },
+    {
+      "source_path": "skills/ck/hooks/session-start.mjs",
+      "sha256": "0bf6f715192d6c5b8507a2356191e7ee73db165b6a8657b0cd6ecb64b7f20f3f"
+    }
+  ]
+}

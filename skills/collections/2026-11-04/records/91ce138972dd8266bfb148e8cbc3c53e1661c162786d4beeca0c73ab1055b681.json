@@ -1,0 +1,37 @@
+{
+  "id": "jurgendn/agent-skills@f290312fb6c55a044402e8649afff5c112e660ab:skills/research-experimentation/benchmark-and-baseline-selector/SKILL.md",
+  "repository": "jurgendn/agent-skills",
+  "source_url": "https://github.com/jurgendn/agent-skills/blob/f290312fb6c55a044402e8649afff5c112e660ab/skills/research-experimentation/benchmark-and-baseline-selector/SKILL.md",
+  "source_path": "skills/research-experimentation/benchmark-and-baseline-selector/SKILL.md",
+  "source_commit": "f290312fb6c55a044402e8649afff5c112e660ab",
+  "retrieved_at": "2026-11-04T14:33:04.823376+00:00",
+  "stars_at_collection": 11,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:outreach:professor outreach",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "metadata-only",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "benchmark-and-baseline-selector",
+  "description": "Given a research proposal, claim, method, or result, recommend the baselines and benchmarks needed to support it — split into a MINIMAL set (necessary for credibility, skipping any risks rejection) and a SUGGESTED set (complementary, strengthens external validity). Use whenever the user proposes something and asks \"what should I compare against\", \"what baselines do I need\", \"which benchmarks support this claim\", \"is this enough to be convincing\", \"what's the minimal experiment set\", \"what would a reviewer demand\", or shares a method/idea and wants the comparison plan. Default to running this on any proposal so claims are backed by the right evidence. Always check first whether the input is sufficient (precise claim, field, the novel component, metric); if not, request the missing context before recommending rather than guessing. Use experiment-design to design the run itself (or to design a measurement when no benchmark exists), and hypothesis-and-ablation-planner for internal ablations.",
+  "sha256": "9a71d2a05791839857dfa245225e479319be67c08568bbbc395dc82832b6c79b",
+  "candidate_categories": [
+    "information",
+    "research",
+    "planning",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": null,
+  "source_license_path": null,
+  "declared_skill_license": "",
+  "snapshot_limit": "license_requires_review"
+}

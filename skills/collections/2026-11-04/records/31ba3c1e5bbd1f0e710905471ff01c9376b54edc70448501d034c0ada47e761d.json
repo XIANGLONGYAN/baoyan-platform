@@ -1,0 +1,504 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/knowledge/skills/course-digest/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/knowledge/skills/course-digest/SKILL.md",
+  "source_path": "plugins/knowledge/skills/course-digest/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:17:28.089309+00:00",
+  "source_git_blob_sha": "5d97c883dedb0c7a8b7b9a265a7237e797a7b04c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "course-digest",
+  "description": "Online video course (Dometrain, Teachable) extracted lesson by lesson and synthesized into recommendations for the current repository; Pluralsight and Udemy URLs are recognized but have no adapter yet. Use when the user gives a course URL or asks to digest a course, to analyze an already extracted course, or to check or resume a course digest in progress. One public video goes to /knowledge:video-digest.",
+  "sha256": "30272fd567ea080b86548b154b6207ef25d6c9c72f4a5dce6288cf1477c8fb89",
+  "candidate_categories": [
+    "profile",
+    "resume",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/knowledge/skills/course-digest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/context/multimodal-evaluation.md",
+      "sha256": "caffb7859e86ae3c91645f72d7e01acc26deca30d97d094ae2d799db036554ce",
+      "source_git_blob_sha": "ddc754f6134307123c0bdf502f5420e1dbf69dc9",
+      "source_git_mode": "100644",
+      "bytes": 6328
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/context/storage-schema.md",
+      "sha256": "3c27cd75307a84c421407bbdc730b9e0e70d882e8f789d02c2acacbb5c6c4337",
+      "source_git_blob_sha": "135d26e45e8435a2d0eebc0c3023b909a5ca3b13",
+      "source_git_mode": "100644",
+      "bytes": 8495
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/context/workflow.md",
+      "sha256": "fd3ddcb43d11aaed81b88254603ec9d2d8c7f2567229024f5a26da951127bc2a",
+      "source_git_blob_sha": "96b4fa88784937c1caf3a81740dc68b3acc39e27",
+      "source_git_mode": "100644",
+      "bytes": 18051
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/evals/evals.json",
+      "sha256": "eebf41a8e451724f64861bf586d88df55952d188480070f252505fe81b699964",
+      "source_git_blob_sha": "09f6480196b498c4c4f75ef0cd9b27bc2d8acdb7",
+      "source_git_mode": "100644",
+      "bytes": 7703
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/.npmrc",
+      "sha256": "0ed44e7d606cd7a9eba915a10f13a13a09ea85e4b2bb4415bb0c481dbdcded51",
+      "source_git_blob_sha": "c7d351733b3be766847fabaa08cad86a2e746c5c",
+      "source_git_mode": "100644",
+      "bytes": 19
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/adapters/adapter-contract.js",
+      "sha256": "bf702ce1feeb5d4fbc004c938f8f3620219757509550f692c5cf34d4d9cadd89",
+      "source_git_blob_sha": "767e8a044922fd17c707f7d2dcba89f72d7c1335",
+      "source_git_mode": "100644",
+      "bytes": 3563
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/adapters/adapter-contract.test.js",
+      "sha256": "88f1d0d8149aaf465891cabca912f81549b15812f2ae09a3f1d746cf16eafea0",
+      "source_git_blob_sha": "0d1261ebbef65a81843308e385191fd062321524",
+      "source_git_mode": "100644",
+      "bytes": 1638
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/adapters/auth-session.js",
+      "sha256": "91687cc458997874af5b1dde776728115511dcfc00c515dc3db116f97dcadeb2",
+      "source_git_blob_sha": "343637be24cbcb868764c21465e601786c6ead00",
+      "source_git_mode": "100644",
+      "bytes": 325
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/adapters/dometrain.js",
+      "sha256": "dbc898abdfcf71d152dfaf885ec00fa948aec5292cdb1e7eb458dbe8bfc71f6c",
+      "source_git_blob_sha": "996ee0846fbd63265613787de49f37058c70268a",
+      "source_git_mode": "100644",
+      "bytes": 11769
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/adapters/dometrain.test.js",
+      "sha256": "c94f1eb6f1f9b5cd1ecdd1a4f5542920648646cb8fb06381de3df1f02f15b802",
+      "source_git_blob_sha": "91c94c119ef0293a50fe3612050252de02f018c0",
+      "source_git_mode": "100644",
+      "bytes": 2337
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/adapters/registry.js",
+      "sha256": "ed2f7ae43721ceb2bcc11fa968fd68914cd99c0c2fe9e4caf98a4b75b4589dd3",
+      "source_git_blob_sha": "109c48273356ef47559f76f6a9a36c3bd6920b4f",
+      "source_git_mode": "100644",
+      "bytes": 907
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/adapters/registry.test.js",
+      "sha256": "7fba97ae9a49297d21d18977b6992afc63e1f0e632602509cacda541e983dad3",
+      "source_git_blob_sha": "9c1ea96331327a15cc4bc9f351ad504a1d2033e9",
+      "source_git_mode": "100644",
+      "bytes": 1317
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/adapters/teachable.js",
+      "sha256": "a0ae202a698d888dcdc5bb82731956a4c3b6268d767bb805b491806899d8d2a4",
+      "source_git_blob_sha": "1cc8b3e77fb03fc9e4b4e209be301a3e22e81552",
+      "source_git_mode": "100644",
+      "bytes": 11825
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/adapters/teachable.test.js",
+      "sha256": "80c73ac29a7ad13021363f0be64494a316a6d3de5d409a5caafc5253ceab05ac",
+      "source_git_blob_sha": "98cbf0e277f600a2e5177decac4b8f84d0bbe72a",
+      "source_git_mode": "100644",
+      "bytes": 7356
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/analyze-code-repo.js",
+      "sha256": "14cc6a131ffc3eef362e78ad4ba055ab65f06c75893799412f67e9e6c37f9870",
+      "source_git_blob_sha": "51645be91b58d135d8783478449dd1e64b70f14a",
+      "source_git_mode": "100644",
+      "bytes": 8211
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/build-course-json.js",
+      "sha256": "722984ffadb240132534f4a9ea492c41355144c704a499b67eed03789fddcab8",
+      "source_git_blob_sha": "2a2ad2d43688c834c49aae1d0e81db520f1146b1",
+      "source_git_mode": "100644",
+      "bytes": 8096
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/classify-frames.js",
+      "sha256": "4122a5e79fa583adacda9ddb7547c58678ed26a0232752608e70370bb9652a07",
+      "source_git_blob_sha": "2e4b6ff442cb480f556f61738704f6c5f0af3713",
+      "source_git_mode": "100644",
+      "bytes": 6676
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/cli-browser-artifacts.test.js",
+      "sha256": "73f9852bda6e081efe0fd6cb92e829e7359a859441d9a35d9054ea91af881418",
+      "source_git_blob_sha": "a5b32fa53c937259d15b0d80add48f0ecbb7bbc0",
+      "source_git_mode": "100644",
+      "bytes": 6228
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/cli-entry.test.js",
+      "sha256": "0736eb374704b6013868d2d69e10ee0c05bc95c84d0fa776dea9587406846957",
+      "source_git_blob_sha": "d641ef26601464e90edf1ff20aa67c247d05c9b8",
+      "source_git_mode": "100644",
+      "bytes": 6800
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/course-dir-guard.test.js",
+      "sha256": "e587a72e9ff72a5599397a2e8ff134f8fbef8f7503b1cfa729ba7670ee30f75d",
+      "source_git_blob_sha": "e679839c7b58878797274dba824ee98aef9699dc",
+      "source_git_mode": "100644",
+      "bytes": 4387
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/discover-resources.js",
+      "sha256": "a452757846b194cf87c02001ddaf25017035815e2ee096600d0af9602b71ea75",
+      "source_git_blob_sha": "0db6e72bfa6fa98778141f61b596f8b90128ce20",
+      "source_git_mode": "100644",
+      "bytes": 8259
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/download-resources.js",
+      "sha256": "6f24a0e6d0c7d9dd9fe430f1281c680181590ccb8dba6492dfd1ab5f89e93a76",
+      "source_git_blob_sha": "94bd268fbaa8a3b3d9b58788a917416cd76274b4",
+      "source_git_mode": "100644",
+      "bytes": 7526
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/entry-data-dir.test.js",
+      "sha256": "fb5432f23639fce2633f6aea5fa71d5b7f3b9a6bce8c53d4ccd31af6238000d5",
+      "source_git_blob_sha": "e4fe8a3eeb1daf42217b4e20f24b141554e4019e",
+      "source_git_mode": "100644",
+      "bytes": 3814
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/extract-course-run.js",
+      "sha256": "c0fd24b5186ef21b7d9ccdc6206cd91142057b33f91ebef17710d74c026bda40",
+      "source_git_blob_sha": "49fd45972aedeaf78bb090ed7b8aead2db46ef99",
+      "source_git_mode": "100644",
+      "bytes": 7605
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/extract-course.js",
+      "sha256": "f6e0754f8c33adcc55f42adf992e089519103e98408895dac8a5df3b110d83ea",
+      "source_git_blob_sha": "90e7e245af13ce1ac15676c33722b9be78815a57",
+      "source_git_mode": "100644",
+      "bytes": 10260
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/generate-manifests.js",
+      "sha256": "6bb5c97deb48d13984e228de215deeea67a3fee5d5d5a6b34993cbb741d53248",
+      "source_git_blob_sha": "6fc6db3fdd2c9facb3e501acd8cc1accf96ca32f",
+      "source_git_mode": "100644",
+      "bytes": 6560
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/auth-store.js",
+      "sha256": "b5ab10e9048be3c9b17ab6ab1d13ad02358c230130b30cc681fb30949ce0a272",
+      "source_git_blob_sha": "93c26fba7f4b06f026ec3adf4fa76be5a92b426e",
+      "source_git_mode": "100644",
+      "bytes": 1391
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/auth/clerk.js",
+      "sha256": "2dddf01733e2a930ceba474888cd556352cec37f65c4dc91fd272686e35e1b29",
+      "source_git_blob_sha": "f9b82bbd85bc1800cdf9d22764e4294ca96f0993",
+      "source_git_mode": "100644",
+      "bytes": 1063
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/auth/clerk.test.js",
+      "sha256": "c2b6fdb26b7bd4a91676fa9dac45d974e5893b0baa0dbf358b52c3212d3cabb6",
+      "source_git_blob_sha": "6c7c2986be96f6c0bedf6646164dffb6ba2d19fc",
+      "source_git_mode": "100644",
+      "bytes": 920
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/auth/manual-login.js",
+      "sha256": "e8ced74ff8b86a748a08a93b75dda9c3819e4db3832b618191589f3d797fba66",
+      "source_git_blob_sha": "f9f7d5b8d27e5c9979a62fab6bfea30a430f04ec",
+      "source_git_mode": "100644",
+      "bytes": 2344
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/auth/teachable-sso.js",
+      "sha256": "78e22795f758bcc340739856fa072932e78e783fbdb0ee8094707568456ca15f",
+      "source_git_blob_sha": "db0c41659b6dbc512ba79b6ee78f32895f14cb28",
+      "source_git_mode": "100644",
+      "bytes": 923
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/auth/teachable-sso.test.js",
+      "sha256": "3a204e6179bb6f845ef592647127a65187cfc8354924f8ca09067ec351e11aed",
+      "source_git_blob_sha": "ff36cd1289bfd2f22b59a5d9ddf1263738f8407f",
+      "source_git_mode": "100644",
+      "bytes": 924
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/auth/test-helpers.js",
+      "sha256": "2686c36ded26da988d0022257e225debb0c93cd30128ed823b05a318c60121dc",
+      "source_git_blob_sha": "8889d94bdcbbba43993b728a441cbc6f4f7d4616",
+      "source_git_mode": "100644",
+      "bytes": 637
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/browser.js",
+      "sha256": "4af0792571afc29b18cb1e67bf73fe7d436600e13c045b70e89ad4aa81d4ac0f",
+      "source_git_blob_sha": "f1b329eb9027c677707923715cbf3d9900ba71f7",
+      "source_git_mode": "100644",
+      "bytes": 2487
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/config.js",
+      "sha256": "fa45a590e549cc7d59170680e2f48802e63ca1ad196244d4cacddc6e214a11d5",
+      "source_git_blob_sha": "4207ae40fddec60d895a93f1799806c8df038a0c",
+      "source_git_mode": "100644",
+      "bytes": 1375
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/config.test.js",
+      "sha256": "20bcb9e27dc176eea8ddbf22a08323c1b073a9e585da956522faa15cd849fa76",
+      "source_git_blob_sha": "156f2566a77dd7de5b738a4bd17a3786bb6b3969",
+      "source_git_mode": "100644",
+      "bytes": 1818
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/meta-tags.js",
+      "sha256": "70329aa0c9112599bf193cb09625cd59802831339f5290b9edab08a4f44a6414",
+      "source_git_blob_sha": "f2389f43a60859811fc6e25da27f830d28e4c722",
+      "source_git_mode": "100644",
+      "bytes": 892
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/player-presence.js",
+      "sha256": "df4196ca08dde33493ebba81f5a81e8f69acb525f2729ac137ea68350c59d9c0",
+      "source_git_blob_sha": "eb1ebea966181f47f4f5c8e6dce95afb2666565c",
+      "source_git_mode": "100644",
+      "bytes": 1718
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/players/hotmart.js",
+      "sha256": "d27b9d3efa8b52a219b6d341f5b2902ae30be69c3171ab738b5b0a0afdf052ba",
+      "source_git_blob_sha": "9558843caa43012d4b9b2efbc4e8fae0ae4c0a92",
+      "source_git_mode": "100644",
+      "bytes": 19886
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/players/hotmart.test.js",
+      "sha256": "efd684ac961af3c06a0385242548a17cca929811072da00ef5a3a21e50bb88a0",
+      "source_git_blob_sha": "b3933ac906f5a0c13a941bd092e7ed54e99c88e6",
+      "source_git_mode": "100644",
+      "bytes": 13274
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/players/mux.js",
+      "sha256": "13bcdd5697a8e47fa4625c848132a48efd555ccf066ef21c57213a3b01e67dbc",
+      "source_git_blob_sha": "d8504f4455c6bc3ccc13d679c30a357fc160cfb8",
+      "source_git_mode": "100644",
+      "bytes": 1087
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/players/mux.test.js",
+      "sha256": "0d5315637db0ae6118ebe1a1897289b68c357707a0f1ff89933bf5a99e453665",
+      "source_git_blob_sha": "c0f88b46127c714d12ad381d35cad6059f0dcb87",
+      "source_git_mode": "100644",
+      "bytes": 1488
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/playwright-selectors.js",
+      "sha256": "04c47814ef67d0c6e3950bbf61fc6b53a80042c809b799557671d6b8e025340c",
+      "source_git_blob_sha": "88f270bf2ec4101cdf3209e18c06539dd7a7284c",
+      "source_git_mode": "100644",
+      "bytes": 1192
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/plugin-data.test.js",
+      "sha256": "4dbc9e5a5746c5c70d8f952bde1a8614b336322ffcfbb37f20480933b20582e5",
+      "source_git_blob_sha": "ecc77104f100c967a3561270532ab1df70cefa4b",
+      "source_git_mode": "100644",
+      "bytes": 2305
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/types.js",
+      "sha256": "fb25322f306ae856d39d8076c172f43510ecae5ec6489c1d45f09ed487893aea",
+      "source_git_blob_sha": "38855a68ba2cb216cb18998b6ec928caf5ca83d6",
+      "source_git_mode": "100644",
+      "bytes": 1684
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/validators.js",
+      "sha256": "9f742fe255b58a4a282133c9a72d740d42677eff0f979267da3ecbd1be9b01f4",
+      "source_git_blob_sha": "39dcab691ce0322cd965af24977612ac9d5c36a8",
+      "source_git_mode": "100644",
+      "bytes": 9302
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/lib/validators.test.js",
+      "sha256": "77d6ead1b9899d520bb94786ed49a00bee2d8a780a25b650fa3327fe2c897db3",
+      "source_git_blob_sha": "09cf74915c04582b940d1619c9a3251cfc6fbab5",
+      "source_git_mode": "100644",
+      "bytes": 5882
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/package-lock.json",
+      "sha256": "ea823230a88f2f2f78aa8d23d458e7242b4c4a8afa5aff5e551d2ed51501b68a",
+      "source_git_blob_sha": "24e67bdff2282a7d150392cea6072fa45783f956",
+      "source_git_mode": "100644",
+      "bytes": 60398
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/package.json",
+      "sha256": "edb57a9dbfb60dabf681941843d937e8d0cb17697299159f3d8211248ed3997b",
+      "source_git_blob_sha": "1be0f2da3cba1985d890c8bf1c5f23dbbccb4595",
+      "source_git_mode": "100644",
+      "bytes": 1146
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/run.mjs",
+      "sha256": "155f321926ccd69ca0dbcd1c93c279b13986947d077bedf774e732888bf7df8f",
+      "source_git_blob_sha": "093f6efcd771e4b3467b99af3a57008546588bda",
+      "source_git_mode": "100755",
+      "bytes": 2951
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/setup-deps.mjs",
+      "sha256": "6b18cc2b20dc4ab7cfc73444d5528e61bfa336f7cba3f4eef20ae195d481a99c",
+      "source_git_blob_sha": "6a602ffc40a3e2f6f96e55fb9b275d95b3fb1916",
+      "source_git_mode": "100755",
+      "bytes": 498
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/test-support/playwright-stub-hook.mjs",
+      "sha256": "5e4595fb615843acc61915fc3356f58ecd22a4894ade1595db8c6e82af015ab4",
+      "source_git_blob_sha": "6abc4c08deca4beceefc94b2ded1fac28b297d33",
+      "source_git_mode": "100644",
+      "bytes": 342
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/test-support/playwright-stub.mjs",
+      "sha256": "dae841be03e1f270656d53eea807c13047e71ca7b59b882f08750aac768ac777",
+      "source_git_blob_sha": "f583cb84eb28fb7ec72caa51f4b9b44c47abd66f",
+      "source_git_mode": "100644",
+      "bytes": 1548
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/test-support/register-playwright-stub.mjs",
+      "sha256": "565ca9b76dcdc505ffac4cc8481387d658062af080d92a9403efa87cd78930b7",
+      "source_git_blob_sha": "6ba7fd71938297191fd7de279ac16e6201966372",
+      "source_git_mode": "100644",
+      "bytes": 206
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/tsconfig.json",
+      "sha256": "754078de0007b60ca2db930c1dfdf81595c45819d0189d903511c63419bd5afa",
+      "source_git_blob_sha": "697c667a1a39746b875cb9b77ee72f4360c16256",
+      "source_git_mode": "100644",
+      "bytes": 458
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/utils.js",
+      "sha256": "f9cb12d751e787653b5665ac6f49d939b979c0906d0845a8d300af63752785d2",
+      "source_git_blob_sha": "1a3a731a8dd15548abaaa08b9995437b5428d738",
+      "source_git_mode": "100644",
+      "bytes": 4459
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/utils.test.js",
+      "sha256": "011b9711a6800b673a336441caa2bea32d8e328eb37cbe1a0ee4ced210c934f5",
+      "source_git_blob_sha": "3f8907762e3c39ab957b1949c571f41d9ba750ea",
+      "source_git_mode": "100644",
+      "bytes": 5550
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/validate-extraction.js",
+      "sha256": "ac7a0db98709e050399b957810f46a9cac58f1e5b3d367aa7afa2de96920937c",
+      "source_git_blob_sha": "be3d2ddbd15b818a656d5aa8fde05e4ec204f6ba",
+      "source_git_mode": "100644",
+      "bytes": 3758
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/extraction/vitest.config.ts",
+      "sha256": "a80883abcf1fbce0ebdc753a81298310c469e93936de5c74ed574a60e4667a25",
+      "source_git_blob_sha": "c1807fd36845d340a436255a0eb47b913294026f",
+      "source_git_mode": "100644",
+      "bytes": 185
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/reference/adapters/discovery-checklist.md",
+      "sha256": "a43035c88257346595f72aa902445123050974e26047f917bc35c04bfcf1c934",
+      "source_git_blob_sha": "fc69fb3cfa04783ef51d3cf940cb67614f5d8d2e",
+      "source_git_mode": "100644",
+      "bytes": 19178
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/reference/adapters/dometrain.md",
+      "sha256": "cea989918af3971376667c10e719f4dc0f662d83fdbf8ece6b8f0e34d5dadb17",
+      "source_git_blob_sha": "f4f76777d1d3f3c09083673314f8d1ce574950f7",
+      "source_git_mode": "100644",
+      "bytes": 10760
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/reference/adapters/teachable.md",
+      "sha256": "200a8a4db480abe987144501904cb5b9929183cb79eae883f3116ce33883e900",
+      "source_git_blob_sha": "8a1ca841dcb77b13b10e341abb79fa1888402260",
+      "source_git_mode": "100644",
+      "bytes": 8006
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/reference/analysis-template.md",
+      "sha256": "3ccffd9513bb6fe83bf86a36b1e9f18f074261a44f760d5d53bebeb91ac29df5",
+      "source_git_blob_sha": "c78f64e9d7f323dfa8b2852b130c64c5f8073b92",
+      "source_git_mode": "100644",
+      "bytes": 3089
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/reference/screenshot-strategy.md",
+      "sha256": "926d46249162a9665ab434a2437a476bb10c2fd72400267e811bba9b06982d40",
+      "source_git_blob_sha": "4c0d9ae980318345e285be298373204546d5df07",
+      "source_git_mode": "100644",
+      "bytes": 9325
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/scripts/run-tests.sh",
+      "sha256": "90b3e92f1ae60b4cc95a9834d3a61eba80442d62d6b7468e10d714b549e30fd4",
+      "source_git_blob_sha": "0c6c295b9da8bfe4bf92065fd8288fcbc72f13a0",
+      "source_git_mode": "100755",
+      "bytes": 747
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/scripts/run-tests.test.sh",
+      "sha256": "a0b908239dedfb3dd932b292f463b43a5fab63a22d34022052fff5fbb62dc727",
+      "source_git_blob_sha": "19d0b8f4730fd0bcce09604535d38127dfc0ff38",
+      "source_git_mode": "100755",
+      "bytes": 736
+    },
+    {
+      "source_path": "plugins/knowledge/skills/course-digest/templates/checklist.md",
+      "sha256": "430fd24abed374b786be75841f3a0133eba0abfb54f6ed67507fd2ea7fdb3479",
+      "source_git_blob_sha": "7152416db3cf0ae1d26c5d27b227b99db8f01c8f",
+      "source_git_mode": "100644",
+      "bytes": 1248
+    }
+  ]
+}

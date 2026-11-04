@@ -1,0 +1,104 @@
+{
+  "id": "microsoft/cat-agent-skills@7cbf35929c12d6b2170f2c55751f2388054dfc84:submissions/cowork-consumption-advisor/SKILL.md",
+  "repository": "microsoft/cat-agent-skills",
+  "source_url": "https://github.com/microsoft/cat-agent-skills/blob/7cbf35929c12d6b2170f2c55751f2388054dfc84/submissions/cowork-consumption-advisor/SKILL.md",
+  "source_path": "submissions/cowork-consumption-advisor/SKILL.md",
+  "source_commit": "7cbf35929c12d6b2170f2c55751f2388054dfc84",
+  "retrieved_at": "2026-11-04T14:25:03.758578+00:00",
+  "source_git_blob_sha": "db561ae0a67bf79efa42138815a8da352ca1c9d8",
+  "source_git_mode": "100644",
+  "stars_at_collection": 97,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "cowork-consumption-advisor",
+  "description": "Turns Microsoft 365 admin center Cost Management and Cowork usage exports (CSV) into an interactive Cowork & Work IQ consumption report: service breakdown (prepaid vs pay-as-you-go), spending-limit analysis per policy, group and user consumption, credits per task, forecasts, per-department and per-manager roll-ups (users enriched via Microsoft Graph), and evidence-backed recommendations. Use when the user runs \"/analyze-cowork-consumption\", says \"build a consumption report from these files\", \"analyze our Cowork consumption\", \"how many Copilot Credits did we use\", \"Cowork spend by department or manager\", or uploads Consumption > Users / Groups / Policies / Agents and services or Cowork usage exports. Do NOT use for Copilot licence adoption reporting (use the Copilot Adoption Dashboard skill), for Copilot Studio credits in Power Platform admin center, or to change spending policies.",
+  "sha256": "90850f56a7ae8301cd2cdce7fad6fe0db37a935f870e6922b55b92558df32553",
+  "candidate_categories": [
+    "mentor",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/microsoft/cat-agent-skills/7cbf35929c12/submissions/cowork-consumption-advisor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "submissions/cowork-consumption-advisor/README.md",
+      "sha256": "9bf488593b6a2bdee64ca7ada8095dc8b0ae0bfcfaf2914965a26b36e8622869",
+      "source_git_blob_sha": "e58ec7bfb429cfa304afa723108cdafab01b672f",
+      "source_git_mode": "100644",
+      "bytes": 4693
+    },
+    {
+      "source_path": "submissions/cowork-consumption-advisor/assets/sample-exports/consumption-groups.csv",
+      "sha256": "9f0bbb25d7eef5eef5efe23fb1db87de75c14626d62c56b25522f03d9d131374",
+      "source_git_blob_sha": "3e6c2cd32c20ad3c9981ac34a17a58db876b21e9",
+      "source_git_mode": "100644",
+      "bytes": 575
+    },
+    {
+      "source_path": "submissions/cowork-consumption-advisor/assets/sample-exports/consumption-services.csv",
+      "sha256": "cf4164e22e2a33d1163e1aeb6a80064ae61f45bb8b925d67c305cc0bd05cd466",
+      "source_git_blob_sha": "ad1f35b063c97c4b7c2dd2123974b6c569c1b113",
+      "source_git_mode": "100644",
+      "bytes": 230
+    },
+    {
+      "source_path": "submissions/cowork-consumption-advisor/assets/sample-exports/consumption-users.csv",
+      "sha256": "1f7202767ab98228481c891411b7fd2bc4e02f62df3dc4262e5bb1a0d7fe2bcf",
+      "source_git_blob_sha": "846c6603faaf2a5f76a7eb850ca46ed02811e281",
+      "source_git_mode": "100644",
+      "bytes": 3724
+    },
+    {
+      "source_path": "submissions/cowork-consumption-advisor/assets/sample-exports/cowork-usage-details.csv",
+      "sha256": "a6f3a7d8949f074daa77168a7dd372bb70798cfc8104611d5b2d935c6f58d40b",
+      "source_git_blob_sha": "e576629aac02dc16a2726507cc904ea4b3cf4a3a",
+      "source_git_mode": "100644",
+      "bytes": 2261
+    },
+    {
+      "source_path": "submissions/cowork-consumption-advisor/assets/sample-exports/graph-users-with-manager.json",
+      "sha256": "7f26cdd31fd60842c2bf149874f52a98e48eeb237f29c252d548be0541d77126",
+      "source_git_blob_sha": "ae54ce2a1a65427c61dfc20d047bda1b09e81f47",
+      "source_git_mode": "100644",
+      "bytes": 9951
+    },
+    {
+      "source_path": "submissions/cowork-consumption-advisor/assets/sample-exports/spending-policies.csv",
+      "sha256": "490b5bfd2954b2596aefc9252253eaca91b39af5c442fd600e31288b5f8812a8",
+      "source_git_blob_sha": "0e2ffafacedc6f937e66b7a40a7ccaff1bd10fff",
+      "source_git_mode": "100644",
+      "bytes": 592
+    },
+    {
+      "source_path": "submissions/cowork-consumption-advisor/metadata.json",
+      "sha256": "6b36a07d4daaba0e2e0e575dd72f5ad09c17a0457948b85c975d987a5d6c56b6",
+      "source_git_blob_sha": "9efc463c6031e8f06f90ef4851de91ab5a47c213",
+      "source_git_mode": "100644",
+      "bytes": 574
+    },
+    {
+      "source_path": "submissions/cowork-consumption-advisor/references/data-sources.md",
+      "sha256": "7b321306814a3d500fda2e7a1efbf1ae41e895e77246515a4d10a616fd655eb7",
+      "source_git_blob_sha": "4f7509184147e7e45891149fe42e238b74f328d8",
+      "source_git_mode": "100644",
+      "bytes": 7089
+    },
+    {
+      "source_path": "submissions/cowork-consumption-advisor/scripts/analyze_consumption.py",
+      "sha256": "66994d04e8eecea17b039b94f37c3c40c8d93790c86fee04e2e3059eadaf63f3",
+      "source_git_blob_sha": "f8cbe2098ea67c745b07499448bc12fcb9f9fbc2",
+      "source_git_mode": "100644",
+      "bytes": 82891
+    }
+  ]
+}

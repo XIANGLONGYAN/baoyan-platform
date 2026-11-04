@@ -1,0 +1,138 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/knowledge/skills/map-corpus/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/knowledge/skills/map-corpus/SKILL.md",
+  "source_path": "plugins/knowledge/skills/map-corpus/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:20:26.364404+00:00",
+  "source_git_blob_sha": "c759c3404bc8e8757dc7392434f02dd7b0d5bcc5",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "map-corpus",
+  "description": "Verified, classified map of a multi-resource documentation corpus (a docs site, several URLs, a spec repository), ending in an approved queue for /knowledge:docpage-digest. Use when the user gives a topic with seed URLs spanning more than one page, or asks to map or digest a whole docs site. One page goes to /knowledge:docpage-digest.",
+  "sha256": "6dede8c58693bdec88ea8c15cc97cee721655ff2fd420bb5ca5e9e37c4621614",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/knowledge/skills/map-corpus/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "docs/plugin-philosophy.md",
+      "sha256": "de0dd0e3ed3dc0df10c8f804e3e7216e620c52ddf2a5aa6e7d053227853ba537",
+      "source_git_blob_sha": "54d040148f325110bf76169dde0150a3e4448946",
+      "source_git_mode": "100644",
+      "bytes": 156923
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/discovery/check_linkmap.py",
+      "sha256": "cc909cd6eab3340226d33d78c411e6650620f61363fcfa1afb68597e97b7cea7",
+      "source_git_blob_sha": "79b710dff14320f022ffcd39a0bced5a51bbc4df",
+      "source_git_mode": "100755",
+      "bytes": 12845
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/discovery/fixtures/github-tree-pstack.json",
+      "sha256": "eeef849e74c62e5aea27175fef35646439bd9f12f650a00c5e2f0644e9ef2510",
+      "source_git_blob_sha": "d870d1ae5602a013a2b157cc9ea6c19b631b3cba",
+      "source_git_mode": "100644",
+      "bytes": 4083
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/discovery/link-map-format.md",
+      "sha256": "41bcb5aa2706a4a0b3722857af16bb1a8f23939d6907270a0ba04aa34a2c5b4f",
+      "source_git_blob_sha": "2e93219de34b5d3b14dcb0802c96708a855b964c",
+      "source_git_mode": "100644",
+      "bytes": 9298
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/discovery/parse_discovery.py",
+      "sha256": "a600695f8c2c0886e1b9081f930911a8531a387ca456431ef9605e032cdf0733",
+      "source_git_blob_sha": "05a5326a0f22f5978eb23a9c4958865b0756ff99",
+      "source_git_mode": "100755",
+      "bytes": 12936
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/discovery/repo_tree_adapters.py",
+      "sha256": "5839d14c648e22abeddf2de1c8da10134e9285178e4885668eecebb7f2dd0a9a",
+      "source_git_blob_sha": "7627219cd08ceeef6e9a58dd9ae2398859830cfe",
+      "source_git_mode": "100644",
+      "bytes": 2339
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/discovery/test_discovery.py",
+      "sha256": "020d240b78b7cd45bb2f399020989f370d8b641869fdd1c96cb5f0acb9a6955e",
+      "source_git_blob_sha": "bec1a4d163362061cd6e646b4a1bf4491abfa37b",
+      "source_git_mode": "100755",
+      "bytes": 21370
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/evals/evals.json",
+      "sha256": "acdfb6fcc5e1fcec0c681acdaa3f96c4332b07db3cf2571ad048a0b66c5d52ef",
+      "source_git_blob_sha": "cf2edb0208c61039b2545fe3b58a65c0028f07f0",
+      "source_git_mode": "100644",
+      "bytes": 4484
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/extraction/extract_nodes.py",
+      "sha256": "836efd6d350b6a03891f5ff7472317aae5971e8616669a81e7126f6f60c4c35a",
+      "source_git_blob_sha": "cb43d8dd38a8e69f5ec99f41d72fdbec3a099d3b",
+      "source_git_mode": "100755",
+      "bytes": 14631
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/extraction/node-manifest-format.md",
+      "sha256": "b30fe7076e5a84c2d623b90ba5d76e7ce7aee0522e6fe1900a812d3764b1a3ac",
+      "source_git_blob_sha": "30c301ee8af93d968aecc79f390409232db5d824",
+      "source_git_mode": "100644",
+      "bytes": 7048
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/extraction/test_extract_nodes.py",
+      "sha256": "f11d32b13bc0a53fcc73139c665820c41e90f1936e007f81e17aca10024845f8",
+      "source_git_blob_sha": "288c84417e4e32f2aac14526eb74709b02b2986d",
+      "source_git_mode": "100755",
+      "bytes": 11137
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/lib/gate_common.py",
+      "sha256": "c0a5db8f22ea23d07efe130a75af750d4d187f9af869e848e4e9c0130de95e96",
+      "source_git_blob_sha": "2e14c76f8f19e922753fb84a2d35ffb253cd4614",
+      "source_git_mode": "100644",
+      "bytes": 1223
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/verification/check_inventory.py",
+      "sha256": "c7503b5dc0103072c9a58b3e3ce13c81d7a9d67e4bbdd288dde67162547e2bef",
+      "source_git_blob_sha": "e7fc0d3f757fb228c00826ed6cd7adc551fbe956",
+      "source_git_mode": "100755",
+      "bytes": 13035
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/verification/inventory-format.md",
+      "sha256": "1deaa36e8238310dbc144eb8941b76dcbe68ae087a96521b36c9ff4e1d90de9f",
+      "source_git_blob_sha": "8f5951c543d0a81653e2c3428200bde29f9a851c",
+      "source_git_mode": "100644",
+      "bytes": 5151
+    },
+    {
+      "source_path": "plugins/knowledge/skills/map-corpus/verification/test_check_inventory.py",
+      "sha256": "6b9c41b3cf52773ef9be9bcafb51a5d42554f5fa456e934221bbf32ae4d8d367",
+      "source_git_blob_sha": "366017de26b6b9bb3e9a70c5ef2aad55d53d4b53",
+      "source_git_mode": "100755",
+      "bytes": 14940
+    }
+  ]
+}

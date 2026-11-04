@@ -1,0 +1,141 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/autoskill/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/autoskill/SKILL.md",
+  "source_path": "skills/autoskill/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:19:23.575279+00:00",
+  "source_git_blob_sha": "a9eb95dd53035439fa8ef91d90b8522b441f5baa",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "autoskill",
+  "description": "Analyzes user-requested Screenpipe history windows to detect repeated research workflows, match existing scientific skills, and stage new skill drafts or composition recipes for review. Requires a reachable Screenpipe HTTP API, normally on localhost:3030. Detection and embedding inference run locally; the selected LLM receives redacted app/title cluster summaries and matched skill descriptions. Use only when the user explicitly asks to analyze their recent work and propose skills.",
+  "sha256": "d7fc7db094649f5cd1ee6349110d78197166011e929aecd2d468e251b0542ecc",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "skills/autoskill/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT license",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/autoskill/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/autoskill/.gitignore",
+      "sha256": "6f4ff2992c4e2558837e2e09c39ed2bba140658755b22d046aab810ea2c90ca0",
+      "source_git_blob_sha": "75c61823b87164dde85ad0f2c78c300e011cc8a2",
+      "source_git_mode": "100644",
+      "bytes": 34
+    },
+    {
+      "source_path": "skills/autoskill/config.yaml",
+      "sha256": "3c3a726ea464df52472964dfc1e67a1adcc08f6e0e5ec60facdd681cbceb3276",
+      "source_git_blob_sha": "4e76fba87c163809643e45ac2115fc58b571ab17",
+      "source_git_mode": "100644",
+      "bytes": 2172
+    },
+    {
+      "source_path": "skills/autoskill/references/api-contracts.md",
+      "sha256": "7740d32a16705b888c03e14dce9dd69630b5e2601504a75de624a0a4fd549b75",
+      "source_git_blob_sha": "e5d9feb6cf9548be315cd60aa7b2184e72eaac71",
+      "source_git_mode": "100644",
+      "bytes": 7579
+    },
+    {
+      "source_path": "skills/autoskill/references/https-proxy.md",
+      "sha256": "29c2dc05ec8de7f3b36cb79a79b50b49a66772be3f2ad0bf3d97f6e524bd2bb1",
+      "source_git_blob_sha": "a4bf2ded71a3b8ee6dadaf2ff0faa8eb602440dc",
+      "source_git_mode": "100644",
+      "bytes": 2222
+    },
+    {
+      "source_path": "skills/autoskill/references/screenpipe-config.yaml",
+      "sha256": "3c1b911ff3bbfd55601655b1dbe3a080e04050880a51dde5f194598d6507ffd6",
+      "source_git_blob_sha": "e5bbe94c01cc9b6c1264098af97cbadc6330679a",
+      "source_git_mode": "100644",
+      "bytes": 1410
+    },
+    {
+      "source_path": "skills/autoskill/scripts/autoskill.py",
+      "sha256": "324c7fec82fcffa73f61f2646e9b47b3500b1788abd22dbc48e99247baa23e44",
+      "source_git_blob_sha": "f76c1ac9dad7b5c95fbcfaf022c7a9f9dedd67e5",
+      "source_git_mode": "100644",
+      "bytes": 1158
+    },
+    {
+      "source_path": "skills/autoskill/scripts/backends.py",
+      "sha256": "5f54c149da71150f36d81a34eb92295e555c861fb4c0d98275445ecbb9ee614f",
+      "source_git_blob_sha": "15b7b7593210f34aa42dc87bdd9e1e4886de69bb",
+      "source_git_mode": "100644",
+      "bytes": 5268
+    },
+    {
+      "source_path": "skills/autoskill/scripts/cluster.py",
+      "sha256": "64197a28649734e72ab3f2430afe092595f2214bbc0b4087aac415f2fe2b8024",
+      "source_git_blob_sha": "f01e6375003453fd60c3abc0d65b8c288430a7f5",
+      "source_git_mode": "100644",
+      "bytes": 1723
+    },
+    {
+      "source_path": "skills/autoskill/scripts/doctor.py",
+      "sha256": "4aa139e548860d44aec7abac43863c723667612455a7316a8ce0eba3938fda5b",
+      "source_git_blob_sha": "88dd8008d275233469b92f34be28d4cd70f88779",
+      "source_git_mode": "100644",
+      "bytes": 4602
+    },
+    {
+      "source_path": "skills/autoskill/scripts/fetch_window.py",
+      "sha256": "899c813f58ded81c44a71e37482be8ad0702efd8f816c4dfb762e19fc42bbe1e",
+      "source_git_blob_sha": "9c1bcb6d06f80acf016ced93a8d75e50f0e9bfcc",
+      "source_git_mode": "100644",
+      "bytes": 2863
+    },
+    {
+      "source_path": "skills/autoskill/scripts/match_skills.py",
+      "sha256": "d28f5f4aabb70d9a8068c978d352014cfe6fa27762885e87d553cbf8f762bdeb",
+      "source_git_blob_sha": "6d2f0a443e57b528b643ea090128dab92633a0f8",
+      "source_git_mode": "100644",
+      "bytes": 1274
+    },
+    {
+      "source_path": "skills/autoskill/scripts/promote.py",
+      "sha256": "aa975bfbdc7c64c1989445627382bd4f7dfd79ab289d75d2997de67ad8ce7ba7",
+      "source_git_blob_sha": "c91be7571ac2c312181c35559fc42e6a01001d25",
+      "source_git_mode": "100644",
+      "bytes": 1559
+    },
+    {
+      "source_path": "skills/autoskill/scripts/redact.py",
+      "sha256": "825febf3dc143c371c1d95cd959d27b5204070d887f77246553b9713f2cca854",
+      "source_git_blob_sha": "eebb7da5c01d4ec14b3856c876d2665a3b4da830",
+      "source_git_mode": "100644",
+      "bytes": 1647
+    },
+    {
+      "source_path": "skills/autoskill/scripts/run.py",
+      "sha256": "a1864b8a79f16bd693eb93301effccb52abadb0527c8c7dadc449001529e8f45",
+      "source_git_blob_sha": "12f7b33f6ccb69fafe4d8432f3840a6a94d1af24",
+      "source_git_mode": "100644",
+      "bytes": 7579
+    },
+    {
+      "source_path": "skills/autoskill/scripts/synthesize.py",
+      "sha256": "c11c422aad20b9d7fde98152432a4ab7c3ca977fdb85883c4059271710655e6f",
+      "source_git_blob_sha": "8aedb87b548d23336f0fea9a0282666956184de7",
+      "source_git_mode": "100644",
+      "bytes": 2785
+    }
+  ]
+}

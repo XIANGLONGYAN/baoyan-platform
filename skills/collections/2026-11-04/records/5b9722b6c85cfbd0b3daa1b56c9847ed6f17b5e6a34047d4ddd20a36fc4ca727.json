@@ -1,0 +1,123 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/core/alterlab-research-pipeline/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/core/alterlab-research-pipeline/SKILL.md",
+  "source_path": "skills/core/alterlab-research-pipeline/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:16:30.532216+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/core/alterlab-research-pipeline/commands/research-pipeline.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "alterlab-research-pipeline",
+  "description": "Orchestrates the full academic research pipeline (research, write, integrity check, review, revise, re-review, re-revise, final integrity check, finalize), coordinating alterlab-deep-research, alterlab-paper-writer, and alterlab-paper-reviewer into a seamless 10-stage workflow with mandatory integrity verification, two-stage peer review, and reproducible quality gates. Use when the request mentions academic pipeline, research to paper, full paper workflow, paper pipeline, end-to-end paper, research-to-publication, or complete paper workflow. Part of the AlterLab Academic Skills suite.",
+  "sha256": "3e30693b438bdaa14ec874ca49027c16c63038c03762aba83ce7667991b6630d",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "CC-BY-NC-4.0",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/core/alterlab-research-pipeline/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/agents/integrity_verification_agent.md",
+      "sha256": "17471855992920d91412ced03b22355873482deccc67ca34789f8e8b3fda1fc9"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/agents/pipeline_orchestrator_agent.md",
+      "sha256": "b51acf98195c02ca95fc60c571ffd7b2d9732fcfb78d987f76bcad5c3f636a52"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/agents/state_tracker_agent.md",
+      "sha256": "b0b67a331f0036be4fe3aebd191a70323fdef0b6d470bd0a0251bd6a954529d8"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/evals/evals.json",
+      "sha256": "444685aa31e6d6b2ca587ffc312a69520ad0d5757b5d8cb16382dff0bc420a50"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/examples/full_pipeline_example.md",
+      "sha256": "2c200fbbe3197aa4eb47057b6d883e0c304a028a5b9f6574ec3cb8acdc7601ef"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/examples/integrity_failure_recovery.md",
+      "sha256": "4891ba9b5f2def3d0d90587ca9d37717b6fd625ebd32f39dad12b1849a15e289"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/examples/mid_entry_example.md",
+      "sha256": "06ad506c6bd83a303cdfc395f97ebbc7bb0de48ed770d74ced71bde3300d7d21"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/changelog.md",
+      "sha256": "cec9e1766ff49696e61011ae7b2b928a068f837bc11dd687be87698a93ca1196"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/claim_verification_protocol.md",
+      "sha256": "50517675fade20345fd207ad0d83a74ba162196af1fab4d6d74bdfee41005d5d"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/external_review_protocol.md",
+      "sha256": "d9cc498118f19f0d4696a7f9f5c147f7f0ea8d0cdebd34038cc729e2d23f7538"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/integrity_and_review_protocols.md",
+      "sha256": "542128e49b0e8aab4a7b5b5311cc625aeae6d41a616c37f1b035090dd021cbf8"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/mode_advisor.md",
+      "sha256": "61dcb0881eacd79ab4af6da087d89bbe51e8a96fa2b0b590fbd335455e5534c9"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/orchestrator_workflow.md",
+      "sha256": "6175b49fc52724dfcf2a73d4e3089e879417e0481269aa61bec46fb9a86df23f"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/pipeline_state_machine.md",
+      "sha256": "75eecf74fa01b86033b4dd8cb69128ab9132b6eba8f000fd919ec05ba91b2b32"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/plagiarism_detection_protocol.md",
+      "sha256": "6a89d385300c4a41306b9bebc75c5d5ea480133fe79b0a4431ba3fa26bc448ec"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/process_summary_protocol.md",
+      "sha256": "be5beea65fac7fbfabc1b57867a985a635b92996c2eb6a292539fed0e514c6f2"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/reproducibility_and_audit.md",
+      "sha256": "30c1a8e8c8e34a595de04598a6eb65200d61f39b379f6ccd73736c8e1468c51f"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/references/team_collaboration_protocol.md",
+      "sha256": "a2781c22ebd2f9178ffae2b0897279645f0df8f23b8096141e2e52a4525f0a51"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/shared/handoff_schemas.md",
+      "sha256": "038515cd6bd916c2f3621b2424004db7fcefb7b2e62f59318cf336409ef83941"
+    },
+    {
+      "source_path": "skills/core/alterlab-research-pipeline/templates/pipeline_status_template.md",
+      "sha256": "2823fcbac061eee22bc503e667b5447b84af5b36d88c48d4cd34f8cebd56a533"
+    }
+  ]
+}

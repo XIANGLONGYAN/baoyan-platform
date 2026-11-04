@@ -1,0 +1,103 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/writing-tools/alterlab-paper-2-web/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/writing-tools/alterlab-paper-2-web/SKILL.md",
+  "source_path": "skills/writing-tools/alterlab-paper-2-web/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:24:54.512880+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-paper-2-web",
+  "description": "Converts a finished academic paper (PDF or LaTeX source) into promotional and presentation formats with no API key — Claude reads the paper and builds an interactive project website (static HTML/CSS for GitHub Pages; Paper2Web), a print-ready conference poster (LaTeX with QR code; Paper2Poster), a narrated video abstract (slides, script, local text-to-speech or the author's voice, captions, assembled with ffmpeg; Paper2Video), and social/PR summaries, using the paper's real figures and numbers. The third-party Paper2All pipeline (LLM calls via OpenRouter/OpenAI) is an optional route. Use when disseminating a paper, preparing for a conference, building an explorable academic homepage, generating a video abstract, or producing a poster from a finished paper. For a hand-built LaTeX poster use alterlab-latex-posters; for a talk deck use alterlab-scientific-slides. Part of the AlterLab Academic Skills suite.",
+  "sha256": "46f8abf74bc13704a3850c4aa6e0f8b409fc5ae81192738295f6d95ec558df1e",
+  "candidate_categories": [
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/writing-tools/alterlab-paper-2-web/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/assets/poster_template.tex",
+      "sha256": "5a773692ee3163afd1e9b2c537851cead5d6a72805526c35f7a6316ffc7ecd00"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/assets/website_template/index.html",
+      "sha256": "4bdc10e1ca6bb734e743c40c82034225e0e0118bffbee507d87babdb5aefd4a5"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/assets/website_template/style.css",
+      "sha256": "f529fdce4f9b304e1c2d55440114883edb0a842ea41d06a5a9f9cfa64efed940"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/evals/evals.json",
+      "sha256": "57e2a64c9339b0d60a603cbc0d1d47fb26e5ca8cad795f0c0f862fcc30dfaec8"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/evals/fixtures/seagrass_paper/figures/study_design.png",
+      "sha256": "b5041787fc31889f64c675bc4d87c0ea03efbd0d0de2c63c48607ce90d04d45a"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/evals/fixtures/seagrass_paper/main.tex",
+      "sha256": "334b989c7e88cee7ab326584c9b779a31e2daa1f467408223471177de8a8fccd"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/evals/fixtures/seagrass_paper/refs.bib",
+      "sha256": "4d4d1e76761630e79d856afe65ccf950ffa2130ef7a7a634bc050f8114abc1a4"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/references/installation.md",
+      "sha256": "4ed44c6c0c9aec798fcaa44f2397dc086122632d0ff44e066d6ea8946856d315"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/references/keyless_workflow.md",
+      "sha256": "58f7bda75787e5c7e88dd1987b4e3ebbba9bfd2103633b7dee175f4d833abec2"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/references/paper2poster.md",
+      "sha256": "8678a51ea43c6eb4751a69a635e7e8f9c0b8819599db7e48f0edea6aea5ebab1"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/references/paper2video.md",
+      "sha256": "be2d11b51fe2f0e5d82d90cc461354f214ec681667d08c8fec9a2a022ed52fb8"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/references/paper2web.md",
+      "sha256": "0f5086f85df9647b441cdb094d01ec0350b4961b878366c35a065c0f56b19efb"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/references/usage_examples.md",
+      "sha256": "21fc5360eda61c67dd1efcbe3aad96824c3e3b4febd8ca41231849815c785dd9"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/scripts/assemble_video.py",
+      "sha256": "a46ec73916c916809258cb134e00f2cd05fe7dd605a68c06ffbdbadb6eba85f6"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/scripts/check_site.py",
+      "sha256": "0d05793d11716a1a3efddacf96009249dfadc7fd3f8089aa28579a71495287ac"
+    },
+    {
+      "source_path": "skills/writing-tools/alterlab-paper-2-web/scripts/extract_assets.py",
+      "sha256": "66601dc9bf2f1337200c9079e5443a4e22ca20db27d7d010b07af7f1a50d2cca"
+    }
+  ]
+}

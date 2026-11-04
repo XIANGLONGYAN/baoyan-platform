@@ -1,0 +1,48 @@
+{
+  "id": "microsoft/cat-agent-skills@7cbf35929c12d6b2170f2c55751f2388054dfc84:submissions/pdf-table-data-conversion/SKILL.md",
+  "repository": "microsoft/cat-agent-skills",
+  "source_url": "https://github.com/microsoft/cat-agent-skills/blob/7cbf35929c12d6b2170f2c55751f2388054dfc84/submissions/pdf-table-data-conversion/SKILL.md",
+  "source_path": "submissions/pdf-table-data-conversion/SKILL.md",
+  "source_commit": "7cbf35929c12d6b2170f2c55751f2388054dfc84",
+  "retrieved_at": "2026-11-04T14:25:56.601704+00:00",
+  "source_git_blob_sha": "51ec280fed61f59e1496a2e9327e2e05f840252d",
+  "source_git_mode": "100644",
+  "stars_at_collection": 97,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "pdf-table-data-conversion",
+  "description": "Use this skill whenever the user wants tabular data from a PDF document AS A FILE — to extract, pull out, export, convert, or \"put into a spreadsheet/Excel/CSV\" (e.g. \"pull out the rebates from the Contoso contract\", \"extract this pricing table\", \"get this into a spreadsheet\"). This INCLUDES follow-up requests after you have already answered or summarized the data in chat — e.g. \"now give me that as a file/spreadsheet\", \"export what you just showed me\", \"download that as Excel\". In those follow-ups you MUST still invoke this skill and extract from the source document; never hand-build a spreadsheet from the chat summary. Do NOT use this skill for answer-in-line questions such as \"what are the rebates in the Contoso contract?\" — those are grounded Q&A.",
+  "sha256": "735a67c9967dfccf1d07e580f1465523e1f7f60e578186014c3a9b157ed73aa2",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/microsoft/cat-agent-skills/7cbf35929c12/submissions/pdf-table-data-conversion/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "submissions/pdf-table-data-conversion/metadata.json",
+      "sha256": "104f9d23f376743cc34739527e5ee18ddb34262eca9ec2386e25c94bb5bf830b",
+      "source_git_blob_sha": "8f660585c51774e1a88d108e9fde22ed091dd1f6",
+      "source_git_mode": "100644",
+      "bytes": 486
+    },
+    {
+      "source_path": "submissions/pdf-table-data-conversion/scripts/extract_tables.py",
+      "sha256": "f11e82a4b15e8f90a1abdf5338767c472b6115facf6cc85704e8dcdd72d71417",
+      "source_git_blob_sha": "4fb3c66d05fa7f8b0adc0be67efc6f2eacfe60fd",
+      "source_git_mode": "100644",
+      "bytes": 8299
+    }
+  ]
+}

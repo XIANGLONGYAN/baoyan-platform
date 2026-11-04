@@ -1,0 +1,56 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/turkish-academia/alterlab-yokatlas/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/turkish-academia/alterlab-yokatlas/SKILL.md",
+  "source_path": "skills/turkish-academia/alterlab-yokatlas/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:22:10.424123+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-yokatlas",
+  "description": "Retrieves Türkiye higher-education program and admission statistics from YÖK Atlas (yokatlas.yok.gov.tr) — quotas (kontenjan), placements (yerleşen), minimum admission scores (taban puan), success ranks (başarı sırası), and per-title academic-staff counts — via the keyless yokatlas-py wrapper (≥0.6.0; 0.7.0 current, MIT) over the JSON API at /api/tercih-kilavuz/ (search plus university, program-group and province lookups), with SearchFilters for puan türü (SAY/SÖZ/EA/DİL/TYT), university type (DEVLET/VAKIF), province, and success-rank ranges. Use when the request mentions YÖK Atlas, program statistics, kontenjan/quota data, taban puan/minimum admission score, başarı sırası/success rank, placement counts, or program staff counts for institutional research, benchmarking, or advising. For an academic's CV/profile/affiliation prefer alterlab-yok-akademik; for theses prefer alterlab-yok-tez. Legacy PHP pages are dead since April 2026. Part of the AlterLab Academic Skills suite.",
+  "sha256": "6f582674fc559323d04139dd13a3f29f8f88ae12d9187c0cc2ebafe50b4b3e78",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "mentor",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/turkish-academia/alterlab-yokatlas/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/turkish-academia/alterlab-yokatlas/evals/evals.json",
+      "sha256": "a00834233dbbc70d7322ed8446ceaf5aa1262d9548c3c27d4c30a664bb8767c2"
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yokatlas/references/api_endpoints.md",
+      "sha256": "700f366c9a3cb41ff28adc0b3b0105d3475d6cd1543f6fbb51570c833619ec62"
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yokatlas/references/query_recipes.md",
+      "sha256": "63178cf6621b1e502ba579ac901671de1747127ddfbec22024381a06dcadfb4c"
+    },
+    {
+      "source_path": "skills/turkish-academia/alterlab-yokatlas/scripts/yokatlas_lookup.py",
+      "sha256": "8847438621e774b03c71bd93e231235c094f91d2058f73611fe6af5e8d2710bd"
+    }
+  ]
+}

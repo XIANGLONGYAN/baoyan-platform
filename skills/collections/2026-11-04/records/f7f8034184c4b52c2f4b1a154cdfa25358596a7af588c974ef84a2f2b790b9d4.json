@@ -1,0 +1,75 @@
+{
+  "id": "microsoft/cat-agent-skills@7cbf35929c12d6b2170f2c55751f2388054dfc84:submissions/safety-incident/skills/ehs-knowledge-retrieve/SKILL.md",
+  "repository": "microsoft/cat-agent-skills",
+  "source_url": "https://github.com/microsoft/cat-agent-skills/blob/7cbf35929c12d6b2170f2c55751f2388054dfc84/submissions/safety-incident/skills/ehs-knowledge-retrieve/SKILL.md",
+  "source_path": "submissions/safety-incident/skills/ehs-knowledge-retrieve/SKILL.md",
+  "source_commit": "7cbf35929c12d6b2170f2c55751f2388054dfc84",
+  "retrieved_at": "2026-11-04T14:26:46.086426+00:00",
+  "source_git_blob_sha": "599f26d8ba1fbb1bb95093d0a30dae4a2114e8c9",
+  "source_git_mode": "100644",
+  "stars_at_collection": 97,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ehs-knowledge-retrieve",
+  "description": "Retrieves the OSHA recordability criteria, ISO 45001 clauses, JHA/HIRA and internal EHS policy relevant to an incident and attaches them plus prior similar incidents to the mfg.safety-incident-assist.v1 contract. Use when the user says \"pull the OSHA criteria\", \"get the JHA for this task\", \"have we had this incident before\", \"what does policy say\", or after incident-intake completes.",
+  "sha256": "619dd6837e1bf11f126195ff6a15872efe10d6a522fc052124fd0ad16028ce80",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "submissions/safety-incident/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/microsoft/cat-agent-skills/7cbf35929c12/submissions/safety-incident/skills/ehs-knowledge-retrieve/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "submissions/safety-incident/skills/ehs-knowledge-retrieve/assets/LICENSE.txt",
+      "sha256": "8e347405d87fe6a3c154ae81d41fbe8b0b891fda8a8016631beb20208fed1148",
+      "source_git_blob_sha": "f990e8d754db663c48edd0850ecba5d20e535fa0",
+      "source_git_mode": "100644",
+      "bytes": 1071
+    },
+    {
+      "source_path": "submissions/safety-incident/skills/ehs-knowledge-retrieve/contracts/mfg.safety-incident-assist.v1.json",
+      "sha256": "28da80338cdf7c9c18d26727da7754d825a218d6e26f9f19420bd5f421480cf5",
+      "source_git_blob_sha": "f091785fb7594a5c9acaf264eb0493fb446f1b81",
+      "source_git_mode": "100644",
+      "bytes": 8084
+    },
+    {
+      "source_path": "submissions/safety-incident/skills/ehs-knowledge-retrieve/references/ehs-policy-excerpts.md",
+      "sha256": "6e2353b8508a58a9011a53e9cae38303d8d0b569213ed7e4f0081eed7926e4ae",
+      "source_git_blob_sha": "d6763b26be05d847cd69fe59a49c9916ba1b3c7b",
+      "source_git_mode": "100644",
+      "bytes": 2538
+    },
+    {
+      "source_path": "submissions/safety-incident/skills/ehs-knowledge-retrieve/references/osha-recordability-rules.md",
+      "sha256": "b17e3a574a25be85bace29a69a091bff1c2bbf5a12abddd240245f5d4076c9f1",
+      "source_git_blob_sha": "4ae88eddc5d06eb6b10b8f9d49348241b2043c97",
+      "source_git_mode": "100644",
+      "bytes": 5065
+    },
+    {
+      "source_path": "submissions/safety-incident/skills/ehs-knowledge-retrieve/references/rca-standards-excerpts.md",
+      "sha256": "4d3da28e816f7820390b47a383853e54cf4efda68200bc2360edbb38db808a8b",
+      "source_git_blob_sha": "788c4c75740dd31cfc6f91d914ac04b5a71e7937",
+      "source_git_mode": "100644",
+      "bytes": 2764
+    },
+    {
+      "source_path": "submissions/safety-incident/skills/ehs-knowledge-retrieve/references/routing-matrix.md",
+      "sha256": "fb28de481c02dc73f19d77fe4fb3a5f99d5fda3586b5880b59c0707eb14b5663",
+      "source_git_blob_sha": "c862169ae44b2ac2f65d003376992944ade5ad73",
+      "source_git_mode": "100644",
+      "bytes": 4826
+    }
+  ]
+}

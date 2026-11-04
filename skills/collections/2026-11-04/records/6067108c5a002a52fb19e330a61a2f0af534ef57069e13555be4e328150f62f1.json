@@ -1,0 +1,1555 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/knowledge/skills/video-digest/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/knowledge/skills/video-digest/SKILL.md",
+  "source_path": "plugins/knowledge/skills/video-digest/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:20:55.142925+00:00",
+  "source_git_blob_sha": "93880c7d5de50050224d8cc424863c30b5ce6b1c",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "video-digest",
+  "description": "Transcript, links and repository-applicability recommendations from one public YouTube or X (Twitter) video. Use when the user gives a youtube.com, youtu.be, x.com or twitter.com video URL or asks to watch or digest a video or talk, to fetch only its transcript, to queue videos for later, or to resume a digest. Auth-walled courses go to /knowledge:course-digest.",
+  "sha256": "970172212abe7f254376e2d0cf1330ddb3637950444fea1b93f95c9ed970d4c9",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "resume",
+    "application_writing"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/knowledge/skills/video-digest/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/context/companion-primary-sources.md",
+      "sha256": "183379a18cedff0297b3424403608fe3e20d84d2c570f37afe96b1043afc8409",
+      "source_git_blob_sha": "8f911fecf59d9bce93f21eca2f4799ce7a1b9e1b",
+      "source_git_mode": "100644",
+      "bytes": 6003
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/context/gotchas.md",
+      "sha256": "8d00448aabd8c748aba9268d49ea9890e6b5ec45837e37a2898a475b62b0e309",
+      "source_git_blob_sha": "89b21953eb1e2664c83ba5bcbbce67af1ef4552e",
+      "source_git_mode": "100644",
+      "bytes": 5538
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/context/output-contract.md",
+      "sha256": "a9ca59887bc56552a77e9df51b4c26a53f67202e1fbabc2bc7879e739240e8d7",
+      "source_git_blob_sha": "c9b74f61b41001b924716d970fb0ff3434706170",
+      "source_git_mode": "100644",
+      "bytes": 14532
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/context/quality-gates.md",
+      "sha256": "b5d8605f59f6a62b4585074da20d5d25b6d4379e59cfe493a2e54ff33b4b5d73",
+      "source_git_blob_sha": "3069cdb59f0c5be0ab66f7b81e33c2dcd0e58d5a",
+      "source_git_mode": "100644",
+      "bytes": 13214
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/context/synthesis-contract.md",
+      "sha256": "f1014e126c983901a917757288247f3e323731a7ae82b14e697560d7c8b0b2ed",
+      "source_git_blob_sha": "09510a85dbc854bdd84b7e501a6fe116f9bf97b7",
+      "source_git_mode": "100644",
+      "bytes": 2918
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/context/watch-pipeline.md",
+      "sha256": "7f758f9fea1600cfdcb81837a7ac9e1e6c8cbbe4f0ff0586c8bdbc857956b77b",
+      "source_git_blob_sha": "a72df2a8ff549ed08b0024620d4c4516595532a4",
+      "source_git_mode": "100644",
+      "bytes": 24133
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/context/watch-queue.md",
+      "sha256": "48fc5bca7d993d8a9189d34a5efe097b9b908a8b0e103dc93463af68dd8023ac",
+      "source_git_blob_sha": "0e78f5539ef4683b324bb87a46c3196e1c7dfa27",
+      "source_git_mode": "100644",
+      "bytes": 9590
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/context/workflow.md",
+      "sha256": "d60cc234d9b5abb27fcec602dc1d2a9cb6f4e6f3bcc2de205ab518421ab7aa41",
+      "source_git_blob_sha": "4b3ae53673c7e6e4891298eb008d6ccba070e754",
+      "source_git_mode": "100644",
+      "bytes": 2497
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/evals/evals.json",
+      "sha256": "e5ee4a12133057f44e8108c10e3bd859f921248de6d8f2e8b9b1a594af05776b",
+      "source_git_blob_sha": "52ecac4cacb6c683f3b42828978210df98b305f6",
+      "source_git_mode": "100644",
+      "bytes": 8878
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/evals/fixtures/driver-video-goldens.json",
+      "sha256": "b9b4d12664f513cddfec625daed3eae381979d0829aeb4488fc7242319b0da08",
+      "source_git_blob_sha": "c4e90ddc768ef1df1d403fcf397d1d6b0b880de4",
+      "source_git_mode": "100644",
+      "bytes": 2580
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/evals/fixtures/x-status-goldens.json",
+      "sha256": "88b447716558cb87c5df562be21f70e8b89a6fdb32d111878f597ff1dcd9873e",
+      "source_git_blob_sha": "b83e305d71abbc465fe386838c5ea4fa7799546e",
+      "source_git_mode": "100644",
+      "bytes": 3995
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/.npmrc",
+      "sha256": "0ed44e7d606cd7a9eba915a10f13a13a09ea85e4b2bb4415bb0c481dbdcded51",
+      "source_git_blob_sha": "c7d351733b3be766847fabaa08cad86a2e746c5c",
+      "source_git_mode": "100644",
+      "bytes": 19
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire-partial-captions.test.js",
+      "sha256": "90c60b86dabc2655a3596118df20bb21ab58978472f679927fdf6761c9288867",
+      "source_git_blob_sha": "73383c2eff274c1d462b18b5d1b771f161cf412e",
+      "source_git_mode": "100644",
+      "bytes": 5938
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire-retry-policy.js",
+      "sha256": "94ece7f11acf26cfc94be7d38e24a8e6a56640fa964e599be2da6e4aee7d37a0",
+      "source_git_blob_sha": "5ff7aef6453dbc99e02c14f2611c499bedc7e768",
+      "source_git_mode": "100644",
+      "bytes": 1409
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire-retry-policy.test.js",
+      "sha256": "0ac7fc182c4cd8e7566862dfc2c0f794e1b9f852fb2ae991330a1ff1b2911367",
+      "source_git_blob_sha": "dd27d268ce9c63978f805584fb13f99a5d56c1a6",
+      "source_git_mode": "100644",
+      "bytes": 1548
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire-staged.test.js",
+      "sha256": "f294aeb6eca98017aaf358b89c3fc42428e1049da644016afc8729f1f995c927",
+      "source_git_blob_sha": "9397b4a9dd090d35a516ed5b5892e4e0e08b73b8",
+      "source_git_mode": "100644",
+      "bytes": 3971
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire-throttle.js",
+      "sha256": "93cefff05af2fa952dbe15456ddd6532dffe6d2239347e454ea26e006e8039c1",
+      "source_git_blob_sha": "2f55cbd9dcf10d61409dfb7862522e22502b71a0",
+      "source_git_mode": "100644",
+      "bytes": 7221
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire-throttle.test.js",
+      "sha256": "7b8a8efd5395aeb46473464d24a8632a7ab6d716549a38b243ca865b025b2595",
+      "source_git_blob_sha": "84375d6952a0fff599df812ad0a99747b4bd56a0",
+      "source_git_mode": "100644",
+      "bytes": 6891
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire-with-retry.js",
+      "sha256": "3c0a4eb9534e7508cbcf44980031b3e228060f65bdb29167c6883cc69a2470f9",
+      "source_git_blob_sha": "845f7caf9bdec9f1ba865c89ebd77f88780dde47",
+      "source_git_mode": "100644",
+      "bytes": 1797
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire-yt-dlp-auth.js",
+      "sha256": "d5082ea9d35413a9896e8425dd90e95b9adb552abaa79860a454977e1b1dd0eb",
+      "source_git_blob_sha": "59367284103521785061f7b7f517e21368af18e0",
+      "source_git_mode": "100644",
+      "bytes": 2980
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire-yt-dlp-auth.test.js",
+      "sha256": "c7df964e1914e66d7cc2748041e0ee0a1ac2111627deec22b235bbbd08916ff2",
+      "source_git_blob_sha": "f9e03c01a372cca92e7b88ab97dce8db47961b31",
+      "source_git_mode": "100644",
+      "bytes": 3477
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire.js",
+      "sha256": "6e22eed0b128ddf9b2220b87514a5b537e02cc632278bab7b4891a35cc7a8626",
+      "source_git_blob_sha": "9a3e0885e304cc28ab2c9440648ed1494c6c034b",
+      "source_git_mode": "100644",
+      "bytes": 15016
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/acquire.test.js",
+      "sha256": "024c53eb3efafbdd1d40c0a8bcaa73026f642b3fa06ad7b4b42a8cee2a290103",
+      "source_git_blob_sha": "36f659bc7b111a27997e65e7b36e6474e9c5098d",
+      "source_git_mode": "100644",
+      "bytes": 8270
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/adapter-argv-conformance.test.js",
+      "sha256": "cc05c2d0c2883daf1651054a01f351bd802438ebb8d4e967645af31fa3cf126f",
+      "source_git_blob_sha": "b5980cee21bfb2fec226f721a531cbfccf226f92",
+      "source_git_mode": "100644",
+      "bytes": 4268
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/build-yt-dlp-args.js",
+      "sha256": "5a6280dc17715bf8c0f78d600b57a5c4f56fd5ba07bc9eeb9c1c1b9df3cd6bad",
+      "source_git_blob_sha": "b24ab06dfb4f384daba8515bd8cdf94ce9b3acb3",
+      "source_git_mode": "100644",
+      "bytes": 8746
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/build-yt-dlp-args.test.js",
+      "sha256": "abf03e671927476ac20dd6cbfcf0952607a547f9c1dd093dda0b1b516ead600d",
+      "source_git_blob_sha": "2b71e850c10f0e47218279672f143938b03a11be",
+      "source_git_mode": "100644",
+      "bytes": 7233
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/preflight-metadata.js",
+      "sha256": "7868f47cb5675dfd041ba9fe638e745bb219f84f313b7c711f548df893a01c90",
+      "source_git_blob_sha": "c22f00c96da247b7474ff16451c5beb66bd30c05",
+      "source_git_mode": "100755",
+      "bytes": 13425
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/preflight-metadata.test.js",
+      "sha256": "43e1eb8d33c2ed7c7ff55bb855d02148b516a1f3c846b964ad67666e990e91ff",
+      "source_git_blob_sha": "5451baada29a532d37037e39223df864c1365db2",
+      "source_git_mode": "100644",
+      "bytes": 7312
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/preflight-null-claim.test.js",
+      "sha256": "4c1e50ab78049edc9da856388fc99c6f90537393b86b37050fe88439b94e6572",
+      "source_git_blob_sha": "8d6d442d9b437c987fbfb031d839c3f1da456afc",
+      "source_git_mode": "100644",
+      "bytes": 1867
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/select-caption.js",
+      "sha256": "54c9234aab7303f9592e0eb3b764bbf66c01fdb722b02ddf7c8ac9c3aba1e436",
+      "source_git_blob_sha": "968770f12995ab276fa7a72febafa6700416c430",
+      "source_git_mode": "100644",
+      "bytes": 7642
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/select-caption.test.js",
+      "sha256": "e63ba678be0edd59020c3c468f9ff62802f4ea29f0ebc1163780ff78da23a321",
+      "source_git_blob_sha": "c80abbfadda69beb67d0deb10c8cb6998725f733",
+      "source_git_mode": "100644",
+      "bytes": 7668
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/spawn-yt-dlp-with-auth-fallback.js",
+      "sha256": "60c951719075d8db647ccadc16a51f8010d3ed615dc98c5409c609b4f2d5b3fb",
+      "source_git_blob_sha": "7bfb9c98407d9a4ee9a3a442730ad0bfe275f34d",
+      "source_git_mode": "100644",
+      "bytes": 3399
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/spawn-yt-dlp-with-auth-fallback.test.js",
+      "sha256": "7b6b08ee266c4739e79719c601b2ca681540e2c9c510f481a18d4fb5351f3825",
+      "source_git_blob_sha": "cffe6bfc40717b3fe248ac1460ccadb9e0b6cb8a",
+      "source_git_mode": "100644",
+      "bytes": 4958
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/video-metadata.js",
+      "sha256": "62299ef8076d70a883c4e1489dc3184500669c1a25611699052e796829f36f8f",
+      "source_git_blob_sha": "ec04292bbe7800a2ce51991d5743fa58cabd85a3",
+      "source_git_mode": "100644",
+      "bytes": 3358
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/acquisition/video-metadata.test.js",
+      "sha256": "72770c8e142d4ee03d44f30cef3b56391847817276131a6298d6b7b3d1745988",
+      "source_git_blob_sha": "aad66899362691bbe3c87c99d47f269b2f15e1eb",
+      "source_git_mode": "100644",
+      "bytes": 2075
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/adapter-contract.js",
+      "sha256": "8b29b45996055045ec6ea04f5e757dd57e83ba33444e3dc3cdc67fd7aea49a7d",
+      "source_git_blob_sha": "506dd68426be08252c1960b9f5fa7f6d136adae1",
+      "source_git_mode": "100644",
+      "bytes": 22255
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/adapter-contract.test.js",
+      "sha256": "acc7698ebcc63001a01a1c0028a6e15d6f6ac5288ec02e1c1b9e6225226e54a3",
+      "source_git_blob_sha": "27d59241a3cabead85e560cca5fe479596ab6d8c",
+      "source_git_mode": "100644",
+      "bytes": 10459
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/dispatch-cli.test.js",
+      "sha256": "6cf628e99f9c865fccdb1de19eea6771e183ecadeaaf20c5881396f9c5a86957",
+      "source_git_blob_sha": "d6b561a14d5876a6022c6cbf619be5fa63cacfe0",
+      "source_git_mode": "100644",
+      "bytes": 1699
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/fixture-adapter.test.js",
+      "sha256": "a588cd5c1348acc4cb3718748bfc816eba60663cb5df561b6c7502b58ff46630",
+      "source_git_blob_sha": "0a8914e53e48a493766ca958973d2332c70aa949",
+      "source_git_mode": "100644",
+      "bytes": 5729
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/registry-conformance.test.js",
+      "sha256": "e7116b1aeeb9adde8a5d2817477f7ad5c22ae4684447cb8082f69d22e6050fd4",
+      "source_git_blob_sha": "dadd026a8bd811dd3f4ad053236a88ed78a68637",
+      "source_git_mode": "100644",
+      "bytes": 2758
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/registry.js",
+      "sha256": "e1dae49a46a7adb69bb2cc60ae1065b924944b0805ac6f27f8a9e8888851d34b",
+      "source_git_blob_sha": "d7532ea969ba1f922fa251f3f88c9710a6a3eae8",
+      "source_git_mode": "100644",
+      "bytes": 4645
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/registry.test.js",
+      "sha256": "9ee2ba6fe8acbe539cd0c7c9c7a6d876914f5e2157a4de2eb37c2740e4b97bd3",
+      "source_git_blob_sha": "710bbbab84d13e7f81b3b47a761676cf54b543fe",
+      "source_git_mode": "100644",
+      "bytes": 3570
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/shared-adapter-suite.js",
+      "sha256": "b38ccde59cdcb9e0a728a6c5e1889255b11d69924848910df561d4b88b6c29bb",
+      "source_git_blob_sha": "7bd2bc80d4034478e576c38e161337d3fb59f3de",
+      "source_git_mode": "100644",
+      "bytes": 7104
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/x.js",
+      "sha256": "964eab0e3f0ff2b24fa3b268a232958c28c7dbb2241376fba20fcfa0b6a683df",
+      "source_git_blob_sha": "edfa76e1ae0284fc96b362bc43d1916a3f0acd5d",
+      "source_git_mode": "100644",
+      "bytes": 39975
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/x.test.js",
+      "sha256": "92fc2a826110c4de89f6dbcc6f5407b72d7f5a20f266a1b317d097fe46d4b51b",
+      "source_git_blob_sha": "e94d2a2c56668943edf51eaad8a4f4b681e6bb2e",
+      "source_git_mode": "100644",
+      "bytes": 39417
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/youtube.js",
+      "sha256": "b17531691e7791df7e8cc2726482e5a12538125d8582cdb58bff7b716a0a6f3c",
+      "source_git_blob_sha": "59cfc2a47e17df677019fb85666bc247500b5a6d",
+      "source_git_mode": "100644",
+      "bytes": 6569
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/adapters/youtube.test.js",
+      "sha256": "b0cd585ce87dcabe132a3ac5dfcc6687936b63773dbd0cae1b30b8858f359ca4",
+      "source_git_blob_sha": "aedbb05810d6fb647c0199f23dc6111a04c4f572",
+      "source_git_mode": "100644",
+      "bytes": 4280
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/check-research-complete.js",
+      "sha256": "bd69cf928cec0cc0b8300cf8167539523cf607be379a7db3931c6f3d3cacae55",
+      "source_git_blob_sha": "599cd5ebe033e108e20a40046982eed842e3d912",
+      "source_git_mode": "100755",
+      "bytes": 3078
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/check-research-complete.test.js",
+      "sha256": "692751590d50b0c2036a484088eb8581d8a518b654530d39c74ffadc58f76efa",
+      "source_git_blob_sha": "5f6f6b6b1fac1fe9141d82aebc986ed95ad40711",
+      "source_git_mode": "100644",
+      "bytes": 1662
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/check-transcript-goldens.js",
+      "sha256": "80563003ab87bb7f828385a6ffac7a193586743400e16673689937d3e41ebc22",
+      "source_git_blob_sha": "377fbe88d382f0441c47f0b65da3c362fac11fc9",
+      "source_git_mode": "100755",
+      "bytes": 3634
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/check-transcript-goldens.test.js",
+      "sha256": "a7fe7205f16e3a47f434c77a7fc430a81993e097afac4f8fc399a34367eba4ab",
+      "source_git_blob_sha": "f2c669f2fbaa7cd75ad07a579be92872e3db4ec7",
+      "source_git_mode": "100644",
+      "bytes": 1056
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/check-transcript-readability.js",
+      "sha256": "b27b19250a0df32e9f9185a49609d3b5dde5b21332ce7d3ca43709281a7206a4",
+      "source_git_blob_sha": "254ab7a54fb405e28d2afb8e4afe371e2e0f90e5",
+      "source_git_mode": "100755",
+      "bytes": 3272
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/check-watch-outcomes-layout.test.js",
+      "sha256": "ca091e8211421b946ad3d8bcfef34331024eda0c772298e73cdec9c4f648d33a",
+      "source_git_blob_sha": "60eb5124550eb94b66545209a2d521f9da49667f",
+      "source_git_mode": "100644",
+      "bytes": 3267
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/check-watch-outcomes.js",
+      "sha256": "506bed810903a6e8442969c86106bc3860d89238d10c2fb3c4d65ebe2b703090",
+      "source_git_blob_sha": "ebdee0038561e1956310902d9e2f1606dde71550",
+      "source_git_mode": "100755",
+      "bytes": 28353
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/check-watch-outcomes.test.js",
+      "sha256": "6184c744a66edc4179d4ac6d8b5caabc69d62a3120212f5c72d6f6ac5630706e",
+      "source_git_blob_sha": "bd834f828ce82b399ee8345c246fa39cc942e001",
+      "source_git_mode": "100644",
+      "bytes": 12061
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/check-x-status-goldens.test.js",
+      "sha256": "caec320652525b3870fc9dc8edb7571c70398e9c8c9a7357847ba284a3abc08a",
+      "source_git_blob_sha": "0042ac255512cda7560fc818657e26d053cdf9fc",
+      "source_git_mode": "100644",
+      "bytes": 5300
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/fixtures/clean-manual-course-snippet.vtt",
+      "sha256": "c63527b5f99c6cfe0aad38b249b059c9cb20d358831fc1a6179c5b3704478a5d",
+      "source_git_blob_sha": "724d72225b0f22ccf6c9e9a3407c86e1b83d0fa4",
+      "source_git_mode": "100644",
+      "bytes": 205
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/fixtures/driver-manual-en-snippet.vtt",
+      "sha256": "e2a2e0ce3a6073e39b74e7c39ad26032ad3e3a5f6ad3362e76b724c39ccf079b",
+      "source_git_blob_sha": "13588f668293e00088b72339b1dfc407cad36ae3",
+      "source_git_mode": "100644",
+      "bytes": 669
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/evals/manual-caption-driver.test.js",
+      "sha256": "f34f61f883a94257444ba1a5eaa8d99bb96cc9afaa0a26fe68ec6dcf77581cdc",
+      "source_git_blob_sha": "1b351ba03ca3cef2cdada5464ded6436c6ebdb82",
+      "source_git_mode": "100644",
+      "bytes": 2209
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/analyze-harvested-repos.js",
+      "sha256": "1bad5fe7252f9e72352d3d1b1c029636bf1e48ce825f32b740621c0dfab7b9fd",
+      "source_git_blob_sha": "5202d9fe4c87db6e2afe43c19699884827c1c835",
+      "source_git_mode": "100644",
+      "bytes": 4205
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/analyze-harvested-repos.test.js",
+      "sha256": "b4163faff5a2accf485f03d65fcbd59d682e165cf66f3f175df351783d8eb914",
+      "source_git_blob_sha": "5b2a0fab9f60fdedd4bd53ca1d160612433cabe9",
+      "source_git_mode": "100644",
+      "bytes": 9933
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/fetch-deck-attachments.js",
+      "sha256": "0785695f1c7478acb586b3287850dc9ae8d40935d4743890efee387c1be45637",
+      "source_git_blob_sha": "dea214a41761bfab6e9173d33db7f4bc5958e485",
+      "source_git_mode": "100755",
+      "bytes": 14526
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/fetch-deck-attachments.test.js",
+      "sha256": "336d224d5dbf42352d5c3c457bb34fcd3e913bea622686b6810874b2ee087909",
+      "source_git_blob_sha": "0eeb2897e7d7faecb77ef360f85481b96d8a8a03",
+      "source_git_mode": "100644",
+      "bytes": 16134
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/fixtures/no-pinned-comment.json",
+      "sha256": "8fcde9523fa7107ae10637cf8ebbf74bccba6810f6cf9a468274ac4f4126987e",
+      "source_git_blob_sha": "27db9471bcd84d8fba385a315af9e9b8316dcb18",
+      "source_git_mode": "100644",
+      "bytes": 333
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/fixtures/null-heatmap.json",
+      "sha256": "d8d4e9f0851cedaf1bfcd726440f9638ff2e66956a623e341938d7e444d412e6",
+      "source_git_blob_sha": "f738a53e3588d7a73396502d324d9a250f4c88e9",
+      "source_git_mode": "100644",
+      "bytes": 246
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/fixtures/pinned-present.json",
+      "sha256": "d7c426b94dd783debc773393da948c45692d0e8f9063ced82ad1a7c415739521",
+      "source_git_blob_sha": "9332f1057614fb43e5d559a563842e13520f484e",
+      "source_git_mode": "100644",
+      "bytes": 388
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/harvest-links.js",
+      "sha256": "804c13a3baf9488f851022b9482ff1b2074ee0a7a6daf4f4ab0a59a3099ae6f8",
+      "source_git_blob_sha": "aa618c0d71c9660317744af9efa57d2a792c9f60",
+      "source_git_mode": "100644",
+      "bytes": 2836
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/harvest-links.test.js",
+      "sha256": "c29cef3efdb872174113e44ead64c42610c21f8bc8c07c66f46bfed88dbd7e69",
+      "source_git_blob_sha": "5c1d0621c3c131dbbbd8096601c0723c3a94b038",
+      "source_git_mode": "100644",
+      "bytes": 3217
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/models.js",
+      "sha256": "3baf1750002ade6a030c47124812276907a64ef08a496e29fe59943f2d12133c",
+      "source_git_blob_sha": "14379ef5c43bdf78315d164f5b0c63a21c755c0f",
+      "source_git_mode": "100644",
+      "bytes": 507
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/harvesting/run-harvest.js",
+      "sha256": "308edf369a179d14bc93909703d0aeb34b5d697a6d89eb3956934332a829ce10",
+      "source_git_blob_sha": "5f471f179fa56b82787e15edf37e3d49ca9d1881",
+      "source_git_mode": "100755",
+      "bytes": 2829
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/env-compat.js",
+      "sha256": "e88eab730b47a025dd6de09ca136f688d8de126b5a6528a825da8d2ab904ff55",
+      "source_git_blob_sha": "7ee0ddb996518b17ce25ffc40e220f2dd2230992",
+      "source_git_mode": "100644",
+      "bytes": 1493
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/env-compat.test.js",
+      "sha256": "04d7a65c24ddc260aa42471a43b9e3a65abc8f23394a05317ae4e3b083b31376",
+      "source_git_blob_sha": "dead0731421cdfc4c180b1a94dc4880be8420301",
+      "source_git_mode": "100644",
+      "bytes": 2686
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/portable-target.js",
+      "sha256": "350a2077f90ad745023c9adf549b62f6c5954586624ebf28dc03d51e2ebc5685",
+      "source_git_blob_sha": "c2c630cffc8bcdd1c97c13f32a07ad9b8836eb6e",
+      "source_git_mode": "100644",
+      "bytes": 2817
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/portable-target.test.js",
+      "sha256": "8d399745ce244ae26e877bdf765cd5f2436496b2a6f7fa28c858e72ddc965d9d",
+      "source_git_blob_sha": "e7d331cddd2d5d5e436041bfad14aaaf188e2dfe",
+      "source_git_mode": "100644",
+      "bytes": 3041
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/run-args.js",
+      "sha256": "384a6e2e387d12d44dce64b03f5f6fac482293070b7d01bbba4a23c9134fd8ae",
+      "source_git_blob_sha": "2350773e06dcd1ef311e62f1f62a8a1fa27e38cd",
+      "source_git_mode": "100644",
+      "bytes": 4617
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/run-args.test.js",
+      "sha256": "1b975213e3fd82241d04b6c614e4f77bb584bc8ea85b27a8aeacd7e2a4bbcbb6",
+      "source_git_blob_sha": "34dfa1739c2ea08831d8d94a6ae04fa581a619a6",
+      "source_git_mode": "100644",
+      "bytes": 8926
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/slice-lanes.js",
+      "sha256": "381d97b4b232afcedae381c8473bfaff20d9b73991ccc4e8e608dfbd41d74918",
+      "source_git_blob_sha": "a8dfa064a640d5b77b9bb5bdae159f8cae9d547c",
+      "source_git_mode": "100644",
+      "bytes": 1424
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/slice-lanes.test.js",
+      "sha256": "fe7653c57057b78e4b9acb66da5c043167e9c70e3e763be27e7187351a5ba10f",
+      "source_git_blob_sha": "1b638960d2aecc01f33340496531effbbbf1de60",
+      "source_git_mode": "100644",
+      "bytes": 1431
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/synthesis-filename.js",
+      "sha256": "9d51721bf7f802660dcf6bcdd5c359c9f343ef39b6b9fc849519d1eff5b69228",
+      "source_git_blob_sha": "5b1db0d126527a69f6a6a60292a021501a6e06cc",
+      "source_git_mode": "100644",
+      "bytes": 4360
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/synthesis-filename.test.js",
+      "sha256": "ef2d1c0eb743255fd54b238e57c75f389fea7059f7b7e914f5a2230ebc04dccd",
+      "source_git_blob_sha": "c3ec2f820942ceb13c3f58125fcf8495323eb370",
+      "source_git_mode": "100644",
+      "bytes": 2426
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/temp-session-paths.js",
+      "sha256": "f008de63ec4aeb7d6ae8db66b49dd2b363edde41e6e63cd5698255763cbd02a8",
+      "source_git_blob_sha": "e9937f8099f439b861638b9d4080409fde9c0215",
+      "source_git_mode": "100644",
+      "bytes": 3723
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/temp-session-paths.test.js",
+      "sha256": "3dde5e555f48435767a0b0ffaeb577fec6acb9406af5b2c587a0297417ac8602",
+      "source_git_blob_sha": "9a11ea1d284f4c85f5f64ad3c4065282bc204bcf",
+      "source_git_mode": "100644",
+      "bytes": 1106
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/watch-frame-index.js",
+      "sha256": "1907588c58e6220d1e2576978a7d2cd10be3ac2d73aacc9c68705a13a5b3d19e",
+      "source_git_blob_sha": "f43c33440be8540c9bd5e4d1286cc9034a997c5e",
+      "source_git_mode": "100644",
+      "bytes": 1415
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/watch-slice-sessions.js",
+      "sha256": "a071b185ed5619acb1fe36a064d3c76ac3ec4a184ce661c72e7418e95208cebc",
+      "source_git_blob_sha": "640594645ee938b516c242fa5ab17927ed32d7c0",
+      "source_git_mode": "100644",
+      "bytes": 1988
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/watch-slice-sessions.test.js",
+      "sha256": "38282e8e4819443ab7cbee42363c43ac6af4426985c18689c2837ea5d139ba54",
+      "source_git_blob_sha": "346fd6766be542199e56680c4106174bd0afe771",
+      "source_git_mode": "100644",
+      "bytes": 2135
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/watch-vision-validation.js",
+      "sha256": "bfc43d980c7fb1483ad23c2170378b84a161b38495d580db60479fe618ce19b3",
+      "source_git_blob_sha": "74062779722b318bbea99626b2bf40b0e5a816b0",
+      "source_git_mode": "100644",
+      "bytes": 18949
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/watch-vision-validation.test.js",
+      "sha256": "af5ad3bfddb0815f062bcabe0a14da353179d5a83bbaa401874c53ceded7d130",
+      "source_git_blob_sha": "8116cbbda02aa23acbee8b49f91fe201a1f9f04c",
+      "source_git_mode": "100644",
+      "bytes": 5785
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/work-root.js",
+      "sha256": "766f3b8ef47273bf8dd6143f445044380336959c47849a29c2e17053ca4f2f88",
+      "source_git_blob_sha": "00c17707c1a7d679c16811c11efd4c662e0b2195",
+      "source_git_mode": "100644",
+      "bytes": 1054
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/lib/work-root.test.js",
+      "sha256": "9a60bffc0201e6c5e7058a8b20fb61e5307933566691b427eeba95f1ec272424",
+      "source_git_blob_sha": "a30d70a2956a7fe7ac65eb1fde3344764800ed08",
+      "source_git_mode": "100644",
+      "bytes": 2171
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/package-lock.json",
+      "sha256": "af02c0306a1234aaf4d78ea514753efdc6c3b3820e01ef8c003fd67a454d6d29",
+      "source_git_blob_sha": "ab754b9b642f15f20085f5d600c532b40dd35056",
+      "source_git_mode": "100644",
+      "bytes": 82210
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/package.json",
+      "sha256": "9c8665fe010d6c8c5d0ca705cb7ecc854b6ee03e035934e657aabfee726e095a",
+      "source_git_blob_sha": "03add3b91c1d66ce81e4d29d08d9cbeec7eafb44",
+      "source_git_mode": "100644",
+      "bytes": 1039
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/preflight.mjs",
+      "sha256": "9308356a6968d38c91654dac03f2bdd118fb8e29a7c2d9cee78d6eefa864446c",
+      "source_git_blob_sha": "2e582148f23864178e72f125b28decfe0c8cb84e",
+      "source_git_mode": "100755",
+      "bytes": 3377
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/preflight.test.js",
+      "sha256": "515866fd3cdc7c6a7c456a537f8fc116696201c6f0317daff149e0f7a2ca6c08",
+      "source_git_blob_sha": "8a2b49a24042706a217c4ea742093d08129fbc2a",
+      "source_git_mode": "100644",
+      "bytes": 3596
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/run.mjs",
+      "sha256": "071eea9cae3c6477dd50cd55ef1513c55035f4df5e54cca04080b600941c9d59",
+      "source_git_blob_sha": "8e0e709ac39f38b29ab18758db36e9d3b1ed0795",
+      "source_git_mode": "100755",
+      "bytes": 2240
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/setup-deps.mjs",
+      "sha256": "3285aec0df3e441c1cf8e087fe649f5f56d58e4cacd6ccf49b6d5e5c5c31d7a9",
+      "source_git_blob_sha": "ec62ed6cc38278c47280d90c1201ab7fddb794e4",
+      "source_git_mode": "100755",
+      "bytes": 469
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/setup-deps.test.js",
+      "sha256": "4bb9618491c5ea2bb6a43a17ce712352a9795099d35cb03d6f624249974cd0c6",
+      "source_git_blob_sha": "3bdb38e558d1d2cca6c588869c5b96ce21351732",
+      "source_git_mode": "100644",
+      "bytes": 1939
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/asr-transcribe.js",
+      "sha256": "283133d50ffa751d07ca1575d485b60b74b4385986b5dfbcc0e20e8585e00093",
+      "source_git_blob_sha": "7b82f3f2ebfcc7fc8543b31737a64963349f89a6",
+      "source_git_mode": "100644",
+      "bytes": 6821
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/asr-transcribe.test.js",
+      "sha256": "1ed6f8916131e489d1895fbb671d706d598a596230d4b089b0eff1275382fa8a",
+      "source_git_blob_sha": "af8909ff86eb10c4296ee60e9c29e9655a4816c3",
+      "source_git_mode": "100644",
+      "bytes": 5903
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/asr_transcribe.py",
+      "sha256": "1583219967e02cef4ee6c75215e0f39b63c55a86ffef1324b6ebeb26ad64f64f",
+      "source_git_blob_sha": "6693281cd086d2a3ea2930b6c78fd0e67d3f8426",
+      "source_git_mode": "100644",
+      "bytes": 3041
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/derive-video-slug.js",
+      "sha256": "99d002ded63511e7e82d1010333c1df1aae8e06824bd94b9e5e88460c857abb4",
+      "source_git_blob_sha": "1939ffb906450c04bdfd2bff1ef50af967cf9148",
+      "source_git_mode": "100644",
+      "bytes": 2319
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/derive-video-slug.test.js",
+      "sha256": "7631dcf76e4b4ca40da94d3f0587bc8f8326e63c7a6cf28ee97c01a8d5cffdae",
+      "source_git_blob_sha": "64282acd532d181310becbf0a9753fa9efbce92c",
+      "source_git_mode": "100644",
+      "bytes": 1969
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/proper-noun-repair.js",
+      "sha256": "9838ca548bf2d32165b71230e0698bed03d01f08786f906c7112c56de2799dd1",
+      "source_git_blob_sha": "750c207502f3ebaa0d19ba74b608a5c296d57775",
+      "source_git_mode": "100644",
+      "bytes": 11069
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/proper-noun-repair.test.js",
+      "sha256": "541d7a0ebbdb4a1d8fe3a07da8031e2cff7b7e8af544387f3748a0b21d3f1600",
+      "source_git_blob_sha": "69e4955f18ff6565dc144a45f7aa64bbf3047fca",
+      "source_git_mode": "100644",
+      "bytes": 5106
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/run-transcript.js",
+      "sha256": "01ba9cb492109a9764459bfdc0ae0603ebb838c8104a84ff61ccc256d9096c02",
+      "source_git_blob_sha": "2420a95ac8332114f7eedde175fbc1dd5d527fce",
+      "source_git_mode": "100755",
+      "bytes": 4810
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/run-transcript.test.js",
+      "sha256": "9cc550213947908f9a2f3f5a394d9be3abdca13d21737c57a4a7547975f706f1",
+      "source_git_blob_sha": "d0f8f853f37e0913ffe9bf6a8c2be8807f7e3987",
+      "source_git_mode": "100644",
+      "bytes": 7701
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/test_asr_transcribe.py",
+      "sha256": "d2aaee600784adf7953cc59e4465b9d3ad4c60ae42b2925c345d39d9230b18f1",
+      "source_git_blob_sha": "0f511969fddaf0ac2f3fdcb1f2f904a4df8e7f64",
+      "source_git_mode": "100755",
+      "bytes": 2136
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/transcript-strategy.js",
+      "sha256": "a897f9f7c1ba75edc6e4cbc369fac59e630b3fbeca4a234bceae4e96ccec8f2d",
+      "source_git_blob_sha": "fe1696d59f98a5006c78d5843d79d50a38215ddc",
+      "source_git_mode": "100644",
+      "bytes": 5912
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/transcript-strategy.test.js",
+      "sha256": "223dbab97cc558bf4e8a437cbb80c422c3bf6a7a5c33873d39b506b8e3d08e92",
+      "source_git_blob_sha": "5bf7149b9c26561e6a687de831a20f90be736825",
+      "source_git_mode": "100644",
+      "bytes": 4900
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/write-transcript.js",
+      "sha256": "7dd7680c2c8a9120aff53324e71f60aba51b14e3a00bb3e7c49de361d20e4b1d",
+      "source_git_blob_sha": "9978abfbc634338896971d4e7a977d8ed28950b8",
+      "source_git_mode": "100644",
+      "bytes": 19765
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/transcript/write-transcript.test.js",
+      "sha256": "046b9f99fcb58a56422156e993e01a8019b546546f146b90e41540331813fa52",
+      "source_git_blob_sha": "62d2dc13ac07a8f6be0770edf92e0a2187230f1e",
+      "source_git_mode": "100644",
+      "bytes": 21080
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/tsconfig.json",
+      "sha256": "754078de0007b60ca2db930c1dfdf81595c45819d0189d903511c63419bd5afa",
+      "source_git_blob_sha": "697c667a1a39746b875cb9b77ee72f4360c16256",
+      "source_git_mode": "100644",
+      "bytes": 458
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/vitest.config.ts",
+      "sha256": "a80883abcf1fbce0ebdc753a81298310c469e93936de5c74ed574a60e4667a25",
+      "source_git_blob_sha": "c1807fd36845d340a436255a0eb47b913294026f",
+      "source_git_mode": "100644",
+      "bytes": 185
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/dedupe-synthesis-dir.js",
+      "sha256": "7a8071780a23ccd249705297828e96f6ab89bb4f6dc9fdd29a6223f180c84b3f",
+      "source_git_blob_sha": "1fc16c0de1086214a1602c1c94b88f0e77d380d3",
+      "source_git_mode": "100644",
+      "bytes": 1359
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/dedupe-synthesis-dir.test.js",
+      "sha256": "f833f8dec101761af34be28882bdd6f2658e76661c0250c18448267d32bfa0db",
+      "source_git_blob_sha": "48572935b28a7a675918519e6ff465fd910c78f4",
+      "source_git_mode": "100644",
+      "bytes": 1032
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/detect-recoverable-bootstrap.js",
+      "sha256": "da69fcead827611ff5292d93b8508b156780d6023ff043c920b59bcd658f24d5",
+      "source_git_blob_sha": "177be1c10c56d35615659447b540163bf907e744",
+      "source_git_mode": "100755",
+      "bytes": 5219
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/detect-recoverable-bootstrap.test.js",
+      "sha256": "9d553be002970a92686fbddee0e0af33bc0bcd38cb0574f7393904859ed15bf1",
+      "source_git_blob_sha": "55ab3731d17a0ccfbb146785ab9bf0f01c6508b5",
+      "source_git_mode": "100644",
+      "bytes": 9511
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/duration-mismatch.js",
+      "sha256": "0f0730d2d16871805d715df4f07d73ec9bff21d9eb09a2e8b88926462d4dcef9",
+      "source_git_blob_sha": "27a04dd75628e346a386a7ee43f59dd7f143f368",
+      "source_git_mode": "100644",
+      "bytes": 5272
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/duration-mismatch.test.js",
+      "sha256": "5d5f76f1d5a649dfcec446c3dfc4625eba84511c3de3ee1253f30eba5c61ef16",
+      "source_git_blob_sha": "b56d9084df3e1f74346a90b27084b1945fabf62e",
+      "source_git_mode": "100644",
+      "bytes": 4256
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/expand-visual-gaps.js",
+      "sha256": "3458be51295133f66094bb5844a730441646923a891fb096f97a8bb8b3731608",
+      "source_git_blob_sha": "72eef1c44809bdab6b91627659e261e6d9bd566a",
+      "source_git_mode": "100755",
+      "bytes": 2192
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/expand-visual-gaps.test.js",
+      "sha256": "5f55b9131b4d6d680efe8c9e897164e948aa921bb7f3f15607851b545c039d0a",
+      "source_git_blob_sha": "13e66b0cc3c6a0e7e47176c471ba13d328c5de8f",
+      "source_git_mode": "100644",
+      "bytes": 6912
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/export-sheet-frame-index.js",
+      "sha256": "4615865926a6ad28cbe8c997cf72a842c53e312600fad986c53ac1b316d0bf2b",
+      "source_git_blob_sha": "5d6399d53218828cf4317f6e4e48e09f9bf16b8c",
+      "source_git_mode": "100755",
+      "bytes": 2636
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/export-sheet-frame-index.test.js",
+      "sha256": "fbc3643c6f23d40e204b4a5b172f53f5c3323ae450e05591d7c9a6dc2481daee",
+      "source_git_blob_sha": "45542a8801308eee5c5b1aeea8cef8fe1f482da8",
+      "source_git_mode": "100644",
+      "bytes": 2836
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/finalize-vision.js",
+      "sha256": "fe3a3776e4f130decefda0c3aa7da5e52665a3bb85912eabbd2bd66b6a38d1b5",
+      "source_git_blob_sha": "7dd8394059c723c583e2a4e0f6d50100af1daf10",
+      "source_git_mode": "100755",
+      "bytes": 3402
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/finalize-vision.test.js",
+      "sha256": "21b7c140d66eae49abbac145e0715b48beaa422c9daf2644b68f9f6087d1b19c",
+      "source_git_blob_sha": "1c501d3993c89c6ba76f4ebabde79194eeeadcfa",
+      "source_git_mode": "100644",
+      "bytes": 1587
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/init-watch-checklist.js",
+      "sha256": "35a3ef83b88fb996ed766e2a3d82d83a410e35d7a8fb3fc91f04d08c81bd8d09",
+      "source_git_blob_sha": "38f2e09ef52dcaf79d8a7931a1d1db001f431d57",
+      "source_git_mode": "100755",
+      "bytes": 16472
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/init-watch-checklist.test.js",
+      "sha256": "11382ef13f406f15040a65f907ff664d04c3ed87186fe3a67d389ea6eeed8a11",
+      "source_git_blob_sha": "8da7b03de42bf9f20f0cc1719087ebc6868ec306",
+      "source_git_mode": "100644",
+      "bytes": 18640
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/list-promotion-candidates.js",
+      "sha256": "1ef1ccfe0a0ed1bfcba22eed51529658c3b85bb69b4e5887608b73a610356282",
+      "source_git_blob_sha": "f615c87da7ac43790e94a88463301e041682a593",
+      "source_git_mode": "100755",
+      "bytes": 4217
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/list-promotion-candidates.test.js",
+      "sha256": "6a13af3801e1fb35ebc6f5570c3074fa16cb6af0ce8a9e67279db58f4601e65a",
+      "source_git_blob_sha": "c7cf3555df0618aa75607092d0ddb4fb0129e412",
+      "source_git_mode": "100644",
+      "bytes": 4596
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/merge-triage-json.js",
+      "sha256": "482a96ac0260fd1c1eb4fa39700276625d7cf781bbb13ace80260ec1c89dcfac",
+      "source_git_blob_sha": "efba3d25a7a19599d15c85a7a757956cfe7fa280",
+      "source_git_mode": "100755",
+      "bytes": 2899
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/mixed-source-storage-invariant.test.js",
+      "sha256": "0d20b5287ed5dac058944fa51123102e47407b75fbbdf96944a73ee0ff715ad3",
+      "source_git_blob_sha": "6198e31b9abec65068724445acd7b39ef92729d2",
+      "source_git_mode": "100644",
+      "bytes": 5069
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/post-bootstrap-slice.js",
+      "sha256": "37b3f17da79e4c275e0fd4dc32306c477f139d324f774675c2b8e6686a4510f6",
+      "source_git_blob_sha": "b17e4794178a7ad4735a08f1bc5d5546cb1b0deb",
+      "source_git_mode": "100644",
+      "bytes": 1130
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/promote-key-frames.js",
+      "sha256": "8968e2b9700284048c941b438020367cf489ea280bde90e9904df4118dd77de0",
+      "source_git_blob_sha": "3db7a8bfde26a009f9e8b017b4875681497c0e39",
+      "source_git_mode": "100644",
+      "bytes": 4161
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/promote-key-frames.test.js",
+      "sha256": "27921f22680c903ae624aad9d32320f9f3c1306b368fc2ec3e6f21e2804158c8",
+      "source_git_blob_sha": "8c6c12bc3c448fe2a0c17c10d68b26220f23c12e",
+      "source_git_mode": "100644",
+      "bytes": 2552
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/queue-claim.js",
+      "sha256": "6fdd2e8c71832a48ea061d8de42b3925bf7e6ebf8a4ffde86c16df427729af6b",
+      "source_git_blob_sha": "93114fa7a89ccb90929255ffab5865b11903b688",
+      "source_git_mode": "100755",
+      "bytes": 10583
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/queue-claim.test.js",
+      "sha256": "477afdae557bb9693418a2ebe15c95c3d5e134d88c5e3d096155392c8ee74579",
+      "source_git_blob_sha": "456878b5f2b76c53bbbe5f6b5a5d2983f8153664",
+      "source_git_mode": "100644",
+      "bytes": 5222
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/rebuild-visual-frames.js",
+      "sha256": "8cd15f3da491c73fa1950d4f1eb04fc71e456962cad374d267a0bdc65ccae7ca",
+      "source_git_blob_sha": "3b2ff3f1ab9d55edbbd509cad67c4895fc49399e",
+      "source_git_mode": "100755",
+      "bytes": 3859
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/rebuild-visual-frames.test.js",
+      "sha256": "47a20ea5e473095986be764c835bc3bad47a2c8c7bd53c567163bcac58ed6a15",
+      "source_git_blob_sha": "ba20f3e0b40e0f0ec987235116e4a9fac47b1c27",
+      "source_git_mode": "100644",
+      "bytes": 4320
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/recover-watch-bootstrap.js",
+      "sha256": "7dcb4d8e0bd6dd32c30d84f12c02d02959d8cd662fd5b2ed31fc6529ce741d9a",
+      "source_git_blob_sha": "48d8bd5d6653c9035f2dd159a96b750bde56e400",
+      "source_git_mode": "100755",
+      "bytes": 15192
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/recover-watch-bootstrap.test.js",
+      "sha256": "79e672b3dbf75304e1a6b28a05bfdb261969d0b908e9daa0e7b34a3c91a0f2b3",
+      "source_git_blob_sha": "973a735b1cce44df97ed5626bbdfeaa7ea66f32b",
+      "source_git_mode": "100644",
+      "bytes": 10391
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/relayout-references.js",
+      "sha256": "2e8edc2388e552552d88329685c8904bee5ea0ffbb7fe52cafc92ea7c295cccf",
+      "source_git_blob_sha": "e024a093e4639c9b68ae43582b075c8bd0aa743d",
+      "source_git_mode": "100644",
+      "bytes": 13383
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/relayout-references.test.js",
+      "sha256": "db0797bd924bc3825fcf3a21ad065d4f850fd2d8a301e98f40e0ee76ad0e8d17",
+      "source_git_blob_sha": "9221ade301f6e2ae4d33240df016fe924fea2ea8",
+      "source_git_mode": "100644",
+      "bytes": 2851
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/relayout-slice.js",
+      "sha256": "af73abda1db03082b496e301bacd93cdcce7a86a4139ce38c69fa6bd6d16d4ba",
+      "source_git_blob_sha": "30c63d45286bc122add6219ea03867d1340e3230",
+      "source_git_mode": "100755",
+      "bytes": 16161
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/relayout-slice.test.js",
+      "sha256": "840348500e5a859ba95258c38938f709b53afcec57077a241f5993b7fb7294b1",
+      "source_git_blob_sha": "b21d97efcead18b994583c0e69f20e3762cd794d",
+      "source_git_mode": "100644",
+      "bytes": 17698
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/render-key-frames-manifest.js",
+      "sha256": "8e59bbded855672c136e498e02f6300c90a3eabf98ea5b690a346fffb484d06b",
+      "source_git_blob_sha": "35edcb4c1e428fe50117ae2d3a88ba16840acb52",
+      "source_git_mode": "100755",
+      "bytes": 2102
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/render-key-frames-manifest.test.js",
+      "sha256": "aadac8c27383dac8da0729116a947a6d58a35e3650ae040dd0d59f299668fa95",
+      "source_git_blob_sha": "d01aba9c78e7e252615e9d853b89d6a9fc088f8b",
+      "source_git_mode": "100644",
+      "bytes": 2210
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/render-quality-audit.js",
+      "sha256": "f6b7d4397cfc45a8e2f3c849597461738cf3ccffea9e639d53fd6791e987baa1",
+      "source_git_blob_sha": "2df761651e917477e46a4386fd249026f43b078e",
+      "source_git_mode": "100755",
+      "bytes": 1694
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/render-quality-audit.test.js",
+      "sha256": "f9bf8f51d6010528c83418e52ffc5f1734673a7cbe3816adb53e2eb11a10c190",
+      "source_git_blob_sha": "aa31fa582dc9bdee2b8544433f49ed8be08a6e58",
+      "source_git_mode": "100644",
+      "bytes": 1291
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/render-triage-log.js",
+      "sha256": "c04b456d19295647d56fb9feae995d15c35b2c5f73d1750b9ba0ce6931a3a47e",
+      "source_git_blob_sha": "c11478ba271074ae69456146ff01808f581a6b99",
+      "source_git_mode": "100755",
+      "bytes": 1914
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/render-triage-log.test.js",
+      "sha256": "a4d41bb16e238e6715ecdace2251b7f4d4e1204e8b8c1c374fb573b77d0b05bb",
+      "source_git_blob_sha": "4268383b1f30e4892b2fb498ad5f294065822abc",
+      "source_git_mode": "100644",
+      "bytes": 2449
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/repair-synthesis-promotions.js",
+      "sha256": "95c7e0996fd57b7c09311c845cc3da35dc25afce173db84b3ffee5a4f5a71b0f",
+      "source_git_blob_sha": "8d371da0c1c3c6aa1ca0e8a11344789fd89d395e",
+      "source_git_mode": "100755",
+      "bytes": 9546
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/repair-synthesis-promotions.test.js",
+      "sha256": "8bfbe566bde145119e47457ca518c0857f42c890750a1f98406323869aad13dd",
+      "source_git_blob_sha": "d90d2771320815f21099270d35ed122db7bd70c1",
+      "source_git_mode": "100644",
+      "bytes": 1750
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-resume.js",
+      "sha256": "4f383ee59d1bd6ca491ade50083666dfaf9ae0ee2a1cd272b622d6a733d76f00",
+      "source_git_blob_sha": "7b35a278482618a74d54014cf4e75d1c87149eb4",
+      "source_git_mode": "100755",
+      "bytes": 3786
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-resume.test.js",
+      "sha256": "73a1aa5f6641d1dc314ffe6f335e99f8dc454eec21357342ef389f5aa7db633a",
+      "source_git_blob_sha": "95775e82ad6a71ff752ab3f8dab6ff5e66bbf2f5",
+      "source_git_mode": "100644",
+      "bytes": 6155
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-watch-asr-cues.test.js",
+      "sha256": "93b0fad9752727941025a30374c896a97596d2ff37d0593586bbf9a1bb248a55",
+      "source_git_blob_sha": "b953b2dbade3e0997340890d2275bbc523c04244",
+      "source_git_mode": "100644",
+      "bytes": 4390
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-watch-captionless-youtube.test.js",
+      "sha256": "189936e0b087671c4807a16eef0ea18d7750f0843e46c4d60cea8c6f9b90fac9",
+      "source_git_blob_sha": "8c33a1fdc1bb04fb6aa754a3f7e454533fb76418",
+      "source_git_mode": "100644",
+      "bytes": 5209
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-watch-degradation.test.js",
+      "sha256": "f1c7ad198e5f3b59ddb7aac4a5ed88a90841861dcd0b184f38ad7a301114827c",
+      "source_git_blob_sha": "1d21c1146b8f80c0ff3d0d4afe7069ffda16dc3c",
+      "source_git_mode": "100644",
+      "bytes": 5629
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-watch-envelope.test.js",
+      "sha256": "78d366b941e4006901d860b348f3f425a1ab5d8a95c62e449711a7e6730e6b61",
+      "source_git_blob_sha": "f8c1ad14a7a39763c87a5262e7cc615f3e8f3e7c",
+      "source_git_mode": "100644",
+      "bytes": 13034
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-watch-failure-temp.test.js",
+      "sha256": "d06af5051ee6ff7e522eb93da794067dd0982254d04c0856c292626c4f4ea06a",
+      "source_git_blob_sha": "0a888c604d4b65f93d7f1708abcf2a406d61c8c8",
+      "source_git_mode": "100644",
+      "bytes": 5403
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-watch-signal-watching.test.js",
+      "sha256": "d6ed7fcab456d5311443e73b9a1ac95551ade08758570291dc8818a0cc119941",
+      "source_git_blob_sha": "751661e39521c2bd889eed8f2921ebccb856c314",
+      "source_git_mode": "100644",
+      "bytes": 4198
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-watch-signal.test.js",
+      "sha256": "a093f6e9048898dea0ccb8cf23084e13fee48094f69b774f54a65335954a9aec",
+      "source_git_blob_sha": "1950802d6489cb6ce5e3b308b2a884fbcd20f5cb",
+      "source_git_mode": "100644",
+      "bytes": 5201
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-watch.js",
+      "sha256": "5212b1a3e14e52438d59e21acb49cb1423f0b85c8dca380c839a37b195f05b74",
+      "source_git_blob_sha": "a0f11a9be69af9e9656cbd42fc5435d918613e71",
+      "source_git_mode": "100755",
+      "bytes": 20564
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/run-watch.test.js",
+      "sha256": "b3ae4460f091bc585f9fed09f1f975b1ff1425cf3765460c8227d80b49ede49f",
+      "source_git_blob_sha": "9e97992a27d94454f573da920d0317b417367b8b",
+      "source_git_mode": "100644",
+      "bytes": 1362
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/sanitize-slice-temp-paths.js",
+      "sha256": "7bb78f7089b0499a05e09ef2a9ab6e52f2fa5e50db9aedd26bb5fcf18392317b",
+      "source_git_blob_sha": "df686d85450800dc3d033872fd3f145dce7395e3",
+      "source_git_mode": "100755",
+      "bytes": 4617
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/sanitize-slice-temp-paths.test.js",
+      "sha256": "17eff064fce4e82e48615f8a27a19df62444745e9239813d6010d729e55638dc",
+      "source_git_blob_sha": "367bff589fc7654c23219037a172d7123713831b",
+      "source_git_mode": "100644",
+      "bytes": 4121
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/snapshot-bootstrap.js",
+      "sha256": "7b8ab3025878a432389d6c282d90cd5ef7170200bb8e45895d6bffad8a2e1ec6",
+      "source_git_blob_sha": "7283d1e0dc569e51497047e4c31564e99c973df4",
+      "source_git_mode": "100755",
+      "bytes": 2697
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/snapshot-bootstrap.test.js",
+      "sha256": "ad49eeffb58774f90e149ade971e57ccee9e7b7cbebbdaca41c3b6fecbb105cf",
+      "source_git_blob_sha": "f41a621695b6baed54707214be28c7d12fb88a5f",
+      "source_git_mode": "100644",
+      "bytes": 1727
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/synthesis-naming.js",
+      "sha256": "81dc5717addafc1dd72bbf85de0379fdb362b8fbc27e0070aa552c19f2e82801",
+      "source_git_blob_sha": "f76421ef6e7b54587c42a3eebac793285ea39abc",
+      "source_git_mode": "100644",
+      "bytes": 1853
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/synthesis-naming.test.js",
+      "sha256": "0be882a50474471715e566d353144f64ec2342f5cc6e8d098ab613460bd9dabb",
+      "source_git_blob_sha": "27bc40025566ff281c3adcf807d4256775111e09",
+      "source_git_mode": "100644",
+      "bytes": 1668
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/validate-promotion-decisions.js",
+      "sha256": "66f7983f459c2038a913741e1eea326e0625bdb1b3d9fda70bc9be7bba9cde16",
+      "source_git_blob_sha": "6b078c417d80863744576485f43494db0eea03cb",
+      "source_git_mode": "100755",
+      "bytes": 890
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/validate-triage-json.js",
+      "sha256": "aa8deccd1479a91c19cf3dee965142490a7e5c1ad5b7cb4879ae64bed616c97a",
+      "source_git_blob_sha": "9c4d04d8cb859ab7555666eabb1801d4b8b3503c",
+      "source_git_mode": "100755",
+      "bytes": 914
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/vision-gated-cli.test.js",
+      "sha256": "755be748db2be392ad45f81dc402a32505a130082b88ca50a644576fa772b36c",
+      "source_git_blob_sha": "eae3b20a38505bfd17fdd04c03639a61679f5e6a",
+      "source_git_mode": "100644",
+      "bytes": 12972
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/vision-gated-promote.js",
+      "sha256": "2d9407c353583b3b72d390bf2959d0e5814cb0cac1a0a5806cfc226eb9c0d3ff",
+      "source_git_blob_sha": "992f0c600efb97546e5676d44e774a955747063c",
+      "source_git_mode": "100755",
+      "bytes": 6895
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/watch-state.js",
+      "sha256": "b1d69ef6afbe100bbfa191915a4ec1ce4f9a5ace04dbc1a95b604a7897b8d592",
+      "source_git_blob_sha": "ea383499345969f368d7d5ff7cb53d032f0d34d1",
+      "source_git_mode": "100644",
+      "bytes": 22902
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watch/watch-state.test.js",
+      "sha256": "a4bc34e6f7b9e9a94601e03ee3ec1d8474cb041212b36c6c2be305af17256fbb",
+      "source_git_blob_sha": "e071940d3f140db654798dbc45f16063eaa5811e",
+      "source_git_mode": "100644",
+      "bytes": 36917
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/compute-coverage-plan.js",
+      "sha256": "5b30705e4d30bfb0629150f51eacdc2edb2db0ad3e55ff6b3d515aa6cad7627b",
+      "source_git_blob_sha": "1d8d207cce3d3d077f814e2ca00d7f7a5ec2141b",
+      "source_git_mode": "100644",
+      "bytes": 7603
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/compute-coverage-plan.test.js",
+      "sha256": "5256ae8308f895cb62fcf1d65ea953655c33ac3279182c1d263da377aa58b1da",
+      "source_git_blob_sha": "f741b97b1594a1c4cfe5b05f3e5d9930c20be7f2",
+      "source_git_mode": "100644",
+      "bytes": 4146
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/cue-normalize.js",
+      "sha256": "67c706e4bc25e9dea07b6050169de2d07e531f36fb4d3d54ecc5fce93d2dbfe5",
+      "source_git_blob_sha": "79cb0e2455da52e8631db4430630769709edc46d",
+      "source_git_mode": "100644",
+      "bytes": 548
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/densification.js",
+      "sha256": "701f823a4700f2b7c4868e9e5f0eca31f6b00732bf2460d16183cf36e44457be",
+      "source_git_blob_sha": "4ec55247150ffe1583870139be2a2561c964e0a7",
+      "source_git_mode": "100644",
+      "bytes": 4485
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/densification.test.js",
+      "sha256": "607738a1f6e227df2e6885f0a17c71c04bb3793bc96d0fcd258775b82b55e51e",
+      "source_git_blob_sha": "315fc4ce5d9c21ef0a0da0255b86923f7a3fb151",
+      "source_git_mode": "100644",
+      "bytes": 3101
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/extract-anchor-frames.js",
+      "sha256": "e7c55e4c74771b444b9ca94d79c1e2ea3ced753fff1e4a7062195396981dca11",
+      "source_git_blob_sha": "67b10d9ce5e038c95c8e72c44d81b3ff85ce0c57",
+      "source_git_mode": "100644",
+      "bytes": 3870
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/extract-anchor-frames.test.js",
+      "sha256": "d7df48eab7af613822114513d9411b6c4266f7490125ee5ead9303a73d576321",
+      "source_git_blob_sha": "6c8300a96f2362c149653cba68fcd9cd724c633b",
+      "source_git_mode": "100644",
+      "bytes": 1389
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/frame-budget.js",
+      "sha256": "32f99b86eb296f47886c485be554c111564c04d117c4088dc15e9b909d6b4ad3",
+      "source_git_blob_sha": "33ea6dc8af0eaabd14db5b60e1c9f54505d20279",
+      "source_git_mode": "100644",
+      "bytes": 3475
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/frame-budget.test.js",
+      "sha256": "3cc192fed913e5ae660f1c24716653fe76e27cf9cad67305aa70eae541a414d7",
+      "source_git_blob_sha": "6131b63348c3e73db558ed9ebee4580c84492a5b",
+      "source_git_mode": "100644",
+      "bytes": 3191
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/frame-triage-checklist.json",
+      "sha256": "6d9ece1013d6652f4e6f133c908546893586a2c8e198077d89d0755cb4a04ae8",
+      "source_git_blob_sha": "9c74641d8c5244e2474d1ac7969784aa200cd1ff",
+      "source_git_mode": "100644",
+      "bytes": 1005
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/merge-frame-candidates.js",
+      "sha256": "63c2f60cdc306d92067dca30d34bdbb7f8d5f26dbee6e6865d1cae06733986c2",
+      "source_git_blob_sha": "a5733f185dc6c7a6cdd698d8bc7da5c4d978fc06",
+      "source_git_mode": "100644",
+      "bytes": 721
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/merge-frame-candidates.test.js",
+      "sha256": "7ac4990e1751144d0c5df4db1cea9154ff4ecbb60d975c09d5fa74964b5796b5",
+      "source_git_blob_sha": "0bf447dcf390b2b808f9b37c9e18b620d9fbb9ec",
+      "source_git_mode": "100644",
+      "bytes": 1410
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/models.js",
+      "sha256": "04e6707bdae3be3d9a432ed30495ffcc47e9bd76f10eea96ecead76bc0020453",
+      "source_git_blob_sha": "856b4aea5501a8fd90cac3f9db5fcbd6a36f072e",
+      "source_git_mode": "100644",
+      "bytes": 2984
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/orchestrate-watching.js",
+      "sha256": "9c87aaaa1a6334b5fc96a7d00339f28b14a35f1869c9d776157c1e5fab5d6424",
+      "source_git_blob_sha": "8ad708abce07081baa1ccb4de6201faf07bd702f",
+      "source_git_mode": "100644",
+      "bytes": 7061
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/orchestrate-watching.test.js",
+      "sha256": "a978e4108dde06e3ed2ecd381c5d9f05471224662bc72be074e49d36516819ab",
+      "source_git_blob_sha": "b8e84999539c49cceb0df4177ff1af19c9e2b238",
+      "source_git_mode": "100644",
+      "bytes": 12074
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/read-policy.js",
+      "sha256": "4111d3eebaf07777ed9a642d2ecc4cc7659984a6dd41dd8fe95f031028c4d42b",
+      "source_git_blob_sha": "e3e3e53358eefeb40cf4b0fb11149e6cf54b3f58",
+      "source_git_mode": "100644",
+      "bytes": 2628
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/read-policy.test.js",
+      "sha256": "a89f920a08842e3449025d15855279e5ef299e8f3269760c37f65d687ebcf1b8",
+      "source_git_blob_sha": "f6a1f88825d287088b9194193206f48935090865",
+      "source_git_mode": "100644",
+      "bytes": 1233
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/run-watching-pipeline.js",
+      "sha256": "99432edcb478d227faae7fcb2677a27fbdcb3fe1f4398a499b025c6a6c6c353e",
+      "source_git_blob_sha": "1391f3bb14f018b122fa228130a6e5b930f439f5",
+      "source_git_mode": "100755",
+      "bytes": 2552
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/timestamp-interleave.js",
+      "sha256": "a321e8ef0c3706d28136ef03eb900058e67a6250e397ea2a9625d1a22cce0639",
+      "source_git_blob_sha": "88fb66adf9c8ad9a1661555cd462aca961d9a3c5",
+      "source_git_mode": "100644",
+      "bytes": 2669
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/timestamp-interleave.test.js",
+      "sha256": "9f8904f1a460f03fc12fbe273c2e28b9a1f87412e21c722e030106c049d927aa",
+      "source_git_blob_sha": "1238e0d58de7176ec7592f55c6ba36f9e8a2b399",
+      "source_git_mode": "100644",
+      "bytes": 2158
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/write-watching-manifest.js",
+      "sha256": "76f6a2b20b58913c6140415b64953256940fdf5a9555fcd7e767604b451f7236",
+      "source_git_blob_sha": "34e03700b45c8173ce7e2fec943d3a83efd8e927",
+      "source_git_mode": "100644",
+      "bytes": 3314
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/extraction/watching/write-watching-manifest.test.js",
+      "sha256": "4a320287668e2ee5980bc29cdcb481cfdda8314c35d8986e32742fff5e4b7a42",
+      "source_git_blob_sha": "955af4e9f7af72f9a9e30ddeafc800bf0c8fa06a",
+      "source_git_mode": "100644",
+      "bytes": 6030
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/reference/sources/x.md",
+      "sha256": "81c3080665a0a6a6f997d84073592f55e957d1c1629cb7bf3ea0eec98f8ff392",
+      "source_git_blob_sha": "30a076d42d454172d32fd510583b177c37a5253e",
+      "source_git_mode": "100644",
+      "bytes": 11432
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/reference/sources/youtube.md",
+      "sha256": "4923aba6d3af4370675f4b9e2c0800d05a42ac00dd6b28a4b955aa180a10d46d",
+      "source_git_blob_sha": "3d1e4e68f7f0dcd3cc0660253d1124d4f489aa1b",
+      "source_git_mode": "100644",
+      "bytes": 8758
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/reference/variation-matrix-backlog.json",
+      "sha256": "ed2e7877fbf68dca8ff1a15a183fea57a12911b9816fc30d5bdba12d57503124",
+      "source_git_blob_sha": "9f346d8ee4c11ca99871ad2af6372e1615cd045b",
+      "source_git_mode": "100644",
+      "bytes": 2771
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/scripts/build-menu-view.mjs",
+      "sha256": "7367ef4106fa832e23f9efec010dd15f04b738978c156d8492a3ddf822136ea2",
+      "source_git_blob_sha": "a1c05b98fba62f2051671b136054543b75a5d236",
+      "source_git_mode": "100755",
+      "bytes": 5303
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/scripts/build-menu-view.test.sh",
+      "sha256": "15a32ecee12cf0d74902efd1208e2c0a1d5f671e6fe4a947f0a9310016ebf359",
+      "source_git_blob_sha": "72e45a28d0ea0175d7b2ab490b0759265f3e84ea",
+      "source_git_mode": "100755",
+      "bytes": 4436
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/scripts/run-tests.sh",
+      "sha256": "ecac1ecc33d92d7c4647cf2270a7e48182251b699600194be96313f80f45c018",
+      "source_git_blob_sha": "0315574c1fc5b9939989d99894ddc8b2ae3e6fe1",
+      "source_git_mode": "100755",
+      "bytes": 794
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/scripts/run-tests.test.sh",
+      "sha256": "a0b908239dedfb3dd932b292f463b43a5fab63a22d34022052fff5fbb62dc727",
+      "source_git_blob_sha": "19d0b8f4730fd0bcce09604535d38127dfc0ff38",
+      "source_git_mode": "100755",
+      "bytes": 736
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/companion-source-brief.md",
+      "sha256": "18e76f0e53f965ac2cacc0f1cc33edbf158c111c4603d56e32346683f2e5f563",
+      "source_git_blob_sha": "83a9921a9d439dda52a64e14c13434841ead47f0",
+      "source_git_mode": "100644",
+      "bytes": 1230
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/deck-inventory.md",
+      "sha256": "fc63e42289735f7e8207b10e7700e45a27a4dd4c1bd13fcc00f700cfa20dc6fc",
+      "source_git_blob_sha": "72abc681005e23f79ce0d623bcc837a18ea8b73d",
+      "source_git_mode": "100644",
+      "bytes": 557
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/queue.md",
+      "sha256": "e37d4da28805e69fc27fed344424866dcee2eb34264d5863520306b2cb3ed879",
+      "source_git_blob_sha": "e69947fccd2279fbdc2db48e283b7028af91f18f",
+      "source_git_mode": "100644",
+      "bytes": 630
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/readme-journey.md",
+      "sha256": "a4f2fdcadb6ce0522a778f73134a58ff17ebd211a7712d222a1dc4d013c67e70",
+      "source_git_blob_sha": "5bac43efc53531c7f0874f77682574c1f3b3044e",
+      "source_git_mode": "100644",
+      "bytes": 895
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/recommendations/README.md",
+      "sha256": "5d1f7db5f1221b54e5064a0c4cfc750fcbdb3f8b480806474876606d1089662e",
+      "source_git_blob_sha": "af0652322778fc8ddc44745706ed883811eb145d",
+      "source_git_mode": "100644",
+      "bytes": 710
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/recommendations/interview.md",
+      "sha256": "f6edc30289ea925176f90ace144227f576b3ff396d869b4ae05b62679161ff4b",
+      "source_git_blob_sha": "08468038aebb341200be9a78a8d47a45cd500f10",
+      "source_git_mode": "100644",
+      "bytes": 412
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/recommendations/menu.md",
+      "sha256": "7ea9ee1e45d2add114f3cd0c0d112d6b11bb2bb53afe97c97a2143610d1d0105",
+      "source_git_blob_sha": "bd5130cadfc387ef16b77e3bdb60217a7de1db9d",
+      "source_git_mode": "100644",
+      "bytes": 263
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/recommendations/questions.md",
+      "sha256": "8f86e3d1eca402fb3044ad6af6335e377d9faef8e6a3d3113d867cb23db2db0b",
+      "source_git_blob_sha": "1957a88cec2c5b4e3027e94a38e3f6e630485e71",
+      "source_git_mode": "100644",
+      "bytes": 46
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/recommendations/takeaways.md",
+      "sha256": "39727060eb0f60ad268d14952e935f420a0c796cfd23899c5fe3a9357845e6b2",
+      "source_git_blob_sha": "a0722a0f6e9912fb2962e1876e6d3bb5a43a1826",
+      "source_git_mode": "100644",
+      "bytes": 91
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/research-cluster.md",
+      "sha256": "5b24b7fdd3d41e85caa02f10cc9dcc647026bf4bd9f9fd7628670ee802980b3d",
+      "source_git_blob_sha": "5e369a727ea67666365e9b2f4eb89c47c744b6fc",
+      "source_git_mode": "100644",
+      "bytes": 485
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/sources.md",
+      "sha256": "7f3287d766f5701a9c0e29610bac2dd39f1f47f550f816fda24fdaa8ad37c456",
+      "source_git_blob_sha": "b0af95a7d3ae7edabf3cce01115dece1da0241d2",
+      "source_git_mode": "100644",
+      "bytes": 482
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/synthesis-item.md",
+      "sha256": "3588974d406d5b62a082721ded65f656d912ac910f56f57c051f68a2951657c8",
+      "source_git_blob_sha": "407ac5d9576521ee4a9c0a5f4dbd775d6d55747c",
+      "source_git_mode": "100644",
+      "bytes": 457
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/vision-json-shapes.md",
+      "sha256": "f55da930ed338fd366268a706f7a95d024de4302a0eb5e93ae789f72cc7b8a55",
+      "source_git_blob_sha": "2dfbeb3036542d8dd5b4b51e74527adceeb677d4",
+      "source_git_mode": "100644",
+      "bytes": 5512
+    },
+    {
+      "source_path": "plugins/knowledge/skills/video-digest/templates/watch-checklist.md",
+      "sha256": "b67f13d3c2d000d3d4eaeba3427d4e89dfa8e9d80353339d854df84971b9b041",
+      "source_git_blob_sha": "460c0129b5a833eea6efd72bb243be2827b72c8b",
+      "source_git_mode": "100644",
+      "bytes": 8417
+    }
+  ]
+}

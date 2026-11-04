@@ -1,0 +1,139 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/13c-metabolic-flux/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/13c-metabolic-flux/SKILL.md",
+  "source_path": "skills/13c-metabolic-flux/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:17:26.113588+00:00",
+  "source_git_blob_sha": "66081586c20b2e042496bee48a4921cf617e7716",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "13c-metabolic-flux",
+  "description": "Estimates intracellular metabolic fluxes from steady-state carbon-13 isotope-tracing measurements using validated atom maps, mfapy isotope simulation, constrained multistart fitting, and flux-profile diagnostics. Use for 13C-MFA, carbon tracing, mass isotopomer distributions (MDVs/MIDs), positional isotopomers, parallel tracer experiments, and determining whether labeling data constrain a pathway flux. Distinguishes measured-label inference from COBRA flux balance analysis and flags experiments requiring nonstationary MFA.",
+  "sha256": "8318b1c785cc80bf095b8667a96061cd5f4b0b9c4e5fa77fd7f57fd8403f2c0f",
+  "candidate_categories": [
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/13c-metabolic-flux/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/13c-metabolic-flux/assets/branch-fluxes.json",
+      "sha256": "4bcb97f2e4bfab43ca8e964183231fee197879f9d4b80d2ec8e05f92b8d95be4",
+      "source_git_blob_sha": "c508ae9665ea3c57bd2a34363f9136313f9e76d1",
+      "source_git_mode": "100644",
+      "bytes": 69
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/assets/branch-identifiable.json",
+      "sha256": "9098ff048fc576046bfa13e100325e4e57e569cc46a642a539cb52584b21a469",
+      "source_git_blob_sha": "8c37baab3fd15cd47e8450a313f92a34d8f569a9",
+      "source_git_mode": "100644",
+      "bytes": 823
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/assets/branch-model.json",
+      "sha256": "de2c4d4fe1cbb0f8b718a35a00ab17830a67e49a89ede1244aaaee8f7181c798",
+      "source_git_blob_sha": "0b8585ed0bfa51c304b6b4c381081729311f6045",
+      "source_git_mode": "100644",
+      "bytes": 2103
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/assets/branch-unresolved.json",
+      "sha256": "b0e777e66033817612f0dc48527d70d7e0ccb7fa533a751db992dce0f5c65e5f",
+      "source_git_blob_sha": "75d2893e5e1767bd575944fd5feec707104f844f",
+      "source_git_mode": "100644",
+      "bytes": 978
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/assets/mfapy-license.txt",
+      "sha256": "645e233ceb2f6faa4d43a4c66ecd8e54ed2b7fa6a765fb6497a109b615b2e5d9",
+      "source_git_blob_sha": "87a23a77740d74fa709ad29c8ccb173d71610d00",
+      "source_git_mode": "100644",
+      "bytes": 1069
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/assets/requirements.txt",
+      "sha256": "537d5d44296de5cce4f909775e2299a589abd914b93705367587e98588bfcede",
+      "source_git_blob_sha": "c3c80a30d04af22b13784102f88c0774c91071c4",
+      "source_git_mode": "100644",
+      "bytes": 136
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/assets/tca-fluxes.json",
+      "sha256": "b362821e6cf8c14b692c4c41facd7c8aa1af87e20f0290960f0eaaddc69b1cb8",
+      "source_git_blob_sha": "145e8390a85d6b891731b16929a17dc306221716",
+      "source_git_mode": "100644",
+      "bytes": 114
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/assets/tca-model.json",
+      "sha256": "49d98503f37865655aff81564c7705ae6fe612553c3c465675fd32360eb4b39a",
+      "source_git_blob_sha": "2767232778b2b0716df50799c59641ea480925bc",
+      "source_git_mode": "100644",
+      "bytes": 4215
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/assets/tca-reference-mdv.json",
+      "sha256": "3b6887a77419a80a5f6f2574fc24e0a2daf480f2b13899481cd645269cebdd47",
+      "source_git_blob_sha": "574d1778e8141740e5ebb919bfaf2f7feb36e57b",
+      "source_git_mode": "100644",
+      "bytes": 2468
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/assets/tca-tracer.json",
+      "sha256": "1ca97044dba0b66e30e2189356454e43f0a263cd65758dcdbfa8c047c68a585e",
+      "source_git_blob_sha": "334e633614352d38cce54d0321ed29b5d52ba659",
+      "source_git_mode": "100644",
+      "bytes": 570
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/references/inference.md",
+      "sha256": "c060f550e700521dd1300e2ca790e3e9061bbfe54c8f0cad1ad34a99f29830dd",
+      "source_git_blob_sha": "090507fe73bd8c7e0883c6c5a1819a33b29614be",
+      "source_git_mode": "100644",
+      "bytes": 10088
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/references/input-contract.md",
+      "sha256": "d724078414ff4d97c0335bbd6a6c52e12aeec0db56da23d12f90a47fd090031f",
+      "source_git_blob_sha": "d53084707aa849d3c104b63d7e11aec4ff5250bb",
+      "source_git_mode": "100644",
+      "bytes": 8189
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/scripts/_mfa_fit.py",
+      "sha256": "6a7f4952d75364c62fec863268ed8e2c37088808e2fb0817c2f36c7d0703be9f",
+      "source_git_blob_sha": "4430fb548d04b94bc782b3a80f97ba0c38662949",
+      "source_git_mode": "100644",
+      "bytes": 13635
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/scripts/_mfa_model.py",
+      "sha256": "8be66dc18197e2173c059dd31bdce3033b6b4a64a703ddc495f51a7fb288b3ed",
+      "source_git_blob_sha": "87907d8f5641b32e47f77fc5dacb6f43e3c247c6",
+      "source_git_mode": "100644",
+      "bytes": 20941
+    },
+    {
+      "source_path": "skills/13c-metabolic-flux/scripts/mfa.py",
+      "sha256": "ddf96e627beb8580616ef7f434a24ce5dbe39bcc7f8c90e0f0d2cb1a99f1584f",
+      "source_git_blob_sha": "7b2de18d27576652ace5ab255e478ecc38edbfd6",
+      "source_git_mode": "100644",
+      "bytes": 4396
+    }
+  ]
+}

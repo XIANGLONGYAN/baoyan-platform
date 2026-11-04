@@ -1,0 +1,122 @@
+{
+  "id": "anthropics/knowledge-work-plugins@d900840716eb262e1feb17c6f4406c9ce0e06bcf:bio-research/skills/nextflow-development/SKILL.md",
+  "repository": "anthropics/knowledge-work-plugins",
+  "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/d900840716eb262e1feb17c6f4406c9ce0e06bcf/bio-research/skills/nextflow-development/SKILL.md",
+  "source_path": "bio-research/skills/nextflow-development/SKILL.md",
+  "source_commit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
+  "retrieved_at": "2026-11-04T14:01:16.166100+00:00",
+  "stars_at_collection": 34687,
+  "discovery_origins": [
+    "existing-catalog-2026-11-04"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T13:57:39.243302+00:00",
+      "status": "acquisition-failed",
+      "error": "source_network_error"
+    }
+  ],
+  "name": "nextflow-development",
+  "description": "Run nf-core bioinformatics pipelines (rnaseq, sarek, atacseq) on sequencing data. Use when analyzing RNA-seq, WGS/WES, or ATAC-seq data—either local FASTQs or public datasets from GEO/SRA. Triggers on nf-core, Nextflow, FASTQ analysis, variant calling, gene expression, differential expression, GEO reanalysis, GSE/GSM/SRR accessions, or samplesheet creation.",
+  "sha256": "f30017df5d499427a701ec6cedfc5c9948ca3bd04ee1a2b6a585a29cd93ad0d7",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "bio-research/skills/nextflow-development/LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/anthropics/knowledge-work-plugins/d900840716eb/bio-research/skills/nextflow-development/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "bio-research/skills/nextflow-development/LICENSE.txt",
+      "sha256": "7505b489cc8ad7f16ba08343184320f1583303cfacdb9121b9b756bc073df1ab"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/references/geo-sra-acquisition.md",
+      "sha256": "85238c3bf2c43d2ca5ad8c4fb4418927ff3443bf8993813925a188a1c287d170"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/references/installation.md",
+      "sha256": "d214ad4508868ed9fd648ec625e633c2b7629df300a4953a4b89fc6010fa7577"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/references/pipelines/atacseq.md",
+      "sha256": "ca6ca22e409e78be3aa6f0e18de9c255fd5e9ac66c59d71ce214fc4a76849a1b"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/references/pipelines/rnaseq.md",
+      "sha256": "c7b0c59b33d52b62d6ca2a476f1f45c849dc83923773f258a0731ba2b7b7c93a"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/references/pipelines/sarek.md",
+      "sha256": "67fa5ee65022875b95e6181baa3eec67c572d0564d2aa7bb498d85551458c2fa"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/references/troubleshooting.md",
+      "sha256": "f49b6b48590170770d8e0eb69ee9894c3de04d779b0031d0515529f2e7c01450"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/check_environment.py",
+      "sha256": "ab259534959c86c4bcdb7a4a6d2eab1edf9d47de6e273c2a3ca0eb13e6b61604"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/config/genomes.yaml",
+      "sha256": "940bd833b87542a25705668a3ba8f157ea25fcb698f654f2d410efd410fa4172"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/config/pipelines/atacseq.yaml",
+      "sha256": "fb63a0f76fec6b71303e8a58bba8c4c38a56ee533784d438953fe5e394444158"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/config/pipelines/rnaseq.yaml",
+      "sha256": "8df7b123fc64328aa4b97d047b316cdbaf4622d89684dfd0b6aca5a5da263f5a"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/config/pipelines/sarek.yaml",
+      "sha256": "03a904ab4a5f3de216200b60646f58faa37416d4bafda6289fcca91caf1c4f2f"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/detect_data_type.py",
+      "sha256": "b69c0293c00f292b27e00b5d36629469e843e60f952d299ce85845fbf258314b"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/generate_samplesheet.py",
+      "sha256": "14a4acb03e08369ea9d73de872b20e3578bcd3eec7bbfa03c2df6adcf5eacbf1"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/manage_genomes.py",
+      "sha256": "d27e36e0c442b081ef7e60d426c037967afec97e441e8fd7ae0a5e436b64e863"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/sra_geo_fetch.py",
+      "sha256": "0bd4f292350b47b71e0048a223ca50ebdde0ced1f33d5661daf756c73d1b5a31"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/utils/__init__.py",
+      "sha256": "4ef421fc4ad6f13aafc0c34e8c92cf3463cebb0c9f7732d2b9ff876c5cd4d89c"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/utils/file_discovery.py",
+      "sha256": "3540e5411b1bf52e017a1636a127c4f52392f5e888e0ace47361e4c29e3ef380"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/utils/ncbi_utils.py",
+      "sha256": "bfed0a0570f3344036277867c3e69fb6136ae87040ed2640d5b62919a046cfc8"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/utils/sample_inference.py",
+      "sha256": "3f2dcebbc540fa76e9285dd247cb0d6922d4fbe2588b7f7b3ad7ac7ab82b63af"
+    },
+    {
+      "source_path": "bio-research/skills/nextflow-development/scripts/utils/validators.py",
+      "sha256": "2572671195244a3ac7e67a6ebe4c44bbd541fbaa1afe3ebab1f81a46b29feea1"
+    }
+  ]
+}

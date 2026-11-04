@@ -1,0 +1,139 @@
+# Question shape
+
+## Contents
+
+- [The shape](#the-shape)
+- [Per lane](#per-lane)
+- [Context](#context)
+- [Plain names](#plain-names)
+- [Scope](#scope)
+- [Purpose and format (shared lane)](#purpose-and-format-shared-lane)
+- [Schema version](#schema-version)
+
+## The shape
+
+One question shape serves all three lanes. The schema is
+`<plugin-root>/shared/schema/question-shape.schema.json`; `<plugin-root>` is the placeholder
+SKILL.md "Spoke paths" defines.
+
+| Field | Holds |
+|---|---|
+| `id` | the ledger's `Q<N>`: one counter per topic, across rounds, lanes and sessions |
+| `text` | the question |
+| `short` | a label of at most 80 characters for lists |
+| `scope` | the view, screen or artifact the question is about ([Scope](#scope)) |
+| `context` | what drives the decision ([Context](#context)) |
+| `recommendation` | the one recommended answer, or the `Withheld:` text |
+| `basis` | opens `Checked against:` (see [Plain names](#plain-names)), then the basis |
+| `alternatives` | `{key, text, tradeoff}`, keys `a` to `d`; none restates the recommendation |
+| `dependsOn` | earlier question ids only |
+
+The basis, the withheld question, wording so yes accepts, the one verdict marker, the context
+block, the alternatives' tradeoffs and the `Commits you to:` parts: SKILL.md's Stance states these
+for every lane, in "Recommended answers" (the first three), "One verdict marker", "Context first,
+as much as the decision needs and no more", "Alternatives carry their tradeoffs" and "A
+recommendation that fixes more than one decision lists every part".
+
+In every lane, a recommendation that reuses an existing value (an email address, account,
+subscription, region, secret name, repository) states the literal value in `recommendation` (in the option text,
+for a shared-lane `format` other than `text`) and where it was read from in `basis`; "the existing X" alone is not allowed. A contact address or
+identity is also an owner-reserved fact the user confirms before anything is created with it.
+SKILL.md's "Recommended answers" owns both rules.
+
+## Per lane
+
+| Lane | Where each field goes |
+|---|---|
+| terminal | SKILL.md's per-question template: `Q<N>:` is `text`, the `Context:` block and `Source:` block are `context`, `My recommendation:`, `Origin:`, `Basis:`, `Inference:`, `Flips if:` and `Checked against:` are `recommendation` and `basis`, `Alternatives:` lists `alternatives` |
+| page | the round file fields in [`surface.md`](surface.md): `title` is `text`, `context` is `context` (the card shows it above the recommendation), `facts` carries the `Checked against:` line, then any `Source:` block; `commits` holds the `Commits you to:` parts; at least two alternatives |
+| shared | the fields above as written, plus `purpose`, `format`, `answerScope` and `references` ([`lane-shared.md`](lane-shared.md)); two or three alternatives |
+
+## Context
+
+Before the recommendation, `context` carries what drives the decision and nothing else:
+
+- the problem the decision solves, in one or two sentences;
+- what the source says or ships, paraphrased, with a short quote only where the exact words matter;
+- what exists today and the gap;
+- which parts of an absorbed idea come from the source and which are ours, labeled;
+- any term the question relies on that the reader may not share, defined inline.
+
+Every factual claim carries a link or `file:line` the reader can open in one click (a URL with its
+section anchor, a timestamp for a video, a repo path); a claim with no source is labeled
+`judgment`. Write one claim per line so each carries its own reference. If removing a line would
+not change how a reasonable person decides, remove it; long material goes behind a link. Every
+lane carries the whole block, the terminal included; `basis` then names which of its sources the
+recommendation rests on. A question shown again (unanswered from last round, restated after async
+input) keeps its context, recommendation, basis and alternatives: never a condensed form unless
+the user asks for one or the summary covers answered items only.
+
+## Plain names
+
+Show the human name in everything a person reads: questions, restatements, recaps, the page, labels
+and reports. When the name stands alone, show only the name (`scoped change`, not `C3`). Pair a
+code with its name only where the code must be quoted, such as a question id people answer by
+(`question Q14, retry budget`). Expand a code to its real name, never to a metaphor; keep the
+technical terms. In every lane `Checked against:` names constraints in words. The ledger may keep
+bare ids. SKILL.md "Name every code; define every term where it is used" owns the rule.
+
+## Scope
+
+Name the view, screen or artifact each question is about ("Payment step, pay button"), never "this
+page" when several exist, and keep the scope current when a later round moves or renames it. Name
+the thing asked about in the question text too: "Which device are you on right now?", not "What
+are you using right now?", which a person can read as their activity. The
+shared lane requires `scope`; the other lanes write it into the question when more than one artifact
+is in play. Every answer in a shared session records the view and device it came from, so a question
+whose scope is unclear gets answers about different things.
+
+## Purpose and format (shared lane)
+
+Infer each question's `purpose` from what the answer is for; there are no session templates, and the
+owner may override one question from the Host view.
+
+| `purpose` | When | How people answer |
+|---|---|---|
+| `decide` | one answer must be chosen | answers and votes; a moderator locks one |
+| `gather` | many answers are wanted and all stand | answers and reactions; Claude summarizes from the digest |
+| `poll` | a quick pick among fixed options | one pick each; results show after picking; the owner closes it |
+
+Infer `format` the same way:
+
+| `format` | When |
+|---|---|
+| `text` | free answers |
+| `choice` | exactly one of two to four options (images allowed) |
+| `multi` | any that apply, of two to eight options |
+| `scale` | how much or how often: `1` to a `max` of 3 to 10, with `labels` for both ends (and `mid` if useful) |
+| `rank` | an order of priority among three to six options |
+| `confirm` | "Did you mean this?" on a screenshot with a marked area |
+| `prototype` | two to six variants on their own page, with `lookAt`: where to look and the step that shows it |
+
+Only `text` carries a `recommendation`; elsewhere the options are the cards. Never write a
+"Something else" or "Other" option: the server adds one to `choice`, `multi` and `rank`, and
+`scale` and `confirm` take a comment.
+
+On a `multi` question where "none of these applies" is a plausible answer, set `none: true` in its
+`format`; never write a "None of these" option yourself, which the server refuses on `multi`. The
+server adds "None of these" last, keeps it apart from every other pick, and counts it in the digest
+as its own row, apart from a Pass. Leave it off a `multi` where at least one option always applies.
+`choice` takes no `none`.
+
+A `prototype` question's `format` carries `lookAt`, at most 200 characters: the area the variants
+change and the step that shows it ("Open the chat with the round button at bottom right, then switch
+variants"), so nobody switches variants and sees nothing change. Each variant may add its own
+`lookAt` when where to look differs for it.
+
+A diagram or chart goes in `references` as `{kind: "diagram", asset, alt, caption?}`: an SVG
+added with `add-asset`, drawn with whatever this session has or by hand. `alt` is required and
+says what the picture shows in words.
+
+A `rect` (the area a `confirm` question or an image reference marks) is in percent of the image,
+0-100: `x + w` and `y + h` stay at most 100, and the server refuses a larger one.
+
+## Schema version
+
+The schemas under `<plugin-root>/shared/schema/` are the source of truth for every persisted and
+wire shape. The state file carries no version: only the server stamps `pluginVersion` and `rev`;
+never write or edit them, and never edit `state.json` by hand. A change to a persisted shape ships
+no migration: when a later build cannot read a session, the owner starts a new one.

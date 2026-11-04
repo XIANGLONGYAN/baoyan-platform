@@ -1,0 +1,63 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/research-tools/alterlab-research-lookup/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/research-tools/alterlab-research-lookup/SKILL.md",
+  "source_path": "skills/research-tools/alterlab-research-lookup/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:20:33.411805+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-research-lookup",
+  "description": "Look up current research and scholarly papers by auto-routing each query to the best backend and saving every result with citations to sources/. Keyless by default — paper searches go to the built-in scholarly backend (Crossref, Europe PMC, arXiv and Semantic Scholar index records with real DOIs, venues and citation counts) and general questions to Claude's WebSearch and WebFetch; the Parallel Chat API and Perplexity sonar-pro-search via OpenRouter are optional backends used when their keys are set. Use when finding papers, gathering research data, verifying scientific claims, or assembling citation lists and unsure which search backend fits. For plain general web search or extracting content from a known URL prefer alterlab-parallel-web; to call Perplexity directly with a chosen Sonar model prefer alterlab-perplexity. Part of the AlterLab Academic Skills suite.",
+  "sha256": "d5b4bd2aa79123f4b0227341c17c3beac5f41f022da197bd3c1b74305bdb0bd4",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/research-tools/alterlab-research-lookup/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-tools/alterlab-research-lookup/evals/evals.json",
+      "sha256": "e14c59d4720f1321c95771d5bc32df894ec0303de4d1024f1cd356d0a63cac15"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-research-lookup/examples.py",
+      "sha256": "d311c387de083595bec98121daa4203c665ef0b8699ad623d18b0d056f4f8511"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-research-lookup/lookup.py",
+      "sha256": "de01ac93e0a02b97d9334e46a4ca36386763de11cd42ac8ee187012774f2f435"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-research-lookup/references/troubleshooting.md",
+      "sha256": "297b49fb9e436a344cf89ade66f0588e0ddd760d1f445951c791d55e73d5f93a"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-research-lookup/scripts/research_lookup.py",
+      "sha256": "ab427e9063b2688ca051776f28f43f4f2cc523f3b1e86b935da2fcdd3b3e9c66"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-research-lookup/scripts/scholarly_backend.py",
+      "sha256": "703d13216e8a7197b0d51918318b620b78752cb1626e9775efe89ba8e08c5c1a"
+    }
+  ]
+}

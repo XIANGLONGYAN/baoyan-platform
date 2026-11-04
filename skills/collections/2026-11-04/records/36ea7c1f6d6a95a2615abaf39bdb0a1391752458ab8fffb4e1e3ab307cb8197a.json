@@ -1,0 +1,59 @@
+{
+  "id": "anthropics/knowledge-work-plugins@d900840716eb262e1feb17c6f4406c9ce0e06bcf:bio-research/skills/single-cell-rna-qc/SKILL.md",
+  "repository": "anthropics/knowledge-work-plugins",
+  "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/d900840716eb262e1feb17c6f4406c9ce0e06bcf/bio-research/skills/single-cell-rna-qc/SKILL.md",
+  "source_path": "bio-research/skills/single-cell-rna-qc/SKILL.md",
+  "source_commit": "d900840716eb262e1feb17c6f4406c9ce0e06bcf",
+  "retrieved_at": "2026-11-04T14:02:37.610541+00:00",
+  "stars_at_collection": 34687,
+  "discovery_origins": [
+    "existing-catalog-2026-11-04"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "bio-research/skills/single-cell-rna-qc/scripts/qc_plotting.py",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "retrieved_at": "2026-11-04T13:57:55.179241+00:00",
+      "status": "acquisition-failed",
+      "error": "source_network_error"
+    }
+  ],
+  "name": "single-cell-rna-qc",
+  "description": "Performs quality control on single-cell RNA-seq data (.h5ad or .h5 files) using scverse best practices with MAD-based filtering and comprehensive visualizations. Use when users request QC analysis, filtering low-quality cells, assessing data quality, or following scverse/scanpy best practices for single-cell analysis.",
+  "sha256": "49cb573916deec6fcf6cc2cb1b573469cbc8c34b84326597ce2db22d0202393f",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "Apache-2.0",
+  "source_license_path": "bio-research/skills/single-cell-rna-qc/LICENSE.txt",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/anthropics/knowledge-work-plugins/d900840716eb/bio-research/skills/single-cell-rna-qc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "bio-research/skills/single-cell-rna-qc/LICENSE.txt",
+      "sha256": "7505b489cc8ad7f16ba08343184320f1583303cfacdb9121b9b756bc073df1ab"
+    },
+    {
+      "source_path": "bio-research/skills/single-cell-rna-qc/references/scverse_qc_guidelines.md",
+      "sha256": "a056c4d17d8d39aa9b034aff89e435c5d2371e66470853d3cdff978e34c6fc45"
+    },
+    {
+      "source_path": "bio-research/skills/single-cell-rna-qc/scripts/qc_analysis.py",
+      "sha256": "dbcc2983cacaefffd2369bfae35342fedc22a1ff6415571055e0d9515a85e525"
+    },
+    {
+      "source_path": "bio-research/skills/single-cell-rna-qc/scripts/qc_core.py",
+      "sha256": "24fa2e13fed1b5cecff1f7ed8c5c594314426fd44d418d0526a00480a0c96352"
+    }
+  ]
+}

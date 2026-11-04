@@ -1,0 +1,60 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/faculty-life/alterlab-redcap-cdisc/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/faculty-life/alterlab-redcap-cdisc/SKILL.md",
+  "source_path": "skills/faculty-life/alterlab-redcap-cdisc/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:18:01.861283+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-redcap-cdisc",
+  "description": "Designs validated research data-capture instruments and aligns them to CDISC submission standards. Builds REDCap projects from a requirements spec: instrument and field design, the 18-column data dictionary (Variable/Field Name, Form Name, Field Type, Choices, Branching Logic, Text Validation, Identifier?), field validation (date_ymd, integer, number, email, phone), branching/show-field logic, longitudinal events and survey settings, and lints a data dictionary for common errors. Maps a study to CDISC: CDASH collection fields, SDTM domain mapping (special-purpose DM; Events AE, MH; Findings VS, LB; Interventions EX, CM), and NCI-EVS controlled terminology. Use when the user wants to build a REDCap project, write or lint a data dictionary, set up branching logic or validation, or map a study to CDISC SDTM/CDASH/CDISC CT. For LabArchives ELN bridging use alterlab-labarchive; for Likert/sampling/reliability use alterlab-survey-design. Part of the AlterLab Academic Skills suite.",
+  "sha256": "d738d6886cb2b55f1a645f2bdf6034718656ea666aab34f65e4e03e653ac05db",
+  "candidate_categories": [
+    "information",
+    "outreach",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/faculty-life/alterlab-redcap-cdisc/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/faculty-life/alterlab-redcap-cdisc/evals/evals.json",
+      "sha256": "d910ee540dec33a05e07f9dc79c98310624e3eef4ab8ea6f5920dc585a831aa7"
+    },
+    {
+      "source_path": "skills/faculty-life/alterlab-redcap-cdisc/evals/fixtures/data_dictionary_flawed.csv",
+      "sha256": "610a27d71298172355a0d7657c297a2061a014646fe5d7e6aba1838e1e02b455"
+    },
+    {
+      "source_path": "skills/faculty-life/alterlab-redcap-cdisc/references/cdisc_mapping.md",
+      "sha256": "a6dc2ff9372c6f97e2bd1c5e90e3eb065f41f2faa24d5fd143b345da1d8fa7be"
+    },
+    {
+      "source_path": "skills/faculty-life/alterlab-redcap-cdisc/references/redcap_design.md",
+      "sha256": "ee0aeb718c6a379009dc652da23fa7963f2b87cdbe7e710fe4ca69fa05d97ce0"
+    },
+    {
+      "source_path": "skills/faculty-life/alterlab-redcap-cdisc/scripts/lint_data_dictionary.py",
+      "sha256": "1bdc86e730a6cd33c8a714ef664aff92f4c7a61ea897d7912caae2a005e7d21a"
+    }
+  ]
+}

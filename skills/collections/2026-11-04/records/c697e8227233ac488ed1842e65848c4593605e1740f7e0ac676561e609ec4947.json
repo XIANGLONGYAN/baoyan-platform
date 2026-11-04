@@ -1,0 +1,67 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/research-tools/alterlab-perplexity/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/research-tools/alterlab-perplexity/SKILL.md",
+  "source_path": "skills/research-tools/alterlab-perplexity/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:19:49.449202+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-perplexity",
+  "description": "Run Perplexity-style grounded searches (answers where every claim cites a current source) for current information and recent literature. Keyless by default: Claude's WebSearch and WebFetch plus keyless scholarly APIs (Europe PMC, Crossref, arXiv) find and open the sources; Perplexity Sonar models (sonar, sonar-pro, sonar-pro-search agentic search, sonar-reasoning-pro) via LiteLLM and OpenRouter are an optional backend when the user asks for Perplexity and sets OPENROUTER_API_KEY. Use when searching for current information or recent scientific literature, getting answers grounded in cited sources, verifying a claim against current evidence, or reaching information beyond the model's training cutoff. This is the direct single-backend search: for automatic routing with results saved to sources/ use alterlab-research-lookup, and for structured per-paper experimental-data extraction (sample sizes, effect sizes, quality scores) use alterlab-bgpt-search. Part of the AlterLab Academic Skills suite.",
+  "sha256": "a4e9b06328143bdacb77559b586d571de68af5c741c4ca3ce35edd347ad0d450",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/research-tools/alterlab-perplexity/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-tools/alterlab-perplexity/assets/.env.example",
+      "sha256": "993c45ab6da62bd291f76d998be6571038907458c973c5dc7285eefe4d499bd0"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-perplexity/evals/evals.json",
+      "sha256": "626f9d22bdb37830c091ca22b8a23e6bb789ef8b7c2a15d429df302d6361ada5"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-perplexity/references/model_comparison.md",
+      "sha256": "acbcdc42481300920059802fe3d76ba4bec068717e2048b415c85cb136113e9c"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-perplexity/references/openrouter_setup.md",
+      "sha256": "f484f5e3ccb014c878fa245a780b3cf0423436fd4795bb79bbfd2c8a338fc61e"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-perplexity/references/search_strategies.md",
+      "sha256": "138cc4c440d92ec173aacc1c14da4d71412b39afac16fc57289dc812e61e7099"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-perplexity/scripts/perplexity_search.py",
+      "sha256": "7968c3013967bc773d75f2d8f2f17cafb91acb4ad5189ec450c7451b32fd32c4"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-perplexity/scripts/setup_env.py",
+      "sha256": "84b20eec646f3c699b14a0abafbe7d73d3e3b30719a2f505dc69fc1501456041"
+    }
+  ]
+}

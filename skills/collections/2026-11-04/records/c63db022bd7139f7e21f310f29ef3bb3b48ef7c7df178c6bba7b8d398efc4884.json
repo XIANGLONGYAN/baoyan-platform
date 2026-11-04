@@ -1,0 +1,71 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/firecrawl/skills/update/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/firecrawl/skills/update/SKILL.md",
+  "source_path": "plugins/firecrawl/skills/update/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:16:00.556474+00:00",
+  "source_git_blob_sha": "717b7fc5f9e78eb21773e6a999cf29534c259f5e",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "update",
+  "description": "Maintainer-facing drift-check and upstream sync for the firecrawl plugin's wrapper skill. Tracks the firecrawl-cli npm release and the upstream SKILL.md source. Run only from a working-tree checkout. Actions: --check (read-only drift report) and a bare invocation (the full gated update: npm upgrade plus advisory skill-content integration). Not for consumers. Consumers update via /plugin marketplace update.",
+  "sha256": "6a56fe1bc271def6f7727e26f8678028eb052eaf7ca4883281d8ae37b090991f",
+  "candidate_categories": [
+    "information",
+    "mentor"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [
+    "plugins/firecrawl/skills/update/SKILL.md"
+  ],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/firecrawl/skills/update/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/firecrawl/skills/update/context/update-flow.md",
+      "sha256": "04b77947064b41115b40c67c8cefe3b496eff390fe30c5eb00ba975474dd7c52",
+      "source_git_blob_sha": "7edb47f7c9f80696c7de1d47dc2edc7af5c23ede",
+      "source_git_mode": "100644",
+      "bytes": 3281
+    },
+    {
+      "source_path": "plugins/firecrawl/skills/update/evals/evals.json",
+      "sha256": "337a9a857d37164926a54ff80662d30868b572f6499324fac2e03dffc771cefa",
+      "source_git_blob_sha": "5c0242f3d1c1c75340eeac1e1659430255fa98ba",
+      "source_git_mode": "100644",
+      "bytes": 3222
+    },
+    {
+      "source_path": "plugins/firecrawl/skills/update/scripts/update.sh",
+      "sha256": "f09c5313c333e69f81e582427f7ce49c643b6f64d857e7bdb490e39ccf735028",
+      "source_git_blob_sha": "b57f4ddceb1e8a43b28c7a1221997a8ca0a4c327",
+      "source_git_mode": "100755",
+      "bytes": 13203
+    },
+    {
+      "source_path": "plugins/firecrawl/skills/update/scripts/update.test.sh",
+      "sha256": "46f27013ef9211c9fbb4edf35e2b38dd954030bc4f61f9f72bf91e39e9d2faca",
+      "source_git_blob_sha": "fccb770e97d2b8b53eea7998362a6e4628b3c67d",
+      "source_git_mode": "100755",
+      "bytes": 18013
+    },
+    {
+      "source_path": "plugins/firecrawl/skills/update/upstream.md",
+      "sha256": "13370bea4de124f8f2a883e0aac20ff6902f3c6a11a5d922e736ce4044e5afb0",
+      "source_git_blob_sha": "2c3e76456ed32726dc4e507061ebffe85a1b083c",
+      "source_git_mode": "100644",
+      "bytes": 697
+    }
+  ]
+}

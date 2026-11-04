@@ -1,0 +1,55 @@
+{
+  "id": "hec-ovi/ocr-skill@2ff303b351ada92e788e254db849373307b1672e:skills/ocr/SKILL.md",
+  "repository": "hec-ovi/ocr-skill",
+  "source_url": "https://github.com/hec-ovi/ocr-skill/blob/2ff303b351ada92e788e254db849373307b1672e/skills/ocr/SKILL.md",
+  "source_path": "skills/ocr/SKILL.md",
+  "source_commit": "2ff303b351ada92e788e254db849373307b1672e",
+  "retrieved_at": "2026-11-04T14:24:29.621687+00:00",
+  "source_git_blob_sha": "e1059781280b4477dfdb3d82f3d0598f8f4d1063",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ocr",
+  "description": "ALWAYS load this skill before reading text from a local image or PDF (including \"what does this image/pdf say?\", scans, screenshots, CVs, invoices, tables). Run the bundled CLI `.noob/skills/ocr/ocr extract <path> --json` to Markdown (self-contained binary, DeepSeek-OCR-2). Never tesseract, pdftotext, pymupdf, pip, uv, apt/apk, or vision guessing for document text.",
+  "sha256": "ec774283db5a712092c56c7b0bbb5107a2d3a05c60833dc6ebf4d570982bb74d",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/hec-ovi/ocr-skill/2ff303b351ad/skills/ocr/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/ocr/references/env.md",
+      "sha256": "a55caa56e811a127230bbf14ad05d45a79b9845e2edd5d403374247c86dd8d98",
+      "source_git_blob_sha": "1eb354599ab09e115943bcc526d0d2e6b8903d63",
+      "source_git_mode": "100644",
+      "bytes": 1851
+    },
+    {
+      "source_path": "skills/ocr/references/envelope.md",
+      "sha256": "e0c96f769dee9620b686e64527adb50992a392081f6a585bbb31c87ecf0c2499",
+      "source_git_blob_sha": "09e874c2b2e3238059b450c9d4c45dba57194444",
+      "source_git_mode": "100644",
+      "bytes": 1169
+    },
+    {
+      "source_path": "skills/ocr/references/modes.md",
+      "sha256": "3ba3862ea47238a7c3b4a5b281b5c43d181f5283a6a27e2cecf6f4e08623e390",
+      "source_git_blob_sha": "a2964a0df96574f569970ed98fc7dc602302c61e",
+      "source_git_mode": "100644",
+      "bytes": 1689
+    }
+  ]
+}

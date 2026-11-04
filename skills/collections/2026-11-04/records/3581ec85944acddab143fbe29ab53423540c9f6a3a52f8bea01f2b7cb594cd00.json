@@ -1,0 +1,792 @@
+{
+  "id": "luwill/research-skills@2b6f5bc19d44faa59e06f99418af69abfe58200a:scholar-slides/SKILL.md",
+  "repository": "luwill/research-skills",
+  "source_url": "https://github.com/luwill/research-skills/blob/2b6f5bc19d44faa59e06f99418af69abfe58200a/scholar-slides/SKILL.md",
+  "source_path": "scholar-slides/SKILL.md",
+  "source_commit": "2b6f5bc19d44faa59e06f99418af69abfe58200a",
+  "retrieved_at": "2026-11-04T14:14:29.728029+00:00",
+  "source_git_blob_sha": "4f77dfeb8a3a8a1450a39ec7067d2e2d982451cf",
+  "source_git_mode": "100644",
+  "stars_at_collection": 880,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "scholar-slides",
+  "description": "Use when the user wants a research paper, arXiv/DOI link, or research topic turned into academic slides — journal club / lab meeting (组会汇报), thesis defense (答辩幻灯片), or conference / job talk (学术报告) — or shares a paper and asks to \"make slides / 做成 PPT / 讲一下这篇论文\", especially when equations, numbers, figures, and citations must stay accurate and editable. NOT for marketing/pitch decks with no scholarly source, NOT for writing the paper itself, and NOT for stylized visual/image decks (use paper-slide-deck for those). No poster or grant-pitch workflow exists in this skill.",
+  "sha256": "1fb91707860285ba86fc0e03fcbe90e0522640d57f39b232d9d1e48105d51113",
+  "candidate_categories": [
+    "information",
+    "application_writing",
+    "research",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "scholar-slides/LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/luwill/research-skills/2b6f5bc19d44/scholar-slides/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "scholar-slides/.gitignore",
+      "sha256": "455812a2a69b9a74d613ae085f52dbf04f518e2bdbce17ed0a50ca0a430c8bc3",
+      "source_git_blob_sha": "a841399540666708b6c57a152d7c21ab84da8874",
+      "source_git_mode": "100644",
+      "bytes": 1234
+    },
+    {
+      "source_path": "scholar-slides/IMPLEMENTATION_PLAN.md",
+      "sha256": "bb82140ebdf7765bcabc99e07135948308098101a163afea81320999b7019e2a",
+      "source_git_blob_sha": "34cc6f27f7d71790b89f2c182b13dea908b1c9fe",
+      "source_git_mode": "100644",
+      "bytes": 34849
+    },
+    {
+      "source_path": "scholar-slides/LICENSE",
+      "sha256": "13d22060ebae5a09bd6bfc7ce41eba331a51e0ada040ea111794ca9a1fab0c22",
+      "source_git_blob_sha": "a5dc55f5a51517babf342e75bd951e4eabbb1c08",
+      "source_git_mode": "100644",
+      "bytes": 1064
+    },
+    {
+      "source_path": "scholar-slides/README.md",
+      "sha256": "0bba7509d8f8add9b9fc569a5abf0f7990adcf0d3b11d35e4f9c815df8c7de6b",
+      "source_git_blob_sha": "b3cf66776b6a48b9dda34bc8f327cf917d253fb9",
+      "source_git_mode": "100644",
+      "bytes": 6657
+    },
+    {
+      "source_path": "scholar-slides/assets/templates/deck-stage/print.css",
+      "sha256": "d143157c805bc200d20eb9c245f6de69620a08e9adc220ad6d6e38b888b1b24d",
+      "source_git_blob_sha": "d960a943206c4799bea200e229e074787395bc1c",
+      "source_git_mode": "100644",
+      "bytes": 922
+    },
+    {
+      "source_path": "scholar-slides/assets/templates/deck-stage/tokens.css",
+      "sha256": "6dae0556826a52c6d639460155b8c06671849c7d9b760de6954170f619342993",
+      "source_git_blob_sha": "89c0545cfbd467f0258b6bed8583e7f6e38c5413",
+      "source_git_mode": "100644",
+      "bytes": 5440
+    },
+    {
+      "source_path": "scholar-slides/assets/templates/deck-stage/viewport-base.css",
+      "sha256": "013442fc3ab095252baa587005e80e3aa167b389ea0e48e53f2f600f022a202a",
+      "source_git_blob_sha": "6e0ee59e0a69af10114b3c382f0d603ae65ca09b",
+      "source_git_mode": "100644",
+      "bytes": 1281
+    },
+    {
+      "source_path": "scholar-slides/assets/templates/themes/base-theme.css",
+      "sha256": "cec7f3b38b2160141a65946a05bc3665dcfc57c3eab16bd6135409ab9a9c78bb",
+      "source_git_blob_sha": "15ff3a82e8a908882d1d96113f6101c0245ddab3",
+      "source_git_mode": "100644",
+      "bytes": 13472
+    },
+    {
+      "source_path": "scholar-slides/assets/templates/themes/conference.css",
+      "sha256": "7482bd9838ae15f736d7e77d399de2e963d1d548bc3f377aa2e84d2822905b8d",
+      "source_git_blob_sha": "394dd1d9d5d041ce52170191a266aa24e8546459",
+      "source_git_mode": "100644",
+      "bytes": 1838
+    },
+    {
+      "source_path": "scholar-slides/assets/templates/themes/journal-club.css",
+      "sha256": "9700675a94be33f0627634f4a46837ae5d3ae55e14ff6b9cda68b42508c10cef",
+      "source_git_blob_sha": "a3d3c7dd7e349f403457b433d45fbb92a8f4de55",
+      "source_git_mode": "100644",
+      "bytes": 670
+    },
+    {
+      "source_path": "scholar-slides/benchmarks/README.md",
+      "sha256": "ff01afcb0699e97222043ba58d3801619e8e655b7eba12c6384643bbc59a5585",
+      "source_git_blob_sha": "524ae760a60fe37464bf82f5ccb1593da812a2bb",
+      "source_git_mode": "100644",
+      "bytes": 4325
+    },
+    {
+      "source_path": "scholar-slides/benchmarks/eval/scorecard.md",
+      "sha256": "6b26c6665c855c45da40529c54fd381806f4d20c430ac57560271973ee540b1d",
+      "source_git_blob_sha": "c0ff5cd7b9a5f0c26da7b7bcc38e7935e8d1c302",
+      "source_git_mode": "100644",
+      "bytes": 5533
+    },
+    {
+      "source_path": "scholar-slides/benchmarks/manifest.json",
+      "sha256": "300ff0a6fb663d276af29df206e8d794318fb4f9b7b9c1c22d291e0e00116995",
+      "source_git_blob_sha": "1df968d66f5a3fe1bbb605767dc73f534a6bc503",
+      "source_git_mode": "100644",
+      "bytes": 2228
+    },
+    {
+      "source_path": "scholar-slides/docs/01-landscape-research.md",
+      "sha256": "e13afada71539f9283a88aaf4e494cd05bcba700877689ea891be3e943943491",
+      "source_git_blob_sha": "9da30930a0bddc975e94ead1889f35218de52100",
+      "source_git_mode": "100644",
+      "bytes": 130335
+    },
+    {
+      "source_path": "scholar-slides/docs/02-academic-needs.md",
+      "sha256": "5557c1df18cb580e4bec63a2f995e85d5cae8dd6a565f1b81c0a27e730b08a72",
+      "source_git_blob_sha": "c2d26491cfbae2a2110e57019402a317e3a94cbb",
+      "source_git_mode": "100644",
+      "bytes": 26837
+    },
+    {
+      "source_path": "scholar-slides/docs/03-design-proposal.md",
+      "sha256": "636410ed490893d85fc299eaf3ec6e0477da6cf1debc1afc8e29f676b252206b",
+      "source_git_blob_sha": "9ba4d788283f67aed633dfb2e42a5234edc98676",
+      "source_git_mode": "100644",
+      "bytes": 30250
+    },
+    {
+      "source_path": "scholar-slides/docs/04-panda-aesthetic-audit.md",
+      "sha256": "5a80e8f5582b39a39d6f0baa766b1472ac5de159a3c18759bdb0d260031a29d1",
+      "source_git_blob_sha": "90d3299a809dc040317111e25addbb0e2c47bc40",
+      "source_git_mode": "100644",
+      "bytes": 4743
+    },
+    {
+      "source_path": "scholar-slides/docs/README.md",
+      "sha256": "9d32c78f6c0151ade7c8e3a6a208b9636fb4391e36c64719b035eea6154c0253",
+      "source_git_blob_sha": "df1d9b7443e7e1bed6b2148737f143aed495f390",
+      "source_git_mode": "100644",
+      "bytes": 1566
+    },
+    {
+      "source_path": "scholar-slides/docs/gallery/deepseek-conf-cover.png",
+      "sha256": "4269955d70a64945faca866b3ca2f86787d34e1b0b0d97e4e2150ea27fb2bd8b",
+      "source_git_blob_sha": "f732e421678d6a922fd328978a4c30ee39fcb700",
+      "source_git_mode": "100644",
+      "bytes": 98772
+    },
+    {
+      "source_path": "scholar-slides/docs/gallery/glm5-cover.png",
+      "sha256": "461272f07a2eed7d2cc57e674d43d8da7b58f63ed7fa33ae345aacc27578f196",
+      "source_git_blob_sha": "8d2b9185f59eb9ece2d4d95ff89b36e8993be08b",
+      "source_git_mode": "100644",
+      "bytes": 68015
+    },
+    {
+      "source_path": "scholar-slides/docs/gallery/glm5-critique.png",
+      "sha256": "e2ece5407b6f43a57ea39827133eed174e82ff490c52bc0aaa466969ed2a583b",
+      "source_git_blob_sha": "32ae5581bec8fbba389ac9af69e907179d74eda4",
+      "source_git_mode": "100644",
+      "bytes": 233396
+    },
+    {
+      "source_path": "scholar-slides/docs/gallery/glm5-pipeline-figure.png",
+      "sha256": "3fab16baa29c68030741b48f429f9ffbc3fe1f46d2d091727770c649133973f2",
+      "source_git_blob_sha": "8aab7aba54499ce1aa2f9afda62a5b48c95d0cea",
+      "source_git_mode": "100644",
+      "bytes": 141643
+    },
+    {
+      "source_path": "scholar-slides/docs/gallery/glm5-scoreboard-table.png",
+      "sha256": "d14603fd00c9645ece196d5e54e2372135827bb28f786b400fc5180bdf8c051a",
+      "source_git_blob_sha": "cb03f7cef2808f0758e234417c7aa6986fc71cd6",
+      "source_git_mode": "100644",
+      "bytes": 168583
+    },
+    {
+      "source_path": "scholar-slides/docs/gallery/glm5-zh-cover.png",
+      "sha256": "9f02d0c38f09caa123c629dbacf1af88cb13b64f530b8e6bae48e3097399b6f7",
+      "source_git_blob_sha": "1209a72d6a79305d166d8ac11e5a4403d06e7f11",
+      "source_git_mode": "100644",
+      "bytes": 80200
+    },
+    {
+      "source_path": "scholar-slides/install.sh",
+      "sha256": "8f83e390234d42b2fbf7173ada4819c31440f810fa9cfad6439ce4c5a8377b96",
+      "source_git_blob_sha": "ebff0a62043d2f1f670d43928e5d3027ada1e715",
+      "source_git_mode": "100755",
+      "bytes": 2569
+    },
+    {
+      "source_path": "scholar-slides/learnings/2026-07-09-figure-size-vertical-budget.md",
+      "sha256": "97df92faa42ac2499d7daeb4afc05fe57bbe2f5fd11afae18098d65fd48a24cc",
+      "source_git_blob_sha": "4d2a85c00817da3558a80ce39902e880c8acfcaf",
+      "source_git_mode": "100644",
+      "bytes": 3246
+    },
+    {
+      "source_path": "scholar-slides/learnings/2026-07-14-porting-craft-rules-not-looks.md",
+      "sha256": "c85f14b230674da55823fdec16c5f47833691bd2a6aa69b8339c29461d18dc4d",
+      "source_git_blob_sha": "78fac50fd2585a17a4bee20eb14d3f98d0d182d2",
+      "source_git_mode": "100644",
+      "bytes": 3014
+    },
+    {
+      "source_path": "scholar-slides/learnings/2026-08-09-zotero-paper-to-journal-club-deck.md",
+      "sha256": "6410004c49164633401e0b78c131003ef0c10f46bfd3018f344fb46c10a98b66",
+      "source_git_blob_sha": "7616d04012a42f3ceb38ef39e3e3b1ce76cf7d5d",
+      "source_git_mode": "100644",
+      "bytes": 3959
+    },
+    {
+      "source_path": "scholar-slides/learnings/2026-10-10-默认路径错一位门就静默不存在.md",
+      "sha256": "17bc712f8612b3104f9eb013165a88f2953541d1adbd46849ee78d804cfe1243",
+      "source_git_blob_sha": "a3e7af484fa2b93062691d298b464e02889f5358",
+      "source_git_mode": "100644",
+      "bytes": 955
+    },
+    {
+      "source_path": "scholar-slides/learnings/README.md",
+      "sha256": "0ec372bc380029e3ec596c154b3c476ad86fdd28b63132d41d4324d851db8664",
+      "source_git_blob_sha": "77412aed4c9b071800972e7c44fdcbe57fe069d7",
+      "source_git_mode": "100644",
+      "bytes": 633
+    },
+    {
+      "source_path": "scholar-slides/out/adv/deck.json",
+      "sha256": "12b335ad5c896dd226487641582c4d6ed29882748297a850f77755bcd05dec8b",
+      "source_git_blob_sha": "eb67e586e671bdb90e8bf23d769938d025d2f800",
+      "source_git_mode": "100644",
+      "bytes": 2613
+    },
+    {
+      "source_path": "scholar-slides/out/attention/deck.json",
+      "sha256": "611420975bc40bec62725289a2a07378e82f39ec6c3a4ed3ed6c9f4ff5eff3c7",
+      "source_git_blob_sha": "d74ee48ce899f971b96bbf8efc41099cd604f504",
+      "source_git_mode": "100644",
+      "bytes": 6808
+    },
+    {
+      "source_path": "scholar-slides/out/attention/figures.json",
+      "sha256": "a0ff600dbafe43cf639936bbb7d1bbbd936134d24b2c937acab3c5f8199f91cc",
+      "source_git_blob_sha": "ef4be39a8a1b773fb3ad7d680f3dda21d7f25af3",
+      "source_git_mode": "100644",
+      "bytes": 6098
+    },
+    {
+      "source_path": "scholar-slides/out/deepseek_conf/deck.json",
+      "sha256": "50b41d2b760117c9412b3129a562dad57670324338030896ad48a9f9e900a979",
+      "source_git_blob_sha": "143c84e489ec0b2408d26d6cbc1a53b5b14fd9dd",
+      "source_git_mode": "100644",
+      "bytes": 5886
+    },
+    {
+      "source_path": "scholar-slides/out/deepseek_v32/deck.json",
+      "sha256": "8385dcde259d3ffa786b354bd926b57f60af5df0dfb31bc4966b80b34c38d83d",
+      "source_git_blob_sha": "7a794eda59da3b6a1d0d00ea0e23fe510666035c",
+      "source_git_mode": "100644",
+      "bytes": 14081
+    },
+    {
+      "source_path": "scholar-slides/out/deepseek_v32/figures.json",
+      "sha256": "95599ef251c46f1459204d06e1edf961c783d22fc6147340dcc7a54174b1092d",
+      "source_git_blob_sha": "5a8af86c521e651ad1cf5041adcca1b60abc17fa",
+      "source_git_mode": "100644",
+      "bytes": 10567
+    },
+    {
+      "source_path": "scholar-slides/out/emphasis_demo/deck.json",
+      "sha256": "e3489bc76c34c06546b16fd3c66d52d944a428179ee877eb11329da7425b02c4",
+      "source_git_blob_sha": "0448ec2ecce532b447dfccf785eb0cbe38b8c16b",
+      "source_git_mode": "100644",
+      "bytes": 3806
+    },
+    {
+      "source_path": "scholar-slides/out/flashattn/figures.json",
+      "sha256": "21fc2493c089c34ac3f3e58950bc0497b709e51c8dae51dd3f25f09407e549d9",
+      "source_git_blob_sha": "e58d0be302588ccc4c20244dd0fc68454cb956fb",
+      "source_git_mode": "100644",
+      "bytes": 5056
+    },
+    {
+      "source_path": "scholar-slides/out/glm5/deck.json",
+      "sha256": "9fb48ee53b981b87fa6607964b5ca8897faf6db28658de2b956285394f77a82e",
+      "source_git_blob_sha": "de9c99bc8d55ebdfba68ce6c8df76b90fed27620",
+      "source_git_mode": "100644",
+      "bytes": 23696
+    },
+    {
+      "source_path": "scholar-slides/out/glm5/deck/aesthetics_report.json",
+      "sha256": "facc37584c2c5da95ee788523ad89c659d4b672788a4a72ec14b7b4a32105dff",
+      "source_git_blob_sha": "e59632c2ed4bd3993a6d6d8f6632ef35b45f499a",
+      "source_git_mode": "100644",
+      "bytes": 4403
+    },
+    {
+      "source_path": "scholar-slides/out/glm5/figures.json",
+      "sha256": "793667bde29d19201e0cb71ae0df9291aab2695fc94c97aad8a4cdedf63d8889",
+      "source_git_blob_sha": "73ca7015c3ad18cf31640a4616e82f4e1cc2c88a",
+      "source_git_mode": "100644",
+      "bytes": 16971
+    },
+    {
+      "source_path": "scholar-slides/out/glm5/figures/chart-aa-index.spec.json",
+      "sha256": "ea1e140b3549437e4128218c6d833b32bbffaf76816e87b54452d47a17dcd2ed",
+      "source_git_blob_sha": "fd783187e29e5c253d509fef8ef93f93774839cd",
+      "source_git_mode": "100644",
+      "bytes": 216
+    },
+    {
+      "source_path": "scholar-slides/out/glm5_zh/deck.json",
+      "sha256": "cf1bfcf098fee46f5d97d87971d8653c70e690c678615dd5d5ffb25f96246b3c",
+      "source_git_blob_sha": "7a7be5358f63dafdcdaf9e6a14576f006a61f5e6",
+      "source_git_mode": "100644",
+      "bytes": 21659
+    },
+    {
+      "source_path": "scholar-slides/out/glm5_zh/figures.json",
+      "sha256": "793667bde29d19201e0cb71ae0df9291aab2695fc94c97aad8a4cdedf63d8889",
+      "source_git_blob_sha": "73ca7015c3ad18cf31640a4616e82f4e1cc2c88a",
+      "source_git_mode": "100644",
+      "bytes": 16971
+    },
+    {
+      "source_path": "scholar-slides/out/xlstm/deck.json",
+      "sha256": "da04a5a18f8e2436876dde92880e13b58d0bd0c25f01ad928a7e39d3432d72d5",
+      "source_git_blob_sha": "035a6b6d7d0faf7a2c5d3e36746a9394d864b324",
+      "source_git_mode": "100644",
+      "bytes": 26314
+    },
+    {
+      "source_path": "scholar-slides/out/xlstm/deck/aesthetics_report.json",
+      "sha256": "3bf1719c4aee5e59fac9768f3d9017eda63e4ed0e7634dc24ef8067e55fb5d46",
+      "source_git_blob_sha": "55bbe4656b9d7e7a9475b7f0bce64336d1e38afa",
+      "source_git_mode": "100644",
+      "bytes": 4342
+    },
+    {
+      "source_path": "scholar-slides/out/xlstm/figures.json",
+      "sha256": "d8d9da5b76baad64dc464e810d59f13782e6f67947a11d874cbe92c9e0ed8028",
+      "source_git_blob_sha": "c7b57a7feccc4c14ba40b13b88ef38b3c9a9f56e",
+      "source_git_mode": "100644",
+      "bytes": 22578
+    },
+    {
+      "source_path": "scholar-slides/out/zh_smoke/deck.json",
+      "sha256": "03f39b6f4ef69e7ea6579773ac82af8038eeeafb3a3d37cf0205334737f45803",
+      "source_git_blob_sha": "4a3e2a1bb6df31aa9dc0288ae97c54e38abdd6d7",
+      "source_git_mode": "100644",
+      "bytes": 1728
+    },
+    {
+      "source_path": "scholar-slides/package-lock.json",
+      "sha256": "b68ab27e27b0e00df58f331530680aa9db023a9aca130c0d7439ce17e604a97c",
+      "source_git_blob_sha": "d7d69d999bc9b461919c07db440334f9c5b261f8",
+      "source_git_mode": "100644",
+      "bytes": 9513
+    },
+    {
+      "source_path": "scholar-slides/package.json",
+      "sha256": "48d90c80700ba019531791d43e13c08faad23b58b1cc9519672c1975fea550ea",
+      "source_git_blob_sha": "f1cf0c024b0e2f6f81d03de5eb12613f21db0066",
+      "source_git_mode": "100644",
+      "bytes": 431
+    },
+    {
+      "source_path": "scholar-slides/pyproject.toml",
+      "sha256": "ee9b319b76fcd3d5eb74b48b16cac3add4565576645604f0c06f1dc31403a9bb",
+      "source_git_blob_sha": "8d2e6661002988d3d54ce722ed6e2379f7e6ccb8",
+      "source_git_mode": "100644",
+      "bytes": 354
+    },
+    {
+      "source_path": "scholar-slides/references/aesthetics-review.md",
+      "sha256": "de2f235e42cf1631ae4dc931ed31c23f7a58d76a100c5449a3a6917cf27bf576",
+      "source_git_blob_sha": "9e2f8c49f8d7ff48a19200d2858de92476fe55f3",
+      "source_git_mode": "100644",
+      "bytes": 12142
+    },
+    {
+      "source_path": "scholar-slides/references/charts.md",
+      "sha256": "a76327c015a39a2241853dc53db3f5d09553a5b74ffcf1c53d50f8bbb58b9595",
+      "source_git_blob_sha": "72afd5cb0a176f46f8c48e0f59eb24fdb12f25de",
+      "source_git_mode": "100644",
+      "bytes": 2209
+    },
+    {
+      "source_path": "scholar-slides/references/citations.md",
+      "sha256": "a21a26e4a2e19846b20bcebd6ffe081a5c5233a71e0c2d93ba81aab2ead45574",
+      "source_git_blob_sha": "a160bf73e0dcaf43865f2443ada57d517d7c78f5",
+      "source_git_mode": "100644",
+      "bytes": 2508
+    },
+    {
+      "source_path": "scholar-slides/references/deck-types.md",
+      "sha256": "11628fc8a9a102ca4225748a2d7f63086cafb40610c56829bd41f528b41845c0",
+      "source_git_blob_sha": "6307b6fdebe6f17441f56253639f5ec774c8f7cf",
+      "source_git_mode": "100644",
+      "bytes": 3332
+    },
+    {
+      "source_path": "scholar-slides/references/design-system.md",
+      "sha256": "fcecc0baadcf3134de963f468e086a9d9af4c275580591488d382c391240a172",
+      "source_git_blob_sha": "c2834a056f69338f9e95deeef2db27b326731bb8",
+      "source_git_mode": "100644",
+      "bytes": 5525
+    },
+    {
+      "source_path": "scholar-slides/references/export.md",
+      "sha256": "90de0f7088c585d8be8445c8070bec91ec1e29750a243edba118e5133522105f",
+      "source_git_blob_sha": "059a4635e7dc05b27d42feba38cb8ed7a57d585a",
+      "source_git_mode": "100644",
+      "bytes": 2633
+    },
+    {
+      "source_path": "scholar-slides/references/figures-tables.md",
+      "sha256": "3164dc12099df9e4cb98d2e03102ce1d49d35cc3a0e46d278721f7efb32870fa",
+      "source_git_blob_sha": "6ad57251c52f448ce1c00e194977da6ab4fb50cd",
+      "source_git_mode": "100644",
+      "bytes": 7492
+    },
+    {
+      "source_path": "scholar-slides/references/ingestion.md",
+      "sha256": "fffe6c3c9ab5a4c6165f67ef686edd96f240d9c9fb3b331d6b884505cb117d41",
+      "source_git_blob_sha": "1c3d0db272824be5c9ed9a7a6ba5fec518729ea8",
+      "source_git_mode": "100644",
+      "bytes": 5704
+    },
+    {
+      "source_path": "scholar-slides/references/integrity.md",
+      "sha256": "2cdd41c5a0582a7b1d483e59f9ab29c07590e56a5584825e57f3579cad886291",
+      "source_git_blob_sha": "114bb8dc0130897d6c4bf8a0dd3c517d84637f05",
+      "source_git_mode": "100644",
+      "bytes": 3247
+    },
+    {
+      "source_path": "scholar-slides/references/math.md",
+      "sha256": "805ec0129e84e4480c4d51bb7522ba9c1ef4281b923ae53fa51d562aa21ade30",
+      "source_git_blob_sha": "275c2860849c48014bfcf38d5b1eb00c126e320b",
+      "source_git_mode": "100644",
+      "bytes": 2660
+    },
+    {
+      "source_path": "scholar-slides/references/narrative.md",
+      "sha256": "4e0c33b162d657ff11de1786cd6e06a63890f3eaba955fd30c22354fb401e6e6",
+      "source_git_blob_sha": "676890f63c76a8465debc6d817f230cd99e8947e",
+      "source_git_mode": "100644",
+      "bytes": 3537
+    },
+    {
+      "source_path": "scholar-slides/references/qa-self-review.md",
+      "sha256": "88773372e0f1349a970b0581e4173a7e7d0999afa2c30e1c622bb9f9d0cf3d36",
+      "source_git_blob_sha": "aed48c2193b342930236f74c19196aa4ee5897a2",
+      "source_git_mode": "100644",
+      "bytes": 3839
+    },
+    {
+      "source_path": "scholar-slides/references/slide-spec.md",
+      "sha256": "e4f9396b4dd95011767bbeccb0919b03ef925afc76d28fb9dd8c53eea07a77ea",
+      "source_git_blob_sha": "716c36fd4eeedd417f553153273c9742e1310ece",
+      "source_git_mode": "100644",
+      "bytes": 5567
+    },
+    {
+      "source_path": "scholar-slides/requirements.txt",
+      "sha256": "60c8fafce69b4828392a92a9e3e597750667875a1789571741291da6ff57138a",
+      "source_git_blob_sha": "c63370e2649b52939d2145f1fc4f9df543cf7196",
+      "source_git_mode": "100644",
+      "bytes": 740
+    },
+    {
+      "source_path": "scholar-slides/scripts/build_deck.mjs",
+      "sha256": "098c22504f67f437265e375c44527754a6d6add241a258f71f0d7218986d4acc",
+      "source_git_blob_sha": "0d90840beb747497aa5109da90a7e507736a0e6d",
+      "source_git_mode": "100644",
+      "bytes": 5412
+    },
+    {
+      "source_path": "scholar-slides/scripts/crop_figure.py",
+      "sha256": "0228fbd4d467dc3af7744c3e8f70db3f7a2081db34f25ab532fff64db597725c",
+      "source_git_blob_sha": "27e74bc7a0d18f1ab6d1a5becb0c8d13c4d68d2c",
+      "source_git_mode": "100644",
+      "bytes": 5257
+    },
+    {
+      "source_path": "scholar-slides/scripts/detect_figures.py",
+      "sha256": "b2fc694d10b25b425000b4ac9a72fa1b3745ac2c62e02600240c7cb53b2900ce",
+      "source_git_blob_sha": "4dba87599bed4872883f72570912147a7ee5b571",
+      "source_git_mode": "100644",
+      "bytes": 19548
+    },
+    {
+      "source_path": "scholar-slides/scripts/export_pptx.mjs",
+      "sha256": "357749ac203ffb920247fba10c4fb7e705fd4304cd5f9d88073a5ff9cf933733",
+      "source_git_blob_sha": "15556d0068cc39d0e4a668eb85e60df3789fb81b",
+      "source_git_mode": "100644",
+      "bytes": 12486
+    },
+    {
+      "source_path": "scholar-slides/scripts/fetch_bib.py",
+      "sha256": "1103d680350b66d8670518f7b7f2b527e920ade7b0bffcd87d8db0224a92eb42",
+      "source_git_blob_sha": "a2b9cb41d9e7fd662a27d5b2885a6baa5ea1d8dd",
+      "source_git_mode": "100644",
+      "bytes": 8019
+    },
+    {
+      "source_path": "scholar-slides/scripts/ingest_pdf.py",
+      "sha256": "0f8059718470849f8f8c1fc1fa4b04530b417f8118d0b87ff9d546a251f2975c",
+      "source_git_blob_sha": "9defeeb10e099a2e14d65a1f3e2eb40ec3403b1c",
+      "source_git_mode": "100644",
+      "bytes": 3903
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/emphasis.mjs",
+      "sha256": "e82e3cc6c5e2e10ea6e838e04a138666631b8dc4f2d7f7c68898f2ae891155f4",
+      "source_git_blob_sha": "3b9630597d3e379877b7f2ec68be70795a7a5c0a",
+      "source_git_mode": "100644",
+      "bytes": 2199
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/escape.mjs",
+      "sha256": "df2e4134a8a2ec1fa6890312d0d5fb51d43d019efeb432d47963ff82705c1838",
+      "source_git_blob_sha": "ca59375c1d16f0e1d9ce2c93b02c199176342a4a",
+      "source_git_mode": "100644",
+      "bytes": 271
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/figure.mjs",
+      "sha256": "9fb7a5676e13bc7ba131156b235d0dde6b4144975bf99c2f43143755b76dc76c",
+      "source_git_blob_sha": "096345eb696ed8dd8a4ad31258d5df05c02a217e",
+      "source_git_mode": "100644",
+      "bytes": 1375
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/img_size.mjs",
+      "sha256": "080f5e19b53c25e51bd192bacbec746406ac5dacecd0bb6020f25bff36c0ba1a",
+      "source_git_blob_sha": "2875fd268c48958cf64c9ac88853a87eb30aa4d3",
+      "source_git_mode": "100644",
+      "bytes": 893
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/layouts.mjs",
+      "sha256": "c3ac116a0395ad06097c5359dd9d877b86043d185dc1f6611ea751aa9b29e322",
+      "source_git_blob_sha": "c89b0175028773a5f641d99652ef9eef4b400892",
+      "source_git_mode": "100644",
+      "bytes": 8632
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/math.mjs",
+      "sha256": "9167777a3b18b32ca8bcd896a1cd510ce402e10816d71b2786efe2bfe28fc663",
+      "source_git_blob_sha": "44b5b8e97d7d9d7fe38d754a0f03cb189953058a",
+      "source_git_mode": "100644",
+      "bytes": 1645
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/notes.mjs",
+      "sha256": "18057de12b44bc3d2002bcbc97c7dc38a67e8a5e65fcad4d8a3549b737459565",
+      "source_git_blob_sha": "346915d8ce8b7c71e8ce65acafeb9a2ec2eb77aa",
+      "source_git_mode": "100644",
+      "bytes": 2454
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/pptx_layout.mjs",
+      "sha256": "dbaac984cef1ffaacd7c7aef1b3056ee3dae33221fb31a991bcc36ce424cb41b",
+      "source_git_blob_sha": "cc22a5779f0018da9e70f1653ff3d59fa3c3e7cd",
+      "source_git_mode": "100644",
+      "bytes": 2276
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/qa.mjs",
+      "sha256": "4fca1c0a8dd88ce241b61881a86c60afe049592ab63eb846382146e12890c05e",
+      "source_git_blob_sha": "8772ef8fc3fd31eddd35ddf3feb547f116671218",
+      "source_git_mode": "100644",
+      "bytes": 12391
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/render_checks.mjs",
+      "sha256": "e09fb6daa881087b10b4abaca549ece525a0ca687cae6050ae116b7586ce648d",
+      "source_git_blob_sha": "eba294ece9ac383b7a8855988b9a3dcc40627caa",
+      "source_git_mode": "100644",
+      "bytes": 4682
+    },
+    {
+      "source_path": "scholar-slides/scripts/lib/table.mjs",
+      "sha256": "086862f24c9b58b123fb43726e3fb782b308ddc8c0da559501118790ae6b559a",
+      "source_git_blob_sha": "082d9b77bf7bad4f4e46866b7f7c0b51d531cb64",
+      "source_git_mode": "100644",
+      "bytes": 1883
+    },
+    {
+      "source_path": "scholar-slides/scripts/make_chart.py",
+      "sha256": "cb7807e709769a5cb0e482bdc447934a020d6444588a1492a43ae0c35b47c666",
+      "source_git_blob_sha": "910717634d7f2943123566a5abcc56ff0216d7ad",
+      "source_git_mode": "100644",
+      "bytes": 4844
+    },
+    {
+      "source_path": "scholar-slides/scripts/prepare_source.py",
+      "sha256": "1c783cdc812104c681a2f7d2e3693774dd01de40088c3fdf96ba33454af98116",
+      "source_git_blob_sha": "ba42cb0a35778c3ee34588c8e60e0038bea8829e",
+      "source_git_mode": "100644",
+      "bytes": 5116
+    },
+    {
+      "source_path": "scholar-slides/scripts/qa_report.mjs",
+      "sha256": "51e008560907290ad6e7cdc663ba9cd5ab9046aa68b87a3775b33520c1cad0a4",
+      "source_git_blob_sha": "1d4c8d4ec3589cc2618263dd4f7554a7beca1a9f",
+      "source_git_mode": "100644",
+      "bytes": 9162
+    },
+    {
+      "source_path": "scholar-slides/scripts/render_deck.mjs",
+      "sha256": "6d80e785173b2abeab75cca9464c5e27b4019c57abd51a2ea587d81b4edebf34",
+      "source_git_blob_sha": "c8d6f39605df6ee70001c58f0292ecaadb59886b",
+      "source_git_mode": "100644",
+      "bytes": 3424
+    },
+    {
+      "source_path": "scholar-slides/scripts/run_benchmark.mjs",
+      "sha256": "4f2fdad4b03db3ad39171cfdcd6c1671fc0b3652da6a06ef4c555e144cc07133",
+      "source_git_blob_sha": "df41b3c554ef08ef5f7ad58adcce63e450735eff",
+      "source_git_mode": "100644",
+      "bytes": 4068
+    },
+    {
+      "source_path": "scholar-slides/scripts/speaker_notes.mjs",
+      "sha256": "8e4904ac597fa1451628e4531b940965d4ae6913b5fd1dd8309bf6a427b293b0",
+      "source_git_blob_sha": "607aad50ca9bb03f3ccb1d8d398d264d42fad55b",
+      "source_git_mode": "100644",
+      "bytes": 1570
+    },
+    {
+      "source_path": "scholar-slides/scripts/validate_deck.mjs",
+      "sha256": "37732372c9242b37e40ca57ac17c207c9c725791c26de947adc0d7d098e6c039",
+      "source_git_blob_sha": "49ed0242ddc0d38490334a066a3970360f966a22",
+      "source_git_mode": "100644",
+      "bytes": 1990
+    },
+    {
+      "source_path": "scholar-slides/scripts/verify_pptx_parity.py",
+      "sha256": "5364ae3e90568ec43028891c4bff667e8f468d2e202d892673ca979d7663c28d",
+      "source_git_blob_sha": "ebad11c9494f7c625558110ade82d6dae8affd24",
+      "source_git_mode": "100644",
+      "bytes": 9735
+    },
+    {
+      "source_path": "scholar-slides/scripts/verify_slides.mjs",
+      "sha256": "def6eb9546c32b08abb603e8a798519ae6fff57913ca8bdffe1bd33dc0f0cfb9",
+      "source_git_blob_sha": "09cb854569867393af63fdafe669b3571c63a2e8",
+      "source_git_mode": "100644",
+      "bytes": 5484
+    },
+    {
+      "source_path": "scholar-slides/tests/conftest.py",
+      "sha256": "e9d13a3e36fba530a0d84ade0bbea12f99ba7f47bded3c4bf16b8b23d408f073",
+      "source_git_blob_sha": "ccd6eb79206aae916f8a25f812fb5f04d002191a",
+      "source_git_mode": "100644",
+      "bytes": 1534
+    },
+    {
+      "source_path": "scholar-slides/tests/deck.test.mjs",
+      "sha256": "66466008d7a4f4f273fd138707e6308955ef1b2485a8ca3277725d4328521823",
+      "source_git_blob_sha": "56e9bbfd1c1230971afecc35a3e26791fbaaa9d2",
+      "source_git_mode": "100644",
+      "bytes": 6467
+    },
+    {
+      "source_path": "scholar-slides/tests/deck_type.test.mjs",
+      "sha256": "2dbd066fb6a66aa09533bcb1757a045480869ad05f8e180445b6f0e2e224fb94",
+      "source_git_blob_sha": "e40ff87fa9f1a039c3e9983a1edb0433917e31f9",
+      "source_git_mode": "100644",
+      "bytes": 7282
+    },
+    {
+      "source_path": "scholar-slides/tests/emphasis.test.mjs",
+      "sha256": "e7893d7c07b999cae4bc1c8316edba69311aac07691f5e78ae859c4b68cac040",
+      "source_git_blob_sha": "e50de290b276ea3979f2ceb7dcb7d392479b8944",
+      "source_git_mode": "100644",
+      "bytes": 2092
+    },
+    {
+      "source_path": "scholar-slides/tests/export_pptx.test.mjs",
+      "sha256": "cea6a85e2421e0257ff66f84822645b898d84007acb84861b15462ee5dbef2c6",
+      "source_git_blob_sha": "567c404d85f9c184a8c4a822d9eb626916d0a57d",
+      "source_git_mode": "100644",
+      "bytes": 1673
+    },
+    {
+      "source_path": "scholar-slides/tests/figure_sizing.test.mjs",
+      "sha256": "ce1b57978f4b725ea121bdfbd22f0ac8bbd95f1422a9577764e96fd54f3f69ac",
+      "source_git_blob_sha": "69c4d078d9ce3d554b6b993e4ec20e3cefd9fd43",
+      "source_git_mode": "100644",
+      "bytes": 5557
+    },
+    {
+      "source_path": "scholar-slides/tests/notes.test.mjs",
+      "sha256": "5d834f8e48a844d8e061c4a4b22671e347ae0588bf607cedf382bab44b7e6752",
+      "source_git_blob_sha": "8d0a66b55fb0ca1c9e2717cc2662c6cc5af7f52f",
+      "source_git_mode": "100644",
+      "bytes": 1875
+    },
+    {
+      "source_path": "scholar-slides/tests/pptx.test.mjs",
+      "sha256": "c7aa17ff2b747b00631264d934fda883a0ad9957ac98473be30ed8144f93e58d",
+      "source_git_blob_sha": "980ccc5a3c85a1e2bed8044c4a99644b51f44237",
+      "source_git_mode": "100644",
+      "bytes": 1797
+    },
+    {
+      "source_path": "scholar-slides/tests/qa.test.mjs",
+      "sha256": "29620e52d9747b100a3dede0e4f3f2914d422aa2625ced21212eb9f7c52daab7",
+      "source_git_blob_sha": "83cd221d2561aa79ea5f897b41a5494d12e2d930",
+      "source_git_mode": "100644",
+      "bytes": 10351
+    },
+    {
+      "source_path": "scholar-slides/tests/render_checks.test.mjs",
+      "sha256": "590876094c3ec21b7109e6bd01a1d42f8d71fddca01336e31c3b5b5f81a73037",
+      "source_git_blob_sha": "605bea4ecc1612d0ecd8b6bfd3cd675bce0555ea",
+      "source_git_mode": "100644",
+      "bytes": 7086
+    },
+    {
+      "source_path": "scholar-slides/tests/test_crop_figure.py",
+      "sha256": "ba9e102858353bc58b154dfc0edab0b2c839db1a00f5043a15bdbeb0f082fd79",
+      "source_git_blob_sha": "6eceed9c69914605e3618867ffc59dbb6f67ce30",
+      "source_git_mode": "100644",
+      "bytes": 3185
+    },
+    {
+      "source_path": "scholar-slides/tests/test_detect_figures.py",
+      "sha256": "c2e7fa047e4c4e52b5f89458f75e152b6783e899cbe1917b74b0d1443352f069",
+      "source_git_blob_sha": "182e470ca350f505a2b36bd5b6a9cb96e02d5c6b",
+      "source_git_mode": "100644",
+      "bytes": 11999
+    },
+    {
+      "source_path": "scholar-slides/tests/test_fetch_bib.py",
+      "sha256": "b59591922ebabd256a8db438a8f38e403a0fb6757391353d8020fa580d9c019f",
+      "source_git_blob_sha": "c08f5ef975fd5c8819d1fd5556071b96a8d090cb",
+      "source_git_mode": "100644",
+      "bytes": 3932
+    },
+    {
+      "source_path": "scholar-slides/tests/test_ingest_pdf.py",
+      "sha256": "42253d8af7cab2386f775a5c3d5d61f1fbb1d16740283b9c4c554e3b47770ff9",
+      "source_git_blob_sha": "ed322201e64629efbe3f653798df7b15d593022f",
+      "source_git_mode": "100644",
+      "bytes": 2072
+    },
+    {
+      "source_path": "scholar-slides/tests/test_make_chart.py",
+      "sha256": "83cb4eeebaf528a19e53057f95625ff75f664751210d2019dd71a9d386118c97",
+      "source_git_blob_sha": "ef47209f107ab1d9a189a2571c64a5dda528d4ad",
+      "source_git_mode": "100644",
+      "bytes": 2745
+    },
+    {
+      "source_path": "scholar-slides/tests/test_pptx_parity.py",
+      "sha256": "7cff12671449fa352ceda91752faf072bff29e4de8441cf3e4f53bfb900f30c5",
+      "source_git_blob_sha": "30c87a7796b4e165ad9bbaf3be84238a299be129",
+      "source_git_mode": "100644",
+      "bytes": 6938
+    },
+    {
+      "source_path": "scholar-slides/tests/test_prepare_source.py",
+      "sha256": "e183004bc9713102737665f18c31e54772a39edf9da862303073bd82a2eafd82",
+      "source_git_blob_sha": "4997eda2f82d1b443975f915d87e9e69ab94b845",
+      "source_git_mode": "100644",
+      "bytes": 1284
+    }
+  ]
+}

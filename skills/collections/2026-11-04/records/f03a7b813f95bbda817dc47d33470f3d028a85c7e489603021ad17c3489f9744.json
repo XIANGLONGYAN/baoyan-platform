@@ -1,0 +1,54 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/harness-ops/skills/machine-profile/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/harness-ops/skills/machine-profile/SKILL.md",
+  "source_path": "plugins/harness-ops/skills/machine-profile/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:17:16.353077+00:00",
+  "source_git_blob_sha": "90d9ef3f82f244f338eb17361fba27ab625a6a44",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "machine-profile",
+  "description": "Re-runnable profile of this machine's facts and identity domains, with drift between the stored profile and the host now; read-only unless the operator confirms a write, never installs, never reapplies a stored value on its own. Use when: 'profile this machine', 'what does this host have configured', 'has this machine changed', 'which identity domains exist here', 'hand my machine facts to setup'.",
+  "sha256": "23c99266ceee539d5efd25d103a4b81e182159f26eed0b0fb68b8267d44e62a2",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/harness-ops/skills/machine-profile/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/harness-ops/skills/machine-profile/evals/evals.json",
+      "sha256": "ab5533fab0cf2e3869557de0f8a3ac930153721215682122946017749af3b61b",
+      "source_git_blob_sha": "a9d46cc4b1963ee9f839b1a95aa90da56404a5e6",
+      "source_git_mode": "100644",
+      "bytes": 3298
+    },
+    {
+      "source_path": "plugins/harness-ops/skills/machine-profile/scripts/profile.sh",
+      "sha256": "1b09f9f583e17c16fd26e7710bbe6425068b24bde5a81c1f36cda8865fb0d43c",
+      "source_git_blob_sha": "5d6ec9e666d696e89480292b29dc50204191f5e3",
+      "source_git_mode": "100755",
+      "bytes": 19557
+    },
+    {
+      "source_path": "plugins/harness-ops/skills/machine-profile/scripts/profile.test.sh",
+      "sha256": "082a8f30e86b350a8598b6adccca926f9c3510367a4a8f9a82340f3f023a799c",
+      "source_git_blob_sha": "8d9f5bcddd97ec65573dee4b5c5310c94bee17e3",
+      "source_git_mode": "100755",
+      "bytes": 23258
+    }
+  ]
+}

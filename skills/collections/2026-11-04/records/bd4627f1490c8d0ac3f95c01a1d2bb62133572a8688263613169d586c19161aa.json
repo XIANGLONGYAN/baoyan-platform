@@ -1,0 +1,277 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/clinical-reports/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/clinical-reports/SKILL.md",
+  "source_path": "skills/clinical-reports/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:22:06.208607+00:00",
+  "source_git_blob_sha": "0d8e48e786764da375823906c1ca34f13b660701",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "skills/clinical-reports/references/professional_review.md",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "clinical-reports",
+  "description": "Creates safety-bounded draft structures and runs local deterministic checks for clinical case, diagnostic, trial, safety, and aggregate research reports. Use only with synthetic, de-identified, or aggregate inputs and verified source-fact manifests; every output requires qualified review.",
+  "sha256": "0d7c821b7857a4a761805e1a8263920a37f181658f77f1397755df0e14125022",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/clinical-reports/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/clinical-reports/assets/adverse_event_aggregate_input_template.csv",
+      "sha256": "d28e793502d20756858b86304cd664ea932f922fc2ce15e73d3fd38eea5d05a8",
+      "source_git_blob_sha": "4a747f56fe526288ddab3a9577614ef1eba31be8",
+      "source_git_mode": "100644",
+      "bytes": 120
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/case_report_template.json",
+      "sha256": "b08c7084fb66a80033bd114fc7bd87e0853156f5e8a2eb02357c71654d26567c",
+      "source_git_blob_sha": "3bcf113ac7c7b2ecf72fef938d32ff1f0ced50b4",
+      "source_git_mode": "100644",
+      "bytes": 2178
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/clinical_trial_csr_template.json",
+      "sha256": "f025ada53650588f8cd66bb87b8b260805246ed66f599b64bcb262532d232be4",
+      "source_git_blob_sha": "d5ca3bd9292ce370659725410df87ec818bcf312",
+      "source_git_mode": "100644",
+      "bytes": 2713
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/clinical_trial_results_template.json",
+      "sha256": "2342c7e489124ba9c6110946d62903919b0120b1b0d677db920cb2dae324f0e2",
+      "source_git_blob_sha": "8044a7f495ec5fd4e347ecc51d2db8a38f4931b6",
+      "source_git_mode": "100644",
+      "bytes": 3873
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/clinical_trial_safety_aggregate_template.json",
+      "sha256": "6403eff51668ff4274b5c1e337fc0e64ba0488ac276efda51c4cd28b420b7726",
+      "source_git_blob_sha": "e13adc2a49b80e2708e8c2dc7d7e1235705c79a7",
+      "source_git_mode": "100644",
+      "bytes": 1481
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/consistency_manifest_template.json",
+      "sha256": "30bf445c794ee38d5a85d61f2290c7a546ceb504f151f15d58a273f2e33777c1",
+      "source_git_blob_sha": "66a46a56eb4b63d0c99b5724b5ae4e72c4dbfe3c",
+      "source_git_mode": "100644",
+      "bytes": 531
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/deidentification_process_checklist.json",
+      "sha256": "1d0223a18469528c6435665a91a4657dad2683fc78c4080d8d3ed99ced0a34cf",
+      "source_git_blob_sha": "df42bd272b3de694e692f8ab884cabdad32f8e1f",
+      "source_git_mode": "100644",
+      "bytes": 2130
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/lab_report_template.json",
+      "sha256": "824772a0aaa82b5121ea1831ef8d30363385ee58dbaae2d941acbfd69a09588d",
+      "source_git_blob_sha": "9150036ebca51bdf1a3671859276edebf681e6ec",
+      "source_git_mode": "100644",
+      "bytes": 1700
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/pathology_report_template.json",
+      "sha256": "d60cb27468ff92ae781ea43b32c15d0d9b6e827007a2809ac00d1c7a1bb30453",
+      "source_git_blob_sha": "0c85cf143cebca5bba98d9609e3f8ccc646fd83d",
+      "source_git_mode": "100644",
+      "bytes": 1751
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/provenance_manifest_template.json",
+      "sha256": "922c54f9537dc75f7a9135f50b3122c8d3ed04d1a040ca5ddcd5545992b99f85",
+      "source_git_blob_sha": "65594c48c0adac51e371fb99cb1e3eb44233a263",
+      "source_git_mode": "100644",
+      "bytes": 560
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/quality_review_checklist.json",
+      "sha256": "d62be830245346550ce10e7e4a4e5c12d7fcb0e3aa5a21d262ebcfa490340527",
+      "source_git_blob_sha": "0c3927629a27f0d61a473916d18547ab33b81ae1",
+      "source_git_mode": "100644",
+      "bytes": 1691
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/radiology_report_template.json",
+      "sha256": "34f018e29022fe5bf486a6b3bc1de71eadd04e6e7342e15fb6b76c7d7856cf0e",
+      "source_git_blob_sha": "4363940e53c028c0020ccdc1914e8759d5a297bb",
+      "source_git_mode": "100644",
+      "bytes": 1585
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/research_summary_template.json",
+      "sha256": "bc9bace965fb886bd7e2a4077b5aa0f5b0902adf9983404371c595a1dbbd0ec2",
+      "source_git_blob_sha": "a41f6dd4b9b6185b562ab78de9518afe27ed125f",
+      "source_git_mode": "100644",
+      "bytes": 1606
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/terminology_manifest_template.json",
+      "sha256": "d626a49f96216842516a9a41f94576a4dc77b7fcc350374904e298d01f2766e9",
+      "source_git_blob_sha": "195453189df9a7f89e7dc553ff21de2db57989a3",
+      "source_git_mode": "100644",
+      "bytes": 426
+    },
+    {
+      "source_path": "skills/clinical-reports/assets/trial_protocol_reporting_checklist.json",
+      "sha256": "01a43c4b5ef47b39f1ac669b0acfd0a4a440a689b9f8569c68247c0d2a4413d5",
+      "source_git_blob_sha": "84c6e610849a50a49f4dc0367be9eb74e2cc35db",
+      "source_git_mode": "100644",
+      "bytes": 4261
+    },
+    {
+      "source_path": "skills/clinical-reports/references/README.md",
+      "sha256": "2cd68e02b437680226eefc9679bc7c2c597dee62308dfbfd50a697b471953780",
+      "source_git_blob_sha": "93570a237994e8abb7d574bad80f9e1fb82eb51e",
+      "source_git_mode": "100644",
+      "bytes": 2302
+    },
+    {
+      "source_path": "skills/clinical-reports/references/case_report_guidelines.md",
+      "sha256": "dbd1c6fb510370fba97fe44f7fa59ce2f5ddb2aef0c43c374b4ac7a2ca4e6426",
+      "source_git_blob_sha": "c9a0ba30f720bed214d42a3aee7bac8442aeaa7f",
+      "source_git_mode": "100644",
+      "bytes": 3413
+    },
+    {
+      "source_path": "skills/clinical-reports/references/clinical_trial_reporting.md",
+      "sha256": "f63628f7ef58df8cd6fedabdca8a79c61e7d19b73e28c356f4eeb3a05e32dfd2",
+      "source_git_blob_sha": "e1a95f381ecf3b7897dca4855f9542777ae2ba21",
+      "source_git_mode": "100644",
+      "bytes": 5457
+    },
+    {
+      "source_path": "skills/clinical-reports/references/data_presentation.md",
+      "sha256": "618c96d9b66f9cd08c75eaf45f5276742d3359f4fbc205837772ae7554f9db50",
+      "source_git_blob_sha": "ac68c67b195bf42252bedbd30489e32b4412f0dd",
+      "source_git_mode": "100644",
+      "bytes": 4173
+    },
+    {
+      "source_path": "skills/clinical-reports/references/diagnostic_reports_standards.md",
+      "sha256": "914f5378765151ea19bf50774b41145c58c8007e6cb760ecf67b07fd9bc37890",
+      "source_git_blob_sha": "514cafb31f7889a5be107b7b0814eb2165599644",
+      "source_git_mode": "100644",
+      "bytes": 4379
+    },
+    {
+      "source_path": "skills/clinical-reports/references/medical_terminology.md",
+      "sha256": "180cb8b73456469e71f3a226b33473fc4457f971a71c8f61701bfe15be167dfd",
+      "source_git_blob_sha": "99faac0a895348f7a1b1d2a5387dab343203d1dc",
+      "source_git_mode": "100644",
+      "bytes": 4273
+    },
+    {
+      "source_path": "skills/clinical-reports/references/privacy_and_deidentification.md",
+      "sha256": "4a9550d7ecdf4816d81ba739af390c0d7825fdfae5cea54a05e3f208426e69db",
+      "source_git_blob_sha": "ba0bcf80cdc816028636f7d79055fdc53d40385d",
+      "source_git_mode": "100644",
+      "bytes": 4917
+    },
+    {
+      "source_path": "skills/clinical-reports/references/report_type_routing.md",
+      "sha256": "1f18e45b18217b16b868b37c630f7e8e705a991dad83b9b3b16712f2ecc54e63",
+      "source_git_blob_sha": "257727a462d1173a325ec04d7a0011a48c97b6b7",
+      "source_git_mode": "100644",
+      "bytes": 4494
+    },
+    {
+      "source_path": "skills/clinical-reports/references/safety_reporting.md",
+      "sha256": "f0673893fc7e2582024b15b1c679922f77f8151b3755b5baf1858bda0bb9adab",
+      "source_git_blob_sha": "081464bd50ffc5846de3889a371891a3cfa34164",
+      "source_git_mode": "100644",
+      "bytes": 6971
+    },
+    {
+      "source_path": "skills/clinical-reports/references/sources.md",
+      "sha256": "c5762414cad788333283f78409cb94bf62e044fca54393f1a746fc1b1277d1c2",
+      "source_git_blob_sha": "e5a0733e8d9a5e26c706074265c11897c6f9e546",
+      "source_git_mode": "100644",
+      "bytes": 11026
+    },
+    {
+      "source_path": "skills/clinical-reports/scripts/_common.py",
+      "sha256": "6c652a6e24325d3a20f35dddd206c26dfebbef2bfc4f9d81964472143098e3e3",
+      "source_git_blob_sha": "f4da77a6ad439bb7a6eee3106e6cbaaf2f5cf89d",
+      "source_git_mode": "100644",
+      "bytes": 9679
+    },
+    {
+      "source_path": "skills/clinical-reports/scripts/check_deidentification.py",
+      "sha256": "6f08dc71b53262ce4ec0a9c194a6cb54e69f520434f28f201a97208c33980420",
+      "source_git_blob_sha": "d6c488283388e9a1c48cd8630dfde373387b300e",
+      "source_git_mode": "100644",
+      "bytes": 10978
+    },
+    {
+      "source_path": "skills/clinical-reports/scripts/consistency_checker.py",
+      "sha256": "95a70413800378946da045e6809263c2162dc9837fb109a6b02539009284e785",
+      "source_git_blob_sha": "49e0cbfb419bba73966c76982b3c1e75dc3f67ab",
+      "source_git_mode": "100644",
+      "bytes": 13697
+    },
+    {
+      "source_path": "skills/clinical-reports/scripts/format_adverse_events.py",
+      "sha256": "9e58981bb7eb825fb3d48071bf8873dbdcf7188a17771299ae5091a681b4c269",
+      "source_git_blob_sha": "f4d727f1a851d156517ab577624f39e59325f413",
+      "source_git_mode": "100644",
+      "bytes": 16369
+    },
+    {
+      "source_path": "skills/clinical-reports/scripts/generate_report_template.py",
+      "sha256": "38adad4eeddd8651629f0c25e384e6e159d81dc251dc88e62f6f89e565eac9e1",
+      "source_git_blob_sha": "341f33ad9acd036528da1f72cfde62c7d12d483e",
+      "source_git_mode": "100644",
+      "bytes": 4005
+    },
+    {
+      "source_path": "skills/clinical-reports/scripts/provenance_validator.py",
+      "sha256": "776d3a980ee1932876cac1b56617d2b03c87cc2c565b556378c4e5bc3ffd9750",
+      "source_git_blob_sha": "205d3c8950b4cb953c4dc0cce33c1ea957403767",
+      "source_git_mode": "100644",
+      "bytes": 9399
+    },
+    {
+      "source_path": "skills/clinical-reports/scripts/terminology_validator.py",
+      "sha256": "478bbea121d515d516301befad461a8a2f59889ae2efda7bf67c97ddeef57c16",
+      "source_git_blob_sha": "2415dc94f70a1d16495ac3858ed07549837b0a74",
+      "source_git_mode": "100644",
+      "bytes": 10286
+    },
+    {
+      "source_path": "skills/clinical-reports/scripts/validate_case_report.py",
+      "sha256": "4e96fdb597e656a6d90cd306ad57b19eaf981bf909a082a421ab5482cdb3b988",
+      "source_git_blob_sha": "be4fce58976f94052e7b9a76cc2139d427467e7a",
+      "source_git_mode": "100644",
+      "bytes": 9643
+    },
+    {
+      "source_path": "skills/clinical-reports/scripts/validate_trial_report.py",
+      "sha256": "5b0c7eb5e610e2b122a534944aff698d600c5b1ceac52f7a43ed45a425890644",
+      "source_git_blob_sha": "c0fb3617e25a8749ca67e21416562b3492a4ae92",
+      "source_git_mode": "100644",
+      "bytes": 20351
+    }
+  ]
+}

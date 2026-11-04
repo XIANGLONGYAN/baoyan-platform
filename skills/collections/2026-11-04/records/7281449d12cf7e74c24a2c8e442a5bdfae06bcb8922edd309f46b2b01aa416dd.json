@@ -1,0 +1,126 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/docs-hygiene/skills/extract-ssot/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/docs-hygiene/skills/extract-ssot/SKILL.md",
+  "source_path": "plugins/docs-hygiene/skills/extract-ssot/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:15:24.814399+00:00",
+  "source_git_blob_sha": "9f26a3a2496f86cba268a123f225d233f61f935f",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "extract-ssot",
+  "description": "Deduplicate repeated markdown (rule files, skill bodies, ADRs, docs) into one named source of truth and migrate every call site to cite it by exact heading. Use when the same prose, literal, or concept recurs across files: 'DRY this prose', 'extract a shared rule', 'single source of truth for X', a value-bump diff touching several files. Below the Rule of Three it offers only non-abstracting remedies and refuses a new SSOT artifact.",
+  "sha256": "275f76261b91f9fe786df1510594932359f0b16c68dff958522545067679dfbb",
+  "candidate_categories": [
+    "profile",
+    "documents",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/docs-hygiene/skills/extract-ssot/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/docs-hygiene/context/clean-tree-fallback.md",
+      "sha256": "cd64e0037f3b1be3e28160ec20bec924277e25ec9d284c7f226773c7028edae9",
+      "source_git_blob_sha": "9763466a8c71c53015d5ee905496436c5d5c35af",
+      "source_git_mode": "100644",
+      "bytes": 3701
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/actions/batch.md",
+      "sha256": "a005adc55cdb48cb149ba2afdfda6792b6b0098ce315466187646eae9deeaac5",
+      "source_git_blob_sha": "ef25a5c894b5b2560ed6c2cb08df5f910efd4eab",
+      "source_git_mode": "100644",
+      "bytes": 13966
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/actions/identify.md",
+      "sha256": "ee78e71e20093239d51ba68e762950572a7dd481b6a7506be1b68f8a5a5bcb08",
+      "source_git_blob_sha": "570f7f90f17e69014635cf001ec2f78ba78cd9ff",
+      "source_git_mode": "100644",
+      "bytes": 28492
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/actions/verify.md",
+      "sha256": "9cff596423620c29791c0a459e60f2b91e05680e2e331e0d9b24a93c1b0dd47a",
+      "source_git_blob_sha": "1477b2333109f2c34f2fb98686ca5643cf651c5a",
+      "source_git_mode": "100644",
+      "bytes": 19338
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/context/anti-patterns.md",
+      "sha256": "ff8e404e8224934b67248839730075cc86c0adc4a3044f66cfa1e0ec7cd9decd",
+      "source_git_blob_sha": "3292ee2aa577386829952c4ab0b7c6e380c8da54",
+      "source_git_mode": "100644",
+      "bytes": 22228
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/context/citation-form.md",
+      "sha256": "b3951e10f4345b542a9015fd331b4c1389bcb1e90a151b0719a53684d83ae054",
+      "source_git_blob_sha": "0e947824d9d109ee9e8a688be7471d34043772c5",
+      "source_git_mode": "100644",
+      "bytes": 6673
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/context/decision-framework.md",
+      "sha256": "f26b4f19ab42a3ee4eff2b8ed3479385a72f11bec2c66ed9de4042958530452f",
+      "source_git_blob_sha": "c0199e679eaaa07168700c3c7703e1e44dcdce88",
+      "source_git_mode": "100644",
+      "bytes": 25619
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/context/execution-checklist.md",
+      "sha256": "772f3b7c6cc8dd2ab011dff8ee8be0c9a43f05262e541fba889f62d7dc22af76",
+      "source_git_blob_sha": "378de20d110a6ce8948581c27b4f82a048f6a36e",
+      "source_git_mode": "100644",
+      "bytes": 10758
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/context/lessons.md",
+      "sha256": "b19ee89d6756ca791b59211f960d21276d4bfd5e8ea97d0da91505d8cced081f",
+      "source_git_blob_sha": "f7d66e29d274954462918020bfbcf10295eb340b",
+      "source_git_mode": "100644",
+      "bytes": 24690
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/context/orchestrated-mode.md",
+      "sha256": "b356cec2b1bcafdf921779ae292da9c507e473160fe600c1decbd20cfcce5d7f",
+      "source_git_blob_sha": "3ea5adc468a12002ecec2786432d88b0f901efc0",
+      "source_git_mode": "100644",
+      "bytes": 10588
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/evals/evals.json",
+      "sha256": "68f7cf99ed2aa432fd5962e5a12e25f5749f166481a913eb601f31d26e9af105",
+      "source_git_blob_sha": "738e431e5fb146146c1eb8a48ff9e4dc352c2ad9",
+      "source_git_mode": "100644",
+      "bytes": 11449
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/scripts/emit-verify-facts.sh",
+      "sha256": "81e0645856a35785593ba58cd0b23811d785c4ea96b9029090c9b90abdba9304",
+      "source_git_blob_sha": "42a88011a35cd34ec8a55ad3b2f5043a9f4843bd",
+      "source_git_mode": "100755",
+      "bytes": 2534
+    },
+    {
+      "source_path": "plugins/docs-hygiene/skills/extract-ssot/scripts/emit-verify-facts.test.sh",
+      "sha256": "e99029bc1459bfd13f90d18a548d9d279cad7312c12e6bf9f895e4defee62469",
+      "source_git_blob_sha": "e9b4393daa69b82915e9b1eebadbddced8bfb72e",
+      "source_git_mode": "100755",
+      "bytes": 3828
+    }
+  ]
+}

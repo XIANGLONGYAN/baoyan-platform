@@ -1,0 +1,97 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/planning/skills/design-handoff/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/planning/skills/design-handoff/SKILL.md",
+  "source_path": "plugins/planning/skills/design-handoff/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:26:46.853415+00:00",
+  "source_git_blob_sha": "bbd0ab2ba0f48558ed59f408031422eb6ecc8e57",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "design-handoff",
+  "description": "Gate a finished design for /planning:plan: FAILs on any design thread left unresolved and untagged, then emits a coverage table, the plan-ready summary, and a resume prompt. Use when: 'design handoff', 'hand off the design', 'is the design ready', 'plan-ready summary', 'design gate', or design rounds stop surfacing gaps. Still exploring: /planning:design. Mid-session save-point: a session-handoff capability.",
+  "sha256": "30f2746c402aabd61b0a2f29c8f45800102ba742c9a70e516efc34a924b554fe",
+  "candidate_categories": [
+    "resume",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/planning/skills/design-handoff/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/planning/skills/design-handoff/evals/evals.json",
+      "sha256": "960ca083a486822375d4386be5f3d16c951853da2a1b03f2fe3beb2d1df42fce",
+      "source_git_blob_sha": "909bd1af21cf4c968a8a021e28013240986e780d",
+      "source_git_mode": "100644",
+      "bytes": 12225
+    },
+    {
+      "source_path": "plugins/planning/skills/design-handoff/evals/fixtures/design-resolution-early-exit.md",
+      "sha256": "0e5c2b71a51ae366325d3645b4ae29c10dbac446d14d91190475c92a8f98973e",
+      "source_git_blob_sha": "107402ba984c9b053f9f31be9cd85e759cbc452b",
+      "source_git_mode": "100644",
+      "bytes": 783
+    },
+    {
+      "source_path": "plugins/planning/skills/design-handoff/evals/fixtures/design-threads-all-resolved.md",
+      "sha256": "87c8d3eb507444c11d6a59b36a3e10190a0e26c85901c2d014ec81b7cfbc6d4c",
+      "source_git_blob_sha": "2ed60fe5a128dec4350132736cbfd91f62bf263c",
+      "source_git_mode": "100644",
+      "bytes": 2082
+    },
+    {
+      "source_path": "plugins/planning/skills/design-handoff/evals/fixtures/design-threads-coverage-all-six.md",
+      "sha256": "28891f9161d32ae938b755b32be211b05dc36c45e24d44e4c311d93560707edd",
+      "source_git_blob_sha": "a144b4a232120394c4a18a393b6c0a407d86963a",
+      "source_git_mode": "100644",
+      "bytes": 2821
+    },
+    {
+      "source_path": "plugins/planning/skills/design-handoff/evals/fixtures/design-threads-coverage-gaps.md",
+      "sha256": "9ae71c04ea0f16d78af3c0099d8908b6cb6e6a2cd7c3afbedbf44e96ccf906e3",
+      "source_git_blob_sha": "3cd9c29da21abafbdc195792f5a50ed02a93d6e1",
+      "source_git_mode": "100644",
+      "bytes": 2229
+    },
+    {
+      "source_path": "plugins/planning/skills/design-handoff/evals/fixtures/design-threads-no-adr-worthy.md",
+      "sha256": "3777a8339244847d9308bf2b0ee705b1a1b6ea6744721e4af707ffc741eb6de8",
+      "source_git_blob_sha": "557b6447233d403e4033b7ef4bcd6789a7caa68e",
+      "source_git_mode": "100644",
+      "bytes": 1499
+    },
+    {
+      "source_path": "plugins/planning/skills/design-handoff/evals/fixtures/design-threads-one-adr-worthy.md",
+      "sha256": "bf968c4679265e882fa5191065ae972a584aa879ab2c9cdd6dd60915475484a5",
+      "source_git_blob_sha": "af6f15138dd12d8f47e6be6f66e424b1e80ec608",
+      "source_git_mode": "100644",
+      "bytes": 1913
+    },
+    {
+      "source_path": "plugins/planning/skills/design-handoff/evals/fixtures/design-threads-single-gap.md",
+      "sha256": "884bd37bc76fb0666349c920f08e96a4187d2fe07269d20f19645c90140660f3",
+      "source_git_blob_sha": "005936f23133c3710aa667f027877c1b9f44dd43",
+      "source_git_mode": "100644",
+      "bytes": 946
+    },
+    {
+      "source_path": "plugins/planning/skills/design-handoff/evals/fixtures/design-threads-unresolved-gap.md",
+      "sha256": "e82d83bbc140657fd7b88e5bdacf6856d484c10aa485cce2486cabbde8b8f9d3",
+      "source_git_blob_sha": "cf1884d4b385d96792fda663fc8b14351cbdba45",
+      "source_git_mode": "100644",
+      "bytes": 967
+    }
+  ]
+}

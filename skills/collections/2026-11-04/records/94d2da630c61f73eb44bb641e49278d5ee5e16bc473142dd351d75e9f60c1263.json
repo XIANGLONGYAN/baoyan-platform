@@ -1,0 +1,103 @@
+{
+  "id": "microsoft/cat-agent-skills@7cbf35929c12d6b2170f2c55751f2388054dfc84:submissions/copilot-studio-knowledge-readiness/skill.md",
+  "repository": "microsoft/cat-agent-skills",
+  "source_url": "https://github.com/microsoft/cat-agent-skills/blob/7cbf35929c12d6b2170f2c55751f2388054dfc84/submissions/copilot-studio-knowledge-readiness/skill.md",
+  "source_path": "submissions/copilot-studio-knowledge-readiness/skill.md",
+  "source_commit": "7cbf35929c12d6b2170f2c55751f2388054dfc84",
+  "retrieved_at": "2026-11-04T14:24:50.408572+00:00",
+  "source_git_blob_sha": "4a6242994b94a2d3a9c04c9423c8ae943e3ab4a2",
+  "source_git_mode": "100644",
+  "stars_at_collection": 97,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "copilot-studio-knowledge-readiness",
+  "description": "Use when a Copilot Studio maker provides uploaded files, exported text, or a document set and wants to assess whether that corpus is ready for knowledge grounding. Use this before scoring chunkability, freshness signals, conflicts, or whether content belongs in knowledge versus an action or workflow. Do not use for live SharePoint or Dataverse inspection, general agent design, publishing checklists, analytics troubleshooting, or unrelated Power Platform work.",
+  "sha256": "0b2dcabe7172b12cd9589eb20e3fdf221152c24239fe2cb465d6100bb7dddd6e",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/microsoft/cat-agent-skills/7cbf35929c12/submissions/copilot-studio-knowledge-readiness/skill.md",
+  "resource_files": [
+    {
+      "source_path": "submissions/copilot-studio-knowledge-readiness/assets/cleanup-backlog-template.csv",
+      "sha256": "6c59ada51eb70d9a34cb907755d2d8e4c8db473d264a97034f8e3a0f191dcd69",
+      "source_git_blob_sha": "f43e37945ca382866436cfaf5f7ce374f20fe38d",
+      "source_git_mode": "100644",
+      "bytes": 943
+    },
+    {
+      "source_path": "submissions/copilot-studio-knowledge-readiness/assets/readiness-report-template.md",
+      "sha256": "3f5c0bbd520e3e547a072377ee59f4d5acf2a8b2a4770ecfbf261a1f692fb47b",
+      "source_git_blob_sha": "421ea41e387e2212ef57c15ac2f8772968f84fc2",
+      "source_git_mode": "100644",
+      "bytes": 2063
+    },
+    {
+      "source_path": "submissions/copilot-studio-knowledge-readiness/assets/test-prompts-template.md",
+      "sha256": "639a25d2e81ef0304da39b4bb0555e15213555c6b596053cd36bfb86e7ad362d",
+      "source_git_blob_sha": "3cc28693aff9b8730254bf533e58705bb4cb227d",
+      "source_git_mode": "100644",
+      "bytes": 1462
+    },
+    {
+      "source_path": "submissions/copilot-studio-knowledge-readiness/metadata.json",
+      "sha256": "e7ea921dec6e64d43865fe723c0fd816c162ebcf4a0e73e318c7cb6d7caf7087",
+      "source_git_blob_sha": "aba56634076028bd7b5a7ff391788f715c0de342",
+      "source_git_mode": "100644",
+      "bytes": 693
+    },
+    {
+      "source_path": "submissions/copilot-studio-knowledge-readiness/references/chunking-guidance.md",
+      "sha256": "388a3659e44376e36675470d73166bf928358593317f3381d167c14539480021",
+      "source_git_blob_sha": "a20fa2b15ee0fc0078109a28f024233d57548e66",
+      "source_git_mode": "100644",
+      "bytes": 1774
+    },
+    {
+      "source_path": "submissions/copilot-studio-knowledge-readiness/references/knowledge-vs-action-decision-tree.md",
+      "sha256": "e7faa21b0d90e2f02b5524d3119125dd8d7600e1a7cb8328b9a15f5a86fe4eed",
+      "source_git_blob_sha": "3134a2ed5207aba92b791e24c7eefded4fe419ec",
+      "source_git_mode": "100644",
+      "bytes": 2365
+    },
+    {
+      "source_path": "submissions/copilot-studio-knowledge-readiness/references/metadata-schema.md",
+      "sha256": "3c1d1842697904d9692f6758cd2303aa1723637c3daf8011455075d6d2aa0a19",
+      "source_git_blob_sha": "87e6720fb5838ae2716fe329a3e676a6917eabcc",
+      "source_git_mode": "100644",
+      "bytes": 1822
+    },
+    {
+      "source_path": "submissions/copilot-studio-knowledge-readiness/references/readiness-rubric.md",
+      "sha256": "8c8e85a8ebf318b778f12bd2e04fc1e819cc24b31f6fa56a0a1361ba41e5462f",
+      "source_git_blob_sha": "d1f7e1484df87e94dd6dc12db87e00c4b847bf60",
+      "source_git_mode": "100644",
+      "bytes": 3809
+    },
+    {
+      "source_path": "submissions/copilot-studio-knowledge-readiness/scripts/analyze-exported-docs.py",
+      "sha256": "8ecfcde403c83906bdf72bfe70f804561159ef9e22e7c13adcad8ad5cccb74b4",
+      "source_git_blob_sha": "b297a043923dd4e80dade3583e8ec46df8178cc5",
+      "source_git_mode": "100644",
+      "bytes": 2458
+    },
+    {
+      "source_path": "submissions/copilot-studio-knowledge-readiness/scripts/detect-conflicts.py",
+      "sha256": "013474937e7c838623f1edc1283779246f4b425eb479e8be55dbeece35315108",
+      "source_git_blob_sha": "e1b7a5d890fac49c4628abb8a52d76dc84390ff5",
+      "source_git_mode": "100644",
+      "bytes": 2428
+    }
+  ]
+}

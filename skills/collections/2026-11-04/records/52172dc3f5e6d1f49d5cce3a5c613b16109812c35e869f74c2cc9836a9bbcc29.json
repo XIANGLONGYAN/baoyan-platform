@@ -1,0 +1,110 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/harness-memory/skills/stateless/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/harness-memory/skills/stateless/SKILL.md",
+  "source_path": "plugins/harness-memory/skills/stateless/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:17:01.420790+00:00",
+  "source_git_blob_sha": "3bd2865d9467de2b48879d4635d619d044bb8a27",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "stateless",
+  "description": "Inspect and turn off Claude Code's auto memory, the notes Claude writes itself per repo under ~/.claude/projects/PROJECT/memory/. Use when: 'make Claude stateless', 'stop Claude remembering', 'disable auto memory', 'turn off auto-memory', 'purge/clear/delete auto memory', 'wipe what Claude saved about this repo', 'does Claude have saved memories'. Actions: status (default, memory + settings across all scopes), disable (autoMemoryEnabled:false + CLAUDE_CODE_DISABLE_AUTO_MEMORY), purge (destructive delete, confirm-gated). Auto-memory only, not CLAUDE.md/rules (use /harness-memory:audit) and not transcripts/history.",
+  "sha256": "27369728a8eeb0d1f38a76d850b1c32b815a491737198bdbc3cb22a59b073c0d",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/harness-memory/skills/stateless/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/context/desktop.md",
+      "sha256": "382391eff4547bdbcd25b4ba1c21d64edbdd527191bdeeafa270c40890eb6976",
+      "source_git_blob_sha": "65a6e140c9f474e422f4fbdbbc8e9d1f117a5cfb",
+      "source_git_mode": "100644",
+      "bytes": 2323
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/context/disable.md",
+      "sha256": "e9bdc269d73e47194012bd8cff26620443771dd5af34e4bef0976a32c029319d",
+      "source_git_blob_sha": "358c5c5566d1e1806deba9e7c833fe8ef1ac0b02",
+      "source_git_mode": "100644",
+      "bytes": 5930
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/context/purge.md",
+      "sha256": "60037d252ed59dc0b42023574e1db2676291c4a7fdf9d9f06abbf2fab6737556",
+      "source_git_blob_sha": "c751ff88b8f4493b3c9484637ff69104ad0ed760",
+      "source_git_mode": "100644",
+      "bytes": 9822
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/context/status.md",
+      "sha256": "130021405c6a2011eb5f8ac6c8c3298bd9723397eeabd5d832d7b3041066c911",
+      "source_git_blob_sha": "cdffdd9ce859389198b9e82e1cf5c4f7ca876977",
+      "source_git_mode": "100644",
+      "bytes": 4878
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/evals/evals.json",
+      "sha256": "cd8a1908fe7b1801543392553c7d359a7ec4b9d159d47227308ffe6fa5a8eb38",
+      "source_git_blob_sha": "3890fe0ad95ae130c211c9e3afb26484cb906e51",
+      "source_git_mode": "100644",
+      "bytes": 5159
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/reference/native-memory.md",
+      "sha256": "d3d960d646b9844ad457e8e7455032a10b903dc24df70a0fde4a497a164198ec",
+      "source_git_blob_sha": "e3df59cf865cd744388675f4221cf5af9cab73fe",
+      "source_git_mode": "100644",
+      "bytes": 1391
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/reference/official-guidance.md",
+      "sha256": "cb79c4eda751792331cb6e4dd6d798cd63104c9261608bd1bf74404fd3c52393",
+      "source_git_blob_sha": "ad2faf53969ce1faf59897b4275fa62ca2cdec96",
+      "source_git_mode": "100644",
+      "bytes": 12958
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/scripts/enumerate-all-projects.sh",
+      "sha256": "d0c4c7efb4f69815d87a80c02398bb0c7dff6e94f729d8d3747cdc0a2e791ada",
+      "source_git_blob_sha": "527d81fec52f777d06a17edf8c9e2cc6334da70d",
+      "source_git_mode": "100755",
+      "bytes": 1957
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/scripts/enumerate-all-projects.test.sh",
+      "sha256": "ea284d4fcdfcd3c709b678a7748bbb75dd45a87d1cf252454b3bda2284754064",
+      "source_git_blob_sha": "c7b124212577d10ab8e78cedea5809e2f51afc0e",
+      "source_git_mode": "100755",
+      "bytes": 3071
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/scripts/scope-report.sh",
+      "sha256": "3a887176b7f9b7c0c0f4fc73ad7f3d397b40ab7c05cca6db1fe42a264ce1bf17",
+      "source_git_blob_sha": "8cc5e8f97ac33a8c87fe4e36ffde585fe7940313",
+      "source_git_mode": "100755",
+      "bytes": 4043
+    },
+    {
+      "source_path": "plugins/harness-memory/skills/stateless/scripts/scope-report.test.sh",
+      "sha256": "d884134bccdd9c67d1556e0250753c39eeaf892fb0202277986af9981e30914d",
+      "source_git_blob_sha": "ca438a22088e71c4889dd6a2b9f7b58fbd8d8748",
+      "source_git_mode": "100755",
+      "bytes": 5768
+    }
+  ]
+}

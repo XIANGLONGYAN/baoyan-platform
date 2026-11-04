@@ -1,0 +1,122 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/geniml/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/geniml/SKILL.md",
+  "source_path": "skills/geniml/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:29:17.081643+00:00",
+  "source_git_blob_sha": "ddfa31aaa72764cf6cc3c5dec62f927ef974bcbf",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "geniml",
+  "description": "Supports audited local Geniml genomic-interval workflows: validate BED and universe contracts, plan Region2Vec or scEmbed runs, inspect model/tokenizer compatibility, and assess consensus universes.",
+  "sha256": "7fb9ad57657b2fda7dbc3f234af5dab47915953c6678fbc066c9086c83eadd21",
+  "candidate_categories": [],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/geniml/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/geniml/references/bedspace.md",
+      "sha256": "eced6b5290722e3d7505f5e35bba9be0606b1ad6458977cb736c2c6a46f952e9",
+      "source_git_blob_sha": "a712360fe0da6540eb52de02565daa7afe3b7c2d",
+      "source_git_mode": "100644",
+      "bytes": 10271
+    },
+    {
+      "source_path": "skills/geniml/references/consensus_peaks.md",
+      "sha256": "ec5ef91b2ebc3b46319494ed32e044c684b8eee909e0219850d01c2d8f09611d",
+      "source_git_blob_sha": "87e2cd711744fa0aa8b03095702965b325384223",
+      "source_git_mode": "100644",
+      "bytes": 11293
+    },
+    {
+      "source_path": "skills/geniml/references/region2vec.md",
+      "sha256": "a66e1cc632d9e224d7f6d153965241ce2dd83a73481f9c721e5cc07b992dfe67",
+      "source_git_blob_sha": "57422be6f39e26612e44af99d43518747f390cf3",
+      "source_git_mode": "100644",
+      "bytes": 11759
+    },
+    {
+      "source_path": "skills/geniml/references/scembed.md",
+      "sha256": "f6c2204dfbb94a4cc99483194c206aa9cac2d5a51a767702ac1d91f53748f1e1",
+      "source_git_blob_sha": "fec619ef4ad2aad5202092814a021bddcd1e07f1",
+      "source_git_mode": "100644",
+      "bytes": 13394
+    },
+    {
+      "source_path": "skills/geniml/references/utilities.md",
+      "sha256": "8c5a72718ee0365fe591fdc06fa00902e78e8bba61efdcc6116e4a65bd801b96",
+      "source_git_blob_sha": "6913d0887d1bbb9ecc9f8dc0aa06dcb4dd5dfc96",
+      "source_git_mode": "100644",
+      "bytes": 18636
+    },
+    {
+      "source_path": "skills/geniml/scripts/__init__.py",
+      "sha256": "7bf3af913d4e1ac2707799e67f39fcc384945ffdeb8c8eca6aad7282179a2fc9",
+      "source_git_blob_sha": "f88ca89da3c7916521bec6d44c3c15ee6d177419",
+      "source_git_mode": "100644",
+      "bytes": 58
+    },
+    {
+      "source_path": "skills/geniml/scripts/_common.py",
+      "sha256": "5a804555830b5150e61e3b49fa3f27f35a219eb325c63495d90ee1bfdfdc5716",
+      "source_git_blob_sha": "456e68f32472c69e358be4c98a335c86ff3a42ea",
+      "source_git_mode": "100644",
+      "bytes": 13707
+    },
+    {
+      "source_path": "skills/geniml/scripts/bed_validator.py",
+      "sha256": "cc5769dcab0faa3958d0cacd8feb5ec4f413591f58df4d3dc5c3ee6b9ff7f2b4",
+      "source_git_blob_sha": "604e22ec9dc879255ff1fedac5764a04a6468abb",
+      "source_git_mode": "100644",
+      "bytes": 11186
+    },
+    {
+      "source_path": "skills/geniml/scripts/consensus_plan.py",
+      "sha256": "c39bda5fed2a977d0b79aac1daed5489bea2756b028add861d3055c28f80eef8",
+      "source_git_blob_sha": "1d6e27767e505c76bc111e98fdff112b1348f06a",
+      "source_git_mode": "100644",
+      "bytes": 14245
+    },
+    {
+      "source_path": "skills/geniml/scripts/corpus_auditor.py",
+      "sha256": "c21b1c6031f077acbac5a65c36e4b1ae443b9683b7fd65517a7ea22b4ba83e55",
+      "source_git_blob_sha": "0a1255351676a8ff96ac755c3011c1028c63c3a9",
+      "source_git_mode": "100644",
+      "bytes": 10637
+    },
+    {
+      "source_path": "skills/geniml/scripts/embedding_plan.py",
+      "sha256": "98c8049438242d21ce642bd8525e4f615b85553e1afc430d52f5947f6f19489e",
+      "source_git_blob_sha": "a959a506ec2d3aa5a427c77a27e85795f6da17d6",
+      "source_git_mode": "100644",
+      "bytes": 17293
+    },
+    {
+      "source_path": "skills/geniml/scripts/model_artifact_inspector.py",
+      "sha256": "960c58660e13baa0bb902270a2f2c1f744278d6e40eef627c46b2232c26a7a32",
+      "source_git_blob_sha": "987c2a8d001d35d15adf4f6a3a6541a7e3e24279",
+      "source_git_mode": "100644",
+      "bytes": 12762
+    },
+    {
+      "source_path": "skills/geniml/scripts/tokenizer_compatibility.py",
+      "sha256": "5ec2298f12d9008c8aeadc069e195e6b9673807c8ccffec5f3da719799ac5298",
+      "source_git_blob_sha": "fc92e2575cc7f731ee9ada0609437b984aa6afb5",
+      "source_git_mode": "100644",
+      "bytes": 10984
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "microsoft/cat-agent-skills@7cbf35929c12d6b2170f2c55751f2388054dfc84:submissions/regulation-monitor/SKILL.md",
+  "repository": "microsoft/cat-agent-skills",
+  "source_url": "https://github.com/microsoft/cat-agent-skills/blob/7cbf35929c12d6b2170f2c55751f2388054dfc84/submissions/regulation-monitor/SKILL.md",
+  "source_path": "submissions/regulation-monitor/SKILL.md",
+  "source_commit": "7cbf35929c12d6b2170f2c55751f2388054dfc84",
+  "retrieved_at": "2026-11-04T14:26:31.738995+00:00",
+  "source_git_blob_sha": "2b622ae4743051afa7cc721ccf26c600c366be3a",
+  "source_git_mode": "100644",
+  "stars_at_collection": 97,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "regulation-monitor",
+  "description": "Use when the user asks to set up, run, or check a scheduled regulation, law, or regulatory-guidance monitor or tracker — triggers include \"set up a regulation tracker for X\", \"monitor [regulation] for me\", \"run my regulation monitor\", \"what changed on [regulation] this week\", or an unattended scheduler invoking a saved profile. On first invocation walk interactive setup (topics, jurisdictions, cadence, delivery), auto-discover the top authoritative sources per topic, and STOP for user confirmation before any monitoring. On subsequent runs visit only the locked source list plus user seeds, classify items, flag team-relevant ones via a WorkIQ-derived keyword match, and render a self-contained HTML dashboard with client-side sortable columns. Do NOT use for one-off legal research, reading a single document, computing compliance liability or filing position, or non-regulatory news monitoring.",
+  "sha256": "8f065799eb519f245d5236c981c85799e1b4bf033d762f549327e55fc478cd87",
+  "candidate_categories": [
+    "information",
+    "profile",
+    "research",
+    "planning"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/microsoft/cat-agent-skills/7cbf35929c12/submissions/regulation-monitor/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "submissions/regulation-monitor/README.md",
+      "sha256": "7420bd877f4bc5505c06283bc82ec7063d57a765c6cf9426a3f6d3049c71fc1f",
+      "source_git_blob_sha": "f4049cd1a533aebeec5bebe9bb74d18530c818c9",
+      "source_git_mode": "100644",
+      "bytes": 5566
+    },
+    {
+      "source_path": "submissions/regulation-monitor/metadata.json",
+      "sha256": "253a2655c6ef21193a3e02e69891362f9e6ad3309f17a7e1a8504a208b58097a",
+      "source_git_blob_sha": "3724c15c5f5e6111925fae872a782e1790512695",
+      "source_git_mode": "100644",
+      "bytes": 807
+    },
+    {
+      "source_path": "submissions/regulation-monitor/references/sources-and-taxonomy.md",
+      "sha256": "38677af7aef021571bde8ee63495d27737fcbf499e56cede1a18830a69327ba6",
+      "source_git_blob_sha": "f9af093610bc831f5446f4e32b3ad16b6c9b24d1",
+      "source_git_mode": "100644",
+      "bytes": 4797
+    },
+    {
+      "source_path": "submissions/regulation-monitor/scripts/build_dashboard.py",
+      "sha256": "21ff2016aa33f42b193ce1324038b1c7c1d6273ed664874bb6ebd1612bf350e8",
+      "source_git_blob_sha": "dd911ba0c44cca7218ec33a811bf7aa9c9564096",
+      "source_git_mode": "100644",
+      "bytes": 18501
+    }
+  ]
+}

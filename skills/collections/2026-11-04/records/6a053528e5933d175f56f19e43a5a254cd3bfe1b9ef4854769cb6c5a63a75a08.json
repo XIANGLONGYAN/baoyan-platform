@@ -1,0 +1,131 @@
+{
+  "id": "K-Dense-AI/scientific-agent-skills@a25cf9ec00e2745d03f8704acf6f6919694ccd9a:skills/imaging-data-commons/SKILL.md",
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a25cf9ec00e2745d03f8704acf6f6919694ccd9a/skills/imaging-data-commons/SKILL.md",
+  "source_path": "skills/imaging-data-commons/SKILL.md",
+  "source_commit": "a25cf9ec00e2745d03f8704acf6f6919694ccd9a",
+  "retrieved_at": "2026-11-04T14:33:46.028751+00:00",
+  "source_git_blob_sha": "9eefc0f2c3bc5beeb0063fd8ddf612b0876d28b6",
+  "source_git_mode": "100644",
+  "stars_at_collection": 56070,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "imaging-data-commons",
+  "description": "Queries and downloads public cancer imaging data from NCI Imaging Data Commons. Supports IDC collection discovery, DICOM access, radiology (CT, MR, PET) and pathology AI datasets, metadata SQL, visualization, licensing, and citations. Uses public metadata and download routes without authentication; optional BigQuery and Google Healthcare routes require Google credentials.",
+  "sha256": "8dd250a80dc6959fcebc9cbae8049b25a83be31647c597f17a9e674c4f2e3685",
+  "candidate_categories": [
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE.md",
+  "declared_skill_license": "This skill is provided under the MIT License. IDC data itself has individual licensing (mostly CC-BY, some CC-NC) that must be respected when using the data.",
+  "path": "skills/collections/2026-11-04/sources/K-Dense-AI/scientific-agent-skills/a25cf9ec00e2/skills/imaging-data-commons/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/imaging-data-commons/references/bigquery_guide.md",
+      "sha256": "4c3edbdbab3adcc75e7415699ea0ee0ff0430224c0623975d0a94ff1e14024b3",
+      "source_git_blob_sha": "a0c9b1fcade59ba675e7a548a7d27edc59680404",
+      "source_git_mode": "100644",
+      "bytes": 36297
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/cli_guide.md",
+      "sha256": "8f5ddfa8112674a745427c07d51fb622d29907406cf6ee560d5b447e701e3653",
+      "source_git_blob_sha": "b7d6ac6ddcf12384aada04716f4d86366f2b285f",
+      "source_git_mode": "100644",
+      "bytes": 9536
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/clinical_data_guide.md",
+      "sha256": "461b4d9eabe7e8661717853ae68b7638fefa4a1aa5bf9d7d08b88e18201a35e0",
+      "source_git_blob_sha": "c3949c785cb9bf1c06d40e98ef4b77b4bfdd16c1",
+      "source_git_mode": "100644",
+      "bytes": 12409
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/cloud_storage_guide.md",
+      "sha256": "823632061e993f09fb2a354be52143d688aad8e30f469d9f5e9a866b2a4a7ad2",
+      "source_git_blob_sha": "4bf82aca5389c193214a8c17c5846b3c2b9f08f1",
+      "source_git_mode": "100644",
+      "bytes": 14585
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/dicomweb_guide.md",
+      "sha256": "153dd626fafca6477a9d78c24c431b4aec4c8bbc5143c0fce802bcc281b12b10",
+      "source_git_blob_sha": "2000b19b907300d7a1996878058d9678bc0d5290",
+      "source_git_mode": "100644",
+      "bytes": 16504
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/digital_pathology_guide.md",
+      "sha256": "8e4479fe6adca9487f08b180ffd619ffcf89255dd15dadfecd05ba69c33cc19b",
+      "source_git_blob_sha": "31737d0ba3323df284e61a3bc188852ef0f5dda9",
+      "source_git_mode": "100644",
+      "bytes": 15665
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/index_tables_guide.md",
+      "sha256": "96f5584feec8e4eb281c4b6683124c1a09b7fa4edb9e80561f2b6a3d0dd95243",
+      "source_git_blob_sha": "3da6d6e9003d97c7fba046af3079d9e8a7a60b7a",
+      "source_git_mode": "100644",
+      "bytes": 12382
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/licensing_and_citation.md",
+      "sha256": "fb3c03ded7186b85a1bc5316f5926db7fe9fcd850c822f707ff86dc65d474fe8",
+      "source_git_blob_sha": "6db84c08c4a38ee1df849d66ebc057a988563fe8",
+      "source_git_mode": "100644",
+      "bytes": 10267
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/mcp_guide.md",
+      "sha256": "073986e7c37bbc8f5ba8799371db52a0b8224f5f9c02a58080649a960afc8314",
+      "source_git_blob_sha": "91667952052fc004c08585570f36d2445098f7e4",
+      "source_git_mode": "100644",
+      "bytes": 9634
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/parquet_access_guide.md",
+      "sha256": "e696dc3cc8563309b167a2525c414bb62b0f90b7e370fc8bac8d31e285fd6b8d",
+      "source_git_blob_sha": "c10edf76d50b46d9ec9a4a3448a1ba44de8095f4",
+      "source_git_mode": "100644",
+      "bytes": 10027
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/rest_api_guide.md",
+      "sha256": "bb504309ba04bc884ff5c7efd030e7c4304663d98504c3e491b21695c9a25f25",
+      "source_git_blob_sha": "fdd5dea20832e7efa5e2c433e602f74ebd432cdc",
+      "source_git_mode": "100644",
+      "bytes": 34128
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/sql_patterns.md",
+      "sha256": "badd93398f8372f0bda26039f7c8cf419bf27e7abc2ea6e4ff7ee6f2151540b5",
+      "source_git_blob_sha": "a3a9a9ba34d84892ae771a47310d5c935c48429f",
+      "source_git_mode": "100644",
+      "bytes": 17297
+    },
+    {
+      "source_path": "skills/imaging-data-commons/references/use_cases.md",
+      "sha256": "57099725731469ef458f06658f1426555a9a70e933f1e73965169764e517e60d",
+      "source_git_blob_sha": "b8da4224655bc9cf64ac02e72c1ad58f22157609",
+      "source_git_mode": "100644",
+      "bytes": 8724
+    },
+    {
+      "source_path": "skills/imaging-data-commons/scripts/check_version.py",
+      "sha256": "3bf30b9b9d70508f5b41029e8b4fb71b5b1539f8350e587e8318e0939ea3c1a7",
+      "source_git_blob_sha": "23b0b06a66abdeeebd5356adc38f2de21823a1e8",
+      "source_git_mode": "100644",
+      "bytes": 5680
+    }
+  ]
+}

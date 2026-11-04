@@ -1,0 +1,105 @@
+{
+  "id": "melodic-software/claude-code-plugins@ce54283db4ca18e3882a6eee1c8b01f7e6b72565:plugins/discovery/skills/research/SKILL.md",
+  "repository": "melodic-software/claude-code-plugins",
+  "source_url": "https://github.com/melodic-software/claude-code-plugins/blob/ce54283db4ca18e3882a6eee1c8b01f7e6b72565/plugins/discovery/skills/research/SKILL.md",
+  "source_path": "plugins/discovery/skills/research/SKILL.md",
+  "source_commit": "ce54283db4ca18e3882a6eee1c8b01f7e6b72565",
+  "retrieved_at": "2026-11-04T14:15:03.773944+00:00",
+  "source_git_blob_sha": "69436b3bf65339fea5e3e2931701bc472a64a81e",
+  "source_git_mode": "100644",
+  "stars_at_collection": 28,
+  "discovery_origins": [
+    "web-search-initial-primary-or-linked-source"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "research",
+  "description": "Multi-source external research with source tiers, recency checks, and a coverage ledger. Use when: 'research this', 'verify a technical claim', 'evaluate libraries or approaches', 'compare X vs Y', 'is this still current', 'find the authoritative source', 'what do the official docs say', 'deep research', 'research these N topics', 'migration research', 'exhaustive research on X'. Also a local folder outside any repository, or machine state. breadth=low narrows; deep or multi-topic asks take the deep tier.",
+  "sha256": "6fcd2b20a7a0038ff491e10ff6d4d118eb3b3a845bfebdfc38e9c4f768063844",
+  "candidate_categories": [
+    "information",
+    "research",
+    "decision"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/melodic-software/claude-code-plugins/ce54283db4ca/plugins/discovery/skills/research/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "plugins/discovery/skills/research/context/artifact-shape.md",
+      "sha256": "e0d4debc9f00f8a7b987365797358f27a7aab9ed7b5e11108ede36bede94b145",
+      "source_git_blob_sha": "90da15d6895c4289ed0da1dccc717e783c2129e0",
+      "source_git_mode": "100644",
+      "bytes": 30015
+    },
+    {
+      "source_path": "plugins/discovery/skills/research/context/deep-tier.md",
+      "sha256": "15ce006c85c3f0e970a8d0fa9af5b9d4ccc3644b21acd554df9b62674c068872",
+      "source_git_blob_sha": "614bf21d289c0ca9c4bd7d06f573c42aedd74ec3",
+      "source_git_mode": "100644",
+      "bytes": 15914
+    },
+    {
+      "source_path": "plugins/discovery/skills/research/context/discipline.md",
+      "sha256": "de82c9d2bac6f8ec5dd58545fd1a2242a6b41f264acba645eebc21cab1616523",
+      "source_git_blob_sha": "4a3a179f1ea4e653e682bcc3179d6f253b6255be",
+      "source_git_mode": "100644",
+      "bytes": 53312
+    },
+    {
+      "source_path": "plugins/discovery/skills/research/context/dispatch.md",
+      "sha256": "e7ee1e5617a0c43143d9100b66229dc19ca24a1d9ebf78965379895429e169d8",
+      "source_git_blob_sha": "2ab00bbe512d944f3b0e774727bd5f81c813aeab",
+      "source_git_mode": "100644",
+      "bytes": 37659
+    },
+    {
+      "source_path": "plugins/discovery/skills/research/context/gotchas.md",
+      "sha256": "ed6c8babb235469aa0f713cc159ab5e1a9f1bd422136cf29dc72f66300089cdc",
+      "source_git_blob_sha": "f3c029c08a049f78efd10860e3b453639f5291df",
+      "source_git_mode": "100644",
+      "bytes": 6137
+    },
+    {
+      "source_path": "plugins/discovery/skills/research/context/phases.md",
+      "sha256": "6eb63d2c58f934e07c56a90a583ad0df22f13fd2965fa40efce24f4a07c846ee",
+      "source_git_blob_sha": "22111396afa0cff13168f846b720b6dd1ae34c7c",
+      "source_git_mode": "100644",
+      "bytes": 8232
+    },
+    {
+      "source_path": "plugins/discovery/skills/research/context/source-categories.md",
+      "sha256": "b06b32769a019a758d1e5f476e80ca13321c276234377de6ba1a325a9adadef7",
+      "source_git_blob_sha": "7508f6b7776062527d34e8e1529b3d1fbf0fd34c",
+      "source_git_mode": "100644",
+      "bytes": 3573
+    },
+    {
+      "source_path": "plugins/discovery/skills/research/evals/evals.json",
+      "sha256": "1cf70d2ccc6c3d536b388826e06759814ef0ec17151d9112e037a3b34143e6b6",
+      "source_git_blob_sha": "1d1e091babf8eb2ceb932614b9d9e8be1610b20f",
+      "source_git_mode": "100644",
+      "bytes": 100827
+    },
+    {
+      "source_path": "plugins/discovery/skills/research/reference/native-deep-research.md",
+      "sha256": "1b6675273c364690cbba86cac8d962b319d7b2f108e92fa72c1aaed75db1111f",
+      "source_git_blob_sha": "1332d1ef50e9c755d9b71f4c7d8ebab868f64dca",
+      "source_git_mode": "100644",
+      "bytes": 3148
+    },
+    {
+      "source_path": "plugins/discovery/skills/research/reference/practitioner-test.md",
+      "sha256": "841d119be95b63ca32883619cc7b3f06ad753ef439f5c3901e3f3e82d29fd635",
+      "source_git_blob_sha": "26cd7cae39ef95759319255be68ccd37a8d37909",
+      "source_git_mode": "100644",
+      "bytes": 2079
+    }
+  ]
+}

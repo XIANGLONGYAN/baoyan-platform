@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{profile.name}} — Resume</title>
+  <style>
+    /* ── A4 page definition ── */
+    @page { size: A4; margin: 0; }
+
+    :root {
+      --primary: {{colors.primary}};
+      --accent: {{colors.accent}};
+      --background: {{colors.background}};
+      --text: #1f2937;
+      --muted: #5b6472;
+      --line: #d7dde5;
+
+      /* Font sizes — classic template uses one size set (formal, readable) */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+                   system-ui, -apple-system, sans-serif;
+      font-size: {{fontBody}};
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 3mm;
+    }
+
+    /* ── A4 Card ── */
+    main {
+      width: 204mm;
+      min-height: 291mm;
+      background: #fff;
+      padding: 40px 48px;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ── Header: photo | name+headline | contact ── */
+    header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .photo-box {
+      width: 80px; height: 100px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: #f0f2f5;
+    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-box.empty { display: none; }
+
+    h1 {
+      color: var(--primary);
+      font-size: {{fontH1}};
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .headline {
+      color: var(--muted);
+      font-size: {{fontHeadline}};
+      margin-top: 4px;
+    }
+    .contact {
+      color: var(--muted);
+      font-size: {{fontLeftBody}};
+      text-align: right;
+      line-height: 1.7;
+    }
+
+    /* ── Sections ── */
+    section { margin: 20px 0; }
+    h2 {
+      color: var(--primary);
+      font-size: {{fontH3}};
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+
+    .item { margin-bottom: 14px; }
+    .item:last-child { margin-bottom: 0; }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .item-header h3 {
+      font-size: calc({{fontH3}} - 1px);
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .item-header .date {
+      font-size: calc({{fontLi}} - 2px);
+      font-style: italic;
+      color: #999;
+      white-space: nowrap;
+    }
+    .item .sub {
+      font-size: calc({{fontLi}} - 1px);
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    /* ── Disc bullets via ::before ── */
+    ul { list-style: none; padding: 0; margin: 6px 0 0 0; }
+    ul li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 4px;
+      font-size: {{fontLi}};
+      color: #444;
+      line-height: 1.5;
+    }
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    ul li:last-child { margin-bottom: 0; }
+
+    /* ── Skill tags ── */
+    .skill-tags {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      margin-bottom: 8px;
+    }
+    .skill-tags span {
+      font-size: calc({{fontLi}} - 2px);
+      padding: 2px 8px;
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      main { border: none; box-shadow: none; padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body class="density-{{contentDensity}}">
+  <main>
+    <header>
+      <div class="photo-box{{^profile.photo}} empty{{/profile.photo}}">
+        {{#profile.photo}}<img src="{{profile.photo}}" alt="Photo">{{/profile.photo}}
+      </div>
+      <div>
+        <h1>{{profile.name}}</h1>
+        {{#profile.headline}}<div class="headline">{{profile.headline}}</div>{{/profile.headline}}
+      </div>
+      <div class="contact">{{{contact_line}}}</div>
+    </header>
+
+    {{#education_summary}}
+    <section>
+      <h2>{{labels.education}}</h2>
+      <div class="edu-line">{{{education_summary}}}</div>
+    </section>
+    {{/education_summary}}
+
+    {{#skills_tags}}
+    <section>
+      <h2>{{labels.skills}}</h2>
+      <div class="skill-tags">{{{skills_tags}}}</div>
+    </section>
+    {{/skills_tags}}
+
+    {{#languages_certs}}
+    <section>
+      <h2>{{labels.languages_certs}}</h2>
+      <div>{{{languages_certs}}}</div>
+    </section>
+    {{/languages_certs}}
+
+    {{{sections}}}
+  </main>
+</body>
+</html>

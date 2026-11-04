@@ -1,0 +1,62 @@
+{
+  "id": "DeconBear/skills@b0d18c46e2ca276638d8ecef41be5421f4018c46:ocr-parser/SKILL.md",
+  "repository": "DeconBear/skills",
+  "source_url": "https://github.com/DeconBear/skills/blob/b0d18c46e2ca276638d8ecef41be5421f4018c46/ocr-parser/SKILL.md",
+  "source_path": "ocr-parser/SKILL.md",
+  "source_commit": "b0d18c46e2ca276638d8ecef41be5421f4018c46",
+  "retrieved_at": "2026-11-04T14:24:15.578078+00:00",
+  "source_git_blob_sha": "a0768f72b88494c8a682def2c74ca333707b5a3e",
+  "source_git_mode": "100644",
+  "stars_at_collection": 1,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "ocr-parser",
+  "description": "This skill should be used when the user wants to perform OCR (extract text from images or PDFs) and wants the agent to invoke a provider-agnostic OCR tool. Supports Alibaba DashScope Qwen (default model qwen3.5-ocr; PDF via Response API, images via chat), Volcano Engine Ark Doubao vision OCR, and Unisound U1 OCR — via scripts/ocr_parser.py and scripts/qwen_pdf_package.py. Use when the user says \"OCR this image\", \"把 PDF 转成文字 / Markdown\", \"识别图片中的文字\", \"extract text from this PDF\", or explicitly invokes one of the supported providers.",
+  "sha256": "11ef16a5445a2f6c600eb4ab626acccce612bbe714c10d4e3175d4a0ca070af0",
+  "candidate_categories": [
+    "profile",
+    "documents"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "",
+  "path": "skills/collections/2026-11-04/sources/DeconBear/skills/b0d18c46e2ca/ocr-parser/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "ocr-parser/.env.example",
+      "sha256": "dfbea30641c7341d40246dad6105d036ab1d03ecdebeac29f4a87da2d98bc76c",
+      "source_git_blob_sha": "aab72b1c3e31d46da62eaf6c0afd13060283af1e",
+      "source_git_mode": "100644",
+      "bytes": 1475
+    },
+    {
+      "source_path": "ocr-parser/references/providers.md",
+      "sha256": "d0753d4f268f94a764aa21dc10e413d4d931e5779a92b6f987d29c4b86d251a2",
+      "source_git_blob_sha": "f5919d1dfcad8c71cc24ac395660f25eb5dd0b8d",
+      "source_git_mode": "100644",
+      "bytes": 2722
+    },
+    {
+      "source_path": "ocr-parser/scripts/ocr_parser.py",
+      "sha256": "18fc2926cf3e37e206a145ecf1fedcd3803499476aec7836aeefcc0c1f0dad6c",
+      "source_git_blob_sha": "e60793a6f81bf8415dde955c69d9b74a8e780d9c",
+      "source_git_mode": "100644",
+      "bytes": 21003
+    },
+    {
+      "source_path": "ocr-parser/scripts/qwen_pdf_package.py",
+      "sha256": "65b3ea2e9e0745ee632b0294016995aaed1e0aa2df1a4f591ee12a44ed979f46",
+      "source_git_blob_sha": "4063a1d7194310339cd1977b25dbe7d6dcfba916",
+      "source_git_mode": "100644",
+      "bytes": 14910
+    }
+  ]
+}

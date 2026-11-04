@@ -1,0 +1,58 @@
+{
+  "id": "AlterLab-IEU/AlterLab-Academic-Skills@6fa26160d28f14ba3daf22a8cb30b91ea3d46837:skills/research-tools/alterlab-citation-graph/SKILL.md",
+  "repository": "AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills/blob/6fa26160d28f14ba3daf22a8cb30b91ea3d46837/skills/research-tools/alterlab-citation-graph/SKILL.md",
+  "source_path": "skills/research-tools/alterlab-citation-graph/SKILL.md",
+  "source_commit": "6fa26160d28f14ba3daf22a8cb30b91ea3d46837",
+  "retrieved_at": "2026-11-04T14:18:42.775456+00:00",
+  "stars_at_collection": 84,
+  "discovery_origins": [
+    "skills.sh:initial:application_writing:research proposal",
+    "skills.sh:initial:mentor:graduate admission",
+    "skills.sh:initial:mentor:professor",
+    "skills.sh:initial:outreach:academic email",
+    "skills.sh:initial:planning:study plan",
+    "skills.sh:initial:profile:document extraction",
+    "skills.sh:initial:resume:academic cv"
+  ],
+  "automatic_execution": false,
+  "status": "collected",
+  "missing_resources": [],
+  "prior_attempts": [],
+  "name": "alterlab-citation-graph",
+  "description": "Free ResearchRabbit / Connected Papers analog — builds a citation and co-citation graph around one or more seed papers from open citation data (the OpenCitations index and Semantic Scholar, with titles from Crossref), with no API key, account or subscription. Walks both directions of the citation network (works the seed cites and works that cite the seed), ranks the discovered neighbourhood by co-citation strength and bibliographic coupling to surface the papers most central to a topic's literature, and exports the network as GraphML (Gephi / Cytoscape / yEd) and JSON. Use when mapping a literature landscape, finding seminal or highly co-cited papers from a seed DOI, snowballing a reference network, building a citation map / co-citation analysis, or visualizing how a research area's papers connect. Part of the AlterLab Academic Skills suite.",
+  "sha256": "9942b6183fb1d8e431302c2a2003880d243994c724dca66cadcaab5cb8d60e76",
+  "candidate_categories": [
+    "information",
+    "research"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/AlterLab-IEU/AlterLab-Academic-Skills/6fa26160d28f/skills/research-tools/alterlab-citation-graph/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "skills/research-tools/alterlab-citation-graph/evals/evals.json",
+      "sha256": "f494143343593e79a40b44a90b5f17a5eee4074f77f3a6b180c639906262cc5c"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-citation-graph/evals/fixtures/foundational_papers.txt",
+      "sha256": "d11adf0759cd903280aaa265bf656141c2ab3cec66e1f9b3f95683e015fdea9c"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-citation-graph/evals/fixtures/my_paper.txt",
+      "sha256": "b902a349f6d7fb8171d9d4683a8ee0dc98e7b504d82aeedc17dd02e6ba4c7936"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-citation-graph/evals/fixtures/seed_paper.txt",
+      "sha256": "b4b82cc4669f7011adf9cb598255ca949b3641b293a995fca5ac3b93784c0f9b"
+    },
+    {
+      "source_path": "skills/research-tools/alterlab-citation-graph/scripts/build_graph.py",
+      "sha256": "9ffab59d8da8efbfdd2a11c47f92f610ab50e91cb410ee1f5f8594da9d565be5"
+    }
+  ]
+}

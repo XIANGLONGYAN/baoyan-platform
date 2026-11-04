@@ -1,0 +1,73 @@
+{
+  "id": "microsoft/cat-agent-skills@7cbf35929c12d6b2170f2c55751f2388054dfc84:submissions/work-order-assist/skills/knowledge-retrieve/SKILL.md",
+  "repository": "microsoft/cat-agent-skills",
+  "source_url": "https://github.com/microsoft/cat-agent-skills/blob/7cbf35929c12d6b2170f2c55751f2388054dfc84/submissions/work-order-assist/skills/knowledge-retrieve/SKILL.md",
+  "source_path": "submissions/work-order-assist/skills/knowledge-retrieve/SKILL.md",
+  "source_commit": "7cbf35929c12d6b2170f2c55751f2388054dfc84",
+  "retrieved_at": "2026-11-04T14:27:45.102422+00:00",
+  "source_git_blob_sha": "67e47179dd4e8a7735c265a84ff6cb16778625e8",
+  "source_git_mode": "100644",
+  "stars_at_collection": 97,
+  "discovery_origins": [
+    "web-search-initial-documents-study-or-official-handbook-link"
+  ],
+  "automatic_execution": false,
+  "status": "partial",
+  "missing_resources": [
+    {
+      "path": "submissions/work-order-assist/skills/knowledge-retrieve/contracts/mfg.work-order-assist.v1.json",
+      "reason": "source_curl_exit_35"
+    }
+  ],
+  "prior_attempts": [],
+  "name": "knowledge-retrieve",
+  "description": "Retrieves the SOPs, OEM manuals, prior fixes and parts history relevant to a work order and attaches them to the mfg.work-order-assist.v1 contract. Use when the user says \"find the SOP and manual\", \"pull prior fixes for <asset>\", \"get the parts history\", \"what did we do last time\", or after wo-intake completes.",
+  "sha256": "e4c14e39ae2d57e7c0965db549705aab2e106ca67f1d6b780b28b23fa1d7b2b4",
+  "candidate_categories": [
+    "profile"
+  ],
+  "relevance_review": "preliminary_task_mapping",
+  "raw_source_readable": true,
+  "linked_skill_paths": [],
+  "license": "MIT",
+  "source_license_path": "submissions/work-order-assist/LICENSE",
+  "declared_skill_license": "MIT",
+  "path": "skills/collections/2026-11-04/sources/microsoft/cat-agent-skills/7cbf35929c12/submissions/work-order-assist/skills/knowledge-retrieve/SKILL.md",
+  "resource_files": [
+    {
+      "source_path": "submissions/work-order-assist/skills/knowledge-retrieve/assets/LICENSE.txt",
+      "sha256": "8e347405d87fe6a3c154ae81d41fbe8b0b891fda8a8016631beb20208fed1148",
+      "source_git_blob_sha": "f990e8d754db663c48edd0850ecba5d20e535fa0",
+      "source_git_mode": "100644",
+      "bytes": 1071
+    },
+    {
+      "source_path": "submissions/work-order-assist/skills/knowledge-retrieve/references/cmms-standards-excerpts.md",
+      "sha256": "b45a04d0254a8641951ca6c995c5faad44c586f2ce59f4e60b0120362d72cf18",
+      "source_git_blob_sha": "3b2fa26d38af3bc0134855d92ced26688cb655ba",
+      "source_git_mode": "100644",
+      "bytes": 2456
+    },
+    {
+      "source_path": "submissions/work-order-assist/skills/knowledge-retrieve/references/parts-readiness-rules.md",
+      "sha256": "dcc68782fff7f9957dedd66b93bdcdbaa0e14b0657fbc0bbf2c86e3299621f28",
+      "source_git_blob_sha": "5b9f7511b5bf43731581abc57ed4988a1bf0b409",
+      "source_git_mode": "100644",
+      "bytes": 3304
+    },
+    {
+      "source_path": "submissions/work-order-assist/skills/knowledge-retrieve/references/similar-work-rules.md",
+      "sha256": "e0b8edafff48e685f3afcf218f9af497d2757ec78eade8296b33a7b400397c3c",
+      "source_git_blob_sha": "6bdcac186740f8a53a1a7f044e77ade5dd065f6f",
+      "source_git_mode": "100644",
+      "bytes": 4276
+    },
+    {
+      "source_path": "submissions/work-order-assist/skills/knowledge-retrieve/references/sop-library.md",
+      "sha256": "50c4a546728bd33191c06e4bf7c6ad0b9429c353e3f9110ed4024c2563f0ba59",
+      "source_git_blob_sha": "2856f7d747b942cc6355d7c84cd159bc3414d300",
+      "source_git_mode": "100644",
+      "bytes": 2822
+    }
+  ]
+}
