@@ -51,3 +51,5 @@ GitHub头信息/树及下载缓存位于忽略的`var/research/2026-11-04/collec
 少量源仓库同时包含`Command-Reference.md`与`command-reference.md`等路径。本机文件系统不能原样共存这些名字，因此在case-variants中分别保存字节，并提供保留原始相对路径的ZIP补充包。逐条resource_files记录原路径、本地替代位置和ZIP成员名；通过ZIP读取或在大小写敏感文件系统恢复即可得到两个原始变体。源Skill正文没有改写，原有来源条目没有删除。
 
 已确认的4个Git LFS指针，其原仓库对象不存在；另一固定MIT来源提供了与指针SHA256及长度完全一致的附件，已在lfs-payloads中补存并记录跨来源证据。原指针不改，见LFS-CROSS-SOURCE-RESOLUTION.json。
+
+ADAPTATION-PROFILES.json与ADAPTATION-CANDIDATES.jsonl提供基于固定索引的学生操作候选映射和适配提示；它们是审查元数据，不是新写的Skill，不计入原文数量。名称/短描述的字面信号不证明真实功能或运行效果。

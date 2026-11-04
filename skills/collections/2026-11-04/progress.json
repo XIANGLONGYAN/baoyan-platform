@@ -89,11 +89,6 @@
       "session_id": 62605,
       "job": "1868 exact source/path supplements,12045 requested paths",
       "log": "var/research/2026-11-04/explicit-path-supplements-live.log"
-    },
-    {
-      "session_id": 14250,
-      "job": "explicit standard-license name recovery; preserve original license fields",
-      "log": "var/research/2026-11-04/explicit-license-name-recovery-live.log"
     }
   ],
   "finished_handles": [
@@ -101,9 +96,11 @@
     3072,
     5404,
     6127,
+    6637,
     7310,
     10271,
     14227,
+    14250,
     15525,
     16352,
     20831,
@@ -111,16 +108,20 @@
     22826,
     23283,
     23448,
+    26420,
     29874,
     33542,
+    34888,
     35786,
     38538,
     41316,
+    43184,
     48420,
     49303,
     52070,
     52584,
     54939,
+    55441,
     55471,
     55973,
     56417,
@@ -130,11 +131,13 @@
     62086,
     62128,
     65799,
+    66622,
     70732,
     71368,
     72144,
     75158,
     79005,
+    80730,
     83176,
     84649,
     87754,
@@ -156,8 +159,8 @@
     "Run second expansion and further expansions while new relevant source leads remain"
   ],
   "pending_artifact_operation": {
-    "kind": "expanded source checkpoint commit+push",
-    "state": "final frozen byte audit0issues, committing57631records/36383originals/137101source references"
+    "kind": "small follow-up metadata commit+push",
+    "state": "preparing; large source push55441 is verified terminal0"
   },
   "draft_pr": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/13",
   "draft_pr_attached": true,
@@ -175,7 +178,7 @@
     "Audit remaining inaccessible market sources, shared/bare path/submodule references, finite network retries, source/license/index integrity",
     "Freeze full original+metadata+index and finish required post-queue expansions and coverage/gap audit before marking complete"
   ],
-  "updated_at": "2026-11-04T22:14:04.104437+00:00",
+  "updated_at": "2026-11-04T22:32:10.590434+00:00",
   "second_local_commit": "4f488c216bc60c44bcb25f2186b839b3659b5e33",
   "second_checkpoint_audit": {
     "staged_records": 32997,
@@ -217,16 +220,15 @@
     }
   ],
   "published_checkpoint": {
-    "commit": "df20f7f483d9189d74b09b8e48044463dc2bcab5",
-    "source_records": 33460,
-    "skill_originals": 18819,
-    "source_reference_files_or_pointers": 73346,
-    "market_package_originals": 61,
+    "commit": "02153e26d80fcfbb7b270159f2dc75eaa09fc813",
+    "source_records": 57631,
+    "skill_originals": 36383,
+    "source_reference_files": 137101,
+    "market_package_originals": 723,
+    "lfs_payloads_verified": 4,
     "declared_missing_lfs_payloads": 0,
     "byte_audit_issues": 0,
-    "draft_pr": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/13",
-    "description": "Verified original-data checkpoint; later research-memory-only commits do not change these frozen records",
-    "lfs_payloads_verified": 4
+    "draft_pr": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/13"
   },
   "latest_format_audit": "FORMAT-AUDIT.json",
   "queue_inputs": {
@@ -261,7 +263,7 @@
     "code_boundaries": "searches/github-size-partitions/BOUNDARY-AUDIT.json",
     "memory": "last observed43% system memory free,37GiB disk available; no resource blocker"
   },
-  "remote_head_verified_after_memory_commit": "6ceaa9667f29c9da3deb9b7ba4bc3838a2205511",
+  "remote_head_verified_after_memory_commit": "02153e26d80fcfbb7b270159f2dc75eaa09fc813",
   "last_worker_identity_check": {
     "actual_alive": [
       {
@@ -298,6 +300,35 @@
     "remaining_declared_LFS_payloads_in_frozen_snapshot": 0,
     "exact_path_source_supplements_started": 1868,
     "exact_paths_requested": 12045,
-    "expanded_freeze": "57631records/36383Skill/137101reference originals,723market originals; case repair18groups30records, all source text retained; initial byte audit0issues"
+    "expanded_freeze": "57631records/36383Skill/137101reference originals,723market originals; case repair18groups30records, all source text retained; initial byte audit0issues",
+    "explicit_license_name_recovery_finished": {
+      "collected": 445,
+      "partial_originals": 70,
+      "acquisition_failed": 1,
+      "proof": "LICENSE-RECOVERY-RESULTS.json"
+    },
+    "network_probe": "Former source_curl_exit35 resource succeeded both default curl and HTTP1.1 with identical SHA256; no basis to restart live collectors for protocol changes",
+    "finite_network_retry": {
+      "restored_source_files": 293,
+      "remaining_initial_retry_case": "10,356,381-byte compiler.cjs, explicit large-resource metadata now recorded",
+      "proof": "NETWORK-RETRY-SUMMARY.json"
+    },
+    "adaptation_metadata": {
+      "frozen_records": 57631,
+      "profile_definitions": 12,
+      "new_SKILL_files": 0,
+      "signals": "candidate name/description signals only; not a quality or execution test"
+    }
+  },
+  "local_audited_checkpoint": {
+    "commit": "02153e26d80fcfbb7b270159f2dc75eaa09fc813",
+    "source_records": 57631,
+    "skill_originals": 36383,
+    "source_reference_files": 137101,
+    "market_package_originals": 723,
+    "lfs_payloads_verified": 4,
+    "issues": 0,
+    "input_record_objects_digest": "4f05a13b605b408bb5a2c94f9f7edd1a9cde9ece014812e6193ae09f92a6e894",
+    "remote_push_not_yet_verified": true
   }
 }
