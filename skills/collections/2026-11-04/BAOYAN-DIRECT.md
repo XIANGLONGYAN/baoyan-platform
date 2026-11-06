@@ -15,3 +15,17 @@
 市场还能检索到 gmai-postgrad-tutor-letter、academic-email-coach、phd-application-pro 等入口；其包、许可和适配状态继续补查。付费或登录入口只记录条件，不购买、不冒充下载成功。
 
 SkillMD 的 research-proposal 页面已解析到上游目录，但市场声称的 e43c20ba7e 提交在上游 API 返回 422（未找到）；保留版本差异，未用当前版本冒充该市场快照。
+
+## 11月6日定向补查：面试与导师匹配
+
+以下为实际含SKILL.md的公开来源，已经完成固定版本原文采集。用途依据来源声明，尚未运行或评测；完整版本、许可、资源缺口见records和总索引。
+
+| 来源 | 用途入口 |
+| --- | --- |
+| [科研模拟面试](https://github.com/Bin-H-17/research-mock-interview) | 面试前调查、面试官画像、连续追问、评分复盘和短板积累 |
+| [针对性答辩模拟器](https://github.com/Stephen-studying/defense-beating-simulator) | 保研/科研项目答辩，检查主张与证据、模拟材料追问 |
+| [AdvisorSignal](https://github.com/dengjihui1/advisor-signal) | 导师shortlist、论文契合、CV/RP对齐与套磁草稿；需适配国内场景 |
+| [PhD outreach](https://github.com/Adkid-Zephyr/phd-outreach-Skill) | 根据真实经历起草、压缩及跟进联系邮件；需适配目标项目 |
+| [大学生竞赛手册](https://github.com/Tomzkl/college-competitions-skill) | 选赛、组队、复盘和将竞赛经历整理为面试表达 |
+
+作者关于排名占比、录取情况等经验性数字仅为来源内容，不视作已核实的政策事实。

@@ -31,8 +31,14 @@ collect.write_json(collect.OUT / "ADAPTATION-PROFILES.json", {
 counts = Counter()
 total = 0
 target = collect.OUT / "ADAPTATION-CANDIDATES.jsonl"
-with (collect.OUT / "STAGED-INDEX.jsonl").open() as src, target.open("w") as dst:
-    for line in src:
+manifest = collect.OUT / "INDEX-MANIFEST.json"
+inputs = [collect.OUT / r["path"] for r in json.loads(manifest.read_text())["shards"] if r["format"] == "jsonl"] if manifest.exists() else [collect.OUT / "STAGED-INDEX.jsonl"]
+def input_rows():
+    for file in inputs:
+        with file.open() as stream:
+            yield from stream
+with target.open("w") as dst:
+    for line in input_rows():
         r = json.loads(line)
         categories = r.get("checkpoint_candidate_categories", [])
         text = (r.get("name") or "") + " " + r.get("description", "")

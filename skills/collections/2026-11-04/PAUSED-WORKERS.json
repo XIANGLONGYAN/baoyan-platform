@@ -1,0 +1,54 @@
+{
+  "time": "2026-11-05T07:23:33.698060+00:00",
+  "reason": "get_goal authoritatively reports paused; user requested status, not resumption",
+  "verified_source_roots": [
+    {
+      "pid": 16641,
+      "command": "/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python skills/collection-tools/resolve_skillhub_sources.py --queue skills/collections/2026-11-04/market-all-candidate-queue-final.json"
+    },
+    {
+      "pid": 16642,
+      "command": "/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python skills/collection-tools/skillsmp_next_pages.py"
+    },
+    {
+      "pid": 26492,
+      "command": "/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python skills/collection-tools/scan_unmatched.py"
+    },
+    {
+      "pid": 30170,
+      "command": "/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python skills/collection-tools/collect.py collect --workers 1 --repositories skills/collection-tools/github-partition-wave-2-repositories.json"
+    },
+    {
+      "pid": 69004,
+      "command": "/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python skills/collection-tools/collect.py collect --repositories skills/collection-tools/remaining-all-sources-v3.json"
+    },
+    {
+      "pid": 95899,
+      "command": "/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python skills/collection-tools/collect.py collect --repositories skills/collection-tools/skillsmp-next-new-repositories.json"
+    }
+  ],
+  "descendant_pids_signaled": [
+    16641,
+    16642,
+    20285,
+    20312,
+    20314,
+    20315,
+    20316,
+    20317,
+    20318,
+    20319,
+    20321,
+    20332,
+    26492,
+    30170,
+    69004,
+    95899
+  ],
+  "signal": "SIGTERM",
+  "raw_source_files_deleted": 0,
+  "application_services_touched": false,
+  "resume_uses_existing_caches_and_records": true,
+  "source_roots_still_alive_after_pause": [],
+  "verified_at": "2026-11-05T07:25:59.324755+00:00"
+}

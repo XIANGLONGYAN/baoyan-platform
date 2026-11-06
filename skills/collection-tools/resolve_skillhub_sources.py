@@ -30,14 +30,19 @@ def get(url):
         return cache.read_bytes()
     if STOP.is_set():
         raise RuntimeError("provider-limit-stop")
-    p = subprocess.run(["curl", "--silent", "--show-error", "--location", "--max-time", "30",
-                        "--max-filesize", str(8 * 1024 * 1024), "--write-out", "\n%{http_code}", url],
-                       capture_output=True, timeout=38)
-    body, _, status = p.stdout.rpartition(b"\n")
+    for attempt in range(2):
+        p = subprocess.run(["curl", "--silent", "--show-error", "--location", "--connect-timeout", "8", "--max-time", "20",
+                            "--max-filesize", str(8 * 1024 * 1024), "--write-out", "\n%{http_code}", url],
+                           capture_output=True, timeout=28)
+        body, _, status = p.stdout.rpartition(b"\n")
+        if attempt == 0 and (p.returncode in (6, 7, 28, 35, 52, 56) or status.startswith(b"5")):
+            time.sleep(1)
+            continue
+        break
     if status == b"429":
         STOP.set()
     if p.returncode or status != b"200":
-        raise RuntimeError("public-http-" + status.decode(errors="replace"))
+        raise RuntimeError("public-http-" + status.decode(errors="replace") + ":curl" + str(p.returncode))
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_bytes(body)
     time.sleep(1)
@@ -151,8 +156,9 @@ def resolve(item):
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--queue", type=collect.Path, default=collect.OUT / "market-direct-candidate-queue.json")
+parser.add_argument("--workers", type=int, default=2)
 args = parser.parse_args()
 items = json.loads(args.queue.read_text())
 items.sort(key=lambda r: (not any(w in (r.get("name") or "") + r["slug"] for w in ("保研", "推免", "套磁", "baoyan", "taoci", "professor")), r["slug"]))
-with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
     list(pool.map(resolve, items))

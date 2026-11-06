@@ -35,9 +35,17 @@ for info in archive.infolist():
     members[info.filename] = archive.read(info)
 assert sum(map(len, members.values())) <= 64 * 1024 * 1024
 provider = {r["path"]: r for r in source.get("provider_files", [])}
+metadata_differences = []
 for path, item in provider.items():
-    assert path in members and collect.sha(members[path]) == item["sha256"], path
-    assert len(members[path]) == item["size"], path
+    assert path in members, path
+    if collect.sha(members[path]) != item["sha256"] or len(members[path]) != item["size"]:
+        assert path == "_meta.json", path
+        package_version = json.loads(members[path]).get("version")
+        assert str(package_version) == source["version"], "Package metadata version does not match request"
+        metadata_differences.append({"path": path, "listed_sha256": item["sha256"],
+                                     "archive_sha256": collect.sha(members[path]),
+                                     "listed_bytes": item["size"], "archive_bytes": len(members[path]),
+                                     "reason": "provider_file_manifest_metadata_mismatch"})
 skills = [p for p in members if PurePosixPath(p).name.lower() == "skill.md"]
 assert skills, "Package does not contain an existing SKILL.md"
 if "_meta.json" in members:
@@ -74,7 +82,7 @@ for path in skills:
         "publisher": source["publisher"], "retrieved_at": collect.now(),
         "name": fm.get("name") or source["name"], "description": fm.get("description", ""),
         "candidate_categories": collect.classify(path, fm.get("name", "") + " " + fm.get("description", "")),
-        "relevance_review": "preliminary_task_mapping", "status": "collected",
+        "relevance_review": "preliminary_task_mapping", "status": "partial" if metadata_differences else "collected",
         "license": source["license"], "license_evidence": source["license_evidence"],
         "license_evidence_url": source["license_evidence_url"],
         "license_metadata_page_sha256": source.get("license_metadata_page_sha256"),
@@ -85,9 +93,11 @@ for path in skills:
         "source_archive_member": path, "source_package_sha256": digest,
         "sha256": collect.sha(members[path]), "provider_sha256": provider.get(path, {}).get("sha256"),
         "resource_files": [{"source_path": p, "sha256": collect.sha(b), "bytes": len(b),
-                            "provider_sha256": provider.get(p, {}).get("sha256")}
+                            "provider_sha256": provider.get(p, {}).get("sha256") if not any(d["path"] == p for d in metadata_differences) else None,
+                            "provider_listed_sha256": provider.get(p, {}).get("sha256")}
                            for p, b in members.items() if p not in skills],
-        "missing_resources": [], "discovery_origins": source["discovery_origins"],
+        "missing_resources": metadata_differences, "provider_metadata_discrepancies": metadata_differences,
+        "discovery_origins": source["discovery_origins"],
         "automatic_execution": False, "execution_review": source.get("execution_review", "not-executed"),
         "integrity_basis": "Original public ZIP plus published member SHA256; not a Git commit",
     }
@@ -95,4 +105,5 @@ for path in skills:
     collect.write_json(collect.OUT / "records" / (collect.sha(key.encode()) + ".json"), record)
 collect.report({"source": source["repository"], "version": source["version"],
                 "skills": len(skills), "resources": len(members) - len(skills),
-                "published_member_hashes_verified": len(provider), "automatic_execution": False})
+                "published_member_hashes_verified": len(provider) - len(metadata_differences),
+                "metadata_hash_discrepancies": metadata_differences, "automatic_execution": False})

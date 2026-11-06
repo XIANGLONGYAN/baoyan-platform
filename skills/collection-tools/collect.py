@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "skills/collections/2026-11-04"
 CACHE = ROOT / "var/research/2026-11-04/collection-cache"
 PRINT_LOCK = threading.Lock()
+VERIFIED_BLOBS = None
 
 CATEGORIES = {
     "information": r"保研|推免|通知|公告|search|monitor|scrap|crawl|web-research|news|fetch|browse|information",
@@ -90,6 +91,14 @@ def write_json(path, data):
     temporary.replace(path)
 
 
+def write_original(path, data):
+    """Atomic byte-preserving writes also support shared license/resource files."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + f".{os.getpid()}.{threading.get_ident()}.tmp")
+    temporary.write_bytes(data)
+    temporary.replace(path)
+
+
 def report(data):
     with PRINT_LOCK:
         print(json.dumps(data, ensure_ascii=False), flush=True)
@@ -107,7 +116,10 @@ def api(endpoint):
         except (ValueError, AttributeError):
             code, message = None, ""
         if "rate limit" not in message and str(code) != "429":
-            raise RuntimeError("github_api_unavailable" + (":" + str(code) if code else ""))
+            if (not code or str(code).startswith("5")) and attempt < 2:
+                time.sleep(attempt + 1)
+                continue
+            raise RuntimeError("github_api_unavailable" + (":" + str(code) if code else ":network-or-cli"))
         if attempt == 2:
             raise RuntimeError("github_api_temporarily_rate_limited")
         limit = subprocess.run(["gh", "api", "rate_limit"], capture_output=True, timeout=30)
@@ -136,11 +148,25 @@ def safe_path(name):
     return p
 
 
-def raw(repo, commit, path, max_bytes=8 * 1024 * 1024):
+def raw(repo, commit, path, max_bytes=8 * 1024 * 1024, expected_blob=None):
+    global VERIFIED_BLOBS
     safe_path(path)
     cache = CACHE / "blobs" / sha((repo + "@" + commit + "/" + path).encode())
     if cache.exists():
         return cache.read_bytes()
+    if expected_blob:
+        if VERIFIED_BLOBS is None:
+            lookup = CACHE / "verified-blob-locations.json"
+            VERIFIED_BLOBS = json.loads(lookup.read_text()) if lookup.exists() else {}
+        location = VERIFIED_BLOBS.get(expected_blob)
+        if location and Path(location).is_file():
+            data = Path(location).read_bytes()
+            if len(data) <= max_bytes:
+                try:
+                    verify_blob(data, expected_blob)
+                    return data
+                except ValueError:
+                    pass
     if repo.startswith("gitee.com/"):
         url = "https://gitee.com/" + repo.removeprefix("gitee.com/") + "/raw/" + commit + "/" + urllib.parse.quote(path)
     else:
@@ -164,6 +190,9 @@ def raw(repo, commit, path, max_bytes=8 * 1024 * 1024):
     temporary = cache.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
     temporary.write_bytes(data)
     temporary.replace(cache)
+    if expected_blob:
+        verify_blob(data, expected_blob)
+        VERIFIED_BLOBS[expected_blob] = str(cache)
     return data
 
 
@@ -242,13 +271,18 @@ def prefetch_heads(values):
             parts.append(f'r{i}: repository(owner:{json.dumps(owner)},name:{json.dumps(name)})'
                          '{ nameWithOwner url isPrivate stargazerCount licenseInfo { spdxId } defaultBranchRef { name target { oid } } }')
         query = "query { " + " ".join(parts) + " }"
-        p = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query], capture_output=True, timeout=90)
-        try:
-            result = json.loads(p.stdout)
-        except ValueError:
-            raise RuntimeError("github_batch_metadata_unavailable") from None
+        for attempt in range(3):
+            p = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query], capture_output=True, timeout=90)
+            try:
+                result = json.loads(p.stdout)
+            except ValueError:
+                result = {}
+            if isinstance(result.get("data"), dict):
+                break
+            if attempt < 2:
+                time.sleep(attempt + 1)
         if not isinstance(result.get("data"), dict):
-            raise RuntimeError("github_batch_metadata_unavailable")
+            raise RuntimeError("github_batch_metadata_unavailable_after_three_attempts")
         for i, repo in enumerate(batch):
             entry = result["data"].get("r" + str(i))
             h = {"repository": repo, "status": "unavailable", "retrieved_at": now()}
@@ -497,7 +531,7 @@ def snapshot(m, item, origins):
     if item.get("mode") == "120000":
         previous = json.loads(record_path.read_text()) if record_path.exists() else {}
         origins = sorted(set(previous.get("discovery_origins", []) + origins))
-        data = raw(repo, commit, path, max_bytes=8192)
+        data = raw(repo, commit, path, max_bytes=8192, expected_blob=item["sha"])
         verify_blob(data, item["sha"])
         target = posixpath.normpath(str(PurePosixPath(path).parent / data.decode().strip()))
         try:
@@ -550,7 +584,7 @@ def snapshot(m, item, origins):
               "automatic_execution": False, "status": "metadata-only", "missing_resources": [],
               "prior_attempts": attempts}
     try:
-        data = raw(repo, commit, path)
+        data = raw(repo, commit, path, expected_blob=item["sha"])
         verify_blob(data, item["sha"])
         text = data.decode("utf-8-sig")
         fm = frontmatter(text)
@@ -573,14 +607,14 @@ def snapshot(m, item, origins):
         else:
             target = unit.joinpath(*safe_path(path).parts)
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
+            write_original(target, data)
             record.update(path=str(target.relative_to(ROOT)), status="collected", resource_files=[])
             record["missing_resources"].extend(missing_links(path, m, text))
             for license_item in [p for p in [lp] + tree_index(m)["notices"] if p is not None]:
                 content = ld if license_item == lp else raw(repo, commit, license_item)
                 dest = unit.joinpath(*safe_path(license_item).parts)
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(content)
+                write_original(dest, content)
             for resource in resources(path, m, text):
                 name = resource["path"]
                 try:
@@ -594,11 +628,11 @@ def snapshot(m, item, origins):
                         ok, _, _, _, _ = permit_snapshot(m, name, {})
                         if not ok:
                             raise ValueError("resource_license_requires_review")
-                    content = raw(repo, commit, name)
+                    content = raw(repo, commit, name, expected_blob=resource["sha"])
                     verify_blob(content, resource["sha"])
                     dest = unit.joinpath(*safe_path(name).parts)
                     dest.parent.mkdir(parents=True, exist_ok=True)
-                    dest.write_bytes(content)
+                    write_original(dest, content)
                     record["resource_files"].append({"source_path": name, "sha256": sha(content),
                                                      "source_git_blob_sha": resource["sha"],
                                                      "source_git_mode": resource.get("mode"), "bytes": len(content)})
@@ -637,15 +671,16 @@ def collect_repo(repo, origins, all_skills=False, requested_slugs=None, ref=None
         records = []
         processed = set()
         by_path = {item["path"]: item for item in skills}
+        tree_index(m)
         queue = list(selected)
-        while queue:
-            item = queue.pop(0)
-            if item["path"] in processed:
-                continue
-            processed.add(item["path"])
-            record = snapshot(m, item, origins)
-            records.append(record)
-            queue.extend(by_path[p] for p in record.get("linked_skill_paths", []) if p not in processed)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as source_pool:
+            while queue:
+                batch, queue = queue[:16], queue[16:]
+                batch = list({item["path"]: item for item in batch if item["path"] not in processed}.values())
+                processed.update(item["path"] for item in batch)
+                for record in source_pool.map(lambda item: snapshot(m, item, origins), batch):
+                    records.append(record)
+                    queue.extend(by_path[p] for p in record.get("linked_skill_paths", []) if p not in processed)
         result = {k: m[k] for k in ("repository", "url", "commit", "license", "stars", "retrieved_at", "tree_truncated")}
         result.update(status="processed", discovery_origins=origins, skill_paths_found=[e["path"] for e in skills],
                       requested_paths=requested_paths or [],

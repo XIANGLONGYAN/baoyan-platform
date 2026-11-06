@@ -1,5 +1,5 @@
 {
-  "goal_status": "active",
+  "goal_status": "resumed-by-user",
   "checkpoint": {
     "updated_at": "2026-11-04T20:22:08.575709+00:00",
     "records": 45941,
@@ -56,39 +56,39 @@
   ],
   "live_handles_to_revalidate": [
     {
-      "session_id": 66139,
-      "job": "main source queue v3",
-      "log": "var/research/2026-11-04/all-sources-v3-live.log"
+      "session_id": 56000,
+      "job": "fixed source queue main,16workers",
+      "log": "var/research/2026-11-04/finish-source-live.log"
     },
     {
-      "session_id": 32491,
-      "job": "SkillsMP next-page sources",
-      "log": "var/research/2026-11-04/skillsmp-next-source-live.log"
+      "session_id": 77716,
+      "job": "disjoint tail half,24workers; same receipts",
+      "log": "var/research/2026-11-04/finish-source-tail-live.log"
     },
     {
-      "session_id": 18741,
-      "job": "partition initial3191 new sources,2workers",
-      "log": "var/research/2026-11-04/github-partition-source-live.log"
+      "session_id": 17414,
+      "job": "disjoint middle quarter,24workers; same receipts",
+      "log": "var/research/2026-11-04/finish-source-middle-live.log"
     },
     {
-      "session_id": 71668,
-      "job": "partition wave2:2238 further sources,1worker",
-      "log": "var/research/2026-11-04/github-partition-wave-2-source-live.log"
+      "session_id": 16143,
+      "job": "1666 new source/path tasks from all saved SkillsMP pagination",
+      "log": "var/research/2026-11-04/post-pagination-source-live.log"
     },
     {
-      "session_id": 44209,
-      "job": "Tencent initial generic queue7526; input already loaded before final queue rebuild",
-      "log": "var/research/2026-11-04/tencent-all-source-resolution-live.log"
+      "session_id": 49727,
+      "job": "7526 market final queue,6workers, explicit metadata discrepancies and finite retry",
+      "log": "var/research/2026-11-04/finish-market-live.log"
     },
     {
-      "session_id": 81216,
-      "job": "unmatched unit name/description scans with corrected classifier",
-      "log": "var/research/2026-11-04/scope-descriptor-scan-v3-live.log"
+      "session_id": 48460,
+      "job": "batch prefetch missing public GitHub heads",
+      "log": "var/research/2026-11-04/finish-head-prefetch-live-2.log"
     },
     {
-      "session_id": 62605,
-      "job": "1868 exact source/path supplements,12045 requested paths",
-      "log": "var/research/2026-11-04/explicit-path-supplements-live.log"
+      "session_id": 25160,
+      "job": "finite cached unmatched descriptor closure; body-not-captured boundary explicit",
+      "log": "var/research/2026-11-04/descriptor-closure-live.log"
     }
   ],
   "finished_handles": [
@@ -116,6 +116,7 @@
     38538,
     41316,
     43184,
+    44391,
     48420,
     49303,
     52070,
@@ -127,6 +128,7 @@
     56417,
     58824,
     60265,
+    61364,
     61511,
     62086,
     62128,
@@ -143,7 +145,12 @@
     87754,
     97299,
     98191,
-    98653
+    98653,
+    84991,
+    16072,
+    17104,
+    10959,
+    61592
   ],
   "remaining": [
     "Finish discovered repository queues",
@@ -158,10 +165,7 @@
     "Expand legacy code-search beyond first 100 and add requested source paths, especially when trees are truncated",
     "Run second expansion and further expansions while new relevant source leads remain"
   ],
-  "pending_artifact_operation": {
-    "kind": "small follow-up metadata commit+push",
-    "state": "preparing; large source push55441 is verified terminal0"
-  },
+  "pending_artifact_operation": null,
   "draft_pr": "https://github.com/XIANGLONGYAN/baoyan-platform/pull/13",
   "draft_pr_attached": true,
   "first_checkpoint_audit": {
@@ -171,14 +175,14 @@
     "issues": 0
   },
   "next_turn_priority": [
-    "Revalidate actual8worker handles and read compact receipt counts; never restart live work on an observation timeout",
-    "Finish broad/SkillsMP/partition waves and1868explicit path source supplements; all discovered versions remain in queues",
-    "After current Tencent generic worker ends, run final queue using version-aware resolver and updated explicit license-name rules; older metadata-only receipts require one review under new rule version",
-    "Allow current descriptor scan and license recovery to finish; repeat description scan for repository manifests created after scan start",
-    "Audit remaining inaccessible market sources, shared/bare path/submodule references, finite network retries, source/license/index integrity",
-    "Freeze full original+metadata+index and finish required post-queue expansions and coverage/gap audit before marking complete"
+    "Finish live discovered-source pipelines; never restart for quiet logs",
+    "Confirm every fixed task receipt and separate historical failed attempts from latest evidence; reconcile post-pagination and web source tasks",
+    "After known candidate queues finish, perform two targeted expansion rounds and process genuine new sources",
+    "Refresh labels, format, dependency and reference-gap audits; preserve every original and classify metadata mismatch as partial",
+    "Freeze records, repair case collisions, stage only referenced originals, export and shard complete indexes, strict staged byte audit",
+    "Publish latest matching corpus/index/report to existing draft PR13 and update project memory; complete Goal only upon actual acceptance"
   ],
-  "updated_at": "2026-11-04T22:32:10.590434+00:00",
+  "updated_at": "2026-11-06T08:19:24.972915+00:00",
   "second_local_commit": "4f488c216bc60c44bcb25f2186b839b3659b5e33",
   "second_checkpoint_audit": {
     "staged_records": 32997,
@@ -198,7 +202,10 @@
     89815,
     80234,
     68507,
-    40099
+    40099,
+    74058,
+    41925,
+    28066
   ],
   "source_queue_additions": {
     "skillsmp_next_page_source_tasks": 498,
@@ -263,7 +270,7 @@
     "code_boundaries": "searches/github-size-partitions/BOUNDARY-AUDIT.json",
     "memory": "last observed43% system memory free,37GiB disk available; no resource blocker"
   },
-  "remote_head_verified_after_memory_commit": "02153e26d80fcfbb7b270159f2dc75eaa09fc813",
+  "remote_head_verified_after_memory_commit": "c1bed40b5d49fad5b806c670e0ee1193070ab9b7",
   "last_worker_identity_check": {
     "actual_alive": [
       {
@@ -330,5 +337,21 @@
     "issues": 0,
     "input_record_objects_digest": "4f05a13b605b408bb5a2c94f9f7edd1a9cde9ece014812e6193ae09f92a6e894",
     "remote_push_not_yet_verified": true
-  }
+  },
+  "worker_pause_evidence": "skills/collections/2026-11-04/PAUSED-WORKERS.json",
+  "resume_priority": "Revalidate all old handles as terminal, then reconstruct unprocessed tasks from receipts and fixed version manifests; source records and caches preserved",
+  "resumed_at": "2026-11-06",
+  "resume_instruction": "继续干完，赶紧干完",
+  "current_strategy": "Finite discovered-source closure, cached fixed-version receipts, no new app work",
+  "queue_closure": {
+    "input": "skills/collection-tools/finish-source-queue.json",
+    "tasks": 12366,
+    "occurrences": 35563,
+    "receipt_directory": "final-source-receipts",
+    "currently_saved_receipts": 1781,
+    "no_source_originals_deleted": true
+  },
+  "additional_new_sources": "skills/collection-tools/post-pagination-repositories.json:1666",
+  "index_sharding": "shard_indexes.py verified on previous57631 frozen records; INDEX-MANIFEST currently old frozen version, not latest live corpus",
+  "scope_boundary": "No new wholesale unrelated software-body crawl; cached unmatched descriptor review explicitly counts uncaptured bodies as unreviewed, not irrelevant."
 }

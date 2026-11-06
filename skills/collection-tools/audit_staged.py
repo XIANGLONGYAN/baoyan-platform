@@ -43,6 +43,12 @@ def staged_bytes(path):
 for r in records:
     if r["status"] not in ("collected", "partial"):
         continue
+    if r.get("source_type") == "https-snapshot":
+        checked_skills += 1
+        body = staged_bytes(r["path"])
+        if body is None or hashlib.sha256(body).hexdigest() != r["sha256"]:
+            issues.append({"id": r["id"], "issue": "https_snapshot_missing_or_changed"})
+        continue
     if r.get("source_type") == "marketplace-package":
         package_skills += 1
         checked_skills += 1
@@ -51,6 +57,12 @@ for r in records:
             issues.append({"id": r["id"], "issue": "original_package_not_staged_or_changed"})
             continue
         archive = zipfile.ZipFile(io.BytesIO(blob))
+        for difference in r.get("provider_metadata_discrepancies", []):
+            content = archive.read(difference["path"])
+            if (difference["path"] != "_meta.json" or r["status"] != "partial"
+                    or hashlib.sha256(content).hexdigest() != difference["archive_sha256"]
+                    or str(json.loads(content).get("version")) != r["source_version"]):
+                issues.append({"id": r["id"], "issue": "undeclared_or_invalid_distribution_metadata_discrepancy"})
         expected = archive.read(r["source_archive_member"])
         if staged_bytes(r["path"]) != expected or hashlib.sha256(expected).hexdigest() != r["sha256"]:
             issues.append({"id": r["id"], "issue": "package_skill_not_staged_or_changed"})

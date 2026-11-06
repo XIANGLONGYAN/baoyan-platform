@@ -60,7 +60,7 @@ spec.write_bytes(b"".join(p.encode() + b"\0" for p in sorted(paths)))
 # every path against the index. Reuse verified immutable entries and add only
 # missing/different source objects. --no-filters also prevents source attributes
 # from changing archived bytes. The independent staged audit verifies results.
-pending = [p for p in sorted(paths) if p not in staged_objects or expected.get(p) is not None and staged_objects[p][1] != expected[p]]
+pending = [p for p in sorted(paths) if p not in staged_objects or expected.get(p) is None or staged_objects[p][1] != expected[p]]
 updates = []
 for start in range(0, len(pending), 256):
     batch = pending[start:start+256]
@@ -69,7 +69,8 @@ for start in range(0, len(pending), 256):
     for path, oid in zip(batch, ids):
         assert expected.get(path) in (None, oid), "Source bytes mismatch before staging: " + path
         mode = staged_objects.get(path, ("100644", None))[0]
-        updates.append((mode + " " + oid + "\t" + path).encode() + b"\0")
+        if staged_objects.get(path) != (mode, oid):
+            updates.append((mode + " " + oid + "\t" + path).encode() + b"\0")
 if updates:
     subprocess.run(["git", "update-index", "--add", "-z", "--index-info"], input=b"".join(updates), cwd=ROOT, check=True)
 print(json.dumps({"staged_record_snapshot": len(entries), "source_paths_verified_or_staged": len(paths),

@@ -28,7 +28,7 @@ def scan(path):
                 continue
             row = {"source_path": source_path}
             try:
-                data = collect.raw(repo, manifest["commit"], source_path)
+                data = collect.raw(repo, manifest["commit"], source_path, expected_blob=tree[source_path]["sha"])
                 collect.verify_blob(data, tree[source_path]["sha"])
                 fm = collect.frontmatter(data.decode("utf-8-sig"))
                 categories = collect.classify(source_path, fm.get("name", "") + " " + fm.get("description", ""))
