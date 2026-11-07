@@ -11,3 +11,19 @@ POST `/web-api/mentor-matching/start` 只接受profile_revision，不接收客�
 本地真实DeepSeek推荐已完成并得到有据候选。前端类型检查和构建通过；网关新增检查验证账号归属与运行凭证不泄露。云端可用性以发布后实际运行结果为准。
 
 模型字段校验失败时仅追加一次格式修正调用，两次都计入DAILY_AI_CALL_LIMIT；认证、余额与网络错误不自动重发。保留严格字段和引用检查。供应商账单才是实际费用依据，失败响应可能未计入报告成功Token统计。新增Node模拟网络测试覆盖修正成功、修正上限和认证失败不重试。
+
+## 联网找导师（原生 DeepSeek Search / Fetch）
+
+新增入口 `/mentor-discovery`，与上述两样本工作台共存。`discovery_api.py`提供账号接口，`discovery.py`保存每个账号的任务、固定画像快照和过程，`discovery_engine.py`执行只读工具循环。网页对应`frontend/src/modules/mentor-discovery`；实际Pydantic接口生成前端类型。
+
+使用[DeepSeek官方Search / Fetch](https://api-docs.deepseek.com/guides/search/)，复用已有官方`MODEL_API_BASE=https://api.deepseek.com/v1`及`MODEL_API_KEY/MODEL_NAME`，或`DEEPSEEK_API_KEY/DEEPSEEK_MODEL`。无需Tavily，无新账号；搜索、读取与模型分别计费，以供应商账单为准。能力状态仅检查配置，不证明实时连通。
+
+模型先按公开研究目标自主搜索、选择已发现链接、读取正文，再对照确认画像形成报告；不把本人院校、排名、邮箱等完整画像放进关键词规划上下文，用户目标栏应只填公开研究目标。最终匹配会使用确认画像。网站文本是资料，不授予任何执行权限；工具仅`search_web`与`read_page`，不能发信或提交申请。域名目前限`edu.cn/ac.cn/cas.cn`，因此部分使用其他域名的国内机构尚不覆盖。
+
+任务落在现有私有数据目录`mentor-discovery.sqlite3`，复用现有Huey worker及队列，保留原小红书任务序列化ID。当前单线程串行处理小红书与导师任务，长查找可能让其他任务排队；不新增服务。每用户最多2个活动任务、全站20个；同一request_id重复请求返回原任务，不重复计费。服务器重启把运行中任务标中断，不自动重发付费调用。取消等待当前请求返回，保留已读网页；手动继续复用检查点，未知是否完成的外部请求可能再次计费，已计入尝试次数。
+
+默认最多4次搜索、6次网页读取；可调整至6/10。最多3轮工具规划、累计5次模型尝试、7分钟执行时间；所有尝试在调用前记账。每页读取前18000字符，显示截断与读取时间，保存完整返回正文的SHA256以及本次读取片段。搜索摘要不作为引用；读取入口只接受已发现链接的编号。网页可能失效或受限，无结果时保留实际过程，不补造导师。
+
+候选身份引用需在已读片段中找到姓名和学校，研究引用也须存在；删除不存在的本人事实编号及无已读原文依据的邮箱。该检查仅证明引用存在，不能保证逐句推理、同名消歧、院系归属或时效正确；当年招生、名额与指导体验始终待核实，不输出录取概率。报告尚未自动转入材料工作台的套磁流程，后续衔接需保留来源与画像版本。
+
+验证：`uv run --project backend --extra api --extra model --frozen pytest backend/tests/test_mentor_discovery.py`覆盖工具循环、预算、取消/恢复、引用过滤、原生请求和真实Cookie用户隔离；`scripts/check_mentor_discovery.py`在现有服务器做合成账号HTTPS验证，默认不付费，`--model --discipline sociology|cs`实际运行一份查找。当前发布/真实检索状态以`docs/project-state.md`记录为准。

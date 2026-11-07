@@ -29,6 +29,8 @@ from baoyan.modules.profile_intake.store import ProfileStore
 from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
 from baoyan.modules.materials.api import create_router as create_materials_router
 from baoyan.modules.materials.store import MaterialStore
+from baoyan.modules.mentor_matching.discovery import DiscoveryStore
+from baoyan.modules.mentor_matching.discovery_api import create_router as create_discovery_router
 from baoyan.modules.materials.documents import MAX_UPLOAD
 
 MAX_BODY_BYTES = 65_536
@@ -232,6 +234,7 @@ def create_web_app(
     account_settings: AccountSettings | None = None,
     store: TaskStore | None = None,
     enqueue: Callable[[str], object] | None = None,
+    discovery_enqueue: Callable[[str], object] | None = None,
     frontend_dir: Path | None = None,
     dev_origin: str | None = None,
 ) -> FastAPI:
@@ -250,6 +253,12 @@ def create_web_app(
     if enqueue is None:
         from baoyan.modules.xiaohongshu.queue import build_queue
         _, enqueue = build_queue(settings)
+    if discovery_enqueue is None:
+        def discovery_enqueue(identifier):
+            from baoyan.modules.xiaohongshu.queue import build_queue
+            queue, _ = build_queue(settings)
+            queue.discovery_enqueue(identifier)
+    discoveries = DiscoveryStore(settings.data_dir / 'mentor-discovery.sqlite3')
     accounts = Accounts(account_settings)
     profiles = ProfileStore(settings.data_dir / "profile-intake.sqlite3")
     materials = MaterialStore(settings.data_dir / 'materials')
@@ -260,6 +269,7 @@ def create_web_app(
         try:
             profiles.init()
             materials.init()
+            discoveries.init()
             yield
         finally:
             await accounts.close()
@@ -269,6 +279,7 @@ def create_web_app(
     app.state.accounts = accounts
     app.state.profiles = profiles
     app.state.materials = materials
+    app.state.discoveries = discoveries
     app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
                        dev_origin=dev_origin, development=development)
     app.include_router(accounts.router)
@@ -278,6 +289,7 @@ def create_web_app(
 
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
+    app.include_router(create_discovery_router(discoveries, profiles, owner, discovery_enqueue))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
                                      max_active_per_owner=2, max_active_total=20,
@@ -314,6 +326,7 @@ def create_web_app(
     @app.get("/application-profile", include_in_schema=False)
     @app.get("/mentor-matching", include_in_schema=False)
     @app.get("/materials", include_in_schema=False)
+    @app.get("/mentor-discovery", include_in_schema=False)
     @app.get("/login", include_in_schema=False)
     @app.get("/register", include_in_schema=False)
     @app.get("/verify-email", include_in_schema=False)

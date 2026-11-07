@@ -94,3 +94,11 @@ DeepSeek原生Search / Fetch已用服务器既有Key真实HTTP200连通，无需
 PR #14已合并，公开HTTPS与服务器运行版本为cdd8f20e5255f02922ee10a28a4d45097d5e832e；发布run42385086477全部成功，含画像和材料真实HTTPS回归。手动check_materials.py --model也通过，真实8次模型调用和8次回放复用、5MiB原文件、五种实际导出和两账号隔离均通过；合成账号/文件/稿件已按脚本清理。证据保存在var/deployment/materials-cloud-smoke.json。
 
 人工审校同批文案发现申请入学年被写成本科入学年、方法偏好被写成已有能力、推免资格被写成学历状态；不能以HTTP与格式通过宣称内容正确。当前修复分支fix/materials-profile-semantics，给事实增加中文语义角色与精确路径，并区分新旧生成版本；本机材料9项与前端生成/类型/构建通过，等待PR及修后真实模型复测。其后优先直接接DeepSeek原生Search/Fetch到导师工作流，不要求Tavily，不恢复旧采集。
+
+## 语义修正复测与下一功能（持续更新）
+
+PR15已发布为e5e52671ed454c17899f3718acdbf44ed7a4b1f3，main run42387802561成功。再次真实8份合成稿的HTTPS/格式/源文件/隔离检查通过；本科入学年与目标入学年、推免资格与学历、方法偏好与能力的主要混淆改善。人工审校仍看到个别“目标入学年写成申请提交年”及推荐人/目标导师关系混淆，不宣称内容语义全面正确；这些仍列入F20/F38后续结构化渲染和质量回归。生成物保持待本人核对，不自动提交或发信。证据保留在var/deployment/materials-cloud-smoke-v11.json，与原v1不混淆。
+
+当前分支feat/mentor-native-discovery，下一步实际开发原生DeepSeek工具驱动的联网导师发现。保持原两样本Node工作流不变；按用户隔离后台作业、保存来源、工具调用和结果，网页接入后真实检索验证，不要求Tavily。
+
+导师发现开发断点：discovery.py/API/工具循环、现有Huey队列接入和网页已实现；本机328项后端通过，追加预算/运行取消检查后7项导师检查通过待总回归；前端实际类型、构建通过，合成浏览器验证新建、报告、快照、刷新恢复、375px根无横向溢出。合成UI不算真实检索。预发布原生模型隔离测试正在跑，结果var/deployment/discovery-preflight-result.json；正式PR、发布与HTTPS验收仍待做。
