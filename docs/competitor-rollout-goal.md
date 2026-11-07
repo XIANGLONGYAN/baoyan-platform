@@ -23,3 +23,11 @@
 ## 当前真实状态
 
 已创建开发Goal并切出独立工作树，尚未新增可用功能。材料工作台为下一项实现，不把本文件当功能交付。
+
+## 2026-11-07联网方式补充
+
+用户明确希望模型自主检索，不希望额外申请Tavily作为前置条件。现有Tavily适配仅为可选实现；优先核实当前模型API原生联网能力，或复用无需单独Key的搜索工具，再由模型自主检索并读取官网。不得在未核实接口前宣称模型API可以凭空联网。其余模块继续开发，不因Tavily未配置停止。
+
+## 已核实的DeepSeek原生检索
+
+官方Search / Fetch已支持同一DeepSeek Key，文档：https://api-docs.deepseek.com/guides/search/ 。本轮在香港服务器用既有Key实际验证Search与Fetch均HTTP200，搜索得到3条清华官网结果，并读取一页1222字官网正文。证据在忽略的var/deployment/deepseek-native-search-probe.json。下一批直接复用此原生能力，不需要Tavily；当前导师网页仍只有原有限样本，尚未把这次连通验证当作跨校导师功能上线。

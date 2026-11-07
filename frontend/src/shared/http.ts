@@ -14,17 +14,18 @@ export function cancelPrivateRequests() {
   privateRequests = new AbortController();
 }
 
-export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+export async function request<T>(path: string, options: RequestInit & { responseType?: 'json' | 'blob' } = {}): Promise<T> {
+  const { responseType, ...fetchOptions } = options;
   const isPrivate = !path.startsWith('/auth/');
   const sessionSignal = privateRequests.signal;
   const headers = new Headers(options.headers);
   headers.set('Accept', 'application/json');
   headers.set('X-Workspace-Client', 'web');
-  if (options.body && !headers.has('Content-Type')) {
+  if (options.body && !(options.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', options.body instanceof URLSearchParams ? 'application/x-www-form-urlencoded' : 'application/json');
   }
   const response = await fetch(`/web-api${path}`, {
-    ...options,
+    ...fetchOptions,
     signal: isPrivate ? AbortSignal.any([sessionSignal, ...(options.signal ? [options.signal] : [])]) : options.signal,
     credentials: 'same-origin',
     cache: 'no-store',
@@ -39,6 +40,11 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
     throw new ApiError(code, response.status);
   }
   if (response.status === 204 || response.headers.get('Content-Length') === '0') return undefined as T;
+  if (responseType === 'blob') {
+    const blob = await response.blob();
+    if (isPrivate) sessionSignal.throwIfAborted();
+    return blob as T;
+  }
   const body = await response.text();
   if (isPrivate) sessionSignal.throwIfAborted();
   return (body ? JSON.parse(body) : undefined) as T;

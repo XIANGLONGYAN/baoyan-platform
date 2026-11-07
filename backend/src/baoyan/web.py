@@ -27,6 +27,9 @@ from baoyan.modules.xiaohongshu.store import TaskStore
 from baoyan.modules.profile_intake.api import create_router as create_profile_router
 from baoyan.modules.profile_intake.store import ProfileStore
 from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
+from baoyan.modules.materials.api import create_router as create_materials_router
+from baoyan.modules.materials.store import MaterialStore
+from baoyan.modules.materials.documents import MAX_UPLOAD
 
 MAX_BODY_BYTES = 65_536
 PROFILE_BODY_BYTES = 650_000
@@ -133,6 +136,10 @@ class BrowserBoundary:
             body_limit = PROFILE_BODY_BYTES if scope["path"].startswith((
                 "/web-api/profile-intake/original/", "/web-api/profile-intake/assist/", "/web-api/mentor-matching/"
             )) else MAX_BODY_BYTES
+            if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
+                body_limit = MAX_UPLOAD + 65536
+            elif scope['path'].startswith('/web-api/materials/documents'):
+                body_limit = 256 * 1024
             if (origins and (origin is None or origin not in (self.public, self.dev))) or len(origins) > 1:
                 return await _error(403, "ORIGIN_REJECTED", "页面来源不受支持。")(scope, receive, send)
             if request.headers.get("sec-fetch-site") not in {None, "same-origin", "same-site", "none"}:
@@ -169,6 +176,8 @@ class BrowserBoundary:
             body = bytes(chunks)
             content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
             allowed_types = {"application/x-www-form-urlencoded"} if scope["path"] == "/web-api/auth/login" else {"application/json"}
+            if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
+                allowed_types = {'multipart/form-data'}
             if body and content_type not in allowed_types:
                 return await _error(415, "INVALID_CONTENT_TYPE", "请求格式不受支持。")(scope, receive, send)
             if scope["path"] == "/web-api/auth/login":
@@ -243,12 +252,14 @@ def create_web_app(
         _, enqueue = build_queue(settings)
     accounts = Accounts(account_settings)
     profiles = ProfileStore(settings.data_dir / "profile-intake.sqlite3")
+    materials = MaterialStore(settings.data_dir / 'materials')
 
     @asynccontextmanager
     async def lifespan(app):
         await accounts.init()
         try:
             profiles.init()
+            materials.init()
             yield
         finally:
             await accounts.close()
@@ -257,6 +268,7 @@ def create_web_app(
     app.state.store = store
     app.state.accounts = accounts
     app.state.profiles = profiles
+    app.state.materials = materials
     app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
                        dev_origin=dev_origin, development=development)
     app.include_router(accounts.router)
@@ -265,6 +277,7 @@ def create_web_app(
         return str(user.id)
 
     app.include_router(create_profile_router(profiles, owner))
+    app.include_router(create_materials_router(materials, profiles, owner))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
     app.include_router(create_router(store, enqueue, owner, prefix="/web-api/xhs",
                                      max_active_per_owner=2, max_active_total=20,
@@ -300,6 +313,7 @@ def create_web_app(
     @app.get("/profile", include_in_schema=False)
     @app.get("/application-profile", include_in_schema=False)
     @app.get("/mentor-matching", include_in_schema=False)
+    @app.get("/materials", include_in_schema=False)
     @app.get("/login", include_in_schema=False)
     @app.get("/register", include_in_schema=False)
     @app.get("/verify-email", include_in_schema=False)
