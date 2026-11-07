@@ -209,6 +209,11 @@ export interface components {
             /** Evidence Ids */
             evidence_ids?: string[];
             /**
+             * Generation Version
+             * @default materials.v1
+             */
+            generation_version: string;
+            /**
              * Id
              * Format: uuid
              */
@@ -305,8 +310,16 @@ export interface components {
         Evidence: {
             /** Confirmed */
             confirmed: boolean;
+            /** Field Path */
+            field_path?: string | null;
             /** Id */
             id: string;
+            /**
+             * Role
+             * @default unspecified
+             * @enum {string}
+             */
+            role: "unspecified" | "self_report" | "preference" | "target_time" | "eligibility_status" | "task_requirements" | "attachment";
             /** Source */
             source: string;
             /** Text */

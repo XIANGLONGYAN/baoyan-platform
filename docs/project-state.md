@@ -88,3 +88,9 @@ PR #7同步模型修正、嵌入高度和六份汇报材料；PR #8补齐原版�
 新模块为backend/src/baoyan/modules/materials，前端对应materials；文件库、七类画像草稿、乐观版本编辑/历史及MD/TXT/DOCX/PDF/PPTX导出已有实际实现。本机原313项及新增8项合计321项全部通过；随后新增1项扫描件不得假装已读的检查通过。API类型、typecheck、build通过。浏览器合成验收验证上传、版本1→2→恢复旧稿保存3、私有未保存稿切页/刷新恢复、真实PDF下载和375px无页面横向溢出。模型为合成适配，尚未当作真实模型验收；截图在忽略的var/frontend-qa/materials-desktop.png与materials-mobile.png。PDF曾发现外部中文语言包依赖，现已嵌入OFL字体并经Poppler渲染确认，wheel包含字体和许可。准备提交功能PR并经检查后合并main发布，发布后运行scripts/check_materials.py和--model实际闭环。
 
 DeepSeek原生Search / Fetch已用服务器既有Key真实HTTP200连通，无需用户另开Tavily；目前这只是接口连通，跨校导师页面还没扩充，不声明已全网推荐。待材料发布后直接接原生工具到导师发现，再推进模拟面试与其他台账。
+
+## 材料首版发布与内容审校（2026-11-07）
+
+PR #14已合并，公开HTTPS与服务器运行版本为cdd8f20e5255f02922ee10a28a4d45097d5e832e；发布run42385086477全部成功，含画像和材料真实HTTPS回归。手动check_materials.py --model也通过，真实8次模型调用和8次回放复用、5MiB原文件、五种实际导出和两账号隔离均通过；合成账号/文件/稿件已按脚本清理。证据保存在var/deployment/materials-cloud-smoke.json。
+
+人工审校同批文案发现申请入学年被写成本科入学年、方法偏好被写成已有能力、推免资格被写成学历状态；不能以HTTP与格式通过宣称内容正确。当前修复分支fix/materials-profile-semantics，给事实增加中文语义角色与精确路径，并区分新旧生成版本；本机材料9项与前端生成/类型/构建通过，等待PR及修后真实模型复测。其后优先直接接DeepSeek原生Search/Fetch到导师工作流，不要求Tavily，不恢复旧采集。

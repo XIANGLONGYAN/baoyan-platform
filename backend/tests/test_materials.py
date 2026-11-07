@@ -135,6 +135,12 @@ def test_generation_uses_pinned_profile_and_replays_without_another_model_call(w
     calls = []
 
     async def model(config, payload, evidence):
+        year = next(item for item in evidence if item.field_path == 'student_profile.background.entry_year')
+        assert year.role == 'target_time' and '研究生' in year.source and '不是本科' in year.source
+        method = next(item for item in evidence if item.field_path == 'student_profile.methods.accepted_methods[0]')
+        assert method.role == 'preference' and '可接受' in method.source
+        qualification = next(item for item in evidence if item.field_path == 'student_profile.background.qualification')
+        assert qualification.role == 'eligibility_status' and '推免' in qualification.source
         calls.append((payload.profile_revision, evidence))
         return Generated(title='合成生成草稿', body='合成测试大学，本人参与基线实验。', evidence_ids=['P1'], missing_information=['待补姓名']), {'model_requests': 1}, 'synthetic-model'
     monkeypatch.setattr(service, 'call_model', model)
@@ -144,6 +150,7 @@ def test_generation_uses_pinned_profile_and_replays_without_another_model_call(w
     assert first.status_code == 200, first.text
     record = first.json()
     assert record['profile_revision'] == 1 and record['model'] == 'synthetic-model' and not record['reviewed']
+    assert record['generation_version'] == 'materials.v1.1'
     changed = submission(revision=1); changed['student_profile']['background']['school'] = '合成新院校'
     assert client.post('/web-api/profile-intake/confirm', json=changed, headers=HEADERS).status_code == 200
     assert client.post(BASE + '/generate', json=payload, headers=HEADERS).json()['id'] == record['id']

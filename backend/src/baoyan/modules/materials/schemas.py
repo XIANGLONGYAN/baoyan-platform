@@ -30,6 +30,8 @@ class Evidence(Input):
     source: str
     text: str
     confirmed: bool
+    field_path: str | None = None
+    role: Literal['unspecified', 'self_report', 'preference', 'target_time', 'eligibility_status', 'task_requirements', 'attachment'] = 'unspecified'
 
 
 class DocumentWrite(Input):
@@ -78,6 +80,7 @@ class DocumentRead(Input):
     evidence_ids: list[str] = Field(default_factory=list)
     missing_information: list[str] = Field(default_factory=list)
     model: str | None = None
+    generation_version: str = 'materials.v1'
     usage: dict[str, int] = Field(default_factory=dict)
 
 
