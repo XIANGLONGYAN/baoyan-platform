@@ -65,6 +65,30 @@ class Generated(Input):
     report: Report | None
 
 
+class Starting(Generated):
+    question: Question
+    feedback: None
+    report: None
+
+
+class Following(Generated):
+    question: Question
+    feedback: Feedback
+    report: None
+
+
+class FinalAnswer(Generated):
+    question: None
+    feedback: Feedback
+    report: Report
+
+
+class Ending(Generated):
+    question: None
+    feedback: None
+    report: Report
+
+
 class Round(Input):
     number: int
     question: Question

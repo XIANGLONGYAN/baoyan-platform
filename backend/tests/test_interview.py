@@ -162,3 +162,31 @@ def test_common_queue_executes_interview_with_stable_existing_wire_ids(tmp_path,
     queue, _ = build_queue(settings); queue.interview_enqueue(command)
     task = queue.dequeue(); queue.execute(task)
     assert store.read('one', row['id'])['status'] == 'ready'
+
+
+@pytest.mark.parametrize('kind,answered,expected', [('start', 0, 'Starting'), ('answer', 1, 'Following'), ('answer', 2, 'FinalAnswer'), ('finish', 1, 'Ending')])
+def test_model_contract_requires_the_correct_turn_fields(tmp_path, monkeypatch, kind, answered, expected):
+    import asyncio
+    from pydantic import ValidationError
+    store, row, command = create(tmp_path)
+    row['rounds'] = [{'number': i + 1, 'question': question().model_dump(), 'answer': '本人负责结果核对。', 'feedback': None, 'answered_at': None} for i in range(answered)]
+    monkeypatch.setenv('DEEPSEEK_API_KEY', 'synthetic-only')
+    async def complete(config, instructions, payload, schema, **kwargs):
+        assert schema.__name__ == expected
+        assert payload['operation'] == {'Starting': 'first_question', 'Following': 'review_answer_and_follow_up', 'FinalAnswer': 'review_last_answer_and_report', 'Ending': 'report_only'}[expected]
+        assert 'final_turn' not in payload
+        shape = schema.model_json_schema()
+        assert shape['properties']['report'].get('type') == ('null' if expected in ('Starting', 'Following') else None)
+        with pytest.raises(ValidationError): schema.model_validate({'question': None, 'feedback': None, 'report': None})
+        result, usage, name = await model(row, kind)
+        return schema.model_validate(result.model_dump()), usage, name
+    monkeypatch.setattr(service, 'json_completion', complete)
+    asyncio.run(service.generate(row, kind))
+
+
+def test_report_only_output_cannot_skip_the_last_answer_feedback():
+    from pydantic import ValidationError
+    from baoyan.modules.interview.schemas import FinalAnswer, Ending
+    incomplete = {'question': None, 'feedback': None, 'report': report().model_dump()}
+    with pytest.raises(ValidationError): FinalAnswer.model_validate(incomplete)
+    assert Ending.model_validate(incomplete).report.summary == '合成面试练习复盘'
