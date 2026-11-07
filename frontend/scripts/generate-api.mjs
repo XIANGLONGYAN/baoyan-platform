@@ -97,6 +97,17 @@ from baoyan.modules.profile_intake.store import ProfileStore
 app = FastAPI()
 app.include_router(create_router(NoticeStore(Path('unused.sqlite3')), ProfileStore(Path('unused-profile.sqlite3')), ApplicationStore(Path('unused-app.sqlite3')), lambda: 'schema-only', lambda _: None))
 print(json.dumps(app.openapi(), ensure_ascii=False))
+`, reading: `
+import json
+from pathlib import Path
+from fastapi import FastAPI
+from baoyan.modules.reading.api import create_router
+from baoyan.modules.reading.store import ReadingStore
+from baoyan.modules.materials.store import MaterialStore
+from baoyan.modules.xiaohongshu.store import TaskStore
+app = FastAPI()
+app.include_router(create_router(ReadingStore(Path('unused')), MaterialStore(Path('unused-materials')), TaskStore(Path('unused-tasks.sqlite3')), lambda: 'schema-only', lambda _: None))
+print(json.dumps(app.openapi(), ensure_ascii=False))
 ` };
 for (const [module, source] of Object.entries(sources)) {
 const schema = JSON.parse(execFileSync(python, ['-c', source], {

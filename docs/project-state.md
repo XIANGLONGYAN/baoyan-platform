@@ -1,5 +1,10 @@
 # 当前项目状态与下一步
 
+## 2026-11-08当前进行中：图文与扫描件（未上线）
+
+工作树`yanlu-feature-rollout`，`feat/vision-reading`基于main fc7f062a9，当前有未提交实现；实际运行仍0a1dd6514。已写reading模块、网页/材料库/小红书入口、共享模型图片输入、PDFium渲染、Huey恢复及默认不付费HTTPS脚本，模块README记录边界。365项原/新增初次全量、reading新增3项共10项、前端API/类型/构建和Node3项通过；最终完整368项待CI。合成UI已验证扫描PDF预览→转写→人工核对修订→整理带引文→另存材料库→刷新/375px及XHS来源自动带入，截图var/frontend-qa/reading-desktop.jpg与reading-mobile.jpg。它们是合成模型界面证据，尚未真实reading模块线上验收，不能称已上线。下一步提交PR、CI、发布，再用服务器原Key执行`check_reading.py --model`，无须Tavily或新视觉Key。合成UI进程4625已按命令核对并停止。
+
+
 ## 2026-11-08上下文恢复入口（优先于下方历史）
 
 - 当前工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，分支`feat/vision-reading`，基于已发布main `0a1dd651449625e6a582e9fcbfe4c14f9ee39375`。旧研究树及未提交资料保持不动，不恢复Skill原文采集。

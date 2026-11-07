@@ -51,6 +51,15 @@ def build_queue(settings: Settings):
     dispatch_notices.__module__ = "baoyan.modules.official_notices.service"
     huey.notice_dispatch = huey.periodic_task(crontab(minute='*/5'), name="baoyan.notices.dispatch", retries=0)(dispatch_notices)
 
+    def reading(job_id: str):
+        from .modules.reading.store import ReadingStore
+        from .modules.reading.service import execute
+        from .modules.materials.store import MaterialStore
+        execute(job_id, ReadingStore(settings.data_dir / 'reading'), MaterialStore(settings.data_dir / 'materials'))
+
+    reading.__module__ = "baoyan.modules.reading.service"
+    huey.reading_enqueue = huey.task(name="baoyan.reading.execute", retries=0)(reading)
+
     # Initialize storage now, avoiding a later file created with public permissions.
     huey.pending_count()
     settings.queue_database.chmod(0o600)

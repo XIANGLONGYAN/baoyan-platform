@@ -173,7 +173,7 @@ function ResearchForm() {
   </div>;
 }
 
-function SourceItem({ source, index }: { source: Source; index: number }) {
+function SourceItem({ source, index, taskId }: { source: Source; index: number; taskId: string }) {
   const href = safeExternalUrl(source.source_url);
   return <li className="xhs-source" id={`source-${index + 1}`}>
     <div className="xhs-source-heading"><span className="xhs-source-index">{index + 1}</span><div>
@@ -183,7 +183,7 @@ function SourceItem({ source, index }: { source: Source; index: number }) {
       <div className="xhs-source-body">
         {source.text ? <div className="xhs-note-text" role="region" aria-label="笔记正文" tabIndex={0}>{source.text}</div> : <p className="muted">{source.detail_read ? '这篇笔记没有取得可显示的正文。' : '目前只有搜索结果，未取得这篇笔记的正文。'}</p>}
         {source.text_truncated && <p className="xhs-source-note">正文因长度限制已截断，可以打开原文继续阅读。</p>}
-        {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，图片文字未识别'}。</p>}
+        {(source.image_urls?.length ?? 0) > 0 && <p className="xhs-source-note">{source.image_urls?.length} 张图片{source.images_read ? '' : '，原采集未识别图片文字'}。<Link to={`/reading?task=${encodeURIComponent(taskId)}&note=${encodeURIComponent(source.note_id)}`}>选择图片识别与整理</Link></p>}
         {source.detail_error && <p className="xhs-source-note">正文读取未完成，可以打开原文查看。</p>}
         {Boolean(source.queries?.length) && <p className="xhs-source-query">搜索词：{source.queries?.join('；')}</p>}
         {href && <a href={href} target="_blank" rel="noopener noreferrer" className="xhs-text-link">在小红书查看原文 <ArrowUpRight size={14} aria-hidden="true" /></a>}
@@ -235,7 +235,7 @@ function TaskDetail({ id }: { id: string }) {
       },
     }}>{result.answer}</ReactMarkdown></div></section>}
     <section className="xhs-sources" aria-labelledby="sources-heading"><div className="xhs-section-heading"><h3 id="sources-heading">来源资料 <span>{sources.length}</span></h3><BookOpen size={20} strokeWidth={1.5} aria-hidden="true" /></div>
-      {sources.length ? <ol>{sources.map((source, index) => <SourceItem key={source.note_id} source={source} index={index} />)}</ol>
+      {sources.length ? <ol>{sources.map((source, index) => <SourceItem key={source.note_id} source={source} index={index} taskId={id} />)}</ol>
         : <div className="xhs-source-empty"><BookOpen size={28} strokeWidth={1.3} aria-hidden="true" /><p>{active ? '找到的资料会陆续显示在这里。' : '这次没有保存到来源资料。'}</p>{!active && <Link to="/research" className="xhs-text-link">换个关键词再试试</Link>}</div>}
     </section>
     <p className="xhs-coverage">{result.coverage || '仅展示本次搜索范围内的资料，不代表平台全部相关信息。'}</p>

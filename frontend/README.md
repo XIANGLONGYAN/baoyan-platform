@@ -126,3 +126,7 @@ backend/.venv/bin/python backend/tests/web_preview.py
 目前路由、导航和首页入口显式声明；没有通用插件注册框架，也不预建未来功能卡片。新增 SPA 路由时同步后端 `baoyan.web` 的页面路径允许范围，确保直接刷新可用。
 
 视觉实施参考 [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)；交互、可访问性和响应式验收参考 [Vercel web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md)。以真实浏览器检查补充类型与代码检查。后续路线见 [roadmap](../docs/roadmap.md)。
+
+## 图文与扫描件
+
+`/reading`支持材料PDF/图片及本人小红书来源的页图选择、后台进度、预览、原始转写、人工核对修订、整理引用与另存材料库。类型由实际reading API生成，模块边界与上线状态见[reading说明](../backend/src/baoyan/modules/reading/README.md)和project-state。

@@ -28,7 +28,7 @@ class ModelConfig:
         return cls(key.strip(), base.rstrip('/'), model)
 
 
-async def json_completion(config, instructions, payload, schema, *, max_tokens=6500):
+async def json_completion(config, instructions, payload, schema, *, max_tokens=6500, images=None):
     import json
     from openai import AsyncOpenAI, APIError, APIConnectionError, APITimeoutError
     try:
@@ -37,7 +37,7 @@ async def json_completion(config, instructions, payload, schema, *, max_tokens=6
                 response_format={'type': 'json_object'},
                 **({'extra_body': {'thinking': {'type': 'disabled'}}} if urlsplit(config.base).hostname == 'api.deepseek.com' else {}),
                 messages=[{'role': 'system', 'content': instructions + '只输出符合以下schema的JSON：' + json.dumps(schema.model_json_schema(), ensure_ascii=False)},
-                          {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}])
+                          {'role': 'user', 'content': ([{'type': 'text', 'text': json.dumps(payload, ensure_ascii=False)}] + [{'type': 'image_url', 'image_url': {'url': value, 'detail': 'original'}} for value in images]) if images else json.dumps(payload, ensure_ascii=False)}])
     except (APITimeoutError, APIConnectionError): raise ModelError('MODEL_UNAVAILABLE') from None
     except APIError as error:
         raise ModelError('MODEL_QUOTA' if getattr(error, 'status_code', None) in (402, 429) else 'MODEL_UNAVAILABLE') from None

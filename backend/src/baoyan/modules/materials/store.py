@@ -58,8 +58,9 @@ class MaterialStore:
         finally:
             db.close()
 
-    def add_file(self, owner, filename, media_type, data, text, warning):
-        identifier = str(uuid4())
+    def add_file(self, owner, filename, media_type, data, text, warning, *, identifier=None):
+        from uuid import UUID
+        identifier = str(UUID(str(identifier))) if identifier is not None else str(uuid4())
         record = FileRead(id=identifier, filename=filename, media_type=media_type, bytes=len(data),
                           sha256=hashlib.sha256(data).hexdigest(), created_at=now(), text=text, parse_warning=warning)
         path = self.root / 'files' / identifier
@@ -67,6 +68,15 @@ class MaterialStore:
         try:
             with self.connection() as db:
                 db.execute('BEGIN IMMEDIATE')
+                old = db.execute('SELECT owner,body FROM files WHERE id=?',(identifier,)).fetchone()
+                if old:
+                    previous=FileRead.model_validate_json(old['body'])
+                    if old['owner']!=owner or previous.sha256!=record.sha256:raise Conflict()
+                    return previous
+                if path.is_symlink():raise ValueError('Invalid material path')
+                if path.exists():
+                    if hashlib.sha256(path.read_bytes()).hexdigest()!=record.sha256:raise Conflict()
+                    path.unlink()  # Matching orphan left by an interrupted deterministic file creation.
                 count = db.execute('SELECT COUNT(*) FROM files WHERE owner=?', (owner,)).fetchone()[0]
                 if count >= 100:
                     raise GenerationState('FILE_LIMIT_REACHED')

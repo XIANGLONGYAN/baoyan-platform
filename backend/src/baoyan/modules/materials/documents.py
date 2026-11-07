@@ -11,7 +11,7 @@ MAX_UPLOAD = 5 * 1024 * 1024
 MAX_TEXT = 45000
 FONT_LOCK = Lock()
 MIME = {'pdf': 'application/pdf', 'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        'pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'txt': 'text/plain', 'md': 'text/markdown'}
+        'pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'txt': 'text/plain', 'md': 'text/markdown', 'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'webp': 'image/webp', 'gif': 'image/gif'}
 
 
 def filename(value):
@@ -30,6 +30,10 @@ def read_document(name, content):
             expected = 'word/document.xml' if extension == 'docx' else 'ppt/presentation.xml'
             if expected not in archive.namelist() or any(v.flag_bits & 1 for v in infos):
                 raise ValueError('INVALID_DOCUMENT')
+    if extension in ('png','jpg','jpeg','webp','gif'):
+        from ..reading.images import image_info, IMAGE_MIME
+        detected,_,_=image_info(content)
+        return IMAGE_MIME[detected], '', '原图已保存，图片文字尚未识别；可选择图文读取。'
     if extension == 'pdf':
         from pypdf import PdfReader
         if not content.startswith(b'%PDF-'):
