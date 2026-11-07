@@ -18,6 +18,8 @@ GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-p
 
 **面试练习**：`/interview`已上线，按固定画像与可选材料进行逐题回答、动态追问、反馈和复盘，支持暂停、历史与重练条件准备。科研/英文真实HTTPS两题样本通过；题目为AI练习题，语音/录像和院校真题库待实现，见[面试模块](backend/src/baoyan/modules/interview/README.md)。
 
+**申请工作台**：`/applications`已上线，记录申请项目与材料版本、截止和面试时间、联系日志与Offer，支持站内提醒、历史/归档恢复及并列比较；双账号真实HTTPS流程通过。本批日期由本人填写，不代发邮件或提交申请，见[模块说明](backend/src/baoyan/modules/applications/README.md)。
+
 ## 启动工作台
 
 在仓库根目录安装依赖：
