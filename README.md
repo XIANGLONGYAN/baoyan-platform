@@ -113,3 +113,5 @@ uv run --project backend --extra api --extra model --frozen pytest
 实际路由与 Pydantic 模型生成 `/openapi.json`；前端生成 `api.generated.ts` 并实际使用，不维护独立接口草案。顶层 `contracts/`、`apps/`、`tests/`、`infra/`、`evals/` 占位已清理，文档保留，小红书评测材料归模块内部。`pilot.json` 仍是未执行的采样计划。
 
 `.env`、登录状态、任务数据库与真实资料留在 Git 忽略的私有路径中。`scripts/` 保存小红书服务启动入口和已实际使用的发布、备份、Caddy及systemd配置；公共代码在确有复用时提取。
+
+图文与扫描件见[reading模块](backend/src/baoyan/modules/reading/README.md)，实际发布以项目状态为准。
