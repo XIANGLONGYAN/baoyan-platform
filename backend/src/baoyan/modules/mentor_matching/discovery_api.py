@@ -1,0 +1,72 @@
+"""Cookie-authenticated owner gateway; workers retain private checkpoints."""
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException
+
+from .discovery import DiscoveryCapabilities, DiscoveryConflict, DiscoveryJob, DiscoveryRequest, SourceSnapshot, public_job
+from .discovery_engine import NativeSettings, DiscoveryError
+
+
+def create_router(store, profiles, owner_dependency, enqueue):
+    router = APIRouter(prefix='/web-api/mentor-discovery', tags=['mentor-discovery'])
+
+    def require(owner, identifier):
+        job = store.get(identifier, owner)
+        if not job: raise HTTPException(404, detail={'code': 'DISCOVERY_NOT_FOUND'})
+        return job
+
+    def queue(job):
+        try: enqueue(job['id'])
+        except Exception:
+            job.update(status='interrupted', error='QUEUE_UNAVAILABLE', stage='interrupted')
+            store.save(job)
+        return public_job(job)
+
+    @router.get('/capabilities', response_model=DiscoveryCapabilities)
+    def capabilities(owner: str = Depends(owner_dependency)):
+        try:
+            NativeSettings.from_env()
+            ready = True
+        except DiscoveryError: ready = False
+        return DiscoveryCapabilities(ready=ready)
+
+    @router.get('/jobs', response_model=list[DiscoveryJob])
+    def jobs(owner: str = Depends(owner_dependency)):
+        return [public_job(job) for job in store.list(owner)]
+
+    @router.post('/jobs', response_model=DiscoveryJob, status_code=202)
+    def create(payload: DiscoveryRequest, owner: str = Depends(owner_dependency)):
+        profile = profiles.read(owner, payload.profile_revision)
+        if not profile: raise HTTPException(404, detail={'code': 'PROFILE_NOT_FOUND'})
+        try:
+            job, replay = store.create(owner, payload, profile.model_dump(mode='json'))
+        except DiscoveryConflict as error:
+            raise HTTPException(409, detail={'code': str(error)}) from None
+        # Replaying a durable request never starts a second paid task.
+        return public_job(job) if replay else queue(job)
+
+    @router.get('/jobs/{identifier}', response_model=DiscoveryJob)
+    def read(identifier: UUID, owner: str = Depends(owner_dependency)):
+        return public_job(require(owner, identifier))
+
+    @router.get('/jobs/{identifier}/sources/{source_id}', response_model=SourceSnapshot)
+    def source(identifier: UUID, source_id: str, owner: str = Depends(owner_dependency)):
+        job = require(owner, identifier)
+        result = next((s for s in job['result']['sources'] if s['id'] == source_id), None)
+        if not result: raise HTTPException(404, detail={'code': 'SOURCE_NOT_FOUND'})
+        return result
+
+    @router.post('/jobs/{identifier}/cancel', response_model=DiscoveryJob)
+    def cancel(identifier: UUID, owner: str = Depends(owner_dependency)):
+        require(owner, identifier)
+        return public_job(store.action(owner, identifier))
+
+    @router.post('/jobs/{identifier}/resume', response_model=DiscoveryJob)
+    def resume(identifier: UUID, owner: str = Depends(owner_dependency)):
+        require(owner, identifier)
+        try: job = store.action(owner, identifier, resume=True)
+        except DiscoveryConflict as error:
+            raise HTTPException(409, detail={'code': str(error)}) from None
+        return queue(job)
+
+    return router

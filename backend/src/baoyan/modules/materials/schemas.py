@@ -2,6 +2,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from ..profile_intake.context import Evidence
 
 Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation']
 KINDS = {'resume': '学术简历', 'statement': '个人陈述', 'introduction': '自我介绍',
@@ -23,15 +24,6 @@ class FileRead(Input):
     created_at: str
     text: str
     parse_warning: str | None = None
-
-
-class Evidence(Input):
-    id: str
-    source: str
-    text: str
-    confirmed: bool
-    field_path: str | None = None
-    role: Literal['unspecified', 'self_report', 'preference', 'target_time', 'eligibility_status', 'task_requirements', 'attachment'] = 'unspecified'
 
 
 class DocumentWrite(Input):

@@ -48,6 +48,7 @@ export default function HomePage() {
       </div>
     </section>
     <article className="intake-home-entry"><div><h3>研究画像</h3><p>整理真实经历与未来目标，核对后保存为你的申请档案。</p></div><Link className="button button--primary" to="/application-profile">完善研究画像<ArrowRight size={17} aria-hidden="true" /></Link></article>
+    <article className="intake-home-entry"><div><h3>联网找导师</h3><p>按研究目标搜索国内高校官网，查看研究依据、准备建议和查找记录。</p></div><Link className="button button--primary" to="/mentor-discovery">开始查找导师<ArrowRight size={17} aria-hidden="true" /></Link></article>
     <article className="intake-home-entry"><div><h3>导师匹配</h3><p>从已确认画像出发，查看研究契合、准备差距与双方依据。</p></div><Link className="button button--primary" to="/mentor-matching">进入导师匹配<ArrowRight size={17} aria-hidden="true" /></Link></article>
     <article className="intake-home-entry"><div><h3>材料工作台</h3><p>保存原文件，起草简历、文书与套磁邮件，核对后保存版本并导出。</p></div><Link className="button button--primary" to="/materials">准备申请材料<ArrowRight size={17} aria-hidden="true" /></Link></article>
     <section className="recent-section" aria-labelledby="recent-title"><div className="section-heading"><h2 id="recent-title">最近的调研</h2><Link to="/research" className="text-link">查看记录<ArrowUpRight size={14} aria-hidden="true" /></Link></div>

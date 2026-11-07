@@ -1,0 +1,227 @@
+"""Durable, owner-bound native-web discovery jobs; old sample workflow stays intact."""
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sqlite3
+from typing import Literal
+from uuid import UUID, uuid4
+
+from pydantic import BaseModel, ConfigDict, Field
+from ..profile_intake.context import Evidence
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+class DiscoveryRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    profile_revision: int = Field(ge=1)
+    request_id: UUID
+    question: str = Field(default='', max_length=2000)
+    max_searches: int = Field(default=4, ge=1, le=6)
+    max_pages: int = Field(default=6, ge=1, le=10)
+
+
+class Source(BaseModel):
+    id: str
+    url: str
+    title: str
+    fetched_at: str
+    sha256: str
+    text_truncated: bool = False
+
+
+class SourceSnapshot(Source):
+    text: str
+
+
+class Quote(BaseModel):
+    source_id: str
+    quote: str
+
+
+class CandidateRead(BaseModel):
+    name: str
+    school: str
+    department: str
+    identity_evidence: list[Quote]
+    research_evidence: list[Quote]
+    fit_reason: str
+    preparation: str
+    profile_fact_ids: list[str]
+    email: str | None = None
+    unknowns: list[str] = Field(default_factory=list)
+    citation_check: str = 'excerpt_presence_only'
+    annual_admissions_verified: bool = False
+
+
+class Usage(BaseModel):
+    model_requests: int = 0
+    search_requests: int = 0
+    fetch_requests: int = 0
+    total_tokens: int = 0
+
+
+class Trace(BaseModel):
+    step: str
+    at: str
+    query: str | None = None
+    results: int | None = None
+    source_id: str | None = None
+    title: str | None = None
+
+
+class DiscoveryResult(BaseModel):
+    sources: list[Source] = Field(default_factory=list)
+    candidates: list[CandidateRead] = Field(default_factory=list)
+    trace: list[Trace] = Field(default_factory=list)
+    usage: Usage = Field(default_factory=Usage)
+    summary: str = ''
+    clarifications: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    profile_facts: list[Evidence] = Field(default_factory=list)
+    scope: str = '有限官网检索；研究契合为模型分析，当年招生情况待核实。'
+
+
+class DiscoveryJob(BaseModel):
+    id: UUID
+    request: DiscoveryRequest
+    status: Literal['queued', 'running', 'succeeded', 'partial', 'failed', 'interrupted', 'cancelled']
+    stage: str
+    created_at: str
+    updated_at: str
+    result: DiscoveryResult = Field(default_factory=DiscoveryResult)
+    error: str | None = None
+    cancel_requested: bool = False
+    can_resume: bool = False
+
+
+class DiscoveryCapabilities(BaseModel):
+    ready: bool
+    max_searches: int = 6
+    max_pages: int = 10
+    description: str = '使用现有DeepSeek接口搜索并读取国内高校、科研院所官网。配置就绪不代表外部服务实时可用。'
+
+
+class DiscoveryConflict(ValueError):
+    pass
+
+
+class DiscoveryStore:
+    def __init__(self, path: Path):
+        self.path = Path(path)
+
+    def init(self):
+        import os
+        if self.path.is_symlink() or self.path.parent.is_symlink():
+            raise ValueError('Invalid discovery private path')
+        self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        fd = os.open(self.path, os.O_CREAT | os.O_WRONLY, 0o600); os.close(fd)
+        self.path.chmod(0o600)
+        with self.db() as db:
+            db.execute('PRAGMA journal_mode=WAL')
+            db.execute('''CREATE TABLE IF NOT EXISTS discovery_jobs(
+                id TEXT PRIMARY KEY,owner TEXT NOT NULL,request_id TEXT NOT NULL,fingerprint TEXT NOT NULL,
+                body TEXT NOT NULL,UNIQUE(owner,request_id))''')
+
+    @contextmanager
+    def db(self):
+        db = sqlite3.connect(self.path, timeout=10)
+        db.row_factory = sqlite3.Row
+        try:
+            with db: yield db
+        finally: db.close()
+
+    def create(self, owner, request, profile):
+        raw = request.model_dump(mode='json')
+        fingerprint = hashlib.sha256(json.dumps(raw, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            existing = db.execute('SELECT * FROM discovery_jobs WHERE owner=? AND request_id=?', (owner, str(request.request_id))).fetchone()
+            if existing:
+                if existing['fingerprint'] != fingerprint: raise DiscoveryConflict('REQUEST_CONFLICT')
+                return json.loads(existing['body']), True
+            rows = [json.loads(r[0]) for r in db.execute('SELECT body FROM discovery_jobs')]
+            active = [r for r in rows if r['status'] in ('queued', 'running')]
+            if len(active) >= 20 or sum(r['_owner'] == owner for r in active) >= 2:
+                raise DiscoveryConflict('DISCOVERY_LIMIT_REACHED')
+            job = {'id': str(uuid4()), '_owner': owner, '_profile': profile, '_state': {},
+                   'request': raw, 'status': 'queued', 'stage': 'queued', 'created_at': now(), 'updated_at': now(),
+                   'result': {'sources': [], 'candidates': [], 'trace': [], 'usage': {'model_requests': 0, 'search_requests': 0, 'fetch_requests': 0}},
+                   'error': None, 'cancel_requested': False}
+            db.execute('INSERT INTO discovery_jobs VALUES(?,?,?,?,?)', (job['id'], owner, str(request.request_id), fingerprint, json.dumps(job, ensure_ascii=False)))
+        return job, False
+
+    def get(self, identifier, owner=None):
+        with self.db() as db:
+            row = db.execute('SELECT body FROM discovery_jobs WHERE id=?' + (' AND owner=?' if owner else ''),
+                             (str(identifier), owner) if owner else (str(identifier),)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def list(self, owner):
+        with self.db() as db:
+            return [json.loads(r[0]) for r in db.execute('SELECT body FROM discovery_jobs WHERE owner=? ORDER BY rowid DESC LIMIT 30', (owner,))]
+
+    def save(self, job):
+        job['updated_at'] = now()
+        with self.db() as db:
+            old = db.execute('SELECT body FROM discovery_jobs WHERE id=?', (job['id'],)).fetchone()
+            if old and json.loads(old[0]).get('cancel_requested'):
+                job['cancel_requested'] = True
+            db.execute('UPDATE discovery_jobs SET body=? WHERE id=?', (json.dumps(job, ensure_ascii=False), job['id']))
+
+    def claim(self, identifier):
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute('SELECT body FROM discovery_jobs WHERE id=?', (str(identifier),)).fetchone()
+            job = json.loads(row[0]) if row else None
+            if not job or job['status'] != 'queued': return None
+            job.update(status='running', stage='planning', updated_at=now())
+            db.execute('UPDATE discovery_jobs SET body=? WHERE id=?', (json.dumps(job, ensure_ascii=False), str(identifier)))
+        return job
+
+    def action(self, owner, identifier, resume=False):
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute('SELECT body FROM discovery_jobs WHERE id=? AND owner=?', (str(identifier), owner)).fetchone()
+            if not row: return None
+            job = json.loads(row[0])
+            if resume:
+                if job['status'] not in ('failed', 'interrupted') or job['result']['usage']['model_requests'] >= 5:
+                    raise DiscoveryConflict('DISCOVERY_NOT_RESUMABLE')
+                active = [json.loads(row[0]) for row in db.execute('SELECT body FROM discovery_jobs')
+                          if json.loads(row[0])['status'] in ('queued', 'running')]
+                if len(active) >= 20 or sum(row['_owner'] == owner for row in active) >= 2:
+                    raise DiscoveryConflict('DISCOVERY_LIMIT_REACHED')
+                job.update(status='queued', stage='queued', error=None, cancel_requested=False)
+            elif job['status'] in ('queued', 'running'):
+                job['cancel_requested'] = True
+                if job['status'] == 'queued': job.update(status='cancelled', stage='cancelled')
+            job['updated_at'] = now()
+            db.execute('UPDATE discovery_jobs SET body=? WHERE id=? AND owner=?', (json.dumps(job, ensure_ascii=False), str(identifier), owner))
+        return job
+
+    def recover(self):
+        with self.db() as db:
+            rows = db.execute('SELECT id,body FROM discovery_jobs').fetchall()
+            count = 0
+            for row in rows:
+                job = json.loads(row['body'])
+                if job['status'] == 'running':
+                    job.update(status='interrupted', stage='interrupted', error='DISCOVERY_INTERRUPTED', updated_at=now())
+                    db.execute('UPDATE discovery_jobs SET body=? WHERE id=?', (json.dumps(job, ensure_ascii=False), row['id'])); count += 1
+        return count
+
+    def queued_ids(self):
+        with self.db() as db:
+            return [r['id'] for r in db.execute('SELECT id,body FROM discovery_jobs') if json.loads(r['body'])['status'] == 'queued']
+
+
+def public_job(job):
+    result = json.loads(json.dumps(job['result']))
+    for source in result.get('sources', []): source.pop('text', None)
+    return DiscoveryJob(**{k: job[k] for k in DiscoveryJob.model_fields if k in job and k not in ('result', 'can_resume')},
+                        result=result, can_resume=job['status'] in ('failed', 'interrupted') and job['result']['usage']['model_requests'] < 5)

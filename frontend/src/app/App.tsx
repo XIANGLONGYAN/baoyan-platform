@@ -12,6 +12,7 @@ const ProfilePage = lazy(() => import('../modules/accounts/ProfilePage'));
 const ResearchPage = lazy(() => import('../modules/xiaohongshu/ResearchPage'));
 const IntakePage = lazy(() => import('../modules/profile-intake/IntakePage'));
 const MentorPage = lazy(() => import('../modules/mentor-matching/MentorPage'));
+const DiscoveryPage = lazy(() => import('../modules/mentor-discovery/DiscoveryPage'));
 const MaterialsPage = lazy(() => import('../modules/materials/MaterialsPage'));
 
 function Brand() {
@@ -27,6 +28,7 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
     <NavLink to="/profile" onClick={onNavigate}><UserRound size={18} aria-hidden="true" /><span>个人资料</span></NavLink>
     <p className="nav-label">已接入功能</p>
     <NavLink to="/application-profile" onClick={onNavigate}><UserRound size={18} aria-hidden="true" /><span>研究画像</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
+    <NavLink to="/mentor-discovery" onClick={onNavigate}><Search size={18} aria-hidden="true" /><span>联网找导师</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
     <NavLink to="/mentor-matching" onClick={onNavigate}><Compass size={18} aria-hidden="true" /><span>导师匹配</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
     <NavLink to="/research" onClick={onNavigate}><Search size={18} aria-hidden="true" /><span>信息调研</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
     <NavLink to="/materials" onClick={onNavigate}><BookOpen size={18} aria-hidden="true" /><span>材料工作台</span><ChevronRight size={15} aria-hidden="true" /></NavLink>
@@ -41,7 +43,7 @@ function Workbench() {
   const [helpOpen, setHelpOpen] = useState(false);
   const connection = useCapabilities();
   const isResearch = location.pathname.startsWith('/research');
-  const pageTitle = isResearch ? '信息调研' : location.pathname === '/materials' ? '材料工作台' : location.pathname === '/mentor-matching' ? '导师匹配' : location.pathname === '/application-profile' ? '研究画像' : location.pathname === '/profile' ? '个人资料' : location.pathname === '/' ? '首页' : '页面未找到';
+  const pageTitle = location.pathname === '/mentor-discovery' ? '联网找导师' : isResearch ? '信息调研' : location.pathname === '/materials' ? '材料工作台' : location.pathname === '/mentor-matching' ? '导师匹配' : location.pathname === '/application-profile' ? '研究画像' : location.pathname === '/profile' ? '个人资料' : location.pathname === '/' ? '首页' : '页面未找到';
 
   useEffect(() => {
     document.title = `${pageTitle} · 研路 AI`;
@@ -80,6 +82,7 @@ function Workbench() {
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/application-profile" element={<IntakePage />} />
             <Route path="/mentor-matching" element={<MentorPage />} />
+            <Route path="/mentor-discovery" element={<DiscoveryPage />} />
             <Route path="/materials" element={<MaterialsPage />} />
             <Route path="/research" element={<ResearchPage />} />
             <Route path="/research/:taskId" element={<ResearchPage />} />
