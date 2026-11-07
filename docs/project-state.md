@@ -1,5 +1,9 @@
 # 当前项目状态与下一步
 
+## 2026-11-07当前开发入口
+
+新竞品功能开发Goal已active，旧Skill采集Goal已由用户清除。当前工作目录为`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，分支feat/materials-workbench，从origin/main a8f71b89a建立。旧研究工作树及未提交资料保留，不恢复采集。目标和验收见[competitor-rollout-goal](competitor-rollout-goal.md)。第一批材料工作台代码已实现；本机完整321项后端测试加1项新增扫描件保护检查、前端API类型/类型检查/构建通过。合成浏览器验收已验证上传、生成、版本、恢复、下载与375px布局；尚未上线或做真实模型验收。中文PDF已改为嵌入OFL字体，并用无中文语言包的Poppler渲染验证可见文字正常；下一步提交功能PR、CI及线上HTTPS/真实模型验收。用户改为优先模型自主联网或无独立Key工具，不以Tavily申请为开发前置。用户小红书笔记已经本机MCP实际读到正文并登记为C14（3张图未读），具体边界见功能台账；下方历史验证日期保持原样。
+
 更新：2026-11-04（Asia/Shanghai）。当前事实以本页、Git和实际服务检查为准；产品决策见[product-context](product-context.md)，规则见[AGENTS](../AGENTS.md)。旧阶段细节保留于Git历史。
 
 ## 最新方向：Skill库与竞品功能覆盖（2026-11-04）
@@ -78,3 +82,9 @@ PR #7同步模型修正、嵌入高度和六份汇报材料；PR #8补齐原版�
 - var/repository-backups/2026-11-01-before-main-merge.bundle为已verify的Git备份，不包含忽略的运行数据。PR #2及Nov1 main发布检查/清理细节保存在Git历史。
 
 域名已购买实名，香港网站已上线，不重复要求购买域名/服务器、注册公司或商标。品牌研路 AI，标语让你研路无碍；小鹿、成长地图和长期记忆仍是后续方向。
+
+## 材料批次验证断点（2026-11-07）
+
+新模块为backend/src/baoyan/modules/materials，前端对应materials；文件库、七类画像草稿、乐观版本编辑/历史及MD/TXT/DOCX/PDF/PPTX导出已有实际实现。本机原313项及新增8项合计321项全部通过；随后新增1项扫描件不得假装已读的检查通过。API类型、typecheck、build通过。浏览器合成验收验证上传、版本1→2→恢复旧稿保存3、私有未保存稿切页/刷新恢复、真实PDF下载和375px无页面横向溢出。模型为合成适配，尚未当作真实模型验收；截图在忽略的var/frontend-qa/materials-desktop.png与materials-mobile.png。PDF曾发现外部中文语言包依赖，现已嵌入OFL字体并经Poppler渲染确认，wheel包含字体和许可。准备提交功能PR并经检查后合并main发布，发布后运行scripts/check_materials.py和--model实际闭环。
+
+DeepSeek原生Search / Fetch已用服务器既有Key真实HTTP200连通，无需用户另开Tavily；目前这只是接口连通，跨校导师页面还没扩充，不声明已全网推荐。待材料发布后直接接原生工具到导师发现，再推进模拟面试与其他台账。

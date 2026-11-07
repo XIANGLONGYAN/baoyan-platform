@@ -1,0 +1,99 @@
+from typing import Annotated, Literal
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+Kind = Literal['resume', 'statement', 'introduction', 'research_plan', 'outreach', 'recommender_brief', 'presentation']
+KINDS = {'resume': '学术简历', 'statement': '个人陈述', 'introduction': '自我介绍',
+         'research_plan': '研究计划', 'outreach': '套磁邮件', 'recommender_brief': '推荐人事实提纲', 'presentation': '介绍与答辩提纲'}
+Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+Body = Annotated[str, StringConstraints(max_length=40000)]
+
+
+class Input(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+
+class FileRead(Input):
+    id: UUID
+    filename: str
+    media_type: str
+    bytes: int
+    sha256: str
+    created_at: str
+    text: str
+    parse_warning: str | None = None
+
+
+class Evidence(Input):
+    id: str
+    source: str
+    text: str
+    confirmed: bool
+
+
+class DocumentWrite(Input):
+    kind: Kind
+    title: Short
+    body: Body = ''
+
+
+class EditWrite(Input):
+    expected_revision: int = Field(ge=1)
+    title: Short
+    body: Body
+    reviewed: bool = False
+
+
+class GenerateWrite(Input):
+    kind: Kind
+    profile_revision: int = Field(ge=1)
+    request_id: UUID
+    attachment_ids: list[UUID] = Field(default_factory=list, max_length=3)
+    requirements: str = Field(default='', max_length=6000)
+    language: Literal['zh', 'en'] = 'zh'
+
+
+class Generated(Input):
+    title: Short
+    body: Annotated[str, StringConstraints(min_length=1, max_length=40000)]
+    evidence_ids: list[str] = Field(max_length=100)
+    missing_information: list[str] = Field(max_length=25)
+
+
+class DocumentRead(Input):
+    id: UUID
+    kind: Kind
+    title: str
+    body: str
+    revision: int
+    created_at: str
+    updated_at: str
+    reviewed: bool
+    profile_revision: int | None = None
+    profile_hash: str | None = None
+    requirements: str = ''
+    language: str = 'zh'
+    evidence: list[Evidence] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+    missing_information: list[str] = Field(default_factory=list)
+    model: str | None = None
+    usage: dict[str, int] = Field(default_factory=dict)
+
+
+class DocumentSummary(Input):
+    id: UUID
+    kind: Kind
+    title: str
+    revision: int
+    updated_at: str
+    reviewed: bool
+    profile_revision: int | None = None
+
+
+class Capabilities(Input):
+    generation_ready: bool
+    kinds: dict[str, str]
+    upload_limit_bytes: int
+    file_formats: list[str]
+    export_formats: list[str]

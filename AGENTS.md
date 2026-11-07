@@ -47,3 +47,7 @@
 - 保研Skill库见skills/README.md及catalog.json。upstream是未启用的第三方参考快照；现有运行Skill仍归业务模块。收集、适配、接入、真实验收分别记录。
 - 用户计划早中晚主动对齐，其余时间在其设置的Goal下推进；没有新设定时通知。目标按可验收批次定义，保持项目记忆，不把收集数量等同交付数量。
 - 既有DeepSeek API按必要测试使用，用户未设日费用上限；不用反复询问key或要求先填预算，余额不足再对齐。
+
+## 2026-11-07当前Goal（优先于旧Skill采集安排）
+
+用户已清除旧采集Goal，当前active Goal为竞品功能覆盖开发，见docs/competitor-rollout-goal.md。先实现并接入现有网页，再改善前端体验。不得恢复大规模Skill收集。当前功能工作树为yanlu-feature-rollout，旧baoyan-platform研究工作树保留全部资料且不混入新功能。第一批材料工作台，其后模拟面试、申请进度和公告等；仅真实验收后更新实现/上线状态。

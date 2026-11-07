@@ -44,6 +44,16 @@ from baoyan.modules.profile_intake.store import ProfileStore
 app = FastAPI()
 app.include_router(create_router(ProfileStore(Path('unused.sqlite3')), lambda: 'schema-only', internal_secret=lambda: 'synthetic-schema-only'))
 print(json.dumps(app.openapi(), ensure_ascii=False))
+`, materials: `
+import json
+from pathlib import Path
+from fastapi import FastAPI
+from baoyan.modules.materials.api import create_router
+from baoyan.modules.materials.store import MaterialStore
+from baoyan.modules.profile_intake.store import ProfileStore
+app = FastAPI()
+app.include_router(create_router(MaterialStore(Path('unused')), ProfileStore(Path('unused.sqlite3')), lambda: 'schema-only'))
+print(json.dumps(app.openapi(), ensure_ascii=False))
 ` };
 for (const [module, source] of Object.entries(sources)) {
 const schema = JSON.parse(execFileSync(python, ['-c', source], {
