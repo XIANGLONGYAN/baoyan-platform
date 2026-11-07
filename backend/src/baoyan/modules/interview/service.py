@@ -6,7 +6,7 @@ import re
 from baoyan.model_api import ModelConfig, ModelError, json_completion
 from ..profile_intake.context import profile_facts, Evidence, SEMANTICS
 from ..profile_intake.schemas import ProfileRead
-from .schemas import Generated
+from .schemas import Generated, Starting, Following, FinalAnswer, Ending
 
 TRACKS = {'comprehensive': '综合保研面试：研究经历、专业基础、研究动机交替，并围绕具体回答追问',
           'research': '科研专项：研究问题、本人贡献、方法选择、实验或田野依据、局限与可复现性',
@@ -59,17 +59,29 @@ async def generate(session, kind):
         '评分只是表达练习的模型建议，不是学术能力排名或录取评估。不要声称事实已独立核实；知识判断有不确定性时明确建议查教材或原论文。'
         'strengths说具体已做到的事；improvements给下一次能做的改进；answer_outline只给结构与待本人补充项，不代写未经本人提供的成果。'
         '结束报告综合已回答内容，answer_refs引用有回答的题号；next_steps是具体练习任务，不把建议写成已完成。'
-        'start只输出question；answer必须feedback，未达上限同时给下一question，达到上限则给report且question=null；'
-        'finish只给report，不点评未回答的问题。三个顶层字段question/feedback/report都必须出现，未使用的字段明确为null。'
+        '三个顶层字段question/feedback/report都必须出现，未使用的字段明确为null。'
         'criteria.name只能使用切题程度、表达结构、依据与边界、反思深度，score必须是1到5的整数；不翻译这些枚举值。'
         'question.topic只能使用research/foundations/english/motivation。英文专项prompt必须英文，反馈允许中文。'
         '所有输出用自然、克制的语言，不输出夸大鼓励或羞辱性表达。')
-    payload = {'operation': kind, 'final_turn': final, 'track': TRACKS[session['request']['track']],
+    if kind == 'start':
+        operation = 'first_question'
+        instructions += '本次只生成第一问：question必须是对象，feedback和report为null。'
+    elif kind == 'finish':
+        operation = 'report_only'
+        instructions += '用户提前结束，本次没有新回答。只生成整轮report，question和feedback为null，不点评未回答的问题。'
+    elif final:
+        operation = 'review_last_answer_and_report'
+        instructions += '本次刚收到最后一题的新回答。必须先给这题的feedback对象，再给整轮report对象；question为null。不能省略最后一题反馈，不能把本次当作只写总复盘。'
+    else:
+        operation = 'review_answer_and_follow_up'
+        instructions += '本次刚收到一题的新回答。必须给这题的feedback对象和下一问question对象，report为null；不要只给总结。'
+    payload = {'operation': operation, 'track': TRACKS[session['request']['track']],
                'target': session['request']['target'], 'max_questions': session['request']['max_questions'],
                'profile_facts': [f.model_dump(mode='json') for f in facts],
                'rounds': [{k: r[k] for k in ('number', 'question', 'answer')} for r in session['rounds']]}
     if len(json.dumps(payload, ensure_ascii=False)) > 180000: raise ModelError('INTERVIEW_CONTEXT_TOO_LARGE', 422)
-    result, usage, model = await json_completion(config, instructions, payload, Generated, max_tokens=6000)
+    schema = Starting if kind == 'start' else Ending if kind == 'finish' else FinalAnswer if final else Following
+    result, usage, model = await json_completion(config, instructions, payload, schema, max_tokens=6000)
     validate(result, session, kind, facts)
     return result, usage, model
 

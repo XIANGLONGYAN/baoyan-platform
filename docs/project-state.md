@@ -135,3 +135,13 @@ PR16发布为579654e2a，main run42392715004的verify/publish及画像、材料�
 英文诊断94005已exit0；同一合成英文原答再次调用通过schema与引文校验（2795成功Token），未复现首次格式错误，不能声称已找到具体根因。已将顶层null字段、评分整数及枚举不翻译的要求明确写入提示。运行端仍保留严格拒绝和显式重试，不添加自动付费修复。后续完整英文闭环仍须HTTPS验收。私有诊断文件interview-diagnostic-data.json保留，模型原始值不加入生产日志。
 
 本机临时面试UI进程93693已停止（只停本轮进程），不要为恢复上下文重启。已加入默认不付费的导师/面试HTTPS发布回归。当前英文诊断终态与原始失败均保留；最终提示新增明确顶层字段、整数及固定枚举，但根因未证实，不宣称彻底消除模型格式偶发失败。
+
+## 面试PR18发布后严格模型输出修正（仍待整轮验收）
+
+PR18已发布为b818d6c450914c2edbc595f396c961379a177ac2，main run42405768565及默认画像/材料/导师/面试隔离回归成功。实际research HTTPS到最后一题时出现MODEL_INVALID_RESULT，未完成验收；完整合成失败会话已保存var/deployment/interview-research-failed-session.json，脚本已清理合成账号。不能以发布成功称面试闭环验收已通过。
+
+修复分支fix/interview-turn-contracts：按首题、追问、最后一题+复盘、提前结束只复盘定义四种严格输出模型。第一次隔离严格契约预检中科研最后一题通过，但英文最后一题仍失败；本次保留的安全合成原输出明确为feedback=null、report对象，说明模型把最后一题等同“只写复盘”。因此将模型operation改为first_question/review_answer_and_follow_up/review_last_answer_and_report/report_only，每次只给当前操作说明，去掉易混淆的通用final_turn布尔字段及四种步骤混在一起的说明；保留严格逐题反馈要求，不接受省略反馈以通过检查。原失败具体字段未获保存的其他个案仍不能据此逐一断定。
+
+当前真实v2预检句柄17229（上传后运行），结果var/deployment/interview-contract-preflight-v2-result.json；要先检查此句柄状态，不盲目重启。目标是重放失败科研最后一步并新跑英文完整2题，之后PR/发布并重跑research、english真实HTTPS。前一严格契约预检结果interview-contract-preflight-data.json（包含合成raw诊断；不是生产日志）。本机最近完整339项/API通过，随后新增实际失败“仅报告不能替代最后一题反馈”的回归，待执行。整个Goal仍active，不把该批或材料/导师三批当全部完成。
+
+修正v2预检17229已成功：原失败科研最后一步在保留原答上下文下返回最后一题反馈+报告（3846成功Token）；英文整轮2题完成，3次模型请求、9073成功Token，最后一题反馈及原答引文齐全。记录在interview-contract-preflight-v2-data.json，4份输出均无schema错误。新增失败用例后11项面试行为通过；准备PR修正后部署并正式重测HTTPS，不能把隔离预检当上线验收。
