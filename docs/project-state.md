@@ -2,10 +2,10 @@
 
 ## 2026-11-08上下文恢复入口（优先于下方历史）
 
-- 开发工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，当前分支`feat/application-workspace`，基于已发布main `894a7c32f726d63eb470cc68f0d01009e0f90fc1`。旧研究工作树及全部未提交资料保留，不恢复Skill采集。
-- 整体竞品功能覆盖Goal仍active，完整范围F01–F39（F39重设计后置），不能把材料、导师和面试三批当全部完成。
-- 已交付：原账号/画像及小红书流程；材料PR14/15；导师联网发现PR16（无需Tavily，复用DeepSeek Search/Fetch）；文字面试PR18及修复PR19。语音/录像、OCR、真题资料库、官方公告、院校定位、申请/Offer管理、导师到套磁自动衔接等仍有缺口。
-- 当前运行版894a7c32f，main run42406861695全部成功，公开HTTPS health已核对。默认发布回归含画像、材料、导师、面试的合成隔离检查且不调用模型。
+- 开发工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，当前分支`feat/official-notices`，基于已发布main `dc7b3ff274e954508a114ad5d02762bf1c9c87d4`。旧研究工作树及全部未提交资料保留，不恢复Skill采集。
+- 整体竞品功能覆盖Goal仍active，完整范围F01–F39（F39重设计后置），不能把材料、导师、面试和申请四批当全部完成。
+- 已交付：原账号/画像及小红书流程；材料PR14/15；导师联网发现PR16（无需Tavily，复用DeepSeek Search/Fetch）；文字面试PR18及修复PR19；申请工作台PR21。语音/录像、OCR、真题资料库、官方公告、院校定位、导师到套磁自动衔接等仍有缺口。
+- 当前运行版dc7b3ff27，main run42415285002全部成功，公开HTTPS health已核对。默认发布回归包含画像、材料、导师、面试与申请工作台；本批申请验收没有调用模型。
 - 文字面试正式HTTPS已通过科研与英文各2题：分别3请求/9338成功Token、3请求/9477成功Token，末题反馈与复盘均齐全，原话引用、材料快照、重复请求、暂停恢复、历史与两账号隔离通过。两个脚本都exit0，临时账号/材料/会话已精确清理。报告`var/deployment/interview-https-research-report.json`和`interview-https-english-report.json`，服务器私有`.out`也保留。
 - PR18原始research HTTPS末题失败、隔离英文feedback=null的复现记录保留在`interview-cloud-research-before-contract-fix.json`、`interview-contract-preflight-data.json`，不能覆盖以伪装全程成功。PR19将首问/点评追问/末题点评+报告/提前结束报告按强类型与当前操作分开，不接受省略末题反馈，不自动重发付费调用。修复后预检及实际HTTPS均通过，不宣称彻底消除所有模型格式或知识评分问题。
 - 新面试代码`backend/src/baoyan/modules/interview`，前端对应interview；新增真实共享`baoyan/model_api.py`与`baoyan/jobs.py`，保留旧小红书队列导入与序列化ID。旧材料生成额外真实一稿回归通过（1164成功Token），见`shared-model-material.json`；原材料目标年/提交年、推荐人关系的残余语义问题仍留F20/F38。
@@ -157,3 +157,7 @@ PR18已发布为b818d6c450914c2edbc595f396c961379a177ac2，main run42405768565�
 合成浏览器验证：新建申请及2026-11-09 18:00截止提醒；日期2027-07-01 23:59保存无偏移、草稿刷新恢复、材料固定v1、联系记录；项目v1→v2→旧v1载入保存v3→归档v4→恢复v5；提醒知晓/恢复；2份Offer表；375px根scrollWidth=375，对比表局部滚动、搜索参数直达后焦点移到详情。截图var/frontend-qa/applications-desktop.png及applications-mobile.png；本次未用模型，不把合成学校当实际招生。临时UI PID97163已停止，无需重启。
 
 新增Windows tzdata条件依赖，uv.lock已更新，macOS/Linux使用系统IANA库。新增scripts/check_applications.py（无模型）并加入发布回归，尚未线上运行。下一步补检查结果后提交PR，经CI合并发布并实际HTTPS验收；不要提前标记上线。当前前端小改补齐输入name/自动填充设置，并增加显式改用新材料版本按钮，行为复检句柄44142待取终态；frontend构建后需最终确认。所有原研究资料工作树保持未动。
+
+## 申请工作台发布验收（2026-11-08）
+
+PR21已合并并发布dc7b3ff27，run42415285002的verify/publish及五类真实HTTPS回归均通过。新增check_applications.py执行两账号完整流程，6版历史、绑定材料v1而原文档更新v2、时区与提醒、归档恢复、Offer并列与跨账号拒绝均通过，模型调用0。旧材料export/txt?revision=1也实际返回原版本。合成记录已清理，仅保留私有验收证明。完整本机348项与前端检查通过；后续改动以新的验证为准，不重复既有验收充作新进展。
