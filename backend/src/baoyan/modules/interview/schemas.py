@@ -1,0 +1,114 @@
+from typing import Annotated, Literal
+from uuid import UUID
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from ..profile_intake.context import Evidence
+
+Track = Literal['comprehensive', 'research', 'foundations', 'english']
+Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+
+
+class Input(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+
+class Start(Input):
+    request_id: UUID
+    profile_revision: int = Field(ge=1)
+    track: Track = 'comprehensive'
+    max_questions: int = Field(default=5, ge=2, le=10)
+    target: str = Field(default='', max_length=2000)
+    material_id: UUID | None = None
+
+
+class Action(Input):
+    request_id: UUID
+    expected_revision: int = Field(ge=1)
+
+
+class Answer(Action):
+    question_number: int = Field(ge=1, le=10)
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)]
+
+
+class Question(Input):
+    prompt: Text
+    topic: Literal['research', 'foundations', 'english', 'motivation']
+    purpose: Text
+    evidence_ids: list[str] = Field(max_length=25)
+
+
+class Criterion(Input):
+    name: Literal['切题程度', '表达结构', '依据与边界', '反思深度']
+    score: int = Field(ge=1, le=5)
+    quote: Annotated[str, StringConstraints(min_length=1, max_length=400)]
+    comment: Text
+
+
+class Feedback(Input):
+    criteria: list[Criterion] = Field(min_length=1, max_length=4)
+    strengths: list[Text] = Field(max_length=5)
+    improvements: list[Text] = Field(min_length=1, max_length=5)
+    answer_outline: Text
+
+
+class Report(Input):
+    summary: Text
+    strengths: list[Text] = Field(max_length=5)
+    next_steps: list[Text] = Field(min_length=1, max_length=6)
+    practice_topics: list[Text] = Field(max_length=6)
+    answer_refs: list[int] = Field(max_length=10)
+
+
+class Generated(Input):
+    question: Question | None
+    feedback: Feedback | None
+    report: Report | None
+
+
+class Round(Input):
+    number: int
+    question: Question
+    answer: str | None = None
+    answered_at: str | None = None
+    feedback: Feedback | None = None
+
+
+class MaterialReference(Input):
+    id: UUID
+    revision: int
+    title: str
+
+
+class Session(Input):
+    id: UUID
+    request: Start
+    revision: int
+    status: Literal['queued', 'generating', 'ready', 'paused', 'error', 'completed', 'cancelled']
+    created_at: str
+    updated_at: str
+    rounds: list[Round]
+    evidence: list[Evidence]
+    report: Report | None
+    error: str | None
+    can_retry: bool
+    cancel_requested: bool
+    material: MaterialReference | None
+    model_requests: int
+    total_tokens: int
+    model: str | None
+
+
+class SessionSummary(Input):
+    id: UUID
+    request: Start
+    revision: int
+    status: str
+    created_at: str
+    updated_at: str
+    model_requests: int
+
+
+class Capabilities(Input):
+    ready: bool
+    max_questions: int = 10
+    note: str = 'AI生成练习题；反馈仅针对本次回答，不是院校真题、标准答案或录取判断。'

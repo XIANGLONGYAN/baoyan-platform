@@ -170,3 +170,9 @@ jobs:
       - name: Verify live materials with disposable accounts
         run: |
           workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_materials.py"
+      - name: Verify live mentor discovery isolation without model calls
+        run: |
+          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_mentor_discovery.py"
+      - name: Verify live interview isolation without model calls
+        run: |
+          workbench -P ci -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c "cd /srv/yanluai/current && backend/.venv/bin/python scripts/check_interview.py"
