@@ -1,0 +1,41 @@
+"""Huey owns queue mechanics; our repository owns user-visible task results."""
+
+from huey import SqliteHuey
+
+from .modules.xiaohongshu.settings import Settings
+
+
+def build_queue(settings: Settings):
+    huey = SqliteHuey("baoyan-xhs-v01", filename=str(settings.queue_database),
+                     results=False, immediate=False, timeout=10)
+
+    def execute(task_id: str):
+        from .modules.xiaohongshu.store import TaskStore
+        from .modules.xiaohongshu.worker import execute_task
+        execute_task(task_id, TaskStore(settings.database))
+
+    # Huey serializes module + task name. These are durable wire identifiers,
+    # retained so queued v0.1 messages survive this source-directory migration.
+    execute.__module__ = "baoyan.xhs_research.queue"
+    queued_execute = huey.task(name="baoyan.xhs_research.execute", retries=0)(execute)
+
+    def discovery(task_id: str):
+        from .modules.mentor_matching.discovery import DiscoveryStore
+        from .modules.mentor_matching.discovery_engine import execute_discovery
+        execute_discovery(task_id, DiscoveryStore(settings.data_dir / 'mentor-discovery.sqlite3'))
+
+    discovery.__module__ = "baoyan.modules.mentor_matching.discovery"
+    huey.discovery_enqueue = huey.task(name="baoyan.mentor_discovery.execute", retries=0)(discovery)
+
+    def interview(command_id: str):
+        from .modules.interview.store import InterviewStore
+        from .modules.interview.service import execute
+        execute(command_id, InterviewStore(settings.data_dir / 'interview.sqlite3'))
+
+    interview.__module__ = "baoyan.modules.interview.service"
+    huey.interview_enqueue = huey.task(name="baoyan.interview.execute", retries=0)(interview)
+
+    # Initialize storage now, avoiding a later file created with public permissions.
+    huey.pending_count()
+    settings.queue_database.chmod(0o600)
+    return huey, queued_execute

@@ -95,14 +95,20 @@ def main():
             discoveries = DiscoveryStore(settings.data_dir / 'mentor-discovery.sqlite3')
             discoveries.init()
             recovered_discoveries = discoveries.recover()
+            from ..interview.store import InterviewStore
+            interviews = InterviewStore(settings.data_dir / 'interview.sqlite3')
+            interviews.init()
+            recovered_interviews = interviews.recover()
             huey, enqueue = build_queue(settings)
+            for identifier in interviews.queued_ids():
+                huey.interview_enqueue(identifier)
             for identifier in discoveries.queued_ids():
                 huey.discovery_enqueue(identifier)
             # The DB creation/enqueue boundary can be interrupted. Re-enqueue is safe:
             # queued->running claim is atomic and terminal records never execute again.
             for task_id in store.queued_ids():
                 enqueue(task_id)
-            print(f"小红书worker已启动（单任务执行；标记中断小红书任务 {recovered} 个、导师任务 {recovered_discoveries} 个）。", flush=True)
+            print(f"小红书worker已启动（单任务执行；标记中断小红书任务 {recovered} 个、导师任务 {recovered_discoveries} 个、面试步骤 {recovered_interviews} 个）。", flush=True)
             Consumer(huey, workers=1, worker_type="thread", periodic=False,
                      shutdown_timeout=10, max_delay=1).run()
     except (ValueError, RuntimeError) as exc:

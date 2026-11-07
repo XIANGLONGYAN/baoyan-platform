@@ -1,0 +1,29 @@
+# 文字面试练习
+
+网页入口`/interview`。复用现有Cookie账号、确认画像、材料版本和DeepSeek配置，提供综合、科研、专业基础与英文面试；一次2～10题，逐题回答后给原话反馈和动态下一问，达到题数或提前结束后生成复盘。每轮可以暂停、恢复、停止，历史保留；针对某题重练会将题目放入新练习条件，确认后另开会话，不改旧答案。未提交回答只保存在当前浏览器标签页，退出/换账号由现有认证层清理。
+
+## 代码与复用
+
+- `schemas.py`为实际接口与模型输出；OpenAPI生成`frontend/src/modules/interview/api.generated.ts`。
+- `store.py`持久保存私有SQLite中的会话和命令。确认画像与所选材料在开始时固定快照；此后编辑原材料不会改变旧问答。个人资料、回答与后台命令只按当前认证账号读取。
+- `service.py`每步一次有界JSON模型调用；共享`baoyan/model_api.py`来自已有材料模块的模型传输实现，并保留原配置、超时、无自动重试和错误语义。不能发信、搜索或操作网申。
+- `baoyan/jobs.py`从现有小红书队列提取实际共享装配，注册小红书、导师、面试三个消费者；保留旧Huey序列化ID与原导入路径。沿用现有worker/systemd，不增加服务。串行执行，其他长任务可能让陪练等待。
+- 研究经历追问参考已收集[ResumeSkills interview-prep-generator](https://github.com/Paramchoudhary/ResumeSkills/blob/74ae19e7c62b0516d1c298328e5544976c12da5d/skills/interview-prep-generator/SKILL.md)的任务/行动/结果组织方法（MIT，完整原文和许可已在`skills/upstream/resume-skills`保留）。本模块适配为研究问题、本人贡献、方法依据和局限；没有搬入求职示例、强制量化或估算学生成果，也不安装其运行环境。
+
+## 实际接口
+
+前缀`/web-api/interview`：`GET /capabilities`、`GET/POST /sessions`、`GET /sessions/{id}`、`POST /sessions/{id}/answers`、`/finish`、`/pause`、`/resume`、`/retry`、`/cancel`。开始接受request_id、profile_revision、track、max_questions、target和可选material_id；后续写操作接受request_id及expected_revision。回答另带question_number与text。不接受客户端owner、替代画像或模型凭据。
+
+同一请求编号/内容返回原会话，不重复排队；编号换内容、过期修订号、错题号返回409。回答先入库，再入队，失败不丢原答。Web中断、入队边界异常和worker重启都保留记录；后台claim防止重复执行，重启标为需手动重试，不自动重发付费调用。每步最多3次明确尝试，重试可能再次计费；已收到且被保存的成功Token累加，未收到响应或未通过校验的调用可能也已计费，账单以供应商为准。停止等待当前请求结束，已保存问答保留；停止不会生成复盘。
+
+每用户最多2个排队/执行命令，全站20个；每回答最多8000字、目标2000字、材料24000字，起始画像/材料上下文不超过65000字符；一次模型调用75秒、步骤90秒。中文/英文及专业知识反馈都只是练习建议。模型配置语法就绪不代表供应商实时可用。
+
+## 输出边界与验证
+
+所有问题标为AI练习题，不宣称院校真题。问题所引本人资料编号必须存在；每项评分必须逐字引用本轮原答，引用不符时不发布反馈；复盘只能引用已回答题号。该检查不能证明知识评分、语义推断或事实判断全部正确，不用于录取判断。研究方法意愿不等于掌握，目标入学年不等于本科入学年，沿用公共画像语义。本人仍需对照教材、原论文与自身事实核对反馈。
+
+当前先实现文本流程；没有语音、录像、OCR、院校真题库或导师真人评分。语音与多模态保留在功能台账后续范围，不以文字版本替代其完成。
+
+离线：`uv run --project backend --extra api --extra model --frozen pytest backend/tests/test_interview.py`覆盖完整多轮、原答保存、反馈引文拒绝/显式重试上限、暂停/结束/重启恢复、错版本/错题、材料快照与真实Cookie隔离，以及实际Huey命令执行。实际模型、浏览器及发布状态以`docs/project-state.md`为准。
+
+部署回归`python scripts/check_interview.py`只创建合成会话并取消，不入队、不调用模型，验证实际HTTPS登录、私有历史与操作隔离。`--model --track research|english`另执行一轮2题的真实模型练习（通常3次调用），检查回答先保存、重复请求复用、材料固定版本、暂停恢复、逐字反馈和报告；脚本只清理本轮生成的两个合成账号及其记录。真实模型不默认放入每次发布回归，避免例行发布反复计费。
