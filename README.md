@@ -20,6 +20,8 @@ GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-p
 
 **申请工作台**：`/applications`已上线，记录申请项目与材料版本、截止和面试时间、联系日志与Offer，支持站内提醒、历史/归档恢复及并列比较；双账号真实HTTPS流程通过。本批日期由本人填写，不代发邮件或提交申请，见[模块说明](backend/src/baoyan/modules/applications/README.md)。
 
+**官方公告雷达**：`/notices`已上线，按院校/学科/入学年查找，保存官网原文、引文、年份/日期线索、历史与匹配参考；支持明确启用的持续关注及核对后转入申请。一次真实到期订阅HTTPS链路已通过；限官方域名与页面预算，未知时间不补造，见[模块说明](backend/src/baoyan/modules/official_notices/README.md)。
+
 ## 启动工作台
 
 在仓库根目录安装依赖：
