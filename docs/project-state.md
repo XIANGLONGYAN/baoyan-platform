@@ -102,3 +102,5 @@ PR15已发布为e5e52671ed454c17899f3718acdbf44ed7a4b1f3，main run42387802561�
 当前分支feat/mentor-native-discovery，下一步实际开发原生DeepSeek工具驱动的联网导师发现。保持原两样本Node工作流不变；按用户隔离后台作业、保存来源、工具调用和结果，网页接入后真实检索验证，不要求Tavily。
 
 导师发现开发断点：discovery.py/API/工具循环、现有Huey队列接入和网页已实现；本机328项后端通过，追加预算/运行取消检查后7项导师检查通过待总回归；前端实际类型、构建通过，合成浏览器验证新建、报告、快照、刷新恢复、375px根无横向溢出。合成UI不算真实检索。预发布原生模型隔离测试正在跑，结果var/deployment/discovery-preflight-result.json；正式PR、发布与HTTPS验收仍待做。
+
+导师PR16：https://github.com/XIANGLONGYAN/baoyan-platform/pull/16，已attach，功能提交8a73ea1a1。最新本机329项、Node3项、前端API/类型/构建通过；隔离服务器原生真实检索succeeded，4模型请求/4搜索/3读取，25501成功Token，得到北大佟新、东华顾楚丹、交大黄晖3位候选。该样本不代表线上HTTPS已验收或覆盖完整；本轮改善总述计数、明确当前日期并把邮箱依据限在候选身份来源。原始报告在var/deployment/discovery-preflight-job.json，不含私密Key；官方邮箱是公开页面原文。待PR检查、合并、发布、check_mentor_discovery.py --model及台账更新。
