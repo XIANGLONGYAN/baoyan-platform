@@ -16,6 +16,8 @@ GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-p
 
 **联网找导师**：`/mentor-discovery`已实现原生DeepSeek搜索/读取和可恢复任务，复用现有Key，无需Tavily；PR16已发布并通过真实HTTPS小样本检索及账号隔离；域名目前仅覆盖edu.cn/ac.cn/cas.cn，招生仍需核实。原`/mentor-matching`两样本工作台保留，详见[导师模块](backend/src/baoyan/modules/mentor_matching/README.md)。
 
+**面试练习**：`/interview`已上线，按固定画像与可选材料进行逐题回答、动态追问、反馈和复盘，支持暂停、历史与重练条件准备。科研/英文真实HTTPS两题样本通过；题目为AI练习题，语音/录像和院校真题库待实现，见[面试模块](backend/src/baoyan/modules/interview/README.md)。
+
 ## 启动工作台
 
 在仓库根目录安装依赖：

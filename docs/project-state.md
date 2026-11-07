@@ -2,14 +2,16 @@
 
 ## 2026-11-08上下文恢复入口（优先于下方历史）
 
-- 开发工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，当前分支`feat/text-interview`，基于已发布main `579654e2a444b711e58acd45372b7e114f6216b0`。旧研究工作树保留，不恢复Skill采集。
-- 整体竞品功能覆盖Goal仍active，完整范围F01–F39（F39重设计后置），不能以材料与导师两批当全部完成。
-- 材料PR14/15已发布，真实8稿、原文件、版本、五种导出、隔离通过；残余目标入学年/提交年及推荐人关系混淆仍留F20/F38，不宣称内容全面正确。
-- 导师PR16已合并发布，main run42392715004成功，公开HTTPS health已核对579654e2a；无需Tavily，直接复用现有DeepSeek Search/Fetch。隔离真实社会学检索4模型/4搜索/3读取、25501成功Token、3位有据候选。**正式线上真实检索验收已通过：4模型/3搜索/5读取、28366成功Token，3位有据候选，幂等/快照/真实Cookie隔离通过。**
-- 线上验收成功句柄96571已exit0，`var/deployment/mentor-discovery-cloud-sociology.json`及解析后的`mentor-discovery-https-report.json`；脚本只用本轮两个合成账号并精确清理，不碰真实用户。首次控制通道中断未获得验收结果，检查无遗留合成账号/任务后重试，失败原记录保留为`mentor-discovery-cloud-sociology-transport-failure.json`；不能据此断言首次没有产生供应商费用。成功重试报告另存服务器私有`/var/lib/yanluai/discovery-smoke-sociology.out`。预检报告`var/deployment/discovery-preflight-job.json`保留。
-- 本机329项、Node3项、前端生成类型/类型/构建，以及合成浏览器创建/报告/快照/刷新恢复/375px无横向溢出通过。合成界面截图不是模型真实证据。临时UI进程89745已停；无需为恢复上下文重新启动。
-- 下一实际功能：基于确认画像的文字模拟面试，出题、回答、动态追问、结束复盘和历史。复用账号、画像语义、模型与现有队列；实际开源参考见功能台账和skills/upstream/resume-skills。先交付文本，语音后接。导师报告自动转套磁、联系人跟进与申请管理等仍在Goal范围。
-- 本机urllib系统证书链不全，轮询helper已取消（31988终止、未启动付费请求），用现有curl验证HTTPS；没有关闭TLS验证。不要重跑旧等待helper造成重复测试。
+- 开发工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，当前分支`feat/application-workspace`，基于已发布main `894a7c32f726d63eb470cc68f0d01009e0f90fc1`。旧研究工作树及全部未提交资料保留，不恢复Skill采集。
+- 整体竞品功能覆盖Goal仍active，完整范围F01–F39（F39重设计后置），不能把材料、导师和面试三批当全部完成。
+- 已交付：原账号/画像及小红书流程；材料PR14/15；导师联网发现PR16（无需Tavily，复用DeepSeek Search/Fetch）；文字面试PR18及修复PR19。语音/录像、OCR、真题资料库、官方公告、院校定位、申请/Offer管理、导师到套磁自动衔接等仍有缺口。
+- 当前运行版894a7c32f，main run42406861695全部成功，公开HTTPS health已核对。默认发布回归含画像、材料、导师、面试的合成隔离检查且不调用模型。
+- 文字面试正式HTTPS已通过科研与英文各2题：分别3请求/9338成功Token、3请求/9477成功Token，末题反馈与复盘均齐全，原话引用、材料快照、重复请求、暂停恢复、历史与两账号隔离通过。两个脚本都exit0，临时账号/材料/会话已精确清理。报告`var/deployment/interview-https-research-report.json`和`interview-https-english-report.json`，服务器私有`.out`也保留。
+- PR18原始research HTTPS末题失败、隔离英文feedback=null的复现记录保留在`interview-cloud-research-before-contract-fix.json`、`interview-contract-preflight-data.json`，不能覆盖以伪装全程成功。PR19将首问/点评追问/末题点评+报告/提前结束报告按强类型与当前操作分开，不接受省略末题反馈，不自动重发付费调用。修复后预检及实际HTTPS均通过，不宣称彻底消除所有模型格式或知识评分问题。
+- 新面试代码`backend/src/baoyan/modules/interview`，前端对应interview；新增真实共享`baoyan/model_api.py`与`baoyan/jobs.py`，保留旧小红书队列导入与序列化ID。旧材料生成额外真实一稿回归通过（1164成功Token），见`shared-model-material.json`；原材料目标年/提交年、推荐人关系的残余语义问题仍留F20/F38。
+- 合成浏览器已验两题/反馈/报告、草稿刷新、暂停恢复、材料快照、复盘跳转、重练预填及375px无根横溢出。截图`var/frontend-qa/interview-desktop.png`、`interview-mobile.png`仅是合成UI证据，不能当真实模型图。临时进程93693已停，无需恢复。
+- 下一批直接做F32申请项目/材料清单/状态/截止时间/站内提醒、F34 Offer记录与比较，并按需衔接F19手工导师联系记录。复用现有账号、私有数据、材料与确认画像；不实际发信、代用户提交申请或购买服务。当前application-workspace分支只是下一批起点，尚未写申请功能，不能称已实现。
+- 香港实例与Workbench沿用既有授权，模型配置在服务器，勿因本机.env为空重复索Key。实际API费用以供应商账单为准；已保存成功Token不包括所有失败响应，不能虚报总费用。
 
 ## 2026-11-07历史开发起点
 
