@@ -1,6 +1,6 @@
 """Huey owns queue mechanics; our repository owns user-visible task results."""
 
-from huey import SqliteHuey
+from huey import SqliteHuey, crontab
 
 from .modules.xiaohongshu.settings import Settings
 
@@ -34,6 +34,22 @@ def build_queue(settings: Settings):
 
     interview.__module__ = "baoyan.modules.interview.service"
     huey.interview_enqueue = huey.task(name="baoyan.interview.execute", retries=0)(interview)
+
+    def notices(job_id: str):
+        from .modules.official_notices.store import NoticeStore
+        from .modules.official_notices.service import execute
+        execute(job_id, NoticeStore(settings.data_dir / 'official-notices.sqlite3'))
+
+    notices.__module__ = "baoyan.modules.official_notices.service"
+    huey.notice_enqueue = huey.task(name="baoyan.notices.execute", retries=0)(notices)
+
+    def dispatch_notices():
+        from .modules.official_notices.store import NoticeStore
+        from .modules.official_notices.service import dispatch_due
+        dispatch_due(NoticeStore(settings.data_dir / 'official-notices.sqlite3'), huey.notice_enqueue)
+
+    dispatch_notices.__module__ = "baoyan.modules.official_notices.service"
+    huey.notice_dispatch = huey.periodic_task(crontab(minute='*/5'), name="baoyan.notices.dispatch", retries=0)(dispatch_notices)
 
     # Initialize storage now, avoiding a later file created with public permissions.
     huey.pending_count()
