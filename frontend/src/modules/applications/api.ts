@@ -1,0 +1,43 @@
+import { ApiError, request } from '../../shared/http';
+import type { components } from './api.generated';
+export type Data = components['schemas']['ProjectData'];
+export type Project = components['schemas']['ProjectRead'];
+export type Item = components['schemas']['ChecklistItem'];
+export type Contact = components['schemas']['Contact'];
+export type Offer = components['schemas']['Offer'];
+export type Reminder = components['schemas']['Reminder'];
+export type Version = components['schemas']['Version'];
+export const stages: Record<NonNullable<Data['stage']>, string> = { planning: '准备了解', preparing: '准备材料', submitted: '已提交', interview: '面试安排', waitlist: '候补', offer: '获得Offer', rejected: '未录取', withdrawn: '已放弃' };
+export const decisions = { pending: '待决定', accepted: '已记录接受', declined: '已记录放弃' };
+export const contactKinds = { draft: '准备联系', sent: '已联系', reply: '收到回复', note: '补充记录' };
+export const reminderKinds = { application: '申请截止', interview: '面试时间', offer: 'Offer确认', follow_up: '联系跟进' };
+export const projects = (scope: string, query: string, offset: number) => request<components['schemas']['ProjectPage']>(`/applications/projects?${new URLSearchParams({ scope, query, offset: String(offset), limit: '30' })}`);
+export const project = (id: string) => request<Project>(`/applications/projects/${id}`);
+export const create = (payload: components['schemas']['Create']) => request<Project>('/applications/projects', { method: 'POST', body: JSON.stringify(payload) });
+export const edit = (id: string, payload: components['schemas']['Edit']) => request<Project>(`/applications/projects/${id}`, { method: 'PATCH', body: JSON.stringify(payload) });
+export const versions = (id: string, before?: number) => request<Version[]>(`/applications/projects/${id}/versions${before ? `?before=${before}` : ''}`);
+export const version = (id: string, revision: number) => request<Project>(`/applications/projects/${id}/versions/${revision}`);
+export const reminders = (days: number, dismissed: boolean) => request<components['schemas']['ReminderPage']>(`/applications/reminders?horizon_days=${days}&include_dismissed=${dismissed}`);
+export const dismiss = (id: string, restore: boolean) => request<void>(`/applications/reminders/${id}/${restore ? 'restore' : 'dismiss'}`, { method: 'POST' });
+export const compare = (ids: string[]) => { const query = new URLSearchParams(); ids.forEach(id => query.append('ids', id)); return request<components['schemas']['Compare']>(`/applications/compare?${query}`); };
+export const offerBlank = (): Offer => ({ degree: '', mentor: '', location: '', funding: '', conditions: '', notes: '', confirm_by: null, decision: 'pending' });
+export const blank = (): Data => ({ school: '', department: '', program: '', cycle: '预推免', stage: 'planning', profile_revision: null, deadline: null, interview_at: null, follow_up_at: null, source_url: null, notes: '', checklist: ['个人简历', '成绩单', '外语证明'].map(title => ({ id: crypto.randomUUID(), title, done: false, material_id: null, material_revision: null })), contacts: [], offer: null, archived: false });
+const format = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Shanghai' });
+export const date = (value?: string | null) => value && !Number.isNaN(new Date(value).getTime()) ? format.format(new Date(value)) : '未填写';
+export function localDate(value?: string | null) {
+  if (!value || Number.isNaN(new Date(value).getTime())) return '';
+  const parts = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Shanghai' }).formatToParts(new Date(value));
+  const fields = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return `${fields.year}-${fields.month}-${fields.day}T${fields.hour}:${fields.minute}`;
+}
+export function message(error: unknown) {
+  if (error instanceof ApiError) {
+    const messages: Record<string, string> = { APPLICATION_REVISION_CONFLICT: '项目已在其他页面更新。当前编辑仍保留，请先备份，再读取最新版本。', APPLICATION_REQUEST_CONFLICT: '请求编号已用于其他内容，请重新发起保存。', APPLICATION_LIMIT_REACHED: '已达到1000份项目记录上限，请联系管理员。', DOCUMENT_NOT_FOUND: '关联材料不存在或不属于当前账号，请解除该关联或重新选择。', PROFILE_NOT_FOUND: '所选画像版本不存在，请重新选择。', OFFER_REQUIRED: '请先为每个对比项目填写Offer记录。', COMPARE_DISTINCT_PROJECTS_REQUIRED: '请选择2至6个不同的Offer进行对比。' };
+    if (messages[error.code]) return messages[error.code];
+    if (error.status === 401) return '登录已过期，请重新登录。';
+    if (error.status === 404) return '记录不存在或不属于当前账号，请刷新列表。';
+    if (error.status === 422) return '请检查必填内容、链接与日期格式。未知时间可留空。';
+    if (error.status === 413) return '内容超过单次保存上限，请精简长记录后重试。';
+  }
+  return '暂时无法连接工作台。当前编辑仍保留，连接恢复后可继续保存。';
+}

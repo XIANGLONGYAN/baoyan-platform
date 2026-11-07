@@ -106,6 +106,7 @@ def test_edits_preserve_history_conflict_and_exports_have_real_contents(web):
             deck = Presentation(BytesIO(response.content))
             assert '本人完成基线实验' in '\n'.join(s.text for slide in deck.slides for s in slide.shapes if s.has_text_frame)
     older = client.get(f'{BASE}/documents/{identifier}/export/txt?revision=1', headers=HEADERS)
+    assert older.status_code == 200 and '本人完成基线实验' in older.content.decode()
     assert '新增本人核对' not in older.content.decode()
     assert client.delete(f'{BASE}/documents/{identifier}', headers=HEADERS).status_code == 204
     assert client.get(f'{BASE}/documents/{identifier}/versions/1', headers=HEADERS).status_code == 404

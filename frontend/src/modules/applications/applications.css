@@ -1,0 +1,72 @@
+.applications-page { max-width: 1380px; margin: auto; }
+.applications-page h2 { font-size: 18px; line-height: 1.7; margin: 0 0 12px; }
+.applications-page p, .applications-page li { font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.applications-page a { color: #176b87; }
+.applications-page label { display: grid; gap: 7px; margin: 12px 0; font-size: 13px; font-weight: 500; min-width: 0; }
+.applications-page input:not([type=checkbox]), .applications-page select, .applications-page textarea { width: 100%; box-sizing: border-box; border: 1px solid #c5d5df; border-radius: 6px; padding: 9px 11px; font: inherit; color: var(--ink); background: white; line-height: 1.7; min-width: 0; }
+.applications-page input[type=checkbox] { accent-color: #176b87; width: 16px; height: 16px; flex-shrink: 0; }
+.applications-page textarea { resize: vertical; }
+.applications-page :focus-visible { outline: 3px solid #97c4d4; outline-offset: 3px; }
+.applications-page .application-muted { font-size: 12px; color: var(--muted); line-height: 1.8; }
+.application-section-heading { display: flex; justify-content: space-between; align-items: start; gap: 14px; flex-wrap: wrap; }
+.application-section-heading h2 { display: flex; align-items: center; gap: 8px; }
+.application-inline { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.applications-page .application-inline label { margin: 0; }
+.applications-page .application-check { display: flex; flex-direction: row; align-items: center; gap: 8px; font-weight: 400; line-height: 1.7; }
+.application-reminders { border: 1px solid #dce6ec; background: var(--surface); border-radius: 10px; padding: 22px; margin: 25px 0; }
+.application-reminders ul { list-style: none; margin: 16px 0 0; padding: 0; max-height: 280px; overflow: auto; }
+.application-reminders li { display: flex; align-items: center; gap: 15px; padding: 12px 0; border-top: 1px solid #e4ecf1; }
+.application-reminders li > div { flex: 1; min-width: 0; }
+.application-reminders li a { font-size: 14px; font-weight: 500; }
+.application-reminders li span { display: block; font-size: 12px; color: var(--muted); }
+.application-reminders .application-due { color: #865d2c; white-space: nowrap; }
+.application-reminders [data-level=overdue] .application-due { color: #9a4536; }
+.application-reminders [data-dismissed=true] { opacity: .65; }
+.application-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: 24px; }
+.application-library, .application-editor, .application-empty, .application-comparison { border: 1px solid #dce6ec; background: var(--surface); border-radius: 10px; padding: 22px; min-width: 0; }
+.application-main { min-width: 0; }
+.application-library ul { padding: 0; margin: 16px 0; list-style: none; }
+.application-library li { border-top: 1px solid #e4ecf1; padding: 10px 0; }
+.application-library li > a { display: grid; gap: 4px; padding: 10px 8px; text-decoration: none; color: var(--ink); border-radius: 5px; }
+.application-library li > a[aria-current] { background: #edf5f8; }
+.application-library li strong { font-size: 14px; }
+.application-library li span { color: var(--muted); font-size: 12px; }
+.application-library .application-check { margin: 5px 8px; color: var(--muted); font-size: 12px; }
+.application-pagination { display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.application-pagination button { font-size: 12px; white-space: nowrap; }
+.application-empty { padding: 100px 30px; text-align: center; color: var(--muted); line-height: 1.8; }
+.application-empty h2 { color: var(--ink); margin-top: 22px; }
+.application-editor { padding: 26px; }
+.application-editor fieldset { border: 0; border-top: 1px solid #e0e9ee; padding: 22px 0 8px; margin: 20px 0 0; min-width: 0; }
+.application-editor legend { padding: 0 12px 0 0; font-size: 16px; font-weight: 500; }
+.application-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+.application-checklist-row { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(170px, 1.3fr) auto; align-items: center; gap: 12px; border-bottom: 1px solid #edf1f4; padding: 9px 0; }
+.application-item-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.application-checklist-row label small { font-size: 11px; color: var(--muted); font-weight: 400; line-height: 1.8; }
+.application-checklist-row > button { font-size: 12px; }
+.application-inline-link { display: inline-block; margin-left: 14px; font-size: 13px; }
+.application-contact { border-left: 2px solid #c9dce5; padding: 6px 0 15px 16px; margin: 18px 0; }
+.application-editor-footer { border-top: 1px solid #dce6ec; margin-top: 22px; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.application-versions { margin-top: 28px; font-size: 13px; }
+.application-versions summary { color: #176b87; cursor: pointer; }
+.application-versions ul { padding: 0; list-style: none; }
+.application-versions li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #edf1f4; font-size: 12px; }
+.application-versions button { font-size: 12px; }
+.application-read-latest { margin: 0 0 12px; text-align: right; }
+.application-table-scroll { overflow: auto; max-width: 100%; border: 1px solid #dce6ec; border-radius: 6px; margin-top: 20px; }
+.application-comparison table { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.9; }
+.application-comparison caption { text-align: left; padding: 14px; color: var(--muted); font-size: 12px; }
+.application-comparison th, .application-comparison td { text-align: left; vertical-align: top; padding: 14px; min-width: 170px; max-width: 280px; border: 1px solid #e4ecf1; overflow-wrap: anywhere; white-space: pre-wrap; }
+.application-comparison th:first-child { min-width: 120px; }
+.application-comparison thead th { background: #f0f6f9; }
+.application-comparison tbody th { font-weight: 500; color: var(--muted); }
+.application-error, .application-notice { font-size: 13px; line-height: 1.8; padding: 12px 16px; border-radius: 6px; }
+.application-error { background: #fff0ec; color: #8d3d2d; }
+.application-notice { background: #edf6f0; color: #315d43; }
+@media (max-width: 1100px) { .application-layout { grid-template-columns: 230px minmax(0, 1fr); gap: 16px; } .application-editor { padding: 20px; } .application-checklist-row { grid-template-columns: minmax(0, 1fr) auto; } .application-checklist-row > label { grid-column: 1; } .application-checklist-row > button { grid-column: 2; grid-row: 1 / 3; } }
+@media (max-width: 760px) { .application-layout { display: flex; flex-direction: column; } .application-library, .application-main { width: 100%; box-sizing: border-box; } .application-library ul { max-height: 280px; overflow: auto; } .application-fields { grid-template-columns: 1fr; } .application-editor { padding: 18px; } .application-reminders { padding: 18px; } .application-reminders li { flex-wrap: wrap; } .application-reminders li > div { flex-basis: calc(100% - 80px); } .application-inline { gap: 14px; } }
+
+.applications-page .text-link { min-height: 32px; }
+
+.application-main { scroll-margin-top: 20px; }
+.application-main:focus:not(:focus-visible) { outline: none; }
