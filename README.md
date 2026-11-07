@@ -1,6 +1,6 @@
 # 研路 AI · 保研网页工作台
 
-更新日期：2026-11-04。面向国内推免学生，以一个私有主仓库组织网页和后端业务模块。
+更新日期：2026-11-08。面向国内推免学生，以一个私有主仓库组织网页和后端业务模块。
 
 `feat/profile-intake` 已接入[研究画像](backend/src/baoyan/modules/profile_intake/README.md)，见[已合并PR #4](https://github.com/XIANGLONGYAN/baoyan-platform/pull/4)：原版材料辅助与18题分支、学科目录、细分经历与考试、五项DeepSeek辅助、当前账号草稿、确认版本及恢复。沿用React／Python／Cookie登录；导师匹配见独立模块 `backend/src/baoyan/modules/mentor_matching` 与 `/mentor-matching`。当前发布结果见项目状态和PR检查，不能由代码存在推断云端已启用。
 
@@ -11,6 +11,10 @@ GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-p
 **团队内测入口：[yanluai.cn](https://yanluai.cn)。** 香港网页/API、worker、HTTPS和GitHub自动发布已完成验收；关闭公开注册，管理员开通账号，用户通过私有一次性链接自行设置密码。登录、个人资料保存及用户隔离可用。
 
 **小红书关键词采集已完成真实HTTPS验收。** 2026-11-03香港登录、搜索、正文与任务历史通过，采集已开启；11月4日接入DeepSeek并升级采集器v2.7.0，总结与自主调研均已通过真实HTTPS验收，见项目状态。信息调研模块的持续订阅、图片识别和文件上传尚未实现；研究画像已支持PDF/DOCX/TXT材料辅助。
+
+**材料工作台**：`/materials`已上线，按账号保存原文件，基于确认画像起草七类申请材料，编辑历史版本并导出MD/TXT/DOCX/PDF/PPTX。生成稿仍需本人核对，详见[模块说明](backend/src/baoyan/modules/materials/README.md)。
+
+**联网找导师**：`/mentor-discovery`已实现原生DeepSeek搜索/读取和可恢复任务，复用现有Key，无需Tavily；PR16已发布并通过真实HTTPS小样本检索及账号隔离；域名目前仅覆盖edu.cn/ac.cn/cas.cn，招生仍需核实。原`/mentor-matching`两样本工作台保留，详见[导师模块](backend/src/baoyan/modules/mentor_matching/README.md)。
 
 ## 启动工作台
 
@@ -34,7 +38,7 @@ npm run build
 uv run --project backend --extra api --extra model --frozen --env-file .env baoyan-web serve
 ```
 
-打开 [本机工作台](http://127.0.0.1:18080)。此命令替代 `baoyan-xhs-api serve`，不要让两个服务占用同一端口。真实任务还需要独立 worker、MCP 服务及扫码登录，按[前端启动说明](frontend/README.md)操作；开发模式也在该文档中。
+打开 [本机工作台](http://127.0.0.1:18080)。此命令替代 `baoyan-xhs-api serve`，不要让两个服务占用同一端口。导师联网查找需要启动现有worker；小红书真实采集还需要MCP服务及扫码登录，按[前端启动说明](frontend/README.md)操作；开发模式也在该文档中。
 
 本机默认开发配置下，打开页面后先注册并验证邮箱。本地开发邮件保存在 `var/accounts/outbox/`，不会发送到真实邮箱；从私有 `.eml` 邮件打开验证链接后登录。团队内测使用关闭注册/停用邮件，开放邀请注册时另配SMTP；生产使用固定HTTPS地址，具体操作见[账号与部署指南](docs/accounts-and-deployment.md)。
 
@@ -48,12 +52,17 @@ frontend/src/
 ├── modules/accounts/        # 注册登录、邮箱验证、资料编辑
 ├── modules/profile-intake/  # 研究画像采集、核对、草稿及确认版本
 ├── modules/xiaohongshu/      # 信息调研页面及接口调用
+├── modules/materials/        # 原文件、生成草稿、编辑版本与导出
+├── modules/mentor-matching/  # 原导师样本工作台
+├── modules/mentor-discovery/ # 联网查找、依据及历史
 └── shared/                  # 实际共用的组件与工具
 backend/src/baoyan/
 ├── web.py                   # 网页入口、身份注入、浏览器请求边界
 ├── accounts/                # 共用账号、会话、资料、邮件与配置
 ├── modules/profile_intake/  # 确认画像、版本存储及本人API
-└── modules/xiaohongshu/      # 连接器、完整流程、Skill、API、存储和 worker
+├── modules/mentor_matching/ # 原Node工作流和新增Python原生联网发现
+├── modules/materials/       # 私有文件/版本、生成及导出
+└── modules/xiaohongshu/      # 连接器、完整流程、Skill、API、存储和共用Huey worker
 backend/tests/               # 后端行为检查与隔离的合成预览入口
 ```
 
