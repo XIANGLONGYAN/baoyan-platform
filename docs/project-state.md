@@ -2,16 +2,17 @@
 
 ## 2026-11-08上下文恢复入口（优先于下方历史）
 
-- 开发工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，当前分支`feat/official-notices`，基于已发布main `dc7b3ff274e954508a114ad5d02762bf1c9c87d4`。旧研究工作树及全部未提交资料保留，不恢复Skill采集。
-- 整体竞品功能覆盖Goal仍active，完整范围F01–F39（F39重设计后置），不能把材料、导师、面试和申请四批当全部完成。
-- 已交付：原账号/画像及小红书流程；材料PR14/15；导师联网发现PR16（无需Tavily，复用DeepSeek Search/Fetch）；文字面试PR18及修复PR19；申请工作台PR21。语音/录像、OCR、真题资料库、官方公告、院校定位、导师到套磁自动衔接等仍有缺口。
-- 当前运行版dc7b3ff27，main run42415285002全部成功，公开HTTPS health已核对。默认发布回归包含画像、材料、导师、面试与申请工作台；本批申请验收没有调用模型。
-- 文字面试正式HTTPS已通过科研与英文各2题：分别3请求/9338成功Token、3请求/9477成功Token，末题反馈与复盘均齐全，原话引用、材料快照、重复请求、暂停恢复、历史与两账号隔离通过。两个脚本都exit0，临时账号/材料/会话已精确清理。报告`var/deployment/interview-https-research-report.json`和`interview-https-english-report.json`，服务器私有`.out`也保留。
-- PR18原始research HTTPS末题失败、隔离英文feedback=null的复现记录保留在`interview-cloud-research-before-contract-fix.json`、`interview-contract-preflight-data.json`，不能覆盖以伪装全程成功。PR19将首问/点评追问/末题点评+报告/提前结束报告按强类型与当前操作分开，不接受省略末题反馈，不自动重发付费调用。修复后预检及实际HTTPS均通过，不宣称彻底消除所有模型格式或知识评分问题。
-- 新面试代码`backend/src/baoyan/modules/interview`，前端对应interview；新增真实共享`baoyan/model_api.py`与`baoyan/jobs.py`，保留旧小红书队列导入与序列化ID。旧材料生成额外真实一稿回归通过（1164成功Token），见`shared-model-material.json`；原材料目标年/提交年、推荐人关系的残余语义问题仍留F20/F38。
-- 合成浏览器已验两题/反馈/报告、草稿刷新、暂停恢复、材料快照、复盘跳转、重练预填及375px无根横溢出。截图`var/frontend-qa/interview-desktop.png`、`interview-mobile.png`仅是合成UI证据，不能当真实模型图。临时进程93693已停，无需恢复。
-- 下一批直接做F32申请项目/材料清单/状态/截止时间/站内提醒、F34 Offer记录与比较，并按需衔接F19手工导师联系记录。复用现有账号、私有数据、材料与确认画像；不实际发信、代用户提交申请或购买服务。当前application-workspace分支只是下一批起点，尚未写申请功能，不能称已实现。
-- 香港实例与Workbench沿用既有授权，模型配置在服务器，勿因本机.env为空重复索Key。实际API费用以供应商账单为准；已保存成功Token不包括所有失败响应，不能虚报总费用。
+- 当前工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，分支`feat/vision-reading`，基于已发布main `0a1dd651449625e6a582e9fcbfe4c14f9ee39375`。旧研究树及未提交资料保持不动，不恢复Skill原文采集。
+- 全部竞品功能覆盖Goal仍active，范围见feature-coverage的F01–F39，F39重设计后置。不能以材料/导师/面试/申请/公告五批冒充全部完成。
+- 已交付：原账号、画像、小红书；材料PR14/15；导师原生联网发现PR16；文字面试PR18/19；申请工作台PR21；官方公告PR23。所有公开注册仍关闭，使用现有团队账号。
+- 当前真实运行版0a1dd6514，main run42422805943全部成功，公开health已核对。默认发布回归覆盖画像、材料、导师、面试、申请、公告隔离，默认公告回归不调用模型。
+- 公告实际HTTPS到期订阅闭环已通过：本轮合成订阅由到期派发→实际Huey→当前worker→1搜索/2官网读取/2模型/13040成功Token→2条交大2027通知保存；原话、版本变化、源/任务/订阅/确认后转申请及双账号隔离通过。测试订阅在派发后已暂停，最终合成账号和所有相关记录已精确清理。证据var/deployment/notices-https-model-report.json与notices-cloud-smoke-model.json，服务器私有.out也保留。
+- 公告样本正确区分2027入学、2026发布，未给统一截止不补造；画像目标2028与通知2027不符会提示，匹配只参考相关兴趣/专业/路径等，不判录取资格。Profile/原文没变则跳过模型，变更有历史与未读。订阅默认关闭，最少6h，原文/引文检查不等于所有日期语义、机构和政策已核实。
+- 公告代码backend/src/baoyan/modules/official_notices，前端notices；第二个网页消费者后提取共享web_sources.py，保留导师默认域名/导入。复用Huey周期任务，现有worker每5分钟检查到期订阅，认证/余额失败暂停；不新建服务或OS cron。确认后转申请，不自动改写原申请时间，不发邮件。
+- 本机358项、前端API/类型/构建、原Node3项通过；合成浏览器验任务/刷新、3版历史/阶段筛选/历史标记、确认导入及来源时间、订阅启停、375px直达与无横溢出。截图var/frontend-qa/notices-desktop.png与notices-mobile.png仅为合成UI证据。所有本轮UI进程均停（先1136，因明确代码变更重启1607后也已停），所有验收句柄终态，不恢复旧测试。
+- 下一批直接实现F12图文经验及F02扫描件读取。现有DeepSeek官方Vision文档确认支持图片；同一服务器Key和deepseek-flash也已用合成PNG实际成功读取日期2027-07-02 17:30、入学2028及“尚未开展访谈”，1请求/347成功Token。证据var/deployment/existing-deepseek-vision-probe.json，fixture为自制合成文字图，非真实学生数据；本机var/deployment/vision-probe.png保留，服务器临时上传图已删除。**这只是接口能力验证，OCR网页/运行模块尚未实现，不能称图文功能已上线。无需另索视觉Key或Tavily。**
+- 继续其余Gap：院校定位、导师到套磁/论文、材料条目修订及日期/推荐人关系语义残余、语音/视频、网申辅助、训练追踪与质量评测等。未获具体授权不向导师发信、提交真实申请或购买服务。
+- 香港Workbench与服务器配置沿用已有授权，勿混用旧上海连接，勿输出/提交凭据，勿因本机.env空重复索Key。用户未设日费用上限，必要验证直接做；仅成功Token不代表所有失败调用费用。
 
 ## 2026-11-07历史开发起点
 
@@ -173,3 +174,7 @@ PR21已合并并发布dc7b3ff27，run42415285002的verify/publish及五类真实
 已写scripts/check_notices.py：默认无模型的合成源/双账号HTTPS版本、确认导入和隔离；--model用本轮合成订阅一次真实到期派发，经当前队列/worker执行搜索/模型，马上暂停后续周期。默认发布回归已加入该脚本，但尚未部署。下一步完成必要检查并PR/发布，随后真实--model订阅闭环；不重复旧导师/面试连通测试，不回Skill采集。整体Goal仍active，其他台账不缩减。
 
 公告最终提交前检查：完整358项、9类前端API一致性/类型/构建、原导师Node3项通过。新增真实Huey周期读取验证（每5分钟）及认证失败暂停提升修订号、阶段/未知年份不改写旧记录、起始日期不是截止、时间区间用结束日期；未降低日期或引文校验。UI历史页不能导入当前申请、导入弹窗冻结核对版本并保存成功、订阅次日再查/暂停已验。当前待PR发布与真实HTTPS订阅链路。
+
+## 官方公告发布验收（2026-11-08）
+
+PR23发布0a1dd6514，run42422805943及默认公告无模型HTTPS检查成功。明确--model合成到期订阅完整链路成功，1搜索/2读取/2模型，13040成功Token，2条交大2027推免通知，2026发布时间、无统一截止保持未知、本人目标2028不符提示正确。后续周期已暂停，账号/任务/通知/订阅/导入申请/画像精确清理。测试支持有限样本链路和隔离，不作全网覆盖或语义准确性保证。实际Vision接口也以1次合成字图验证成功，尚未产品化，下一批直接做图文和扫描件。
