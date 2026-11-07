@@ -1,5 +1,9 @@
 # 当前项目状态与下一步
 
+## 2026-11-07当前开发入口
+
+新竞品功能开发Goal已active，旧Skill采集Goal已由用户清除。当前工作目录为`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，分支feat/materials-workbench，从origin/main a8f71b89a建立。旧研究工作树及未提交资料保留，不恢复采集。目标和验收见[competitor-rollout-goal](competitor-rollout-goal.md)。第一批材料工作台，尚未新增可用功能；下方历史验证日期保持原样。
+
 更新：2026-11-04（Asia/Shanghai）。当前事实以本页、Git和实际服务检查为准；产品决策见[product-context](product-context.md)，规则见[AGENTS](../AGENTS.md)。旧阶段细节保留于Git历史。
 
 ## 最新方向：Skill库与竞品功能覆盖（2026-11-04）
