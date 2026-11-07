@@ -1,6 +1,17 @@
 # 当前项目状态与下一步
 
-## 2026-11-07当前开发入口
+## 2026-11-08上下文恢复入口（优先于下方历史）
+
+- 开发工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，当前分支`feat/text-interview`，基于已发布main `579654e2a444b711e58acd45372b7e114f6216b0`。旧研究工作树保留，不恢复Skill采集。
+- 整体竞品功能覆盖Goal仍active，完整范围F01–F39（F39重设计后置），不能以材料与导师两批当全部完成。
+- 材料PR14/15已发布，真实8稿、原文件、版本、五种导出、隔离通过；残余目标入学年/提交年及推荐人关系混淆仍留F20/F38，不宣称内容全面正确。
+- 导师PR16已合并发布，main run42392715004成功，公开HTTPS health已核对579654e2a；无需Tavily，直接复用现有DeepSeek Search/Fetch。隔离真实社会学检索4模型/4搜索/3读取、25501成功Token、3位有据候选。**正式线上真实检索验收已通过：4模型/3搜索/5读取、28366成功Token，3位有据候选，幂等/快照/真实Cookie隔离通过。**
+- 线上验收成功句柄96571已exit0，`var/deployment/mentor-discovery-cloud-sociology.json`及解析后的`mentor-discovery-https-report.json`；脚本只用本轮两个合成账号并精确清理，不碰真实用户。首次控制通道中断未获得验收结果，检查无遗留合成账号/任务后重试，失败原记录保留为`mentor-discovery-cloud-sociology-transport-failure.json`；不能据此断言首次没有产生供应商费用。成功重试报告另存服务器私有`/var/lib/yanluai/discovery-smoke-sociology.out`。预检报告`var/deployment/discovery-preflight-job.json`保留。
+- 本机329项、Node3项、前端生成类型/类型/构建，以及合成浏览器创建/报告/快照/刷新恢复/375px无横向溢出通过。合成界面截图不是模型真实证据。临时UI进程89745已停；无需为恢复上下文重新启动。
+- 下一实际功能：基于确认画像的文字模拟面试，出题、回答、动态追问、结束复盘和历史。复用账号、画像语义、模型与现有队列；实际开源参考见功能台账和skills/upstream/resume-skills。先交付文本，语音后接。导师报告自动转套磁、联系人跟进与申请管理等仍在Goal范围。
+- 本机urllib系统证书链不全，轮询helper已取消（31988终止、未启动付费请求），用现有curl验证HTTPS；没有关闭TLS验证。不要重跑旧等待helper造成重复测试。
+
+## 2026-11-07历史开发起点
 
 新竞品功能开发Goal已active，旧Skill采集Goal已由用户清除。当前工作目录为`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，分支feat/materials-workbench，从origin/main a8f71b89a建立。旧研究工作树及未提交资料保留，不恢复采集。目标和验收见[competitor-rollout-goal](competitor-rollout-goal.md)。第一批材料工作台代码已实现；本机完整321项后端测试加1项新增扫描件保护检查、前端API类型/类型检查/构建通过。合成浏览器验收已验证上传、生成、版本、恢复、下载与375px布局；尚未上线或做真实模型验收。中文PDF已改为嵌入OFL字体，并用无中文语言包的Poppler渲染验证可见文字正常；下一步提交功能PR、CI及线上HTTPS/真实模型验收。用户改为优先模型自主联网或无独立Key工具，不以Tavily申请为开发前置。用户小红书笔记已经本机MCP实际读到正文并登记为C14（3张图未读），具体边界见功能台账；下方历史验证日期保持原样。
 
@@ -104,3 +115,9 @@ PR15已发布为e5e52671ed454c17899f3718acdbf44ed7a4b1f3，main run42387802561�
 导师发现开发断点：discovery.py/API/工具循环、现有Huey队列接入和网页已实现；本机328项后端通过，追加预算/运行取消检查后7项导师检查通过待总回归；前端实际类型、构建通过，合成浏览器验证新建、报告、快照、刷新恢复、375px根无横向溢出。合成UI不算真实检索。预发布原生模型隔离测试正在跑，结果var/deployment/discovery-preflight-result.json；正式PR、发布与HTTPS验收仍待做。
 
 导师PR16：https://github.com/XIANGLONGYAN/baoyan-platform/pull/16，已attach，功能提交8a73ea1a1。最新本机329项、Node3项、前端API/类型/构建通过；隔离服务器原生真实检索succeeded，4模型请求/4搜索/3读取，25501成功Token，得到北大佟新、东华顾楚丹、交大黄晖3位候选。该样本不代表线上HTTPS已验收或覆盖完整；本轮改善总述计数、明确当前日期并把邮箱依据限在候选身份来源。原始报告在var/deployment/discovery-preflight-job.json，不含私密Key；官方邮箱是公开页面原文。待PR检查、合并、发布、check_mentor_discovery.py --model及台账更新。
+
+## 导师发现线上验收（2026-11-08）
+
+PR16发布为579654e2a，main run42392715004的verify/publish及画像、材料回归均成功；实际HTTPS模型闭环succeeded，4次模型请求、3次搜索、5次读取、28366成功Token，形成交大黄晖、中山许怡、华中师大魏海涛3位有据候选。一次有限检索不代表全部覆盖或招生情况真实确认；模型已标魏海涛页面职称/经历表述不一致，仍须人工核对。画像版本、任务幂等、源快照、历史、两账号隔离和未登录拒绝均通过，临时账号与记录已清理。原两样本工作台和XHS队列兼容保留。
+
+当前已切feat/text-interview（基于该main），只同步了最新文档与验证断点，尚未写面试功能；不得称模拟面试可用。下一轮直接开始F27–F30代码与网页闭环，不再重复导师检索连通测试或新开调研/Skill收集。共享队列现放xiaohongshu/queue.py，后续第三个真实消费者出现时可小幅提取公共装配，保持旧Huey序列化ID。
