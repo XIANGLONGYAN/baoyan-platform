@@ -17,6 +17,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from starlette.routing import compile_path
 from fastapi.responses import FileResponse, JSONResponse, Response
 
 from baoyan.accounts import Accounts, AccountSettings
@@ -29,6 +30,8 @@ from baoyan.modules.profile_intake.store import ProfileStore
 from baoyan.modules.mentor_matching.api import create_router as create_mentor_router
 from baoyan.modules.materials.api import create_router as create_materials_router
 from baoyan.modules.materials.store import MaterialStore
+from baoyan.modules.applications.store import ApplicationStore
+from baoyan.modules.applications.api import create_router as create_applications_router
 from baoyan.modules.interview.store import InterviewStore
 from baoyan.modules.interview.api import create_router as create_interview_router
 from baoyan.modules.mentor_matching.discovery import DiscoveryStore
@@ -66,6 +69,27 @@ def _origin(value: str) -> tuple[str, str, int] | None:
 def _error(status: int, code: str, message: str, headers: dict | None = None) -> JSONResponse:
     return JSONResponse(status_code=status, content={"detail": {"code": code, "message": message}},
                         headers={"Cache-Control": "no-store", **(headers or {})})
+
+
+def declared_query(request):
+    """Query names come from actual OpenAPI, including lazily included routers."""
+    query = list(request.query_params.multi_items())
+    if not query: return True
+    contracts = getattr(request.app.state, 'declared_queries', None)
+    if contracts is None:
+        contracts = []
+        for path, operations in request.app.openapi().get('paths', {}).items():
+            regex = compile_path(path)[0]
+            for method, operation in operations.items():
+                if not isinstance(operation, dict): continue
+                parameters = {p['name']: p.get('schema', {}) for p in operation.get('parameters', []) if p.get('in') == 'query'}
+                contracts.append((regex, method.upper(), parameters))
+        request.app.state.declared_queries = contracts
+    for regex, method, parameters in contracts:
+        if method != request.method or not regex.fullmatch(request.scope['path']): continue
+        names = [name for name, _ in query]
+        return all(name in parameters and (names.count(name) == 1 or parameters[name].get('type') == 'array') for name in names)
+    return False
 
 
 class AuthRateLimiter:
@@ -142,7 +166,7 @@ class BrowserBoundary:
             )) else MAX_BODY_BYTES
             if scope['path'] == '/web-api/materials/files' and request.method == 'POST':
                 body_limit = MAX_UPLOAD + 65536
-            elif scope['path'].startswith('/web-api/materials/documents'):
+            elif scope['path'].startswith(('/web-api/materials/documents', '/web-api/applications/projects')):
                 body_limit = 256 * 1024
             if (origins and (origin is None or origin not in (self.public, self.dev))) or len(origins) > 1:
                 return await _error(403, "ORIGIN_REJECTED", "页面来源不受支持。")(scope, receive, send)
@@ -191,9 +215,7 @@ class BrowserBoundary:
                         raise ValueError("duplicate form fields")
                 except (ValueError, UnicodeError):
                     return await _error(400, "INVALID_BODY", "登录表单格式无效。")(scope, receive, send)
-            query = list(request.query_params.multi_items())
-            if query and not (scope["path"] == "/web-api/xhs/tasks" and request.method == "GET"
-                              and len(query) == 1 and query[0][0] == "limit"):
+            if not declared_query(request):
                 return await _error(422, "INVALID_QUERY", "查询参数不受支持。")(scope, receive, send)
             if scope["path"].startswith("/web-api/auth/") and request.method == "POST":
                 if not self.limiter.allow(peer, scope["path"], body, content_type):
@@ -266,6 +288,7 @@ def create_web_app(
             from baoyan.jobs import build_queue
             queue, _ = build_queue(settings)
             queue.interview_enqueue(identifier)
+    applications = ApplicationStore(settings.data_dir / 'applications.sqlite3')
     interviews = InterviewStore(settings.data_dir / 'interview.sqlite3')
     discoveries = DiscoveryStore(settings.data_dir / 'mentor-discovery.sqlite3')
     accounts = Accounts(account_settings)
@@ -280,6 +303,7 @@ def create_web_app(
             materials.init()
             discoveries.init()
             interviews.init()
+            applications.init()
             yield
         finally:
             await accounts.close()
@@ -291,6 +315,7 @@ def create_web_app(
     app.state.materials = materials
     app.state.discoveries = discoveries
     app.state.interviews = interviews
+    app.state.applications = applications
     app.add_middleware(BrowserBoundary, public_origin=account_settings.public_origin,
                        dev_origin=dev_origin, development=development)
     app.include_router(accounts.router)
@@ -300,6 +325,7 @@ def create_web_app(
 
     app.include_router(create_profile_router(profiles, owner))
     app.include_router(create_materials_router(materials, profiles, owner))
+    app.include_router(create_applications_router(applications, profiles, materials, owner))
     app.include_router(create_interview_router(interviews, profiles, materials, owner, interview_enqueue))
     app.include_router(create_discovery_router(discoveries, profiles, owner, discovery_enqueue))
     app.include_router(create_mentor_router(profiles, owner, internal_secret=lambda: accounts.secret))
@@ -338,6 +364,7 @@ def create_web_app(
     @app.get("/application-profile", include_in_schema=False)
     @app.get("/mentor-matching", include_in_schema=False)
     @app.get("/materials", include_in_schema=False)
+    @app.get("/applications", include_in_schema=False)
     @app.get("/interview", include_in_schema=False)
     @app.get("/mentor-discovery", include_in_schema=False)
     @app.get("/login", include_in_schema=False)

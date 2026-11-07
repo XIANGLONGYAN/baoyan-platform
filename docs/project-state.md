@@ -147,3 +147,13 @@ PR18已发布为b818d6c450914c2edbc595f396c961379a177ac2，main run42405768565�
 当前真实v2预检句柄17229（上传后运行），结果var/deployment/interview-contract-preflight-v2-result.json；要先检查此句柄状态，不盲目重启。目标是重放失败科研最后一步并新跑英文完整2题，之后PR/发布并重跑research、english真实HTTPS。前一严格契约预检结果interview-contract-preflight-data.json（包含合成raw诊断；不是生产日志）。本机最近完整339项/API通过，随后新增实际失败“仅报告不能替代最后一题反馈”的回归，待执行。整个Goal仍active，不把该批或材料/导师三批当全部完成。
 
 修正v2预检17229已成功：原失败科研最后一步在保留原答上下文下返回最后一题反馈+报告（3846成功Token）；英文整轮2题完成，3次模型请求、9073成功Token，最后一题反馈及原答引文齐全。记录在interview-contract-preflight-v2-data.json，4份输出均无schema错误。新增失败用例后11项面试行为通过；准备PR修正后部署并正式重测HTTPS，不能把隔离预检当上线验收。
+
+## 申请工作台开发断点（2026-11-08，尚未发布）
+
+当前feat/application-workspace基于main ecfaeb57a，运行版仍894a7c32f。新增applications模块实际Pydantic/SQLite/API、网页/applications及首页导航，覆盖申请项目/阶段、按材料版本关联、按北京时间的截止/面试/跟进/Offer提醒、知晓恢复、归档、版本核对保存、手工联系记录和2～6份Offer比较。没有模型调用、发邮件、代提交网申或自动公告采集；整Goal仍active。
+
+本机完整348项后端通过、前端生成类型/类型/构建通过，另加强旧材料按revision导出断言。发现旧网页边界只接受XHS的limit参数，已改为从真实OpenAPI读取声明参数，拒绝未知参数和重复标量、允许声明数组；不依赖FastAPI新版本内部lazy-router类型。实际Cookie与归属测试包含分页、时间必需时区、提醒日期变化、版本/幂等、Offer比较、跨账号材料拒绝等。
+
+合成浏览器验证：新建申请及2026-11-09 18:00截止提醒；日期2027-07-01 23:59保存无偏移、草稿刷新恢复、材料固定v1、联系记录；项目v1→v2→旧v1载入保存v3→归档v4→恢复v5；提醒知晓/恢复；2份Offer表；375px根scrollWidth=375，对比表局部滚动、搜索参数直达后焦点移到详情。截图var/frontend-qa/applications-desktop.png及applications-mobile.png；本次未用模型，不把合成学校当实际招生。临时UI PID97163已停止，无需重启。
+
+新增Windows tzdata条件依赖，uv.lock已更新，macOS/Linux使用系统IANA库。新增scripts/check_applications.py（无模型）并加入发布回归，尚未线上运行。下一步补检查结果后提交PR，经CI合并发布并实际HTTPS验收；不要提前标记上线。当前前端小改补齐输入name/自动填充设置，并增加显式改用新材料版本按钮，行为复检句柄44142待取终态；frontend构建后需最终确认。所有原研究资料工作树保持未动。
