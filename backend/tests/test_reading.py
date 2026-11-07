@@ -197,8 +197,9 @@ def test_cancel_then_resume_preserves_successful_pages_and_paid_attempt_limits(w
     assert store.get(other['id'])['usage']['model_requests']==2
 
 
-def test_summary_adapter_rejects_quote_absent_from_input(monkeypatch):
-    async def response(*args,**kwargs):return Summary(body='无据的整理',citations=[Citation(unit_id='unit-1',quote='已经发表论文')],caveats=[]),{'total_tokens':10},'synthetic-model'
+@pytest.mark.parametrize('quote',['已经发表论文','   '])
+def test_summary_adapter_rejects_quote_absent_from_input(monkeypatch,quote):
+    async def response(*args,**kwargs):return Summary(body='无据的整理',citations=[Citation(unit_id='unit-1',quote=quote)],caveats=[]),{'total_tokens':10},'synthetic-model'
     monkeypatch.setattr(service,'json_completion',response)
     import asyncio
     with pytest.raises(service.ReadError) as error:

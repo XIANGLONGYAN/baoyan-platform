@@ -53,7 +53,7 @@ async def summarize(config,job,units):
         '不补造院校资格、录取概率、日期或个人成果；caveats说明未选择、失败、看不清与截断的覆盖限制。',
         {'question':job['_summary_request']['question'],'selected_units':len(units),'total_units':job['total_units'],'evidence':evidence},Summary,max_tokens=5000)
     by_id={e['unit_id']:e['text'] for e in evidence}
-    if any(c.unit_id not in by_id or re.sub(r'\s+','',c.quote) not in re.sub(r'\s+','',by_id[c.unit_id]) for c in result.citations):raise ReadError('READING_CITATION_INVALID')
+    if any(not c.quote.strip() or c.unit_id not in by_id or re.sub(r'\s+','',c.quote) not in re.sub(r'\s+','',by_id[c.unit_id]) for c in result.citations):raise ReadError('READING_CITATION_INVALID')
     return result,usage,model
 
 
