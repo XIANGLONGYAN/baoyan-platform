@@ -141,6 +141,7 @@ async def run(with_model,paper_url):
                 if any(j['status'] in ('queued','running') for j in outreach.list(owner)):retained.append(owner);continue
                 for row in outreach.list(owner):outreach.delete(owner,row['id'])
                 for row in materials.list(owner):materials.delete(owner,row.id)
+                with materials.connection() as db:db.execute('DELETE FROM generations WHERE owner=?',(owner,))
                 with applications.db() as db:
                     for table in ('application_projects','application_versions','application_requests','application_dismissals'):db.execute('DELETE FROM '+table+' WHERE owner=?',(owner,))
                 with discoveries.db() as db:db.execute('DELETE FROM discovery_jobs WHERE owner=?',(owner,))
