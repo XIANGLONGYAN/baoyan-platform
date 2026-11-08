@@ -8,6 +8,8 @@ GitHub：[XIANGLONGYAN/baoyan-platform](https://github.com/XIANGLONGYAN/baoyan-p
 
 日常开发与上下文恢复从[当前项目状态](docs/project-state.md)和[产品方向与用户决策](docs/product-context.md)开始；多人开发先看[协作与分支说明](CONTRIBUTING.md)。协作基线统一为 `main`，功能分支通过PR接入；完整工作台的集成记录见[PR #2](https://github.com/XIANGLONGYAN/baoyan-platform/pull/2)。PR检查不发布网站，合并main后自动发布。
 
+竞品功能开发接手请先读[竞品功能吸纳交接](docs/competitor-feature-handoff.md)，其中区分最新分工、已上线范围、未发布原型和同事正在进行的工作。
+
 **团队内测入口：[yanluai.cn](https://yanluai.cn)。** 香港网页/API、worker、HTTPS和GitHub自动发布已完成验收；关闭公开注册，管理员开通账号，用户通过私有一次性链接自行设置密码。登录、个人资料保存及用户隔离可用。
 
 **小红书关键词采集已完成真实HTTPS验收。** 2026-11-03香港登录、搜索、正文与任务历史通过，采集已开启；11月4日接入DeepSeek并升级采集器v2.7.0，总结与自主调研均已通过真实HTTPS验收，见项目状态。信息调研模块的持续订阅、图片识别和文件上传尚未实现；研究画像已支持PDF/DOCX/TXT材料辅助。
