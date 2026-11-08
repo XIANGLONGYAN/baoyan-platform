@@ -2,11 +2,11 @@
 
 ## 2026-11-08当前进行中：导师联系准备（尚未上线）
 
-功能树仍为yanlu-feature-rollout，分支feat/mentor-outreach，基于最新origin/main714615de7，当前有未提交代码、尚无本批PR。真实线上仍为图文PR25的01d1c017c，不重复旧图文/公告验收。新增backend/src/baoyan/modules/mentor_matching/outreach（schemas/store/service/api）与frontend/src/modules/mentor-outreach：固定已有导师/画像，公开论文检索/来源摘录，人工核对后复用材料生成，草稿指定版本转新或已有同校申请联系记录。无邮件发送。
+功能树仍为yanlu-feature-rollout，分支feat/mentor-outreach，基于最新origin/main714615de7，实现已提交a22fb4ff0，PR27已创建并attach；CI run42433652991已成功376项，PR27已合并main412b6924c51453a4dffdaa6631ec74476805acae；main发布run42433845771进行中，观察outreach-main-publish-watch.log。真实线上已核对412b6924c，main run42433845771发布及默认无模型HTTPS回归全部成功；不要重跑旧图文/公告验收。新增backend/src/baoyan/modules/mentor_matching/outreach（schemas/store/service/api）与frontend/src/modules/mentor-outreach：固定已有导师/画像，公开论文检索/来源摘录，人工核对后复用材料生成，草稿指定版本转新或已有同校申请联系记录。无邮件发送。
 
 已增加mentor_research事实角色、材料mentor_context元数据和可选extra_evidence，保持原生成兼容；把原application bind原样提取service.bind_context复用；Huey与worker、web和实际OpenAPI类型已接入。首批6项、追加1项共7项模块fixture行为检查及材料9项回归通过；此前相关材料/申请/导师24项和前端生成/类型/构建通过。本机完整375项检查已通过；尚未做真实模型或HTTPS验收。
 
-本机合成UI已完成：导师候选链接→自动带入来源/画像→论文检索fixture→作者/层级核对→生成草稿→材料库直达编辑v2→固定v2转申请联系/清单→刷新与375px。截图var/frontend-qa/outreach-desktop.jpg、outreach-mobile.jpg。CUA tab7已关闭并已完成completion_summary，UI服务PID7557已按命令核对后停止；句柄98760已回收（143退出），不恢复旧UI会话。fixture数据全在忽略var/materials-qa/outreach-state；本批没有真实模型调用。模块README和scripts/check_mentor_outreach.py已补，默认不调用模型；--model以清华官网公开导师入口及已核对arXiv论文链接测试。下一步最终检查/PR/CI/发布/真实HTTPS，不提前称上线。原图文截图/真实6调用4922Token属于上一批，不能当本批证据。
+本机合成UI已完成：导师候选链接→自动带入来源/画像→论文检索fixture→作者/层级核对→生成草稿→材料库直达编辑v2→固定v2转申请联系/清单→刷新与375px。截图var/frontend-qa/outreach-desktop.jpg、outreach-mobile.jpg。CUA tab7已关闭并已完成completion_summary，UI服务PID7557已按命令核对后停止；句柄98760已回收（143退出），不恢复旧UI会话。fixture数据全在忽略var/materials-qa/outreach-state；首轮真实准备已调用1次模型6431成功Token（另1搜索/2读取及官网入口1次读取），任务succeeded，但arXiv抓取只列首位作者“Shengding Hu and 24 other authors”，因此作者核对验收主动失败、尚未生成真实邮件。证据var/deployment/outreach-cloud-smoke-model.json和outreach-preparation-first.json，测试数据已由finally清理。不得把该轮称完整闭环成功或直接重跑同一付费脚本。arXiv修复代码已写：固定官方Atom端点按论文ID读取完整作者、分别保留提交/更新含义、3.05秒节流、2MiB/20s/2篇/每篇2次、重试复用，额外sourceA及metadata_requests。新增2项解析器+1项集成恢复检查，outreach合计10项通过，尚待修复PR/CI/发布和修改后真实闭环；官方Atom接口探针已成功，4415字节真实XML包含目标作者，新增解析器实际解析也成功；证据outreach-arxiv-metadata-probe.json、outreach-arxiv-real-metadata.json。临时XML仍在服务器/var/lib/yanluai/arxiv-metadata-probe.xml，最终清理。模块README和scripts/check_mentor_outreach.py已补，默认不调用模型；--model以清华官网公开导师入口及已核对arXiv论文链接测试。下一步等main发布终态，核对实际health为412b6924c，再执行var/deployment/run-outreach-cloud-smoke.py。真实样本为清华官网刘知远入口和已核对arXiv2404.06395（MiniCPM）；2次模型请求外加搜索/读取，记录实际用量，不提前称上线。helper重定向服务器私有.out/.err，若通道断开先读已存结果与进程，不重复付费。原图文截图/真实6调用4922Token属于上一批，不能当本批证据。
 
 
 ## 2026-11-08当前恢复点：图文与扫描件已交付

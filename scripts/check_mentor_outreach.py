@@ -6,6 +6,7 @@ No actual mentor communication is sent.
 import argparse,asyncio,hashlib,json,os,pwd,re,secrets
 from pathlib import Path
 from time import monotonic
+from urllib.parse import urlsplit,parse_qs
 from uuid import uuid4
 import httpx2 as httpx
 from sqlalchemy import delete
@@ -86,10 +87,10 @@ async def run(with_model,paper_url):
                     job=await wait(r.json()['id'])
                     print(json.dumps({'preparation_result':job},ensure_ascii=False),flush=True)
                     assert job['status']=='succeeded' and job['papers'],'Real preparation did not produce papers'
-                    paper_source_ids={s['id'] for s in job['sources'] if s['url']==paper_url} if paper_url else {s['id'] for s in job['sources']}
+                    paper_source_ids={s['id'] for s in job['sources'] if s['url']==paper_url or (urlsplit(s['url']).hostname=='export.arxiv.org' and parse_qs(urlsplit(s['url']).query).get('id_list')==[paper_url.rstrip('/').rsplit('/',1)[-1]])} if paper_url else {s['id'] for s in job['sources']}
                     chosen=next((p for p in job['papers'] if p['title_evidence']['source_id'] in paper_source_ids and p['author_evidence'] and ('Zhiyuan Liu' in p['author_evidence']['quote'] or '刘知远' in p['author_evidence']['quote'])),None)
                     assert chosen,'No author excerpt matching the public professor; cannot attest the draft'
-                    if paper_url:assert any(s['url']==paper_url for s in job['sources']),'Explicit paper not actually read'
+                    if paper_url:assert any(s['id'] in paper_source_ids for s in job['sources']),'Explicit paper or official metadata not actually read'
                 else:
                     target=verified['candidates'][0]
                     for quote in target['identity_evidence']+target['research_evidence']:quote['source_id']='DS1'
@@ -126,7 +127,7 @@ async def run(with_model,paper_url):
                 assert (await client.post(BASE+f"/jobs/{job['id']}/drafts",json=draft_body)).status_code==404
                 assert (await client.post(BASE+f"/jobs/{job['id']}/application",json=adopt)).status_code==404
                 client.cookies.clear();assert (await client.get(BASE+'/jobs')).status_code==401
-                print(json.dumps({'mentor_outreach_cloud_smoke':'passed','synthetic_student_only':True,'seeded_results':not with_model,'real_model':with_model,'public_profile_seed_fetches':seed_fetches,'account_isolation':True,'draft_version_handoff':True,'usage':{k:job['usage'].get(k,0)+doc.get('usage',{}).get(k,0) for k in ('search_requests','fetch_requests','model_requests','total_tokens')},'preparation':job,'draft':doc},ensure_ascii=False),flush=True)
+                print(json.dumps({'mentor_outreach_cloud_smoke':'passed','synthetic_student_only':True,'seeded_results':not with_model,'real_model':with_model,'public_profile_seed_fetches':seed_fetches,'account_isolation':True,'draft_version_handoff':True,'usage':{k:job['usage'].get(k,0)+doc.get('usage',{}).get(k,0) for k in ('search_requests','fetch_requests','metadata_requests','model_requests','total_tokens')},'preparation':job,'draft':doc},ensure_ascii=False),flush=True)
         finally:
             for owner in owners:
                 for row in outreach.list(owner):
