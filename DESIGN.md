@@ -18,7 +18,7 @@ colors:
   status-running: "#e6eddd"
   status-success: "#edf4e6"
   status-warning: "#faf1e3"
-  amber: "#8a5b16"
+  amber: "#8b5c23"
 typography:
   headline:
     fontFamily: '"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'

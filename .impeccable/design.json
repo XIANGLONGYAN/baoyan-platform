@@ -246,8 +246,8 @@
       },
       "amber": {
         "role": "neutral",
-        "displayName": "amber",
-        "canonical": "#8a5b16",
+        "displayName": "根变量中的暖栗色",
+        "canonical": "#8b5c23",
         "tonalRamp": [
           "oklch(15% 0.0252 71.02)",
           "oklch(27% 0.0605 71.02)",
@@ -301,11 +301,6 @@
         "name": "pet-breathe",
         "value": "5s ease-in-out infinite; translateY(0→-3px→0), rotate(-1deg→1deg→-1deg)",
         "purpose": "轻微呼吸摆动；hover暂停，reduced motion关闭。"
-      },
-      {
-        "name": "focus-ring",
-        "value": "3px solid #75a487; outline-offset: 3px",
-        "purpose": "工作台全局键盘焦点；材料字段已有 #93b69e 局部样式。"
       }
     ],
     "breakpoints": [
@@ -342,7 +337,7 @@
       "refersTo": "button-secondary",
       "description": "柔白底与浅绿边框的次要操作。",
       "html": "<button class=\"ds-secondary\">取消</button>",
-      "css": ".ds-secondary{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:1px solid transparent;border-radius:8px;font-size:13px;font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease;background:var(--surface,#fffefa);color:#45604a;border-color:#cbd7c5}.ds-secondary:hover:not(:disabled){background:#edf2e8;border-color:#98b9c8}.ds-secondary:focus-visible{outline:3px solid var(--focus,#75a487);outline-offset:3px;}.ds-secondary:disabled{opacity:.55;cursor:not-allowed}"
+      "css": ".ds-secondary{font-family:\"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:1px solid transparent;border-radius:8px;font-size:13px;font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease;background:var(--surface,#fffefa);color:#45604a;border-color:#cbd7c5}.ds-secondary:hover:not(:disabled){background:#edf2e8;border-color:#98b9c8;color:#174f69}.ds-secondary:focus-visible{outline:3px solid var(--focus,#75a487);outline-offset:3px;}.ds-secondary:disabled{opacity:.55;cursor:not-allowed}"
     },
     {
       "name": "材料入口浅按钮",
