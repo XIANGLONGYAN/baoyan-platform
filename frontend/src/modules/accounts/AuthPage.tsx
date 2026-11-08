@@ -1,3 +1,4 @@
+import bumiluImage from '../../assets/bumilu.png';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
@@ -96,7 +97,7 @@ export default function AuthPage() {
 
   return <div className="auth-page">
     <a className="skip-link" href="#auth-content">跳到主要内容</a>
-    <header className="auth-header"><Link className="brand" to="/" aria-label="研路 AI首页"><span className="brand-mark"><BookOpen size={23} strokeWidth={1.7} aria-hidden="true" /><i /></span><span>研路 AI<small>让你研路无碍</small></span></Link></header>
+    <header className="auth-header"><Link className="brand" to="/" aria-label="研路 AI首页"><span className="brand-mark"><img src={bumiluImage} alt="" /></span><span>研路 AI<small>让你研路无碍</small></span></Link></header>
     <div className="auth-layout">
       <aside className="auth-introduction" aria-label="关于工作台">
         <Compass className="auth-compass" size={44} strokeWidth={1.2} aria-hidden="true" />

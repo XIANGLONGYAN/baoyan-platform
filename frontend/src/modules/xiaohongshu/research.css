@@ -20,14 +20,14 @@
 .xhs-mode-picker button[aria-pressed="true"]::after { content: ''; position: absolute; bottom: -1px; left: 12px; right: 12px; height: 3px; background: var(--accent); border-radius: 3px 3px 0 0; }
 .xhs-field-hint { margin: 7px 0 12px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .xhs-textarea { box-sizing: border-box; display: block; width: 100%; min-height: 140px; padding: 16px; resize: vertical; border: 1px solid #bdcbd5; border-radius: 8px; background: #fcfdfe; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.9; }
-.xhs-textarea::placeholder { color: #526b7e; }
+.xhs-textarea::placeholder { color: #627064; }
 .xhs-textarea[aria-invalid="true"] { border-color: #a54436; }
 .xhs-field-error { margin: 8px 0 0; color: #9c3527; font-size: 13px; }
 .xhs-examples { margin: 15px 0 25px; font-size: 12px; color: var(--muted); }
 .xhs-examples > span { display: block; margin-bottom: 8px; }
 .xhs-examples > div { display: flex; flex-wrap: wrap; gap: 6px 8px; }
-.xhs-examples button { border: 1px solid var(--border); background: var(--surface); padding: 7px 9px; border-radius: 6px; font: inherit; color: #526b7e; cursor: pointer; min-height: 33px; }
-.xhs-examples button:hover { border-color: var(--accent); color: var(--accent); background: #f6fafb; }
+.xhs-examples button { border: 1px solid var(--border); background: var(--surface); padding: 7px 9px; border-radius: 6px; font: inherit; color: #627064; cursor: pointer; min-height: 33px; }
+.xhs-examples button:hover { border-color: var(--accent); color: var(--accent); background: #f5f7f1; }
 .xhs-options { display: flex; gap: 24px; align-items: flex-end; margin: 25px 0; flex-wrap: wrap; }
 .xhs-options .field-label { display: block; margin-bottom: 8px; }
 .xhs-options select { display: block; width: 135px; min-height: 42px; padding: 8px 11px; border: 1px solid #bdcbd5; border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; }
@@ -59,8 +59,8 @@
 .xhs-status-dot[data-status="running"], .xhs-status-dot[data-status="queued"] { background: var(--accent); }
 .xhs-status-dot[data-status="partial"], .xhs-status-dot[data-status="failed"] { background: var(--amber); }
 .xhs-history-empty { padding: 25px 4px 30px; border-top: 1px solid var(--border); }
-.xhs-history-mark { display: grid; place-items: center; width: 45px; height: 45px; color: #526b7e; margin-bottom: 15px; border: 1px dashed #bbced8; border-radius: 8px; }
-.xhs-history-empty p { margin: 0 0 8px; color: #526b7e; font-size: 13px; }
+.xhs-history-mark { display: grid; place-items: center; width: 45px; height: 45px; color: #627064; margin-bottom: 15px; border: 1px dashed #bbced8; border-radius: 8px; }
+.xhs-history-empty p { margin: 0 0 8px; color: #627064; font-size: 13px; }
 .xhs-history-empty > span:last-child { color: var(--muted); font-size: 12px; line-height: 1.8; }
 .xhs-history .inline-notice { padding: 14px; font-size: 12px; }
 .xhs-history .button { font-size: 12px; }
@@ -83,7 +83,7 @@
 .xhs-markdown h1, .xhs-markdown h2, .xhs-markdown h3 { font-size: 17px; line-height: 1.7; margin: 22px 0 10px; }
 .xhs-markdown h4, .xhs-markdown h5, .xhs-markdown h6 { font-size: 15px; }
 .xhs-markdown a { color: var(--accent); text-underline-offset: 3px; }
-.xhs-markdown blockquote { margin-inline: 0; padding-left: 15px; border-left: 3px solid #afcbd6; color: #526b7e; }
+.xhs-markdown blockquote { margin-inline: 0; padding-left: 15px; border-left: 3px solid #afcbd6; color: #627064; }
 .xhs-markdown pre { overflow-x: auto; max-width: 100%; padding: 12px; background: var(--bg); border-radius: 6px; }
 .xhs-markdown ul, .xhs-markdown ol { padding-left: 24px; }
 .xhs-markdown table { display: block; overflow-x: auto; border-collapse: collapse; }
@@ -94,13 +94,13 @@
 .xhs-source { padding: 21px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 35px; content-visibility: auto; contain-intrinsic-size: auto 160px; }
 .xhs-source-heading { display: flex; gap: 11px; align-items: flex-start; }
 .xhs-source-heading > div { flex: 1; min-width: 0; }
-.xhs-source-index { display: grid; place-items: center; flex-shrink: 0; width: 23px; height: 23px; color: #526b7e; background: #edf4f7; border-radius: 5px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.xhs-source-index { display: grid; place-items: center; flex-shrink: 0; width: 23px; height: 23px; color: #627064; background: #edf4f7; border-radius: 5px; font-size: 11px; font-variant-numeric: tabular-nums; }
 .xhs-source h4 { font-size: 14px; font-weight: 600; line-height: 1.65; margin: 0 0 7px; overflow-wrap: anywhere; }
 .xhs-source-heading p { font-size: 11px; color: var(--muted); margin: 0; line-height: 1.8; }
 .xhs-source-heading p > span { padding-inline: 4px; }
 .xhs-source-link { display: flex; align-items: center; gap: 3px; flex-shrink: 0; color: var(--accent); font-size: 12px; text-decoration: none; min-height: 28px; }
 .xhs-source-detail { margin-top: 12px; padding-left: 34px; }
-.xhs-source-detail summary { display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 30px; list-style: none; cursor: pointer; color: #526b7e; font-size: 12px; }
+.xhs-source-detail summary { display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 30px; list-style: none; cursor: pointer; color: #627064; font-size: 12px; }
 .xhs-source-detail summary::-webkit-details-marker { display: none; }
 .xhs-source-detail[open] summary > svg:last-child { transform: rotate(180deg); }
 .xhs-source-body { margin-top: 12px; }
@@ -110,7 +110,7 @@
 .xhs-source-query { color: var(--muted); overflow-wrap: anywhere; }
 .xhs-text-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--accent); text-underline-offset: 3px; }
 .xhs-source-empty { padding: 36px 15px; text-align: center; color: var(--muted); }
-.xhs-source-empty > svg { color: #526b7e; }
+.xhs-source-empty > svg { color: #627064; }
 .xhs-source-empty p { font-size: 13px; }
 .xhs-coverage { font-size: 11px; line-height: 1.9; color: var(--muted); margin: 22px 0 0; }
 .xhs-spin { animation: xhs-rotate 1s linear infinite; }
