@@ -108,6 +108,8 @@ async def run(with_model,paper_url):
                     assert doc['mentor_context']['preparation_id']==job['id'] and doc['profile_revision']==1
                     assert (await client.post(BASE+f"/jobs/{job['id']}/drafts",json=draft_body)).json()['id']==doc['id']
                     assert not any(term in doc['body'] for term in ('通读了','研读了','精读了','熟练掌握访谈','已完成访谈')),'Unsupported reading or completed-method claim'
+                    assert not any(term in doc['body'] for term in ('随信','见附件','附上','未独立核实','未独立验证','未提供获奖')),'Internal audit or non-existent attachment leaked into email body'
+                    assert not re.search(r'^#{1,3} ',doc['body'],re.MULTILINE),'Draft should read as a letter, not a sectioned report'
                 else:
                     context=MentorContext(preparation_id=job['id'],discovery_id=discovery['id'],candidate_index=0,mentor_name=name,school=school,paper_ids=['P1'],source_refs=['DS1','W1'])
                     doc=materials.create(owners[0],DocumentWrite(kind='outreach',title='合成导师联系草稿',body='只用于合成部署检查，尚未发送。'),mentor_context=context,profile_revision=1,profile_hash=pinned['profile_hash']).model_dump(mode='json')
