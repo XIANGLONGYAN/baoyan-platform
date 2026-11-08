@@ -16,7 +16,7 @@ GUIDES = {
     'statement': '生成国内保研个人陈述，围绕研究兴趣、真实经历、目标匹配与未来准备，避免空泛赞美或编造录取优势。',
     'introduction': '生成可口述的保研自我介绍，按用户时长要求组织；未指定则约2分钟，内容自然，科研贡献清楚。',
     'research_plan': '生成研究计划草案，分研究问题、已有依据、拟用方法、可行性和时间安排。拟开展与已经完成必须明确区分，不能伪造论文或实验结果。',
-    'outreach': '生成导师联系邮件：合适的主题、称呼、真实学术背景、与用户提供导师研究证据的契合、简明请求和结尾。不虚构读过的论文、教师邮箱、招生名额或奖学金。没有导师或论文信息时用待补充标记。不要发送邮件。',
+    'outreach': '生成自然、简明的导师联系邮件，正文是可供本人核对的信，不是申请材料分析报告。首行写主题，其后称呼、2至4个短自然段及署名结尾，不使用Markdown章节标题；中文约250至450字，英文约150至220词。只选1至2个有据的本人经历和论文连接点，最后提出一个具体问题。不逐项罗列未知成绩、外语、职业策略或本科起止年份，缺失/风险放在missing_information，正文只为必要姓名或署名保留待补充。不在信中自报材料审计过程、编号、模型说明或未独立核实等内部复核标签。只看元数据/摘要时用“我留意到”等自然措辞，不声称已经研读或通读，也无需在信中解释尚未通读。拟申请年份明确写作研究生入学年份，不改写为本科起止或实际报名年份。不虚构经历、教师邮箱、招生名额、资助或学术关系。不要发送邮件。',
     'recommender_brief': '为真实推荐人准备事实提纲：认识方式待确认、代表贡献、可举证事件和材料目录。不是推荐人署名的推荐信，不冒充推荐人口吻作背书。',
     'presentation': '生成保研自我介绍/科研答辩演示内容，6到8个页面标题，每页给3到5条要点和简短讲述提示，使用Markdown二级标题分页面。',
 }
@@ -42,6 +42,11 @@ async def call_model(config, payload, evidence):
                     '来源支持只作线索，不声称事实已经独立核实。'
                     f'输出语言为{"中文" if payload.language == "zh" else "英文"}。'
                     '不附其他内容。')
+    if payload.kind == 'outreach':
+        if not payload.attachment_ids:
+            instructions += '本次没有选中任何附件，正文不要出现附上、随信附、见附件或附件清单占位；需要附件的建议只放missing_information。'
+        if any(e.role == 'mentor_research' for e in evidence):
+            instructions += '用户已在准备页核对目标与所选论文作者归属；引用与发表状态等复核说明留在界面和missing_information，不要把“未独立核实作者/发表状态”的审计说明写进给导师的正文。'
     result, usage, model = await json_completion(config, instructions,
         {'requirements': payload.requirements, 'evidence': [e.model_dump() for e in evidence]}, Generated)
     if not result.evidence_ids or not set(result.evidence_ids) <= {e.id for e in evidence}:
