@@ -1,13 +1,18 @@
 # 当前项目状态与下一步
 
-## 2026-11-08当前进行中：导师准备基础发布、作者补全修复
+## 2026-11-08当前恢复点：导师联系准备已交付
 
-功能树仍为yanlu-feature-rollout，分支feat/mentor-outreach，基于最新origin/main714615de7，实现已提交a22fb4ff0，PR27已创建并attach；CI run42433652991已成功376项，PR27已合并main412b6924c51453a4dffdaa6631ec74476805acae；main发布run42433845771进行中，观察outreach-main-publish-watch.log。真实线上已核对412b6924c，main run42433845771发布及默认无模型HTTPS回归全部成功；不要重跑旧图文/公告验收。新增backend/src/baoyan/modules/mentor_matching/outreach（schemas/store/service/api）与frontend/src/modules/mentor-outreach：固定已有导师/画像，公开论文检索/来源摘录，人工核对后复用材料生成，草稿指定版本转新或已有同校申请联系记录。无邮件发送。
-
-已增加mentor_research事实角色、材料mentor_context元数据和可选extra_evidence，保持原生成兼容；把原application bind原样提取service.bind_context复用；Huey与worker、web和实际OpenAPI类型已接入。首批6项、追加1项共7项模块fixture行为检查及材料9项回归通过；此前相关材料/申请/导师24项和前端生成/类型/构建通过。本机完整375项检查已通过；尚未做真实模型或HTTPS验收。
-
-本机合成UI已完成：导师候选链接→自动带入来源/画像→论文检索fixture→作者/层级核对→生成草稿→材料库直达编辑v2→固定v2转申请联系/清单→刷新与375px。截图var/frontend-qa/outreach-desktop.jpg、outreach-mobile.jpg。CUA tab7已关闭并已完成completion_summary，UI服务PID7557已按命令核对后停止；句柄98760已回收（143退出），不恢复旧UI会话。fixture数据全在忽略var/materials-qa/outreach-state；首轮真实准备已归档outreach-cloud-smoke-before-arxiv-fix.json和服务器outreach-smoke-before-arxiv.out/.err；调用1次模型6431成功Token（另1搜索/2读取及官网入口1次读取），任务succeeded，但arXiv抓取只列首位作者“Shengding Hu and 24 other authors”，因此作者核对验收主动失败、尚未生成真实邮件。证据var/deployment/outreach-cloud-smoke-model.json和outreach-preparation-first.json，测试数据已由finally清理。不得把该轮称完整闭环成功或直接重跑同一付费脚本。arXiv修复c042fd631已提交PR28并attach，CI run42434714171已成功379项，PR28已合并ebf3f01d5e4174e04fcf1cf8923d36a7d2319872；main发布run42435037368进行中（日志var/deployment/outreach-arxiv-main-publish-watch.log）。修复：固定官方Atom端点按论文ID读取完整作者、分别保留提交/更新含义、3.05秒节流、2MiB/20s/2篇/每篇2次、重试复用，额外sourceA及metadata_requests。新增2项解析器+1项集成恢复检查，outreach合计10项通过，PR28已发布ebf3f01d5e且run42435037368成功，真实HTTP闭环通过（官网入口1读取，1搜索2网页读取1Atom元数据、2模型11530Token，草稿和申请版本/隔离成功）。证据var/deployment/outreach-https-model-report.json；首轮1模型6431Token另计。人工复核发现草稿过长并含审计标签/空附件段落，已针对outreach指南修正简短信式结构、内部复核外置和零附件不宣称附上；内容质量修复PR29已attach，最新head9ac383efcd2987067b50c1455e27ea11e9716107，CI run42435786627已成功，PR29已合并main7df899d6e1b88a430f90b665f80cffc6b6f5e737，发布run42436097107进行中（日志outreach-quality-main-publish-watch.log），相关19项检查通过。合并发布后只执行新草稿阶段的一次真实模型质量探针，不重复已通过的搜索/论文/申请流程；不能提前称内容验收完成；官方Atom接口探针已成功，4415字节真实XML包含目标作者，新增解析器实际解析也成功；证据outreach-arxiv-metadata-probe.json、outreach-arxiv-real-metadata.json。临时XML仍在服务器/var/lib/yanluai/arxiv-metadata-probe.xml，最终清理。模块README和scripts/check_mentor_outreach.py已补，默认不调用模型；--model以清华官网公开导师入口及已核对arXiv论文链接测试。下一步等main发布终态，核对实际health为412b6924c，再执行var/deployment/run-outreach-cloud-smoke.py。真实样本为清华官网刘知远入口和已核对arXiv2404.06395（MiniCPM）；2次模型请求外加搜索/读取，记录实际用量，不提前称上线。helper重定向服务器私有.out/.err，若通道断开先读已存结果与进程，不重复付费。原图文截图/真实6调用4922Token属于上一批，不能当本批证据。
-
+- 工作树`/Users/yanxianglong/Desktop/保研agent/yanlu-feature-rollout`，当前分支`feat/mentor-outreach`。PR27基础、PR28完整作者元数据、PR29简短信式/测试清理、PR30方法意向升格检查均已合并。真实运行版`403579b7854c741fbce7ea7cefffe67c89381bb0`，main run42437315435检查与发布全部成功，公网health已核对。后续纯文档合并以Git为准，不改变运行版。
+- 新网页`/mentor-outreach`，代码`backend/src/baoyan/modules/mentor_matching/outreach`，前端`modules/mentor-outreach`。已有导师候选→固定导师/画像/原官网→公开论文搜索/读取及arXiv Atom完整作者→本人核对→复用材料库生成/编辑→指定版本转新或已有同校申请联系/清单。无新服务器/Key/框架，不发送邮件。
+- 复用现有DeepSeek Search/Fetch、JSON传输、Huey与账号/材料/申请版本。公开检索只含导师/院校/论文关键词，模型分析用指定画像；新增mentor_research角色和mentor_context元数据，原材料请求兼容，applications.bind_context提取复用。方法意向邻近能力措辞而无对应本人自述时，最多一次模型修正，仍不符拒绝保存；这是窄范围已知错误检查，不是全面事实验证。
+- 真实HTTPS完整链路在PR28版已过：公开清华刘知远官网入口1读取，准备接口1搜索/2网页读取/1官方Atom元数据/1分析，材料生成1次；共2模型11530成功Token。完整作者、摘要、引用、固定画像、草稿幂等、编辑v2但固定v1转申请、再次追加v2及跨账号隔离通过。默认CI回归不用模型，seeded_results=true，不与真实测试混淆。
+- 真实写作单步在PR30运行版用同一份已存Evidence验证，仅call_model，不再重做通过的搜索/申请：1模型3500Token、463字，通过格式、零附件、无审计说明及方法升格检查。人工复核未见“熟悉编程”的已知错误；“我目前只接受相关方法的训练”仍有意愿/已受训练歧义，作为F38/F20后续人工核对项保留，不声称全部语义准确、可自动发送。拟2028入学保留，未声称已通读论文或已开展访谈。
+- 本批全部实际模型：首轮作者缺失1次6431Token（验收失败，未出真实邮件）＋完整HTTP2次11530＋信式探针1次3414（形式过、能力措辞复核失败）＋最终单步1次3500，共5次/24875成功返回Token。成功Token不推断全部计费。首轮与中间错误样本保留，不能只报最后一轮。
+- 证据在忽略的var/deployment：outreach-https-model-report.json（完整链路）、outreach-quality-report.json（最终单步）、outreach-cloud-smoke-before-arxiv-fix.json与outreach-preparation-first.json（首轮）、outreach-quality-before-capability-guard.json与outreach-quality-format-only-report.json（中间）、outreach-cleanup-check.json、outreach-temporary-cleanup.json、outreach-claims-live-health.json。服务器私有.out/.err保留。
+- 最新CI完整382项、前端API/类型/构建及Node3项通过；本机完整375项初验，后续相关22项通过。合成浏览器验候选带入→论文→草稿→材料库直达编辑v2→固定v2申请联系/清单→刷新及375px，截图var/frontend-qa/outreach-desktop.jpg、outreach-mobile.jpg只证明合成UI。UI7557已停、tab7关闭/completion_summary已完成；本轮模型与所有CI/观察句柄终态，不恢复旧UI或重跑旧付费helper。
+- 测试账号/准备/导师/材料/申请/画像已精确清理；另按原准备ID、证据、要求和每条请求ID重算指纹，确认用户已删后精确移除残留1条generation receipt，其余数据未动。未来smoke清理已修。服务器临时outreach-quality-probe.py与arxiv-metadata-probe.xml已删。旧helper依赖已删文件，不应重跑。
+- 来源局限：作者同名/机构仍需本人核对，元数据/摘要/节选不等于全文；仅有年份不能保证滚动36个月，arXiv提交/更新不等于正式发表；标题去重未实现完整DOI/预印本消歧。现有SDK不发送邮件，联系记录为draft。其余事实、资格、方法与日期措辞仍需核对。
+- **整体竞品功能Goal仍active**，不能以本批或此前批次冒充全市场完成。下一批可继续F20按目标逐条修改/差异确认/保留原文和事实来源，并结合上述反例完善F38；院校定位、资料库、语音视频、网申辅助、训练追踪等仍有缺口，F39重设计后置。旧研究树及全部未提交资料保留，不恢复旧Skill采集，不索Tavily/已有Key，不改真实账号密码，不实际发信/提交真实申请/购买服务。
 
 ## 2026-11-08当前恢复点：图文与扫描件已交付
 
@@ -199,14 +204,14 @@ PR21已合并并发布dc7b3ff27，run42415285002的verify/publish及五类真实
 
 PR23发布0a1dd6514，run42422805943及默认公告无模型HTTPS检查成功。明确--model合成到期订阅完整链路成功，1搜索/2读取/2模型，13040成功Token，2条交大2027推免通知，2026发布时间、无统一截止保持未知、本人目标2028不符提示正确。后续周期已暂停，账号/任务/通知/订阅/导入申请/画像精确清理。测试支持有限样本链路和隔离，不作全网覆盖或语义准确性保证。实际Vision接口也以1次合成字图验证成功，尚未产品化，下一批直接做图文和扫描件。
 
-### 导师准备当前定向验收方式
+### 导师准备定向验收方式（历史，已完成）
 
 var/deployment/outreach-quality-probe.py已上传服务器/var/lib/yanluai/outreach-quality-probe.py；只读上轮服务器outreach-smoke-model.out中的真实HTTPS成功报告，复用同一合成学生/真实论文的Evidence与requirements，通过**新发布代码**的call_model测试写作指南。var/deployment/run-outreach-quality.py执行并重定向outreach-quality.out/.err，只有1次模型，结果不另作完整HTTPS验收。仅在health明确为7df899d6e1b88a430f90b665f80cffc6b6f5e737后运行该单步探针。不要重跑run-outreach-cloud-smoke.py的检索分析。
 
 已检查并精确移除原成功测试留下的1条材料生成回执：重新计算已知准备ID/原要求/导师Evidence与每条请求ID的指纹，只删除指纹完全匹配且用户已删除的该条；证据outreach-cleanup-check.json，用户/准备/导师/材料/申请/画像均清理。PR29同时修正未来smoke的generation receipts清理。最终还需删除服务器quality-probe.py和arxiv-metadata-probe.xml，私有.out证据保留。
 
-### 最后语义修复（待PR/发布）
+### 语义修复开发记录（历史，已发布）
 
 PR29已发布7df899d6e，run42436097107成功，health匹配。定向call_model格式检查通过，1调用3414成功Token、332字，无审计段落/零附件宣称；但人工复核发现“可接受编程与算法”仍被写成“较为熟悉”，不能称语义已通过。原结果归档outreach-quality-before-capability-guard.json及outreach-quality-format-only-report.json。当前本批4次模型21375成功Token（含首轮失败）。
 
-已写materials/claims.py按方法意向与能力措辞及本人自述做窄范围检查，outreach若命中最多一次模型修正，仍命中拒绝保存并返回MODEL_UNSUPPORTED_CAPABILITY；不宣称全语义审查。新增3项角色/否定/一次修正检查，相关材料/导师/arXiv22项通过。质量探针已加同一检查和失败用量输出；下一步提交语义修复PR，CI/发布后只跑run-outreach-quality.py（最多2个模型请求，非重做检索），再完成最终文档和临时文件清理。当前代码有未提交改动。
+已写materials/claims.py按方法意向与能力措辞及本人自述做窄范围检查，outreach若命中最多一次模型修正，仍命中拒绝保存并返回MODEL_UNSUPPORTED_CAPABILITY；不宣称全语义审查。新增3项角色/否定/一次修正检查，相关材料/导师/arXiv22项通过。质量探针已加同一检查和失败用量输出；修复head31207ae529ee91b93d5057b8ac5dd3f26b26fc8a已提交PR30并attach，CI run42437051217已成功382项，PR30已合并main403579b7854c741fbce7ea7cefffe67c89381bb0，发布run42437315435进行中（日志outreach-claims-main-publish-watch.log）。下一步等发布及health明确403579b785→只跑run-outreach-quality.py（最多2模型请求，非重做检索），再人工检查正文、同步交付文档与清理临时文件。质量probe.py已更新上传，现运行7df版尚无claims模块，不可提前执行。当前仅保存文档进度。
